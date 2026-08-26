@@ -393,6 +393,12 @@ export default function Home() {
                   <ValueLine label="Parent club" value={selectedPlayer.parentClub ?? "Unknown"} />
                 </section>
 
+                <section>
+                  <h3>Contract information</h3>
+                  <ValueLine label="Contract expires" value={formatDate(selectedPlayer.contractEnd)} status={selectedPlayer.contractDataStatus} />
+                  <ValueLine label="Contract status" value={selectedPlayer.contractStatus} />
+                </section>
+
                 {selectedPlayer.aliases.length ? (
                   <section>
                     <h3>Known aliases</h3>
@@ -412,6 +418,23 @@ export default function Home() {
                   </div>
                   {selectedPlayer.squadSourceUrl ? (
                     <a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">
+                      Open source <ArrowUpRight size={15} />
+                    </a>
+                  ) : (
+                    <span className="unknown-value">No source URL available</span>
+                  )}
+                </section>
+
+                <section className="source-card contract-source">
+                  <div>
+                    <FileClock size={18} />
+                    <div>
+                      <span>Contract source</span>
+                      <strong>{selectedPlayer.contractSourceName ?? "Unknown"}</strong>
+                    </div>
+                  </div>
+                  {selectedPlayer.contractSourceUrl ? (
+                    <a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">
                       Open source <ArrowUpRight size={15} />
                     </a>
                   ) : (

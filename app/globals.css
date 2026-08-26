@@ -528,6 +528,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   border-left: 3px solid #4c8a5d;
   padding: 13px !important;
 }
+.source-card.contract-source { border-left-color: #9a6b1b; }
+.source-card.contract-source svg { color: #9a6b1b; }
 .source-card > div, .source-card a { display: flex; align-items: center; }
 .source-card > div { gap: 9px; }
 .source-card svg { color: #47835a; }
