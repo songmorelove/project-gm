@@ -29,7 +29,24 @@ export type SquadPlayer = {
   contractSourceName: string | null;
   contractSourceUrl: string | null;
   lastUpdatedAt: string;
+  photoUrl?: string | null;
+  salary?: number | null;
+  appearances?: number | null;
+  substituteAppearances?: number | null;
+  goals?: number | null;
+  assists?: number | null;
+  averageRating?: number | null;
+  recentForm?: Array<number | null>;
 };
+
+export const squadSeason = {
+  label: "2026/27",
+  cutoff: "26 Aug 2026",
+  competitiveMatchesPlayed: 0,
+  statsSourceName: "Transfermarkt — Police Tero FC 2026/27",
+  statsSourceUrl:
+    "https://www.transfermarkt.us/police-tero-fc/kader/verein/6726/saison_id/2026/plus/1",
+} as const;
 
 export const squad: SquadPlayer[] = [
   {

@@ -1,27 +1,27 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
+  ArrowLeft,
+  ArrowRight,
   ArrowUpRight,
+  BarChart3,
+  CalendarDays,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
+  ChevronsUpDown,
   Database,
   FileClock,
+  Footprints,
+  ImageOff,
   LayoutGrid,
-  ListFilter,
-  Search,
   ShieldCheck,
   Shirt,
+  UserRound,
   UsersRound,
 } from "lucide-react";
 
-import { Input } from "@/components/ui/input";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import {
   Sheet,
   SheetContent,
@@ -37,9 +37,27 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { DataStatus, SquadPlayer, squad } from "./squad-data";
+import { DataStatus, SquadPlayer, squad, squadSeason } from "./squad-data";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
+
+type SortKey =
+  | "number"
+  | "player"
+  | "position"
+  | "nationality"
+  | "age"
+  | "height"
+  | "foot"
+  | "salary"
+  | "contract"
+  | "appearances"
+  | "goals"
+  | "assists"
+  | "rating"
+  | "form";
+
+type SortDirection = "asc" | "desc";
 
 function getAge(dateOfBirth: string | null) {
   if (!dateOfBirth) return null;
@@ -69,6 +87,21 @@ function initials(name: string) {
     .toUpperCase();
 }
 
+function formatSalary(value: number | null | undefined) {
+  if (value == null) return "—";
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "THB",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function getStat(player: SquadPlayer, key: "appearances" | "substituteAppearances" | "goals" | "assists") {
+  const value = player[key];
+  if (value != null) return value;
+  return squadSeason.competitiveMatchesPlayed === 0 ? 0 : null;
+}
+
 function StatusBadge({ status, compact = false }: { status: DataStatus; compact?: boolean }) {
   return (
     <span className={`status-badge status-${status.toLowerCase()}`}>
@@ -78,20 +111,25 @@ function StatusBadge({ status, compact = false }: { status: DataStatus; compact?
   );
 }
 
-function ValueLine({
-  label,
-  value,
-  status,
-}: {
-  label: string;
-  value: string;
-  status?: DataStatus;
-}) {
+function ValueLine({ label, value, status }: { label: string; value: string; status?: DataStatus }) {
   return (
     <div className="detail-line">
       <span>{label}</span>
       <strong>{value}</strong>
       {status ? <StatusBadge status={status} compact /> : null}
+    </div>
+  );
+}
+
+function PlayerPortrait({ player, large = false }: { player: SquadPlayer; large?: boolean }) {
+  if (player.photoUrl) {
+    return <img alt={`${player.name} portrait`} className={large ? "player-portrait large" : "player-portrait"} src={player.photoUrl} />;
+  }
+
+  return (
+    <div className={large ? "portrait-placeholder large" : "portrait-placeholder"} aria-label="Player photo not yet sourced">
+      {large ? <UserRound aria-hidden="true" /> : <span>{initials(player.name)}</span>}
+      {large ? <small><ImageOff size={12} /> PHOTO NOT YET SOURCED</small> : null}
     </div>
   );
 }
@@ -104,253 +142,198 @@ const navItems = [
   { label: "Overview", icon: Database, active: false },
 ];
 
-export default function Home() {
-  const [query, setQuery] = useState("");
-  const [position, setPosition] = useState("all");
-  const [verification, setVerification] = useState("all");
-  const [sort, setSort] = useState("number");
-  const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
+function SortableHead({ label, sortKey, activeKey, direction, onSort, className = "" }: {
+  label: string;
+  sortKey: SortKey;
+  activeKey: SortKey;
+  direction: SortDirection;
+  onSort: (key: SortKey) => void;
+  className?: string;
+}) {
+  const active = activeKey === sortKey;
+  const Icon = active ? (direction === "asc" ? ChevronUp : ChevronDown) : ChevronsUpDown;
 
-  const filteredPlayers = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return [...squad]
-      .filter((player) => {
-        const matchesQuery =
-          !normalizedQuery ||
-          player.name.toLowerCase().includes(normalizedQuery) ||
-          player.id.toLowerCase().includes(normalizedQuery) ||
-          player.aliases.some((alias) => alias.toLowerCase().includes(normalizedQuery));
-        const matchesPosition = position === "all" || player.positionCode === position;
-        const matchesVerification =
-          verification === "all" || player.squadDataStatus === verification;
-        return matchesQuery && matchesPosition && matchesVerification;
-      })
-      .sort((a, b) => {
-        if (sort === "name") return a.name.localeCompare(b.name);
-        if (sort === "position") {
-          const aIndex = a.positionCode ? positionOrder.indexOf(a.positionCode) : 99;
-          const bIndex = b.positionCode ? positionOrder.indexOf(b.positionCode) : 99;
-          return aIndex - bIndex || a.name.localeCompare(b.name);
-        }
-        return (a.shirtNumber ?? 999) - (b.shirtNumber ?? 999) || a.name.localeCompare(b.name);
-      });
-  }, [position, query, sort, verification]);
+  return (
+    <TableHead aria-sort={active ? (direction === "asc" ? "ascending" : "descending") : "none"} className={className}>
+      <button className="sort-button" onClick={() => onSort(sortKey)} type="button">
+        <span>{label}</span>
+        <Icon aria-hidden="true" size={13} />
+      </button>
+    </TableHead>
+  );
+}
+
+function sortValue(player: SquadPlayer, key: SortKey): string | number | null {
+  switch (key) {
+    case "number": return player.shirtNumber;
+    case "player": return player.name;
+    case "position": return player.positionCode ? positionOrder.indexOf(player.positionCode) : null;
+    case "nationality": return player.nationality;
+    case "age": return getAge(player.dateOfBirth);
+    case "height": return player.heightCm;
+    case "foot": return player.preferredFoot;
+    case "salary": return player.salary ?? null;
+    case "contract": return player.contractEnd;
+    case "appearances": return getStat(player, "appearances");
+    case "goals": return getStat(player, "goals");
+    case "assists": return getStat(player, "assists");
+    case "rating": return player.averageRating ?? null;
+    case "form": return player.recentForm?.filter((item): item is number => item != null).at(-1) ?? null;
+  }
+}
+
+export default function Home() {
+  const [sortKey, setSortKey] = useState<SortKey>("number");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
+  const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
+  const tableScrollRef = useRef<HTMLDivElement>(null);
+  const topScrollRef = useRef<HTMLDivElement>(null);
+  const syncingScroll = useRef(false);
+
+  const sortedPlayers = useMemo(() => [...squad].sort((a, b) => {
+    const aValue = sortValue(a, sortKey);
+    const bValue = sortValue(b, sortKey);
+    if (aValue == null && bValue == null) return a.name.localeCompare(b.name);
+    if (aValue == null) return 1;
+    if (bValue == null) return -1;
+    const comparison = typeof aValue === "number" && typeof bValue === "number"
+      ? aValue - bValue
+      : String(aValue).localeCompare(String(bValue));
+    return (sortDirection === "asc" ? comparison : -comparison) || a.name.localeCompare(b.name);
+  }), [sortDirection, sortKey]);
+
+  function handleSort(key: SortKey) {
+    if (key === sortKey) {
+      setSortDirection((current) => (current === "asc" ? "desc" : "asc"));
+      return;
+    }
+    setSortKey(key);
+    setSortDirection("asc");
+  }
+
+  function syncHorizontalScroll(source: HTMLDivElement, target: HTMLDivElement | null) {
+    if (syncingScroll.current || !target) return;
+    syncingScroll.current = true;
+    target.scrollLeft = source.scrollLeft;
+    requestAnimationFrame(() => { syncingScroll.current = false; });
+  }
+
+  function scrollTable(direction: -1 | 1) {
+    tableScrollRef.current?.scrollBy({ left: direction * 520, behavior: "smooth" });
+  }
+
+  function handleTopWheel(event: React.WheelEvent<HTMLDivElement>) {
+    if (!topScrollRef.current || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    event.preventDefault();
+    topScrollRef.current.scrollLeft += event.deltaY;
+  }
 
   return (
     <main className="app-shell">
       <aside className="sidebar">
         <div className="brand-lockup">
           <div className="club-mark" aria-hidden="true"><span>PT</span></div>
-          <div>
-            <p>PROJECT GM</p>
-            <strong>POLICE TERO FC</strong>
-          </div>
+          <div><p>PROJECT GM</p><strong>POLICE TERO FC</strong></div>
         </div>
-
-        <div className="season-block">
-          <span>ACTIVE SEASON</span>
-          <strong>2026 / 27</strong>
-          <small>Thai League 2</small>
-        </div>
-
+        <div className="season-block"><span>ACTIVE SEASON</span><strong>2026 / 27</strong><small>Thai League 2</small></div>
         <nav aria-label="Primary navigation">
           <p className="nav-label">FOOTBALL OPERATIONS</p>
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
-              <button
-                className={item.active ? "nav-item active" : "nav-item"}
-                disabled={!item.active}
-                key={item.label}
-                type="button"
-              >
-                <Icon size={17} strokeWidth={1.8} />
-                <span>{item.label}</span>
-                {!item.active ? <small>Next</small> : <ChevronRight size={15} />}
+              <button className={item.active ? "nav-item active" : "nav-item"} disabled={!item.active} key={item.label} type="button">
+                <Icon size={17} strokeWidth={1.8} /><span>{item.label}</span>{!item.active ? <small>Next</small> : <ChevronRight size={15} />}
               </button>
             );
           })}
         </nav>
-
-        <div className="sidebar-note">
-          <ShieldCheck size={17} />
-          <div>
-            <strong>Public-data prototype</strong>
-            <span>Built for portfolio demonstration. No internal club data.</span>
-          </div>
-        </div>
+        <div className="sidebar-note"><ShieldCheck size={17} /><div><strong>Public-data prototype</strong><span>Built for portfolio demonstration. No internal club data.</span></div></div>
       </aside>
 
       <section className="workspace">
         <header className="topbar">
-          <div className="mobile-brand">
-            <div className="club-mark small"><span>PT</span></div>
-            <strong>PROJECT GM</strong>
-          </div>
-          <div className="breadcrumb">
-            <span>Football Operations</span>
-            <ChevronRight size={14} />
-            <strong>Squad</strong>
-          </div>
-          <div className="topbar-meta">
-            <span className="live-indicator"><i /> DATASET V3</span>
-            <span>Updated 26 Aug 2026</span>
-          </div>
+          <div className="mobile-brand"><div className="club-mark small"><span>PT</span></div><strong>PROJECT GM</strong></div>
+          <div className="breadcrumb"><span>Football Operations</span><ChevronRight size={14} /><strong>Squad</strong></div>
+          <div className="topbar-meta"><span className="live-indicator"><i /> DATASET V3</span><span>Updated 26 Aug 2026</span></div>
         </header>
 
         <div className="mobile-nav" role="navigation" aria-label="Mobile navigation">
-          {navItems.map((item) => (
-            <button className={item.active ? "active" : ""} disabled={!item.active} key={item.label}>
-              {item.label}
-            </button>
-          ))}
+          {navItems.map((item) => <button className={item.active ? "active" : ""} disabled={!item.active} key={item.label}>{item.label}</button>)}
         </div>
 
         <div className="workspace-body">
-          <section className="data-panel">
-            <div className="panel-toolbar">
-              <div className="search-box">
-                <Search size={17} />
-                <Input
-                  aria-label="Search players"
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search player, alias or ID"
-                  value={query}
-                />
-              </div>
-
-              <div className="filters">
-                <ListFilter size={16} />
-                <Select value={position} onValueChange={setPosition}>
-                  <SelectTrigger aria-label="Filter by position">
-                    <SelectValue placeholder="All positions" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All positions</SelectItem>
-                    {positionOrder.map((code) => (
-                      <SelectItem value={code} key={code}>{code}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-                <Select value={verification} onValueChange={setVerification}>
-                  <SelectTrigger aria-label="Filter by verification status">
-                    <SelectValue placeholder="All data status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All data status</SelectItem>
-                    <SelectItem value="Verified">Verified</SelectItem>
-                    <SelectItem value="Public">Public</SelectItem>
-                    <SelectItem value="Unknown">Unknown</SelectItem>
-                  </SelectContent>
-                </Select>
-                <Select value={sort} onValueChange={setSort}>
-                  <SelectTrigger aria-label="Sort squad">
-                    <SelectValue placeholder="Sort" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="number">Sort: Shirt number</SelectItem>
-                    <SelectItem value="name">Sort: Player name</SelectItem>
-                    <SelectItem value="position">Sort: Position</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
+          <section className="data-panel" aria-label="First team squad table">
             <div className="table-meta">
-              <span><strong>{filteredPlayers.length}</strong> players shown</span>
-              <span>— indicates that no source-supported value is available</span>
+              <div><strong>{squad.length}</strong> players<span className="meta-separator" /><span>{squadSeason.label} competitive stats · as of {squadSeason.cutoff}</span></div>
+              <div className="table-help">
+                <span>CLICK A HEADER TO SORT</span>
+                <button aria-label="Scroll table left" onClick={() => scrollTable(-1)} type="button"><ArrowLeft size={15} /></button>
+                <button aria-label="Scroll table right" onClick={() => scrollTable(1)} type="button"><ArrowRight size={15} /></button>
+              </div>
             </div>
 
-            <Table className="squad-table">
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="number-col">NO.</TableHead>
-                  <TableHead>PLAYER</TableHead>
-                  <TableHead>POSITION</TableHead>
-                  <TableHead>NATIONALITY</TableHead>
-                  <TableHead>AGE</TableHead>
-                  <TableHead>HEIGHT</TableHead>
-                  <TableHead>FOOT</TableHead>
-                  <TableHead>SALARY</TableHead>
-                  <TableHead>CONTRACT EXPIRES</TableHead>
-                  <TableHead>APPS (SUB)</TableHead>
-                  <TableHead>GOALS</TableHead>
-                  <TableHead>ASSISTS</TableHead>
-                  <TableHead>AVG RATING</TableHead>
-                  <TableHead>FORM · LAST 5</TableHead>
-                  <TableHead aria-label="Open details" />
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {filteredPlayers.map((player) => (
-                  <TableRow
-                    className="player-row"
-                    key={player.id}
-                    onClick={() => setSelectedPlayer(player)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        setSelectedPlayer(player);
-                      }
-                    }}
-                    tabIndex={0}
-                  >
-                    <TableCell className="shirt-number">{player.shirtNumber ?? "—"}</TableCell>
-                    <TableCell>
-                      <div className="player-cell">
-                        <div className="avatar">{initials(player.name)}</div>
-                        <div>
-                          <strong>{player.name}</strong>
-                          <span>{player.id}</span>
-                        </div>
-                      </div>
-                    </TableCell>
-                    <TableCell>
-                      <span className={player.positionCode ? "position-chip" : "position-chip unknown"}>
-                        {player.positionCode ?? "UNMAPPED"}
-                      </span>
-                    </TableCell>
-                    <TableCell>{player.nationality}</TableCell>
-                    <TableCell>
-                      {getAge(player.dateOfBirth) ?? <span className="unknown-value">—</span>}
-                    </TableCell>
-                    <TableCell>
-                      {player.heightCm ? `${player.heightCm} cm` : <span className="unknown-value">—</span>}
-                    </TableCell>
-                    <TableCell>{player.preferredFoot === "Unknown" ? <span className="unknown-value">—</span> : player.preferredFoot}</TableCell>
-                    <TableCell className="data-unavailable" title="No source-supported salary data">—</TableCell>
-                    <TableCell className="contract-cell">
-                      {player.contractEnd ? formatDate(player.contractEnd) : <span className="unknown-value">—</span>}
-                    </TableCell>
-                    <TableCell className="stat-cell" title="No verified season statistics">—</TableCell>
-                    <TableCell className="stat-cell" title="No verified season statistics">—</TableCell>
-                    <TableCell className="stat-cell" title="No verified season statistics">—</TableCell>
-                    <TableCell className="stat-cell" title="No verified rating data">—</TableCell>
-                    <TableCell className="form-cell" title="No verified last-five-match data">
-                      <span>—</span><span>—</span><span>—</span><span>—</span><span>—</span>
-                    </TableCell>
-                    <TableCell><ChevronRight className="row-arrow" size={17} /></TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
+            <div aria-label="Horizontal table scroll control" className="top-horizontal-scroll" onScroll={(event) => syncHorizontalScroll(event.currentTarget, tableScrollRef.current)} onWheel={handleTopWheel} ref={topScrollRef} role="region" tabIndex={0}>
+              <div className="scroll-width-spacer" />
+            </div>
 
-            {filteredPlayers.length === 0 ? (
-              <div className="empty-state">
-                <Search size={22} />
-                <strong>No matching players</strong>
-                <span>Adjust the search or filters to show squad records.</span>
-              </div>
-            ) : null}
+            <div className="table-scroll" onScroll={(event) => syncHorizontalScroll(event.currentTarget, topScrollRef.current)} ref={tableScrollRef}>
+              <Table className="squad-table">
+                <TableHeader>
+                  <TableRow>
+                    <SortableHead label="NO." sortKey="number" activeKey={sortKey} direction={sortDirection} onSort={handleSort} className="number-col sticky-number" />
+                    <SortableHead label="PLAYER" sortKey="player" activeKey={sortKey} direction={sortDirection} onSort={handleSort} className="sticky-player" />
+                    <SortableHead label="POSITION" sortKey="position" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="NATIONALITY" sortKey="nationality" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="AGE" sortKey="age" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="HEIGHT" sortKey="height" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="FOOT" sortKey="foot" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="SALARY" sortKey="salary" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="CONTRACT EXPIRES" sortKey="contract" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="APPS (SUB)" sortKey="appearances" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="GOALS" sortKey="goals" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="ASSISTS" sortKey="assists" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="AVG RATING" sortKey="rating" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="FORM · LAST 5" sortKey="form" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <TableHead aria-label="Open details" className="open-col" />
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {sortedPlayers.map((player) => {
+                    const apps = getStat(player, "appearances");
+                    const subs = getStat(player, "substituteAppearances");
+                    const goals = getStat(player, "goals");
+                    const assists = getStat(player, "assists");
+                    return (
+                      <TableRow className="player-row" key={player.id} onClick={() => setSelectedPlayer(player)} onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedPlayer(player); }
+                      }} tabIndex={0}>
+                        <TableCell className="shirt-number sticky-number">{player.shirtNumber ?? "—"}</TableCell>
+                        <TableCell className="sticky-player"><div className="player-cell"><PlayerPortrait player={player} /><div><strong>{player.name}</strong><span>{player.id}</span></div></div></TableCell>
+                        <TableCell><span className={player.positionCode ? "position-chip" : "position-chip unknown"}>{player.positionCode ?? "—"}</span></TableCell>
+                        <TableCell>{player.nationality}</TableCell>
+                        <TableCell>{getAge(player.dateOfBirth) ?? "—"}</TableCell>
+                        <TableCell>{player.heightCm ? `${player.heightCm} cm` : "—"}</TableCell>
+                        <TableCell>{player.preferredFoot || "—"}</TableCell>
+                        <TableCell className="muted-data">{formatSalary(player.salary)}</TableCell>
+                        <TableCell>{player.contractEnd ? formatDate(player.contractEnd) : <span className="unknown-value">—</span>}</TableCell>
+                        <TableCell className="stat-cell">{apps ?? "—"} <span>({subs ?? "—"})</span></TableCell>
+                        <TableCell className="stat-cell">{goals ?? "—"}</TableCell>
+                        <TableCell className="stat-cell">{assists ?? "—"}</TableCell>
+                        <TableCell className="stat-cell">{player.averageRating?.toFixed(2) ?? "—"}</TableCell>
+                        <TableCell><div className="form-strip" aria-label="Last five match ratings">{Array.from({ length: 5 }, (_, index) => {
+                          const rating = player.recentForm?.[index];
+                          return <span className={rating == null ? "empty" : ""} key={index}>{rating?.toFixed(1) ?? "—"}</span>;
+                        })}</div></TableCell>
+                        <TableCell><ChevronRight className="row-arrow" size={17} /></TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </div>
           </section>
 
-          <footer className="data-disclaimer">
-            <Database size={15} />
-            <span>
-              Prototype based on public sources. Verified means a direct club or competition
-              source supports the displayed field; it does not imply official league registration.
-            </span>
-          </footer>
+          <footer className="data-disclaimer"><Database size={15} /><span>Prototype based on public sources. League appearances are 0 (0) because no 2026/27 competitive match had been recorded at the dataset cutoff. Salary, rating and form remain — until source-supported data is added.</span></footer>
         </div>
       </section>
 
@@ -359,87 +342,59 @@ export default function Home() {
           {selectedPlayer ? (
             <>
               <SheetHeader className="record-header">
-                <div className="record-kicker">
-                  <span>SQUAD RECORD</span>
-                  <StatusBadge status={selectedPlayer.squadDataStatus} />
-                </div>
-                <div className="record-identity">
-                  <div className="record-number">{selectedPlayer.shirtNumber ?? "—"}</div>
-                  <div>
-                    <SheetTitle>{selectedPlayer.name}</SheetTitle>
-                    <SheetDescription>{selectedPlayer.id}</SheetDescription>
-                  </div>
+                <div className="record-kicker"><span>PLAYER PROFILE / {squadSeason.label}</span><StatusBadge status={selectedPlayer.squadDataStatus} /></div>
+                <div className="record-hero">
+                  <PlayerPortrait player={selectedPlayer} large />
+                  <div className="record-identity"><span className="record-number">#{selectedPlayer.shirtNumber ?? "—"}</span><SheetTitle>{selectedPlayer.name}</SheetTitle><SheetDescription>{selectedPlayer.id}</SheetDescription><div className="identity-chips"><span>{selectedPlayer.positionCode ?? "UNMAPPED"}</span><span>{selectedPlayer.nationality}</span><span>{getAge(selectedPlayer.dateOfBirth) ?? "—"} YRS</span></div></div>
                 </div>
               </SheetHeader>
 
               <div className="record-body">
-                <section>
-                  <h3>Player information</h3>
-                  <ValueLine label="Position" value={selectedPlayer.positionCode ?? "Unknown"} status={selectedPlayer.positionStatus} />
-                  <ValueLine label="Source position" value={selectedPlayer.sourcePosition} />
-                  <ValueLine label="Nationality" value={[selectedPlayer.nationality, selectedPlayer.secondNationality].filter(Boolean).join(" / ")} />
-                  <ValueLine label="Date of birth" value={formatDate(selectedPlayer.dateOfBirth)} />
-                  <ValueLine label="Calculated age" value={getAge(selectedPlayer.dateOfBirth)?.toString() ?? "Unknown"} />
-                  <ValueLine label="Height" value={selectedPlayer.heightCm ? `${selectedPlayer.heightCm} cm` : "Unknown"} />
-                  <ValueLine label="Preferred foot" value={selectedPlayer.preferredFoot} />
+                <section className="season-stat-section">
+                  <div className="section-heading"><div><BarChart3 size={16} /><h3>Season performance</h3></div><span>AS OF {squadSeason.cutoff.toUpperCase()}</span></div>
+                  <div className="performance-grid">
+                    <article><span>APPEARANCES</span><strong>{getStat(selectedPlayer, "appearances") ?? "—"}</strong></article>
+                    <article><span>AS SUBSTITUTE</span><strong>{getStat(selectedPlayer, "substituteAppearances") ?? "—"}</strong></article>
+                    <article><span>GOALS</span><strong>{getStat(selectedPlayer, "goals") ?? "—"}</strong></article>
+                    <article><span>ASSISTS</span><strong>{getStat(selectedPlayer, "assists") ?? "—"}</strong></article>
+                    <article><span>AVG RATING</span><strong>{selectedPlayer.averageRating?.toFixed(2) ?? "—"}</strong></article>
+                  </div>
+                  <div className="detail-form-row"><span>FORM · LAST 5</span><div className="form-strip large">{Array.from({ length: 5 }, (_, index) => {
+                    const rating = selectedPlayer.recentForm?.[index];
+                    return <i className={rating == null ? "empty" : ""} key={index}>{rating?.toFixed(1) ?? "—"}</i>;
+                  })}</div></div>
                 </section>
 
-                <section>
-                  <h3>Squad relationship</h3>
-                  <ValueLine label="Shirt number" value={selectedPlayer.shirtNumber?.toString() ?? "Unknown"} status={selectedPlayer.shirtNumberStatus} />
-                  <ValueLine label="Joined" value={formatDate(selectedPlayer.joinDate)} />
-                  <ValueLine label="Registration" value={selectedPlayer.registrationStatus} />
-                  <ValueLine label="Loan status" value={selectedPlayer.loanStatus} />
-                  <ValueLine label="Parent club" value={selectedPlayer.parentClub ?? "Unknown"} />
-                </section>
-
-                <section>
-                  <h3>Contract information</h3>
-                  <ValueLine label="Contract expires" value={formatDate(selectedPlayer.contractEnd)} status={selectedPlayer.contractDataStatus} />
-                  <ValueLine label="Contract status" value={selectedPlayer.contractStatus} />
-                </section>
-
-                {selectedPlayer.aliases.length ? (
+                <div className="record-columns">
                   <section>
-                    <h3>Known aliases</h3>
-                    <div className="alias-list">
-                      {selectedPlayer.aliases.map((alias) => <span key={alias}>{alias}</span>)}
-                    </div>
+                    <div className="section-heading"><div><UserRound size={16} /><h3>Player information</h3></div></div>
+                    <ValueLine label="Position" value={selectedPlayer.positionCode ?? "Unknown"} status={selectedPlayer.positionStatus} />
+                    <ValueLine label="Source position" value={selectedPlayer.sourcePosition} />
+                    <ValueLine label="Nationality" value={[selectedPlayer.nationality, selectedPlayer.secondNationality].filter(Boolean).join(" / ")} />
+                    <ValueLine label="Date of birth" value={formatDate(selectedPlayer.dateOfBirth)} />
+                    <ValueLine label="Height" value={selectedPlayer.heightCm ? `${selectedPlayer.heightCm} cm` : "Unknown"} />
+                    <ValueLine label="Preferred foot" value={selectedPlayer.preferredFoot} />
                   </section>
-                ) : null}
+                  <section>
+                    <div className="section-heading"><div><CalendarDays size={16} /><h3>Squad & contract</h3></div></div>
+                    <ValueLine label="Shirt number" value={selectedPlayer.shirtNumber?.toString() ?? "Unknown"} status={selectedPlayer.shirtNumberStatus} />
+                    <ValueLine label="Joined" value={formatDate(selectedPlayer.joinDate)} />
+                    <ValueLine label="Contract expires" value={formatDate(selectedPlayer.contractEnd)} status={selectedPlayer.contractDataStatus} />
+                    <ValueLine label="Salary" value={formatSalary(selectedPlayer.salary)} />
+                    <ValueLine label="Loan status" value={selectedPlayer.loanStatus} />
+                    <ValueLine label="Parent club" value={selectedPlayer.parentClub ?? "Unknown"} />
+                  </section>
+                </div>
 
-                <section className="source-card">
-                  <div>
-                    <ShieldCheck size={18} />
-                    <div>
-                      <span>Current squad source</span>
-                      <strong>{selectedPlayer.squadSourceName ?? "Unknown"}</strong>
-                    </div>
-                  </div>
-                  {selectedPlayer.squadSourceUrl ? (
-                    <a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">
-                      Open source <ArrowUpRight size={15} />
-                    </a>
-                  ) : (
-                    <span className="unknown-value">No source URL available</span>
-                  )}
-                </section>
+                {selectedPlayer.aliases.length ? <section><div className="section-heading"><div><Footprints size={16} /><h3>Known aliases</h3></div></div><div className="alias-list">{selectedPlayer.aliases.map((alias) => <span key={alias}>{alias}</span>)}</div></section> : null}
 
-                <section className="source-card contract-source">
-                  <div>
-                    <FileClock size={18} />
-                    <div>
-                      <span>Contract source</span>
-                      <strong>{selectedPlayer.contractSourceName ?? "Unknown"}</strong>
-                    </div>
+                <section>
+                  <div className="section-heading"><div><ShieldCheck size={16} /><h3>Source lineage</h3></div></div>
+                  <div className="source-grid">
+                    <article className="source-card"><div><span>Current squad</span><strong>{selectedPlayer.squadSourceName ?? "Unknown"}</strong></div>{selectedPlayer.squadSourceUrl ? <a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a> : null}</article>
+                    <article className="source-card contract-source"><div><span>Contract</span><strong>{selectedPlayer.contractSourceName ?? "Unknown"}</strong></div>{selectedPlayer.contractSourceUrl ? <a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a> : null}</article>
+                    <article className="source-card stats-source"><div><span>Season statistics</span><strong>{squadSeason.statsSourceName}</strong></div><a href={squadSeason.statsSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a></article>
                   </div>
-                  {selectedPlayer.contractSourceUrl ? (
-                    <a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">
-                      Open source <ArrowUpRight size={15} />
-                    </a>
-                  ) : (
-                    <span className="unknown-value">No source URL available</span>
-                  )}
                 </section>
               </div>
             </>
