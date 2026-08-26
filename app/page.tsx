@@ -4,10 +4,8 @@ import { useMemo, useState } from "react";
 import {
   ArrowUpRight,
   ChevronRight,
-  CircleHelp,
   Database,
   FileClock,
-  Footprints,
   LayoutGrid,
   ListFilter,
   Search,
@@ -113,17 +111,6 @@ export default function Home() {
   const [sort, setSort] = useState("number");
   const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
 
-  const metrics = useMemo(
-    () => ({
-      total: squad.length,
-      verified: squad.filter((player) => player.squadDataStatus === "Verified").length,
-      publicOnly: squad.filter((player) => player.squadDataStatus === "Public").length,
-      shirtNumbers: squad.filter((player) => player.shirtNumber !== null).length,
-      mappedPositions: squad.filter((player) => player.positionCode !== null).length,
-    }),
-    [],
-  );
-
   const filteredPlayers = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     return [...squad]
@@ -220,47 +207,6 @@ export default function Home() {
         </div>
 
         <div className="workspace-body">
-          <section className="page-heading">
-            <div>
-              <p className="eyebrow">SQUAD MANAGEMENT / 2026–27</p>
-              <h1>First Team Squad</h1>
-              <p>
-                A source-traceable view of the current Police Tero squad. Facts only—no
-                selection hierarchy or player ratings.
-              </p>
-            </div>
-            <div className="status-legend" aria-label="Data status legend">
-              <span>DATA STATUS</span>
-              <StatusBadge status="Verified" />
-              <StatusBadge status="Public" />
-              <StatusBadge status="Unknown" />
-            </div>
-          </section>
-
-          <section className="metric-strip" aria-label="Squad summary">
-            <article className="metric primary">
-              <UsersRound />
-              <div><span>Current squad</span><strong>{metrics.total}</strong></div>
-            </article>
-            <article className="metric">
-              <ShieldCheck />
-              <div><span>Club confirmed</span><strong>{metrics.verified}</strong></div>
-              <small>{Math.round((metrics.verified / metrics.total) * 100)}%</small>
-            </article>
-            <article className="metric">
-              <CircleHelp />
-              <div><span>Public only</span><strong>{metrics.publicOnly}</strong></div>
-            </article>
-            <article className="metric">
-              <Shirt />
-              <div><span>Shirt numbers</span><strong>{metrics.shirtNumbers}/{metrics.total}</strong></div>
-            </article>
-            <article className="metric">
-              <Footprints />
-              <div><span>Positions mapped</span><strong>{metrics.mappedPositions}/{metrics.total}</strong></div>
-            </article>
-          </section>
-
           <section className="data-panel">
             <div className="panel-toolbar">
               <div className="search-box">
@@ -312,7 +258,7 @@ export default function Home() {
 
             <div className="table-meta">
               <span><strong>{filteredPlayers.length}</strong> players shown</span>
-              <span>Click a row to inspect source lineage</span>
+              <span>— indicates that no source-supported value is available</span>
             </div>
 
             <Table className="squad-table">
@@ -325,8 +271,13 @@ export default function Home() {
                   <TableHead>AGE</TableHead>
                   <TableHead>HEIGHT</TableHead>
                   <TableHead>FOOT</TableHead>
-                  <TableHead>SQUAD SOURCE</TableHead>
-                  <TableHead>REGISTRATION</TableHead>
+                  <TableHead>SALARY</TableHead>
+                  <TableHead>CONTRACT EXPIRES</TableHead>
+                  <TableHead>APPS (SUB)</TableHead>
+                  <TableHead>GOALS</TableHead>
+                  <TableHead>ASSISTS</TableHead>
+                  <TableHead>AVG RATING</TableHead>
+                  <TableHead>FORM · LAST 5</TableHead>
                   <TableHead aria-label="Open details" />
                 </TableRow>
               </TableHeader>
@@ -361,14 +312,23 @@ export default function Home() {
                     </TableCell>
                     <TableCell>{player.nationality}</TableCell>
                     <TableCell>
-                      {getAge(player.dateOfBirth) ?? <span className="unknown-value">Unknown</span>}
+                      {getAge(player.dateOfBirth) ?? <span className="unknown-value">—</span>}
                     </TableCell>
                     <TableCell>
-                      {player.heightCm ? `${player.heightCm} cm` : <span className="unknown-value">Unknown</span>}
+                      {player.heightCm ? `${player.heightCm} cm` : <span className="unknown-value">—</span>}
                     </TableCell>
-                    <TableCell>{player.preferredFoot}</TableCell>
-                    <TableCell><StatusBadge status={player.squadDataStatus} /></TableCell>
-                    <TableCell><span className="unknown-value">{player.registrationStatus}</span></TableCell>
+                    <TableCell>{player.preferredFoot === "Unknown" ? <span className="unknown-value">—</span> : player.preferredFoot}</TableCell>
+                    <TableCell className="data-unavailable" title="No source-supported salary data">—</TableCell>
+                    <TableCell className="contract-cell">
+                      {player.contractEnd ? formatDate(player.contractEnd) : <span className="unknown-value">—</span>}
+                    </TableCell>
+                    <TableCell className="stat-cell" title="No verified season statistics">—</TableCell>
+                    <TableCell className="stat-cell" title="No verified season statistics">—</TableCell>
+                    <TableCell className="stat-cell" title="No verified season statistics">—</TableCell>
+                    <TableCell className="stat-cell" title="No verified rating data">—</TableCell>
+                    <TableCell className="form-cell" title="No verified last-five-match data">
+                      <span>—</span><span>—</span><span>—</span><span>—</span><span>—</span>
+                    </TableCell>
                     <TableCell><ChevronRight className="row-arrow" size={17} /></TableCell>
                   </TableRow>
                 ))}
