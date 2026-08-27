@@ -13,13 +13,10 @@ import {
   ChevronsUpDown,
   Clock3,
   Database,
-  FileClock,
   Footprints,
   ImageOff,
-  LayoutGrid,
   MapPin,
   ShieldCheck,
-  Shirt,
   Trophy,
   UserRound,
   UsersRound,
@@ -64,7 +61,7 @@ type SortKey =
   | "form";
 
 type SortDirection = "asc" | "desc";
-type AppView = "squad" | "calendar" | "fixtures";
+type AppView = "squad" | "calendar" | "fixtures" | "competitions";
 
 function getAge(dateOfBirth: string | null) {
   if (!dateOfBirth) return null;
@@ -156,12 +153,16 @@ function ClubCrest({ small = false }: { small?: boolean }) {
 const navItems = [
   { label: "Squad", icon: UsersRound, view: "squad" as AppView },
   { label: "Calendar", icon: CalendarDays, view: "calendar" as AppView },
-  { label: "Fixtures", icon: Trophy, view: "fixtures" as AppView },
-  { label: "Player profile", icon: Shirt, view: null },
-  { label: "Squad depth", icon: LayoutGrid, view: null },
-  { label: "Contracts", icon: FileClock, view: null },
-  { label: "Overview", icon: Database, view: null },
+  { label: "Fixtures", icon: Clock3, view: "fixtures" as AppView },
+  { label: "Competitions", icon: Trophy, view: "competitions" as AppView },
 ];
+
+const viewLabels: Record<AppView, string> = {
+  squad: "Squad",
+  calendar: "Calendar",
+  fixtures: "Fixtures",
+  competitions: "Competitions",
+};
 
 const calendarMonthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const calendarWeekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
@@ -295,6 +296,138 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
 
         <FixtureSourceFooter />
       </article>}
+    </section>
+  );
+}
+
+function CompetitionView() {
+  const [selectedFixtureId, setSelectedFixtureId] = useState(fixtures[0].id);
+  const selectedFixture = fixtures.find((fixture) => fixture.id === selectedFixtureId) ?? fixtures[0];
+  const homeFixtures = fixtures.filter((fixture) => fixture.homeAway === "H").length;
+  const awayFixtures = fixtures.length - homeFixtures;
+  const standingTeams = ["Police Tero FC", ...fixtures.map((fixture) => fixture.opponent)]
+    .filter((club, index, clubs) => clubs.indexOf(club) === index)
+    .sort((a, b) => a === "Police Tero FC" ? -1 : b === "Police Tero FC" ? 1 : a.localeCompare(b));
+
+  return (
+    <section className="competition-view" aria-label="Competition overview">
+      <header className="competition-toolbar">
+        <div className="competition-identity">
+          <ClubCrest small />
+          <div>
+            <span className="competition-kicker">ACTIVE COMPETITION</span>
+            <h1>Thai League 2</h1>
+            <p>2026/27 · 18 clubs</p>
+          </div>
+        </div>
+        <div className="competition-season">
+          <span>DATA CUT-OFF</span>
+          <strong>27 AUG 2026</strong>
+          <small><i /> PRE-SEASON</small>
+        </div>
+      </header>
+
+      <article className="league-table-card" aria-label="Thai League 2 standings">
+        <header className="league-table-heading">
+          <div><span>LEAGUE TABLE</span><h2>Thai League 2 standings</h2></div>
+          <div className="table-status"><strong>PRE-SEASON</strong><span>Position not assigned before Matchday 1</span></div>
+        </header>
+        <Table className="competition-table">
+          <TableHeader>
+            <TableRow>
+              <TableHead className="competition-pos">POS</TableHead>
+              <TableHead>CLUB</TableHead>
+              <TableHead>P</TableHead>
+              <TableHead>W</TableHead>
+              <TableHead>D</TableHead>
+              <TableHead>L</TableHead>
+              <TableHead>GF</TableHead>
+              <TableHead>GA</TableHead>
+              <TableHead>GD</TableHead>
+              <TableHead>PTS</TableHead>
+              <TableHead className="competition-form-head">FORM</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {standingTeams.map((club) => {
+              const isPoliceTero = club === "Police Tero FC";
+              return (
+                <TableRow className={isPoliceTero ? "current-club" : ""} key={club}>
+                  <TableCell className="competition-pos">—</TableCell>
+                  <TableCell>
+                    <div className="competition-club-cell">
+                      {isPoliceTero ? <ClubCrest small /> : <span className="club-monogram">{initials(club)}</span>}
+                      <div><strong>{club}</strong>{isPoliceTero ? <small>YOUR CLUB</small> : null}</div>
+                    </div>
+                  </TableCell>
+                  {["P", "W", "D", "L", "GF", "GA", "GD", "PTS"].map((stat) => <TableCell className={stat === "PTS" ? "points-cell" : ""} key={stat}>0</TableCell>)}
+                  <TableCell><div className="standings-form" aria-label="No form recorded">{Array.from({ length: 5 }, (_, index) => <i key={index}>—</i>)}</div></TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+        <footer className="league-table-note"><ShieldCheck size={14} /><span>All 18 participating clubs are loaded. Statistics remain 0 until a result is source-verified.</span></footer>
+      </article>
+
+      <div className="competition-metrics" aria-label="Competition schedule summary">
+        <article><span>SCHEDULE LOADED</span><strong>{fixtures.length}</strong><small>Matchdays</small></article>
+        <article><span>HOME</span><strong>{homeFixtures}</strong><small>Fixtures</small></article>
+        <article><span>AWAY</span><strong>{awayFixtures}</strong><small>Fixtures</small></article>
+        <article><span>DATE WINDOW</span><strong>06 SEP</strong><small>to 25 Dec 2026</small></article>
+      </div>
+
+      <div className="competition-layout">
+        <article className="competition-card matchday-card">
+          <header className="competition-card-header">
+            <div><span>COMPETITION SCHEDULE</span><h2>Matchday coverage</h2></div>
+            <strong>MD 01–17</strong>
+          </header>
+          <div className="matchday-list">
+            {fixtures.map((fixture) => {
+              const parts = fixtureDateParts(fixture);
+              const active = fixture.id === selectedFixtureId;
+              return (
+                <button
+                  aria-pressed={active}
+                  className={`matchday-row${active ? " active" : ""}`}
+                  key={fixture.id}
+                  onClick={() => setSelectedFixtureId(fixture.id)}
+                  type="button"
+                >
+                  <span className="matchday-number"><small>MD</small>{String(fixture.matchday).padStart(2, "0")}</span>
+                  <span className="matchday-opponent"><small>{fixture.homeAway === "H" ? "HOME" : "AWAY"}</small><strong>{fixture.opponent}</strong></span>
+                  <span className="matchday-date">{parts.day} {calendarMonthNames[parts.month].slice(0, 3)}<small>{fixture.time}</small></span>
+                  <ChevronRight size={15} />
+                </button>
+              );
+            })}
+          </div>
+        </article>
+
+        <aside className="competition-sidebar">
+          <article className="competition-card selected-matchday-card">
+            <header className="competition-card-header compact">
+              <div><span>SELECTED MATCHDAY</span><h2>MD {selectedFixture.matchday}</h2></div>
+            </header>
+            <SelectedFixtureCard fixture={selectedFixture} />
+          </article>
+
+          <article className="competition-card coverage-card">
+            <header className="competition-card-header compact">
+              <div><span>DATA READINESS</span><h2>Competition coverage</h2></div>
+            </header>
+            <div className="coverage-list">
+              <div><span><ShieldCheck size={14} />Schedule</span><strong className="ready">VERIFIED</strong></div>
+              <div><span><Database size={14} />Results</span><strong>PENDING</strong></div>
+              <div><span><BarChart3 size={14} />Standings</span><strong className="ready">PRE-SEASON</strong></div>
+              <div><span><UserRound size={14} />Player stats</span><strong>PENDING</strong></div>
+            </div>
+          </article>
+        </aside>
+      </div>
+
+      <FixtureSourceFooter />
     </section>
   );
 }
@@ -495,8 +628,8 @@ export default function Home() {
       <section className="workspace">
         <header className="topbar">
           <div className="mobile-brand"><ClubCrest small /><strong>PROJECT GM</strong></div>
-          <div className="breadcrumb"><span>Football Operations</span><ChevronRight size={14} /><strong>{activeView === "squad" ? "Squad" : activeView === "calendar" ? "Calendar" : "Fixtures"}</strong></div>
-          <div className="topbar-meta"><span className="live-indicator"><i /> {activeView === "squad" ? "DATASET V3" : "FIXTURES VERIFIED"}</span><span>Updated {activeView === "squad" ? "26" : "27"} Aug 2026</span></div>
+          <div className="breadcrumb"><span>Football Operations</span><ChevronRight size={14} /><strong>{viewLabels[activeView]}</strong></div>
+          <div className="topbar-meta"><span className="live-indicator"><i /> {activeView === "squad" ? "DATASET V3" : "SCHEDULE VERIFIED"}</span><span>Updated {activeView === "squad" ? "26" : "27"} Aug 2026</span></div>
         </header>
 
         <div className="mobile-nav" role="navigation" aria-label="Mobile navigation">
@@ -597,7 +730,7 @@ export default function Home() {
             </section>
 
             <footer className="data-disclaimer"><Database size={15} /><span>Prototype based on public sources. League appearances are 0 (0) because no 2026/27 competitive match had been recorded at the dataset cutoff. Salary, rating and form remain — until source-supported data is added.</span></footer>
-          </> : <ScheduleView mode={activeView} />}
+          </> : activeView === "competitions" ? <CompetitionView /> : <ScheduleView mode={activeView} />}
         </div>
       </section>
 

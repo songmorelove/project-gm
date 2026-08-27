@@ -241,6 +241,126 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .fixture-source div { color: #477356; }
 .fixture-source a { color: #82122c; text-decoration: none; }
 
+.competition-view {
+  overflow: hidden;
+  background: #f4f4f2;
+  border: 1px solid #d2d2cf;
+  box-shadow: 0 8px 24px rgba(24, 24, 26, 0.04);
+}
+.competition-toolbar {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: white;
+  background: linear-gradient(106deg, #8f102d 0%, #65101f 39%, #1d1e21 82%);
+  border-bottom: 3px solid #5b0c1b;
+  padding: 14px 20px;
+}
+.competition-toolbar .competition-identity { gap: 13px; }
+.competition-toolbar .competition-identity .club-mark { width: 42px; height: 48px; }
+.competition-toolbar .competition-identity h1 { margin: 3px 0 2px; font-size: 25px; line-height: 1; }
+.competition-toolbar .competition-identity p { color: #d8bdc4; font-size: 9px; }
+.competition-toolbar .competition-season { min-width: 172px; padding: 3px 0 3px 22px; }
+.competition-toolbar .competition-season > strong { margin: 4px 0 6px; font-size: 14px; letter-spacing: 0.08em; }
+.league-table-card { overflow: hidden; background: white; border-bottom: 1px solid #d8d8d5; }
+.league-table-heading { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #dededb; padding: 10px 15px 9px 17px; }
+.league-table-heading > div:first-child > span { display: block; color: #8d8e92; font-size: 7px; font-weight: 850; letter-spacing: 0.13em; }
+.league-table-heading h2 { margin: 3px 0 0; color: #222326; font-size: 17px; }
+.table-status { display: flex; align-items: center; gap: 10px; }
+.table-status strong { color: #85122c; background: #f5e9ed; border: 1px solid #e5c8d0; border-radius: 999px; padding: 5px 8px; font-size: 7px; letter-spacing: 0.08em; }
+.table-status span { color: #848589; font-size: 8px; }
+.competition-table { min-width: 850px; border-collapse: separate; border-spacing: 0; }
+.competition-table thead { background: #242528; }
+.competition-table thead th { height: 34px; color: #bbbcc0; background: #242528; border-right: 1px solid #38393c; border-bottom: 2px solid #17181a; padding: 0 9px; font-size: 7px; font-weight: 850; letter-spacing: 0.08em; text-align: center; }
+.competition-table thead th:nth-child(2) { min-width: 250px; text-align: left; }
+.competition-table tbody td { height: 39px; color: #4a4b4f; background: white; border-right: 1px solid #eeeeeb; border-bottom: 1px solid #e7e7e4; padding: 4px 9px; font-size: 9px; font-weight: 700; text-align: center; }
+.competition-table tbody tr:nth-child(even) td { background: #fafaf8; }
+.competition-table tbody tr.current-club td { color: #241b1e; background: #f6e8ec; }
+.competition-table tbody tr.current-club td:first-child { box-shadow: inset 4px 0 0 #8f102d; }
+.competition-table .competition-pos { width: 48px; color: #929397; text-align: center; }
+.competition-club-cell { display: flex; align-items: center; gap: 9px; text-align: left; }
+.competition-club-cell .club-mark.small { width: 24px; height: 28px; }
+.club-monogram { width: 24px; height: 24px; flex: 0 0 auto; display: grid; place-items: center; color: #6d6e72; background: #ececea; border: 1px solid #dadad7; border-radius: 50%; font-size: 6px; font-weight: 850; }
+.competition-club-cell > div { min-width: 0; }
+.competition-club-cell strong { display: block; overflow: hidden; color: #2d2e31; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.competition-club-cell small { display: block; color: #8f102d; margin-top: 1px; font-size: 5px; font-weight: 900; letter-spacing: 0.09em; }
+.competition-table .points-cell { color: #202124; background: #f3f3f1; font-size: 11px; font-weight: 900; }
+.competition-table tr.current-club .points-cell { color: white; background: #8f102d; }
+.competition-form-head { min-width: 118px; }
+.standings-form { display: flex; justify-content: center; gap: 3px; }
+.standings-form i { width: 16px; height: 16px; display: grid; place-items: center; color: #aaaab0; background: #eeeeec; border: 1px solid #dededb; border-radius: 2px; font-size: 6px; font-style: normal; }
+.league-table-note { display: flex; align-items: center; gap: 7px; color: #77787b; background: #f6f6f4; padding: 8px 14px; font-size: 8px; }
+.league-table-note svg { color: #47805a; }
+.competition-hero {
+  min-height: 174px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  color: white;
+  background:
+    linear-gradient(112deg, rgba(143, 16, 45, 0.98) 0%, rgba(98, 11, 32, 0.94) 34%, rgba(26, 27, 30, 0.98) 74%),
+    #1a1b1e;
+  border-bottom: 4px solid #65101f;
+  padding: 28px 34px;
+}
+.competition-identity { display: flex; align-items: center; gap: 22px; }
+.competition-identity .club-mark { width: 68px; height: 78px; }
+.competition-kicker { display: block; color: #efb5c3; font-size: 8px; font-weight: 850; letter-spacing: 0.17em; }
+.competition-identity h1 { margin: 6px 0 4px; font-family: "Arial Narrow", Impact, sans-serif; font-size: clamp(38px, 5vw, 58px); font-weight: 500; letter-spacing: 0.01em; line-height: 0.95; text-transform: uppercase; }
+.competition-identity p { margin: 0; color: #d6c7cb; font-size: 11px; }
+.competition-season { min-width: 186px; border-left: 1px solid rgba(255, 255, 255, 0.19); padding: 7px 0 7px 27px; }
+.competition-season > span { display: block; color: #a9aaae; font-size: 8px; font-weight: 850; letter-spacing: 0.14em; }
+.competition-season > strong { display: block; margin: 5px 0 8px; font-size: 23px; letter-spacing: 0.08em; }
+.competition-season > small { display: flex; align-items: center; gap: 7px; color: #b8d5c0; font-size: 7px; font-weight: 850; letter-spacing: 0.09em; }
+.competition-season i { width: 7px; height: 7px; background: #52aa6d; border-radius: 50%; box-shadow: 0 0 0 3px rgba(82, 170, 109, 0.18); }
+.competition-metrics { display: grid; grid-template-columns: repeat(4, 1fr); background: white; border-bottom: 1px solid #d8d8d5; }
+.competition-metrics article { min-height: 88px; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; align-content: center; column-gap: 10px; border-right: 1px solid #e0e0dd; padding: 14px 22px; }
+.competition-metrics article:last-child { border-right: 0; }
+.competition-metrics span { grid-column: 1 / -1; color: #8a8b8e; margin-bottom: 5px; font-size: 7px; font-weight: 850; letter-spacing: 0.12em; }
+.competition-metrics strong { color: #242528; font-family: "Arial Narrow", Impact, sans-serif; font-size: 29px; font-weight: 500; line-height: 1; }
+.competition-metrics small { align-self: end; color: #8d8e91; padding-bottom: 2px; font-size: 8px; }
+.competition-layout { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.75fr); gap: 14px; padding: 14px; }
+.competition-card { overflow: hidden; background: white; border: 1px solid #d8d8d5; }
+.competition-card-header { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #dfdfdc; padding: 11px 15px; }
+.competition-card-header span { display: block; color: #8a8b8e; font-size: 7px; font-weight: 850; letter-spacing: 0.13em; }
+.competition-card-header h2 { margin: 3px 0 0; color: #252629; font-size: 16px; }
+.competition-card-header > strong { color: #83122c; background: #f5e8ec; border: 1px solid #e4c5ce; border-radius: 999px; padding: 5px 8px; font-size: 7px; letter-spacing: 0.08em; }
+.competition-card-header.compact { min-height: 56px; }
+.competition-card-header.compact > small { color: #8a8b8e; font-size: 7px; font-weight: 800; letter-spacing: 0.07em; }
+.matchday-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #e4e4e1; }
+.matchday-row { min-width: 0; min-height: 64px; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto 15px; align-items: center; gap: 10px; color: #38393c; background: #fff; border: 0; padding: 7px 10px; text-align: left; cursor: pointer; }
+.matchday-row:hover { background: #faf4f6; }
+.matchday-row.active { color: white; background: linear-gradient(105deg, #90122f, #681020); }
+.matchday-number { height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #8b112d; background: #f5e8ec; border-radius: 2px; font-family: "Arial Narrow", Impact, sans-serif; font-size: 18px; line-height: 1; }
+.matchday-number small { margin-bottom: 2px; font-family: Inter, "Segoe UI", sans-serif; font-size: 6px; font-weight: 850; letter-spacing: 0.08em; }
+.matchday-opponent { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.matchday-opponent small, .matchday-date small { color: #929297; font-size: 6px; font-weight: 850; letter-spacing: 0.08em; }
+.matchday-opponent strong { overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.matchday-date { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; color: #57585c; font-size: 8px; font-weight: 800; white-space: nowrap; }
+.matchday-row > svg { color: #a4a5a8; }
+.matchday-row.active .matchday-number { color: #7c1028; background: white; }
+.matchday-row.active .matchday-opponent small, .matchday-row.active .matchday-date, .matchday-row.active .matchday-date small, .matchday-row.active > svg { color: #efc3ce; }
+.competition-sidebar { display: flex; flex-direction: column; gap: 14px; }
+.competition-record { display: grid; grid-template-columns: repeat(7, 1fr); background: #242528; }
+.competition-record span { min-height: 59px; display: flex; flex-direction: column; align-items: center; justify-content: center; border-right: 1px solid #393a3e; }
+.competition-record span:last-child { border-right: 0; background: #86122c; }
+.competition-record small { color: #9fa0a4; font-size: 6px; font-weight: 850; }
+.competition-record strong { color: white; margin-top: 5px; font-size: 16px; }
+.competition-empty { display: flex; align-items: center; gap: 7px; color: #77787c; margin: 0; background: #f7f7f5; padding: 10px 12px; font-size: 8px; }
+.competition-empty svg { color: #8f102d; }
+.selected-matchday-card .selected-fixture { min-height: 174px; }
+.coverage-list { padding: 5px 12px 8px; }
+.coverage-list > div { min-height: 39px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #e8e8e5; }
+.coverage-list > div:last-child { border-bottom: 0; }
+.coverage-list span { display: inline-flex; align-items: center; gap: 7px; color: #595a5e; font-size: 9px; }
+.coverage-list span svg { color: #8d8e92; }
+.coverage-list strong { color: #9a9a9d; font-size: 7px; letter-spacing: 0.08em; }
+.coverage-list strong.ready { color: #3e7d51; }
+.competition-view > .fixture-source { border-top-color: #d5d5d2; }
+
 .data-panel { overflow: hidden; background: white; border: 1px solid #d2d2cf; box-shadow: 0 8px 24px rgba(24, 24, 26, 0.04); }
 .table-meta {
   min-height: 54px;
@@ -451,6 +571,8 @@ tbody .sticky-number, tbody .sticky-player { z-index: 3 !important; }
 @media (max-width: 900px) {
   .app-shell { grid-template-columns: 196px minmax(0, 1fr); }
   .sidebar { padding-inline: 12px; }
+  .competition-layout { grid-template-columns: 1fr; }
+  .matchday-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .record-columns, .source-grid { grid-template-columns: 1fr; }
 }
 
@@ -474,6 +596,22 @@ tbody .sticky-number, tbody .sticky-player { z-index: 3 !important; }
   .selected-fixture-teams { grid-template-columns: 1fr 72px 1fr; gap: 8px; }
   .selected-fixture-teams > strong { font-size: 12px; }
   .kickoff { font-size: 24px; }
+  .competition-toolbar { min-height: 76px; padding: 11px 13px; }
+  .competition-toolbar .competition-season { min-width: 132px; padding-left: 12px; }
+  .competition-toolbar .competition-season > strong { font-size: 11px; }
+  .league-table-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .table-status { width: 100%; justify-content: space-between; }
+  .competition-hero { min-height: 144px; padding: 22px 17px; }
+  .competition-identity { gap: 13px; }
+  .competition-identity .club-mark { width: 48px; height: 56px; }
+  .competition-season { min-width: 132px; padding-left: 15px; }
+  .competition-season > strong { font-size: 17px; }
+  .competition-metrics { grid-template-columns: repeat(2, 1fr); }
+  .competition-metrics article { min-height: 76px; padding: 12px 14px; }
+  .competition-metrics article:nth-child(2) { border-right: 0; }
+  .competition-metrics article:nth-child(-n + 2) { border-bottom: 1px solid #e0e0dd; }
+  .competition-layout { padding: 8px; }
+  .matchday-list { grid-template-columns: 1fr; }
   .table-meta { align-items: flex-start; flex-direction: column; }
   .sort-hint { display: none; }
   .cutoff-label { max-width: 42vw; }
@@ -491,4 +629,14 @@ tbody .sticky-number, tbody .sticky-player { z-index: 3 !important; }
   .performance-grid article:nth-child(3) { border-right: 0; }
   .performance-grid article:nth-child(n + 4) { border-bottom: 0; }
   .performance-grid article:last-child { border-right: 1px solid #e3e3e0; }
+}
+
+@media (max-width: 470px) {
+  .competition-toolbar { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .competition-toolbar .competition-season { width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.19); border-left: 0; padding: 9px 0 0; }
+  .competition-toolbar .competition-season > strong { display: inline-block; margin-right: 10px; }
+  .table-status span { display: none; }
+  .competition-hero { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .competition-season { width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.19); border-left: 0; padding: 13px 0 0; }
+  .competition-season > strong { display: inline-block; margin-right: 12px; }
 }
