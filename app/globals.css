@@ -187,11 +187,16 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   background: #8f102d;
   box-shadow: 0 0 0 1px #8f102d, 0 2px 5px rgba(74, 5, 22, 0.2);
 }
-.table-scroll { overflow-x: auto; cursor: grab; scrollbar-width: none; }
+.table-scroll { overflow: hidden; cursor: grab; }
+.table-scroll [data-slot="table-container"] {
+  overflow-x: auto;
+  cursor: inherit;
+  scrollbar-width: none;
+}
 .table-scroll.is-dragging { cursor: grabbing; user-select: none; }
 .table-scroll.is-dragging .player-row { cursor: grabbing; }
 .table-scroll button, .table-scroll a { cursor: pointer; }
-.table-scroll::-webkit-scrollbar { display: none; }
+.table-scroll [data-slot="table-container"]::-webkit-scrollbar { display: none; }
 .squad-table { min-width: var(--table-width); border-collapse: separate; border-spacing: 0; }
 .squad-table thead { background: #242528; }
 .squad-table thead th {

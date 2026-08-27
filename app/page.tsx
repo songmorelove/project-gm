@@ -72,11 +72,9 @@ function getAge(dateOfBirth: string | null) {
 
 function formatDate(date: string | null) {
   if (!date) return "Unknown";
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    month: "short",
-    year: "numeric",
-  }).format(new Date(`${date}T00:00:00+07:00`));
+  const [year, month, day] = date.split("-");
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${day} ${monthNames[Number(month) - 1]} ${year}`;
 }
 
 function initials(name: string) {
@@ -194,6 +192,10 @@ export default function Home() {
   const dragStateRef = useRef({ active: false, moved: false, startX: 0, startScrollLeft: 0 });
   const suppressPlayerClickRef = useRef(false);
 
+  function getTableScroller() {
+    return tableScrollRef.current?.querySelector<HTMLDivElement>("[data-slot='table-container']") ?? null;
+  }
+
   const sortedPlayers = useMemo(() => [...squad].sort((a, b) => {
     const aValue = sortValue(a, sortKey);
     const bValue = sortValue(b, sortKey);
@@ -207,7 +209,7 @@ export default function Home() {
   }), [sortDirection, sortKey]);
 
   useEffect(() => {
-    const table = tableScrollRef.current;
+    const table = getTableScroller();
     if (!table) return;
 
     const updateNavigator = () => {
@@ -219,10 +221,12 @@ export default function Home() {
     updateNavigator();
     const observer = new ResizeObserver(updateNavigator);
     observer.observe(table);
+    table.addEventListener("scroll", updateNavigator, { passive: true });
     window.addEventListener("resize", updateNavigator);
 
     return () => {
       observer.disconnect();
+      table.removeEventListener("scroll", updateNavigator);
       window.removeEventListener("resize", updateNavigator);
     };
   }, []);
@@ -236,17 +240,12 @@ export default function Home() {
     setSortDirection("asc");
   }
 
-  function updateScrollPosition(table: HTMLDivElement) {
-    const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
-    setScrollPercent(maxScroll > 0 ? (table.scrollLeft / maxScroll) * 100 : 0);
-  }
-
   function scrollTable(direction: -1 | 1) {
-    tableScrollRef.current?.scrollBy({ left: direction * 430, behavior: "smooth" });
+    getTableScroller()?.scrollBy({ left: direction * 430, behavior: "smooth" });
   }
 
   function setTableScroll(values: number[]) {
-    const table = tableScrollRef.current;
+    const table = getTableScroller();
     if (!table) return;
     const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
     table.scrollLeft = (values[0] / 100) * maxScroll;
@@ -257,14 +256,14 @@ export default function Home() {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
     if ((event.target as HTMLElement).closest("button, a, [role='slider']")) return;
 
-    const table = event.currentTarget;
+    const table = getTableScroller();
+    if (!table) return;
     dragStateRef.current = {
       active: true,
       moved: false,
       startX: event.clientX,
       startScrollLeft: table.scrollLeft,
     };
-    table.setPointerCapture(event.pointerId);
   }
 
   function moveTableDrag(event: React.PointerEvent<HTMLDivElement>) {
@@ -274,10 +273,14 @@ export default function Home() {
     const distance = event.clientX - drag.startX;
     if (!drag.moved && Math.abs(distance) < 5) return;
 
+    if (!drag.moved) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
     drag.moved = true;
     setIsDraggingTable(true);
     event.preventDefault();
-    event.currentTarget.scrollLeft = drag.startScrollLeft - distance;
+    const table = getTableScroller();
+    if (table) table.scrollLeft = drag.startScrollLeft - distance;
   }
 
   function finishTableDrag(event: React.PointerEvent<HTMLDivElement>) {
@@ -369,7 +372,6 @@ export default function Home() {
               onPointerDown={startTableDrag}
               onPointerMove={moveTableDrag}
               onPointerUp={finishTableDrag}
-              onScroll={(event) => updateScrollPosition(event.currentTarget)}
               ref={tableScrollRef}
             >
               <Table className="squad-table">
