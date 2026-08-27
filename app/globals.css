@@ -64,15 +64,11 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .club-mark {
   width: 44px;
   height: 50px;
-  display: grid;
-  place-items: center;
-  color: white;
-  background: linear-gradient(145deg, #ba1d45 0%, #7d0d27 70%);
-  border: 1px solid #d64b68;
-  clip-path: polygon(50% 0, 94% 17%, 86% 77%, 50% 100%, 14% 77%, 6% 17%);
-  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, 0.17);
+  flex: 0 0 auto;
+  display: block;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.32));
 }
-.club-mark span { font-family: "Arial Narrow", Impact, sans-serif; font-size: 15px; letter-spacing: 0.08em; }
+.club-mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
 .club-mark.small { width: 31px; height: 35px; }
 .brand-lockup p { margin: 0 0 3px; color: #9b9ca1; font-size: 9px; font-weight: 800; letter-spacing: 0.2em; }
 .brand-lockup strong { display: block; font-size: 13px; letter-spacing: 0.035em; }

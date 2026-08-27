@@ -41,6 +41,7 @@ import { Slider } from "@/components/ui/slider";
 import { DataStatus, SquadPlayer, squad, squadSeason } from "./squad-data";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
+const policeTeroCrestUrl = "https://upload.wikimedia.org/wikipedia/fr/0/0b/Police_Tero%2C_2018.png";
 
 type SortKey =
   | "number"
@@ -133,8 +134,23 @@ function PlayerPortrait({ player, large = false }: { player: SquadPlayer; large?
   );
 }
 
+function ClubCrest({ small = false }: { small?: boolean }) {
+  return (
+    <span className={small ? "club-mark small" : "club-mark"}>
+      <img
+        alt="Police Tero FC crest"
+        draggable={false}
+        loading="eager"
+        referrerPolicy="no-referrer"
+        src={policeTeroCrestUrl}
+      />
+    </span>
+  );
+}
+
 const navItems = [
   { label: "Squad", icon: UsersRound, active: true },
+  { label: "Calendar & Fixtures", icon: CalendarDays, active: false },
   { label: "Player profile", icon: Shirt, active: false },
   { label: "Squad depth", icon: LayoutGrid, active: false },
   { label: "Contracts", icon: FileClock, active: false },
@@ -309,7 +325,7 @@ export default function Home() {
     <main className="app-shell">
       <aside className="sidebar">
         <div className="brand-lockup">
-          <div className="club-mark" aria-hidden="true"><span>PT</span></div>
+          <ClubCrest />
           <div><p>PROJECT GM</p><strong>POLICE TERO FC</strong></div>
         </div>
         <div className="season-block"><span>ACTIVE SEASON</span><strong>2026 / 27</strong><small>Thai League 2</small></div>
@@ -329,7 +345,7 @@ export default function Home() {
 
       <section className="workspace">
         <header className="topbar">
-          <div className="mobile-brand"><div className="club-mark small"><span>PT</span></div><strong>PROJECT GM</strong></div>
+          <div className="mobile-brand"><ClubCrest small /><strong>PROJECT GM</strong></div>
           <div className="breadcrumb"><span>Football Operations</span><ChevronRight size={14} /><strong>Squad</strong></div>
           <div className="topbar-meta"><span className="live-indicator"><i /> DATASET V3</span><span>Updated 26 Aug 2026</span></div>
         </header>

@@ -6,8 +6,8 @@ export const metadata: Metadata = {
   description:
     "A source-traceable football operations squad prototype for Police Tero FC 2026/27.",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "https://upload.wikimedia.org/wikipedia/fr/0/0b/Police_Tero%2C_2018.png",
+    shortcut: "https://upload.wikimedia.org/wikipedia/fr/0/0b/Police_Tero%2C_2018.png",
   },
 };
 
