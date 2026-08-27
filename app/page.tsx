@@ -189,7 +189,10 @@ export default function Home() {
   const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
   const [scrollPercent, setScrollPercent] = useState(0);
   const [tableHasOverflow, setTableHasOverflow] = useState(false);
+  const [isDraggingTable, setIsDraggingTable] = useState(false);
   const tableScrollRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef({ active: false, moved: false, startX: 0, startScrollLeft: 0 });
+  const suppressPlayerClickRef = useRef(false);
 
   const sortedPlayers = useMemo(() => [...squad].sort((a, b) => {
     const aValue = sortValue(a, sortKey);
@@ -250,6 +253,55 @@ export default function Home() {
     setScrollPercent(values[0]);
   }
 
+  function startTableDrag(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if ((event.target as HTMLElement).closest("button, a, [role='slider']")) return;
+
+    const table = event.currentTarget;
+    dragStateRef.current = {
+      active: true,
+      moved: false,
+      startX: event.clientX,
+      startScrollLeft: table.scrollLeft,
+    };
+    table.setPointerCapture(event.pointerId);
+  }
+
+  function moveTableDrag(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragStateRef.current;
+    if (!drag.active) return;
+
+    const distance = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(distance) < 5) return;
+
+    drag.moved = true;
+    setIsDraggingTable(true);
+    event.preventDefault();
+    event.currentTarget.scrollLeft = drag.startScrollLeft - distance;
+  }
+
+  function finishTableDrag(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragStateRef.current;
+    if (!drag.active) return;
+
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    if (drag.moved) {
+      suppressPlayerClickRef.current = true;
+      window.setTimeout(() => { suppressPlayerClickRef.current = false; }, 0);
+    }
+
+    dragStateRef.current.active = false;
+    setIsDraggingTable(false);
+  }
+
+  function openPlayer(player: SquadPlayer) {
+    if (suppressPlayerClickRef.current) return;
+    setSelectedPlayer(player);
+  }
+
   return (
     <main className="app-shell">
       <aside className="sidebar">
@@ -295,7 +347,7 @@ export default function Home() {
             </div>
 
             <div className={tableHasOverflow ? "table-navigator" : "table-navigator is-hidden"} aria-label="Table horizontal navigation">
-              <span className="navigator-label">TABLE NAVIGATOR</span>
+              <span className="navigator-label">DRAG TABLE TO MOVE</span>
               <button aria-label="Show previous columns" disabled={!tableHasOverflow || scrollPercent <= 0} onClick={() => scrollTable(-1)} type="button"><ArrowLeft size={14} /></button>
               <Slider
                 aria-label="Scroll across squad table columns"
@@ -311,7 +363,15 @@ export default function Home() {
               <span className="navigator-edge">{scrollPercent < 50 ? "IDENTITY" : "PERFORMANCE"}</span>
             </div>
 
-            <div className="table-scroll" onScroll={(event) => updateScrollPosition(event.currentTarget)} ref={tableScrollRef}>
+            <div
+              className={isDraggingTable ? "table-scroll is-dragging" : "table-scroll"}
+              onPointerCancel={finishTableDrag}
+              onPointerDown={startTableDrag}
+              onPointerMove={moveTableDrag}
+              onPointerUp={finishTableDrag}
+              onScroll={(event) => updateScrollPosition(event.currentTarget)}
+              ref={tableScrollRef}
+            >
               <Table className="squad-table">
                 <TableHeader>
                   <TableRow>
@@ -339,7 +399,7 @@ export default function Home() {
                     const goals = getStat(player, "goals");
                     const assists = getStat(player, "assists");
                     return (
-                      <TableRow className="player-row" key={player.id} onClick={() => setSelectedPlayer(player)} onKeyDown={(event) => {
+                      <TableRow className="player-row" key={player.id} onClick={() => openPlayer(player)} onKeyDown={(event) => {
                         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedPlayer(player); }
                       }} tabIndex={0}>
                         <TableCell className="shirt-number sticky-number">{player.shirtNumber ?? "—"}</TableCell>
