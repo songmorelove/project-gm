@@ -130,59 +130,73 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 
 .data-panel { overflow: hidden; background: white; border: 1px solid #d2d2cf; box-shadow: 0 8px 24px rgba(24, 24, 26, 0.04); }
 .table-meta {
-  min-height: 42px;
+  min-height: 54px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  color: #7d7d80;
-  background: #f7f7f5;
-  border-bottom: 1px solid #dededb;
-  padding: 7px 13px;
+  gap: 20px;
+  color: #737478;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e2df;
+  padding: 9px 14px 9px 17px;
   font-size: 9px;
 }
-.table-meta > div { display: flex; align-items: center; gap: 8px; }
-.table-meta strong { color: #27282a; font-size: 11px; }
-.meta-separator { width: 1px; height: 13px; background: #d7d7d4; }
-.table-help > span { margin-right: 3px; color: #818185; font-size: 8px; font-weight: 800; letter-spacing: 0.1em; }
-.table-help button {
-  width: 29px;
-  height: 28px;
+.squad-summary { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.player-count { display: inline-flex; align-items: baseline; gap: 6px; padding-right: 11px; border-right: 1px solid #dededb; }
+.player-count strong { color: #18191b; font-family: "Arial Narrow", Impact, sans-serif; font-size: 20px; font-weight: 500; line-height: 1; }
+.player-count small { color: #77787c; font-size: 8px; font-weight: 800; letter-spacing: 0.08em; }
+.season-pill { color: #711126; background: #f6e9ed; border: 1px solid #e6c8d0; border-radius: 999px; padding: 5px 8px; font-size: 7px; font-weight: 850; letter-spacing: 0.09em; white-space: nowrap; }
+.cutoff-label { overflow: hidden; color: #78797d; text-overflow: ellipsis; white-space: nowrap; }
+.sort-hint { color: #77787c; font-size: 7px; font-weight: 850; letter-spacing: 0.12em; white-space: nowrap; }
+
+.table-navigator {
+  min-height: 36px;
+  display: grid;
+  grid-template-columns: auto 27px minmax(140px, 1fr) 27px 76px;
+  align-items: center;
+  gap: 9px;
+  color: #8a8b8f;
+  background: #f7f7f5;
+  border-bottom: 1px solid #d8d8d5;
+  padding: 6px 12px 6px 17px;
+  transition: min-height 160ms ease, opacity 160ms ease, padding 160ms ease;
+}
+.table-navigator.is-hidden { min-height: 0; height: 0; overflow: hidden; opacity: 0; border: 0; padding-block: 0; }
+.navigator-label, .navigator-edge { font-size: 7px; font-weight: 850; letter-spacing: 0.12em; white-space: nowrap; }
+.navigator-edge { color: #6e6f73; text-align: right; }
+.table-navigator button {
+  width: 27px;
+  height: 24px;
   display: grid;
   place-items: center;
-  color: #5e5e62;
+  color: #5f6064;
   background: white;
-  border: 1px solid #d4d4d1;
+  border: 1px solid #d7d7d4;
   border-radius: 3px;
   cursor: pointer;
+  transition: color 120ms ease, background 120ms ease, border-color 120ms ease;
 }
-.table-help button:hover { color: white; background: #8f102d; border-color: #8f102d; }
-
-.top-horizontal-scroll {
-  height: 16px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: #f0f0ee;
-  border-bottom: 1px solid #d2d2cf;
-  scrollbar-color: #8f102d #dededb;
-  scrollbar-width: auto;
+.table-navigator button:hover:not(:disabled) { color: white; background: #8f102d; border-color: #8f102d; }
+.table-navigator button:disabled { color: #c1c1c3; background: #f1f1ef; cursor: default; }
+.navigator-slider [data-slot="slider-track"] { height: 4px; background: #d9d9d6; border-radius: 999px; }
+.navigator-slider [data-slot="slider-range"] { background: #8f102d; }
+.navigator-slider [data-slot="slider-thumb"] {
+  width: 13px;
+  height: 13px;
+  border: 3px solid white;
+  background: #8f102d;
+  box-shadow: 0 0 0 1px #8f102d, 0 2px 5px rgba(74, 5, 22, 0.2);
 }
-.top-horizontal-scroll::-webkit-scrollbar { height: 14px; }
-.top-horizontal-scroll::-webkit-scrollbar-track { background: #dededb; }
-.top-horizontal-scroll::-webkit-scrollbar-thumb { background: #8f102d; border: 3px solid #dededb; border-radius: 999px; }
-.scroll-width-spacer { width: var(--table-width); height: 1px; }
-.table-scroll { overflow-x: auto; scrollbar-color: #8f102d #dededb; }
+.table-scroll { overflow-x: auto; scrollbar-width: none; }
+.table-scroll::-webkit-scrollbar { display: none; }
 .squad-table { min-width: var(--table-width); border-collapse: separate; border-spacing: 0; }
 .squad-table thead { background: #242528; }
 .squad-table thead th {
-  position: sticky;
-  top: 56px;
-  z-index: 5;
-  height: 39px;
+  height: 41px;
   color: #c8c8cb;
   background: #242528;
   border-right: 1px solid #36373a;
-  border-bottom: 0;
+  border-bottom: 2px solid #17181a;
   padding: 0;
   font-size: 8px;
   font-weight: 800;
@@ -202,9 +216,9 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   padding: 0 10px;
   cursor: pointer;
 }
-.sort-button:hover { color: white; background: #343539; }
+.sort-button:hover { color: white; background: #303135; }
 .sort-button svg { color: #797a7e; flex: 0 0 auto; }
-[aria-sort="ascending"] .sort-button, [aria-sort="descending"] .sort-button { color: white; background: #8f102d; }
+[aria-sort="ascending"] .sort-button, [aria-sort="descending"] .sort-button { color: white; background: linear-gradient(180deg, #a01335, #821029); }
 [aria-sort="ascending"] .sort-button svg, [aria-sort="descending"] .sort-button svg { color: white; }
 .squad-table tbody td {
   height: 51px;
@@ -332,9 +346,10 @@ tbody .sticky-number, tbody .sticky-player { z-index: 3 !important; }
   .mobile-nav button.active { color: white; border-bottom-color: #c22149; }
   .workspace-body { padding: 10px 8px 12px; }
   .table-meta { align-items: flex-start; flex-direction: column; }
-  .table-help { width: 100%; justify-content: flex-end; }
-  .table-help > span { margin-right: auto; }
-  .squad-table thead th { top: 54px; }
+  .sort-hint { display: none; }
+  .cutoff-label { max-width: 42vw; }
+  .table-navigator { grid-template-columns: 27px minmax(120px, 1fr) 27px; padding-inline: 9px; }
+  .navigator-label, .navigator-edge { display: none; }
   .record-sheet { width: 100vw !important; max-width: 100vw !important; }
   .record-header { padding: 18px 16px 19px !important; }
   .record-hero { grid-template-columns: 104px 1fr; gap: 14px; }

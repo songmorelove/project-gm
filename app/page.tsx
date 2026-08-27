@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -37,6 +37,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { Slider } from "@/components/ui/slider";
 import { DataStatus, SquadPlayer, squad, squadSeason } from "./squad-data";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
@@ -186,9 +187,9 @@ export default function Home() {
   const [sortKey, setSortKey] = useState<SortKey>("number");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
+  const [scrollPercent, setScrollPercent] = useState(0);
+  const [tableHasOverflow, setTableHasOverflow] = useState(false);
   const tableScrollRef = useRef<HTMLDivElement>(null);
-  const topScrollRef = useRef<HTMLDivElement>(null);
-  const syncingScroll = useRef(false);
 
   const sortedPlayers = useMemo(() => [...squad].sort((a, b) => {
     const aValue = sortValue(a, sortKey);
@@ -202,6 +203,27 @@ export default function Home() {
     return (sortDirection === "asc" ? comparison : -comparison) || a.name.localeCompare(b.name);
   }), [sortDirection, sortKey]);
 
+  useEffect(() => {
+    const table = tableScrollRef.current;
+    if (!table) return;
+
+    const updateNavigator = () => {
+      const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
+      setTableHasOverflow(maxScroll > 1);
+      setScrollPercent(maxScroll > 0 ? (table.scrollLeft / maxScroll) * 100 : 0);
+    };
+
+    updateNavigator();
+    const observer = new ResizeObserver(updateNavigator);
+    observer.observe(table);
+    window.addEventListener("resize", updateNavigator);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateNavigator);
+    };
+  }, []);
+
   function handleSort(key: SortKey) {
     if (key === sortKey) {
       setSortDirection((current) => (current === "asc" ? "desc" : "asc"));
@@ -211,21 +233,21 @@ export default function Home() {
     setSortDirection("asc");
   }
 
-  function syncHorizontalScroll(source: HTMLDivElement, target: HTMLDivElement | null) {
-    if (syncingScroll.current || !target) return;
-    syncingScroll.current = true;
-    target.scrollLeft = source.scrollLeft;
-    requestAnimationFrame(() => { syncingScroll.current = false; });
+  function updateScrollPosition(table: HTMLDivElement) {
+    const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
+    setScrollPercent(maxScroll > 0 ? (table.scrollLeft / maxScroll) * 100 : 0);
   }
 
   function scrollTable(direction: -1 | 1) {
-    tableScrollRef.current?.scrollBy({ left: direction * 520, behavior: "smooth" });
+    tableScrollRef.current?.scrollBy({ left: direction * 430, behavior: "smooth" });
   }
 
-  function handleTopWheel(event: React.WheelEvent<HTMLDivElement>) {
-    if (!topScrollRef.current || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-    event.preventDefault();
-    topScrollRef.current.scrollLeft += event.deltaY;
+  function setTableScroll(values: number[]) {
+    const table = tableScrollRef.current;
+    if (!table) return;
+    const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
+    table.scrollLeft = (values[0] / 100) * maxScroll;
+    setScrollPercent(values[0]);
   }
 
   return (
@@ -264,19 +286,32 @@ export default function Home() {
         <div className="workspace-body">
           <section className="data-panel" aria-label="First team squad table">
             <div className="table-meta">
-              <div><strong>{squad.length}</strong> players<span className="meta-separator" /><span>{squadSeason.label} competitive stats · as of {squadSeason.cutoff}</span></div>
-              <div className="table-help">
-                <span>CLICK A HEADER TO SORT</span>
-                <button aria-label="Scroll table left" onClick={() => scrollTable(-1)} type="button"><ArrowLeft size={15} /></button>
-                <button aria-label="Scroll table right" onClick={() => scrollTable(1)} type="button"><ArrowRight size={15} /></button>
+              <div className="squad-summary">
+                <span className="player-count"><strong>{squad.length}</strong><small>PLAYERS</small></span>
+                <span className="season-pill">SEASON {squadSeason.label}</span>
+                <span className="cutoff-label">Competitive stats · Updated {squadSeason.cutoff}</span>
               </div>
+              <span className="sort-hint">SELECT A COLUMN HEADER TO SORT</span>
             </div>
 
-            <div aria-label="Horizontal table scroll control" className="top-horizontal-scroll" onScroll={(event) => syncHorizontalScroll(event.currentTarget, tableScrollRef.current)} onWheel={handleTopWheel} ref={topScrollRef} role="region" tabIndex={0}>
-              <div className="scroll-width-spacer" />
+            <div className={tableHasOverflow ? "table-navigator" : "table-navigator is-hidden"} aria-label="Table horizontal navigation">
+              <span className="navigator-label">TABLE NAVIGATOR</span>
+              <button aria-label="Show previous columns" disabled={!tableHasOverflow || scrollPercent <= 0} onClick={() => scrollTable(-1)} type="button"><ArrowLeft size={14} /></button>
+              <Slider
+                aria-label="Scroll across squad table columns"
+                className="navigator-slider"
+                disabled={!tableHasOverflow}
+                max={100}
+                min={0}
+                onValueChange={setTableScroll}
+                step={0.5}
+                value={[scrollPercent]}
+              />
+              <button aria-label="Show next columns" disabled={!tableHasOverflow || scrollPercent >= 99.5} onClick={() => scrollTable(1)} type="button"><ArrowRight size={14} /></button>
+              <span className="navigator-edge">{scrollPercent < 50 ? "IDENTITY" : "PERFORMANCE"}</span>
             </div>
 
-            <div className="table-scroll" onScroll={(event) => syncHorizontalScroll(event.currentTarget, topScrollRef.current)} ref={tableScrollRef}>
+            <div className="table-scroll" onScroll={(event) => updateScrollPosition(event.currentTarget)} ref={tableScrollRef}>
               <Table className="squad-table">
                 <TableHeader>
                   <TableRow>
