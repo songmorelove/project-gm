@@ -126,12 +126,10 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .mobile-brand, .mobile-nav { display: none; }
 .workspace-body { max-width: 1770px; margin: 0 auto; padding: 18px 18px 14px; }
 
-.calendar-fixtures-view {
+.schedule-single-view {
   min-height: calc(100vh - 88px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(420px, 1fr);
-  gap: 14px;
 }
+.schedule-single-view .schedule-panel { width: 100%; }
 .schedule-panel {
   min-width: 0;
   overflow: hidden;
@@ -202,6 +200,8 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .calendar-day.selected .calendar-fixture { color: white; background: linear-gradient(135deg, #951335, #68101f); border-color: #68101f; }
 .calendar-day.selected .calendar-fixture span, .calendar-day.selected .calendar-fixture small { color: #f4cbd5; }
 .fixture-title-row > strong { color: #7d1027; background: #f5e9ed; border: 1px solid #e4c9d1; border-radius: 999px; padding: 6px 9px; font-size: 8px; letter-spacing: 0.08em; }
+.fixture-header-actions { display: flex; align-items: center; gap: 10px; }
+.fixture-header-actions > strong { color: #7d1027; background: #f5e9ed; border: 1px solid #e4c9d1; border-radius: 999px; padding: 6px 9px; font-size: 8px; letter-spacing: 0.08em; }
 .selected-fixture { color: white; background: linear-gradient(135deg, #25262a 0%, #17181a 68%, #65101f 140%); padding: 15px 17px 16px; }
 .selected-fixture-topline { display: flex; justify-content: space-between; color: #c7c8cc; font-size: 8px; font-weight: 800; letter-spacing: 0.1em; }
 .selected-fixture-teams { display: grid; grid-template-columns: 1fr 92px 1fr; align-items: center; gap: 13px; margin: 17px 0 15px; }
@@ -451,7 +451,6 @@ tbody .sticky-number, tbody .sticky-player { z-index: 3 !important; }
 @media (max-width: 900px) {
   .app-shell { grid-template-columns: 196px minmax(0, 1fr); }
   .sidebar { padding-inline: 12px; }
-  .calendar-fixtures-view { grid-template-columns: 1fr; }
   .record-columns, .source-grid { grid-template-columns: 1fr; }
 }
 
@@ -467,7 +466,7 @@ tbody .sticky-number, tbody .sticky-player { z-index: 3 !important; }
   .mobile-nav button { flex: 0 0 auto; color: #7e7f83; background: transparent; border: 0; border-bottom: 3px solid transparent; padding: 12px 10px 9px; font-size: 9px; }
   .mobile-nav button.active { color: white; border-bottom-color: #c22149; }
   .workspace-body { padding: 10px 8px 12px; }
-  .calendar-fixtures-view { min-height: 0; gap: 10px; }
+  .schedule-single-view { min-height: 0; }
   .calendar-day { min-height: 84px; padding: 5px; }
   .calendar-fixture { min-height: 53px; gap: 2px; margin-top: 4px; padding: 5px; }
   .calendar-fixture strong { font-size: 8px; }

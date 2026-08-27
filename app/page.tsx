@@ -64,7 +64,7 @@ type SortKey =
   | "form";
 
 type SortDirection = "asc" | "desc";
-type AppView = "squad" | "calendar";
+type AppView = "squad" | "calendar" | "fixtures";
 
 function getAge(dateOfBirth: string | null) {
   if (!dateOfBirth) return null;
@@ -155,7 +155,8 @@ function ClubCrest({ small = false }: { small?: boolean }) {
 
 const navItems = [
   { label: "Squad", icon: UsersRound, view: "squad" as AppView },
-  { label: "Calendar & Fixtures", icon: CalendarDays, view: "calendar" as AppView },
+  { label: "Calendar", icon: CalendarDays, view: "calendar" as AppView },
+  { label: "Fixtures", icon: Trophy, view: "fixtures" as AppView },
   { label: "Player profile", icon: Shirt, view: null },
   { label: "Squad depth", icon: LayoutGrid, view: null },
   { label: "Contracts", icon: FileClock, view: null },
@@ -185,7 +186,35 @@ function calendarCells(year: number, month: number) {
   });
 }
 
-function CalendarFixturesView() {
+function SelectedFixtureCard({ fixture }: { fixture: Fixture }) {
+  const selectedParts = fixtureDateParts(fixture);
+  const homeTeam = fixture.homeAway === "H" ? "Police Tero FC" : fixture.opponent;
+  const awayTeam = fixture.homeAway === "H" ? fixture.opponent : "Police Tero FC";
+
+  return (
+    <section className="selected-fixture" aria-live="polite">
+      <div className="selected-fixture-topline"><span>MATCHDAY {fixture.matchday}</span><span>{fixture.competition}</span></div>
+      <div className="selected-fixture-teams">
+        <strong>{homeTeam}</strong><span className="kickoff"><small>{selectedParts.weekday} {selectedParts.day} {calendarMonthNames[selectedParts.month].slice(0, 3)}</small>{fixture.time}</span><strong>{awayTeam}</strong>
+      </div>
+      <div className="selected-fixture-meta">
+        <span><MapPin size={14} />{fixture.venue ?? "Away venue · not yet source-verified"}</span>
+        <span><Trophy size={14} />{fixture.competition}</span>
+      </div>
+    </section>
+  );
+}
+
+function FixtureSourceFooter() {
+  return (
+    <footer className="fixture-source">
+      <div><ShieldCheck size={15} /><span>Verified {fixtureSource.verifiedAt}</span></div>
+      <a href={fixtureSource.url} rel="noreferrer" target="_blank">Thai League source <ArrowUpRight size={14} /></a>
+    </footer>
+  );
+}
+
+function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
   const [visibleMonth, setVisibleMonth] = useState(8);
   const [selectedFixtureId, setSelectedFixtureId] = useState(fixtures[0].id);
   const monthFixtures = fixtures.filter((fixture) => fixtureDateParts(fixture).month === visibleMonth);
@@ -204,13 +233,9 @@ function CalendarFixturesView() {
     if (firstFixture) setSelectedFixtureId(firstFixture.id);
   }
 
-  const selectedParts = fixtureDateParts(selectedFixture);
-  const homeTeam = selectedFixture.homeAway === "H" ? "Police Tero FC" : selectedFixture.opponent;
-  const awayTeam = selectedFixture.homeAway === "H" ? selectedFixture.opponent : "Police Tero FC";
-
   return (
-    <section className="calendar-fixtures-view" aria-label="Calendar and fixture schedule">
-      <article className="schedule-panel calendar-panel">
+    <section className={`schedule-single-view ${mode}-page`} aria-label={mode === "calendar" ? "Team calendar" : "Fixture schedule"}>
+      {mode === "calendar" ? <article className="schedule-panel calendar-panel">
         <header className="schedule-panel-header">
           <div><span>TEAM CALENDAR</span><h2>{calendarMonthNames[visibleMonth]} 2026</h2></div>
           <div className="month-controls">
@@ -237,24 +262,21 @@ function CalendarFixturesView() {
             );
           })}
         </div>
-      </article>
-
-      <article className="schedule-panel fixtures-panel">
+        <SelectedFixtureCard fixture={selectedFixture} />
+        <FixtureSourceFooter />
+      </article> : <article className="schedule-panel fixtures-panel">
         <header className="schedule-panel-header fixture-title-row">
           <div><span>FIXTURE SCHEDULE</span><h2>{calendarMonthNames[visibleMonth]} fixtures</h2></div>
-          <strong>{monthFixtures.length} MATCHES</strong>
+          <div className="fixture-header-actions">
+            <strong>{monthFixtures.length} MATCHES</strong>
+            <div className="month-controls">
+              <button aria-label="Previous month" disabled={visibleMonth === 8} onClick={() => changeMonth(-1)} type="button"><ArrowLeft size={16} /></button>
+              <button aria-label="Next month" disabled={visibleMonth === 11} onClick={() => changeMonth(1)} type="button"><ArrowRight size={16} /></button>
+            </div>
+          </div>
         </header>
 
-        <section className="selected-fixture" aria-live="polite">
-          <div className="selected-fixture-topline"><span>MATCHDAY {selectedFixture.matchday}</span><span>{selectedFixture.competition}</span></div>
-          <div className="selected-fixture-teams">
-            <strong>{homeTeam}</strong><span className="kickoff"><small>{selectedParts.weekday} {selectedParts.day} {calendarMonthNames[selectedParts.month].slice(0, 3)}</small>{selectedFixture.time}</span><strong>{awayTeam}</strong>
-          </div>
-          <div className="selected-fixture-meta">
-            <span><MapPin size={14} />{selectedFixture.venue ?? "Away venue · not yet source-verified"}</span>
-            <span><Trophy size={14} />{selectedFixture.competition}</span>
-          </div>
-        </section>
+        <SelectedFixtureCard fixture={selectedFixture} />
 
         <div className="fixture-list" aria-label={`${calendarMonthNames[visibleMonth]} fixture list`}>
           {monthFixtures.map((fixture) => {
@@ -271,11 +293,8 @@ function CalendarFixturesView() {
           })}
         </div>
 
-        <footer className="fixture-source">
-          <div><ShieldCheck size={15} /><span>Verified {fixtureSource.verifiedAt}</span></div>
-          <a href={fixtureSource.url} rel="noreferrer" target="_blank">Thai League source <ArrowUpRight size={14} /></a>
-        </footer>
-      </article>
+        <FixtureSourceFooter />
+      </article>}
     </section>
   );
 }
@@ -476,7 +495,7 @@ export default function Home() {
       <section className="workspace">
         <header className="topbar">
           <div className="mobile-brand"><ClubCrest small /><strong>PROJECT GM</strong></div>
-          <div className="breadcrumb"><span>Football Operations</span><ChevronRight size={14} /><strong>{activeView === "squad" ? "Squad" : "Calendar & Fixtures"}</strong></div>
+          <div className="breadcrumb"><span>Football Operations</span><ChevronRight size={14} /><strong>{activeView === "squad" ? "Squad" : activeView === "calendar" ? "Calendar" : "Fixtures"}</strong></div>
           <div className="topbar-meta"><span className="live-indicator"><i /> {activeView === "squad" ? "DATASET V3" : "FIXTURES VERIFIED"}</span><span>Updated {activeView === "squad" ? "26" : "27"} Aug 2026</span></div>
         </header>
 
@@ -578,7 +597,7 @@ export default function Home() {
             </section>
 
             <footer className="data-disclaimer"><Database size={15} /><span>Prototype based on public sources. League appearances are 0 (0) because no 2026/27 competitive match had been recorded at the dataset cutoff. Salary, rating and form remain — until source-supported data is added.</span></footer>
-          </> : <CalendarFixturesView />}
+          </> : <ScheduleView mode={activeView} />}
         </div>
       </section>
 
