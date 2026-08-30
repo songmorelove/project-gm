@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -125,7 +126,7 @@ function ValueLine({ label, value, status }: { label: string; value: string; sta
 
 function PlayerPortrait({ player, large = false }: { player: SquadPlayer; large?: boolean }) {
   if (player.photoUrl) {
-    return <img alt={`${player.name} portrait`} className={large ? "player-portrait large" : "player-portrait"} src={player.photoUrl} />;
+    return <Image alt={`${player.name} portrait`} className={large ? "player-portrait large" : "player-portrait"} height={large ? 174 : 36} src={player.photoUrl} unoptimized width={large ? 142 : 32} />;
   }
 
   return (
@@ -139,12 +140,14 @@ function PlayerPortrait({ player, large = false }: { player: SquadPlayer; large?
 function ClubCrest({ small = false }: { small?: boolean }) {
   return (
     <span className={small ? "club-mark small" : "club-mark"}>
-      <img
+      <Image
         alt="Police Tero FC crest"
         draggable={false}
+        height={50}
         loading="eager"
-        referrerPolicy="no-referrer"
         src={policeTeroCrestUrl}
+        unoptimized
+        width={44}
       />
     </span>
   );
@@ -541,7 +544,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!window.location.hash) window.history.replaceState(null, "", "#squad");
-    readLocation();
+    queueMicrotask(readLocation);
     window.addEventListener("popstate", readLocation);
     window.addEventListener("hashchange", readLocation);
     return () => {
