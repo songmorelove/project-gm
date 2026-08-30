@@ -17,10 +17,10 @@ import {
   Database,
   Footprints,
   ImageOff,
+  LayoutGrid,
   MapPin,
   ShieldCheck,
   Star,
-  Target,
   Trophy,
   UserRound,
   UsersRound,
@@ -44,6 +44,7 @@ import {
 import { Slider } from "@/components/ui/slider";
 import { Fixture, fixtures, fixtureSource } from "./fixture-data";
 import { DataStatus, SquadPlayer, squad, squadSeason } from "./squad-data";
+import { TacticsView } from "./tactics";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
 const policeTeroCrestUrl = "/assets/clubs/police-tero.png";
@@ -65,7 +66,7 @@ type SortKey =
   | "form";
 
 type SortDirection = "asc" | "desc";
-type AppView = "squad" | "calendar" | "fixtures" | "competitions";
+type AppView = "squad" | "tactics" | "calendar" | "fixtures" | "competitions";
 
 function getAge(dateOfBirth: string | null) {
   if (!dateOfBirth) return null;
@@ -163,6 +164,7 @@ function ClubBadge({ name, compact = false }: { name: string; compact?: boolean 
 
 const navItems = [
   { label: "Squad", icon: UsersRound, view: "squad" as AppView },
+  { label: "Tactics", icon: LayoutGrid, view: "tactics" as AppView },
   { label: "Calendar", icon: CalendarDays, view: "calendar" as AppView },
   { label: "Fixtures", icon: Clock3, view: "fixtures" as AppView },
   { label: "Competitions", icon: Trophy, view: "competitions" as AppView },
@@ -170,6 +172,7 @@ const navItems = [
 
 const viewLabels: Record<AppView, string> = {
   squad: "Squad",
+  tactics: "Tactics",
   calendar: "Calendar",
   fixtures: "Fixtures",
   competitions: "Competitions",
@@ -219,25 +222,21 @@ function SelectedFixtureCard({ fixture }: { fixture: Fixture }) {
   );
 }
 
-function FixtureSourceFooter() {
-  return (
-    <footer className="fixture-source">
-      <div><ShieldCheck size={15} /><span>Verified {fixtureSource.verifiedAt}</span></div>
-      <a href={fixtureSource.url} rel="noreferrer" target="_blank">Thai League source <ArrowUpRight size={14} /></a>
-    </footer>
-  );
-}
-
 function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
   const [visibleMonth, setVisibleMonth] = useState(8);
   const [selectedFixtureId, setSelectedFixtureId] = useState(fixtures[0].id);
+  const [fixtureFilter, setFixtureFilter] = useState<"all" | "home" | "away">("all");
+  const [fixtureDetailTab, setFixtureDetailTab] = useState<"overview" | "team-sheet" | "events" | "stats">("overview");
   const monthFixtures = fixtures.filter((fixture) => fixtureDateParts(fixture).month === visibleMonth);
   const selectedFixture = fixtures.find((fixture) => fixture.id === selectedFixtureId) ?? fixtures[0];
+  const visibleFixtures = fixtures.filter((fixture) => fixtureFilter === "all" || fixture.homeAway === (fixtureFilter === "home" ? "H" : "A"));
+  const fixtureMonths = Array.from(new Set(visibleFixtures.map((fixture) => fixtureDateParts(fixture).month)));
   const cells = calendarCells(2026, visibleMonth);
 
   function selectFixture(fixture: Fixture) {
     setSelectedFixtureId(fixture.id);
     setVisibleMonth(fixtureDateParts(fixture).month);
+    setFixtureDetailTab("overview");
   }
 
   function changeMonth(direction: -1 | 1) {
@@ -252,7 +251,6 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
       {mode === "calendar" ? <article className="schedule-panel calendar-panel">
         <div className="calendar-matchday-hero">
           <SelectedFixtureCard fixture={selectedFixture} />
-          <FixtureSourceFooter />
         </div>
         <header className="schedule-panel-header">
           <div><span>TEAM CALENDAR</span><h2>{calendarMonthNames[visibleMonth]} 2026</h2></div>
@@ -280,20 +278,28 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
             );
           })}
         </div>
-      </article> : <article className="schedule-panel fixtures-panel">
-        <header className="schedule-panel-header fixture-title-row">
-          <div><span>MATCH CENTRE</span><h2>2026/27 fixture programme</h2></div>
-          <div className="fixture-header-actions">
-            <strong>{fixtures.length} MATCHDAYS · FIRST LEG</strong>
+      </article> : <article className="fixtures-workspace">
+        <header className="fixtures-page-heading">
+          <div>
+            <span>FIRST TEAM · 2026/27</span>
+            <h1>Fixtures &amp; Results</h1>
+            <p>Thai League 2 · First leg · {fixtures.length} source-verified fixtures</p>
+          </div>
+          <div className="fixture-filter" role="group" aria-label="Filter fixtures">
+            {(["all", "home", "away"] as const).map((filter) => {
+              const count = filter === "all" ? fixtures.length : fixtures.filter((fixture) => fixture.homeAway === (filter === "home" ? "H" : "A")).length;
+              return <button aria-pressed={fixtureFilter === filter} className={fixtureFilter === filter ? "active" : ""} key={filter} onClick={() => setFixtureFilter(filter)} type="button"><span>{filter.toUpperCase()}</span><strong>{count}</strong></button>;
+            })}
           </div>
         </header>
 
-        <div className="fixture-workbench">
-          <div className="fixture-timeline" aria-label="Full fixture list">
-            {[8, 9, 10, 11].map((month) => {
-              const groupedFixtures = fixtures.filter((fixture) => fixtureDateParts(fixture).month === month);
+        <div className="fixture-command-grid">
+          <section className="fixture-register" aria-label="Fixture register">
+            <header className="fixture-register-columns" aria-hidden="true"><span>ROUND / DATE</span><span>FIXTURE</span><span>VENUE</span><span>STATUS</span><span /></header>
+            {fixtureMonths.map((month) => {
+              const groupedFixtures = visibleFixtures.filter((fixture) => fixtureDateParts(fixture).month === month);
               if (!groupedFixtures.length) return null;
-              return <section className="fixture-month-group" key={month}>
+              return <section className="fixture-register-month" key={month}>
                 <header><strong>{calendarMonthNames[month]} 2026</strong><span>{groupedFixtures.length} fixtures</span></header>
                 {groupedFixtures.map((fixture) => {
                   const parts = fixtureDateParts(fixture);
@@ -301,39 +307,49 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
                   const homeTeam = fixture.homeAway === "H" ? "Police Tero FC" : fixture.opponent;
                   const awayTeam = fixture.homeAway === "H" ? fixture.opponent : "Police Tero FC";
                   return (
-                    <button aria-pressed={active} className={`fixture-centre-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={() => selectFixture(fixture)} type="button">
-                      <span className="fixture-md">MD {String(fixture.matchday).padStart(2, "0")}</span>
-                      <span className="fixture-date-block"><strong>{parts.day}</strong><small>{parts.weekday.toUpperCase()}</small></span>
-                      <span className="fixture-clubs">
-                        <span><ClubBadge compact name={homeTeam} /><strong>{homeTeam}</strong></span>
+                    <button aria-pressed={active} className={`fixture-register-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={() => selectFixture(fixture)} type="button">
+                      <span className="fixture-round-date"><small>MD {String(fixture.matchday).padStart(2, "0")}</small><strong>{parts.day} {calendarMonthNames[parts.month].slice(0, 3)}</strong><i>{parts.weekday.toUpperCase()} · {fixture.time}</i></span>
+                      <span className="fixture-matchup">
+                        <span><strong>{homeTeam}</strong><ClubBadge compact name={homeTeam} /></span>
+                        <b>vs</b>
                         <span><ClubBadge compact name={awayTeam} /><strong>{awayTeam}</strong></span>
                       </span>
-                      <span className="fixture-kickoff"><strong>{fixture.time}</strong><small>UPCOMING</small></span>
-                      <span className="fixture-ground">{fixture.homeAway === "H" ? "HOME" : "AWAY"}</span>
+                      <span className="fixture-venue"><MapPin size={13} /><span>{fixture.venue ?? "Venue pending"}</span></span>
+                      <span className="fixture-status"><i /> SCHEDULED</span>
                       <ChevronRight aria-hidden="true" size={17} />
                     </button>
                   );
                 })}
               </section>;
             })}
-          </div>
+          </section>
 
-          <aside className="fixture-inspector" aria-label="Selected fixture details">
+          <aside className="match-workspace" aria-label="Selected match workspace">
+            <header className="match-workspace-label"><span>SELECTED FIXTURE</span><strong>MD {String(selectedFixture.matchday).padStart(2, "0")}</strong></header>
             <SelectedFixtureCard fixture={selectedFixture} />
-            <div className="fixture-brief">
-              <header><span>FIXTURE BRIEF</span><strong>Operational details</strong></header>
+            <nav className="match-data-tabs" aria-label="Selected fixture data">
+              {(["overview", "team-sheet", "events", "stats"] as const).map((tab) => <button aria-pressed={fixtureDetailTab === tab} className={fixtureDetailTab === tab ? "active" : ""} key={tab} onClick={() => setFixtureDetailTab(tab)} type="button">{tab === "team-sheet" ? "TEAM SHEET" : tab.toUpperCase()}</button>)}
+            </nav>
+            {fixtureDetailTab === "overview" ? <div className="match-overview-panel">
               <dl>
                 <div><dt>Date</dt><dd>{formatDate(selectedFixture.date)}</dd></div>
                 <div><dt>Kick-off</dt><dd>{selectedFixture.time}</dd></div>
                 <div><dt>Venue</dt><dd>{selectedFixture.venue ?? "Pending source verification"}</dd></div>
-                <div><dt>Round</dt><dd>Matchday {selectedFixture.matchday}</dd></div>
+                <div><dt>Competition</dt><dd>{selectedFixture.competition}</dd></div>
               </dl>
-              <p><ShieldCheck size={14} /> Schedule verified. Result, line-up and match statistics will appear here after the fixture is played and source-checked.</p>
-            </div>
+              <div className="match-readiness">
+                <span><ShieldCheck size={14} /><strong>Schedule</strong><small>VERIFIED</small></span>
+                <span><UsersRound size={14} /><strong>Team sheet</strong><small>AWAITING</small></span>
+                <span><BarChart3 size={14} /><strong>Match data</strong><small>AWAITING</small></span>
+              </div>
+            </div> : <div className="future-data-panel">
+              {fixtureDetailTab === "team-sheet" ? <UsersRound size={22} /> : fixtureDetailTab === "events" ? <Clock3 size={22} /> : <BarChart3 size={22} />}
+              <strong>{fixtureDetailTab === "team-sheet" ? "Team sheet not published" : fixtureDetailTab === "events" ? "Match events not available" : "Match statistics not available"}</strong>
+              <span>This panel activates when source-verified {fixtureDetailTab === "team-sheet" ? "line-up and substitute" : fixtureDetailTab === "events" ? "goal, card and substitution" : "team and player performance"} data is loaded.</span>
+            </div>}
+            <a className="match-source-link" href={fixtureSource.url} rel="noreferrer" target="_blank"><ShieldCheck size={14} /><span>Fixture verified {fixtureSource.verifiedAt}</span><strong>OPEN SOURCE <ArrowUpRight size={14} /></strong></a>
           </aside>
         </div>
-
-        <FixtureSourceFooter />
       </article>}
     </section>
   );
@@ -462,15 +478,7 @@ function CompetitionView() {
           </article>
         </div>
 
-        <div className="performance-signals">
-          <article><Target size={18} /><span><small>GOALS RECORDED</small><strong>0</strong></span></article>
-          <article><Award size={18} /><span><small>ASSISTS RECORDED</small><strong>0</strong></span></article>
-          <article><Star size={18} /><span><small>RATED PLAYERS</small><strong>0 / {squad.length}</strong></span></article>
-          <article><UserRound size={18} /><span><small>TEAM OF THE WEEK</small><strong>PENDING</strong></span></article>
-        </div>
       </section>
-
-      <FixtureSourceFooter />
     </section>
   );
 }
@@ -683,7 +691,6 @@ export default function Home() {
           <ClubCrest />
           <div><p>PROJECT GM</p><strong>POLICE TERO FC</strong></div>
         </div>
-        <div className="season-block"><span>ACTIVE SEASON</span><strong>2026 / 27</strong><small>Thai League 2</small></div>
         <nav aria-label="Primary navigation">
           <p className="nav-label">FOOTBALL OPERATIONS</p>
           {navItems.map((item) => {
@@ -696,14 +703,11 @@ export default function Home() {
             );
           })}
         </nav>
-        <div className="sidebar-note"><ShieldCheck size={17} /><div><strong>Public-data prototype</strong><span>Built for portfolio demonstration. No internal club data.</span></div></div>
       </aside>
 
       <section className="workspace">
-        <header className="topbar">
+        <header className="mobile-header">
           <div className="mobile-brand"><ClubCrest small /><strong>PROJECT GM</strong></div>
-          <div className="breadcrumb"><span>Football Operations</span><ChevronRight size={14} /><strong>{viewLabels[activeView]}</strong></div>
-          <div className="topbar-meta"><span className="live-indicator"><i /> {activeView === "squad" ? "DATASET V3" : "SCHEDULE VERIFIED"}</span><span>Updated {activeView === "squad" ? "26" : "27"} Aug 2026</span></div>
         </header>
 
         <div className="mobile-nav" role="navigation" aria-label="Mobile navigation">
@@ -804,7 +808,7 @@ export default function Home() {
             </section>
 
             <footer className="data-disclaimer"><Database size={15} /><span>Prototype based on public sources. League appearances are 0 (0) because no 2026/27 competitive match had been recorded at the dataset cutoff. Salary, rating and form remain — until source-supported data is added.</span></footer>
-          </> : activeView === "competitions" ? <CompetitionView /> : <ScheduleView mode={activeView} />}
+          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? <CompetitionView /> : <ScheduleView mode={activeView} />}
         </div>
       </section>
 
