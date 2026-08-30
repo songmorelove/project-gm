@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Project GM — Police Tero Squad",
+  title: "Project GM — Police Tero Football Operations",
   description:
-    "A source-traceable football operations squad prototype for Police Tero FC 2026/27.",
+    "A source-traceable football operations prototype for Police Tero FC 2026/27.",
   icons: {
-    icon: "https://upload.wikimedia.org/wikipedia/fr/0/0b/Police_Tero%2C_2018.png",
-    shortcut: "https://upload.wikimedia.org/wikipedia/fr/0/0b/Police_Tero%2C_2018.png",
+    icon: "/assets/clubs/police-tero.png",
+    shortcut: "/assets/clubs/police-tero.png",
   },
 };
 

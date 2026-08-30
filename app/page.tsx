@@ -42,7 +42,7 @@ import { Fixture, fixtures, fixtureSource } from "./fixture-data";
 import { DataStatus, SquadPlayer, squad, squadSeason } from "./squad-data";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
-const policeTeroCrestUrl = "https://upload.wikimedia.org/wikipedia/fr/0/0b/Police_Tero%2C_2018.png";
+const policeTeroCrestUrl = "/assets/clubs/police-tero.png";
 
 type SortKey =
   | "number"
@@ -129,9 +129,9 @@ function PlayerPortrait({ player, large = false }: { player: SquadPlayer; large?
   }
 
   return (
-    <div className={large ? "portrait-placeholder large" : "portrait-placeholder"} aria-label="Player photo not yet sourced">
-      {large ? <UserRound aria-hidden="true" /> : <span>{initials(player.name)}</span>}
-      {large ? <small><ImageOff size={12} /> PHOTO NOT YET SOURCED</small> : null}
+    <div className={large ? "portrait-placeholder large" : "portrait-placeholder"} aria-label={`${player.name} portrait placeholder`}>
+      {large ? <><span className="portrait-position">{player.positionCode ?? "—"}</span><strong>{initials(player.name)}</strong></> : <span>{initials(player.name)}</span>}
+      {large ? <small><ImageOff size={13} /> VERIFIED PHOTO PENDING</small> : null}
     </div>
   );
 }
@@ -148,6 +148,11 @@ function ClubCrest({ small = false }: { small?: boolean }) {
       />
     </span>
   );
+}
+
+function ClubBadge({ name, compact = false }: { name: string; compact?: boolean }) {
+  if (name === "Police Tero FC") return <ClubCrest small />;
+  return <span aria-label={`${name} crest pending`} className={compact ? "opponent-badge compact" : "opponent-badge"}>{initials(name)}</span>;
 }
 
 const navItems = [
@@ -196,7 +201,9 @@ function SelectedFixtureCard({ fixture }: { fixture: Fixture }) {
     <section className="selected-fixture" aria-live="polite">
       <div className="selected-fixture-topline"><span>MATCHDAY {fixture.matchday}</span><span>{fixture.competition}</span></div>
       <div className="selected-fixture-teams">
-        <strong>{homeTeam}</strong><span className="kickoff"><small>{selectedParts.weekday} {selectedParts.day} {calendarMonthNames[selectedParts.month].slice(0, 3)}</small>{fixture.time}</span><strong>{awayTeam}</strong>
+        <div className="selected-team home-team"><ClubBadge name={homeTeam} /><strong>{homeTeam}</strong></div>
+        <span className="kickoff"><small>{selectedParts.weekday} {selectedParts.day} {calendarMonthNames[selectedParts.month].slice(0, 3)}</small>{fixture.time}</span>
+        <div className="selected-team away-team"><ClubBadge name={awayTeam} /><strong>{awayTeam}</strong></div>
       </div>
       <div className="selected-fixture-meta">
         <span><MapPin size={14} />{fixture.venue ?? "Away venue · not yet source-verified"}</span>
@@ -255,7 +262,7 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
                 {fixture ? (
                   <button aria-label={`Select ${fixture.opponent} fixture`} className="calendar-fixture" onClick={() => selectFixture(fixture)} type="button">
                     <span>MD {fixture.matchday} · {fixture.homeAway}</span>
-                    <strong>{fixture.opponent}</strong>
+                    <span className="calendar-opponent"><ClubBadge compact name={fixture.opponent} /><strong>{fixture.opponent}</strong></span>
                     <small>{fixture.time}</small>
                   </button>
                 ) : null}
@@ -286,6 +293,7 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
             return (
               <button aria-pressed={active} className={`fixture-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={() => selectFixture(fixture)} type="button">
                 <span className="fixture-date"><strong>{parts.day}</strong><small>{parts.weekday.toUpperCase()}</small></span>
+                <ClubBadge compact name={fixture.opponent} />
                 <span className="fixture-opponent"><small>MD {fixture.matchday} · {fixture.homeAway === "H" ? "HOME" : "AWAY"}</small><strong>{fixture.opponent}</strong></span>
                 <span className="fixture-time"><Clock3 size={13} />{fixture.time}</span>
                 <ChevronRight aria-hidden="true" size={16} />
@@ -356,7 +364,7 @@ function CompetitionView() {
                   <TableCell className="competition-pos">—</TableCell>
                   <TableCell>
                     <div className="competition-club-cell">
-                      {isPoliceTero ? <ClubCrest small /> : <span className="club-monogram">{initials(club)}</span>}
+                      <ClubBadge compact name={club} />
                       <div><strong>{club}</strong>{isPoliceTero ? <small>YOUR CLUB</small> : null}</div>
                     </div>
                   </TableCell>
@@ -381,7 +389,7 @@ function CompetitionView() {
         <article className="competition-card matchday-card">
           <header className="competition-card-header">
             <div><span>COMPETITION SCHEDULE</span><h2>Matchday coverage</h2></div>
-            <strong>MD 01–17</strong>
+            <strong>FIRST LEG · MD 01–17</strong>
           </header>
           <div className="matchday-list">
             {fixtures.map((fixture) => {
@@ -396,6 +404,7 @@ function CompetitionView() {
                   type="button"
                 >
                   <span className="matchday-number"><small>MD</small>{String(fixture.matchday).padStart(2, "0")}</span>
+                  <ClubBadge compact name={fixture.opponent} />
                   <span className="matchday-opponent"><small>{fixture.homeAway === "H" ? "HOME" : "AWAY"}</small><strong>{fixture.opponent}</strong></span>
                   <span className="matchday-date">{parts.day} {calendarMonthNames[parts.month].slice(0, 3)}<small>{fixture.time}</small></span>
                   <ChevronRight size={15} />
@@ -484,6 +493,13 @@ export default function Home() {
   const dragStateRef = useRef({ active: false, moved: false, startX: 0, startScrollLeft: 0 });
   const suppressPlayerClickRef = useRef(false);
 
+  function readLocation() {
+    const [viewPart, playerId] = window.location.hash.replace(/^#/, "").split("/");
+    const nextView = navItems.some((item) => item.view === viewPart) ? viewPart as AppView : "squad";
+    setActiveView(nextView);
+    setSelectedPlayer(nextView === "squad" && playerId ? squad.find((player) => player.id === playerId) ?? null : null);
+  }
+
   function getTableScroller() {
     return tableScrollRef.current?.querySelector<HTMLDivElement>("[data-slot='table-container']") ?? null;
   }
@@ -522,6 +538,21 @@ export default function Home() {
       window.removeEventListener("resize", updateNavigator);
     };
   }, []);
+
+  useEffect(() => {
+    if (!window.location.hash) window.history.replaceState(null, "", "#squad");
+    readLocation();
+    window.addEventListener("popstate", readLocation);
+    window.addEventListener("hashchange", readLocation);
+    return () => {
+      window.removeEventListener("popstate", readLocation);
+      window.removeEventListener("hashchange", readLocation);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title = `${viewLabels[activeView]} — Project GM · Police Tero FC`;
+  }, [activeView]);
 
   function handleSort(key: SortKey) {
     if (key === sortKey) {
@@ -595,11 +626,20 @@ export default function Home() {
   function openPlayer(player: SquadPlayer) {
     if (suppressPlayerClickRef.current) return;
     setSelectedPlayer(player);
+    window.history.pushState(null, "", `#squad/${player.id}`);
   }
 
   function changeView(view: AppView) {
     setSelectedPlayer(null);
     setActiveView(view);
+    window.history.pushState(null, "", `#${view}`);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }
+
+  function closePlayer() {
+    setSelectedPlayer(null);
+    if (window.location.hash.includes("/PLY_")) window.history.back();
+    else window.history.replaceState(null, "", "#squad");
   }
 
   return (
@@ -649,7 +689,7 @@ export default function Home() {
             </div>
 
             <div className={tableHasOverflow ? "table-navigator" : "table-navigator is-hidden"} aria-label="Table horizontal navigation">
-              <span className="navigator-label">DRAG TABLE TO MOVE</span>
+              <span className="navigator-label">HOLD + DRAG TABLE</span>
               <button aria-label="Show previous columns" disabled={!tableHasOverflow || scrollPercent <= 0} onClick={() => scrollTable(-1)} type="button"><ArrowLeft size={14} /></button>
               <Slider
                 aria-label="Scroll across squad table columns"
@@ -734,7 +774,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Sheet open={Boolean(selectedPlayer)} onOpenChange={(open) => !open && setSelectedPlayer(null)}>
+      <Sheet open={Boolean(selectedPlayer)} onOpenChange={(open) => !open && closePlayer()}>
         <SheetContent className="record-sheet">
           {selectedPlayer ? (
             <>

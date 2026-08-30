@@ -1,0 +1,50 @@
+asset_type,entity_id,entity_name,filename,status,preferred_source
+player,PLY_000001,Anipong Kijkam,player-ply-000001-anipong-kijkam.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1468424918652508/
+player,PLY_000002,Chawin Chumthong,player-ply-000002-chawin-chumthong.webp,needs_verified_image,Police Tero official or Thai League
+player,PLY_000003,Suriya Mahasarn,player-ply-000003-suriya-mahasarn.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=86048
+player,PLY_000004,Thanachai Nathanakool,player-ply-000004-thanachai-nathanakool.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=45265
+player,PLY_000005,Jeferson Sousa,player-ply-000005-jeferson-sousa.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=83794
+player,PLY_000006,Anaphat Nakngam,player-ply-000006-anaphat-nakngam.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1453330850161915/
+player,PLY_000007,Kittisak Dangsakul,player-ply-000007-kittisak-dangsakul.webp,official_club_post_found,https://www.facebook.com/policeterofc/photos/1456860799808920/
+player,PLY_000008,Thanakon Sathanpong,player-ply-000008-thanakon-sathanpong.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1457592783069055/
+player,PLY_000009,Worabhop Pongsuwan,player-ply-000009-worabhop-pongsuwan.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=16244
+player,PLY_000010,Thanakorn Singkhokkruad,player-ply-000010-thanakorn-singkhokkruad.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1458498006311866/
+player,PLY_000011,Saphon Noiwong,player-ply-000011-saphon-noiwong.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=53805
+player,PLY_000012,Eakaphat Jaenooduang,player-ply-000012-eakaphat-jaenooduang.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1458498006311866/
+player,PLY_000013,Patcharapol Inthanee,player-ply-000013-patcharapol-inthanee.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=8440
+player,PLY_000014,Apichorn Kraiyawong,player-ply-000014-apichorn-kraiyawong.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1468424918652508/
+player,PLY_000015,Hemmaras Phummarin,player-ply-000015-hemmaras-phummarin.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1462769865884680/
+player,PLY_000016,Dechrit Chotichutipaisan,player-ply-000016-dechrit-chotichutipaisan.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1468424918652508/
+player,PLY_000017,Sattawas Leela,player-ply-000017-sattawas-leela.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1468424918652508/
+player,PLY_000018,Theerapat Kaewphung,player-ply-000018-theerapat-kaewphung.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1461205222707811/
+player,PLY_000019,Nakarin Woochueku,player-ply-000019-nakarin-woochueku.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1462769865884680/
+player,PLY_000020,Issamaain Yaprajan,player-ply-000020-issamaain-yaprajan.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1457515196410147/
+player,PLY_000021,Jirattikan Vapilai,player-ply-000021-jirattikan-vapilai.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1461205222707811/
+player,PLY_000022,Apidet Janngam,player-ply-000022-apidet-janngam.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=4475
+player,PLY_000023,Siam Yapp,player-ply-000023-siam-yapp.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=48466
+player,PLY_000024,Kei Sano,player-ply-000024-kei-sano.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1476498091178524/
+player,PLY_000025,Sirawat Kaewmaneewan,player-ply-000025-sirawat-kaewmaneewan.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1457436649751335/
+player,PLY_000026,Pedro Henrique,player-ply-000026-pedro-henrique.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=64041
+player,PLY_000027,Valdo,player-ply-000027-valdo.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1468424918652508/
+player,PLY_000028,Washington Brandao,player-ply-000028-washington-brandao.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1461319492696384/
+player,PLY_000029,Khemachart Sukto,player-ply-000029-khemachart-sukto.webp,official_club_post_found,https://www.facebook.com/policeterofc/posts/1462769865884680/
+player,PLY_000030,Thanakrit Tondee,player-ply-000030-thanakrit-tondee.webp,official_profile_found,https://thaileague.co.th/v1/player-info/?id=40967
+club,CLUB_POLICE_TERO,Police Tero FC,club-police-tero.svg,replace_hotlink,Police Tero official or Thai League
+club,CLUB_CHAINAT,Chainat Hornbill,club-chainat-hornbill.svg,needs_official_crest,Thai League or club official
+club,CLUB_CHANTHABURI,Chanthaburi FC,club-chanthaburi-fc.svg,needs_official_crest,Thai League or club official
+club,CLUB_CHIANGMAI,Chiangmai United,club-chiangmai-united.svg,needs_official_crest,Thai League or club official
+club,CLUB_KANCHANABURI,Kanchanaburi Power FC,club-kanchanaburi-power-fc.svg,needs_official_crest,Thai League or club official
+club,CLUB_KASETSART,Kasetsart FC,club-kasetsart-fc.svg,needs_official_crest,Thai League or club official
+club,CLUB_KHON_KAEN,Khon Kaen United,club-khon-kaen-united.svg,needs_official_crest,Thai League or club official
+club,CLUB_MAHASARAKHAM,Mahasarakham SBT FC,club-mahasarakham-sbt-fc.svg,needs_official_crest,Thai League or club official
+club,CLUB_MUANG_LOEI,Muang Loei United,club-muang-loei-united.svg,needs_official_crest,Thai League or club official
+club,CLUB_MUANGTHONG,Muangthong United,club-muangthong-united.svg,needs_official_crest,Thai League or club official
+club,CLUB_NAKHON_PATHOM,Nakhon Pathom United,club-nakhon-pathom-united.svg,needs_official_crest,Thai League or club official
+club,CLUB_NAKHON_RATCHASIMA,Nakhon Ratchasima Mazda FC,club-nakhon-ratchasima-mazda-fc.svg,needs_official_crest,Thai League or club official
+club,CLUB_NONGBUA,Nongbua Pitchaya FC,club-nongbua-pitchaya-fc.svg,needs_official_crest,Thai League or club official
+club,CLUB_PATTAYA,Pattaya United,club-pattaya-united.svg,needs_official_crest,Thai League or club official
+club,CLUB_PHRAE,Phrae United,club-phrae-united.svg,needs_official_crest,Thai League or club official
+club,CLUB_PT_SATUN,PT Satun FC,club-pt-satun-fc.svg,needs_official_crest,Thai League or club official
+club,CLUB_SONGKHLA,Songkhla FC,club-songkhla-fc.svg,needs_official_crest,Thai League or club official
+club,CLUB_UTTARADIT,Uttaradit FC,club-uttaradit-fc.svg,needs_official_crest,Thai League or club official
+competition,COMP_T2,Thai League 2,competition-thai-league-2.svg,needs_official_mark,Thai League official

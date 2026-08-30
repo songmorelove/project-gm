@@ -640,3 +640,170 @@ tbody .sticky-number, tbody .sticky-player { z-index: 3 !important; }
   .competition-season { width: 100%; border-top: 1px solid rgba(255, 255, 255, 0.19); border-left: 0; padding: 13px 0 0; }
   .competition-season > strong { display: inline-block; margin-right: 12px; }
 }
+
+/* 2026/27 product-quality pass: readable FM-style working surfaces */
+:root {
+  --table-width: 2020px;
+  --number-width: 64px;
+  --player-width: 252px;
+}
+
+body { letter-spacing: -0.005em; }
+.app-shell { grid-template-columns: 252px minmax(0, 1fr); }
+.sidebar { padding: 24px 18px 20px; }
+.brand-lockup p, .season-block span, .nav-label { font-size: 10px; }
+.brand-lockup strong { font-size: 15px; }
+.season-block small { font-size: 12px; }
+.nav-item { height: 46px; border-radius: 6px; }
+.nav-item span { font-size: 13px; }
+.sidebar-note strong { font-size: 12px; }
+.sidebar-note span { font-size: 11px; line-height: 1.5; }
+.topbar { height: 62px; padding-inline: 30px; }
+.breadcrumb { font-size: 13px; }
+.topbar-meta { font-size: 11px; }
+.workspace-body { padding: 20px; }
+
+.data-panel, .schedule-panel, .competition-view { border-radius: 8px; box-shadow: 0 12px 34px rgba(24, 24, 26, 0.07); }
+.table-meta { min-height: 62px; padding: 11px 17px; font-size: 12px; }
+.player-count strong { font-size: 25px; }
+.player-count small, .season-pill, .sort-hint { font-size: 10px; }
+.season-pill { padding: 6px 10px; }
+.table-navigator { min-height: 44px; grid-template-columns: auto 32px minmax(160px, 1fr) 32px 92px; gap: 11px; padding: 8px 14px 8px 17px; }
+.table-navigator button { width: 32px; height: 28px; }
+.navigator-label, .navigator-edge { font-size: 10px; }
+.navigator-slider [data-slot="slider-track"] { height: 6px; }
+.navigator-slider [data-slot="slider-thumb"] { width: 16px; height: 16px; }
+.table-scroll { touch-action: pan-y; }
+.squad-table thead th { height: 47px; font-size: 10px; letter-spacing: 0.075em; }
+.sort-button { height: 45px; padding-inline: 12px; }
+.squad-table tbody td { height: 59px; padding: 7px 12px; font-size: 12px; }
+.shirt-number { font-size: 17px !important; }
+.player-cell { gap: 11px; }
+.player-cell strong { font-size: 13px; }
+.player-cell span { font-size: 10px; }
+.player-portrait, .portrait-placeholder { width: 38px; height: 43px; border-radius: 4px; }
+.portrait-placeholder { font-size: 11px; box-shadow: inset 0 0 0 1px rgba(143, 16, 45, 0.05); }
+.position-chip { min-width: 38px; padding: 5px 9px; border-radius: 4px; font-size: 11px; }
+.form-strip { gap: 4px; }
+.form-strip span, .form-strip i { width: 30px; height: 23px; font-size: 9px; }
+.data-disclaimer { margin-top: 11px; font-size: 11px; }
+
+.schedule-panel-header { min-height: 76px; padding: 14px 18px; }
+.schedule-panel-header span, .competition-kicker, .competition-card-header span, .league-table-heading > div:first-child > span { font-size: 10px; }
+.schedule-panel-header h2 { font-size: 22px; }
+.month-controls button { width: 38px; height: 38px; border-radius: 5px; }
+.calendar-weekdays span { padding: 11px 10px; font-size: 10px; }
+.calendar-day { min-height: 132px; padding: 9px; }
+.calendar-date { font-size: 12px; }
+.calendar-fixture { min-height: 82px; gap: 6px; padding: 8px; border-radius: 5px; }
+.calendar-fixture > span:first-child { font-size: 9px; }
+.calendar-opponent { width: 100%; display: flex !important; align-items: center; gap: 7px; min-width: 0; color: inherit !important; }
+.calendar-opponent strong { min-width: 0; font-size: 11px; }
+.calendar-fixture small { font-size: 10px; }
+.fixture-header-actions > strong, .table-status strong { font-size: 10px; }
+.selected-fixture { padding: 18px 20px 20px; }
+.selected-fixture-topline { font-size: 10px; }
+.selected-fixture-teams { grid-template-columns: minmax(0, 1fr) 104px minmax(0, 1fr); margin: 20px 0 18px; }
+.selected-team { min-width: 0; display: flex; align-items: center; gap: 12px; }
+.selected-team strong { font-size: 17px; line-height: 1.25; }
+.selected-team.away-team { flex-direction: row-reverse; text-align: right; }
+.kickoff { font-size: 33px; }
+.kickoff small { font-size: 10px; }
+.selected-fixture-meta { font-size: 11px; }
+.fixture-row { min-height: 72px; grid-template-columns: 52px 34px minmax(0, 1fr) auto 18px; gap: 12px; padding: 9px 13px; }
+.fixture-date strong { font-size: 26px; }
+.fixture-date small, .fixture-opponent small { font-size: 9px; }
+.fixture-opponent strong { font-size: 13px; }
+.fixture-time { font-size: 12px; }
+.fixture-source { padding: 12px 16px; }
+.fixture-source div, .fixture-source a { font-size: 10px; }
+
+.opponent-badge { width: 38px; height: 42px; flex: 0 0 auto; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #3c3d42, #202125); border: 1px solid #55565b; border-radius: 7px 7px 11px 11px; box-shadow: inset 0 -3px 0 #8f102d, 0 4px 10px rgba(0, 0, 0, 0.18); font-size: 10px; font-weight: 900; letter-spacing: 0.02em; }
+.opponent-badge.compact { width: 28px; height: 31px; border-radius: 5px 5px 8px 8px; font-size: 8px; box-shadow: inset 0 -2px 0 #8f102d; }
+.selected-fixture .club-mark.small { width: 38px; height: 43px; }
+
+.competition-toolbar { min-height: 98px; padding: 17px 22px; }
+.competition-toolbar .competition-identity h1 { font-size: 30px; }
+.competition-toolbar .competition-identity p, .competition-identity p { font-size: 12px; }
+.competition-toolbar .competition-season > strong { font-size: 16px; }
+.league-table-heading { min-height: 72px; padding: 12px 18px; }
+.league-table-heading h2 { font-size: 20px; }
+.table-status span { font-size: 11px; }
+.competition-table thead th { height: 40px; font-size: 10px; }
+.competition-table tbody td { height: 47px; font-size: 12px; }
+.competition-club-cell { gap: 11px; }
+.competition-club-cell strong { font-size: 12px; }
+.competition-club-cell small { margin-top: 2px; font-size: 8px; }
+.competition-table .points-cell { font-size: 14px; }
+.standings-form i { width: 20px; height: 20px; font-size: 8px; }
+.league-table-note { padding: 10px 16px; font-size: 11px; }
+.competition-metrics span, .competition-card-header > strong { font-size: 10px; }
+.competition-metrics small { font-size: 11px; }
+.competition-card-header { min-height: 70px; padding: 13px 16px; }
+.competition-card-header h2 { font-size: 18px; }
+.matchday-row { min-height: 74px; grid-template-columns: 46px 30px minmax(0, 1fr) auto 16px; gap: 10px; padding: 9px 11px; }
+.matchday-number { height: 46px; font-size: 20px; }
+.matchday-number small, .matchday-opponent small, .matchday-date small { font-size: 8px; }
+.matchday-opponent strong { font-size: 11px; }
+.matchday-date { font-size: 10px; }
+.coverage-list > div { min-height: 46px; }
+.coverage-list span { font-size: 11px; }
+.coverage-list strong { font-size: 9px; }
+
+.record-sheet { width: min(760px, 96vw) !important; max-width: 760px !important; }
+.record-kicker > span, .record-header [data-slot="sheet-description"] { font-size: 11px; }
+.portrait-placeholder.large { position: relative; justify-content: center; gap: 5px; background: radial-gradient(circle at 50% 24%, #4a2932 0, #292a2e 47%, #1d1e21 100%); }
+.portrait-placeholder.large::before { content: ""; position: absolute; inset: 10px; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 3px; }
+.portrait-placeholder.large .portrait-position { position: relative; z-index: 1; color: #d1778c; font-size: 13px; font-weight: 900; letter-spacing: 0.14em; }
+.portrait-placeholder.large > strong { position: relative; z-index: 1; color: white; font-family: "Arial Narrow", Impact, sans-serif; font-size: 58px; font-weight: 500; line-height: 1; }
+.portrait-placeholder.large small { position: absolute; z-index: 1; bottom: 0; font-size: 9px; }
+.identity-chips span, .section-heading h3, .detail-line > span:first-child, .detail-line strong, .alias-list span, .source-card strong, .status-badge { font-size: 11px; }
+.section-heading > span, .performance-grid span, .detail-form-row > span, .source-card span, .source-card a { font-size: 9px; }
+.performance-grid article { min-height: 78px; }
+.detail-line { min-height: 46px; padding: 9px 11px; }
+.source-card { min-height: 112px; padding: 12px; }
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 210px minmax(0, 1fr); }
+  .matchday-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  :root { --player-width: 214px; --number-width: 58px; }
+  .topbar { height: 58px; padding-inline: 14px; }
+  .mobile-brand { font-size: 13px; }
+  .mobile-nav button { padding: 13px 13px 10px; font-size: 12px; }
+  .workspace-body { padding: 10px 8px 14px; }
+  .data-panel, .schedule-panel, .competition-view { border-radius: 6px; }
+  .table-meta { min-height: 58px; flex-direction: row; align-items: center; padding: 10px 12px; }
+  .squad-summary { gap: 7px; }
+  .player-count strong { font-size: 22px; }
+  .player-count small, .season-pill { font-size: 9px; }
+  .cutoff-label { display: none; }
+  .table-navigator { grid-template-columns: 32px minmax(120px, 1fr) 32px; }
+  .squad-table tbody td { font-size: 12px; }
+  .calendar-day { min-height: 96px; padding: 6px; }
+  .calendar-fixture { min-height: 64px; padding: 6px; }
+  .calendar-opponent .opponent-badge { display: none; }
+  .calendar-opponent strong { font-size: 9px; }
+  .selected-fixture-teams { grid-template-columns: minmax(0, 1fr) 82px minmax(0, 1fr); gap: 8px; }
+  .selected-team { flex-direction: column; gap: 6px; text-align: center; }
+  .selected-team.away-team { flex-direction: column; text-align: center; }
+  .selected-team strong { font-size: 12px; }
+  .kickoff { font-size: 26px; }
+  .competition-table tbody td { font-size: 11px; }
+  .record-header [data-slot="sheet-title"] { font-size: 30px; }
+  .identity-chips span, .section-heading h3, .detail-line > span:first-child, .detail-line strong { font-size: 11px; }
+}
+
+@media (max-width: 470px) {
+  .fixture-row { grid-template-columns: 44px 28px minmax(0, 1fr) auto; }
+  .fixture-row > svg { display: none; }
+  .fixture-time { font-size: 11px; }
+  .competition-toolbar { min-height: 0; }
+  .record-hero { grid-template-columns: 110px minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
