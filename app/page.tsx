@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Award,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
@@ -18,6 +19,8 @@ import {
   ImageOff,
   MapPin,
   ShieldCheck,
+  Star,
+  Target,
   Trophy,
   UserRound,
   UsersRound,
@@ -247,6 +250,10 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
   return (
     <section className={`schedule-single-view ${mode}-page`} aria-label={mode === "calendar" ? "Team calendar" : "Fixture schedule"}>
       {mode === "calendar" ? <article className="schedule-panel calendar-panel">
+        <div className="calendar-matchday-hero">
+          <SelectedFixtureCard fixture={selectedFixture} />
+          <FixtureSourceFooter />
+        </div>
         <header className="schedule-panel-header">
           <div><span>TEAM CALENDAR</span><h2>{calendarMonthNames[visibleMonth]} 2026</h2></div>
           <div className="month-controls">
@@ -273,36 +280,57 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
             );
           })}
         </div>
-        <SelectedFixtureCard fixture={selectedFixture} />
-        <FixtureSourceFooter />
       </article> : <article className="schedule-panel fixtures-panel">
         <header className="schedule-panel-header fixture-title-row">
-          <div><span>FIXTURE SCHEDULE</span><h2>{calendarMonthNames[visibleMonth]} fixtures</h2></div>
+          <div><span>MATCH CENTRE</span><h2>2026/27 fixture programme</h2></div>
           <div className="fixture-header-actions">
-            <strong>{monthFixtures.length} MATCHES</strong>
-            <div className="month-controls">
-              <button aria-label="Previous month" disabled={visibleMonth === 8} onClick={() => changeMonth(-1)} type="button"><ArrowLeft size={16} /></button>
-              <button aria-label="Next month" disabled={visibleMonth === 11} onClick={() => changeMonth(1)} type="button"><ArrowRight size={16} /></button>
-            </div>
+            <strong>{fixtures.length} MATCHDAYS · FIRST LEG</strong>
           </div>
         </header>
 
-        <SelectedFixtureCard fixture={selectedFixture} />
+        <div className="fixture-workbench">
+          <div className="fixture-timeline" aria-label="Full fixture list">
+            {[8, 9, 10, 11].map((month) => {
+              const groupedFixtures = fixtures.filter((fixture) => fixtureDateParts(fixture).month === month);
+              if (!groupedFixtures.length) return null;
+              return <section className="fixture-month-group" key={month}>
+                <header><strong>{calendarMonthNames[month]} 2026</strong><span>{groupedFixtures.length} fixtures</span></header>
+                {groupedFixtures.map((fixture) => {
+                  const parts = fixtureDateParts(fixture);
+                  const active = fixture.id === selectedFixtureId;
+                  const homeTeam = fixture.homeAway === "H" ? "Police Tero FC" : fixture.opponent;
+                  const awayTeam = fixture.homeAway === "H" ? fixture.opponent : "Police Tero FC";
+                  return (
+                    <button aria-pressed={active} className={`fixture-centre-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={() => selectFixture(fixture)} type="button">
+                      <span className="fixture-md">MD {String(fixture.matchday).padStart(2, "0")}</span>
+                      <span className="fixture-date-block"><strong>{parts.day}</strong><small>{parts.weekday.toUpperCase()}</small></span>
+                      <span className="fixture-clubs">
+                        <span><ClubBadge compact name={homeTeam} /><strong>{homeTeam}</strong></span>
+                        <span><ClubBadge compact name={awayTeam} /><strong>{awayTeam}</strong></span>
+                      </span>
+                      <span className="fixture-kickoff"><strong>{fixture.time}</strong><small>UPCOMING</small></span>
+                      <span className="fixture-ground">{fixture.homeAway === "H" ? "HOME" : "AWAY"}</span>
+                      <ChevronRight aria-hidden="true" size={17} />
+                    </button>
+                  );
+                })}
+              </section>;
+            })}
+          </div>
 
-        <div className="fixture-list" aria-label={`${calendarMonthNames[visibleMonth]} fixture list`}>
-          {monthFixtures.map((fixture) => {
-            const parts = fixtureDateParts(fixture);
-            const active = fixture.id === selectedFixtureId;
-            return (
-              <button aria-pressed={active} className={`fixture-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={() => selectFixture(fixture)} type="button">
-                <span className="fixture-date"><strong>{parts.day}</strong><small>{parts.weekday.toUpperCase()}</small></span>
-                <ClubBadge compact name={fixture.opponent} />
-                <span className="fixture-opponent"><small>MD {fixture.matchday} · {fixture.homeAway === "H" ? "HOME" : "AWAY"}</small><strong>{fixture.opponent}</strong></span>
-                <span className="fixture-time"><Clock3 size={13} />{fixture.time}</span>
-                <ChevronRight aria-hidden="true" size={16} />
-              </button>
-            );
-          })}
+          <aside className="fixture-inspector" aria-label="Selected fixture details">
+            <SelectedFixtureCard fixture={selectedFixture} />
+            <div className="fixture-brief">
+              <header><span>FIXTURE BRIEF</span><strong>Operational details</strong></header>
+              <dl>
+                <div><dt>Date</dt><dd>{formatDate(selectedFixture.date)}</dd></div>
+                <div><dt>Kick-off</dt><dd>{selectedFixture.time}</dd></div>
+                <div><dt>Venue</dt><dd>{selectedFixture.venue ?? "Pending source verification"}</dd></div>
+                <div><dt>Round</dt><dd>Matchday {selectedFixture.matchday}</dd></div>
+              </dl>
+              <p><ShieldCheck size={14} /> Schedule verified. Result, line-up and match statistics will appear here after the fixture is played and source-checked.</p>
+            </div>
+          </aside>
         </div>
 
         <FixtureSourceFooter />
@@ -312,13 +340,18 @@ function ScheduleView({ mode }: { mode: "calendar" | "fixtures" }) {
 }
 
 function CompetitionView() {
-  const [selectedFixtureId, setSelectedFixtureId] = useState(fixtures[0].id);
-  const selectedFixture = fixtures.find((fixture) => fixture.id === selectedFixtureId) ?? fixtures[0];
-  const homeFixtures = fixtures.filter((fixture) => fixture.homeAway === "H").length;
-  const awayFixtures = fixtures.length - homeFixtures;
+  const [leaderMetric, setLeaderMetric] = useState<"goals" | "assists" | "rating">("goals");
   const standingTeams = ["Police Tero FC", ...fixtures.map((fixture) => fixture.opponent)]
     .filter((club, index, clubs) => clubs.indexOf(club) === index)
     .sort((a, b) => a === "Police Tero FC" ? -1 : b === "Police Tero FC" ? 1 : a.localeCompare(b));
+  const leaderRows = [...squad]
+    .sort((a, b) => {
+      const aValue = leaderMetric === "rating" ? a.averageRating ?? -1 : getStat(a, leaderMetric) ?? -1;
+      const bValue = leaderMetric === "rating" ? b.averageRating ?? -1 : getStat(b, leaderMetric) ?? -1;
+      return bValue - aValue || a.name.localeCompare(b.name);
+    })
+    .slice(0, 7);
+  const teamOfWeekSlots = ["GK", "LB", "CB", "CB", "RB", "CM", "CM", "AM", "LW", "ST", "RW"];
 
   return (
     <section className="competition-view" aria-label="Competition overview">
@@ -381,63 +414,61 @@ function CompetitionView() {
         <footer className="league-table-note"><ShieldCheck size={14} /><span>All 18 participating clubs are loaded. Statistics remain 0 until a result is source-verified.</span></footer>
       </article>
 
-      <div className="competition-metrics" aria-label="Competition schedule summary">
-        <article><span>SCHEDULE LOADED</span><strong>{fixtures.length}</strong><small>Matchdays</small></article>
-        <article><span>HOME</span><strong>{homeFixtures}</strong><small>Fixtures</small></article>
-        <article><span>AWAY</span><strong>{awayFixtures}</strong><small>Fixtures</small></article>
-        <article><span>DATE WINDOW</span><strong>06 SEP</strong><small>to 25 Dec 2026</small></article>
-      </div>
+      <section className="performance-hub" aria-label="Player performance centre">
+        <header className="performance-hub-heading">
+          <div><span>PLAYER PERFORMANCE CENTRE</span><h2>Competition leaders &amp; Team of the Week</h2></div>
+          <p><ShieldCheck size={14} /> Statistics activate only after source-verified match data is loaded.</p>
+        </header>
 
-      <div className="competition-layout">
-        <article className="competition-card matchday-card">
-          <header className="competition-card-header">
-            <div><span>COMPETITION SCHEDULE</span><h2>Matchday coverage</h2></div>
-            <strong>FIRST LEG · MD 01–17</strong>
-          </header>
-          <div className="matchday-list">
-            {fixtures.map((fixture) => {
-              const parts = fixtureDateParts(fixture);
-              const active = fixture.id === selectedFixtureId;
-              return (
-                <button
-                  aria-pressed={active}
-                  className={`matchday-row${active ? " active" : ""}`}
-                  key={fixture.id}
-                  onClick={() => setSelectedFixtureId(fixture.id)}
-                  type="button"
-                >
-                  <span className="matchday-number"><small>MD</small>{String(fixture.matchday).padStart(2, "0")}</span>
-                  <ClubBadge compact name={fixture.opponent} />
-                  <span className="matchday-opponent"><small>{fixture.homeAway === "H" ? "HOME" : "AWAY"}</small><strong>{fixture.opponent}</strong></span>
-                  <span className="matchday-date">{parts.day} {calendarMonthNames[parts.month].slice(0, 3)}<small>{fixture.time}</small></span>
-                  <ChevronRight size={15} />
-                </button>
-              );
-            })}
-          </div>
-        </article>
-
-        <aside className="competition-sidebar">
-          <article className="competition-card selected-matchday-card">
-            <header className="competition-card-header compact">
-              <div><span>SELECTED MATCHDAY</span><h2>MD {selectedFixture.matchday}</h2></div>
+        <div className="performance-layout">
+          <article className="leaderboard-card">
+            <header className="leaderboard-header">
+              <div><span>POLICE TERO PLAYER RANKINGS</span><h3>Stat leaders</h3></div>
+              <div className="leader-tabs" role="group" aria-label="Choose player ranking">
+                {(["goals", "assists", "rating"] as const).map((metric) => (
+                  <button aria-pressed={leaderMetric === metric} className={leaderMetric === metric ? "active" : ""} key={metric} onClick={() => setLeaderMetric(metric)} type="button">
+                    {metric === "goals" ? "GOALS" : metric === "assists" ? "ASSISTS" : "AVG RATING"}
+                  </button>
+                ))}
+              </div>
             </header>
-            <SelectedFixtureCard fixture={selectedFixture} />
-          </article>
-
-          <article className="competition-card coverage-card">
-            <header className="competition-card-header compact">
-              <div><span>DATA READINESS</span><h2>Competition coverage</h2></div>
-            </header>
-            <div className="coverage-list">
-              <div><span><ShieldCheck size={14} />Schedule</span><strong className="ready">VERIFIED</strong></div>
-              <div><span><Database size={14} />Results</span><strong>PENDING</strong></div>
-              <div><span><BarChart3 size={14} />Standings</span><strong className="ready">PRE-SEASON</strong></div>
-              <div><span><UserRound size={14} />Player stats</span><strong>PENDING</strong></div>
+            <div className="leaderboard-columns" aria-hidden="true"><span>RANK</span><span>PLAYER</span><span>POS</span><span>APPS</span><span>{leaderMetric === "rating" ? "RATING" : leaderMetric.toUpperCase()}</span></div>
+            <div className="leaderboard-rows">
+              {leaderRows.map((player) => {
+                const metricValue = leaderMetric === "rating" ? player.averageRating : getStat(player, leaderMetric);
+                return <div className="leaderboard-row" key={player.id}>
+                  <span className="leader-rank">—</span>
+                  <span className="leader-player"><PlayerPortrait player={player} /><span><strong>{player.name}</strong><small>{player.nationality}</small></span></span>
+                  <span className="leader-position">{player.positionCode ?? "—"}</span>
+                  <span>{getStat(player, "appearances") ?? "—"}</span>
+                  <strong className="leader-value">{metricValue ?? "—"}</strong>
+                </div>;
+              })}
             </div>
+            <footer><BarChart3 size={14} /><span>Pre-season: goals and assists are tied at 0; ratings require match-event data.</span></footer>
           </article>
-        </aside>
-      </div>
+
+          <article className="totw-card">
+            <header>
+              <div><span>MATCHDAY XI</span><h3>Team of the Week</h3></div>
+              <strong><Award size={14} /> 4–3–3</strong>
+            </header>
+            <div className="totw-pitch" aria-label="Team of the Week awaiting match data">
+              <div className="pitch-line pitch-line-top" />
+              <div className="pitch-circle" />
+              {teamOfWeekSlots.map((position, index) => <span className={`totw-slot slot-${index + 1}`} key={`${position}-${index}`}><i><UserRound size={14} /></i><strong>{position}</strong><small>TBD</small></span>)}
+            </div>
+            <div className="totw-lock"><Star size={15} /><div><strong>Unlocks after Matchday 1</strong><span>The XI will be selected from verified player ratings—not editorial guesswork.</span></div></div>
+          </article>
+        </div>
+
+        <div className="performance-signals">
+          <article><Target size={18} /><span><small>GOALS RECORDED</small><strong>0</strong></span></article>
+          <article><Award size={18} /><span><small>ASSISTS RECORDED</small><strong>0</strong></span></article>
+          <article><Star size={18} /><span><small>RATED PLAYERS</small><strong>0 / {squad.length}</strong></span></article>
+          <article><UserRound size={18} /><span><small>TEAM OF THE WEEK</small><strong>PENDING</strong></span></article>
+        </div>
+      </section>
 
       <FixtureSourceFooter />
     </section>
