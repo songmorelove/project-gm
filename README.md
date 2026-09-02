@@ -1,6 +1,12 @@
-# vinext-starter
+# Project GM
 
-A clean full-stack starter running on
+Project GM is a Football Department Operating System. The approved engineering baseline preserves ChatGPT Sites production version 14 and is governed by `AGENTS.md` and the locked architecture in `docs/PROJECT_GM_ARCHITECTURE_V1.md`.
+
+Start with [the development baseline](docs/DEVELOPMENT_BASELINE.md) for exact Linux and Windows install, development, build, lint, and test commands. Architecture and data-boundary decisions are documented under `docs/`.
+
+## Recovered runtime
+
+The recovered application runs on
 [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
 Drizzle support.
 
