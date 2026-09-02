@@ -42,9 +42,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Slider } from "@/components/ui/slider";
-import { Fixture, fixtures, fixtureSource } from "./fixture-data";
-import { DataStatus, SquadPlayer, squad, squadSeason } from "./squad-data";
+import { projectGmQueries } from "@/application/static-application";
+import type { DataStatus, Fixture, SquadPlayer } from "@/application/contracts";
 import { TacticsView } from "./tactics";
+
+const squad = projectGmQueries.getSquad();
+const squadSeason = projectGmQueries.getSquadSeason();
+const fixtures = projectGmQueries.getFixtures();
+const fixtureSource = projectGmQueries.getFixtureSource();
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
 const policeTeroCrestUrl = "/assets/clubs/police-tero.png";
@@ -539,7 +544,7 @@ export default function Home() {
     const [viewPart, playerId] = window.location.hash.replace(/^#/, "").split("/");
     const nextView = navItems.some((item) => item.view === viewPart) ? viewPart as AppView : "squad";
     setActiveView(nextView);
-    setSelectedPlayer(nextView === "squad" && playerId ? squad.find((player) => player.id === playerId) ?? null : null);
+    setSelectedPlayer(nextView === "squad" && playerId ? projectGmQueries.getPlayer(playerId) : null);
   }
 
   function getTableScroller() {
