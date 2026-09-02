@@ -12,7 +12,14 @@ import {
   UsersRound,
 } from "lucide-react";
 
-import type { SquadPlayer } from "./squad-data";
+import type {
+  FormationName,
+  SquadPlayer,
+  Tactic,
+  TacticPhase,
+  TacticPhaseFormations,
+  TacticPlacements,
+} from "@/application/contracts";
 
 const STORAGE_KEY = "project-gm-master-tactic-v1";
 
@@ -24,28 +31,11 @@ const tacticalPhases = [
   { id: "possession-lost", label: "Possession Lost", short: "Transition −" },
 ] as const;
 
-type TacticPhase = (typeof tacticalPhases)[number]["id"];
-type FormationName = "4-3-3" | "4-2-3-1" | "4-4-2" | "3-4-3" | "3-5-2" | "4-1-4-1";
-
 type SlotTemplate = {
   id: string;
   role: string;
   x: number;
   y: number;
-};
-
-type PhasePlacements = Record<TacticPhase, Record<string, string | null>>;
-type PhaseFormations = Record<TacticPhase, FormationName>;
-
-type SavedTactic = {
-  version: 1;
-  name: string;
-  baseFormation: FormationName;
-  phaseFormations: PhaseFormations;
-  placements: PhasePlacements;
-  xiPlayerIds: string[];
-  benchPlayerIds: string[];
-  lastEdited: string;
 };
 
 const formationNames: FormationName[] = ["4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "3-5-2", "4-1-4-1"];
@@ -131,7 +121,7 @@ const formations: Record<FormationName, SlotTemplate[]> = {
   ],
 };
 
-const defaultPhaseFormations: PhaseFormations = {
+const defaultPhaseFormations: TacticPhaseFormations = {
   formation: "4-3-3",
   "in-possession": "4-3-3",
   "out-of-possession": "4-3-3",
@@ -139,10 +129,10 @@ const defaultPhaseFormations: PhaseFormations = {
   "possession-lost": "4-3-3",
 };
 
-function createEmptyPlacements(phaseFormations: PhaseFormations): PhasePlacements {
+function createEmptyPlacements(phaseFormations: TacticPhaseFormations): TacticPlacements {
   return Object.fromEntries(
     tacticalPhases.map((phase) => [phase.id, Object.fromEntries(formations[phaseFormations[phase.id]].map((slot) => [slot.id, null]))]),
-  ) as PhasePlacements;
+  ) as TacticPlacements;
 }
 
 function playerInitials(name: string) {
@@ -160,9 +150,9 @@ function formatLastEdited(value: string | null) {
   }).format(new Date(value));
 }
 
-function isSavedTactic(value: unknown): value is SavedTactic {
+function isSavedTactic(value: unknown): value is Tactic {
   if (!value || typeof value !== "object") return false;
-  const candidate = value as Partial<SavedTactic>;
+  const candidate = value as Partial<Tactic>;
   return candidate.version === 1 && typeof candidate.name === "string" && Array.isArray(candidate.xiPlayerIds) && Array.isArray(candidate.benchPlayerIds);
 }
 
@@ -197,12 +187,12 @@ function SquadPlayerCard({ player, selected, onSelect, onPointerDown }: {
   );
 }
 
-export function TacticsView({ squad }: { squad: SquadPlayer[] }) {
+export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   const [activePhase, setActivePhase] = useState<TacticPhase>("formation");
   const [tacticName, setTacticName] = useState("Untitled Master Tactic");
   const [baseFormation, setBaseFormation] = useState<FormationName>("4-3-3");
-  const [phaseFormations, setPhaseFormations] = useState<PhaseFormations>(defaultPhaseFormations);
-  const [placements, setPlacements] = useState<PhasePlacements>(() => createEmptyPlacements(defaultPhaseFormations));
+  const [phaseFormations, setPhaseFormations] = useState<TacticPhaseFormations>(defaultPhaseFormations);
+  const [placements, setPlacements] = useState<TacticPlacements>(() => createEmptyPlacements(defaultPhaseFormations));
   const [xiPlayerIds, setXiPlayerIds] = useState<string[]>([]);
   const [benchPlayerIds, setBenchPlayerIds] = useState<string[]>([]);
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
@@ -314,7 +304,7 @@ export function TacticsView({ squad }: { squad: SquadPlayer[] }) {
   function replaceAcrossPhases(oldPlayerId: string, newPlayerId: string) {
     setPlacements((current) => Object.fromEntries(
       tacticalPhases.map((phase) => [phase.id, Object.fromEntries(Object.entries(current[phase.id]).map(([slotId, playerId]) => [slotId, playerId === oldPlayerId ? newPlayerId : playerId]))]),
-    ) as PhasePlacements);
+    ) as TacticPlacements);
   }
 
   function addToOtherPhase(playerId: string) {
@@ -323,7 +313,7 @@ export function TacticsView({ squad }: { squad: SquadPlayer[] }) {
       const phaseSlots = formations[phaseFormations[phase.id]];
       const firstEmpty = phaseSlots.find((slot) => !current[phase.id][slot.id]);
       return [phase.id, firstEmpty ? { ...current[phase.id], [firstEmpty.id]: playerId } : current[phase.id]];
-    })) as PhasePlacements);
+    })) as TacticPlacements);
   }
 
   function placePlayer(playerId: string, targetSlotId: string) {
@@ -371,7 +361,7 @@ export function TacticsView({ squad }: { squad: SquadPlayer[] }) {
   function moveToBench(playerId: string) {
     if (!playerMap.has(playerId)) return;
     setXiPlayerIds((current) => current.filter((id) => id !== playerId));
-    setPlacements((current) => Object.fromEntries(tacticalPhases.map((phase) => [phase.id, Object.fromEntries(Object.entries(current[phase.id]).map(([slotId, id]) => [slotId, id === playerId ? null : id]))])) as PhasePlacements);
+    setPlacements((current) => Object.fromEntries(tacticalPhases.map((phase) => [phase.id, Object.fromEntries(Object.entries(current[phase.id]).map(([slotId, id]) => [slotId, id === playerId ? null : id]))])) as TacticPlacements);
     setBenchPlayerIds((current) => current.includes(playerId) ? current : [...current, playerId]);
     setSelectedPlayerId(null);
   }
@@ -379,7 +369,7 @@ export function TacticsView({ squad }: { squad: SquadPlayer[] }) {
   function moveToRemaining(playerId: string) {
     setXiPlayerIds((current) => current.filter((id) => id !== playerId));
     setBenchPlayerIds((current) => current.filter((id) => id !== playerId));
-    setPlacements((current) => Object.fromEntries(tacticalPhases.map((phase) => [phase.id, Object.fromEntries(Object.entries(current[phase.id]).map(([slotId, id]) => [slotId, id === playerId ? null : id]))])) as PhasePlacements);
+    setPlacements((current) => Object.fromEntries(tacticalPhases.map((phase) => [phase.id, Object.fromEntries(Object.entries(current[phase.id]).map(([slotId, id]) => [slotId, id === playerId ? null : id]))])) as TacticPlacements);
     setSelectedPlayerId(null);
   }
 
@@ -418,7 +408,7 @@ export function TacticsView({ squad }: { squad: SquadPlayer[] }) {
 
   function saveTactic() {
     const editedAt = new Date().toISOString();
-    const payload: SavedTactic = {
+    const payload: Tactic = {
       version: 1,
       name: tacticName.trim() || "Untitled Master Tactic",
       baseFormation,

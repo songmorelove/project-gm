@@ -1,11 +1,14 @@
 # ADR 001 — Backend and Runtime Direction
 
-Status: Proposed / advisory
+Status: APPROVED
 
 Date: 2 September 2026
 
 Decision owner: Product Owner
-Scope: Architecture recommendation only; no infrastructure or backend is implemented by ENG-002.
+
+Provider selection: OPEN
+
+Scope: The target direction is approved. No infrastructure provider, backend implementation, or database implementation is approved by this decision.
 
 ## CONTEXT
 
@@ -137,4 +140,4 @@ raw → staging → canonical + provenance/audit
 - Multi-club/tenant assumptions; v1.0 should not add multi-tenancy without Product Owner approval
 - Approved external data sources, licensing, ingestion frequency, and source-specific validation rules
 
-No recommendation in this ADR is approved for implementation until the Product Owner accepts it and authorizes a subsequent engineering ticket.
+The Product Owner approved Option C as the target direction for ENG-003. Provider selection and implementation remain subject to separate approval.

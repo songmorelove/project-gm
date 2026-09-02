@@ -1,52 +1,15 @@
-export type DataStatus = "Verified" | "Public" | "Unknown";
+import type { SquadPlayer, SquadSeason } from "@/application/contracts";
 
-export type SquadPlayer = {
-  id: string;
-  name: string;
-  fullName: string;
-  aliases: string[];
-  shirtNumber: number | null;
-  positionCode: string | null;
-  sourcePosition: string;
-  positionStatus: DataStatus;
-  nationality: string;
-  secondNationality: string | null;
-  dateOfBirth: string | null;
-  heightCm: number | null;
-  preferredFoot: string;
-  squadStatus: string;
-  squadDataStatus: DataStatus;
-  squadSourceName: string | null;
-  squadSourceUrl: string | null;
-  shirtNumberStatus: DataStatus;
-  loanStatus: string;
-  parentClub: string | null;
-  registrationStatus: string;
-  joinDate: string | null;
-  contractEnd: string | null;
-  contractStatus: string;
-  contractDataStatus: DataStatus;
-  contractSourceName: string | null;
-  contractSourceUrl: string | null;
-  lastUpdatedAt: string;
-  photoUrl?: string | null;
-  salary?: number | null;
-  appearances?: number | null;
-  substituteAppearances?: number | null;
-  goals?: number | null;
-  assists?: number | null;
-  averageRating?: number | null;
-  recentForm?: Array<number | null>;
-};
+export type { DataStatus, SquadPlayer } from "@/application/contracts";
 
-export const squadSeason = {
+export const squadSeason: SquadSeason = {
   label: "2026/27",
   cutoff: "26 Aug 2026",
   competitiveMatchesPlayed: 0,
   statsSourceName: "Transfermarkt — Police Tero FC 2026/27",
   statsSourceUrl:
     "https://www.transfermarkt.us/police-tero-fc/kader/verein/6726/saison_id/2026/plus/1",
-} as const;
+};
 
 export const squad: SquadPlayer[] = [
   {
