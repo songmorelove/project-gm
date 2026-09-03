@@ -1,6 +1,6 @@
 # ADR 003 — Infrastructure Provider Recommendation
 
-Status: PROPOSED — Product Owner approval required
+Status: ACCEPTED — validated by ENG-005 on 4 September 2026
 
 Date: 3 September 2026
 
@@ -53,6 +53,12 @@ Scores are 1 (poor) to 5 (strong). The weighted total is out of 5 and uses the a
 | **Weighted total / 5** | **100%** | **4.05** | **3.90** | **4.30** |
 
 The hybrid option loses one point on security because Render-to-Supabase traffic does not use a shared private network, and one on portability because Auth and Storage policy behavior are Supabase-specific. It still wins because those controls are centralized behind adapters instead of being rebuilt by a solo founder.
+
+## ENG-005 VALIDATION EVIDENCE
+
+ENG-005 validated the recommendation in isolated non-production resources. The conventional Next.js application deployed on Render Singapore; Render reached Supabase Singapore over TLS; Auth, RLS, private Storage, signed access, and object-deletion invalidation passed; and a Python Render Workflow proved success, automatic retry, terminal failure, logs, and run history. Twelve warm cross-provider requests returned HTTP 200 with 169.20 ms p50 total latency and 37.21 ms p50 database latency.
+
+The recommendation remains accepted with one release blocker: the Supabase Free validation plan has no managed backups, so an isolated restore could not be proved without a separate recovery target or paid plan. Production provisioning must include the recovery exercise defined in `BACKUP_RECOVERY_VALIDATION_V1.md`.
 
 ## MATERIAL TRADE-OFFS
 
