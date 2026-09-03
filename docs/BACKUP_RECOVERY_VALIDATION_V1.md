@@ -1,6 +1,6 @@
 # Project GM Backup and Recovery Validation V1
 
-Status: PROVIDER CAPABILITY CONFIRMED; ISOLATED RESTORE BLOCKED ON VALIDATION PLAN
+Status: MANDATORY PRODUCTION RELEASE GATE; does not block DEV Data Foundation work
 
 Validation date: 4 September 2026
 
@@ -8,7 +8,9 @@ Validation date: 4 September 2026
 
 The Supabase dashboard for `project-gm-validation` states that the Free plan does not include project backups and offers scheduled backups only after upgrading to Pro. Supabase's official documentation recommends regular off-site logical exports for Free projects. It also states that database backups do not contain Storage objects.
 
-No restore was run against the validation project because an in-place restore is destructive. No second isolated target project or paid backup capability was authorized, so ENG-005 cannot claim an end-to-end restore pass.
+No restore was run against the validation project because an in-place restore is destructive. No second isolated target project or paid backup capability was authorized, so ENG-005 cannot claim an end-to-end restore pass. The Product Owner approved continued DEV Data Foundation work with this limitation, but production release and the use of real private/internal club data in production remain blocked until the isolated recovery exercise passes.
+
+No production provider spending or production infrastructure is authorized by this decision.
 
 ## Required production controls
 

@@ -1,6 +1,6 @@
 # ENG-005 — Non-Production Infrastructure Validation
 
-Status: COMPLETE WITH RECOVERY LIMITATION
+Status: APPROVED — Product Owner approval recorded 4 September 2026
 
 Validation date: 4 September 2026
 
@@ -74,15 +74,16 @@ The Node test runner emitted a non-failing local diagnostic that port `24678` wa
 - The Storage bucket remained private; signed access worked and object deletion invalidated access.
 - Only disposable ENG-005 records were used.
 
-## Recovery limitation
+## Production Release Gate — recovery
 
-The Supabase dashboard confirms that the Free plan does not include project backups. A real restore into the same project would be destructive, and no second isolated restore project or paid backup capability was authorized. Therefore ENG-005 did not claim an isolated restore pass. See `BACKUP_RECOVERY_VALIDATION_V1.md` for the required production gate.
+The Supabase dashboard confirms that the Free plan does not include project backups. A real restore into the same project would be destructive, and no second isolated restore project or paid backup capability was authorized. Therefore ENG-005 did not claim an isolated restore pass. This does not block DEV Data Foundation work, but it is a mandatory Production Release Gate. No real private/internal club data may be placed into production until the recovery exercise in `BACKUP_RECOVERY_VALIDATION_V1.md` passes.
 
 ## Runtime observations
 
 - Render used Python 3.14.3 for the Python validation resources.
 - Render selected Node 26.8.1 because `package.json` declares `>=22.13.0`. Production should pin an exact supported Node major after ENG-006 compatibility confirmation.
 - Free Render web services spin down when idle and are suitable only for validation, not production.
+- No production provider spending or production infrastructure is authorized by ENG-005 approval.
 
 ## Cost result
 

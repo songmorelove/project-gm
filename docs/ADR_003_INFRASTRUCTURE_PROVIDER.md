@@ -58,7 +58,7 @@ The hybrid option loses one point on security because Render-to-Supabase traffic
 
 ENG-005 validated the recommendation in isolated non-production resources. The conventional Next.js application deployed on Render Singapore; Render reached Supabase Singapore over TLS; Auth, RLS, private Storage, signed access, and object-deletion invalidation passed; and a Python Render Workflow proved success, automatic retry, terminal failure, logs, and run history. Twelve warm cross-provider requests returned HTTP 200 with 169.20 ms p50 total latency and 37.21 ms p50 database latency.
 
-The recommendation remains accepted with one release blocker: the Supabase Free validation plan has no managed backups, so an isolated restore could not be proved without a separate recovery target or paid plan. Production provisioning must include the recovery exercise defined in `BACKUP_RECOVERY_VALIDATION_V1.md`.
+The recommendation remains accepted with one mandatory Production Release Gate: the Supabase Free validation plan has no managed backups, so an isolated restore could not be proved without a separate recovery target or paid plan. This does not block DEV Data Foundation work. It does block production release and the placement of real private/internal club data into production until the recovery exercise defined in `BACKUP_RECOVERY_VALIDATION_V1.md` passes. The production Node major must also be pinned before production provisioning. No production provider spending or production infrastructure is authorized by this decision.
 
 ## MATERIAL TRADE-OFFS
 
