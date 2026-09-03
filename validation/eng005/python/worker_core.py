@@ -52,9 +52,10 @@ class SupabaseRunStore:
     ) -> list[dict[str, Any]]:
         headers = {
             "apikey": self._secret_key,
-            "Authorization": f"Bearer {self._secret_key}",
             "Content-Type": "application/json",
         }
+        if not self._secret_key.startswith("sb_secret_"):
+            headers["Authorization"] = f"Bearer {self._secret_key}"
         if prefer:
             headers["Prefer"] = prefer
         request = urllib.request.Request(
