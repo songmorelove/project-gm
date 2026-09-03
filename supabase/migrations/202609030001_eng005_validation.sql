@@ -14,6 +14,7 @@ create table public.eng005_validation_runs (
 alter table public.eng005_validation_runs enable row level security;
 revoke all on public.eng005_validation_runs from anon;
 grant select, insert, update on public.eng005_validation_runs to authenticated;
+grant select, insert, update on public.eng005_validation_runs to service_role;
 
 create policy "eng005_owner_select" on public.eng005_validation_runs
 for select to authenticated using ((select auth.uid()) = owner_user_id);
