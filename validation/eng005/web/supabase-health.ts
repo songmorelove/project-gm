@@ -2,6 +2,12 @@ type HealthResult = {
   databaseLatencyMs: number;
 };
 
+export class SupabaseHealthHttpError extends Error {
+  constructor(readonly upstreamStatus: number) {
+    super(`Supabase health query failed with HTTP ${upstreamStatus}`);
+  }
+}
+
 function requiredEnvironment(name: "SUPABASE_URL" | "SUPABASE_SECRET_KEY") {
   const value = process.env[name];
   if (!value) {
@@ -27,7 +33,7 @@ export async function checkSupabaseHealth(): Promise<HealthResult> {
   );
 
   if (!response.ok) {
-    throw new Error(`Supabase health query failed with HTTP ${response.status}`);
+    throw new SupabaseHealthHttpError(response.status);
   }
 
   await response.json();

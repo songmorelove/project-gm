@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 
-import { checkSupabaseHealth } from "../../../../validation/eng005/web/supabase-health";
+import {
+  checkSupabaseHealth,
+  SupabaseHealthHttpError,
+} from "../../../../validation/eng005/web/supabase-health";
 
 export const dynamic = "force-dynamic";
 
@@ -16,9 +19,17 @@ export async function GET() {
       environment: "validation",
       databaseLatencyMs: result.databaseLatencyMs,
     });
-  } catch {
+  } catch (error) {
     return NextResponse.json(
-      { ok: false, environment: "validation", error: "database_unavailable" },
+      {
+        ok: false,
+        environment: "validation",
+        error: "database_unavailable",
+        upstreamStatus:
+          error instanceof SupabaseHealthHttpError
+            ? error.upstreamStatus
+            : undefined,
+      },
       { status: 503 },
     );
   }
