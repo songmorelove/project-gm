@@ -12,7 +12,9 @@
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/*.test.mjs",
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate"
+    "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
+    "data:generate-eng006": "node scripts/generate-eng006-seed.mjs",
+    "data:verify-eng006-provider": "node scripts/verify-eng006-provider-export.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

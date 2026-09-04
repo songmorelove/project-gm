@@ -1,0 +1,891 @@
+"use client";
+
+import Image from "next/image";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Award,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  CalendarDays,
+  ChevronDown,
+  ChevronRight,
+  ChevronUp,
+  ChevronsUpDown,
+  Clock3,
+  Database,
+  Footprints,
+  ImageOff,
+  LayoutGrid,
+  MapPin,
+  ShieldCheck,
+  Star,
+  Trophy,
+  UserRound,
+  UsersRound,
+} from "lucide-react";
+
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Slider } from "@/components/ui/slider";
+import type { DataStatus, Fixture, FixtureSource, SquadPlayer, SquadSeason } from "@/application/contracts";
+import { TacticsView } from "./tactics";
+
+const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
+const policeTeroCrestUrl = "/assets/clubs/police-tero.png";
+
+type SortKey =
+  | "number"
+  | "player"
+  | "position"
+  | "nationality"
+  | "age"
+  | "height"
+  | "foot"
+  | "salary"
+  | "contract"
+  | "appearances"
+  | "goals"
+  | "assists"
+  | "rating"
+  | "form";
+
+type SortDirection = "asc" | "desc";
+type AppView = "squad" | "tactics" | "calendar" | "fixtures" | "competitions";
+
+function getAge(dateOfBirth: string | null) {
+  if (!dateOfBirth) return null;
+  const today = new Date("2026-08-27T00:00:00+07:00");
+  const dob = new Date(`${dateOfBirth}T00:00:00+07:00`);
+  let age = today.getFullYear() - dob.getFullYear();
+  const month = today.getMonth() - dob.getMonth();
+  if (month < 0 || (month === 0 && today.getDate() < dob.getDate())) age -= 1;
+  return age;
+}
+
+function formatDate(date: string | null) {
+  if (!date) return "Unknown";
+  const [year, month, day] = date.split("-");
+  const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${day} ${monthNames[Number(month) - 1]} ${year}`;
+}
+
+function initials(name: string) {
+  return name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
+
+function formatSalary(value: number | null | undefined) {
+  if (value == null) return "—";
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "THB",
+    maximumFractionDigits: 0,
+  }).format(value);
+}
+
+function getStat(
+  player: SquadPlayer,
+  key: "appearances" | "substituteAppearances" | "goals" | "assists",
+  competitiveMatchesPlayed = 0,
+) {
+  const value = player[key];
+  if (value != null) return value;
+  return competitiveMatchesPlayed === 0 ? 0 : null;
+}
+
+function StatusBadge({ status, compact = false }: { status: DataStatus; compact?: boolean }) {
+  return (
+    <span className={`status-badge status-${status.toLowerCase()}`}>
+      <span className="status-dot" />
+      {compact ? status.slice(0, 3).toUpperCase() : status}
+    </span>
+  );
+}
+
+function ValueLine({ label, value, status }: { label: string; value: string; status?: DataStatus }) {
+  return (
+    <div className="detail-line">
+      <span>{label}</span>
+      <strong>{value}</strong>
+      {status ? <StatusBadge status={status} compact /> : null}
+    </div>
+  );
+}
+
+function PlayerPortrait({ player, large = false }: { player: SquadPlayer; large?: boolean }) {
+  if (player.photoUrl) {
+    return <Image alt={`${player.name} portrait`} className={large ? "player-portrait large" : "player-portrait"} height={large ? 174 : 36} src={player.photoUrl} unoptimized width={large ? 142 : 32} />;
+  }
+
+  return (
+    <div className={large ? "portrait-placeholder large" : "portrait-placeholder"} aria-label={`${player.name} portrait placeholder`}>
+      {large ? <><span className="portrait-position">{player.positionCode ?? "—"}</span><strong>{initials(player.name)}</strong></> : <span>{initials(player.name)}</span>}
+      {large ? <small><ImageOff size={13} /> VERIFIED PHOTO PENDING</small> : null}
+    </div>
+  );
+}
+
+function ClubCrest({ small = false }: { small?: boolean }) {
+  return (
+    <span className={small ? "club-mark small" : "club-mark"}>
+      <Image
+        alt="Police Tero FC crest"
+        draggable={false}
+        height={50}
+        loading="eager"
+        src={policeTeroCrestUrl}
+        unoptimized
+        width={44}
+      />
+    </span>
+  );
+}
+
+function ClubBadge({ name, compact = false }: { name: string; compact?: boolean }) {
+  if (name === "Police Tero FC") return <ClubCrest small />;
+  return <span aria-label={`${name} crest pending`} className={compact ? "opponent-badge compact" : "opponent-badge"}>{initials(name)}</span>;
+}
+
+const navItems = [
+  { label: "Squad", icon: UsersRound, view: "squad" as AppView },
+  { label: "Tactics", icon: LayoutGrid, view: "tactics" as AppView },
+  { label: "Calendar", icon: CalendarDays, view: "calendar" as AppView },
+  { label: "Fixtures", icon: Clock3, view: "fixtures" as AppView },
+  { label: "Competitions", icon: Trophy, view: "competitions" as AppView },
+];
+
+const viewLabels: Record<AppView, string> = {
+  squad: "Squad",
+  tactics: "Tactics",
+  calendar: "Calendar",
+  fixtures: "Fixtures",
+  competitions: "Competitions",
+};
+
+const calendarMonthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const calendarWeekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+
+function fixtureDateParts(fixture: Fixture) {
+  const [year, month, day] = fixture.date.split("-").map(Number);
+  const weekday = new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-GB", { weekday: "short", timeZone: "UTC" });
+  return { year, month: month - 1, day, weekday };
+}
+
+function calendarCells(year: number, month: number) {
+  const firstWeekday = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
+  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+  const previousMonthDays = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const cellCount = Math.ceil((firstWeekday + daysInMonth) / 7) * 7;
+
+  return Array.from({ length: cellCount }, (_, index) => {
+    const dateNumber = index - firstWeekday + 1;
+    if (dateNumber < 1) return { day: previousMonthDays + dateNumber, current: false, offset: -1 };
+    if (dateNumber > daysInMonth) return { day: dateNumber - daysInMonth, current: false, offset: 1 };
+    return { day: dateNumber, current: true, offset: 0 };
+  });
+}
+
+function SelectedFixtureCard({ fixture }: { fixture: Fixture }) {
+  const selectedParts = fixtureDateParts(fixture);
+  const homeTeam = fixture.homeAway === "H" ? "Police Tero FC" : fixture.opponent;
+  const awayTeam = fixture.homeAway === "H" ? fixture.opponent : "Police Tero FC";
+
+  return (
+    <section className="selected-fixture" aria-live="polite">
+      <div className="selected-fixture-topline"><span>MATCHDAY {fixture.matchday}</span><span>{fixture.competition}</span></div>
+      <div className="selected-fixture-teams">
+        <div className="selected-team home-team"><ClubBadge name={homeTeam} /><strong>{homeTeam}</strong></div>
+        <span className="kickoff"><small>{selectedParts.weekday} {selectedParts.day} {calendarMonthNames[selectedParts.month].slice(0, 3)}</small>{fixture.time}</span>
+        <div className="selected-team away-team"><ClubBadge name={awayTeam} /><strong>{awayTeam}</strong></div>
+      </div>
+      <div className="selected-fixture-meta">
+        <span><MapPin size={14} />{fixture.venue ?? "Away venue · not yet source-verified"}</span>
+        <span><Trophy size={14} />{fixture.competition}</span>
+      </div>
+    </section>
+  );
+}
+
+function ScheduleView({ mode, fixtures, fixtureSource }: { mode: "calendar" | "fixtures"; fixtures: readonly Fixture[]; fixtureSource: FixtureSource }) {
+  const [visibleMonth, setVisibleMonth] = useState(8);
+  const [selectedFixtureId, setSelectedFixtureId] = useState(fixtures[0].id);
+  const [fixtureFilter, setFixtureFilter] = useState<"all" | "home" | "away">("all");
+  const [fixtureDetailTab, setFixtureDetailTab] = useState<"overview" | "team-sheet" | "events" | "stats">("overview");
+  const monthFixtures = fixtures.filter((fixture) => fixtureDateParts(fixture).month === visibleMonth);
+  const selectedFixture = fixtures.find((fixture) => fixture.id === selectedFixtureId) ?? fixtures[0];
+  const visibleFixtures = fixtures.filter((fixture) => fixtureFilter === "all" || fixture.homeAway === (fixtureFilter === "home" ? "H" : "A"));
+  const fixtureMonths = Array.from(new Set(visibleFixtures.map((fixture) => fixtureDateParts(fixture).month)));
+  const cells = calendarCells(2026, visibleMonth);
+
+  function selectFixture(fixture: Fixture) {
+    setSelectedFixtureId(fixture.id);
+    setVisibleMonth(fixtureDateParts(fixture).month);
+    setFixtureDetailTab("overview");
+  }
+
+  function changeMonth(direction: -1 | 1) {
+    const nextMonth = Math.min(11, Math.max(8, visibleMonth + direction));
+    const firstFixture = fixtures.find((fixture) => fixtureDateParts(fixture).month === nextMonth);
+    setVisibleMonth(nextMonth);
+    if (firstFixture) setSelectedFixtureId(firstFixture.id);
+  }
+
+  return (
+    <section className={`schedule-single-view ${mode}-page`} aria-label={mode === "calendar" ? "Team calendar" : "Fixture schedule"}>
+      {mode === "calendar" ? <article className="schedule-panel calendar-panel">
+        <div className="calendar-matchday-hero">
+          <SelectedFixtureCard fixture={selectedFixture} />
+        </div>
+        <header className="schedule-panel-header">
+          <div><span>TEAM CALENDAR</span><h2>{calendarMonthNames[visibleMonth]} 2026</h2></div>
+          <div className="month-controls">
+            <button aria-label="Previous month" disabled={visibleMonth === 8} onClick={() => changeMonth(-1)} type="button"><ArrowLeft size={16} /></button>
+            <button aria-label="Next month" disabled={visibleMonth === 11} onClick={() => changeMonth(1)} type="button"><ArrowRight size={16} /></button>
+          </div>
+        </header>
+        <div className="calendar-weekdays">{calendarWeekdays.map((day) => <span key={day}>{day}</span>)}</div>
+        <div className="calendar-grid">
+          {cells.map((cell, index) => {
+            const fixture = cell.current ? monthFixtures.find((item) => fixtureDateParts(item).day === cell.day) : undefined;
+            const selected = fixture?.id === selectedFixtureId;
+            return (
+              <div className={`calendar-day${cell.current ? "" : " outside"}${fixture ? " has-fixture" : ""}${selected ? " selected" : ""}`} key={`${cell.offset}-${cell.day}-${index}`}>
+                <span className="calendar-date">{cell.day}</span>
+                {fixture ? (
+                  <button aria-label={`Select ${fixture.opponent} fixture`} className="calendar-fixture" onClick={() => selectFixture(fixture)} type="button">
+                    <span>MD {fixture.matchday} · {fixture.homeAway}</span>
+                    <span className="calendar-opponent"><ClubBadge compact name={fixture.opponent} /><strong>{fixture.opponent}</strong></span>
+                    <small>{fixture.time}</small>
+                  </button>
+                ) : null}
+              </div>
+            );
+          })}
+        </div>
+      </article> : <article className="fixtures-workspace">
+        <header className="fixtures-page-heading">
+          <div>
+            <span>FIRST TEAM · 2026/27</span>
+            <h1>Fixtures &amp; Results</h1>
+            <p>Thai League 2 · First leg · {fixtures.length} source-verified fixtures</p>
+          </div>
+          <div className="fixture-filter" role="group" aria-label="Filter fixtures">
+            {(["all", "home", "away"] as const).map((filter) => {
+              const count = filter === "all" ? fixtures.length : fixtures.filter((fixture) => fixture.homeAway === (filter === "home" ? "H" : "A")).length;
+              return <button aria-pressed={fixtureFilter === filter} className={fixtureFilter === filter ? "active" : ""} key={filter} onClick={() => setFixtureFilter(filter)} type="button"><span>{filter.toUpperCase()}</span><strong>{count}</strong></button>;
+            })}
+          </div>
+        </header>
+
+        <div className="fixture-command-grid">
+          <section className="fixture-register" aria-label="Fixture register">
+            <header className="fixture-register-columns" aria-hidden="true"><span>ROUND / DATE</span><span>FIXTURE</span><span>VENUE</span><span>STATUS</span><span /></header>
+            {fixtureMonths.map((month) => {
+              const groupedFixtures = visibleFixtures.filter((fixture) => fixtureDateParts(fixture).month === month);
+              if (!groupedFixtures.length) return null;
+              return <section className="fixture-register-month" key={month}>
+                <header><strong>{calendarMonthNames[month]} 2026</strong><span>{groupedFixtures.length} fixtures</span></header>
+                {groupedFixtures.map((fixture) => {
+                  const parts = fixtureDateParts(fixture);
+                  const active = fixture.id === selectedFixtureId;
+                  const homeTeam = fixture.homeAway === "H" ? "Police Tero FC" : fixture.opponent;
+                  const awayTeam = fixture.homeAway === "H" ? fixture.opponent : "Police Tero FC";
+                  return (
+                    <button aria-pressed={active} className={`fixture-register-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={() => selectFixture(fixture)} type="button">
+                      <span className="fixture-round-date"><small>MD {String(fixture.matchday).padStart(2, "0")}</small><strong>{parts.day} {calendarMonthNames[parts.month].slice(0, 3)}</strong><i>{parts.weekday.toUpperCase()} · {fixture.time}</i></span>
+                      <span className="fixture-matchup">
+                        <span><strong>{homeTeam}</strong><ClubBadge compact name={homeTeam} /></span>
+                        <b>vs</b>
+                        <span><ClubBadge compact name={awayTeam} /><strong>{awayTeam}</strong></span>
+                      </span>
+                      <span className="fixture-venue"><MapPin size={13} /><span>{fixture.venue ?? "Venue pending"}</span></span>
+                      <span className="fixture-status"><i /> SCHEDULED</span>
+                      <ChevronRight aria-hidden="true" size={17} />
+                    </button>
+                  );
+                })}
+              </section>;
+            })}
+          </section>
+
+          <aside className="match-workspace" aria-label="Selected match workspace">
+            <header className="match-workspace-label"><span>SELECTED FIXTURE</span><strong>MD {String(selectedFixture.matchday).padStart(2, "0")}</strong></header>
+            <SelectedFixtureCard fixture={selectedFixture} />
+            <nav className="match-data-tabs" aria-label="Selected fixture data">
+              {(["overview", "team-sheet", "events", "stats"] as const).map((tab) => <button aria-pressed={fixtureDetailTab === tab} className={fixtureDetailTab === tab ? "active" : ""} key={tab} onClick={() => setFixtureDetailTab(tab)} type="button">{tab === "team-sheet" ? "TEAM SHEET" : tab.toUpperCase()}</button>)}
+            </nav>
+            {fixtureDetailTab === "overview" ? <div className="match-overview-panel">
+              <dl>
+                <div><dt>Date</dt><dd>{formatDate(selectedFixture.date)}</dd></div>
+                <div><dt>Kick-off</dt><dd>{selectedFixture.time}</dd></div>
+                <div><dt>Venue</dt><dd>{selectedFixture.venue ?? "Pending source verification"}</dd></div>
+                <div><dt>Competition</dt><dd>{selectedFixture.competition}</dd></div>
+              </dl>
+              <div className="match-readiness">
+                <span><ShieldCheck size={14} /><strong>Schedule</strong><small>VERIFIED</small></span>
+                <span><UsersRound size={14} /><strong>Team sheet</strong><small>AWAITING</small></span>
+                <span><BarChart3 size={14} /><strong>Match data</strong><small>AWAITING</small></span>
+              </div>
+            </div> : <div className="future-data-panel">
+              {fixtureDetailTab === "team-sheet" ? <UsersRound size={22} /> : fixtureDetailTab === "events" ? <Clock3 size={22} /> : <BarChart3 size={22} />}
+              <strong>{fixtureDetailTab === "team-sheet" ? "Team sheet not published" : fixtureDetailTab === "events" ? "Match events not available" : "Match statistics not available"}</strong>
+              <span>This panel activates when source-verified {fixtureDetailTab === "team-sheet" ? "line-up and substitute" : fixtureDetailTab === "events" ? "goal, card and substitution" : "team and player performance"} data is loaded.</span>
+            </div>}
+            <a className="match-source-link" href={fixtureSource.url} rel="noreferrer" target="_blank"><ShieldCheck size={14} /><span>Fixture verified {fixtureSource.verifiedAt}</span><strong>OPEN SOURCE <ArrowUpRight size={14} /></strong></a>
+          </aside>
+        </div>
+      </article>}
+    </section>
+  );
+}
+
+function CompetitionView({ fixtures, squad, competitiveMatchesPlayed }: { fixtures: readonly Fixture[]; squad: readonly SquadPlayer[]; competitiveMatchesPlayed: number }) {
+  const [leaderMetric, setLeaderMetric] = useState<"goals" | "assists" | "rating">("goals");
+  const standingTeams = ["Police Tero FC", ...fixtures.map((fixture) => fixture.opponent)]
+    .filter((club, index, clubs) => clubs.indexOf(club) === index)
+    .sort((a, b) => a === "Police Tero FC" ? -1 : b === "Police Tero FC" ? 1 : a.localeCompare(b));
+  const leaderRows = [...squad]
+    .sort((a, b) => {
+      const aValue = leaderMetric === "rating" ? a.averageRating ?? -1 : getStat(a, leaderMetric, competitiveMatchesPlayed) ?? -1;
+      const bValue = leaderMetric === "rating" ? b.averageRating ?? -1 : getStat(b, leaderMetric, competitiveMatchesPlayed) ?? -1;
+      return bValue - aValue || a.name.localeCompare(b.name);
+    })
+    .slice(0, 7);
+  const teamOfWeekSlots = ["GK", "LB", "CB", "CB", "RB", "CM", "CM", "AM", "LW", "ST", "RW"];
+
+  return (
+    <section className="competition-view" aria-label="Competition overview">
+      <header className="competition-toolbar">
+        <div className="competition-identity">
+          <ClubCrest small />
+          <div>
+            <span className="competition-kicker">ACTIVE COMPETITION</span>
+            <h1>Thai League 2</h1>
+            <p>2026/27 · 18 clubs</p>
+          </div>
+        </div>
+        <div className="competition-season">
+          <span>DATA CUT-OFF</span>
+          <strong>27 AUG 2026</strong>
+          <small><i /> PRE-SEASON</small>
+        </div>
+      </header>
+
+      <article className="league-table-card" aria-label="Thai League 2 standings">
+        <header className="league-table-heading">
+          <div><span>LEAGUE TABLE</span><h2>Thai League 2 standings</h2></div>
+          <div className="table-status"><strong>PRE-SEASON</strong><span>Position not assigned before Matchday 1</span></div>
+        </header>
+        <Table className="competition-table">
+          <TableHeader>
+            <TableRow>
+              <TableHead className="competition-pos">POS</TableHead>
+              <TableHead>CLUB</TableHead>
+              <TableHead>P</TableHead>
+              <TableHead>W</TableHead>
+              <TableHead>D</TableHead>
+              <TableHead>L</TableHead>
+              <TableHead>GF</TableHead>
+              <TableHead>GA</TableHead>
+              <TableHead>GD</TableHead>
+              <TableHead>PTS</TableHead>
+              <TableHead className="competition-form-head">FORM</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {standingTeams.map((club) => {
+              const isPoliceTero = club === "Police Tero FC";
+              return (
+                <TableRow className={isPoliceTero ? "current-club" : ""} key={club}>
+                  <TableCell className="competition-pos">—</TableCell>
+                  <TableCell>
+                    <div className="competition-club-cell">
+                      <ClubBadge compact name={club} />
+                      <div><strong>{club}</strong>{isPoliceTero ? <small>YOUR CLUB</small> : null}</div>
+                    </div>
+                  </TableCell>
+                  {["P", "W", "D", "L", "GF", "GA", "GD", "PTS"].map((stat) => <TableCell className={stat === "PTS" ? "points-cell" : ""} key={stat}>0</TableCell>)}
+                  <TableCell><div className="standings-form" aria-label="No form recorded">{Array.from({ length: 5 }, (_, index) => <i key={index}>—</i>)}</div></TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+        <footer className="league-table-note"><ShieldCheck size={14} /><span>All 18 participating clubs are loaded. Statistics remain 0 until a result is source-verified.</span></footer>
+      </article>
+
+      <section className="performance-hub" aria-label="Player performance centre">
+        <header className="performance-hub-heading">
+          <div><span>PLAYER PERFORMANCE CENTRE</span><h2>Competition leaders &amp; Team of the Week</h2></div>
+          <p><ShieldCheck size={14} /> Statistics activate only after source-verified match data is loaded.</p>
+        </header>
+
+        <div className="performance-layout">
+          <article className="leaderboard-card">
+            <header className="leaderboard-header">
+              <div><span>POLICE TERO PLAYER RANKINGS</span><h3>Stat leaders</h3></div>
+              <div className="leader-tabs" role="group" aria-label="Choose player ranking">
+                {(["goals", "assists", "rating"] as const).map((metric) => (
+                  <button aria-pressed={leaderMetric === metric} className={leaderMetric === metric ? "active" : ""} key={metric} onClick={() => setLeaderMetric(metric)} type="button">
+                    {metric === "goals" ? "GOALS" : metric === "assists" ? "ASSISTS" : "AVG RATING"}
+                  </button>
+                ))}
+              </div>
+            </header>
+            <div className="leaderboard-columns" aria-hidden="true"><span>RANK</span><span>PLAYER</span><span>POS</span><span>APPS</span><span>{leaderMetric === "rating" ? "RATING" : leaderMetric.toUpperCase()}</span></div>
+            <div className="leaderboard-rows">
+              {leaderRows.map((player) => {
+                const metricValue = leaderMetric === "rating" ? player.averageRating : getStat(player, leaderMetric, competitiveMatchesPlayed);
+                return <div className="leaderboard-row" key={player.id}>
+                  <span className="leader-rank">—</span>
+                  <span className="leader-player"><PlayerPortrait player={player} /><span><strong>{player.name}</strong><small>{player.nationality}</small></span></span>
+                  <span className="leader-position">{player.positionCode ?? "—"}</span>
+                  <span>{getStat(player, "appearances", competitiveMatchesPlayed) ?? "—"}</span>
+                  <strong className="leader-value">{metricValue ?? "—"}</strong>
+                </div>;
+              })}
+            </div>
+            <footer><BarChart3 size={14} /><span>Pre-season: goals and assists are tied at 0; ratings require match-event data.</span></footer>
+          </article>
+
+          <article className="totw-card">
+            <header>
+              <div><span>MATCHDAY XI</span><h3>Team of the Week</h3></div>
+              <strong><Award size={14} /> 4–3–3</strong>
+            </header>
+            <div className="totw-pitch" aria-label="Team of the Week awaiting match data">
+              <div className="pitch-line pitch-line-top" />
+              <div className="pitch-circle" />
+              {teamOfWeekSlots.map((position, index) => <span className={`totw-slot slot-${index + 1}`} key={`${position}-${index}`}><i><UserRound size={14} /></i><strong>{position}</strong><small>TBD</small></span>)}
+            </div>
+            <div className="totw-lock"><Star size={15} /><div><strong>Unlocks after Matchday 1</strong><span>The XI will be selected from verified player ratings—not editorial guesswork.</span></div></div>
+          </article>
+        </div>
+
+      </section>
+    </section>
+  );
+}
+
+function SortableHead({ label, sortKey, activeKey, direction, onSort, className = "" }: {
+  label: string;
+  sortKey: SortKey;
+  activeKey: SortKey;
+  direction: SortDirection;
+  onSort: (key: SortKey) => void;
+  className?: string;
+}) {
+  const active = activeKey === sortKey;
+  const Icon = active ? (direction === "asc" ? ChevronUp : ChevronDown) : ChevronsUpDown;
+
+  return (
+    <TableHead aria-sort={active ? (direction === "asc" ? "ascending" : "descending") : "none"} className={className}>
+      <button className="sort-button" onClick={() => onSort(sortKey)} type="button">
+        <span>{label}</span>
+        <Icon aria-hidden="true" size={13} />
+      </button>
+    </TableHead>
+  );
+}
+
+function sortValue(player: SquadPlayer, key: SortKey, competitiveMatchesPlayed: number): string | number | null {
+  switch (key) {
+    case "number": return player.shirtNumber;
+    case "player": return player.name;
+    case "position": return player.positionCode ? positionOrder.indexOf(player.positionCode) : null;
+    case "nationality": return player.nationality;
+    case "age": return getAge(player.dateOfBirth);
+    case "height": return player.heightCm;
+    case "foot": return player.preferredFoot;
+    case "salary": return player.salary ?? null;
+    case "contract": return player.contractEnd;
+    case "appearances": return getStat(player, "appearances", competitiveMatchesPlayed);
+    case "goals": return getStat(player, "goals", competitiveMatchesPlayed);
+    case "assists": return getStat(player, "assists", competitiveMatchesPlayed);
+    case "rating": return player.averageRating ?? null;
+    case "form": return player.recentForm?.filter((item): item is number => item != null).at(-1) ?? null;
+  }
+}
+
+export type ProjectGmClientProps = {
+  squad: readonly SquadPlayer[];
+  squadSeason: SquadSeason;
+  fixtures: readonly Fixture[];
+  fixtureSource: FixtureSource;
+};
+
+export default function ProjectGmClient({ squad, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
+  const [activeView, setActiveView] = useState<AppView>("squad");
+  const [sortKey, setSortKey] = useState<SortKey>("number");
+  const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
+  const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
+  const [scrollPercent, setScrollPercent] = useState(0);
+  const [tableHasOverflow, setTableHasOverflow] = useState(false);
+  const [isDraggingTable, setIsDraggingTable] = useState(false);
+  const tableScrollRef = useRef<HTMLDivElement>(null);
+  const dragStateRef = useRef({ active: false, moved: false, startX: 0, startScrollLeft: 0 });
+  const suppressPlayerClickRef = useRef(false);
+
+  const readLocation = useCallback(() => {
+    const [viewPart, playerId] = window.location.hash.replace(/^#/, "").split("/");
+    const nextView = navItems.some((item) => item.view === viewPart) ? viewPart as AppView : "squad";
+    setActiveView(nextView);
+    setSelectedPlayer(nextView === "squad" && playerId ? squad.find((player) => player.id === playerId) ?? null : null);
+  }, [squad]);
+
+  function getTableScroller() {
+    return tableScrollRef.current?.querySelector<HTMLDivElement>("[data-slot='table-container']") ?? null;
+  }
+
+  const sortedPlayers = useMemo(() => [...squad].sort((a, b) => {
+    const aValue = sortValue(a, sortKey, squadSeason.competitiveMatchesPlayed);
+    const bValue = sortValue(b, sortKey, squadSeason.competitiveMatchesPlayed);
+    if (aValue == null && bValue == null) return a.name.localeCompare(b.name);
+    if (aValue == null) return 1;
+    if (bValue == null) return -1;
+    const comparison = typeof aValue === "number" && typeof bValue === "number"
+      ? aValue - bValue
+      : String(aValue).localeCompare(String(bValue));
+    return (sortDirection === "asc" ? comparison : -comparison) || a.name.localeCompare(b.name);
+  }), [sortDirection, sortKey, squad, squadSeason.competitiveMatchesPlayed]);
+
+  useEffect(() => {
+    const table = getTableScroller();
+    if (!table) return;
+
+    const updateNavigator = () => {
+      const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
+      setTableHasOverflow(maxScroll > 1);
+      setScrollPercent(maxScroll > 0 ? (table.scrollLeft / maxScroll) * 100 : 0);
+    };
+
+    updateNavigator();
+    const observer = new ResizeObserver(updateNavigator);
+    observer.observe(table);
+    table.addEventListener("scroll", updateNavigator, { passive: true });
+    window.addEventListener("resize", updateNavigator);
+
+    return () => {
+      observer.disconnect();
+      table.removeEventListener("scroll", updateNavigator);
+      window.removeEventListener("resize", updateNavigator);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!window.location.hash) window.history.replaceState(null, "", "#squad");
+    queueMicrotask(readLocation);
+    window.addEventListener("popstate", readLocation);
+    window.addEventListener("hashchange", readLocation);
+    return () => {
+      window.removeEventListener("popstate", readLocation);
+      window.removeEventListener("hashchange", readLocation);
+    };
+  }, [readLocation]);
+
+  useEffect(() => {
+    document.title = `${viewLabels[activeView]} — Project GM · Police Tero FC`;
+  }, [activeView]);
+
+  function handleSort(key: SortKey) {
+    if (key === sortKey) {
+      setSortDirection((current) => (current === "asc" ? "desc" : "asc"));
+      return;
+    }
+    setSortKey(key);
+    setSortDirection("asc");
+  }
+
+  function scrollTable(direction: -1 | 1) {
+    getTableScroller()?.scrollBy({ left: direction * 430, behavior: "smooth" });
+  }
+
+  function setTableScroll(values: number[]) {
+    const table = getTableScroller();
+    if (!table) return;
+    const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
+    table.scrollLeft = (values[0] / 100) * maxScroll;
+    setScrollPercent(values[0]);
+  }
+
+  function startTableDrag(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if ((event.target as HTMLElement).closest("button, a, [role='slider']")) return;
+
+    const table = getTableScroller();
+    if (!table) return;
+    dragStateRef.current = {
+      active: true,
+      moved: false,
+      startX: event.clientX,
+      startScrollLeft: table.scrollLeft,
+    };
+  }
+
+  function moveTableDrag(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragStateRef.current;
+    if (!drag.active) return;
+
+    const distance = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(distance) < 5) return;
+
+    if (!drag.moved) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    drag.moved = true;
+    setIsDraggingTable(true);
+    event.preventDefault();
+    const table = getTableScroller();
+    if (table) table.scrollLeft = drag.startScrollLeft - distance;
+  }
+
+  function finishTableDrag(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragStateRef.current;
+    if (!drag.active) return;
+
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+
+    if (drag.moved) {
+      suppressPlayerClickRef.current = true;
+      window.setTimeout(() => { suppressPlayerClickRef.current = false; }, 0);
+    }
+
+    dragStateRef.current.active = false;
+    setIsDraggingTable(false);
+  }
+
+  function openPlayer(player: SquadPlayer) {
+    if (suppressPlayerClickRef.current) return;
+    setSelectedPlayer(player);
+    window.history.pushState(null, "", `#squad/${player.id}`);
+  }
+
+  function changeView(view: AppView) {
+    setSelectedPlayer(null);
+    setActiveView(view);
+    window.history.pushState(null, "", `#${view}`);
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }
+
+  function closePlayer() {
+    setSelectedPlayer(null);
+    if (window.location.hash.includes("/PLY_")) window.history.back();
+    else window.history.replaceState(null, "", "#squad");
+  }
+
+  return (
+    <main className="app-shell">
+      <aside className="sidebar">
+        <div className="brand-lockup">
+          <ClubCrest />
+          <div><p>PROJECT GM</p><strong>POLICE TERO FC</strong></div>
+        </div>
+        <nav aria-label="Primary navigation">
+          <p className="nav-label">FOOTBALL OPERATIONS</p>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const active = item.view === activeView;
+            return (
+              <button className={active ? "nav-item active" : "nav-item"} disabled={!item.view} key={item.label} onClick={() => item.view && changeView(item.view)} type="button">
+                <Icon size={17} strokeWidth={1.8} /><span>{item.label}</span>{item.view ? <ChevronRight size={15} /> : <small>Next</small>}
+              </button>
+            );
+          })}
+        </nav>
+      </aside>
+
+      <section className="workspace">
+        <header className="mobile-header">
+          <div className="mobile-brand"><ClubCrest small /><strong>PROJECT GM</strong></div>
+        </header>
+
+        <div className="mobile-nav" role="navigation" aria-label="Mobile navigation">
+          {navItems.map((item) => <button className={item.view === activeView ? "active" : ""} disabled={!item.view} key={item.label} onClick={() => item.view && changeView(item.view)} type="button">{item.label}</button>)}
+        </div>
+
+        <div className="workspace-body">
+          {activeView === "squad" ? <>
+            <section className="data-panel" aria-label="First team squad table">
+            <div className="table-meta">
+              <div className="squad-summary">
+                <span className="player-count"><strong>{squad.length}</strong><small>PLAYERS</small></span>
+                <span className="season-pill">SEASON {squadSeason.label}</span>
+                <span className="cutoff-label">Competitive stats · Updated {squadSeason.cutoff}</span>
+              </div>
+              <span className="sort-hint">SELECT A COLUMN HEADER TO SORT</span>
+            </div>
+
+            <div className={tableHasOverflow ? "table-navigator" : "table-navigator is-hidden"} aria-label="Table horizontal navigation">
+              <span className="navigator-label">HOLD + DRAG TABLE</span>
+              <button aria-label="Show previous columns" disabled={!tableHasOverflow || scrollPercent <= 0} onClick={() => scrollTable(-1)} type="button"><ArrowLeft size={14} /></button>
+              <Slider
+                aria-label="Scroll across squad table columns"
+                className="navigator-slider"
+                disabled={!tableHasOverflow}
+                max={100}
+                min={0}
+                onValueChange={setTableScroll}
+                step={0.5}
+                value={[scrollPercent]}
+              />
+              <button aria-label="Show next columns" disabled={!tableHasOverflow || scrollPercent >= 99.5} onClick={() => scrollTable(1)} type="button"><ArrowRight size={14} /></button>
+              <span className="navigator-edge">{scrollPercent < 50 ? "IDENTITY" : "PERFORMANCE"}</span>
+            </div>
+
+            <div
+              className={isDraggingTable ? "table-scroll is-dragging" : "table-scroll"}
+              onPointerCancel={finishTableDrag}
+              onPointerDown={startTableDrag}
+              onPointerMove={moveTableDrag}
+              onPointerUp={finishTableDrag}
+              ref={tableScrollRef}
+            >
+              <Table className="squad-table">
+                <TableHeader>
+                  <TableRow>
+                    <SortableHead label="NO." sortKey="number" activeKey={sortKey} direction={sortDirection} onSort={handleSort} className="number-col sticky-number" />
+                    <SortableHead label="PLAYER" sortKey="player" activeKey={sortKey} direction={sortDirection} onSort={handleSort} className="sticky-player" />
+                    <SortableHead label="POSITION" sortKey="position" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="NATIONALITY" sortKey="nationality" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="AGE" sortKey="age" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="HEIGHT" sortKey="height" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="FOOT" sortKey="foot" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="SALARY" sortKey="salary" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="CONTRACT EXPIRES" sortKey="contract" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="APPS (SUB)" sortKey="appearances" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="GOALS" sortKey="goals" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="ASSISTS" sortKey="assists" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="AVG RATING" sortKey="rating" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <SortableHead label="FORM · LAST 5" sortKey="form" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
+                    <TableHead aria-label="Open details" className="open-col" />
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {sortedPlayers.map((player) => {
+                    const apps = getStat(player, "appearances", squadSeason.competitiveMatchesPlayed);
+                    const subs = getStat(player, "substituteAppearances", squadSeason.competitiveMatchesPlayed);
+                    const goals = getStat(player, "goals", squadSeason.competitiveMatchesPlayed);
+                    const assists = getStat(player, "assists", squadSeason.competitiveMatchesPlayed);
+                    return (
+                      <TableRow className="player-row" key={player.id} onClick={() => openPlayer(player)} onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedPlayer(player); }
+                      }} tabIndex={0}>
+                        <TableCell className="shirt-number sticky-number">{player.shirtNumber ?? "—"}</TableCell>
+                        <TableCell className="sticky-player"><div className="player-cell"><PlayerPortrait player={player} /><div><strong>{player.name}</strong><span>{player.id}</span></div></div></TableCell>
+                        <TableCell><span className={player.positionCode ? "position-chip" : "position-chip unknown"}>{player.positionCode ?? "—"}</span></TableCell>
+                        <TableCell>{player.nationality}</TableCell>
+                        <TableCell>{getAge(player.dateOfBirth) ?? "—"}</TableCell>
+                        <TableCell>{player.heightCm ? `${player.heightCm} cm` : "—"}</TableCell>
+                        <TableCell>{player.preferredFoot || "—"}</TableCell>
+                        <TableCell className="muted-data">{formatSalary(player.salary)}</TableCell>
+                        <TableCell>{player.contractEnd ? formatDate(player.contractEnd) : <span className="unknown-value">—</span>}</TableCell>
+                        <TableCell className="stat-cell">{apps ?? "—"} <span>({subs ?? "—"})</span></TableCell>
+                        <TableCell className="stat-cell">{goals ?? "—"}</TableCell>
+                        <TableCell className="stat-cell">{assists ?? "—"}</TableCell>
+                        <TableCell className="stat-cell">{player.averageRating?.toFixed(2) ?? "—"}</TableCell>
+                        <TableCell><div className="form-strip" aria-label="Last five match ratings">{Array.from({ length: 5 }, (_, index) => {
+                          const rating = player.recentForm?.[index];
+                          return <span className={rating == null ? "empty" : ""} key={index}>{rating?.toFixed(1) ?? "—"}</span>;
+                        })}</div></TableCell>
+                        <TableCell><ChevronRight className="row-arrow" size={17} /></TableCell>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </div>
+            </section>
+
+            <footer className="data-disclaimer"><Database size={15} /><span>Prototype based on public sources. League appearances are 0 (0) because no 2026/27 competitive match had been recorded at the dataset cutoff. Salary, rating and form remain — until source-supported data is added.</span></footer>
+          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? <CompetitionView competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtures={fixtures} squad={squad} /> : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} />}
+        </div>
+      </section>
+
+      <Sheet open={Boolean(selectedPlayer)} onOpenChange={(open) => !open && closePlayer()}>
+        <SheetContent className="record-sheet">
+          {selectedPlayer ? (
+            <>
+              <SheetHeader className="record-header">
+                <div className="record-kicker"><span>PLAYER PROFILE / {squadSeason.label}</span><StatusBadge status={selectedPlayer.squadDataStatus} /></div>
+                <div className="record-hero">
+                  <PlayerPortrait player={selectedPlayer} large />
+                  <div className="record-identity"><span className="record-number">#{selectedPlayer.shirtNumber ?? "—"}</span><SheetTitle>{selectedPlayer.name}</SheetTitle><SheetDescription>{selectedPlayer.id}</SheetDescription><div className="identity-chips"><span>{selectedPlayer.positionCode ?? "UNMAPPED"}</span><span>{selectedPlayer.nationality}</span><span>{getAge(selectedPlayer.dateOfBirth) ?? "—"} YRS</span></div></div>
+                </div>
+              </SheetHeader>
+
+              <div className="record-body">
+                <section className="season-stat-section">
+                  <div className="section-heading"><div><BarChart3 size={16} /><h3>Season performance</h3></div><span>AS OF {squadSeason.cutoff.toUpperCase()}</span></div>
+                  <div className="performance-grid">
+                    <article><span>APPEARANCES</span><strong>{getStat(selectedPlayer, "appearances", squadSeason.competitiveMatchesPlayed) ?? "—"}</strong></article>
+                    <article><span>AS SUBSTITUTE</span><strong>{getStat(selectedPlayer, "substituteAppearances", squadSeason.competitiveMatchesPlayed) ?? "—"}</strong></article>
+                    <article><span>GOALS</span><strong>{getStat(selectedPlayer, "goals", squadSeason.competitiveMatchesPlayed) ?? "—"}</strong></article>
+                    <article><span>ASSISTS</span><strong>{getStat(selectedPlayer, "assists", squadSeason.competitiveMatchesPlayed) ?? "—"}</strong></article>
+                    <article><span>AVG RATING</span><strong>{selectedPlayer.averageRating?.toFixed(2) ?? "—"}</strong></article>
+                  </div>
+                  <div className="detail-form-row"><span>FORM · LAST 5</span><div className="form-strip large">{Array.from({ length: 5 }, (_, index) => {
+                    const rating = selectedPlayer.recentForm?.[index];
+                    return <i className={rating == null ? "empty" : ""} key={index}>{rating?.toFixed(1) ?? "—"}</i>;
+                  })}</div></div>
+                </section>
+
+                <div className="record-columns">
+                  <section>
+                    <div className="section-heading"><div><UserRound size={16} /><h3>Player information</h3></div></div>
+                    <ValueLine label="Position" value={selectedPlayer.positionCode ?? "Unknown"} status={selectedPlayer.positionStatus} />
+                    <ValueLine label="Source position" value={selectedPlayer.sourcePosition} />
+                    <ValueLine label="Nationality" value={[selectedPlayer.nationality, selectedPlayer.secondNationality].filter(Boolean).join(" / ")} />
+                    <ValueLine label="Date of birth" value={formatDate(selectedPlayer.dateOfBirth)} />
+                    <ValueLine label="Height" value={selectedPlayer.heightCm ? `${selectedPlayer.heightCm} cm` : "Unknown"} />
+                    <ValueLine label="Preferred foot" value={selectedPlayer.preferredFoot} />
+                  </section>
+                  <section>
+                    <div className="section-heading"><div><CalendarDays size={16} /><h3>Squad & contract</h3></div></div>
+                    <ValueLine label="Shirt number" value={selectedPlayer.shirtNumber?.toString() ?? "Unknown"} status={selectedPlayer.shirtNumberStatus} />
+                    <ValueLine label="Joined" value={formatDate(selectedPlayer.joinDate)} />
+                    <ValueLine label="Contract expires" value={formatDate(selectedPlayer.contractEnd)} status={selectedPlayer.contractDataStatus} />
+                    <ValueLine label="Salary" value={formatSalary(selectedPlayer.salary)} />
+                    <ValueLine label="Loan status" value={selectedPlayer.loanStatus} />
+                    <ValueLine label="Parent club" value={selectedPlayer.parentClub ?? "Unknown"} />
+                  </section>
+                </div>
+
+                {selectedPlayer.aliases.length ? <section><div className="section-heading"><div><Footprints size={16} /><h3>Known aliases</h3></div></div><div className="alias-list">{selectedPlayer.aliases.map((alias) => <span key={alias}>{alias}</span>)}</div></section> : null}
+
+                <section>
+                  <div className="section-heading"><div><ShieldCheck size={16} /><h3>Source lineage</h3></div></div>
+                  <div className="source-grid">
+                    <article className="source-card"><div><span>Current squad</span><strong>{selectedPlayer.squadSourceName ?? "Unknown"}</strong></div>{selectedPlayer.squadSourceUrl ? <a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a> : null}</article>
+                    <article className="source-card contract-source"><div><span>Contract</span><strong>{selectedPlayer.contractSourceName ?? "Unknown"}</strong></div>{selectedPlayer.contractSourceUrl ? <a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a> : null}</article>
+                    <article className="source-card stats-source"><div><span>Season statistics</span><strong>{squadSeason.statsSourceName}</strong></div><a href={squadSeason.statsSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a></article>
+                  </div>
+                </section>
+              </div>
+            </>
+          ) : null}
+        </SheetContent>
+      </Sheet>
+    </main>
+  );
+}
