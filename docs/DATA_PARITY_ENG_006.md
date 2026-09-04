@@ -1,6 +1,6 @@
 # Project GM Data Parity — ENG-006
 
-Status: PROVIDER MIGRATION AND CONTRACT PARITY VERIFIED; final browser regression pending
+Status: COMPLETE — provider, application-contract, and browser parity verified
 
 Date: 4 September 2026
 
@@ -50,4 +50,28 @@ The schema and compatibility migrations completed, and the seed completed twice.
 - one preserved ENG-005 validation table
 - unchanged snapshot fingerprint after the second seed execution
 
-The remaining acceptance evidence is the database-mode browser regression and final all-gates run; no browser pass is claimed in this document until those checks complete.
+## Database-mode application and browser evidence
+
+The existing non-production Render service `project-gm-validation-web` (`srv-dacofn7avr4c73fvrit0`) deployed commit `b9379d452a42a44731efd11b7c8d21c391b887f9` from `eng-006-canonical-data-foundation`. Its encrypted environment retained the existing Supabase URL and server secret and added only `PROJECT_GM_DATA_ADAPTER=database`. Render built the conventional Next.js application successfully and started it in Singapore without reading or exposing any credential value.
+
+At `https://project-gm-validation-web.onrender.com`, the live server returned the canonical Supabase data through the production database adapter:
+
+| Check | Result |
+|---|---|
+| Squad | PASS — 30 rendered table rows, season `2026/27`, cutoff `26 Aug 2026` |
+| Player Profile | PASS — `PLY_000001`, facts, statuses, and source lineage opened correctly |
+| Tactics consumption | PASS — database-fed player selected and placed; formation changed to `4-2-3-1` |
+| Calendar | PASS |
+| Fixtures | PASS |
+| Competitions | PASS |
+| Desktop viewport | PASS — 1425 px client/scroll/body width; no unexpected body overflow |
+| Mobile viewport | PASS — 375 px client/scroll/body width; Player Profile 390/390 px; no unexpected body overflow |
+| Browser console | PASS — no entries on desktop or mobile |
+
+The same UI regression was also run against the local conventional production build with the static selector. It produced the same 30-row Squad, Player Profile, Tactics formation/placement behavior, module navigation, overflow measurements, and empty browser console. This provides both a rollback-path check and a database-path check without changing the approved UI.
+
+No production service was deployed. The existing Free validation web service was reused, no provider plan was changed, and no incremental paid resource was created.
+
+## Final engineering gate
+
+After the provider and browser checks, the deterministic generator and live-export parity verifier passed again. Vinext production build, conventional Next.js production build, standalone TypeScript validation, lint, all 14 Node tests, and all 3 existing Python validation tests passed. The recurring Vite test diagnostic that port `24678` was already in use did not fail or skip any test and is not an ENG-006 product regression.
