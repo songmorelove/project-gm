@@ -1,4 +1,5 @@
 import {
+  FIXTURES_READ_ACTION,
   SQUAD_READ_ACTION,
   type AuthenticatedIdentity,
   type AuthorizationContext,
@@ -7,6 +8,7 @@ import {
 } from "../authorization";
 import type {
   AuthorizationRepository,
+  AuthorizedFixtureRepository,
   AuthorizedSquadRepository,
   IdentityPort,
 } from "../authorization-ports";
@@ -14,6 +16,7 @@ import {
   authenticatedProviderHeaders,
   DatabaseDataError,
   loadDatabaseSnapshotWithHeaders,
+  loadFixtureDatabaseSnapshotWithHeaders,
 } from "./database-data-adapter.server";
 
 type SupabaseUser = { id?: unknown };
@@ -50,7 +53,7 @@ async function readResponseJson<T>(response: Response, errorMessage: string): Pr
 }
 
 export class SupabaseUserAccessAdapter
-  implements IdentityPort, AuthorizationRepository, AuthorizedSquadRepository
+  implements IdentityPort, AuthorizationRepository, AuthorizedSquadRepository, AuthorizedFixtureRepository
 {
   private readonly url = requiredEnvironment("SUPABASE_URL");
   private readonly publishableKey = requiredEnvironment("SUPABASE_PUBLISHABLE_KEY");
@@ -109,7 +112,9 @@ export class SupabaseUserAccessAdapter
     if (!validRows.length) return null;
     const actions = validRows
       .map((row) => row.permission_code)
-      .filter((action): action is GrantedAction => action === SQUAD_READ_ACTION);
+      .filter((action): action is GrantedAction =>
+        action === SQUAD_READ_ACTION || action === FIXTURES_READ_ACTION,
+      );
     return {
       userId: identity.userId,
       activeClubId,
@@ -126,5 +131,12 @@ export class SupabaseUserAccessAdapter
       throw new DatabaseDataError("Authorization context does not match the requested club scope.");
     }
     return loadDatabaseSnapshotWithHeaders(this.headers(), scope.clubId, scope.seasonId);
+  }
+
+  loadFixtureSnapshot(context: AuthorizationContext, scope: ClubSeasonScope) {
+    if (context.userId === "" || context.activeClubId !== scope.clubId) {
+      throw new DatabaseDataError("Authorization context does not match the requested club scope.");
+    }
+    return loadFixtureDatabaseSnapshotWithHeaders(this.headers(), scope.clubId, scope.seasonId);
   }
 }

@@ -15,7 +15,9 @@
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
     "data:generate-eng006": "node scripts/generate-eng006-seed.mjs",
     "data:verify-eng006-provider": "node scripts/verify-eng006-provider-export.mjs",
-    "data:generate-eng007-validation": "node scripts/generate-eng007-validation-fixture.mjs"
+    "data:generate-eng007-validation": "node scripts/generate-eng007-validation-fixture.mjs",
+    "data:generate-eng008": "node scripts/generate-eng008-seed.mjs",
+    "data:verify-eng008-provider": "node scripts/verify-eng008-provider-export.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

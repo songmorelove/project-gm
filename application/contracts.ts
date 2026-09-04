@@ -76,7 +76,7 @@ export type Fixture = {
 
 export type FixtureSource = SourceReference;
 
-export type MatchStatus = "Scheduled" | "Completed" | "Postponed" | "Cancelled";
+export type MatchStatus = "Scheduled" | "Finished" | "Postponed" | "Cancelled";
 
 export type Match = {
   id: string;

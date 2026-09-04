@@ -1,6 +1,7 @@
 export const SQUAD_READ_ACTION = "squad:read" as const;
+export const FIXTURES_READ_ACTION = "fixtures:read" as const;
 
-export type GrantedAction = typeof SQUAD_READ_ACTION;
+export type GrantedAction = typeof SQUAD_READ_ACTION | typeof FIXTURES_READ_ACTION;
 
 export type AuthenticatedIdentity = {
   userId: string;

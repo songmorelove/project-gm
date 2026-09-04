@@ -2,6 +2,7 @@ import type {
   Competition,
   Fixture,
   FixtureSource,
+  Match,
   SquadPlayer,
   SquadSeason,
   Tactic,
@@ -20,6 +21,11 @@ export interface FixtureQueries {
   getFixture(fixtureId: string): Fixture | null;
   getFixtures(): readonly Fixture[];
   getFixtureSource(): FixtureSource;
+}
+
+export interface MatchQueries {
+  getMatch(matchId: string): Match | null;
+  getMatches(): readonly Match[];
 }
 
 export interface CompetitionQueries {
@@ -44,4 +50,13 @@ export interface FixtureDataPort {
   readFixtureSource(): FixtureSource;
 }
 
-export interface ProjectGmReadPort extends SquadDataPort, FixtureDataPort {}
+export interface MatchDataPort {
+  readMatches(): readonly Match[];
+}
+
+export interface CompetitionDataPort {
+  readCompetitions(): readonly Competition[];
+}
+
+export interface ProjectGmReadPort
+  extends SquadDataPort, FixtureDataPort, MatchDataPort, CompetitionDataPort {}

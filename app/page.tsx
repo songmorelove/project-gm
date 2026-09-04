@@ -29,8 +29,14 @@ export default async function Home() {
     }
     throw error;
   }
+  const competition = queries.getCompetition(
+    process.env.PROJECT_GM_COMPETITION_ID ?? "CMP_ENG008_001",
+    process.env.PROJECT_GM_COMPETITION_SEASON_ID ?? "CPS_ENG008_001",
+  );
+  if (!competition) throw new Error("Canonical competition context is unavailable.");
   return (
     <ProjectGmClient
+      competition={competition}
       fixtureSource={queries.getFixtureSource()}
       fixtures={queries.getFixtures()}
       squad={queries.getSquad()}

@@ -36,6 +36,10 @@ test("serves the approved fixture snapshot and provenance through application qu
   assert.equal(projectGmQueries.getFixture("md01")?.opponent, "Muang Loei United");
   assert.equal(projectGmQueries.getFixture("missing-fixture"), null);
   assert.equal(projectGmQueries.getFixtureSource().verifiedAt, "27 Aug 2026");
+  assert.equal(projectGmQueries.getMatches().length, 17);
+  assert.equal(projectGmQueries.getMatch("MCH_ENG008_001")?.fixture.id, "md01");
+  assert.equal(projectGmQueries.getMatch("missing-match"), null);
+  assert.equal(projectGmQueries.getCompetition("CMP_ENG008_001", "CPS_ENG008_001")?.clubNames.length, 18);
 });
 
 test("keeps the query service independent from the static adapter implementation", async () => {
@@ -50,11 +54,15 @@ test("keeps the query service independent from the static adapter implementation
   };
   const source = { label: "Test source", url: "https://example.test" };
   const season = { label: "test-season" };
+  const match = { id: "MCH_TEST", fixture };
+  const competition = { id: "CMP_TEST", seasonId: "CPS_TEST" };
   const port = {
     readSquad: () => [player],
     readSquadSeason: () => season,
     readFixtures: () => [fixture],
     readFixtureSource: () => source,
+    readMatches: () => [match],
+    readCompetitions: () => [competition],
   };
 
   const queries = new ProjectGmQueryService(port);
@@ -62,4 +70,6 @@ test("keeps the query service independent from the static adapter implementation
   assert.equal(queries.getFixture("fixture-test"), fixture);
   assert.equal(queries.getSquadSeason(), season);
   assert.equal(queries.getFixtureSource(), source);
+  assert.equal(queries.getMatch("MCH_TEST"), match);
+  assert.equal(queries.getCompetition("CMP_TEST", "CPS_TEST"), competition);
 });
