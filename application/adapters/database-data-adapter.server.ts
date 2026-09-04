@@ -1,0 +1,197 @@
+import type {
+  DataStatus,
+  Fixture,
+  FixtureSource,
+  SquadPlayer,
+  SquadSeason,
+} from "../contracts";
+import type { ProjectGmReadPort } from "../ports";
+
+const playerIdPattern = /^PLY_\d{6}$/;
+const dataStatuses = new Set<DataStatus>(["Verified", "Public", "Unknown"]);
+
+type DatabaseSquadRow = {
+  player_id: string;
+  name: string;
+  full_name: string;
+  aliases: unknown;
+  nationality: string;
+  second_nationality: string | null;
+  date_of_birth: string | null;
+  photo_url: string | null;
+  shirt_number: number | null;
+  position_code: string | null;
+  source_position: string;
+  position_status: string;
+  height_cm: number | null;
+  preferred_foot: string;
+  squad_status: string;
+  squad_data_status: string;
+  squad_source_name: string | null;
+  squad_source_url: string | null;
+  shirt_number_status: string;
+  loan_status: string;
+  parent_club: string | null;
+  registration_status: string;
+  join_date: string | null;
+  contract_end: string | null;
+  contract_status: string;
+  contract_data_status: string;
+  contract_source_name: string | null;
+  contract_source_url: string | null;
+  last_updated_at: string;
+};
+
+type DatabaseSeasonRow = {
+  label: string;
+  cutoff_label: string;
+  competitive_matches_played: number;
+  stats_source_name: string;
+  stats_source_url: string;
+};
+
+export type DatabaseSnapshot = {
+  squad: readonly SquadPlayer[];
+  squadSeason: SquadSeason;
+};
+
+export class DatabaseDataError extends Error {
+  constructor(message: string, options?: ErrorOptions) {
+    super(message, options);
+    this.name = "DatabaseDataError";
+  }
+}
+
+function requiredEnvironment(name: "SUPABASE_URL" | "SUPABASE_SECRET_KEY") {
+  const value = process.env[name];
+  if (!value) throw new DatabaseDataError(`${name} is required when PROJECT_GM_DATA_ADAPTER=database.`);
+  return value.replace(/\/$/, "");
+}
+
+function providerHeaders(secretKey: string) {
+  const headers: Record<string, string> = { apikey: secretKey };
+  if (!secretKey.startsWith("sb_secret_")) headers.Authorization = `Bearer ${secretKey}`;
+  return headers;
+}
+
+function assertStatus(value: string, field: string): DataStatus {
+  if (!dataStatuses.has(value as DataStatus)) {
+    throw new DatabaseDataError(`Canonical row contains invalid ${field}: ${value}`);
+  }
+  return value as DataStatus;
+}
+
+function aliases(value: unknown): string[] {
+  if (!Array.isArray(value) || value.some((alias) => typeof alias !== "string")) {
+    throw new DatabaseDataError("Canonical player aliases are not a string array.");
+  }
+  return value;
+}
+
+function formatIctTimestamp(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.valueOf())) throw new DatabaseDataError(`Invalid canonical timestamp: ${value}`);
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Bangkok",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  }).formatToParts(date);
+  const get = (type: Intl.DateTimeFormatPartTypes) => parts.find((part) => part.type === type)?.value;
+  return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}:${get("second")} ICT`;
+}
+
+export function mapDatabaseSquadRow(row: DatabaseSquadRow): SquadPlayer {
+  if (!playerIdPattern.test(row.player_id)) throw new DatabaseDataError(`Invalid canonical player ID: ${row.player_id}`);
+  return {
+    id: row.player_id,
+    name: row.name,
+    fullName: row.full_name,
+    aliases: aliases(row.aliases),
+    nationality: row.nationality,
+    secondNationality: row.second_nationality,
+    dateOfBirth: row.date_of_birth,
+    ...(row.photo_url === null ? {} : { photoUrl: row.photo_url }),
+    shirtNumber: row.shirt_number,
+    positionCode: row.position_code,
+    sourcePosition: row.source_position,
+    positionStatus: assertStatus(row.position_status, "position_status"),
+    heightCm: row.height_cm,
+    preferredFoot: row.preferred_foot,
+    squadStatus: row.squad_status,
+    squadDataStatus: assertStatus(row.squad_data_status, "squad_data_status"),
+    squadSourceName: row.squad_source_name,
+    squadSourceUrl: row.squad_source_url,
+    shirtNumberStatus: assertStatus(row.shirt_number_status, "shirt_number_status"),
+    loanStatus: row.loan_status,
+    parentClub: row.parent_club,
+    registrationStatus: row.registration_status,
+    joinDate: row.join_date,
+    contractEnd: row.contract_end,
+    contractStatus: row.contract_status,
+    contractDataStatus: assertStatus(row.contract_data_status, "contract_data_status"),
+    contractSourceName: row.contract_source_name,
+    contractSourceUrl: row.contract_source_url,
+    lastUpdatedAt: formatIctTimestamp(row.last_updated_at),
+  };
+}
+
+async function readJson<T>(path: string): Promise<T> {
+  const url = requiredEnvironment("SUPABASE_URL");
+  const secret = requiredEnvironment("SUPABASE_SECRET_KEY");
+  let response: Response;
+  try {
+    response = await fetch(`${url}/rest/v1/${path}`, {
+      cache: "no-store",
+      headers: providerHeaders(secret),
+    });
+  } catch (error) {
+    throw new DatabaseDataError("Canonical database is unavailable.", { cause: error });
+  }
+  if (!response.ok) {
+    throw new DatabaseDataError(`Canonical database request failed with HTTP ${response.status}.`);
+  }
+  return response.json() as Promise<T>;
+}
+
+export async function loadDatabaseSnapshot(
+  clubId = process.env.PROJECT_GM_CLUB_ID ?? "CLB_POLICE_TERO",
+  seasonId = process.env.PROJECT_GM_SEASON_ID ?? "SEA_2026_27",
+): Promise<DatabaseSnapshot> {
+  const encodedClub = encodeURIComponent(clubId);
+  const encodedSeason = encodeURIComponent(seasonId);
+  const [rows, seasons] = await Promise.all([
+    readJson<DatabaseSquadRow[]>(`project_gm_squad_player_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=sort_order.asc`),
+    readJson<DatabaseSeasonRow[]>(`project_gm_squad_season_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&limit=2`),
+  ]);
+  if (rows.length !== 30) throw new DatabaseDataError(`Expected 30 canonical squad rows; received ${rows.length}.`);
+  if (seasons.length !== 1) throw new DatabaseDataError(`Expected one canonical season row; received ${seasons.length}.`);
+  const season = seasons[0];
+  return {
+    squad: rows.map(mapDatabaseSquadRow),
+    squadSeason: {
+      label: season.label,
+      cutoff: season.cutoff_label,
+      competitiveMatchesPlayed: season.competitive_matches_played,
+      statsSourceName: season.stats_source_name,
+      statsSourceUrl: season.stats_source_url,
+    },
+  };
+}
+
+export class DatabaseDataAdapter implements ProjectGmReadPort {
+  constructor(
+    private readonly snapshot: DatabaseSnapshot,
+    private readonly fixtures: readonly Fixture[],
+    private readonly fixtureSource: FixtureSource,
+  ) {}
+
+  readSquad() { return this.snapshot.squad; }
+  readSquadSeason() { return this.snapshot.squadSeason; }
+  readFixtures() { return this.fixtures; }
+  readFixtureSource() { return this.fixtureSource; }
+}
