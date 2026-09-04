@@ -99,7 +99,7 @@ test("ENG-008 seed is deterministic, lineage-complete, and rerunnable without du
   assert.equal(manifest.sourceFileGitBlob, "57314b22668df740ec012e500ea1d21084c6e229");
   assert.equal(manifest.matchCount, 17);
   assert.equal(manifest.participantCount, 18);
-  const matchValues = /insert into public\.project_gm_matches[\s\S]+? values\n([\s\S]+?)\non conflict \(id\)/.exec(sql)?.[1];
+  const matchValues = /insert into public\.project_gm_matches[\s\S]+? values\r?\n([\s\S]+?)\r?\non conflict \(id\)/.exec(sql)?.[1];
   assert.ok(matchValues);
   assert.equal((matchValues.match(/MCH_ENG008_/g) ?? []).length, 17);
   assert.match(sql, /ENG-008 snapshot ID already exists with a different content hash/);
