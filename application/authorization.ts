@@ -1,0 +1,48 @@
+export const SQUAD_READ_ACTION = "squad:read" as const;
+
+export type GrantedAction = typeof SQUAD_READ_ACTION;
+
+export type AuthenticatedIdentity = {
+  userId: string;
+  authenticationTime: string;
+  sessionId: string | null;
+};
+
+export type AuthorizationContext = {
+  userId: string;
+  activeClubId: string;
+  clubMembershipIds: readonly string[];
+  roleAssignments: readonly string[];
+  grantedActions: readonly GrantedAction[];
+  authenticationTime: string;
+  sessionId: string | null;
+};
+
+export type ClubSeasonScope = {
+  clubId: string;
+  seasonId: string;
+};
+
+export class AuthenticationRequiredError extends Error {
+  constructor() {
+    super("Authentication is required.");
+    this.name = "AuthenticationRequiredError";
+  }
+}
+
+export class AuthorizationDeniedError extends Error {
+  constructor() {
+    super("Access to this club is denied.");
+    this.name = "AuthorizationDeniedError";
+  }
+}
+
+export function requireClubAction(
+  context: AuthorizationContext,
+  clubId: string,
+  action: GrantedAction,
+) {
+  if (context.activeClubId !== clubId || !context.grantedActions.includes(action)) {
+    throw new AuthorizationDeniedError();
+  }
+}

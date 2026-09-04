@@ -68,10 +68,17 @@ function requiredEnvironment(name: "SUPABASE_URL" | "SUPABASE_SECRET_KEY") {
   return value.replace(/\/$/, "");
 }
 
-function providerHeaders(secretKey: string) {
+function privilegedProviderHeaders(secretKey: string) {
   const headers: Record<string, string> = { apikey: secretKey };
   if (!secretKey.startsWith("sb_secret_")) headers.Authorization = `Bearer ${secretKey}`;
   return headers;
+}
+
+export function authenticatedProviderHeaders(publishableKey: string, accessToken: string) {
+  return {
+    apikey: publishableKey,
+    Authorization: `Bearer ${accessToken}`,
+  };
 }
 
 function assertStatus(value: string, field: string): DataStatus {
@@ -140,14 +147,13 @@ export function mapDatabaseSquadRow(row: DatabaseSquadRow): SquadPlayer {
   };
 }
 
-async function readJson<T>(path: string): Promise<T> {
+async function readJson<T>(path: string, headers: Record<string, string>): Promise<T> {
   const url = requiredEnvironment("SUPABASE_URL");
-  const secret = requiredEnvironment("SUPABASE_SECRET_KEY");
   let response: Response;
   try {
     response = await fetch(`${url}/rest/v1/${path}`, {
       cache: "no-store",
-      headers: providerHeaders(secret),
+      headers,
     });
   } catch (error) {
     throw new DatabaseDataError("Canonical database is unavailable.", { cause: error });
@@ -158,15 +164,16 @@ async function readJson<T>(path: string): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-export async function loadDatabaseSnapshot(
-  clubId = process.env.PROJECT_GM_CLUB_ID ?? "CLB_POLICE_TERO",
-  seasonId = process.env.PROJECT_GM_SEASON_ID ?? "SEA_2026_27",
+export async function loadDatabaseSnapshotWithHeaders(
+  headers: Record<string, string>,
+  clubId: string,
+  seasonId: string,
 ): Promise<DatabaseSnapshot> {
   const encodedClub = encodeURIComponent(clubId);
   const encodedSeason = encodeURIComponent(seasonId);
   const [rows, seasons] = await Promise.all([
-    readJson<DatabaseSquadRow[]>(`project_gm_squad_player_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=sort_order.asc`),
-    readJson<DatabaseSeasonRow[]>(`project_gm_squad_season_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&limit=2`),
+    readJson<DatabaseSquadRow[]>(`project_gm_squad_player_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=sort_order.asc`, headers),
+    readJson<DatabaseSeasonRow[]>(`project_gm_squad_season_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&limit=2`, headers),
   ]);
   if (rows.length !== 30) throw new DatabaseDataError(`Expected 30 canonical squad rows; received ${rows.length}.`);
   if (seasons.length !== 1) throw new DatabaseDataError(`Expected one canonical season row; received ${seasons.length}.`);
@@ -181,6 +188,14 @@ export async function loadDatabaseSnapshot(
       statsSourceUrl: season.stats_source_url,
     },
   };
+}
+
+export async function loadDatabaseSnapshot(
+  clubId = process.env.PROJECT_GM_CLUB_ID ?? "CLB_POLICE_TERO",
+  seasonId = process.env.PROJECT_GM_SEASON_ID ?? "SEA_2026_27",
+): Promise<DatabaseSnapshot> {
+  const secret = requiredEnvironment("SUPABASE_SECRET_KEY");
+  return loadDatabaseSnapshotWithHeaders(privilegedProviderHeaders(secret), clubId, seasonId);
 }
 
 export class DatabaseDataAdapter implements ProjectGmReadPort {

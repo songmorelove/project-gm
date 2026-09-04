@@ -105,25 +105,25 @@ test("seed is repeatable and contains all 30 stable identities without enrichmen
   assert.doesNotMatch(sql, /insert into public\.eng005_validation_runs/);
 });
 
-test("database selection fails visibly when server credentials are absent", async () => {
+test("authenticated database selection fails visibly when provider configuration is absent", async () => {
   const previous = {
     adapter: process.env.PROJECT_GM_DATA_ADAPTER,
     url: process.env.SUPABASE_URL,
-    key: process.env.SUPABASE_SECRET_KEY,
+    publishableKey: process.env.SUPABASE_PUBLISHABLE_KEY,
   };
   process.env.PROJECT_GM_DATA_ADAPTER = "database";
   delete process.env.SUPABASE_URL;
-  delete process.env.SUPABASE_SECRET_KEY;
+  delete process.env.SUPABASE_PUBLISHABLE_KEY;
   try {
     const { loadProjectGmQueries } = await vite.ssrLoadModule("/application/server-application.ts");
-    await assert.rejects(loadProjectGmQueries(), /SUPABASE_URL is required/);
+    await assert.rejects(loadProjectGmQueries("synthetic.invalid.token"), /SUPABASE_URL is required/);
   } finally {
     if (previous.adapter === undefined) delete process.env.PROJECT_GM_DATA_ADAPTER;
     else process.env.PROJECT_GM_DATA_ADAPTER = previous.adapter;
     if (previous.url === undefined) delete process.env.SUPABASE_URL;
     else process.env.SUPABASE_URL = previous.url;
-    if (previous.key === undefined) delete process.env.SUPABASE_SECRET_KEY;
-    else process.env.SUPABASE_SECRET_KEY = previous.key;
+    if (previous.publishableKey === undefined) delete process.env.SUPABASE_PUBLISHABLE_KEY;
+    else process.env.SUPABASE_PUBLISHABLE_KEY = previous.publishableKey;
   }
 });
 

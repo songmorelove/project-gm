@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-test("renders the Project GM working surface", async () => {
+test("anonymous HTML requests fail closed without rendering Squad data", async () => {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
@@ -28,7 +28,8 @@ test("renders the Project GM working surface", async () => {
   );
   const html = await response.text();
   assert.match(html, /<title>Project GM — Police Tero Football Operations<\/title>/);
-  assert.match(html, /aria-label="First team squad table"/);
-  assert.match(html, />Competitions</);
-  assert.match(html, />30<\/strong><small>PLAYERS<\/small>/);
+  assert.match(html, /Access denied/);
+  assert.doesNotMatch(html, /aria-label="First team squad table"/);
+  assert.doesNotMatch(html, /PLY_000001/);
+  assert.doesNotMatch(html, />30<\/strong><small>PLAYERS<\/small>/);
 });
