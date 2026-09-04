@@ -1,4 +1,4 @@
-import type { Fixture, FixtureSource } from "@/application/contracts";
+import type { Competition, Fixture, FixtureSource, Match } from "@/application/contracts";
 
 export type { Fixture } from "@/application/contracts";
 
@@ -27,3 +27,23 @@ export const fixtures: Fixture[] = [
   { id: "md16", matchday: 16, date: "2026-12-20", time: "18:00", opponent: "Phrae United", homeAway: "H", venue: "NT Stadium", competition: "Thai League 2" },
   { id: "md17", matchday: 17, date: "2026-12-25", time: "19:00", opponent: "Chainat Hornbill", homeAway: "A", venue: null, competition: "Thai League 2" },
 ];
+
+export const competition: Competition = {
+  id: "CMP_ENG008_001",
+  name: "Thai League 2",
+  seasonId: "CPS_ENG008_001",
+  seasonLabel: "2026/27",
+  clubNames: ["Police Tero FC", ...fixtures.map((fixture) => fixture.opponent)]
+    .filter((club, index, clubs) => clubs.indexOf(club) === index)
+    .sort((a, b) => a === "Police Tero FC" ? -1 : b === "Police Tero FC" ? 1 : a.localeCompare(b)),
+};
+
+export const matches: Match[] = fixtures.map((fixture, index) => ({
+  id: `MCH_ENG008_${String(index + 1).padStart(3, "0")}`,
+  fixture,
+  status: "Scheduled",
+  homeClubName: fixture.homeAway === "H" ? "Police Tero FC" : fixture.opponent,
+  awayClubName: fixture.homeAway === "H" ? fixture.opponent : "Police Tero FC",
+  homeScore: null,
+  awayScore: null,
+}));

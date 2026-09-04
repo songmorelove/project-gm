@@ -3,7 +3,10 @@ import type {
   AuthorizationContext,
   ClubSeasonScope,
 } from "./authorization";
-import type { DatabaseSnapshot } from "./adapters/database-data-adapter.server";
+import type {
+  DatabaseSnapshot,
+  FixtureDatabaseSnapshot,
+} from "./adapters/database-data-adapter.server";
 
 export interface IdentityPort {
   verifyAccessToken(accessToken: string): Promise<AuthenticatedIdentity | null>;
@@ -21,4 +24,11 @@ export interface AuthorizedSquadRepository {
     context: AuthorizationContext,
     scope: ClubSeasonScope,
   ): Promise<DatabaseSnapshot>;
+}
+
+export interface AuthorizedFixtureRepository {
+  loadFixtureSnapshot(
+    context: AuthorizationContext,
+    scope: ClubSeasonScope,
+  ): Promise<FixtureDatabaseSnapshot>;
 }

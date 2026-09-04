@@ -9,6 +9,7 @@ import {
 } from "./authorization";
 import type {
   AuthorizationRepository,
+  AuthorizedFixtureRepository,
   AuthorizedSquadRepository,
   IdentityPort,
 } from "./authorization-ports";
@@ -19,6 +20,7 @@ export type ProjectGmDataAdapterName = "static" | "database";
 export type UserAccessBoundary =
   & IdentityPort
   & AuthorizationRepository
+  & AuthorizedFixtureRepository
   & AuthorizedSquadRepository;
 
 type ServerApplicationOptions = {

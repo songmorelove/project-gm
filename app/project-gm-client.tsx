@@ -42,7 +42,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Slider } from "@/components/ui/slider";
-import type { DataStatus, Fixture, FixtureSource, SquadPlayer, SquadSeason } from "@/application/contracts";
+import type {
+  Competition,
+  DataStatus,
+  Fixture,
+  FixtureSource,
+  SquadPlayer,
+  SquadSeason,
+} from "@/application/contracts";
 import { TacticsView } from "./tactics";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
@@ -358,11 +365,14 @@ function ScheduleView({ mode, fixtures, fixtureSource }: { mode: "calendar" | "f
   );
 }
 
-function CompetitionView({ fixtures, squad, competitiveMatchesPlayed }: { fixtures: readonly Fixture[]; squad: readonly SquadPlayer[]; competitiveMatchesPlayed: number }) {
+function CompetitionView({ competition, fixtureSource, squad, competitiveMatchesPlayed }: {
+  competition: Competition;
+  fixtureSource: FixtureSource;
+  squad: readonly SquadPlayer[];
+  competitiveMatchesPlayed: number;
+}) {
   const [leaderMetric, setLeaderMetric] = useState<"goals" | "assists" | "rating">("goals");
-  const standingTeams = ["Police Tero FC", ...fixtures.map((fixture) => fixture.opponent)]
-    .filter((club, index, clubs) => clubs.indexOf(club) === index)
-    .sort((a, b) => a === "Police Tero FC" ? -1 : b === "Police Tero FC" ? 1 : a.localeCompare(b));
+  const standingTeams = competition.clubNames;
   const leaderRows = [...squad]
     .sort((a, b) => {
       const aValue = leaderMetric === "rating" ? a.averageRating ?? -1 : getStat(a, leaderMetric, competitiveMatchesPlayed) ?? -1;
@@ -379,18 +389,18 @@ function CompetitionView({ fixtures, squad, competitiveMatchesPlayed }: { fixtur
           <ClubCrest small />
           <div>
             <span className="competition-kicker">ACTIVE COMPETITION</span>
-            <h1>Thai League 2</h1>
-            <p>2026/27 · 18 clubs</p>
+            <h1>{competition.name}</h1>
+            <p>{competition.seasonLabel} · {competition.clubNames.length} clubs</p>
           </div>
         </div>
         <div className="competition-season">
           <span>DATA CUT-OFF</span>
-          <strong>27 AUG 2026</strong>
+          <strong>{fixtureSource.verifiedAt?.toUpperCase() ?? "UNKNOWN"}</strong>
           <small><i /> PRE-SEASON</small>
         </div>
       </header>
 
-      <article className="league-table-card" aria-label="Thai League 2 standings">
+      <article className="league-table-card" aria-label={`${competition.name} standings`}>
         <header className="league-table-heading">
           <div><span>LEAGUE TABLE</span><h2>Thai League 2 standings</h2></div>
           <div className="table-status"><strong>PRE-SEASON</strong><span>Position not assigned before Matchday 1</span></div>
@@ -430,7 +440,7 @@ function CompetitionView({ fixtures, squad, competitiveMatchesPlayed }: { fixtur
             })}
           </TableBody>
         </Table>
-        <footer className="league-table-note"><ShieldCheck size={14} /><span>All 18 participating clubs are loaded. Statistics remain 0 until a result is source-verified.</span></footer>
+        <footer className="league-table-note"><ShieldCheck size={14} /><span>All {competition.clubNames.length} participating clubs are loaded. Statistics remain 0 until a result is source-verified.</span></footer>
       </article>
 
       <section className="performance-hub" aria-label="Player performance centre">
@@ -531,9 +541,10 @@ export type ProjectGmClientProps = {
   squadSeason: SquadSeason;
   fixtures: readonly Fixture[];
   fixtureSource: FixtureSource;
+  competition: Competition;
 };
 
-export default function ProjectGmClient({ squad, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
+export default function ProjectGmClient({ competition, squad, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
   const [activeView, setActiveView] = useState<AppView>("squad");
   const [sortKey, setSortKey] = useState<SortKey>("number");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
@@ -818,7 +829,7 @@ export default function ProjectGmClient({ squad, squadSeason, fixtures, fixtureS
             </section>
 
             <footer className="data-disclaimer"><Database size={15} /><span>Prototype based on public sources. League appearances are 0 (0) because no 2026/27 competitive match had been recorded at the dataset cutoff. Salary, rating and form remain — until source-supported data is added.</span></footer>
-          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? <CompetitionView competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtures={fixtures} squad={squad} /> : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} />}
+          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? <CompetitionView competition={competition} competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtureSource={fixtureSource} squad={squad} /> : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} />}
         </div>
       </section>
 

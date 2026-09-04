@@ -1,7 +1,10 @@
 import type {
+  Competition,
   DataStatus,
   Fixture,
   FixtureSource,
+  Match,
+  MatchStatus,
   SquadPlayer,
   SquadSeason,
 } from "../contracts";
@@ -55,6 +58,41 @@ export type DatabaseSnapshot = {
   squadSeason: SquadSeason;
 };
 
+type DatabaseMatchRow = {
+  match_id: string;
+  fixture_id: string;
+  sort_order: number;
+  matchday: number;
+  match_date: string;
+  kickoff_time: string;
+  opponent_name: string;
+  home_away: "H" | "A";
+  venue_name: string | null;
+  competition_name: string;
+  match_status: "SCHEDULED" | "FINISHED" | "POSTPONED" | "CANCELLED";
+  home_club_name: string;
+  away_club_name: string;
+  home_score: number | null;
+  away_score: number | null;
+  source_name: string;
+  source_url: string;
+  source_verified_date: string;
+};
+
+type DatabaseCompetitionRow = {
+  competition_id: string;
+  competition_name: string;
+  competition_season_id: string;
+  season_label: string;
+  club_names: unknown;
+};
+
+export type FixtureDatabaseSnapshot = {
+  matches: readonly Match[];
+  fixtureSource: FixtureSource;
+  competitions: readonly Competition[];
+};
+
 export class DatabaseDataError extends Error {
   constructor(message: string, options?: ErrorOptions) {
     super(message, options);
@@ -93,6 +131,32 @@ function aliases(value: unknown): string[] {
     throw new DatabaseDataError("Canonical player aliases are not a string array.");
   }
   return value;
+}
+
+function strings(value: unknown, field: string): string[] {
+  if (!Array.isArray(value) || value.some((item) => typeof item !== "string")) {
+    throw new DatabaseDataError(`Canonical ${field} is not a string array.`);
+  }
+  return value;
+}
+
+function matchStatus(value: DatabaseMatchRow["match_status"]): MatchStatus {
+  const statuses: Record<DatabaseMatchRow["match_status"], MatchStatus> = {
+    SCHEDULED: "Scheduled",
+    FINISHED: "Finished",
+    POSTPONED: "Postponed",
+    CANCELLED: "Cancelled",
+  };
+  const status = statuses[value];
+  if (!status) throw new DatabaseDataError(`Canonical match contains invalid status: ${value}`);
+  return status;
+}
+
+function fixtureVerifiedLabel(value: string) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) throw new DatabaseDataError(`Invalid fixture source verification date: ${value}`);
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  return `${Number(match[3])} ${months[Number(match[2]) - 1]} ${match[1]}`;
 }
 
 function formatIctTimestamp(value: string) {
@@ -147,6 +211,44 @@ export function mapDatabaseSquadRow(row: DatabaseSquadRow): SquadPlayer {
   };
 }
 
+export function mapDatabaseMatchRow(row: DatabaseMatchRow): Match {
+  if (!/^MCH_[A-Z0-9_]+$/.test(row.match_id)) {
+    throw new DatabaseDataError(`Invalid canonical match ID: ${row.match_id}`);
+  }
+  if (!row.fixture_id) throw new DatabaseDataError("Canonical match has no fixture identity.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(row.match_date) || !/^\d{2}:\d{2}$/.test(row.kickoff_time)) {
+    throw new DatabaseDataError(`Canonical match has invalid local kickoff: ${row.match_id}`);
+  }
+  return {
+    id: row.match_id,
+    fixture: {
+      id: row.fixture_id,
+      matchday: row.matchday,
+      date: row.match_date,
+      time: row.kickoff_time,
+      opponent: row.opponent_name,
+      homeAway: row.home_away,
+      venue: row.venue_name,
+      competition: row.competition_name,
+    },
+    status: matchStatus(row.match_status),
+    homeClubName: row.home_club_name,
+    awayClubName: row.away_club_name,
+    homeScore: row.home_score,
+    awayScore: row.away_score,
+  };
+}
+
+export function mapDatabaseCompetitionRow(row: DatabaseCompetitionRow): Competition {
+  return {
+    id: row.competition_id,
+    name: row.competition_name,
+    seasonId: row.competition_season_id,
+    seasonLabel: row.season_label,
+    clubNames: strings(row.club_names, "competition club_names"),
+  };
+}
+
 async function readJson<T>(path: string, headers: Record<string, string>): Promise<T> {
   const url = requiredEnvironment("SUPABASE_URL");
   let response: Response;
@@ -190,6 +292,40 @@ export async function loadDatabaseSnapshotWithHeaders(
   };
 }
 
+export async function loadFixtureDatabaseSnapshotWithHeaders(
+  headers: Record<string, string>,
+  clubId: string,
+  seasonId: string,
+): Promise<FixtureDatabaseSnapshot> {
+  const encodedClub = encodeURIComponent(clubId);
+  const encodedSeason = encodeURIComponent(seasonId);
+  const [rows, competitionRows] = await Promise.all([
+    readJson<DatabaseMatchRow[]>(`project_gm_fixture_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=sort_order.asc`, headers),
+    readJson<DatabaseCompetitionRow[]>(`project_gm_competition_context_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&limit=2`, headers),
+  ]);
+  if (rows.length !== 17) throw new DatabaseDataError(`Expected 17 canonical match rows; received ${rows.length}.`);
+  if (competitionRows.length !== 1) {
+    throw new DatabaseDataError(`Expected one canonical competition row; received ${competitionRows.length}.`);
+  }
+  const first = rows[0];
+  if (!first || rows.some((row) =>
+    row.source_name !== first.source_name ||
+    row.source_url !== first.source_url ||
+    row.source_verified_date !== first.source_verified_date
+  )) {
+    throw new DatabaseDataError("Canonical fixture source lineage is missing or inconsistent.");
+  }
+  return {
+    matches: rows.map(mapDatabaseMatchRow),
+    fixtureSource: {
+      label: first.source_name,
+      url: first.source_url,
+      verifiedAt: fixtureVerifiedLabel(first.source_verified_date),
+    },
+    competitions: competitionRows.map(mapDatabaseCompetitionRow),
+  };
+}
+
 export async function loadDatabaseSnapshot(
   clubId = process.env.PROJECT_GM_CLUB_ID ?? "CLB_POLICE_TERO",
   seasonId = process.env.PROJECT_GM_SEASON_ID ?? "SEA_2026_27",
@@ -201,12 +337,13 @@ export async function loadDatabaseSnapshot(
 export class DatabaseDataAdapter implements ProjectGmReadPort {
   constructor(
     private readonly snapshot: DatabaseSnapshot,
-    private readonly fixtures: readonly Fixture[],
-    private readonly fixtureSource: FixtureSource,
+    private readonly fixtureSnapshot: FixtureDatabaseSnapshot,
   ) {}
 
   readSquad() { return this.snapshot.squad; }
   readSquadSeason() { return this.snapshot.squadSeason; }
-  readFixtures() { return this.fixtures; }
-  readFixtureSource() { return this.fixtureSource; }
+  readFixtures(): readonly Fixture[] { return this.fixtureSnapshot.matches.map((match) => match.fixture); }
+  readFixtureSource(): FixtureSource { return this.fixtureSnapshot.fixtureSource; }
+  readMatches(): readonly Match[] { return this.fixtureSnapshot.matches; }
+  readCompetitions(): readonly Competition[] { return this.fixtureSnapshot.competitions; }
 }

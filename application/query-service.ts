@@ -1,7 +1,15 @@
-import type { Fixture, FixtureSource, SquadPlayer, SquadSeason } from "./contracts";
-import type { FixtureQueries, PlayerQueries, ProjectGmReadPort, SquadQueries } from "./ports";
+import type { Competition, Fixture, FixtureSource, Match, SquadPlayer, SquadSeason } from "./contracts";
+import type {
+  CompetitionQueries,
+  FixtureQueries,
+  MatchQueries,
+  PlayerQueries,
+  ProjectGmReadPort,
+  SquadQueries,
+} from "./ports";
 
-export class ProjectGmQueryService implements PlayerQueries, SquadQueries, FixtureQueries {
+export class ProjectGmQueryService
+  implements PlayerQueries, SquadQueries, FixtureQueries, MatchQueries, CompetitionQueries {
   constructor(private readonly data: ProjectGmReadPort) {}
 
   getPlayer(playerId: string): SquadPlayer | null {
@@ -26,5 +34,19 @@ export class ProjectGmQueryService implements PlayerQueries, SquadQueries, Fixtu
 
   getFixtureSource(): FixtureSource {
     return this.data.readFixtureSource();
+  }
+
+  getMatch(matchId: string): Match | null {
+    return this.data.readMatches().find((match) => match.id === matchId) ?? null;
+  }
+
+  getMatches(): readonly Match[] {
+    return this.data.readMatches();
+  }
+
+  getCompetition(competitionId: string, seasonId: string): Competition | null {
+    return this.data.readCompetitions().find(
+      (competition) => competition.id === competitionId && competition.seasonId === seasonId,
+    ) ?? null;
   }
 }

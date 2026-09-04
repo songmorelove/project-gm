@@ -28,13 +28,16 @@ const authorizedContext = {
   activeClubId: "CLB_POLICE_TERO",
   clubMembershipIds: ["MEM_ENG007_A_POLICE_TERO"],
   roleAssignments: ["squad_reader"],
-  grantedActions: ["squad:read"],
+  grantedActions: ["squad:read", "fixtures:read"],
   authenticationTime: identity.authenticationTime,
   sessionId: identity.sessionId,
 };
 
 async function fixtureBoundary(context = authorizedContext) {
-  const { squad, squadSeason } = await vite.ssrLoadModule("/app/squad-data.ts");
+  const [{ squad, squadSeason }, { competition, fixtureSource, matches }] = await Promise.all([
+    vite.ssrLoadModule("/app/squad-data.ts"),
+    vite.ssrLoadModule("/app/fixture-data.ts"),
+  ]);
   const calls = [];
   return {
     calls,
@@ -51,6 +54,10 @@ async function fixtureBoundary(context = authorizedContext) {
         calls.push(["squad", receivedContext.userId, scope.clubId, scope.seasonId]);
         return { squad, squadSeason };
       },
+      async loadFixtureSnapshot(receivedContext, scope) {
+        calls.push(["fixtures", receivedContext.userId, scope.clubId, scope.seasonId]);
+        return { matches, fixtureSource, competitions: [competition] };
+      },
     },
   };
 }
@@ -64,7 +71,9 @@ test("authorized Police Tero member reads the 30-player Squad and Player Profile
   });
   assert.equal(queries.getSquad().length, 30);
   assert.equal(queries.getPlayer("PLY_000001")?.name, "Anipong Kijkam");
-  assert.deepEqual(calls.at(-1), ["squad", identity.userId, "CLB_POLICE_TERO", "SEA_2026_27"]);
+  assert.ok(calls.some((call) => call.join(":") === `squad:${identity.userId}:CLB_POLICE_TERO:SEA_2026_27`));
+  assert.ok(calls.some((call) => call.join(":") === `fixtures:${identity.userId}:CLB_POLICE_TERO:SEA_2026_27`));
+  assert.equal(queries.getFixtures().length, 17);
 });
 
 test("authenticated user without a Police Tero membership is denied before repository access", async () => {
@@ -75,7 +84,7 @@ test("authenticated user without a Police Tero membership is denied before repos
     loadProjectGmQueries("valid-user-token", { accessBoundary: boundary, adapterName: "database" }),
     AuthorizationDeniedError,
   );
-  assert.equal(calls.some(([kind]) => kind === "squad"), false);
+  assert.equal(calls.some(([kind]) => kind === "squad" || kind === "fixtures"), false);
 });
 
 test("cross-club authorization context cannot read Police Tero data", async () => {
@@ -89,7 +98,7 @@ test("cross-club authorization context cannot read Police Tero data", async () =
     loadProjectGmQueries("valid-user-token", { accessBoundary: boundary, adapterName: "database" }),
     AuthorizationDeniedError,
   );
-  assert.equal(calls.some(([kind]) => kind === "squad"), false);
+  assert.equal(calls.some(([kind]) => kind === "squad" || kind === "fixtures"), false);
 });
 
 test("anonymous and invalid sessions fail closed before membership or Squad access", async () => {
@@ -104,7 +113,7 @@ test("anonymous and invalid sessions fail closed before membership or Squad acce
     loadProjectGmQueries("invalid-user-token", { accessBoundary: boundary }),
     AuthenticationRequiredError,
   );
-  assert.equal(calls.some(([kind]) => kind === "authorization" || kind === "squad"), false);
+  assert.equal(calls.some(([kind]) => kind === "authorization" || kind === "squad" || kind === "fixtures"), false);
 });
 
 test("static parity reference remains behind the same server authorization boundary", async () => {
@@ -116,6 +125,7 @@ test("static parity reference remains behind the same server authorization bound
   });
   assert.equal(queries.getSquad().length, 30);
   assert.equal(calls.some(([kind]) => kind === "squad"), false);
+  assert.equal(calls.some(([kind]) => kind === "fixtures"), false);
   assert.equal(calls.some(([kind]) => kind === "authorization"), true);
 });
 
@@ -157,6 +167,15 @@ test("Supabase boundary derives club authorization only from the verified user a
         role_code: "squad_reader",
         permission_code: "squad:read",
       },
+      {
+        auth_user_id: identity.userId,
+        user_active: true,
+        membership_id: "MEM_ENG007_A_POLICE_TERO",
+        club_id: "CLB_POLICE_TERO",
+        membership_status: "active",
+        role_code: "squad_reader",
+        permission_code: "fixtures:read",
+      },
     ]);
   };
   try {
@@ -167,7 +186,7 @@ test("Supabase boundary derives club authorization only from the verified user a
     const verified = await adapter.verifyAccessToken(token);
     const context = await adapter.readAuthorizationContext(verified, "CLB_POLICE_TERO");
     assert.equal(verified.userId, identity.userId);
-    assert.deepEqual(context.grantedActions, ["squad:read"]);
+    assert.deepEqual(context.grantedActions, ["squad:read", "fixtures:read"]);
     assert.deepEqual(context.clubMembershipIds, ["MEM_ENG007_A_POLICE_TERO"]);
     assert.ok(requests.every(({ headers }) => headers.apikey === "synthetic-publishable-key"));
     assert.ok(requests.every(({ headers }) => headers.Authorization === `Bearer ${token}`));
