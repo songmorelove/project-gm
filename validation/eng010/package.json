@@ -1,0 +1,13 @@
+{
+  "name": "project-gm-eng010-local-sql-validation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test postgres.test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.14",
+    "@supabase/supabase-js": "2.57.4",
+    "playwright-core": "1.55.1"
+  }
+}

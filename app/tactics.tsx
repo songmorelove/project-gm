@@ -21,119 +21,9 @@ import type {
   TacticPlacements,
 } from "@/application/contracts";
 
-const STORAGE_KEY = "project-gm-master-tactic-v1";
+import { emptyTactic, type MasterTactic } from "@/application/master-tactics";
 
-const tacticalPhases = [
-  { id: "formation", label: "Formation", short: "Base" },
-  { id: "in-possession", label: "In Possession", short: "With ball" },
-  { id: "out-of-possession", label: "Out of Possession", short: "Without ball" },
-  { id: "possession-won", label: "Possession Won", short: "Transition +" },
-  { id: "possession-lost", label: "Possession Lost", short: "Transition −" },
-] as const;
-
-type SlotTemplate = {
-  id: string;
-  role: string;
-  x: number;
-  y: number;
-};
-
-const formationNames: FormationName[] = ["4-3-3", "4-2-3-1", "4-4-2", "3-4-3", "3-5-2", "4-1-4-1"];
-
-const formations: Record<FormationName, SlotTemplate[]> = {
-  "4-3-3": [
-    { id: "gk", role: "GK", x: 50, y: 90 },
-    { id: "lb", role: "LB", x: 16, y: 72 },
-    { id: "lcb", role: "CB", x: 38, y: 76 },
-    { id: "rcb", role: "CB", x: 62, y: 76 },
-    { id: "rb", role: "RB", x: 84, y: 72 },
-    { id: "lcm", role: "CM", x: 28, y: 51 },
-    { id: "dm", role: "DM", x: 50, y: 59 },
-    { id: "rcm", role: "CM", x: 72, y: 51 },
-    { id: "lw", role: "LW", x: 18, y: 24 },
-    { id: "st", role: "ST", x: 50, y: 17 },
-    { id: "rw", role: "RW", x: 82, y: 24 },
-  ],
-  "4-2-3-1": [
-    { id: "gk", role: "GK", x: 50, y: 90 },
-    { id: "lb", role: "LB", x: 16, y: 72 },
-    { id: "lcb", role: "CB", x: 38, y: 76 },
-    { id: "rcb", role: "CB", x: 62, y: 76 },
-    { id: "rb", role: "RB", x: 84, y: 72 },
-    { id: "ldm", role: "DM", x: 38, y: 57 },
-    { id: "rdm", role: "DM", x: 62, y: 57 },
-    { id: "lam", role: "AM", x: 22, y: 35 },
-    { id: "am", role: "AM", x: 50, y: 39 },
-    { id: "ram", role: "AM", x: 78, y: 35 },
-    { id: "st", role: "ST", x: 50, y: 16 },
-  ],
-  "4-4-2": [
-    { id: "gk", role: "GK", x: 50, y: 90 },
-    { id: "lb", role: "LB", x: 16, y: 72 },
-    { id: "lcb", role: "CB", x: 38, y: 76 },
-    { id: "rcb", role: "CB", x: 62, y: 76 },
-    { id: "rb", role: "RB", x: 84, y: 72 },
-    { id: "lm", role: "LM", x: 16, y: 47 },
-    { id: "lcm", role: "CM", x: 39, y: 52 },
-    { id: "rcm", role: "CM", x: 61, y: 52 },
-    { id: "rm", role: "RM", x: 84, y: 47 },
-    { id: "lst", role: "ST", x: 38, y: 20 },
-    { id: "rst", role: "ST", x: 62, y: 20 },
-  ],
-  "3-4-3": [
-    { id: "gk", role: "GK", x: 50, y: 90 },
-    { id: "lcb", role: "CB", x: 25, y: 74 },
-    { id: "cb", role: "CB", x: 50, y: 78 },
-    { id: "rcb", role: "CB", x: 75, y: 74 },
-    { id: "lm", role: "LM", x: 13, y: 49 },
-    { id: "lcm", role: "CM", x: 39, y: 54 },
-    { id: "rcm", role: "CM", x: 61, y: 54 },
-    { id: "rm", role: "RM", x: 87, y: 49 },
-    { id: "lw", role: "LW", x: 20, y: 23 },
-    { id: "st", role: "ST", x: 50, y: 16 },
-    { id: "rw", role: "RW", x: 80, y: 23 },
-  ],
-  "3-5-2": [
-    { id: "gk", role: "GK", x: 50, y: 90 },
-    { id: "lcb", role: "CB", x: 25, y: 74 },
-    { id: "cb", role: "CB", x: 50, y: 78 },
-    { id: "rcb", role: "CB", x: 75, y: 74 },
-    { id: "lwb", role: "LWB", x: 12, y: 50 },
-    { id: "lcm", role: "CM", x: 35, y: 54 },
-    { id: "dm", role: "DM", x: 50, y: 62 },
-    { id: "rcm", role: "CM", x: 65, y: 54 },
-    { id: "rwb", role: "RWB", x: 88, y: 50 },
-    { id: "lst", role: "ST", x: 38, y: 20 },
-    { id: "rst", role: "ST", x: 62, y: 20 },
-  ],
-  "4-1-4-1": [
-    { id: "gk", role: "GK", x: 50, y: 90 },
-    { id: "lb", role: "LB", x: 16, y: 72 },
-    { id: "lcb", role: "CB", x: 38, y: 76 },
-    { id: "rcb", role: "CB", x: 62, y: 76 },
-    { id: "rb", role: "RB", x: 84, y: 72 },
-    { id: "dm", role: "DM", x: 50, y: 61 },
-    { id: "lm", role: "LM", x: 15, y: 42 },
-    { id: "lcm", role: "CM", x: 39, y: 48 },
-    { id: "rcm", role: "CM", x: 61, y: 48 },
-    { id: "rm", role: "RM", x: 85, y: 42 },
-    { id: "st", role: "ST", x: 50, y: 17 },
-  ],
-};
-
-const defaultPhaseFormations: TacticPhaseFormations = {
-  formation: "4-3-3",
-  "in-possession": "4-3-3",
-  "out-of-possession": "4-3-3",
-  "possession-won": "4-3-3",
-  "possession-lost": "4-3-3",
-};
-
-function createEmptyPlacements(phaseFormations: TacticPhaseFormations): TacticPlacements {
-  return Object.fromEntries(
-    tacticalPhases.map((phase) => [phase.id, Object.fromEntries(formations[phaseFormations[phase.id]].map((slot) => [slot.id, null]))]),
-  ) as TacticPlacements;
-}
+import { tacticalPhases, formations, formationNames, defaultPhaseFormations, createEmptyPlacements } from "@/application/tactic-shapes";
 
 function playerInitials(name: string) {
   return name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
@@ -148,12 +38,6 @@ function formatLastEdited(value: string | null) {
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(value));
-}
-
-function isSavedTactic(value: unknown): value is Tactic {
-  if (!value || typeof value !== "object") return false;
-  const candidate = value as Partial<Tactic>;
-  return candidate.version === 1 && typeof candidate.name === "string" && Array.isArray(candidate.xiPlayerIds) && Array.isArray(candidate.benchPlayerIds);
 }
 
 function SquadPlayerCard({ player, selected, onSelect, onPointerDown }: {
@@ -199,6 +83,13 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   const [lastEdited, setLastEdited] = useState<string | null>(null);
   const [saveFeedback, setSaveFeedback] = useState<"idle" | "saved">("idle");
   const [isHydrated, setIsHydrated] = useState(false);
+  const [tactics, setTactics] = useState<MasterTactic[]>([]);
+  const [selectedTactic, setSelectedTactic] = useState<MasterTactic | null>(null);
+  const [canWrite, setCanWrite] = useState(false);
+  const [isActive, setIsActive] = useState(true);
+  const [isDefault, setIsDefault] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const [pointerDraggingId, setPointerDraggingId] = useState<string | null>(null);
   const [pointerDropTarget, setPointerDropTarget] = useState<string | null>(null);
   const pointerDragRef = useRef<{ playerId: string; startX: number; startY: number; moved: boolean } | null>(null);
@@ -213,32 +104,36 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   const remainingPlayers = squad.filter((player) => !xiPlayerIds.includes(player.id) && !benchPlayerIds.includes(player.id));
   const selectedPlayer = selectedPlayerId ? playerMap.get(selectedPlayerId) ?? null : null;
 
+  function restore(tactic: MasterTactic | null) {
+    const saved = tactic ?? emptyTactic();
+    setSelectedTactic(tactic);
+    setTacticName(saved.name);
+    setBaseFormation(saved.baseFormation);
+    setPhaseFormations(structuredClone(saved.phaseFormations));
+    setPlacements(structuredClone(saved.placements));
+    setXiPlayerIds([...saved.xiPlayerIds]);
+    setBenchPlayerIds([...saved.benchPlayerIds]);
+    setLastEdited(saved.lastEdited || null);
+    setIsActive(tactic?.isActive ?? true);
+    setIsDefault(tactic?.isDefault ?? false);
+    setSelectedPlayerId(null);
+    setSaveFeedback("idle");
+  }
+
   useEffect(() => {
     let cancelled = false;
-    queueMicrotask(() => {
+    void fetch("/api/tactics", { cache: "no-store" }).then(async response => {
+      if (!response.ok) throw new Error(response.status === 403 || response.status === 401 ? "Tactics access denied." : "Tactics are unavailable. Try reloading.");
+      const data = await response.json() as { tactics: MasterTactic[]; canWrite: boolean };
       if (cancelled) return;
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try {
-          const saved = JSON.parse(raw) as unknown;
-          if (isSavedTactic(saved)) {
-            const validPlayerIds = new Set(squad.map((player) => player.id));
-            setTacticName(saved.name);
-            setBaseFormation(saved.baseFormation);
-            setPhaseFormations(saved.phaseFormations);
-            setPlacements(saved.placements);
-            setXiPlayerIds(saved.xiPlayerIds.filter((id) => validPlayerIds.has(id)).slice(0, 11));
-            setBenchPlayerIds(saved.benchPlayerIds.filter((id) => validPlayerIds.has(id) && !saved.xiPlayerIds.includes(id)));
-            setLastEdited(saved.lastEdited);
-          }
-        } catch {
-          window.localStorage.removeItem(STORAGE_KEY);
-        }
-      }
+      setTactics(data.tactics);
+      setCanWrite(data.canWrite);
+      restore(data.tactics.find(t => t.isDefault) ?? data.tactics[0] ?? null);
       setIsHydrated(true);
-    });
+    }).catch(cause => { if (!cancelled) { setError(cause.message); setIsHydrated(true); } });
     return () => { cancelled = true; };
-  }, [squad]);
+  }, []);
+
 
   useEffect(() => {
     function getDropTarget(x: number, y: number) {
@@ -287,11 +182,13 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   }, []);
 
   function beginPointerDrag(event: ReactPointerEvent<HTMLElement>, playerId: string) {
+    if (!canWrite || busy) return;
     if (event.button !== 0) return;
     pointerDragRef.current = { playerId, startX: event.clientX, startY: event.clientY, moved: false };
   }
 
   function selectPlayer(playerId: string) {
+    if (!canWrite || busy) return;
     if (suppressPointerClickRef.current) return;
     setSelectedPlayerId((current) => current === playerId ? null : playerId);
   }
@@ -317,6 +214,8 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   }
 
   function placePlayer(playerId: string, targetSlotId: string) {
+    if (!canWrite || busy) return;
+    setSaveFeedback("idle");
     if (!playerMap.has(playerId)) return;
     const currentPhase = placements[activePhase];
     const sourceSlotId = Object.entries(currentPhase).find(([, value]) => value === playerId)?.[0] ?? null;
@@ -359,6 +258,8 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   }
 
   function moveToBench(playerId: string) {
+    if (!canWrite || busy) return;
+    setSaveFeedback("idle");
     if (!playerMap.has(playerId)) return;
     setXiPlayerIds((current) => current.filter((id) => id !== playerId));
     setPlacements((current) => Object.fromEntries(tacticalPhases.map((phase) => [phase.id, Object.fromEntries(Object.entries(current[phase.id]).map(([slotId, id]) => [slotId, id === playerId ? null : id]))])) as TacticPlacements);
@@ -367,6 +268,8 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   }
 
   function moveToRemaining(playerId: string) {
+    if (!canWrite || busy) return;
+    setSaveFeedback("idle");
     setXiPlayerIds((current) => current.filter((id) => id !== playerId));
     setBenchPlayerIds((current) => current.filter((id) => id !== playerId));
     setPlacements((current) => Object.fromEntries(tacticalPhases.map((phase) => [phase.id, Object.fromEntries(Object.entries(current[phase.id]).map(([slotId, id]) => [slotId, id === playerId ? null : id]))])) as TacticPlacements);
@@ -388,6 +291,8 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   });
 
   function changeFormation(nextFormation: FormationName) {
+    if (!canWrite || busy) return;
+    setSaveFeedback("idle");
     const currentOrderedPlayers = activeSlots.map((slot) => activePlacements[slot.id]).filter((id): id is string => Boolean(id));
     const missingSelectedPlayers = xiPlayerIds.filter((id) => !currentOrderedPlayers.includes(id));
     const orderedPlayers = [...currentOrderedPlayers, ...missingSelectedPlayers].slice(0, 11);
@@ -406,34 +311,41 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
     setSelectedPlayerId(null);
   }
 
-  function saveTactic() {
-    const editedAt = new Date().toISOString();
-    const payload: Tactic = {
-      version: 1,
-      name: tacticName.trim() || "Untitled Master Tactic",
-      baseFormation,
-      phaseFormations,
-      placements,
-      xiPlayerIds,
-      benchPlayerIds,
-      lastEdited: editedAt,
-    };
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    setTacticName(payload.name);
-    setLastEdited(editedAt);
-    setSaveFeedback("saved");
-    window.setTimeout(() => setSaveFeedback("idle"), 1800);
+  async function saveTactic() {
+    if (!canWrite || busy) return;
+    setBusy(true);
+    setError("");
+    const payload: Tactic = { version: 1, name: tacticName.trim() || "Untitled Master Tactic", baseFormation, phaseFormations, placements, xiPlayerIds, benchPlayerIds, lastEdited: "" };
+    try {
+      const response = await fetch("/api/tactics", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: selectedTactic?.id ?? null, expectedRevision: selectedTactic?.revision ?? null, isActive, isDefault, tactic: payload }) });
+      if (!response.ok) throw new Error(response.status === 409 ? "Tactic changed. Reload before saving." : "Save failed. Your draft has been kept.");
+      const { tactic } = await response.json() as { tactic: MasterTactic };
+      setTactics(current => [...current.filter(t => t.id !== tactic.id).map(t => tactic.isDefault && t.isDefault ? { ...t, isDefault: false, revision: t.revision + 1 } : t), tactic]);
+      restore(tactic);
+      setSaveFeedback("saved");
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Save failed."); }
+    finally { setBusy(false); }
   }
 
   return (
     <section className="tactics-page" aria-label="Master tactics workspace">
+      {error && <p role="alert">{error}</p>}
+      {!isHydrated && <p role="status">Loading tactics…</p>}
+      {isHydrated && !error && tactics.length === 0 && <p role="status">No saved Master Tactics. This empty draft is not a club tactic until saved.</p>}
+      <div className="tactics-command-bar tactics-library-bar">
+        <label>Master Tactic <select aria-label="Select tactic" disabled={busy || !isHydrated} value={selectedTactic?.id ?? ""} onChange={event => restore(tactics.find(t => t.id === event.target.value) ?? null)}><option value="">Unsaved draft</option>{tactics.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+        <button type="button" disabled={!canWrite || busy} onClick={() => restore(null)}>New tactic</button>
+        <button type="button" disabled={!canWrite || busy} onClick={() => { restore(selectedTactic); setError(""); }}>Cancel changes</button>
+        <label><input type="checkbox" disabled={!canWrite || busy} checked={isActive} onChange={e => { setSaveFeedback("idle"); setIsActive(e.target.checked); if (!e.target.checked) setIsDefault(false); }} />Active</label>
+        <label><input type="checkbox" disabled={!canWrite || busy || !isActive} checked={isDefault} onChange={e => { setIsDefault(e.target.checked); setSaveFeedback("idle"); }} />Default</label>
+      </div>
       <header className="tactics-heading">
         <div><span>COACHING</span><h1>TACTICS</h1><p>Police Tero FC · 2026/27</p></div>
         <div className="master-tactic-meta">
-          <label><span>TACTIC NAME</span><input aria-label="Tactic name" onChange={(event) => setTacticName(event.target.value)} value={tacticName} /></label>
+          <label><span>TACTIC NAME</span><input disabled={!canWrite || busy} aria-label="Tactic name" onChange={(event) => { setTacticName(event.target.value); setSaveFeedback("idle"); }} value={tacticName} /></label>
           <div><span>BASE FORMATION</span><strong>{baseFormation}</strong></div>
           <div><span>LAST EDITED</span><strong>{isHydrated ? formatLastEdited(lastEdited) : "Loading…"}</strong></div>
-          <button className="save-tactic-button" onClick={saveTactic} type="button">{saveFeedback === "saved" ? <Check size={15} /> : <Save size={15} />}{saveFeedback === "saved" ? "SAVED" : "SAVE TACTIC"}</button>
+          <button disabled={!canWrite || busy} className="save-tactic-button" onClick={saveTactic} type="button">{saveFeedback === "saved" ? <Check size={15} /> : <Save size={15} />}{saveFeedback === "saved" ? "SAVED" : "SAVE TACTIC"}</button>
         </div>
       </header>
 
@@ -442,7 +354,7 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
       </nav>
 
       <div className="tactics-command-bar">
-        <div><span>{activePhase === "formation" ? "BASE FORMATION" : "PHASE SHAPE"}</span><label><select aria-label="Formation" onChange={(event) => changeFormation(event.target.value as FormationName)} value={activeFormation}>{formationNames.map((formation) => <option key={formation} value={formation}>{formation}</option>)}</select><ChevronDown aria-hidden="true" size={14} /></label></div>
+        <div><span>{activePhase === "formation" ? "BASE FORMATION" : "PHASE SHAPE"}</span><label><select disabled={!canWrite || busy} aria-label="Formation" onChange={(event) => changeFormation(event.target.value as FormationName)} value={activeFormation}>{formationNames.map((formation) => <option key={formation} value={formation}>{formation}</option>)}</select><ChevronDown aria-hidden="true" size={14} /></label></div>
         <p><CircleDot size={14} /><span>{selectedPlayer ? <><strong>{selectedPlayer.name}</strong> selected — choose a pitch slot, Bench or Remaining Squad.</> : "Drag a player or select one, then choose a destination."}</span></p>
         <strong className="xi-counter">STARTING XI <span>{xiPlayerIds.length}</span> / 11</strong>
       </div>
@@ -504,7 +416,7 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
                       placePlayer(selectedPlayerId, slot.id);
                       return;
                     }
-                    setSelectedPlayerId((current) => current === player.id ? null : player.id);
+                    selectPlayer(player.id);
                   }}
                   onPointerDown={(event) => beginPointerDrag(event, player.id)}
                   onKeyDown={(event) => {
@@ -514,7 +426,7 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
                         placePlayer(selectedPlayerId, slot.id);
                         return;
                       }
-                      setSelectedPlayerId((current) => current === player.id ? null : player.id);
+                      selectPlayer(player.id);
                     }
                   }}
                   role="button"

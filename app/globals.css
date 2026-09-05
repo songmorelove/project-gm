@@ -1191,6 +1191,11 @@ body { letter-spacing: -0.005em; }
 .tactics-command-bar label { width: 88px; height: 32px; position: relative; display: flex; align-items: center; }
 .tactics-command-bar select { width: 100%; height: 100%; appearance: none; color: #2d2e31; background: #f4f4f2; border: 1px solid #d7d7d4; border-radius: 3px; padding: 0 28px 0 9px; font-size: 10px; font-weight: 850; cursor: pointer; }
 .tactics-command-bar label svg { position: absolute; right: 8px; color: #818286; pointer-events: none; }
+.tactics-command-bar.tactics-library-bar { display: flex; flex-wrap: wrap; gap: 12px; font-size: 11px; }
+.tactics-library-bar > label { width: auto; height: auto; gap: 6px; }
+.tactics-library-bar > label:first-child { flex: 1 1 260px; min-width: 0; }
+.tactics-library-bar > label:first-child select { flex: 1; min-width: 0; height: 32px; }
+.tactics-library-bar > button { padding: 6px 10px; border: 1px solid #d7d7d4; border-radius: 3px; }
 .tactics-command-bar > p { display: flex; align-items: center; justify-content: center; gap: 7px; color: #77787c; margin: 0; font-size: 9px; }
 .tactics-command-bar > p svg { flex: 0 0 auto; color: #a11537; }
 .tactics-command-bar > p strong { color: #7c1028; }

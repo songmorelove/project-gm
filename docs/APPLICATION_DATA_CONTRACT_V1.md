@@ -77,6 +77,8 @@ Defines identity, season, and participating club names. Current standings and le
 
 ### Tactic
 
+ENG-010 extension: see TACTICS_MODEL_V1.md. The legacy draft fields below remain compatible, while MasterTactic adds club-season identity, revision, audit, active/default state and shared board contracts. MasterTacticsRepository is the executable authorized query/command port. Browser storage is no longer authoritative; the historical implementation notes below describe ENG-003.
+
 Preserves the existing browser record exactly:
 
 - version `1`

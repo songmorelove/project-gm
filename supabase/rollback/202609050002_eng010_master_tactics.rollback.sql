@@ -1,0 +1,15 @@
+begin;
+drop view public.project_gm_master_tactics_v1;
+drop function public.project_gm_save_master_tactic(text,text,jsonb);
+drop table public.project_gm_tactical_board_objects;
+drop table public.project_gm_tactical_board_frames;
+drop table public.project_gm_tactic_phases;
+drop table public.project_gm_tactical_boards;
+drop table public.project_gm_tactic_roster;
+drop table public.project_gm_tactics;
+drop table public.project_gm_tactic_slot_templates;
+delete from public.project_gm_role_assignments where role_id in ('ROLE_TACTICS_READER_V1','ROLE_TACTICS_EDITOR_V1');
+delete from public.project_gm_role_permissions where role_id in ('ROLE_TACTICS_READER_V1','ROLE_TACTICS_EDITOR_V1') or permission_code in ('tactics:read','tactics:write');
+delete from public.project_gm_roles where id in ('ROLE_TACTICS_READER_V1','ROLE_TACTICS_EDITOR_V1');
+delete from public.project_gm_permissions where code in ('tactics:read','tactics:write');
+commit;

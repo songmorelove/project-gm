@@ -21,6 +21,8 @@ import type {
 import type { SaveSquadDepthPositionCommand } from "./contracts";
 import { ProjectGmQueryService } from "./query-service";
 import { SquadDepthService } from "./squad-depth-service";
+import { MasterTacticsDatabaseAdapter } from "./adapters/master-tactics.server";
+import { MasterTacticsService, type MasterTacticsRepository } from "./master-tactics-service";
 
 export type ProjectGmDataAdapterName = "static" | "database";
 
@@ -33,11 +35,27 @@ export type UserAccessBoundary =
   & SquadDepthCommandRepository;
 
 export type ServerApplicationOptions = {
+  tacticsRepository?: MasterTacticsRepository;
   accessBoundary?: UserAccessBoundary;
   adapterName?: ProjectGmDataAdapterName;
   clubId?: string;
   seasonId?: string;
 };
+
+export async function masterTacticsApplication(accessToken: string | undefined, options: ServerApplicationOptions = {}) {
+  const { context, scope } = await authorizeProjectGmAccess(accessToken, options);
+  requireClubAction(context, scope.clubId, "squad:read");
+  requireClubAction(context, scope.clubId, "tactics:read");
+  const service = new MasterTacticsService(options.tacticsRepository ?? new MasterTacticsDatabaseAdapter(accessToken!));
+  return { canWrite: context.grantedActions.includes("tactics:write"), read: () => service.read(context, scope), save: (value: unknown) => service.save(context, scope, value) };
+}
+
+export async function loadMasterTacticsSquad(accessToken: string | undefined, options: ServerApplicationOptions = {}) {
+  const { access, context, scope } = await authorizeProjectGmAccess(accessToken, options);
+  requireClubAction(context, scope.clubId, "squad:read");
+  requireClubAction(context, scope.clubId, "tactics:read");
+  return (await access.loadSquadSnapshot(context, scope)).squad;
+}
 
 async function authorizeProjectGmAccess(
   accessToken: string | undefined,
