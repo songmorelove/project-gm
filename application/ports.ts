@@ -3,6 +3,7 @@ import type {
   Fixture,
   FixtureSource,
   Match,
+  SquadDepth,
   SquadPlayer,
   SquadSeason,
   Tactic,
@@ -32,6 +33,10 @@ export interface CompetitionQueries {
   getCompetition(competitionId: string, seasonId: string): Competition | null;
 }
 
+export interface SquadDepthQueries {
+  getSquadDepth(): SquadDepth;
+}
+
 export interface TacticQueries {
   getTactic(tacticId: string): Promise<Tactic | null>;
 }
@@ -58,5 +63,9 @@ export interface CompetitionDataPort {
   readCompetitions(): readonly Competition[];
 }
 
+export interface SquadDepthDataPort {
+  readSquadDepth(): SquadDepth;
+}
+
 export interface ProjectGmReadPort
-  extends SquadDataPort, FixtureDataPort, MatchDataPort, CompetitionDataPort {}
+  extends SquadDataPort, FixtureDataPort, MatchDataPort, CompetitionDataPort, SquadDepthDataPort {}

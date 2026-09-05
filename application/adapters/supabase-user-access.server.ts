@@ -1,5 +1,7 @@
 import {
   FIXTURES_READ_ACTION,
+  SQUAD_DEPTH_READ_ACTION,
+  SQUAD_DEPTH_WRITE_ACTION,
   SQUAD_READ_ACTION,
   type AuthenticatedIdentity,
   type AuthorizationContext,
@@ -9,14 +11,18 @@ import {
 import type {
   AuthorizationRepository,
   AuthorizedFixtureRepository,
+  AuthorizedSquadDepthRepository,
   AuthorizedSquadRepository,
   IdentityPort,
+  SquadDepthCommandRepository,
 } from "../authorization-ports";
+import type { SaveSquadDepthPositionCommand } from "../contracts";
 import {
   authenticatedProviderHeaders,
   DatabaseDataError,
   loadDatabaseSnapshotWithHeaders,
   loadFixtureDatabaseSnapshotWithHeaders,
+  loadSquadDepthDatabaseSnapshotWithHeaders,
 } from "./database-data-adapter.server";
 
 type SupabaseUser = { id?: unknown };
@@ -53,7 +59,8 @@ async function readResponseJson<T>(response: Response, errorMessage: string): Pr
 }
 
 export class SupabaseUserAccessAdapter
-  implements IdentityPort, AuthorizationRepository, AuthorizedSquadRepository, AuthorizedFixtureRepository
+  implements IdentityPort, AuthorizationRepository, AuthorizedSquadRepository,
+    AuthorizedFixtureRepository, AuthorizedSquadDepthRepository, SquadDepthCommandRepository
 {
   private readonly url = requiredEnvironment("SUPABASE_URL");
   private readonly publishableKey = requiredEnvironment("SUPABASE_PUBLISHABLE_KEY");
@@ -113,7 +120,8 @@ export class SupabaseUserAccessAdapter
     const actions = validRows
       .map((row) => row.permission_code)
       .filter((action): action is GrantedAction =>
-        action === SQUAD_READ_ACTION || action === FIXTURES_READ_ACTION,
+        action === SQUAD_READ_ACTION || action === FIXTURES_READ_ACTION ||
+        action === SQUAD_DEPTH_READ_ACTION || action === SQUAD_DEPTH_WRITE_ACTION,
       );
     return {
       userId: identity.userId,
@@ -138,5 +146,42 @@ export class SupabaseUserAccessAdapter
       throw new DatabaseDataError("Authorization context does not match the requested club scope.");
     }
     return loadFixtureDatabaseSnapshotWithHeaders(this.headers(), scope.clubId, scope.seasonId);
+  }
+
+  loadSquadDepthSnapshot(context: AuthorizationContext, scope: ClubSeasonScope) {
+    if (context.userId === "" || context.activeClubId !== scope.clubId) {
+      throw new DatabaseDataError("Authorization context does not match the requested club scope.");
+    }
+    return loadSquadDepthDatabaseSnapshotWithHeaders(this.headers(), scope.clubId, scope.seasonId);
+  }
+
+  async saveSquadDepthPosition(
+    context: AuthorizationContext,
+    scope: ClubSeasonScope,
+    command: SaveSquadDepthPositionCommand,
+  ) {
+    if (context.userId === "" || context.activeClubId !== scope.clubId) {
+      throw new DatabaseDataError("Authorization context does not match the requested club scope.");
+    }
+    let response: Response;
+    try {
+      response = await fetch(`${this.url}/rest/v1/rpc/project_gm_save_squad_depth_position`, {
+        method: "POST",
+        cache: "no-store",
+        headers: { ...this.headers(), "Content-Type": "application/json" },
+        body: JSON.stringify({
+          p_club_id: scope.clubId,
+          p_season_id: scope.seasonId,
+          p_position_code: command.positionCode,
+          p_player_ids: command.playerIds,
+        }),
+      });
+    } catch (error) {
+      throw new DatabaseDataError("Squad Depth database is unavailable.", { cause: error });
+    }
+    if (!response.ok) {
+      throw new DatabaseDataError(`Squad Depth write failed with HTTP ${response.status}.`);
+    }
+    return (await this.loadSquadDepthSnapshot(context, scope)).depth;
   }
 }

@@ -4,16 +4,23 @@ import { AuthorizedSquadService } from "./authorized-squad-service";
 import {
   AuthenticationRequiredError,
   AuthorizationDeniedError,
+  FIXTURES_READ_ACTION,
   requireClubAction,
+  SQUAD_DEPTH_READ_ACTION,
+  SQUAD_DEPTH_WRITE_ACTION,
   SQUAD_READ_ACTION,
 } from "./authorization";
 import type {
   AuthorizationRepository,
   AuthorizedFixtureRepository,
+  AuthorizedSquadDepthRepository,
   AuthorizedSquadRepository,
   IdentityPort,
+  SquadDepthCommandRepository,
 } from "./authorization-ports";
+import type { SaveSquadDepthPositionCommand } from "./contracts";
 import { ProjectGmQueryService } from "./query-service";
+import { SquadDepthService } from "./squad-depth-service";
 
 export type ProjectGmDataAdapterName = "static" | "database";
 
@@ -21,18 +28,20 @@ export type UserAccessBoundary =
   & IdentityPort
   & AuthorizationRepository
   & AuthorizedFixtureRepository
-  & AuthorizedSquadRepository;
+  & AuthorizedSquadDepthRepository
+  & AuthorizedSquadRepository
+  & SquadDepthCommandRepository;
 
-type ServerApplicationOptions = {
+export type ServerApplicationOptions = {
   accessBoundary?: UserAccessBoundary;
   adapterName?: ProjectGmDataAdapterName;
   clubId?: string;
   seasonId?: string;
 };
 
-export async function loadProjectGmQueries(
+async function authorizeProjectGmAccess(
   accessToken: string | undefined,
-  options: ServerApplicationOptions = {},
+  options: ServerApplicationOptions,
 ) {
   if (!accessToken) throw new AuthenticationRequiredError();
   const access = options.accessBoundary ?? new SupabaseUserAccessAdapter(accessToken);
@@ -43,11 +52,45 @@ export async function loadProjectGmQueries(
   const seasonId = options.seasonId ?? process.env.PROJECT_GM_SEASON_ID ?? "SEA_2026_27";
   const context = await access.readAuthorizationContext(identity, clubId);
   if (!context) throw new AuthorizationDeniedError();
-  requireClubAction(context, clubId, SQUAD_READ_ACTION);
+  return { access, context, scope: { clubId, seasonId } };
+}
+
+export async function loadProjectGmApplication(
+  accessToken: string | undefined,
+  options: ServerApplicationOptions = {},
+) {
+  const { access, context, scope } = await authorizeProjectGmAccess(accessToken, options);
+  requireClubAction(context, scope.clubId, SQUAD_READ_ACTION);
+  requireClubAction(context, scope.clubId, FIXTURES_READ_ACTION);
+  requireClubAction(context, scope.clubId, SQUAD_DEPTH_READ_ACTION);
 
   const adapterName = options.adapterName ?? (process.env.PROJECT_GM_DATA_ADAPTER as ProjectGmDataAdapterName | undefined) ?? "database";
-  if (adapterName === "static") return new ProjectGmQueryService(new StaticDataAdapter());
-  if (adapterName !== "database") throw new Error(`Unsupported PROJECT_GM_DATA_ADAPTER: ${adapterName}`);
+  let queries: ProjectGmQueryService;
+  if (adapterName === "static") queries = new ProjectGmQueryService(new StaticDataAdapter());
+  else if (adapterName === "database") queries = await new AuthorizedSquadService(access).loadQueries(context, scope);
+  else throw new Error(`Unsupported PROJECT_GM_DATA_ADAPTER: ${adapterName}`);
 
-  return new AuthorizedSquadService(access).loadQueries(context, { clubId, seasonId });
+  return {
+    queries,
+    canWriteSquadDepth: context.grantedActions.includes(SQUAD_DEPTH_WRITE_ACTION),
+  };
+}
+
+export async function loadProjectGmQueries(
+  accessToken: string | undefined,
+  options: ServerApplicationOptions = {},
+) {
+  return (await loadProjectGmApplication(accessToken, options)).queries;
+}
+
+export async function saveSquadDepthPosition(
+  accessToken: string | undefined,
+  command: SaveSquadDepthPositionCommand,
+  options: ServerApplicationOptions = {},
+) {
+  const { access, context, scope } = await authorizeProjectGmAccess(accessToken, options);
+  requireClubAction(context, scope.clubId, SQUAD_DEPTH_WRITE_ACTION);
+  const adapterName = options.adapterName ?? (process.env.PROJECT_GM_DATA_ADAPTER as ProjectGmDataAdapterName | undefined) ?? "database";
+  if (adapterName !== "database") throw new Error("Squad Depth writes require the canonical database adapter.");
+  return new SquadDepthService(access).savePositionOrder(context, scope, command);
 }

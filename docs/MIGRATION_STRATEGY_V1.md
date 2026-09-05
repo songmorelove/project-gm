@@ -1,6 +1,6 @@
 # Project GM Migration Strategy V1
 
-Status: ENG-006, ENG-007, and ENG-008 applied and validated in non-production
+Status: ENG-006 through ENG-009 applied and validated in non-production
 
 Date: 4 September 2026
 
@@ -20,6 +20,7 @@ The pre-existing `public.eng005_validation_runs` table and all ENG-005 Auth/Stor
 6. `202609040004_eng007_club_authorization.sql` adds the approved Supabase Auth-linked, club-scoped role/permission model and RLS policies.
 7. `202609040005_eng008_fixtures_competition_schema.sql` adds five fixture/competition tables, two security-invoker views, and the `fixtures:read` policy surface.
 8. `202609040006_eng008_fixtures_competition_seed.sql` deterministically imports the exact 17-match, 18-participant approved snapshot. `scripts/generate-eng008-seed.mjs` is its reproducible source.
+9. `202609050001_eng009_squad_depth.sql` adds the isolated Squad Depth chart/entry model, security-invoker view, authenticated write RPC, least-privilege actions, and RLS. It seeds no depth chart, rank, recommendation, or other subjective data.
 
 All migrations are transactional. Schema creation is guarded with `if not exists`; read views are replaceable; seed records use deterministic keys and conflict handling. A second seed run matches/upserts the same snapshot rather than creating duplicate players, aliases, memberships, contracts, or import runs.
 
@@ -30,6 +31,8 @@ The Product Owner authorized execution against `project-gm-validation` on 4 Sept
 Migration `003` then completed, followed by two successful executions of regenerated migration `002`. The second execution left all canonical counts and the snapshot fingerprint unchanged, proving the intended provider-level repeatability. No ENG-005 table, Auth configuration, Storage configuration, or production resource was changed.
 
 After separate Product Owner authorization, ENG-008 schema migration `005` and seed migration `006` completed in order. Re-running `006` recorded `matched` while preserving 17 Matches, 18 participants, the frozen snapshot hash, and all 30 ENG-006 players. Live database exports matched the static oracle exactly. RLS checks passed for authorized Police Tero membership, no-membership denial, cross-club denial, and anonymous denial. No ENG-005 validation table, Auth configuration, Storage configuration, production resource, or provider plan was changed.
+
+After the ENG-009 provider gate was separately authorized, migration `202609050001_eng009_squad_depth.sql` was applied once and recorded by the provider as `eng009_squad_depth`. It created only the approved Squad Depth objects and catalogue mappings and seeded no chart or rank. The existing authorized synthetic DEV membership received the editor role exactly once; no Auth user was created. Live reader/editor/no-membership/cross-club/anonymous checks passed. The resulting single six-entry synthetic centre-back order is disposable DEV validation data, not a seed or football fact, and remains because destructive cleanup was not authorized. Canonical counts remained 30 Squad players and 17 Matches, and the canonical player-position fingerprint was unchanged before and after validation.
 
 ## Application switch
 
@@ -58,6 +61,12 @@ Fixtures, Calendar, and Competition now use the same authorized database snapsho
 Before any production cutover, switching the server-only selector back to `static` restores the approved public snapshot without changing UI code. Database failures remain available for diagnosis; no mismatch is hidden by automatic fallback.
 
 For the non-production database, `supabase/rollback/202609040001_eng006_squad_player_schema.rollback.sql` covers the ENG-006 slice. The separate `supabase/rollback/202609040004_eng007_club_authorization.rollback.sql` and `supabase/rollback/202609040005_eng008_fixtures_competition_schema.rollback.sql` files isolate their later slices. The ENG-008 rollback removes its two views, policies, permission mapping, five tables, 17 new opponent clubs, and one source record while preserving ENG-005, ENG-006, ENG-007 Auth/membership data, and Storage. Every rollback is destructive and requires separate execution authorization.
+
+The separate `supabase/rollback/202609050001_eng009_squad_depth.rollback.sql` removes only ENG-009 objects and catalogue mappings. It preserves the canonical Squad, authorization membership, fixture, and competition baselines, but destroys saved DEV Squad Depth ordering and therefore requires separate authorization.
+
+## Provider action gate — satisfied for ENG-009
+
+Before application, the exact non-production target, chart/entry tables, view and RPC, role/permission changes, RLS posture, zero subjective seed, temporary existing-user editor assignment, rollback scope, zero expected incremental cost, and no production impact were reported. The Product Owner explicitly authorized the migration and role assignment. The migration was applied once; the rollback was not run and remains separately destructive.
 
 ## Provider action gate — satisfied for ENG-008
 
