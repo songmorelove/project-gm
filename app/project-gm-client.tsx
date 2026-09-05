@@ -48,8 +48,10 @@ import type {
   Fixture,
   FixtureSource,
   SquadPlayer,
+  SquadDepth,
   SquadSeason,
 } from "@/application/contracts";
+import { SquadDepthView } from "./squad-depth";
 import { TacticsView } from "./tactics";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
@@ -537,15 +539,18 @@ function sortValue(player: SquadPlayer, key: SortKey, competitiveMatchesPlayed: 
 }
 
 export type ProjectGmClientProps = {
+  canWriteSquadDepth: boolean;
   squad: readonly SquadPlayer[];
+  squadDepth: SquadDepth;
   squadSeason: SquadSeason;
   fixtures: readonly Fixture[];
   fixtureSource: FixtureSource;
   competition: Competition;
 };
 
-export default function ProjectGmClient({ competition, squad, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
+export default function ProjectGmClient({ canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
   const [activeView, setActiveView] = useState<AppView>("squad");
+  const [squadSurface, setSquadSurface] = useState<"list" | "depth">("list");
   const [sortKey, setSortKey] = useState<SortKey>("number");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
@@ -737,6 +742,20 @@ export default function ProjectGmClient({ competition, squad, squadSeason, fixtu
 
         <div className="workspace-body">
           {activeView === "squad" ? <>
+            <div className="squad-surface-switch" role="group" aria-label="Squad view">
+              <button className={squadSurface === "list" ? "active" : ""} onClick={() => setSquadSurface("list")} type="button">Squad list</button>
+              <button className={squadSurface === "depth" ? "active" : ""} onClick={() => setSquadSurface("depth")} type="button">Squad depth</button>
+            </div>
+            {squadSurface === "depth" ? (
+              <SquadDepthView
+                canWrite={canWriteSquadDepth}
+                depth={squadDepth}
+                onOpenPlayer={(playerId) => {
+                  const player = squad.find((item) => item.id === playerId);
+                  if (player) openPlayer(player);
+                }}
+              />
+            ) : <>
             <section className="data-panel" aria-label="First team squad table">
             <div className="table-meta">
               <div className="squad-summary">
@@ -829,6 +848,7 @@ export default function ProjectGmClient({ competition, squad, squadSeason, fixtu
             </section>
 
             <footer className="data-disclaimer"><Database size={15} /><span>Prototype based on public sources. League appearances are 0 (0) because no 2026/27 competitive match had been recorded at the dataset cutoff. Salary, rating and form remain — until source-supported data is added.</span></footer>
+            </>}
           </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? <CompetitionView competition={competition} competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtureSource={fixtureSource} squad={squad} /> : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} />}
         </div>
       </section>

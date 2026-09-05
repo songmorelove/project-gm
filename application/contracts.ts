@@ -96,6 +96,41 @@ export type Competition = {
   clubNames: string[];
 };
 
+export type SquadDepthEligibility = {
+  playerId: string;
+  playerName: string;
+  shirtNumber: number | null;
+  squadOrder: number;
+  positionCode: string | null;
+  positionName: string;
+  positionStatus: DataStatus;
+};
+
+export type SquadDepthPlayer = SquadDepthEligibility & {
+  staffRank: number | null;
+};
+
+export type SquadDepthGroup = {
+  positionCode: string | null;
+  positionName: string;
+  orderingStatus: "UnrankedFactualGroup" | "StaffOrderedDepth";
+  factualDataCategory: "PublicFact" | "VerifiedFact" | "Unknown";
+  staffDataCategory: "InternalData" | null;
+  players: readonly SquadDepthPlayer[];
+};
+
+export type SquadDepth = {
+  chartId: string | null;
+  clubId: string;
+  seasonId: string;
+  groups: readonly SquadDepthGroup[];
+};
+
+export type SaveSquadDepthPositionCommand = {
+  positionCode: string;
+  playerIds: readonly string[];
+};
+
 export type TacticPhase =
   | "formation"
   | "in-possession"

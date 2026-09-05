@@ -6,7 +6,9 @@ import type {
 import type {
   DatabaseSnapshot,
   FixtureDatabaseSnapshot,
+  SquadDepthDatabaseSnapshot,
 } from "./adapters/database-data-adapter.server";
+import type { SaveSquadDepthPositionCommand, SquadDepth } from "./contracts";
 
 export interface IdentityPort {
   verifyAccessToken(accessToken: string): Promise<AuthenticatedIdentity | null>;
@@ -31,4 +33,19 @@ export interface AuthorizedFixtureRepository {
     context: AuthorizationContext,
     scope: ClubSeasonScope,
   ): Promise<FixtureDatabaseSnapshot>;
+}
+
+export interface AuthorizedSquadDepthRepository {
+  loadSquadDepthSnapshot(
+    context: AuthorizationContext,
+    scope: ClubSeasonScope,
+  ): Promise<SquadDepthDatabaseSnapshot>;
+}
+
+export interface SquadDepthCommandRepository {
+  saveSquadDepthPosition(
+    context: AuthorizationContext,
+    scope: ClubSeasonScope,
+    command: SaveSquadDepthPositionCommand,
+  ): Promise<SquadDepth>;
 }

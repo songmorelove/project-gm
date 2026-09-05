@@ -118,6 +118,7 @@ test("database authorization requires fixtures:read before either canonical repo
   const service = new AuthorizedSquadService({
     async loadSquadSnapshot() { calls.push("squad"); throw new Error("unexpected"); },
     async loadFixtureSnapshot() { calls.push("fixtures"); throw new Error("unexpected"); },
+    async loadSquadDepthSnapshot() { calls.push("depth"); throw new Error("unexpected"); },
   });
   await assert.rejects(service.loadQueries({
     userId: "synthetic-user",

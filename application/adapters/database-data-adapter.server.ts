@@ -5,10 +5,13 @@ import type {
   FixtureSource,
   Match,
   MatchStatus,
+  SquadDepth,
+  SquadDepthEligibility,
   SquadPlayer,
   SquadSeason,
 } from "../contracts";
 import type { ProjectGmReadPort } from "../ports";
+import { buildSquadDepth, type StaffDepthRecord } from "../squad-depth";
 
 const playerIdPattern = /^PLY_\d{6}$/;
 const dataStatuses = new Set<DataStatus>(["Verified", "Public", "Unknown"]);
@@ -91,6 +94,25 @@ export type FixtureDatabaseSnapshot = {
   matches: readonly Match[];
   fixtureSource: FixtureSource;
   competitions: readonly Competition[];
+};
+
+type DatabaseSquadDepthRow = {
+  chart_id: string | null;
+  club_id: string;
+  season_id: string;
+  squad_sort_order: number;
+  player_id: string;
+  player_name: string;
+  shirt_number: number | null;
+  position_code: string | null;
+  position_name: string;
+  position_status: string;
+  staff_rank: number | null;
+  staff_data_category: string | null;
+};
+
+export type SquadDepthDatabaseSnapshot = {
+  depth: SquadDepth;
 };
 
 export class DatabaseDataError extends Error {
@@ -249,6 +271,49 @@ export function mapDatabaseCompetitionRow(row: DatabaseCompetitionRow): Competit
   };
 }
 
+function mapDatabaseSquadDepthEligibility(row: DatabaseSquadDepthRow): SquadDepthEligibility {
+  if (!playerIdPattern.test(row.player_id)) throw new DatabaseDataError(`Invalid Squad Depth player ID: ${row.player_id}`);
+  if (row.position_code === null && row.position_status !== "Unknown") {
+    throw new DatabaseDataError(`Unassigned Squad Depth player must retain Unknown position status: ${row.player_id}`);
+  }
+  return {
+    playerId: row.player_id,
+    playerName: row.player_name,
+    shirtNumber: row.shirt_number,
+    squadOrder: row.squad_sort_order,
+    positionCode: row.position_code,
+    positionName: row.position_name,
+    positionStatus: assertStatus(row.position_status, "position_status"),
+  };
+}
+
+export function mapDatabaseSquadDepthRows(rows: readonly DatabaseSquadDepthRow[]): SquadDepth {
+  const scopes = [...new Set(rows.map((row) => `${row.club_id}:${row.season_id}`))];
+  if (scopes.length !== 1 || !rows[0]) throw new DatabaseDataError("Expected one canonical Squad Depth scope.");
+  const chartIds = [...new Set(rows.map((row) => row.chart_id).filter((id): id is string => id !== null))];
+  if (chartIds.length > 1) throw new DatabaseDataError("Expected at most one active Squad Depth chart.");
+  const entries: StaffDepthRecord[] = rows.flatMap((row) => {
+    if (row.staff_rank === null) return [];
+    if (!row.chart_id || !row.position_code || row.staff_data_category !== "InternalData") {
+      throw new DatabaseDataError(`Invalid staff Squad Depth row: ${row.player_id}`);
+    }
+    return [{
+      chartId: row.chart_id,
+      playerId: row.player_id,
+      positionCode: row.position_code,
+      rank: row.staff_rank,
+      dataCategory: "InternalData",
+    }];
+  });
+  const depth = buildSquadDepth(
+    rows[0].club_id,
+    rows[0].season_id,
+    rows.map(mapDatabaseSquadDepthEligibility),
+    entries,
+  );
+  return { ...depth, chartId: chartIds[0] ?? null };
+}
+
 async function readJson<T>(path: string, headers: Record<string, string>): Promise<T> {
   const url = requiredEnvironment("SUPABASE_URL");
   let response: Response;
@@ -326,6 +391,24 @@ export async function loadFixtureDatabaseSnapshotWithHeaders(
   };
 }
 
+export async function loadSquadDepthDatabaseSnapshotWithHeaders(
+  headers: Record<string, string>,
+  clubId: string,
+  seasonId: string,
+): Promise<SquadDepthDatabaseSnapshot> {
+  const encodedClub = encodeURIComponent(clubId);
+  const encodedSeason = encodeURIComponent(seasonId);
+  const rows = await readJson<DatabaseSquadDepthRow[]>(
+    `project_gm_squad_depth_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=position_code.asc.nullslast,squad_sort_order.asc`,
+    headers,
+  );
+  const playerIds = new Set(rows.map((row) => row.player_id));
+  if (playerIds.size !== 30) {
+    throw new DatabaseDataError(`Expected 30 canonical Squad Depth players; received ${playerIds.size}.`);
+  }
+  return { depth: mapDatabaseSquadDepthRows(rows) };
+}
+
 export async function loadDatabaseSnapshot(
   clubId = process.env.PROJECT_GM_CLUB_ID ?? "CLB_POLICE_TERO",
   seasonId = process.env.PROJECT_GM_SEASON_ID ?? "SEA_2026_27",
@@ -338,6 +421,7 @@ export class DatabaseDataAdapter implements ProjectGmReadPort {
   constructor(
     private readonly snapshot: DatabaseSnapshot,
     private readonly fixtureSnapshot: FixtureDatabaseSnapshot,
+    private readonly squadDepthSnapshot: SquadDepthDatabaseSnapshot,
   ) {}
 
   readSquad() { return this.snapshot.squad; }
@@ -346,4 +430,5 @@ export class DatabaseDataAdapter implements ProjectGmReadPort {
   readFixtureSource(): FixtureSource { return this.fixtureSnapshot.fixtureSource; }
   readMatches(): readonly Match[] { return this.fixtureSnapshot.matches; }
   readCompetitions(): readonly Competition[] { return this.fixtureSnapshot.competitions; }
+  readSquadDepth(): SquadDepth { return this.squadDepthSnapshot.depth; }
 }

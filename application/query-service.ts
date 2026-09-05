@@ -1,4 +1,4 @@
-import type { Competition, Fixture, FixtureSource, Match, SquadPlayer, SquadSeason } from "./contracts";
+import type { Competition, Fixture, FixtureSource, Match, SquadDepth, SquadPlayer, SquadSeason } from "./contracts";
 import type {
   CompetitionQueries,
   FixtureQueries,
@@ -6,10 +6,11 @@ import type {
   PlayerQueries,
   ProjectGmReadPort,
   SquadQueries,
+  SquadDepthQueries,
 } from "./ports";
 
 export class ProjectGmQueryService
-  implements PlayerQueries, SquadQueries, FixtureQueries, MatchQueries, CompetitionQueries {
+  implements PlayerQueries, SquadQueries, FixtureQueries, MatchQueries, CompetitionQueries, SquadDepthQueries {
   constructor(private readonly data: ProjectGmReadPort) {}
 
   getPlayer(playerId: string): SquadPlayer | null {
@@ -48,5 +49,9 @@ export class ProjectGmQueryService
     return this.data.readCompetitions().find(
       (competition) => competition.id === competitionId && competition.seasonId === seasonId,
     ) ?? null;
+  }
+
+  getSquadDepth(): SquadDepth {
+    return this.data.readSquadDepth();
   }
 }

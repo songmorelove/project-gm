@@ -56,6 +56,7 @@ test("keeps the query service independent from the static adapter implementation
   const season = { label: "test-season" };
   const match = { id: "MCH_TEST", fixture };
   const competition = { id: "CMP_TEST", seasonId: "CPS_TEST" };
+  const depth = { chartId: null, clubId: "CLB_TEST", seasonId: "SEA_TEST", groups: [] };
   const port = {
     readSquad: () => [player],
     readSquadSeason: () => season,
@@ -63,6 +64,7 @@ test("keeps the query service independent from the static adapter implementation
     readFixtureSource: () => source,
     readMatches: () => [match],
     readCompetitions: () => [competition],
+    readSquadDepth: () => depth,
   };
 
   const queries = new ProjectGmQueryService(port);
@@ -72,4 +74,5 @@ test("keeps the query service independent from the static adapter implementation
   assert.equal(queries.getFixtureSource(), source);
   assert.equal(queries.getMatch("MCH_TEST"), match);
   assert.equal(queries.getCompetition("CMP_TEST", "CPS_TEST"), competition);
+  assert.equal(queries.getSquadDepth(), depth);
 });
