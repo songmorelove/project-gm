@@ -121,7 +121,7 @@ export class SupabaseUserAccessAdapter
       .map((row) => row.permission_code)
       .filter((action): action is GrantedAction =>
         action === SQUAD_READ_ACTION || action === FIXTURES_READ_ACTION ||
-        action === SQUAD_DEPTH_READ_ACTION || action === SQUAD_DEPTH_WRITE_ACTION || action === "tactics:read" || action === "tactics:write",
+        action === SQUAD_DEPTH_READ_ACTION || action === SQUAD_DEPTH_WRITE_ACTION || action === "tactics:read" || action === "tactics:write" || action === "match_plan:read" || action === "match_plan:write",
       );
     return {
       userId: identity.userId,

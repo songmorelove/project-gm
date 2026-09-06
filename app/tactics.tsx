@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent as ReactPointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
   Check,
   ChevronDown,
@@ -71,7 +71,13 @@ function SquadPlayerCard({ player, selected, onSelect, onPointerDown }: {
   );
 }
 
-export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
+export type TacticEditorRecord = Tactic & {id: string; revision: number; isActive: boolean; isDefault: boolean};
+export type TacticEditorPersistence = {
+  load: () => Promise<{tactics: TacticEditorRecord[]; canWrite: boolean}>;
+  save: (value: {id:string|null; expectedRevision:number|null; isActive:boolean; isDefault:boolean; tactic:Tactic}) => Promise<TacticEditorRecord>;
+  cancel: () => void;
+};
+export function TacticsView({ squad, fixturePersistence }: { squad: readonly SquadPlayer[]; fixturePersistence?: TacticEditorPersistence }) {
   const [activePhase, setActivePhase] = useState<TacticPhase>("formation");
   const [tacticName, setTacticName] = useState("Untitled Master Tactic");
   const [baseFormation, setBaseFormation] = useState<FormationName>("4-3-3");
@@ -83,8 +89,8 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   const [lastEdited, setLastEdited] = useState<string | null>(null);
   const [saveFeedback, setSaveFeedback] = useState<"idle" | "saved">("idle");
   const [isHydrated, setIsHydrated] = useState(false);
-  const [tactics, setTactics] = useState<MasterTactic[]>([]);
-  const [selectedTactic, setSelectedTactic] = useState<MasterTactic | null>(null);
+  const [tactics, setTactics] = useState<TacticEditorRecord[]>([]);
+  const [selectedTactic, setSelectedTactic] = useState<TacticEditorRecord | null>(null);
   const [canWrite, setCanWrite] = useState(false);
   const [isActive, setIsActive] = useState(true);
   const [isDefault, setIsDefault] = useState(false);
@@ -104,8 +110,8 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   const remainingPlayers = squad.filter((player) => !xiPlayerIds.includes(player.id) && !benchPlayerIds.includes(player.id));
   const selectedPlayer = selectedPlayerId ? playerMap.get(selectedPlayerId) ?? null : null;
 
-  function restore(tactic: MasterTactic | null) {
-    const saved = tactic ?? emptyTactic();
+  const restore = useCallback((tactic: TacticEditorRecord | null) => {
+    const saved = tactic ?? (fixturePersistence ? {...emptyTactic(),name:"Fixture tactical plan"} : emptyTactic());
     setSelectedTactic(tactic);
     setTacticName(saved.name);
     setBaseFormation(saved.baseFormation);
@@ -118,13 +124,15 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
     setIsDefault(tactic?.isDefault ?? false);
     setSelectedPlayerId(null);
     setSaveFeedback("idle");
-  }
+  }, [fixturePersistence]);
 
   useEffect(() => {
     let cancelled = false;
-    void fetch("/api/tactics", { cache: "no-store" }).then(async response => {
+    const load = fixturePersistence ? fixturePersistence.load() : fetch("/api/tactics", { cache: "no-store" }).then(async response => {
       if (!response.ok) throw new Error(response.status === 403 || response.status === 401 ? "Tactics access denied." : "Tactics are unavailable. Try reloading.");
-      const data = await response.json() as { tactics: MasterTactic[]; canWrite: boolean };
+      return await response.json() as { tactics: MasterTactic[]; canWrite: boolean };
+    });
+    void load.then(data => {
       if (cancelled) return;
       setTactics(data.tactics);
       setCanWrite(data.canWrite);
@@ -132,7 +140,7 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
       setIsHydrated(true);
     }).catch(cause => { if (!cancelled) { setError(cause.message); setIsHydrated(true); } });
     return () => { cancelled = true; };
-  }, []);
+  }, [fixturePersistence, restore]);
 
 
   useEffect(() => {
@@ -317,9 +325,14 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
     setError("");
     const payload: Tactic = { version: 1, name: tacticName.trim() || "Untitled Master Tactic", baseFormation, phaseFormations, placements, xiPlayerIds, benchPlayerIds, lastEdited: "" };
     try {
-      const response = await fetch("/api/tactics", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: selectedTactic?.id ?? null, expectedRevision: selectedTactic?.revision ?? null, isActive, isDefault, tactic: payload }) });
-      if (!response.ok) throw new Error(response.status === 409 ? "Tactic changed. Reload before saving." : "Save failed. Your draft has been kept.");
-      const { tactic } = await response.json() as { tactic: MasterTactic };
+      const command = { id: selectedTactic?.id ?? null, expectedRevision: selectedTactic?.revision ?? null, isActive, isDefault, tactic: payload };
+      let tactic: TacticEditorRecord;
+      if (fixturePersistence) tactic = await fixturePersistence.save(command);
+      else {
+        const response = await fetch("/api/tactics", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(command) });
+        if (!response.ok) throw new Error(response.status === 409 ? "Tactic changed. Reload before saving." : "Save failed. Your draft has been kept.");
+        tactic = (await response.json() as { tactic: MasterTactic }).tactic;
+      }
       setTactics(current => [...current.filter(t => t.id !== tactic.id).map(t => tactic.isDefault && t.isDefault ? { ...t, isDefault: false, revision: t.revision + 1 } : t), tactic]);
       restore(tactic);
       setSaveFeedback("saved");
@@ -328,19 +341,20 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
   }
 
   return (
-    <section className="tactics-page" aria-label="Master tactics workspace">
+    <section className="tactics-page" aria-label={fixturePersistence ? "Fixture tactical plan workspace" : "Master tactics workspace"}>
       {error && <p role="alert">{error}</p>}
       {!isHydrated && <p role="status">Loading tactics…</p>}
-      {isHydrated && !error && tactics.length === 0 && <p role="status">No saved Master Tactics. This empty draft is not a club tactic until saved.</p>}
+      {isHydrated && !error && tactics.length === 0 && <p role="status">{fixturePersistence ? "No fixture plan created yet. Unsaved internal preparation." : "No saved Master Tactics. This empty draft is not a club tactic until saved."}</p>}
       <div className="tactics-command-bar tactics-library-bar">
-        <label>Master Tactic <select aria-label="Select tactic" disabled={busy || !isHydrated} value={selectedTactic?.id ?? ""} onChange={event => restore(tactics.find(t => t.id === event.target.value) ?? null)}><option value="">Unsaved draft</option>{tactics.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-        <button type="button" disabled={!canWrite || busy} onClick={() => restore(null)}>New tactic</button>
-        <button type="button" disabled={!canWrite || busy} onClick={() => { restore(selectedTactic); setError(""); }}>Cancel changes</button>
-        <label><input type="checkbox" disabled={!canWrite || busy} checked={isActive} onChange={e => { setSaveFeedback("idle"); setIsActive(e.target.checked); if (!e.target.checked) setIsDefault(false); }} />Active</label>
-        <label><input type="checkbox" disabled={!canWrite || busy || !isActive} checked={isDefault} onChange={e => { setIsDefault(e.target.checked); setSaveFeedback("idle"); }} />Default</label>
+        {!fixturePersistence && <><label>Master Tactic <select aria-label="Select tactic" disabled={busy || !isHydrated} value={selectedTactic?.id ?? ""} onChange={event => restore(tactics.find(t => t.id === event.target.value) ?? null)}><option value="">Unsaved draft</option>{tactics.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+        <button type="button" disabled={!canWrite || busy} onClick={() => restore(null)}>New tactic</button></>}
+        <button type="button" disabled={!canWrite || busy} onClick={() => { restore(selectedTactic); fixturePersistence?.cancel(); setError(""); }}>Cancel changes</button>
+        {!fixturePersistence && <><label><input type="checkbox" disabled={!canWrite || busy} checked={isActive} onChange={e => { setSaveFeedback("idle"); setIsActive(e.target.checked); if (!e.target.checked) setIsDefault(false); }} />Active</label>
+        <label><input type="checkbox" disabled={!canWrite || busy || !isActive} checked={isDefault} onChange={e => { setIsDefault(e.target.checked); setSaveFeedback("idle"); }} />Default</label></>}
+        {fixturePersistence && <span>Internal fixture preparation · Revision {selectedTactic?.revision || "unsaved"} · Not an official lineup</span>}
       </div>
       <header className="tactics-heading">
-        <div><span>COACHING</span><h1>TACTICS</h1><p>Police Tero FC · 2026/27</p></div>
+        <div><span>COACHING</span><h1>{fixturePersistence ? "FIXTURE TACTICAL PLAN" : "TACTICS"}</h1><p>Police Tero FC · 2026/27</p></div>
         <div className="master-tactic-meta">
           <label><span>TACTIC NAME</span><input disabled={!canWrite || busy} aria-label="Tactic name" onChange={(event) => { setTacticName(event.target.value); setSaveFeedback("idle"); }} value={tacticName} /></label>
           <div><span>BASE FORMATION</span><strong>{baseFormation}</strong></div>
@@ -356,7 +370,7 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
       <div className="tactics-command-bar">
         <div><span>{activePhase === "formation" ? "BASE FORMATION" : "PHASE SHAPE"}</span><label><select disabled={!canWrite || busy} aria-label="Formation" onChange={(event) => changeFormation(event.target.value as FormationName)} value={activeFormation}>{formationNames.map((formation) => <option key={formation} value={formation}>{formation}</option>)}</select><ChevronDown aria-hidden="true" size={14} /></label></div>
         <p><CircleDot size={14} /><span>{selectedPlayer ? <><strong>{selectedPlayer.name}</strong> selected — choose a pitch slot, Bench or Remaining Squad.</> : "Drag a player or select one, then choose a destination."}</span></p>
-        <strong className="xi-counter">STARTING XI <span>{xiPlayerIds.length}</span> / 11</strong>
+        <strong className="xi-counter">{fixturePersistence ? "TACTICAL PLAYERS" : "STARTING XI"} <span>{xiPlayerIds.length}</span> / 11</strong>
       </div>
 
       <div className="tactics-workspace">
@@ -370,7 +384,7 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => moveToBench(getDroppedPlayer(event))}
           >
-            <div className="tactic-section-title"><span>BENCH</span><strong>{benchPlayers.length}</strong></div>
+            <div className="tactic-section-title"><span>{fixturePersistence ? "TACTICAL RESERVES (NOT PLANNED BENCH)" : "BENCH"}</span><strong>{benchPlayers.length}</strong></div>
             <div className="tactic-player-list">
               {benchPlayers.length ? benchPlayers.map((player) => <SquadPlayerCard key={player.id} onPointerDown={(event) => beginPointerDrag(event, player.id)} onSelect={() => selectPlayer(player.id)} player={player} selected={selectedPlayerId === player.id || pointerDraggingId === player.id} />) : <p className="tactic-empty-copy">Drop players here or select a player and tap Bench.</p>}
             </div>
@@ -391,7 +405,7 @@ export function TacticsView({ squad }: { squad: readonly SquadPlayer[] }) {
         </aside>
 
         <main className="coaching-pitch-panel">
-          <header><div><span>{tacticalPhases.find((phase) => phase.id === activePhase)?.label.toUpperCase()}</span><strong>{activeFormation} SHAPE</strong></div><p><ShieldCheck size={14} /> Master tactic · Internal coaching workspace</p></header>
+          <header><div><span>{tacticalPhases.find((phase) => phase.id === activePhase)?.label.toUpperCase()}</span><strong>{activeFormation} SHAPE</strong></div><p><ShieldCheck size={14} /> {fixturePersistence ? "Fixture plan" : "Master tactic"} · Internal coaching workspace</p></header>
           <div className="coaching-pitch" data-active-phase={activePhase}>
             <div className="pitch-halfway" /><div className="pitch-centre-circle" /><div className="pitch-box pitch-box-top" /><div className="pitch-box pitch-box-bottom" />
             {activeSlots.map((slot) => {
