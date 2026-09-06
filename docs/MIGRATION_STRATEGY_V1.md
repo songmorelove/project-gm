@@ -2,6 +2,10 @@
 
 Status: ENG-006 through ENG-009 applied and validated in non-production
 
+## ENG-011 approved DEV provider execution
+
+The approved current main includes ENG-010 and its separately approved cleanup. ENG-011 migration 20260906044555_eng011_fixture_plans.sql was applied once after explicit approval, following ENG-010, and recorded as hosted version 20260906102659. Do not rerun it or earlier migrations. Approved synthetic validation retained one Master Tactic, two Fixture Plans and three temporary role assignments pending separate cleanup approval. See ENG_011_VALIDATION_RESULT.md for exact IDs and evidence, and FIXTURE_TACTICAL_PLAN_AUTHORIZATION_ENG_011.md for rollback scope. This document does not authorize further provider writes, rollback, cleanup or merge.
+
 Date: 4 September 2026
 
 ## Target and isolation

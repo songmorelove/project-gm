@@ -2,6 +2,10 @@
 
 Status: Engineering contract baseline
 
+## ENG-011 extension
+
+FixturePlan and SaveFixturePlan in application/fixture-plans.ts add one independent InternalData preparation aggregate per canonical Match and club. Planned XI/bench remain distinct from tactical assignments and never represent an actual lineup. Source Master ID/revision records snapshot provenance. FixturePlansRepository/FixturePlansService provide authorization-aware read/save boundaries with optimistic revision checks. Read models include the shared ENG-010 TacticalBoard geometry/marker contracts. See MATCH_CENTRE_MODEL_V1.md; historical baseline notes below are not new implementation instructions.
+
 Date: 2 September 2026
 
 ## Purpose

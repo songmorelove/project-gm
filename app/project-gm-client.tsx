@@ -227,6 +227,7 @@ function SelectedFixtureCard({ fixture }: { fixture: Fixture }) {
         <div className="selected-team away-team"><ClubBadge name={awayTeam} /><strong>{awayTeam}</strong></div>
       </div>
       <div className="selected-fixture-meta">
+        <a href={`/matches/${encodeURIComponent(fixture.id)}`}>Open Match Centre</a>
         <span><MapPin size={14} />{fixture.venue ?? "Away venue · not yet source-verified"}</span>
         <span><Trophy size={14} />{fixture.competition}</span>
       </div>

@@ -23,6 +23,8 @@ import { ProjectGmQueryService } from "./query-service";
 import { SquadDepthService } from "./squad-depth-service";
 import { MasterTacticsDatabaseAdapter } from "./adapters/master-tactics.server";
 import { MasterTacticsService, type MasterTacticsRepository } from "./master-tactics-service";
+import { FixturePlansService, type FixturePlansRepository } from "./fixture-plans";
+import { FixturePlansDatabaseAdapter } from "./adapters/fixture-plans.server";
 
 export type ProjectGmDataAdapterName = "static" | "database";
 
@@ -35,12 +37,30 @@ export type UserAccessBoundary =
   & SquadDepthCommandRepository;
 
 export type ServerApplicationOptions = {
+  fixturePlansRepository?: FixturePlansRepository;
   tacticsRepository?: MasterTacticsRepository;
   accessBoundary?: UserAccessBoundary;
   adapterName?: ProjectGmDataAdapterName;
   clubId?: string;
   seasonId?: string;
 };
+
+export async function fixturePlanApplication(accessToken: string | undefined, matchId: string, options: ServerApplicationOptions = {}) {
+  const {access,context,scope} = await authorizeProjectGmAccess(accessToken,options);
+  for (const action of ["squad:read","fixtures:read","match_plan:read"] as const) requireClubAction(context,scope.clubId,action);
+  const service = new FixturePlansService(options.fixturePlansRepository ?? new FixturePlansDatabaseAdapter(accessToken!));
+  return {
+    canWrite: context.grantedActions.includes("match_plan:write"),
+    read: () => service.read(context,scope,matchId),
+    save: (value: unknown) => service.save(context,scope,matchId,value),
+    snapshot: async () => {
+      const [squad,fixtures] = await Promise.all([access.loadSquadSnapshot(context,scope),access.loadFixtureSnapshot(context,scope)]);
+      const match = fixtures.matches.find(m => m.id === matchId || m.fixture.id === matchId);
+      if (!match) throw new Error("Match unavailable.");
+      return {match,squad:squad.squad};
+    }
+  };
+}
 
 export async function masterTacticsApplication(accessToken: string | undefined, options: ServerApplicationOptions = {}) {
   const { context, scope } = await authorizeProjectGmAccess(accessToken, options);

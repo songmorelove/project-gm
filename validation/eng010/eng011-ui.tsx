@@ -1,0 +1,11 @@
+import React from "react";
+import {createRoot} from "react-dom/client";
+import {MatchCentre} from "../../app/match-centre";
+import ProjectGmClient from "../../app/project-gm-client";
+import {StaticDataAdapter} from "../../application/adapters/static-data-adapter";
+import {ProjectGmQueryService} from "../../application/query-service";
+import "../../app/globals.css";
+const q=new ProjectGmQueryService(new StaticDataAdapter());
+const matchId=window.location.pathname.split("/").at(-1);
+const match=q.getMatches().find(m=>m.id===matchId||m.fixture.id===matchId);
+createRoot(document.getElementById("root")!).render(match?<MatchCentre match={match} squad={q.getSquad()}/>:<ProjectGmClient canWriteSquadDepth={false} squad={q.getSquad()} squadDepth={q.getSquadDepth()} squadSeason={q.getSquadSeason()} fixtures={q.getFixtures()} fixtureSource={q.getFixtureSource()} competition={q.getCompetition("CMP_ENG008_001","CPS_ENG008_001")!}/>);
