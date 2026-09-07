@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requestWorkspaceOptions } from '@/application/request-workspace.server';
 import { AuthenticationRequiredError, AuthorizationDeniedError } from "@/application/authorization";
 import { fixturePlanApplication } from "@/application/server-application";
 import { PROJECT_GM_ACCESS_TOKEN_COOKIE } from "@/application/session";
@@ -10,7 +11,7 @@ async function handle(request: NextRequest,write:boolean) {
   const matchId = request.nextUrl.searchParams.get("match") ?? "";
   if(!/^MCH_[A-Za-z0-9_]+$/.test(matchId)) return json({ok:false},422);
   try {
-    const app = await fixturePlanApplication(request.cookies.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value,matchId);
+    const app = await fixturePlanApplication(request.cookies.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value,matchId,requestWorkspaceOptions(request));
     if(!write) return json({plan:await app.read(),canWrite:app.canWrite});
     const raw=await request.text();
     if(raw.length>32768) return json({ok:false},413);

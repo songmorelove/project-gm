@@ -1,5 +1,7 @@
 # Project GM — Server Composition V1
 
+ENG-012 update: runtime Club + Season is now resolved from verified active membership via `ClubWorkspaceRepository` and a revalidated HttpOnly preference, not Police Tero environment defaults. All implemented module entry points share this scope; writes require the rendered workspace header. See `CLUB_CONTEXT_MODEL_V1.md` and `MULTI_CLUB_AUTHORIZATION_ENG012.md`. The proposal below remains historical design context.
+
 Status: Proposed design; no production implementation
 
 Date: 3 September 2026

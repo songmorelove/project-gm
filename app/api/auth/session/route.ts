@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { ACTIVE_CLUB_COOKIE } from '@/application/club-context';
 import { SupabaseUserAccessAdapter } from "@/application/adapters/supabase-user-access.server";
 import {
   PROJECT_GM_ACCESS_TOKEN_COOKIE,
@@ -20,6 +21,7 @@ export async function POST(request: Request) {
   if (!identity) return noStore(NextResponse.json({ ok: false }, { status: 401 }));
 
   const response = NextResponse.json({ ok: true });
+  response.cookies.set(ACTIVE_CLUB_COOKIE,'',{httpOnly:true,sameSite:'strict',secure:process.env.NODE_ENV==='production',path:'/',maxAge:0});
   response.cookies.set(PROJECT_GM_ACCESS_TOKEN_COOKIE, accessToken, {
     httpOnly: true,
     sameSite: "strict",
@@ -31,6 +33,7 @@ export async function POST(request: Request) {
 
 export async function DELETE() {
   const response = NextResponse.json({ ok: true });
+  response.cookies.set(ACTIVE_CLUB_COOKIE,'',{httpOnly:true,sameSite:'strict',secure:process.env.NODE_ENV==='production',path:'/',maxAge:0});
   response.cookies.set(PROJECT_GM_ACCESS_TOKEN_COOKIE, "", {
     httpOnly: true,
     sameSite: "strict",

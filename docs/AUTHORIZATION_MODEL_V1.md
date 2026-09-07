@@ -1,5 +1,7 @@
 # Project GM Authorization Model V1
 
+ENG-012 update: server configuration no longer selects a fixed Police Tero workspace. The caller's active memberships determine selectable Club + Season contexts; a cookie is only a revalidated preference. Existing action checks/RLS still govern each module. Ordinary requests use the modern publishable key plus verified user JWT. The single-club limitations below describe ENG-007 historically; see `MULTI_CLUB_AUTHORIZATION_ENG012.md` for current authorization.
+
 Status: ENG-007 implemented and validated against the non-production `project-gm-validation` Supabase project
 
 Date: 4 September 2026

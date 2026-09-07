@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceHeaders } from './club-workspace';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
@@ -78,6 +79,7 @@ export type TacticEditorPersistence = {
   cancel: () => void;
 };
 export function TacticsView({ squad, fixturePersistence }: { squad: readonly SquadPlayer[]; fixturePersistence?: TacticEditorPersistence }) {
+  const workspaceHeaders=useWorkspaceHeaders();
   const [activePhase, setActivePhase] = useState<TacticPhase>("formation");
   const [tacticName, setTacticName] = useState("Untitled Master Tactic");
   const [baseFormation, setBaseFormation] = useState<FormationName>("4-3-3");
@@ -128,7 +130,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
 
   useEffect(() => {
     let cancelled = false;
-    const load = fixturePersistence ? fixturePersistence.load() : fetch("/api/tactics", { cache: "no-store" }).then(async response => {
+    const load = fixturePersistence ? fixturePersistence.load() : fetch("/api/tactics", { cache: "no-store",headers:workspaceHeaders }).then(async response => {
       if (!response.ok) throw new Error(response.status === 403 || response.status === 401 ? "Tactics access denied." : "Tactics are unavailable. Try reloading.");
       return await response.json() as { tactics: MasterTactic[]; canWrite: boolean };
     });
@@ -140,7 +142,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
       setIsHydrated(true);
     }).catch(cause => { if (!cancelled) { setError(cause.message); setIsHydrated(true); } });
     return () => { cancelled = true; };
-  }, [fixturePersistence, restore]);
+  }, [fixturePersistence, restore, workspaceHeaders]);
 
 
   useEffect(() => {
@@ -329,7 +331,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
       let tactic: TacticEditorRecord;
       if (fixturePersistence) tactic = await fixturePersistence.save(command);
       else {
-        const response = await fetch("/api/tactics", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(command) });
+        const response = await fetch("/api/tactics", { method: "POST", headers: { "Content-Type": "application/json",...workspaceHeaders }, body: JSON.stringify(command) });
         if (!response.ok) throw new Error(response.status === 409 ? "Tactic changed. Reload before saving." : "Save failed. Your draft has been kept.");
         tactic = (await response.json() as { tactic: MasterTactic }).tactic;
       }

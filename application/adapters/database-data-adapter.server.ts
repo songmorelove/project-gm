@@ -16,6 +16,11 @@ import { buildSquadDepth, type StaffDepthRecord } from "../squad-depth";
 const playerIdPattern = /^PLY_\d{6}$/;
 const dataStatuses = new Set<DataStatus>(["Verified", "Public", "Unknown"]);
 
+type DatabaseScope = {club_id:string;season_id:string};
+function requireScope(rows:DatabaseScope[],clubId:string,seasonId:string) {
+  if(!Array.isArray(rows)||rows.some(r=>!r||r.club_id!==clubId||r.season_id!==seasonId))throw new DatabaseDataError('Canonical response scope mismatch.');
+}
+
 type DatabaseSquadRow = {
   player_id: string;
   name: string;
@@ -339,10 +344,11 @@ export async function loadDatabaseSnapshotWithHeaders(
   const encodedClub = encodeURIComponent(clubId);
   const encodedSeason = encodeURIComponent(seasonId);
   const [rows, seasons] = await Promise.all([
-    readJson<DatabaseSquadRow[]>(`project_gm_squad_player_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=sort_order.asc`, headers),
-    readJson<DatabaseSeasonRow[]>(`project_gm_squad_season_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&limit=2`, headers),
+    readJson<(DatabaseSquadRow & DatabaseScope)[]>(`project_gm_squad_player_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=sort_order.asc`, headers),
+    readJson<(DatabaseSeasonRow & DatabaseScope)[]>(`project_gm_squad_season_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&limit=2`, headers),
   ]);
-  if (rows.length !== 30) throw new DatabaseDataError(`Expected 30 canonical squad rows; received ${rows.length}.`);
+  requireScope(rows,clubId,seasonId);requireScope(seasons,clubId,seasonId);
+  if (new Set(rows.map(r=>r.player_id)).size!==rows.length) throw new DatabaseDataError('Duplicate canonical Squad identity.');
   if (seasons.length !== 1) throw new DatabaseDataError(`Expected one canonical season row; received ${seasons.length}.`);
   const season = seasons[0];
   return {
@@ -365,13 +371,12 @@ export async function loadFixtureDatabaseSnapshotWithHeaders(
   const encodedClub = encodeURIComponent(clubId);
   const encodedSeason = encodeURIComponent(seasonId);
   const [rows, competitionRows] = await Promise.all([
-    readJson<DatabaseMatchRow[]>(`project_gm_fixture_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=sort_order.asc`, headers),
-    readJson<DatabaseCompetitionRow[]>(`project_gm_competition_context_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&limit=2`, headers),
+    readJson<(DatabaseMatchRow & DatabaseScope)[]>(`project_gm_fixture_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=sort_order.asc`, headers),
+    readJson<(DatabaseCompetitionRow & DatabaseScope)[]>(`project_gm_competition_context_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=competition_id.asc,competition_season_id.asc`, headers),
   ]);
-  if (rows.length !== 17) throw new DatabaseDataError(`Expected 17 canonical match rows; received ${rows.length}.`);
-  if (competitionRows.length !== 1) {
-    throw new DatabaseDataError(`Expected one canonical competition row; received ${competitionRows.length}.`);
-  }
+  requireScope(rows,clubId,seasonId);requireScope(competitionRows,clubId,seasonId);
+  if (new Set(rows.map(r=>r.match_id)).size!==rows.length) throw new DatabaseDataError('Duplicate canonical Match identity.');
+  if(!rows.length)return {matches:[],fixtureSource:{label:'No fixture source available',url:''},competitions:competitionRows.map(mapDatabaseCompetitionRow)};
   const first = rows[0];
   if (!first || rows.some((row) =>
     row.source_name !== first.source_name ||
@@ -402,16 +407,14 @@ export async function loadSquadDepthDatabaseSnapshotWithHeaders(
     `project_gm_squad_depth_v1?club_id=eq.${encodedClub}&season_id=eq.${encodedSeason}&order=position_code.asc.nullslast,squad_sort_order.asc`,
     headers,
   );
-  const playerIds = new Set(rows.map((row) => row.player_id));
-  if (playerIds.size !== 30) {
-    throw new DatabaseDataError(`Expected 30 canonical Squad Depth players; received ${playerIds.size}.`);
-  }
+  if(!rows.length)return {depth:{clubId,seasonId,chartId:null,groups:[]}};
+  if(rows.some(r=>r.club_id!==clubId||r.season_id!==seasonId))throw new DatabaseDataError('Squad Depth scope mismatch.');
   return { depth: mapDatabaseSquadDepthRows(rows) };
 }
 
 export async function loadDatabaseSnapshot(
-  clubId = process.env.PROJECT_GM_CLUB_ID ?? "CLB_POLICE_TERO",
-  seasonId = process.env.PROJECT_GM_SEASON_ID ?? "SEA_2026_27",
+  clubId: string,
+  seasonId: string,
 ): Promise<DatabaseSnapshot> {
   const secret = requiredEnvironment("SUPABASE_SECRET_KEY");
   return loadDatabaseSnapshotWithHeaders(privilegedProviderHeaders(secret), clubId, seasonId);

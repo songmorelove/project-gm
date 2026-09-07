@@ -1,20 +1,29 @@
 import { cookies } from "next/headers";
 import { TacticsView } from "../tactics";
 import { loadMasterTacticsSquad } from "@/application/server-application";
+import { masterTacticsApplication } from '@/application/server-application';
+import { ACTIVE_CLUB_COOKIE, ClubSelectionRequiredError } from '@/application/club-context';
+import Link from 'next/link';
+import { ClubWorkspaceShell } from '../club-workspace';
 import { PROJECT_GM_ACCESS_TOKEN_COOKIE } from "@/application/session";
 import { AuthenticationRequiredError, AuthorizationDeniedError } from "@/application/authorization";
 
 export const dynamic = "force-dynamic";
 export default async function MasterTacticsPage() {
   let squad;
+  let app;
   try {
-    const token = (await cookies()).get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value;
-    squad = await loadMasterTacticsSquad(token);
+    const cookieStore=await cookies();
+    const token = cookieStore.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value;
+    const options={selectedWorkspace:cookieStore.get(ACTIVE_CLUB_COOKIE)?.value};
+    app=await masterTacticsApplication(token,options);
+    squad = await loadMasterTacticsSquad(token,options);
   } catch (error) {
+    if(error instanceof ClubSelectionRequiredError)return <main><h1>Select a club workspace</h1><Link href="/">Choose authorized club</Link></main>;
     if (error instanceof AuthenticationRequiredError || error instanceof AuthorizationDeniedError) {
-      return <main><h1>Access denied</h1><p>Sign in with an account that has access to this club.</p></main>;
+      return <main><h1>Access denied</h1><p>Sign in with an account that has access to this club.</p><Link href="/">Choose authorized club</Link></main>;
     }
     throw error;
   }
-  return <TacticsView squad={squad} />;
+  return <ClubWorkspaceShell workspace={app.workspace} workspaces={app.workspaces}><TacticsView squad={squad} /></ClubWorkspaceShell>;
 }

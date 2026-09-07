@@ -1,5 +1,7 @@
 import ProjectGmClient from "./project-gm-client";
-import { loadProjectGmApplication } from "@/application/server-application";
+import { loadProjectGmApplication, listClubWorkspaces } from "@/application/server-application";
+import { ACTIVE_CLUB_COOKIE, ClubSelectionRequiredError } from '@/application/club-context';
+import { ClubSwitcher, ClubWorkspaceShell } from './club-workspace';
 import {
   AuthenticationRequiredError,
   AuthorizationDeniedError,
@@ -14,9 +16,13 @@ export default async function Home() {
   const accessToken = cookieStore.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value;
   let application;
   try {
-    application = await loadProjectGmApplication(accessToken);
+    application = await loadProjectGmApplication(accessToken,{selectedWorkspace:cookieStore.get(ACTIVE_CLUB_COOKIE)?.value});
   } catch (error) {
-    if (error instanceof AuthenticationRequiredError || error instanceof AuthorizationDeniedError) {
+    if(error instanceof ClubSelectionRequiredError || error instanceof AuthorizationDeniedError){
+      const workspaces=await listClubWorkspaces(accessToken);
+      return <main><h1>{workspaces.length?'Select a club workspace':'No authorized workspace'}</h1><ClubSwitcher workspaces={workspaces}/></main>;
+    }
+    if (error instanceof AuthenticationRequiredError) {
       return (
         <main aria-labelledby="project-gm-access-denied">
           <section>
@@ -30,13 +36,9 @@ export default async function Home() {
     throw error;
   }
   const { queries } = application;
-  const competition = queries.getCompetition(
-    process.env.PROJECT_GM_COMPETITION_ID ?? "CMP_ENG008_001",
-    process.env.PROJECT_GM_COMPETITION_SEASON_ID ?? "CPS_ENG008_001",
-  );
-  if (!competition) throw new Error("Canonical competition context is unavailable.");
+  const competition = queries.getCompetitions()[0]??null;
   return (
-    <ProjectGmClient
+    <ClubWorkspaceShell workspace={application.workspace} workspaces={application.workspaces}><ProjectGmClient
       canWriteSquadDepth={application.canWriteSquadDepth}
       competition={competition}
       fixtureSource={queries.getFixtureSource()}
@@ -44,6 +46,6 @@ export default async function Home() {
       squad={queries.getSquad()}
       squadDepth={queries.getSquadDepth()}
       squadSeason={queries.getSquadSeason()}
-    />
+    /></ClubWorkspaceShell>
   );
 }

@@ -135,7 +135,7 @@ test("database authorization requires fixtures:read before either canonical repo
 test("Calendar, Fixtures, and Competition remain consumers of server application contracts", async () => {
   const [page, client] = await Promise.all([read("app/page.tsx"), read("app/project-gm-client.tsx")]);
   assert.match(page, /queries\.getFixtures\(\)/);
-  assert.match(page, /queries\.getCompetition\(/);
+  assert.match(page, /queries\.getCompetitions\(/);
   assert.match(client, /<ScheduleView fixtureSource=\{fixtureSource\} fixtures=\{fixtures\} mode=\{activeView\}/);
   assert.match(client, /<CompetitionView competition=\{competition\}/);
   assert.doesNotMatch(client, /fixture-data|project_gm_|SUPABASE|service_role/);

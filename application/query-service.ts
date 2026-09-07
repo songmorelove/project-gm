@@ -51,6 +51,8 @@ export class ProjectGmQueryService
     ) ?? null;
   }
 
+  getCompetitions(): readonly Competition[] { return this.data.readCompetitions(); }
+
   getSquadDepth(): SquadDepth {
     return this.data.readSquadDepth();
   }

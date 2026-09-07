@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requestWorkspaceOptions } from '@/application/request-workspace.server';
 import {
   AuthenticationRequiredError,
   AuthorizationDeniedError,
@@ -42,7 +43,7 @@ export async function POST(request: NextRequest) {
 
   const accessToken = request.cookies.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value;
   try {
-    const depth = await saveSquadDepthPosition(accessToken, command);
+    const depth = await saveSquadDepthPosition(accessToken, command,requestWorkspaceOptions(request));
     return json({ ok: true, depth });
   } catch (error) {
     if (error instanceof AuthenticationRequiredError) return json({ ok: false }, 401);
