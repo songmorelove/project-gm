@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { useClubWorkspace } from './club-workspace';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Award,
@@ -76,13 +77,16 @@ type SortKey =
 type SortDirection = "asc" | "desc";
 type AppView = "squad" | "tactics" | "calendar" | "fixtures" | "competitions";
 
-function getAge(dateOfBirth: string | null) {
+function getAge(dateOfBirth: string | null, cutoff: string) {
   if (!dateOfBirth) return null;
-  const today = new Date("2026-08-27T00:00:00+07:00");
-  const dob = new Date(`${dateOfBirth}T00:00:00+07:00`);
-  let age = today.getFullYear() - dob.getFullYear();
-  const month = today.getMonth() - dob.getMonth();
-  if (month < 0 || (month === 0 && today.getDate() < dob.getDate())) age -= 1;
+  const parts=/^(\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(cutoff);
+  const monthIndex=parts?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'].indexOf(parts[2]):-1;
+  if(!parts||monthIndex<0)return null;
+  const today = new Date(Date.UTC(Number(parts[3]),monthIndex,Number(parts[1])));
+  const dob = new Date(`${dateOfBirth}T00:00:00Z`);
+  let age = today.getUTCFullYear() - dob.getUTCFullYear();
+  const month = today.getUTCMonth() - dob.getUTCMonth();
+  if (month < 0 || (month === 0 && today.getUTCDate() < dob.getUTCDate())) age -= 1;
   return age;
 }
 
@@ -153,15 +157,19 @@ function PlayerPortrait({ player, large = false }: { player: SquadPlayer; large?
   );
 }
 
-function ClubCrest({ small = false }: { small?: boolean }) {
+function ClubCrest({ small = false, name }: { small?: boolean; name?:string }) {
+  const workspace=useClubWorkspace();
+  const clubName=name??workspace?.clubName??'Club';
+  const badge=name==='Police Tero FC'?policeTeroCrestUrl:workspace?.badgeUrl;
+  if(!badge)return <span className={small?'club-mark small':'club-mark'}>{initials(clubName)}</span>;
   return (
     <span className={small ? "club-mark small" : "club-mark"}>
       <Image
-        alt="Police Tero FC crest"
+        alt={`${clubName} crest`}
         draggable={false}
         height={50}
         loading="eager"
-        src={policeTeroCrestUrl}
+        src={badge}
         unoptimized
         width={44}
       />
@@ -170,7 +178,7 @@ function ClubCrest({ small = false }: { small?: boolean }) {
 }
 
 function ClubBadge({ name, compact = false }: { name: string; compact?: boolean }) {
-  if (name === "Police Tero FC") return <ClubCrest small />;
+  if (name === "Police Tero FC") return <ClubCrest small name={name} />;
   return <span aria-label={`${name} crest pending`} className={compact ? "opponent-badge compact" : "opponent-badge"}>{initials(name)}</span>;
 }
 
@@ -214,9 +222,10 @@ function calendarCells(year: number, month: number) {
 }
 
 function SelectedFixtureCard({ fixture }: { fixture: Fixture }) {
+  const clubName=useClubWorkspace()?.clubName??'Club';
   const selectedParts = fixtureDateParts(fixture);
-  const homeTeam = fixture.homeAway === "H" ? "Police Tero FC" : fixture.opponent;
-  const awayTeam = fixture.homeAway === "H" ? fixture.opponent : "Police Tero FC";
+  const homeTeam = fixture.homeAway === "H" ? clubName : fixture.opponent;
+  const awayTeam = fixture.homeAway === "H" ? fixture.opponent : clubName;
 
   return (
     <section className="selected-fixture" aria-live="polite">
@@ -236,29 +245,35 @@ function SelectedFixtureCard({ fixture }: { fixture: Fixture }) {
 }
 
 function ScheduleView({ mode, fixtures, fixtureSource }: { mode: "calendar" | "fixtures"; fixtures: readonly Fixture[]; fixtureSource: FixtureSource }) {
-  const [visibleMonth, setVisibleMonth] = useState(8);
-  const [selectedFixtureId, setSelectedFixtureId] = useState(fixtures[0].id);
+  const workspace=useClubWorkspace();
+  const clubName=workspace?.clubName??'Club';
+  const monthKey=(fixture:Fixture)=>{const p=fixtureDateParts(fixture);return p.year*12+p.month;};
+  const firstMonth=fixtures[0]?monthKey(fixtures[0]):new Date().getFullYear()*12+new Date().getMonth();
+  const lastMonth=fixtures.length?Math.max(...fixtures.map(monthKey)):firstMonth;
+  const [visibleMonth, setVisibleMonth] = useState(firstMonth);
+  const [selectedFixtureId, setSelectedFixtureId] = useState(fixtures[0]?.id??'');
   const [fixtureFilter, setFixtureFilter] = useState<"all" | "home" | "away">("all");
   const [fixtureDetailTab, setFixtureDetailTab] = useState<"overview" | "team-sheet" | "events" | "stats">("overview");
-  const monthFixtures = fixtures.filter((fixture) => fixtureDateParts(fixture).month === visibleMonth);
+  const monthFixtures = fixtures.filter((fixture) => monthKey(fixture) === visibleMonth);
   const selectedFixture = fixtures.find((fixture) => fixture.id === selectedFixtureId) ?? fixtures[0];
   const visibleFixtures = fixtures.filter((fixture) => fixtureFilter === "all" || fixture.homeAway === (fixtureFilter === "home" ? "H" : "A"));
-  const fixtureMonths = Array.from(new Set(visibleFixtures.map((fixture) => fixtureDateParts(fixture).month)));
-  const cells = calendarCells(2026, visibleMonth);
+  const fixtureMonths = Array.from(new Set(visibleFixtures.map(monthKey)));
+  const cells = calendarCells(Math.floor(visibleMonth/12), visibleMonth%12);
 
   function selectFixture(fixture: Fixture) {
     setSelectedFixtureId(fixture.id);
-    setVisibleMonth(fixtureDateParts(fixture).month);
+    setVisibleMonth(monthKey(fixture));
     setFixtureDetailTab("overview");
   }
 
   function changeMonth(direction: -1 | 1) {
-    const nextMonth = Math.min(11, Math.max(8, visibleMonth + direction));
-    const firstFixture = fixtures.find((fixture) => fixtureDateParts(fixture).month === nextMonth);
+    const nextMonth = Math.min(lastMonth, Math.max(firstMonth, visibleMonth + direction));
+    const firstFixture = fixtures.find((fixture) => monthKey(fixture) === nextMonth);
     setVisibleMonth(nextMonth);
     if (firstFixture) setSelectedFixtureId(firstFixture.id);
   }
 
+  if(!selectedFixture)return <section aria-label={mode==='calendar'?'Team calendar':'Fixture schedule'}><h1>{mode==='calendar'?'Calendar':'Fixtures'}</h1><p>No matches recorded for this club season.</p></section>;
   return (
     <section className={`schedule-single-view ${mode}-page`} aria-label={mode === "calendar" ? "Team calendar" : "Fixture schedule"}>
       {mode === "calendar" ? <article className="schedule-panel calendar-panel">
@@ -266,10 +281,10 @@ function ScheduleView({ mode, fixtures, fixtureSource }: { mode: "calendar" | "f
           <SelectedFixtureCard fixture={selectedFixture} />
         </div>
         <header className="schedule-panel-header">
-          <div><span>TEAM CALENDAR</span><h2>{calendarMonthNames[visibleMonth]} 2026</h2></div>
+          <div><span>TEAM CALENDAR</span><h2>{calendarMonthNames[visibleMonth%12]} {Math.floor(visibleMonth/12)}</h2></div>
           <div className="month-controls">
-            <button aria-label="Previous month" disabled={visibleMonth === 8} onClick={() => changeMonth(-1)} type="button"><ArrowLeft size={16} /></button>
-            <button aria-label="Next month" disabled={visibleMonth === 11} onClick={() => changeMonth(1)} type="button"><ArrowRight size={16} /></button>
+            <button aria-label="Previous month" disabled={visibleMonth === firstMonth} onClick={() => changeMonth(-1)} type="button"><ArrowLeft size={16} /></button>
+            <button aria-label="Next month" disabled={visibleMonth === lastMonth} onClick={() => changeMonth(1)} type="button"><ArrowRight size={16} /></button>
           </div>
         </header>
         <div className="calendar-weekdays">{calendarWeekdays.map((day) => <span key={day}>{day}</span>)}</div>
@@ -294,9 +309,9 @@ function ScheduleView({ mode, fixtures, fixtureSource }: { mode: "calendar" | "f
       </article> : <article className="fixtures-workspace">
         <header className="fixtures-page-heading">
           <div>
-            <span>FIRST TEAM · 2026/27</span>
+            <span>FIRST TEAM · {workspace?.seasonLabel??'Season'}</span>
             <h1>Fixtures &amp; Results</h1>
-            <p>Thai League 2 · First leg · {fixtures.length} source-verified fixtures</p>
+            <p>{selectedFixture.competition} · {fixtures.length} source-verified fixtures</p>
           </div>
           <div className="fixture-filter" role="group" aria-label="Filter fixtures">
             {(["all", "home", "away"] as const).map((filter) => {
@@ -310,15 +325,15 @@ function ScheduleView({ mode, fixtures, fixtureSource }: { mode: "calendar" | "f
           <section className="fixture-register" aria-label="Fixture register">
             <header className="fixture-register-columns" aria-hidden="true"><span>ROUND / DATE</span><span>FIXTURE</span><span>VENUE</span><span>STATUS</span><span /></header>
             {fixtureMonths.map((month) => {
-              const groupedFixtures = visibleFixtures.filter((fixture) => fixtureDateParts(fixture).month === month);
+              const groupedFixtures = visibleFixtures.filter((fixture) => monthKey(fixture) === month);
               if (!groupedFixtures.length) return null;
               return <section className="fixture-register-month" key={month}>
-                <header><strong>{calendarMonthNames[month]} 2026</strong><span>{groupedFixtures.length} fixtures</span></header>
+                <header><strong>{calendarMonthNames[month%12]} {Math.floor(month/12)}</strong><span>{groupedFixtures.length} fixtures</span></header>
                 {groupedFixtures.map((fixture) => {
                   const parts = fixtureDateParts(fixture);
                   const active = fixture.id === selectedFixtureId;
-                  const homeTeam = fixture.homeAway === "H" ? "Police Tero FC" : fixture.opponent;
-                  const awayTeam = fixture.homeAway === "H" ? fixture.opponent : "Police Tero FC";
+                  const homeTeam = fixture.homeAway === "H" ? clubName : fixture.opponent;
+                  const awayTeam = fixture.homeAway === "H" ? fixture.opponent : clubName;
                   return (
                     <button aria-pressed={active} className={`fixture-register-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={() => selectFixture(fixture)} type="button">
                       <span className="fixture-round-date"><small>MD {String(fixture.matchday).padStart(2, "0")}</small><strong>{parts.day} {calendarMonthNames[parts.month].slice(0, 3)}</strong><i>{parts.weekday.toUpperCase()} · {fixture.time}</i></span>
@@ -375,6 +390,7 @@ function CompetitionView({ competition, fixtureSource, squad, competitiveMatches
   competitiveMatchesPlayed: number;
 }) {
   const [leaderMetric, setLeaderMetric] = useState<"goals" | "assists" | "rating">("goals");
+  const clubName=useClubWorkspace()?.clubName??'Club';
   const standingTeams = competition.clubNames;
   const leaderRows = [...squad]
     .sort((a, b) => {
@@ -405,7 +421,7 @@ function CompetitionView({ competition, fixtureSource, squad, competitiveMatches
 
       <article className="league-table-card" aria-label={`${competition.name} standings`}>
         <header className="league-table-heading">
-          <div><span>LEAGUE TABLE</span><h2>Thai League 2 standings</h2></div>
+          <div><span>LEAGUE TABLE</span><h2>{competition.name} standings</h2></div>
           <div className="table-status"><strong>PRE-SEASON</strong><span>Position not assigned before Matchday 1</span></div>
         </header>
         <Table className="competition-table">
@@ -426,7 +442,7 @@ function CompetitionView({ competition, fixtureSource, squad, competitiveMatches
           </TableHeader>
           <TableBody>
             {standingTeams.map((club) => {
-              const isPoliceTero = club === "Police Tero FC";
+              const isPoliceTero = club === clubName;
               return (
                 <TableRow className={isPoliceTero ? "current-club" : ""} key={club}>
                   <TableCell className="competition-pos">—</TableCell>
@@ -455,7 +471,7 @@ function CompetitionView({ competition, fixtureSource, squad, competitiveMatches
         <div className="performance-layout">
           <article className="leaderboard-card">
             <header className="leaderboard-header">
-              <div><span>POLICE TERO PLAYER RANKINGS</span><h3>Stat leaders</h3></div>
+              <div><span>{clubName.toUpperCase()} PLAYER RANKINGS</span><h3>Stat leaders</h3></div>
               <div className="leader-tabs" role="group" aria-label="Choose player ranking">
                 {(["goals", "assists", "rating"] as const).map((metric) => (
                   <button aria-pressed={leaderMetric === metric} className={leaderMetric === metric ? "active" : ""} key={metric} onClick={() => setLeaderMetric(metric)} type="button">
@@ -520,13 +536,13 @@ function SortableHead({ label, sortKey, activeKey, direction, onSort, className 
   );
 }
 
-function sortValue(player: SquadPlayer, key: SortKey, competitiveMatchesPlayed: number): string | number | null {
+function sortValue(player: SquadPlayer, key: SortKey, competitiveMatchesPlayed: number, cutoff: string): string | number | null {
   switch (key) {
     case "number": return player.shirtNumber;
     case "player": return player.name;
     case "position": return player.positionCode ? positionOrder.indexOf(player.positionCode) : null;
     case "nationality": return player.nationality;
-    case "age": return getAge(player.dateOfBirth);
+    case "age": return getAge(player.dateOfBirth,cutoff);
     case "height": return player.heightCm;
     case "foot": return player.preferredFoot;
     case "salary": return player.salary ?? null;
@@ -546,10 +562,12 @@ export type ProjectGmClientProps = {
   squadSeason: SquadSeason;
   fixtures: readonly Fixture[];
   fixtureSource: FixtureSource;
-  competition: Competition;
+  competition: Competition | null;
 };
 
 export default function ProjectGmClient({ canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
+  const workspace=useClubWorkspace();
+  const clubName=workspace?.clubName??'Club';
   const [activeView, setActiveView] = useState<AppView>("squad");
   const [squadSurface, setSquadSurface] = useState<"list" | "depth">("list");
   const [sortKey, setSortKey] = useState<SortKey>("number");
@@ -574,8 +592,8 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
   }
 
   const sortedPlayers = useMemo(() => [...squad].sort((a, b) => {
-    const aValue = sortValue(a, sortKey, squadSeason.competitiveMatchesPlayed);
-    const bValue = sortValue(b, sortKey, squadSeason.competitiveMatchesPlayed);
+    const aValue = sortValue(a, sortKey, squadSeason.competitiveMatchesPlayed,squadSeason.cutoff);
+    const bValue = sortValue(b, sortKey, squadSeason.competitiveMatchesPlayed,squadSeason.cutoff);
     if (aValue == null && bValue == null) return a.name.localeCompare(b.name);
     if (aValue == null) return 1;
     if (bValue == null) return -1;
@@ -583,7 +601,7 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
       ? aValue - bValue
       : String(aValue).localeCompare(String(bValue));
     return (sortDirection === "asc" ? comparison : -comparison) || a.name.localeCompare(b.name);
-  }), [sortDirection, sortKey, squad, squadSeason.competitiveMatchesPlayed]);
+  }), [sortDirection, sortKey, squad, squadSeason.competitiveMatchesPlayed,squadSeason.cutoff]);
 
   useEffect(() => {
     const table = getTableScroller();
@@ -620,8 +638,8 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
   }, [readLocation]);
 
   useEffect(() => {
-    document.title = `${viewLabels[activeView]} — Project GM · Police Tero FC`;
-  }, [activeView]);
+    document.title = `${viewLabels[activeView]} — Project GM · ${clubName}`;
+  }, [activeView,clubName]);
 
   function handleSort(key: SortKey) {
     if (key === sortKey) {
@@ -716,7 +734,7 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
       <aside className="sidebar">
         <div className="brand-lockup">
           <ClubCrest />
-          <div><p>PROJECT GM</p><strong>POLICE TERO FC</strong></div>
+          <div><p>PROJECT GM</p><strong>{clubName.toUpperCase()}</strong></div>
         </div>
         <nav aria-label="Primary navigation">
           <p className="nav-label">FOOTBALL OPERATIONS</p>
@@ -826,7 +844,7 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
                         <TableCell className="sticky-player"><div className="player-cell"><PlayerPortrait player={player} /><div><strong>{player.name}</strong><span>{player.id}</span></div></div></TableCell>
                         <TableCell><span className={player.positionCode ? "position-chip" : "position-chip unknown"}>{player.positionCode ?? "—"}</span></TableCell>
                         <TableCell>{player.nationality}</TableCell>
-                        <TableCell>{getAge(player.dateOfBirth) ?? "—"}</TableCell>
+                        <TableCell>{getAge(player.dateOfBirth,squadSeason.cutoff) ?? "—"}</TableCell>
                         <TableCell>{player.heightCm ? `${player.heightCm} cm` : "—"}</TableCell>
                         <TableCell>{player.preferredFoot || "—"}</TableCell>
                         <TableCell className="muted-data">{formatSalary(player.salary)}</TableCell>
@@ -848,9 +866,9 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
             </div>
             </section>
 
-            <footer className="data-disclaimer"><Database size={15} /><span>Prototype based on public sources. League appearances are 0 (0) because no 2026/27 competitive match had been recorded at the dataset cutoff. Salary, rating and form remain — until source-supported data is added.</span></footer>
+            <footer className="data-disclaimer"><Database size={15} /><span>Public-source snapshot · {squadSeason.label}. Unknown salary, rating and form remain — until source-supported data is added.</span></footer>
             </>}
-          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? <CompetitionView competition={competition} competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtureSource={fixtureSource} squad={squad} /> : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} />}
+          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? (competition?<CompetitionView competition={competition} competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtureSource={fixtureSource} squad={squad} />:<section><h1>Competitions</h1><p>No competition context recorded for this club season.</p></section>) : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} />}
         </div>
       </section>
 
@@ -862,7 +880,7 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
                 <div className="record-kicker"><span>PLAYER PROFILE / {squadSeason.label}</span><StatusBadge status={selectedPlayer.squadDataStatus} /></div>
                 <div className="record-hero">
                   <PlayerPortrait player={selectedPlayer} large />
-                  <div className="record-identity"><span className="record-number">#{selectedPlayer.shirtNumber ?? "—"}</span><SheetTitle>{selectedPlayer.name}</SheetTitle><SheetDescription>{selectedPlayer.id}</SheetDescription><div className="identity-chips"><span>{selectedPlayer.positionCode ?? "UNMAPPED"}</span><span>{selectedPlayer.nationality}</span><span>{getAge(selectedPlayer.dateOfBirth) ?? "—"} YRS</span></div></div>
+                  <div className="record-identity"><span className="record-number">#{selectedPlayer.shirtNumber ?? "—"}</span><SheetTitle>{selectedPlayer.name}</SheetTitle><SheetDescription>{selectedPlayer.id}</SheetDescription><div className="identity-chips"><span>{selectedPlayer.positionCode ?? "UNMAPPED"}</span><span>{selectedPlayer.nationality}</span><span>{getAge(selectedPlayer.dateOfBirth,squadSeason.cutoff) ?? "—"} YRS</span></div></div>
                 </div>
               </SheetHeader>
 

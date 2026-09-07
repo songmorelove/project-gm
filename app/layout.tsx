@@ -2,13 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Project GM — Police Tero Football Operations",
+  title: "Project GM — Football Department",
   description:
-    "A source-traceable football operations prototype for Police Tero FC 2026/27.",
-  icons: {
-    icon: "/assets/clubs/police-tero.png",
-    shortcut: "/assets/clubs/police-tero.png",
-  },
+    "A source-traceable football department workspace.",
+  icons: {icon:'/favicon.svg'},
 };
 
 export default function RootLayout({

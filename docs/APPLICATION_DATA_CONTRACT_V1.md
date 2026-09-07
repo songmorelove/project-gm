@@ -1,5 +1,7 @@
 # Project GM — Application Data Contract V1
 
+ENG-012 update: `ClubWorkspace`, `ClubWorkspaceRepository`, `selectClubWorkspace` and `requireRenderedScope` define the provider-neutral active Club + Season boundary. `getCompetitions()` reads only the authorized scope. Runtime adapters accept truthful empty snapshots and validate returned scope; exact Police Tero counts remain historical parity assertions, not universal requirements. See `CLUB_CONTEXT_MODEL_V1.md` for current behavior; the original ENG-003 notes below are historical.
+
 Status: Engineering contract baseline
 
 ## ENG-011 extension

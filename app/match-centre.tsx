@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceHeaders } from './club-workspace';
 import "./match-centre.css";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -8,17 +9,18 @@ import type { MasterTactic } from "@/application/master-tactics";
 import { TacticsView, type TacticEditorPersistence } from "./tactics";
 
 export function MatchCentre({match,squad}: {match:Match;squad:readonly SquadPlayer[]}) {
+  const workspaceHeaders=useWorkspaceHeaders();
   const [loaded,setLoaded]=useState<{plan:FixturePlan|null;canWrite:boolean}|null>(null);
   const [error,setError]=useState("");
   useEffect(()=>{
     let cancelled=false;
-    fetch("/api/match-plan?match="+encodeURIComponent(match.id),{cache:"no-store"}).then(async r=>{
+    fetch("/api/match-plan?match="+encodeURIComponent(match.id),{cache:"no-store",headers:workspaceHeaders}).then(async r=>{
       if(!r.ok) throw new Error("Match preparation is unavailable or access is denied.");
       const data=await r.json();
       if(!cancelled)setLoaded(data);
     }).catch(()=>{if(!cancelled)setError("Match preparation is unavailable or access is denied.");});
     return ()=>{cancelled=true;};
-  },[match.id]);
+  },[match.id,workspaceHeaders]);
   return <main className="match-centre">
     <Link href="/#fixtures">← Fixtures</Link>
     <header className="tactics-heading"><div><span>MATCH CENTRE · CANONICAL MATCH FACTS</span><h1>{match.homeClubName} vs {match.awayClubName}</h1>
@@ -30,6 +32,7 @@ export function MatchCentre({match,squad}: {match:Match;squad:readonly SquadPlay
   </main>;
 }
 function PlanWorkspace({match,squad,initial,canWrite}:{match:Match;squad:readonly SquadPlayer[];initial:FixturePlan|null;canWrite:boolean}) {
+  const workspaceHeaders=useWorkspaceHeaders();
   const initialDraft:SaveFixturePlan=initial?{...initial,expectedRevision:initial.revision}:blankFixturePlan();
   const draft=useRef(initialDraft);
   const saved=useRef(initialDraft);
@@ -47,7 +50,7 @@ function PlanWorkspace({match,squad,initial,canWrite}:{match:Match;squad:readonl
       setSaving(true);
       try {
         const next={...draft.current,tactic:command.tactic};
-        const r=await fetch("/api/match-plan?match="+encodeURIComponent(match.id),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(next)});
+        const r=await fetch("/api/match-plan?match="+encodeURIComponent(match.id),{method:"POST",headers:{"Content-Type":"application/json",...workspaceHeaders},body:JSON.stringify(next)});
         if(!r.ok)throw new Error(r.status===409?"Plan changed. Reload before saving.":"Save failed. Draft retained.");
         const {plan}=await r.json() as {plan:FixturePlan};
         draft.current={...plan,expectedRevision:plan.revision};saved.current=structuredClone(draft.current);
@@ -57,9 +60,9 @@ function PlanWorkspace({match,squad,initial,canWrite}:{match:Match;squad:readonl
       } finally {setSaving(false);}
     },
     cancel:()=>{draft.current=structuredClone(saved.current);setSelection({xi:saved.current.plannedXi,bench:saved.current.plannedBench});}
-  }),[canWrite,match.id]);
+  }),[canWrite,match.id,workspaceHeaders]);
   async function loadLibrary(){
-    try { const r=await fetch("/api/tactics",{cache:"no-store"});if(!r.ok)throw new Error();setLibrary((await r.json()).tactics);setMessage("Choose a readable Master Tactic. Planned XI and bench remain empty.");}
+    try { const r=await fetch("/api/tactics",{cache:"no-store",headers:workspaceHeaders});if(!r.ok)throw new Error();setLibrary((await r.json()).tactics);setMessage("Choose a readable Master Tactic. Planned XI and bench remain empty.");}
     catch{setMessage("Master Tactics unavailable or access denied.");}
   }
   async function importMaster(master:MasterTactic) {
@@ -67,7 +70,7 @@ function PlanWorkspace({match,squad,initial,canWrite}:{match:Match;squad:readonl
     setSaving(true);
     try {
       const command=snapshotFixturePlan(master);
-      const r=await fetch("/api/match-plan?match="+encodeURIComponent(match.id),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(command)});
+      const r=await fetch("/api/match-plan?match="+encodeURIComponent(match.id),{method:"POST",headers:{"Content-Type":"application/json",...workspaceHeaders},body:JSON.stringify(command)});
       if(!r.ok)throw new Error();
       const {plan}=await r.json() as {plan:FixturePlan};
       draft.current={...plan,expectedRevision:plan.revision};saved.current=structuredClone(draft.current);

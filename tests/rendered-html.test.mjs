@@ -27,7 +27,7 @@ test("anonymous HTML requests fail closed without rendering Squad data", async (
     /^text\/html\b/i,
   );
   const html = await response.text();
-  assert.match(html, /<title>Project GM — Police Tero Football Operations<\/title>/);
+  assert.match(html, /<title>Project GM — Football Department<\/title>/);
   assert.match(html, /Access denied/);
   assert.doesNotMatch(html, /aria-label="First team squad table"/);
   assert.doesNotMatch(html, /PLY_000001/);

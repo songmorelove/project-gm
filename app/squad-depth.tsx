@@ -1,4 +1,5 @@
 "use client";
+import { useWorkspaceHeaders } from './club-workspace';
 
 import { useState } from "react";
 import { ChevronDown, ChevronUp, Pencil, RotateCcw, Save, X } from "lucide-react";
@@ -33,6 +34,7 @@ function orderedPlayers(group: SquadDepthGroup, draft: readonly string[] | null)
 }
 
 export function SquadDepthView({ canWrite, depth, onOpenPlayer }: SquadDepthViewProps) {
+  const workspaceHeaders=useWorkspaceHeaders();
   const [currentDepth, setCurrentDepth] = useState(depth);
   const [editingPosition, setEditingPosition] = useState<string | null>(null);
   const [draft, setDraft] = useState<string[] | null>(null);
@@ -58,7 +60,7 @@ export function SquadDepthView({ canWrite, depth, onOpenPlayer }: SquadDepthView
     try {
       const response = await fetch("/api/squad-depth", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json",...workspaceHeaders },
         body: JSON.stringify({ positionCode, playerIds }),
       });
       const result = await response.json() as { ok?: boolean; depth?: SquadDepth };

@@ -33,6 +33,12 @@ const authorizedContext = {
   sessionId: identity.sessionId,
 };
 
+// Explicit historical parity workspace; production never defaults to this club.
+const workspaceRepository = { async listAuthorizedWorkspaces() { return [{
+  clubId: 'CLB_POLICE_TERO', seasonId: 'SEA_2026_27', clubName: 'Police Tero',
+  seasonLabel: '2026/27', badgeUrl: null, membershipIds: ['MEM_ENG007_A_POLICE_TERO'],
+}]; } };
+
 async function fixtureBoundary(context = authorizedContext) {
   const [{ squad, squadSeason }, { competition, fixtureSource, matches }, { buildStaticSquadDepth }] = await Promise.all([
     vite.ssrLoadModule("/app/squad-data.ts"),
@@ -73,6 +79,7 @@ test("authorized Police Tero member reads the 30-player Squad and Player Profile
   const { boundary, calls } = await fixtureBoundary();
   const queries = await loadProjectGmQueries("valid-user-token", {
     accessBoundary: boundary,
+    workspaceRepository,
     adapterName: "database",
   });
   assert.equal(queries.getSquad().length, 30);
@@ -87,7 +94,7 @@ test("authenticated user without a Police Tero membership is denied before repos
   const { AuthorizationDeniedError } = await vite.ssrLoadModule("/application/authorization.ts");
   const { boundary, calls } = await fixtureBoundary(null);
   await assert.rejects(
-    loadProjectGmQueries("valid-user-token", { accessBoundary: boundary, adapterName: "database" }),
+    loadProjectGmQueries("valid-user-token", { accessBoundary: boundary, workspaceRepository, adapterName: "database" }),
     AuthorizationDeniedError,
   );
   assert.equal(calls.some(([kind]) => kind === "squad" || kind === "fixtures"), false);
@@ -101,7 +108,7 @@ test("cross-club authorization context cannot read Police Tero data", async () =
     activeClubId: "CLB_OTHER",
   });
   await assert.rejects(
-    loadProjectGmQueries("valid-user-token", { accessBoundary: boundary, adapterName: "database" }),
+    loadProjectGmQueries("valid-user-token", { accessBoundary: boundary, workspaceRepository, adapterName: "database" }),
     AuthorizationDeniedError,
   );
   assert.equal(calls.some(([kind]) => kind === "squad" || kind === "fixtures"), false);
@@ -127,6 +134,7 @@ test("static parity reference remains behind the same server authorization bound
   const { boundary, calls } = await fixtureBoundary();
   const queries = await loadProjectGmQueries("valid-user-token", {
     accessBoundary: boundary,
+    workspaceRepository,
     adapterName: "static",
   });
   assert.equal(queries.getSquad().length, 30);
