@@ -1,0 +1,156 @@
+{
+  "status": "LOCAL_CANDIDATE_NOT_PROVIDER_APPROVED",
+  "note": "English tier and region labels are product-normalized labels, not certified official English aliases. Future qualifiers are not seeded.",
+  "footballSeasonId": "FSE_ENG013_2026_27",
+  "editions": [
+    {
+      "id": "CPS_ENG013_001",
+      "competitionId": "CMP_ENG013_001",
+      "name": "Thai League 1",
+      "tier": 1,
+      "expectedParticipants": 16,
+      "sourceId": "SRC_ENG013_T1"
+    },
+    {
+      "id": "CPS_ENG008_001",
+      "competitionId": "CMP_ENG008_001",
+      "name": "Thai League 2",
+      "tier": 2,
+      "expectedParticipants": 18,
+      "sourceId": "SRC_ENG013_T2"
+    },
+    {
+      "id": "CPS_ENG013_003",
+      "competitionId": "CMP_ENG013_003",
+      "name": "Thai League 3",
+      "tier": 3,
+      "expectedParticipants": 69,
+      "sourceId": "SRC_ENG013_T3"
+    }
+  ],
+  "stages": [
+    {
+      "id": "STG_ENG013_T1",
+      "editionId": "CPS_ENG013_001",
+      "parentId": null,
+      "kind": "League",
+      "sequence": 0,
+      "expectedParticipants": 16
+    },
+    {
+      "id": "STG_ENG013_T2",
+      "editionId": "CPS_ENG008_001",
+      "parentId": null,
+      "kind": "League",
+      "sequence": 0,
+      "expectedParticipants": 18
+    },
+    {
+      "id": "STG_ENG013_REGIONAL",
+      "editionId": "CPS_ENG013_003",
+      "parentId": null,
+      "kind": "Regional",
+      "sequence": 0,
+      "expectedParticipants": 69
+    },
+    {
+      "id": "STG_ENG013_CHAMPIONSHIP",
+      "editionId": "CPS_ENG013_003",
+      "parentId": "STG_ENG013_REGIONAL",
+      "kind": "Championship",
+      "sequence": 1,
+      "expectedParticipants": 12
+    },
+    {
+      "id": "STG_ENG013_SEMIFINAL",
+      "editionId": "CPS_ENG013_003",
+      "parentId": "STG_ENG013_CHAMPIONSHIP",
+      "kind": "Knockout",
+      "sequence": 2,
+      "expectedParticipants": 4
+    },
+    {
+      "id": "STG_ENG013_FINAL",
+      "editionId": "CPS_ENG013_003",
+      "parentId": "STG_ENG013_SEMIFINAL",
+      "kind": "Knockout",
+      "sequence": 3,
+      "expectedParticipants": 2
+    },
+    {
+      "id": "STG_ENG013_THIRD_PLACE",
+      "editionId": "CPS_ENG013_003",
+      "parentId": "STG_ENG013_SEMIFINAL",
+      "kind": "Placement",
+      "sequence": 3,
+      "expectedParticipants": 2
+    }
+  ],
+  "groups": [
+    {
+      "id": "GRP_ENG013_NORTH",
+      "editionId": "CPS_ENG013_003",
+      "stageId": "STG_ENG013_REGIONAL",
+      "name": "North",
+      "ordinal": 1,
+      "expectedParticipants": 12
+    },
+    {
+      "id": "GRP_ENG013_CENTRAL",
+      "editionId": "CPS_ENG013_003",
+      "stageId": "STG_ENG013_REGIONAL",
+      "name": "Central",
+      "ordinal": 2,
+      "expectedParticipants": 12
+    },
+    {
+      "id": "GRP_ENG013_NORTHEAST",
+      "editionId": "CPS_ENG013_003",
+      "stageId": "STG_ENG013_REGIONAL",
+      "name": "Northeast",
+      "ordinal": 3,
+      "expectedParticipants": 12
+    },
+    {
+      "id": "GRP_ENG013_EAST",
+      "editionId": "CPS_ENG013_003",
+      "stageId": "STG_ENG013_REGIONAL",
+      "name": "East",
+      "ordinal": 4,
+      "expectedParticipants": 11
+    },
+    {
+      "id": "GRP_ENG013_WEST",
+      "editionId": "CPS_ENG013_003",
+      "stageId": "STG_ENG013_REGIONAL",
+      "name": "West",
+      "ordinal": 5,
+      "expectedParticipants": 12
+    },
+    {
+      "id": "GRP_ENG013_SOUTH",
+      "editionId": "CPS_ENG013_003",
+      "stageId": "STG_ENG013_REGIONAL",
+      "name": "South",
+      "ordinal": 6,
+      "expectedParticipants": 10
+    },
+    {
+      "id": "GRP_ENG013_CHAMP_1",
+      "editionId": "CPS_ENG013_003",
+      "stageId": "STG_ENG013_CHAMPIONSHIP",
+      "name": null,
+      "ordinal": 1,
+      "expectedParticipants": 6
+    },
+    {
+      "id": "GRP_ENG013_CHAMP_2",
+      "editionId": "CPS_ENG013_003",
+      "stageId": "STG_ENG013_CHAMPIONSHIP",
+      "name": null,
+      "ordinal": 2,
+      "expectedParticipants": 6
+    }
+  ],
+  "futureQualifierMemberships": []
+}
