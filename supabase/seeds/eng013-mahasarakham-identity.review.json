@@ -1,0 +1,50 @@
+{
+  "status": "UNRESOLVED",
+  "reviewedAt": "2026-09-08",
+  "canonicalCandidateId": "CLB_ENG008_014",
+  "canonicalMappingApplied": false,
+  "sources": [
+    {
+      "id": "FA_CURRENT_T2",
+      "url": "https://fathailand.org/match-results/33/226?language=en",
+      "season": "2026/2027",
+      "competition": "BYD SEAL 5 LEAGUE II 2026/27",
+      "name": "MAHASARAKHAM CC FC",
+      "observedDisplayAbbreviation": "MSK",
+      "clubEntityId": null,
+      "clubProfileUrl": null,
+      "resourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260720-152253-bbee754d-0c0b-4321-b9fc-d35696c4a286.png"
+    },
+    {
+      "id": "FA_PRIOR_T2",
+      "url": "https://fathailand.org/match-results/32/208?language=en",
+      "season": "2025/2026",
+      "competition": "BYD SEAL 5 LEAGUE II",
+      "name": "MAHASARAKHAM SBT FC",
+      "observedDisplayAbbreviation": "MSK",
+      "cachedWebAbbreviation": "MSSBT",
+      "clubEntityId": null,
+      "clubProfileUrl": null,
+      "resourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250916-113729-98ad8c90-49ce-41d3-9ad4-28eecd3cbc18.png"
+    },
+    {
+      "id": "FA_PRIOR_CUP",
+      "url": "https://fathailand.org/match-results/32/213?language=en",
+      "season": "2025/2026",
+      "competition": "CHANG FA CUP 2025/26",
+      "name": "MAHASARAKHAM SBT FC",
+      "observedDisplayAbbreviation": "MSK",
+      "clubEntityId": null,
+      "clubProfileUrl": null,
+      "resourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20250828-174636-b8c94350-438f-45e7-90e9-0b4f7fdfc6e3.jpg"
+    }
+  ],
+  "identifierConclusion": "MSSBT is observed as a legacy display abbreviation, not a demonstrated stable Club key. Live prior-season DOM uses mobile_only for MSK; cached prior output contains MSSBT. Current live output uses MSK. No cross-season Club object identifier or profile link was exposed in inspected club blocks. Route numbers are season/competition selector values, not Club IDs. Distinct tournament_team/logo resources do not establish identity continuity.",
+  "licensingSourcesInspected": [
+    "https://fathailand.org/club-licensing?language=en",
+    "https://fathailand.org/news-detail/pRmEM",
+    "https://www.fathailand.org/news-detail/Ga6lv"
+  ],
+  "explicitRenameOrRegistrationContinuityFound": false,
+  "boundary": "Bounded official public pages and read-only DOM only. No private endpoints, authentication, network interception, scraping, provider writes or resource downloads."
+}
