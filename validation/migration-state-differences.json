@@ -1,0 +1,2257 @@
+[
+  {
+    "key": "column:project_gm_player_positions.data_status",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 5,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 4,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.id",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 1,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 6,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.is_primary",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "boolean",
+      "default": "false",
+      "ordinal": 6,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "boolean",
+      "default": "false",
+      "ordinal": 5,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.player_id",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 2,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 1,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.position_code",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 3,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 2,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.source_position",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 4,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 3,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "constraint:project_gm_player_positions.project_gm_player_positions_player_id_position_code_key",
+    "status": "LOCAL-ONLY",
+    "local": {
+      "type": "u",
+      "deferred": false,
+      "validated": true,
+      "deferrable": false,
+      "definition": "UNIQUE (player_id, position_code)"
+    },
+    "hosted": null
+  },
+  {
+    "key": "index:project_gm_player_positions_player_id_position_code_key",
+    "status": "LOCAL-ONLY",
+    "local": {
+      "ready": true,
+      "table": "project_gm_player_positions",
+      "valid": true,
+      "definition": "CREATE UNIQUE INDEX project_gm_player_positions_player_id_position_code_key ON public.project_gm_player_positions USING btree (player_id, position_code)"
+    },
+    "hosted": null
+  },
+  {
+    "key": "table_grant:eng005_validation_runs.authenticated.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:eng005_validation_runs.authenticated.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:eng005_validation_runs.authenticated.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:eng005_validation_runs.authenticated.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:eng005_validation_runs.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:eng005_validation_runs.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:eng005_validation_runs.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:eng005_validation_runs.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_aliases.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_aliases.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_aliases.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_aliases.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_details.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_details.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_details.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_details.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_memberships.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_memberships.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_memberships.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_club_memberships.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_clubs.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_clubs.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_clubs.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_clubs.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_context_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_context_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_context_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_context_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_details.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_details.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_details.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_details.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_edition_details.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_edition_details.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_edition_details.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_edition_details.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_foundation_v1.authenticated.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_foundation_v1.authenticated.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_foundation_v1.authenticated.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_foundation_v1.authenticated.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_foundation_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_foundation_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_foundation_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_foundation_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_groups.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_groups.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_groups.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_groups.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_participants.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_participants.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_participants.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_participants.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_seasons.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_seasons.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_seasons.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_seasons.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_stages.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_stages.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_stages.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competition_stages.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competitions.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competitions.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competitions.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_competitions.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_contracts.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_contracts.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_contracts.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_contracts.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_countries.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_countries.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_countries.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_countries.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_import_runs.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_import_runs.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_import_runs.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_import_runs.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plan_phases.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plan_phases.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plan_phases.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plan_phases.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plan_roster.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plan_roster.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plan_roster.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plan_roster.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plans_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plans_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plans_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_plans_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_tactical_plans.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_tactical_plans.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_tactical_plans.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_tactical_plans.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_fixture_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_football_seasons.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_football_seasons.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_football_seasons.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_football_seasons.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_foundation_evidence.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_foundation_evidence.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_foundation_evidence.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_foundation_evidence.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_group_memberships.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_group_memberships.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_group_memberships.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_group_memberships.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_import_runs.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_import_runs.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_import_runs.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_import_runs.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_master_tactics_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_master_tactics_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_master_tactics_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_master_tactics_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_matches.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_matches.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_matches.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_matches.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_my_authorization_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_my_authorization_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_my_authorization_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_my_authorization_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_my_workspaces_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_my_workspaces_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_my_workspaces_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_my_workspaces_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_participant_evidence.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_participant_evidence.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_participant_evidence.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_participant_evidence.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_permissions.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_permissions.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_permissions.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_permissions.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_alias_evidence.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_alias_evidence.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_alias_evidence.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_alias_evidence.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_aliases.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_aliases.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_aliases.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_aliases.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_conflicts_v1.authenticated.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_conflicts_v1.authenticated.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_conflicts_v1.authenticated.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_conflicts_v1.authenticated.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_conflicts_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_conflicts_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_conflicts_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_conflicts_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_evidence.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_evidence.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_evidence.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_fact_evidence.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_membership_evidence.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_membership_evidence.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_membership_evidence.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_membership_evidence.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_observations.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_observations.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_observations.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_observations.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_position_evidence.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_position_evidence.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_position_evidence.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_position_evidence.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_positions.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_positions.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_positions.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_positions.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_source_identities.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_source_identities.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_source_identities.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_player_source_identities.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_players.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_players.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_players.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_players.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_positions.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_positions.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_positions.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_positions.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_role_assignments.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_role_assignments.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_role_assignments.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_role_assignments.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_role_permissions.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_role_permissions.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_role_permissions.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_role_permissions.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_roles.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_roles.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_roles.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_roles.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_seasons.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_seasons.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_seasons.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_seasons.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_source_identity_policies.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_source_identity_policies.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_source_identity_policies.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_source_identity_policies.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_source_records.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_source_records.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_source_records.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_source_records.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_charts.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_charts.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_charts.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_charts.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_entries.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_entries.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_entries.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_entries.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_depth_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_memberships.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_memberships.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_memberships.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_memberships.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_player_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_player_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_player_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_player_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_season_v1.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_season_v1.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_season_v1.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_squad_season_v1.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_phases.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_phases.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_phases.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_phases.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_roster.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_roster.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_roster.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_roster.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_slot_templates.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_slot_templates.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_slot_templates.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactic_slot_templates.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_board_frames.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_board_frames.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_board_frames.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_board_frames.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_board_objects.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_board_objects.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_board_objects.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_board_objects.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_boards.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_boards.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_boards.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactical_boards.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactics.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactics.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactics.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_tactics.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_users.service_role.MAINTAIN",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_users.service_role.REFERENCES",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_users.service_role.TRIGGER",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  },
+  {
+    "key": "table_grant:project_gm_users.service_role.TRUNCATE",
+    "status": "HOSTED-ONLY",
+    "local": null,
+    "hosted": {
+      "grantable": false
+    }
+  }
+]

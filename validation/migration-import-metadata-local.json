@@ -1,0 +1,26 @@
+[
+  {
+    "table_name": "project_gm_import_runs",
+    "row": {
+      "result": "applied",
+      "imported_at": "2026-09-04T00:00:00+00:00",
+      "snapshot_id": "ENG006_SQUAD_PLAYER_V1",
+      "source_commit": "5f39a59f415eaa43b5d96ef895b8d4dbd61da21b",
+      "content_sha256": "990f5edf85174acec354f76a6d18aa531e8fcdceee3c3806433054ac74298b7a",
+      "import_identity": "ENG-006 deterministic seed",
+      "expected_player_count": 30
+    }
+  },
+  {
+    "table_name": "project_gm_fixture_import_runs",
+    "row": {
+      "result": "applied",
+      "imported_at": "2026-09-04T00:00:00+00:00",
+      "snapshot_id": "ENG008_FIXTURES_COMPETITION_V1",
+      "source_commit": "5f39a59f415eaa43b5d96ef895b8d4dbd61da21b",
+      "content_sha256": "9e94b648a0b5f110b45b7ac3db17d9cc102517a35eaf7d81e2ea99e4e1e46607",
+      "import_identity": "ENG-008 deterministic seed",
+      "expected_match_count": 17
+    }
+  }
+]

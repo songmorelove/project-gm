@@ -1,0 +1,122 @@
+[
+  {
+    "key": "column:project_gm_player_positions.data_status",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 5,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 4,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.id",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 1,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 6,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.is_primary",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "boolean",
+      "default": "false",
+      "ordinal": 6,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "boolean",
+      "default": "false",
+      "ordinal": 5,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.player_id",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 2,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 1,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.position_code",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 3,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 2,
+      "identity": "",
+      "not_null": false,
+      "generated": ""
+    }
+  },
+  {
+    "key": "column:project_gm_player_positions.source_position",
+    "status": "DIFFERENT",
+    "local": {
+      "type": "text",
+      "default": null,
+      "ordinal": 4,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    },
+    "hosted": {
+      "type": "text",
+      "default": null,
+      "ordinal": 3,
+      "identity": "",
+      "not_null": true,
+      "generated": ""
+    }
+  }
+]

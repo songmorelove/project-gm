@@ -1,0 +1,44 @@
+[
+  {
+    "duplicate_groups": 0,
+    "duplicates": [],
+    "correction_history": null,
+    "unique_constraints": null,
+    "players": 30,
+    "positions": 30,
+    "unknown_positions": 2,
+    "matches": 17,
+    "fixture_hash": "9e94b648a0b5f110b45b7ac3db17d9cc102517a35eaf7d81e2ea99e4e1e46607",
+    "coverage": [
+      {
+        "tier": 1,
+        "official": 16,
+        "resolved": 16,
+        "unresolved": 0
+      },
+      {
+        "tier": 2,
+        "official": 18,
+        "resolved": 17,
+        "unresolved": 1
+      },
+      {
+        "tier": 3,
+        "official": 69,
+        "resolved": 69,
+        "unresolved": 0
+      }
+    ],
+    "source_policies": 0,
+    "observations": 0,
+    "identities": 0,
+    "aliases": 0,
+    "facts": 0,
+    "membership_evidence": 0,
+    "position_evidence": 0,
+    "memberships_hash": "8393067a7ffd96f46aab84e6b1b5d03e",
+    "assignments_hash": "66362bf6a6e748b8e445d06d72175cdc",
+    "domain_users_hash": "7e1a3d684f3fbae577661b63c536c0ce",
+    "auth_identity_metadata_hash": "5ff6568ba05e265bb8a88f9eda154c98"
+  }
+]

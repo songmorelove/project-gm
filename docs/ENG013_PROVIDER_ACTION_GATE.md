@@ -96,8 +96,8 @@ Official counts 16/18/69 and T3 regional sum PASS. Model/SQL duplicate, orphan, 
 
 Prepared files, neither authorized on Supabase:
 
-1. `supabase/migrations/20260907174233_eng013_partial_verified_seed.rollback.sql`: child-first exact row-image checks against all 680 seed rows. Incoming-FK checks abort on ANY additional dependency, including cascade references. No historical source/Club/Participant is deleted. Local test proves refusal with an unexpected membership, transaction recovery, and exact baseline restoration after its removal in the isolated test only.
-2. `supabase/migrations/20260907150519_eng013_competition_foundation.rollback.sql`: only after seeded rows are safely removed; refuses remaining catalogue/global-edition data, then removes ENG-013 objects/policies and restores the prior constraint state. No broad CASCADE.
+1. `supabase/rollback/20260907174233_eng013_partial_verified_seed.rollback.sql`: child-first exact row-image checks against all 680 seed rows. Incoming-FK checks abort on ANY additional dependency, including cascade references. No historical source/Club/Participant is deleted. Local test proves refusal with an unexpected membership, transaction recovery, and exact baseline restoration after its removal in the isolated test only.
+2. `supabase/rollback/20260907150519_eng013_competition_foundation.rollback.sql`: only after seeded rows are safely removed; refuses remaining catalogue/global-edition data, then removes ENG-013 objects/policies and restores the prior constraint state. No broad CASCADE.
 
 Future edits or dependencies deliberately block automated rollback and require fresh scoped approval. Both directions preserve all old rows in the local PostgreSQL test.
 

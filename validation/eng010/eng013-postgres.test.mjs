@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {PGlite} from '@electric-sql/pglite';
-const sql=name=>readFile(new URL('../../supabase/migrations/'+name,import.meta.url),'utf8');
+const sql=name=>readFile(new URL('../../supabase/'+(name.endsWith('.rollback.sql')?'rollback/':'migrations/')+name,import.meta.url),'utf8');
 test('ENG013 exact partial seed publishes 102 reviewed mappings, truthful 18/17/1, and preserves all old rows',async()=>{
  const db=new PGlite();
  try{

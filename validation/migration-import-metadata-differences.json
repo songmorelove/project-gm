@@ -1,0 +1,14 @@
+[
+  {
+    "table": "project_gm_import_runs",
+    "fields": [
+      "result"
+    ]
+  },
+  {
+    "table": "project_gm_fixture_import_runs",
+    "fields": [
+      "result"
+    ]
+  }
+]

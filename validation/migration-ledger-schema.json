@@ -1,0 +1,5176 @@
+[
+  {
+    "evidence": {
+      "tables": [
+        {
+          "rls": true,
+          "name": "eng005_validation_runs"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_club_aliases"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_club_details"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_club_memberships"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_clubs"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_competition_details"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_competition_edition_details"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_competition_groups"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_competition_participants"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_competition_seasons"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_competition_stages"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_competitions"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_contracts"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_countries"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_fixture_import_runs"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_fixture_plan_phases"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_fixture_plan_roster"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_fixture_tactical_plans"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_football_seasons"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_foundation_evidence"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_group_memberships"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_import_runs"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_matches"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_participant_evidence"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_permissions"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_player_alias_evidence"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_player_aliases"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_player_fact_evidence"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_player_membership_evidence"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_player_observations"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_player_position_evidence"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_player_positions"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_player_source_identities"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_players"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_positions"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_role_assignments"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_role_permissions"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_roles"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_seasons"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_source_identity_policies"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_source_records"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_squad_depth_charts"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_squad_depth_entries"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_squad_memberships"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_tactic_phases"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_tactic_roster"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_tactic_slot_templates"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_tactical_board_frames"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_tactical_board_objects"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_tactical_boards"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_tactics"
+        },
+        {
+          "rls": true,
+          "name": "project_gm_users"
+        }
+      ],
+      "columns": [
+        {
+          "type": "uuid",
+          "table": "eng005_validation_runs",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "eng005_validation_runs",
+          "column": "owner_user_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "eng005_validation_runs",
+          "column": "run_key",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "eng005_validation_runs",
+          "column": "state",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "eng005_validation_runs",
+          "column": "attempt_count",
+          "nullable": "NO"
+        },
+        {
+          "type": "boolean",
+          "table": "eng005_validation_runs",
+          "column": "terminal_failure",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "eng005_validation_runs",
+          "column": "detail",
+          "nullable": "YES"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "eng005_validation_runs",
+          "column": "created_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "eng005_validation_runs",
+          "column": "updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_aliases",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_aliases",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_aliases",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_aliases",
+          "column": "locale",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_aliases",
+          "column": "provider_namespace",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_aliases",
+          "column": "source_entity_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_aliases",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_details",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_details",
+          "column": "country_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_details",
+          "column": "official_name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_details",
+          "column": "short_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_details",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_memberships",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_club_memberships",
+          "column": "auth_user_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_memberships",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_club_memberships",
+          "column": "status",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_club_memberships",
+          "column": "created_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_club_memberships",
+          "column": "updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_clubs",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_clubs",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_clubs",
+          "column": "source_record_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_context_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_context_v1",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_context_v1",
+          "column": "competition_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_context_v1",
+          "column": "competition_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_context_v1",
+          "column": "competition_season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_context_v1",
+          "column": "season_label",
+          "nullable": "YES"
+        },
+        {
+          "type": "jsonb",
+          "table": "project_gm_competition_context_v1",
+          "column": "club_names",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_details",
+          "column": "competition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_details",
+          "column": "country_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_details",
+          "column": "tier",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_details",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_edition_details",
+          "column": "edition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_edition_details",
+          "column": "competition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_edition_details",
+          "column": "football_season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_edition_details",
+          "column": "sponsored_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_edition_details",
+          "column": "expected_participants",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_edition_details",
+          "column": "unresolved_count",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_edition_details",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "edition_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "competition_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "competition_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "country_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "tier",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "football_season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "sponsored_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "expected_participants",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "label",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "start_year",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "end_year",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "evidence_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "official_participant_count",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "canonical_resolved_count",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "unresolved_count",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_foundation_v1",
+          "column": "reconciliation_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_groups",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_groups",
+          "column": "edition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_groups",
+          "column": "stage_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_groups",
+          "column": "name",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_groups",
+          "column": "ordinal",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_groups",
+          "column": "expected_participants",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_groups",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_participants",
+          "column": "competition_season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_participants",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_participants",
+          "column": "ordinal",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_participants",
+          "column": "data_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_participants",
+          "column": "source_record_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_seasons",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_seasons",
+          "column": "competition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_seasons",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_seasons",
+          "column": "source_record_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_stages",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_stages",
+          "column": "edition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_stages",
+          "column": "parent_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_stages",
+          "column": "kind",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_stages",
+          "column": "sequence",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_competition_stages",
+          "column": "expected_participants",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competition_stages",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competitions",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competitions",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_competitions",
+          "column": "source_record_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_contracts",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_contracts",
+          "column": "squad_membership_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_contracts",
+          "column": "contract_end",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_contracts",
+          "column": "contract_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_contracts",
+          "column": "data_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_contracts",
+          "column": "source_record_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_countries",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_countries",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_countries",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_import_runs",
+          "column": "snapshot_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_import_runs",
+          "column": "source_commit",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_import_runs",
+          "column": "content_sha256",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_fixture_import_runs",
+          "column": "expected_match_count",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_fixture_import_runs",
+          "column": "imported_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_import_runs",
+          "column": "import_identity",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_import_runs",
+          "column": "result",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_phases",
+          "column": "plan_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_phases",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_phases",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_phases",
+          "column": "phase_code",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_phases",
+          "column": "board_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_roster",
+          "column": "plan_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_roster",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_roster",
+          "column": "roster_kind",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_roster",
+          "column": "selection",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_fixture_plan_roster",
+          "column": "sort_order",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_roster",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plan_roster",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plans_v1",
+          "column": "id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plans_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plans_v1",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_plans_v1",
+          "column": "match_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_fixture_plans_v1",
+          "column": "created_at",
+          "nullable": "YES"
+        },
+        {
+          "type": "jsonb",
+          "table": "project_gm_fixture_plans_v1",
+          "column": "payload",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "match_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "source_master_tactic_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "source_master_tactic_revision",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "revision",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "data_category",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "created_by",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "updated_by",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "created_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_fixture_tactical_plans",
+          "column": "updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "competition_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "competition_season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_fixture_v1",
+          "column": "sort_order",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "match_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "fixture_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_fixture_v1",
+          "column": "matchday",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "match_date",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "kickoff_time",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "opponent_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "home_away",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "venue_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "competition_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "match_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "home_club_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "away_club_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_fixture_v1",
+          "column": "home_score",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_fixture_v1",
+          "column": "away_score",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "source_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_fixture_v1",
+          "column": "source_url",
+          "nullable": "YES"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_fixture_v1",
+          "column": "source_verified_date",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_football_seasons",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_football_seasons",
+          "column": "label",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_football_seasons",
+          "column": "start_year",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_football_seasons",
+          "column": "end_year",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_football_seasons",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_foundation_evidence",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_foundation_evidence",
+          "column": "source_record_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_foundation_evidence",
+          "column": "source_entity_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_foundation_evidence",
+          "column": "reference",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_foundation_evidence",
+          "column": "retrieved_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_foundation_evidence",
+          "column": "verified_at",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_foundation_evidence",
+          "column": "category",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_foundation_evidence",
+          "column": "verification",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_group_memberships",
+          "column": "edition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_group_memberships",
+          "column": "stage_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_group_memberships",
+          "column": "group_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_group_memberships",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_group_memberships",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_import_runs",
+          "column": "snapshot_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_import_runs",
+          "column": "source_commit",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_import_runs",
+          "column": "content_sha256",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_import_runs",
+          "column": "expected_player_count",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_import_runs",
+          "column": "imported_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_import_runs",
+          "column": "import_identity",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_import_runs",
+          "column": "result",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_master_tactics_v1",
+          "column": "id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_master_tactics_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_master_tactics_v1",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_master_tactics_v1",
+          "column": "created_at",
+          "nullable": "YES"
+        },
+        {
+          "type": "jsonb",
+          "table": "project_gm_master_tactics_v1",
+          "column": "payload",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "legacy_fixture_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "competition_season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "club_scope_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "home_club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "away_club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_matches",
+          "column": "matchday",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_matches",
+          "column": "kickoff_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "venue_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "status",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_matches",
+          "column": "home_score",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_matches",
+          "column": "away_score",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "source_record_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_matches",
+          "column": "source_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_matches",
+          "column": "source_verified_date",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_matches",
+          "column": "updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_my_authorization_v1",
+          "column": "auth_user_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "boolean",
+          "table": "project_gm_my_authorization_v1",
+          "column": "user_active",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_authorization_v1",
+          "column": "membership_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_authorization_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_authorization_v1",
+          "column": "membership_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_authorization_v1",
+          "column": "role_code",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_authorization_v1",
+          "column": "permission_code",
+          "nullable": "YES"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_my_workspaces_v1",
+          "column": "auth_user_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_workspaces_v1",
+          "column": "membership_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_workspaces_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_workspaces_v1",
+          "column": "club_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_workspaces_v1",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_my_workspaces_v1",
+          "column": "season_label",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_participant_evidence",
+          "column": "edition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_participant_evidence",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_participant_evidence",
+          "column": "evidence_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_permissions",
+          "column": "code",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_permissions",
+          "column": "description",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_alias_evidence",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_alias_evidence",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_alias_evidence",
+          "column": "observation_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_alias_evidence",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_alias_evidence",
+          "column": "locale",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_aliases",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_aliases",
+          "column": "alias",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_player_aliases",
+          "column": "ordinal",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_fact_conflicts_v1",
+          "column": "player_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_fact_conflicts_v1",
+          "column": "field",
+          "nullable": "YES"
+        },
+        {
+          "type": "ARRAY",
+          "table": "project_gm_player_fact_conflicts_v1",
+          "column": "claim_ids",
+          "nullable": "YES"
+        },
+        {
+          "type": "bigint",
+          "table": "project_gm_player_fact_conflicts_v1",
+          "column": "distinct_values",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_fact_evidence",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_fact_evidence",
+          "column": "player_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_fact_evidence",
+          "column": "observation_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_fact_evidence",
+          "column": "field",
+          "nullable": "NO"
+        },
+        {
+          "type": "jsonb",
+          "table": "project_gm_player_fact_evidence",
+          "column": "value",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_fact_evidence",
+          "column": "state",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_membership_evidence",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_membership_evidence",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_membership_evidence",
+          "column": "observation_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_membership_evidence",
+          "column": "edition_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_membership_evidence",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_membership_evidence",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_player_membership_evidence",
+          "column": "valid_from",
+          "nullable": "YES"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_player_membership_evidence",
+          "column": "valid_to",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_player_membership_evidence",
+          "column": "shirt_number",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_membership_evidence",
+          "column": "registration",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_membership_evidence",
+          "column": "state",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "source_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "source_player_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "reference",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_player_observations",
+          "column": "observed_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "player_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "state",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "review_basis",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "review_reference",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_observations",
+          "column": "observed_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_position_evidence",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_position_evidence",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_position_evidence",
+          "column": "observation_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_position_evidence",
+          "column": "code",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_position_evidence",
+          "column": "source_label",
+          "nullable": "YES"
+        },
+        {
+          "type": "boolean",
+          "table": "project_gm_player_position_evidence",
+          "column": "is_primary",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_position_evidence",
+          "column": "state",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_positions",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_positions",
+          "column": "position_code",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_positions",
+          "column": "source_position",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_positions",
+          "column": "data_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "boolean",
+          "table": "project_gm_player_positions",
+          "column": "is_primary",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_positions",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_source_identities",
+          "column": "source_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_source_identities",
+          "column": "source_player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_source_identities",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_player_source_identities",
+          "column": "observation_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_players",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_players",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_players",
+          "column": "full_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_players",
+          "column": "nationality",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_players",
+          "column": "second_nationality",
+          "nullable": "YES"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_players",
+          "column": "date_of_birth",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_players",
+          "column": "height_cm",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_players",
+          "column": "preferred_foot",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_players",
+          "column": "photo_url",
+          "nullable": "YES"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_players",
+          "column": "last_updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_positions",
+          "column": "code",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_positions",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_role_assignments",
+          "column": "membership_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_role_assignments",
+          "column": "role_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_role_permissions",
+          "column": "role_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_role_permissions",
+          "column": "permission_code",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_roles",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_roles",
+          "column": "code",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_roles",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_roles",
+          "column": "description",
+          "nullable": "NO"
+        },
+        {
+          "type": "boolean",
+          "table": "project_gm_roles",
+          "column": "is_system",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_seasons",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_seasons",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_seasons",
+          "column": "label",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_seasons",
+          "column": "cutoff_label",
+          "nullable": "NO"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_seasons",
+          "column": "cutoff_date",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_seasons",
+          "column": "competitive_matches_played",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_seasons",
+          "column": "stats_source_record_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_source_identity_policies",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_source_identity_policies",
+          "column": "namespace",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_source_identity_policies",
+          "column": "rights",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_source_identity_policies",
+          "column": "reference",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_source_records",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_source_records",
+          "column": "source_name",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_source_records",
+          "column": "source_url",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_source_records",
+          "column": "data_category",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_source_records",
+          "column": "retrieved_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_charts",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_charts",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_charts",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_charts",
+          "column": "data_category",
+          "nullable": "NO"
+        },
+        {
+          "type": "boolean",
+          "table": "project_gm_squad_depth_charts",
+          "column": "is_active",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_squad_depth_charts",
+          "column": "created_by",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_squad_depth_charts",
+          "column": "updated_by",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_squad_depth_charts",
+          "column": "created_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_squad_depth_charts",
+          "column": "updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_entries",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_entries",
+          "column": "depth_chart_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_entries",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_entries",
+          "column": "position_code",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_depth_entries",
+          "column": "depth_rank",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_entries",
+          "column": "data_category",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_squad_depth_entries",
+          "column": "created_by",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_squad_depth_entries",
+          "column": "updated_by",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_squad_depth_entries",
+          "column": "created_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_squad_depth_entries",
+          "column": "updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_depth_v1",
+          "column": "squad_sort_order",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "player_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "player_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_depth_v1",
+          "column": "shirt_number",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "position_code",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "position_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "position_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "chart_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_depth_v1",
+          "column": "staff_rank",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_depth_v1",
+          "column": "staff_data_category",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_memberships",
+          "column": "sort_order",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_memberships",
+          "column": "shirt_number",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "shirt_number_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "squad_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "squad_data_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "squad_source_record_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "loan_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "parent_club",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_memberships",
+          "column": "registration_status",
+          "nullable": "NO"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_squad_memberships",
+          "column": "join_date",
+          "nullable": "YES"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_squad_memberships",
+          "column": "last_updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_player_v1",
+          "column": "sort_order",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "player_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "full_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "jsonb",
+          "table": "project_gm_squad_player_v1",
+          "column": "aliases",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "nationality",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "second_nationality",
+          "nullable": "YES"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_squad_player_v1",
+          "column": "date_of_birth",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "photo_url",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_player_v1",
+          "column": "shirt_number",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "position_code",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "source_position",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "position_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_player_v1",
+          "column": "height_cm",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "preferred_foot",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "squad_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "squad_data_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "squad_source_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "squad_source_url",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "shirt_number_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "loan_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "parent_club",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "registration_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_squad_player_v1",
+          "column": "join_date",
+          "nullable": "YES"
+        },
+        {
+          "type": "date",
+          "table": "project_gm_squad_player_v1",
+          "column": "contract_end",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "contract_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "contract_data_status",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "contract_source_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_player_v1",
+          "column": "contract_source_url",
+          "nullable": "YES"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_squad_player_v1",
+          "column": "last_updated_at",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_season_v1",
+          "column": "club_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_season_v1",
+          "column": "season_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_season_v1",
+          "column": "label",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_season_v1",
+          "column": "cutoff_label",
+          "nullable": "YES"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_squad_season_v1",
+          "column": "competitive_matches_played",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_season_v1",
+          "column": "stats_source_name",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_squad_season_v1",
+          "column": "stats_source_url",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_phases",
+          "column": "tactic_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_phases",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_phases",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_phases",
+          "column": "phase_code",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_phases",
+          "column": "board_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_roster",
+          "column": "tactic_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_roster",
+          "column": "player_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_roster",
+          "column": "selection",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_tactic_roster",
+          "column": "sort_order",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_slot_templates",
+          "column": "formation",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_slot_templates",
+          "column": "slot_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactic_slot_templates",
+          "column": "role",
+          "nullable": "NO"
+        },
+        {
+          "type": "numeric",
+          "table": "project_gm_tactic_slot_templates",
+          "column": "x",
+          "nullable": "NO"
+        },
+        {
+          "type": "numeric",
+          "table": "project_gm_tactic_slot_templates",
+          "column": "y",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_tactic_slot_templates",
+          "column": "sort_order",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_board_frames",
+          "column": "board_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_tactical_board_frames",
+          "column": "frame_index",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_board_objects",
+          "column": "board_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_tactical_board_objects",
+          "column": "frame_index",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_board_objects",
+          "column": "formation",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_board_objects",
+          "column": "slot_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_board_objects",
+          "column": "object_type",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_board_objects",
+          "column": "player_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_boards",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_boards",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_boards",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_boards",
+          "column": "coordinate_system",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_boards",
+          "column": "formation",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_boards",
+          "column": "data_category",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactical_boards",
+          "column": "fixture_plan_id",
+          "nullable": "YES"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactics",
+          "column": "id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactics",
+          "column": "club_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactics",
+          "column": "season_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactics",
+          "column": "name",
+          "nullable": "NO"
+        },
+        {
+          "type": "boolean",
+          "table": "project_gm_tactics",
+          "column": "is_active",
+          "nullable": "NO"
+        },
+        {
+          "type": "boolean",
+          "table": "project_gm_tactics",
+          "column": "is_default",
+          "nullable": "NO"
+        },
+        {
+          "type": "integer",
+          "table": "project_gm_tactics",
+          "column": "revision",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_tactics",
+          "column": "data_category",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_tactics",
+          "column": "created_by",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_tactics",
+          "column": "updated_by",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_tactics",
+          "column": "created_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_tactics",
+          "column": "updated_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "uuid",
+          "table": "project_gm_users",
+          "column": "auth_user_id",
+          "nullable": "NO"
+        },
+        {
+          "type": "text",
+          "table": "project_gm_users",
+          "column": "display_name",
+          "nullable": "NO"
+        },
+        {
+          "type": "boolean",
+          "table": "project_gm_users",
+          "column": "is_active",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_users",
+          "column": "created_at",
+          "nullable": "NO"
+        },
+        {
+          "type": "timestamp with time zone",
+          "table": "project_gm_users",
+          "column": "updated_at",
+          "nullable": "NO"
+        }
+      ],
+      "policies": [
+        {
+          "cmd": "INSERT",
+          "qual": null,
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "eng005_validation_runs",
+          "permissive": "PERMISSIVE",
+          "policyname": "eng005_owner_insert",
+          "schemaname": "public",
+          "with_check": "(( SELECT auth.uid() AS uid) = owner_user_id)"
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(( SELECT auth.uid() AS uid) = owner_user_id)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "eng005_validation_runs",
+          "permissive": "PERMISSIVE",
+          "policyname": "eng005_owner_select",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "UPDATE",
+          "qual": "(( SELECT auth.uid() AS uid) = owner_user_id)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "eng005_validation_runs",
+          "permissive": "PERMISSIVE",
+          "policyname": "eng005_owner_update",
+          "schemaname": "public",
+          "with_check": "(( SELECT auth.uid() AS uid) = owner_user_id)"
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_club_aliases",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_club_aliases_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_club_details",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_club_details_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() = auth_user_id)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_club_memberships",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_memberships_read_self",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation) AND (EXISTS ( SELECT 1\n   FROM project_gm_club_details d\n  WHERE (d.club_id = project_gm_clubs.id))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_clubs",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_clubs_reference_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_matches fixture_match\n  WHERE (((fixture_match.home_club_id = project_gm_clubs.id) OR (fixture_match.away_club_id = project_gm_clubs.id)) AND project_gm_has_club_permission(fixture_match.club_scope_id, 'fixtures:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_clubs",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_clubs_fixture_context_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(id, 'squad:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_clubs",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_clubs_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM (project_gm_club_memberships m\n     JOIN project_gm_users u ON ((u.auth_user_id = m.auth_user_id)))\n  WHERE ((m.club_id = project_gm_clubs.id) AND (m.auth_user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND u.is_active)))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_clubs",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_clubs_workspace_metadata_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competition_details",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_competition_details_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competition_edition_details",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_competition_edition_details_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competition_groups",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_competition_groups_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation) AND (EXISTS ( SELECT 1\n   FROM project_gm_participant_evidence d\n  WHERE ((d.edition_id = project_gm_competition_participants.competition_season_id) AND (d.club_id = project_gm_competition_participants.club_id)))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competition_participants",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_participants_reference_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_matches fixture_match\n  WHERE ((fixture_match.competition_season_id = project_gm_competition_participants.competition_season_id) AND project_gm_has_club_permission(fixture_match.club_scope_id, 'fixtures:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competition_participants",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_competition_participants_fixture_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation) AND (EXISTS ( SELECT 1\n   FROM project_gm_competition_edition_details d\n  WHERE (d.edition_id = project_gm_competition_seasons.id))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competition_seasons",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_editions_reference_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_matches fixture_match\n  WHERE ((fixture_match.competition_season_id = project_gm_competition_seasons.id) AND project_gm_has_club_permission(fixture_match.club_scope_id, 'fixtures:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competition_seasons",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_competition_seasons_fixture_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competition_stages",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_competition_stages_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation) AND (EXISTS ( SELECT 1\n   FROM project_gm_competition_details d\n  WHERE (d.competition_id = project_gm_competitions.id))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competitions",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_competitions_reference_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM (project_gm_competition_seasons competition_season\n     JOIN project_gm_matches fixture_match ON ((fixture_match.competition_season_id = competition_season.id)))\n  WHERE ((competition_season.competition_id = project_gm_competitions.id) AND project_gm_has_club_permission(fixture_match.club_scope_id, 'fixtures:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_competitions",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_competitions_fixture_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_squad_memberships membership\n  WHERE ((membership.id = project_gm_contracts.squad_membership_id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_contracts",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_contracts_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_countries",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_countries_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_id, 'match_plan:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_fixture_plan_phases",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_fixture_phases_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_fixture_tactical_plans p\n  WHERE (p.id = project_gm_fixture_plan_roster.plan_id)))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_fixture_plan_roster",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_fixture_roster_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_id, 'match_plan:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_fixture_tactical_plans",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_fixture_plans_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_football_seasons",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_football_seasons_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_foundation_evidence",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_foundation_evidence_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_group_memberships",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_group_memberships_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_scope_id, 'fixtures:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_matches",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_matches_fixture_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_participant_evidence",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_participant_evidence_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() IS NOT NULL)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_permissions",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_permissions_read_authenticated",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_player_alias_evidence",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm14_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_squad_memberships membership\n  WHERE ((membership.player_id = project_gm_player_aliases.player_id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_player_aliases",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_player_aliases_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_player_fact_evidence",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm14_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_player_membership_evidence",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm14_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_player_position_evidence",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm14_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_squad_memberships membership\n  WHERE ((membership.player_id = project_gm_player_positions.player_id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_player_positions",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_player_positions_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_player_source_identities",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm14_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_squad_memberships membership\n  WHERE ((membership.player_id = project_gm_players.id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_players",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_players_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM (project_gm_player_positions player_position\n     JOIN project_gm_squad_memberships membership ON ((membership.player_id = player_position.player_id)))\n  WHERE ((player_position.position_code = project_gm_positions.code) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_positions",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_positions_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_club_memberships membership\n  WHERE ((membership.id = project_gm_role_assignments.membership_id) AND (membership.auth_user_id = auth.uid()))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_role_assignments",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_role_assignments_read_self",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() IS NOT NULL)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_role_permissions",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_role_permissions_read_authenticated",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() IS NOT NULL)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_roles",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_roles_read_authenticated",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_id, 'fixtures:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_seasons",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_seasons_fixture_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_id, 'squad:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_seasons",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_seasons_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM (project_gm_club_memberships m\n     JOIN project_gm_users u ON ((u.auth_user_id = m.auth_user_id)))\n  WHERE ((m.club_id = project_gm_seasons.club_id) AND (m.auth_user_id = ( SELECT auth.uid() AS uid)) AND (m.status = 'active'::text) AND u.is_active)))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_seasons",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_seasons_workspace_metadata_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation) AND (EXISTS ( SELECT 1\n   FROM project_gm_foundation_evidence d\n  WHERE (d.source_record_id = project_gm_source_records.id))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_source_records",
+          "permissive": "PERMISSIVE",
+          "policyname": "gm13_sources_reference_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "((EXISTS ( SELECT 1\n   FROM project_gm_matches fixture_match\n  WHERE ((fixture_match.source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(fixture_match.club_scope_id, 'fixtures:read'::text)))) OR (EXISTS ( SELECT 1\n   FROM ((project_gm_competitions competition\n     JOIN project_gm_competition_seasons competition_season ON ((competition_season.competition_id = competition.id)))\n     JOIN project_gm_matches fixture_match ON ((fixture_match.competition_season_id = competition_season.id)))\n  WHERE ((competition.source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(fixture_match.club_scope_id, 'fixtures:read'::text)))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_source_records",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_source_records_fixture_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "((EXISTS ( SELECT 1\n   FROM project_gm_clubs club\n  WHERE ((club.source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(club.id, 'squad:read'::text)))) OR (EXISTS ( SELECT 1\n   FROM project_gm_seasons season\n  WHERE ((season.stats_source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(season.club_id, 'squad:read'::text)))) OR (EXISTS ( SELECT 1\n   FROM project_gm_squad_memberships membership\n  WHERE ((membership.squad_source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text)))) OR (EXISTS ( SELECT 1\n   FROM (project_gm_contracts contract\n     JOIN project_gm_squad_memberships membership ON ((membership.id = contract.squad_membership_id)))\n  WHERE ((contract.source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text)))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_source_records",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_source_records_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "INSERT",
+          "qual": null,
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_squad_depth_charts",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_squad_depth_charts_insert",
+          "schemaname": "public",
+          "with_check": "project_gm_has_club_permission(club_id, 'squad_depth:write'::text)"
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_id, 'squad_depth:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_squad_depth_charts",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_squad_depth_charts_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "UPDATE",
+          "qual": "project_gm_has_club_permission(club_id, 'squad_depth:write'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_squad_depth_charts",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_squad_depth_charts_update",
+          "schemaname": "public",
+          "with_check": "project_gm_has_club_permission(club_id, 'squad_depth:write'::text)"
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_squad_depth_charts chart\n  WHERE ((chart.id = project_gm_squad_depth_entries.depth_chart_id) AND project_gm_has_club_permission(chart.club_id, 'squad_depth:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_squad_depth_entries",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_squad_depth_entries_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "ALL",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_squad_depth_charts chart\n  WHERE ((chart.id = project_gm_squad_depth_entries.depth_chart_id) AND project_gm_has_club_permission(chart.club_id, 'squad_depth:write'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_squad_depth_entries",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_squad_depth_entries_write",
+          "schemaname": "public",
+          "with_check": "(EXISTS ( SELECT 1\n   FROM project_gm_squad_depth_charts chart\n  WHERE ((chart.id = project_gm_squad_depth_entries.depth_chart_id) AND project_gm_has_club_permission(chart.club_id, 'squad_depth:write'::text))))"
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_id, 'squad:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_squad_memberships",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_squad_memberships_squad_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_id, 'tactics:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_tactic_phases",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_tactic_phases_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_tactics t\n  WHERE ((t.id = project_gm_tactic_roster.tactic_id) AND project_gm_has_club_permission(t.club_id, 'tactics:read'::text))))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_tactic_roster",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_tactic_roster_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "true",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_tactic_slot_templates",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_tactic_slot_templates_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_tactical_boards b\n  WHERE (b.id = project_gm_tactical_board_frames.board_id)))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_tactical_board_frames",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_tactical_board_frames_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_tactical_boards b\n  WHERE (b.id = project_gm_tactical_board_objects.board_id)))",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_tactical_board_objects",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_tactical_board_objects_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "\nCASE\n    WHEN (fixture_plan_id IS NULL) THEN project_gm_has_club_permission(club_id, 'tactics:read'::text)\n    ELSE project_gm_has_club_permission(club_id, 'match_plan:read'::text)\nEND",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_tactical_boards",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_tactical_boards_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "project_gm_has_club_permission(club_id, 'tactics:read'::text)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_tactics",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_tactics_read",
+          "schemaname": "public",
+          "with_check": null
+        },
+        {
+          "cmd": "SELECT",
+          "qual": "(auth.uid() = auth_user_id)",
+          "roles": [
+            "authenticated"
+          ],
+          "tablename": "project_gm_users",
+          "permissive": "PERMISSIVE",
+          "policyname": "project_gm_users_read_self",
+          "schemaname": "public",
+          "with_check": null
+        }
+      ],
+      "constraints": [
+        {
+          "name": "eng005_validation_runs_attempt_count_check",
+          "table": "eng005_validation_runs",
+          "definition": "CHECK ((attempt_count >= 0))"
+        },
+        {
+          "name": "eng005_validation_runs_owner_user_id_fkey",
+          "table": "eng005_validation_runs",
+          "definition": "FOREIGN KEY (owner_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "eng005_validation_runs_pkey",
+          "table": "eng005_validation_runs",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "eng005_validation_runs_run_key_key",
+          "table": "eng005_validation_runs",
+          "definition": "UNIQUE (run_key)"
+        },
+        {
+          "name": "eng005_validation_runs_state_check",
+          "table": "eng005_validation_runs",
+          "definition": "CHECK ((state = ANY (ARRAY['pending'::text, 'running'::text, 'succeeded'::text, 'retrying'::text, 'failed_terminal'::text])))"
+        },
+        {
+          "name": "project_gm_club_aliases_check",
+          "table": "project_gm_club_aliases",
+          "definition": "CHECK (((provider_namespace IS NULL) = (source_entity_id IS NULL)))"
+        },
+        {
+          "name": "project_gm_club_aliases_club_id_fkey",
+          "table": "project_gm_club_aliases",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_club_aliases_club_id_locale_name_key",
+          "table": "project_gm_club_aliases",
+          "definition": "UNIQUE (club_id, locale, name)"
+        },
+        {
+          "name": "project_gm_club_aliases_evidence_id_fkey",
+          "table": "project_gm_club_aliases",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_club_aliases_locale_check",
+          "table": "project_gm_club_aliases",
+          "definition": "CHECK ((length(TRIM(BOTH FROM locale)) > 0))"
+        },
+        {
+          "name": "project_gm_club_aliases_name_check",
+          "table": "project_gm_club_aliases",
+          "definition": "CHECK ((length(TRIM(BOTH FROM name)) > 0))"
+        },
+        {
+          "name": "project_gm_club_aliases_pkey",
+          "table": "project_gm_club_aliases",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_club_aliases_provider_namespace_source_entity_id_key",
+          "table": "project_gm_club_aliases",
+          "definition": "UNIQUE (provider_namespace, source_entity_id)"
+        },
+        {
+          "name": "project_gm_club_details_club_id_fkey",
+          "table": "project_gm_club_details",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_club_details_country_id_fkey",
+          "table": "project_gm_club_details",
+          "definition": "FOREIGN KEY (country_id) REFERENCES project_gm_countries(id)"
+        },
+        {
+          "name": "project_gm_club_details_evidence_id_fkey",
+          "table": "project_gm_club_details",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_club_details_official_name_check",
+          "table": "project_gm_club_details",
+          "definition": "CHECK ((length(TRIM(BOTH FROM official_name)) > 0))"
+        },
+        {
+          "name": "project_gm_club_details_pkey",
+          "table": "project_gm_club_details",
+          "definition": "PRIMARY KEY (club_id)"
+        },
+        {
+          "name": "project_gm_club_memberships_auth_user_id_club_id_key",
+          "table": "project_gm_club_memberships",
+          "definition": "UNIQUE (auth_user_id, club_id)"
+        },
+        {
+          "name": "project_gm_club_memberships_auth_user_id_fkey",
+          "table": "project_gm_club_memberships",
+          "definition": "FOREIGN KEY (auth_user_id) REFERENCES project_gm_users(auth_user_id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_club_memberships_club_id_fkey",
+          "table": "project_gm_club_memberships",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_club_memberships_pkey",
+          "table": "project_gm_club_memberships",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_club_memberships_status_check",
+          "table": "project_gm_club_memberships",
+          "definition": "CHECK ((status = ANY (ARRAY['active'::text, 'inactive'::text])))"
+        },
+        {
+          "name": "project_gm_clubs_name_key",
+          "table": "project_gm_clubs",
+          "definition": "UNIQUE (name)"
+        },
+        {
+          "name": "project_gm_clubs_pkey",
+          "table": "project_gm_clubs",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_clubs_source_record_id_fkey",
+          "table": "project_gm_clubs",
+          "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_competition_details_competition_id_fkey",
+          "table": "project_gm_competition_details",
+          "definition": "FOREIGN KEY (competition_id) REFERENCES project_gm_competitions(id)"
+        },
+        {
+          "name": "project_gm_competition_details_country_id_fkey",
+          "table": "project_gm_competition_details",
+          "definition": "FOREIGN KEY (country_id) REFERENCES project_gm_countries(id)"
+        },
+        {
+          "name": "project_gm_competition_details_evidence_id_fkey",
+          "table": "project_gm_competition_details",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_competition_details_pkey",
+          "table": "project_gm_competition_details",
+          "definition": "PRIMARY KEY (competition_id)"
+        },
+        {
+          "name": "project_gm_competition_details_tier_check",
+          "table": "project_gm_competition_details",
+          "definition": "CHECK ((tier > 0))"
+        },
+        {
+          "name": "gm13_edition_coverage",
+          "table": "project_gm_competition_edition_details",
+          "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "gm14_edition_scope",
+          "table": "project_gm_competition_edition_details",
+          "definition": "TRIGGER DEFERRABLE"
+        },
+        {
+          "name": "project_gm_competition_editio_competition_id_football_seaso_key",
+          "table": "project_gm_competition_edition_details",
+          "definition": "UNIQUE (competition_id, football_season_id)"
+        },
+        {
+          "name": "project_gm_competition_edition_d_edition_id_competition_id_fkey",
+          "table": "project_gm_competition_edition_details",
+          "definition": "FOREIGN KEY (edition_id, competition_id) REFERENCES project_gm_competition_seasons(id, competition_id)"
+        },
+        {
+          "name": "project_gm_competition_edition_deta_expected_participants_check",
+          "table": "project_gm_competition_edition_details",
+          "definition": "CHECK ((expected_participants >= 0))"
+        },
+        {
+          "name": "project_gm_competition_edition_details_check",
+          "table": "project_gm_competition_edition_details",
+          "definition": "CHECK (((expected_participants IS NULL) = (unresolved_count IS NULL)))"
+        },
+        {
+          "name": "project_gm_competition_edition_details_check1",
+          "table": "project_gm_competition_edition_details",
+          "definition": "CHECK ((unresolved_count <= expected_participants))"
+        },
+        {
+          "name": "project_gm_competition_edition_details_edition_id_fkey",
+          "table": "project_gm_competition_edition_details",
+          "definition": "FOREIGN KEY (edition_id) REFERENCES project_gm_competition_seasons(id)"
+        },
+        {
+          "name": "project_gm_competition_edition_details_evidence_id_fkey",
+          "table": "project_gm_competition_edition_details",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_competition_edition_details_football_season_id_fkey",
+          "table": "project_gm_competition_edition_details",
+          "definition": "FOREIGN KEY (football_season_id) REFERENCES project_gm_football_seasons(id)"
+        },
+        {
+          "name": "project_gm_competition_edition_details_pkey",
+          "table": "project_gm_competition_edition_details",
+          "definition": "PRIMARY KEY (edition_id)"
+        },
+        {
+          "name": "project_gm_competition_edition_details_unresolved_count_check",
+          "table": "project_gm_competition_edition_details",
+          "definition": "CHECK ((unresolved_count >= 0))"
+        },
+        {
+          "name": "project_gm_competition_groups_evidence_id_fkey",
+          "table": "project_gm_competition_groups",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_competition_groups_expected_participants_check",
+          "table": "project_gm_competition_groups",
+          "definition": "CHECK ((expected_participants >= 0))"
+        },
+        {
+          "name": "project_gm_competition_groups_id_stage_id_edition_id_key",
+          "table": "project_gm_competition_groups",
+          "definition": "UNIQUE (id, stage_id, edition_id)"
+        },
+        {
+          "name": "project_gm_competition_groups_ordinal_check",
+          "table": "project_gm_competition_groups",
+          "definition": "CHECK ((ordinal > 0))"
+        },
+        {
+          "name": "project_gm_competition_groups_pkey",
+          "table": "project_gm_competition_groups",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_competition_groups_stage_id_edition_id_fkey",
+          "table": "project_gm_competition_groups",
+          "definition": "FOREIGN KEY (stage_id, edition_id) REFERENCES project_gm_competition_stages(id, edition_id)"
+        },
+        {
+          "name": "project_gm_competition_groups_stage_id_ordinal_key",
+          "table": "project_gm_competition_groups",
+          "definition": "UNIQUE (stage_id, ordinal)"
+        },
+        {
+          "name": "project_gm_competition_partic_competition_season_id_ordinal_key",
+          "table": "project_gm_competition_participants",
+          "definition": "UNIQUE (competition_season_id, ordinal)"
+        },
+        {
+          "name": "project_gm_competition_participants_club_id_fkey",
+          "table": "project_gm_competition_participants",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_competition_participants_competition_season_id_fkey",
+          "table": "project_gm_competition_participants",
+          "definition": "FOREIGN KEY (competition_season_id) REFERENCES project_gm_competition_seasons(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_competition_participants_data_status_check",
+          "table": "project_gm_competition_participants",
+          "definition": "CHECK ((data_status = ANY (ARRAY['Verified'::text, 'Public'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_competition_participants_ordinal_check",
+          "table": "project_gm_competition_participants",
+          "definition": "CHECK ((ordinal > 0))"
+        },
+        {
+          "name": "project_gm_competition_participants_pkey",
+          "table": "project_gm_competition_participants",
+          "definition": "PRIMARY KEY (competition_season_id, club_id)"
+        },
+        {
+          "name": "project_gm_competition_participants_source_record_id_fkey",
+          "table": "project_gm_competition_participants",
+          "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "gm13_edition_competition_key",
+          "table": "project_gm_competition_seasons",
+          "definition": "UNIQUE (id, competition_id)"
+        },
+        {
+          "name": "project_gm_competition_seasons_competition_id_fkey",
+          "table": "project_gm_competition_seasons",
+          "definition": "FOREIGN KEY (competition_id) REFERENCES project_gm_competitions(id)"
+        },
+        {
+          "name": "project_gm_competition_seasons_competition_id_season_id_key",
+          "table": "project_gm_competition_seasons",
+          "definition": "UNIQUE (competition_id, season_id)"
+        },
+        {
+          "name": "project_gm_competition_seasons_id_check",
+          "table": "project_gm_competition_seasons",
+          "definition": "CHECK ((id ~ '^CPS_[A-Z0-9_]+$'::text))"
+        },
+        {
+          "name": "project_gm_competition_seasons_pkey",
+          "table": "project_gm_competition_seasons",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_competition_seasons_season_id_fkey",
+          "table": "project_gm_competition_seasons",
+          "definition": "FOREIGN KEY (season_id) REFERENCES project_gm_seasons(id)"
+        },
+        {
+          "name": "project_gm_competition_seasons_source_record_id_fkey",
+          "table": "project_gm_competition_seasons",
+          "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_competition_stages_edition_id_fkey",
+          "table": "project_gm_competition_stages",
+          "definition": "FOREIGN KEY (edition_id) REFERENCES project_gm_competition_edition_details(edition_id)"
+        },
+        {
+          "name": "project_gm_competition_stages_evidence_id_fkey",
+          "table": "project_gm_competition_stages",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_competition_stages_expected_participants_check",
+          "table": "project_gm_competition_stages",
+          "definition": "CHECK ((expected_participants >= 0))"
+        },
+        {
+          "name": "project_gm_competition_stages_id_edition_id_key",
+          "table": "project_gm_competition_stages",
+          "definition": "UNIQUE (id, edition_id)"
+        },
+        {
+          "name": "project_gm_competition_stages_kind_check",
+          "table": "project_gm_competition_stages",
+          "definition": "CHECK ((kind = ANY (ARRAY['League'::text, 'Regional'::text, 'Championship'::text, 'Knockout'::text, 'Placement'::text])))"
+        },
+        {
+          "name": "project_gm_competition_stages_parent_id_edition_id_fkey",
+          "table": "project_gm_competition_stages",
+          "definition": "FOREIGN KEY (parent_id, edition_id) REFERENCES project_gm_competition_stages(id, edition_id)"
+        },
+        {
+          "name": "project_gm_competition_stages_pkey",
+          "table": "project_gm_competition_stages",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_competition_stages_sequence_check",
+          "table": "project_gm_competition_stages",
+          "definition": "CHECK ((sequence >= 0))"
+        },
+        {
+          "name": "project_gm_stage_integrity",
+          "table": "project_gm_competition_stages",
+          "definition": "TRIGGER DEFERRABLE"
+        },
+        {
+          "name": "project_gm_competitions_id_check",
+          "table": "project_gm_competitions",
+          "definition": "CHECK ((id ~ '^CMP_[A-Z0-9_]+$'::text))"
+        },
+        {
+          "name": "project_gm_competitions_name_key",
+          "table": "project_gm_competitions",
+          "definition": "UNIQUE (name)"
+        },
+        {
+          "name": "project_gm_competitions_pkey",
+          "table": "project_gm_competitions",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_competitions_source_record_id_fkey",
+          "table": "project_gm_competitions",
+          "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_contracts_data_status_check",
+          "table": "project_gm_contracts",
+          "definition": "CHECK ((data_status = ANY (ARRAY['Verified'::text, 'Public'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_contracts_pkey",
+          "table": "project_gm_contracts",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_contracts_source_record_id_fkey",
+          "table": "project_gm_contracts",
+          "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_contracts_squad_membership_id_fkey",
+          "table": "project_gm_contracts",
+          "definition": "FOREIGN KEY (squad_membership_id) REFERENCES project_gm_squad_memberships(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_contracts_squad_membership_id_key",
+          "table": "project_gm_contracts",
+          "definition": "UNIQUE (squad_membership_id)"
+        },
+        {
+          "name": "project_gm_countries_evidence_id_fkey",
+          "table": "project_gm_countries",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_countries_name_check",
+          "table": "project_gm_countries",
+          "definition": "CHECK ((length(TRIM(BOTH FROM name)) > 0))"
+        },
+        {
+          "name": "project_gm_countries_pkey",
+          "table": "project_gm_countries",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_fixture_import_runs_content_sha256_check",
+          "table": "project_gm_fixture_import_runs",
+          "definition": "CHECK ((content_sha256 ~ '^[a-f0-9]{64}$'::text))"
+        },
+        {
+          "name": "project_gm_fixture_import_runs_expected_match_count_check",
+          "table": "project_gm_fixture_import_runs",
+          "definition": "CHECK ((expected_match_count > 0))"
+        },
+        {
+          "name": "project_gm_fixture_import_runs_pkey",
+          "table": "project_gm_fixture_import_runs",
+          "definition": "PRIMARY KEY (snapshot_id)"
+        },
+        {
+          "name": "project_gm_fixture_import_runs_result_check",
+          "table": "project_gm_fixture_import_runs",
+          "definition": "CHECK ((result = ANY (ARRAY['applied'::text, 'matched'::text])))"
+        },
+        {
+          "name": "project_gm_fixture_plan_phase_board_id_plan_id_club_id_sea_fkey",
+          "table": "project_gm_fixture_plan_phases",
+          "definition": "FOREIGN KEY (board_id, plan_id, club_id, season_id) REFERENCES project_gm_tactical_boards(id, fixture_plan_id, club_id, season_id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_fixture_plan_phases_board_id_key",
+          "table": "project_gm_fixture_plan_phases",
+          "definition": "UNIQUE (board_id)"
+        },
+        {
+          "name": "project_gm_fixture_plan_phases_phase_code_check",
+          "table": "project_gm_fixture_plan_phases",
+          "definition": "CHECK ((phase_code = ANY (ARRAY['BASE'::text, 'IN_POSSESSION'::text, 'OUT_OF_POSSESSION'::text, 'POSSESSION_WON'::text, 'POSSESSION_LOST'::text])))"
+        },
+        {
+          "name": "project_gm_fixture_plan_phases_pkey",
+          "table": "project_gm_fixture_plan_phases",
+          "definition": "PRIMARY KEY (plan_id, phase_code)"
+        },
+        {
+          "name": "project_gm_fixture_plan_phases_plan_id_club_id_season_id_fkey",
+          "table": "project_gm_fixture_plan_phases",
+          "definition": "FOREIGN KEY (plan_id, club_id, season_id) REFERENCES project_gm_fixture_tactical_plans(id, club_id, season_id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_fixture_plan_roste_plan_id_roster_kind_selection_key",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "UNIQUE (plan_id, roster_kind, selection, sort_order)"
+        },
+        {
+          "name": "project_gm_fixture_plan_roster_club_id_season_id_player_id_fkey",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "FOREIGN KEY (club_id, season_id, player_id) REFERENCES project_gm_squad_memberships(club_id, season_id, player_id)"
+        },
+        {
+          "name": "project_gm_fixture_plan_roster_pkey",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "PRIMARY KEY (plan_id, roster_kind, player_id)"
+        },
+        {
+          "name": "project_gm_fixture_plan_roster_plan_id_club_id_season_id_fkey",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "FOREIGN KEY (plan_id, club_id, season_id) REFERENCES project_gm_fixture_tactical_plans(id, club_id, season_id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_fixture_plan_roster_plan_id_fkey",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "FOREIGN KEY (plan_id) REFERENCES project_gm_fixture_tactical_plans(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_fixture_plan_roster_player_id_fkey",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+        },
+        {
+          "name": "project_gm_fixture_plan_roster_roster_kind_check",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "CHECK ((roster_kind = ANY (ARRAY['TACTICAL'::text, 'PLANNED'::text])))"
+        },
+        {
+          "name": "project_gm_fixture_plan_roster_selection_check",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "CHECK ((selection = ANY (ARRAY['XI'::text, 'BENCH'::text])))"
+        },
+        {
+          "name": "project_gm_fixture_plan_roster_sort_order_check",
+          "table": "project_gm_fixture_plan_roster",
+          "definition": "CHECK ((sort_order > 0))"
+        },
+        {
+          "name": "project_gm_fixture_tactical__source_master_tactic_revisio_check",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "CHECK ((source_master_tactic_revision > 0))"
+        },
+        {
+          "name": "project_gm_fixture_tactical_p_source_master_tactic_id_club_fkey",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "FOREIGN KEY (source_master_tactic_id, club_id, season_id) REFERENCES project_gm_tactics(id, club_id, season_id)"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_check",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "CHECK (((source_master_tactic_id IS NULL) = (source_master_tactic_revision IS NULL)))"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_club_id_fkey",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_club_id_match_id_key",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "UNIQUE (club_id, match_id)"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_created_by_fkey",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "FOREIGN KEY (created_by) REFERENCES project_gm_users(auth_user_id)"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_data_category_check",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "CHECK ((data_category = 'InternalData'::text))"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_id_club_id_season_id_key",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "UNIQUE (id, club_id, season_id)"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_match_id_fkey",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "FOREIGN KEY (match_id) REFERENCES project_gm_matches(id)"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_name_check",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "CHECK (((length(btrim(name)) >= 1) AND (length(btrim(name)) <= 120)))"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_pkey",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_revision_check",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "CHECK ((revision > 0))"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_season_id_fkey",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "FOREIGN KEY (season_id) REFERENCES project_gm_seasons(id)"
+        },
+        {
+          "name": "project_gm_fixture_tactical_plans_updated_by_fkey",
+          "table": "project_gm_fixture_tactical_plans",
+          "definition": "FOREIGN KEY (updated_by) REFERENCES project_gm_users(auth_user_id)"
+        },
+        {
+          "name": "project_gm_football_seasons_check",
+          "table": "project_gm_football_seasons",
+          "definition": "CHECK ((end_year >= start_year))"
+        },
+        {
+          "name": "project_gm_football_seasons_evidence_id_fkey",
+          "table": "project_gm_football_seasons",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_football_seasons_pkey",
+          "table": "project_gm_football_seasons",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_foundation_evidence_category_check",
+          "table": "project_gm_foundation_evidence",
+          "definition": "CHECK ((category = ANY (ARRAY['PublicFact'::text, 'VerifiedFact'::text])))"
+        },
+        {
+          "name": "project_gm_foundation_evidence_check",
+          "table": "project_gm_foundation_evidence",
+          "definition": "CHECK (((category <> 'VerifiedFact'::text) OR ((verification = 'Verified'::text) AND (verified_at IS NOT NULL))))"
+        },
+        {
+          "name": "project_gm_foundation_evidence_pkey",
+          "table": "project_gm_foundation_evidence",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_foundation_evidence_reference_check",
+          "table": "project_gm_foundation_evidence",
+          "definition": "CHECK ((length(TRIM(BOTH FROM reference)) > 0))"
+        },
+        {
+          "name": "project_gm_foundation_evidence_source_record_id_fkey",
+          "table": "project_gm_foundation_evidence",
+          "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_foundation_evidence_verification_check",
+          "table": "project_gm_foundation_evidence",
+          "definition": "CHECK ((verification = ANY (ARRAY['Verified'::text, 'Unverified'::text, 'Conflict'::text])))"
+        },
+        {
+          "name": "project_gm_group_memberships_edition_id_club_id_fkey",
+          "table": "project_gm_group_memberships",
+          "definition": "FOREIGN KEY (edition_id, club_id) REFERENCES project_gm_participant_evidence(edition_id, club_id)"
+        },
+        {
+          "name": "project_gm_group_memberships_evidence_id_fkey",
+          "table": "project_gm_group_memberships",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_group_memberships_group_id_stage_id_edition_id_fkey",
+          "table": "project_gm_group_memberships",
+          "definition": "FOREIGN KEY (group_id, stage_id, edition_id) REFERENCES project_gm_competition_groups(id, stage_id, edition_id)"
+        },
+        {
+          "name": "project_gm_group_memberships_pkey",
+          "table": "project_gm_group_memberships",
+          "definition": "PRIMARY KEY (stage_id, club_id)"
+        },
+        {
+          "name": "project_gm_import_runs_content_sha256_check",
+          "table": "project_gm_import_runs",
+          "definition": "CHECK ((content_sha256 ~ '^[a-f0-9]{64}$'::text))"
+        },
+        {
+          "name": "project_gm_import_runs_expected_player_count_check",
+          "table": "project_gm_import_runs",
+          "definition": "CHECK ((expected_player_count > 0))"
+        },
+        {
+          "name": "project_gm_import_runs_pkey",
+          "table": "project_gm_import_runs",
+          "definition": "PRIMARY KEY (snapshot_id)"
+        },
+        {
+          "name": "project_gm_import_runs_result_check",
+          "table": "project_gm_import_runs",
+          "definition": "CHECK ((result = ANY (ARRAY['applied'::text, 'matched'::text])))"
+        },
+        {
+          "name": "project_gm_matches_away_club_id_fkey",
+          "table": "project_gm_matches",
+          "definition": "FOREIGN KEY (away_club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_matches_away_score_check",
+          "table": "project_gm_matches",
+          "definition": "CHECK (((away_score IS NULL) OR (away_score >= 0)))"
+        },
+        {
+          "name": "project_gm_matches_check",
+          "table": "project_gm_matches",
+          "definition": "CHECK ((home_club_id <> away_club_id))"
+        },
+        {
+          "name": "project_gm_matches_check1",
+          "table": "project_gm_matches",
+          "definition": "CHECK (((club_scope_id = home_club_id) OR (club_scope_id = away_club_id)))"
+        },
+        {
+          "name": "project_gm_matches_check2",
+          "table": "project_gm_matches",
+          "definition": "CHECK ((((status = 'FINISHED'::text) AND (home_score IS NOT NULL) AND (away_score IS NOT NULL)) OR ((status <> 'FINISHED'::text) AND (home_score IS NULL) AND (away_score IS NULL))))"
+        },
+        {
+          "name": "project_gm_matches_club_scope_id_fkey",
+          "table": "project_gm_matches",
+          "definition": "FOREIGN KEY (club_scope_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_matches_competition_season_id_fkey",
+          "table": "project_gm_matches",
+          "definition": "FOREIGN KEY (competition_season_id) REFERENCES project_gm_competition_seasons(id)"
+        },
+        {
+          "name": "project_gm_matches_competition_season_id_home_club_id_away__key",
+          "table": "project_gm_matches",
+          "definition": "UNIQUE (competition_season_id, home_club_id, away_club_id, kickoff_at)"
+        },
+        {
+          "name": "project_gm_matches_home_club_id_fkey",
+          "table": "project_gm_matches",
+          "definition": "FOREIGN KEY (home_club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_matches_home_score_check",
+          "table": "project_gm_matches",
+          "definition": "CHECK (((home_score IS NULL) OR (home_score >= 0)))"
+        },
+        {
+          "name": "project_gm_matches_id_check",
+          "table": "project_gm_matches",
+          "definition": "CHECK ((id ~ '^MCH_[A-Z0-9_]+$'::text))"
+        },
+        {
+          "name": "project_gm_matches_legacy_fixture_id_key",
+          "table": "project_gm_matches",
+          "definition": "UNIQUE (legacy_fixture_id)"
+        },
+        {
+          "name": "project_gm_matches_matchday_check",
+          "table": "project_gm_matches",
+          "definition": "CHECK ((matchday > 0))"
+        },
+        {
+          "name": "project_gm_matches_pkey",
+          "table": "project_gm_matches",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_matches_source_record_id_fkey",
+          "table": "project_gm_matches",
+          "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_matches_source_status_check",
+          "table": "project_gm_matches",
+          "definition": "CHECK ((source_status = ANY (ARRAY['Verified'::text, 'Public'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_matches_status_check",
+          "table": "project_gm_matches",
+          "definition": "CHECK ((status = ANY (ARRAY['SCHEDULED'::text, 'FINISHED'::text, 'POSTPONED'::text, 'CANCELLED'::text])))"
+        },
+        {
+          "name": "gm13_participant_coverage",
+          "table": "project_gm_participant_evidence",
+          "definition": "TRIGGER DEFERRABLE INITIALLY DEFERRED"
+        },
+        {
+          "name": "project_gm_participant_evidence_edition_id_club_id_fkey",
+          "table": "project_gm_participant_evidence",
+          "definition": "FOREIGN KEY (edition_id, club_id) REFERENCES project_gm_competition_participants(competition_season_id, club_id)"
+        },
+        {
+          "name": "project_gm_participant_evidence_edition_id_fkey",
+          "table": "project_gm_participant_evidence",
+          "definition": "FOREIGN KEY (edition_id) REFERENCES project_gm_competition_edition_details(edition_id)"
+        },
+        {
+          "name": "project_gm_participant_evidence_evidence_id_fkey",
+          "table": "project_gm_participant_evidence",
+          "definition": "FOREIGN KEY (evidence_id) REFERENCES project_gm_foundation_evidence(id)"
+        },
+        {
+          "name": "project_gm_participant_evidence_pkey",
+          "table": "project_gm_participant_evidence",
+          "definition": "PRIMARY KEY (edition_id, club_id)"
+        },
+        {
+          "name": "project_gm_permissions_pkey",
+          "table": "project_gm_permissions",
+          "definition": "PRIMARY KEY (code)"
+        },
+        {
+          "name": "project_gm_player_alias_evidence_name_check",
+          "table": "project_gm_player_alias_evidence",
+          "definition": "CHECK ((length(TRIM(BOTH FROM name)) > 0))"
+        },
+        {
+          "name": "project_gm_player_alias_evidence_observation_id_player_id_fkey",
+          "table": "project_gm_player_alias_evidence",
+          "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+        },
+        {
+          "name": "project_gm_player_alias_evidence_pkey",
+          "table": "project_gm_player_alias_evidence",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_player_aliases_ordinal_check",
+          "table": "project_gm_player_aliases",
+          "definition": "CHECK ((ordinal >= 0))"
+        },
+        {
+          "name": "project_gm_player_aliases_pkey",
+          "table": "project_gm_player_aliases",
+          "definition": "PRIMARY KEY (player_id, alias)"
+        },
+        {
+          "name": "project_gm_player_aliases_player_id_fkey",
+          "table": "project_gm_player_aliases",
+          "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_player_aliases_player_id_ordinal_key",
+          "table": "project_gm_player_aliases",
+          "definition": "UNIQUE (player_id, ordinal)"
+        },
+        {
+          "name": "gm14_fact_type",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "TRIGGER DEFERRABLE"
+        },
+        {
+          "name": "project_gm_player_fact_evidence_check",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "CHECK (((value IS NOT NULL) OR (state = 'Unknown'::text)))"
+        },
+        {
+          "name": "project_gm_player_fact_evidence_check1",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "CHECK (((value IS NULL) OR\nCASE\n    WHEN (field = 'heightCm'::text) THEN ((jsonb_typeof(value) = 'number'::text) AND (((value)::text)::numeric > (0)::numeric) AND (((value)::text)::numeric = trunc(((value)::text)::numeric)))\n    ELSE ((jsonb_typeof(value) = 'string'::text) AND (length(TRIM(BOTH FROM (value #>> '{}'::text[]))) > 0))\nEND))"
+        },
+        {
+          "name": "project_gm_player_fact_evidence_check2",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "CHECK (((field <> 'preferredFoot'::text) OR (value IS NULL) OR ((value #>> '{}'::text[]) = ANY (ARRAY['Left'::text, 'Right'::text, 'Both'::text]))))"
+        },
+        {
+          "name": "project_gm_player_fact_evidence_field_check",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "CHECK ((field = ANY (ARRAY['displayName'::text, 'officialName'::text, 'dob'::text, 'nationality'::text, 'heightCm'::text, 'preferredFoot'::text])))"
+        },
+        {
+          "name": "project_gm_player_fact_evidence_observation_id_fkey",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "FOREIGN KEY (observation_id) REFERENCES project_gm_player_observations(id)"
+        },
+        {
+          "name": "project_gm_player_fact_evidence_observation_id_player_id_fkey",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+        },
+        {
+          "name": "project_gm_player_fact_evidence_pkey",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_player_fact_evidence_state_check",
+          "table": "project_gm_player_fact_evidence",
+          "definition": "CHECK ((state = ANY (ARRAY['Verified'::text, 'Unresolved'::text, 'Conflicting'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "gm14_membership_scope",
+          "table": "project_gm_player_membership_evidence",
+          "definition": "TRIGGER DEFERRABLE"
+        },
+        {
+          "name": "project_gm_player_membership_evid_observation_id_player_id_fkey",
+          "table": "project_gm_player_membership_evidence",
+          "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+        },
+        {
+          "name": "project_gm_player_membership_evidence_check",
+          "table": "project_gm_player_membership_evidence",
+          "definition": "CHECK (((valid_from IS NULL) OR (valid_to IS NULL) OR (valid_to >= valid_from)))"
+        },
+        {
+          "name": "project_gm_player_membership_evidence_edition_id_club_id_fkey",
+          "table": "project_gm_player_membership_evidence",
+          "definition": "FOREIGN KEY (edition_id, club_id) REFERENCES project_gm_participant_evidence(edition_id, club_id)"
+        },
+        {
+          "name": "project_gm_player_membership_evidence_pkey",
+          "table": "project_gm_player_membership_evidence",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_player_membership_evidence_season_id_fkey",
+          "table": "project_gm_player_membership_evidence",
+          "definition": "FOREIGN KEY (season_id) REFERENCES project_gm_football_seasons(id)"
+        },
+        {
+          "name": "project_gm_player_membership_evidence_shirt_number_check",
+          "table": "project_gm_player_membership_evidence",
+          "definition": "CHECK ((shirt_number > 0))"
+        },
+        {
+          "name": "project_gm_player_membership_evidence_state_check",
+          "table": "project_gm_player_membership_evidence",
+          "definition": "CHECK ((state = ANY (ARRAY['Verified'::text, 'Unresolved'::text, 'Conflicting'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "gm14_observation_identity",
+          "table": "project_gm_player_observations",
+          "definition": "TRIGGER DEFERRABLE"
+        },
+        {
+          "name": "project_gm_player_observation_id_player_id_source_id_source_key",
+          "table": "project_gm_player_observations",
+          "definition": "UNIQUE (id, player_id, source_id, source_player_id)"
+        },
+        {
+          "name": "project_gm_player_observations_check",
+          "table": "project_gm_player_observations",
+          "definition": "CHECK ((((player_id IS NULL) AND (state <> 'Verified'::text)) OR ((player_id IS NOT NULL) AND (state = 'Verified'::text) AND (review_basis IS NOT NULL) AND (review_reference IS NOT NULL) AND (length(TRIM(BOTH FROM review_reference)) > 0))))"
+        },
+        {
+          "name": "project_gm_player_observations_id_player_id_key",
+          "table": "project_gm_player_observations",
+          "definition": "UNIQUE (id, player_id)"
+        },
+        {
+          "name": "project_gm_player_observations_pkey",
+          "table": "project_gm_player_observations",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_player_observations_player_id_fkey",
+          "table": "project_gm_player_observations",
+          "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+        },
+        {
+          "name": "project_gm_player_observations_reference_check",
+          "table": "project_gm_player_observations",
+          "definition": "CHECK ((length(TRIM(BOTH FROM reference)) > 0))"
+        },
+        {
+          "name": "project_gm_player_observations_review_basis_check",
+          "table": "project_gm_player_observations",
+          "definition": "CHECK ((review_basis = ANY (ARRAY['ProviderAndCorroboration'::text, 'OfficialRegistration'::text, 'IndependentEvidence'::text])))"
+        },
+        {
+          "name": "project_gm_player_observations_source_id_fkey",
+          "table": "project_gm_player_observations",
+          "definition": "FOREIGN KEY (source_id) REFERENCES project_gm_source_identity_policies(id)"
+        },
+        {
+          "name": "project_gm_player_observations_state_check",
+          "table": "project_gm_player_observations",
+          "definition": "CHECK ((state = ANY (ARRAY['Verified'::text, 'Unresolved'::text, 'Conflicting'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_player_position_eviden_observation_id_player_id_fkey",
+          "table": "project_gm_player_position_evidence",
+          "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+        },
+        {
+          "name": "project_gm_player_position_evidence_code_fkey",
+          "table": "project_gm_player_position_evidence",
+          "definition": "FOREIGN KEY (code) REFERENCES project_gm_positions(code)"
+        },
+        {
+          "name": "project_gm_player_position_evidence_pkey",
+          "table": "project_gm_player_position_evidence",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_player_position_evidence_state_check",
+          "table": "project_gm_player_position_evidence",
+          "definition": "CHECK ((state = ANY (ARRAY['Verified'::text, 'Unresolved'::text, 'Conflicting'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_player_positions_data_status_check",
+          "table": "project_gm_player_positions",
+          "definition": "CHECK ((data_status = ANY (ARRAY['Verified'::text, 'Public'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_player_positions_pkey",
+          "table": "project_gm_player_positions",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_player_positions_player_id_fkey",
+          "table": "project_gm_player_positions",
+          "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_player_positions_position_code_fkey",
+          "table": "project_gm_player_positions",
+          "definition": "FOREIGN KEY (position_code) REFERENCES project_gm_positions(code)"
+        },
+        {
+          "name": "project_gm_player_source_iden_observation_id_player_id_sou_fkey",
+          "table": "project_gm_player_source_identities",
+          "definition": "FOREIGN KEY (observation_id, player_id, source_id, source_player_id) REFERENCES project_gm_player_observations(id, player_id, source_id, source_player_id)"
+        },
+        {
+          "name": "project_gm_player_source_identities_pkey",
+          "table": "project_gm_player_source_identities",
+          "definition": "PRIMARY KEY (source_id, source_player_id)"
+        },
+        {
+          "name": "project_gm_player_source_identities_source_player_id_check",
+          "table": "project_gm_player_source_identities",
+          "definition": "CHECK ((length(TRIM(BOTH FROM source_player_id)) > 0))"
+        },
+        {
+          "name": "gm14_player_display_name",
+          "table": "project_gm_players",
+          "definition": "CHECK ((length(btrim(name)) > 0))"
+        },
+        {
+          "name": "project_gm_players_height_cm_check",
+          "table": "project_gm_players",
+          "definition": "CHECK (((height_cm IS NULL) OR (height_cm > 0)))"
+        },
+        {
+          "name": "project_gm_players_id_check",
+          "table": "project_gm_players",
+          "definition": "CHECK ((id ~ '^PLY_[0-9]{6}$'::text))"
+        },
+        {
+          "name": "project_gm_players_pkey",
+          "table": "project_gm_players",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_positions_name_key",
+          "table": "project_gm_positions",
+          "definition": "UNIQUE (name)"
+        },
+        {
+          "name": "project_gm_positions_pkey",
+          "table": "project_gm_positions",
+          "definition": "PRIMARY KEY (code)"
+        },
+        {
+          "name": "project_gm_role_assignments_membership_id_fkey",
+          "table": "project_gm_role_assignments",
+          "definition": "FOREIGN KEY (membership_id) REFERENCES project_gm_club_memberships(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_role_assignments_pkey",
+          "table": "project_gm_role_assignments",
+          "definition": "PRIMARY KEY (membership_id, role_id)"
+        },
+        {
+          "name": "project_gm_role_assignments_role_id_fkey",
+          "table": "project_gm_role_assignments",
+          "definition": "FOREIGN KEY (role_id) REFERENCES project_gm_roles(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_role_permissions_permission_code_fkey",
+          "table": "project_gm_role_permissions",
+          "definition": "FOREIGN KEY (permission_code) REFERENCES project_gm_permissions(code) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_role_permissions_pkey",
+          "table": "project_gm_role_permissions",
+          "definition": "PRIMARY KEY (role_id, permission_code)"
+        },
+        {
+          "name": "project_gm_role_permissions_role_id_fkey",
+          "table": "project_gm_role_permissions",
+          "definition": "FOREIGN KEY (role_id) REFERENCES project_gm_roles(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_roles_code_key",
+          "table": "project_gm_roles",
+          "definition": "UNIQUE (code)"
+        },
+        {
+          "name": "project_gm_roles_pkey",
+          "table": "project_gm_roles",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_seasons_club_id_fkey",
+          "table": "project_gm_seasons",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_seasons_club_id_label_key",
+          "table": "project_gm_seasons",
+          "definition": "UNIQUE (club_id, label)"
+        },
+        {
+          "name": "project_gm_seasons_competitive_matches_played_check",
+          "table": "project_gm_seasons",
+          "definition": "CHECK ((competitive_matches_played >= 0))"
+        },
+        {
+          "name": "project_gm_seasons_pkey",
+          "table": "project_gm_seasons",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_seasons_stats_source_record_id_fkey",
+          "table": "project_gm_seasons",
+          "definition": "FOREIGN KEY (stats_source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_source_identity_policies_id_fkey",
+          "table": "project_gm_source_identity_policies",
+          "definition": "FOREIGN KEY (id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_source_identity_policies_namespace_check",
+          "table": "project_gm_source_identity_policies",
+          "definition": "CHECK ((length(TRIM(BOTH FROM namespace)) > 0))"
+        },
+        {
+          "name": "project_gm_source_identity_policies_namespace_key",
+          "table": "project_gm_source_identity_policies",
+          "definition": "UNIQUE (namespace)"
+        },
+        {
+          "name": "project_gm_source_identity_policies_pkey",
+          "table": "project_gm_source_identity_policies",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_source_identity_policies_reference_check",
+          "table": "project_gm_source_identity_policies",
+          "definition": "CHECK ((length(TRIM(BOTH FROM reference)) > 0))"
+        },
+        {
+          "name": "project_gm_source_identity_policies_rights_check",
+          "table": "project_gm_source_identity_policies",
+          "definition": "CHECK ((rights = ANY (ARRAY['OfficialApproved'::text, 'Licensed'::text, 'SyntheticLocal'::text])))"
+        },
+        {
+          "name": "project_gm_source_records_data_category_check",
+          "table": "project_gm_source_records",
+          "definition": "CHECK ((data_category = ANY (ARRAY['PublicFact'::text, 'VerifiedFact'::text, 'InternalData'::text, 'Analysis'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_source_records_pkey",
+          "table": "project_gm_source_records",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_source_records_source_name_source_url_data_categ_key",
+          "table": "project_gm_source_records",
+          "definition": "UNIQUE (source_name, source_url, data_category)"
+        },
+        {
+          "name": "project_gm_squad_depth_charts_club_id_fkey",
+          "table": "project_gm_squad_depth_charts",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_squad_depth_charts_created_by_fkey",
+          "table": "project_gm_squad_depth_charts",
+          "definition": "FOREIGN KEY (created_by) REFERENCES project_gm_users(auth_user_id)"
+        },
+        {
+          "name": "project_gm_squad_depth_charts_data_category_check",
+          "table": "project_gm_squad_depth_charts",
+          "definition": "CHECK ((data_category = 'InternalData'::text))"
+        },
+        {
+          "name": "project_gm_squad_depth_charts_pkey",
+          "table": "project_gm_squad_depth_charts",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_squad_depth_charts_season_id_fkey",
+          "table": "project_gm_squad_depth_charts",
+          "definition": "FOREIGN KEY (season_id) REFERENCES project_gm_seasons(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_squad_depth_charts_updated_by_fkey",
+          "table": "project_gm_squad_depth_charts",
+          "definition": "FOREIGN KEY (updated_by) REFERENCES project_gm_users(auth_user_id)"
+        },
+        {
+          "name": "project_gm_squad_depth_entrie_depth_chart_id_player_id_posi_key",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "UNIQUE (depth_chart_id, player_id, position_code)"
+        },
+        {
+          "name": "project_gm_squad_depth_entrie_depth_chart_id_position_code__key",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "UNIQUE (depth_chart_id, position_code, depth_rank)"
+        },
+        {
+          "name": "project_gm_squad_depth_entries_created_by_fkey",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "FOREIGN KEY (created_by) REFERENCES project_gm_users(auth_user_id)"
+        },
+        {
+          "name": "project_gm_squad_depth_entries_data_category_check",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "CHECK ((data_category = 'InternalData'::text))"
+        },
+        {
+          "name": "project_gm_squad_depth_entries_depth_chart_id_fkey",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "FOREIGN KEY (depth_chart_id) REFERENCES project_gm_squad_depth_charts(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_squad_depth_entries_depth_rank_check",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "CHECK ((depth_rank > 0))"
+        },
+        {
+          "name": "project_gm_squad_depth_entries_pkey",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_squad_depth_entries_player_id_fkey",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+        },
+        {
+          "name": "project_gm_squad_depth_entries_position_code_fkey",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "FOREIGN KEY (position_code) REFERENCES project_gm_positions(code)"
+        },
+        {
+          "name": "project_gm_squad_depth_entries_updated_by_fkey",
+          "table": "project_gm_squad_depth_entries",
+          "definition": "FOREIGN KEY (updated_by) REFERENCES project_gm_users(auth_user_id)"
+        },
+        {
+          "name": "project_gm_squad_memberships_club_id_fkey",
+          "table": "project_gm_squad_memberships",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_squad_memberships_club_id_season_id_player_id_key",
+          "table": "project_gm_squad_memberships",
+          "definition": "UNIQUE (club_id, season_id, player_id)"
+        },
+        {
+          "name": "project_gm_squad_memberships_club_id_season_id_sort_order_key",
+          "table": "project_gm_squad_memberships",
+          "definition": "UNIQUE (club_id, season_id, sort_order)"
+        },
+        {
+          "name": "project_gm_squad_memberships_pkey",
+          "table": "project_gm_squad_memberships",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_squad_memberships_player_id_fkey",
+          "table": "project_gm_squad_memberships",
+          "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+        },
+        {
+          "name": "project_gm_squad_memberships_season_id_fkey",
+          "table": "project_gm_squad_memberships",
+          "definition": "FOREIGN KEY (season_id) REFERENCES project_gm_seasons(id)"
+        },
+        {
+          "name": "project_gm_squad_memberships_shirt_number_check",
+          "table": "project_gm_squad_memberships",
+          "definition": "CHECK (((shirt_number IS NULL) OR (shirt_number > 0)))"
+        },
+        {
+          "name": "project_gm_squad_memberships_shirt_number_status_check",
+          "table": "project_gm_squad_memberships",
+          "definition": "CHECK ((shirt_number_status = ANY (ARRAY['Verified'::text, 'Public'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_squad_memberships_sort_order_check",
+          "table": "project_gm_squad_memberships",
+          "definition": "CHECK ((sort_order > 0))"
+        },
+        {
+          "name": "project_gm_squad_memberships_squad_data_status_check",
+          "table": "project_gm_squad_memberships",
+          "definition": "CHECK ((squad_data_status = ANY (ARRAY['Verified'::text, 'Public'::text, 'Unknown'::text])))"
+        },
+        {
+          "name": "project_gm_squad_memberships_squad_source_record_id_fkey",
+          "table": "project_gm_squad_memberships",
+          "definition": "FOREIGN KEY (squad_source_record_id) REFERENCES project_gm_source_records(id)"
+        },
+        {
+          "name": "project_gm_tactic_phases_board_id_club_id_season_id_fkey",
+          "table": "project_gm_tactic_phases",
+          "definition": "FOREIGN KEY (board_id, club_id, season_id) REFERENCES project_gm_tactical_boards(id, club_id, season_id)"
+        },
+        {
+          "name": "project_gm_tactic_phases_board_id_key",
+          "table": "project_gm_tactic_phases",
+          "definition": "UNIQUE (board_id)"
+        },
+        {
+          "name": "project_gm_tactic_phases_phase_code_check",
+          "table": "project_gm_tactic_phases",
+          "definition": "CHECK ((phase_code = ANY (ARRAY['BASE'::text, 'IN_POSSESSION'::text, 'OUT_OF_POSSESSION'::text, 'POSSESSION_WON'::text, 'POSSESSION_LOST'::text])))"
+        },
+        {
+          "name": "project_gm_tactic_phases_pkey",
+          "table": "project_gm_tactic_phases",
+          "definition": "PRIMARY KEY (tactic_id, phase_code)"
+        },
+        {
+          "name": "project_gm_tactic_phases_tactic_id_club_id_season_id_fkey",
+          "table": "project_gm_tactic_phases",
+          "definition": "FOREIGN KEY (tactic_id, club_id, season_id) REFERENCES project_gm_tactics(id, club_id, season_id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_tactic_roster_pkey",
+          "table": "project_gm_tactic_roster",
+          "definition": "PRIMARY KEY (tactic_id, player_id)"
+        },
+        {
+          "name": "project_gm_tactic_roster_player_id_fkey",
+          "table": "project_gm_tactic_roster",
+          "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+        },
+        {
+          "name": "project_gm_tactic_roster_selection_check",
+          "table": "project_gm_tactic_roster",
+          "definition": "CHECK ((selection = ANY (ARRAY['XI'::text, 'BENCH'::text])))"
+        },
+        {
+          "name": "project_gm_tactic_roster_sort_order_check",
+          "table": "project_gm_tactic_roster",
+          "definition": "CHECK ((sort_order > 0))"
+        },
+        {
+          "name": "project_gm_tactic_roster_tactic_id_fkey",
+          "table": "project_gm_tactic_roster",
+          "definition": "FOREIGN KEY (tactic_id) REFERENCES project_gm_tactics(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_tactic_roster_tactic_id_selection_sort_order_key",
+          "table": "project_gm_tactic_roster",
+          "definition": "UNIQUE (tactic_id, selection, sort_order)"
+        },
+        {
+          "name": "project_gm_tactic_slot_templates_pkey",
+          "table": "project_gm_tactic_slot_templates",
+          "definition": "PRIMARY KEY (formation, slot_id)"
+        },
+        {
+          "name": "project_gm_tactic_slot_templates_x_check",
+          "table": "project_gm_tactic_slot_templates",
+          "definition": "CHECK (((x >= (0)::numeric) AND (x <= (100)::numeric)))"
+        },
+        {
+          "name": "project_gm_tactic_slot_templates_y_check",
+          "table": "project_gm_tactic_slot_templates",
+          "definition": "CHECK (((y >= (0)::numeric) AND (y <= (100)::numeric)))"
+        },
+        {
+          "name": "project_gm_tactical_board_frames_board_id_fkey",
+          "table": "project_gm_tactical_board_frames",
+          "definition": "FOREIGN KEY (board_id) REFERENCES project_gm_tactical_boards(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_tactical_board_frames_frame_index_check",
+          "table": "project_gm_tactical_board_frames",
+          "definition": "CHECK ((frame_index = 0))"
+        },
+        {
+          "name": "project_gm_tactical_board_frames_pkey",
+          "table": "project_gm_tactical_board_frames",
+          "definition": "PRIMARY KEY (board_id, frame_index)"
+        },
+        {
+          "name": "project_gm_tactical_board_obj_board_id_frame_index_player_i_key",
+          "table": "project_gm_tactical_board_objects",
+          "definition": "UNIQUE (board_id, frame_index, player_id)"
+        },
+        {
+          "name": "project_gm_tactical_board_objects_board_id_formation_fkey",
+          "table": "project_gm_tactical_board_objects",
+          "definition": "FOREIGN KEY (board_id, formation) REFERENCES project_gm_tactical_boards(id, formation) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_tactical_board_objects_board_id_frame_index_fkey",
+          "table": "project_gm_tactical_board_objects",
+          "definition": "FOREIGN KEY (board_id, frame_index) REFERENCES project_gm_tactical_board_frames(board_id, frame_index) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_tactical_board_objects_formation_slot_id_fkey",
+          "table": "project_gm_tactical_board_objects",
+          "definition": "FOREIGN KEY (formation, slot_id) REFERENCES project_gm_tactic_slot_templates(formation, slot_id)"
+        },
+        {
+          "name": "project_gm_tactical_board_objects_object_type_check",
+          "table": "project_gm_tactical_board_objects",
+          "definition": "CHECK ((object_type = 'PLAYER_MARKER'::text))"
+        },
+        {
+          "name": "project_gm_tactical_board_objects_pkey",
+          "table": "project_gm_tactical_board_objects",
+          "definition": "PRIMARY KEY (board_id, frame_index, slot_id)"
+        },
+        {
+          "name": "project_gm_tactical_board_objects_player_id_fkey",
+          "table": "project_gm_tactical_board_objects",
+          "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+        },
+        {
+          "name": "eng011_board_plan_fk",
+          "table": "project_gm_tactical_boards",
+          "definition": "FOREIGN KEY (fixture_plan_id, club_id, season_id) REFERENCES project_gm_fixture_tactical_plans(id, club_id, season_id) ON DELETE CASCADE"
+        },
+        {
+          "name": "eng011_board_plan_unique",
+          "table": "project_gm_tactical_boards",
+          "definition": "UNIQUE (id, fixture_plan_id, club_id, season_id)"
+        },
+        {
+          "name": "project_gm_tactical_boards_club_id_fkey",
+          "table": "project_gm_tactical_boards",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_tactical_boards_coordinate_system_check",
+          "table": "project_gm_tactical_boards",
+          "definition": "CHECK ((coordinate_system = 'PERCENT_TOP_LEFT'::text))"
+        },
+        {
+          "name": "project_gm_tactical_boards_data_category_check",
+          "table": "project_gm_tactical_boards",
+          "definition": "CHECK ((data_category = 'InternalData'::text))"
+        },
+        {
+          "name": "project_gm_tactical_boards_id_club_id_season_id_key",
+          "table": "project_gm_tactical_boards",
+          "definition": "UNIQUE (id, club_id, season_id)"
+        },
+        {
+          "name": "project_gm_tactical_boards_id_formation_key",
+          "table": "project_gm_tactical_boards",
+          "definition": "UNIQUE (id, formation)"
+        },
+        {
+          "name": "project_gm_tactical_boards_pkey",
+          "table": "project_gm_tactical_boards",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_tactical_boards_season_id_fkey",
+          "table": "project_gm_tactical_boards",
+          "definition": "FOREIGN KEY (season_id) REFERENCES project_gm_seasons(id)"
+        },
+        {
+          "name": "project_gm_tactics_check",
+          "table": "project_gm_tactics",
+          "definition": "CHECK (((NOT is_default) OR is_active))"
+        },
+        {
+          "name": "project_gm_tactics_club_id_fkey",
+          "table": "project_gm_tactics",
+          "definition": "FOREIGN KEY (club_id) REFERENCES project_gm_clubs(id)"
+        },
+        {
+          "name": "project_gm_tactics_created_by_fkey",
+          "table": "project_gm_tactics",
+          "definition": "FOREIGN KEY (created_by) REFERENCES project_gm_users(auth_user_id)"
+        },
+        {
+          "name": "project_gm_tactics_data_category_check",
+          "table": "project_gm_tactics",
+          "definition": "CHECK ((data_category = 'InternalData'::text))"
+        },
+        {
+          "name": "project_gm_tactics_id_club_id_season_id_key",
+          "table": "project_gm_tactics",
+          "definition": "UNIQUE (id, club_id, season_id)"
+        },
+        {
+          "name": "project_gm_tactics_name_check",
+          "table": "project_gm_tactics",
+          "definition": "CHECK (((length(btrim(name)) >= 1) AND (length(btrim(name)) <= 120)))"
+        },
+        {
+          "name": "project_gm_tactics_pkey",
+          "table": "project_gm_tactics",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "project_gm_tactics_revision_check",
+          "table": "project_gm_tactics",
+          "definition": "CHECK ((revision > 0))"
+        },
+        {
+          "name": "project_gm_tactics_season_id_fkey",
+          "table": "project_gm_tactics",
+          "definition": "FOREIGN KEY (season_id) REFERENCES project_gm_seasons(id)"
+        },
+        {
+          "name": "project_gm_tactics_updated_by_fkey",
+          "table": "project_gm_tactics",
+          "definition": "FOREIGN KEY (updated_by) REFERENCES project_gm_users(auth_user_id)"
+        },
+        {
+          "name": "project_gm_users_auth_user_id_fkey",
+          "table": "project_gm_users",
+          "definition": "FOREIGN KEY (auth_user_id) REFERENCES auth.users(id) ON DELETE CASCADE"
+        },
+        {
+          "name": "project_gm_users_pkey",
+          "table": "project_gm_users",
+          "definition": "PRIMARY KEY (auth_user_id)"
+        }
+      ]
+    }
+  }
+]

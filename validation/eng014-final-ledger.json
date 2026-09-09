@@ -1,0 +1,64 @@
+{
+  "migrations": [
+    {
+      "version": "202609030001",
+      "name": "eng005_validation"
+    },
+    {
+      "version": "202609040001",
+      "name": "eng006_squad_player_schema"
+    },
+    {
+      "version": "202609040002",
+      "name": "eng006_squad_player_seed"
+    },
+    {
+      "version": "202609040003",
+      "name": "eng006_nullable_position_compat"
+    },
+    {
+      "version": "202609040004",
+      "name": "eng007_club_authorization"
+    },
+    {
+      "version": "202609040005",
+      "name": "eng008_fixtures_competition_schema"
+    },
+    {
+      "version": "202609040006",
+      "name": "eng008_fixtures_competition_seed"
+    },
+    {
+      "version": "202609050001",
+      "name": "eng009_squad_depth"
+    },
+    {
+      "version": "202609050002",
+      "name": "eng010_master_tactics"
+    },
+    {
+      "version": "20260906044555",
+      "name": "eng011_fixture_plans"
+    },
+    {
+      "version": "20260906184106",
+      "name": "eng012_club_workspaces"
+    },
+    {
+      "version": "20260907150519",
+      "name": "eng013_competition_foundation"
+    },
+    {
+      "version": "20260907174233",
+      "name": "eng013_partial_verified_seed"
+    },
+    {
+      "version": "20260908184148",
+      "name": "eng014_player_foundation"
+    },
+    {
+      "version": "20260909130310",
+      "name": "eng014_player_position_integrity_reconcile"
+    }
+  ]
+}

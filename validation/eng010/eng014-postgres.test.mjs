@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {PGlite} from '@electric-sql/pglite';
+const sql=n=>readFile(new URL('../../supabase/'+n,import.meta.url),'utf8');
+test('ENG014 schema-only preserves baseline, guards identity/evidence/scope, RLS and rollback',async()=>{
+ const db=new PGlite();try{
+ await db.exec("create role anon;create role authenticated;create role service_role;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;");
+ for(const f of ['202609040001_eng006_squad_player_schema.sql','202609040003_eng006_nullable_position_compat.sql','202609040002_eng006_squad_player_seed.sql','202609040004_eng007_club_authorization.sql','202609040005_eng008_fixtures_competition_schema.sql','202609040006_eng008_fixtures_competition_seed.sql','202609050001_eng009_squad_depth.sql','202609050002_eng010_master_tactics.sql','20260906044555_eng011_fixture_plans.sql','20260906184106_eng012_club_workspaces.sql','20260907150519_eng013_competition_foundation.sql','20260907174233_eng013_partial_verified_seed.sql'])await db.exec(await sql('migrations/'+f));
+ const snapshot=async()=>(await db.query("select (select jsonb_agg(t order by id) from project_gm_players t) players,(select jsonb_agg(t order by id) from project_gm_player_positions t) positions,(select jsonb_agg(t order by id) from project_gm_matches t) matches,(select content_sha256 from project_gm_fixture_import_runs) hash")).rows;
+ for(const suffix of ['.sql','.rollback.sql'])assert.equal((await sql((suffix==='.sql'?'migrations/':'rollback/')+'20260908184148_eng014_player_foundation'+suffix)).replaceAll('\r\n','\n').trim(),(await sql('drafts/eng014_player_foundation'+suffix)).replaceAll('\r\n','\n').trim(),'Packaged SQL differs from preserved draft');
+ const before=await snapshot();await db.exec(await sql('migrations/20260908184148_eng014_player_foundation.sql'));assert.deepEqual(await snapshot(),before);
+ await db.exec('begin');
+ await db.exec("insert into project_gm_source_records values('S','SYNTHETIC LOCAL','urn:local-source','Unknown',now());insert into project_gm_source_identity_policies values('S','local','SyntheticLocal','urn:local');insert into project_gm_player_observations values('O','S','1','urn:local',now(),'PLY_000001','Verified','IndependentEvidence','urn:local-review');insert into project_gm_player_source_identities values('S','1','PLY_000001','O');");
+ const reject=async q=>{await db.exec('savepoint bad');await assert.rejects(db.exec(q));await db.exec('rollback to bad');};
+ await reject("update project_gm_players set name=null where id='PLY_000001'");
+ await reject("update project_gm_players set name='   ' where id='PLY_000001'");
+ await reject("insert into project_gm_source_identity_policies values('MISSING','missing','Licensed','urn:review')");
+ await reject("insert into project_gm_player_source_identities values('S','1','PLY_000002','O')");
+ await reject("insert into project_gm_player_observations values('BAD','S','2','urn:local',now(),'PLY_000001','Verified','IndependentEvidence',null)");
+ await reject("insert into project_gm_player_alias_evidence values('A','PLY_000002','O','TEST',null)");
+ await reject("insert into project_gm_player_fact_evidence values('BAD','PLY_000001','O','dob','\"2000-02-30\"','Verified')");
+ await db.exec("insert into project_gm_player_fact_evidence values('F1','PLY_000001','O','heightCm','180','Verified'),('F2','PLY_000001','O','heightCm','181','Verified')");
+ assert.equal((await db.query('select * from project_gm_player_fact_conflicts_v1')).rows.length,1);
+ await reject("insert into project_gm_player_membership_evidence values('M','PLY_000001','O','CPS_ENG008_001','CLB_ENG008_014','MISSING',null,null,null,null,'Unknown')");
+ await db.exec("insert into project_gm_player_membership_evidence select 'M','PLY_000001','O',p.edition_id,p.club_id,e.football_season_id,null,null,8,null,'Unknown' from project_gm_participant_evidence p join project_gm_competition_edition_details e on e.edition_id=p.edition_id where p.club_id='CLB_POLICE_TERO' limit 1");
+ assert.equal((await db.query('select * from project_gm_player_membership_evidence')).rows.length,1);
+ await reject("update project_gm_player_membership_evidence set valid_from='2026-09-09',valid_to='2026-01-01'");
+ await reject("update project_gm_player_membership_evidence set club_id='CLB_ENG008_014'");
+ await db.exec('set role authenticated');assert.equal((await db.query('select * from project_gm_player_fact_evidence')).rows.length,0);await reject("insert into project_gm_source_identity_policies values('X','x','Licensed','x')");await db.exec('reset role');
+ await db.exec('set role anon');await reject('select * from project_gm_player_fact_conflicts_v1');await db.exec('reset role');
+ const user='00000000-0000-0000-0000-000000000014';
+ await db.query('insert into auth.users values($1)',[user]);await db.query("insert into project_gm_users(auth_user_id,display_name) values($1,'SYNTHETIC LOCAL')",[user]);
+ await db.query("insert into project_gm_club_memberships(id,auth_user_id,club_id,status) values('LOCAL14',$1,'CLB_POLICE_TERO','active')",[user]);
+ await db.exec("insert into project_gm_role_assignments values('LOCAL14','ROLE_SQUAD_READER_V1')");await db.query("select set_config('request.jwt.claim.sub',$1,true)",[user]);await db.exec('set role authenticated');
+ assert.equal((await db.query('select * from project_gm_player_fact_evidence')).rows.length,2);
+ assert.equal((await db.query('select * from project_gm_my_workspaces_v1')).rows.length,1);
+ await reject("update project_gm_player_fact_evidence set value='190'");await reject('select * from project_gm_player_observations');await db.exec('reset role');
+ await db.exec('rollback');assert.deepEqual(await snapshot(),before);
+ await db.exec(await sql('rollback/20260908184148_eng014_player_foundation.rollback.sql'));assert.deepEqual(await snapshot(),before);
+ assert.equal(before[0].players.length,30);assert.equal(before[0].positions.length,30);assert.equal(before[0].matches.length,17);assert.equal(before[0].hash,'9e94b648a0b5f110b45b7ac3db17d9cc102517a35eaf7d81e2ea99e4e1e46607');
+ }finally{await db.close();}
+});
