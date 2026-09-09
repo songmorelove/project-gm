@@ -1,0 +1,26 @@
+[
+  {
+    "local": {
+      "table_name": "project_gm_fixture_import_runs",
+      "row_count": 1,
+      "row_hash": "131da0fecaaf1698f047b28fc221a7c9"
+    },
+    "hosted": {
+      "table_name": "project_gm_fixture_import_runs",
+      "row_count": 1,
+      "row_hash": "059dd11077599b4c2f9734d27f0e83b5"
+    }
+  },
+  {
+    "local": {
+      "table_name": "project_gm_import_runs",
+      "row_count": 1,
+      "row_hash": "d9a40312fdc9cbc656d93f1c1f4717bc"
+    },
+    "hosted": {
+      "table_name": "project_gm_import_runs",
+      "row_count": 1,
+      "row_hash": "f4a2d9650b618dbb7a79b6290f5b5e72"
+    }
+  }
+]

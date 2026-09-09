@@ -14,7 +14,7 @@ test('ENG013 partial seed is deterministic and accounts for all observations wit
  const publication=await readEng013Publication();
  const actual=await readFile(new URL('../supabase/migrations/20260907174233_eng013_partial_verified_seed.sql',import.meta.url),'utf8');
  assert.equal(actual.replaceAll('\r\n','\n'),renderEng013Seed(publication));
- const rollback=await readFile(new URL('../supabase/migrations/20260907174233_eng013_partial_verified_seed.rollback.sql',import.meta.url),'utf8');
+ const rollback=await readFile(new URL('../supabase/rollback/20260907174233_eng013_partial_verified_seed.rollback.sql',import.meta.url),'utf8');
  assert.equal(rollback.replaceAll('\r\n','\n'),renderEng013SeedRollback(publication));
  assert.deepEqual(publication.coverage.map(c=>[c.officialParticipantCount,c.canonicalResolvedCount,c.unresolvedCount]),[[16,16,0],[18,17,1],[69,69,0]]);
  assert.equal(publication.coverage.reduce((n,c)=>n+c.canonicalResolvedCount+c.unresolvedCount,0),103);

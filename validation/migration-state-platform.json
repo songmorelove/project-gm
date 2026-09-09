@@ -1,0 +1,54 @@
+[
+  {
+    "version": "17.6",
+    "public_defaults": [
+      {
+        "acl": "{postgres=rwU/postgres}",
+        "type": "S",
+        "owner": "postgres",
+        "schema": "public"
+      },
+      {
+        "acl": "{postgres=X/postgres}",
+        "type": "f",
+        "owner": "postgres",
+        "schema": "public"
+      },
+      {
+        "acl": "{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres}",
+        "type": "r",
+        "owner": "postgres",
+        "schema": "public"
+      }
+    ],
+    "position_constraints": [
+      {
+        "name": "project_gm_player_positions_data_status_check",
+        "definition": "CHECK ((data_status = ANY (ARRAY['Verified'::text, 'Public'::text, 'Unknown'::text])))"
+      },
+      {
+        "name": "project_gm_player_positions_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "project_gm_player_positions_player_id_fkey",
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "project_gm_player_positions_position_code_fkey",
+        "definition": "FOREIGN KEY (position_code) REFERENCES project_gm_positions(code)"
+      }
+    ],
+    "position_indexes": [
+      {
+        "name": "project_gm_player_positions_one_primary",
+        "definition": "CREATE UNIQUE INDEX project_gm_player_positions_one_primary ON public.project_gm_player_positions USING btree (player_id) WHERE is_primary"
+      },
+      {
+        "name": "project_gm_player_positions_pkey",
+        "definition": "CREATE UNIQUE INDEX project_gm_player_positions_pkey ON public.project_gm_player_positions USING btree (id)"
+      }
+    ],
+    "duplicate_positions": 0
+  }
+]
