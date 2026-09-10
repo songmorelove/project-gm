@@ -10,7 +10,17 @@ test('ENG015 PostgreSQL owner isolation, snapshots, atomic save, revisions, evid
  for(const f of files){
   const signature=async()=>(await db.query("select p.proname,p.prosrc,p.prosecdef,p.proconfig,p.proacl,p.proowner,p.proargtypes::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' order by p.proname,p.oid")).rows;
   const corrective=f.includes('eng015_opponent_conflict_pt409');const before=corrective?await signature():null;
-  await db.exec(await readFile(new URL('migrations/'+f,root),'utf8'));
+  const sql=await readFile(new URL('migrations/'+f,root),'utf8');
+  assert.ok(!sql.includes('\r'),'forward CLI SQL must be LF before replay');
+  if(corrective){
+   const original=await readFile(new URL('migrations/20260909152338_eng015_opponent_intelligence.sql',root),'utf8');
+   const rpc=original.match(/create function public\.project_gm_save_opponent_document[\s\S]*?\$\$;/)[0].replace('create function','create or replace function');
+   await db.exec(rpc.replace('as $$',()=> 'as $$\n-- unexpected starting body'));
+   await assert.rejects(db.exec(sql),/differs from reviewed definition/);
+   await db.exec('rollback');await db.exec(rpc);
+   assert.deepEqual(await signature(),before,'guard rejection must preserve the reviewed start after local fixture restoration');
+  }
+  await db.exec(sql);
   if(corrective){const after=await signature();assert.deepEqual(after.map(p=>({...p,prosrc:p.proname==='project_gm_save_opponent_document'?p.prosrc.replaceAll("errcode='PT409'","errcode='40001'"):p.prosrc})),before);}
  }
  const canonical=async()=>(await db.query("select (select jsonb_agg(t order by id) from project_gm_players t) players,(select jsonb_agg(t order by id) from project_gm_player_positions t) positions,(select jsonb_agg(t order by id) from project_gm_matches t) matches,(select content_sha256 from project_gm_fixture_import_runs) hash")).rows;
