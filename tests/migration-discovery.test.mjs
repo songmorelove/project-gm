@@ -4,7 +4,7 @@ import {readdir,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 test('forward migration discovery excludes rollback scripts and duplicate versions',async()=>{
  const files=(await readdir(new URL('../supabase/migrations/',import.meta.url))).filter(f=>/^\d+_.*\.sql$/.test(f));
- assert.equal(files.length,15);
+ assert.equal(files.length,17); // 16 applied versions + exactly one pending ENG015 conflict correction.
  assert.ok(files.every(f=>!f.includes('rollback')));
  assert.equal(new Set(files.map(f=>f.split('_')[0])).size,files.length);
 });

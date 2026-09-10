@@ -4,6 +4,8 @@ export const SQUAD_DEPTH_READ_ACTION = "squad_depth:read" as const;
 export const SQUAD_DEPTH_WRITE_ACTION = "squad_depth:write" as const;
 
 export type GrantedAction =
+  | "opponent_intelligence:read"
+  | "opponent_intelligence:write"
   | "match_plan:read"
   | "match_plan:write"
   | "tactics:read"
