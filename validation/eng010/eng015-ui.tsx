@@ -1,0 +1,13 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {OpponentWorkspace} from '../../app/opponent-workspace';
+import {ClubWorkspaceShell} from '../../app/club-workspace';
+import {MatchCentre} from '../../app/match-centre';
+import {StaticDataAdapter} from '../../application/adapters/static-data-adapter';
+import {ProjectGmQueryService} from '../../application/query-service';
+import '../../app/globals.css';
+const q=new ProjectGmQueryService(new StaticDataAdapter());const match=q.getMatches()[0];
+const workspace={clubId:'CLB_POLICE_TERO',seasonId:'SEA_2026_27',clubName:'Police Tero',seasonLabel:'2026/27',badgeUrl:null,membershipIds:['LOCAL']};
+const root=createRoot(document.getElementById('root')!);
+if(location.pathname==='/opponents')fetch('/api/opponent-intelligence'+location.search).then(r=>r.json()).then(data=>root.render(<ClubWorkspaceShell workspace={workspace} workspaces={[workspace]}><OpponentWorkspace {...data} initial={data.document} matchId={new URLSearchParams(location.search).get('match')}/></ClubWorkspaceShell>));
+else root.render(<ClubWorkspaceShell workspace={workspace} workspaces={[workspace]}><MatchCentre match={match} squad={q.getSquad()}/></ClubWorkspaceShell>);

@@ -83,7 +83,7 @@ export async function loadMasterTacticsSquad(accessToken: string | undefined, op
   return (await access.loadSquadSnapshot(context, scope)).squad;
 }
 
-async function authorizeProjectGmAccess(
+export async function authorizeProjectGmAccess(
   accessToken: string | undefined,
   options: ServerApplicationOptions,
 ) {

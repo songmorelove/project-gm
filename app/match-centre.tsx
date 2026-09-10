@@ -23,6 +23,7 @@ export function MatchCentre({match,squad}: {match:Match;squad:readonly SquadPlay
   },[match.id,workspaceHeaders]);
   return <main className="match-centre">
     <Link href="/#fixtures">← Fixtures</Link>
+    <Link href={'/opponents?match='+encodeURIComponent(match.id)}>Opponent Report →</Link>
     <header className="tactics-heading"><div><span>MATCH CENTRE · CANONICAL MATCH FACTS</span><h1>{match.homeClubName} vs {match.awayClubName}</h1>
     <p>{match.fixture.competition} · Matchday {match.fixture.matchday} · {match.status}</p>
     <p>{match.fixture.date} · {match.fixture.time} ICT · {match.fixture.venue ?? "Venue unknown"}</p></div></header>
