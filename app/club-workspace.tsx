@@ -18,7 +18,7 @@ export function ClubSwitcher({workspaces,active}:{workspaces:ClubWorkspace[];act
   return <section aria-label="Club workspace" style={{padding:'12px 16px',maxWidth:'100%'}}>
     {workspaces.length===0?<p>No authorized club workspace.</p>:<label>Active club <select aria-label="Active club" disabled={busy||workspaces.length===1&&!!active} value={active?workspaceKey(active):''} onChange={e=>change(e.target.value)} style={{maxWidth:'100%'}}>
       {!active&&<option value="">Select a club</option>}{workspaces.map(w=><option key={workspaceKey(w)} value={workspaceKey(w)}>{w.clubName} · {w.seasonLabel}</option>)}
-    </select></label>}{error&&<p role="alert">{error}</p>}
+    </select></label>}{active&&<a href="/scouting" style={{marginLeft:12}}>Scouting / Recruitment</a>}{error&&<p role="alert">{error}</p>}
   </section>;
 }
 export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){

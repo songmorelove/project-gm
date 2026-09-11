@@ -877,7 +877,7 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
           {selectedPlayer ? (
             <>
               <SheetHeader className="record-header">
-                <div className="record-kicker"><span>PLAYER PROFILE / {squadSeason.label}</span><StatusBadge status={selectedPlayer.squadDataStatus} /></div>
+                <div className="record-kicker"><span>PLAYER PROFILE / {squadSeason.label}</span><StatusBadge status={selectedPlayer.squadDataStatus} /><a href={'/scouting?player='+encodeURIComponent(selectedPlayer.id)}>Scouting / Recruitment</a></div>
                 <div className="record-hero">
                   <PlayerPortrait player={selectedPlayer} large />
                   <div className="record-identity"><span className="record-number">#{selectedPlayer.shirtNumber ?? "—"}</span><SheetTitle>{selectedPlayer.name}</SheetTitle><SheetDescription>{selectedPlayer.id}</SheetDescription><div className="identity-chips"><span>{selectedPlayer.positionCode ?? "UNMAPPED"}</span><span>{selectedPlayer.nationality}</span><span>{getAge(selectedPlayer.dateOfBirth,squadSeason.cutoff) ?? "—"} YRS</span></div></div>
