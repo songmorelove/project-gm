@@ -82,6 +82,7 @@ export function SquadDepthView({ canWrite, depth, onOpenPlayer }: SquadDepthView
         <div>
           <span className="squad-depth-kicker">SQUAD / {currentDepth.seasonId.replace("SEA_", "").replaceAll("_", "/")}</span>
           <h1 id="squad-depth-heading">Squad Depth</h1>
+          <a href="/scouting">Search Players for a Squad need</a>
           <p>Verified position availability with staff ordering shown separately.</p>
         </div>
         <div className="depth-legend" aria-label="Squad Depth data classification">
