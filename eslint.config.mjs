@@ -16,6 +16,7 @@ const eslintConfig = defineConfig([
     "work/eng012-browser-cache/**",
     "work/eng015-browser-cache/**",
     "work/eng016-browser-cache/**",
+    "work/eng017-browser-cache/**",
     "next-env.d.ts",
   ]),
   {

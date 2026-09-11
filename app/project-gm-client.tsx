@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { TrainingCalendarAgenda } from './training-calendar';
 import { useClubWorkspace } from './club-workspace';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -244,7 +245,7 @@ function SelectedFixtureCard({ fixture }: { fixture: Fixture }) {
   );
 }
 
-function ScheduleView({ mode, fixtures, fixtureSource }: { mode: "calendar" | "fixtures"; fixtures: readonly Fixture[]; fixtureSource: FixtureSource }) {
+function ScheduleView({ mode, fixtures, fixtureSource,canReadTraining }: { mode: "calendar" | "fixtures"; fixtures: readonly Fixture[]; fixtureSource: FixtureSource;canReadTraining:boolean }) {
   const workspace=useClubWorkspace();
   const clubName=workspace?.clubName??'Club';
   const monthKey=(fixture:Fixture)=>{const p=fixtureDateParts(fixture);return p.year*12+p.month;};
@@ -273,9 +274,10 @@ function ScheduleView({ mode, fixtures, fixtureSource }: { mode: "calendar" | "f
     if (firstFixture) setSelectedFixtureId(firstFixture.id);
   }
 
-  if(!selectedFixture)return <section aria-label={mode==='calendar'?'Team calendar':'Fixture schedule'}><h1>{mode==='calendar'?'Calendar':'Fixtures'}</h1><p>No matches recorded for this club season.</p></section>;
+  if(!selectedFixture)return <section aria-label={mode==='calendar'?'Team calendar':'Fixture schedule'}><h1>{mode==='calendar'?'Calendar':'Fixtures'}</h1><p>No matches recorded for this club season.</p>{mode==='calendar'&&<TrainingCalendarAgenda enabled={canReadTraining}/>}</section>;
   return (
     <section className={`schedule-single-view ${mode}-page`} aria-label={mode === "calendar" ? "Team calendar" : "Fixture schedule"}>
+      {mode==='calendar'&&<TrainingCalendarAgenda enabled={canReadTraining}/>}
       {mode === "calendar" ? <article className="schedule-panel calendar-panel">
         <div className="calendar-matchday-hero">
           <SelectedFixtureCard fixture={selectedFixture} />
@@ -556,6 +558,7 @@ function sortValue(player: SquadPlayer, key: SortKey, competitiveMatchesPlayed: 
 }
 
 export type ProjectGmClientProps = {
+  canReadTraining?: boolean;
   canWriteSquadDepth: boolean;
   squad: readonly SquadPlayer[];
   squadDepth: SquadDepth;
@@ -565,7 +568,7 @@ export type ProjectGmClientProps = {
   competition: Competition | null;
 };
 
-export default function ProjectGmClient({ canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
+export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
   const workspace=useClubWorkspace();
   const clubName=workspace?.clubName??'Club';
   const [activeView, setActiveView] = useState<AppView>("squad");
@@ -868,7 +871,7 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
 
             <footer className="data-disclaimer"><Database size={15} /><span>Public-source snapshot · {squadSeason.label}. Unknown salary, rating and form remain — until source-supported data is added.</span></footer>
             </>}
-          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? (competition?<CompetitionView competition={competition} competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtureSource={fixtureSource} squad={squad} />:<section><h1>Competitions</h1><p>No competition context recorded for this club season.</p></section>) : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} />}
+          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? (competition?<CompetitionView competition={competition} competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtureSource={fixtureSource} squad={squad} />:<section><h1>Competitions</h1><p>No competition context recorded for this club season.</p></section>) : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} canReadTraining={canReadTraining} />}
         </div>
       </section>
 
@@ -877,7 +880,7 @@ export default function ProjectGmClient({ canWriteSquadDepth, competition, squad
           {selectedPlayer ? (
             <>
               <SheetHeader className="record-header">
-                <div className="record-kicker"><span>PLAYER PROFILE / {squadSeason.label}</span><StatusBadge status={selectedPlayer.squadDataStatus} /><a href={'/scouting?player='+encodeURIComponent(selectedPlayer.id)}>Scouting / Recruitment</a></div>
+                <div className="record-kicker"><span>PLAYER PROFILE / {squadSeason.label}</span><StatusBadge status={selectedPlayer.squadDataStatus} /><a href={'/scouting?player='+encodeURIComponent(selectedPlayer.id)}>Scouting / Recruitment</a><a href={'/training?player='+encodeURIComponent(selectedPlayer.id)}>Training participation</a></div>
                 <div className="record-hero">
                   <PlayerPortrait player={selectedPlayer} large />
                   <div className="record-identity"><span className="record-number">#{selectedPlayer.shirtNumber ?? "—"}</span><SheetTitle>{selectedPlayer.name}</SheetTitle><SheetDescription>{selectedPlayer.id}</SheetDescription><div className="identity-chips"><span>{selectedPlayer.positionCode ?? "UNMAPPED"}</span><span>{selectedPlayer.nationality}</span><span>{getAge(selectedPlayer.dateOfBirth,squadSeason.cutoff) ?? "—"} YRS</span></div></div>

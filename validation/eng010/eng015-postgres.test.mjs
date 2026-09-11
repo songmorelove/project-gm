@@ -6,7 +6,7 @@ const root=new URL('../../supabase/',import.meta.url);
 test('ENG015 PostgreSQL owner isolation, snapshots, atomic save, revisions, evidence and canonical preservation',async()=>{
  const db=new PGlite();try{
  await db.exec("create role anon;create role authenticated;create role service_role;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid$$;grant usage on schema auth to authenticated,anon;grant execute on function auth.uid() to authenticated,anon;create schema storage;create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]);create table storage.objects(id uuid primary key,name text,bucket_id text references storage.buckets(id));create function storage.foldername(name text) returns text[] language sql immutable as $$select (string_to_array(name,'/'))[1:array_length(string_to_array(name,'/'),1)-1]$$;");
- const files=(await readdir(new URL('migrations/',root))).filter(f=>/^\d+_.*\.sql$/.test(f)).sort();assert.equal(files.length,18);
+ const files=(await readdir(new URL('migrations/',root))).filter(f=>/^\d+_.*\.sql$/.test(f)).sort();assert.equal(files.length,19);
  for(const f of files){
   const signature=async()=>(await db.query("select p.proname,p.prosrc,p.prosecdef,p.proconfig,p.proacl,p.proowner,p.proargtypes::text from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' order by p.proname,p.oid")).rows;
   const corrective=f.includes('eng015_opponent_conflict_pt409');const before=corrective?await signature():null;

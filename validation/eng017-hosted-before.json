@@ -1,0 +1,624 @@
+{
+  "project": "fkfzuvuiqlvioamcnyqe",
+  "security": {
+    "rls": [
+      {
+        "rls": true,
+        "table": "project_gm_club_aliases"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_club_details"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_club_memberships"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_clubs"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_competition_details"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_competition_edition_details"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_competition_groups"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_competition_participants"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_competition_seasons"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_competition_stages"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_competitions"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_contracts"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_countries"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_fixture_import_runs"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_fixture_plan_phases"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_fixture_plan_roster"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_fixture_tactical_plans"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_football_operations_events"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_football_seasons"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_foundation_evidence"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_group_memberships"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_import_runs"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_matches"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_opponent_knowledge"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_opponent_reports"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_participant_evidence"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_permissions"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_player_alias_evidence"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_player_aliases"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_player_fact_evidence"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_player_membership_evidence"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_player_observations"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_player_position_evidence"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_player_positions"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_player_source_identities"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_players"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_positions"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_recruitment_cases"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_role_assignments"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_role_permissions"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_roles"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_scouting_observations"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_scouting_reports"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_scouting_watchlist"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_seasons"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_source_identity_policies"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_source_records"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_squad_depth_charts"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_squad_depth_entries"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_squad_memberships"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_tactic_phases"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_tactic_roster"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_tactic_slot_templates"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_tactical_board_frames"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_tactical_board_objects"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_tactical_boards"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_tactics"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_training_participation"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_training_session_blocks"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_training_sessions"
+      },
+      {
+        "rls": true,
+        "table": "project_gm_users"
+      }
+    ],
+    "auth": "14dba1015932f3bfb552ff9f28d04896",
+    "tables": [
+      "project_gm_club_aliases",
+      "project_gm_club_details",
+      "project_gm_club_memberships",
+      "project_gm_clubs",
+      "project_gm_competition_details",
+      "project_gm_competition_edition_details",
+      "project_gm_competition_groups",
+      "project_gm_competition_participants",
+      "project_gm_competition_seasons",
+      "project_gm_competition_stages",
+      "project_gm_competitions",
+      "project_gm_contracts",
+      "project_gm_countries",
+      "project_gm_fixture_import_runs",
+      "project_gm_fixture_plan_phases",
+      "project_gm_fixture_plan_roster",
+      "project_gm_fixture_tactical_plans",
+      "project_gm_football_operations_events",
+      "project_gm_football_seasons",
+      "project_gm_foundation_evidence",
+      "project_gm_group_memberships",
+      "project_gm_import_runs",
+      "project_gm_matches",
+      "project_gm_opponent_knowledge",
+      "project_gm_opponent_reports",
+      "project_gm_participant_evidence",
+      "project_gm_permissions",
+      "project_gm_player_alias_evidence",
+      "project_gm_player_aliases",
+      "project_gm_player_fact_evidence",
+      "project_gm_player_membership_evidence",
+      "project_gm_player_observations",
+      "project_gm_player_position_evidence",
+      "project_gm_player_positions",
+      "project_gm_player_source_identities",
+      "project_gm_players",
+      "project_gm_positions",
+      "project_gm_recruitment_cases",
+      "project_gm_role_assignments",
+      "project_gm_role_permissions",
+      "project_gm_roles",
+      "project_gm_scouting_observations",
+      "project_gm_scouting_reports",
+      "project_gm_scouting_watchlist",
+      "project_gm_seasons",
+      "project_gm_source_identity_policies",
+      "project_gm_source_records",
+      "project_gm_squad_depth_charts",
+      "project_gm_squad_depth_entries",
+      "project_gm_squad_memberships",
+      "project_gm_tactic_phases",
+      "project_gm_tactic_roster",
+      "project_gm_tactic_slot_templates",
+      "project_gm_tactical_board_frames",
+      "project_gm_tactical_board_objects",
+      "project_gm_tactical_boards",
+      "project_gm_tactics",
+      "project_gm_training_participation",
+      "project_gm_training_session_blocks",
+      "project_gm_training_sessions",
+      "project_gm_users"
+    ],
+    "otherAuth": "454481a7a36624340f46062882f7ea76",
+    "identities": "99eef0bf852305889efc9869f94fb977"
+  },
+  "tables": [
+    {
+      "table_name": "project_gm_club_aliases",
+      "count": 102,
+      "hash": "47f1fad1cb245c0ddca153958acbded9"
+    },
+    {
+      "table_name": "project_gm_club_details",
+      "count": 102,
+      "hash": "f73cdc1a680d2455173fa9dc85fc0fbe"
+    },
+    {
+      "table_name": "project_gm_club_memberships",
+      "count": 2,
+      "hash": "8393067a7ffd96f46aab84e6b1b5d03e"
+    },
+    {
+      "table_name": "project_gm_clubs",
+      "count": 103,
+      "hash": "306a2869646dd8b42865c8beb6588b77"
+    },
+    {
+      "table_name": "project_gm_competition_details",
+      "count": 3,
+      "hash": "01094b02d4d758e0e53bbf73a34b3630"
+    },
+    {
+      "table_name": "project_gm_competition_edition_details",
+      "count": 3,
+      "hash": "2e33dbbf3cdc342ada8730a75700ff04"
+    },
+    {
+      "table_name": "project_gm_competition_groups",
+      "count": 8,
+      "hash": "fe506a9f5e9cf9e422b075d4a36b2637"
+    },
+    {
+      "table_name": "project_gm_competition_participants",
+      "count": 103,
+      "hash": "29a1ab250e1be95162285f6fbcf88bc4"
+    },
+    {
+      "table_name": "project_gm_competition_seasons",
+      "count": 3,
+      "hash": "a1f71dcaf33b3cb93bb1752e3a27c84a"
+    },
+    {
+      "table_name": "project_gm_competition_stages",
+      "count": 7,
+      "hash": "794d15bf15611569aa861483858911a7"
+    },
+    {
+      "table_name": "project_gm_competitions",
+      "count": 3,
+      "hash": "eaf705c61ed2408f454f006e7be6df34"
+    },
+    {
+      "table_name": "project_gm_contracts",
+      "count": 30,
+      "hash": "0e555d52e64673fa5406b8678eb5f754"
+    },
+    {
+      "table_name": "project_gm_countries",
+      "count": 1,
+      "hash": "8ec66580a8719eefadf51eea1c5aaef2"
+    },
+    {
+      "table_name": "project_gm_fixture_import_runs",
+      "count": 1,
+      "hash": "059dd11077599b4c2f9734d27f0e83b5"
+    },
+    {
+      "table_name": "project_gm_fixture_plan_phases",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_fixture_plan_roster",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_fixture_tactical_plans",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_football_operations_events",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_football_seasons",
+      "count": 1,
+      "hash": "0e3a1ae782ce2d501190e37e3db94132"
+    },
+    {
+      "table_name": "project_gm_foundation_evidence",
+      "count": 105,
+      "hash": "8aa441f21675c36c1f98d7a459bbfca4"
+    },
+    {
+      "table_name": "project_gm_group_memberships",
+      "count": 69,
+      "hash": "b5843d92458f37345bac86fb92f4311d"
+    },
+    {
+      "table_name": "project_gm_import_runs",
+      "count": 1,
+      "hash": "f4a2d9650b618dbb7a79b6290f5b5e72"
+    },
+    {
+      "table_name": "project_gm_matches",
+      "count": 17,
+      "hash": "da48b533593ad6b6d615a3bda19c2d06"
+    },
+    {
+      "table_name": "project_gm_opponent_knowledge",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_opponent_reports",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_participant_evidence",
+      "count": 102,
+      "hash": "a1c60649ebdc9317e006180becd5af1e"
+    },
+    {
+      "table_name": "project_gm_permissions",
+      "count": 18,
+      "hash": "93fa552a2c0d72ca67abc6736570a885"
+    },
+    {
+      "table_name": "project_gm_player_alias_evidence",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_aliases",
+      "count": 17,
+      "hash": "e7315c1775fa595880cca062965b3472"
+    },
+    {
+      "table_name": "project_gm_player_fact_evidence",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_membership_evidence",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_observations",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_position_evidence",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_positions",
+      "count": 30,
+      "hash": "4c6f97a51632a449df9917b47d5a4d0d"
+    },
+    {
+      "table_name": "project_gm_player_source_identities",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_players",
+      "count": 30,
+      "hash": "f8bd398f1e23fcbd4cd3a7850eb94554"
+    },
+    {
+      "table_name": "project_gm_positions",
+      "count": 9,
+      "hash": "e406c1a1a578c03a2c8827018c68f551"
+    },
+    {
+      "table_name": "project_gm_recruitment_cases",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_role_assignments",
+      "count": 2,
+      "hash": "66362bf6a6e748b8e445d06d72175cdc"
+    },
+    {
+      "table_name": "project_gm_role_permissions",
+      "count": 35,
+      "hash": "35d984b60f6ad255c1439dbd53565c2a"
+    },
+    {
+      "table_name": "project_gm_roles",
+      "count": 16,
+      "hash": "092895a3f255fa1602e2690c2ced7a44"
+    },
+    {
+      "table_name": "project_gm_scouting_observations",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_scouting_reports",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_scouting_watchlist",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_seasons",
+      "count": 1,
+      "hash": "14e5ec074cac09ca72a9c62931618d46"
+    },
+    {
+      "table_name": "project_gm_source_identity_policies",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_source_records",
+      "count": 20,
+      "hash": "edaadcf919db7a503c94b6162f5b675d"
+    },
+    {
+      "table_name": "project_gm_squad_depth_charts",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_squad_depth_entries",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_squad_memberships",
+      "count": 30,
+      "hash": "b0a389e70e4f89dd8091a16aa026a222"
+    },
+    {
+      "table_name": "project_gm_tactic_phases",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactic_roster",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactic_slot_templates",
+      "count": 66,
+      "hash": "0ca5193217fed42339b17ad33304f86b"
+    },
+    {
+      "table_name": "project_gm_tactical_board_frames",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactical_board_objects",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactical_boards",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactics",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_training_participation",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_training_session_blocks",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_training_sessions",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_users",
+      "count": 4,
+      "hash": "ad6a34501c1144e92b07a5a0f3f7307a"
+    }
+  ]
+}

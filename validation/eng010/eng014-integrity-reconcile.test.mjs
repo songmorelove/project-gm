@@ -15,7 +15,7 @@ test('ENG014 additive correction: full ordered chain, missing integrity, guarded
  create table storage.objects(id uuid primary key,name text,bucket_id text references storage.buckets(id));
  create function storage.foldername(name text) returns text[] language sql immutable as $$select (string_to_array(name,'/'))[1:array_length(string_to_array(name,'/'),1)-1]$$;`);
  const files=(await readdir(new URL('supabase/migrations/',root))).filter(f=>/^\d+_.*\.sql$/.test(f)).sort();
- assert.equal(files.length,18);assert.ok(files.every(f=>!f.includes('rollback')));
+ assert.equal(files.length,19);assert.ok(files.every(f=>!f.includes('rollback')));
  for(const f of files)await db.exec(await read('supabase/migrations/'+f));
  const snapshot=async()=>(await db.query(await read('validation/eng010/migration-data-signature.sql'))).rows;
  const before=await snapshot();
