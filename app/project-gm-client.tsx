@@ -17,8 +17,6 @@ import {
   ChevronsUpDown,
   Clock3,
   Database,
-  Footprints,
-  ImageOff,
   LayoutGrid,
   MapPin,
   ShieldCheck,
@@ -28,13 +26,6 @@ import {
   UsersRound,
 } from "lucide-react";
 
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
 import {
   Table,
   TableBody,
@@ -53,7 +44,8 @@ import type {
   SquadDepth,
   SquadSeason,
 } from "@/application/contracts";
-import { SquadDepthView } from "./squad-depth";
+import { SquadPlanner } from "./squad-planner";
+import "./ux001.css";
 import { TacticsView } from "./tactics";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
@@ -153,7 +145,7 @@ function PlayerPortrait({ player, large = false }: { player: SquadPlayer; large?
   return (
     <div className={large ? "portrait-placeholder large" : "portrait-placeholder"} aria-label={`${player.name} portrait placeholder`}>
       {large ? <><span className="portrait-position">{player.positionCode ?? "—"}</span><strong>{initials(player.name)}</strong></> : <span>{initials(player.name)}</span>}
-      {large ? <small><ImageOff size={13} /> VERIFIED PHOTO PENDING</small> : null}
+
     </div>
   );
 }
@@ -718,6 +710,7 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
     if (suppressPlayerClickRef.current) return;
     setSelectedPlayer(player);
     window.history.pushState(null, "", `#squad/${player.id}`);
+    window.dispatchEvent(new Event('hashchange'));
   }
 
   function changeView(view: AppView) {
@@ -729,8 +722,8 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
 
   function closePlayer() {
     setSelectedPlayer(null);
-    if (window.location.hash.includes("/PLY_")) window.history.back();
-    else window.history.replaceState(null, "", "#squad");
+    window.history.replaceState(null, "", "#squad");
+    window.dispatchEvent(new Event('hashchange'));
   }
 
   return (
@@ -763,15 +756,15 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
           {navItems.map((item) => <button className={item.view === activeView ? "active" : ""} disabled={!item.view} key={item.label} onClick={() => item.view && changeView(item.view)} type="button">{item.label}</button>)}
         </div></>}
 
-        <div className="workspace-body">
+        <div className="workspace-body" hidden={Boolean(selectedPlayer)}>
           {activeView === "squad" ? <>
-            <header className="gm-squad-heading">{squadSurface === "list" ? <h1>Squad</h1> : <p className="gm-page-heading">Squad</p>}<p>{clubName} · {squadSeason.label} · Canonical player facts</p></header>
+            <header className="gm-squad-heading">{squadSurface === "list" ? <h1>Squad</h1> : <p className="gm-page-heading">Squad</p>}<p>{clubName} · {squadSeason.label}</p></header>
             <div className="squad-surface-switch" role="group" aria-label="Squad view">
               <button className={squadSurface === "list" ? "active" : ""} onClick={() => setSquadSurface("list")} type="button">Squad list</button>
-              <button className={squadSurface === "depth" ? "active" : ""} onClick={() => setSquadSurface("depth")} type="button">Squad depth</button>
+              <button className={squadSurface === "depth" ? "active" : ""} onClick={() => setSquadSurface("depth")} type="button">Squad planner</button>
             </div>
             {squadSurface === "depth" ? (
-              <SquadDepthView
+              <SquadPlanner
                 canWrite={canWriteSquadDepth}
                 depth={squadDepth}
                 onOpenPlayer={(playerId) => {
@@ -813,6 +806,10 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
               onPointerDown={startTableDrag}
               onPointerMove={moveTableDrag}
               onPointerUp={finishTableDrag}
+              role="region"
+              aria-label="Squad columns"
+              tabIndex={0}
+              onKeyDown={event=>{if(event.target===event.currentTarget&&["ArrowLeft","ArrowRight"].includes(event.key)){event.preventDefault();getTableScroller()?.scrollBy({left:event.key==="ArrowRight"?120:-120});}}}
               ref={tableScrollRef}
             >
               <Table className="squad-table">
@@ -843,10 +840,10 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
                     const assists = getStat(player, "assists", squadSeason.competitiveMatchesPlayed);
                     return (
                       <TableRow className="player-row" key={player.id} onClick={() => openPlayer(player)} onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelectedPlayer(player); }
+                        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openPlayer(player); }
                       }} tabIndex={0}>
                         <TableCell className="shirt-number sticky-number">{player.shirtNumber ?? "—"}</TableCell>
-                        <TableCell className="sticky-player"><div className="player-cell"><PlayerPortrait player={player} /><div><strong>{player.name}</strong><span>{player.id}</span></div></div></TableCell>
+                        <TableCell className="sticky-player"><div className="player-cell"><PlayerPortrait player={player} /><div><strong>{player.name}</strong></div></div></TableCell>
                         <TableCell><span className={player.positionCode ? "position-chip" : "position-chip unknown"}>{player.positionCode ?? "—"}</span></TableCell>
                         <TableCell>{player.nationality}</TableCell>
                         <TableCell>{getAge(player.dateOfBirth,squadSeason.cutoff) ?? "—"}</TableCell>
@@ -877,70 +874,33 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
         </div>
       </section>
 
-      <Sheet open={Boolean(selectedPlayer)} onOpenChange={(open) => !open && closePlayer()}>
-        <SheetContent className="record-sheet">
-          {selectedPlayer ? (
-            <>
-              <SheetHeader className="record-header">
-                <div className="record-kicker"><span>PLAYER PROFILE / {squadSeason.label}</span><StatusBadge status={selectedPlayer.squadDataStatus} /><a href={'/scouting?player='+encodeURIComponent(selectedPlayer.id)}>Scouting / Recruitment</a><a href={'/training?player='+encodeURIComponent(selectedPlayer.id)}>Training participation</a></div>
-                <div className="record-hero">
-                  <PlayerPortrait player={selectedPlayer} large />
-                  <div className="record-identity"><span className="record-number">#{selectedPlayer.shirtNumber ?? "—"}</span><SheetTitle>{selectedPlayer.name}</SheetTitle><SheetDescription>{selectedPlayer.id}</SheetDescription><div className="identity-chips"><span>{selectedPlayer.positionCode ?? "UNMAPPED"}</span><span>{selectedPlayer.nationality}</span><span>{getAge(selectedPlayer.dateOfBirth,squadSeason.cutoff) ?? "—"} YRS</span></div></div>
-                </div>
-              </SheetHeader>
-
-              <div className="record-body">
-                <section className="season-stat-section">
-                  <div className="section-heading"><div><BarChart3 size={16} /><h3>Season performance</h3></div><span>AS OF {squadSeason.cutoff.toUpperCase()}</span></div>
-                  <div className="performance-grid">
-                    <article><span>APPEARANCES</span><strong>{getStat(selectedPlayer, "appearances", squadSeason.competitiveMatchesPlayed) ?? "—"}</strong></article>
-                    <article><span>AS SUBSTITUTE</span><strong>{getStat(selectedPlayer, "substituteAppearances", squadSeason.competitiveMatchesPlayed) ?? "—"}</strong></article>
-                    <article><span>GOALS</span><strong>{getStat(selectedPlayer, "goals", squadSeason.competitiveMatchesPlayed) ?? "—"}</strong></article>
-                    <article><span>ASSISTS</span><strong>{getStat(selectedPlayer, "assists", squadSeason.competitiveMatchesPlayed) ?? "—"}</strong></article>
-                    <article><span>AVG RATING</span><strong>{selectedPlayer.averageRating?.toFixed(2) ?? "—"}</strong></article>
-                  </div>
-                  <div className="detail-form-row"><span>FORM · LAST 5</span><div className="form-strip large">{Array.from({ length: 5 }, (_, index) => {
-                    const rating = selectedPlayer.recentForm?.[index];
-                    return <i className={rating == null ? "empty" : ""} key={index}>{rating?.toFixed(1) ?? "—"}</i>;
-                  })}</div></div>
-                </section>
-
-                <div className="record-columns">
-                  <section>
-                    <div className="section-heading"><div><UserRound size={16} /><h3>Player information</h3></div></div>
-                    <ValueLine label="Position" value={selectedPlayer.positionCode ?? "Unknown"} status={selectedPlayer.positionStatus} />
-                    <ValueLine label="Source position" value={selectedPlayer.sourcePosition} />
-                    <ValueLine label="Nationality" value={[selectedPlayer.nationality, selectedPlayer.secondNationality].filter(Boolean).join(" / ")} />
-                    <ValueLine label="Date of birth" value={formatDate(selectedPlayer.dateOfBirth)} />
-                    <ValueLine label="Height" value={selectedPlayer.heightCm ? `${selectedPlayer.heightCm} cm` : "Unknown"} />
-                    <ValueLine label="Preferred foot" value={selectedPlayer.preferredFoot} />
-                  </section>
-                  <section>
-                    <div className="section-heading"><div><CalendarDays size={16} /><h3>Squad & contract</h3></div></div>
-                    <ValueLine label="Shirt number" value={selectedPlayer.shirtNumber?.toString() ?? "Unknown"} status={selectedPlayer.shirtNumberStatus} />
-                    <ValueLine label="Joined" value={formatDate(selectedPlayer.joinDate)} />
-                    <ValueLine label="Contract expires" value={formatDate(selectedPlayer.contractEnd)} status={selectedPlayer.contractDataStatus} />
-                    <ValueLine label="Salary" value={formatSalary(selectedPlayer.salary)} />
-                    <ValueLine label="Loan status" value={selectedPlayer.loanStatus} />
-                    <ValueLine label="Parent club" value={selectedPlayer.parentClub ?? "Unknown"} />
-                  </section>
-                </div>
-
-                {selectedPlayer.aliases.length ? <section><div className="section-heading"><div><Footprints size={16} /><h3>Known aliases</h3></div></div><div className="alias-list">{selectedPlayer.aliases.map((alias) => <span key={alias}>{alias}</span>)}</div></section> : null}
-
-                <section>
-                  <div className="section-heading"><div><ShieldCheck size={16} /><h3>Source lineage</h3></div></div>
-                  <div className="source-grid">
-                    <article className="source-card"><div><span>Current squad</span><strong>{selectedPlayer.squadSourceName ?? "Unknown"}</strong></div>{selectedPlayer.squadSourceUrl ? <a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a> : null}</article>
-                    <article className="source-card contract-source"><div><span>Contract</span><strong>{selectedPlayer.contractSourceName ?? "Unknown"}</strong></div>{selectedPlayer.contractSourceUrl ? <a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a> : null}</article>
-                    <article className="source-card stats-source"><div><span>Season statistics</span><strong>{squadSeason.statsSourceName}</strong></div><a href={squadSeason.statsSourceUrl} target="_blank" rel="noreferrer">Open source <ArrowUpRight size={14} /></a></article>
-                  </div>
-                </section>
-              </div>
-            </>
-          ) : null}
-        </SheetContent>
-      </Sheet>
+      {selectedPlayer && <section className="player-dossier" aria-label="Player profile">
+        <button className="dossier-back" autoFocus onClick={closePlayer}>← Back to Squad {squadSurface==="depth"?"Planner":"List"}</button>
+        <header className="dossier-header">
+          <PlayerPortrait player={selectedPlayer} large />
+          <div><p>{clubName} · {squadSeason.label} · #{selectedPlayer.shirtNumber??"—"}</p><h1>{selectedPlayer.name}</h1><p>{selectedPlayer.positionCode??"Unknown position"} · {selectedPlayer.nationality||"Unknown nationality"} · {getAge(selectedPlayer.dateOfBirth,squadSeason.cutoff)??"—"} years</p></div>
+          <details className="dossier-actions"><summary>Player actions</summary><a href={"/scouting?player="+encodeURIComponent(selectedPlayer.id)}>Scouting / Recruitment</a><a href={"/training?player="+encodeURIComponent(selectedPlayer.id)}>Training participation</a></details>
+        </header>
+        <section className="dossier-season"><h2>Current season · {squadSeason.label}</h2><dl>
+          <div><dt>Appearances</dt><dd>{getStat(selectedPlayer,"appearances",squadSeason.competitiveMatchesPlayed)??"—"}</dd></div>
+          <div><dt>Goals</dt><dd>{getStat(selectedPlayer,"goals",squadSeason.competitiveMatchesPlayed)??"—"}</dd></div>
+          <div><dt>Assists</dt><dd>{getStat(selectedPlayer,"assists",squadSeason.competitiveMatchesPlayed)??"—"}</dd></div>
+          <div><dt>Average rating</dt><dd>{selectedPlayer.averageRating?.toFixed(2)??"—"}</dd></div>
+        </dl><p>As of {squadSeason.cutoff}. Unavailable statistics remain —.</p></section>
+        <div className="dossier-grid"><section><h2>Player information</h2>
+          <ValueLine label="Position" value={selectedPlayer.positionCode??"Unknown"} />
+          <ValueLine label="Nationality" value={[selectedPlayer.nationality,selectedPlayer.secondNationality].filter(Boolean).join(" / ")||"Unknown"} />
+          <ValueLine label="Date of birth" value={formatDate(selectedPlayer.dateOfBirth)} />
+          <ValueLine label="Height" value={selectedPlayer.heightCm?selectedPlayer.heightCm+" cm":"Unknown"} />
+          <ValueLine label="Preferred foot" value={selectedPlayer.preferredFoot||"Unknown"} />
+        </section><section><h2>Squad & contract</h2>
+          <ValueLine label="Shirt number" value={String(selectedPlayer.shirtNumber??"Unknown")} />
+          <ValueLine label="Joined" value={formatDate(selectedPlayer.joinDate)} />
+          <ValueLine label="Contract expires" value={formatDate(selectedPlayer.contractEnd)} status={selectedPlayer.contractDataStatus} />
+          <ValueLine label="Loan status" value={selectedPlayer.loanStatus||"Unknown"} />
+        </section></div>
+        <details className="dossier-sources"><summary>Data sources</summary><p>Squad: {selectedPlayer.squadSourceName??"Unknown"} {selectedPlayer.squadSourceUrl&&<a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">View source</a>}</p><p>Contract: {selectedPlayer.contractSourceName??"Unknown"} {selectedPlayer.contractSourceUrl&&<a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">View source</a>}</p></details>
+      </section>}
     </main>
   );
 }

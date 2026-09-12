@@ -27,7 +27,7 @@ test('UX000 local desktop/mobile shell, read-only affordances, compact discovery
   });
   const capture=async name=>{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' overflow');
-   assert.equal(await page.locator('h1').count(),1,name+' page H1');
+   assert.equal(await page.locator('h1:visible').count(),1,name+' page H1');
    if(['squad','depth','calendar','match-centre','opponent','403','404'].includes(name))await page.screenshot({path:root+`/work/ux000b-evidence/${width}-${name}.png`,fullPage:true,animations:'disabled'});
   };
   const reader=async()=>{for(const b of await page.getByRole('button',{name:/^(Save|Create|New |Delete|Edit depth)/i}).all())assert.equal(await b.isEnabled(),false,'reader write affordance');};
@@ -38,8 +38,8 @@ test('UX000 local desktop/mobile shell, read-only affordances, compact discovery
   if(width===390)assert.ok(chrome<=140,'mobile shell '+chrome+'px exceeds 140px');
   if(width===390)assert.ok(await page.locator('.gm-sidebar nav').evaluate(n=>[...n.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect(),v=n.getBoundingClientRect();return r.left>=v.left&&r.right<=v.right;}).length)>=2,'neighboring mobile modules visible');
   console.log(JSON.stringify({width,shellBottom:chrome}));
-  await page.getByText(squad[1].name,{exact:true}).first().click();await page.getByRole('dialog').waitFor();assert.equal(await page.getByRole('dialog').getByRole('button',{name:'Close',exact:true}).count(),1);await capture('profile');await page.keyboard.press('Escape');
-  await page.getByRole('button',{name:'Squad depth',exact:true}).click();assert.equal(await page.getByRole('button',{name:/^Move .* (up|down)$/}).count(),0);await reader();await capture('depth');
+  await page.getByText(squad[1].name,{exact:true}).first().click();await page.getByRole('region',{name:'Player profile',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'← Back to Squad List',exact:true}).count(),1);await capture('profile');await page.getByRole('button',{name:'← Back to Squad List',exact:true}).click();
+  await page.getByRole('button',{name:'Squad planner',exact:true}).click();await page.getByText('Saved factual depth ordering',{exact:true}).click();assert.equal(await page.getByRole('button',{name:/^Move .* (up|down)$/}).count(),0);await reader();await capture('depth');
   for(const name of ['calendar','fixtures','competitions']){await page.getByRole('navigation',{name:'Primary navigation',exact:true}).getByRole('link',{name:new RegExp('^'+name+'$','i')}).click();await page.locator('.'+name+'-page, .competition-view').first().waitFor();await capture(name);}
   await go('/tactics');await page.getByText('Read only. Browse tactical phases and saved player placements.').waitFor();assert.equal(await page.getByRole('button',{name:'SAVE TACTIC',exact:true}).count(),0);await capture('tactics');
   await reader();assert.equal(await page.getByRole('button',{name:/05 Possession Lost/}).isEnabled(),true);

@@ -77,11 +77,12 @@ test("ENG-010 desktop/mobile Tactics interactions, reload, cancel and prior surf
       await nav.getByRole("button",{name:/Squad/i}).click();
       assert.equal(await page.locator(".player-row").count(),30);
       await page.locator(".player-row").first().click();
-      await page.getByRole("dialog").waitFor();
+      await page.getByRole("region",{name:"Player profile",exact:true}).waitFor();
       assert.equal(await overflow(),false,"Player Profile overflow");
-      await page.keyboard.press("Escape");
-      await page.getByRole("dialog").waitFor({state:"hidden"});
-      await page.getByRole("button",{name:"Squad depth",exact:true}).click();
+      await page.getByRole("button",{name:"← Back to Squad List",exact:true}).click();
+      await page.getByRole("region",{name:"Player profile",exact:true}).waitFor({state:"hidden"});
+      await page.getByRole("button",{name:"Squad planner",exact:true}).click();
+      await page.getByText("Saved factual depth ordering",{exact:true}).click();
       await page.getByText("UNRANKED FACTUAL GROUP").first().waitFor();
       assert.equal(await overflow(),false);
       assert.deepEqual(errors,[]);

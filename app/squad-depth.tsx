@@ -82,7 +82,7 @@ export function SquadDepthView({ canWrite, depth, onOpenPlayer }: SquadDepthView
       <header className="squad-depth-header">
         <div>
           <span className="squad-depth-kicker">SQUAD / {currentDepth.seasonId.replace("SEA_", "").replaceAll("_", "/")}</span>
-          <h1 id="squad-depth-heading">Squad Depth</h1>
+          <h2 id="squad-depth-heading">Saved depth order</h2>
           <a href="/scouting">Search Players for a Squad need</a>
           <p>Verified position availability with staff ordering shown separately.</p>
         </div>
@@ -125,7 +125,7 @@ export function SquadDepthView({ canWrite, depth, onOpenPlayer }: SquadDepthView
                     <span className="depth-avatar" aria-hidden="true">{initials(player.playerName)}</span>
                     <button className="depth-player-identity" onClick={() => onOpenPlayer(player.playerId)} type="button">
                       <strong>{player.playerName}</strong>
-                      <span>#{player.shirtNumber ?? "—"} · {player.playerId}</span>
+                      <span>#{player.shirtNumber ?? "—"}</span>
                     </button>
                     {isEditing ? (
                       <span className="depth-move-controls">
