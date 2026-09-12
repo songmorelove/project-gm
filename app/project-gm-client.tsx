@@ -277,7 +277,7 @@ function ScheduleView({ mode, fixtures, fixtureSource,canReadTraining }: { mode:
   if(!selectedFixture)return <section aria-label={mode==='calendar'?'Team calendar':'Fixture schedule'}><h1>{mode==='calendar'?'Calendar':'Fixtures'}</h1><p>No matches recorded for this club season.</p>{mode==='calendar'&&<TrainingCalendarAgenda enabled={canReadTraining}/>}</section>;
   return (
     <section className={`schedule-single-view ${mode}-page`} aria-label={mode === "calendar" ? "Team calendar" : "Fixture schedule"}>
-      {mode==='calendar'&&<TrainingCalendarAgenda enabled={canReadTraining}/>}
+      {mode==='calendar'&&<><header className="gm-squad-heading"><h1>Calendar</h1></header><TrainingCalendarAgenda enabled={canReadTraining}/></>}
       {mode === "calendar" ? <article className="schedule-panel calendar-panel">
         <div className="calendar-matchday-hero">
           <SelectedFixtureCard fixture={selectedFixture} />
@@ -765,7 +765,7 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
 
         <div className="workspace-body">
           {activeView === "squad" ? <>
-            <header className="gm-squad-heading"><h1>Squad</h1><p>{clubName} · {squadSeason.label} · Canonical player facts</p></header>
+            <header className="gm-squad-heading">{squadSurface === "list" ? <h1>Squad</h1> : <p className="gm-page-heading">Squad</p>}<p>{clubName} · {squadSeason.label} · Canonical player facts</p></header>
             <div className="squad-surface-switch" role="group" aria-label="Squad view">
               <button className={squadSurface === "list" ? "active" : ""} onClick={() => setSquadSurface("list")} type="button">Squad list</button>
               <button className={squadSurface === "depth" ? "active" : ""} onClick={() => setSquadSurface("depth")} type="button">Squad depth</button>

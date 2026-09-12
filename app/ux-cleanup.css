@@ -2,6 +2,10 @@
 html, body { min-height: 100%; background: var(--background); }
 body { min-height: 100vh; display: flow-root; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gm-squad-heading .gm-page-heading { margin: 0; font-size: 28px; font-weight: 750; color: inherit; }
+.tactics-heading .gm-embedded-tactics-heading { margin: 3px 0 2px; font-family: "Arial Narrow", Impact, sans-serif; font-size: 38px; font-weight: 500; letter-spacing: .02em; line-height: 1; }
+.gm-content .match-centre .gm-embedded-tactics-heading { font-family: inherit; font-size: 28px; font-weight: 750; line-height: 1.2; margin: 8px 0; }
 .gm-shell { min-height: 100vh; display: grid; grid-template-columns: 252px minmax(0,1fr); }
 .gm-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 18px; color: white; background: #131416; }
 .gm-sidebar .brand-lockup small { display: block; margin-top: 8px; color: #b7b8bc; }
@@ -56,17 +60,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
 @media(max-width:1100px) { .gm-content .tactics-workspace { grid-template-columns: 1fr; } .gm-content .coaching-pitch-panel { order: -1; } }
 @media(max-width:800px) {
  .gm-shell { display: block; }
- .gm-sidebar { position: static; height: auto; padding: 12px; }
- .gm-sidebar .brand-lockup { padding: 0 0 10px; }
+ .gm-sidebar { position: static; height: auto; padding: 8px 12px; }
+ .gm-sidebar .brand-lockup { padding: 0; border: 0; }
  .gm-sidebar .brand-lockup > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
- .gm-sidebar .brand-lockup small { margin: 0; }
- .gm-sidebar nav { margin-top: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
- .gm-sidebar .nav-item { height: auto; min-height: 40px; padding: 6px; }
+ .gm-sidebar .brand-lockup strong, .gm-sidebar .brand-lockup small { display: none; }
+ .gm-sidebar nav { margin-top: 4px; display: flex; overflow-x: auto; gap: 4px; padding: 3px; }
+ .gm-sidebar .nav-item { width: auto; height: 36px; min-height: 36px; padding: 6px 10px; flex: 0 0 auto; white-space: nowrap; }
  .gm-sidebar .nav-item span { font-size: 12px; }
  .gm-sidebar .nav-item > svg:last-child { display: none; }
- .gm-context { padding: 12px; }
- .gm-context label { flex: 1; }
- .gm-context select { width: 100%; }
+ .gm-context { padding: 6px 12px; gap: 8px; flex-wrap: nowrap; }
+ .gm-context label { flex: 1; display: block; font-size: 12px; }
+ .gm-context select { width: 100%; padding: 4px; font-size: 12px; }
+ .gm-context button { flex: 0 0 auto; font-size: 12px; }
  .gm-empty-grid { grid-template-columns: 1fr; }
  .gm-content .tactical-phase-selector { display: flex; flex-wrap: wrap; overflow: visible; }
  .gm-content .tactical-phase-selector button { flex: 1 1 140px; min-width: 0; }
@@ -84,4 +89,5 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px
  .gm-content .calendar-page .calendar-weekdays, .gm-content .calendar-page .calendar-grid { min-width: 700px; }
  .gm-content .calendar-page { overflow-x: auto; }
  .gm-content :is(.scouting-workspace,.opponent-workspace,.match-centre,.training-workspace) h1 { font-size: 24px; }
+ .gm-content .match-centre .gm-embedded-tactics-heading { font-size: 24px; }
 }

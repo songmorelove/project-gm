@@ -17,9 +17,9 @@ export default async function MatchCentrePage({params}:{params:Promise<{matchId:
     app=await fixturePlanApplication(token,matchId,{selectedWorkspace:cookieStore.get(ACTIVE_CLUB_COOKIE)?.value});
     snapshot=await app.snapshot();
   } catch(error) {
-    if(error instanceof ClubSelectionRequiredError)return <main><h1>Select a club workspace</h1><Link href="/">Choose authorized club</Link></main>;
-    if(error instanceof AuthenticationRequiredError||error instanceof AuthorizationDeniedError)return <main><h1>Access denied</h1><p>Sign in with an account that has access to this club.</p></main>;
-    return <main><h1>Match unavailable</h1><p>Reload or return to Fixtures.</p><Link href="/#fixtures">Fixtures</Link></main>;
+    if(error instanceof ClubSelectionRequiredError)return <main className="gm-message"><h1>Select a club workspace</h1><Link href="/">Choose authorized club</Link></main>;
+    if(error instanceof AuthenticationRequiredError||error instanceof AuthorizationDeniedError)return <main className="gm-message"><h1>Access denied</h1><p>Sign in with an account that has access to this club.</p><Link href="/login">Sign in</Link> <Link href="/">Choose authorized club</Link></main>;
+    return <main className="gm-message"><h1>Match unavailable</h1><p>Reload or return to Fixtures.</p><Link href="/#fixtures">Fixtures</Link></main>;
   }
   return <ClubWorkspaceShell workspace={app.workspace} workspaces={app.workspaces}><MatchCentre {...snapshot}/></ClubWorkspaceShell>;
 }

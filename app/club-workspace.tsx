@@ -2,7 +2,7 @@
 /* Full-document navigation intentionally revalidates workspace/session and preserves the legacy hash router. */
 /* eslint-disable @next/next/no-html-link-for-pages */
 import {boundedFetch as fetch} from '@/application/request';
-import {createContext,useContext,useState,useMemo,useEffect} from 'react';
+import {createContext,useContext,useState,useMemo,useEffect,useRef} from 'react';
 import {UsersRound,CalendarDays,Trophy,LayoutGrid,ClipboardList,Search,ChevronRight} from 'lucide-react';
 import {workspaceKey,type ClubWorkspace} from '@/application/club-context';
 import './ux-cleanup.css';
@@ -28,8 +28,10 @@ export function ClubSwitcher({workspaces,active}:{workspaces:ClubWorkspace[];act
 }
 export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
   const [location,setLocation]=useState('');
+  const navRef=useRef<HTMLElement>(null);
+  useEffect(()=>{if(window.matchMedia('(max-width:800px)').matches)navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({block:'nearest',inline:'nearest'});},[location]);
   useEffect(()=>{const read=()=>setLocation(window.location.pathname+window.location.hash);read();window.addEventListener('hashchange',read);window.addEventListener('popstate',read);return()=>{window.removeEventListener('hashchange',read);window.removeEventListener('popstate',read);};},[]);
   const links=[{href:'/#squad',label:'Squad',icon:UsersRound},{href:'/tactics',label:'Tactics',icon:LayoutGrid},{href:'/#calendar',label:'Calendar',icon:CalendarDays},{href:'/#fixtures',label:'Fixtures',icon:ClipboardList},{href:'/#competitions',label:'Competitions',icon:Trophy},{href:'/training',label:'Training / Operations',icon:CalendarDays},{href:'/scouting',label:'Scouting / Recruitment',icon:Search}];
   const current=location.startsWith('/matches')||location.startsWith('/opponents')?'/#fixtures':location==='/'?'/#squad':location;
-  return <WorkspaceContext.Provider value={workspace}><div className="gm-shell"><aside className="gm-sidebar"><div className="brand-lockup"><div><p>PROJECT GM</p><strong>{workspace.clubName}</strong><small>{workspace.seasonLabel}</small></div></div><nav aria-label="Primary navigation">{links.map(({href,label,icon:Icon})=><a key={href} href={href} aria-current={current.startsWith(href)?'page':undefined} className={current.startsWith(href)?'nav-item active':'nav-item'}><Icon size={17}/><span>{label}</span><ChevronRight size={15}/></a>)}</nav></aside><div className="gm-content"><ClubSwitcher active={workspace} workspaces={workspaces}/>{children}</div></div></WorkspaceContext.Provider>;
+  return <WorkspaceContext.Provider value={workspace}><div className="gm-shell"><aside className="gm-sidebar"><div className="brand-lockup"><div><p>PROJECT GM</p><strong>{workspace.clubName}</strong><small>{workspace.seasonLabel}</small></div></div><nav ref={navRef} aria-label="Primary navigation">{links.map(({href,label,icon:Icon})=><a key={href} href={href} aria-current={current.startsWith(href)?'page':undefined} className={current.startsWith(href)?'nav-item active':'nav-item'}><Icon size={17}/><span>{label}</span><ChevronRight size={15}/></a>)}</nav></aside><div className="gm-content"><ClubSwitcher active={workspace} workspaces={workspaces}/>{children}</div></div></WorkspaceContext.Provider>;
 }

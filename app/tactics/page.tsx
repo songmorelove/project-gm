@@ -19,9 +19,9 @@ export default async function MasterTacticsPage() {
     app=await masterTacticsApplication(token,options);
     squad = await loadMasterTacticsSquad(token,options);
   } catch (error) {
-    if(error instanceof ClubSelectionRequiredError)return <main><h1>Select a club workspace</h1><Link href="/">Choose authorized club</Link></main>;
+    if(error instanceof ClubSelectionRequiredError)return <main className="gm-message"><h1>Select a club workspace</h1><Link href="/">Choose authorized club</Link></main>;
     if (error instanceof AuthenticationRequiredError || error instanceof AuthorizationDeniedError) {
-      return <main><h1>Access denied</h1><p>Sign in with an account that has access to this club.</p><Link href="/">Choose authorized club</Link></main>;
+      return <main className="gm-message"><h1>Access denied</h1><p>Sign in with an account that has access to this club.</p><Link href="/">Choose authorized club</Link></main>;
     }
     throw error;
   }

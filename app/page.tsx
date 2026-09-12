@@ -20,7 +20,7 @@ export default async function Home() {
   } catch (error) {
     if(error instanceof ClubSelectionRequiredError || error instanceof AuthorizationDeniedError){
       const workspaces=await listClubWorkspaces(accessToken);
-      return <main className="gm-message"><h1>{workspaces.length?'Select a club workspace':'No authorized workspace'}</h1><ClubSwitcher workspaces={workspaces}/></main>;
+      return <main className="gm-message"><h1>{workspaces.length?'Select a club workspace':'No authorized workspace'}</h1><ClubSwitcher workspaces={workspaces}/><a href="/login">Sign in with another account</a></main>;
     }
     if (error instanceof AuthenticationRequiredError) {
       return (

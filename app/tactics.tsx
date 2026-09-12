@@ -359,7 +359,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
         {fixturePersistence && <span>Internal fixture preparation · Revision {selectedTactic?.revision || "unsaved"} · Not an official lineup</span>}
       </div>
       <header className="tactics-heading">
-        <div><span>COACHING</span><h1>{fixturePersistence ? "FIXTURE TACTICAL PLAN" : "TACTICS"}</h1><p>{workspace ? `${workspace.clubName} · ${workspace.seasonLabel}` : 'Internal coaching workspace'}</p></div>
+        <div><span>COACHING</span>{fixturePersistence ? <h2 className="gm-embedded-tactics-heading">FIXTURE TACTICAL PLAN</h2> : <h1>TACTICS</h1>}<p>{workspace ? `${workspace.clubName} · ${workspace.seasonLabel}` : 'Internal coaching workspace'}</p></div>
         <div className="master-tactic-meta">
           <label><span>TACTIC NAME</span><input disabled={!canWrite || busy} aria-label="Tactic name" onChange={(event) => { setTacticName(event.target.value); setSaveFeedback("idle"); }} value={tacticName} /></label>
           <div><span>BASE FORMATION</span><strong>{baseFormation}</strong></div>
