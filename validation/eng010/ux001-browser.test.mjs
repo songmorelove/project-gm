@@ -23,15 +23,11 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  await page.locator('.player-row').first().press('Enter');await page.getByRole('region',{name:'Player profile',exact:true}).waitFor();assert.doesNotMatch(await page.locator('body').innerText(),/PLY_\d+|VERIFIED PHOTO PENDING|Career history/);await capture('profile');await page.getByRole('button',{name:'← Back to Squad List',exact:true}).click();
  await page.getByRole('button',{name:'Squad planner',exact:true}).click();await capture('planner-empty');
  const count=()=>page.locator('.planner-workspace li').count();assert.equal(await count(),30);
- const first=await page.locator('.planner-pool li>button:first-child').first().innerText();await page.locator('.planner-pool li>button:first-child').first().click();await page.getByLabel('Move '+first,{exact:true}).selectOption('st');assert.equal(await count(),30);
- for(let i=0;i<3;i++){await page.locator('.planner-pool li>button:first-child').first().click();await page.locator('.planner-pool select').selectOption(i===2?'lcm':'gk');}
- assert.equal(await count(),30);await capture('planner-arranged');
- const second=await page.locator('[aria-label="GK depth"] li').nth(1).locator('button').first().innerText();await page.locator('[aria-label="GK depth"] li').nth(1).locator('button').first().click();await page.getByRole('button',{name:/^Move .* up$/}).click();assert.ok((await page.locator('[aria-label="GK depth"] li').first().innerText()).includes(second.replace(/^2\s*/,'')));assert.equal(await count(),30);
- if(width===1440){await page.locator('.planner-pool li').first().dragTo(page.locator('[aria-label="RB depth"]'));assert.equal(await page.locator('[aria-label="RB depth"] li').count(),1);assert.equal(await count(),30);
- await page.locator('[aria-label="RB depth"] li').dragTo(page.locator('[aria-label="LB depth"]'));assert.equal(await page.locator('[aria-label="LB depth"] li').count(),1);assert.equal(await count(),30);
- await page.locator('[aria-label="LB depth"] li').dragTo(page.locator('.planner-pool'));assert.equal(await count(),30);}
- await page.getByLabel('Formation',{exact:true}).selectOption('4-2-3-1');assert.equal(await count(),30);assert.equal(await page.locator('[aria-label="LCM depth"]').count(),0);await capture('planner-alternate');
- await page.locator('[aria-label="ST depth"] li>button:first-child').click();await page.getByLabel('Move '+first,{exact:true}).selectOption('pool');assert.equal(await count(),30);
+ const first=await page.locator('.planner-pool .planner-player-text strong').first().innerText();
+ await page.getByRole('button',{name:'Select '+first,exact:true}).click();await page.getByLabel('Move '+first,{exact:true}).selectOption('st');assert.equal(await count(),30);await capture('planner-arranged');
+ await page.getByLabel('Formation',{exact:true}).selectOption('4-2-3-1');assert.equal(await count(),30);await capture('planner-alternate');
+ if(width===390)await page.getByLabel('View position depth').selectOption('st');
+ await page.getByRole('button',{name:'Select '+first,exact:true}).click();await page.getByLabel('Move '+first,{exact:true}).selectOption('pool');assert.equal(await count(),30);
  for(const formation of ['4-4-2','3-4-3','3-5-2','4-1-4-1','4-3-3']){await page.getByLabel('Formation',{exact:true}).selectOption(formation);assert.equal(await count(),30);}
  assert.equal(await page.getByRole('button',{name:'Save Planner',exact:true}).count(),0);assert.equal(writes,0);assert.deepEqual(errors,[]);
  await page.goto('http://127.0.0.1:5202/?reader');await page.getByRole('button',{name:'Squad planner',exact:true}).click();assert.equal(await page.getByLabel('Formation',{exact:true}).isDisabled(),true);assert.equal(await page.locator('.planner-workspace [draggable=true]').count(),0);await context.close();

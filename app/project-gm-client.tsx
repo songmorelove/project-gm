@@ -767,6 +767,7 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
               <SquadPlanner
                 canWrite={canWriteSquadDepth}
                 depth={squadDepth}
+                playerContext={Object.fromEntries(squad.map(player => [player.id, {age:getAge(player.dateOfBirth,squadSeason.cutoff),preferredFoot:player.preferredFoot}]))}
                 onOpenPlayer={(playerId) => {
                   const player = squad.find((item) => item.id === playerId);
                   if (player) openPlayer(player);
