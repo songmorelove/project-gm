@@ -185,3 +185,4 @@ export class SupabaseUserAccessAdapter
     return (await this.loadSquadDepthSnapshot(context, scope)).depth;
   }
 }
+import {boundedFetch as fetch} from '../request';

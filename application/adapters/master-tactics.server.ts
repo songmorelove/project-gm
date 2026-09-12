@@ -47,3 +47,4 @@ export class MasterTacticsDatabaseAdapter implements MasterTacticsRepository {
     return result;
   }
 }
+import {boundedFetch as fetch} from '../request';

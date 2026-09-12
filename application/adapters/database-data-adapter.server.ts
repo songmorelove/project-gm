@@ -435,3 +435,4 @@ export class DatabaseDataAdapter implements ProjectGmReadPort {
   readCompetitions(): readonly Competition[] { return this.fixtureSnapshot.competitions; }
   readSquadDepth(): SquadDepth { return this.squadDepthSnapshot.depth; }
 }
+import {boundedFetch as fetch} from '../request';

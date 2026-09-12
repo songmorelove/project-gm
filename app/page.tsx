@@ -28,7 +28,7 @@ export default async function Home() {
           <section>
             <p>PROJECT GM</p>
             <h1 id="project-gm-access-denied">Access denied</h1>
-            <p>Sign in with an account that has access to this club.</p>
+            <p>Sign in with an account that has access to this club.</p><a href="/login">Sign in</a>
           </section>
         </main>
       );

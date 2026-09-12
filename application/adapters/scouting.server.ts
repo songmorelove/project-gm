@@ -22,3 +22,4 @@ export class ScoutingDatabaseAdapter implements ScoutingRepository{
   validateScouting({...command,id:r.id,expectedRevision:r.revision,content:r.content});return r;
  }
 }
+import {boundedFetch as fetch} from '../request';

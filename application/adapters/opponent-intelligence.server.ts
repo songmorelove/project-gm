@@ -23,3 +23,4 @@ export class OpponentIntelligenceDatabaseAdapter implements OpponentIntelligence
  }
  async save(context:AuthorizationContext,scope:ClubSeasonScope,opponent:string,match:string|null,command:SaveOpponentDocument){requireClubAction(context,scope.clubId,'opponent_intelligence:write');return this.map(await this.request('rpc/project_gm_save_opponent_document',{p_club_id:scope.clubId,p_season_id:scope.seasonId,p_opponent_id:opponent,p_match_id:match,p_command:command}),scope,opponent,match);}
 }
+import {boundedFetch as fetch} from '../request';

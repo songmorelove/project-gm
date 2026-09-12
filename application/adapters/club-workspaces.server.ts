@@ -20,3 +20,4 @@ export class ClubWorkspacesDatabaseAdapter implements ClubWorkspaceRepository {
     return [...result.values()];
   }
 }
+import {boundedFetch as fetch} from '../request';

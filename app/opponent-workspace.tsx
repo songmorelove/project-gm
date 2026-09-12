@@ -1,4 +1,5 @@
 'use client';
+import {boundedFetch as fetch} from '@/application/request';
 import {useState} from 'react';
 import Link from 'next/link';
 import {useWorkspaceHeaders} from './club-workspace';
