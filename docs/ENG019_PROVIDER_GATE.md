@@ -1,5 +1,7 @@
 # ENG-019 Provider Action Gate — pending approval
 
+Update: the database action was externally executed and hosted PT409 validation/cleanup completed; see ENG019_HOSTED_PT409_VALIDATION.md. Do NOT reapply it. Hosted ledger is now21. The actions below are the historical proposal; only staging/publication/access gates remain pending.
+
 ## TARGET
 Existing project-gm-validation, fkfzuvuiqlvioamcnyqe, Singapore / Free / non-production.
 Existing Render validation web service recorded in ENG005: project-gm-validation-web, srv-dacofn7avr4c73fvrit0, https://project-gm-validation-web.onrender.com.

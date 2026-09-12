@@ -1,5 +1,7 @@
 # ENG-019 candidate commit and exact staging review
 
+Current status update: see ENG019_HOSTED_PT409_VALIDATION.md. Database migration is applied, ledger21, bounded hosted validation and cleanup complete. Do not repeat the historical database proposal below. The follow-up commit containing that evidence supersedes the initial candidate for eventual staging; no push/deployment is authorized.
+
 This document belongs to the candidate commit: use the full SHA of the commit containing this document (reported in the handoff), not an unpinned branch tip.
 Branch: eng-019-release-hardening-staging-v1.
 Pre-candidate main and cached github/main: d86e2df3bf1359952b260d360a342fac4c424943.
@@ -76,4 +78,3 @@ Preserve30 Players/30 positions/2 unknown/17 Matches; ENG008 hash 9e94b648a0b5f1
 Expected incremental cost $0 within existing Free limits; stop on any charge/upgrade. No production action.
 Cloudflare-wide TypeScript: NON-BLOCKING for this proposed Node path. next.config.mjs explicitly selects tsconfig.conventional.json; both successful Next builds and conventional TypeScript gate use it; no worker/D1 runtime is started. This does not assert Cloudflare deployment compatibility.
 Provider proposal is ready for review but NOT executable until Render access/autodeploy/previous-SHA configuration and Founder identity are resolved and specific actions approved. V1.0 Candidate acceptance remains NO.
-

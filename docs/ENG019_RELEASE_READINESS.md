@@ -1,5 +1,7 @@
 # ENG-019 local release-readiness audit
 
+Closeout update: hosted PT409 validation is recorded in ENG019_HOSTED_PT409_VALIDATION.md. The20-version references below describe the original local gate; current hosted ledger is21. Staging/Founder acceptance remains pending.
+
 Status: local candidate work; provider approval and staging acceptance pending. Branch: eng-019-release-hardening-staging-v1. Starting published commit: d86e2df3bf1359952b260d360a342fac4c424943. No deployment, provider mutation, Auth reset, synthetic provider data or merge performed.
 
 ## Architecture summary
