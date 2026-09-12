@@ -55,3 +55,4 @@ export class FixturePlansDatabaseAdapter implements FixturePlansRepository {
     return plan;
   }
 }
+import {boundedFetch as fetch} from '../request';

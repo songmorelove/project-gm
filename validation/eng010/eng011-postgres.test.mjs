@@ -14,6 +14,7 @@ test("ENG-011 PostgreSQL atomic plans, shared boards, snapshot isolation, least 
  assert.equal(before[0].matches.length,17);assert.equal(Number(before[0].depth),0);
  assert.equal(before[0].snapshot,"9e94b648a0b5f110b45b7ac3db17d9cc102517a35eaf7d81e2ea99e4e1e46607");
  await db.exec(await sql("20260906044555_eng011_fixture_plans.sql"));
+ await db.exec(await sql("20260912075038_eng019_business_conflict_pt409.sql"));
  assert.deepEqual(await canonical(),before);
  const ids=["00000000-0000-0000-0000-000000000001","00000000-0000-0000-0000-000000000002","00000000-0000-0000-0000-000000000003","00000000-0000-0000-0000-000000000004"];
  for(let i=0;i<4;i++){
@@ -44,7 +45,7 @@ test("ENG-011 PostgreSQL atomic plans, shared boards, snapshot isolation, least 
  await asUser(0,()=>save(edit));
  const second=(await asUser(1,read)).rows[0].payload;
  assert.equal(second.revision,2);assert.deepEqual(second.plannedXi,edit.plannedXi);assert.deepEqual(second.plannedBench,edit.plannedBench);assert.deepEqual(second.tactic.placements,edit.tactic.placements);
- await assert.rejects(asUser(0,()=>save(edit)));
+ await assert.rejects(asUser(0,()=>save(edit)),e=>e.code==='PT409');
  for(const mutate of [
  c=>c.plannedXi.push("PLY_000002"),c=>c.plannedBench.push("PLY_000002"),
  c=>{c.plannedXi=Array.from({length:12},(_,i)=>"PLY_"+String(i+1).padStart(6,"0"));c.plannedBench=[];},
@@ -59,9 +60,10 @@ test("ENG-011 PostgreSQL atomic plans, shared boards, snapshot isolation, least 
  const saveMaster=c=>db.query("select project_gm_save_master_tactic('CLB_POLICE_TERO','SEA_2026_27',$1::jsonb) id",[JSON.stringify(c)]);
  await assert.rejects(asUser(0,()=>saveMaster(masterCommand)));
  const mid=(await asUser(3,()=>saveMaster(masterCommand))).rows[0].id;
+ await assert.rejects(asUser(3,()=>saveMaster({...masterCommand,id:mid,expectedRevision:99})),e=>e.code==='PT409');
  const masterBefore=(await db.query("select payload from project_gm_master_tactics_v1 where id=$1",[mid])).rows[0].payload;
  const copy={...structuredClone(blank),sourceMasterTacticId:mid,sourceMasterTacticRevision:1,tactic:structuredClone(edit.tactic)};
- await assert.rejects(asUser(0,()=>save({...copy,sourceMasterTacticRevision:99},"MCH_ENG008_002")));
+ await assert.rejects(asUser(0,()=>save({...copy,sourceMasterTacticRevision:99},"MCH_ENG008_002")),e=>e.code==='PT409');
  await assert.rejects(asUser(0,()=>save({...copy,tactic:blank.tactic},"MCH_ENG008_002")));
  const copyId=(await asUser(0,()=>save(copy,"MCH_ENG008_002"))).rows[0].id;
  const copyRead=() => db.query("select payload from project_gm_fixture_plans_v1 where id=$1",[copyId]);
@@ -79,6 +81,11 @@ test("ENG-011 PostgreSQL atomic plans, shared boards, snapshot isolation, least 
  assert.deepEqual(await canonical(),before);
  assert.equal((await db.query("select count(*)::int n from project_gm_tactic_slot_templates")).rows[0].n,66);
  const mastersBeforeRollback=(await db.query("select payload from project_gm_master_tactics_v1")).rows;
+ const functionsBefore=(await db.query("select oid::regprocedure::text signature,pg_get_functiondef(oid) body from pg_proc where proname in ('project_gm_save_master_tactic','project_gm_save_fixture_plan') order by 1")).rows;
+ await db.exec(await readFile(new URL("../../supabase/rollback/20260912075038_eng019_business_conflict_pt409.rollback.sql",import.meta.url),"utf8"));
+ await db.exec(await sql('20260912075038_eng019_business_conflict_pt409.sql'));
+ assert.deepEqual((await db.query("select oid::regprocedure::text signature,pg_get_functiondef(oid) body from pg_proc where proname in ('project_gm_save_master_tactic','project_gm_save_fixture_plan') order by 1")).rows,functionsBefore);
+ assert.deepEqual(await canonical(),before);
  await db.exec(await readFile(new URL("../../supabase/rollback/20260906044555_eng011_fixture_plans.rollback.sql",import.meta.url),"utf8"));
  assert.deepEqual((await db.query("select payload from project_gm_master_tactics_v1")).rows,mastersBeforeRollback);
  assert.deepEqual(await canonical(),before);

@@ -27,7 +27,7 @@ test('CLI migration and rollback working files are LF-stable under Git checkout 
 });
 test('forward migration discovery excludes rollback scripts and duplicate versions',async()=>{
  const files=(await readdir(new URL('../supabase/migrations/',import.meta.url))).filter(f=>/^\d+_.*\.sql$/.test(f));
- assert.equal(files.length,20); // 19 approved baseline migrations + one pending local ENG018.
+ assert.equal(files.length,21); // 20 approved baseline migrations + one pending local ENG019.
  assert.ok(files.every(f=>!f.includes('rollback')));
  assert.equal(new Set(files.map(f=>f.split('_')[0])).size,files.length);
 });
