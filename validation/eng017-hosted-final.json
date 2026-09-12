@@ -1,0 +1,395 @@
+{
+  "project": "fkfzuvuiqlvioamcnyqe",
+  "migrationVersion": "20260911090415",
+  "migrationCount": 19,
+  "migrationAppliedExternally": true,
+  "migrationSha256": "0a0ed727ad6185a4c15bad7ad65e8ad369bc31828cbe42b5be7014c4afe1332b",
+  "storedBodyEquivalent": true,
+  "comparison": "SQL statements joined with semicolons; whitespace normalization; no SQL change",
+  "createdAndDeleted": {
+    "session": [
+      "86378eb4-4ad9-48c6-9d61-a4022b5b597f",
+      "73a27642-e511-4935-81ec-e0809c137b6b"
+    ],
+    "operation": [
+      "dca99235-0585-4f5d-b5cd-4a9c92153f86"
+    ],
+    "master": [
+      "TAC_69d7ac5a-b269-4a0f-9b9e-600e1f2823a6"
+    ],
+    "plan": [
+      "FPL_9d0b7e04-2a13-4d80-bec0-b585bd6b598e"
+    ],
+    "report": [
+      "60e1eca4-41f2-416d-86a6-9ceca2dd65a1"
+    ]
+  },
+  "temporaryAssignments": [
+    [
+      "MEM_ENG007_A_POLICE_TERO",
+      "ROLE_TRAINING_READER_V1"
+    ],
+    [
+      "MEM_ENG007_A_POLICE_TERO",
+      "ROLE_FOOTBALL_OPERATIONS_READER_V1"
+    ],
+    [
+      "MEM_ENG008_A_POLICE_TERO",
+      "ROLE_TRAINING_EDITOR_V1"
+    ],
+    [
+      "MEM_ENG008_A_POLICE_TERO",
+      "ROLE_FOOTBALL_OPERATIONS_EDITOR_V1"
+    ],
+    [
+      "MEM_ENG008_A_POLICE_TERO",
+      "ROLE_TACTICS_EDITOR_V1"
+    ],
+    [
+      "MEM_ENG008_A_POLICE_TERO",
+      "ROLE_MATCH_PREP_EDITOR_V1"
+    ],
+    [
+      "MEM_ENG008_A_POLICE_TERO",
+      "ROLE_OPPONENT_EDITOR_V1"
+    ]
+  ],
+  "allTemporaryAssignmentsRemoved": true,
+  "dataAfter": [
+    {
+      "table_name": "project_gm_club_aliases",
+      "count": 102,
+      "hash": "47f1fad1cb245c0ddca153958acbded9"
+    },
+    {
+      "table_name": "project_gm_club_details",
+      "count": 102,
+      "hash": "f73cdc1a680d2455173fa9dc85fc0fbe"
+    },
+    {
+      "table_name": "project_gm_club_memberships",
+      "count": 2,
+      "hash": "8393067a7ffd96f46aab84e6b1b5d03e"
+    },
+    {
+      "table_name": "project_gm_clubs",
+      "count": 103,
+      "hash": "306a2869646dd8b42865c8beb6588b77"
+    },
+    {
+      "table_name": "project_gm_competition_details",
+      "count": 3,
+      "hash": "01094b02d4d758e0e53bbf73a34b3630"
+    },
+    {
+      "table_name": "project_gm_competition_edition_details",
+      "count": 3,
+      "hash": "2e33dbbf3cdc342ada8730a75700ff04"
+    },
+    {
+      "table_name": "project_gm_competition_groups",
+      "count": 8,
+      "hash": "fe506a9f5e9cf9e422b075d4a36b2637"
+    },
+    {
+      "table_name": "project_gm_competition_participants",
+      "count": 103,
+      "hash": "29a1ab250e1be95162285f6fbcf88bc4"
+    },
+    {
+      "table_name": "project_gm_competition_seasons",
+      "count": 3,
+      "hash": "a1f71dcaf33b3cb93bb1752e3a27c84a"
+    },
+    {
+      "table_name": "project_gm_competition_stages",
+      "count": 7,
+      "hash": "794d15bf15611569aa861483858911a7"
+    },
+    {
+      "table_name": "project_gm_competitions",
+      "count": 3,
+      "hash": "eaf705c61ed2408f454f006e7be6df34"
+    },
+    {
+      "table_name": "project_gm_contracts",
+      "count": 30,
+      "hash": "0e555d52e64673fa5406b8678eb5f754"
+    },
+    {
+      "table_name": "project_gm_countries",
+      "count": 1,
+      "hash": "8ec66580a8719eefadf51eea1c5aaef2"
+    },
+    {
+      "table_name": "project_gm_fixture_import_runs",
+      "count": 1,
+      "hash": "059dd11077599b4c2f9734d27f0e83b5"
+    },
+    {
+      "table_name": "project_gm_fixture_plan_phases",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_fixture_plan_roster",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_fixture_tactical_plans",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_football_operations_events",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_football_seasons",
+      "count": 1,
+      "hash": "0e3a1ae782ce2d501190e37e3db94132"
+    },
+    {
+      "table_name": "project_gm_foundation_evidence",
+      "count": 105,
+      "hash": "8aa441f21675c36c1f98d7a459bbfca4"
+    },
+    {
+      "table_name": "project_gm_group_memberships",
+      "count": 69,
+      "hash": "b5843d92458f37345bac86fb92f4311d"
+    },
+    {
+      "table_name": "project_gm_import_runs",
+      "count": 1,
+      "hash": "f4a2d9650b618dbb7a79b6290f5b5e72"
+    },
+    {
+      "table_name": "project_gm_matches",
+      "count": 17,
+      "hash": "da48b533593ad6b6d615a3bda19c2d06"
+    },
+    {
+      "table_name": "project_gm_opponent_knowledge",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_opponent_reports",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_participant_evidence",
+      "count": 102,
+      "hash": "a1c60649ebdc9317e006180becd5af1e"
+    },
+    {
+      "table_name": "project_gm_permissions",
+      "count": 18,
+      "hash": "93fa552a2c0d72ca67abc6736570a885"
+    },
+    {
+      "table_name": "project_gm_player_alias_evidence",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_aliases",
+      "count": 17,
+      "hash": "e7315c1775fa595880cca062965b3472"
+    },
+    {
+      "table_name": "project_gm_player_fact_evidence",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_membership_evidence",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_observations",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_position_evidence",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_player_positions",
+      "count": 30,
+      "hash": "4c6f97a51632a449df9917b47d5a4d0d"
+    },
+    {
+      "table_name": "project_gm_player_source_identities",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_players",
+      "count": 30,
+      "hash": "f8bd398f1e23fcbd4cd3a7850eb94554"
+    },
+    {
+      "table_name": "project_gm_positions",
+      "count": 9,
+      "hash": "e406c1a1a578c03a2c8827018c68f551"
+    },
+    {
+      "table_name": "project_gm_recruitment_cases",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_role_assignments",
+      "count": 2,
+      "hash": "66362bf6a6e748b8e445d06d72175cdc"
+    },
+    {
+      "table_name": "project_gm_role_permissions",
+      "count": 35,
+      "hash": "35d984b60f6ad255c1439dbd53565c2a"
+    },
+    {
+      "table_name": "project_gm_roles",
+      "count": 16,
+      "hash": "092895a3f255fa1602e2690c2ced7a44"
+    },
+    {
+      "table_name": "project_gm_scouting_observations",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_scouting_reports",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_scouting_watchlist",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_seasons",
+      "count": 1,
+      "hash": "14e5ec074cac09ca72a9c62931618d46"
+    },
+    {
+      "table_name": "project_gm_source_identity_policies",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_source_records",
+      "count": 20,
+      "hash": "edaadcf919db7a503c94b6162f5b675d"
+    },
+    {
+      "table_name": "project_gm_squad_depth_charts",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_squad_depth_entries",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_squad_memberships",
+      "count": 30,
+      "hash": "b0a389e70e4f89dd8091a16aa026a222"
+    },
+    {
+      "table_name": "project_gm_tactic_phases",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactic_roster",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactic_slot_templates",
+      "count": 66,
+      "hash": "0ca5193217fed42339b17ad33304f86b"
+    },
+    {
+      "table_name": "project_gm_tactical_board_frames",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactical_board_objects",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactical_boards",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_tactics",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_training_participation",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_training_session_blocks",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_training_sessions",
+      "count": 0,
+      "hash": "d751713988987e9331980363e24189ce"
+    },
+    {
+      "table_name": "project_gm_users",
+      "count": 4,
+      "hash": "ad6a34501c1144e92b07a5a0f3f7307a"
+    }
+  ],
+  "all61FingerprintsMatch": true,
+  "authComparison": {
+    "approvedUsersFieldsMatch": true,
+    "otherUsersFullRowsMatch": true,
+    "identityHashMatches": true,
+    "passwordMetadataExclusions": [
+      "encrypted_password",
+      "updated_at"
+    ],
+    "separatelyAccountedAuthorizedLoginTimestamp": "last_sign_in_at"
+  },
+  "transientCredentialsProcessExited": true,
+  "tests": {
+    "node": "95/95",
+    "postgres": "10/10",
+    "python": "3/3",
+    "localBrowser": "6/6",
+    "hostedBrowser": "desktop1440/mobile390 PASS",
+    "vinext": "PASS",
+    "next": "PASS",
+    "typescript": "PASS",
+    "lint": "PASS"
+  },
+  "pt409Milliseconds": {
+    "session": 332,
+    "operations": 317,
+    "source": 325,
+    "completedProvenance": 368,
+    "browserSingleRequest": 715
+  }
+}

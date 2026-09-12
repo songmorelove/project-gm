@@ -1,0 +1,8 @@
+import React from 'react';import {createRoot} from 'react-dom/client';
+import {TrainingWorkspace} from '../../app/training-workspace';import {ClubWorkspaceShell} from '../../app/club-workspace';
+import {MatchCentre} from '../../app/match-centre';
+import ProjectGmClient from '../../app/project-gm-client';import {StaticDataAdapter} from '../../application/adapters/static-data-adapter';import {ProjectGmQueryService} from '../../application/query-service';import '../../app/globals.css';
+const q=new ProjectGmQueryService(new StaticDataAdapter());const workspace={clubId:'CLB_POLICE_TERO',seasonId:'SEA_2026_27',clubName:'Police Tero FC',seasonLabel:'2026/27',badgeUrl:null,membershipIds:['LOCAL']};const root=createRoot(document.getElementById('root')!);
+if(location.pathname==='/training')fetch('/api/training').then(r=>r.json()).then(state=>root.render(<ClubWorkspaceShell workspace={workspace} workspaces={[workspace]}><TrainingWorkspace initial={state} selection={Object.fromEntries(new URLSearchParams(location.search))}/></ClubWorkspaceShell>));
+else if(location.pathname.startsWith('/matches/')){const match=q.getMatch(location.pathname.split('/')[2]);root.render(match?<ClubWorkspaceShell workspace={workspace} workspaces={[workspace]}><MatchCentre match={match} squad={q.getSquad()}/></ClubWorkspaceShell>:<p>Match unavailable</p>);}
+else root.render(<ClubWorkspaceShell workspace={workspace} workspaces={[workspace]}><ProjectGmClient canReadTraining={true} canWriteSquadDepth={false} squad={q.getSquad()} squadDepth={q.getSquadDepth()} squadSeason={q.getSquadSeason()} fixtures={q.getFixtures()} fixtureSource={q.getFixtureSource()} competition={q.getCompetitions()[0]}/></ClubWorkspaceShell>);

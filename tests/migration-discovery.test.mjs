@@ -27,7 +27,7 @@ test('CLI migration and rollback working files are LF-stable under Git checkout 
 });
 test('forward migration discovery excludes rollback scripts and duplicate versions',async()=>{
  const files=(await readdir(new URL('../supabase/migrations/',import.meta.url))).filter(f=>/^\d+_.*\.sql$/.test(f));
- assert.equal(files.length,18); // ENG016 hosted ledger verified: 18 aligned approved forward versions.
+ assert.equal(files.length,19); // 18 approved baseline migrations + one pending local ENG017.
  assert.ok(files.every(f=>!f.includes('rollback')));
  assert.equal(new Set(files.map(f=>f.split('_')[0])).size,files.length);
 });

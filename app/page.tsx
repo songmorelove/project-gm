@@ -40,6 +40,7 @@ export default async function Home() {
   return (
     <ClubWorkspaceShell workspace={application.workspace} workspaces={application.workspaces}><ProjectGmClient
       canWriteSquadDepth={application.canWriteSquadDepth}
+      canReadTraining={application.canReadTraining}
       competition={competition}
       fixtureSource={queries.getFixtureSource()}
       fixtures={queries.getFixtures()}

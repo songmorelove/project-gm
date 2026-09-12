@@ -1,0 +1,12 @@
+.training-workspace{max-width:1400px;margin:auto;padding:20px;color:var(--foreground);overflow-wrap:anywhere}
+.training-workspace nav,.training-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.training-workspace section{background:var(--card);padding:18px;margin:16px 0;border:1px solid var(--border);border-radius:var(--radius)}
+.training-workspace h1{font-size:28px}.training-workspace h2{font-size:18px}.training-workspace h3{margin-top:20px}
+.training-workspace p,.training-workspace label{font-size:14px}.training-workspace label{display:flex;flex-direction:column;gap:5px;margin:8px 0;min-width:0}
+.training-workspace input,.training-workspace select,.training-workspace textarea{padding:8px;border:1px solid var(--border);border-radius:var(--radius);max-width:100%;width:100%;min-width:0;background:var(--card)}
+.training-workspace button{padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--secondary);cursor:pointer;white-space:normal}
+.training-workspace button:disabled{opacity:.6;cursor:default}.training-workspace fieldset{border:0;min-width:0;padding:0}
+.training-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}.training-week article{border-top:3px solid var(--primary);padding:8px;background:var(--muted);min-width:0}
+.training-week h2{font-size:14px}.training-agenda-item{margin:10px 0}.training-agenda-item small{display:block;margin-top:4px}.training-agenda-item button{padding:4px;text-align:left}
+.training-fields,.training-block{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.training-block{border:1px solid var(--border);padding:12px;margin:12px 0}.training-block h4,.training-block strong{grid-column:1/-1}
+@media(max-width:800px){.training-week{grid-template-columns:1fr}.training-fields,.training-block{grid-template-columns:1fr}.training-workspace{padding:12px}.training-workspace section{padding:12px}}

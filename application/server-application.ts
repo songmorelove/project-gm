@@ -131,6 +131,7 @@ export async function loadProjectGmApplication(
     workspace, workspaces,
     queries,
     canWriteSquadDepth: context.grantedActions.includes(SQUAD_DEPTH_WRITE_ACTION),
+    canReadTraining: context.grantedActions.includes('training:read') || context.grantedActions.includes('football_operations:read'),
   };
 }
 
