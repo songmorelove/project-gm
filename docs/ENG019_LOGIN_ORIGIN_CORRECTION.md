@@ -1,5 +1,7 @@
 # ENG-019 login origin correction
 
+Hosted follow-up complete: exact corrected SHA `91f37b6d18633f0d0c91a83ce1600901ac6f0184` deployed 2026-09-12. Public Origin now reaches payload validation (400); invalid/foreign origins remain 403; authenticated read-only staging smoke and cleanup PASS. See ENG019_FINAL_STAGING_ACCEPTANCE.md. Earlier redeploy-gate text below records the pre-approval phase.
+
 ## Evidence and root cause
 
 2026-09-12: deployed candidate `34fe008e0c689ffcd07a5750d3e1bf8e73a6395b`, Render service `srv-daiiedmk1f9s738bar70`, initial deployment `dep-daiieeek1f9s738batp0`, Free Singapore. Build/start succeeded, Node 24.20.0, auto-deploy Off, health check `/login`, exact candidate checkout confirmed. HTTPS `/login` returned 200. Staging acceptance did not pass.

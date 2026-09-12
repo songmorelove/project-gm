@@ -1,5 +1,9 @@
 # ENG-019 Founder acceptance guide
 
+Staging URL: https://project-gm-validation-eng019-34fe008.onrender.com
+
+Engineering read-only desktop/mobile smoke PASS on `91f37b6d18633f0d0c91a83ce1600901ac6f0184`; see ENG019_FINAL_STAGING_ACCEPTANCE.md. Temporary reader access has been removed and ephemeral sessions closed. No reusable password is provided or retained. Dedicated Founder identity/access still needs its own approval; do not assume the synthetic identity currently has all-module access. This result is not a claim of personal Founder playtest or production approval.
+
 Do not start hosted writes until the provider gate and exact disposable data footprint are approved. Never send credentials through chat. The Founder enters their own password in /login over HTTPS.
 
 ## Read-only smoke
@@ -19,5 +23,4 @@ Capture route, role, viewport, action, expected/actual, time, revision and safe 
 ## Known limitations
 No Today dashboard is added; the existing Squad entry remains. No league-wide Player completeness, licensed performance feed, automatic opponent ratings, advanced board drawing, medical records or transfer execution is promised. Data Health remains operator-assisted. Candidate sessions require re-login after expiry. Production backup/restore and operational readiness remain mandatory gates.
 
-Approval of architecture/local work does not equal acceptance of the deployed candidate. Founder marks each matrix item after staged smoke; ENG019 remains open until that evidence exists.
-
+Approval of architecture/local work does not equal acceptance of the deployed candidate. The scoped engineering staging evidence is now complete; Founder merge review and any personal playtest remain separate decisions.

@@ -1,5 +1,7 @@
 # ENG-019 local release-readiness audit
 
+Current status (2026-09-12): corrected application `91f37b6d18633f0d0c91a83ce1600901ac6f0184` is LIVE and approved read-only staging smoke PASS. See ENG019_FINAL_STAGING_ACCEPTANCE.md for current deployment, cleanup, 21-version ledger and preserved fingerprints. Earlier pending/blocked statements below are historical phase records, not current status. Production and merge remain unapproved.
+
 Closeout update: hosted PT409 validation is recorded in ENG019_HOSTED_PT409_VALIDATION.md. The20-version references below describe the original local gate; current hosted ledger is21. Staging/Founder acceptance remains pending.
 
 Status: local candidate work; provider approval and staging acceptance pending. Branch: eng-019-release-hardening-staging-v1. Starting published commit: d86e2df3bf1359952b260d360a342fac4c424943. No deployment, provider mutation, Auth reset, synthetic provider data or merge performed.
@@ -69,6 +71,6 @@ Local gate logs are in ignored work/eng019-*.log. Final results are recorded in 
 
 See ENG019_MODULE_ACCEPTANCE.md, ENG019_FOUNDER_ACCEPTANCE.md and ENG019_PROVIDER_GATE.md.
 
-## Current staging correction status (2026-09-12)
+## Historical pre-redeploy staging correction status (2026-09-12)
 
 The historical pre-provider paragraphs above are superseded by ENG019_HOSTED_PT409_VALIDATION.md (21 aligned migrations, hosted PT409 PASS) and ENG019_LOGIN_ORIGIN_CORRECTION.md. Approved candidate 34fe008 was deployed successfully to the Free Singapore validation service, but its login origin guard blocked the public HTTPS origin. Staging acceptance remains BLOCKED, not passed. The local follow-up adds explicit server-only PROJECT_GM_PUBLIC_ORIGIN; environment change and redeployment require the new Founder gate. No production approval or merge is implied.

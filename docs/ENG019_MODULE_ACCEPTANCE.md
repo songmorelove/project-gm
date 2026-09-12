@@ -1,6 +1,8 @@
 # ENG-019 module acceptance matrix
 
-Local synthetic regression is not hosted Founder acceptance. Desktop/mobile columns describe the relevant automated harness; see ENG019_LOCAL_RESULTS.md for final run status. Real Auth, HTTPS cookie and deployed deep-link validation remain gated.
+Current hosted update (2026-09-12): read-only desktop/mobile staging acceptance PASS on application `91f37b6d18633f0d0c91a83ce1600901ac6f0184`. The exact current module matrix is in ENG019_FINAL_STAGING_ACCEPTANCE.md. The matrix below preserves local test provenance; its earlier hosted NOT TESTED status is superseded for the scoped smoke, not for production, write flows or personal Founder acceptance.
+
+Local synthetic regression is not hosted Founder acceptance. Desktop/mobile columns below describe the earlier local automated harness; see ENG019_LOCAL_RESULTS.md for that phase. Real Auth, HTTPS cookie and deployed deep-link results now appear in the final staging record.
 
 | Module / entry | Authorization and integration | Desktop/mobile evidence | Empty/error behavior and limitation |
 |---|---|---|---|
@@ -25,5 +27,4 @@ Local synthetic regression is not hosted Founder acceptance. Desktop/mobile colu
 Cross-cutting: labeled login controls, wrapping shortcuts, keyboard-native controls and tested mobile widths are covered locally. This is not a WCAG certification, exhaustive screen-reader audit or production accessibility sign-off. Generic error/not-found surfaces avoid raw stack/provider messages. Existing deliberate denied-access text remains rather than inventing data.
 
 ## Founder acceptance record
-Each module requires PASS / FAIL / NOT TESTED plus notes during approved staging smoke. All hosted ENG019 acceptance cells currently NOT TESTED. No local fixture success is relabeled as hosted success.
-
+Scoped hosted engineering acceptance is PASS as recorded in ENG019_FINAL_STAGING_ACCEPTANCE.md. Personal Founder playtesting, production acceptance and new write scenarios are not claimed. No local fixture success is relabeled as hosted success.
