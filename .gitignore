@@ -46,3 +46,8 @@ next-env.d.ts
 # python
 __pycache__/
 *.py[cod]
+
+# Local UX evidence is retained on disk; keep raw PNG captures out of commits.
+/docs/UX_RECON/
+/docs/UX_000/before/
+/docs/UX_000/after/

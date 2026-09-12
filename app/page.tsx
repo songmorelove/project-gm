@@ -20,11 +20,11 @@ export default async function Home() {
   } catch (error) {
     if(error instanceof ClubSelectionRequiredError || error instanceof AuthorizationDeniedError){
       const workspaces=await listClubWorkspaces(accessToken);
-      return <main><h1>{workspaces.length?'Select a club workspace':'No authorized workspace'}</h1><ClubSwitcher workspaces={workspaces}/></main>;
+      return <main className="gm-message"><h1>{workspaces.length?'Select a club workspace':'No authorized workspace'}</h1><ClubSwitcher workspaces={workspaces}/></main>;
     }
     if (error instanceof AuthenticationRequiredError) {
       return (
-        <main aria-labelledby="project-gm-access-denied">
+        <main className="gm-message" aria-labelledby="project-gm-access-denied">
           <section>
             <p>PROJECT GM</p>
             <h1 id="project-gm-access-denied">Access denied</h1>

@@ -2,8 +2,10 @@
 /* Full-document navigation intentionally revalidates workspace/session and preserves the legacy hash router. */
 /* eslint-disable @next/next/no-html-link-for-pages */
 import {boundedFetch as fetch} from '@/application/request';
-import {createContext,useContext,useState,useMemo} from 'react';
+import {createContext,useContext,useState,useMemo,useEffect} from 'react';
+import {UsersRound,CalendarDays,Trophy,LayoutGrid,ClipboardList,Search,ChevronRight} from 'lucide-react';
 import {workspaceKey,type ClubWorkspace} from '@/application/club-context';
+import './ux-cleanup.css';
 const WorkspaceContext=createContext<ClubWorkspace|null>(null);
 export const useClubWorkspace=()=>useContext(WorkspaceContext);
 export function useWorkspaceHeaders(): Record<string,string> {
@@ -18,12 +20,16 @@ export function ClubSwitcher({workspaces,active}:{workspaces:ClubWorkspace[];act
     try{const r=await fetch('/api/club-context',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({workspace:value})});if(!r.ok)throw Error();window.history.replaceState(null,'','/#squad');window.location.reload();}
     catch{setError('Club switch failed. Reload and try again.');setBusy(false);}
   }
-  return <section aria-label="Club workspace" style={{padding:'12px 16px',maxWidth:'100%'}}>
+  return <section className="gm-context" aria-label="Club workspace">
     {workspaces.length===0?<p>No authorized club workspace.</p>:<label>Active club <select aria-label="Active club" disabled={busy||workspaces.length===1&&!!active} value={active?workspaceKey(active):''} onChange={e=>change(e.target.value)} style={{maxWidth:'100%'}}>
       {!active&&<option value="">Select a club</option>}{workspaces.map(w=><option key={workspaceKey(w)} value={workspaceKey(w)}>{w.clubName} · {w.seasonLabel}</option>)}
-    </select></label>}{active&&<nav aria-label="Workspace shortcuts" style={{display:'flex',flexWrap:'wrap',gap:12,marginTop:8}}><a href="/#squad">Squad workspace</a><a href="/tactics">Master Tactics</a><a href="/#fixtures">Fixtures / Match Centre</a><a href="/training">Training / Operations</a><a href="/scouting">Scouting / Recruitment</a><button disabled={busy} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setBusy(true);try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setError('Sign out failed. Try again.');setBusy(false);}}}>Sign out</button></nav>}{error&&<p role="alert">{error}</p>}
+    </select></label>}{active&&<button disabled={busy} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setBusy(true);try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setError('Sign out failed. Try again.');setBusy(false);}}}>Sign out</button>}{error&&<p role="alert">{error}</p>}
   </section>;
 }
 export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
-  return <WorkspaceContext.Provider value={workspace}><ClubSwitcher active={workspace} workspaces={workspaces}/>{children}</WorkspaceContext.Provider>;
+  const [location,setLocation]=useState('');
+  useEffect(()=>{const read=()=>setLocation(window.location.pathname+window.location.hash);read();window.addEventListener('hashchange',read);window.addEventListener('popstate',read);return()=>{window.removeEventListener('hashchange',read);window.removeEventListener('popstate',read);};},[]);
+  const links=[{href:'/#squad',label:'Squad',icon:UsersRound},{href:'/tactics',label:'Tactics',icon:LayoutGrid},{href:'/#calendar',label:'Calendar',icon:CalendarDays},{href:'/#fixtures',label:'Fixtures',icon:ClipboardList},{href:'/#competitions',label:'Competitions',icon:Trophy},{href:'/training',label:'Training / Operations',icon:CalendarDays},{href:'/scouting',label:'Scouting / Recruitment',icon:Search}];
+  const current=location.startsWith('/matches')||location.startsWith('/opponents')?'/#fixtures':location==='/'?'/#squad':location;
+  return <WorkspaceContext.Provider value={workspace}><div className="gm-shell"><aside className="gm-sidebar"><div className="brand-lockup"><div><p>PROJECT GM</p><strong>{workspace.clubName}</strong><small>{workspace.seasonLabel}</small></div></div><nav aria-label="Primary navigation">{links.map(({href,label,icon:Icon})=><a key={href} href={href} aria-current={current.startsWith(href)?'page':undefined} className={current.startsWith(href)?'nav-item active':'nav-item'}><Icon size={17}/><span>{label}</span><ChevronRight size={15}/></a>)}</nav></aside><div className="gm-content"><ClubSwitcher active={workspace} workspaces={workspaces}/>{children}</div></div></WorkspaceContext.Provider>;
 }

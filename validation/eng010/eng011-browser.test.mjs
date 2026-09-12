@@ -57,7 +57,7 @@ test("ENG-011 desktop/mobile Match Centre, manual planned squad, shared board an
  await page.getByText("Edit / view planned squad",{exact:true}).click();
  await page.screenshot({path:root+"/work/eng011-match-centre-"+width+".png",fullPage:true});
  canWrite=false;await page.reload();await page.getByRole("heading",{name:"Planned Match Squad",exact:true}).waitFor();
- assert.equal(await selects.nth(0).isDisabled(),true);assert.equal(await page.getByRole("button",{name:"SAVE TACTIC",exact:true}).isDisabled(),true);
+ assert.equal(await selects.nth(0).isDisabled(),true);assert.equal(await page.getByRole("button",{name:"SAVE TACTIC",exact:true}).count(),0);
  saved=null;canWrite=true;
  await page.goto(base+"/validation/eng011/ui#calendar");await page.getByRole("link",{name:"Open Match Centre",exact:true}).click();
  await page.getByRole("button",{name:"Create from Master Tactic",exact:true}).click();

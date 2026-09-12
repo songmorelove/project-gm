@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./ux-cleanup.css";
 
 export const metadata: Metadata = {
   title: "Project GM — Football Department",

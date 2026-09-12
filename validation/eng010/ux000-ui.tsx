@@ -1,0 +1,27 @@
+// Isolated local presentation fixture. No credentials or provider requests.
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {ClubWorkspaceShell} from '../../app/club-workspace';
+import ProjectGmClient from '../../app/project-gm-client';
+import Login from '../../app/login/page';
+import {TacticsView} from '../../app/tactics';
+import {MatchCentre} from '../../app/match-centre';
+import {ScoutingWorkspace} from '../../app/scouting-workspace';
+import {OpponentWorkspace} from '../../app/opponent-workspace';
+import {TrainingWorkspace} from '../../app/training-workspace';
+import {StaticDataAdapter} from '../../application/adapters/static-data-adapter';
+import {ProjectGmQueryService} from '../../application/query-service';
+import '../../app/globals.css';
+import '../../app/ux-cleanup.css';
+const q=new ProjectGmQueryService(new StaticDataAdapter());
+const workspace={clubId:'CLB_POLICE_TERO',seasonId:'SEA_2026_27',clubName:'Police Tero FC',seasonLabel:'2026/27',badgeUrl:null,membershipIds:['LOCAL']};
+const path=location.pathname;
+const root=createRoot(document.getElementById('root')!);
+const render=(child:React.ReactNode)=>root.render(<ClubWorkspaceShell workspace={workspace} workspaces={[workspace]}>{child}</ClubWorkspaceShell>);
+if(path==='/login')root.render(<Login/>);
+else if(path==='/tactics')render(<TacticsView squad={q.getSquad()}/>);
+else if(path.startsWith('/matches/'))render(<MatchCentre match={q.getMatches()[0]} squad={q.getSquad()}/>);
+else if(path==='/scouting')fetch('/api/scouting').then(r=>r.json()).then(state=>render(<ScoutingWorkspace initial={state}/>));
+else if(path==='/training')render(<TrainingWorkspace initial={{clubId:workspace.clubId,seasonId:workspace.seasonId,canWriteTraining:false,canWriteOperations:false,sessions:[],operations:[],matches:[],players:[],references:[]}}/>);
+else if(path==='/opponents')render(<OpponentWorkspace overview={{opponentId:'CLB_ENG008_001',opponentName:q.getMatches()[0].awayClubName,coverage:'Only recorded canonical matches; not a complete form dataset.',matches:[],players:[]}} initial={null} knowledge={null} matchId={q.getMatches()[0].id} canWrite={false}/>);
+else render(<ProjectGmClient canReadTraining={false} canWriteSquadDepth={false} squad={q.getSquad()} squadDepth={q.getSquadDepth()} squadSeason={q.getSquadSeason()} fixtures={q.getFixtures()} fixtureSource={q.getFixtureSource()} competition={q.getCompetitions()[0]}/>);

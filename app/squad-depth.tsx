@@ -101,7 +101,7 @@ export function SquadDepthView({ canWrite, depth, onOpenPlayer }: SquadDepthView
 
       <div className="depth-groups">
         {currentDepth.groups.map((group) => {
-          const isEditing = editingPosition === group.positionCode;
+          const isEditing = canWrite && group.positionCode !== null && editingPosition === group.positionCode;
           const players = orderedPlayers(group, isEditing ? draft : null);
           const isUnknown = group.positionCode === null;
           return (

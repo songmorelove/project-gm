@@ -23,9 +23,9 @@ export function MatchCentre({match,squad}: {match:Match;squad:readonly SquadPlay
     return ()=>{cancelled=true;};
   },[match.id,workspaceHeaders]);
   return <main className="match-centre">
-    <Link href="/#fixtures">← Fixtures</Link>
+    <nav className="gm-page-links" aria-label="Match context"><Link href="/#fixtures">← Fixtures</Link>
     <Link href={'/opponents?match='+encodeURIComponent(match.id)}>Opponent Report →</Link>
-    <Link href={'/training?match='+encodeURIComponent(match.id)}>Match-prep training →</Link>
+    <Link href={'/training?match='+encodeURIComponent(match.id)}>Match-prep training →</Link></nav>
     <header className="tactics-heading"><div><span>MATCH CENTRE · CANONICAL MATCH FACTS</span><h1>{match.homeClubName} vs {match.awayClubName}</h1>
     <p>{match.fixture.competition} · Matchday {match.fixture.matchday} · {match.status}</p>
     <p>{match.fixture.date} · {match.fixture.time} ICT · {match.fixture.venue ?? "Venue unknown"}</p></div></header>
@@ -93,7 +93,7 @@ function PlanWorkspace({match,squad,initial,canWrite}:{match:Match;squad:readonl
       <p>Source Master Tactic: {source??"Blank plan"}{source&&` · revision ${sourceRevision}`}</p>
       {!hasPlan&&canWrite&&<><button disabled={saving} type="button" onClick={loadLibrary}>Create from Master Tactic</button>
         {library.map(m=><button disabled={saving} key={m.id} type="button" onClick={()=>importMaster(m)}>{m.name} · revision {m.revision}</button>)}</>}
-      <p>Copying tactical assignments does not select the planned match squad. Staff select XI and bench below; tactical markers may use any active club-season Squad member.</p>
+      <details><summary>How tactical assignments differ from the planned squad</summary><p>Copying tactical assignments does not select the planned match squad. Staff select XI and bench below; tactical markers may use any active club-season Squad member.</p></details>
       {message&&<p role="status">{message}</p>}
       <h2>Planned Match Squad</h2><p>Planned Starting XI: {selection.xi.length}/11 · Planned Bench: {selection.bench.length}</p>
       <details><summary>Edit / view planned squad</summary><div className="planned-squad">{squad.map(p=><label key={p.id}><span>{p.name}</span><select aria-label={`Planned selection for ${p.name}`} disabled={!canWrite||saving} value={selection.xi.includes(p.id)?"XI":selection.bench.includes(p.id)?"BENCH":""} onChange={e=>selectPlayer(p.id,e.target.value)}>

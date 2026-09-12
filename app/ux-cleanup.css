@@ -1,0 +1,87 @@
+/* UX-000: existing palette, typography and 252px navigation width retained. */
+html, body { min-height: 100%; background: var(--background); }
+body { min-height: 100vh; display: flow-root; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.gm-shell { min-height: 100vh; display: grid; grid-template-columns: 252px minmax(0,1fr); }
+.gm-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 18px; color: white; background: #131416; }
+.gm-sidebar .brand-lockup small { display: block; margin-top: 8px; color: #b7b8bc; }
+.gm-sidebar nav { margin-top: 24px; display: grid; gap: 4px; }
+.gm-sidebar .nav-item { height: 46px; text-decoration: none; }
+.gm-content { min-width: 0; }
+.gm-context { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 24px; border-bottom: 1px solid var(--border); background: var(--card); }
+.gm-context label { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.gm-context select, .gm-context button { padding: 8px; border: 1px solid var(--border); border-radius: 4px; }
+.gm-content > .app-shell { display: block; min-height: 0; }
+.gm-content .fixture-command-grid { grid-template-columns: minmax(0,1.45fr) minmax(320px,.8fr); }
+.gm-content .fixture-register { overflow-x: auto; }
+.gm-back-fixtures { display: none; }
+.gm-content > :is(main,section):not(.gm-context), .gm-content .workspace-body { min-width: 0; }
+.gm-content :is(.scouting-workspace,.opponent-workspace,.match-centre,.training-workspace) > header { margin: 20px 0; }
+.gm-content :is(.scouting-workspace,.opponent-workspace,.match-centre,.training-workspace) h1 { font-size: 28px; font-weight: 750; line-height: 1.2; margin: 8px 0; }
+.gm-content :is(.scouting-workspace,.opponent-workspace,.training-workspace) h2 { font-size: 19px; font-weight: 650; margin-bottom: 8px; }
+.gm-content :is(.scouting-workspace,.opponent-workspace,.training-workspace) h3 { font-size: 15px; font-weight: 650; }
+.gm-content :is(.scouting-workspace,.opponent-workspace,.training-workspace) > nav, .gm-page-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.gm-content :is(.scouting-workspace,.opponent-workspace,.training-workspace) > nav a, .gm-page-links a { display: inline-flex; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--primary); }
+.scouting-workspace nav button[aria-current=page] { background: var(--primary); color: white; border-color: var(--primary); }
+.gm-content [role=alert], .gm-content [role=status]:not(:empty), .gm-login [role=alert] { padding: 12px; border-left: 3px solid var(--primary); background: var(--card); margin: 12px 0; overflow-wrap: anywhere; }
+.gm-login { max-width: 440px; margin: 48px auto; padding: 24px; }
+.gm-login h1 { font-size: 28px; line-height: 1.2; font-weight: 750; margin-bottom: 16px; }
+.gm-login p { margin: 16px 0; font-size: 14px; line-height: 1.6; }
+.gm-login label { margin: 20px 0; font-weight: 600; }
+.gm-login input { margin-top: 8px; min-height: 44px; padding: 10px; background: white; border: 1px solid #707073; border-radius: 4px; }
+.gm-login button { width: 100%; min-height: 44px; color: white; background: var(--primary); border-radius: 4px; font-weight: 650; }
+.gm-login button:disabled { opacity: .65; cursor: wait; }
+.gm-empty { color: var(--muted-foreground); font-size: 14px; padding: 8px 0; }
+.gm-squad-heading { margin: 0 0 18px; }
+.gm-squad-heading h1, .gm-message h1 { font-size: 28px; font-weight: 750; }
+.gm-squad-heading p { margin-top: 6px; font-size: 14px; color: var(--muted-foreground); }
+.gm-message { max-width: 720px; margin: 32px auto; padding: 24px; }
+.gm-message p { margin: 16px 0; line-height: 1.6; }
+.gm-message button, .gm-message a { display: inline-block; padding: 10px 12px; margin: 4px 8px 4px 0; border: 1px solid var(--border); border-radius: 4px; background: white; color: var(--primary); }
+.tactics-page[data-readonly=true] .tactic-squad-player { grid-template-columns: 25px 32px minmax(0,1fr) 13px; }
+.record-kicker { flex-wrap: wrap; justify-content: flex-start; gap: 10px 16px; }
+.record-kicker a { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+.gm-empty-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.gm-empty-grid > section { margin: 0; }
+.scouting-workspace .discovery-table-wrap { padding: 0; overflow-x: auto; }
+.discovery-table { width: 100%; min-width: 730px; border-collapse: collapse; background: var(--card); font-size: 13px; }
+.discovery-table th, .discovery-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.discovery-table th { background: var(--muted); font-weight: 650; }
+.discovery-table small { display: block; color: var(--muted-foreground); }
+.scouting-workspace .discovery-table button { padding: 0; border: 0; color: var(--primary); text-align: left; }
+.scouting-workspace .discovery-table label { margin: 0; }
+.scouting-workspace .scouting-filters { align-items: end; }
+.scouting-filters label { flex: 1 1 140px; }
+.tactics-page[data-readonly=true] .tactic-squad-player, .tactics-page[data-readonly=true] .pitch-player-token { cursor: default; touch-action: auto; }
+@media(max-width:1100px) { .gm-content .tactics-workspace { grid-template-columns: 1fr; } .gm-content .coaching-pitch-panel { order: -1; } }
+@media(max-width:800px) {
+ .gm-shell { display: block; }
+ .gm-sidebar { position: static; height: auto; padding: 12px; }
+ .gm-sidebar .brand-lockup { padding: 0 0 10px; }
+ .gm-sidebar .brand-lockup > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+ .gm-sidebar .brand-lockup small { margin: 0; }
+ .gm-sidebar nav { margin-top: 10px; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 4px; }
+ .gm-sidebar .nav-item { height: auto; min-height: 40px; padding: 6px; }
+ .gm-sidebar .nav-item span { font-size: 12px; }
+ .gm-sidebar .nav-item > svg:last-child { display: none; }
+ .gm-context { padding: 12px; }
+ .gm-context label { flex: 1; }
+ .gm-context select { width: 100%; }
+ .gm-empty-grid { grid-template-columns: 1fr; }
+ .gm-content .tactical-phase-selector { display: flex; flex-wrap: wrap; overflow: visible; }
+ .gm-content .tactical-phase-selector button { flex: 1 1 140px; min-width: 0; }
+ .gm-content .master-tactic-meta { flex-wrap: wrap; }
+ .gm-content .fixture-register-columns { display: none; }
+ .gm-content .fixture-command-grid { grid-template-columns: 1fr; }
+ .gm-back-fixtures { display: block; padding: 12px; color: var(--primary); background: white; width: 100%; text-align: left; }
+ .gm-content .fixture-register-row { min-width: 0; grid-template-columns: 85px minmax(0,1fr); gap: 8px; }
+ .gm-content .fixture-register-row > svg { display: none; }
+ .gm-content .fixture-status { grid-column: 2; justify-self: start; }
+ .gm-content .fixture-matchup strong { white-space: normal; }
+ .gm-content .fixture-matchup { grid-template-columns: minmax(0,1fr) 15px minmax(0,1fr); gap: 4px; }
+ .gm-content .fixture-matchup > span { flex-direction: column; }
+ .gm-content .match-workspace { order: 0; }
+ .gm-content .calendar-page .calendar-weekdays, .gm-content .calendar-page .calendar-grid { min-width: 700px; }
+ .gm-content .calendar-page { overflow-x: auto; }
+ .gm-content :is(.scouting-workspace,.opponent-workspace,.match-centre,.training-workspace) h1 { font-size: 24px; }
+}

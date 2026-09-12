@@ -1,6 +1,6 @@
 "use client";
 import {boundedFetch as fetch} from '@/application/request';
-import { useWorkspaceHeaders } from './club-workspace';
+import { useWorkspaceHeaders, useClubWorkspace } from './club-workspace';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
@@ -42,7 +42,8 @@ function formatLastEdited(value: string | null) {
   }).format(new Date(value));
 }
 
-function SquadPlayerCard({ player, selected, onSelect, onPointerDown }: {
+function SquadPlayerCard({ player, selected, onSelect, onPointerDown, readOnly = false }: {
+  readOnly?: boolean;
   player: SquadPlayer;
   selected: boolean;
   onSelect: () => void;
@@ -61,10 +62,10 @@ function SquadPlayerCard({ player, selected, onSelect, onPointerDown }: {
           onSelect();
         }
       }}
-      role="button"
-      tabIndex={0}
+      role={readOnly ? undefined : "button"}
+      tabIndex={readOnly ? undefined : 0}
     >
-      <GripVertical aria-hidden="true" size={14} />
+      {!readOnly && <GripVertical aria-hidden="true" size={14} />}
       <span className="tactic-player-number">{player.shirtNumber ?? "—"}</span>
       <span className="tactic-player-avatar">{playerInitials(player.name)}</span>
       <span className="tactic-player-copy"><strong>{player.name}</strong><small>{player.positionCode ?? "UNMAPPED"} · {player.nationality}</small></span>
@@ -81,6 +82,7 @@ export type TacticEditorPersistence = {
 };
 export function TacticsView({ squad, fixturePersistence }: { squad: readonly SquadPlayer[]; fixturePersistence?: TacticEditorPersistence }) {
   const workspaceHeaders=useWorkspaceHeaders();
+  const workspace=useClubWorkspace();
   const [activePhase, setActivePhase] = useState<TacticPhase>("formation");
   const [tacticName, setTacticName] = useState("Untitled Master Tactic");
   const [baseFormation, setBaseFormation] = useState<FormationName>("4-3-3");
@@ -344,25 +346,25 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
   }
 
   return (
-    <section className="tactics-page" aria-label={fixturePersistence ? "Fixture tactical plan workspace" : "Master tactics workspace"}>
+    <section className="tactics-page" data-readonly={!canWrite} aria-label={fixturePersistence ? "Fixture tactical plan workspace" : "Master tactics workspace"}>
       {error && <p role="alert">{error}</p>}
       {!isHydrated && <p role="status">Loading tactics…</p>}
       {isHydrated && !error && tactics.length === 0 && <p role="status">{fixturePersistence ? "No fixture plan created yet. Unsaved internal preparation." : "No saved Master Tactics. This empty draft is not a club tactic until saved."}</p>}
       <div className="tactics-command-bar tactics-library-bar">
         {!fixturePersistence && <><label>Master Tactic <select aria-label="Select tactic" disabled={busy || !isHydrated} value={selectedTactic?.id ?? ""} onChange={event => restore(tactics.find(t => t.id === event.target.value) ?? null)}><option value="">Unsaved draft</option>{tactics.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
-        <button type="button" disabled={!canWrite || busy} onClick={() => restore(null)}>New tactic</button></>}
-        <button type="button" disabled={!canWrite || busy} onClick={() => { restore(selectedTactic); fixturePersistence?.cancel(); setError(""); }}>Cancel changes</button>
-        {!fixturePersistence && <><label><input type="checkbox" disabled={!canWrite || busy} checked={isActive} onChange={e => { setSaveFeedback("idle"); setIsActive(e.target.checked); if (!e.target.checked) setIsDefault(false); }} />Active</label>
+        {canWrite && <button type="button" disabled={busy} onClick={() => restore(null)}>New tactic</button>}</>}
+        {canWrite && <button type="button" disabled={busy} onClick={() => { restore(selectedTactic); fixturePersistence?.cancel(); setError(""); }}>Cancel changes</button>}
+        {!fixturePersistence && canWrite && <><label><input type="checkbox" disabled={busy} checked={isActive} onChange={e => { setSaveFeedback("idle"); setIsActive(e.target.checked); if (!e.target.checked) setIsDefault(false); }} />Active</label>
         <label><input type="checkbox" disabled={!canWrite || busy || !isActive} checked={isDefault} onChange={e => { setIsDefault(e.target.checked); setSaveFeedback("idle"); }} />Default</label></>}
         {fixturePersistence && <span>Internal fixture preparation · Revision {selectedTactic?.revision || "unsaved"} · Not an official lineup</span>}
       </div>
       <header className="tactics-heading">
-        <div><span>COACHING</span><h1>{fixturePersistence ? "FIXTURE TACTICAL PLAN" : "TACTICS"}</h1><p>Police Tero FC · 2026/27</p></div>
+        <div><span>COACHING</span><h1>{fixturePersistence ? "FIXTURE TACTICAL PLAN" : "TACTICS"}</h1><p>{workspace ? `${workspace.clubName} · ${workspace.seasonLabel}` : 'Internal coaching workspace'}</p></div>
         <div className="master-tactic-meta">
           <label><span>TACTIC NAME</span><input disabled={!canWrite || busy} aria-label="Tactic name" onChange={(event) => { setTacticName(event.target.value); setSaveFeedback("idle"); }} value={tacticName} /></label>
           <div><span>BASE FORMATION</span><strong>{baseFormation}</strong></div>
           <div><span>LAST EDITED</span><strong>{isHydrated ? formatLastEdited(lastEdited) : "Loading…"}</strong></div>
-          <button disabled={!canWrite || busy} className="save-tactic-button" onClick={saveTactic} type="button">{saveFeedback === "saved" ? <Check size={15} /> : <Save size={15} />}{saveFeedback === "saved" ? "SAVED" : "SAVE TACTIC"}</button>
+          {canWrite && <button disabled={busy} className="save-tactic-button" onClick={saveTactic} type="button">{saveFeedback === "saved" ? <Check size={15} /> : <Save size={15} />}{saveFeedback === "saved" ? "SAVED" : "SAVE TACTIC"}</button>}
         </div>
       </header>
 
@@ -372,7 +374,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
 
       <div className="tactics-command-bar">
         <div><span>{activePhase === "formation" ? "BASE FORMATION" : "PHASE SHAPE"}</span><label><select disabled={!canWrite || busy} aria-label="Formation" onChange={(event) => changeFormation(event.target.value as FormationName)} value={activeFormation}>{formationNames.map((formation) => <option key={formation} value={formation}>{formation}</option>)}</select><ChevronDown aria-hidden="true" size={14} /></label></div>
-        <p><CircleDot size={14} /><span>{selectedPlayer ? <><strong>{selectedPlayer.name}</strong> selected — choose a pitch slot, Bench or Remaining Squad.</> : "Drag a player or select one, then choose a destination."}</span></p>
+        <p><CircleDot size={14} /><span>{!canWrite ? 'Read only. Browse tactical phases and saved player placements.' : selectedPlayer ? <><strong>{selectedPlayer.name}</strong> selected — choose a pitch slot, Bench or Remaining Squad.</> : "Drag a player or select one, then choose a destination."}</span></p>
         <strong className="xi-counter">{fixturePersistence ? "TACTICAL PLAYERS" : "STARTING XI"} <span>{xiPlayerIds.length}</span> / 11</strong>
       </div>
 
@@ -389,7 +391,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
           >
             <div className="tactic-section-title"><span>{fixturePersistence ? "TACTICAL RESERVES (NOT PLANNED BENCH)" : "BENCH"}</span><strong>{benchPlayers.length}</strong></div>
             <div className="tactic-player-list">
-              {benchPlayers.length ? benchPlayers.map((player) => <SquadPlayerCard key={player.id} onPointerDown={(event) => beginPointerDrag(event, player.id)} onSelect={() => selectPlayer(player.id)} player={player} selected={selectedPlayerId === player.id || pointerDraggingId === player.id} />) : <p className="tactic-empty-copy">Drop players here or select a player and tap Bench.</p>}
+              {benchPlayers.length ? benchPlayers.map((player) => <SquadPlayerCard readOnly={!canWrite} key={player.id} onPointerDown={(event) => beginPointerDrag(event, player.id)} onSelect={() => selectPlayer(player.id)} player={player} selected={selectedPlayerId === player.id || pointerDraggingId === player.id} />) : <p className="tactic-empty-copy">{canWrite ? 'Drop players here or select a player and tap Bench.' : 'No players assigned.'}</p>}
             </div>
           </section>
 
@@ -402,7 +404,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
           >
             <div className="tactic-section-title"><span>REMAINING SQUAD</span><strong>{remainingPlayers.length}</strong></div>
             <div className="tactic-player-list remaining-list">
-              {remainingPlayers.map((player) => <SquadPlayerCard key={player.id} onPointerDown={(event) => beginPointerDrag(event, player.id)} onSelect={() => selectPlayer(player.id)} player={player} selected={selectedPlayerId === player.id || pointerDraggingId === player.id} />)}
+              {remainingPlayers.map((player) => <SquadPlayerCard readOnly={!canWrite} key={player.id} onPointerDown={(event) => beginPointerDrag(event, player.id)} onSelect={() => selectPlayer(player.id)} player={player} selected={selectedPlayerId === player.id || pointerDraggingId === player.id} />)}
             </div>
           </section>
         </aside>
@@ -446,12 +448,12 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
                       selectPlayer(player.id);
                     }
                   }}
-                  role="button"
-                  tabIndex={0}
+                  role={canWrite ? "button" : undefined}
+                  tabIndex={canWrite ? 0 : undefined}
                 >
                   <span>{player.shirtNumber ?? "—"}</span><strong>{player.name.split(" ").at(-1)}</strong><small>{slot.role}</small>
-                  <button aria-label={`Move ${player.name} to bench`} onClick={(event) => { event.stopPropagation(); moveToBench(player.id); }} type="button"><UserMinus size={11} /></button>
-                </div> : <button aria-label={`Place player at ${slot.role}`} className="empty-pitch-slot" onClick={(event) => { event.stopPropagation(); if (selectedPlayerId) placePlayer(selectedPlayerId, slot.id); }} type="button"><span>{slot.role}</span><small>EMPTY</small></button>}
+                  {canWrite && <button aria-label={`Move ${player.name} to bench`} onClick={(event) => { event.stopPropagation(); moveToBench(player.id); }} type="button"><UserMinus size={11} /></button>}
+                </div> : <button disabled={!canWrite} aria-label={`Place player at ${slot.role}`} className="empty-pitch-slot" onClick={(event) => { event.stopPropagation(); if (selectedPlayerId) placePlayer(selectedPlayerId, slot.id); }} type="button"><span>{slot.role}</span><small>EMPTY</small></button>}
               </div>;
             })}
           </div>

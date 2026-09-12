@@ -337,7 +337,7 @@ function ScheduleView({ mode, fixtures, fixtureSource,canReadTraining }: { mode:
                   const homeTeam = fixture.homeAway === "H" ? clubName : fixture.opponent;
                   const awayTeam = fixture.homeAway === "H" ? fixture.opponent : clubName;
                   return (
-                    <button aria-pressed={active} className={`fixture-register-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={() => selectFixture(fixture)} type="button">
+                    <button aria-pressed={active} className={`fixture-register-row${active ? " active" : ""}`} data-fixture-id={fixture.id} key={fixture.id} onClick={(event) => { selectFixture(fixture); if(window.matchMedia('(max-width:800px)').matches)event.currentTarget.closest('.fixture-command-grid')?.querySelector('.match-workspace')?.scrollIntoView({behavior:'smooth',block:'start'}); }} type="button">
                       <span className="fixture-round-date"><small>MD {String(fixture.matchday).padStart(2, "0")}</small><strong>{parts.day} {calendarMonthNames[parts.month].slice(0, 3)}</strong><i>{parts.weekday.toUpperCase()} · {fixture.time}</i></span>
                       <span className="fixture-matchup">
                         <span><strong>{homeTeam}</strong><ClubBadge compact name={homeTeam} /></span>
@@ -355,6 +355,7 @@ function ScheduleView({ mode, fixtures, fixtureSource,canReadTraining }: { mode:
           </section>
 
           <aside className="match-workspace" aria-label="Selected match workspace">
+            <button className="gm-back-fixtures" type="button" onClick={event=>event.currentTarget.closest('.fixture-command-grid')?.querySelector('.fixture-register')?.scrollIntoView({behavior:'smooth',block:'start'})}>← Back to fixture list</button>
             <header className="match-workspace-label"><span>SELECTED FIXTURE</span><strong>MD {String(selectedFixture.matchday).padStart(2, "0")}</strong></header>
             <SelectedFixtureCard fixture={selectedFixture} />
             <nav className="match-data-tabs" aria-label="Selected fixture data">
@@ -734,7 +735,7 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
 
   return (
     <main className="app-shell">
-      <aside className="sidebar">
+      {!workspace && <aside className="sidebar">
         <div className="brand-lockup">
           <ClubCrest />
           <div><p>PROJECT GM</p><strong>{clubName.toUpperCase()}</strong></div>
@@ -751,19 +752,20 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
             );
           })}
         </nav>
-      </aside>
+      </aside>}
 
       <section className="workspace">
-        <header className="mobile-header">
+        {!workspace && <><header className="mobile-header">
           <div className="mobile-brand"><ClubCrest small /><strong>PROJECT GM</strong></div>
         </header>
 
         <div className="mobile-nav" role="navigation" aria-label="Mobile navigation">
           {navItems.map((item) => <button className={item.view === activeView ? "active" : ""} disabled={!item.view} key={item.label} onClick={() => item.view && changeView(item.view)} type="button">{item.label}</button>)}
-        </div>
+        </div></>}
 
         <div className="workspace-body">
           {activeView === "squad" ? <>
+            <header className="gm-squad-heading"><h1>Squad</h1><p>{clubName} · {squadSeason.label} · Canonical player facts</p></header>
             <div className="squad-surface-switch" role="group" aria-label="Squad view">
               <button className={squadSurface === "list" ? "active" : ""} onClick={() => setSquadSurface("list")} type="button">Squad list</button>
               <button className={squadSurface === "depth" ? "active" : ""} onClick={() => setSquadSurface("depth")} type="button">Squad depth</button>
