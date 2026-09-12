@@ -68,3 +68,7 @@ Read-only ENG-019 provider fingerprint comparison: 61 protected tables equal ENG
 Local gate logs are in ignored work/eng019-*.log. Final results are recorded in ENG019_LOCAL_RESULTS.md. No hosted candidate smoke has been performed. Mahasarakham CC remains unresolved; incomplete licensed roster/performance coverage is explicit, not fabricated. Squad Depth's existing ordering model is preserved, not silently upgraded to a new concurrency contract.
 
 See ENG019_MODULE_ACCEPTANCE.md, ENG019_FOUNDER_ACCEPTANCE.md and ENG019_PROVIDER_GATE.md.
+
+## Current staging correction status (2026-09-12)
+
+The historical pre-provider paragraphs above are superseded by ENG019_HOSTED_PT409_VALIDATION.md (21 aligned migrations, hosted PT409 PASS) and ENG019_LOGIN_ORIGIN_CORRECTION.md. Approved candidate 34fe008 was deployed successfully to the Free Singapore validation service, but its login origin guard blocked the public HTTPS origin. Staging acceptance remains BLOCKED, not passed. The local follow-up adds explicit server-only PROJECT_GM_PUBLIC_ORIGIN; environment change and redeployment require the new Founder gate. No production approval or merge is implied.

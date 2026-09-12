@@ -2,10 +2,12 @@ import {NextResponse} from 'next/server';
 import {passwordSession} from '@/application/login.server';
 import {PROJECT_GM_ACCESS_TOKEN_COOKIE} from '@/application/session';
 import {ACTIVE_CLUB_COOKIE} from '@/application/club-context';
+import {loginOriginStatus} from '@/application/login-origin.server';
 export const dynamic='force-dynamic';
 export async function POST(request:Request){
  const reply=(status:number)=>NextResponse.json({ok:status===200},{status,headers:{'Cache-Control':'no-store'}});
- if(request.headers.get('origin')!==new URL(request.url).origin)return reply(403);
+ const originStatus=loginOriginStatus(request);
+ if(originStatus!==200)return NextResponse.json({ok:false,...(originStatus===503?{code:'LOGIN_ORIGIN_NOT_CONFIGURED'}:{})},{status:originStatus,headers:{'Cache-Control':'no-store'}});
  try{
   const text=await request.text();if(text.length>4096)return reply(400);
   const result=await passwordSession(JSON.parse(text));
