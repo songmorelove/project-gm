@@ -21,15 +21,16 @@ test('ENG012 desktop/mobile club context, empty module surfaces and rendered sco
  let switched=null;
  await page.route('**/api/club-context',route=>{switched=route.request().postDataJSON().workspace;return route.fulfill({headers:{'Set-Cookie':'eng012_fixture=B; Path=/; SameSite=Strict'},json:{ok:true}});});
  await page.goto(base);assert.equal(await page.getByLabel('Active club').inputValue(),'');
- await Promise.all([page.waitForResponse(r=>r.request().isNavigationRequest()),page.getByLabel('Active club').selectOption('CLB_ENG012_DEV:SEA_ENG012_DEV')]);await page.waitForLoadState('networkidle');
+ await Promise.all([page.waitForResponse(r=>r.request().isNavigationRequest()),page.getByLabel('Active club').filter({visible:true}).selectOption('CLB_ENG012_DEV:SEA_ENG012_DEV')]);await page.waitForLoadState('networkidle');
  await page.waitForURL('**/#squad');assert.equal(switched,'CLB_ENG012_DEV:SEA_ENG012_DEV');
  await page.reload();assert.equal(await page.getByLabel('Active club').inputValue(),switched);
  // Regression: root -> root hash change alone must not leave Club A mounted.
  await ctx.addCookies([{name:'eng012_fixture',value:'A',url:base}]);
  await page.goto(base+'#competitions');await page.reload();
- page.once('dialog',d=>d.accept());await Promise.all([page.waitForResponse(r=>r.request().isNavigationRequest()),page.getByLabel('Active club').selectOption('CLB_ENG012_DEV:SEA_ENG012_DEV')]);await page.waitForLoadState('networkidle');
+ if(width===390)await page.getByRole('button',{name:'Open navigation',exact:true}).click();
+ page.once('dialog',d=>d.accept());await Promise.all([page.waitForResponse(r=>r.request().isNavigationRequest()),page.getByLabel('Active club').filter({visible:true}).selectOption('CLB_ENG012_DEV:SEA_ENG012_DEV')]);await page.waitForLoadState('networkidle');
  await page.waitForFunction(()=>document.querySelector('[aria-label="Active club"]')?.value==='CLB_ENG012_DEV:SEA_ENG012_DEV');
- await page.goto(base+'?club=B');await page.getByLabel('Active club').waitFor();
+ await page.goto(base+'?club=B');await page.getByLabel('Active club').waitFor({state:'attached'});
  for(const view of ['squad','fixtures','calendar','competitions','tactics']){
  await page.goto(base+'?club=B#'+view);
  await page.waitForTimeout(150);

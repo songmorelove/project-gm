@@ -8,7 +8,7 @@ import {chromium} from 'playwright-core';
 const root=fileURLToPath(new URL('../..',import.meta.url));
 test('UX000 local desktop/mobile shell, read-only affordances, compact discovery and comparison removal',async()=>{
  const fixture={name:'ux000',configureServer(server){server.middlewares.use(async(req,res,next)=>{
-  if(!['/','/login','/tactics','/scouting','/training','/opponents','/matches/local','/missing','/failure'].includes(req.url.split('?')[0]))return next();
+  if(!['/','/squad-planner','/login','/tactics','/scouting','/training','/opponents','/matches/local','/missing','/failure'].includes(req.url.split('?')[0]))return next();
   res.setHeader('Content-Type','text/html');res.end(await server.transformIndexHtml(req.url,'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"></head><body><div id="root"></div><script type="module" src="/validation/eng010/ux000-ui.tsx"></script></body></html>'));
  });}};
  const vite=await createServer({root,configFile:false,cacheDir:root+'/work/ux000-cache',define:{'process.env':'{}'},plugins:[react(),fixture],resolve:{alias:{'@':root,'next/image':root+'/validation/eng010/image.tsx'}},server:{host:'127.0.0.1',port:5200,strictPort:true,hmr:false,watch:{ignored:['**/.next/**','**/dist/**']}}});let browser;
@@ -33,17 +33,17 @@ test('UX000 local desktop/mobile shell, read-only affordances, compact discovery
   const reader=async()=>{for(const b of await page.getByRole('button',{name:/^(Save|Create|New |Delete|Edit depth)/i}).all())assert.equal(await b.isEnabled(),false,'reader write affordance');};
   const go=async path=>{await page.goto('http://127.0.0.1:5200'+path);try{await page.locator('h1, .data-panel').first().waitFor();}catch(cause){throw Error(JSON.stringify({path,errors,body:await page.locator('body').innerText()}),{cause});}};
   await go('/login');await capture('login');
-  await go('/');assert.equal(await page.getByRole('navigation',{name:'Primary navigation',exact:true}).count(),1);await capture('squad');
-  const chrome=await page.locator('.gm-context').evaluate(e=>e.getBoundingClientRect().bottom);
+  await go('/');assert.equal(await page.locator('.gm-sidebar nav[aria-label="Primary navigation"]').count(),1);await capture('squad');
+  const chrome=await page.locator(width===390?'.gm-mobile-bar':'.gm-context').evaluate(e=>e.getBoundingClientRect().bottom);
   if(width===390)assert.ok(chrome<=140,'mobile shell '+chrome+'px exceeds 140px');
-  if(width===390)assert.ok(await page.locator('.gm-sidebar nav').evaluate(n=>[...n.querySelectorAll('a')].filter(a=>{const r=a.getBoundingClientRect(),v=n.getBoundingClientRect();return r.left>=v.left&&r.right<=v.right;}).length)>=2,'neighboring mobile modules visible');
+  if(width===390){await page.getByRole('button',{name:'Open navigation',exact:true}).click();assert.equal(await page.getByRole('dialog').getByRole('navigation',{name:'Primary navigation'}).getByRole('link').count(),13);await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'detached'});}
   console.log(JSON.stringify({width,shellBottom:chrome}));
   await page.getByText(squad[1].name,{exact:true}).first().click();await page.getByRole('region',{name:'Player profile',exact:true}).waitFor();assert.equal(await page.getByRole('button',{name:'← Back to Squad List',exact:true}).count(),1);await capture('profile');await page.getByRole('button',{name:'← Back to Squad List',exact:true}).click();
-  await page.getByRole('button',{name:'Squad planner',exact:true}).click();await page.getByText('Saved factual depth ordering',{exact:true}).click();assert.equal(await page.getByRole('button',{name:/^Move .* (up|down)$/}).count(),0);await reader();await capture('depth');
-  for(const name of ['calendar','fixtures','competitions']){await page.getByRole('navigation',{name:'Primary navigation',exact:true}).getByRole('link',{name:new RegExp('^'+name+'$','i')}).click();await page.locator('.'+name+'-page, .competition-view').first().waitFor();await capture(name);}
+  await page.getByRole('link',{name:'Open Squad Planner →',exact:true}).click();await page.getByText('Saved factual depth ordering',{exact:true}).waitFor();await page.getByText('Saved factual depth ordering',{exact:true}).click();assert.equal(await page.getByRole('button',{name:/^Move .* (up|down)$/}).count(),0);await reader();await capture('depth');
+  for(const name of ['calendar','fixtures','competitions']){await go('/#'+name);await page.locator('.'+name+'-page, .competition-view').first().waitFor();await capture(name);}
   await go('/tactics');await page.getByText('Read only. Browse tactical phases and saved player placements.').waitFor();assert.equal(await page.getByRole('button',{name:'SAVE TACTIC',exact:true}).count(),0);await capture('tactics');
   await reader();assert.equal(await page.getByRole('button',{name:/05 Possession Lost/}).isEnabled(),true);
-  const active=page.getByRole('navigation',{name:'Primary navigation',exact:true}).locator('[aria-current="page"]');assert.equal(await active.innerText(),'Tactics');
+  const active=page.locator('.gm-sidebar nav [aria-current="page"]');assert.equal(await active.textContent(),'Tactics');
   await go('/matches/local');await page.getByText('Internal match preparation',{exact:true}).waitFor();await page.getByText('Read only. Browse tactical phases and saved player placements.').waitFor();await reader();await capture('match-centre');
   await go('/opponents');await reader();await capture('opponent');await go('/training');await reader();await capture('training');
   await go('/scouting');await page.getByRole('button',{name:'Discovery',exact:true}).click();assert.equal(await page.locator('.discovery-table tbody tr').count(),30);await capture('discovery');

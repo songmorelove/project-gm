@@ -7,8 +7,8 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .tactics-heading .gm-embedded-tactics-heading { margin: 3px 0 2px; font-family: "Arial Narrow", Impact, sans-serif; font-size: 38px; font-weight: 500; letter-spacing: .02em; line-height: 1; }
 .gm-content .match-centre .gm-embedded-tactics-heading { font-family: inherit; font-size: 28px; font-weight: 750; line-height: 1.2; margin: 8px 0; }
 .gm-shell { min-height: 100vh; display: grid; grid-template-columns: 252px minmax(0,1fr); }
-.gm-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 18px; color: white; background: #131416; }
-.gm-sidebar .brand-lockup small { display: block; margin-top: 8px; color: #b7b8bc; }
+.gm-sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 18px; color: var(--gm-text); background: var(--gm-sidebar); }
+.gm-sidebar .brand-lockup small { display: block; margin-top: 8px; color: var(--gm-muted); }
 .gm-sidebar nav { margin-top: 24px; display: grid; gap: 4px; }
 .gm-sidebar .nav-item { height: 46px; text-decoration: none; }
 .gm-content { min-width: 0; }
@@ -26,14 +26,14 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .gm-content :is(.scouting-workspace,.opponent-workspace,.training-workspace) h3 { font-size: 15px; font-weight: 650; }
 .gm-content :is(.scouting-workspace,.opponent-workspace,.training-workspace) > nav, .gm-page-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .gm-content :is(.scouting-workspace,.opponent-workspace,.training-workspace) > nav a, .gm-page-links a { display: inline-flex; padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; background: var(--card); color: var(--primary); }
-.scouting-workspace nav button[aria-current=page] { background: var(--primary); color: white; border-color: var(--primary); }
+.scouting-workspace nav button[aria-current=page] { background: var(--primary); color: var(--gm-text); border-color: var(--primary); }
 .gm-content [role=alert], .gm-content [role=status]:not(:empty), .gm-login [role=alert] { padding: 12px; border-left: 3px solid var(--primary); background: var(--card); margin: 12px 0; overflow-wrap: anywhere; }
 .gm-login { max-width: 440px; margin: 48px auto; padding: 24px; }
 .gm-login h1 { font-size: 28px; line-height: 1.2; font-weight: 750; margin-bottom: 16px; }
 .gm-login p { margin: 16px 0; font-size: 14px; line-height: 1.6; }
 .gm-login label { margin: 20px 0; font-weight: 600; }
-.gm-login input { margin-top: 8px; min-height: 44px; padding: 10px; background: white; border: 1px solid #707073; border-radius: 4px; }
-.gm-login button { width: 100%; min-height: 44px; color: white; background: var(--primary); border-radius: 4px; font-weight: 650; }
+.gm-login input { margin-top: 8px; min-height: 44px; padding: 10px; background: var(--gm-surface); border: 1px solid var(--gm-line); border-radius: 4px; }
+.gm-login button { width: 100%; min-height: 44px; color: var(--gm-text); background: var(--primary); border-radius: 4px; font-weight: 650; }
 .gm-login button:disabled { opacity: .65; cursor: wait; }
 .gm-empty { color: var(--muted-foreground); font-size: 14px; padding: 8px 0; }
 .gm-squad-heading { margin: 0 0 18px; }
@@ -41,7 +41,7 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 2
 .gm-squad-heading p { margin-top: 6px; font-size: 14px; color: var(--muted-foreground); }
 .gm-message { max-width: 720px; margin: 32px auto; padding: 24px; }
 .gm-message p { margin: 16px 0; line-height: 1.6; }
-.gm-message button, .gm-message a { display: inline-block; padding: 10px 12px; margin: 4px 8px 4px 0; border: 1px solid var(--border); border-radius: 4px; background: white; color: var(--primary); }
+.gm-message button, .gm-message a { display: inline-block; padding: 10px 12px; margin: 4px 8px 4px 0; border: 1px solid var(--border); border-radius: 4px; background: var(--gm-surface); color: var(--primary); }
 .tactics-page[data-readonly=true] .tactic-squad-player { grid-template-columns: 25px 32px minmax(0,1fr) 13px; }
 .record-kicker { flex-wrap: wrap; justify-content: flex-start; gap: 10px 16px; }
 .record-kicker a { font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
@@ -78,7 +78,7 @@ button:focus-visible, a:focus-visible, [tabindex="0"]:focus-visible { outline: 2
  .gm-content .master-tactic-meta { flex-wrap: wrap; }
  .gm-content .fixture-register-columns { display: none; }
  .gm-content .fixture-command-grid { grid-template-columns: 1fr; }
- .gm-back-fixtures { display: block; padding: 12px; color: var(--primary); background: white; width: 100%; text-align: left; }
+ .gm-back-fixtures { display: block; padding: 12px; color: var(--primary); background: var(--gm-surface); width: 100%; text-align: left; }
  .gm-content .fixture-register-row { min-width: 0; grid-template-columns: 85px minmax(0,1fr); gap: 8px; }
  .gm-content .fixture-register-row > svg { display: none; }
  .gm-content .fixture-status { grid-column: 2; justify-self: start; }

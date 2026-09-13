@@ -7,7 +7,7 @@ import react from '@vitejs/plugin-react';
 import {chromium} from 'playwright-core';
 const root=fileURLToPath(new URL('../..',import.meta.url));
 test('UX001A depth ranks, player accounting, desktop drag and mobile position fallback',async()=>{
- const fixture={name:'ux001',configureServer(server){server.middlewares.use(async(req,res,next)=>{if(req.url.split('?')[0]!=='/')return next();res.setHeader('Content-Type','text/html');res.end(await server.transformIndexHtml(req.url,'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"></head><body><div id="root"></div><script type="module" src="/validation/eng010/ux001-ui.tsx"></script></body></html>'));});}};
+ const fixture={name:'ux001',configureServer(server){server.middlewares.use(async(req,res,next)=>{if(!['/','/squad-planner'].includes(req.url.split('?')[0]))return next();res.setHeader('Content-Type','text/html');res.end(await server.transformIndexHtml(req.url,'<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"></head><body><div id="root"></div><script type="module" src="/validation/eng010/ux001-ui.tsx"></script></body></html>'));});}};
 const vite=await createServer({root,configFile:false,optimizeDeps:{include:['react','react/jsx-runtime','react-dom/client','lucide-react','radix-ui','class-variance-authority','clsx','tailwind-merge','zod']},cacheDir:root+'/work/ux001a-test-cache',define:{'process.env':'{}'},plugins:[react(),fixture],resolve:{alias:{'@':root,'next/image':root+'/validation/eng010/image.tsx'}},server:{host:'127.0.0.1',port:5203,strictPort:true,hmr:false,watch:{ignored:['**/.next/**','**/dist/**']}}});let browser;
  try{await vite.listen();browser=await chromium.launch({headless:true,executablePath:process.env.ENG010_BROWSER_PATH??(existsSync('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')?'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe':undefined)});mkdirSync(root+'/work/ux001a-evidence',{recursive:true});
 
@@ -15,7 +15,7 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  const context=await browser.newContext({viewport:{width,height:900}}),page=await context.newPage();const errors=[];let writes=0;
  page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
  await page.route('**/api/**',r=>{if(r.request().method()!=='GET')writes++;return r.fulfill({status:403,json:{error:'Local preview only'}});});
- await page.goto('http://127.0.0.1:5203/');await page.getByRole('button',{name:'Squad planner',exact:true}).click();
+ await page.goto('http://127.0.0.1:5203/');await page.getByRole('link',{name:'Open Squad Planner →',exact:true}).click();await page.locator('.planner-player').first().waitFor();
  const all=()=>page.locator('.planner-workspace .planner-player');
  const accounting=async()=>{const ids=await all().evaluateAll(es=>es.map(e=>e.getAttribute('data-player')));assert.equal(ids.length,30);assert.equal(new Set(ids).size,30);};
  const shot=async(name,locator=page)=>{assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' body overflow');await locator.screenshot({path:root+'/work/ux001a-evidence/'+width+'-'+name+'.png',animations:'disabled',...(locator===page?{fullPage:true}:{})});};
@@ -66,7 +66,7 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert.ok(a.right<=b.x||b.right<=a.x||a.bottom<=b.y||b.bottom<=a.y,'fully populated cards must not overlap');}
  await accounting();assert.equal(await pool.locator('.planner-player').count(),0);
  }
- await page.goto('http://127.0.0.1:5203/?reader');await page.getByRole('button',{name:'Squad planner',exact:true}).click();
+ await page.goto('http://127.0.0.1:5203/squad-planner?reader');await page.locator('.planner-player').first().waitFor();
  assert.equal(await page.getByLabel('Formation',{exact:true}).isDisabled(),true);assert.equal(await page.locator('.planner-workspace [draggable=true]').count(),0);assert.deepEqual(errors,[]);
  await context.close();
  }

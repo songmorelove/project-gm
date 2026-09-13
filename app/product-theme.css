@@ -1,0 +1,58 @@
+:root:root{--gm-canvas:#111820;--gm-sidebar:#151e29;--gm-surface:#1d2835;--gm-raised:#253241;--gm-line:#394756;--gm-text:#edf0f3;--gm-muted:#aebac7;--gm-accent:#9b3853;--gm-space-1:4px;--gm-space-2:8px;--gm-space-3:12px;--gm-space-4:16px;--gm-space-6:24px;--gm-space-8:32px;--gm-radius:4px;--background:var(--gm-canvas);--foreground:var(--gm-text);--card:var(--gm-surface);--card-foreground:var(--gm-text);--muted:var(--gm-raised);--muted-foreground:var(--gm-muted);--border:var(--gm-line);--primary:var(--gm-accent);--primary-foreground:#fff;--accent:var(--gm-raised);--accent-foreground:var(--gm-text);color-scheme:dark}
+:root:root{--gm-accent-text:#e7a7ba;--secondary:var(--gm-raised);--secondary-foreground:var(--gm-text);--popover:var(--gm-surface);--popover-foreground:var(--gm-text);--ring:#dc9db0;--radius:4px;--input:var(--gm-line)}
+body{background:var(--gm-canvas);color:var(--gm-text)}
+.gm-product-shell.gm-shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100dvh;background:var(--gm-canvas);color:var(--gm-text)}
+.gm-product-shell .gm-sidebar,.gm-mobile-drawer{background:var(--gm-sidebar);color:var(--gm-text);padding:16px 12px;display:flex;flex-direction:column;gap:16px;border-color:var(--gm-line)}
+.gm-product-shell .gm-sidebar{position:sticky;top:0;height:100dvh;overflow-y:auto;align-items:stretch;border-right:1px solid var(--gm-line)}
+.gm-product-shell .gm-brand,.gm-mobile-drawer .gm-brand{font-size:14px;letter-spacing:.08em;font-weight:750;padding:4px 8px}
+.gm-product-shell .gm-context,.gm-mobile-drawer .gm-context{display:block;padding:0;border:0;background:transparent;width:100%;min-width:0}
+.gm-product-shell .gm-context select,.gm-mobile-drawer .gm-context select{width:100%;font-size:12px;background:var(--gm-surface);color:var(--gm-text);border:1px solid var(--gm-line);border-radius:4px;padding:8px;opacity:1}
+.gm-product-shell nav[aria-label="Primary navigation"],.gm-mobile-drawer nav[aria-label="Primary navigation"]{display:flex;flex-direction:column;gap:4px;overflow:visible;white-space:normal;width:100%;align-items:stretch}
+.gm-product-shell .nav-item,.gm-mobile-drawer .nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;min-height:36px;flex:none;color:var(--gm-muted);border:1px solid transparent;border-radius:4px;font-size:13px;font-weight:500;background:transparent}
+.gm-product-shell .nav-item:hover,.gm-mobile-drawer .nav-item:hover{background:var(--gm-raised);color:var(--gm-text)}
+.gm-product-shell .nav-item.active,.gm-mobile-drawer .nav-item.active{background:#492b3a;color:#fff;border-color:#794157}
+.dev-badge{font-size:9px;letter-spacing:.06em;border:1px solid var(--gm-line);border-radius:3px;padding:1px 4px;color:var(--gm-muted);margin-left:auto}
+.gm-account{margin-top:auto;display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--gm-muted)}
+.gm-account summary{cursor:pointer}.gm-account p{margin:8px 0}.gm-account button{padding:6px 10px}
+.gm-product-shell .gm-context,.gm-mobile-drawer .gm-context{flex:none}
+.gm-product-shell nav[aria-label="Primary navigation"],.gm-mobile-drawer nav[aria-label="Primary navigation"]{flex:0 0 auto;margin:0;padding:0}
+.gm-product-shell .nav-item{height:36px}
+.gm-product-shell .gm-squad-modes{margin:0 0 12px}.gm-product-shell .gm-squad-modes a{background:transparent;border:0;color:var(--gm-accent-text);padding:0;font-size:12px}
+.gm-product-shell :is(.scouting-workspace,.opponent-workspace,.training-workspace,.match-centre){padding:0;font-size:13px}
+.gm-product-shell .gm-content h1{font-family:inherit;font-size:24px;font-weight:650;line-height:1.25}
+.gm-product-shell .gm-content h2{font-family:inherit;font-size:17px;font-weight:650}
+.gm-product-shell .gm-content h3{font-family:inherit;font-size:14px;font-weight:600}
+.gm-product-shell .gm-content :is(section,fieldset,article){border-radius:4px}
+.gm-product-shell .gm-content table{font-size:13px}.gm-product-shell .gm-content table :is(th,td){border-color:var(--gm-line)}
+.gm-product-shell .gm-content :is(.scouting-workspace,.training-workspace,.opponent-workspace) button{background:var(--gm-raised);color:var(--gm-text)}
+.gm-product-shell .gm-content :is(.scouting-workspace,.training-workspace,.opponent-workspace) button[aria-current=page]{background:var(--gm-accent);color:white}
+.gm-product-shell a:not(.nav-item){color:var(--gm-accent-text)}
+.gm-product-shell :is(.tactics-heading,.fixtures-page-heading,.squad-depth-header,.competition-hero){background:var(--gm-surface);border-left:3px solid var(--gm-accent);box-shadow:none;min-height:0;padding:16px}
+.gm-product-shell .gm-content .gm-embedded-tactics-heading{font-family:inherit;font-size:17px;font-weight:650;line-height:1.4}
+.gm-product-shell .nav-item.active{box-shadow:none}
+.gm-product-shell .competition-toolbar{background:var(--gm-surface);border-left:3px solid var(--gm-accent);border-bottom:1px solid var(--gm-line);min-height:0;padding:16px}
+.gm-product-shell .planner-slot h2{font-size:12px}
+.gm-product-shell .gm-content{min-width:0;padding:24px;background:var(--gm-canvas)}
+.gm-product-shell .gm-content>.app-shell{display:block;min-height:calc(100dvh - 48px);background:transparent;padding:0}
+.gm-product-shell h1{font-size:24px;line-height:1.25;font-weight:650;letter-spacing:-.025em}.gm-product-shell h2{font-size:17px;line-height:1.4}.gm-product-shell h3{font-size:14px}
+.gm-product-shell button,.gm-product-shell input,.gm-product-shell select,.gm-product-shell textarea{font:inherit;font-size:13px;border-radius:var(--gm-radius)}
+.gm-product-shell input,.gm-product-shell textarea,.gm-product-shell select{background:var(--gm-surface);color:var(--gm-text);border-color:var(--gm-line)}
+.gm-product-shell :focus-visible,.gm-mobile-drawer :focus-visible{outline:2px solid #dc9db0;outline-offset:3px}
+.gm-product-shell button:disabled{cursor:not-allowed;opacity:.5}
+.gm-schedule-context{margin-bottom:16px;font-size:12px;color:var(--gm-muted)}.gm-schedule-context p{margin:0 0 8px}.gm-schedule-context nav{display:flex;gap:16px;flex-wrap:wrap}.gm-schedule-context a[aria-current]{color:var(--gm-text);border-bottom:2px solid var(--gm-accent)}
+.gm-future{max-width:720px;padding:24px;border:1px solid var(--gm-line);border-radius:4px;background:var(--gm-surface)}.gm-future p{color:var(--gm-muted);line-height:1.6}.gm-future .dev-badge{display:inline-block;margin:0 0 12px}
+.gm-mobile-bar{display:none}
+.gm-product-shell .squad-surface-switch{margin:0 0 12px;padding:0;background:transparent;border:0}.gm-product-shell .squad-surface-switch a{padding:0;background:transparent;font-size:12px}
+@media(max-width:760px){.gm-mobile-bar{flex-direction:row-reverse;justify-content:space-between}.gm-mobile-bar>div{flex:1}}
+.gm-product-shell .planner-pitch{background:repeating-linear-gradient(#355941 0 82px,#31543d 82px 164px);border-color:#294834}
+.gm-product-shell .squad-view-tabs{margin-bottom:12px}.gm-product-shell .squad-view-tabs a{background:transparent;border:0;padding:0;font-size:12px}
+@media(max-width:760px){.gm-product-shell.gm-shell{display:block}.gm-product-shell .gm-sidebar{display:none}.gm-product-shell .gm-content{padding:16px 12px}.gm-mobile-bar{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px;background:var(--gm-sidebar);border-bottom:1px solid var(--gm-line);position:sticky;top:0;z-index:30}.gm-mobile-bar small{display:block;font-size:11px;color:var(--gm-muted);margin-top:4px}.gm-mobile-bar button{padding:8px;background:var(--gm-raised);border-radius:4px}.gm-mobile-drawer{width:280px;max-width:90vw;overflow-y:auto}.gm-product-shell h1{font-size:22px}.gm-future{padding:16px}}
+/* Shared semantic control variants and readable secondary typography. */
+.gm-product-shell .gm-content button.gm-button-primary{background:var(--gm-accent);border-color:var(--gm-accent);color:#fff}
+.gm-product-shell .gm-content button.gm-button-secondary{background:var(--gm-raised);border-color:var(--gm-line);color:var(--gm-text)}
+.gm-product-shell .gm-content button.gm-button-ghost{background:transparent;border-color:transparent;color:var(--gm-text)}
+.gm-product-shell .gm-content button.gm-button-danger{background:#6b2833;border-color:#a94e5a;color:#fff}
+.gm-product-shell .gm-content p{font-size:13px}
+.gm-product-shell .gm-content small{font-size:11px}
+.gm-product-shell .gm-content .planner-player-text small{font-size:10px}
+.gm-product-shell .gm-content .planner-vacancy{font-size:11px}

@@ -2,18 +2,20 @@
 /* Full-document navigation intentionally revalidates workspace/session and preserves the legacy hash router. */
 /* eslint-disable @next/next/no-html-link-for-pages */
 import {boundedFetch as fetch} from '@/application/request';
-import {createContext,useContext,useState,useMemo,useEffect,useRef} from 'react';
-import {UsersRound,CalendarDays,Trophy,LayoutGrid,ClipboardList,Search,ChevronRight} from 'lucide-react';
+import {createContext,useContext,useState,useMemo,useEffect} from 'react';
+import {UsersRound,CalendarDays,Trophy,LayoutGrid,ClipboardList,Search,Home,BriefcaseBusiness,HeartPulse,Wallet,GraduationCap,Menu,UserRound,Target} from 'lucide-react';
 import {workspaceKey,type ClubWorkspace} from '@/application/club-context';
 import './ux-cleanup.css';
 import './ux001.css';
-import {useHorizontalPan} from './use-horizontal-pan';
+import {Sheet,SheetContent,SheetTrigger,SheetTitle,SheetDescription} from '@/components/ui/sheet';
+import {productModules,activeProductModule} from './product-navigation';
+import './product-theme.css';
 const WorkspaceContext=createContext<ClubWorkspace|null>(null);
 export const useClubWorkspace=()=>useContext(WorkspaceContext);
 export function useWorkspaceHeaders(): Record<string,string> {
   const workspace=useClubWorkspace();return useMemo(():Record<string,string>=>workspace?{'X-Project-GM-Workspace':workspaceKey(workspace)}:{},[workspace]);
 }
-export function ClubSwitcher({workspaces,active}:{workspaces:ClubWorkspace[];active?:ClubWorkspace}) {
+export function ClubSwitcher({workspaces,active,showAccount=true}:{workspaces:ClubWorkspace[];active?:ClubWorkspace;showAccount?:boolean}) {
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
   async function change(value:string){
     if(!value)return;
@@ -25,16 +27,22 @@ export function ClubSwitcher({workspaces,active}:{workspaces:ClubWorkspace[];act
   return <section className="gm-context" aria-label="Club workspace">
     {workspaces.length===0?<p>No authorized club workspace.</p>:<label><span className="sr-only">Active club</span><select aria-label="Active club" disabled={busy||workspaces.length===1&&!!active} value={active?workspaceKey(active):''} onChange={e=>change(e.target.value)} style={{maxWidth:'100%'}}>
       {!active&&<option value="">Select a club</option>}{workspaces.map(w=><option key={workspaceKey(w)} value={workspaceKey(w)}>{w.clubName} · {w.seasonLabel}</option>)}
-    </select></label>}{active&&<details className="gm-user-menu"><summary aria-label="User and settings">User</summary><div><p>Workspace account</p><span>Settings — not available yet</span><button disabled={busy} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setBusy(true);try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setError('Sign out failed. Try again.');setBusy(false);}}}>Sign out</button></div></details>}{error&&<p role="alert">{error}</p>}
+    </select></label>}{active&&showAccount&&<details className="gm-user-menu"><summary aria-label="User and settings">User</summary><div><p>Workspace account</p><span>Settings — not available yet</span><button disabled={busy} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setBusy(true);try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setError('Sign out failed. Try again.');setBusy(false);}}}>Sign out</button></div></details>}{error&&<p role="alert">{error}</p>}
   </section>;
 }
 export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
-  const [location,setLocation]=useState('');
-  const navRef=useRef<HTMLElement>(null);
-  const {panning,...pan}=useHorizontalPan();
-  useEffect(()=>{navRef.current?.querySelector('[aria-current="page"]')?.scrollIntoView({block:'nearest',inline:'nearest'});},[location]);
-  useEffect(()=>{const read=()=>setLocation(window.location.pathname+window.location.hash);read();window.addEventListener('hashchange',read);window.addEventListener('popstate',read);return()=>{window.removeEventListener('hashchange',read);window.removeEventListener('popstate',read);};},[]);
-  const links=[{href:'/#squad',label:'Squad',icon:UsersRound},{href:'/tactics',label:'Tactics',icon:LayoutGrid},{href:'/#calendar',label:'Calendar',icon:CalendarDays},{href:'/#fixtures',label:'Fixtures',icon:ClipboardList},{href:'/#competitions',label:'Competitions',icon:Trophy},{href:'/training',label:'Training / Operations',icon:CalendarDays},{href:'/scouting',label:'Scouting / Recruitment',icon:Search}];
-  const current=location.startsWith('/matches')||location.startsWith('/opponents')?'/#fixtures':location==='/'?'/#squad':location;
-  return <WorkspaceContext.Provider value={workspace}><div className="gm-shell"><header className="gm-sidebar"><div className="brand-lockup"><div><p>PROJECT GM</p></div></div><nav {...pan} className={panning?'gm-pan is-panning':'gm-pan'} ref={navRef} aria-label="Primary navigation">{links.map(({href,label,icon:Icon})=><a key={href} href={href} aria-current={current.startsWith(href)?'page':undefined} className={current.startsWith(href)?'nav-item active':'nav-item'}><Icon size={17}/><span>{label}</span><ChevronRight size={15}/></a>)}</nav><ClubSwitcher active={workspace} workspaces={workspaces}/></header><div className="gm-content">{children}</div></div></WorkspaceContext.Provider>;
+ const [location,setLocation]=useState(''),[open,setOpen]=useState(false),[signingOut,setSigningOut]=useState(false),[accountError,setAccountError]=useState('');
+ useEffect(()=>{const read=()=>{setLocation(window.location.pathname+window.location.search+window.location.hash);setOpen(false);};read();window.addEventListener('hashchange',read);window.addEventListener('popstate',read);window.addEventListener('gm-navigation',read);return()=>{window.removeEventListener('hashchange',read);window.removeEventListener('popstate',read);window.removeEventListener('gm-navigation',read);};},[]);
+ const current=activeProductModule(location);
+ const icons={home:Home,squad:UsersRound,planner:ClipboardList,tactics:LayoutGrid,staff:BriefcaseBusiness,training:CalendarDays,medical:HeartPulse,schedule:CalendarDays,competitions:Trophy,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap};
+ const navigation=<nav aria-label="Primary navigation">{productModules.map(m=>{const Icon=icons[m.id];return <a key={m.id} href={m.href} onClick={()=>setOpen(false)} aria-current={current===m.id?'page':undefined} className={'nav-item'+(current===m.id?' active':'')+('dev' in m?' nav-dev':'')}><Icon size={17}/><span>{m.label}</span>{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
+ const content=<><div className="gm-brand">PROJECT GM</div><ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/>{navigation}<div className="gm-account"><UserRound size={16}/><details><summary>Account / Settings</summary><p>Signed-in workspace user</p><p>Settings — not available yet</p><button disabled={signingOut} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setSigningOut(true);setAccountError('');try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setAccountError('Sign out failed. Try again.');setSigningOut(false);}}}>Sign out</button>{accountError&&<p role="alert">{accountError}</p>}</details></div></>;
+ return <WorkspaceContext.Provider value={workspace}><div className="gm-shell gm-product-shell">
+ <aside className="gm-sidebar">{content}</aside>
+ <header className="gm-mobile-bar"><Sheet open={open} onOpenChange={setOpen}><SheetTrigger aria-label="Open navigation"><Menu size={20}/></SheetTrigger><SheetContent side="left" className="gm-mobile-drawer"><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}</SheetContent></Sheet><div><strong>{productModules.find(m=>m.id===current)?.label}</strong><small>{workspace.clubName} · {workspace.seasonLabel}</small></div></header>
+ <div className="gm-content">{current==='schedule'&&<ScheduleNavigation location={location}/>} {children}</div></div></WorkspaceContext.Provider>;
+}
+export function ScheduleNavigation({location}:{location:string}){
+ const match=location.startsWith('/matches/'),opponent=location.startsWith('/opponents');
+ return <div className="gm-schedule-context"><p>Schedule{match?' / Match Centre':opponent?' / Opponent Intelligence':''}</p><nav aria-label="Schedule views"><a href="/#calendar" aria-current={location.includes('#calendar')?'page':undefined}>Calendar</a><a href="/#fixtures" aria-current={location.includes('#fixtures')?'page':undefined}>Fixtures</a><a href="/schedule/match-reports" aria-current={location.startsWith('/schedule/match-reports')?'page':undefined}>Match Reports <small className="dev-badge">DEV</small></a></nav></div>;
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { TrainingCalendarAgenda } from './training-calendar';
 import { useClubWorkspace } from './club-workspace';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -551,6 +552,7 @@ function sortValue(player: SquadPlayer, key: SortKey, competitiveMatchesPlayed: 
 }
 
 export type ProjectGmClientProps = {
+  initialSurface?: "list" | "depth";
   canReadTraining?: boolean;
   canWriteSquadDepth: boolean;
   squad: readonly SquadPlayer[];
@@ -561,11 +563,11 @@ export type ProjectGmClientProps = {
   competition: Competition | null;
 };
 
-export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
+export default function ProjectGmClient({ initialSurface="list", canReadTraining=false, canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
   const workspace=useClubWorkspace();
   const clubName=workspace?.clubName??'Club';
   const [activeView, setActiveView] = useState<AppView>("squad");
-  const [squadSurface, setSquadSurface] = useState<"list" | "depth">("list");
+  const [squadSurface, setSquadSurface] = useState<"list" | "depth">(initialSurface);
   const [sortKey, setSortKey] = useState<SortKey>("number");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
@@ -580,8 +582,9 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
     const [viewPart, playerId] = window.location.hash.replace(/^#/, "").split("/");
     const nextView = navItems.some((item) => item.view === viewPart) ? viewPart as AppView : "squad";
     setActiveView(nextView);
+    setSquadSurface(window.location.pathname==="/squad-planner" || viewPart==="squad-planner" || viewPart==="squad-depth" ? "depth" : initialSurface);
     setSelectedPlayer(nextView === "squad" && playerId ? squad.find((player) => player.id === playerId) ?? null : null);
-  }, [squad]);
+  }, [squad,initialSurface]);
 
   function getTableScroller() {
     return tableScrollRef.current?.querySelector<HTMLDivElement>("[data-slot='table-container']") ?? null;
@@ -758,10 +761,9 @@ export default function ProjectGmClient({ canReadTraining=false, canWriteSquadDe
 
         <div className="workspace-body" hidden={Boolean(selectedPlayer)}>
           {activeView === "squad" ? <>
-            <header className="gm-squad-heading">{squadSurface === "list" ? <h1>Squad</h1> : <p className="gm-page-heading">Squad</p>}<p>{clubName} · {squadSeason.label}</p></header>
+            {squadSurface === "list" && <header className="gm-squad-heading"><h1>Squad</h1><p>{clubName} · {squadSeason.label}</p></header>}
             <div className="squad-surface-switch" role="group" aria-label="Squad view">
-              <button className={squadSurface === "list" ? "active" : ""} onClick={() => setSquadSurface("list")} type="button">Squad list</button>
-              <button className={squadSurface === "depth" ? "active" : ""} onClick={() => setSquadSurface("depth")} type="button">Squad planner</button>
+              {squadSurface === "list" ? <Link href="/squad-planner">Open Squad Planner →</Link> : <Link href="/#squad">← Squad list</Link>}
             </div>
             {squadSurface === "depth" ? (
               <SquadPlanner
