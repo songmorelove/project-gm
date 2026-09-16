@@ -15,7 +15,7 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  const context=await browser.newContext({viewport:{width,height:900}}),page=await context.newPage();const errors=[];let writes=0;
  page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
  await page.route('**/api/**',r=>{if(r.request().method()!=='GET')writes++;return r.fulfill({status:403,json:{error:'Local preview only'}});});
- await page.goto('http://127.0.0.1:5203/');await page.getByRole('link',{name:'Open Squad Planner →',exact:true}).click();await page.locator('.planner-player').first().waitFor();
+ await page.goto('http://127.0.0.1:5203/');await page.goto(new URL('/squad-planner',page.url()).href);await page.locator('.planner-player').first().waitFor();
  const all=()=>page.locator('.planner-workspace .planner-player');
  const accounting=async()=>{const ids=await all().evaluateAll(es=>es.map(e=>e.getAttribute('data-player')));assert.equal(ids.length,30);assert.equal(new Set(ids).size,30);};
  const shot=async(name,locator=page)=>{assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' body overflow');await locator.screenshot({path:root+'/work/ux001a-evidence/'+width+'-'+name+'.png',animations:'disabled',...(locator===page?{fullPage:true}:{})});};

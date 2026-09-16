@@ -123,7 +123,7 @@ test("Squad Depth UI and API preserve the server boundary and safe mutation path
   const [client, view, route] = await Promise.all([
     read("app/project-gm-client.tsx"), read("app/squad-depth.tsx"), read("app/api/squad-depth/route.ts"),
   ]);
-  assert.match(client, /Squad Planner/);
+  assert.match(client, /<SquadPlanner/);
   assert.match(view, /UNRANKED FACTUAL GROUP/);
   assert.match(view, /STAFF-ORDERED DEPTH/);
   assert.match(view, /Changes cancelled\. Nothing was saved/);

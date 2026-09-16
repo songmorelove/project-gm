@@ -100,14 +100,6 @@ function initials(name: string) {
     .toUpperCase();
 }
 
-function formatSalary(value: number | null | undefined) {
-  if (value == null) return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "THB",
-    maximumFractionDigits: 0,
-  }).format(value);
-}
 
 function getStat(
   player: SquadPlayer,
@@ -568,6 +560,8 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
   const clubName=workspace?.clubName??'Club';
   const [activeView, setActiveView] = useState<AppView>("squad");
   const [squadSurface, setSquadSurface] = useState<"list" | "depth">(initialSurface);
+  const [search,setSearch]=useState('');
+  const [positionFilter,setPositionFilter]=useState('All');
   const [sortKey, setSortKey] = useState<SortKey>("number");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
@@ -590,6 +584,8 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
     return tableScrollRef.current?.querySelector<HTMLDivElement>("[data-slot='table-container']") ?? null;
   }
 
+  const positionGroups:Record<string,readonly string[]>={GK:['GK'],DEF:['CB','RB','LB','RWB','LWB'],MID:['DM','CM','AM'],ATT:['RW','LW','ST']};
+  const visiblePlayers=squad.filter(player=>player.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())&&(positionFilter==='All'||positionGroups[positionFilter]?.includes(player.positionCode??'')));
   const sortedPlayers = useMemo(() => [...squad].sort((a, b) => {
     const aValue = sortValue(a, sortKey, squadSeason.competitiveMatchesPlayed,squadSeason.cutoff);
     const bValue = sortValue(b, sortKey, squadSeason.competitiveMatchesPlayed,squadSeason.cutoff);
@@ -762,9 +758,7 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
         <div className="workspace-body" hidden={Boolean(selectedPlayer)}>
           {activeView === "squad" ? <>
             {squadSurface === "list" && <header className="gm-squad-heading"><h1>Squad</h1><p>{clubName} · {squadSeason.label}</p></header>}
-            <div className="squad-surface-switch" role="group" aria-label="Squad view">
-              {squadSurface === "list" ? <Link href="/squad-planner">Open Squad Planner →</Link> : <Link href="/#squad">← Squad list</Link>}
-            </div>
+            {squadSurface === "depth" && <div className="squad-surface-switch"><Link href="/#squad">← Squad list</Link></div>}
             {squadSurface === "depth" ? (
               <SquadPlanner
                 canWrite={canWriteSquadDepth}
@@ -777,14 +771,7 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
               />
             ) : <>
             <section className="data-panel" aria-label="First team squad table">
-            <div className="table-meta">
-              <div className="squad-summary">
-                <span className="player-count"><strong>{squad.length}</strong><small>PLAYERS</small></span>
-                <span className="season-pill">SEASON {squadSeason.label}</span>
-                <span className="cutoff-label">Competitive stats · Updated {squadSeason.cutoff}</span>
-              </div>
-              <span className="sort-hint">SELECT A COLUMN HEADER TO SORT</span>
-            </div>
+            <div className="gm-roster-toolbar"><div role="group" aria-label="Filter squad positions">{['All','GK','DEF','MID','ATT'].map(group=><button key={group} type="button" aria-pressed={positionFilter===group} onClick={()=>setPositionFilter(group)}>{group}</button>)}</div><label><span className="sr-only">Search players</span><input type="search" placeholder="Search players…" value={search} onChange={event=>setSearch(event.target.value)}/></label></div>
 
             <div className={tableHasOverflow ? "table-navigator" : "table-navigator is-hidden"} aria-label="Table horizontal navigation">
               <span className="navigator-label">HOLD + DRAG TABLE</span>
@@ -825,22 +812,13 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
                     <SortableHead label="AGE" sortKey="age" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
                     <SortableHead label="HEIGHT" sortKey="height" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
                     <SortableHead label="FOOT" sortKey="foot" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
-                    <SortableHead label="SALARY" sortKey="salary" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
                     <SortableHead label="CONTRACT EXPIRES" sortKey="contract" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
-                    <SortableHead label="APPS (SUB)" sortKey="appearances" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
-                    <SortableHead label="GOALS" sortKey="goals" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
-                    <SortableHead label="ASSISTS" sortKey="assists" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
-                    <SortableHead label="AVG RATING" sortKey="rating" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
-                    <SortableHead label="FORM · LAST 5" sortKey="form" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
                     <TableHead aria-label="Open details" className="open-col" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {sortedPlayers.map((player) => {
-                    const apps = getStat(player, "appearances", squadSeason.competitiveMatchesPlayed);
-                    const subs = getStat(player, "substituteAppearances", squadSeason.competitiveMatchesPlayed);
-                    const goals = getStat(player, "goals", squadSeason.competitiveMatchesPlayed);
-                    const assists = getStat(player, "assists", squadSeason.competitiveMatchesPlayed);
+                  {visiblePlayers.length===0&&<TableRow><TableCell colSpan={9}>No players match these filters.</TableCell></TableRow>}
+                  {sortedPlayers.filter(player=>visiblePlayers.includes(player)).map((player) => {
                     return (
                       <TableRow className="player-row" key={player.id} onClick={() => openPlayer(player)} onKeyDown={(event) => {
                         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openPlayer(player); }
@@ -848,20 +826,11 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
                         <TableCell className="shirt-number sticky-number">{player.shirtNumber ?? "—"}</TableCell>
                         <TableCell className="sticky-player"><div className="player-cell"><PlayerPortrait player={player} /><div><strong>{player.name}</strong></div></div></TableCell>
                         <TableCell><span className={player.positionCode ? "position-chip" : "position-chip unknown"}>{player.positionCode ?? "—"}</span></TableCell>
-                        <TableCell>{player.nationality}</TableCell>
+                        <TableCell>{player.nationality || "—"}</TableCell>
                         <TableCell>{getAge(player.dateOfBirth,squadSeason.cutoff) ?? "—"}</TableCell>
                         <TableCell>{player.heightCm ? `${player.heightCm} cm` : "—"}</TableCell>
                         <TableCell>{player.preferredFoot || "—"}</TableCell>
-                        <TableCell className="muted-data">{formatSalary(player.salary)}</TableCell>
                         <TableCell>{player.contractEnd ? formatDate(player.contractEnd) : <span className="unknown-value">—</span>}</TableCell>
-                        <TableCell className="stat-cell">{apps ?? "—"} <span>({subs ?? "—"})</span></TableCell>
-                        <TableCell className="stat-cell">{goals ?? "—"}</TableCell>
-                        <TableCell className="stat-cell">{assists ?? "—"}</TableCell>
-                        <TableCell className="stat-cell">{player.averageRating?.toFixed(2) ?? "—"}</TableCell>
-                        <TableCell><div className="form-strip" aria-label="Last five match ratings">{Array.from({ length: 5 }, (_, index) => {
-                          const rating = player.recentForm?.[index];
-                          return <span className={rating == null ? "empty" : ""} key={index}>{rating?.toFixed(1) ?? "—"}</span>;
-                        })}</div></TableCell>
                         <TableCell><ChevronRight className="row-arrow" size={17} /></TableCell>
                       </TableRow>
                     );
@@ -871,7 +840,7 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
             </div>
             </section>
 
-            <footer className="data-disclaimer"><Database size={15} /><span>Public-source snapshot · {squadSeason.label}. Unknown salary, rating and form remain — until source-supported data is added.</span></footer>
+            <footer className="data-disclaimer"><Database size={15} /><span>{visiblePlayers.length} of {squad.length} players · Source snapshot {squadSeason.cutoff}. Unknown values remain —.</span></footer>
             </>}
           </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? (competition?<CompetitionView competition={competition} competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtureSource={fixtureSource} squad={squad} />:<section><h1>Competitions</h1><p>No competition context recorded for this club season.</p></section>) : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} canReadTraining={canReadTraining} />}
         </div>

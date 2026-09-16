@@ -8,6 +8,8 @@ import {workspaceKey,type ClubWorkspace} from '@/application/club-context';
 import './ux-cleanup.css';
 import './ux001.css';
 import {Sheet,SheetContent,SheetTrigger,SheetTitle,SheetDescription} from '@/components/ui/sheet';
+import {ThemeProvider} from 'next-themes';
+import {AppearanceSettings} from './appearance-settings';
 import {productModules,activeProductModule} from './product-navigation';
 import './product-theme.css';
 const WorkspaceContext=createContext<ClubWorkspace|null>(null);
@@ -36,11 +38,11 @@ export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:Cl
  const current=activeProductModule(location);
  const icons={home:Home,squad:UsersRound,planner:ClipboardList,tactics:LayoutGrid,staff:BriefcaseBusiness,training:CalendarDays,medical:HeartPulse,schedule:CalendarDays,competitions:Trophy,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap};
  const navigation=<nav aria-label="Primary navigation">{productModules.map(m=>{const Icon=icons[m.id];return <a key={m.id} href={m.href} onClick={()=>setOpen(false)} aria-current={current===m.id?'page':undefined} className={'nav-item'+(current===m.id?' active':'')+('dev' in m?' nav-dev':'')}><Icon size={17}/><span>{m.label}</span>{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
- const content=<><div className="gm-brand">PROJECT GM</div><ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/>{navigation}<div className="gm-account"><UserRound size={16}/><details><summary>Account / Settings</summary><p>Signed-in workspace user</p><p>Settings — not available yet</p><button disabled={signingOut} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setSigningOut(true);setAccountError('');try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setAccountError('Sign out failed. Try again.');setSigningOut(false);}}}>Sign out</button>{accountError&&<p role="alert">{accountError}</p>}</details></div></>;
- return <WorkspaceContext.Provider value={workspace}><div className="gm-shell gm-product-shell">
+ const content=<><div className="gm-brand">PROJECT GM<small>Football Operations</small></div><ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/>{navigation}<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>Signed-in workspace user</p><AppearanceSettings/><button disabled={signingOut} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setSigningOut(true);setAccountError('');try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setAccountError('Sign out failed. Try again.');setSigningOut(false);}}}>Log Out</button>{accountError&&<p role="alert">{accountError}</p>}</div></>;
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} storageKey="project-gm-appearance"><WorkspaceContext.Provider value={workspace}><div className="gm-shell gm-product-shell">
  <aside className="gm-sidebar">{content}</aside>
  <header className="gm-mobile-bar"><Sheet open={open} onOpenChange={setOpen}><SheetTrigger aria-label="Open navigation"><Menu size={20}/></SheetTrigger><SheetContent side="left" className="gm-mobile-drawer"><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}</SheetContent></Sheet><div><strong>{productModules.find(m=>m.id===current)?.label}</strong><small>{workspace.clubName} · {workspace.seasonLabel}</small></div></header>
- <div className="gm-content">{current==='schedule'&&<ScheduleNavigation location={location}/>} {children}</div></div></WorkspaceContext.Provider>;
+ <div className="gm-content">{current==='schedule'&&<ScheduleNavigation location={location}/>} {children}</div></div></WorkspaceContext.Provider></ThemeProvider>;
 }
 export function ScheduleNavigation({location}:{location:string}){
  const match=location.startsWith('/matches/'),opponent=location.startsWith('/opponents');
