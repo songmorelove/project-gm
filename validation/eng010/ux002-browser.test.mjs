@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {createServer} from 'vite';
 import react from '@vitejs/plugin-react';
 import {chromium} from 'playwright-core';
+import {plannerIds} from './planner-browser-helpers.mjs';
 const root=fileURLToPath(new URL('../..',import.meta.url));
 test('UX002 central IA, all routes, mobile drawer, dark surfaces and honest placeholders',async()=>{
 const paths=['/home','/','/squad-planner','/tactics','/staff','/training','/medical','/scouting','/finances','/development','/schedule/match-reports','/matches/local'];
@@ -30,7 +31,7 @@ assert.doesNotMatch(await page.locator('.gm-sidebar nav').innerText(),/Inbox|Dyn
 await page.screenshot({path:root+'/work/ux002-evidence/'+width+'-'+name+'.png',fullPage:true,animations:'disabled'});
 if(width===390&&name==='home'){await page.getByRole('button',{name:'Open navigation',exact:true}).click();const dialog=page.getByRole('dialog');await dialog.waitFor();assert.equal(await dialog.getByRole('link').count(),13);await page.screenshot({path:root+'/work/ux002-evidence/390-drawer.png',fullPage:true,animations:'disabled'});await page.keyboard.press('Escape');await dialog.waitFor({state:'detached'});assert.equal(await dialog.count(),0);assert.equal(await page.getByRole('button',{name:'Open navigation'}).evaluate(e=>e===document.activeElement),true);}
 if(name==='squad'){assert.equal(await page.locator('.player-row').count(),30);assert.equal(await page.locator('td').first().evaluate(e=>getComputedStyle(e).backgroundColor==='rgb(255, 255, 255)'),false);}
-if(name==='planner')assert.equal(await page.locator('.planner-player').count(),30);
+if(name==='planner')assert.equal((await plannerIds(page)).length,30);
 }
 assert.equal(writes,0);assert.deepEqual(errors,[]);await context.close();
 }

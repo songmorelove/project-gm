@@ -1,8 +1,9 @@
 "use client";
-import {useState, type DragEvent} from 'react';
+import {useState, useEffect, useRef, type DragEvent} from 'react';
 import type {FormationName,SquadDepth} from '@/application/contracts';
 import {formations,formationNames} from '@/application/tactic-shapes';
 import {SquadDepthView} from './squad-depth';
+import {Sheet,SheetContent,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import './squad-planner.css';
 
 // Presentation bands only. The shared formation catalogue and tactical data stay unchanged.
@@ -21,8 +22,14 @@ const category=(position:string|null)=>position==='GK'?'GK':['CB','LB','RB','LWB
 
 // Unsaved UI state only: never serialize this model into the factual depth RPC.
 export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{depth:SquadDepth;canWrite:boolean;onOpenPlayer:(id:string)=>void;playerContext?:Record<string,PlayerContext>}){
- const players=[...new Map(depth.groups.flatMap(g=>g.players).map(p=>[p.playerId,p])).values()];
+ const workspaceRef=useRef<HTMLElement>(null);
+ const poolTriggerRef=useRef<HTMLButtonElement>(null);
  const [formation,setFormation]=useState<FormationName>('4-3-3');
+ const minimumPitchWidth=bands[formation].some(line=>line.length===5)?800:680;
+ const [mode,setMode]=useState<'wide'|'narrow'|'mobile'>('mobile');
+ const [poolOpen,setPoolOpen]=useState(false);
+ useEffect(()=>{const node=workspaceRef.current;if(!node)return;const observer=new ResizeObserver(([entry])=>{const width=entry.contentRect.width;setMode(width>=1080?'wide':width>=minimumPitchWidth?'narrow':'mobile');});observer.observe(node);return()=>observer.disconnect();},[minimumPitchWidth]);
+ const players=[...new Map(depth.groups.flatMap(g=>g.players).map(p=>[p.playerId,p])).values()];
  const [slots,setSlots]=useState<Record<string,string[]>>({});
  const [selected,setSelected]=useState('');
  const [mobileSlot,setMobileSlot]=useState('st');
@@ -74,7 +81,7 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
    onDragEnd={()=>{setDragging('');setDrop(null);}}
    onDragOver={e=>{const rect=e.currentTarget.getBoundingClientRect();const list=slot==='pool'?visible.map(p=>p.playerId):(slots[slot]??[]);hover(e,slot,e.clientY<rect.top+rect.height/2?id:list[index+1]??null);}}
    onDrop={e=>finish(e,slot)}>
-   <button type="button" className="planner-select" disabled={!canWrite} aria-label={'Select '+p.playerName} aria-pressed={selected===id} onClick={()=>setSelected(selected===id?'':id)} title={p.playerName+' — '+info}>
+   <button type="button" className="planner-select" disabled={!canWrite} aria-label={'Select '+p.playerName} aria-pressed={selected===id} onClick={()=>{setSelected(selected===id?'':id);if(slot==='pool')setPoolOpen(false);}} title={p.playerName+' — '+info}>
     {slot==='pool'?<span className="planner-handle" aria-hidden="true">⠿</span>:<b className="planner-rank" title={rankName(index)}>{index+1}</b>}
     <span className="planner-avatar" aria-hidden="true">{p.playerName.split(/\s+/).slice(0,2).map(n=>n[0]).join('')}</span>
     <span className="planner-player-text"><strong>{p.playerName}</strong>{slot!=='pool'&&<small>Age {context?.age??'—'} · {foot}<span className="sr-only"> · {rankName(index)}</span></small>}</span>
@@ -82,7 +89,7 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
    {slot==='pool'&&<span className="planner-player-facts"><span title="Factual position">{p.positionCode??'—'}</span><span title="Age">{context?.age??'—'}</span><span title="Preferred foot">{foot}</span><span title="Appearances">{context?.appearances??'—'}</span><span title="Goals">{context?.goals??'—'}</span><span title="Assists">{context?.assists??'—'}</span></span>}
    {off&&<span className="planner-off" title="Off-position planning; factual position unchanged" aria-label="Off-position">△</span>}
    {role&&!p.positionCode&&<span className="planner-off" title="Factual position Unknown" aria-label="Unknown factual position">?</span>}
-   <button type="button" className="planner-profile" aria-label={'Open '+p.playerName+' profile'} onClick={()=>{if(!dragging)onOpenPlayer(id);}}>↗</button>
+   <button type="button" className="planner-profile" aria-label={'Open '+p.playerName+' profile'} onClick={()=>{if(!dragging){setPoolOpen(false);onOpenPlayer(id);}}}>↗</button>
   </li>;
  }
  function card(id:string){
@@ -96,9 +103,18 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
    <span className="sr-only">{s.role} staff depth order, not a lineup or player rating.</span>
   </section>;
  }
- return <section className="squad-planner planner-depth-v2">
+ const poolView=(   <aside className={'planner-pool'+(drop?.slot==='pool'?' is-target':'')} aria-label="Available Players" onDragOver={e=>hover(e,'pool',null)} onDrop={e=>finish(e,'pool')}>
+    <h2>Available Players <small>{pool.length}</small></h2>
+    <input type="search" aria-label="Search Players" placeholder="Search Players" value={search} onChange={e=>setSearch(e.target.value)}/>
+    <div className="planner-filters" role="group" aria-label="Filter available positions">{['ALL','GK','DEF','MID','ATT'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div>
+    <div className="planner-pool-scroll" tabIndex={0} role="region" aria-label="Available player list"><div className="planner-pool-columns" aria-hidden="true"><span>Player</span><span>Pos</span><span>Age</span><span>Foot</span><span>Apps</span><span>G</span><span>A</span><span/></div><ol>{visible.map((p,i)=>row(p.playerId,'pool',i))}</ol>{!visible.length&&<p className="planner-empty">{pool.length?'No players match these filters.':'All players assigned.'}</p>}</div>
+    <p className="planner-stat-note">Season squad context · — means unavailable</p>
+    <footer>{assigned.size} assigned · {pool.length} unassigned · {players.length} total{visible.length!==pool.length&&<span>{visible.length} shown · others filtered</span>}</footer>
+   </aside>);
+ return <section ref={workspaceRef} data-planner-mode={mode} data-minimum-pitch-width={minimumPitchWidth} className="squad-planner planner-depth-v2">
   <header><h1>Squad Planner</h1><label>Formation <select aria-label="Formation" value={formation} disabled={!canWrite} onChange={e=>change(e.target.value as FormationName)}>{formationNames.map(f=><option key={f}>{f}</option>)}</select></label>
    <button disabled={!canWrite||!assigned.size} onClick={()=>{if(window.confirm('Clear this local plan and return all players to Available Players?')){setSlots({});setSelected('');setMessage('Local plan cleared.');}}}>Clear local plan</button>
+   {mode!=='wide'&&<button ref={poolTriggerRef} type="button" onClick={()=>setPoolOpen(true)} aria-haspopup="dialog">Players ({pool.length})</button>}
    <span className="planner-state">Local Preview · Changes not saved{!canWrite?' · Read only':''}</span>
   </header>
   <p className="sr-only" role="status">{message}</p>
@@ -110,14 +126,7 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
    <div className="planner-pitch-area"><label className="planner-mobile-position">Position <select aria-label="View position depth" value={mobileSlot} onChange={e=>setMobileSlot(e.target.value)}>{formations[formation].map(s=><option key={s.id} value={s.id}>{s.id.toUpperCase()} · {(slots[s.id]??[]).length} players</option>)}</select></label>
     <div className="planner-pitch" role="region" aria-label="Formation pitch">{bands[formation].map((line,i)=><div className="planner-band" key={i}>{line.map(card)}</div>)}</div>
    </div>
-   <aside className={'planner-pool'+(drop?.slot==='pool'?' is-target':'')} aria-label="Available Players" onDragOver={e=>hover(e,'pool',null)} onDrop={e=>finish(e,'pool')}>
-    <h2>Available Players <small>{pool.length}</small></h2>
-    <input type="search" aria-label="Search Players" placeholder="Search Players" value={search} onChange={e=>setSearch(e.target.value)}/>
-    <div className="planner-filters" role="group" aria-label="Filter available positions">{['ALL','GK','DEF','MID','ATT'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-    <div className="planner-pool-scroll" tabIndex={0} role="region" aria-label="Available player list"><div className="planner-pool-columns" aria-hidden="true"><span>Player</span><span>Pos</span><span>Age</span><span>Foot</span><span>Apps</span><span>G</span><span>A</span><span/></div><ol>{visible.map((p,i)=>row(p.playerId,'pool',i))}</ol>{!visible.length&&<p className="planner-empty">{pool.length?'No players match these filters.':'All players assigned.'}</p>}</div>
-    <p className="planner-stat-note">Season squad context · — means unavailable</p>
-    <footer>{assigned.size} assigned · {pool.length} unassigned · {players.length} total{visible.length!==pool.length&&<span>{visible.length} shown · others filtered</span>}</footer>
-   </aside>
+   {mode==='wide'?poolView:<Sheet open={poolOpen} onOpenChange={setPoolOpen}><SheetContent className="planner-depth-v2 planner-drawer" side="right" onCloseAutoFocus={event=>{event.preventDefault();const destination=workspaceRef.current?.querySelector<HTMLSelectElement>('.planner-move select');(destination??poolTriggerRef.current)?.focus();}}><SheetTitle>Available Players <span>{pool.length}</span></SheetTitle><SheetDescription>Select a player, then choose a pitch position.</SheetDescription>{poolView}</SheetContent></Sheet>}
   </div>
   <details className="planner-saved"><summary>Saved factual depth ordering</summary><SquadDepthView canWrite={canWrite} depth={depth} onOpenPlayer={onOpenPlayer}/></details>
  </section>;

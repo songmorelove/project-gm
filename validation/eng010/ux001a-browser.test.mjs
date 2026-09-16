@@ -1,3 +1,4 @@
+import {openPool,closePool,plannerIds} from './planner-browser-helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdirSync,existsSync} from 'node:fs';
@@ -15,21 +16,21 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  const context=await browser.newContext({viewport:{width,height:900}}),page=await context.newPage();const errors=[];let writes=0;
  page.on('pageerror',e=>errors.push(e.message));page.on('console',e=>{if(e.type()==='error')errors.push(e.text());});
  await page.route('**/api/**',r=>{if(r.request().method()!=='GET')writes++;return r.fulfill({status:403,json:{error:'Local preview only'}});});
- await page.goto('http://127.0.0.1:5203/');await page.goto(new URL('/squad-planner',page.url()).href);await page.locator('.planner-player').first().waitFor();
- const all=()=>page.locator('.planner-workspace .planner-player');
- const accounting=async()=>{const ids=await all().evaluateAll(es=>es.map(e=>e.getAttribute('data-player')));assert.equal(ids.length,30);assert.equal(new Set(ids).size,30);};
+ await page.goto('http://127.0.0.1:5203/');await page.goto(new URL('/squad-planner',page.url()).href);await openPool(page);await closePool(page);
+
+ const accounting=async()=>{const ids=await plannerIds(page);assert.equal(ids.length,30);assert.equal(new Set(ids).size,30);};
  const shot=async(name,locator=page)=>{assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+' body overflow');await locator.screenshot({path:root+'/work/ux001a-evidence/'+width+'-'+name+'.png',animations:'disabled',...(locator===page?{fullPage:true}:{})});};
  const pool=page.locator('.planner-pool'),st=page.getByRole('region',{name:'ST depth',exact:true});
- const nextName=()=>pool.locator('.planner-player-text strong').first().innerText();
+ const nextName=async()=>{await openPool(page);return pool.locator('.planner-player-text strong').first().innerText();};
  const selectMove=async(name,slot)=>{await page.getByRole('button',{name:'Select '+name,exact:true}).click();await page.getByLabel('Move '+name,{exact:true}).selectOption(slot);await accounting();};
  await accounting();assert.equal(await page.locator('.planner-slot').count(),11);
  assert.doesNotMatch(await page.locator('.squad-planner').innerText(),/PLY_|★|Current Ability|Potential Ability/);
  if(width===1440){const pitch=await page.locator('.planner-pitch').boundingBox(),poolBox=await pool.boundingBox();assert.ok(pitch.x<poolBox.x);assert.ok(pitch.width/(pitch.width+poolBox.width)>.69);assert.ok(pitch.y<250);assert.ok(pitch.y+pitch.height<=900);await shot('default');}
  else await shot('planner');
  const first=await nextName();await page.getByLabel('Search Players').fill(first);assert.equal(await pool.locator('.planner-player').count(),1);await page.getByLabel('Search Players').fill('');
- await page.getByRole('button',{name:'GK',exact:true}).click();assert.ok(await pool.locator('.planner-player').count()>0);assert.ok(await pool.locator('.planner-player').count()<30);await page.getByRole('button',{name:'ALL',exact:true}).click();await accounting();
+ await page.getByRole('button',{name:'GK',exact:true}).click();assert.ok(await pool.locator('.planner-player').count()>0);assert.ok(await pool.locator('.planner-player').count()<30);await page.getByRole('button',{name:'ALL',exact:true}).click();await accounting();await openPool(page);
  if(width===1440){await pool.locator('.planner-player').first().dragTo(st);await accounting();assert.equal(await st.locator('.planner-player').count(),1);}
- else await selectMove(first,'st');
+ else {await openPool(page);await selectMove(first,'st');}
  const second=await nextName();await selectMove(second,'st');const third=await nextName();await selectMove(third,'st');
  assert.deepEqual(await st.locator('.planner-rank').allTextContents(),['1','2','3']);
  assert.match(await st.innerText(),/First choice/);assert.match(await st.innerText(),/Backup/);assert.match(await st.innerText(),/Cover/);
@@ -52,21 +53,21 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  if(width===390)await page.getByLabel('View position depth').selectOption('lcm');
  await page.getByRole('button',{name:'Open '+fourth+' profile',exact:true}).click();await page.getByRole('region',{name:'Player profile',exact:true}).waitFor();
  await page.getByRole('button',{name:'← Back to Squad Planner',exact:true}).click();await accounting();
- if(width===1440){await shot('populated');await shot('available-players',pool);}
- else await shot('available-players',pool);
+ if(width===1440){await shot('populated');await openPool(page);await shot('available-players',pool);await closePool(page);}
+ else {await openPool(page);await shot('available-players',pool);await closePool(page);}
  await page.getByLabel('Formation',{exact:true}).selectOption('4-2-3-1');await accounting();
- assert.ok((await pool.innerText()).includes(fourth),'removed LCM returns safely to pool');
+ await openPool(page);assert.ok((await pool.innerText()).includes(fourth),'removed LCM returns safely to pool');await closePool(page);
  if(width===1440)await shot('alternate-formation');
  for(const formation of ['4-4-2','3-4-3','3-5-2','4-1-4-1','4-3-3']){await page.getByLabel('Formation',{exact:true}).selectOption(formation);await accounting();}
  assert.equal(await page.getByRole('button',{name:'Save Planner',exact:true}).count(),0);assert.equal(writes,0);
- await selectMove(await nextName(),'st');page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Clear local plan',exact:true}).click();await accounting();assert.equal(await pool.locator('.planner-player').count(),30);
+ await selectMove(await nextName(),'st');page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'Clear local plan',exact:true}).click();await accounting();await openPool(page);assert.equal(await pool.locator('.planner-player').count(),30);await closePool(page);
  if(width===1440){await page.getByLabel('Formation',{exact:true}).selectOption('4-2-3-1');
  for(const slot of ['st','lam','am','ram','ldm','rdm','lb','lcb','rcb','gk'])for(let n=0;n<3;n++)await selectMove(await nextName(),slot);
  const boxes=await page.locator('.planner-slot').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom};}));
  for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];assert.ok(a.right<=b.x||b.right<=a.x||a.bottom<=b.y||b.bottom<=a.y,'fully populated cards must not overlap');}
  await accounting();assert.equal(await pool.locator('.planner-player').count(),0);
  }
- await page.goto('http://127.0.0.1:5203/squad-planner?reader');await page.locator('.planner-player').first().waitFor();
+ await page.goto('http://127.0.0.1:5203/squad-planner?reader');await openPool(page);await closePool(page);
  assert.equal(await page.getByLabel('Formation',{exact:true}).isDisabled(),true);assert.equal(await page.locator('.planner-workspace [draggable=true]').count(),0);assert.deepEqual(errors,[]);
  await context.close();
  }

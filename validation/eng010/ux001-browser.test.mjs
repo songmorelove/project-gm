@@ -1,3 +1,4 @@
+import {openPool,closePool,plannerIds} from './planner-browser-helpers.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdirSync,existsSync} from 'node:fs';
@@ -21,16 +22,16 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  if(width===390){const scroll=page.locator('.table-scroll');await scroll.focus();await page.keyboard.press('ArrowRight');assert.ok(await page.locator('.table-scroll [data-slot=table-container]').evaluate(e=>e.scrollLeft)>0);
  await page.locator('.table-scroll [data-slot=table-container]').evaluate(e=>{e.scrollLeft=0;});const tableBox=await scroll.boundingBox(),beforePan=await page.locator('.table-scroll [data-slot=table-container]').evaluate(e=>e.scrollLeft);const panY=Math.max(tableBox.y+70,width===390?125:0);await page.mouse.move(tableBox.x+200,panY);await page.mouse.down();await page.mouse.move(tableBox.x+140,panY,{steps:10});await page.mouse.up();assert.ok(await page.locator('.table-scroll [data-slot=table-container]').evaluate(e=>e.scrollLeft)>beforePan,JSON.stringify({width,tableBox,beforePan,after:await page.locator('.table-scroll [data-slot=table-container]').evaluate(e=>({left:e.scrollLeft,width:e.clientWidth,total:e.scrollWidth})),target:await page.evaluate(({x,y})=>document.elementFromPoint(x,y)?.outerHTML.slice(0,160),{x:tableBox.x+200,y:panY})}));assert.equal(await page.locator('.player-dossier').count(),0);}
  await page.locator('.player-row').first().press('Enter');await page.getByRole('region',{name:'Player profile',exact:true}).waitFor();assert.doesNotMatch(await page.locator('body').innerText(),/PLY_\d+|VERIFIED PHOTO PENDING|Career history/);await capture('profile');await page.getByRole('button',{name:'← Back to Squad List',exact:true}).click();
- await page.goto(new URL('/squad-planner',page.url()).href);await page.locator('.planner-player').first().waitFor();await capture('planner-empty');
- const count=()=>page.locator('.planner-workspace li').count();assert.equal(await count(),30);
- const first=await page.locator('.planner-pool .planner-player-text strong').first().innerText();
+ await page.goto(new URL('/squad-planner',page.url()).href);await openPool(page);await closePool(page);await capture('planner-empty');
+ const count=async()=>(await plannerIds(page)).length;assert.equal(await count(),30);
+ await openPool(page);const first=await page.locator('.planner-pool .planner-player-text strong').first().innerText();
  await page.getByRole('button',{name:'Select '+first,exact:true}).click();await page.getByLabel('Move '+first,{exact:true}).selectOption('st');assert.equal(await count(),30);await capture('planner-arranged');
  await page.getByLabel('Formation',{exact:true}).selectOption('4-2-3-1');assert.equal(await count(),30);await capture('planner-alternate');
  if(width===390)await page.getByLabel('View position depth').selectOption('st');
  await page.getByRole('button',{name:'Select '+first,exact:true}).click();await page.getByLabel('Move '+first,{exact:true}).selectOption('pool');assert.equal(await count(),30);
  for(const formation of ['4-4-2','3-4-3','3-5-2','4-1-4-1','4-3-3']){await page.getByLabel('Formation',{exact:true}).selectOption(formation);assert.equal(await count(),30);}
  assert.equal(await page.getByRole('button',{name:'Save Planner',exact:true}).count(),0);assert.equal(writes,0);assert.deepEqual(errors,[]);
- await page.goto('http://127.0.0.1:5202/squad-planner?reader');await page.locator('.planner-player').first().waitFor();assert.equal(await page.getByLabel('Formation',{exact:true}).isDisabled(),true);assert.equal(await page.locator('.planner-workspace [draggable=true]').count(),0);await context.close();
+ await page.goto('http://127.0.0.1:5202/squad-planner?reader');await openPool(page);await closePool(page);assert.equal(await page.getByLabel('Formation',{exact:true}).isDisabled(),true);assert.equal(await page.locator('.planner-workspace [draggable=true]').count(),0);await context.close();
  }
  }finally{await browser?.close();await vite.close();}
 });
