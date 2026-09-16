@@ -1,0 +1,56 @@
+/* One shell owns workspace width. Page components never calculate sidebar offsets. */
+:root {--sidebar-expanded:220px;--sidebar-compact:64px;--page-padding-wide:24px;--page-padding-compact:20px;--page-padding-mobile:12px;--workspace-gap:16px;--content-max:1680px;}
+.gm-product-shell.gm-shell {display:grid;grid-template-columns:var(--sidebar-expanded) minmax(0,1fr);width:100%;min-width:0;}
+.gm-product-shell.gm-shell>.gm-content {grid-column:2;width:100%;min-width:0;margin:0;padding:var(--page-padding-wide);container:workspace / inline-size;}
+.gm-product-shell.gm-shell>.gm-content>.app-shell {display:block;width:100%;min-width:0;margin:0;padding:0;}
+.gm-product-shell.gm-shell .workspace-body {width:100%;min-width:0;max-width:var(--content-max);padding:0;margin:0 auto;}
+.gm-product-shell.gm-shell>.gm-sidebar {grid-column:1;grid-row:1;min-width:0;width:100%;display:flex;flex-direction:column;}
+.gm-product-shell.gm-shell>.gm-mobile-bar {display:none;}
+.gm-rail-expand,.gm-rail-context {display:none;}
+.gm-mobile-drawer[data-slot=sheet-content] {width:300px;max-width:90vw;padding:24px 16px;overflow-y:auto;}
+.gm-mobile-drawer .nav-item {min-height:44px;}
+.gm-squad-mobile {display:none;}
+@media (900px <= width < 1360px) {
+ .gm-product-shell.gm-shell {grid-template-columns:var(--sidebar-compact) minmax(0,1fr);}
+ .gm-product-shell.gm-shell>.gm-content {padding:var(--page-padding-compact);}
+ .gm-product-shell.gm-shell>.gm-sidebar {padding:12px 6px;gap:12px;}
+ .gm-product-shell.gm-shell>.gm-sidebar :is(.gm-brand,.gm-context,.gm-account) {display:none;}
+ .gm-product-shell.gm-shell>.gm-sidebar .nav-item {justify-content:center;width:100%;height:44px;padding:10px;}
+ .gm-product-shell.gm-shell>.gm-sidebar .nav-item>span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+ .gm-product-shell.gm-shell>.gm-sidebar .dev-badge {display:none;}
+ .gm-product-shell.gm-shell .gm-rail-expand {display:grid;place-items:center;min-height:44px;color:var(--gm-text);background:var(--gm-raised);}
+ .gm-product-shell.gm-shell .gm-rail-context {display:block;margin:0 0 12px;color:var(--gm-muted);font-size:12px;}
+}
+@media (width < 900px) {
+ .gm-product-shell.gm-shell {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;}
+ .gm-product-shell.gm-shell>.gm-sidebar {display:none;width:0;}
+ .gm-product-shell.gm-shell>.gm-content {grid-column:1;grid-row:2;width:100%;margin:0;padding:var(--page-padding-mobile);}
+ .gm-product-shell.gm-shell>.gm-mobile-bar {grid-column:1;grid-row:1;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:64px;height:64px;padding:8px 12px;position:sticky;top:0;background:var(--gm-sidebar);z-index:30;}
+ .gm-product-shell.gm-shell>.gm-mobile-bar>div {min-width:0;flex:1;}
+ .gm-product-shell.gm-shell>.gm-mobile-bar strong {font-size:15px;white-space:nowrap;}
+ .gm-product-shell.gm-shell>.gm-mobile-bar small {display:block;font-size:12px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ .gm-product-shell.gm-shell>.gm-mobile-bar button {min-width:44px;min-height:44px;flex:none;}
+}
+/* Data density is governed by usable workspace, not the device name. */
+@container workspace (width < 1100px) and (width >= 800px) {
+ .app-shell .squad-table {min-width:0;--player-width:220px;}
+ .squad-table :is(th,td):nth-child(4),.squad-table :is(th,td):nth-child(6) {display:none;}
+}
+@container workspace (width < 800px) {
+ .data-panel:has(.squad-table)>.table-scroll,.data-panel:has(.squad-table)>.table-navigator {display:none;}
+ .gm-squad-mobile {display:block;padding:0;margin:0;list-style:none;border-top:1px solid var(--gm-line);}
+ .gm-squad-mobile li {border-bottom:1px solid var(--gm-line);}
+ .gm-squad-mobile button {display:flex;align-items:center;gap:10px;width:100%;min-height:56px;text-align:left;padding:8px 4px;background:var(--gm-surface);color:var(--gm-text);border:0;}
+ .gm-squad-mobile .gm-mobile-number {width:24px;flex:none;font-size:13px;text-align:center;color:var(--gm-muted);}
+ .gm-squad-mobile .gm-mobile-identity {display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;}
+ .gm-squad-mobile strong {font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+ .gm-squad-mobile small {font-size:12px;color:var(--gm-muted);}
+ .gm-squad-mobile :is(.player-portrait,.portrait-placeholder) {width:28px;min-width:28px;height:28px;border-radius:50%;font-size:11px;}
+ .gm-roster-toolbar {display:flex;flex-direction:column-reverse;align-items:stretch;gap:8px;padding:8px 0 12px;}
+ .gm-roster-toolbar label,.gm-roster-toolbar input {width:100%;min-height:44px;}
+ .gm-roster-toolbar [role=group] {overflow-x:auto;}
+ .gm-roster-toolbar button {min-height:44px;flex:1;padding:8px;}
+ .gm-product-shell .gm-squad-heading {display:block;margin:0 0 8px;}
+ .gm-product-shell .gm-squad-heading h1 {font-size:25px;}
+ .gm-product-shell .gm-squad-heading p {margin-top:4px;}
+}

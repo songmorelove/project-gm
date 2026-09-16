@@ -23,7 +23,7 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  const pool=page.locator('.planner-pool'),st=page.getByRole('region',{name:'ST depth',exact:true});
  const nextName=async()=>{await openPool(page);return pool.locator('.planner-player-text strong').first().innerText();};
  const selectMove=async(name,slot)=>{await page.getByRole('button',{name:'Select '+name,exact:true}).click();await page.getByLabel('Move '+name,{exact:true}).selectOption(slot);await accounting();};
- await accounting();assert.equal(await page.locator('.planner-slot').count(),11);
+ await accounting();assert.equal(await page.locator('.planner-slot').count(),width===390?1:11);
  assert.doesNotMatch(await page.locator('.squad-planner').innerText(),/PLY_|★|Current Ability|Potential Ability/);
  if(width===1440){const pitch=await page.locator('.planner-pitch').boundingBox(),poolBox=await pool.boundingBox();assert.ok(pitch.x<poolBox.x);assert.ok(pitch.width/(pitch.width+poolBox.width)>.69);assert.ok(pitch.y<250);assert.ok(pitch.y+pitch.height<=900);await shot('default');}
  else await shot('planner');
@@ -50,7 +50,7 @@ const vite=await createServer({root,configFile:false,optimizeDeps:{include:['rea
  }else{await page.getByRole('button',{name:'Select '+third,exact:true}).click();await page.getByLabel('Rank '+third,{exact:true}).selectOption('0');assert.equal(await st.locator('.planner-player-text strong').first().innerText(),third);await accounting();await shot('position-interaction');}
  // Populate another position and prove profile round trip retains the draft.
  const fourth=await nextName();await selectMove(fourth,'lcm');
- if(width===390)await page.getByLabel('View position depth').selectOption('lcm');
+ if(width===390)await page.getByRole('button',{name:'View LCM depth',exact:true}).click();
  await page.getByRole('button',{name:'Open '+fourth+' profile',exact:true}).click();await page.getByRole('region',{name:'Player profile',exact:true}).waitFor();
  await page.getByRole('button',{name:'← Back to Squad Planner',exact:true}).click();await accounting();
  if(width===1440){await shot('populated');await openPool(page);await shot('available-players',pool);await closePool(page);}

@@ -770,6 +770,10 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
             ) : <>
             <section className="data-panel" aria-label="First team squad table">
             <div className="gm-roster-toolbar"><div role="group" aria-label="Filter squad positions">{['All','GK','DEF','MID','ATT'].map(group=><button key={group} type="button" aria-pressed={positionFilter===group} onClick={()=>setPositionFilter(group)}>{group}</button>)}</div><label><span className="sr-only">Search players</span><input type="search" placeholder="Search players…" value={search} onChange={event=>setSearch(event.target.value)}/></label></div>
+            <ul className="gm-squad-mobile" aria-label="Squad players">
+              {sortedPlayers.filter(player=>visiblePlayers.includes(player)).map(player=><li key={player.id}><button onClick={()=>openPlayer(player)} aria-label={'Open '+player.name+' profile'}><span className="gm-mobile-number">{player.shirtNumber??'—'}</span><PlayerPortrait player={player}/><span className="gm-mobile-identity"><strong>{player.name}</strong><small>{player.positionCode??'Unknown position'} · Age {getAge(player.dateOfBirth,squadSeason.cutoff)??'—'}</small></span><ChevronRight size={18}/></button></li>)}
+              {!visiblePlayers.length&&<li>No players match these filters.</li>}
+            </ul>
 
             <div className={tableHasOverflow ? "table-navigator" : "table-navigator is-hidden"} aria-label="Table horizontal navigation">
               <span className="navigator-label">HOLD + DRAG TABLE</span>

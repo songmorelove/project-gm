@@ -25,10 +25,11 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
  const workspaceRef=useRef<HTMLElement>(null);
  const poolTriggerRef=useRef<HTMLButtonElement>(null);
  const [formation,setFormation]=useState<FormationName>('4-3-3');
- const minimumPitchWidth=bands[formation].some(line=>line.length===5)?800:680;
  const [mode,setMode]=useState<'wide'|'narrow'|'mobile'>('mobile');
  const [poolOpen,setPoolOpen]=useState(false);
- useEffect(()=>{const node=workspaceRef.current;if(!node)return;const observer=new ResizeObserver(([entry])=>{const width=entry.contentRect.width;setMode(width>=1080?'wide':width>=minimumPitchWidth?'narrow':'mobile');});observer.observe(node);return()=>observer.disconnect();},[minimumPitchWidth]);
+ // CSS owns the breakpoints. Observe only to mount one board/pool representation,
+ // never a duplicate planner state or eleven hidden copies of mobile detail.
+ useEffect(()=>{const node=workspaceRef.current;if(!node)return;const read=()=>{const next=getComputedStyle(node).getPropertyValue('--planner-mode').trim();setMode(next==='wide'?'wide':next==='narrow'?'narrow':'mobile');};const observer=new ResizeObserver(read);observer.observe(node);window.addEventListener('resize',read);return()=>{observer.disconnect();window.removeEventListener('resize',read);};},[]);
  const players=[...new Map(depth.groups.flatMap(g=>g.players).map(p=>[p.playerId,p])).values()];
  const [slots,setSlots]=useState<Record<string,string[]>>({});
  const [selected,setSelected]=useState('');
@@ -84,9 +85,9 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
    <button type="button" className="planner-select" disabled={!canWrite} aria-label={'Select '+p.playerName} aria-pressed={selected===id} onClick={()=>{setSelected(selected===id?'':id);if(slot==='pool')setPoolOpen(false);}} title={p.playerName+' — '+info}>
     {slot==='pool'?<span className="planner-handle" aria-hidden="true">⠿</span>:<b className="planner-rank" title={rankName(index)}>{index+1}</b>}
     <span className="planner-avatar" aria-hidden="true">{p.playerName.split(/\s+/).slice(0,2).map(n=>n[0]).join('')}</span>
-    <span className="planner-player-text"><strong>{p.playerName}</strong>{slot!=='pool'&&<small>Age {context?.age??'—'} · {foot}<span className="sr-only"> · {rankName(index)}</span></small>}</span>
+    <span className="planner-player-text"><strong>{p.playerName}</strong>{slot!=='pool'?<small>Age {context?.age??'—'} · {foot}<span className="sr-only"> · {rankName(index)}</span></small>:<small className="planner-pool-mobile-meta">{p.positionCode??'Unknown position'} · Age {context?.age??'—'} · {foot}</small>}</span>
    </button>
-   {slot==='pool'&&<span className="planner-player-facts"><span title="Factual position">{p.positionCode??'—'}</span><span title="Age">{context?.age??'—'}</span><span title="Preferred foot">{foot}</span><span title="Appearances">{context?.appearances??'—'}</span><span title="Goals">{context?.goals??'—'}</span><span title="Assists">{context?.assists??'—'}</span></span>}
+   {slot==='pool'&&<span className="planner-player-facts"><span title="Factual position">{p.positionCode??'—'}</span><span title="Age">{context?.age??'—'}</span><span title="Preferred foot">{foot}</span><span title="Appearances"><i>Apps </i>{context?.appearances??'—'}</span><span title="Goals"><i>G </i>{context?.goals??'—'}</span><span title="Assists"><i>A </i>{context?.assists??'—'}</span></span>}
    {off&&<span className="planner-off" title="Off-position planning; factual position unchanged" aria-label="Off-position">△</span>}
    {role&&!p.positionCode&&<span className="planner-off" title="Factual position Unknown" aria-label="Unknown factual position">?</span>}
    <button type="button" className="planner-profile" aria-label={'Open '+p.playerName+' profile'} onClick={()=>{if(!dragging){setPoolOpen(false);onOpenPlayer(id);}}}>↗</button>
@@ -111,7 +112,7 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
     <p className="planner-stat-note">Season squad context · — means unavailable</p>
     <footer>{assigned.size} assigned · {pool.length} unassigned · {players.length} total{visible.length!==pool.length&&<span>{visible.length} shown · others filtered</span>}</footer>
    </aside>);
- return <section ref={workspaceRef} data-planner-mode={mode} data-minimum-pitch-width={minimumPitchWidth} className="squad-planner planner-depth-v2">
+ return <section ref={workspaceRef} data-planner-mode={mode} className="squad-planner planner-depth-v2">
   <header><h1>Squad Planner</h1><label>Formation <select aria-label="Formation" value={formation} disabled={!canWrite} onChange={e=>change(e.target.value as FormationName)}>{formationNames.map(f=><option key={f}>{f}</option>)}</select></label>
    <button disabled={!canWrite||!assigned.size} onClick={()=>{if(window.confirm('Clear this local plan and return all players to Available Players?')){setSlots({});setSelected('');setMessage('Local plan cleared.');}}}>Clear local plan</button>
    {mode!=='wide'&&<button ref={poolTriggerRef} type="button" onClick={()=>setPoolOpen(true)} aria-haspopup="dialog">Players ({pool.length})</button>}
@@ -119,12 +120,13 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
   </header>
   <p className="sr-only" role="status">{message}</p>
   {selectedPlayer&&<div className="planner-move" role="group" aria-label="Move selected player"><strong>{selectedPlayer.playerName}</strong>
+   {mode==='mobile'&&<button onClick={()=>move(selected,mobileSlot)}>Add to {mobileSlot.toUpperCase()}</button>}
    <label>Position <select aria-label={'Move '+selectedPlayer.playerName} value="" onChange={e=>move(selected,e.target.value)}><option value="" disabled>Choose destination</option><option value="pool">Available Players</option>{formations[formation].map(s=><option key={s.id} value={s.id}>{s.id.toUpperCase()}</option>)}</select></label>
    {Object.entries(slots).filter(([,ids])=>ids.includes(selected)).map(([slot,ids])=><label key={slot}>Rank <select aria-label={'Rank '+selectedPlayer.playerName} value={ids.indexOf(selected)} onChange={e=>move(selected,slot,Number(e.target.value))}>{ids.map((_,i)=><option key={i} value={i}>{i+1} · {rankName(i)}</option>)}</select></label>)}
    <button onClick={()=>setSelected('')}>Cancel selection</button></div>}
   <div className="planner-workspace">
    <div className="planner-pitch-area"><label className="planner-mobile-position">Position <select aria-label="View position depth" value={mobileSlot} onChange={e=>setMobileSlot(e.target.value)}>{formations[formation].map(s=><option key={s.id} value={s.id}>{s.id.toUpperCase()} · {(slots[s.id]??[]).length} players</option>)}</select></label>
-    <div className="planner-pitch" role="region" aria-label="Formation pitch">{bands[formation].map((line,i)=><div className="planner-band" key={i}>{line.map(card)}</div>)}</div>
+    {mode==='mobile'?<><div className="planner-overview" role="group" aria-label="Formation overview">{bands[formation].map((line,i)=><div key={i}>{line.map(id=><button key={id} aria-pressed={mobileSlot===id} aria-label={'View '+id.toUpperCase()+' depth'} onClick={()=>setMobileSlot(id)}><strong>{id.toUpperCase()}</strong><span>{(slots[id]??[]).length}</span></button>)}</div>)}</div><div className="planner-position-detail">{card(mobileSlot)}<button className="planner-add" disabled={!canWrite||!pool.length} onClick={()=>setPoolOpen(true)}>+ Add player to {mobileSlot.toUpperCase()}</button></div></>:<div className="planner-pitch" role="region" aria-label="Formation pitch">{bands[formation].map((line,i)=><div className="planner-band" key={i}>{line.map(card)}</div>)}</div>}
    </div>
    {mode==='wide'?poolView:<Sheet open={poolOpen} onOpenChange={setPoolOpen}><SheetContent className="planner-depth-v2 planner-drawer" side="right" onCloseAutoFocus={event=>{event.preventDefault();const destination=workspaceRef.current?.querySelector<HTMLSelectElement>('.planner-move select');(destination??poolTriggerRef.current)?.focus();}}><SheetTitle>Available Players <span>{pool.length}</span></SheetTitle><SheetDescription>Select a player, then choose a pitch position.</SheetDescription>{poolView}</SheetContent></Sheet>}
   </div>

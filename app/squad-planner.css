@@ -1,5 +1,8 @@
 /* UX-003C: planner-only refinement; no shared shell or other module overrides. */
 .planner-depth-v2 {min-width:0;}
+.planner-depth-v2 {--planner-mode:mobile;}
+@container workspace (width >= 800px) {.planner-depth-v2 {--planner-mode:narrow;}}
+@media (min-width:1360px) {@container workspace (width >= 1080px) {.planner-depth-v2 {--planner-mode:wide;}}}
 .planner-depth-v2>header {gap:10px;margin-bottom:10px;}
 .planner-depth-v2 h1 {font-size:22px;}
 .planner-depth-v2>header label {font-size:12px;display:flex;gap:6px;align-items:center;}
@@ -50,6 +53,7 @@
 .planner-depth-v2 .planner-pool-columns>span:first-child {text-align:left;padding-left:16px;}
 .planner-depth-v2 .planner-pool-scroll ol {min-width:308px;}
 .planner-depth-v2 .planner-player-facts {display:grid;grid-template-columns:28px 24px 26px 28px 22px 22px;flex:none;font-size:11px;font-variant-numeric:tabular-nums;text-align:center;color:var(--gm-muted);}
+.planner-depth-v2 .planner-player-facts i,.planner-depth-v2 .planner-pool-mobile-meta {display:none;}
 .planner-depth-v2 .planner-stat-note {margin:6px 0 0;color:var(--gm-muted);font-size:10px;}
 .planner-depth-v2 .planner-pool .planner-player-text strong {font-size:12px;line-height:15px;}
 .planner-depth-v2 .planner-pool .planner-player {gap:0;min-height:42px;}
@@ -86,4 +90,32 @@
  & .planner-slot h2 small {font-size:12px;}
  & .planner-pool {height:365px;max-height:none;}
  & .planner-move strong {width:100%;}
+}
+/* Tablet/phone: orientation map plus one full-size editing surface. */
+.planner-overview {display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:repeating-linear-gradient(#355941 0 60px,#31543d 60px 120px);border:6px solid var(--gm-line);padding:12px;border-radius:4px;max-width:600px;margin:0 auto 16px;}
+.planner-overview>div {display:flex;justify-content:space-evenly;gap:8px;}
+.planner-depth-v2 .planner-overview button {display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;min-height:44px;width:52px;padding:4px;background:#f6f8fb;color:#172840;border:2px solid transparent;font-size:12px;line-height:16px;}
+.planner-depth-v2 .planner-overview button[aria-pressed=true] {border-color:#fff;background:#971c3d;color:#fff;box-shadow:0 0 0 2px #971c3d;}
+.planner-position-detail {max-width:600px;margin:auto;}
+.planner-depth-v2 .planner-position-detail .planner-slot {display:block;width:100%;max-width:none;min-width:0;}
+.planner-depth-v2 .planner-position-detail .planner-player {min-height:52px;}
+.planner-depth-v2 .planner-position-detail .planner-select {min-height:52px;}
+.planner-depth-v2 .planner-position-detail .planner-profile {min-width:44px;min-height:44px;}
+.planner-depth-v2 .planner-add {min-height:44px;width:100%;margin-top:8px;}
+[data-planner-mode=mobile] .planner-mobile-position {display:none;}
+[data-planner-mode=mobile] :is(header button,header select,.planner-move button,.planner-move select) {min-height:44px;}
+[data-planner-mode=mobile] .planner-move {position:sticky;top:64px;z-index:10;background:var(--gm-surface);padding:12px;}
+[data-planner-mode=mobile] .planner-position-detail .planner-player-text strong {font-size:14px;}
+@media(max-width:899px) {
+ .planner-drawer[data-slot=sheet-content] {width:min(440px,100vw);height:100dvh;}
+ .planner-drawer .planner-pool-columns {display:none;}
+ .planner-drawer .planner-pool .planner-player {display:grid;grid-template-columns:minmax(0,1fr) 44px;min-height:76px;padding:6px 0;}
+ .planner-drawer .planner-player .planner-select {grid-column:1;min-height:44px;}
+ .planner-drawer .planner-pool-mobile-meta {display:block;font-size:12px;}
+ .planner-drawer .planner-pool .planner-player-text strong {font-size:14px;}
+ .planner-drawer .planner-player-facts {grid-column:1;display:flex;gap:16px;padding-left:42px;font-size:12px;text-align:left;}
+ .planner-drawer .planner-player-facts>span:nth-child(-n+3) {display:none;}
+ .planner-drawer .planner-player-facts i {display:inline;font-style:normal;}
+ .planner-drawer .planner-profile {grid-column:2;grid-row:1/3;width:44px;min-height:44px;}
+ .planner-drawer :is(.planner-filters button,input) {min-height:44px;}
 }

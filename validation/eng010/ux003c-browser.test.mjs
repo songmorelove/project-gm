@@ -29,12 +29,12 @@ test('UX003C populated depth never scrolls/wraps vertically; content-width modes
  };
  for(const width of [1440,1200,1009,390]){
  await page.setViewportSize({width,height:1000});const mode=width===1440?'wide':width===390?'mobile':'narrow';await page.waitForFunction(expected=>document.querySelector('[data-planner-mode]')?.getAttribute('data-planner-mode')===expected,mode);
- if(mode==='mobile')await page.getByLabel('View position depth').selectOption('st');await geometry();assert.deepEqual((await plannerIds(page)).sort(),baseline);
+ if(mode==='mobile')await page.getByRole('button',{name:'View ST depth',exact:true}).click();await geometry();assert.deepEqual((await plannerIds(page)).sort(),baseline);
  assert.deepEqual(await page.getByRole('region',{name:'ST depth',exact:true}).locator('.planner-rank').allTextContents(),['1','2','3']);
- const pitch=await page.locator('.planner-pitch').boundingBox();if(mode==='wide'){const pool=await page.locator('.planner-pool').boundingBox();assert.ok(pitch.width/(pitch.width+pool.width)>=.69);assert.ok(Math.abs(pitch.y-pool.y)<2);assert.ok(pitch.y+pitch.height<1000);}
+ if(mode==='wide'){const pitch=await page.locator('.planner-pitch').boundingBox();const pool=await page.locator('.planner-pool').boundingBox();assert.ok(pitch.width/(pitch.width+pool.width)>=.69);assert.ok(Math.abs(pitch.y-pool.y)<2);assert.ok(pitch.y+pitch.height<1000);}
  else assert.equal(await page.locator('.planner-pool').count(),0,'pool is not compressed beside pitch');
  await screenshot(`${width}-planner`);if(width===1440){await screenshot('1440-st-three',page.getByRole('region',{name:'ST depth',exact:true}));await screenshot('1440-front-three',page.locator('.planner-band').first());}
- await openPool(page);await screenshot(`${width}-players`);assert.equal(await page.locator('.planner-pool [title=Appearances]').innerText(),'—');await closePool(page);
+ await openPool(page);await screenshot(`${width}-players`);assert.equal(await page.locator('.planner-pool [title=Appearances]').innerText(),width===390?'Apps —':'—');await closePool(page);
  if(width===390){await assign('st');assert.equal(await page.getByRole('region',{name:'ST depth',exact:true}).locator('.planner-player').count(),4);await geometry();await screenshot('390-assigned');}
  }
  await page.setViewportSize({width:1440,height:1000});await page.waitForFunction(()=>document.querySelector('[data-planner-mode]')?.getAttribute('data-planner-mode')==='wide');await page.getByRole('button',{name:'Settings',exact:true}).filter({visible:true}).click();await page.getByRole('radio',{name:'Dark',exact:true}).check();await page.keyboard.press('Escape');await page.locator('.gm-appearance').waitFor({state:'detached'});await geometry();await screenshot('1440-dark');assert.equal(writes,0);assert.deepEqual(errors,[]);await context.close();

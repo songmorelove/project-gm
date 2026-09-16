@@ -39,8 +39,8 @@ test('ENG012 desktop/mobile club context, empty module surfaces and rendered sco
  assert.equal(await page.getByText('Police Tero FC',{exact:true}).filter({visible:true}).count(),0);
  }
  assert.ok(headers.includes('CLB_ENG012_DEV:SEA_ENG012_DEV'));
- await page.goto(base+'?club=A#squad');await page.getByText('Anipong Kijkam',{exact:true}).waitFor();
- await page.getByText('Anipong Kijkam',{exact:true}).click();await page.getByRole('region',{name:'Player profile',exact:true}).waitFor();
+ await page.goto(base+'?club=A#squad');await page.getByText('Anipong Kijkam',{exact:true}).filter({visible:true}).waitFor();
+ await page.getByText('Anipong Kijkam',{exact:true}).filter({visible:true}).click();await page.getByRole('region',{name:'Player profile',exact:true}).waitFor();
  assert.equal(await page.evaluate(()=>document.body.scrollWidth>innerWidth),false);
  assert.deepEqual(errors,[]);await ctx.close();
  }
