@@ -14,7 +14,7 @@ const bands:Record<FormationName,string[][]>={
  '3-5-2':[['lst','rst'],['lwb','lcm','dm','rcm','rwb'],['lcb','cb','rcb'],['gk']],
  '4-1-4-1':[['st'],['lm','lcm','rcm','rm'],['dm'],['lb','lcb','rcb','rb'],['gk']],
 };
-type PlayerContext={age:number|null;preferredFoot:string};
+type PlayerContext={age:number|null;preferredFoot:string;appearances?:number|null;goals?:number|null;assists?:number|null};
 type DropTarget={slot:string;before:string|null};
 const rankName=(i:number)=>i===0?'First choice':i===1?'Backup':i===2?'Cover':'Further cover';
 const category=(position:string|null)=>position==='GK'?'GK':['CB','LB','RB','LWB','RWB'].includes(position??'')?'DEF':['DM','CM','AM','LM','RM'].includes(position??'')?'MID':['ST','CF','LW','RW'].includes(position??'')?'ATT':'Unknown';
@@ -66,6 +66,7 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
   const p=players.find(p=>p.playerId===id)!;
   const role=formations[formation].find(s=>s.id===slot)?.role;
   const context=playerContext[id];
+  const foot=context?.preferredFoot==='Right'?'R':context?.preferredFoot==='Left'?'L':context?.preferredFoot==='Both'?'B':'—';
   const off=role&&p.positionCode&&role!==p.positionCode;
   const info=(p.positionCode??'Unknown position')+' · Age '+(context?.age??'Unknown')+(context?.preferredFoot&&context.preferredFoot!=='Unknown'?' · '+context.preferredFoot+' foot':'');
   return <li key={id} className={'planner-player'+(selected===id?' is-selected':'')+(dragging===id?' is-dragging':'')+(drop?.slot===slot&&drop.before===id?' insert-before':'')} data-player={id} draggable={canWrite}
@@ -76,8 +77,9 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
    <button type="button" className="planner-select" disabled={!canWrite} aria-label={'Select '+p.playerName} aria-pressed={selected===id} onClick={()=>setSelected(selected===id?'':id)} title={p.playerName+' — '+info}>
     {slot==='pool'?<span className="planner-handle" aria-hidden="true">⠿</span>:<b className="planner-rank" title={rankName(index)}>{index+1}</b>}
     <span className="planner-avatar" aria-hidden="true">{p.playerName.split(/\s+/).slice(0,2).map(n=>n[0]).join('')}</span>
-    <span className="planner-player-text"><strong>{p.playerName}</strong><small>{slot==='pool'?info:rankName(index)+' · '+(p.positionCode??'Unknown')+' · '+(context?.age??'Unknown')}</small></span>
+    <span className="planner-player-text"><strong>{p.playerName}</strong>{slot!=='pool'&&<small>Age {context?.age??'—'} · {foot}<span className="sr-only"> · {rankName(index)}</span></small>}</span>
    </button>
+   {slot==='pool'&&<span className="planner-player-facts"><span title="Factual position">{p.positionCode??'—'}</span><span title="Age">{context?.age??'—'}</span><span title="Preferred foot">{foot}</span><span title="Appearances">{context?.appearances??'—'}</span><span title="Goals">{context?.goals??'—'}</span><span title="Assists">{context?.assists??'—'}</span></span>}
    {off&&<span className="planner-off" title="Off-position planning; factual position unchanged" aria-label="Off-position">△</span>}
    {role&&!p.positionCode&&<span className="planner-off" title="Factual position Unknown" aria-label="Unknown factual position">?</span>}
    <button type="button" className="planner-profile" aria-label={'Open '+p.playerName+' profile'} onClick={()=>{if(!dragging)onOpenPlayer(id);}}>↗</button>
@@ -90,7 +92,7 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
    <h2><button disabled={!canWrite||!selected} onClick={()=>move(selected,id)} aria-label={'Assign selected player to '+id.toUpperCase()}>{id.toUpperCase()}<small>{ids.length} {ids.length===1?'player':'players'}</small></button></h2>
    <ol className={drop?.slot===id&&drop.before===null?'insert-end':''}>{ids.map((p,i)=>row(p,id,i))}</ol>
    {!ids.length&&<p className="planner-vacancy">No first choice</p>}
-   {ids.length>0&&ids.length<3&&<p className="planner-vacancy">{ids.length===1?'No backup':'No third option'}</p>}
+   {ids.length>0&&ids.length<3&&<p className="planner-vacancy">{ids.length===1?'No backup':'No third choice'}</p>}
    <span className="sr-only">{s.role} staff depth order, not a lineup or player rating.</span>
   </section>;
  }
@@ -112,7 +114,8 @@ export function SquadPlanner({depth,canWrite,onOpenPlayer,playerContext={}}:{dep
     <h2>Available Players <small>{pool.length}</small></h2>
     <input type="search" aria-label="Search Players" placeholder="Search Players" value={search} onChange={e=>setSearch(e.target.value)}/>
     <div className="planner-filters" role="group" aria-label="Filter available positions">{['ALL','GK','DEF','MID','ATT'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div>
-    <div className="planner-pool-scroll" tabIndex={0} role="region" aria-label="Available player list"><ol>{visible.map((p,i)=>row(p.playerId,'pool',i))}</ol>{!visible.length&&<p className="planner-empty">{pool.length?'No players match these filters.':'All players assigned.'}</p>}</div>
+    <div className="planner-pool-scroll" tabIndex={0} role="region" aria-label="Available player list"><div className="planner-pool-columns" aria-hidden="true"><span>Player</span><span>Pos</span><span>Age</span><span>Foot</span><span>Apps</span><span>G</span><span>A</span><span/></div><ol>{visible.map((p,i)=>row(p.playerId,'pool',i))}</ol>{!visible.length&&<p className="planner-empty">{pool.length?'No players match these filters.':'All players assigned.'}</p>}</div>
+    <p className="planner-stat-note">Season squad context · — means unavailable</p>
     <footer>{assigned.size} assigned · {pool.length} unassigned · {players.length} total{visible.length!==pool.length&&<span>{visible.length} shown · others filtered</span>}</footer>
    </aside>
   </div>

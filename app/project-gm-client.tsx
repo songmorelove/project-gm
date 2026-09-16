@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { TrainingCalendarAgenda } from './training-calendar';
 import { useClubWorkspace } from './club-workspace';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -758,12 +757,11 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
         <div className="workspace-body" hidden={Boolean(selectedPlayer)}>
           {activeView === "squad" ? <>
             {squadSurface === "list" && <header className="gm-squad-heading"><h1>Squad</h1><p>{clubName} · {squadSeason.label}</p></header>}
-            {squadSurface === "depth" && <div className="squad-surface-switch"><Link href="/#squad">← Squad list</Link></div>}
             {squadSurface === "depth" ? (
               <SquadPlanner
                 canWrite={canWriteSquadDepth}
                 depth={squadDepth}
-                playerContext={Object.fromEntries(squad.map(player => [player.id, {age:getAge(player.dateOfBirth,squadSeason.cutoff),preferredFoot:player.preferredFoot}]))}
+                playerContext={Object.fromEntries(squad.map(player => [player.id, {age:getAge(player.dateOfBirth,squadSeason.cutoff),preferredFoot:player.preferredFoot,appearances:player.appearances,goals:player.goals,assists:player.assists}]))}
                 onOpenPlayer={(playerId) => {
                   const player = squad.find((item) => item.id === playerId);
                   if (player) openPlayer(player);
