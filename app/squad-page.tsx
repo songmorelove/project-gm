@@ -10,12 +10,31 @@ import { PROJECT_GM_ACCESS_TOKEN_COOKIE } from "@/application/session";
 import { cookies } from "next/headers";
 import { ArrowUpRight, LockKeyhole, ShieldCheck } from 'lucide-react';
 import './access-screen.css';
+import { isPublicDemo, DEMO_WORKSPACE } from '@/application/demo-mode';
+import { projectGmQueries } from '@/application/static-application';
 
 
 
 export default async function SquadPage({planner=false}:{planner?:boolean}) {
   const cookieStore = await cookies();
   const accessToken = cookieStore.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value;
+  if (!accessToken && isPublicDemo()) {
+    const queries = projectGmQueries;
+    return (
+      <ClubWorkspaceShell workspace={DEMO_WORKSPACE} workspaces={[DEMO_WORKSPACE]}><ProjectGmClient
+        publicOnly
+        initialSurface="list"
+        canWriteSquadDepth={false}
+        canReadTraining={false}
+        competition={queries.getCompetitions()[0]??null}
+        fixtureSource={queries.getFixtureSource()}
+        fixtures={queries.getFixtures()}
+        squad={queries.getSquad()}
+        squadDepth={queries.getSquadDepth()}
+        squadSeason={queries.getSquadSeason()}
+      /></ClubWorkspaceShell>
+    );
+  }
   let application;
   try {
     application = await loadProjectGmApplication(accessToken,{selectedWorkspace:cookieStore.get(ACTIVE_CLUB_COOKIE)?.value});

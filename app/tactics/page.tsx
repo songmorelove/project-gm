@@ -7,14 +7,19 @@ import Link from 'next/link';
 import { ClubWorkspaceShell } from '../club-workspace';
 import { PROJECT_GM_ACCESS_TOKEN_COOKIE } from "@/application/session";
 import { AuthenticationRequiredError, AuthorizationDeniedError } from "@/application/authorization";
+import { isPublicDemo, DEMO_WORKSPACE } from "@/application/demo-mode";
+import { projectGmQueries } from "@/application/static-application";
 
 export const dynamic = "force-dynamic";
 export default async function MasterTacticsPage() {
   let squad;
   let app;
+  const cookieStore=await cookies();
+  const token = cookieStore.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value;
+  if (!token && isPublicDemo()) {
+    return <ClubWorkspaceShell workspace={DEMO_WORKSPACE} workspaces={[DEMO_WORKSPACE]}><PresentationTactics squad={projectGmQueries.getSquad()} /></ClubWorkspaceShell>;
+  }
   try {
-    const cookieStore=await cookies();
-    const token = cookieStore.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value;
     const options={selectedWorkspace:cookieStore.get(ACTIVE_CLUB_COOKIE)?.value};
     app=await masterTacticsApplication(token,options);
     squad = await loadMasterTacticsSquad(token,options);

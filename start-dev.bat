@@ -13,5 +13,6 @@ if not exist node_modules\.bin\next.cmd (
   echo node_modules is missing. Installing dependencies with npm ci...
   call npm ci || (echo npm ci failed. & pause & exit /b 1)
 )
+set PROJECT_GM_PUBLIC_DEMO=1
 call .\node_modules\.bin\next.cmd dev --webpack --hostname 127.0.0.1 --port 3000
 pause

@@ -559,6 +559,8 @@ export type ProjectGmClientProps = {
   fixtures: readonly Fixture[];
   fixtureSource: FixtureSource;
   competition: Competition | null;
+  /** Demo mode: every club, including the main club, renders from the public dataset. */
+  publicOnly?: boolean;
 };
 
 export default function ProjectGmClient(props:ProjectGmClientProps){
@@ -569,11 +571,11 @@ export default function ProjectGmClient(props:ProjectGmClientProps){
  return <ProjectGmContent key={context.selection.key} {...props} viewingClub={context.selection.club!.name} viewingSeason={context.selection.season}/>;
 }
 
-function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource,viewingClub,viewingSeason }: ProjectGmClientProps&{viewingClub?:string;viewingSeason?:string}) {
+function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource,viewingClub,viewingSeason,publicOnly=false }: ProjectGmClientProps&{viewingClub?:string;viewingSeason?:string}) {
   const workspace=useClubWorkspace();
   const clubName=viewingClub??workspace?.clubName??'Club';
   const seasonLabel=viewingSeason??squadSeason.label;
-  const publicSquad=Boolean(viewingClub&&(viewingClub!==workspace?.clubName||seasonLabel!==workspace?.seasonLabel));
+  const publicSquad=Boolean(viewingClub&&(publicOnly||viewingClub!==workspace?.clubName||seasonLabel!==workspace?.seasonLabel));
   const [activeView, setActiveView] = useState<AppView>("squad");
   const [squadSurface, setSquadSurface] = useState<"list" | "depth">(initialSurface);
   const [squadZoom,setSquadZoom]=useState(1);
