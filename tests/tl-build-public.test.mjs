@@ -67,6 +67,7 @@ test('dataset: scores only for finished matches, sorted, checks pass, lineage ha
       ['Standings goals = sum of match scores', true],
       ['Player goals never exceed team goals', true],
       ['Player appearances never exceed team games', true],
+      ['Implausible or missing heights shown as unknown', true],
       ['Minutes are plausible for appearances', true]]);
     assert.ok(d.sources.every(s => /^[0-9a-f]{64}$/.test(s.sha256)));
   } finally { rmSync(dir, { recursive: true, force: true }); }

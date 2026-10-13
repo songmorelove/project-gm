@@ -75,7 +75,8 @@ export function normalizePlayer(p, team) {
     shirtName: text(p.shirt_name),
     position: POSITION[p.position_short_name] ?? null,
     nationality: text(p.nationality?.name), nationalityCode: text(p.nationality?.code),
-    dateOfBirth: text(p.birth_date), heightCm: int(p.height) || null,
+    // Some provider records hold weight in the height field; outside 140-220 cm we show unknown.
+    dateOfBirth: text(p.birth_date), heightCm: int(p.height) >= 140 && int(p.height) <= 220 ? int(p.height) : null,
     photo: text(p.tnm_photo) ?? text(p.photo),
     stats: {
       appearances: int(p.match_count), starts: int(p.total_line_up),
@@ -163,6 +164,8 @@ export function buildDataset(dir, { tournamentId, season, generatedAt = new Date
     }
     check('Player appearances never exceed team games', tooMany.length === 0, tooMany.slice(0, 5).join(', ') || `${Object.values(squads).flat().length} players`);
     const minutesOver = Object.values(squads).flat().filter(p => (p.stats.minutes ?? 0) > (p.stats.appearances ?? 0) * 130);
+    const heightHidden = Object.values(squads).flat().length - Object.values(squads).flat().filter(p => p.heightCm !== null).length;
+    check('Implausible or missing heights shown as unknown', true, `${heightHidden} players`);
     check('Minutes are plausible for appearances', minutesOver.length === 0, minutesOver.slice(0, 5).map(p => p.name).join(', ') || 'all players');
   }
 

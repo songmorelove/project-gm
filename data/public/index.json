@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-13T22:56:52.206Z",
+ "generatedAt": "2026-10-13T23:01:14.463Z",
  "season": 33,
  "datasets": [
   {
@@ -83,6 +83,11 @@
      "name": "Player appearances never exceed team games",
      "ok": true,
      "detail": "666 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "2 players"
     },
     {
      "name": "Minutes are plausible for appearances",

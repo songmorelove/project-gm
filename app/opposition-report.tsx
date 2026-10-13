@@ -4,7 +4,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,CalendarDays,Check,ChevronRight,MapPin,RefreshCw,Search,UsersRound} from 'lucide-react';
 import {buildOppositionReport} from '../application/opposition-report';
 import {oppositionUrl,readOppositionRoute,type OppositionPanel} from '../application/opposition-route';
-import {getTeamPlayers} from '../application/team-players';
+import {getTeamPlayers,teamPlayerUrl,type TeamPlayer} from '../application/team-players';
 import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
 import {teamScore,type TeamMatch} from '../application/team-overview';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
@@ -43,6 +43,21 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
    <div className="or-lineup-scroll" tabIndex={0} role="region" aria-label={starter?'Starting XI players':'Substitute players'}><table><thead><tr><th>No.</th><th>Player</th><th>Position</th></tr></thead><tbody>{players.filter(player=>player.starter===starter).map(player=><tr key={player.number}><td>{player.number}</td><td>{player.name}{player.captain&&<b className="or-captain" title="Captain" aria-label="Captain">C</b>}</td><td>{player.position??'—'}</td></tr>)}</tbody></table></div>
   </section>)}</div>
   <p className="or-note"><Check size={14}/> {starters.length} recorded starters · Actual lineup, not a predicted formation.</p>
+ </article>;
+}
+
+function KeyPlayers({players,club,nextOpponent}:{players:TeamPlayer[]|null;club:string;nextOpponent:boolean}){
+ if(!players?.length)return null;
+ // Keep 'Next opponent' mode: the opponent is implied, so do not turn it into an explicit exploration.
+ const open=(player:TeamPlayer)=>{const url=teamPlayerUrl(location.href,club,player);if(nextOpponent)url.searchParams.delete('opponent');history.pushState(null,'',url);dispatchEvent(new Event('gm-opposition-navigation'));};
+ const top=(value:(p:TeamPlayer)=>number|null,min=1)=>players.filter(p=>(value(p)??0)>=min).sort((a,b)=>(value(b)??0)-(value(a)??0)||(b.stats.minutes??0)-(a.stats.minutes??0)).slice(0,3);
+ const groups:[string,TeamPlayer[],(p:TeamPlayer)=>string,string][]=[
+  ['Goals',top(p=>p.stats.goals),p=>String(p.stats.goals),'No goals recorded yet.'],
+  ['Most minutes',top(p=>p.stats.minutes),p=>`${p.stats.minutes}′`,'No minutes recorded yet.'],
+  ['Cards',top(p=>(p.stats.yellowCards??0)+(p.stats.redCards??0)),p=>`${p.stats.yellowCards??0}Y${p.stats.redCards?` ${p.stats.redCards}R`:''}`,'No cards recorded yet.'],
+ ];
+ return <article className="or-card or-key-players"><header><h2>Key players</h2><span>Official season totals</span></header>
+  <div className="or-key-grid">{groups.map(([title,list,label,empty])=><section key={title}><h3>{title}</h3>{list.length?<ol>{list.map(p=><li key={p.rowKey}><button type="button" onClick={()=>open(p)}><span className="or-key-number">{p.shirtNumber??'—'}</span><span className="or-key-name">{p.name}<small>{p.position}</small></span><strong>{label(p)}</strong></button></li>)}</ol>:<p>{empty}</p>}</section>)}</div>
  </article>;
 }
 
@@ -95,7 +110,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
    <nav className="or-tabs" aria-label="Opposition report sections">{(Object.keys(panels) as OppositionPanel[]).map(key=><button type="button" key={key} aria-current={panel===key?'page':undefined} onClick={()=>change({panel:key,matchKey:null})}>{panels[key]}</button>)}</nav>
    <div className="or-content" ref={region}>
     {panel==='briefing'?<><div className="or-brief-heading"><h2>Recent form</h2><p>{model.form.played?`Last ${model.form.played} available matches · Latest first`:'No completed matches available'}</p></div><dl className="or-stats"><div><dt>Wins</dt><dd>{model.form.played?model.form.won:'—'}<span>/ {model.form.played} matches</span></dd></div><div><dt>Draws / losses</dt><dd>{model.form.played?`${model.form.drawn} / ${model.form.lost}`:'—'}</dd></div><div><dt>Goals scored</dt><dd>{model.form.played?model.form.scored:'—'}</dd></div><div><dt>Goals conceded</dt><dd>{model.form.played?model.form.conceded:'—'}</dd></div></dl>
-     <div className="or-brief-grid"><article className="or-card"><header><h2>Results at a glance</h2><button type="button" onClick={()=>change({panel:'matches'})}>All matches <ArrowRight size={15}/></button></header><ResultList matches={model.recentResults} opponent={opponent} onOpen={openMatch}/></article><aside className="or-card or-prepare"><p className="or-eyebrow">GET TO KNOW THE OPPONENT</p><h2>Who took the field?</h2><p>Review the actual selection from their latest completed match.</p>{latest&&<div className="or-latest"><small>{dateLabel(latest.date)}</small><strong>{latest.home} <span>{latest.homeScore} – {latest.awayScore}</span> {latest.away}</strong></div>}<button className="or-primary" type="button" onClick={()=>{setLineupSelection(null);change({panel:'lineups'});}}>View latest lineup <ArrowRight size={16}/></button><button className="or-player-shortcut" type="button" onClick={()=>change({panel:'players'})}><UsersRound size={17}/><span>Explore their players{players&&<small>{players.length} players in the available squad</small>}</span><ChevronRight size={17}/></button></aside></div>
+     <div className="or-brief-grid"><article className="or-card"><header><h2>Results at a glance</h2><button type="button" onClick={()=>change({panel:'matches'})}>All matches <ArrowRight size={15}/></button></header><ResultList matches={model.recentResults} opponent={opponent} onOpen={openMatch}/></article><aside className="or-card or-prepare"><p className="or-eyebrow">GET TO KNOW THE OPPONENT</p><h2>Who took the field?</h2><p>Review the actual selection from their latest completed match.</p>{latest&&<div className="or-latest"><small>{dateLabel(latest.date)}</small><strong>{latest.home} <span>{latest.homeScore} – {latest.awayScore}</span> {latest.away}</strong></div>}<button className="or-primary" type="button" onClick={()=>{setLineupSelection(null);change({panel:'lineups'});}}>View latest lineup <ArrowRight size={16}/></button><button className="or-player-shortcut" type="button" onClick={()=>change({panel:'players'})}><UsersRound size={17}/><span>Explore their players{players&&<small>{players.length} players in the available squad</small>}</span><ChevronRight size={17}/></button></aside></div><KeyPlayers players={players} club={opponent} nextOpponent={model.mode==='next'}/>
     </>:panel==='players'?players?<TeamPlayers key={opponent} club={opponent} players={players} backLabel="Back to Players"/>:<div className="or-empty"><h2>Player list not available yet</h2></div>:panel==='lineups'?<>
      {allResults.length>0&&<label className="or-lineup-picker">Lineup match<select aria-label="Lineup match" value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {game.home} vs {game.away}{index===0?' · Latest result':''}</option>)}</select></label>}
      {lineupGame?reportFor(lineupGame,true):<div className="or-empty"><h2>No completed match lineup available</h2></div>}
