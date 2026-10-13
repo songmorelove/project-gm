@@ -51,3 +51,9 @@ __pycache__/
 /docs/UX_RECON/
 /docs/UX_000/before/
 /docs/UX_000/after/
+
+# local caches and logs
+/data-raw/
+push-log.txt
+update-log.txt
+/update-data.bat

@@ -1,3 +1,5 @@
 # SQL is executed verbatim by Supabase CLI; preserve canonical LF on every OS.
 /supabase/migrations/*.sql text eol=lf
 /supabase/rollback/*.sql text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
