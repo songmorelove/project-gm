@@ -38,6 +38,8 @@ Base `https://competition.tl.prod.c0d1um.io/thaileague/api/` (public JSON, used 
 | `stage-standing-public/dashboard/?tournament=<id>` | standings + last results |
 | `player-public/top_scorers/?tournament=<id>` | official goals per person (TH + EN names, `person_id`) |
 | `exports-competition-match/?match_id=<id>&type=start_list_public\|match_summary_public&is_thai_language=<bool>&tournament=<id>` | `{pdf_url}` for starting list / match report PDF |
+| `tournament-team-dropdown-public/?tournament=<id>` | teams (ids, TH/EN names, logos) |
+| `player-public/all_players_search/?tournament=<id>&tournament_team=<team>` | squad + official season stats per player (apps, starts, minutes, goals, assists, cards) |
 
 The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
@@ -49,6 +51,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 - `server fixture contracts remain loaded…` (eng008) — stale regex vs current `project-gm-client.tsx`.
 
 ## Status log
+
+- 14 Oct (later) — **Phase 0 done; Phase 1 largely done.** First real sync from Film's laptop: 5 competitions,
+  T2 results through 13 Oct, 666 T2 players with official season stats, 144 match PDFs cached locally; all league
+  consistency checks pass. App reads `data/public/thaileague-226.json`; demo mode (no sign-in) works on all four pages.
+  Next: latest XI from the newest starting-list PDF, Data status page, opponent key players, TH/EN switch.
 
 - 14 Oct — Live site QC (Squad stats all 0 as of 26 Aug; results stop ~20 Sep; MD5/MD6 shown as upcoming).
   Repo moved to GitHub branch `claude-workspace-20261014`; docs simplified; API endpoints confirmed.
