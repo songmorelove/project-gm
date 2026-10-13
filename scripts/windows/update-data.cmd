@@ -13,10 +13,11 @@ where node >nul 2>&1 || (echo Node not found.>>"%LOG%" & echo Node.js is not ins
 
 echo [2/3] Downloading official data from thaileague.co.th (1-3 minutes)...
 node scripts\tl-sync\sync.mjs >>"%LOG%" 2>&1 || (echo Sync failed.>>"%LOG%" & echo Download failed - Claude will read update-log.txt & pause & exit /b 1)
-type "%LOG%" | findstr /C:"played" /C:"Done"
+node scripts\tl-sync\build-public.mjs >>"%LOG%" 2>&1 || (echo Build failed.>>"%LOG%" & echo Data check failed - Claude will read update-log.txt & pause & exit /b 1)
+type "%LOG%" | findstr /C:"played" /C:"checks" /C:"FAILED"
 
 echo [3/3] Saving the new data to GitHub...
-git add data/thaileague >>"%LOG%" 2>&1
+git add data/thaileague data/public >>"%LOG%" 2>&1
 git diff --cached --quiet && (echo No data changes.>>"%LOG%") || (
   git commit -q -m "Data: official Thai League sync %DATE% %TIME%" >>"%LOG%" 2>&1
   git push github %BRANCH% >>"%LOG%" 2>&1 || (echo Push failed.>>"%LOG%" & echo Saved locally but push failed - Claude will read update-log.txt & pause & exit /b 1)
