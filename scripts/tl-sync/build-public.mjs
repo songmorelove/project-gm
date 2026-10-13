@@ -137,7 +137,9 @@ export function buildDataset(dir, { tournamentId, season, generatedAt = new Date
   const checks = [];
   const check = (name, ok, detail) => checks.push({ name, ok: Boolean(ok), detail });
   check('Every finished match has a score', finished.every(m => m.homeScore !== null && m.awayScore !== null), `${finished.length} finished`);
-  if (standings.length) {
+  // Table checks only make sense for a single round-robin table (not cup groups/knockouts).
+  const singleTable = standings.length > 0 && new Set(standings.map(s => s.teamId)).size === standings.length && new Set(matches.map(m => m.stage)).size === 1;
+  if (singleTable) {
     const playedFromMatches = new Map();
     for (const m of finished) for (const id of [m.homeTeamId, m.awayTeamId]) playedFromMatches.set(id, (playedFromMatches.get(id) ?? 0) + 1);
     const mismatched = standings.filter(s => (playedFromMatches.get(s.teamId) ?? 0) !== s.played);
