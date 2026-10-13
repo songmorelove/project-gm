@@ -1,0 +1,576 @@
+[
+ {
+  "id": 7412,
+  "name": "ปัตตานี เอฟซี",
+  "name_en": "PATTANI FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-e011d98d-ffce-4b14-b43a-f75b4d3d633e.jpg",
+  "club_id": 82
+ },
+ {
+  "id": 7411,
+  "name": "ราษีไศล ยูไนเต็ด",
+  "name_en": "RASISALAI UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-601d733c-5db2-4898-a3d5-d05e739a287a.jpg",
+  "club_id": 196
+ },
+ {
+  "id": 7410,
+  "name": "ศรีสะเกษ ยูไนเต็ด",
+  "name_en": "SISAKET UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-8e2f2881-a02d-4f13-ab3f-502fd9b8ab0c.jpg",
+  "club_id": 100
+ },
+ {
+  "id": 7409,
+  "name": "สุโขทัย เอฟซี",
+  "name_en": "Sukhothai FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-0544d50f-775c-4ed7-af51-330855d5291b.jpg",
+  "club_id": 108
+ },
+ {
+  "id": 7408,
+  "name": "ลำพูน วอริเออร์",
+  "name_en": "LAMPHUN WARRIORS",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-a0b9db1f-2a83-4183-b87f-e72637a6178d.jpg",
+  "club_id": 45
+ },
+ {
+  "id": 7407,
+  "name": "อุทัยธานี เอฟซี",
+  "name_en": "Uthai Thani FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-f17a1745-25b3-4293-9c88-4cbbde6935b1.jpg",
+  "club_id": 114
+ },
+ {
+  "id": 7406,
+  "name": "ระยอง เอฟซี",
+  "name_en": "Rayong FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-f171d1f5-4b50-46fb-af22-a5e65f021472.jpg",
+  "club_id": 31
+ },
+ {
+  "id": 7405,
+  "name": "สิงห์ เชียงราย ยูไนเต็ด",
+  "name_en": "Singha Chiangrai United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-c00f7232-4d9a-42e1-ab87-e0b9d9257d40.jpg",
+  "club_id": 26
+ },
+ {
+  "id": 7404,
+  "name": "ชลบุรี เอฟซี",
+  "name_en": "Chonburi FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-40ef0bd2-e6bd-4f5a-afab-b4da1af3e1c3.jpg",
+  "club_id": 18
+ },
+ {
+  "id": 7403,
+  "name": "พีที ประจวบ เอฟซี",
+  "name_en": "PT Prachuap FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-0bf24c40-440a-4d33-8456-16a862c91172.jpg",
+  "club_id": 107
+ },
+ {
+  "id": 7402,
+  "name": "อยุธยา ยูไนเต็ด",
+  "name_en": "AYUTTHAYA UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140916-69644e68-219e-4b60-bb59-9c7c5674d381.jpg",
+  "club_id": 128
+ },
+ {
+  "id": 7401,
+  "name": "บีจี ปทุม ยูไนเต็ด",
+  "name_en": "BG Pathum United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140734-a222a58a-bb70-4c52-9db9-9f7a14f4ebb3.jpg",
+  "club_id": 21
+ },
+ {
+  "id": 7400,
+  "name": "ราชบุรี เอฟซี",
+  "name_en": "Ratchaburi FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140734-df9ead09-5800-4b2f-876b-7b880fe73940.jpg",
+  "club_id": 109
+ },
+ {
+  "id": 7399,
+  "name": "การท่าเรือ เอฟซี",
+  "name_en": "Port FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140649-6cad7319-de0a-47b2-aacf-a2bfd3b8dc63.jpg",
+  "club_id": 46
+ },
+ {
+  "id": 7398,
+  "name": "ทรู แบงค็อก ยูไนเต็ด",
+  "name_en": "True Bangkok United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140649-0fe0966d-d3ba-4e67-97b3-082998936e02.jpg",
+  "club_id": 40
+ },
+ {
+  "id": 7397,
+  "name": "บุรีรัมย์ ยูไนเต็ด",
+  "name_en": "Buriram United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261009-140649-14696648-a123-4674-b1ba-5e91a64a5b76.jpg",
+  "club_id": 11
+ },
+ {
+  "id": 7349,
+  "name": "สิงห์อุบล เอฟซี",
+  "name_en": "SING HAUBON  FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260916-134738-ce0a72d9-e4f7-4a0d-90e5-99af31856de2.jpg",
+  "club_id": 189
+ },
+ {
+  "id": 7348,
+  "name": "พญาไท เอฟซี",
+  "name_en": "PHAYATHAI FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260916-111953-d9a34531-b042-48a2-9714-d534f9136bf3.jpg",
+  "club_id": 1381
+ },
+ {
+  "id": 7347,
+  "name": "ลพบุรี เอฟซี",
+  "name_en": "LOPBURI FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260903-095639-d05dfb24-4c70-4bc7-9638-825f4356877c.jpg",
+  "club_id": 1380
+ },
+ {
+  "id": 7344,
+  "name": "ชัยนาท ฮอร์นบิล",
+  "name_en": "Chainat Hornbill",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-010f2da0-3adc-46fc-88cb-8ec093f3a801.jpg",
+  "club_id": 111
+ },
+ {
+  "id": 7343,
+  "name": "โปลิศ เทโร เอฟซี",
+  "name_en": "Police Tero FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-c2fd9b4f-1895-4501-b64b-1267c4cd33a9.jpg",
+  "club_id": 94
+ },
+ {
+  "id": 7342,
+  "name": "เกษตรศาสตร์ เอฟซี",
+  "name_en": "Kasetsart FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-778cee13-8627-4e96-b31e-b01a5fb21899.jpg",
+  "club_id": 126
+ },
+ {
+  "id": 7341,
+  "name": "ขอนแก่น ยูไนเต็ด",
+  "name_en": "Khon Kaen United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-1d693a0f-af48-4035-a0cf-f5c28e0af021.jpg",
+  "club_id": 48
+ },
+ {
+  "id": 7340,
+  "name": "นครปฐม ยูไนเต็ด",
+  "name_en": "Nakhonpathom United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-6c70c1d2-d63f-4bf6-9245-1b9f43980956.jpg",
+  "club_id": 19
+ },
+ {
+  "id": 7339,
+  "name": "เชียงใหม่ ยูไนเต็ด",
+  "name_en": "Chiangmai United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-939f15e7-aae3-4372-a1a9-88a6e9543bc0.jpg",
+  "club_id": 127
+ },
+ {
+  "id": 7338,
+  "name": "หนองบัว พิชญ เอฟซี",
+  "name_en": "Nongbua Pitchaya FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-b6659962-569c-4b25-939a-00a87a6f3a82.jpg",
+  "club_id": 119
+ },
+ {
+  "id": 7337,
+  "name": "พัทยา ยูไนเต็ด",
+  "name_en": "PATTAYA UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-d67a66a1-98df-4d88-9303-232ffa26c4c4.jpg",
+  "club_id": 77
+ },
+ {
+  "id": 7336,
+  "name": "สงขลา เอฟซี",
+  "name_en": "SONGKHLA FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-fe839163-62b9-41b3-b7e5-7dc1242ef721.jpg",
+  "club_id": 182
+ },
+ {
+  "id": 7335,
+  "name": "จันทบุรี เอฟซี",
+  "name_en": "CHANTHABURI FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-cc64ff61-16e7-4126-a680-7450b749fbb8.jpg",
+  "club_id": 23
+ },
+ {
+  "id": 7334,
+  "name": "พลังกาญจน์ เอฟซี",
+  "name_en": "KANCHANABURI POWER FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-170521-2e9dc922-1a4d-4248-ae0c-9fd62e342600.jpg",
+  "club_id": 180
+ },
+ {
+  "id": 7333,
+  "name": "เมืองทอง ยูไนเต็ด",
+  "name_en": "Muangthong United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165502-a9610e51-237b-4bf4-b98e-9e39b8b0a370.jpg",
+  "club_id": 106
+ },
+ {
+  "id": 7332,
+  "name": "พิจิตร ยูไนเต็ด 2025",
+  "name_en": "PHICHIT UNITED 2025",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165421-02cb9a72-24b4-4c4a-8da5-bb328e9aeec1.jpg",
+  "club_id": 1215
+ },
+ {
+  "id": 7331,
+  "name": "พิษณุโลก เอฟซี",
+  "name_en": "PHITSANULOK FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165421-353b4bd0-b7de-4e3e-a13e-7326f4cdb9ce.jpg",
+  "club_id": 39
+ },
+ {
+  "id": 7330,
+  "name": "กำแพงเพชร เอฟซี",
+  "name_en": "KAMPHAENGPHET FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165421-7f8288bb-aa7e-4424-8ee3-7c47d829e70d.jpg",
+  "club_id": 34
+ },
+ {
+  "id": 7329,
+  "name": "เชียงใหม่ เอฟซี",
+  "name_en": "Chiangmai FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165343-58219efb-9189-4057-817e-8e8740ec264b.jpg",
+  "club_id": 117
+ },
+ {
+  "id": 7328,
+  "name": "อุดร ยูไนเต็ด",
+  "name_en": "UDON UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165343-b45228de-e41d-4fe5-9daa-a5e8e5f53f25.jpg",
+  "club_id": 178
+ },
+ {
+  "id": 7327,
+  "name": "สโมสรฟุตบอลกองเรือรบ",
+  "name_en": "FLEET UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165343-98a0b714-7220-451e-9f12-950e03f1bd52.jpg",
+  "club_id": 899
+ },
+ {
+  "id": 7326,
+  "name": "อุดร บ้านจั่น ยูไนเต็ด",
+  "name_en": "UDON BANJAN UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165343-cff49d38-b98b-4483-8a4d-d1e747ce1f8c.jpg",
+  "club_id": 335
+ },
+ {
+  "id": 7325,
+  "name": "นาวิกโยธิน เอฟซี",
+  "name_en": "MARINES FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165343-f5560797-0897-4d5c-9709-2e3df5c6727f.jpg",
+  "club_id": 37
+ },
+ {
+  "id": 7324,
+  "name": "ฉะเชิงเทรา ไฮเทค เอฟซี",
+  "name_en": "CHACHOENGSAO HI-TEK FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165343-00fd5e3b-f964-463d-a48a-4c4865df3eb3.jpg",
+  "club_id": 36
+ },
+ {
+  "id": 7323,
+  "name": "บ้านบึง เอฟซี",
+  "name_en": "BANBUENG FOOTBALL CLUB",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165343-9de16550-b2ae-47f4-a672-07294bcbcc90.jpg",
+  "club_id": 56
+ },
+ {
+  "id": 7322,
+  "name": "สุรินทร์ ซิตี้",
+  "name_en": "SURIN CITY",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165343-e79065a1-9a3f-448a-b48d-33d072496e8f.jpg",
+  "club_id": 99
+ },
+ {
+  "id": 7321,
+  "name": "เพชรบุรี พีบีอาร์ยู เอฟซี",
+  "name_en": "PHETCHABURI PBRU FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165139-d6c2013a-2bea-4078-95dc-26642f64f5a2.jpg",
+  "club_id": 1366
+ },
+ {
+  "id": 7320,
+  "name": "ทัพหลวง ยูไนเต็ด",
+  "name_en": "THAPLUANG UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165139-7ae62b95-3a52-4383-b560-616447e4c81b.jpg",
+  "club_id": 398
+ },
+ {
+  "id": 7319,
+  "name": "วีอาร์เอ็น เมืองนนท์ เอฟซี",
+  "name_en": "VRN MUANGNONT  FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165139-e3de5f88-ed4f-4305-b0f4-96fd4e4de4c7.jpg",
+  "club_id": 92
+ },
+ {
+  "id": 7318,
+  "name": "บูรพา ยูไนเต็ด",
+  "name_en": "BURAPHA UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165139-2fd899ed-6a8c-47d0-becb-39b5b41c62cd.jpg",
+  "club_id": 996
+ },
+ {
+  "id": 7317,
+  "name": "สมุทรสาคร ซิตี้",
+  "name_en": "SAMUTSAKHON CITY",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165139-1682e58c-18be-4542-884d-e1d0b96eb56a.jpg",
+  "club_id": 879
+ },
+ {
+  "id": 7316,
+  "name": "สุพรรณบุรี เอฟซี",
+  "name_en": "Suphanburi FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-d20faf50-4087-455f-9482-5971e258e2fe.jpg",
+  "club_id": 67
+ },
+ {
+  "id": 7315,
+  "name": "บีเอฟบี พัทยา ซิตี้",
+  "name_en": "BFB PATTAYA CITY",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-218e1311-dcae-4c42-9d44-47c49c6f8056.jpg",
+  "club_id": 902
+ },
+ {
+  "id": 7314,
+  "name": "คัสตอม ยูไนเต็ด",
+  "name_en": "CUSTOMS UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-993d7622-ce3b-4fb4-9805-4975a7d4a04a.jpg",
+  "club_id": 129
+ },
+ {
+  "id": 7313,
+  "name": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
+  "name_en": "KASEMBUNDIT UNIVERSITY FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-73f1adf8-1a5f-4ea8-94cd-0a1423538c35.jpg",
+  "club_id": 73
+ },
+ {
+  "id": 7312,
+  "name": "อยุธยา พีเค เอฟซี",
+  "name_en": "AYUTTHAYA PK FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-42f1d60e-8df7-45aa-9d11-c5cf21ef1760.jpg",
+  "club_id": 1240
+ },
+ {
+  "id": 7311,
+  "name": "ลพบุรี โพม่า เอฟซี",
+  "name_en": "LOPBURI POMA FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-e95b453b-2890-4d02-bfcd-21fe35a05792.jpg",
+  "club_id": 227
+ },
+ {
+  "id": 7310,
+  "name": "บางกะปิ เอฟซี",
+  "name_en": "BANGKAPI FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-dd3a89b4-7d64-4943-b2e8-004e8115fbd2.jpg",
+  "club_id": 295
+ },
+ {
+  "id": 7309,
+  "name": "ฟูเทร่า ยูไนเต็ด",
+  "name_en": "FUTERA UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-e0abbe63-e400-4ce9-a769-4893bb86e7db.jpg",
+  "club_id": 885
+ },
+ {
+  "id": 7308,
+  "name": "สโมสรฟุตบอลราชนาวี",
+  "name_en": "NAVY FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-755350ca-71f7-4884-beee-23d7164a36c5.jpg",
+  "club_id": 112
+ },
+ {
+  "id": 7307,
+  "name": "พราม แบงค็อก",
+  "name_en": "PRIME BANGKOK",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-165138-d91b8ca3-84e4-4df3-9846-45fffade3618.jpg",
+  "club_id": 55
+ },
+ {
+  "id": 7306,
+  "name": "บางกอก เอฟซี",
+  "name_en": "BANGKOK FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164310-744992f3-e39d-406e-b874-31ba33c27cb6.jpg",
+  "club_id": 27
+ },
+ {
+  "id": 7305,
+  "name": "นรา เอฟซี",
+  "name_en": "NARA FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164255-69be68f3-ed04-41c2-a9ff-3cb5c68ce914.jpg",
+  "club_id": 1360
+ },
+ {
+  "id": 7304,
+  "name": "ชุมพร ยูไนเต็ด",
+  "name_en": "CHUMPHON UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164255-7edea824-1709-46d1-bd39-766ec65bb3c3.jpg",
+  "club_id": 1208
+ },
+ {
+  "id": 7303,
+  "name": "เอฟซี ยะลา",
+  "name_en": "FC YALA",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164255-eb363f66-a656-4257-b1c7-e63de442e7a2.jpg",
+  "club_id": 87
+ },
+ {
+  "id": 7302,
+  "name": "นครศรี  ยูไนเต็ด",
+  "name_en": "NAKHONSI UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164255-737f09b7-3396-4f74-977b-ec2681686268.jpg",
+  "club_id": 90
+ },
+ {
+  "id": 7301,
+  "name": "ดีพียู ท่ายาง เอฟซี",
+  "name_en": "DPU THAYANG FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164218-dddfd62c-6585-4dcf-8420-4c9461fe2d23.jpg",
+  "club_id": 1363
+ },
+ {
+  "id": 7300,
+  "name": "เอ็นพียู นครพนม ยูไนเต็ด",
+  "name_en": "NPU NAKORNPHANOM UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-f42bee82-4262-4335-bf1c-bfde0ec1be98.jpg",
+  "club_id": 924
+ },
+ {
+  "id": 7299,
+  "name": "สมุย ยูไนเต็ด",
+  "name_en": "Samui United",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-c717aed4-14d5-49e9-a66f-092ddec0a7d7.jpg",
+  "club_id": 393
+ },
+ {
+  "id": 7298,
+  "name": "แพร่ เอฟซี",
+  "name_en": "PHRAE FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-004a70db-35db-43f4-b2c7-f30573c2b8aa.jpg",
+  "club_id": 889
+ },
+ {
+  "id": 7297,
+  "name": "วารินชำราบ เอฟซี",
+  "name_en": "WARINCHAMRAP FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-3860f379-e439-4cb1-bd0f-f88d60c9f1ba.jpg",
+  "club_id": 499
+ },
+ {
+  "id": 7296,
+  "name": "เพชรบูรณ์ เอฟซี",
+  "name_en": "PHETCHABUN FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-6c3d347f-5a83-4913-b2b7-66f65f743ec0.jpg",
+  "club_id": 1251
+ },
+ {
+  "id": 7295,
+  "name": "เอพีดี ยูไนเต็ด",
+  "name_en": "APD UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260921-162550-195f33d3-a589-40ba-ae67-dbccebc6b028.png",
+  "club_id": 456
+ },
+ {
+  "id": 7294,
+  "name": "นนทบุรี ยูไนเต็ด",
+  "name_en": "NONTHABURI UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-7d6044f8-0595-477f-bfde-3d0ee5739310.jpg",
+  "club_id": 69
+ },
+ {
+  "id": 7293,
+  "name": "เอฟซี มหาสารคาม",
+  "name_en": "FC MAHASARAKHAM",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-4d6b1dbf-c4c6-421e-9686-256daeea9b54.jpg",
+  "club_id": 947
+ },
+ {
+  "id": 7292,
+  "name": "โอลด์บลัด เอฟซี",
+  "name_en": "OLD BLOOD FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-ba7846fc-0696-41f1-9b32-d83e97759121.jpg",
+  "club_id": 1379
+ },
+ {
+  "id": 7291,
+  "name": "บางแสน เอฟซี แสนสุข",
+  "name_en": "BANGSAEN FC SAENSUK",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-e12d3a3f-d323-43ba-bba1-7cf9ba1b080c.jpg",
+  "club_id": 277
+ },
+ {
+  "id": 7290,
+  "name": "โดม เอฟซี",
+  "name_en": "DOME FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-6af959b3-d73c-4978-9b4f-b6260a2a6a66.jpg",
+  "club_id": 186
+ },
+ {
+  "id": 7289,
+  "name": "ร่มเกล้า ยูไนเต็ด",
+  "name_en": "ROMKLAO UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-163935-70c21f74-09f2-4dde-97b7-7ef09f0f9f42.jpg",
+  "club_id": 560
+ },
+ {
+  "id": 7288,
+  "name": "กรินทร์ ยูไนเต็ด",
+  "name_en": "KARIN UNITED",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-100540-32911c56-4dc5-4edc-8f12-c205d223947f.jpg",
+  "club_id": 1244
+ },
+ {
+  "id": 7287,
+  "name": "ร้อยเอ็ด อลัน ฟุตบอลคลับ",
+  "name_en": "ROI-ET ALAN FOOTBALL CLUB",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260831-170854-8e9ee0de-846d-47fd-8779-96e044f1422b.jpg",
+  "club_id": 1373
+ },
+ {
+  "id": 7238,
+  "name": "หัวสำโรงเกตเวย์ เอฟซี",
+  "name_en": "HUASAMRONG GATEWAY FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260827-143229-96cbbb51-40a9-4b0b-8d12-c992876bf2a3.jpg",
+  "club_id": 980
+ },
+ {
+  "id": 7237,
+  "name": "สโมสรฟุตบอลพีทีเอส",
+  "name_en": "PTS FOOTBALL CLUB",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260827-101326-3854034a-f335-4b31-853e-6654a3986f74.jpg",
+  "club_id": 531
+ },
+ {
+  "id": 7236,
+  "name": "หนองคาย เอฟซี",
+  "name_en": "NONGKHAI FC",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260827-101311-a4f0f525-de27-44b0-a936-13fa37db5dc8.jpg",
+  "club_id": 1245
+ },
+ {
+  "id": 7235,
+  "name": "นครสวรรค์ สี่แคว ซิตี้",
+  "name_en": "NAKHONSAWAN SEE KHWAE CITY",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260827-101311-0e4d8254-7f10-4f27-9e67-9b20fa55809f.jpg",
+  "club_id": 176
+ },
+ {
+  "id": 7234,
+  "name": "สุรินทร์ดรา เอฟซี",
+  "name_en": "SURINDRA F.C.",
+  "logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260827-101311-d377ad66-09f7-435f-8f94-ec66dab715de.jpg",
+  "club_id": 395
+ }
+]
