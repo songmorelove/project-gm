@@ -28,6 +28,8 @@ export function validReportShape(r,reference){
   if(e.out!==undefined&&!r.lineups[e.side].some(p=>p.number===e.out))return false;
   if(['goal','penalty_goal','own_goal'].includes(e.type))goals[e.type==='own_goal'?(e.side==='home'?'away':'home'):e.side]++;
  }
+ // A line-up-only sheet (official starting list, events not processed) has no events to reconcile.
+ if(r.eventsAvailable===false)return r.events.length===0;
  return goals.home===r.homeScore&&goals.away===r.awayScore;
 }
 export function validReportResponse(value,reference,home,away){

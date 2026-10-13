@@ -1,4 +1,5 @@
 import pilot from '../data-staging/thai-league-2/2026-27/match-29/report.json';
+import officialLineups from '../data/public/thaileague-226-lineups.json';
 import match36 from '../data-staging/thai-league-2/2026-27/match-36/report.json';
 import match35 from '../data-staging/thai-league-2/2026-27/round4-card-1/report.json';
 import match33 from '../data-staging/thai-league-2/2026-27/round4-card-2/report.json';
@@ -42,9 +43,20 @@ export type MatchReport = {
  formation:null; statistics:null;
  lineups:Record<'home'|'away',Array<{number:number; name:string; position:string|null; starter:boolean; captain:boolean}>>;
  events:Array<{minute:number|string; side:string; type:string; player:number; out?:number}>;
+ /** false = line-up from the official starting list; goals/cards/substitutions not processed yet. */
+ eventsAvailable?:boolean;
 };
 // Only reports approved for publication belong here; staging alone is not approval.
 const publishedReports:MatchReport[]=[match18,match17,match15,match16,match14,match13,match12,match11,match10,match9,match8,match6,match7,match5,match4,match3,match2,match1,match19,match20,match21,match22,match23,match24,match25,match26,match28,pilot,match30,match31,match32,match33,match34,match35,match36];
+// Newer matches: line-ups read from official starting-list PDFs by scripts/tl-sync, added only
+// where no reviewed full report exists for the same date, teams and score.
+const sameMatch=(a:MatchReport,b:MatchReport)=>a.date===b.date&&a.home===b.home&&a.away===b.away&&a.homeScore===b.homeScore&&a.awayScore===b.awayScore;
+const reviewedCount=publishedReports.length;
+for(const lineup of Object.values(officialLineups as unknown as Record<string,MatchReport>)){
+ const clash=publishedReports.some(r=>sameMatch(r,lineup)||(r.season===lineup.season&&r.tournament===lineup.tournament&&r.sourceMatchNumber===lineup.sourceMatchNumber));
+ if(!clash)publishedReports.push(lineup);
+}
+export const reviewedReportCount=reviewedCount;
 export const archivedMatchReports:readonly MatchReport[]=publishedReports;
 export function getArchivedReportByReference(reference:string):MatchReport|null {
  return publishedReports.find(r=>JSON.stringify(['thaileague',r.season,r.tournament,r.sourceMatchNumber])===reference)??null;

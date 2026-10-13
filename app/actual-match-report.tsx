@@ -14,7 +14,7 @@ export function ActualMatchReport({report:r,refreshing=false,onRefresh}:{report:
   <div key={panel} className="actual-report-scroll" tabIndex={0} aria-label={`${panel} match details`}>
    {panel==='Overview'?<>
     <h4>Goals</h4>
-    {!goals.length&&<p className="md-caption">No goals scored.</p>}
+    {r.eventsAvailable===false?<p className="md-caption">Goal scorers will appear when the official match report is processed. Line-ups are available.</p>:!goals.length&&<p className="md-caption">No goals scored.</p>}
     <ol className="actual-events actual-goals">{goals.map((e,i)=><li key={i}>
      <b>{e.minute}′</b><div>
       <small>{r[scoringSide(e)!]} · {matchEventLabel(e.type)}</small>
@@ -30,7 +30,7 @@ export function ActualMatchReport({report:r,refreshing=false,onRefresh}:{report:
       <tbody>{r.lineups[side].filter(p=>p.starter===starter).map(p=><tr key={p.number}><td>{p.number}</td><td>{p.name}{p.captain&&<b aria-label="Captain"> · C</b>}</td><td>{p.position??'—'}</td></tr>)}</tbody>
      </table>
     </section>)}
-   </article>)}</div>:<ol className="actual-events">{r.events.map((e,i)=><li key={i}>
+   </article>)}</div>:r.eventsAvailable===false?<p className="md-caption">Match events will appear when the official match report is processed.</p>:<ol className="actual-events">{r.events.map((e,i)=><li key={i}>
     <b>{e.minute}′</b><div>
      <small>{r[e.side as 'home'|'away']} · {matchEventLabel(e.type)}</small>
      <span>{e.type==='substitution'?'IN · ':''}{name(e.side,e.player)}</span>

@@ -11,6 +11,9 @@ echo Sync run %DATE% %TIME% >> "%LOG%"
 where git >nul 2>&1 || (echo Git not found.>>"%LOG%" & echo Git is not installed. & pause & exit /b 1)
 where node >nul 2>&1 || (echo Node not found.>>"%LOG%" & echo Node.js is not installed. & pause & exit /b 1)
 
+echo Checking project packages...
+call npm install --no-audit --no-fund >>"%LOG%" 2>&1 || (echo npm install failed.>>"%LOG%" & echo Package install failed - Claude will read update-log.txt & pause & exit /b 1)
+
 echo [2/3] Downloading official data from thaileague.co.th (1-3 minutes)...
 node scripts\tl-sync\sync.mjs >>"%LOG%" 2>&1 || (echo Sync failed.>>"%LOG%" & echo Download failed - Claude will read update-log.txt & pause & exit /b 1)
 node scripts\tl-sync\build-public.mjs >>"%LOG%" 2>&1 || (echo Build failed.>>"%LOG%" & echo Data check failed - Claude will read update-log.txt & pause & exit /b 1)

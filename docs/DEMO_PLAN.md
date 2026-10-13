@@ -52,6 +52,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 14 Oct (night) — Data status page (`/data-status`: sources, freshness, 14+ automated checks, update history);
+  Opposition **Key players** (goals, minutes, cards → profile); **starting-list PDF reader** in Node
+  (`scripts/tl-sync/starting-list.mjs`, agrees with all 35 human-reviewed line-ups) feeding Tactics' latest XI
+  (13 Oct for Tero). Match events from the match-report PDF are still pending (icons need a separate reader).
+
 - 14 Oct (later) — **Phase 0 done; Phase 1 largely done.** First real sync from Film's laptop: 5 competitions,
   T2 results through 13 Oct, 666 T2 players with official season stats, 144 match PDFs cached locally; all league
   consistency checks pass. App reads `data/public/thaileague-226.json`; demo mode (no sign-in) works on all four pages.

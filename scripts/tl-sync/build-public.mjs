@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readStartingList } from './starting-list.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const sha256 = text => createHash('sha256').update(text).digest('hex');
@@ -177,7 +178,41 @@ export function buildDataset(dir, { tournamentId, season, generatedAt = new Date
   };
 }
 
-function main() {
+const upper = s => (s ?? '').toUpperCase().replace(/\s+/g, ' ').trim();
+
+/**
+ * Line-ups from official starting-list PDFs (cached locally by sync.mjs) for finished
+ * matches. Each sheet must agree with the fixture (date + both team names) or it is skipped
+ * with a reason. Output follows the app's MatchReport shape with events marked unavailable.
+ */
+export async function buildLineups(pdfDir, dataset, seasonLabel) {
+  const out = {}, problems = [];
+  if (!existsSync(pdfDir)) return { lineups: null, problems: ['no local PDF cache'] };
+  for (const m of dataset.matches.filter(x => x.eventStatus === 'FINISHED')) {
+    const file = join(pdfDir, `${m.providerMatchId}-starting-list-en.pdf`);
+    if (!existsSync(file)) continue;
+    const bytes = readFileSync(file);
+    let sheet;
+    try { sheet = await readStartingList(bytes); } catch (error) { problems.push(`${m.providerMatchId}: ${error.message}`); continue; }
+    const [home, away] = sheet.teams;
+    if (sheet.date !== m.date || upper(home.name) !== upper(m.home) || upper(away.name) !== upper(m.away)) {
+      problems.push(`${m.providerMatchId}: sheet does not match fixture`); continue;
+    }
+    const players = t => [...t.starters.map(p => ({ ...p, starter: true })), ...t.substitutes.map(p => ({ ...p, starter: false }))]
+      .map(p => ({ number: p.number, name: p.name, position: p.position, starter: p.starter, captain: p.captain }));
+    out[m.providerMatchId] = {
+      season: seasonLabel, tournament: m.tournament, sourceMatchNumber: sheet.matchNumber, date: m.date,
+      kickoff: /^\d{2}:\d{2}$/.test(m.kickoffAsDisplayed) ? m.kickoffAsDisplayed : null, venue: m.venue,
+      home: m.home, away: m.away, homeScore: m.homeScore, awayScore: m.awayScore, attendance: m.attendance, referee: null,
+      formation: null, statistics: null, lineups: { home: players(home), away: players(away) }, events: [], eventsAvailable: false,
+      headCoaches: { home: home.headCoach, away: away.headCoach },
+      lineage: { document: 'starting-list-en.pdf', providerMatchId: m.providerMatchId, sha256: sha256(bytes) },
+    };
+  }
+  return { lineups: out, problems };
+}
+
+async function main() {
   const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')));
   const base = join(ROOT, 'data', 'thaileague');
   const season = args.season ?? readdirSync(base).filter(d => /^\d+$/.test(d)).sort((a, b) => b - a)[0];
@@ -196,6 +231,13 @@ function main() {
     console.log(`  ${meta?.name_en ?? id}: ${dataset.matches.length} matches, latest result ${dataset.latestResultDate ?? '—'}, ` +
       `${Object.values(dataset.squads).flat().length} players, checks ${dataset.checks.length - failed.length}/${dataset.checks.length} passed`);
     for (const c of failed) console.log(`  ! CHECK FAILED: ${c.name} (${c.detail})`);
+    const seasonLabel = (meta?.name_en ?? '').match(/(\d{4}\/\d{2})/)?.[1] ?? null;
+    const { lineups, problems } = await buildLineups(join(ROOT, 'data-raw', 'thaileague', 'pdf', String(id)), dataset, seasonLabel);
+    if (lineups && Object.keys(lineups).length) {
+      writeFileSync(join(ROOT, 'data', 'public', `thaileague-${id}-lineups.json`), JSON.stringify(lineups) + '\n');
+      console.log(`  ${meta?.name_en ?? id}: ${Object.keys(lineups).length} line-ups read from starting lists` + (problems.length ? `, ${problems.length} skipped` : ''));
+      for (const p of problems.slice(0, 10)) console.log(`  ! LINE-UP SKIPPED: ${p}`);
+    }
     index.push({ id, name: meta?.name_en ?? null, nameTh: meta?.name ?? null, file: `thaileague-${id}.json`,
       latestResultDate: dataset.latestResultDate, matches: dataset.matches.length,
       finished: dataset.matches.filter(m => m.eventStatus === 'FINISHED').length, teams: dataset.teams.length,
@@ -205,4 +247,4 @@ function main() {
     JSON.stringify({ generatedAt: new Date().toISOString(), season: Number(season), datasets: index }, null, 1) + '\n');
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(error); process.exit(1); });

@@ -43,7 +43,8 @@ test('all approved archived sides retain their actual eleven and every substitut
     assert.equal(seed.tactic.benchPlayerIds.length,benches);assert.equal(seed.benchLimit,Math.max(9,benches));
     if(benches>9)aboveDefault++;
   }
-  assert.equal(archivedMatchReports.length,35);assert.ok(aboveDefault>0);
+  // 35 human-reviewed reports plus line-ups read from newer official starting lists.
+  assert.equal(archivedMatchReports.filter(r=>r.eventsAvailable!==false).length,35);assert.ok(aboveDefault>0);
 });
 
 test('trial 4-3-3 reuses every existing phase and slot without declaring an official formation',()=>{
