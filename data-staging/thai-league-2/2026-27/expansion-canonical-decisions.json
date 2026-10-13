@@ -1,0 +1,24 @@
+{
+  "status": "REVIEWED_CROSSWALK_FOR_CANDIDATE_ONLY",
+  "canImport": false,
+  "reviewedOn": "2026-10-05",
+  "reviewReference": "P2_EXPANSION_CANONICAL_REVIEW_20261005",
+  "review": "Explicit mapping of the five existing clubs: exact Thai official names, provider tournament-team to club_id relationships, retained Verified foundation evidence and participation in the same 2026/27 edition. English report labels and ordered home/away match the fresh provider records. No fuzzy matching, player/club allocation, private-fixture linkage or audience grant.",
+  "canonicalObservationHash": "a4050dd5c24e76b933ff0adcb39eda4488510e797fa39e00dcfc93430189ff4d",
+  "providerReferenceHash": "54936f96f1daa407ef0346097742dd5032eaa352ca9678f003dd8b5df93cc3c6",
+  "providerEventHash": "43b8016d1d456cfcf1308a08a979a03eaffea3b25656f901f8c9ed4f8ef36d62",
+  "edition": {"providerTournamentId":226,"providerSeasonId":33,"canonicalEditionId":"CPS_ENG008_001","footballSeasonId":"FSE_ENG013_2026_27","season":"2026/27","evidenceId":"EVD_ENG013_T2"},
+  "clubs": [
+    {"providerClubId":77,"tournamentTeamId":7135,"canonicalClubId":"CLB_ENG008_002","evidenceId":"EVD_OBS_ENG013_022"},
+    {"providerClubId":19,"tournamentTeamId":7132,"canonicalClubId":"CLB_ENG008_013","evidenceId":"EVD_OBS_ENG013_025"},
+    {"providerClubId":127,"tournamentTeamId":7136,"canonicalClubId":"CLB_ENG008_015","evidenceId":"EVD_OBS_ENG013_021"},
+    {"providerClubId":42,"tournamentTeamId":7137,"canonicalClubId":"CLB_ENG008_016","evidenceId":"EVD_OBS_ENG013_030"},
+    {"providerClubId":111,"tournamentTeamId":7140,"canonicalClubId":"CLB_ENG008_017","evidenceId":"EVD_OBS_ENG013_029"}
+  ],
+  "events": [
+    {"reportNumber":3,"providerEventKey":"37658","proposedEventId":"EVT_PIPE03_20261005_0001"},
+    {"reportNumber":7,"providerEventKey":"37654","proposedEventId":"EVT_PIPE03_20261005_0002"},
+    {"reportNumber":18,"providerEventKey":"37661","proposedEventId":"EVT_PIPE03_20261005_0003"},
+    {"reportNumber":23,"providerEventKey":"37674","proposedEventId":"EVT_PIPE03_20261005_0004"}
+  ]
+}

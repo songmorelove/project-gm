@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "OWNER_APPROVED_ROLLBACK_ONLY_PERSON_REHEARSAL",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "recordedAt": "2026-10-10T20:30:41Z",
+  "recordedAtMeaning": "Agent recording time, not user message timestamp",
+  "userReply": "อนุมัติ ครับผม",
+  "requestAccepted": "Rehearse the proposed 57 people / 311 rows on validation and roll back the entire transaction; no permanent commit or publication.",
+  "proposal": {
+    "path": "data-staging/thai-league-2/2025-26/edition-208-person-write-proposal-20261011.json",
+    "sha256": "f790f3ea373a2ef22bbd5b152be88b2993ab18771d4c680dc82f6af5095fad9e",
+    "contentSha256": "ebd485fb73631077754b9997d4c4b6fad83a1a6c85d2a983163dce23e1d635b4"
+  },
+  "authorizedAction": "ROLLBACK_ONLY_REHEARSAL",
+  "canCommit": false,
+  "canPublish": false,
+  "allowedInserts": {
+    "sourceRecords": 13,
+    "sourcePolicies": 13,
+    "people": 57,
+    "observations": 114,
+    "facts": 114
+  },
+  "allowedUpdates": 0,
+  "allowedDeletes": 0,
+  "limitationsRetained": [
+    "Nine date-only acquisitions use explicitly labelled proposed midnight storage convention, not a precise retrieval timestamp.",
+    "Match29 retains official entry-page URL and archived PDF SHA256; direct PDF URL is unknown.",
+    "Two same-publisher source documents corroborate each person; no provider player ID, membership or event/report publication approved."
+  ],
+  "excluded": [
+    "permanent commit",
+    "production",
+    "schema/auth/RLS changes",
+    "membership",
+    "event selection bindings",
+    "report/performance publication",
+    "scheduler",
+    "UI changes"
+  ]
+}

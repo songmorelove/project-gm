@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "status": "SELECTED_PUBLIC_FOUNDATION_OBSERVATION",
+  "canImport": false,
+  "writesPerformed": 0,
+  "seasonLabel": "2025/26",
+  "seasonDisplay": "2025/2026",
+  "seasonId": 32,
+  "tournament": {
+    "id": 208,
+    "name": "บีวายดี ซีล ไฟว์ ลีกสอง",
+    "name_en": "BYD SEAL 5 LEAGUE II",
+    "season": 32,
+    "tier": 2,
+    "max_team": 18,
+    "season_start_date": "2025-06-26",
+    "season_end_date": "2026-07-01",
+    "start_date": "2025-08-15",
+    "end_date": "2026-06-01",
+    "tournament_type_name_en": "League"
+  },
+  "participantSource": {
+    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+    "observedAt": "2026-10-09T22:19:53.328Z",
+    "response": "HTTP 200 OK; rendered complete JSON array, 18 rows; no pagination."
+  },
+  "editionSource": {
+    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-public/?show_in_public_website=true&season_id=32",
+    "observedAt": "2026-10-09T22:20:24.898Z",
+    "response": "HTTP 200 OK; count 10; next null; previous null; retained selected edition 208 fields only."
+  },
+  "tratUi": {
+    "url": "https://thaileague.co.th/club-details/224?club=116&tournamentTeam=6443&tournament=208",
+    "observedAt": "2026-10-09T22:25:24.229Z",
+    "heading": "Trat FC",
+    "season": "2025/2026",
+    "tournament": "BYD SEAL 5 LEAGUE II",
+    "note": "Page initially showed 2026/2027 and empty tournament despite URL query. Explicitly selected 2025/2026; resulting tournament displayed BYD SEAL 5 LEAGUE II. Heading unchanged. Do not infer season context from route /224."
+  },
+  "participants": [
+    {
+      "id": 6511,
+      "club_id": 77,
+      "name": "พัทยา ยูไนเต็ด",
+      "name_en": "PATTAYA UNITED"
+    },
+    {
+      "id": 6446,
+      "club_id": 82,
+      "name": "ปัตตานี เอฟซี",
+      "name_en": "PATTANI FC"
+    },
+    {
+      "id": 6445,
+      "club_id": 182,
+      "name": "สงขลา เอฟซี",
+      "name_en": "SONGKHLA FC"
+    },
+    {
+      "id": 6444,
+      "club_id": 196,
+      "name": "ราษีไศล ยูไนเต็ด",
+      "name_en": "RASISALAI UNITED"
+    },
+    {
+      "id": 6443,
+      "club_id": 116,
+      "name": "ตราด เอฟซี",
+      "name_en": "Trat FC"
+    },
+    {
+      "id": 6442,
+      "club_id": 23,
+      "name": "จันทบุรี เอฟซี",
+      "name_en": "CHANTHABURI FC"
+    },
+    {
+      "id": 6441,
+      "club_id": 111,
+      "name": "ชัยนาท ฮอร์นบิล",
+      "name_en": "Chainat Hornbill"
+    },
+    {
+      "id": 6440,
+      "club_id": 100,
+      "name": "ศรีสะเกษ ยูไนเต็ด",
+      "name_en": "SISAKET UNITED"
+    },
+    {
+      "id": 6439,
+      "club_id": 127,
+      "name": "เชียงใหม่ ยูไนเต็ด",
+      "name_en": "Chiangmai United"
+    },
+    {
+      "id": 6438,
+      "club_id": 42,
+      "name": "แพร่ ยูไนเต็ด",
+      "name_en": "Phrae United"
+    },
+    {
+      "id": 6437,
+      "club_id": 63,
+      "name": "มหาสารคาม เอสบีที เอฟซี",
+      "name_en": "MAHASARAKHAM SBT FC"
+    },
+    {
+      "id": 6436,
+      "club_id": 27,
+      "name": "บางกอก เอฟซี",
+      "name_en": "BANGKOK FC"
+    },
+    {
+      "id": 6434,
+      "club_id": 126,
+      "name": "เกษตรศาสตร์ เอฟซี",
+      "name_en": "Kasetsart FC"
+    },
+    {
+      "id": 6433,
+      "club_id": 94,
+      "name": "โปลิศ เทโร เอฟซี",
+      "name_en": "Police Tero FC"
+    },
+    {
+      "id": 6432,
+      "club_id": 90,
+      "name": "นครศรี ยูไนเต็ด",
+      "name_en": "NAKHONSI UNITED"
+    },
+    {
+      "id": 6431,
+      "club_id": 48,
+      "name": "ขอนแก่น ยูไนเต็ด",
+      "name_en": "Khon Kaen United"
+    },
+    {
+      "id": 6430,
+      "club_id": 19,
+      "name": "นครปฐม ยูไนเต็ด",
+      "name_en": "Nakhonpathom United"
+    },
+    {
+      "id": 6429,
+      "club_id": 119,
+      "name": "หนองบัว พิชญ เอฟซี",
+      "name_en": "Nongbua Pitchaya FC"
+    }
+  ],
+  "captureMethod": "Read-only rendered official public pages; selected DOM fields, not raw response-byte archives or an atomic multi-page snapshot.",
+  "limitations": [
+    "All 18 observed participants are edition-specific, not player registrations or cross-season club rename proof.",
+    "Participant ID and club_id are different identifier namespaces.",
+    "Season/edition dates retained verbatim; do not infer match duration, league rules or competition completeness beyond this participant response."
+  ]
+}

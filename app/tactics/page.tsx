@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { TacticsView } from "../tactics";
+import { PresentationTactics } from "../presentation-tactics";
 import { loadMasterTacticsSquad } from "@/application/server-application";
 import { masterTacticsApplication } from '@/application/server-application';
 import { ACTIVE_CLUB_COOKIE, ClubSelectionRequiredError } from '@/application/club-context';
@@ -25,5 +25,5 @@ export default async function MasterTacticsPage() {
     }
     throw error;
   }
-  return <ClubWorkspaceShell workspace={app.workspace} workspaces={app.workspaces}><TacticsView squad={squad} /></ClubWorkspaceShell>;
+  return <ClubWorkspaceShell workspace={app.workspace} workspaces={app.workspaces}><PresentationTactics squad={squad} /></ClubWorkspaceShell>;
 }

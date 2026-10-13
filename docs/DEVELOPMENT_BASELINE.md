@@ -1,5 +1,7 @@
 # Project GM — Development Baseline
 
+> Historical ENG-001 baseline, not the full current runtime. Read [the documentation index](README.md) first. The current `package.json` uses `node scripts/build-local.mjs` for `npm run build`, including Windows support. Statements below about no auth/database credentials describe the recovered baseline only, not the current authenticated application. Do not copy secrets into documentation.
+
 This document reproduces the approved Sites production version 14 engineering baseline. It does not provision infrastructure or deploy the application.
 
 ## Baseline identity

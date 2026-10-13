@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEWED_PERSON_REHEARSAL_SCHEMA_ONLY",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "reviewedAt": "2026-10-10T20:30:41Z",
+  "reviewer": "Main agent",
+  "schemaSha256": "35c9ac9940e27b5dc0cbd3e4686752b26dc3ab47d0ddb030607dd3406e6a5b6c",
+  "preflightPath": "data-staging/thai-league-2/2025-26/edition-208-person-rehearsal-preflight-20261011.json",
+  "canCommit": false,
+  "noExternalInsertHooks": true,
+  "noSequenceDefaults": true,
+  "findings": [
+    "Five ordinary RLS-enabled tables; 35 columns have no defaults, identity or generated expressions.",
+    "All thirteen indexes are valid ready live plain btree indexes, no expression or predicate.",
+    "Two user constraint triggers use only project_gm_validate_player_foundation: SELECT validation/exception/date cast, no network calls or DML. Observation trigger is UPDATE-only; this batch only inserts.",
+    "All internal triggers are enabled pg_catalog RI_FKey functions; FK cascade actions are delete-only and this batch never deletes.",
+    "No rewrite rules. CHECK expressions use built-in comparisons/string/json/date/numeric operations; constraints/FKs validated.",
+    "Existing ACL/policies are retained, not relaxed. Read-policy functions are not modified or used to confer new write access."
+  ]
+}

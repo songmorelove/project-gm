@@ -1,0 +1,111 @@
+{
+  "authorization": {
+    "receivedOn": "2026-10-05",
+    "scope": "Owner approved exact four-report / 80-performance validation publication in the current conversation. No production deployment or access changes."
+  },
+  "status": "COMMITTED_AND_RECONCILED",
+  "observedAt": "2026-10-04T18:34:15.752Z",
+  "target": "fkfzuvuiqlvioamcnyqe",
+  "manifestHash": "1102c98bc4b9aca1bbf1ba43f3cae0addcfd9b61572ced9f30731b60fbb5a5bf",
+  "durableWrites": true,
+  "delta": {
+    "project_gm_competition_events": 4,
+    "project_gm_competition_event_revisions": 4,
+    "project_gm_public_match_revisions": 4,
+    "project_gm_public_match_performances": 80,
+    "project_gm_event_report_links": 4
+  },
+  "beforeFingerprint": "195662af87db6c44129e960f56cbb580af9809368c9ba17ffc061553346c05b9",
+  "afterFingerprint": "8bf0043a49a0528265a622a4eb6b68d4bc1f3fc4542b258742524fe8e2aebd48",
+  "unrelatedTablesPreserved": 67,
+  "receipts": [
+    {
+      "event": {
+        "id": "EVT_PIPE03_20261005_0001",
+        "editionId": "CPS_ENG008_001",
+        "providerNamespace": "thaileague",
+        "providerEventKey": "37658",
+        "homeClubId": "CLB_ENG008_015",
+        "awayClubId": "CLB_ENG008_002",
+        "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+        "evidenceSha256": "3238b1ae2ca4f898f1f297baedcb27d4f85a628e10b865ede7c039c16b0180e1"
+      },
+      "eventRevision": 1,
+      "eventHash": "7c2b302e7d0d7001f9df81b08c302be163bc5b2dace5b3e160095d8abca64f00",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,3]",
+      "reportRevision": 1,
+      "reportHash": "fdddbff97bea9d12474ee1291476a16ae0b8aced879c3009ce353f0ff5cf0489",
+      "readerClubId": "CLB_POLICE_TERO",
+      "performanceHash": "6138e3438aca9af0f1a23a5662761749bc5b9129c9139250f2605f4512af001e",
+      "performanceCount": 21,
+      "linkReviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+      "reusedReport": false
+    },
+    {
+      "event": {
+        "id": "EVT_PIPE03_20261005_0002",
+        "editionId": "CPS_ENG008_001",
+        "providerNamespace": "thaileague",
+        "providerEventKey": "37654",
+        "homeClubId": "CLB_ENG008_017",
+        "awayClubId": "CLB_ENG008_016",
+        "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+        "evidenceSha256": "3238b1ae2ca4f898f1f297baedcb27d4f85a628e10b865ede7c039c16b0180e1"
+      },
+      "eventRevision": 1,
+      "eventHash": "125770b44c5142fe426ed75e6675bc87d40bc0912be0a146c1a5bacca8b99e7a",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,7]",
+      "reportRevision": 1,
+      "reportHash": "74d4e164e40911dc7c2e0148295283bb91d3e014a6dbbf73bec7338ca3b8e159",
+      "readerClubId": "CLB_POLICE_TERO",
+      "performanceHash": "ea31e4dbae9c57be64284c3289d8f353bbf269b1be54167cea39bafa76ebbaf0",
+      "performanceCount": 19,
+      "linkReviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+      "reusedReport": false
+    },
+    {
+      "event": {
+        "id": "EVT_PIPE03_20261005_0003",
+        "editionId": "CPS_ENG008_001",
+        "providerNamespace": "thaileague",
+        "providerEventKey": "37661",
+        "homeClubId": "CLB_ENG008_016",
+        "awayClubId": "CLB_ENG008_013",
+        "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+        "evidenceSha256": "3238b1ae2ca4f898f1f297baedcb27d4f85a628e10b865ede7c039c16b0180e1"
+      },
+      "eventRevision": 1,
+      "eventHash": "10b1a78670670fb8dfe1b1d46eb4bc4f916f7568d0ddc220697ca31e3c8c29b4",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,18]",
+      "reportRevision": 1,
+      "reportHash": "815243775f75ee067e28f7f2ab6f76c13ca720913662eac27ff4b81d3f85c7f1",
+      "readerClubId": "CLB_POLICE_TERO",
+      "performanceHash": "79064d6d5133f06d7a869969a3a9ac40add84cc291b2e0cd30011edcbe5ca6e6",
+      "performanceCount": 21,
+      "linkReviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+      "reusedReport": false
+    },
+    {
+      "event": {
+        "id": "EVT_PIPE03_20261005_0004",
+        "editionId": "CPS_ENG008_001",
+        "providerNamespace": "thaileague",
+        "providerEventKey": "37674",
+        "homeClubId": "CLB_ENG008_017",
+        "awayClubId": "CLB_ENG008_002",
+        "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+        "evidenceSha256": "3238b1ae2ca4f898f1f297baedcb27d4f85a628e10b865ede7c039c16b0180e1"
+      },
+      "eventRevision": 1,
+      "eventHash": "73ad23e4700560a251a28be48433662ddac8744876eb9418d18684162ecb536c",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,23]",
+      "reportRevision": 1,
+      "reportHash": "679c9f1a3ba74a5246ef82242c50a93731c3fc1544a2b176fbd067795b71c8fe",
+      "readerClubId": "CLB_POLICE_TERO",
+      "performanceHash": "02ea07ceacf1a9ae3f23469891417fec5826b5113850ab112f1bc8d818686fef",
+      "performanceCount": 19,
+      "linkReviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+      "reusedReport": false
+    }
+  ]
+}

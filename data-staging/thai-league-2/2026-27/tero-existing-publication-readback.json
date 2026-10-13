@@ -1,0 +1,225 @@
+{
+  "status": "EXISTING_PUBLICATION_VERIFIED",
+  "issues": [],
+  "projectRef": "fkfzuvuiqlvioamcnyqe",
+  "manifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a",
+  "rosterPacketHash": "59c8af3a74ad2fec08a819843bd8cc03341927957c5222800df9db8b9be46989",
+  "historicalPayloadsMatch": true,
+  "currentPublicationVerified": true,
+  "events": [
+    {
+      "eventId": "EVT_PIPE03_20260930_0001",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,6]",
+      "eventRevision": 1,
+      "reportRevision": 1,
+      "eventHash": "4fe59254504fe3518ca04e05736802394bf1e6b19c22ab6c4388ffd66078d5c7",
+      "reportHash": "d108bf396dae638d18c010e73bdad2dfc733d4c12a0854c2d55633b2cb092098",
+      "performanceHash": "f1e97ab9702f916f94f6e1c632c384d6e9831ebd0074e459091ea4b634098ebe",
+      "performanceCount": 12,
+      "canonicalPlayerIds": [
+        "PLY_000001",
+        "PLY_000003",
+        "PLY_000004",
+        "PLY_000010",
+        "PLY_000011",
+        "PLY_000012",
+        "PLY_000017",
+        "PLY_000018",
+        "PLY_000019",
+        "PLY_000024",
+        "PLY_000025",
+        "PLY_000030"
+      ]
+    },
+    {
+      "eventId": "EVT_PIPE03_20260930_0002",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,10]",
+      "eventRevision": 1,
+      "reportRevision": 1,
+      "eventHash": "16552537737a2c36bcbfc98ad7df6667bd4cb3914263db4117e383a39ed6eac1",
+      "reportHash": "19b67bc2843ad4afe67250f7d435fd4e7341080845e98f226a1ec9beedf331f2",
+      "performanceHash": "fcb34dcac24f9dfb3af6c4de163b6b5ebe3ead472bc863945df48e00bf10430b",
+      "performanceCount": 35,
+      "canonicalPlayerIds": [
+        "PLY_000001",
+        "PLY_000003",
+        "PLY_000004",
+        "PLY_000010",
+        "PLY_000011",
+        "PLY_000012",
+        "PLY_000017",
+        "PLY_000018",
+        "PLY_000019",
+        "PLY_000022",
+        "PLY_000023",
+        "PLY_000024",
+        "PLY_000025",
+        "PLY_000031",
+        "PLY_000032",
+        "PLY_000033",
+        "PLY_000034",
+        "PLY_000039",
+        "PLY_000040",
+        "PLY_000041",
+        "PLY_000042",
+        "PLY_000043",
+        "PLY_000044",
+        "PLY_000045",
+        "PLY_000046",
+        "PLY_000047",
+        "PLY_000049",
+        "PLY_000050",
+        "PLY_000051",
+        "PLY_000052",
+        "PLY_000053",
+        "PLY_000054",
+        "PLY_000055",
+        "PLY_000056",
+        "PLY_000057"
+      ]
+    },
+    {
+      "eventId": "EVT_PIPE03_20260930_0003",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,20]",
+      "eventRevision": 1,
+      "reportRevision": 1,
+      "eventHash": "f883487b2b8a6387e2fb946749036a3d748cfd4be878e596980d900e41505081",
+      "reportHash": "673957a9813b1f9855f2217c8ab55a1d32565366224b14b257f0c2ecbda20801",
+      "performanceHash": "f89a1f55730fb856c6515f40578b09ff33b230f9765aafa20b769534d17dcbc5",
+      "performanceCount": 12,
+      "canonicalPlayerIds": [
+        "PLY_000001",
+        "PLY_000003",
+        "PLY_000004",
+        "PLY_000010",
+        "PLY_000011",
+        "PLY_000012",
+        "PLY_000014",
+        "PLY_000017",
+        "PLY_000019",
+        "PLY_000022",
+        "PLY_000025",
+        "PLY_000030"
+      ]
+    },
+    {
+      "eventId": "EVT_PIPE03_20260930_0004",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,29]",
+      "eventRevision": 1,
+      "reportRevision": 1,
+      "eventHash": "3894061e20bbdc6bf1fa1defc08c760633fca6e0ade762f48a8fea6d705a81b9",
+      "reportHash": "441c75cda93a3d55b7cfdf6822535cfbc169bcef277926761d41ef7d3c27096b",
+      "performanceHash": "99c8c60f5748604961882d178095a3b8493517b4af3daa930050c3987c795efc",
+      "performanceCount": 11,
+      "canonicalPlayerIds": [
+        "PLY_000001",
+        "PLY_000003",
+        "PLY_000004",
+        "PLY_000010",
+        "PLY_000011",
+        "PLY_000012",
+        "PLY_000017",
+        "PLY_000019",
+        "PLY_000022",
+        "PLY_000024",
+        "PLY_000025"
+      ]
+    }
+  ],
+  "canonicalPlayers": [
+    {
+      "id": "PLY_000001",
+      "name": "Anipong Kijkam",
+      "full_name": "Anipong Kijkam",
+      "date_of_birth": "1999-09-06"
+    },
+    {
+      "id": "PLY_000003",
+      "name": "Suriya Mahasarn",
+      "full_name": "Suriya Mahasarn",
+      "date_of_birth": "2006-10-17"
+    },
+    {
+      "id": "PLY_000004",
+      "name": "Thanachai Nathanakool",
+      "full_name": "Thanachai Nathanakool",
+      "date_of_birth": "2003-01-19"
+    },
+    {
+      "id": "PLY_000010",
+      "name": "Thanakorn Singkhokkruad",
+      "full_name": "Thanakorn Singkhokkruad",
+      "date_of_birth": "2003-02-24"
+    },
+    {
+      "id": "PLY_000011",
+      "name": "Saphon Noiwong",
+      "full_name": "Saphon Noiwong",
+      "date_of_birth": "2005-09-07"
+    },
+    {
+      "id": "PLY_000012",
+      "name": "Eakaphat Jaenooduang",
+      "full_name": "Eakaphat Jaenooduang",
+      "date_of_birth": "2006-04-09"
+    },
+    {
+      "id": "PLY_000014",
+      "name": "Apichorn Kraiyawong",
+      "full_name": "Apichorn Kraiyawong",
+      "date_of_birth": "2004-04-03"
+    },
+    {
+      "id": "PLY_000017",
+      "name": "Sattawas Leela",
+      "full_name": "Sattawas Leela",
+      "date_of_birth": "2003-02-17"
+    },
+    {
+      "id": "PLY_000018",
+      "name": "Theerapat Kaewphung",
+      "full_name": "Theerapat Kaewphung",
+      "date_of_birth": "2000-12-26"
+    },
+    {
+      "id": "PLY_000019",
+      "name": "Nakarin Woochueku",
+      "full_name": "Nakarin Woochueku",
+      "date_of_birth": "2005-04-14"
+    },
+    {
+      "id": "PLY_000022",
+      "name": "Apidet Janngam",
+      "full_name": "Apidet Janngam",
+      "date_of_birth": "2002-03-10"
+    },
+    {
+      "id": "PLY_000023",
+      "name": "Siam Yapp",
+      "full_name": "Siam Yapp",
+      "date_of_birth": "2004-05-27"
+    },
+    {
+      "id": "PLY_000024",
+      "name": "Kei Sano",
+      "full_name": "Kei Sano",
+      "date_of_birth": "1992-04-03"
+    },
+    {
+      "id": "PLY_000025",
+      "name": "Sirawat Kaewmaneewan",
+      "full_name": "Sirawat Kaewmaneewan",
+      "date_of_birth": "2005-11-03"
+    },
+    {
+      "id": "PLY_000030",
+      "name": "Thanakrit Tondee",
+      "full_name": "Thanakrit Tondee",
+      "date_of_birth": "2007-11-02"
+    }
+  ],
+  "canonicalPlayersHash": "5bbcd98a8127ec77bc381d496461546fa8fce32ab69781a5e0693741d618081b",
+  "databaseWrites": 0,
+  "mode": "SELECT_ONLY",
+  "observedAt": "2026-10-08T18:55:50.887Z"
+}

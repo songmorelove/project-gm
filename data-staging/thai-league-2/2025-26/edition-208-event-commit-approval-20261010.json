@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "approvalId": "OWNER_APPROVED_E208_EVENTS_20261010",
+  "status": "OWNER_APPROVED_HISTORICAL_EVENT_COMMIT",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "recordedAt": "2026-10-10T08:52:09.000Z",
+  "authority": {
+    "basis": "Owner reply to the immediately preceding explicit request to permanently insert only six event/result rows into validation.",
+    "userReply": "จัดไปครับผม ลุยต่อครับ",
+    "timestampMeaning": "Time this approval was recorded by the agent; not the original user-message timestamp."
+  },
+  "scope": {
+    "editionId": "CPS_PIPE03_T2_2025_26",
+    "providerMatchIds": [
+      37039,
+      37038,
+      37037
+    ],
+    "eventIds": [
+      "EVT_PIPE03_TL208_37039",
+      "EVT_PIPE03_TL208_37038",
+      "EVT_PIPE03_TL208_37037"
+    ],
+    "events": 3,
+    "revisions": 3,
+    "revision": 1,
+    "insertRows": 6,
+    "updatedRows": 0,
+    "deletedRows": 0
+  },
+  "inputSha256": "68f69adf50f629a9a59b4aeaf99fbe9f4cc64945118972b700513b44206dcc69",
+  "rowFactsSha256": "1644a1c7c80769682784a3e7ce47f54c5ff5851aed38cdad3bce4cfb0a388570",
+  "rehearsalReceiptSha256": "8155030907e8826139feaeec6c13665b0491b68aa04ee32b34077787b15d5952",
+  "sourceCrosswalkSha256": "9fd1295c8ed50e49d83ad804588ab91bb121a47da01153eddfdd19565c4b4c08",
+  "schemaSha256": "68a4c0be951e6f27a52ccf237a3dd61614dde4ece03e517a352b1a43ea458354",
+  "exclusions": [
+    "players",
+    "performances",
+    "report publication",
+    "private fixtures",
+    "audiences",
+    "auth or schema changes",
+    "runtime season visibility",
+    "production deployment"
+  ],
+  "createdAtPolicy": "Use the fresh post-approval preflight time as row creation metadata; not a football fact and not the prior rehearsal timestamp."
+}

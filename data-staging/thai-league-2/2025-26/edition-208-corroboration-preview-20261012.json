@@ -1,0 +1,3832 @@
+{
+  "schemaVersion": 1,
+  "status": "ADDITIONAL_SOURCE_PAIRS_NOT_IDENTITY_APPROVAL",
+  "canImport": false,
+  "canPublish": false,
+  "writesPerformed": 0,
+  "databaseReadsThisRun": 0,
+  "canonicalBindings": [],
+  "newPlayerAllocations": 0,
+  "baselineReference": "edition-208-committed-person-selection-preview-20261011.json",
+  "entries": [
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",7]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "DENIS PAUL KUN DARBELLAY",
+      "dateOfBirth": "1998-06-05",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 4,
+        "rawName": "DENIS PAUL KUN DARBELLAY",
+        "jerseyName": "DENIS"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 7,
+          "name": "DENIS PAUL KUN DARBELLAY",
+          "rawName": "DENIS PAUL KUN DARBELLAY",
+          "jerseyName": "DENIS",
+          "dateOfBirth": "1998-06-05",
+          "dobRaw": "05-06-1998",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 5,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 5,
+            "rawName": "DENIS PAUL KUN DARBELLAY",
+            "jerseyName": "DENIS"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",10]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "ISMAIL SASSI",
+      "dateOfBirth": "1991-12-24",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 6,
+        "rawName": "ISMAIL SASSI F (C)",
+        "jerseyName": "SASSI"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 10,
+          "name": "ISMAIL SASSI",
+          "rawName": "ISMAIL SASSI F (C)",
+          "jerseyName": "SASSI",
+          "dateOfBirth": "1991-12-24",
+          "dobRaw": "24-12-1991",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": true,
+          "page": 1,
+          "table": 2,
+          "row": 7,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 7,
+            "rawName": "ISMAIL SASSI F (C)",
+            "jerseyName": "SASSI"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",14]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "LESLIE ADJEI ABLORH",
+      "dateOfBirth": "1988-06-08",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 7,
+        "rawName": "LESLIE ADJEI ABLORH F",
+        "jerseyName": "ABLORH"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",15]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "QUERAN VERSET",
+      "dateOfBirth": "2000-08-02",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 8,
+        "rawName": "QUERAN VERSET F",
+        "jerseyName": "VERSET"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 15,
+          "name": "QUERAN VERSET",
+          "rawName": "QUERAN VERSET F",
+          "jerseyName": "VERSET",
+          "dateOfBirth": "2000-08-02",
+          "dobRaw": "02-08-2000",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 8,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 8,
+            "rawName": "QUERAN VERSET F",
+            "jerseyName": "VERSET"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",25]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "NATHAPHAT WANNAMAT",
+      "dateOfBirth": "2004-03-01",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 10,
+        "rawName": "NATHAPHAT WANNAMAT U21 GK",
+        "jerseyName": "NATHAPHAT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 25,
+          "name": "NATHAPHAT WANNAMAT",
+          "rawName": "NATHAPHAT WANNAMAT U21 GK",
+          "jerseyName": "NATHAPHAT",
+          "dateOfBirth": "2004-03-01",
+          "dobRaw": "01-03-2004",
+          "position": "GK",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 11,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 11,
+            "rawName": "NATHAPHAT WANNAMAT U21 GK",
+            "jerseyName": "NATHAPHAT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",50]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "KRITSANA DAOKRAJAI",
+      "dateOfBirth": "2001-03-13",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 12,
+        "rawName": "KRITSANA DAOKRAJAI",
+        "jerseyName": "KRITSANA"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 50,
+          "name": "KRITSANA DAOKRAJAI",
+          "rawName": "KRITSANA DAOKRAJAI",
+          "jerseyName": "KRITSANA",
+          "dateOfBirth": "2001-03-13",
+          "dobRaw": "13-03-2001",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 13,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 13,
+            "rawName": "KRITSANA DAOKRAJAI",
+            "jerseyName": "KRITSANA"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",11]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "CHOLSATIEN POOLWORALUK",
+      "dateOfBirth": "2002-12-07",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 18,
+        "rawName": "CHOLSATIEN POOLWORALUK U23",
+        "jerseyName": "CHOLSATIEN"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 11,
+          "name": "CHOLSATIEN POOLWORALUK",
+          "rawName": "CHOLSATIEN POOLWORALUK U23",
+          "jerseyName": "CHOLSATIEN",
+          "dateOfBirth": "2002-12-07",
+          "dobRaw": "07-12-2002",
+          "position": "MF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 18,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 18,
+            "rawName": "CHOLSATIEN POOLWORALUK U23",
+            "jerseyName": "CHOLSATIEN"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",19]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "TANINNAT ATHISARAWORAMETH",
+      "dateOfBirth": "1996-06-22",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 19,
+        "rawName": "TANINNAT ATHISARAWORAMETH",
+        "jerseyName": "TANINNAT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 19,
+          "name": "TANINNAT ATHISARAWORAMETH",
+          "rawName": "TANINNAT ATHISARAWORAMETH",
+          "jerseyName": "TANINNAT",
+          "dateOfBirth": "1996-06-22",
+          "dobRaw": "22-06-1996",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 10,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 10,
+            "rawName": "TANINNAT ATHISARAWORAMETH",
+            "jerseyName": "TANINNAT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",22]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "BHASSAKON SONGVEIJKASEM",
+      "dateOfBirth": "2002-11-14",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 20,
+        "rawName": "BHASSAKON SONGVEIJKASEM U23",
+        "jerseyName": "BHASSAKON"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 22,
+          "name": "BHASSAKON SONGVEIJKASEM",
+          "rawName": "BHASSAKON SONGVEIJKASEM U23",
+          "jerseyName": "BHASSAKON",
+          "dateOfBirth": "2002-11-14",
+          "dobRaw": "14-11-2002",
+          "position": "MF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 19,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 19,
+            "rawName": "BHASSAKON SONGVEIJKASEM U23",
+            "jerseyName": "BHASSAKON"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",24]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "PATCHARAPOL INTANEE",
+      "dateOfBirth": "1998-10-12",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 21,
+        "rawName": "PATCHARAPOL INTANEE",
+        "jerseyName": "PATCHARAPOL"
+      },
+      "status": "RETAINED_IDENTITY_HOLD",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",26]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "SUPASAK SARAPEE",
+      "dateOfBirth": "2000-04-05",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 22,
+        "rawName": "SUPASAK SARAPEE",
+        "jerseyName": "SUPASAK"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 126,
+          "tournamentTeamId": 6434,
+          "club": "KASETSART FC",
+          "shirtNumber": 26,
+          "name": "SUPASAK SARAPEE",
+          "rawName": "SUPASAK SARAPEE",
+          "jerseyName": "SUPASAK",
+          "dateOfBirth": "2000-04-05",
+          "dobRaw": "05-04-2000",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 20,
+          "providerMatchId": 37030,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            295
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37030-starting-list-en.pdf",
+            "sha256": "e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674",
+            "page": 1,
+            "table": 2,
+            "row": 20,
+            "rawName": "SUPASAK SARAPEE",
+            "jerseyName": "SUPASAK"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",76]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "VORAMETH YODSANIT",
+      "dateOfBirth": "2005-10-08",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 26,
+        "rawName": "VORAMETH YODSANIT U21 GK",
+        "jerseyName": "VORAMETH"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",3]",
+      "providerMatchId": 37039,
+      "providerClubId": 127,
+      "name": "ANUYUT MUDLEM",
+      "dateOfBirth": "1999-09-22",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 2,
+        "row": 4,
+        "rawName": "ANUYUT MUDLEM",
+        "jerseyName": "M.ANUYUT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 127,
+          "tournamentTeamId": 6439,
+          "club": "CHIANGMAI UNITED",
+          "shirtNumber": 3,
+          "name": "ANUYUT MUDLEM",
+          "rawName": "ANUYUT MUDLEM",
+          "jerseyName": "M.ANUYUT",
+          "dateOfBirth": "1999-09-22",
+          "dobRaw": "22-09-1999",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 16,
+          "providerMatchId": 37034,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            291
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37034-starting-list-en.pdf",
+            "sha256": "cbea9be861efe3ad8909e068aaa3a1c999544a0ff2fb5068d8894f0c53527fe6",
+            "page": 1,
+            "table": 1,
+            "row": 16,
+            "rawName": "ANUYUT MUDLEM",
+            "jerseyName": "M.ANUYUT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",36]",
+      "providerMatchId": 37039,
+      "providerClubId": 127,
+      "name": "PAPHAWIN SIRITHONGSOPHA",
+      "dateOfBirth": "1992-11-14",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 2,
+        "row": 12,
+        "rawName": "PAPHAWIN SIRITHONGSOPHA GK",
+        "jerseyName": "PAPHAWIN"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 127,
+          "tournamentTeamId": 6439,
+          "club": "CHIANGMAI UNITED",
+          "shirtNumber": 36,
+          "name": "PAPHAWIN SIRITHONGSOPHA",
+          "rawName": "PAPHAWIN SIRITHONGSOPHA GK",
+          "jerseyName": "PAPHAWIN",
+          "dateOfBirth": "1992-11-14",
+          "dobRaw": "14-11-1992",
+          "position": "GK",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 24,
+          "providerMatchId": 37034,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            291
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37034-starting-list-en.pdf",
+            "sha256": "cbea9be861efe3ad8909e068aaa3a1c999544a0ff2fb5068d8894f0c53527fe6",
+            "page": 1,
+            "table": 1,
+            "row": 24,
+            "rawName": "PAPHAWIN SIRITHONGSOPHA GK",
+            "jerseyName": "PAPHAWIN"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",6]",
+      "providerMatchId": 37039,
+      "providerClubId": 127,
+      "name": "SAKARIN SANAJAG",
+      "dateOfBirth": "2004-05-14",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 2,
+        "row": 16,
+        "rawName": "SAKARIN SANAJAG U21",
+        "jerseyName": "SAKARIN"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",15]",
+      "providerMatchId": 37039,
+      "providerClubId": 127,
+      "name": "BAS VAN DER HEIJDEN",
+      "dateOfBirth": "2007-11-18",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 2,
+        "row": 18,
+        "rawName": "BAS VAN DER HEIJDEN U21",
+        "jerseyName": "VAN DER HEIJDEN"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",22]",
+      "providerMatchId": 37039,
+      "providerClubId": 127,
+      "name": "MOUHOUB NAIT MERABET",
+      "dateOfBirth": "1993-03-09",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 2,
+        "row": 21,
+        "rawName": "MOUHOUB NAIT MERABET F",
+        "jerseyName": "NAIT MERABET"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 127,
+          "tournamentTeamId": 6439,
+          "club": "CHIANGMAI UNITED",
+          "shirtNumber": 22,
+          "name": "MOUHOUB NAIT MERABET",
+          "rawName": "MOUHOUB NAIT MERABET F",
+          "jerseyName": "NAIT MERABET",
+          "dateOfBirth": "1993-03-09",
+          "dobRaw": "09-03-1993",
+          "position": "MF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 20,
+          "providerMatchId": 37034,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            291
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37034-starting-list-en.pdf",
+            "sha256": "cbea9be861efe3ad8909e068aaa3a1c999544a0ff2fb5068d8894f0c53527fe6",
+            "page": 1,
+            "table": 1,
+            "row": 20,
+            "rawName": "MOUHOUB NAIT MERABET F",
+            "jerseyName": "NAIT MERABET"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",23]",
+      "providerMatchId": 37039,
+      "providerClubId": 127,
+      "name": "VARINTORN WATCHARAPRINGAM",
+      "dateOfBirth": "2003-01-18",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 2,
+        "table": 1,
+        "row": 4,
+        "rawName": "VARINTORN WATCHARAPRINGAM U23",
+        "jerseyName": "VARINTORN"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 127,
+          "tournamentTeamId": 6439,
+          "club": "CHIANGMAI UNITED",
+          "shirtNumber": 23,
+          "name": "VARINTORN WATCHARAPRINGAM",
+          "rawName": "VARINTORN WATCHARAPRINGAM U23",
+          "jerseyName": "VARINTORN",
+          "dateOfBirth": "2003-01-18",
+          "dobRaw": "18-01-2003",
+          "position": "MF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 21,
+          "providerMatchId": 37034,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            291
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37034-starting-list-en.pdf",
+            "sha256": "cbea9be861efe3ad8909e068aaa3a1c999544a0ff2fb5068d8894f0c53527fe6",
+            "page": 1,
+            "table": 1,
+            "row": 21,
+            "rawName": "VARINTORN WATCHARAPRINGAM U23",
+            "jerseyName": "VARINTORN"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",3]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "THANANAT RUNGRAMPAN",
+      "dateOfBirth": "2000-06-23",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 4,
+        "rawName": "THANANAT RUNGRAMPAN",
+        "jerseyName": "THANANAT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 3,
+          "name": "THANANAT RUNGRAMPAN",
+          "rawName": "THANANAT RUNGRAMPAN",
+          "jerseyName": "THANANAT",
+          "dateOfBirth": "2000-06-23",
+          "dobRaw": "23-06-2000",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 4,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 4,
+            "rawName": "THANANAT RUNGRAMPAN",
+            "jerseyName": "THANANAT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",7]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "CHARYL YANNIC CHAPPUIS",
+      "dateOfBirth": "1992-01-12",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 5,
+        "rawName": "CHARYL YANNIC CHAPPUIS (C)",
+        "jerseyName": "CHAPPUIS"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 7,
+          "name": "CHARYL YANNIC CHAPPUIS",
+          "rawName": "CHARYL YANNIC CHAPPUIS (C)",
+          "jerseyName": "CHAPPUIS",
+          "dateOfBirth": "1992-01-12",
+          "dobRaw": "12-01-1992",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": true,
+          "page": 1,
+          "table": 2,
+          "row": 5,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 5,
+            "rawName": "CHARYL YANNIC CHAPPUIS (C)",
+            "jerseyName": "CHAPPUIS"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",8]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "TAKAHIRO TEZUKA",
+      "dateOfBirth": "1998-06-25",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 6,
+        "rawName": "TAKAHIRO TEZUKA A",
+        "jerseyName": "TEZUKA"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 8,
+          "name": "TAKAHIRO TEZUKA",
+          "rawName": "TAKAHIRO TEZUKA A",
+          "jerseyName": "TEZUKA",
+          "dateOfBirth": "1998-06-25",
+          "dobRaw": "25-06-1998",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 6,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 6,
+            "rawName": "TAKAHIRO TEZUKA A",
+            "jerseyName": "TEZUKA"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",11]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "PADUNGSAK PHOTHINAK",
+      "dateOfBirth": "1992-02-05",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 7,
+        "rawName": "PADUNGSAK PHOTHINAK",
+        "jerseyName": "PADUNGSAK"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 11,
+          "name": "PADUNGSAK PHOTHINAK",
+          "rawName": "PADUNGSAK PHOTHINAK",
+          "jerseyName": "PADUNGSAK",
+          "dateOfBirth": "1992-02-05",
+          "dobRaw": "05-02-1992",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 7,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 7,
+            "rawName": "PADUNGSAK PHOTHINAK",
+            "jerseyName": "PADUNGSAK"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",14]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "SAKDA KOOMGUN",
+      "dateOfBirth": "1989-10-13",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 8,
+        "rawName": "SAKDA KOOMGUN",
+        "jerseyName": "SAKDA"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 14,
+          "name": "SAKDA KOOMGUN",
+          "rawName": "SAKDA KOOMGUN",
+          "jerseyName": "SAKDA",
+          "dateOfBirth": "1989-10-13",
+          "dobRaw": "13-10-1989",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 8,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 8,
+            "rawName": "SAKDA KOOMGUN",
+            "jerseyName": "SAKDA"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",17]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "PHATTHARAPHOL KUMSUK",
+      "dateOfBirth": "1996-07-22",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 9,
+        "rawName": "PHATTHARAPHOL KUMSUK",
+        "jerseyName": "KHAMSUK"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 17,
+          "name": "PHATTHARAPHOL KUMSUK",
+          "rawName": "PHATTHARAPHOL KUMSUK",
+          "jerseyName": "KHAMSUK",
+          "dateOfBirth": "1996-07-22",
+          "dobRaw": "22-07-1996",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 9,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 9,
+            "rawName": "PHATTHARAPHOL KUMSUK",
+            "jerseyName": "KHAMSUK"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",36]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "SITTHICHOK MOOL-ON",
+      "dateOfBirth": "2000-03-11",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 10,
+        "rawName": "SITTHICHOK MOOL-ON",
+        "jerseyName": "SITTHICHOK"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 36,
+          "name": "SITTHICHOK MOOL-ON",
+          "rawName": "SITTHICHOK MOOL-ON",
+          "jerseyName": "SITTHICHOK",
+          "dateOfBirth": "2000-03-11",
+          "dobRaw": "11-03-2000",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 10,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 10,
+            "rawName": "SITTHICHOK MOOL-ON",
+            "jerseyName": "SITTHICHOK"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",45]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "YANNASIT SUKCHAROEN",
+      "dateOfBirth": "1998-01-20",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 11,
+        "rawName": "YANNASIT SUKCHAROEN GK",
+        "jerseyName": "YANNASIT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 45,
+          "name": "YANNASIT SUKCHAROEN",
+          "rawName": "YANNASIT SUKCHAROEN GK",
+          "jerseyName": "YANNASIT",
+          "dateOfBirth": "1998-01-20",
+          "dobRaw": "20-01-1998",
+          "position": "GK",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 11,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 11,
+            "rawName": "YANNASIT SUKCHAROEN GK",
+            "jerseyName": "YANNASIT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 28,
+          "name": "YANNARIT SUKCHAROEN",
+          "rawName": "YANNARIT SUKCHAROEN",
+          "jerseyName": "YANNARIT",
+          "dateOfBirth": "1998-01-20",
+          "dobRaw": "20-01-1998",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 2,
+          "table": 1,
+          "row": 4,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "rawName": "YANNARIT SUKCHAROEN",
+            "jerseyName": "YANNARIT"
+          }
+        }
+      ],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",65]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "THITAWEE AUKSORNSRI",
+      "dateOfBirth": "1997-11-08",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 12,
+        "rawName": "THITAWEE AUKSORNSRI",
+        "jerseyName": "PAPANG"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 65,
+          "name": "THITAWEE AUKSORNSRI",
+          "rawName": "THITAWEE AUKSORNSRI",
+          "jerseyName": "PAPANG",
+          "dateOfBirth": "1997-11-08",
+          "dobRaw": "08-11-1997",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 13,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 13,
+            "rawName": "THITAWEE AUKSORNSRI",
+            "jerseyName": "PAPANG"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",70]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "DEYVISON FERNANDES DE OLIVEIRA SILVERIO",
+      "dateOfBirth": "1991-10-09",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 13,
+        "rawName": "DEYVISON FERNANDES DE OLIVEIRA SILVERIO F",
+        "jerseyName": "DEYVISON.F"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 70,
+          "name": "DEYVISON FERNANDES DE OLIVEIRA SILVERIO",
+          "rawName": "DEYVISON FERNANDES DE OLIVEIRA SILVERIO F",
+          "jerseyName": "DEYVISON.F",
+          "dateOfBirth": "1991-10-09",
+          "dobRaw": "09-10-1991",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 14,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 14,
+            "rawName": "DEYVISON FERNANDES DE OLIVEIRA SILVERIO F",
+            "jerseyName": "DEYVISON.F"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",99]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "NONTHAPHUT PANAIMTHON",
+      "dateOfBirth": "1999-09-25",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 14,
+        "rawName": "NONTHAPHUT PANAIMTHON",
+        "jerseyName": "NONTHAPHUT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 99,
+          "name": "NONTHAPHUT PANAIMTHON",
+          "rawName": "NONTHAPHUT PANAIMTHON",
+          "jerseyName": "NONTHAPHUT",
+          "dateOfBirth": "1999-09-25",
+          "dobRaw": "25-09-1999",
+          "position": "FW",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 2,
+          "table": 1,
+          "row": 8,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "rawName": "NONTHAPHUT PANAIMTHON",
+            "jerseyName": "NONTHAPHUT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",10]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "WICHAYA PORNPRASART",
+      "dateOfBirth": "1995-01-30",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 17,
+        "rawName": "WICHAYA PORNPRASART",
+        "jerseyName": "WICHAYA"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 10,
+          "name": "WICHAYA PORNPRASART",
+          "rawName": "WICHAYA PORNPRASART",
+          "jerseyName": "WICHAYA",
+          "dateOfBirth": "1995-01-30",
+          "dobRaw": "30-01-1995",
+          "position": "FW",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 18,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 18,
+            "rawName": "WICHAYA PORNPRASART",
+            "jerseyName": "WICHAYA"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",15]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "WARAKORN HUATWISET",
+      "dateOfBirth": "2005-10-28",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 18,
+        "rawName": "WARAKORN HUATWISET U21",
+        "jerseyName": "WARAKORN"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 15,
+          "name": "WARAKORN HUATWISET",
+          "rawName": "WARAKORN HUATWISET U21",
+          "jerseyName": "WARAKORN",
+          "dateOfBirth": "2005-10-28",
+          "dobRaw": "28-10-2005",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 19,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 19,
+            "rawName": "WARAKORN HUATWISET U21",
+            "jerseyName": "WARAKORN"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",23]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "JAVIER AUGUSTINE GAYOSO",
+      "dateOfBirth": "1997-02-11",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 19,
+        "rawName": "JAVIER AUGUSTINE GAYOSO S",
+        "jerseyName": "GAYOSO"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 23,
+          "name": "JAVIER AUGUSTINE GAYOSO",
+          "rawName": "JAVIER AUGUSTINE GAYOSO S",
+          "jerseyName": "GAYOSO",
+          "dateOfBirth": "1997-02-11",
+          "dobRaw": "11-02-1997",
+          "position": "FW",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 20,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 20,
+            "rawName": "JAVIER AUGUSTINE GAYOSO S",
+            "jerseyName": "GAYOSO"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",24]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "RATTAPOOM LONLUE",
+      "dateOfBirth": "2002-08-22",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 20,
+        "rawName": "RATTAPOOM LONLUE U23",
+        "jerseyName": "RATTAPOOM"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 24,
+          "name": "RATTAPOOM LONLUE",
+          "rawName": "RATTAPOOM LONLUE U23",
+          "jerseyName": "RATTAPOOM",
+          "dateOfBirth": "2002-08-22",
+          "dobRaw": "22-08-2002",
+          "position": "MF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 21,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 21,
+            "rawName": "RATTAPOOM LONLUE U23",
+            "jerseyName": "RATTAPOOM"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",25]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "NATTHAPONG JETSADANG",
+      "dateOfBirth": "2006-02-12",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 21,
+        "rawName": "NATTHAPONG JETSADANG U21 GK",
+        "jerseyName": "NATTHAPONG"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 25,
+          "name": "NATTHAPONG JETSADANG",
+          "rawName": "NATTHAPONG JETSADANG U21 GK",
+          "jerseyName": "NATTHAPONG",
+          "dateOfBirth": "2006-02-12",
+          "dobRaw": "12-02-2006",
+          "position": "GK",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 22,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 22,
+            "rawName": "NATTHAPONG JETSADANG U21 GK",
+            "jerseyName": "NATTHAPONG"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",28]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "YANNARIT SUKCHAROEN",
+      "dateOfBirth": "1998-01-20",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 22,
+        "rawName": "YANNARIT SUKCHAROEN",
+        "jerseyName": "YANNARIT"
+      },
+      "status": "RETAINED_IDENTITY_HOLD",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 28,
+          "name": "YANNARIT SUKCHAROEN",
+          "rawName": "YANNARIT SUKCHAROEN",
+          "jerseyName": "YANNARIT",
+          "dateOfBirth": "1998-01-20",
+          "dobRaw": "20-01-1998",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 2,
+          "table": 1,
+          "row": 4,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "rawName": "YANNARIT SUKCHAROEN",
+            "jerseyName": "YANNARIT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 45,
+          "name": "YANNASIT SUKCHAROEN",
+          "rawName": "YANNASIT SUKCHAROEN GK",
+          "jerseyName": "YANNASIT",
+          "dateOfBirth": "1998-01-20",
+          "dobRaw": "20-01-1998",
+          "position": "GK",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 2,
+          "row": 11,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 1,
+            "table": 2,
+            "row": 11,
+            "rawName": "YANNASIT SUKCHAROEN GK",
+            "jerseyName": "YANNASIT"
+          }
+        }
+      ],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",33]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "ADISAK SEEBUNMEE",
+      "dateOfBirth": "2000-01-12",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 23,
+        "rawName": "ADISAK SEEBUNMEE",
+        "jerseyName": "ADISAK"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",37]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "GAN KLEABPHUENG",
+      "dateOfBirth": "1994-03-30",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 24,
+        "rawName": "GAN KLEABPHUENG",
+        "jerseyName": "KAN"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 37,
+          "name": "GAN KLEABPHUENG",
+          "rawName": "GAN KLEABPHUENG",
+          "jerseyName": "KAN",
+          "dateOfBirth": "1994-03-30",
+          "dobRaw": "30-03-1994",
+          "position": "MF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 2,
+          "table": 1,
+          "row": 5,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "rawName": "GAN KLEABPHUENG",
+            "jerseyName": "KAN"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",80]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "THANAKRIT LAORKAI",
+      "dateOfBirth": "2003-12-22",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 26,
+        "rawName": "THANAKRIT LAORKAI U23",
+        "jerseyName": "THANAKRIT"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",91]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "KANE DEVID JIRAKIT KIDWELL",
+      "dateOfBirth": "2002-09-01",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 27,
+        "rawName": "KANE DEVID JIRAKIT KIDWELL U23",
+        "jerseyName": "KIDWELL"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "away",
+          "providerClubId": 27,
+          "tournamentTeamId": 6436,
+          "club": "BANGKOK FC",
+          "shirtNumber": 91,
+          "name": "KANE DEVID JIRAKIT KIDWELL",
+          "rawName": "KANE DEVID JIRAKIT KIDWELL U23",
+          "jerseyName": "KIDWELL",
+          "dateOfBirth": "2002-09-01",
+          "dobRaw": "01-09-2002",
+          "position": "FW",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 2,
+          "table": 1,
+          "row": 7,
+          "providerMatchId": 37029,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            296
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37029-starting-list-en.pdf",
+            "sha256": "4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8",
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "rawName": "KANE DEVID JIRAKIT KIDWELL U23",
+            "jerseyName": "KIDWELL"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",1]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "NAWI CHAIPHETR",
+      "dateOfBirth": "2005-11-12",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 4,
+        "rawName": "NAWI CHAIPHETR U21 GK",
+        "jerseyName": "NAWI"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 1,
+          "name": "NAWI CHAIPHETR",
+          "rawName": "NAWI CHAIPHETR U21 GK",
+          "jerseyName": "NAWI",
+          "dateOfBirth": "2005-11-12",
+          "dobRaw": "12-11-2005",
+          "position": "GK",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 16,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 16,
+            "rawName": "NAWI CHAIPHETR U21 GK",
+            "jerseyName": "NAWI"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",14]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "NATTAWUT MUNSUWAN",
+      "dateOfBirth": "1998-05-24",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 6,
+        "rawName": "NATTAWUT MUNSUWAN",
+        "jerseyName": "NATTAWUT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 14,
+          "name": "NATTAWUT MUNSUWAN",
+          "rawName": "NATTAWUT MUNSUWAN",
+          "jerseyName": "NATTAWUT",
+          "dateOfBirth": "1998-05-24",
+          "dobRaw": "24-05-1998",
+          "position": "FW",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 20,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 20,
+            "rawName": "NATTAWUT MUNSUWAN",
+            "jerseyName": "NATTAWUT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",29]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "CRISLAN HENRIQUE",
+      "dateOfBirth": "1992-03-13",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 8,
+        "rawName": "CRISLAN HENRIQUE F",
+        "jerseyName": "CRISLAN"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 29,
+          "name": "CRISLAN HENRIQUE",
+          "rawName": "CRISLAN HENRIQUE F",
+          "jerseyName": "CRISLAN",
+          "dateOfBirth": "1992-03-13",
+          "dobRaw": "13-03-1992",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 9,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "rawName": "CRISLAN HENRIQUE F",
+            "jerseyName": "CRISLAN"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",32]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "SAKSIT JITVIJAN",
+      "dateOfBirth": "1997-10-09",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 10,
+        "rawName": "SAKSIT JITVIJAN",
+        "jerseyName": "SAKSIT J."
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 32,
+          "name": "SAKSIT JITVIJAN",
+          "rawName": "SAKSIT JITVIJAN",
+          "jerseyName": "SAKSIT J.",
+          "dateOfBirth": "1997-10-09",
+          "dobRaw": "09-10-1997",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 11,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "rawName": "SAKSIT JITVIJAN",
+            "jerseyName": "SAKSIT J."
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",51]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "SIRISAK FAIDONG",
+      "dateOfBirth": "1993-04-15",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 13,
+        "rawName": "SIRISAK FAIDONG",
+        "jerseyName": "SIRISAK"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 51,
+          "name": "SIRISAK FAIDONG",
+          "rawName": "SIRISAK FAIDONG",
+          "jerseyName": "SIRISAK",
+          "dateOfBirth": "1993-04-15",
+          "dobRaw": "15-04-1993",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 25,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 25,
+            "rawName": "SIRISAK FAIDONG",
+            "jerseyName": "SIRISAK"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",88]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "SEKSIT SRISAI",
+      "dateOfBirth": "1992-08-29",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 14,
+        "rawName": "SEKSIT SRISAI (C)",
+        "jerseyName": "SEKSIT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 88,
+          "name": "SEKSIT SRISAI",
+          "rawName": "SEKSIT SRISAI (C)",
+          "jerseyName": "SEKSIT",
+          "dateOfBirth": "1992-08-29",
+          "dobRaw": "29-08-1992",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": true,
+          "page": 1,
+          "table": 1,
+          "row": 14,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 14,
+            "rawName": "SEKSIT SRISAI (C)",
+            "jerseyName": "SEKSIT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",3]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "SUPHOT WONGHOI",
+      "dateOfBirth": "1987-05-29",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 16,
+        "rawName": "SUPHOT WONGHOI",
+        "jerseyName": "SUPHOT"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",4]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "YODRAK NAMUANGRAK",
+      "dateOfBirth": "1989-09-19",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 17,
+        "rawName": "YODRAK NAMUANGRAK",
+        "jerseyName": "YODRAK"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 4,
+          "name": "YODRAK NAMUANGRAK",
+          "rawName": "YODRAK NAMUANGRAK",
+          "jerseyName": "YODRAK",
+          "dateOfBirth": "1989-09-19",
+          "dobRaw": "19-09-1989",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 17,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 17,
+            "rawName": "YODRAK NAMUANGRAK",
+            "jerseyName": "YODRAK"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",9]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "THAN PAING",
+      "dateOfBirth": "1996-12-06",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 19,
+        "rawName": "THAN PAING S",
+        "jerseyName": "THAN PAING"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 9,
+          "name": "THAN PAING",
+          "rawName": "THAN PAING S",
+          "jerseyName": "THAN PAING",
+          "dateOfBirth": "1996-12-06",
+          "dobRaw": "06-12-1996",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "rawName": "THAN PAING S",
+            "jerseyName": "THAN PAING"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",10]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "PHILLERSON NATAN SILVA DE OLIVEIRA",
+      "dateOfBirth": "1998-12-15",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 20,
+        "rawName": "PHILLERSON NATAN SILVA DE OLIVEIRA F",
+        "jerseyName": "PHILLERSON"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 10,
+          "name": "PHILLERSON NATAN SILVA DE OLIVEIRA",
+          "rawName": "PHILLERSON NATAN SILVA DE OLIVEIRA F",
+          "jerseyName": "PHILLERSON",
+          "dateOfBirth": "1998-12-15",
+          "dobRaw": "15-12-1998",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "rawName": "PHILLERSON NATAN SILVA DE OLIVEIRA F",
+            "jerseyName": "PHILLERSON"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",30]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "PEERAPONG RUENNIN",
+      "dateOfBirth": "1995-02-14",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 2,
+        "row": 22,
+        "rawName": "PEERAPONG RUENNIN GK",
+        "jerseyName": "PEERAPONG"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 30,
+          "name": "PEERAPONG RUENNIN",
+          "rawName": "PEERAPONG RUENNIN GK",
+          "jerseyName": "PEERAPONG",
+          "dateOfBirth": "1995-02-14",
+          "dobRaw": "14-02-1995",
+          "position": "GK",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 22,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 22,
+            "rawName": "PEERAPONG RUENNIN GK",
+            "jerseyName": "PEERAPONG"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",41]",
+      "providerMatchId": 37038,
+      "providerClubId": 116,
+      "name": "STEVIA EGBUS MIKUNI",
+      "dateOfBirth": "1998-05-31",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 2,
+        "table": 1,
+        "row": 4,
+        "rawName": "STEVIA EGBUS MIKUNI A",
+        "jerseyName": "STEVIA"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 116,
+          "tournamentTeamId": 6443,
+          "club": "TRAT FC",
+          "shirtNumber": 41,
+          "name": "STEVIA EGBUS MIKUNI",
+          "rawName": "STEVIA EGBUS MIKUNI A",
+          "jerseyName": "STEVIA",
+          "dateOfBirth": "1998-05-31",
+          "dobRaw": "31-05-1998",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 24,
+          "providerMatchId": 37028,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            297
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37028-starting-list-en.pdf",
+            "sha256": "c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd",
+            "page": 1,
+            "table": 1,
+            "row": 24,
+            "rawName": "STEVIA EGBUS MIKUNI A",
+            "jerseyName": "STEVIA"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",95]",
+      "providerMatchId": 37037,
+      "providerClubId": 119,
+      "name": "PANUPONG PHUAKPHRALAP",
+      "dateOfBirth": "2002-10-09",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 1,
+        "row": 26,
+        "rawName": "PANUPONG PHUAKPHRALAP U23",
+        "jerseyName": "PHUAKPHRALAP"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",97]",
+      "providerMatchId": 37037,
+      "providerClubId": 119,
+      "name": "◌NUTTHAWAT LAKSANANGAM",
+      "dateOfBirth": "2003-04-04",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 1,
+        "row": 27,
+        "rawName": "◌NUTTHAWAT LAKSANANGAM U23",
+        "jerseyName": "NATTAWAT"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",3]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "CHOTIKA MUEANTA",
+      "dateOfBirth": "2006-10-22",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 4,
+        "rawName": "CHOTIKA MUEANTA U21",
+        "jerseyName": "CHOTIKA"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 3,
+          "name": "CHOTIKA MUEANTA",
+          "rawName": "CHOTIKA MUEANTA U21",
+          "jerseyName": "CHOTIKA",
+          "dateOfBirth": "2006-10-22",
+          "dobRaw": "22-10-2006",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 16,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 16,
+            "rawName": "CHOTIKA MUEANTA U21",
+            "jerseyName": "CHOTIKA"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",8]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "NATCHANON YONGSAKOOL",
+      "dateOfBirth": "2001-02-14",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 5,
+        "rawName": "NATCHANON YONGSAKOOL",
+        "jerseyName": "NATCHANON"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 8,
+          "name": "NATCHANON YONGSAKOOL",
+          "rawName": "NATCHANON YONGSAKOOL",
+          "jerseyName": "NATCHANON",
+          "dateOfBirth": "2001-02-14",
+          "dobRaw": "14-02-2001",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "rawName": "NATCHANON YONGSAKOOL",
+            "jerseyName": "NATCHANON"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 77,
+          "name": "NATTAPON YONGSAKOOL",
+          "rawName": "NATTAPON YONGSAKOOL",
+          "jerseyName": "NATTAPON",
+          "dateOfBirth": "2001-02-14",
+          "dobRaw": "14-02-2001",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 12,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 12,
+            "rawName": "NATTAPON YONGSAKOOL",
+            "jerseyName": "NATTAPON"
+          }
+        }
+      ],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",10]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "GILBERTO MACEDO DA MACENA",
+      "dateOfBirth": "1984-04-01",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 6,
+        "rawName": "GILBERTO MACEDO DA MACENA F",
+        "jerseyName": "MACENA"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 10,
+          "name": "GILBERTO MACEDO DA MACENA",
+          "rawName": "GILBERTO MACEDO DA MACENA F",
+          "jerseyName": "MACENA",
+          "dateOfBirth": "1984-04-01",
+          "dobRaw": "01-04-1984",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "rawName": "GILBERTO MACEDO DA MACENA F",
+            "jerseyName": "MACENA"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",19]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "APHISIT NUSONSALA",
+      "dateOfBirth": "1996-06-29",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 7,
+        "rawName": "APHISIT NUSONSALA",
+        "jerseyName": "APHISIT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 19,
+          "name": "APHISIT NUSONSALA",
+          "rawName": "APHISIT NUSONSALA",
+          "jerseyName": "APHISIT",
+          "dateOfBirth": "1996-06-29",
+          "dobRaw": "29-06-1996",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 6,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "rawName": "APHISIT NUSONSALA",
+            "jerseyName": "APHISIT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",20]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "WICHIT TANEE",
+      "dateOfBirth": "1993-03-31",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 8,
+        "rawName": "WICHIT TANEE",
+        "jerseyName": "WICHIT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 20,
+          "name": "WICHIT TANEE",
+          "rawName": "WICHIT TANEE",
+          "jerseyName": "WICHIT",
+          "dateOfBirth": "1993-03-31",
+          "dobRaw": "31-03-1993",
+          "position": "MF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 19,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 19,
+            "rawName": "WICHIT TANEE",
+            "jerseyName": "WICHIT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",30]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "THITIPHONG PHOTUMTHA",
+      "dateOfBirth": "1995-08-25",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 10,
+        "rawName": "THITIPHONG PHOTUMTHA",
+        "jerseyName": "THITIPONG"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 30,
+          "name": "THITIPHONG PHOTUMTHA",
+          "rawName": "THITIPHONG PHOTUMTHA",
+          "jerseyName": "THITIPONG",
+          "dateOfBirth": "1995-08-25",
+          "dobRaw": "25-08-1995",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 7,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "rawName": "THITIPHONG PHOTUMTHA",
+            "jerseyName": "THITIPONG"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",32]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "SOMYOT PONGSUWAN",
+      "dateOfBirth": "1993-09-10",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 11,
+        "rawName": "SOMYOT PONGSUWAN (C)",
+        "jerseyName": "LERM"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 32,
+          "name": "SOMYOT PONGSUWAN",
+          "rawName": "SOMYOT PONGSUWAN (C)",
+          "jerseyName": "LERM",
+          "dateOfBirth": "1993-09-10",
+          "dobRaw": "10-09-1993",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": true,
+          "page": 1,
+          "table": 1,
+          "row": 8,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "rawName": "SOMYOT PONGSUWAN (C)",
+            "jerseyName": "LERM"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",37]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "ALBERTO MOREIRA GOUVEA",
+      "dateOfBirth": "1998-09-25",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 12,
+        "rawName": "ALBERTO MOREIRA GOUVEA F",
+        "jerseyName": "ALBERTO"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 37,
+          "name": "ALBERTO MOREIRA GOUVEA",
+          "rawName": "ALBERTO MOREIRA GOUVEA F",
+          "jerseyName": "ALBERTO",
+          "dateOfBirth": "1998-09-25",
+          "dobRaw": "25-09-1998",
+          "position": "FW",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 10,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "rawName": "ALBERTO MOREIRA GOUVEA F",
+            "jerseyName": "ALBERTO"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",75]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "PHUMEWORAPOL WANNABUTR",
+      "dateOfBirth": "2004-10-14",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 13,
+        "rawName": "PHUMEWORAPOL WANNABUTR U21 GK",
+        "jerseyName": "PHUMEWORAPOL"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 75,
+          "name": "PHUMEWORAPOL WANNABUTR",
+          "rawName": "PHUMEWORAPOL WANNABUTR U21 GK",
+          "jerseyName": "PHUMEWORAPOL",
+          "dateOfBirth": "2004-10-14",
+          "dobRaw": "14-10-2004",
+          "position": "GK",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 27,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 27,
+            "rawName": "PHUMEWORAPOL WANNABUTR U21 GK",
+            "jerseyName": "PHUMEWORAPOL"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",77]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "NATTAPON YONGSAKOOL",
+      "dateOfBirth": "2001-02-14",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 14,
+        "rawName": "NATTAPON YONGSAKOOL",
+        "jerseyName": "NATTAPON"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 77,
+          "name": "NATTAPON YONGSAKOOL",
+          "rawName": "NATTAPON YONGSAKOOL",
+          "jerseyName": "NATTAPON",
+          "dateOfBirth": "2001-02-14",
+          "dobRaw": "14-02-2001",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 12,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 12,
+            "rawName": "NATTAPON YONGSAKOOL",
+            "jerseyName": "NATTAPON"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 8,
+          "name": "NATCHANON YONGSAKOOL",
+          "rawName": "NATCHANON YONGSAKOOL",
+          "jerseyName": "NATCHANON",
+          "dateOfBirth": "2001-02-14",
+          "dobRaw": "14-02-2001",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "rawName": "NATCHANON YONGSAKOOL",
+            "jerseyName": "NATCHANON"
+          }
+        }
+      ],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",25]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "CHAWANTHANANCHAI SIRICHOO",
+      "dateOfBirth": "1999-01-25",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 17,
+        "rawName": "CHAWANTHANANCHAI SIRICHOO",
+        "jerseyName": "SIRICHOO"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 25,
+          "name": "CHAWANTHANANCHAI SIRICHOO",
+          "rawName": "CHAWANTHANANCHAI SIRICHOO",
+          "jerseyName": "SIRICHOO",
+          "dateOfBirth": "1999-01-25",
+          "dobRaw": "25-01-1999",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 22,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 22,
+            "rawName": "CHAWANTHANANCHAI SIRICHOO",
+            "jerseyName": "SIRICHOO"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",31]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "TEERAPOL ANUPAN",
+      "dateOfBirth": "2007-04-10",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 18,
+        "rawName": "TEERAPOL ANUPAN U21",
+        "jerseyName": "TEERAPOL"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",34]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "APINAT SUKSANGUAN",
+      "dateOfBirth": "1993-09-30",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 19,
+        "rawName": "APINAT SUKSANGUAN",
+        "jerseyName": "SUKSANGUAN"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 34,
+          "name": "APINAT SUKSANGUAN",
+          "rawName": "APINAT SUKSANGUAN",
+          "jerseyName": "SUKSANGUAN",
+          "dateOfBirth": "1993-09-30",
+          "dobRaw": "30-09-1993",
+          "position": "MF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 9,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "rawName": "APINAT SUKSANGUAN",
+            "jerseyName": "SUKSANGUAN"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",40]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "HAMED BAKHTIARI",
+      "dateOfBirth": "1988-06-22",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 20,
+        "rawName": "HAMED BAKHTIARI A",
+        "jerseyName": "HAMED"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 40,
+          "name": "HAMED BAKHTIARI",
+          "rawName": "HAMED BAKHTIARI A",
+          "jerseyName": "HAMED",
+          "dateOfBirth": "1988-06-22",
+          "dobRaw": "22-06-1988",
+          "position": "DF",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 11,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "rawName": "HAMED BAKHTIARI A",
+            "jerseyName": "HAMED"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",44]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "WICHIT KONGSINKAEW",
+      "dateOfBirth": "2001-05-28",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 21,
+        "rawName": "WICHIT KONGSINKAEW",
+        "jerseyName": "WICHIT"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 44,
+          "name": "WICHIT KONGSINKAEW",
+          "rawName": "WICHIT KONGSINKAEW",
+          "jerseyName": "WICHIT",
+          "dateOfBirth": "2001-05-28",
+          "dobRaw": "28-05-2001",
+          "position": "FW",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 24,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 24,
+            "rawName": "WICHIT KONGSINKAEW",
+            "jerseyName": "WICHIT"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",55]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "YINGYONG BUTNGAM",
+      "dateOfBirth": "1998-02-20",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 22,
+        "rawName": "YINGYONG BUTNGAM",
+        "jerseyName": "YINGYONG"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 55,
+          "name": "YINGYONG BUTNGAM",
+          "rawName": "YINGYONG BUTNGAM",
+          "jerseyName": "YINGYONG",
+          "dateOfBirth": "1998-02-20",
+          "dobRaw": "20-02-1998",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 25,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 25,
+            "rawName": "YINGYONG BUTNGAM",
+            "jerseyName": "YINGYONG"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",56]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "Natthaphob Chaimongkhon",
+      "dateOfBirth": "2007-09-03",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 2,
+        "table": 1,
+        "row": 4,
+        "rawName": "Natthaphob Chaimongkhon U21",
+        "jerseyName": "NATTHAPHOP"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 56,
+          "name": "Natthaphob Chaimongkhon",
+          "rawName": "Natthaphob Chaimongkhon U21",
+          "jerseyName": "NATTHAPHOP",
+          "dateOfBirth": "2007-09-03",
+          "dobRaw": "03-09-2007",
+          "position": "DF",
+          "starter": false,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 26,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 26,
+            "rawName": "Natthaphob Chaimongkhon U21",
+            "jerseyName": "NATTHAPHOP"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",99]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "SAKKONGPOP SUKPRASERT",
+      "dateOfBirth": "1990-03-02",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 2,
+        "table": 1,
+        "row": 6,
+        "rawName": "SAKKONGPOP SUKPRASERT GK",
+        "jerseyName": "SAKKONGPOP"
+      },
+      "status": "EXACT_SECOND_DOCUMENT_PAIR_REQUIRES_PERSON_REVIEW",
+      "matchingRows": [
+        {
+          "side": "home",
+          "providerClubId": 196,
+          "tournamentTeamId": 6444,
+          "club": "RASISALAI UNITED",
+          "shirtNumber": 99,
+          "name": "SAKKONGPOP SUKPRASERT",
+          "rawName": "SAKKONGPOP SUKPRASERT GK",
+          "jerseyName": "SAKKONGPOP",
+          "dateOfBirth": "1990-03-02",
+          "dobRaw": "02-03-1990",
+          "position": "GK",
+          "starter": true,
+          "captainAsPrinted": false,
+          "page": 1,
+          "table": 1,
+          "row": 14,
+          "providerMatchId": 37036,
+          "sourceReference": [
+            "thaileague",
+            "2025/26",
+            208,
+            289
+          ],
+          "documentEvidence": {
+            "filename": "corroboration-matchday33-20261012/37036-starting-list-en.pdf",
+            "sha256": "6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0",
+            "page": 1,
+            "table": 1,
+            "row": 14,
+            "rawName": "SAKKONGPOP SUKPRASERT GK",
+            "jerseyName": "SAKKONGPOP"
+          }
+        }
+      ],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    }
+  ],
+  "summary": {
+    "previousLocalMappings": 61,
+    "unresolvedSelections": 71,
+    "acquiredDocuments": 5,
+    "sourceRows": 219,
+    "exactPendingPairs": 59,
+    "noExactPair": 10,
+    "held": 2,
+    "ambiguous": 0,
+    "exactPendingPairsWithBirthDateCollision": 3
+  },
+  "limitations": [
+    "Exact pairs are candidate evidence, not new canonical people or persisted selections.",
+    "Ten missing pairs describe only these five acquired documents; they do not establish source-wide absence.",
+    "Held names remain held even when another document repeats the spelling and birth date.",
+    "No source events, prior mappings, aliases, membership, audiences or runtime UI were changed."
+  ]
+}

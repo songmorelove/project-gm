@@ -1,0 +1,68 @@
+{
+  "status": "VISUAL_EVENT_REVIEW_NOT_PUBLICATION",
+  "canImport": false,
+  "reviewedOn": "2026-10-04",
+  "scope": "All event icons, side/player shirt references, substitution pairs and event minute labels on pages 1-2 of four archived English match reports. Does not approve unresolved player identities or total playing minutes.",
+  "entries": [
+    {
+      "folder": "round1-card-33",
+      "sourceMatchNumber": 3,
+      "document": "match-report-en.pdf",
+      "sha256": "dce729d9f65d4a0df1d1d86a6eee1bdcc8b93e2b09c71bd99198b26b8f428571",
+      "pages": [
+        1,
+        2
+      ],
+      "eventsHash": "d832e4bf864c08a588e266eb412b2d08b07005a9647a375f15de8633f9366f8f",
+      "eventCount": 13,
+      "notes": [
+        "Home and away both use number 70; scorer is away TIAGO at 74, not the home substitute."
+      ]
+    },
+    {
+      "folder": "round1-card-30",
+      "sourceMatchNumber": 7,
+      "document": "match-report-en.pdf",
+      "sha256": "b1746e2aa192412bdc9081869d2e52cbf58c37af9d56dd6263bdd729ce297d1d",
+      "pages": [
+        1,
+        2
+      ],
+      "eventsHash": "579a57e2094b66b5b467e0aa25a18f596b6209bc6f35c02c7ff6101b482c987b",
+      "eventCount": 17,
+      "notes": [
+        "Penalty at 45+1 confirmed by (P) in the player summary; event table sorts the 46 minute substitution before 45+1, while archived report keeps first-half stoppage first. Match report uses KAINA NUNES DA SILVA AMARANTE, whereas starting-list observation differs; no new alias approved."
+      ]
+    },
+    {
+      "folder": "round2-card-18",
+      "sourceMatchNumber": 18,
+      "document": "match-report-en.pdf",
+      "sha256": "e71b6d920ee05ff2a700fc106f563d954fc6b2650d4ddbd194b4f79e54cdef23",
+      "pages": [
+        1,
+        2
+      ],
+      "eventsHash": "cabbc5514fb670fef02510e3052f70c27fb2ca42cdaddacb6ae89a5d77efc307",
+      "eventCount": 12,
+      "notes": [
+        "Away substitution 27 for 97 at 62 continues across the page boundary; checked both pages."
+      ]
+    },
+    {
+      "folder": "round3-card-14",
+      "sourceMatchNumber": 23,
+      "document": "match-report-en.pdf",
+      "sha256": "0a653cef8205dff29ed06e6016f9f19b52e458447deea6248b2f2d3eb0f365ac",
+      "pages": [
+        1,
+        2
+      ],
+      "eventsHash": "82d85b718f3a904815132eef367c8190f50c29103b69d360707da97201be2dd1",
+      "eventCount": 14,
+      "notes": [
+        "Home number 66 enters at 46 and leaves at 87; this is one appearance, not two. Match-report name THANAPONG BOONTAB remains outside the reviewed existing-player decisions."
+      ]
+    }
+  ]
+}

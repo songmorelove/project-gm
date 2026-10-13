@@ -1,0 +1,226 @@
+{
+  "observedOn": "2026-09-30",
+  "projectRef": "fkfzuvuiqlvioamcnyqe",
+  "status": "READ_ONLY_REFERENCE_AUDIT_NOT_IMPORT_APPROVAL",
+  "canImport": false,
+  "writesPerformed": 0,
+  "fingerprint": "6ee62e3aa0fa43ccfdddf44ccc65b644704c7917a5eacc73621a8647a5a6bb4c",
+  "fixtures": [
+    {
+      "id": "MCH_ENG008_001",
+      "competition_season_id": "CPS_ENG008_001",
+      "home_club_id": "CLB_POLICE_TERO",
+      "away_club_id": "CLB_ENG008_001",
+      "date": "2026-09-06",
+      "kickoff": "18:00:00",
+      "venue_name": "NT Stadium",
+      "status": "SCHEDULED",
+      "home_score": null,
+      "away_score": null
+    },
+    {
+      "id": "MCH_ENG008_002",
+      "competition_season_id": "CPS_ENG008_001",
+      "home_club_id": "CLB_ENG008_002",
+      "away_club_id": "CLB_POLICE_TERO",
+      "date": "2026-09-11",
+      "kickoff": "19:00:00",
+      "venue_name": null,
+      "status": "SCHEDULED",
+      "home_score": null,
+      "away_score": null
+    },
+    {
+      "id": "MCH_ENG008_003",
+      "competition_season_id": "CPS_ENG008_001",
+      "home_club_id": "CLB_POLICE_TERO",
+      "away_club_id": "CLB_ENG008_003",
+      "date": "2026-09-15",
+      "kickoff": "18:30:00",
+      "venue_name": "NT Stadium",
+      "status": "SCHEDULED",
+      "home_score": null,
+      "away_score": null
+    },
+    {
+      "id": "MCH_ENG008_004",
+      "competition_season_id": "CPS_ENG008_001",
+      "home_club_id": "CLB_ENG008_004",
+      "away_club_id": "CLB_POLICE_TERO",
+      "date": "2026-09-19",
+      "kickoff": "18:00:00",
+      "venue_name": null,
+      "status": "SCHEDULED",
+      "home_score": null,
+      "away_score": null
+    }
+  ],
+  "clubs": [
+    {
+      "id": "CLB_ENG008_001",
+      "name": "Muang Loei United",
+      "official_name": "เมืองเลย ยูไนเต็ด",
+      "evidence_id": "EVD_OBS_ENG013_028"
+    },
+    {
+      "id": "CLB_ENG008_002",
+      "name": "Pattaya United",
+      "official_name": "พัทยา ยูไนเต็ด",
+      "evidence_id": "EVD_OBS_ENG013_022"
+    },
+    {
+      "id": "CLB_ENG008_003",
+      "name": "Songkhla FC",
+      "official_name": "สงขลา เอฟซี",
+      "evidence_id": "EVD_OBS_ENG013_020"
+    },
+    {
+      "id": "CLB_ENG008_004",
+      "name": "Khon Kaen United",
+      "official_name": "ขอนแก่น ยูไนเต็ด",
+      "evidence_id": "EVD_OBS_ENG013_024"
+    },
+    {
+      "id": "CLB_POLICE_TERO",
+      "name": "Police Tero FC",
+      "official_name": "โปลิศ เทโร เอฟซี",
+      "evidence_id": "EVD_OBS_ENG013_027"
+    }
+  ],
+  "aliases": [
+    {
+      "club_id": "CLB_ENG008_001",
+      "name": "เมืองเลย ยูไนเต็ด",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_028"
+    },
+    {
+      "club_id": "CLB_ENG008_002",
+      "name": "พัทยา ยูไนเต็ด",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_022"
+    },
+    {
+      "club_id": "CLB_ENG008_003",
+      "name": "สงขลา เอฟซี",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_020"
+    },
+    {
+      "club_id": "CLB_ENG008_004",
+      "name": "ขอนแก่น ยูไนเต็ด",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_024"
+    },
+    {
+      "club_id": "CLB_POLICE_TERO",
+      "name": "โปลิศ เทโร เอฟซี",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_027"
+    }
+  ],
+  "editions": [
+    {
+      "edition_id": "CPS_ENG008_001",
+      "competition_id": "CMP_ENG008_001",
+      "football_season_id": "FSE_ENG013_2026_27",
+      "sponsored_name": null,
+      "evidence_id": "EVD_ENG013_T2",
+      "label": "2026/27",
+      "start_year": 2026,
+      "end_year": 2027
+    }
+  ],
+  "participants": [
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_001",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_028"
+    },
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_002",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_022"
+    },
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_003",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_020"
+    },
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_004",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_024"
+    },
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_POLICE_TERO",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_027"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EVD_ENG013_T2",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "https://thaileague.co.th/v1/news-index/%E0%B9%80%E0%B8%9B%E0%B8%94%E0%B8%AB%E0%B8%A7%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%94-%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-%E0%B8%9A%E0%B8%81-%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%94%E0%B8%95%E0%B8%96-%E0%B8%A8%E0%B8%81%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%94-%E0%B8%8B%E0%B8%A5%E0%B9%84%E0%B8%9F%E0%B8%A7-%E0%B8%A5%E0%B8%81%E0%B8%AA%E0%B8%AD%E0%B8%87-202627-%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9B%E0%B8%90%E0%B8%A1-%E0%B8%9B%E0%B8%B0%E0%B8%97%E0%B8%B0-%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%8A-%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99-%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%95%E0%B8%A7%E0%B8%94%E0%B8%84%E0%B8%A1-%E0%B8%9E%E0%B8%97-%E0%B8%AA%E0%B8%95%E0%B8%A5-%E0%B8%9A%E0%B8%81%E0%B9%81%E0%B8%A1%E0%B8%95%E0%B8%8A%E0%B8%A7%E0%B8%84%E0%B9%81%E0%B8%A3%E0%B8%81/",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_020",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_022",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_024",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_027",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_028",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    }
+  ]
+}

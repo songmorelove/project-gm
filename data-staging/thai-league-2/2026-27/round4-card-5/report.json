@@ -1,0 +1,481 @@
+{
+  "classification": "Public Fact",
+  "season": "2026/27",
+  "tournament": 226,
+  "sourceMatchNumber": 31,
+  "date": "2026-09-19",
+  "kickoff": "19:00",
+  "venue": "80th Anniversary Stadium",
+  "home": "Nakhonratchasima Mazda FC",
+  "away": "Chainat Hornbill",
+  "homeScore": 1,
+  "awayScore": 2,
+  "attendance": 1321,
+  "referee": "THAPAKORN THONGKON",
+  "formation": null,
+  "statistics": null,
+  "lineage": {
+    "observedOn": "2026-09-26",
+    "sourceUrl": "https://thaileague.co.th/results/224",
+    "documents": [
+      {
+        "filename": "starting-list-en.pdf",
+        "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-541dba63-9ace-4164-b691-331d14b31be6.pdf",
+        "sha256": "985b06f0525cfd1d8bd1ea7738f1144e2ec11d08c7d3cf4a33fabc97a5a5345b"
+      },
+      {
+        "filename": "match-report-en.pdf",
+        "url": "https://competition.tl.prod.c0d1um.io/media/tmp/e068c7bf-4cfa-43d0-b577-4b1197e5deb9.pdf",
+        "sha256": "74d3d044b3ccb725538d5bf6ef565bd8d07ec89d8c8a8f644b273d5a125ef5be"
+      }
+    ],
+    "review": "All four PDF pages visually reviewed. Starting List supplies names, positions, selection and captains; Match Report supplies events. Event icons manually classified. First-half stoppage events ordered before second half.",
+    "notes": []
+  },
+  "lineups": {
+    "home": [
+      {
+        "number": 4,
+        "name": "BUNYARIT SRINAM",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 6,
+        "name": "WATCHARAPONG NUANGPRAKAEW",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 8,
+        "name": "KANOKPON PUSPAKOM",
+        "position": "MF",
+        "starter": true,
+        "captain": true
+      },
+      {
+        "number": 10,
+        "name": "SAMUEL GOMES DA MATA",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 11,
+        "name": "ANURAK MUNGDEE",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 15,
+        "name": "NOPPAVIT TOMYIM",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 20,
+        "name": "WAN JANG",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 27,
+        "name": "THANAPHAT NIRANDORN",
+        "position": "GK",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 44,
+        "name": "ALEF VIEIRA SANTOS",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 77,
+        "name": "PANNATHAT PREMPRI",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 90,
+        "name": "PIYAPHONG PHRUEKSUPEE",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 3,
+        "name": "SURAWEE RODMA",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 7,
+        "name": "Kittisak Roekyamdee",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 9,
+        "name": "CARLOS EDUARDO ALVES DE SOUZA",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 14,
+        "name": "AUEANGKOOL PEANGKHOKKRUAD",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 17,
+        "name": "THAWAN CHANACHOHO",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 19,
+        "name": "RATTASAT BANGSUNGNOEN",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 26,
+        "name": "OLUWAFEMI ANAPAT JOSEPH AZEH",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 33,
+        "name": "PINNAWAT PHONSAWANG",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 36,
+        "name": "Wutthiphong Phunsri",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 39,
+        "name": "CHUTIDETH MAUNCHAINGAM",
+        "position": "GK",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 88,
+        "name": "PATIPAN DUADKRATHOK",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 89,
+        "name": "THAMMAKAI JAIDEE",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      }
+    ],
+    "away": [
+      {
+        "number": 2,
+        "name": "NAPHAT JARUPHUTPUKDEE",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 4,
+        "name": "TANIN KIATLERTTHAM",
+        "position": "DF",
+        "starter": true,
+        "captain": true
+      },
+      {
+        "number": 8,
+        "name": "ANUWAT MATARAT",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 10,
+        "name": "ELIJAH ANTHONY DOUGLAS",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 14,
+        "name": "SIRAYOS DANSAKUL",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 19,
+        "name": "MUBARAK MOHAMMED AHMED",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 21,
+        "name": "TANASORN JANTHRAKHOT",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 67,
+        "name": "WARAWUT SAWAT",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 89,
+        "name": "ARYAN SAMRAT BOSE",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 95,
+        "name": "SIRASET AEKPRATHUMCHAI",
+        "position": "GK",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 99,
+        "name": "OUSMANE DIANDISSE BADJI",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 17,
+        "name": "Kandith Kaewchotchuangkool",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 18,
+        "name": "PIYARUCK KWANGKAEW",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 24,
+        "name": "PIYAROT KWANGKAEW",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 52,
+        "name": "PAPHONTEE SERTSRI",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 60,
+        "name": "WISARUT POOMSRIKAEW",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 66,
+        "name": "PHANUPONG POPSAYAI",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 81,
+        "name": "JOMPON HOMBOONMA",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 83,
+        "name": "PHANAPHONG WANON",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 88,
+        "name": "PORAMET LAOONGDI",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 90,
+        "name": "CHAREEF SABOBROM",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 96,
+        "name": "PUTTHIPONG POMLEE",
+        "position": "GK",
+        "starter": false,
+        "captain": false
+      }
+    ]
+  },
+  "events": [
+    {
+      "minute": 13,
+      "side": "away",
+      "type": "yellow",
+      "player": 67
+    },
+    {
+      "minute": 17,
+      "side": "away",
+      "type": "yellow",
+      "player": 14
+    },
+    {
+      "minute": 30,
+      "side": "away",
+      "type": "substitution",
+      "player": 24,
+      "out": 10
+    },
+    {
+      "minute": 37,
+      "side": "away",
+      "type": "yellow",
+      "player": 24
+    },
+    {
+      "minute": "45+2",
+      "side": "away",
+      "type": "goal",
+      "player": 19
+    },
+    {
+      "minute": 46,
+      "side": "home",
+      "type": "substitution",
+      "player": 89,
+      "out": 15
+    },
+    {
+      "minute": 46,
+      "side": "away",
+      "type": "substitution",
+      "player": 81,
+      "out": 67
+    },
+    {
+      "minute": 46,
+      "side": "away",
+      "type": "substitution",
+      "player": 83,
+      "out": 14
+    },
+    {
+      "minute": 58,
+      "side": "away",
+      "type": "yellow",
+      "player": 2
+    },
+    {
+      "minute": 60,
+      "side": "away",
+      "type": "goal",
+      "player": 99
+    },
+    {
+      "minute": 64,
+      "side": "away",
+      "type": "yellow",
+      "player": 95
+    },
+    {
+      "minute": 66,
+      "side": "away",
+      "type": "yellow",
+      "player": 19
+    },
+    {
+      "minute": 70,
+      "side": "home",
+      "type": "substitution",
+      "player": 7,
+      "out": 77
+    },
+    {
+      "minute": 76,
+      "side": "away",
+      "type": "substitution",
+      "player": 52,
+      "out": 2
+    },
+    {
+      "minute": 76,
+      "side": "home",
+      "type": "substitution",
+      "player": 14,
+      "out": 11
+    },
+    {
+      "minute": 77,
+      "side": "away",
+      "type": "yellow",
+      "player": 83
+    },
+    {
+      "minute": 86,
+      "side": "home",
+      "type": "goal",
+      "player": 4
+    },
+    {
+      "minute": 86,
+      "side": "away",
+      "type": "substitution",
+      "player": 18,
+      "out": 19
+    },
+    {
+      "minute": "90+4",
+      "side": "away",
+      "type": "substitution",
+      "player": 17,
+      "out": 83
+    }
+  ]
+}

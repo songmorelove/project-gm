@@ -1,0 +1,79 @@
+/* FM-inspired working surfaces. Deliberately scoped away from approved Squad,
+   Planner and Tactics geometry. Shared tokens retain light/dark appearance. */
+.gm-skip-content{position:fixed;top:8px;left:50%;transform:translate(-50%,-160%);clip-path:inset(100%);z-index:100;background:var(--gm-surface);color:var(--gm-text);padding:12px;border:2px solid var(--gm-accent)}
+.gm-skip-content:focus{transform:translate(-50%,0);clip-path:none}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace,.match-centre){padding:0;max-width:none;margin:0;font-size:13px;color:var(--gm-text)}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace)>header{padding:0 0 14px;margin:0 0 14px;border-bottom:1px solid var(--gm-line)}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace)>header :is(small,p){color:var(--gm-muted);font-size:12px;line-height:1.6;margin:6px 0}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace)>header h1{margin:5px 0;font-size:26px}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace)>nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--gm-line);padding:0;margin:0 0 16px}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace)>nav :is(a,button){padding:10px 14px;min-height:40px;border:0;border-radius:0;border-bottom:2px solid transparent;background:transparent;color:var(--gm-muted);font-weight:600;text-decoration:none}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace)>nav :is(a,button):hover{color:var(--gm-text);background:var(--gm-raised)}
+.gm-product-shell .scouting-workspace>nav [aria-current=page]{border-bottom-color:var(--gm-accent);color:var(--gm-accent-text);background:var(--gm-selected)}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace)>section{border:0;border-radius:0;padding:14px 0;margin:0 0 16px;background:transparent}
+.gm-product-shell .scouting-workspace article{border:0;border-bottom:1px solid var(--gm-line);margin:0;padding:14px 0}
+.gm-product-shell .scouting-workspace article>button{border:0;background:transparent;padding:0;text-align:left;color:var(--gm-accent-text);font-weight:600}
+.gm-product-shell .scouting-workspace .scouting-filters{padding:12px;background:var(--gm-raised);gap:10px;align-items:end}
+.gm-product-shell .scouting-filters label{font-size:12px;flex:1 1 125px}
+.gm-product-shell .scouting-filters label:first-child{flex:2 1 180px}
+.scouting-results-toolbar,.training-week-context{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0;color:var(--gm-muted);font-size:12px}
+.scouting-results-toolbar>span{margin-right:auto}
+.gm-product-shell .scouting-workspace .discovery-table-wrap{max-height:65dvh;overflow:auto;overscroll-behavior:contain;padding:0;border:1px solid var(--gm-line);scrollbar-width:thin}
+.discovery-table{width:100%;border-collapse:collapse;min-width:650px}
+.discovery-table :is(th,td){padding:9px 12px;text-align:left;border-bottom:1px solid var(--gm-line);font-size:12px}
+.discovery-table th{position:sticky;top:0;z-index:1;background:var(--gm-table-header);font-weight:600}
+.discovery-table td button{padding:0;border:0;text-align:left;font-weight:600;color:var(--gm-text);background:transparent}
+.discovery-table td small{display:block;color:var(--gm-muted);margin-top:3px;font-size:10px}
+.discovery-table tr:hover td{background:var(--gm-table-hover)}
+.discovery-table td label{flex-direction:row;align-items:center;margin:0;gap:6px;font-size:12px}
+.recruitment-register{border-top:1px solid var(--gm-line);margin-top:18px}
+.recruitment-register details{border-bottom:1px solid var(--gm-line)}
+.recruitment-register summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;padding:14px 12px;font-size:12px;font-weight:650}
+.recruitment-register summary:before{content:'›';font-size:18px}.recruitment-register details[open]>summary:before{transform:rotate(90deg)}
+.recruitment-register summary span:last-child{margin-left:auto;min-width:26px;text-align:center;background:var(--gm-raised);border-radius:4px;padding:3px}
+.recruitment-register details[open]>summary{background:var(--gm-raised)}
+.gm-product-shell .recruitment-register details>:not(summary){margin:0;padding:12px 38px}
+.gm-product-shell .scouting-comparison article{border:0;border-left:1px solid var(--gm-line);padding:12px 16px;background:var(--gm-surface);border-radius:0}
+.gm-product-shell .training-toolbar{gap:8px}.gm-product-shell .training-toolbar label{flex-direction:row;align-items:center;margin:0}.training-toolbar input{max-width:155px}
+.gm-product-shell .training-week{gap:0;border:1px solid var(--gm-line);margin-top:8px}
+.gm-product-shell .training-week article{background:var(--gm-surface);border:0;border-right:1px solid var(--gm-line);border-radius:0;padding:10px;min-height:210px}
+.gm-product-shell .training-week article:last-child{border-right:0}
+.gm-product-shell .training-week h2{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--gm-line);margin:0 0 12px;color:var(--gm-muted);font-size:12px}
+.training-week h2 time{font-size:18px;color:var(--gm-text);font-weight:650}.training-week h2 small{color:var(--gm-accent-text)}
+.gm-product-shell .training-week article[data-today=true]{box-shadow:inset 0 3px var(--gm-accent);background:var(--gm-selected)}
+.gm-product-shell .training-agenda-item{padding:10px 8px;border-left:3px solid var(--gm-accent);background:var(--gm-raised);margin:8px 0}.gm-product-shell .training-agenda-item button{border:0;background:transparent;padding:0;font-weight:600}.training-agenda-item[data-kind=match]{border-left-color:var(--gm-success)}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace) fieldset{border:0;border-top:1px solid var(--gm-line);padding:16px 0;margin:16px 0;min-width:0}
+.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace) legend{font-weight:650;padding-right:12px}
+.gm-product-shell .opponent-workspace .gm-empty-grid{display:block;border-top:1px solid var(--gm-line)}
+.gm-product-shell .opponent-workspace .gm-empty-grid>section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px;border:0;border-bottom:1px solid var(--gm-line);border-radius:0;margin:0;padding:16px 0}
+.gm-product-shell .opponent-workspace .gm-empty-grid>section h2{grid-column:1;grid-row:1;font-size:14px;margin:0}.gm-product-shell .opponent-workspace .gm-empty-grid>section>:not(h2){grid-column:2;margin:0}
+.gm-product-shell .match-preparation{border:0;border-top:1px solid var(--gm-line);border-radius:0;padding:16px 0;background:transparent}
+.gm-product-shell .gm-future{max-width:1000px;border:0;padding:0;background:transparent}.gm-future header{padding-bottom:18px;border-bottom:1px solid var(--gm-line)}.gm-future header>small{color:var(--gm-muted);letter-spacing:.06em}.gm-future h1{margin:8px 0}
+.gm-module-status{display:flex;align-items:start;gap:16px;padding:20px 0;color:var(--gm-muted)}.gm-module-status h2{font-size:14px;color:var(--gm-text);margin:0}.gm-module-status p{margin:6px 0}.gm-module-status .dev-badge{margin:2px 0}
+.gm-workflow-register{border-top:1px solid var(--gm-line)}.gm-workflow-register a{display:grid;grid-template-columns:36px minmax(0,1fr) 20px;align-items:center;gap:16px;text-decoration:none;color:var(--gm-text);padding:20px 12px;border-bottom:1px solid var(--gm-line)}.gm-workflow-register a:hover{background:var(--gm-raised)}.gm-workflow-register strong{font-size:15px}.gm-workflow-register small{display:block;color:var(--gm-muted);margin-top:5px;line-height:1.5}.gm-workflow-number{color:var(--gm-muted);font-variant-numeric:tabular-nums}
+/* Schedule and competition retain their data and navigation; reduce ornament. */
+.gm-product-shell :is(.schedule-panel,.fixture-register,.match-workspace,.leaderboard-card,.totw-card){box-shadow:none;border-radius:5px}
+.gm-product-shell .fixture-register-row{min-height:56px}.gm-product-shell .fixture-register-row:hover{background:var(--gm-raised)}
+.gm-product-shell .player-dossier .dossier-grid>section{box-shadow:none;border-radius:4px}.gm-product-shell .dossier-header{border-bottom:1px solid var(--gm-line);padding-bottom:16px}
+.gm-product-shell .competition-view .performance-layout{display:block}.gm-product-shell .competition-view .totw-card{padding:12px 16px;margin-top:12px}.totw-card>summary{font-family:inherit;font-size:13px;cursor:pointer;color:var(--gm-muted)}
+.gm-product-shell .competition-table :is(th,td){height:36px;padding:5px 10px;font-size:12px}.gm-product-shell .competition-table .competition-club-cell :is(.club-mark,.opponent-badge){width:24px;height:26px}.gm-product-shell .competition-table .current-club .points-cell{background:var(--gm-selected);color:var(--gm-accent-text)}
+.gm-product-shell .competition-view :is(.competition-kicker,.competition-season,.league-table-heading,.performance-hub-heading,.leaderboard-header,.leaderboard-columns){font-family:inherit;letter-spacing:0}.gm-product-shell .competition-kicker{color:var(--gm-muted)}
+.gm-product-shell .scouting-workspace .discovery-table td button{background:transparent;border:0;padding:4px 0;color:var(--gm-accent-text);font-weight:600}
+.gm-product-shell .recruitment-register summary{font-family:inherit}.gm-product-shell .training-toolbar label{white-space:nowrap}.gm-product-shell .training-toolbar label input{width:155px}
+.gm-product-shell .schedule-single-view .selected-fixture{background:var(--gm-surface);box-shadow:none}
+.gm-product-shell .calendar-matchday-hero .selected-fixture{min-height:130px;padding:14px 18px}.gm-product-shell .calendar-matchday-hero .selected-fixture-teams{margin:12px 0;gap:16px}.gm-product-shell .calendar-matchday-hero .selected-team strong{font-size:18px}.gm-product-shell .calendar-matchday-hero .kickoff{font-size:32px}
+.gm-product-shell .calendar-matchday-hero .selected-fixture :is(.club-mark.small,.opponent-badge){width:34px;height:38px;filter:none}.gm-product-shell .calendar-matchday-hero .kickoff small{color:var(--gm-muted)}
+.gm-product-shell .calendar-day{min-height:88px}.gm-product-shell .calendar-fixture{min-height:62px}.gm-product-shell .calendar-day.selected .calendar-fixture{background:var(--gm-accent);color:white}.gm-product-shell .calendar-day.selected .calendar-fixture :is(strong,small,span){color:white}.gm-product-shell .calendar-day.selected .calendar-fixture .opponent-badge{color:var(--gm-text)}
+.gm-product-shell .fixtures-workspace{box-shadow:none;border:0;background:transparent}.gm-product-shell .fixtures-page-heading{border:0;border-bottom:1px solid var(--gm-line);padding:12px 0;background:transparent}.gm-product-shell .fixture-command-grid{padding:14px 0;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}
+.gm-product-shell :is(.fixture-register-columns,.fixture-register-row){grid-template-columns:100px minmax(0,1fr) 82px 14px;min-width:0;gap:8px;padding:8px}.gm-product-shell .fixture-register-columns>span:nth-child(3),.gm-product-shell .fixture-register-row .fixture-venue{display:none}
+.gm-product-shell .fixture-register-row .fixture-status{font-size:9px;letter-spacing:0;padding:5px}.gm-product-shell .fixture-matchup{gap:4px;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr)}.gm-product-shell .fixture-matchup>span{gap:4px}.gm-product-shell .fixture-matchup strong{font-size:12px;white-space:normal;line-height:1.35}.gm-product-shell .fixture-register-columns span{font-size:10px;letter-spacing:0}
+.gm-product-shell .fixture-round-date{grid-template-columns:1fr;gap:4px}.gm-product-shell .fixture-round-date small{grid-row:auto;background:transparent;padding:0;text-align:left;font-size:10px}.gm-product-shell .fixture-round-date i{font-size:10px}.gm-product-shell .fixture-round-date strong{font-family:inherit;font-size:13px;font-weight:600}
+.gm-product-shell .match-workspace .selected-fixture{min-height:170px}.gm-product-shell .match-workspace .kickoff small{color:var(--gm-muted)}.gm-product-shell .match-data-tabs button{font-size:11px;letter-spacing:0}.gm-product-shell .match-workspace .match-overview-panel{font-size:12px}
+.calendar-mobile-agenda{display:none}
+@media(max-width:600px){.gm-product-shell .calendar-page :is(.calendar-weekdays,.calendar-grid){display:none}.gm-product-shell .calendar-page .calendar-panel{overflow:visible}.gm-product-shell .calendar-page :is(.calendar-matchday-hero,.schedule-panel-header){min-width:0;position:static}.calendar-mobile-agenda{display:block}.gm-product-shell .calendar-mobile-agenda button{display:grid;grid-template-columns:54px minmax(0,1fr) 14px;align-items:center;gap:12px;width:100%;min-height:70px;padding:12px;text-align:left;border:0;border-top:1px solid var(--gm-line);border-radius:0;background:var(--gm-surface);color:var(--gm-text)}.gm-product-shell .calendar-mobile-agenda button[aria-pressed=true]{background:var(--gm-selected);box-shadow:inset 3px 0 var(--gm-accent)}.calendar-mobile-agenda strong{font-size:13px}.calendar-mobile-agenda small{display:block;color:var(--gm-muted);margin-top:5px}.calendar-mobile-agenda time{font-size:12px;font-weight:600}}
+@media(min-width:1100px){.gm-product-shell .fixture-register{max-height:calc(100dvh - 200px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}.gm-product-shell .fixture-register-columns{position:sticky;top:0;z-index:2}}
+@media(max-width:1099px){.gm-product-shell .fixture-command-grid{grid-template-columns:1fr}.gm-product-shell .match-workspace{position:static}}
+@media(max-width:600px){.gm-product-shell .calendar-matchday-hero .selected-team strong{font-size:12px}.gm-product-shell .calendar-matchday-hero .selected-fixture-teams{grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);gap:6px}.gm-product-shell :is(.fixture-register-columns,.fixture-register-row){grid-template-columns:65px minmax(0,1fr) 65px;gap:5px}.gm-product-shell .fixture-register-columns>span:last-child,.gm-product-shell .fixture-register-row>svg{display:none}.gm-product-shell .fixture-matchup :is(.club-mark,.opponent-badge){display:none}.gm-product-shell .fixture-matchup strong{font-size:11px}.gm-product-shell .fixture-register-row .fixture-status{font-size:8px;padding:4px}.gm-product-shell .fixture-round-date strong{font-size:12px}}
+@media(max-width:1100px) and (min-width:801px){.gm-product-shell .training-week{grid-template-columns:repeat(4,minmax(0,1fr))}.gm-product-shell .training-week article{border-bottom:1px solid var(--gm-line)}}
+@media(max-width:800px){.gm-product-shell .training-week{grid-template-columns:1fr}.gm-product-shell .training-week article{min-height:100px;border-right:0;border-bottom:1px solid var(--gm-line)}.gm-product-shell .training-week h2{flex-direction:row;align-items:center;gap:12px}.gm-product-shell .opponent-workspace .gm-empty-grid>section{grid-template-columns:1fr}.gm-product-shell .opponent-workspace .gm-empty-grid>section h2{grid-row:auto}.gm-product-shell .opponent-workspace .gm-empty-grid>section>:not(h2){grid-column:1}.gm-product-shell .scouting-workspace .discovery-table-wrap{max-height:70dvh}.gm-product-shell :is(.training-workspace,.scouting-workspace,.opponent-workspace)>nav :is(a,button){padding:10px}.gm-workflow-register a{padding:16px 4px;gap:10px}.scouting-results-toolbar button{min-height:40px}.gm-product-shell .scouting-comparison article{border-left:0;border-top:1px solid var(--gm-line)}}
+@media(prefers-reduced-motion:reduce){.gm-product-shell *{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

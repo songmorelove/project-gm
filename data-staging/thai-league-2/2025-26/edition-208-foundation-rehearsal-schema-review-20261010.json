@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEWED_REHEARSAL_SCHEMA_ONLY",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "reviewedAt": "2026-10-09T22:54:00Z",
+  "canCommit": false,
+  "schemaSha256": "05121bcd66b3d61af79939b44848edfbba07834c72f7102d07c9fcd06c1d84e3",
+  "noExternalInsertHooks": true,
+  "noSequenceDefaults": true,
+  "scope": {
+    "foundationTables": 13,
+    "protectedTables": 21,
+    "mode": "ROLLBACK_ONLY_66_TENTATIVE_INSERTS"
+  },
+  "observations": [
+    "All 13 target/reference relations are ordinary tables; columns have no defaults, identity or generated expressions; no rewrite rules observed.",
+    "Three non-internal triggers: gm13_edition_coverage and gm13_participant_coverage call project_gm_guard_foundation_coverage (validation SELECT/FOR UPDATE only); gm14_edition_scope is UPDATE-only and is not invoked by this insert-only rehearsal.",
+    "71 constraints and 67 incoming foreign keys are retained in the preflight schema image and must match under locks. No deletion or cascade cleanup is performed.",
+    "All 34 indexes are valid, ready, live plain-column btree indexes without expressions or predicates. All 186 internal triggers are enabled in origin mode and use pg_catalog RI_FKey functions. These definitions and states are pinned along with the schema.",
+    "Queries use pg_catalog before public in the local search path; baseline rows are normalized through the actual PostgreSQL row types before comparison.",
+    "Existing RLS/policies/ACLs and the origin replication role remain unchanged. Protected server-side count/ordered-full-row MD5 checks cover the named 21 collections only, not all application tables.",
+    "No schema or function is installed; SQL DO block and local result marker exist only within the rollback transaction. No commit authorization is granted."
+  ]
+}

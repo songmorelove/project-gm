@@ -1,0 +1,161 @@
+{
+  "observedOn": "2026-09-26",
+  "source": "https://thaileague.co.th/results/224",
+  "round": 3,
+  "documents": [
+    {
+      "cardIndex": 9,
+      "folder": "round3-card-9",
+      "status": "HELD",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-3a034f59-a0b1-46c2-aa3b-5112187247f6.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/d696701f-86d7-43c0-a92d-904ee30f4c5b.pdf"
+        },
+        {
+          "filename": "match-report-th.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/462fe96a-fafa-4923-9ed9-6636a8c59884.pdf"
+        }
+      ],
+      "reviewedPages": 4,
+      "reviewNote": "TH Match Report independently repeats the three goal icons versus 2-0 header conflict. Remains held."
+    },
+    {
+      "cardIndex": 10,
+      "folder": "round3-card-10",
+      "status": "PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-ea358875-53b9-4084-8dcd-51c8c5ce9c1b.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/32bff548-ebd8-4b2d-8458-c8264c131384.pdf"
+        }
+      ],
+      "reviewedPages": 4
+    },
+    {
+      "cardIndex": 11,
+      "folder": "round3-card-11",
+      "status": "PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-4f48acd9-a0ef-4c57-971f-ae0188fb70a4.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/3fdb7643-d2d1-423f-a343-3db6ecc5e23b.pdf"
+        }
+      ],
+      "reviewedPages": 4
+    },
+    {
+      "cardIndex": 12,
+      "folder": "round3-card-12",
+      "status": "PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-96e81091-91f5-4798-915f-9d3f773855df.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/748a2425-9d6b-4170-a082-affbb84e366e.pdf"
+        },
+        {
+          "filename": "match-report-th.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/e107a8b5-3a69-49a7-b149-08aab851625d.pdf"
+        }
+      ],
+      "reviewedPages": 4,
+      "reviewNote": "Resolved by explicit 2Y=1, previous 2Y blank, EN/TH report timings agree. Cumulative minutes remain excluded."
+    },
+    {
+      "cardIndex": 13,
+      "folder": "round3-card-13",
+      "status": "PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-653f7487-3559-4203-8e63-8c3d7dae9b0f.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/73b71f24-4b73-484a-bb59-997f46929911.pdf"
+        }
+      ],
+      "reviewedPages": 4
+    },
+    {
+      "cardIndex": 14,
+      "folder": "round3-card-14",
+      "status": "PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-5fecdf00-dff3-402d-ab1c-144275928bea.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/926709a1-34cf-4f7e-a4d6-d91cfc103fce.pdf"
+        }
+      ],
+      "reviewedPages": 4
+    },
+    {
+      "cardIndex": 15,
+      "folder": "round3-card-15",
+      "status": "PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-9d0ea6e0-56fd-462a-8305-7136422f6664.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/98ea5e91-046b-4ad9-bced-a39c27d9f329.pdf"
+        }
+      ],
+      "reviewedPages": 4
+    },
+    {
+      "cardIndex": 16,
+      "folder": "round3-card-16",
+      "status": "PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-7afd1052-0b5f-4d28-a050-660e20350f1c.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/737c8979-d054-4fb2-afe8-0d8709f2d7e9.pdf"
+        }
+      ],
+      "reviewedPages": 4
+    },
+    {
+      "cardIndex": 17,
+      "folder": "round3-card-17",
+      "status": "PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-57d7829d-4b52-47f6-b9c5-5325e7ce6bb7.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/b47e9987-3522-4cee-b46a-74fe92e9b494.pdf"
+        }
+      ],
+      "reviewedPages": 4
+    }
+  ]
+}

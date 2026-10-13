@@ -2,6 +2,12 @@
 @import "tw-animate-css";
 @import "../vendor/shadcn-tailwind-4.13.0.css";
 
+/* Hide page/navigation chrome only; preserve native scrolling. */
+html, body, .gm-sidebar, .gm-mobile-drawer { scrollbar-width: none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar,
+.gm-sidebar::-webkit-scrollbar, .gm-mobile-drawer::-webkit-scrollbar { display: none; }
+.gm-menu-label { font-size: 14px; font-weight: 500; line-height: 1.4; }
+
 :root {
   --background: var(--gm-raised);
   --foreground: #151516;

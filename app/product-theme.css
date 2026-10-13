@@ -59,6 +59,7 @@ body{background:var(--gm-canvas);color:var(--gm-text)}
 
 
 /* UX-003A: one semantic theme system; Light is the default. */
+.gm-login form button[type=submit]{color:#fff;background:var(--gm-accent);font-weight:600;min-height:44px}
 :root:root{--gm-selected:#f6e6eb;--gm-success:#17663b;--gm-warning:#805500;--gm-danger:#9b2338;--gm-neutral:var(--gm-muted);--gm-input:var(--gm-surface);--gm-table-header:#edf2f7;--gm-table-row:var(--gm-surface);--gm-table-hover:var(--gm-raised)}
 :root:root[data-theme="dark"]{--gm-canvas:#111820;--gm-sidebar:#151e29;--gm-surface:#1d2835;--gm-raised:#253241;--gm-line:#394756;--gm-text:#edf0f3;--gm-muted:#aebac7;--gm-accent:#9b3853;--gm-accent-text:#e7a7ba;--gm-selected:#492b3a;--gm-success:#91d6ad;--gm-warning:#e6c776;--gm-danger:#f1a2b1;--gm-table-header:#18222e;--ring:#dc9db0;color-scheme:dark}
 .gm-brand small{display:block;font-size:11px;letter-spacing:0;font-weight:400;color:var(--gm-muted);margin-top:5px}

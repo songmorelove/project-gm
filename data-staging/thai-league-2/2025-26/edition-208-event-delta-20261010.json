@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "status": "HISTORICAL_EVENT_DELTA_NOT_COMMIT_APPROVAL",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "canImport": false,
+  "canCommit": false,
+  "writesPerformed": 0,
+  "sourceCrosswalkSha256": "9fd1295c8ed50e49d83ad804588ab91bb121a47da01153eddfdd19565c4b4c08",
+  "preflightSha256": "ce39a3988a884ab61464a7e2fda0823fe794d06ca719db913a77b4a6fff72f4d",
+  "preflightAt": "2026-10-10T07:45:25.547Z",
+  "schemaSha256": "68a4c0be951e6f27a52ccf237a3dd61614dde4ece03e517a352b1a43ea458354",
+  "summary": {
+    "matches": 3,
+    "proposedRows": 6,
+    "insertRows": 6,
+    "replay": "ABSENT_DELTA"
+  },
+  "states": [
+    {
+      "eventId": "EVT_PIPE03_TL208_37039",
+      "providerMatchId": 37039,
+      "status": "ABSENT"
+    },
+    {
+      "eventId": "EVT_PIPE03_TL208_37038",
+      "providerMatchId": 37038,
+      "status": "ABSENT"
+    },
+    {
+      "eventId": "EVT_PIPE03_TL208_37037",
+      "providerMatchId": 37037,
+      "status": "ABSENT"
+    }
+  ],
+  "rows": {
+    "events": [
+      {
+        "id": "EVT_PIPE03_TL208_37039",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "provider_namespace": "thaileague",
+        "provider_event_key": "37039",
+        "home_club_id": "CLB_ENG008_007",
+        "away_club_id": "CLB_ENG008_015",
+        "published": true,
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010",
+        "evidence_sha256": "f64bb0a95dd2b906a00d9c7aaed63153c81f49207fc9fc1279f7391e5b5d0ea5"
+      },
+      {
+        "id": "EVT_PIPE03_TL208_37038",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "provider_namespace": "thaileague",
+        "provider_event_key": "37038",
+        "home_club_id": "CLB_ENG013_064",
+        "away_club_id": "CLB_PIPE03_TRAT",
+        "published": true,
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010",
+        "evidence_sha256": "391ec7550e997717a14acdfc9904855a99fe833835b1529824959fa7316eddcb"
+      },
+      {
+        "id": "EVT_PIPE03_TL208_37037",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "provider_namespace": "thaileague",
+        "provider_event_key": "37037",
+        "home_club_id": "CLB_ENG008_009",
+        "away_club_id": "CLB_ENG013_007",
+        "published": true,
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010",
+        "evidence_sha256": "d4acd9a22295499103b55024838e529a7ddfca50782f59704493080aecd4639d"
+      }
+    ],
+    "eventRevisions": [
+      {
+        "event_id": "EVT_PIPE03_TL208_37039",
+        "revision": 1,
+        "published": true,
+        "local_date": "2026-04-25",
+        "kickoff_at": null,
+        "venue_name": "Insee Chantarasatit Stadium",
+        "status": "FINISHED",
+        "home_score": 3,
+        "away_score": 4,
+        "content_sha256": "9a02c1c7a0a4c2ea690734fedfd5a4c99c81b4784016f94fc719c86483a61afb",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010"
+      },
+      {
+        "event_id": "EVT_PIPE03_TL208_37038",
+        "revision": 1,
+        "published": true,
+        "local_date": "2026-04-25",
+        "kickoff_at": null,
+        "venue_name": "Chalerm Phrakiat Bang Mod Stadium",
+        "status": "FINISHED",
+        "home_score": 1,
+        "away_score": 1,
+        "content_sha256": "dde45491a000a3187335f7130018df7966ce11a1bce463cecae0c1ad115fd8b0",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010"
+      },
+      {
+        "event_id": "EVT_PIPE03_TL208_37037",
+        "revision": 1,
+        "published": true,
+        "local_date": "2026-04-25",
+        "kickoff_at": null,
+        "venue_name": "Pitchaya Stadium",
+        "status": "FINISHED",
+        "home_score": 3,
+        "away_score": 3,
+        "content_sha256": "0cc3c474e34c73309087c9f80f3e2ff85626f42270bf115a56c586d32614e727",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010"
+      }
+    ]
+  },
+  "exclusions": [
+    "players",
+    "performances",
+    "report publication",
+    "private fixtures",
+    "audiences",
+    "runtime season visibility"
+  ],
+  "createdAtPolicy": "Rehearsal uses explicit preflight time for created_at metadata, not a football fact or future commit time."
+}

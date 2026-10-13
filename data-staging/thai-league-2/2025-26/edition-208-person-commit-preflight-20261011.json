@@ -1,0 +1,4694 @@
+{
+  "schema": {
+    "rules": [],
+    "columns": [
+      {
+        "name": "id",
+        "type": "text",
+        "table": "project_gm_player_fact_evidence",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "player_id",
+        "type": "text",
+        "table": "project_gm_player_fact_evidence",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "observation_id",
+        "type": "text",
+        "table": "project_gm_player_fact_evidence",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "field",
+        "type": "text",
+        "table": "project_gm_player_fact_evidence",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "value",
+        "type": "jsonb",
+        "table": "project_gm_player_fact_evidence",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "table": "project_gm_player_fact_evidence",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "id",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "source_id",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "source_player_id",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "reference",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "observed_at",
+        "type": "timestamp with time zone",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "player_id",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "state",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "review_basis",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "review_reference",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "observed_name",
+        "type": "text",
+        "table": "project_gm_player_observations",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "id",
+        "type": "text",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "full_name",
+        "type": "text",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "nationality",
+        "type": "text",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "second_nationality",
+        "type": "text",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "date_of_birth",
+        "type": "date",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "height_cm",
+        "type": "integer",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "preferred_foot",
+        "type": "text",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "photo_url",
+        "type": "text",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": false,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "last_updated_at",
+        "type": "timestamp with time zone",
+        "table": "project_gm_players",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "id",
+        "type": "text",
+        "table": "project_gm_source_identity_policies",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "namespace",
+        "type": "text",
+        "table": "project_gm_source_identity_policies",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "rights",
+        "type": "text",
+        "table": "project_gm_source_identity_policies",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "reference",
+        "type": "text",
+        "table": "project_gm_source_identity_policies",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "id",
+        "type": "text",
+        "table": "project_gm_source_records",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "source_name",
+        "type": "text",
+        "table": "project_gm_source_records",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "source_url",
+        "type": "text",
+        "table": "project_gm_source_records",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "data_category",
+        "type": "text",
+        "table": "project_gm_source_records",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      },
+      {
+        "name": "retrieved_at",
+        "type": "timestamp with time zone",
+        "table": "project_gm_source_records",
+        "default": null,
+        "notNull": true,
+        "identity": "",
+        "generated": ""
+      }
+    ],
+    "indexes": [
+      {
+        "live": true,
+        "name": "project_gm_player_fact_evidence_observation_id_player_id_idx",
+        "ready": true,
+        "table": "project_gm_player_fact_evidence",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE INDEX project_gm_player_fact_evidence_observation_id_player_id_idx ON public.project_gm_player_fact_evidence USING btree (observation_id, player_id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_player_fact_evidence_pkey",
+        "ready": true,
+        "table": "project_gm_player_fact_evidence",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_player_fact_evidence_pkey ON public.project_gm_player_fact_evidence USING btree (id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_player_fact_evidence_player_id_idx",
+        "ready": true,
+        "table": "project_gm_player_fact_evidence",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE INDEX project_gm_player_fact_evidence_player_id_idx ON public.project_gm_player_fact_evidence USING btree (player_id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "gm14_observation_player",
+        "ready": true,
+        "table": "project_gm_player_observations",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE INDEX gm14_observation_player ON public.project_gm_player_observations USING btree (player_id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "gm14_observation_source",
+        "ready": true,
+        "table": "project_gm_player_observations",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE INDEX gm14_observation_source ON public.project_gm_player_observations USING btree (source_id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_player_observation_id_player_id_source_id_source_key",
+        "ready": true,
+        "table": "project_gm_player_observations",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_player_observation_id_player_id_source_id_source_key ON public.project_gm_player_observations USING btree (id, player_id, source_id, source_player_id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_player_observations_id_player_id_key",
+        "ready": true,
+        "table": "project_gm_player_observations",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_player_observations_id_player_id_key ON public.project_gm_player_observations USING btree (id, player_id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_player_observations_pkey",
+        "ready": true,
+        "table": "project_gm_player_observations",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_player_observations_pkey ON public.project_gm_player_observations USING btree (id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_players_pkey",
+        "ready": true,
+        "table": "project_gm_players",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_players_pkey ON public.project_gm_players USING btree (id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_source_identity_policies_namespace_key",
+        "ready": true,
+        "table": "project_gm_source_identity_policies",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_source_identity_policies_namespace_key ON public.project_gm_source_identity_policies USING btree (namespace)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_source_identity_policies_pkey",
+        "ready": true,
+        "table": "project_gm_source_identity_policies",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_source_identity_policies_pkey ON public.project_gm_source_identity_policies USING btree (id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_source_records_pkey",
+        "ready": true,
+        "table": "project_gm_source_records",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_source_records_pkey ON public.project_gm_source_records USING btree (id)",
+        "expression": null
+      },
+      {
+        "live": true,
+        "name": "project_gm_source_records_source_name_source_url_data_categ_key",
+        "ready": true,
+        "table": "project_gm_source_records",
+        "valid": true,
+        "method": "btree",
+        "predicate": null,
+        "definition": "CREATE UNIQUE INDEX project_gm_source_records_source_name_source_url_data_categ_key ON public.project_gm_source_records USING btree (source_name, source_url, data_category)",
+        "expression": null
+      }
+    ],
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation)",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "project_gm_player_fact_evidence",
+        "permissive": "PERMISSIVE",
+        "policyname": "gm14_read",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM project_gm_squad_memberships membership\n  WHERE ((membership.player_id = project_gm_players.id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "project_gm_players",
+        "permissive": "PERMISSIVE",
+        "policyname": "project_gm_players_squad_read",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "(( SELECT project_gm_can_read_foundation() AS project_gm_can_read_foundation) AND (EXISTS ( SELECT 1\n   FROM project_gm_foundation_evidence d\n  WHERE (d.source_record_id = project_gm_source_records.id))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "project_gm_source_records",
+        "permissive": "PERMISSIVE",
+        "policyname": "gm13_sources_reference_read",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((EXISTS ( SELECT 1\n   FROM project_gm_matches fixture_match\n  WHERE ((fixture_match.source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(fixture_match.club_scope_id, 'fixtures:read'::text)))) OR (EXISTS ( SELECT 1\n   FROM ((project_gm_competitions competition\n     JOIN project_gm_competition_seasons competition_season ON ((competition_season.competition_id = competition.id)))\n     JOIN project_gm_matches fixture_match ON ((fixture_match.competition_season_id = competition_season.id)))\n  WHERE ((competition.source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(fixture_match.club_scope_id, 'fixtures:read'::text)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "project_gm_source_records",
+        "permissive": "PERMISSIVE",
+        "policyname": "project_gm_source_records_fixture_read",
+        "schemaname": "public",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "qual": "((EXISTS ( SELECT 1\n   FROM project_gm_clubs club\n  WHERE ((club.source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(club.id, 'squad:read'::text)))) OR (EXISTS ( SELECT 1\n   FROM project_gm_seasons season\n  WHERE ((season.stats_source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(season.club_id, 'squad:read'::text)))) OR (EXISTS ( SELECT 1\n   FROM project_gm_squad_memberships membership\n  WHERE ((membership.squad_source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text)))) OR (EXISTS ( SELECT 1\n   FROM (project_gm_contracts contract\n     JOIN project_gm_squad_memberships membership ON ((membership.id = contract.squad_membership_id)))\n  WHERE ((contract.source_record_id = project_gm_source_records.id) AND project_gm_has_club_permission(membership.club_id, 'squad:read'::text)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "project_gm_source_records",
+        "permissive": "PERMISSIVE",
+        "policyname": "project_gm_source_records_squad_read",
+        "schemaname": "public",
+        "with_check": null
+      }
+    ],
+    "triggers": [
+      {
+        "name": "gm14_fact_type",
+        "type": 21,
+        "table": "project_gm_player_fact_evidence",
+        "enabled": "O",
+        "function": "project_gm_validate_player_foundation",
+        "definition": "CREATE CONSTRAINT TRIGGER gm14_fact_type AFTER INSERT OR UPDATE ON public.project_gm_player_fact_evidence DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION project_gm_validate_player_foundation()",
+        "functionSchema": "public",
+        "functionDefinition": "CREATE OR REPLACE FUNCTION public.project_gm_validate_player_foundation()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nbegin\n if exists(select 1 from public.project_gm_player_fact_evidence f join public.project_gm_player_observations o on o.id=f.observation_id where f.player_id is distinct from o.player_id) then raise exception 'Fact identity mismatch'; end if;\n if exists(select 1 from public.project_gm_player_membership_evidence m join public.project_gm_competition_edition_details e on e.edition_id=m.edition_id where e.football_season_id<>m.season_id) then raise exception 'Player membership season mismatch'; end if;\n if exists(select 1 from public.project_gm_player_fact_evidence where field='dob' and value is not null and (value #>> '{}')!~'^\\d{4}-\\d{2}-\\d{2}$') then raise exception 'Invalid DOB'; end if;\n perform (value #>> '{}')::date from public.project_gm_player_fact_evidence where field='dob' and value is not null;\n return null;\nend $function$\n"
+      },
+      {
+        "name": "gm14_observation_identity",
+        "type": 17,
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "project_gm_validate_player_foundation",
+        "definition": "CREATE CONSTRAINT TRIGGER gm14_observation_identity AFTER UPDATE ON public.project_gm_player_observations DEFERRABLE INITIALLY IMMEDIATE FOR EACH ROW EXECUTE FUNCTION project_gm_validate_player_foundation()",
+        "functionSchema": "public",
+        "functionDefinition": "CREATE OR REPLACE FUNCTION public.project_gm_validate_player_foundation()\n RETURNS trigger\n LANGUAGE plpgsql\n SET search_path TO ''\nAS $function$\nbegin\n if exists(select 1 from public.project_gm_player_fact_evidence f join public.project_gm_player_observations o on o.id=f.observation_id where f.player_id is distinct from o.player_id) then raise exception 'Fact identity mismatch'; end if;\n if exists(select 1 from public.project_gm_player_membership_evidence m join public.project_gm_competition_edition_details e on e.edition_id=m.edition_id where e.football_season_id<>m.season_id) then raise exception 'Player membership season mismatch'; end if;\n if exists(select 1 from public.project_gm_player_fact_evidence where field='dob' and value is not null and (value #>> '{}')!~'^\\d{4}-\\d{2}-\\d{2}$') then raise exception 'Invalid DOB'; end if;\n perform (value #>> '{}')::date from public.project_gm_player_fact_evidence where field='dob' and value is not null;\n return null;\nend $function$\n"
+      }
+    ],
+    "relations": [
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "service_role=Dxtm/postgres",
+          "authenticated=r/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "table": "project_gm_player_fact_evidence",
+        "forceRls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "service_role=Dxtm/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "table": "project_gm_player_observations",
+        "forceRls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "service_role=rDxtm/postgres",
+          "authenticated=r/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "table": "project_gm_players",
+        "forceRls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "service_role=Dxtm/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "table": "project_gm_source_identity_policies",
+        "forceRls": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres",
+          "service_role=rDxtm/postgres",
+          "authenticated=r/postgres"
+        ],
+        "rls": true,
+        "kind": "r",
+        "table": "project_gm_source_records",
+        "forceRls": false
+      }
+    ],
+    "constraints": [
+      {
+        "name": "gm14_fact_type",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "TRIGGER DEFERRABLE"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_check",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "CHECK (((value IS NOT NULL) OR (state = 'Unknown'::text)))"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_check1",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "CHECK (((value IS NULL) OR\nCASE\n    WHEN (field = 'heightCm'::text) THEN ((jsonb_typeof(value) = 'number'::text) AND (((value)::text)::numeric > (0)::numeric) AND (((value)::text)::numeric = trunc(((value)::text)::numeric)))\n    ELSE ((jsonb_typeof(value) = 'string'::text) AND (length(TRIM(BOTH FROM (value #>> '{}'::text[]))) > 0))\nEND))"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_check2",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "CHECK (((field <> 'preferredFoot'::text) OR (value IS NULL) OR ((value #>> '{}'::text[]) = ANY (ARRAY['Left'::text, 'Right'::text, 'Both'::text]))))"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_field_check",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "CHECK ((field = ANY (ARRAY['displayName'::text, 'officialName'::text, 'dob'::text, 'nationality'::text, 'heightCm'::text, 'preferredFoot'::text])))"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_observation_id_fkey",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "FOREIGN KEY (observation_id) REFERENCES project_gm_player_observations(id)"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_observation_id_player_id_fkey",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_pkey",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_state_check",
+        "table": "project_gm_player_fact_evidence",
+        "validated": true,
+        "definition": "CHECK ((state = ANY (ARRAY['Verified'::text, 'Unresolved'::text, 'Conflicting'::text, 'Unknown'::text])))"
+      },
+      {
+        "name": "gm14_observation_identity",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "TRIGGER DEFERRABLE"
+      },
+      {
+        "name": "project_gm_player_observation_id_player_id_source_id_source_key",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "UNIQUE (id, player_id, source_id, source_player_id)"
+      },
+      {
+        "name": "project_gm_player_observations_check",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "CHECK ((((player_id IS NULL) AND (state <> 'Verified'::text)) OR ((player_id IS NOT NULL) AND (state = 'Verified'::text) AND (review_basis IS NOT NULL) AND (review_reference IS NOT NULL) AND (length(TRIM(BOTH FROM review_reference)) > 0))))"
+      },
+      {
+        "name": "project_gm_player_observations_id_player_id_key",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "UNIQUE (id, player_id)"
+      },
+      {
+        "name": "project_gm_player_observations_pkey",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "project_gm_player_observations_player_id_fkey",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_player_observations_reference_check",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "CHECK ((length(TRIM(BOTH FROM reference)) > 0))"
+      },
+      {
+        "name": "project_gm_player_observations_review_basis_check",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "CHECK ((review_basis = ANY (ARRAY['ProviderAndCorroboration'::text, 'OfficialRegistration'::text, 'IndependentEvidence'::text])))"
+      },
+      {
+        "name": "project_gm_player_observations_source_id_fkey",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_id) REFERENCES project_gm_source_identity_policies(id)"
+      },
+      {
+        "name": "project_gm_player_observations_state_check",
+        "table": "project_gm_player_observations",
+        "validated": true,
+        "definition": "CHECK ((state = ANY (ARRAY['Verified'::text, 'Unresolved'::text, 'Conflicting'::text, 'Unknown'::text])))"
+      },
+      {
+        "name": "gm14_player_display_name",
+        "table": "project_gm_players",
+        "validated": true,
+        "definition": "CHECK ((length(btrim(name)) > 0))"
+      },
+      {
+        "name": "project_gm_players_height_cm_check",
+        "table": "project_gm_players",
+        "validated": true,
+        "definition": "CHECK (((height_cm IS NULL) OR (height_cm > 0)))"
+      },
+      {
+        "name": "project_gm_players_id_check",
+        "table": "project_gm_players",
+        "validated": true,
+        "definition": "CHECK ((id ~ '^PLY_[0-9]{6}$'::text))"
+      },
+      {
+        "name": "project_gm_players_pkey",
+        "table": "project_gm_players",
+        "validated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "project_gm_source_identity_policies_id_fkey",
+        "table": "project_gm_source_identity_policies",
+        "validated": true,
+        "definition": "FOREIGN KEY (id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_source_identity_policies_namespace_check",
+        "table": "project_gm_source_identity_policies",
+        "validated": true,
+        "definition": "CHECK ((length(TRIM(BOTH FROM namespace)) > 0))"
+      },
+      {
+        "name": "project_gm_source_identity_policies_namespace_key",
+        "table": "project_gm_source_identity_policies",
+        "validated": true,
+        "definition": "UNIQUE (namespace)"
+      },
+      {
+        "name": "project_gm_source_identity_policies_pkey",
+        "table": "project_gm_source_identity_policies",
+        "validated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "project_gm_source_identity_policies_reference_check",
+        "table": "project_gm_source_identity_policies",
+        "validated": true,
+        "definition": "CHECK ((length(TRIM(BOTH FROM reference)) > 0))"
+      },
+      {
+        "name": "project_gm_source_identity_policies_rights_check",
+        "table": "project_gm_source_identity_policies",
+        "validated": true,
+        "definition": "CHECK ((rights = ANY (ARRAY['OfficialApproved'::text, 'Licensed'::text, 'SyntheticLocal'::text])))"
+      },
+      {
+        "name": "project_gm_source_records_data_category_check",
+        "table": "project_gm_source_records",
+        "validated": true,
+        "definition": "CHECK ((data_category = ANY (ARRAY['PublicFact'::text, 'VerifiedFact'::text, 'InternalData'::text, 'Analysis'::text, 'Unknown'::text])))"
+      },
+      {
+        "name": "project_gm_source_records_pkey",
+        "table": "project_gm_source_records",
+        "validated": true,
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "project_gm_source_records_source_name_source_url_data_categ_key",
+        "table": "project_gm_source_records",
+        "validated": true,
+        "definition": "UNIQUE (source_name, source_url, data_category)"
+      }
+    ],
+    "internalTriggers": [
+      {
+        "name": "RI_ConstraintTrigger_c_18827",
+        "table": "project_gm_player_fact_evidence",
+        "enabled": "O",
+        "function": "RI_FKey_check_ins",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18828",
+        "table": "project_gm_player_fact_evidence",
+        "enabled": "O",
+        "function": "RI_FKey_check_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18832",
+        "table": "project_gm_player_fact_evidence",
+        "enabled": "O",
+        "function": "RI_FKey_check_ins",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18833",
+        "table": "project_gm_player_fact_evidence",
+        "enabled": "O",
+        "function": "RI_FKey_check_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18795",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18796",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18808",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18809",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18825",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18826",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18830",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18831",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18850",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18851",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18873",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18874",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18779",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_check_ins",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18780",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_check_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18784",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_check_ins",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18785",
+        "table": "project_gm_player_observations",
+        "enabled": "O",
+        "function": "RI_FKey_check_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17599",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_cascade_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17600",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17622",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_cascade_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17623",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17658",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17659",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18066",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18067",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18175",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18176",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18249",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18250",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18362",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18363",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18782",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18783",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19059",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19060",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19102",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19103",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19145",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19146",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19190",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19191",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19742",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19743",
+        "table": "project_gm_players",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18777",
+        "table": "project_gm_source_identity_policies",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18778",
+        "table": "project_gm_source_identity_policies",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18759",
+        "table": "project_gm_source_identity_policies",
+        "enabled": "O",
+        "function": "RI_FKey_check_ins",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_c_18760",
+        "table": "project_gm_source_identity_policies",
+        "enabled": "O",
+        "function": "RI_FKey_check_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17555",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17556",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17575",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17576",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17663",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17664",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17683",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17684",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17853",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17854",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17878",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17879",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17904",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17905",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17949",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_17950",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18455",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18456",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18757",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_18758",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19394",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19395",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19420",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_del",
+        "functionSchema": "pg_catalog"
+      },
+      {
+        "name": "RI_ConstraintTrigger_a_19421",
+        "table": "project_gm_source_records",
+        "enabled": "O",
+        "function": "RI_FKey_noaction_upd",
+        "functionSchema": "pg_catalog"
+      }
+    ],
+    "incomingForeignKeys": [
+      {
+        "name": "project_gm_clubs_source_record_id_fkey",
+        "child": "project_gm_clubs",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_competition_participants_source_record_id_fkey",
+        "child": "project_gm_competition_participants",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_competition_seasons_source_record_id_fkey",
+        "child": "project_gm_competition_seasons",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_competitions_source_record_id_fkey",
+        "child": "project_gm_competitions",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_contracts_source_record_id_fkey",
+        "child": "project_gm_contracts",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_fixture_plan_roster_player_id_fkey",
+        "child": "project_gm_fixture_plan_roster",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_foundation_evidence_source_record_id_fkey",
+        "child": "project_gm_foundation_evidence",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_ingestion_observations_source_id_fkey",
+        "child": "project_gm_ingestion_observations",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_ingestion_runs_source_id_fkey",
+        "child": "project_gm_ingestion_runs",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_matches_source_record_id_fkey",
+        "child": "project_gm_matches",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_player_alias_evidence_observation_id_player_id_fkey",
+        "child": "project_gm_player_alias_evidence",
+        "parent": "project_gm_player_observations",
+        "validated": true,
+        "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+      },
+      {
+        "name": "project_gm_player_aliases_player_id_fkey",
+        "child": "project_gm_player_aliases",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_observation_id_fkey",
+        "child": "project_gm_player_fact_evidence",
+        "parent": "project_gm_player_observations",
+        "validated": true,
+        "definition": "FOREIGN KEY (observation_id) REFERENCES project_gm_player_observations(id)"
+      },
+      {
+        "name": "project_gm_player_fact_evidence_observation_id_player_id_fkey",
+        "child": "project_gm_player_fact_evidence",
+        "parent": "project_gm_player_observations",
+        "validated": true,
+        "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+      },
+      {
+        "name": "project_gm_player_membership_evid_observation_id_player_id_fkey",
+        "child": "project_gm_player_membership_evidence",
+        "parent": "project_gm_player_observations",
+        "validated": true,
+        "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+      },
+      {
+        "name": "project_gm_player_observations_player_id_fkey",
+        "child": "project_gm_player_observations",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_player_observations_source_id_fkey",
+        "child": "project_gm_player_observations",
+        "parent": "project_gm_source_identity_policies",
+        "validated": true,
+        "definition": "FOREIGN KEY (source_id) REFERENCES project_gm_source_identity_policies(id)"
+      },
+      {
+        "name": "project_gm_player_position_eviden_observation_id_player_id_fkey",
+        "child": "project_gm_player_position_evidence",
+        "parent": "project_gm_player_observations",
+        "validated": true,
+        "definition": "FOREIGN KEY (observation_id, player_id) REFERENCES project_gm_player_observations(id, player_id)"
+      },
+      {
+        "name": "project_gm_player_positions_player_id_fkey",
+        "child": "project_gm_player_positions",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id) ON DELETE CASCADE"
+      },
+      {
+        "name": "project_gm_player_source_iden_observation_id_player_id_sou_fkey",
+        "child": "project_gm_player_source_identities",
+        "parent": "project_gm_player_observations",
+        "validated": true,
+        "definition": "FOREIGN KEY (observation_id, player_id, source_id, source_player_id) REFERENCES project_gm_player_observations(id, player_id, source_id, source_player_id)"
+      },
+      {
+        "name": "project_gm_public_match_performances_player_id_fkey",
+        "child": "project_gm_public_match_performances",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_recruitment_cases_player_id_fkey",
+        "child": "project_gm_recruitment_cases",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_scouting_observations_player_id_fkey",
+        "child": "project_gm_scouting_observations",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_scouting_reports_player_id_fkey",
+        "child": "project_gm_scouting_reports",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_scouting_watchlist_player_id_fkey",
+        "child": "project_gm_scouting_watchlist",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_seasons_stats_source_record_id_fkey",
+        "child": "project_gm_seasons",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (stats_source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_source_identity_policies_id_fkey",
+        "child": "project_gm_source_identity_policies",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_squad_depth_entries_player_id_fkey",
+        "child": "project_gm_squad_depth_entries",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_squad_memberships_player_id_fkey",
+        "child": "project_gm_squad_memberships",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_squad_memberships_squad_source_record_id_fkey",
+        "child": "project_gm_squad_memberships",
+        "parent": "project_gm_source_records",
+        "validated": true,
+        "definition": "FOREIGN KEY (squad_source_record_id) REFERENCES project_gm_source_records(id)"
+      },
+      {
+        "name": "project_gm_tactic_roster_player_id_fkey",
+        "child": "project_gm_tactic_roster",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      },
+      {
+        "name": "project_gm_tactical_board_objects_player_id_fkey",
+        "child": "project_gm_tactical_board_objects",
+        "parent": "project_gm_players",
+        "validated": true,
+        "definition": "FOREIGN KEY (player_id) REFERENCES project_gm_players(id)"
+      }
+    ]
+  },
+  "readOnly": "on",
+  "inventory": {
+    "facts": [
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000039",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1999-06-23",
+        "player_id": "PLY_000039",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000039"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000040",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2004-05-29",
+        "player_id": "PLY_000040",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000040"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000041",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1997-01-09",
+        "player_id": "PLY_000041",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000041"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000042",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2006-06-03",
+        "player_id": "PLY_000042",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000042"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000043",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1991-08-02",
+        "player_id": "PLY_000043",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000043"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000044",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1993-01-07",
+        "player_id": "PLY_000044",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000044"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000045",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1992-06-04",
+        "player_id": "PLY_000045",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000045"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000046",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1996-07-19",
+        "player_id": "PLY_000046",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000046"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000047",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1991-06-19",
+        "player_id": "PLY_000047",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000047"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000048",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2006-09-18",
+        "player_id": "PLY_000048",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000048"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000049",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2004-12-27",
+        "player_id": "PLY_000049",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000049"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000050",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2001-11-28",
+        "player_id": "PLY_000050",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000050"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000051",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2006-09-20",
+        "player_id": "PLY_000051",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000051"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000052",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1997-03-07",
+        "player_id": "PLY_000052",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000052"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000053",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2005-06-02",
+        "player_id": "PLY_000053",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000053"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000054",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2003-01-27",
+        "player_id": "PLY_000054",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000054"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000055",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1986-01-19",
+        "player_id": "PLY_000055",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000055"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000056",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2006-03-07",
+        "player_id": "PLY_000056",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000056"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000057",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1999-03-01",
+        "player_id": "PLY_000057",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000057"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000058",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1999-06-23",
+        "player_id": "PLY_000058",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000058"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000059",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1997-12-11",
+        "player_id": "PLY_000059",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000059"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000060",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1992-08-27",
+        "player_id": "PLY_000060",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000060"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000061",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1992-08-20",
+        "player_id": "PLY_000061",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000061"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000062",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2002-01-29",
+        "player_id": "PLY_000062",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000062"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000063",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1995-04-24",
+        "player_id": "PLY_000063",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000063"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000064",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2006-09-03",
+        "player_id": "PLY_000064",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000064"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000065",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2000-06-26",
+        "player_id": "PLY_000065",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000065"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000066",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2001-01-29",
+        "player_id": "PLY_000066",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000066"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000067",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1997-08-23",
+        "player_id": "PLY_000067",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000067"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000068",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1992-03-01",
+        "player_id": "PLY_000068",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000068"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000069",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1997-02-06",
+        "player_id": "PLY_000069",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000069"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000070",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2006-01-06",
+        "player_id": "PLY_000070",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000070"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000071",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1995-05-07",
+        "player_id": "PLY_000071",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000071"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000072",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1996-02-16",
+        "player_id": "PLY_000072",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000072"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000073",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1998-09-04",
+        "player_id": "PLY_000073",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000073"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000074",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1997-08-03",
+        "player_id": "PLY_000074",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000074"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_dob_PLY_000075",
+        "field": "dob",
+        "state": "Verified",
+        "value": "2001-02-02",
+        "player_id": "PLY_000075",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000075"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000039",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "VARUTH WONGSOMSAK",
+        "player_id": "PLY_000039",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000039"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000040",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "YOTSAKORN NATTHASIT",
+        "player_id": "PLY_000040",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000040"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000041",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "KARN JORATES",
+        "player_id": "PLY_000041",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000041"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000042",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "RATTAPONG PROMLA",
+        "player_id": "PLY_000042",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000042"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000043",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "NOPPANON KOTCHPALAYUK",
+        "player_id": "PLY_000043",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000043"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000044",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "SOMKID CHAMNARNSILP",
+        "player_id": "PLY_000044",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000044"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000045",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "NARONGRIT BOONSUK",
+        "player_id": "PLY_000045",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000045"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000046",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "SUPRAVEE MIPRATHANG",
+        "player_id": "PLY_000046",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000046"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000047",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "PHARANYU UPALA",
+        "player_id": "PLY_000047",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000047"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000048",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "KRITHAWU SODACHAN",
+        "player_id": "PLY_000048",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000048"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000049",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "GORAWIT WONGKRAI",
+        "player_id": "PLY_000049",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000049"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000050",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "THITIKIT SAMERJAI",
+        "player_id": "PLY_000050",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000050"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000051",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "JIRAPONG PUNGVIRAVONG",
+        "player_id": "PLY_000051",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000051"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000052",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "THAMMAYUT RAKBUN",
+        "player_id": "PLY_000052",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000052"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000053",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "JONAH NATAN DUCHOWNY",
+        "player_id": "PLY_000053",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000053"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000054",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "NAVAPAN THIANCHAI",
+        "player_id": "PLY_000054",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000054"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000055",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "TANED BENYAPAD",
+        "player_id": "PLY_000055",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000055"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000056",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "CHANOTHAI KONGMENG",
+        "player_id": "PLY_000056",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000056"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000057",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "APHIWAT HANCHAI",
+        "player_id": "PLY_000057",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000057"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000058",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "THANAKORN JAIPET",
+        "player_id": "PLY_000058",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000058"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000059",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "DECHA MOOHUMMARD",
+        "player_id": "PLY_000059",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000059"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000060",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "PONGSIL TANA",
+        "player_id": "PLY_000060",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000060"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000061",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "PONGSAKORN TAKUM",
+        "player_id": "PLY_000061",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000061"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000062",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "NIPHITPON HADCHAN",
+        "player_id": "PLY_000062",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000062"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000063",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "EKKALARP HANPANICHKIJ",
+        "player_id": "PLY_000063",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000063"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000064",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "CHAIYASIT POPOON",
+        "player_id": "PLY_000064",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000064"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000065",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "KIADTIPHON UDOM",
+        "player_id": "PLY_000065",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000065"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000066",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "CHATTARIN PATEETIN",
+        "player_id": "PLY_000066",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000066"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000067",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "WARUTH BUNSUK",
+        "player_id": "PLY_000067",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000067"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000068",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "ARTIT PHIRABAN",
+        "player_id": "PLY_000068",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000068"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000069",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "SIWAKORN SANGWONG",
+        "player_id": "PLY_000069",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000069"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000070",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "JETNIPIT POMPA",
+        "player_id": "PLY_000070",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000070"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000071",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "ARTIT PROMKUN",
+        "player_id": "PLY_000071",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000071"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000072",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "AMNART PAMORNPRASERT",
+        "player_id": "PLY_000072",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000072"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000073",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "ADISAK NARATTHO",
+        "player_id": "PLY_000073",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000073"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000074",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "TAKDANAI KLOMKLIENG",
+        "player_id": "PLY_000074",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000074"
+      },
+      {
+        "id": "FACT_PIPE03_BILINGUAL_officialName_PLY_000075",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "Kittisak Phutchan",
+        "player_id": "PLY_000075",
+        "observation_id": "OBS_PIPE03_BILINGUAL_EN_PLY_000075"
+      },
+      {
+        "id": "FACT_PIPE03_DOB_PLY_000031",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1990-12-09",
+        "player_id": "PLY_000031",
+        "observation_id": "OBS_PIPE03_PLY_000031"
+      },
+      {
+        "id": "FACT_PIPE03_DOB_PLY_000032",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1999-03-15",
+        "player_id": "PLY_000032",
+        "observation_id": "OBS_PIPE03_PLY_000032"
+      },
+      {
+        "id": "FACT_PIPE03_DOB_PLY_000033",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1988-02-05",
+        "player_id": "PLY_000033",
+        "observation_id": "OBS_PIPE03_PLY_000033"
+      },
+      {
+        "id": "FACT_PIPE03_DOB_PLY_000034",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1986-02-19",
+        "player_id": "PLY_000034",
+        "observation_id": "OBS_PIPE03_PLY_000034"
+      },
+      {
+        "id": "FACT_PIPE03_DOB_PLY_000035",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1990-06-05",
+        "player_id": "PLY_000035",
+        "observation_id": "OBS_PIPE03_PLY_000035"
+      },
+      {
+        "id": "FACT_PIPE03_DOB_PLY_000036",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1997-05-31",
+        "player_id": "PLY_000036",
+        "observation_id": "OBS_PIPE03_PLY_000036"
+      },
+      {
+        "id": "FACT_PIPE03_DOB_PLY_000037",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1993-10-08",
+        "player_id": "PLY_000037",
+        "observation_id": "OBS_PIPE03_PLY_000037"
+      },
+      {
+        "id": "FACT_PIPE03_DOB_PLY_000038",
+        "field": "dob",
+        "state": "Verified",
+        "value": "1995-10-26",
+        "player_id": "PLY_000038",
+        "observation_id": "OBS_PIPE03_PLY_000038"
+      },
+      {
+        "id": "FACT_PIPE03_NAME_PLY_000031",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+        "player_id": "PLY_000031",
+        "observation_id": "OBS_PIPE03_PLY_000031"
+      },
+      {
+        "id": "FACT_PIPE03_NAME_PLY_000032",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "MERITAN SHABANI",
+        "player_id": "PLY_000032",
+        "observation_id": "OBS_PIPE03_PLY_000032"
+      },
+      {
+        "id": "FACT_PIPE03_NAME_PLY_000033",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "TIAGO OLIVEIRA DE SOUZA",
+        "player_id": "PLY_000033",
+        "observation_id": "OBS_PIPE03_PLY_000033"
+      },
+      {
+        "id": "FACT_PIPE03_NAME_PLY_000034",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "ANDRE LUIS LEITE",
+        "player_id": "PLY_000034",
+        "observation_id": "OBS_PIPE03_PLY_000034"
+      },
+      {
+        "id": "FACT_PIPE03_NAME_PLY_000035",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "KENTO NAGASAKI",
+        "player_id": "PLY_000035",
+        "observation_id": "OBS_PIPE03_PLY_000035"
+      },
+      {
+        "id": "FACT_PIPE03_NAME_PLY_000036",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "KAINA NUNES DA SILVA AMARANTE",
+        "player_id": "PLY_000036",
+        "observation_id": "OBS_PIPE03_PLY_000036"
+      },
+      {
+        "id": "FACT_PIPE03_NAME_PLY_000037",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "TAKU ITO",
+        "player_id": "PLY_000037",
+        "observation_id": "OBS_PIPE03_PLY_000037"
+      },
+      {
+        "id": "FACT_PIPE03_NAME_PLY_000038",
+        "field": "officialName",
+        "state": "Verified",
+        "value": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+        "player_id": "PLY_000038",
+        "observation_id": "OBS_PIPE03_PLY_000038"
+      }
+    ],
+    "people": [
+      {
+        "id": "PLY_000001",
+        "name": "Anipong Kijkam",
+        "full_name": "Anipong Kijkam",
+        "height_cm": 188,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "1999-09-06",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000002",
+        "name": "Chawin Chumthong",
+        "full_name": "Chawin Chumthong",
+        "height_cm": 180,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2009-01-16",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000003",
+        "name": "Suriya Mahasarn",
+        "full_name": "Suriya Mahasarn",
+        "height_cm": 183,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2006-10-17",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000004",
+        "name": "Thanachai Nathanakool",
+        "full_name": "Thanachai Nathanakool",
+        "height_cm": 180,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2003-01-19",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000005",
+        "name": "Jeferson Sousa",
+        "full_name": "Jeferson Sousa",
+        "height_cm": 191,
+        "photo_url": null,
+        "nationality": "Brazil",
+        "date_of_birth": "1995-11-24",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000006",
+        "name": "Anaphat Nakngam",
+        "full_name": "Anaphat Nakngam",
+        "height_cm": 175,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2004-07-09",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000007",
+        "name": "Kittisak Dangsakul",
+        "full_name": "Kittisak Dangsakul",
+        "height_cm": 173,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2005-10-14",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000008",
+        "name": "Thanakon Sathanpong",
+        "full_name": "Thanakon Sathanpong",
+        "height_cm": 185,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "1998-06-12",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000009",
+        "name": "Worabhop Pongsuwan",
+        "full_name": "Worabhop Pongsuwan",
+        "height_cm": 175,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "1997-02-23",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000010",
+        "name": "Thanakorn Singkhokkruad",
+        "full_name": "Thanakorn Singkhokkruad",
+        "height_cm": 180,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2003-02-24",
+        "preferred_foot": "Left",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000011",
+        "name": "Saphon Noiwong",
+        "full_name": "Saphon Noiwong",
+        "height_cm": 178,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2005-09-07",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000012",
+        "name": "Eakaphat Jaenooduang",
+        "full_name": "Eakaphat Jaenooduang",
+        "height_cm": 180,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2006-04-09",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000013",
+        "name": "Patcharapol Inthanee",
+        "full_name": "Patcharapol Inthanee",
+        "height_cm": 178,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "1998-10-12",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000014",
+        "name": "Apichorn Kraiyawong",
+        "full_name": "Apichorn Kraiyawong",
+        "height_cm": 180,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2004-04-03",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000015",
+        "name": "Hemmaras Phummarin",
+        "full_name": "Hemmaras Phummarin",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": null,
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000016",
+        "name": "Dechrit Chotichutipaisan",
+        "full_name": "Dechrit Chotichutipaisan",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": null,
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000017",
+        "name": "Sattawas Leela",
+        "full_name": "Sattawas Leela",
+        "height_cm": 173,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2003-02-17",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000018",
+        "name": "Theerapat Kaewphung",
+        "full_name": "Theerapat Kaewphung",
+        "height_cm": 173,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2000-12-26",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000019",
+        "name": "Nakarin Woochueku",
+        "full_name": "Nakarin Woochueku",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2005-04-14",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000020",
+        "name": "Issamaain Yaprajan",
+        "full_name": "Issamaain Yaprajan",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": null,
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000021",
+        "name": "Jirattikan Vapilai",
+        "full_name": "Jirattikan Vapilai",
+        "height_cm": 170,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "1997-11-23",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000022",
+        "name": "Apidet Janngam",
+        "full_name": "Apidet Janngam",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2002-03-10",
+        "preferred_foot": "Left",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000023",
+        "name": "Siam Yapp",
+        "full_name": "Siam Yapp",
+        "height_cm": 180,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2004-05-27",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": "England"
+      },
+      {
+        "id": "PLY_000024",
+        "name": "Kei Sano",
+        "full_name": "Kei Sano",
+        "height_cm": 173,
+        "photo_url": null,
+        "nationality": "Japan",
+        "date_of_birth": "1992-04-03",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000025",
+        "name": "Sirawat Kaewmaneewan",
+        "full_name": "Sirawat Kaewmaneewan",
+        "height_cm": 175,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2005-11-03",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000026",
+        "name": "Pedro Henrique",
+        "full_name": "Pedro Henrique",
+        "height_cm": 183,
+        "photo_url": null,
+        "nationality": "Timor-Leste",
+        "date_of_birth": "1992-01-17",
+        "preferred_foot": "Left",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": "Brazil"
+      },
+      {
+        "id": "PLY_000027",
+        "name": "Valdo",
+        "full_name": "Valdo",
+        "height_cm": 183,
+        "photo_url": null,
+        "nationality": "Brazil",
+        "date_of_birth": "1988-02-08",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000028",
+        "name": "Washington Brandao",
+        "full_name": "Washington Brandao",
+        "height_cm": 183,
+        "photo_url": null,
+        "nationality": "Brazil",
+        "date_of_birth": "1990-08-18",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000029",
+        "name": "Khemachart Sukto",
+        "full_name": "Khemachart Sukto",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": null,
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000030",
+        "name": "Thanakrit Tondee",
+        "full_name": "Thanakrit Tondee",
+        "height_cm": 178,
+        "photo_url": null,
+        "nationality": "Thailand",
+        "date_of_birth": "2007-11-02",
+        "preferred_foot": "Right",
+        "last_updated_at": "2026-08-25T17:00:00+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000031",
+        "name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+        "full_name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1990-12-09",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-26T22:23:00.800025+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000032",
+        "name": "MERITAN SHABANI",
+        "full_name": "MERITAN SHABANI",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1999-03-15",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-26T22:23:00.800025+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000033",
+        "name": "TIAGO OLIVEIRA DE SOUZA",
+        "full_name": "TIAGO OLIVEIRA DE SOUZA",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1988-02-05",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-26T22:23:00.800025+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000034",
+        "name": "ANDRE LUIS LEITE",
+        "full_name": "ANDRE LUIS LEITE",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1986-02-19",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-26T22:23:00.800025+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000035",
+        "name": "KENTO NAGASAKI",
+        "full_name": "KENTO NAGASAKI",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1990-06-05",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-26T22:23:00.800025+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000036",
+        "name": "KAINA NUNES DA SILVA AMARANTE",
+        "full_name": "KAINA NUNES DA SILVA AMARANTE",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1997-05-31",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-26T22:23:00.800025+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000037",
+        "name": "TAKU ITO",
+        "full_name": "TAKU ITO",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1993-10-08",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-26T22:23:00.800025+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000038",
+        "name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+        "full_name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1995-10-26",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-26T22:23:00.800025+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000039",
+        "name": "VARUTH WONGSOMSAK",
+        "full_name": "VARUTH WONGSOMSAK",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1999-06-23",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000040",
+        "name": "YOTSAKORN NATTHASIT",
+        "full_name": "YOTSAKORN NATTHASIT",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2004-05-29",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000041",
+        "name": "KARN JORATES",
+        "full_name": "KARN JORATES",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1997-01-09",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000042",
+        "name": "RATTAPONG PROMLA",
+        "full_name": "RATTAPONG PROMLA",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2006-06-03",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000043",
+        "name": "NOPPANON KOTCHPALAYUK",
+        "full_name": "NOPPANON KOTCHPALAYUK",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1991-08-02",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000044",
+        "name": "SOMKID CHAMNARNSILP",
+        "full_name": "SOMKID CHAMNARNSILP",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1993-01-07",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000045",
+        "name": "NARONGRIT BOONSUK",
+        "full_name": "NARONGRIT BOONSUK",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1992-06-04",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000046",
+        "name": "SUPRAVEE MIPRATHANG",
+        "full_name": "SUPRAVEE MIPRATHANG",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1996-07-19",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000047",
+        "name": "PHARANYU UPALA",
+        "full_name": "PHARANYU UPALA",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1991-06-19",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000048",
+        "name": "KRITHAWU SODACHAN",
+        "full_name": "KRITHAWU SODACHAN",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2006-09-18",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000049",
+        "name": "GORAWIT WONGKRAI",
+        "full_name": "GORAWIT WONGKRAI",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2004-12-27",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000050",
+        "name": "THITIKIT SAMERJAI",
+        "full_name": "THITIKIT SAMERJAI",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2001-11-28",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000051",
+        "name": "JIRAPONG PUNGVIRAVONG",
+        "full_name": "JIRAPONG PUNGVIRAVONG",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2006-09-20",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000052",
+        "name": "THAMMAYUT RAKBUN",
+        "full_name": "THAMMAYUT RAKBUN",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1997-03-07",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000053",
+        "name": "JONAH NATAN DUCHOWNY",
+        "full_name": "JONAH NATAN DUCHOWNY",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2005-06-02",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000054",
+        "name": "NAVAPAN THIANCHAI",
+        "full_name": "NAVAPAN THIANCHAI",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2003-01-27",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000055",
+        "name": "TANED BENYAPAD",
+        "full_name": "TANED BENYAPAD",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1986-01-19",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000056",
+        "name": "CHANOTHAI KONGMENG",
+        "full_name": "CHANOTHAI KONGMENG",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2006-03-07",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000057",
+        "name": "APHIWAT HANCHAI",
+        "full_name": "APHIWAT HANCHAI",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1999-03-01",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000058",
+        "name": "THANAKORN JAIPET",
+        "full_name": "THANAKORN JAIPET",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1999-06-23",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000059",
+        "name": "DECHA MOOHUMMARD",
+        "full_name": "DECHA MOOHUMMARD",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1997-12-11",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000060",
+        "name": "PONGSIL TANA",
+        "full_name": "PONGSIL TANA",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1992-08-27",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000061",
+        "name": "PONGSAKORN TAKUM",
+        "full_name": "PONGSAKORN TAKUM",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1992-08-20",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000062",
+        "name": "NIPHITPON HADCHAN",
+        "full_name": "NIPHITPON HADCHAN",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2002-01-29",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000063",
+        "name": "EKKALARP HANPANICHKIJ",
+        "full_name": "EKKALARP HANPANICHKIJ",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1995-04-24",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000064",
+        "name": "CHAIYASIT POPOON",
+        "full_name": "CHAIYASIT POPOON",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2006-09-03",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000065",
+        "name": "KIADTIPHON UDOM",
+        "full_name": "KIADTIPHON UDOM",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2000-06-26",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000066",
+        "name": "CHATTARIN PATEETIN",
+        "full_name": "CHATTARIN PATEETIN",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2001-01-29",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000067",
+        "name": "WARUTH BUNSUK",
+        "full_name": "WARUTH BUNSUK",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1997-08-23",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000068",
+        "name": "ARTIT PHIRABAN",
+        "full_name": "ARTIT PHIRABAN",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1992-03-01",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000069",
+        "name": "SIWAKORN SANGWONG",
+        "full_name": "SIWAKORN SANGWONG",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1997-02-06",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000070",
+        "name": "JETNIPIT POMPA",
+        "full_name": "JETNIPIT POMPA",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2006-01-06",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000071",
+        "name": "ARTIT PROMKUN",
+        "full_name": "ARTIT PROMKUN",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1995-05-07",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000072",
+        "name": "AMNART PAMORNPRASERT",
+        "full_name": "AMNART PAMORNPRASERT",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1996-02-16",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000073",
+        "name": "ADISAK NARATTHO",
+        "full_name": "ADISAK NARATTHO",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1998-09-04",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000074",
+        "name": "TAKDANAI KLOMKLIENG",
+        "full_name": "TAKDANAI KLOMKLIENG",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "1997-08-03",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      },
+      {
+        "id": "PLY_000075",
+        "name": "Kittisak Phutchan",
+        "full_name": "Kittisak Phutchan",
+        "height_cm": null,
+        "photo_url": null,
+        "nationality": null,
+        "date_of_birth": "2001-02-02",
+        "preferred_foot": null,
+        "last_updated_at": "2026-09-29T05:56:12.578917+00:00",
+        "second_nationality": null
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "Apichon Kraiyawong",
+        "ordinal": 0,
+        "player_id": "PLY_000014"
+      },
+      {
+        "alias": "Issamain Yaprajan",
+        "ordinal": 0,
+        "player_id": "PLY_000020"
+      },
+      {
+        "alias": "Jirattikal Vapilai",
+        "ordinal": 0,
+        "player_id": "PLY_000021"
+      },
+      {
+        "alias": "Raul",
+        "ordinal": 1,
+        "player_id": "PLY_000006"
+      },
+      {
+        "alias": "Sphon Noiwong",
+        "ordinal": 0,
+        "player_id": "PLY_000011"
+      },
+      {
+        "alias": "Sunday",
+        "ordinal": 0,
+        "player_id": "PLY_000012"
+      },
+      {
+        "alias": "Thanakrit Thondee",
+        "ordinal": 0,
+        "player_id": "PLY_000030"
+      },
+      {
+        "alias": "Title",
+        "ordinal": 0,
+        "player_id": "PLY_000025"
+      },
+      {
+        "alias": "Washington Brandao dos Santos",
+        "ordinal": 0,
+        "player_id": "PLY_000028"
+      },
+      {
+        "alias": "Woraphop Pongsuwan",
+        "ordinal": 0,
+        "player_id": "PLY_000009"
+      },
+      {
+        "alias": "เดชฤทธิ์ โชติชุติไพศาล",
+        "ordinal": 0,
+        "player_id": "PLY_000016"
+      },
+      {
+        "alias": "ธนกฤต ทนดี",
+        "ordinal": 1,
+        "player_id": "PLY_000030"
+      },
+      {
+        "alias": "ศิรวัฒน์ แก้วมณีวรรณ",
+        "ordinal": 1,
+        "player_id": "PLY_000025"
+      },
+      {
+        "alias": "สพล น้อยวงษ์",
+        "ordinal": 1,
+        "player_id": "PLY_000011"
+      },
+      {
+        "alias": "สุริยา มหาศาล",
+        "ordinal": 0,
+        "player_id": "PLY_000003"
+      },
+      {
+        "alias": "อภิชน ไกรยะวงษ์",
+        "ordinal": 1,
+        "player_id": "PLY_000014"
+      },
+      {
+        "alias": "อาณาภัทร นาคงาม",
+        "ordinal": 0,
+        "player_id": "PLY_000006"
+      }
+    ],
+    "observations": [
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000039",
+        "state": "Verified",
+        "player_id": "PLY_000039",
+        "reference": "match35:home:1",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "VARUTH WONGSOMSAK",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000040",
+        "state": "Verified",
+        "player_id": "PLY_000040",
+        "reference": "match35:home:6",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "YOTSAKORN NATTHASIT",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000041",
+        "state": "Verified",
+        "player_id": "PLY_000041",
+        "reference": "match35:home:7",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "KARN JORATES",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000042",
+        "state": "Verified",
+        "player_id": "PLY_000042",
+        "reference": "match35:home:11",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "RATTAPONG PROMLA",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000043",
+        "state": "Verified",
+        "player_id": "PLY_000043",
+        "reference": "match35:home:15",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "NOPPANON KOTCHPALAYUK",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000044",
+        "state": "Verified",
+        "player_id": "PLY_000044",
+        "reference": "match35:home:23",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "SOMKID CHAMNARNSILP",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000045",
+        "state": "Verified",
+        "player_id": "PLY_000045",
+        "reference": "match35:home:34",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "NARONGRIT BOONSUK",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000046",
+        "state": "Verified",
+        "player_id": "PLY_000046",
+        "reference": "match35:home:39",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "SUPRAVEE MIPRATHANG",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000047",
+        "state": "Verified",
+        "player_id": "PLY_000047",
+        "reference": "match35:home:4",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "PHARANYU UPALA",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000048",
+        "state": "Verified",
+        "player_id": "PLY_000048",
+        "reference": "match35:home:14",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "KRITHAWU SODACHAN",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000049",
+        "state": "Verified",
+        "player_id": "PLY_000049",
+        "reference": "match35:home:17",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "GORAWIT WONGKRAI",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000050",
+        "state": "Verified",
+        "player_id": "PLY_000050",
+        "reference": "match35:home:19",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "THITIKIT SAMERJAI",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000051",
+        "state": "Verified",
+        "player_id": "PLY_000051",
+        "reference": "match35:home:20",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "JIRAPONG PUNGVIRAVONG",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000052",
+        "state": "Verified",
+        "player_id": "PLY_000052",
+        "reference": "match35:home:22",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "THAMMAYUT RAKBUN",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000053",
+        "state": "Verified",
+        "player_id": "PLY_000053",
+        "reference": "match35:home:24",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "JONAH NATAN DUCHOWNY",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000054",
+        "state": "Verified",
+        "player_id": "PLY_000054",
+        "reference": "match35:home:27",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "NAVAPAN THIANCHAI",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000055",
+        "state": "Verified",
+        "player_id": "PLY_000055",
+        "reference": "match35:home:36",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "TANED BENYAPAD",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000056",
+        "state": "Verified",
+        "player_id": "PLY_000056",
+        "reference": "match35:home:89",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "CHANOTHAI KONGMENG",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000057",
+        "state": "Verified",
+        "player_id": "PLY_000057",
+        "reference": "match35:home:95",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "APHIWAT HANCHAI",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000058",
+        "state": "Verified",
+        "player_id": "PLY_000058",
+        "reference": "match35:away:5",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "THANAKORN JAIPET",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000059",
+        "state": "Verified",
+        "player_id": "PLY_000059",
+        "reference": "match35:away:14",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "DECHA MOOHUMMARD",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000060",
+        "state": "Verified",
+        "player_id": "PLY_000060",
+        "reference": "match35:away:22",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "PONGSIL TANA",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000061",
+        "state": "Verified",
+        "player_id": "PLY_000061",
+        "reference": "match35:away:23",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "PONGSAKORN TAKUM",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000062",
+        "state": "Verified",
+        "player_id": "PLY_000062",
+        "reference": "match35:away:29",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "NIPHITPON HADCHAN",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000063",
+        "state": "Verified",
+        "player_id": "PLY_000063",
+        "reference": "match35:away:37",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "EKKALARP HANPANICHKIJ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000064",
+        "state": "Verified",
+        "player_id": "PLY_000064",
+        "reference": "match35:away:49",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "CHAIYASIT POPOON",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000065",
+        "state": "Verified",
+        "player_id": "PLY_000065",
+        "reference": "match35:away:93",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "KIADTIPHON UDOM",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000066",
+        "state": "Verified",
+        "player_id": "PLY_000066",
+        "reference": "match35:away:6",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "CHATTARIN PATEETIN",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000067",
+        "state": "Verified",
+        "player_id": "PLY_000067",
+        "reference": "match35:away:8",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "WARUTH BUNSUK",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000068",
+        "state": "Verified",
+        "player_id": "PLY_000068",
+        "reference": "match35:away:19",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ARTIT PHIRABAN",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000069",
+        "state": "Verified",
+        "player_id": "PLY_000069",
+        "reference": "match35:away:24",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "SIWAKORN SANGWONG",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000070",
+        "state": "Verified",
+        "player_id": "PLY_000070",
+        "reference": "match35:away:25",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "JETNIPIT POMPA",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000071",
+        "state": "Verified",
+        "player_id": "PLY_000071",
+        "reference": "match35:away:27",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ARTIT PROMKUN",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000072",
+        "state": "Verified",
+        "player_id": "PLY_000072",
+        "reference": "match35:away:28",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "AMNART PAMORNPRASERT",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000073",
+        "state": "Verified",
+        "player_id": "PLY_000073",
+        "reference": "match35:away:30",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ADISAK NARATTHO",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000074",
+        "state": "Verified",
+        "player_id": "PLY_000074",
+        "reference": "match35:away:42",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "TAKDANAI KLOMKLIENG",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000075",
+        "state": "Verified",
+        "player_id": "PLY_000075",
+        "reference": "match35:away:77",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "Kittisak Phutchan",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000039",
+        "state": "Verified",
+        "player_id": "PLY_000039",
+        "reference": "match35:home:1",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "วรุฒ วงค์สมศักดิ์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000040",
+        "state": "Verified",
+        "player_id": "PLY_000040",
+        "reference": "match35:home:6",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ยศกร นาถสิทธิ์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000041",
+        "state": "Verified",
+        "player_id": "PLY_000041",
+        "reference": "match35:home:7",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "กานต์ จรเทศ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000042",
+        "state": "Verified",
+        "player_id": "PLY_000042",
+        "reference": "match35:home:11",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "รัฐพงศ์ พรมลา",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000043",
+        "state": "Verified",
+        "player_id": "PLY_000043",
+        "reference": "match35:home:15",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "นพนนท์ คชพลายุกต์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000044",
+        "state": "Verified",
+        "player_id": "PLY_000044",
+        "reference": "match35:home:23",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "สมคิด ชํานาญศิลป์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000045",
+        "state": "Verified",
+        "player_id": "PLY_000045",
+        "reference": "match35:home:34",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "นรงฤทธิ์ บุญสุข",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000046",
+        "state": "Verified",
+        "player_id": "PLY_000046",
+        "reference": "match35:home:39",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "สุประวีณ์ มีประทัง",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000047",
+        "state": "Verified",
+        "player_id": "PLY_000047",
+        "reference": "match35:home:4",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ภรัณยู อุปละ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000048",
+        "state": "Verified",
+        "player_id": "PLY_000048",
+        "reference": "match35:home:14",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "กรีฑาวุธ โสดาจันทร์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000049",
+        "state": "Verified",
+        "player_id": "PLY_000049",
+        "reference": "match35:home:17",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "กรวิชญ์ วงไกร",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000050",
+        "state": "Verified",
+        "player_id": "PLY_000050",
+        "reference": "match35:home:19",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ฐิติกิตต์ เสมอใจ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000051",
+        "state": "Verified",
+        "player_id": "PLY_000051",
+        "reference": "match35:home:20",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "จิระพงษ์ พึ่งวีระวงศ์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000052",
+        "state": "Verified",
+        "player_id": "PLY_000052",
+        "reference": "match35:home:22",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ธรรมยุต รักบุญ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000053",
+        "state": "Verified",
+        "player_id": "PLY_000053",
+        "reference": "match35:home:24",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "โจนา นาธาร ดูโชว์นี่",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000054",
+        "state": "Verified",
+        "player_id": "PLY_000054",
+        "reference": "match35:home:27",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "นวพรรษ เทียนไชย",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000055",
+        "state": "Verified",
+        "player_id": "PLY_000055",
+        "reference": "match35:home:36",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ธเนศ เบญพาด",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000056",
+        "state": "Verified",
+        "player_id": "PLY_000056",
+        "reference": "match35:home:89",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ชโนทัย คงเหม็ง",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000057",
+        "state": "Verified",
+        "player_id": "PLY_000057",
+        "reference": "match35:home:95",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "อภิวัฒน์ หารใจ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000058",
+        "state": "Verified",
+        "player_id": "PLY_000058",
+        "reference": "match35:away:5",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ธณกร ใจเพชร",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000059",
+        "state": "Verified",
+        "player_id": "PLY_000059",
+        "reference": "match35:away:14",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "เดชา มูฮัมหมัด",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000060",
+        "state": "Verified",
+        "player_id": "PLY_000060",
+        "reference": "match35:away:22",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "พงศ์ศิลป์ ทานา",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000061",
+        "state": "Verified",
+        "player_id": "PLY_000061",
+        "reference": "match35:away:23",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "พงศกร ตาคํา",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000062",
+        "state": "Verified",
+        "player_id": "PLY_000062",
+        "reference": "match35:away:29",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "นิพิฐพนธ์ หาดจันทร์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000063",
+        "state": "Verified",
+        "player_id": "PLY_000063",
+        "reference": "match35:away:37",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "เอกลาภ หาญพานิชกิจ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000064",
+        "state": "Verified",
+        "player_id": "PLY_000064",
+        "reference": "match35:away:49",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ชัยสิทธิ์ เพาะพูล",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000065",
+        "state": "Verified",
+        "player_id": "PLY_000065",
+        "reference": "match35:away:93",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "เกียรติพล อุดม",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000066",
+        "state": "Verified",
+        "player_id": "PLY_000066",
+        "reference": "match35:away:6",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ฉัตริน พาทีทิน",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000067",
+        "state": "Verified",
+        "player_id": "PLY_000067",
+        "reference": "match35:away:8",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "วรุฒน์ บุญสุข",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000068",
+        "state": "Verified",
+        "player_id": "PLY_000068",
+        "reference": "match35:away:19",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "อาทิตย์ ภีระบรรณ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000069",
+        "state": "Verified",
+        "player_id": "PLY_000069",
+        "reference": "match35:away:24",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ศิวกร แสงวงศ์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000070",
+        "state": "Verified",
+        "player_id": "PLY_000070",
+        "reference": "match35:away:25",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "เจตนิพิฐ ป้อมภา",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000071",
+        "state": "Verified",
+        "player_id": "PLY_000071",
+        "reference": "match35:away:27",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "อาทิตย์ พรหมขันธ์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000072",
+        "state": "Verified",
+        "player_id": "PLY_000072",
+        "reference": "match35:away:28",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "อํานาจ ภมรประเสริฐ",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000073",
+        "state": "Verified",
+        "player_id": "PLY_000073",
+        "reference": "match35:away:30",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "อดิศักดิ์ นารัตน์โท",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000074",
+        "state": "Verified",
+        "player_id": "PLY_000074",
+        "reference": "match35:away:42",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ทักดนัย กลมเกลี้ยง",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000075",
+        "state": "Verified",
+        "player_id": "PLY_000075",
+        "reference": "match35:away:77",
+        "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "observed_at": "2026-09-29T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "กิตติศักดิ์ พุฒจันทร์",
+        "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_PLY_000031",
+        "state": "Verified",
+        "player_id": "PLY_000031",
+        "reference": "match35:home:5",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-27T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+        "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_PLY_000032",
+        "state": "Verified",
+        "player_id": "PLY_000032",
+        "reference": "match35:home:10",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-27T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "MERITAN SHABANI",
+        "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_PLY_000033",
+        "state": "Verified",
+        "player_id": "PLY_000033",
+        "reference": "match35:home:70",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-27T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "TIAGO OLIVEIRA DE SOUZA",
+        "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_PLY_000034",
+        "state": "Verified",
+        "player_id": "PLY_000034",
+        "reference": "match35:home:77",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-27T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ANDRE LUIS LEITE",
+        "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_PLY_000035",
+        "state": "Verified",
+        "player_id": "PLY_000035",
+        "reference": "match35:away:7",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-27T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "KENTO NAGASAKI",
+        "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_PLY_000036",
+        "state": "Verified",
+        "player_id": "PLY_000036",
+        "reference": "match35:away:9",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-27T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "KAINA NUNES DA SILVA AMARANTE",
+        "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_PLY_000037",
+        "state": "Verified",
+        "player_id": "PLY_000037",
+        "reference": "match35:away:10",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-27T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "TAKU ITO",
+        "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+        "source_player_id": null
+      },
+      {
+        "id": "OBS_PIPE03_PLY_000038",
+        "state": "Verified",
+        "player_id": "PLY_000038",
+        "reference": "match35:away:95",
+        "source_id": "SRC_PIPE03_MATCH35",
+        "observed_at": "2026-09-27T00:00:00+00:00",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+        "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+        "source_player_id": null
+      }
+    ],
+    "aliasEvidence": [],
+    "sourceRecords": [
+      {
+        "id": "SRC_ENG006_001",
+        "source_url": "https://www.facebook.com/policeterofc/photos/1456860799808920/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_002",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1453330850161915/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_003",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1456670246494642/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_004",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1457436649751335/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_005",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1457515196410147/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_006",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1457592783069055/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_007",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1458498006311866/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_008",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1461205222707811/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_009",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1461319492696384/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_010",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1462769865884680/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_011",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1466883165473350/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_012",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1468424918652508/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_013",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1474850068009993/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_014",
+        "source_url": "https://www.facebook.com/policeterofc/posts/1476498091178524/",
+        "source_name": "Police Tero FC Official",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG006_015",
+        "source_url": "https://www.transfermarkt.us/police-tero-fc/kader/verein/6726/saison_id/2026/plus/1",
+        "source_name": "Transfermarkt",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "PublicFact"
+      },
+      {
+        "id": "SRC_ENG006_016",
+        "source_url": "https://www.transfermarkt.us/police-tero-fc/kader/verein/6726/saison_id/2026/plus/1",
+        "source_name": "Transfermarkt — Police Tero FC 2026/27",
+        "retrieved_at": "2026-08-25T17:00:00+00:00",
+        "data_category": "PublicFact"
+      },
+      {
+        "id": "SRC_ENG008_001",
+        "source_url": "https://thaileague.co.th/v1/news-index/%E0%B9%80%E0%B8%9B%E0%B8%94%E0%B8%AB%E0%B8%A7%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%94-%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-%E0%B8%9A%E0%B8%81-%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%94%E0%B8%95%E0%B8%96-%E0%B8%A8%E0%B8%81%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%94-%E0%B8%8B%E0%B8%A5%E0%B9%84%E0%B8%9F%E0%B8%A7-%E0%B8%A5%E0%B8%81%E0%B8%AA%E0%B8%AD%E0%B8%87-202627-%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9B%E0%B8%90%E0%B8%A1-%E0%B8%9B%E0%B8%B0%E0%B8%97%E0%B8%B0-%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%8A-%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99-%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%95%E0%B8%A7%E0%B8%94%E0%B8%84%E0%B8%A1-%E0%B8%9E%E0%B8%97-%E0%B8%AA%E0%B8%95%E0%B8%A5-%E0%B8%9A%E0%B8%81%E0%B9%81%E0%B8%A1%E0%B8%95%E0%B8%8A%E0%B8%A7%E0%B8%84%E0%B9%81%E0%B8%A3%E0%B8%81/",
+        "source_name": "Thai League — 2026/27 fixture announcement",
+        "retrieved_at": "2026-09-04T00:00:00+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG013_T1",
+        "source_url": "https://thaileague.co.th/v1/news-index/%E0%B8%9B%E0%B8%95%E0%B8%95%E0%B8%B2%E0%B8%99-%E0%B9%80%E0%B8%9B%E0%B8%94%E0%B8%AB%E0%B8%A7%E0%B8%A3%E0%B8%9A-%E0%B8%9A%E0%B8%88-%E0%B8%A8%E0%B8%81%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%94-%E0%B8%8B%E0%B9%84%E0%B8%A5%E0%B8%AD%E0%B8%AD%E0%B8%99-%E0%B8%8B%E0%B8%81%E0%B8%AA-%E0%B8%A5%E0%B8%81%E0%B8%AB%E0%B8%99%E0%B8%87-202627-%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%80%E0%B8%81%E0%B8%B2-%E0%B8%9A%E0%B8%A3%E0%B8%A3%E0%B8%A1%E0%B8%A2-%E0%B8%9A%E0%B8%81%E0%B8%A3%E0%B8%87-%E0%B8%AA%E0%B9%82%E0%B8%82%E0%B8%97%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%A9%E0%B9%84%E0%B8%A8%E0%B8%A5-%E0%B8%A3%E0%B8%9A-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B8%AD-%E0%B8%A7%E0%B8%84%E0%B9%81%E0%B8%A3%E0%B8%81/",
+        "source_name": "Thai League 2026/27 T1 announcement",
+        "retrieved_at": "2026-09-07T15:05:19+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG013_T2",
+        "source_url": "https://thaileague.co.th/v1/news-index/%E0%B9%80%E0%B8%9B%E0%B8%94%E0%B8%AB%E0%B8%A7%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%94-%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-%E0%B8%9A%E0%B8%81-%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%94%E0%B8%95%E0%B8%96-%E0%B8%A8%E0%B8%81%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%94-%E0%B8%8B%E0%B8%A5%E0%B9%84%E0%B8%9F%E0%B8%A7-%E0%B8%A5%E0%B8%81%E0%B8%AA%E0%B8%AD%E0%B8%87-202627-%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9B%E0%B8%90%E0%B8%A1-%E0%B8%9B%E0%B8%B0%E0%B8%97%E0%B8%B0-%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%8A-%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99-%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%95%E0%B8%A7%E0%B8%94%E0%B8%84%E0%B8%A1-%E0%B8%9E%E0%B8%97-%E0%B8%AA%E0%B8%95%E0%B8%A5-%E0%B8%9A%E0%B8%81%E0%B9%81%E0%B8%A1%E0%B8%95%E0%B8%8A%E0%B8%A7%E0%B8%84%E0%B9%81%E0%B8%A3%E0%B8%81/",
+        "source_name": "Thai League 2026/27 T2 announcement",
+        "retrieved_at": "2026-09-07T15:05:19+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_ENG013_T3",
+        "source_url": "https://www.fathailand.org/news-detail/elw0q",
+        "source_name": "FA Thailand council decision 10 August 2026",
+        "retrieved_at": "2026-09-07T15:05:19+00:00",
+        "data_category": "VerifiedFact"
+      },
+      {
+        "id": "SRC_PIPE03_E208_META",
+        "source_url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-public/?show_in_public_website=true&season_id=32",
+        "source_name": "Thai League public edition 208 metadata",
+        "retrieved_at": "2026-10-09T22:20:24.898+00:00",
+        "data_category": "PublicFact"
+      },
+      {
+        "id": "SRC_PIPE03_E208_TEAMS",
+        "source_url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "source_name": "Thai League public edition 208 participants",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "data_category": "PublicFact"
+      },
+      {
+        "id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-d2b6e9e4-328c-4aa1-8559-1b8763761a49.pdf",
+        "source_name": "Thai League match 35 bilingual identity review",
+        "retrieved_at": "2026-09-29T00:00:00+00:00",
+        "data_category": "PublicFact"
+      },
+      {
+        "id": "SRC_PIPE03_MATCH35",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-e2556124-3032-4698-ae0e-5a055c48608f.pdf",
+        "source_name": "Thai League report 35 identity review",
+        "retrieved_at": "2026-09-26T00:00:00+00:00",
+        "data_category": "PublicFact"
+      }
+    ],
+    "sourcePolicies": [
+      {
+        "id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+        "rights": "OfficialApproved",
+        "namespace": "thaileague:2026-27:226:35:bilingual-review",
+        "reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; official bilingual documents and season roster reviewed; no redistribution license asserted"
+      },
+      {
+        "id": "SRC_PIPE03_MATCH35",
+        "rights": "OfficialApproved",
+        "namespace": "thaileague:2026-27:226:35:review",
+        "reference": "Owner approved validation pilot; official Starting List visually reviewed 2026-09-27; no redistribution license asserted"
+      }
+    ],
+    "sourceIdentities": []
+  },
+  "isolation": "repeatable read",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "protected": {
+    "clubs": {
+      "md5": "6a5a3a656105dfdc6026d146c5be8bf9",
+      "count": 104
+    },
+    "roles": {
+      "md5": "092895a3f255fa1602e2690c2ced7a44",
+      "count": 16
+    },
+    "users": {
+      "md5": "54048c71d26caf9defd92637efb7df5f",
+      "count": 5
+    },
+    "matches": {
+      "md5": "da48b533593ad6b6d615a3bda19c2d06",
+      "count": 17
+    },
+    "seasons": {
+      "md5": "14e5ec074cac09ca72a9c62931618d46",
+      "count": 1
+    },
+    "tactics": {
+      "md5": "b8988c8149985b3e6609da2b7c32453b",
+      "count": 6
+    },
+    "contracts": {
+      "md5": "0e555d52e64673fa5406b8678eb5f754",
+      "count": 30
+    },
+    "countries": {
+      "md5": "8ec66580a8719eefadf51eea1c5aaef2",
+      "count": 1
+    },
+    "positions": {
+      "md5": "e406c1a1a578c03a2c8827018c68f551",
+      "count": 9
+    },
+    "import_runs": {
+      "md5": "f4a2d9650b618dbb7a79b6290f5b5e72",
+      "count": 1
+    },
+    "permissions": {
+      "md5": "8c3f7931a71095984dafc22b9a091135",
+      "count": 18
+    },
+    "club_aliases": {
+      "md5": "67812327249f196fa329ec02c99090a2",
+      "count": 104
+    },
+    "club_details": {
+      "md5": "235dc19b8f1d07240ee226431fe9f538",
+      "count": 104
+    },
+    "competitions": {
+      "md5": "eaf705c61ed2408f454f006e7be6df34",
+      "count": 3
+    },
+    "tactic_phases": {
+      "md5": "9ce12872a1b2ff5fd4e19e73611fb1b7",
+      "count": 30
+    },
+    "tactic_roster": {
+      "md5": "4f1e12196c28c514d90ec18836ac40df",
+      "count": 120
+    },
+    "ingestion_runs": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "ingestion_items": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "tactical_boards": {
+      "md5": "5fe9ccbb9fe39c376499bbf2048ddb0c",
+      "count": 30
+    },
+    "club_event_links": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "club_memberships": {
+      "md5": "631f58bbb8faa3b1c787ace3c7744118",
+      "count": 3
+    },
+    "football_seasons": {
+      "md5": "bc9a0a6fd120ad130f2151399814a570",
+      "count": 2
+    },
+    "opponent_reports": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "player_positions": {
+      "md5": "4c6f97a51632a449df9917b47d5a4d0d",
+      "count": 30
+    },
+    "role_assignments": {
+      "md5": "010b744ec0fb3c826c45833cdefab27e",
+      "count": 10
+    },
+    "role_permissions": {
+      "md5": "256fc295c1fdbefa0f7a68bc8bc485cd",
+      "count": 35
+    },
+    "scouting_reports": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "edition_audiences": {
+      "md5": "c552267ada1e0e3da5f786fa7a906580",
+      "count": 1
+    },
+    "group_memberships": {
+      "md5": "b5843d92458f37345bac86fb92f4311d",
+      "count": 69
+    },
+    "recruitment_cases": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "squad_memberships": {
+      "md5": "b0a389e70e4f89dd8091a16aa026a222",
+      "count": 30
+    },
+    "training_sessions": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "coaching_documents": {
+      "md5": "5a9ae2b96fc3c7b2ef4f9fc7182110c8",
+      "count": 9
+    },
+    "competition_events": {
+      "md5": "0914af50fb7ca242dd5e9b4499460bef",
+      "count": 11
+    },
+    "competition_groups": {
+      "md5": "fe506a9f5e9cf9e422b075d4a36b2637",
+      "count": 8
+    },
+    "competition_stages": {
+      "md5": "794d15bf15611569aa861483858911a7",
+      "count": 7
+    },
+    "event_report_links": {
+      "md5": "591639337d645551edc310cafc2cf77a",
+      "count": 8
+    },
+    "opponent_knowledge": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "scouting_watchlist": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "squad_depth_charts": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "competition_details": {
+      "md5": "01094b02d4d758e0e53bbf73a34b3630",
+      "count": 3
+    },
+    "competition_seasons": {
+      "md5": "a1590c13dd0db8ab6bf1c6836260faa5",
+      "count": 4
+    },
+    "fixture_import_runs": {
+      "md5": "059dd11077599b4c2f9734d27f0e83b5",
+      "count": 1
+    },
+    "fixture_plan_phases": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "fixture_plan_roster": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "foundation_evidence": {
+      "md5": "17568d2b5e06a51ae0b832d46fee31d2",
+      "count": 125
+    },
+    "squad_depth_entries": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "participant_evidence": {
+      "md5": "40d7727eb558ec2c4b69c7f1a8ccfe02",
+      "count": 120
+    },
+    "scouting_observations": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "tactic_slot_templates": {
+      "md5": "0ca5193217fed42339b17ad33304f86b",
+      "count": 66
+    },
+    "tactical_board_frames": {
+      "md5": "bd2f27b7b8b9e676a800ac127da3ab25",
+      "count": 30
+    },
+    "fixture_tactical_plans": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "ingestion_observations": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "public_match_revisions": {
+      "md5": "a12834dd9cc5ced8b92436a93c36cf7a",
+      "count": 9
+    },
+    "tactical_board_objects": {
+      "md5": "b3681677cc9d70b93f1ede6f500d6285",
+      "count": 330
+    },
+    "training_participation": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "training_session_blocks": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "competition_participants": {
+      "md5": "be8c5b1160fb44ba5cc673b94058f22e",
+      "count": 121
+    },
+    "player_position_evidence": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "public_match_performances": {
+      "md5": "c7602ee2f8db26ca048df616b60f1d75",
+      "count": 195
+    },
+    "football_operations_events": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "player_membership_evidence": {
+      "md5": "d751713988987e9331980363e24189ce",
+      "count": 0
+    },
+    "competition_edition_details": {
+      "md5": "8b0ea51456c865ea072f2e5ae3cf639b",
+      "count": 4
+    },
+    "competition_event_revisions": {
+      "md5": "6d9606dab2a397c05bbcb4784f042462",
+      "count": 11
+    }
+  },
+  "observedAt": "2026-10-11T09:00:55.608Z",
+  "replicationRole": "origin"
+}

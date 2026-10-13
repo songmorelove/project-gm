@@ -1,0 +1,1030 @@
+{
+  "status": "READ_ONLY_CURRENT_PERSON_PUBLICATION_EVIDENCE",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "canImport": false,
+  "writesPerformed": 0,
+  "reports": [
+    {
+      "report": {
+        "away": "Phrae United",
+        "date": "2026-09-20",
+        "home": "PATTAYA UNITED",
+        "venue": "Nong Prue Stadium",
+        "events": [
+          {
+            "out": 5,
+            "side": "home",
+            "type": "substitution",
+            "minute": 25,
+            "player": 4
+          },
+          {
+            "side": "away",
+            "type": "goal",
+            "minute": 26,
+            "player": 29
+          },
+          {
+            "side": "away",
+            "type": "yellow",
+            "minute": 41,
+            "player": 93
+          },
+          {
+            "out": 10,
+            "side": "home",
+            "type": "substitution",
+            "minute": 46,
+            "player": 24
+          },
+          {
+            "out": 9,
+            "side": "away",
+            "type": "substitution",
+            "minute": 46,
+            "player": 6
+          },
+          {
+            "out": 11,
+            "side": "home",
+            "type": "substitution",
+            "minute": 46,
+            "player": 22
+          },
+          {
+            "side": "away",
+            "type": "goal",
+            "minute": 49,
+            "player": 10
+          },
+          {
+            "side": "away",
+            "type": "goal",
+            "minute": 51,
+            "player": 29
+          },
+          {
+            "out": 7,
+            "side": "home",
+            "type": "substitution",
+            "minute": 64,
+            "player": 17
+          },
+          {
+            "side": "home",
+            "type": "yellow",
+            "minute": 65,
+            "player": 17
+          },
+          {
+            "out": 29,
+            "side": "away",
+            "type": "substitution",
+            "minute": 66,
+            "player": 77
+          },
+          {
+            "out": 22,
+            "side": "away",
+            "type": "substitution",
+            "minute": 66,
+            "player": 27
+          },
+          {
+            "out": 39,
+            "side": "home",
+            "type": "substitution",
+            "minute": 69,
+            "player": 14
+          },
+          {
+            "side": "home",
+            "type": "yellow",
+            "minute": 73,
+            "player": 34
+          },
+          {
+            "side": "away",
+            "type": "yellow",
+            "minute": 75,
+            "player": 6
+          },
+          {
+            "out": 10,
+            "side": "away",
+            "type": "substitution",
+            "minute": 80,
+            "player": 19
+          },
+          {
+            "out": 37,
+            "side": "away",
+            "type": "substitution",
+            "minute": 84,
+            "player": 24
+          }
+        ],
+        "season": "2026/27",
+        "kickoff": "18:30",
+        "lineage": {
+          "notes": [],
+          "review": "All four PDF pages visually reviewed. Starting List supplies names, positions, selection and captains; Match Report supplies events. Event icons manually classified. First-half stoppage events ordered before second half.",
+          "documents": [
+            {
+              "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-e2556124-3032-4698-ae0e-5a055c48608f.pdf",
+              "sha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+              "filename": "starting-list-en.pdf"
+            },
+            {
+              "url": "https://competition.tl.prod.c0d1um.io/media/tmp/58d25c2f-b774-44b3-a150-dca7dea67284.pdf",
+              "sha256": "c09dfcc13e245e6cb960e489d3667bad4fd04fc160954576290b730aef3c5bcb",
+              "filename": "match-report-en.pdf"
+            }
+          ],
+          "sourceUrl": "https://thaileague.co.th/results/224",
+          "observedOn": "2026-09-26"
+        },
+        "lineups": {
+          "away": [
+            {
+              "name": "THANAKORN JAIPET",
+              "number": 5,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "KENTO NAGASAKI",
+              "number": 7,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "KAINA NUNES DA SILVA AMARANTE",
+              "number": 9,
+              "captain": false,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "TAKU ITO",
+              "number": 10,
+              "captain": false,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "DECHA MOOHUMMARD",
+              "number": 14,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "PONGSIL TANA",
+              "number": 22,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "PONGSAKORN TAKUM",
+              "number": 23,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "NIPHITPON HADCHAN",
+              "number": 29,
+              "captain": false,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "EKKALARP HANPANICHKIJ",
+              "number": 37,
+              "captain": true,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "CHAIYASIT POPOON",
+              "number": 49,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "KIADTIPHON UDOM",
+              "number": 93,
+              "captain": false,
+              "starter": true,
+              "position": "GK"
+            },
+            {
+              "name": "CHATTARIN PATEETIN",
+              "number": 6,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "WARUTH BUNSUK",
+              "number": 8,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "ARTIT PHIRABAN",
+              "number": 19,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "SIWAKORN SANGWONG",
+              "number": 24,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "JETNIPIT POMPA",
+              "number": 25,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "ARTIT PROMKUN",
+              "number": 27,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "AMNART PAMORNPRASERT",
+              "number": 28,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "ADISAK NARATTHO",
+              "number": 30,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "TAKDANAI KLOMKLIENG",
+              "number": 42,
+              "captain": false,
+              "starter": false,
+              "position": "GK"
+            },
+            {
+              "name": "Kittisak Phutchan",
+              "number": 77,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+              "number": 95,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            }
+          ],
+          "home": [
+            {
+              "name": "VARUTH WONGSOMSAK",
+              "number": 1,
+              "captain": false,
+              "starter": true,
+              "position": "GK"
+            },
+            {
+              "name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+              "number": 5,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "YOTSAKORN NATTHASIT",
+              "number": 6,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "KARN JORATES",
+              "number": 7,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "MERITAN SHABANI",
+              "number": 10,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "RATTAPONG PROMLA",
+              "number": 11,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "NOPPANON KOTCHPALAYUK",
+              "number": 15,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "SOMKID CHAMNARNSILP",
+              "number": 23,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "NARONGRIT BOONSUK",
+              "number": 34,
+              "captain": true,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "SUPRAVEE MIPRATHANG",
+              "number": 39,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "TIAGO OLIVEIRA DE SOUZA",
+              "number": 70,
+              "captain": false,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "PHARANYU UPALA",
+              "number": 4,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "KRITHAWU SODACHAN",
+              "number": 14,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "GORAWIT WONGKRAI",
+              "number": 17,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "THITIKIT SAMERJAI",
+              "number": 19,
+              "captain": false,
+              "starter": false,
+              "position": "GK"
+            },
+            {
+              "name": "JIRAPONG PUNGVIRAVONG",
+              "number": 20,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "THAMMAYUT RAKBUN",
+              "number": 22,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "JONAH NATAN DUCHOWNY",
+              "number": 24,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "NAVAPAN THIANCHAI",
+              "number": 27,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "TANED BENYAPAD",
+              "number": 36,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "ANDRE LUIS LEITE",
+              "number": 77,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "CHANOTHAI KONGMENG",
+              "number": 89,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "APHIWAT HANCHAI",
+              "number": 95,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            }
+          ]
+        },
+        "referee": "WUTTHINAN JAMPAWAI",
+        "awayScore": 3,
+        "formation": null,
+        "homeScore": 0,
+        "attendance": 1483,
+        "statistics": null,
+        "tournament": 226,
+        "classification": "Public Fact",
+        "sourceMatchNumber": 35
+      },
+      "revision": 1,
+      "published": true,
+      "created_at": "2026-09-27T07:49:53.696147+00:00",
+      "report_hash": "452342dff69de524707847c5d77c8ad2d7f4164a08a1d7dcec1a508f1c6d969d",
+      "reader_club_id": "CLB_POLICE_TERO",
+      "review_reference": "PIPE03_MATCH35_PDF_REVIEW",
+      "source_reference": "[\"thaileague\",\"2026/27\",226,35]"
+    },
+    {
+      "report": {
+        "away": "MUANG LOEI UNITED",
+        "date": "2026-09-06",
+        "home": "Police Tero FC",
+        "venue": "NT STADIUM",
+        "events": [
+          {
+            "side": "home",
+            "type": "yellow",
+            "minute": 7,
+            "player": 17
+          },
+          {
+            "side": "away",
+            "type": "yellow",
+            "minute": 14,
+            "player": 47
+          },
+          {
+            "out": 88,
+            "side": "away",
+            "type": "substitution",
+            "minute": 40,
+            "player": 80
+          },
+          {
+            "out": 9,
+            "side": "home",
+            "type": "substitution",
+            "minute": 46,
+            "player": 8
+          },
+          {
+            "side": "away",
+            "type": "yellow",
+            "minute": 58,
+            "player": 80
+          },
+          {
+            "side": "home",
+            "type": "goal",
+            "minute": 59,
+            "player": 19
+          },
+          {
+            "out": 17,
+            "side": "home",
+            "type": "substitution",
+            "minute": 62,
+            "player": 5
+          },
+          {
+            "side": "home",
+            "type": "yellow",
+            "minute": 67,
+            "player": 8
+          },
+          {
+            "out": 27,
+            "side": "away",
+            "type": "substitution",
+            "minute": 71,
+            "player": 22
+          },
+          {
+            "out": 23,
+            "side": "away",
+            "type": "substitution",
+            "minute": 71,
+            "player": 97
+          },
+          {
+            "out": 13,
+            "side": "home",
+            "type": "substitution",
+            "minute": 72,
+            "player": 20
+          },
+          {
+            "out": 19,
+            "side": "home",
+            "type": "substitution",
+            "minute": 84,
+            "player": 30
+          }
+        ],
+        "season": "2026/27",
+        "kickoff": "18:00",
+        "lineage": {
+          "notes": [],
+          "review": "All PDF pages visually reviewed. Starting List supplies names, positions, selection and captains; Match Report supplies events. Event icons manually classified. First-half stoppage events ordered before second half.",
+          "documents": [
+            {
+              "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-2d66093c-8f4c-4804-8170-c422d934a112.pdf",
+              "sha256": "4bbebf002fc50524861bb54f8d7dd6c2ed82b46712719bc98304055be2c2bfc0",
+              "filename": "starting-list-en.pdf"
+            },
+            {
+              "url": "https://competition.tl.prod.c0d1um.io/media/tmp/dbdae7a6-55c5-4ce1-ae02-1a91abad64ef.pdf",
+              "sha256": "420b520f2412b0fc20b9a2e09df8f14de263a990e26b31df5bed5170cf285b9c",
+              "filename": "match-report-en.pdf"
+            }
+          ],
+          "sourceUrl": "https://thaileague.co.th/results/224",
+          "observedOn": "2026-09-26"
+        },
+        "lineups": {
+          "away": [
+            {
+              "name": "SEUNGWON LEE",
+              "number": 7,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "NOPPHON PHONKAM",
+              "number": 8,
+              "captain": true,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "TARA NDAO",
+              "number": 9,
+              "captain": false,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "JANSADA KANHA",
+              "number": 17,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "APHIWAT CHAENBAN",
+              "number": 23,
+              "captain": false,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "YANNARIT SUKCHAROEN",
+              "number": 27,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "RUAN SANTOS QUADROS DE ALMEIDA",
+              "number": 28,
+              "captain": false,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "PIROT EAMMAK",
+              "number": 35,
+              "captain": false,
+              "starter": true,
+              "position": "GK"
+            },
+            {
+              "name": "THIAGO DUCHATSCH MOREIRA",
+              "number": 41,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "ANUCHA KAEOKANHA",
+              "number": 47,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "WORRARIT MUNGKHUN",
+              "number": 88,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "WORAWUT NAMVECH",
+              "number": 4,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "TANA CHANABUT",
+              "number": 10,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "TEERAPONG MALAI",
+              "number": 11,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "ANUWAT PHIKULSRI",
+              "number": 18,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "WINITON DUANGCHAI",
+              "number": 22,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "Rachata Chanlao",
+              "number": 24,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "NARATIP YOUGPROMMA",
+              "number": 26,
+              "captain": false,
+              "starter": false,
+              "position": "GK"
+            },
+            {
+              "name": "APHIRAK SUANKAN",
+              "number": 45,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "JAKKAPHAT PHUTTHONGSRI",
+              "number": 80,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "PUNTAKID POMBUPPA",
+              "number": 97,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            }
+          ],
+          "home": [
+            {
+              "name": "JEFERSON DE SOUSA FERREIRA",
+              "number": 3,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "SATTAWAS LEELA",
+              "number": 6,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "VALDOMIRO SOARES EGGRES",
+              "number": 7,
+              "captain": true,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "PEDRO HENRIQUE CORTES OLIVEIRA GOIS",
+              "number": 9,
+              "captain": false,
+              "starter": true,
+              "position": "FW"
+            },
+            {
+              "name": "KEI SANO",
+              "number": 11,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "HEMMARAS PHUMMARIN",
+              "number": 13,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "THANAKORN SINGKHOKKRUAD",
+              "number": 17,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "ANIPONG KIJKAM",
+              "number": 18,
+              "captain": false,
+              "starter": true,
+              "position": "GK"
+            },
+            {
+              "name": "SIRAWAT KAEWMANEEWAN",
+              "number": 19,
+              "captain": false,
+              "starter": true,
+              "position": "MF"
+            },
+            {
+              "name": "EAKAPHAT JAENOODUANG",
+              "number": 21,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "THANACHAI NATHANAKOOL",
+              "number": 23,
+              "captain": false,
+              "starter": true,
+              "position": "DF"
+            },
+            {
+              "name": "SPHON NOIWONG",
+              "number": 2,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "THANAKON SATHANPHONG",
+              "number": 4,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "KITPHOM BUNSAN",
+              "number": 5,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "THEERAPAT KAEWPHUNG",
+              "number": 8,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "THANAKRIT TONDEE",
+              "number": 14,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "Nakarin Woochueku",
+              "number": 16,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "KEMACHART SUKTO",
+              "number": 20,
+              "captain": false,
+              "starter": false,
+              "position": "FW"
+            },
+            {
+              "name": "DATCHRIT CHOTICHUTIPISAL",
+              "number": 22,
+              "captain": false,
+              "starter": false,
+              "position": "DF"
+            },
+            {
+              "name": "PATCHARAPOL INTANEE",
+              "number": 24,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "ISSAMA-AIN YAPRAJAN",
+              "number": 30,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "JIRATTIKARN VAPILAI",
+              "number": 66,
+              "captain": false,
+              "starter": false,
+              "position": "MF"
+            },
+            {
+              "name": "SURIYA MAHASARN",
+              "number": 99,
+              "captain": false,
+              "starter": false,
+              "position": "GK"
+            }
+          ]
+        },
+        "referee": "EKKACHAI PHETCHAM",
+        "awayScore": 0,
+        "formation": null,
+        "homeScore": 1,
+        "attendance": 1035,
+        "statistics": null,
+        "tournament": 226,
+        "reviewStatus": "REVIEWED",
+        "classification": "Public Fact",
+        "sourceMatchNumber": 6
+      },
+      "revision": 1,
+      "published": true,
+      "created_at": "2026-09-30T05:29:20.932905+00:00",
+      "report_hash": "d108bf396dae638d18c010e73bdad2dfc733d4c12a0854c2d55633b2cb092098",
+      "reader_club_id": "CLB_POLICE_TERO",
+      "review_reference": "PIPE03_NEXT4_PUBLICATION_CANDIDATE_20260930",
+      "source_reference": "[\"thaileague\",\"2026/27\",226,6]"
+    }
+  ],
+  "observedAt": "2026-10-10T09:43:42.83614+00:00",
+  "performances": [
+    {
+      "revision": 1,
+      "player_id": "PLY_000035",
+      "performance": {
+        "club": "Phrae United",
+        "name": "KENTO NAGASAKI",
+        "goals": 0,
+        "assists": null,
+        "minutes": null,
+        "starter": true,
+        "appeared": true,
+        "ownGoals": 0,
+        "revision": 1,
+        "shirtNumber": 7,
+        "identityReview": {
+          "reference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11"
+        },
+        "fixtureReference": "[\"thaileague\",\"2026/27\",226,35]",
+        "canonicalPlayerId": "PLY_000035",
+        "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,35]\",\"away\",7]"
+      },
+      "source_reference": "[\"thaileague\",\"2026/27\",226,35]"
+    },
+    {
+      "revision": 1,
+      "player_id": "PLY_000041",
+      "performance": {
+        "club": "PATTAYA UNITED",
+        "name": "KARN JORATES",
+        "goals": 0,
+        "assists": null,
+        "minutes": null,
+        "starter": true,
+        "appeared": true,
+        "ownGoals": 0,
+        "revision": 1,
+        "shirtNumber": 7,
+        "identityReview": {
+          "reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "enrichmentReviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md"
+        },
+        "fixtureReference": "[\"thaileague\",\"2026/27\",226,35]",
+        "canonicalPlayerId": "PLY_000041",
+        "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,35]\",\"home\",7]"
+      },
+      "source_reference": "[\"thaileague\",\"2026/27\",226,35]"
+    },
+    {
+      "revision": 1,
+      "player_id": "PLY_000046",
+      "performance": {
+        "club": "PATTAYA UNITED",
+        "name": "SUPRAVEE MIPRATHANG",
+        "goals": 0,
+        "assists": null,
+        "minutes": null,
+        "starter": true,
+        "appeared": true,
+        "ownGoals": 0,
+        "revision": 1,
+        "shirtNumber": 39,
+        "identityReview": {
+          "reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "enrichmentReviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md"
+        },
+        "fixtureReference": "[\"thaileague\",\"2026/27\",226,35]",
+        "canonicalPlayerId": "PLY_000046",
+        "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,35]\",\"home\",39]"
+      },
+      "source_reference": "[\"thaileague\",\"2026/27\",226,35]"
+    },
+    {
+      "revision": 1,
+      "player_id": "PLY_000018",
+      "performance": {
+        "club": "Police Tero FC",
+        "name": "THEERAPAT KAEWPHUNG",
+        "goals": 0,
+        "assists": null,
+        "minutes": null,
+        "starter": false,
+        "appeared": true,
+        "ownGoals": 0,
+        "revision": 1,
+        "shirtNumber": 8,
+        "identityReview": {
+          "reference": "PIPE03_NEXT4_EXISTING_IDENTITIES_20260930",
+          "evidenceSha256": "4bbebf002fc50524861bb54f8d7dd6c2ed82b46712719bc98304055be2c2bfc0"
+        },
+        "fixtureReference": "[\"thaileague\",\"2026/27\",226,6]",
+        "canonicalPlayerId": "PLY_000018",
+        "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,6]\",\"home\",8]"
+      },
+      "source_reference": "[\"thaileague\",\"2026/27\",226,6]"
+    }
+  ],
+  "transactionReadOnly": "on",
+  "transactionIsolation": "repeatable read"
+}

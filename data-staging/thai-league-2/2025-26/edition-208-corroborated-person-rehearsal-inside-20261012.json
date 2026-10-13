@@ -1,0 +1,29 @@
+{
+  "status": "IN_TRANSACTION_PERSON_CHECKS_PASSED_NOT_COMMITTED",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "exactDelta": true,
+  "observedAt": "2026-10-11T20:00:20.659Z",
+  "preflightAt": "2026-10-11T19:59:40.365Z",
+  "insertCounts": {
+    "facts": 120,
+    "people": 60,
+    "observations": 120,
+    "sourceRecords": 5,
+    "sourcePolicies": 5
+  },
+  "insertedRows": 310,
+  "schemaSha256": "35c9ac9940e27b5dc0cbd3e4686752b26dc3ab47d0ddb030607dd3406e6a5b6c",
+  "targetCounts": {
+    "facts": 324,
+    "people": 192,
+    "observations": 316,
+    "sourceRecords": 42,
+    "sourcePolicies": 20
+  },
+  "approvalSha256": "a4f932b38585a0748a0377b36dd6eed77b99870e962619e099fba2db72dd9f73",
+  "proposalSha256": "c7b59055658f76d61624bb5ee5c8cdf4da9701c6424d1cbc0f3a1e40ca3ffcde",
+  "preflightSha256": "fd0666e986b7607a93ec76f13b42f4726128950ea1abdd071049196c81fd4103",
+  "schemaUnchanged": true,
+  "constraintsForced": true,
+  "protectedUnchanged": true
+}

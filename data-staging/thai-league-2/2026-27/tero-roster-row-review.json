@@ -1,0 +1,210 @@
+{
+  "version": 1,
+  "status": "REVIEWED_EXACT_SNAPSHOT_ROWS",
+  "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+  "reviewedOn": "2026-10-09",
+  "reviewer": "Codex engineering review",
+  "scope": {
+    "providerNamespace": "thaileague",
+    "season": "2026/27",
+    "tournamentId": 226,
+    "providerClubId": 94,
+    "snapshotVersion": "roster-2026-09-30-v1",
+    "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+    "club": "Police Tero FC"
+  },
+  "rosterPacketHash": "59c8af3a74ad2fec08a819843bd8cc03341927957c5222800df9db8b9be46989",
+  "decision": "Bind only these exact dated roster rows to existing canonical identities. Prior reviewed match decisions, English names and DOB, Thai roster/document agreement and baseline references were inspected. This does not create players, assert present registration or rewrite baseline biography.",
+  "retainedDifferences": [
+    {
+      "canonicalPlayerId": "PLY_000011",
+      "baselineShirt": 58,
+      "observedShirt": 2
+    },
+    {
+      "canonicalPlayerId": "PLY_000030",
+      "baselineShirt": 40,
+      "observedShirt": 14
+    },
+    {
+      "canonicalPlayerId": "PLY_000025",
+      "baselineShirt": 69,
+      "observedShirt": 19
+    }
+  ],
+  "localSpellingReview": {
+    "canonicalPlayerId": "PLY_000003",
+    "baselineAlias": "สุริยา มหาศาล",
+    "observedLocalName": "สุริยา มหาสาร",
+    "decision": "Retain both spellings unchanged. English name/DOB and four previously reviewed match decisions support this exact snapshot-row link, not an alias correction."
+  },
+  "unresolvedRows": 18,
+  "databaseWrites": 0,
+  "entries": [
+    {
+      "rowKey": "tl226-club94-row-1",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",2,\"SPHON NOIWONG\",\"DF\",\"Thailand\"]",
+      "observationHash": "8667864996a0b51c70944e45228d51a31932cfc0e727f44b6fb7d314279a4d91",
+      "canonicalPlayerId": "PLY_000011",
+      "dateOfBirth": "2005-09-07",
+      "canonicalReferenceHash": "b022a810215a2f3cfc774492ec036736095a04f26ea5ec135a167f84c86d04fc",
+      "priorMatchDecisionHash": "06611d82955cb7674cad5ae07993e0be3f669b96f61e8631c2f6dd9f455eb4f6",
+      "shirtComparison": "DIFFERENT_DATED_OBSERVATIONS",
+      "localNameComparison": "MATCHES_BASELINE_NAME_OR_ALIAS"
+    },
+    {
+      "rowKey": "tl226-club94-row-5",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",6,\"SATTAWAS LEELA\",\"MF\",\"Thailand\"]",
+      "observationHash": "2b03713b1ad010a3ce1968a5addad7f1548eb658ea4fd35bed5d9e016570c18a",
+      "canonicalPlayerId": "PLY_000017",
+      "dateOfBirth": "2003-02-17",
+      "canonicalReferenceHash": "e11f521b2e86f8610645eff839b95a33884862102d98a3fa70347a3d8ea5b538",
+      "priorMatchDecisionHash": "fa5f4a32fdb4236586de1a9c99b85f482dce300f374a38bb9a2c135b2884acc3",
+      "shirtComparison": "SAME",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-7",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",8,\"THEERAPAT KAEWPHUNG\",\"MF\",\"Thailand\"]",
+      "observationHash": "3534e1c352797f44a6c1d9aaf69c96819b1eb1cfbe6af97e0837bca7f050fa1f",
+      "canonicalPlayerId": "PLY_000018",
+      "dateOfBirth": "2000-12-26",
+      "canonicalReferenceHash": "97c177a8c05432c589fa3bbeab4be7a9baea50909aece255760c86d7139b13cb",
+      "priorMatchDecisionHash": "f656331a6d4fa8c9d613ddc510295c2b5b3fb402fc7ad32129f429cc9a6588e1",
+      "shirtComparison": "BASELINE_UNKNOWN",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-9",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",10,\"SIAM YAPP\",\"FW\",\"Thailand\"]",
+      "observationHash": "7ffd18208ed2f396aeb5ea2f21d4669c7ebb14f013c78790c43a2c2869a4f639",
+      "canonicalPlayerId": "PLY_000023",
+      "dateOfBirth": "2004-05-27",
+      "canonicalReferenceHash": "c402cd68fc48f5735178de206fee5506da94ba01ce90d0d30e03e4d8c01136e6",
+      "priorMatchDecisionHash": "4251d5e382545d6d8ca59fd7184ed777648739fe42bb533baa2b7a10b225c730",
+      "shirtComparison": "BASELINE_UNKNOWN",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-10",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",11,\"KEI SANO\",\"MF\",\"Japan\"]",
+      "observationHash": "05808f73786ed0680057d4f9e5ad92836ef6fdec31cbeaa0b5a8cf94702f9390",
+      "canonicalPlayerId": "PLY_000024",
+      "dateOfBirth": "1992-04-03",
+      "canonicalReferenceHash": "ea7fd58bb33f54f6da0f845900da3b7957cfcbb7a0fc4a86edc108f4f7432f34",
+      "priorMatchDecisionHash": "bccb70d3bdb58149a5c1547c62ea18bfe5c09f578eb96294bf73d20ec1eca185",
+      "shirtComparison": "BASELINE_UNKNOWN",
+      "localNameComparison": "MATCHES_BASELINE_NAME_OR_ALIAS"
+    },
+    {
+      "rowKey": "tl226-club94-row-12",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",14,\"THANAKRIT TONDEE\",\"FW\",\"Thailand\"]",
+      "observationHash": "690a25fbabfee2da044935f41e2396cbb8d88f7fdc05aab8ed268d09baecc8ec",
+      "canonicalPlayerId": "PLY_000030",
+      "dateOfBirth": "2007-11-02",
+      "canonicalReferenceHash": "8b0945ff12d69aeedcaf418839b0dad2d543f12ad6668c20f40ef53f3d379d20",
+      "priorMatchDecisionHash": "0dbcc1dbdaf222955afe9c3c3bd78633d3fae79e655b0ab174e3234ba181e0f3",
+      "shirtComparison": "DIFFERENT_DATED_OBSERVATIONS",
+      "localNameComparison": "MATCHES_BASELINE_NAME_OR_ALIAS"
+    },
+    {
+      "rowKey": "tl226-club94-row-14",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",16,\"Nakarin Woochueku\",\"MF\",\"Thailand\"]",
+      "observationHash": "a519a5d5a305180e34efbe1fd61712efd2ee947e373f4964bb07adc64e2ac44d",
+      "canonicalPlayerId": "PLY_000019",
+      "dateOfBirth": "2005-04-14",
+      "canonicalReferenceHash": "04342adb0635c88a6435318bb67057be8f5ffc6266b15372cedd743903c67112",
+      "priorMatchDecisionHash": "a38469abdc2a6799e98f17238b71776d3680bfec48764f64f20e0e75f65cae39",
+      "shirtComparison": "BASELINE_UNKNOWN",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-15",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",17,\"THANAKORN SINGKHOKKRUAD\",\"DF\",\"Thailand\"]",
+      "observationHash": "024fba903580e75aa43e51284dfeecd708f0e2edd77e4e0ed2fd5dd8b3f335ea",
+      "canonicalPlayerId": "PLY_000010",
+      "dateOfBirth": "2003-02-24",
+      "canonicalReferenceHash": "3f0673fe07549ee92cb7a9072738bc63129fa7d1a351d464bd0e4c111b00b4aa",
+      "priorMatchDecisionHash": "30073b4ae4af2ca43e267adf0d50006d713aea4a2e40857cf51eee2ba23bc502",
+      "shirtComparison": "BASELINE_UNKNOWN",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-16",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",18,\"ANIPONG KIJKAM\",\"GK\",\"Thailand\"]",
+      "observationHash": "17b85c00478afdc97b2679f931ebbe3f1dfb7767eb033e0c15190cf850571229",
+      "canonicalPlayerId": "PLY_000001",
+      "dateOfBirth": "1999-09-06",
+      "canonicalReferenceHash": "ea9fa43da1340c3f31e785ca6ae61239cd5caa0bcae28637c1cd33dab902d0ec",
+      "priorMatchDecisionHash": "3ffa9790cc8aaf30766b8844311ed207c3bd6e36e79bc3048093c9a75e75e07a",
+      "shirtComparison": "SAME",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-17",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",19,\"SIRAWAT KAEWMANEEWAN\",\"MF\",\"Thailand\"]",
+      "observationHash": "8823c7d5a2259ae2efe793ce94ada8c631cd876f4a0283f37ed690b25284d569",
+      "canonicalPlayerId": "PLY_000025",
+      "dateOfBirth": "2005-11-03",
+      "canonicalReferenceHash": "0b53f7c4dd1de67c760b5d86445c0b40bc5a8091e6b07db1712b909a31d517c4",
+      "priorMatchDecisionHash": "e5176cc8f97f55640ea51e2c261fd944f05e81770be7bf4e479f0e65c050276e",
+      "shirtComparison": "DIFFERENT_DATED_OBSERVATIONS",
+      "localNameComparison": "MATCHES_BASELINE_NAME_OR_ALIAS"
+    },
+    {
+      "rowKey": "tl226-club94-row-19",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",21,\"Eakaphat Jaenooduang\",\"DF\",\"Thailand\"]",
+      "observationHash": "e0fad3d7d1630f1faec35ecd05d92a7ef11994f430454cc9cdff4db067f9aca1",
+      "canonicalPlayerId": "PLY_000012",
+      "dateOfBirth": "2006-04-09",
+      "canonicalReferenceHash": "b22be8a52b29060c63cd4e1fd10ebe8635d0f17839d8ab1f536f06255bbb7cbd",
+      "priorMatchDecisionHash": "9dcea11ed49e456c8d86491a9ec9d63864af272a1a1ad2fc58138090cb724805",
+      "shirtComparison": "BASELINE_UNKNOWN",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-21",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",23,\"THANACHAI NATHANAKOOL\",\"DF\",\"Thailand\"]",
+      "observationHash": "dab4a6bec637e76c86cf9cf3b8049267ccb9164013447901e091ab65df3822ab",
+      "canonicalPlayerId": "PLY_000004",
+      "dateOfBirth": "2003-01-19",
+      "canonicalReferenceHash": "882b1bac1db5e4a845e13c34772fd1bb7447e1438e046241e6a9e85d2562e3eb",
+      "priorMatchDecisionHash": "f0e4a6f4f9e580ed65b581b353eb2a6c604e5b3ed3f91f024f0151a22ff8d5c3",
+      "shirtComparison": "BASELINE_UNKNOWN",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-24",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",27,\"APICHON KRAIYAWONG\",\"MF\",\"Thailand\"]",
+      "observationHash": "c295ddb73695be9b5b4ca7e2791edce2881fecfe9d529509b182ad064cb60f6e",
+      "canonicalPlayerId": "PLY_000014",
+      "dateOfBirth": "2004-04-03",
+      "canonicalReferenceHash": "5e0068addfb2c9b048f7802bd731be214e7e6e1614f95c64fd8ee49f7f93c679",
+      "priorMatchDecisionHash": "81f9cb27edaee7bff0e13eb48477913a1d831b3ddb56c12188fc9b6c56cb61f6",
+      "shirtComparison": "SAME",
+      "localNameComparison": "MATCHES_BASELINE_NAME_OR_ALIAS"
+    },
+    {
+      "rowKey": "tl226-club94-row-27",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",47,\"APIDET JANNGAM\",\"MF\",\"Thailand\"]",
+      "observationHash": "7c7bc1b9af45dea119cc19786707341c73bc55892ed5d907c65d9a794f8e1fc5",
+      "canonicalPlayerId": "PLY_000022",
+      "dateOfBirth": "2002-03-10",
+      "canonicalReferenceHash": "ed01eb103283637f8dbab82dae31ccaf87f84002359dd5d16f818097f3e789d8",
+      "priorMatchDecisionHash": "d34a1f806dd47c434b05955170b75a23f028f3a49144928a77ab3a8f22bd3af2",
+      "shirtComparison": "BASELINE_UNKNOWN",
+      "localNameComparison": "NO_BASELINE_THAI_NAME"
+    },
+    {
+      "rowKey": "tl226-club94-row-32",
+      "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",99,\"SURIYA MAHASARN\",\"GK\",\"Thailand\"]",
+      "observationHash": "ee2a1a6e55a66e83bdeac22dbbeca37220225e62067572566b6763718797f3ac",
+      "canonicalPlayerId": "PLY_000003",
+      "dateOfBirth": "2006-10-17",
+      "canonicalReferenceHash": "34e4a7c8f293263f213bc15d3da423a8b20d6d173201fb650a71a1b0dfd2b618",
+      "priorMatchDecisionHash": "0f976a9c93a2e82d0c34f654ff9368d1c242f1257951fd2c285e7f7b7444950c",
+      "shirtComparison": "SAME",
+      "localNameComparison": "DIFFERENT_BASELINE_THAI_NAME"
+    }
+  ]
+}

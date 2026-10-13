@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "status": "FULL_PAGE_SOURCE_REVIEW_NOT_CANONICAL_IDENTITY",
+  "reviewedOn": "2026-10-12",
+  "reviewer": "Codex primary agent",
+  "method": "pypdfium2 scale 1.8; all ten full-page PNGs inspected with view_image",
+  "manifestSha256": "880dd6b6e373489b9b8c33d9a26e4edbad248b2ad10d73af7ba63b357eaf4a4d",
+  "extractionSha256": "c147abccad069fa73a5445f9f153bc4183052e65091ff109e4dcdb651a3f9b45",
+  "documents": [
+    {"providerMatchId":37030,"pagesVisuallyReviewed":[1,2],"sourceMatchNumber":295,"orderedTeams":["KHON KAEN UNITED","KASETSART FC"]},
+    {"providerMatchId":37029,"pagesVisuallyReviewed":[1,2],"sourceMatchNumber":296,"orderedTeams":["NAKHONPATHOM UNITED","BANGKOK FC"]},
+    {"providerMatchId":37028,"pagesVisuallyReviewed":[1,2],"sourceMatchNumber":297,"orderedTeams":["TRAT FC","CHAINAT HORNBILL"]},
+    {"providerMatchId":37036,"pagesVisuallyReviewed":[1,2],"sourceMatchNumber":289,"orderedTeams":["RASISALAI UNITED","MAHASARAKHAM SBT FC"]},
+    {"providerMatchId":37034,"pagesVisuallyReviewed":[1,2],"sourceMatchNumber":291,"orderedTeams":["CHIANGMAI UNITED","NONGBUA PITCHAYA FC"]}
+  ],
+  "notes": [
+    "Header, ordered teams, match number/date, player rows, DOB column, Substitutes markers and continuation pages inspected. This is a source review, not a canonical person decision.",
+    "Bangkok lists YANNASIT SUKCHAROEN #45 GK on page 1 and YANNARIT SUKCHAROEN #28 DF on page 2 with the same DOB. Keep the existing Yannarit hold; do not merge these rows.",
+    "Rasisalai lists NATCHANON YONGSAKOOL #8 and NATTAPON YONGSAKOOL #77 separately with the same DOB. Preserve separate rows and require collision review before a person proposal.",
+    "Chainat lists PIYAROT KWANGKAEW #24 and PIYARUCK KWANGKAEW #23 separately with the same DOB; neither is a target selection in the three-match queue.",
+    "Nongbua lists JAKKRAWUT SONGMA #16 and JAKKRIT SONGMA #17 separately. Their earlier explicit person decisions are not changed by this acquisition.",
+    "No new claim about appearances, minutes, assists, transfers, current captain or full-season coverage is made."
+  ],
+  "canImport": false,
+  "canPublish": false,
+  "canonicalBindings": [],
+  "originalArtifactsChanged": false
+}

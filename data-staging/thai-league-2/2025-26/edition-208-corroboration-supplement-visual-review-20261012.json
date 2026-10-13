@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "status": "FULL_PAGE_SOURCE_REVIEW_NOT_CANONICAL_IDENTITY",
+  "reviewedOn": "2026-10-12",
+  "reviewer": "Codex primary agent",
+  "method": "Poppler pdftoppm -scale-to 1800; all eight full-page PNGs inspected with view_image",
+  "manifestSha256": "67fdba786ba68c1e7c14b14dd61935b9167be2296c8d756f7063309972ef475c",
+  "extractionSha256": "fb2a620314a50f6d6e5861769f02a6975fddfd7f0449e68f28ce9066ae43f8f7",
+  "documents": [
+    {
+      "providerMatchId": 37025,
+      "pagesVisuallyReviewed": [
+        1,
+        2
+      ],
+      "sourceMatchNumber": 282,
+      "orderedTeams": [
+        "KASETSART FC",
+        "TRAT FC"
+      ]
+    },
+    {
+      "providerMatchId": 37023,
+      "pagesVisuallyReviewed": [
+        1,
+        2
+      ],
+      "sourceMatchNumber": 284,
+      "orderedTeams": [
+        "CHIANGMAI UNITED",
+        "RASISALAI UNITED"
+      ]
+    },
+    {
+      "providerMatchId": 37022,
+      "pagesVisuallyReviewed": [
+        1,
+        2
+      ],
+      "sourceMatchNumber": 285,
+      "orderedTeams": [
+        "NONGBUA PITCHAYA FC",
+        "KHON KAEN UNITED"
+      ]
+    },
+    {
+      "providerMatchId": 37021,
+      "pagesVisuallyReviewed": [
+        1,
+        2
+      ],
+      "sourceMatchNumber": 286,
+      "orderedTeams": [
+        "BANGKOK FC",
+        "NAKHONSI UNITED"
+      ]
+    }
+  ],
+  "notes": [
+    "Header, date, ordered clubs, player rows, DOB, Substitutes markers and continuation footers visually checked on all eight pages.",
+    "Kasetsart #14 LESLIE ADJEI ABLORH (08-06-1988), #76 VORAMETH YODSANIT (08-10-2005), Trat #3 SUPHOT WONGHOI (29-05-1987), Nongbua #95 PANUPONG PHUAKPHRALAP (09-10-2002), Bangkok #33 ADISAK SEEBUNMEE (12-01-2000) have literal source pairs with the pending rows. This is not canonical approval.",
+    "Kasetsart/Trat second page contains the repeated Trat header and staff footer only. Do not invent more selections or omit the closing footer check.",
+    "No target second row was found in these four documents for SAKARIN SANAJAG, BAS VAN DER HEIJDEN, THANAKRIT LAORKAI, the retained raw-prefixed NUTTHAWAT LAKSANANGAM, or TEERAPOL ANUPAN. This does not establish absence in all official documents.",
+    "PATCHARAPOL INTANEE remains held; no new evidence here authorizes merging the existing differently-spelled canonical person.",
+    "Printed cumulative stats and captain markers are not promoted to current captain, season totals, match events or appearances."
+  ],
+  "canImport": false,
+  "canPublish": false,
+  "canonicalBindings": [],
+  "originalArtifactsChanged": false
+}

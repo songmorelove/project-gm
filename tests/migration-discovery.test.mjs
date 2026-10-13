@@ -27,7 +27,10 @@ test('CLI migration and rollback working files are LF-stable under Git checkout 
 });
 test('forward migration discovery excludes rollback scripts and duplicate versions',async()=>{
  const files=(await readdir(new URL('../supabase/migrations/',import.meta.url))).filter(f=>/^\d+_.*\.sql$/.test(f));
- assert.equal(files.length,21); // 20 approved baseline migrations + one pending local ENG019.
+ assert.equal(files.length,24); // Prior 23 + deployed empty PIPE03 event boundary.
+ assert.ok(files.includes('20260929160721_pipe03_competition_event_boundary.sql'));
+ assert.ok(files.includes('20260924033307_coaching_plan_library.sql'));
+ assert.ok(files.includes('20260927074922_pipe03_reviewed_public_match_read_slice.sql'));
  assert.ok(files.every(f=>!f.includes('rollback')));
  assert.equal(new Set(files.map(f=>f.split('_')[0])).size,files.length);
 });

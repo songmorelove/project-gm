@@ -1,0 +1,2492 @@
+{
+  "version": 2,
+  "registryHash": "4316fd021a7a25c5118269a7bcbfd934b99b8ae21cf1345489b31ba93cf5863d",
+  "snapshots": [
+    {
+      "file": "pattaya-players.json",
+      "expectedDataset": {
+        "status": "LOCAL_OBSERVATION_NOT_CANONICAL_IMPORT",
+        "observedOn": "2026-09-25",
+        "clubName": "PATTAYA UNITED",
+        "season": "2026/2027",
+        "sourceUrl": "https://thaileague.co.th/club-details/224?club=77&tournamentTeam=7135&tournament=226",
+        "sourceIdentifiers": {
+          "club": "77",
+          "tournamentTeam": "7135",
+          "tournament": "226"
+        },
+        "scope": "Season-filtered Players table; not independently verified first-team registrations",
+        "pageCounts": [
+          40,
+          14
+        ],
+        "columns": [
+          "shirtNumber",
+          "nameAsDisplayed",
+          "positionAsDisplayed",
+          "countryCodeAsDisplayed"
+        ],
+        "rows": [
+          [
+            1,
+            "วรุฒ วงค์สมศักดิ์",
+            "GK",
+            "TH"
+          ],
+          [
+            4,
+            "ภรัณยู อุปละ",
+            "DF",
+            "TH"
+          ],
+          [
+            5,
+            "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+            "DF",
+            "BR"
+          ],
+          [
+            6,
+            "ยศกร นาถสิทธิ์",
+            "MF",
+            "TH"
+          ],
+          [
+            7,
+            "กานต์ จรเทศ",
+            "MF",
+            "TH"
+          ],
+          [
+            8,
+            "ธนพงษ์ บุญทับ",
+            "MF",
+            "TH"
+          ],
+          [
+            10,
+            "MERITAN SHABANI",
+            "MF",
+            "DE"
+          ],
+          [
+            11,
+            "รัฐพงศ์ พรมลา",
+            "MF",
+            "TH"
+          ],
+          [
+            14,
+            "กรีฑาวุธ โสดาจันทร์",
+            "DF",
+            "TH"
+          ],
+          [
+            15,
+            "นพนนท์ คชพลายุกต์",
+            "DF",
+            "TH"
+          ],
+          [
+            16,
+            "พีรวิชญ์ แซ่ตั๊ง",
+            "DF",
+            "TH"
+          ],
+          [
+            17,
+            "กรวิชญ์ วงไกร",
+            "DF",
+            "TH"
+          ],
+          [
+            19,
+            "ฐิติกิตต์ เสมอใจ",
+            "GK",
+            "TH"
+          ],
+          [
+            20,
+            "จิระพงษ์ พึ่งวีระวงศ์",
+            "MF",
+            "TH"
+          ],
+          [
+            22,
+            "ธรรมยุต รักบุญ",
+            "MF",
+            "TH"
+          ],
+          [
+            23,
+            "สมคิด ชำนาญศิลป์",
+            "MF",
+            "TH"
+          ],
+          [
+            24,
+            "โจนา นาธาร ดูโชว์นี่",
+            "FW",
+            "TH"
+          ],
+          [
+            27,
+            "นวพรรษ เทียนไชย",
+            "MF",
+            "TH"
+          ],
+          [
+            31,
+            "ณัฐกิตติ์ คณาพรถาวรพัฒน์",
+            "GK",
+            "TH"
+          ],
+          [
+            34,
+            "นรงฤทธิ์ บุญสุข",
+            "DF",
+            "TH"
+          ],
+          [
+            36,
+            "ธเนศ เบญพาด",
+            "DF",
+            "TH"
+          ],
+          [
+            39,
+            "สุประวีณ์ มีประทัง",
+            "DF",
+            "TH"
+          ],
+          [
+            51,
+            "อนุวัตน์ ศรีปราลาด",
+            "MF",
+            "TH"
+          ],
+          [
+            53,
+            "ยุติวิชญ์ สุมาลย์",
+            "DF",
+            "TH"
+          ],
+          [
+            54,
+            "อัศวิน อิสโร",
+            "MF",
+            "TH"
+          ],
+          [
+            55,
+            "อัษฐากูร​ อุ่นประเสริฐ",
+            "FW",
+            "TH"
+          ],
+          [
+            56,
+            "สรยุทธ สอนคำหาร",
+            "MF",
+            "TH"
+          ],
+          [
+            57,
+            "ศักดิ์เสถียร จูมาศ",
+            "MF",
+            "TH"
+          ],
+          [
+            64,
+            "ศัตรูพ่าย อัครณรัตน์",
+            "DF",
+            "TH"
+          ],
+          [
+            66,
+            "ธนทร ศรีธาราธิคุณ",
+            "MF",
+            "TH"
+          ],
+          [
+            67,
+            "รุจิภาส พราหมณ์เอม",
+            "MF",
+            "TH"
+          ],
+          [
+            69,
+            "ภัทธนพร พรมแดน",
+            "MF",
+            "TH"
+          ],
+          [
+            70,
+            "TIAGO OLIVEIRA DE SOUZA",
+            "FW",
+            "BR"
+          ],
+          [
+            71,
+            "ขวัญธรรม ทองทวี",
+            "DF",
+            "TH"
+          ],
+          [
+            72,
+            "ปีติภัทร บุตรลักษณ์",
+            "DF",
+            "TH"
+          ],
+          [
+            73,
+            "รวิภาส​ เรียงสีทา",
+            "DF",
+            "TH"
+          ],
+          [
+            74,
+            "กรกฤต รอบแคว้น",
+            "GK",
+            "TH"
+          ],
+          [
+            75,
+            "พงศ์วิทย์​ ฤทธิหงส์",
+            "MF",
+            "TH"
+          ],
+          [
+            76,
+            "เจษฎา เสรีพูนพัฒน์",
+            "FW",
+            "TH"
+          ],
+          [
+            85,
+            "พีรภัทร​ อินเหว่า",
+            "DF",
+            "TH"
+          ],
+          [
+            77,
+            "ANDRE LUIS LEITE",
+            "FW",
+            "BR"
+          ],
+          [
+            78,
+            "ฐิติวัฒน์ ศิลา",
+            "MF",
+            "TH"
+          ],
+          [
+            79,
+            "ศักดิธัช กัลยาณไพศาล",
+            "MF",
+            "TH"
+          ],
+          [
+            81,
+            "เอ็นโซ บิวง์นี่",
+            "MF",
+            "TH"
+          ],
+          [
+            82,
+            "โอลิเวอร์ บิวว์นี่",
+            "MF",
+            "TH"
+          ],
+          [
+            86,
+            "กฤษดา รอดมณี",
+            "MF",
+            "TH"
+          ],
+          [
+            88,
+            "กฤษกร รอดมณี",
+            "MF",
+            "TH"
+          ],
+          [
+            89,
+            "ชโนทัย คงเหม็ง",
+            "FW",
+            "TH"
+          ],
+          [
+            90,
+            "เตคุณ​ อชิรนนทิกร​",
+            "GK",
+            "TH"
+          ],
+          [
+            91,
+            "ศุภกฤต บัวระภา",
+            "DF",
+            "TH"
+          ],
+          [
+            92,
+            "จิรายุ เกษบุรมย์",
+            "MF",
+            "TH"
+          ],
+          [
+            95,
+            "อภิวัฒน์ หารใจ",
+            "MF",
+            "TH"
+          ],
+          [
+            97,
+            "ภัทรพล แก้วอารีย์",
+            "FW",
+            "TH"
+          ],
+          [
+            99,
+            "ศุภณัฐ สุมาลย์",
+            "GK",
+            "TH"
+          ]
+        ]
+      },
+      "scope": {
+        "providerNamespace": "thaileague",
+        "season": "2026/27",
+        "tournamentId": 226,
+        "providerClubId": 77,
+        "snapshotVersion": "roster-2026-09-25-v1",
+        "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+        "club": "PATTAYA UNITED"
+      },
+      "records": [
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-0",
+            "shirtNumber": 1,
+            "name": "วรุฒ วงค์สมศักดิ์",
+            "position": "GK",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",1,\"วรุฒ วงค์สมศักดิ์\",\"GK\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000039",
+          "dateOfBirth": "1999-06-23",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-1",
+            "shirtNumber": 4,
+            "name": "ภรัณยู อุปละ",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",4,\"ภรัณยู อุปละ\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000047",
+          "dateOfBirth": "1991-06-19",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-2",
+            "shirtNumber": 5,
+            "name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+            "position": "DF",
+            "country": "Brazil"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",5,\"EVSON PATRICIO VASCONCELOS DO NASCIMENTO\",\"DF\",\"Brazil\"]",
+          "canonicalPlayerId": "PLY_000031",
+          "dateOfBirth": "1990-12-09",
+          "reviewReference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-3",
+            "shirtNumber": 6,
+            "name": "ยศกร นาถสิทธิ์",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",6,\"ยศกร นาถสิทธิ์\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000040",
+          "dateOfBirth": "2004-05-29",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-4",
+            "shirtNumber": 7,
+            "name": "กานต์ จรเทศ",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",7,\"กานต์ จรเทศ\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000041",
+          "dateOfBirth": "1997-01-09",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-6",
+            "shirtNumber": 10,
+            "name": "MERITAN SHABANI",
+            "position": "MF",
+            "country": "Germany"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",10,\"MERITAN SHABANI\",\"MF\",\"Germany\"]",
+          "canonicalPlayerId": "PLY_000032",
+          "dateOfBirth": "1999-03-15",
+          "reviewReference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-7",
+            "shirtNumber": 11,
+            "name": "รัฐพงศ์ พรมลา",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",11,\"รัฐพงศ์ พรมลา\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000042",
+          "dateOfBirth": "2006-06-03",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-8",
+            "shirtNumber": 14,
+            "name": "กรีฑาวุธ โสดาจันทร์",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",14,\"กรีฑาวุธ โสดาจันทร์\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000048",
+          "dateOfBirth": "2006-09-18",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-9",
+            "shirtNumber": 15,
+            "name": "นพนนท์ คชพลายุกต์",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",15,\"นพนนท์ คชพลายุกต์\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000043",
+          "dateOfBirth": "1991-08-02",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-11",
+            "shirtNumber": 17,
+            "name": "กรวิชญ์ วงไกร",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",17,\"กรวิชญ์ วงไกร\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000049",
+          "dateOfBirth": "2004-12-27",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-12",
+            "shirtNumber": 19,
+            "name": "ฐิติกิตต์ เสมอใจ",
+            "position": "GK",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",19,\"ฐิติกิตต์ เสมอใจ\",\"GK\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000050",
+          "dateOfBirth": "2001-11-28",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-13",
+            "shirtNumber": 20,
+            "name": "จิระพงษ์ พึ่งวีระวงศ์",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",20,\"จิระพงษ์ พึ่งวีระวงศ์\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000051",
+          "dateOfBirth": "2006-09-20",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-14",
+            "shirtNumber": 22,
+            "name": "ธรรมยุต รักบุญ",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",22,\"ธรรมยุต รักบุญ\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000052",
+          "dateOfBirth": "1997-03-07",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-15",
+            "shirtNumber": 23,
+            "name": "สมคิด ชำนาญศิลป์",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",23,\"สมคิด ชำนาญศิลป์\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000044",
+          "dateOfBirth": "1993-01-07",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-16",
+            "shirtNumber": 24,
+            "name": "โจนา นาธาร ดูโชว์นี่",
+            "position": "FW",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",24,\"โจนา นาธาร ดูโชว์นี่\",\"FW\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000053",
+          "dateOfBirth": "2005-06-02",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-17",
+            "shirtNumber": 27,
+            "name": "นวพรรษ เทียนไชย",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",27,\"นวพรรษ เทียนไชย\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000054",
+          "dateOfBirth": "2003-01-27",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-19",
+            "shirtNumber": 34,
+            "name": "นรงฤทธิ์ บุญสุข",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",34,\"นรงฤทธิ์ บุญสุข\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000045",
+          "dateOfBirth": "1992-06-04",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-20",
+            "shirtNumber": 36,
+            "name": "ธเนศ เบญพาด",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",36,\"ธเนศ เบญพาด\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000055",
+          "dateOfBirth": "1986-01-19",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-21",
+            "shirtNumber": 39,
+            "name": "สุประวีณ์ มีประทัง",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",39,\"สุประวีณ์ มีประทัง\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000046",
+          "dateOfBirth": "1996-07-19",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-32",
+            "shirtNumber": 70,
+            "name": "TIAGO OLIVEIRA DE SOUZA",
+            "position": "FW",
+            "country": "Brazil"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",70,\"TIAGO OLIVEIRA DE SOUZA\",\"FW\",\"Brazil\"]",
+          "canonicalPlayerId": "PLY_000033",
+          "dateOfBirth": "1988-02-05",
+          "reviewReference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-40",
+            "shirtNumber": 77,
+            "name": "ANDRE LUIS LEITE",
+            "position": "FW",
+            "country": "Brazil"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",77,\"ANDRE LUIS LEITE\",\"FW\",\"Brazil\"]",
+          "canonicalPlayerId": "PLY_000034",
+          "dateOfBirth": "1986-02-19",
+          "reviewReference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-47",
+            "shirtNumber": 89,
+            "name": "ชโนทัย คงเหม็ง",
+            "position": "FW",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",89,\"ชโนทัย คงเหม็ง\",\"FW\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000056",
+          "dateOfBirth": "2006-03-07",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 77,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "efc578946c46fa0e2ced66d5f747ba98edf0b17b3797d2fa962c35368b19e90b",
+            "club": "PATTAYA UNITED"
+          },
+          "observation": {
+            "rowKey": "tl226-club77-row-51",
+            "shirtNumber": 95,
+            "name": "อภิวัฒน์ หารใจ",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club77\",95,\"อภิวัฒน์ หารใจ\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000057",
+          "dateOfBirth": "1999-03-01",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        }
+      ]
+    },
+    {
+      "file": "phrae-players.json",
+      "expectedDataset": {
+        "status": "LOCAL_OBSERVATION_NOT_CANONICAL_IMPORT",
+        "observedOn": "2026-09-25",
+        "clubName": "Phrae United",
+        "season": "2026/2027",
+        "sourceUrl": "https://thaileague.co.th/club-details/224?club=42&tournamentTeam=7137&tournament=226",
+        "sourceIdentifiers": {
+          "club": "42",
+          "tournamentTeam": "7137",
+          "tournament": "226"
+        },
+        "scope": "Season-filtered Players table; not independently verified first-team registrations",
+        "pageCounts": [
+          30
+        ],
+        "columns": [
+          "shirtNumber",
+          "nameAsDisplayed",
+          "positionAsDisplayed",
+          "countryCodeAsDisplayed"
+        ],
+        "rows": [
+          [
+            2,
+            "กานต์ดนัย ถาวรศักดิ์",
+            "DF",
+            "TH"
+          ],
+          [
+            4,
+            "ลภณวิช สุทธิเสน",
+            "DF",
+            "TH"
+          ],
+          [
+            5,
+            "ธณกร ใจเพชร",
+            "DF",
+            "TH"
+          ],
+          [
+            6,
+            "ฉัตริน พาทีทิน",
+            "DF",
+            "TH"
+          ],
+          [
+            7,
+            "KENTO NAGASAKI",
+            "MF",
+            "JP"
+          ],
+          [
+            8,
+            "วรุฒน์ บุญสุข",
+            "MF",
+            "TH"
+          ],
+          [
+            9,
+            "KAINA NUNES DA SILVA AMARANTE",
+            "FW",
+            "BR"
+          ],
+          [
+            10,
+            "TAKU ITO",
+            "FW",
+            "JP"
+          ],
+          [
+            14,
+            "เดชา มูฮัมหมัด",
+            "MF",
+            "TH"
+          ],
+          [
+            15,
+            "ธนดล ชายป่า",
+            "DF",
+            "TH"
+          ],
+          [
+            17,
+            "รังสิมันต์ สรวมประคำ",
+            "DF",
+            "TH"
+          ],
+          [
+            18,
+            "พันธกริช บุญยะโชติ",
+            "GK",
+            "TH"
+          ],
+          [
+            19,
+            "อาทิตย์ ภีระบรรณ",
+            "MF",
+            "TH"
+          ],
+          [
+            22,
+            "พงศ์ศิลป์ ทานา",
+            "DF",
+            "TH"
+          ],
+          [
+            23,
+            "พงศกร ตาคำ",
+            "DF",
+            "TH"
+          ],
+          [
+            24,
+            "ศิวกร แสงวงศ์",
+            "MF",
+            "TH"
+          ],
+          [
+            25,
+            "เจตนิพิฐ ป้อมภา",
+            "MF",
+            "TH"
+          ],
+          [
+            27,
+            "อาทิตย์ พรหมขันธ์",
+            "DF",
+            "TH"
+          ],
+          [
+            28,
+            "อำนาจ ภมรประเสริฐ",
+            "MF",
+            "TH"
+          ],
+          [
+            29,
+            "นิพิฐพนธ์ หาดจันทร์",
+            "FW",
+            "TH"
+          ],
+          [
+            30,
+            "อดิศักดิ์ นารัตน์โท",
+            "DF",
+            "TH"
+          ],
+          [
+            37,
+            "เอกลาภ หาญพานิชกิจ",
+            "MF",
+            "TH"
+          ],
+          [
+            41,
+            "ฟาติน แสะหลี",
+            "MF",
+            "TH"
+          ],
+          [
+            42,
+            "ทักดนัย กลมเกลี้ยง",
+            "GK",
+            "TH"
+          ],
+          [
+            49,
+            "ชัยสิทธิ์ เพาะพูล",
+            "DF",
+            "TH"
+          ],
+          [
+            77,
+            "กิตติศักดิ์ พุฒจันทร์",
+            "FW",
+            "TH"
+          ],
+          [
+            81,
+            "กิติศักดิ์ เหลืองอ่อน",
+            "GK",
+            "TH"
+          ],
+          [
+            91,
+            "ฐิติวัติ พรานแม่น",
+            "FW",
+            "TH"
+          ],
+          [
+            93,
+            "เกียรติพล อุดม",
+            "GK",
+            "TH"
+          ],
+          [
+            95,
+            "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+            "DF",
+            "BR"
+          ]
+        ]
+      },
+      "scope": {
+        "providerNamespace": "thaileague",
+        "season": "2026/27",
+        "tournamentId": 226,
+        "providerClubId": 42,
+        "snapshotVersion": "roster-2026-09-25-v1",
+        "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+        "club": "Phrae United"
+      },
+      "records": [
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-2",
+            "shirtNumber": 5,
+            "name": "ธณกร ใจเพชร",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",5,\"ธณกร ใจเพชร\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000058",
+          "dateOfBirth": "1999-06-23",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-3",
+            "shirtNumber": 6,
+            "name": "ฉัตริน พาทีทิน",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",6,\"ฉัตริน พาทีทิน\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000066",
+          "dateOfBirth": "2001-01-29",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-4",
+            "shirtNumber": 7,
+            "name": "KENTO NAGASAKI",
+            "position": "MF",
+            "country": "Japan"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",7,\"KENTO NAGASAKI\",\"MF\",\"Japan\"]",
+          "canonicalPlayerId": "PLY_000035",
+          "dateOfBirth": "1990-06-05",
+          "reviewReference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-5",
+            "shirtNumber": 8,
+            "name": "วรุฒน์ บุญสุข",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",8,\"วรุฒน์ บุญสุข\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000067",
+          "dateOfBirth": "1997-08-23",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-6",
+            "shirtNumber": 9,
+            "name": "KAINA NUNES DA SILVA AMARANTE",
+            "position": "FW",
+            "country": "Brazil"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",9,\"KAINA NUNES DA SILVA AMARANTE\",\"FW\",\"Brazil\"]",
+          "canonicalPlayerId": "PLY_000036",
+          "dateOfBirth": "1997-05-31",
+          "reviewReference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-7",
+            "shirtNumber": 10,
+            "name": "TAKU ITO",
+            "position": "FW",
+            "country": "Japan"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",10,\"TAKU ITO\",\"FW\",\"Japan\"]",
+          "canonicalPlayerId": "PLY_000037",
+          "dateOfBirth": "1993-10-08",
+          "reviewReference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-8",
+            "shirtNumber": 14,
+            "name": "เดชา มูฮัมหมัด",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",14,\"เดชา มูฮัมหมัด\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000059",
+          "dateOfBirth": "1997-12-11",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-12",
+            "shirtNumber": 19,
+            "name": "อาทิตย์ ภีระบรรณ",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",19,\"อาทิตย์ ภีระบรรณ\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000068",
+          "dateOfBirth": "1992-03-01",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-13",
+            "shirtNumber": 22,
+            "name": "พงศ์ศิลป์ ทานา",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",22,\"พงศ์ศิลป์ ทานา\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000060",
+          "dateOfBirth": "1992-08-27",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-14",
+            "shirtNumber": 23,
+            "name": "พงศกร ตาคำ",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",23,\"พงศกร ตาคำ\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000061",
+          "dateOfBirth": "1992-08-20",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-15",
+            "shirtNumber": 24,
+            "name": "ศิวกร แสงวงศ์",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",24,\"ศิวกร แสงวงศ์\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000069",
+          "dateOfBirth": "1997-02-06",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-16",
+            "shirtNumber": 25,
+            "name": "เจตนิพิฐ ป้อมภา",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",25,\"เจตนิพิฐ ป้อมภา\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000070",
+          "dateOfBirth": "2006-01-06",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-17",
+            "shirtNumber": 27,
+            "name": "อาทิตย์ พรหมขันธ์",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",27,\"อาทิตย์ พรหมขันธ์\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000071",
+          "dateOfBirth": "1995-05-07",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-18",
+            "shirtNumber": 28,
+            "name": "อำนาจ ภมรประเสริฐ",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",28,\"อำนาจ ภมรประเสริฐ\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000072",
+          "dateOfBirth": "1996-02-16",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-19",
+            "shirtNumber": 29,
+            "name": "นิพิฐพนธ์ หาดจันทร์",
+            "position": "FW",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",29,\"นิพิฐพนธ์ หาดจันทร์\",\"FW\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000062",
+          "dateOfBirth": "2002-01-29",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-20",
+            "shirtNumber": 30,
+            "name": "อดิศักดิ์ นารัตน์โท",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",30,\"อดิศักดิ์ นารัตน์โท\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000073",
+          "dateOfBirth": "1998-09-04",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-21",
+            "shirtNumber": 37,
+            "name": "เอกลาภ หาญพานิชกิจ",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",37,\"เอกลาภ หาญพานิชกิจ\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000063",
+          "dateOfBirth": "1995-04-24",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-23",
+            "shirtNumber": 42,
+            "name": "ทักดนัย กลมเกลี้ยง",
+            "position": "GK",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",42,\"ทักดนัย กลมเกลี้ยง\",\"GK\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000074",
+          "dateOfBirth": "1997-08-03",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-24",
+            "shirtNumber": 49,
+            "name": "ชัยสิทธิ์ เพาะพูล",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",49,\"ชัยสิทธิ์ เพาะพูล\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000064",
+          "dateOfBirth": "2006-09-03",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-25",
+            "shirtNumber": 77,
+            "name": "กิตติศักดิ์ พุฒจันทร์",
+            "position": "FW",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",77,\"กิตติศักดิ์ พุฒจันทร์\",\"FW\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000075",
+          "dateOfBirth": "2001-02-02",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-28",
+            "shirtNumber": 93,
+            "name": "เกียรติพล อุดม",
+            "position": "GK",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",93,\"เกียรติพล อุดม\",\"GK\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000065",
+          "dateOfBirth": "2000-06-26",
+          "reviewReference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        },
+        {
+          "status": "COMMITTED_VALIDATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 42,
+            "snapshotVersion": "roster-2026-09-25-v1",
+            "snapshotHash": "5cee4e79804530d4ae75b72665c2de68d794dcd456383ccd424f841337e53cca",
+            "club": "Phrae United"
+          },
+          "observation": {
+            "rowKey": "tl226-club42-row-29",
+            "shirtNumber": 95,
+            "name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+            "position": "DF",
+            "country": "Brazil"
+          },
+          "observationReference": "[\"roster-2026-09-25-v1\",\"tl226-club42\",95,\"VICTOR CLEMENTE DE OLIVEIRA CAPINAN\",\"DF\",\"Brazil\"]",
+          "canonicalPlayerId": "PLY_000038",
+          "dateOfBirth": "1995-10-26",
+          "reviewReference": "PIPE03_IDENTITY_IMPORT",
+          "evidenceSha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+          "publicationReceiptDigest": "3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b"
+        }
+      ]
+    },
+    {
+      "file": "next-tero-roster-observation.json",
+      "expectedDataset": {
+        "status": "LOCAL_OBSERVATION_NOT_CANONICAL_IMPORT",
+        "observedOn": "2026-09-30",
+        "clubName": "Police Tero FC",
+        "season": "2026/2027",
+        "sourceUrl": "https://thaileague.co.th/club-details/224?club=94&tournamentTeam=7141&tournament=226",
+        "sourceIdentifiers": {
+          "club": "94",
+          "tournamentTeam": "7141",
+          "tournament": "226"
+        },
+        "scope": "English Players table, explicitly selected 2026/2027 and BYD SEAL 5 LEAGUE II 2026/27. Not registration or canonical identity approval. No season statistics copied.",
+        "localNameColumns": [
+          "shirtNumber",
+          "nameAsDisplayedInThaiUI"
+        ],
+        "localNames": [
+          [
+            1,
+            "รัตนัย ส่องแสงจันทร์"
+          ],
+          [
+            2,
+            "สพล น้อยวงษ์"
+          ],
+          [
+            3,
+            "JEFERSON DE SOUSA FERREIRA"
+          ],
+          [
+            4,
+            "ธนากร สถานพงษ์"
+          ],
+          [
+            5,
+            "กฤษณ์พรหม บุญสาร"
+          ],
+          [
+            6,
+            "ศตวรรษ ลีลา"
+          ],
+          [
+            7,
+            "VALDOMIRO SOARES EGGRES"
+          ],
+          [
+            8,
+            "ธีรภัทร แก้วผึ่ง"
+          ],
+          [
+            9,
+            "PEDRO HENRIQUE CORTES OLIVEIRA GOIS"
+          ],
+          [
+            10,
+            "สยาม แยปป์"
+          ],
+          [
+            11,
+            "KEI SANO"
+          ],
+          [
+            13,
+            "เหมรัศมิ์ ภุมรินทร์"
+          ],
+          [
+            14,
+            "ธนกฤต ทนดี"
+          ],
+          [
+            15,
+            "กิตติศักดิ์ แดงสกุล"
+          ],
+          [
+            16,
+            "นครินทร์ วูชือกู่"
+          ],
+          [
+            17,
+            "ธนกร สิงห์โคกกรวด"
+          ],
+          [
+            18,
+            "อณิพงษ์ กิจคาม"
+          ],
+          [
+            19,
+            "ศิรวัฒน์ แก้วมณีวรรณ"
+          ],
+          [
+            20,
+            "เขมชาติ สุขโต"
+          ],
+          [
+            21,
+            "เอกภัทร เจ๊หนูด้วง"
+          ],
+          [
+            22,
+            "เดชฤทธิ์ โชติชุติไพศาล"
+          ],
+          [
+            23,
+            "ธนชัย นาถธนกุล"
+          ],
+          [
+            24,
+            "พัชรพล อินทนี"
+          ],
+          [
+            25,
+            "กฤติน คนตรง"
+          ],
+          [
+            27,
+            "อภิชน ไกรยะวงษ์"
+          ],
+          [
+            30,
+            "อิสมาอีล ยาประจัน"
+          ],
+          [
+            31,
+            "ธัญพิสิษฐ์ เหมปันดัน"
+          ],
+          [
+            47,
+            "อภิเดช จันทร์งาม"
+          ],
+          [
+            55,
+            "อาณาภัทร นาคงาม"
+          ],
+          [
+            66,
+            "จิรัฐติกาล วาพิลัย"
+          ],
+          [
+            70,
+            "วงศกร แสนฤาชา"
+          ],
+          [
+            77,
+            "ปวริศ บุญมาเลิศ"
+          ],
+          [
+            99,
+            "สุริยา มหาสาร"
+          ]
+        ],
+        "localNameReview": "Same 33 visible rows read after changing the page language to Thai; same season, tournament, shirts, positions and countries. PDF private-use glyph remains separately flagged, not silently normalized.",
+        "pageCounts": [
+          33
+        ],
+        "columns": [
+          "shirtNumber",
+          "nameAsDisplayed",
+          "positionAsDisplayed",
+          "countryCodeAsDisplayed"
+        ],
+        "rows": [
+          [
+            1,
+            "RATTANAI SONGSANGCHAN",
+            "GK",
+            "TH"
+          ],
+          [
+            2,
+            "SPHON NOIWONG",
+            "DF",
+            "TH"
+          ],
+          [
+            3,
+            "JEFERSON DE SOUSA FERREIRA",
+            "DF",
+            "BR"
+          ],
+          [
+            4,
+            "THANAKON SATHANPHONG",
+            "DF",
+            "TH"
+          ],
+          [
+            5,
+            "KITPHOM BUNSAN",
+            "DF",
+            "TH"
+          ],
+          [
+            6,
+            "SATTAWAS LEELA",
+            "MF",
+            "TH"
+          ],
+          [
+            7,
+            "VALDOMIRO SOARES EGGRES",
+            "FW",
+            "BR"
+          ],
+          [
+            8,
+            "THEERAPAT KAEWPHUNG",
+            "MF",
+            "TH"
+          ],
+          [
+            9,
+            "PEDRO HENRIQUE CORTES OLIVEIRA GOIS",
+            "FW",
+            "TL"
+          ],
+          [
+            10,
+            "SIAM YAPP",
+            "FW",
+            "TH"
+          ],
+          [
+            11,
+            "KEI SANO",
+            "MF",
+            "JP"
+          ],
+          [
+            13,
+            "HEMMARAS PHUMMARIN",
+            "MF",
+            "TH"
+          ],
+          [
+            14,
+            "THANAKRIT TONDEE",
+            "FW",
+            "TH"
+          ],
+          [
+            15,
+            "KITTISAK DANGSAKUL",
+            "MF",
+            "TH"
+          ],
+          [
+            16,
+            "Nakarin Woochueku",
+            "MF",
+            "TH"
+          ],
+          [
+            17,
+            "THANAKORN SINGKHOKKRUAD",
+            "DF",
+            "TH"
+          ],
+          [
+            18,
+            "ANIPONG KIJKAM",
+            "GK",
+            "TH"
+          ],
+          [
+            19,
+            "SIRAWAT KAEWMANEEWAN",
+            "MF",
+            "TH"
+          ],
+          [
+            20,
+            "KEMACHART SUKTO",
+            "FW",
+            "TH"
+          ],
+          [
+            21,
+            "Eakaphat Jaenooduang",
+            "DF",
+            "TH"
+          ],
+          [
+            22,
+            "DATCHRIT CHOTICHUTIPISAL",
+            "DF",
+            "TH"
+          ],
+          [
+            23,
+            "THANACHAI NATHANAKOOL",
+            "DF",
+            "TH"
+          ],
+          [
+            24,
+            "PATCHARAPOL INTANEE",
+            "MF",
+            "TH"
+          ],
+          [
+            25,
+            "KRITTIN KONTRONG",
+            "GK",
+            "TH"
+          ],
+          [
+            27,
+            "APICHON KRAIYAWONG",
+            "MF",
+            "TH"
+          ],
+          [
+            30,
+            "ISSAMA-AIN YAPRAJAN",
+            "MF",
+            "TH"
+          ],
+          [
+            31,
+            "THANPHISIT HEMPANDAN",
+            "FW",
+            "TH"
+          ],
+          [
+            47,
+            "APIDET JANNGAM",
+            "MF",
+            "TH"
+          ],
+          [
+            55,
+            "ANAPAT NAKNGAM",
+            "DF",
+            "TH"
+          ],
+          [
+            66,
+            "JIRATTIKARN VAPILAI",
+            "MF",
+            "TH"
+          ],
+          [
+            70,
+            "WONGSAKORN SAENRUECHA",
+            "FW",
+            "TH"
+          ],
+          [
+            77,
+            "PAVARIT BOONMALERT",
+            "MF",
+            "TH"
+          ],
+          [
+            99,
+            "SURIYA MAHASARN",
+            "GK",
+            "TH"
+          ]
+        ]
+      },
+      "scope": {
+        "providerNamespace": "thaileague",
+        "season": "2026/27",
+        "tournamentId": 226,
+        "providerClubId": 94,
+        "snapshotVersion": "roster-2026-09-30-v1",
+        "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+        "club": "Police Tero FC"
+      },
+      "records": [
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-1",
+            "shirtNumber": 2,
+            "name": "SPHON NOIWONG",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",2,\"SPHON NOIWONG\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000011",
+          "dateOfBirth": "2005-09-07",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "2d05b07c5b962aec74eddea73dbfbacf2c956b607c94b4f9158e8b20a93de7aa",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-5",
+            "shirtNumber": 6,
+            "name": "SATTAWAS LEELA",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",6,\"SATTAWAS LEELA\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000017",
+          "dateOfBirth": "2003-02-17",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "7fc8625fdc6d8781e849bc856d7712d090036521151a1220dc8e50c3741a2d6c",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-7",
+            "shirtNumber": 8,
+            "name": "THEERAPAT KAEWPHUNG",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",8,\"THEERAPAT KAEWPHUNG\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000018",
+          "dateOfBirth": "2000-12-26",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "e375c1f7a8ffba69fca06f7c4f8e5f9b1c009133551d3e7a9e89a79e261a9973",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-9",
+            "shirtNumber": 10,
+            "name": "SIAM YAPP",
+            "position": "FW",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",10,\"SIAM YAPP\",\"FW\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000023",
+          "dateOfBirth": "2004-05-27",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "56564b0fdf03cd5b17012f3961d1141e263dbdefa9fbdd4e4fc1f006f7ac5fb8",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-10",
+            "shirtNumber": 11,
+            "name": "KEI SANO",
+            "position": "MF",
+            "country": "Japan"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",11,\"KEI SANO\",\"MF\",\"Japan\"]",
+          "canonicalPlayerId": "PLY_000024",
+          "dateOfBirth": "1992-04-03",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "7b07e509527182f890931bea46bcb5a0e2c83e62d71edb8c930f5a2ab29f6283",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-12",
+            "shirtNumber": 14,
+            "name": "THANAKRIT TONDEE",
+            "position": "FW",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",14,\"THANAKRIT TONDEE\",\"FW\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000030",
+          "dateOfBirth": "2007-11-02",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "542a66acec02b2ab4fc4f37dc6188093cb64c05ff5f9561863819d7adb2b2ab4",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-14",
+            "shirtNumber": 16,
+            "name": "Nakarin Woochueku",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",16,\"Nakarin Woochueku\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000019",
+          "dateOfBirth": "2005-04-14",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "665947601b3ac93ce2b1f9aa85f73605b5a87ece278784c70d817e0f9bf82375",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-15",
+            "shirtNumber": 17,
+            "name": "THANAKORN SINGKHOKKRUAD",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",17,\"THANAKORN SINGKHOKKRUAD\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000010",
+          "dateOfBirth": "2003-02-24",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "df67751332a6bb00b1c54bb3e0c7ac0baf9ce1ad3ebca22037d1f767dbba0745",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-16",
+            "shirtNumber": 18,
+            "name": "ANIPONG KIJKAM",
+            "position": "GK",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",18,\"ANIPONG KIJKAM\",\"GK\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000001",
+          "dateOfBirth": "1999-09-06",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "cd81136cfaae41ef7dd63458b163b36706188e7ead98f56e822daa2f4e42acfc",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-17",
+            "shirtNumber": 19,
+            "name": "SIRAWAT KAEWMANEEWAN",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",19,\"SIRAWAT KAEWMANEEWAN\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000025",
+          "dateOfBirth": "2005-11-03",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "86418811c1b6e69e680e2666a75263eba2c1118e6289b90ee8aff0795e92c916",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-19",
+            "shirtNumber": 21,
+            "name": "Eakaphat Jaenooduang",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",21,\"Eakaphat Jaenooduang\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000012",
+          "dateOfBirth": "2006-04-09",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "cdc5f2a8d4903a10e2c805fc88fc29bd54d2dd743199452d6f1c4fcd97fa7e64",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-21",
+            "shirtNumber": 23,
+            "name": "THANACHAI NATHANAKOOL",
+            "position": "DF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",23,\"THANACHAI NATHANAKOOL\",\"DF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000004",
+          "dateOfBirth": "2003-01-19",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "88b6ec4b45a7e8eff4b4e0d82c8189c53dd7f8e8b1afe3df667018ee1c1dde3f",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-24",
+            "shirtNumber": 27,
+            "name": "APICHON KRAIYAWONG",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",27,\"APICHON KRAIYAWONG\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000014",
+          "dateOfBirth": "2004-04-03",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "20d4cfb325a6c7d2f300b477c79c02adf6ca3d4a1a51615603c1b5923b8898bc",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-27",
+            "shirtNumber": 47,
+            "name": "APIDET JANNGAM",
+            "position": "MF",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",47,\"APIDET JANNGAM\",\"MF\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000022",
+          "dateOfBirth": "2002-03-10",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "ad7070339d5a4158f77e57677ac1372e5d554c83c46e4b72e578f02edb28c9c7",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        },
+        {
+          "status": "REVIEWED_SNAPSHOT_EXISTING_PUBLICATION",
+          "scope": {
+            "providerNamespace": "thaileague",
+            "season": "2026/27",
+            "tournamentId": 226,
+            "providerClubId": 94,
+            "snapshotVersion": "roster-2026-09-30-v1",
+            "snapshotHash": "8e6d69c1b149c38462243aae526750933a235aa3bea5f222263c7afa69cfa033",
+            "club": "Police Tero FC"
+          },
+          "observation": {
+            "rowKey": "tl226-club94-row-32",
+            "shirtNumber": 99,
+            "name": "SURIYA MAHASARN",
+            "position": "GK",
+            "country": "Thailand"
+          },
+          "observationReference": "[\"roster-2026-09-30-v1\",\"tl226-club94\",99,\"SURIYA MAHASARN\",\"GK\",\"Thailand\"]",
+          "canonicalPlayerId": "PLY_000003",
+          "dateOfBirth": "2006-10-17",
+          "reviewReference": "TERO_ROSTER_EXACT_ROWS_20261009",
+          "evidenceSha256": "bbc5e652ee70bea7e4c59a6d67ceb53089add3d716670d1ad94a57276831691e",
+          "rosterReviewHash": "29f5eae220b0f19e942d18d50a11839d8197af57c961c0efc6797fe7b72d0e02",
+          "publicationVerificationHash": "92aab4cb27594b961a55bcd1854add925156f4bdb06ad3b25cdca59eed5419c9",
+          "existingPublicationManifestHash": "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a"
+        }
+      ]
+    }
+  ]
+}

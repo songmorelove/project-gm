@@ -1,0 +1,433 @@
+{
+  "status": "REVIEWED_FOR_ROLLBACK_REHEARSAL_ONLY",
+  "canImport": false,
+  "reviewedOn": "2026-10-04",
+  "reviewReference": "P2_EXPANSION_EXISTING_IDENTITIES_20261004",
+  "scope": "Reports 3, 7, 18, 23 only. Explicit exact-name/club/DOB decisions for 42 existing identities and 80 visually reviewed selections. No alias additions, player allocation or publication authorization.",
+  "inventoryObservedOn": "2026-09-30",
+  "inventoryHash": "2d8ff2f541101ce9201069c205fbc7f7f59bc1db6d81513c6a1703c1e4506a33",
+  "documentsHash": "83e2c7964c13712c6d9de3f3d5506bc8b2fd139d33438a4bd505f8839c891bee",
+  "evidencePacketHash": "a8b70ff3bfe88844ec6e4c584b6d42fde275618ca89632c3de4e78be8d83d624",
+  "entries": [
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+      "dateOfBirth": "1990-12-09",
+      "canonicalPlayerId": "PLY_000031",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "d6d17056144b56193e8b74137b3b628c9a482a93d18b566d104192bb4d88af16"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "MERITAN SHABANI",
+      "dateOfBirth": "1999-03-15",
+      "canonicalPlayerId": "PLY_000032",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "78097d1c3532a05c3ea05e9c0313539b6ee943462283ec92222700a1fe680ac1"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "TIAGO OLIVEIRA DE SOUZA",
+      "dateOfBirth": "1988-02-05",
+      "canonicalPlayerId": "PLY_000033",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "b4961ee486c45081b4cd7ab8f1c134a4e951e87ad555256b5a2420a840dcad0d"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "ANDRE LUIS LEITE",
+      "dateOfBirth": "1986-02-19",
+      "canonicalPlayerId": "PLY_000034",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "b276b56a8f19435f60f18d7220d0331b86f18e428356e054ff91b16a59668c17"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "KENTO NAGASAKI",
+      "dateOfBirth": "1990-06-05",
+      "canonicalPlayerId": "PLY_000035",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "9b4f0d9d21c1028bf1272e50c2d4f9857763f11c4d63091e7e3889b477f97dd6"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "TAKU ITO",
+      "dateOfBirth": "1993-10-08",
+      "canonicalPlayerId": "PLY_000037",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "e6d2eabebd58ccbef65c2119ba4a1ca47b3ad1919506121dad7c0e6bc6097d9e"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+      "dateOfBirth": "1995-10-26",
+      "canonicalPlayerId": "PLY_000038",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "dc32a800a04f49fc7f60abf5bd3f0c56d147a3bd12e1e3428f706b7b97b6e87b"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "VARUTH WONGSOMSAK",
+      "dateOfBirth": "1999-06-23",
+      "canonicalPlayerId": "PLY_000039",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "7533e724437633e9e47453dc747f3407db3fc61bd5b788027e9fb8138dceb799"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "YOTSAKORN NATTHASIT",
+      "dateOfBirth": "2004-05-29",
+      "canonicalPlayerId": "PLY_000040",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "dba563479ad03d71949546614beadefc89f6b76c5938e227aac510671cf052e3"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "KARN JORATES",
+      "dateOfBirth": "1997-01-09",
+      "canonicalPlayerId": "PLY_000041",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "946420ff812f3de75b609d7f861cc4403e309395b4a98c04b69177b9eca66148"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "RATTAPONG PROMLA",
+      "dateOfBirth": "2006-06-03",
+      "canonicalPlayerId": "PLY_000042",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "c0dbc02d672bd1b7fc3fdacfef428b79b0036d09975f21a677f67112a1a72e1a"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "NOPPANON KOTCHPALAYUK",
+      "dateOfBirth": "1991-08-02",
+      "canonicalPlayerId": "PLY_000043",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "b562dfe03d63bca588dda35db826859f8520082ea3ded72bd3d1eba2f2af0606"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "SOMKID CHAMNARNSILP",
+      "dateOfBirth": "1993-01-07",
+      "canonicalPlayerId": "PLY_000044",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "2beb729e35bcc7b8f26a07f0a85905ceb87cd968a041a9c976119a827b711b05"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "NARONGRIT BOONSUK",
+      "dateOfBirth": "1992-06-04",
+      "canonicalPlayerId": "PLY_000045",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "6bab873fce6327f5e042fe09d9f10542314f1eb5a87e9b7b2dcb6af46e701f39"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "SUPRAVEE MIPRATHANG",
+      "dateOfBirth": "1996-07-19",
+      "canonicalPlayerId": "PLY_000046",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "0c1834b04a96a87a901fa360359b65ccbdaaa98802fb15f18079b2bc92073949"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "PHARANYU UPALA",
+      "dateOfBirth": "1991-06-19",
+      "canonicalPlayerId": "PLY_000047",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "ba0d52cb43b7171d946dc2176d3ff5e18bfdff3b74836c706c7176120c856473"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "GORAWIT WONGKRAI",
+      "dateOfBirth": "2004-12-27",
+      "canonicalPlayerId": "PLY_000049",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "9d73d6067cc4466c9bee65c9b75d84c7e3d94e39305f2df84ac6bf73ddd08212"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "THITIKIT SAMERJAI",
+      "dateOfBirth": "2001-11-28",
+      "canonicalPlayerId": "PLY_000050",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "9dc3a9741de1385da407db8e07ae4c1c50ea312c7e82e93c4ff6ee7294764e77"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "JIRAPONG PUNGVIRAVONG",
+      "dateOfBirth": "2006-09-20",
+      "canonicalPlayerId": "PLY_000051",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "637808aa2ef98eda8ce959780a97213000249bd1127f53276f7626cffd70cdf3"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "THAMMAYUT RAKBUN",
+      "dateOfBirth": "1997-03-07",
+      "canonicalPlayerId": "PLY_000052",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "87149568e3b78607a1682fd6d47f84b8276fc4eab44637ce2e54b1fb9b59a0ba"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "JONAH NATAN DUCHOWNY",
+      "dateOfBirth": "2005-06-02",
+      "canonicalPlayerId": "PLY_000053",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "2b901a84aa17a66524569c76bba36064bc2b3b904dff13bf388974bb878f9461"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "TANED BENYAPAD",
+      "dateOfBirth": "1986-01-19",
+      "canonicalPlayerId": "PLY_000055",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "2e52641efeec96d48c248cc21946f9fe9ffacce7fc3147f0499bd5eec38b6a4b"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "CHANOTHAI KONGMENG",
+      "dateOfBirth": "2006-03-07",
+      "canonicalPlayerId": "PLY_000056",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "bda5a415827b69846903a601daf1f4ce172152a49c343fe78b0e95241125e9a1"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "APHIWAT HANCHAI",
+      "dateOfBirth": "1999-03-01",
+      "canonicalPlayerId": "PLY_000057",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "de1fec800f9af3a51f8c064c55d6b41baf729da9983f1cb0b2919c2952aaed3f"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "THANAKORN JAIPET",
+      "dateOfBirth": "1999-06-23",
+      "canonicalPlayerId": "PLY_000058",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "dc56ca8a9822b00ac9581fa0ee8e34fea72d58c74c93fcdffa3e5e04cbb3226f"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "DECHA MOOHUMMARD",
+      "dateOfBirth": "1997-12-11",
+      "canonicalPlayerId": "PLY_000059",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "11fc1d40a4a8eb62d7fc1fdf8350e9a8d7f98b89ec4f89f281d20db824cdfd0e"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "PONGSIL TANA",
+      "dateOfBirth": "1992-08-27",
+      "canonicalPlayerId": "PLY_000060",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "add6b1494292d04b1e8c225918814c82f0fc4e1284de41aa693472b7c7d031fb"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "PONGSAKORN TAKUM",
+      "dateOfBirth": "1992-08-20",
+      "canonicalPlayerId": "PLY_000061",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "6cdb335a60246a64406af800d0e148ca8bfdba3386152ac93e4209d39eb78121"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "NIPHITPON HADCHAN",
+      "dateOfBirth": "2002-01-29",
+      "canonicalPlayerId": "PLY_000062",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "2d8690203cec6750132fe3527cec79e85b9feb50446b1b4151905da23357eb46"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "EKKALARP HANPANICHKIJ",
+      "dateOfBirth": "1995-04-24",
+      "canonicalPlayerId": "PLY_000063",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "dba577428a1beec1a266d7d5de4dab34064227519023990c2fe34dde394ce452"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "CHAIYASIT POPOON",
+      "dateOfBirth": "2006-09-03",
+      "canonicalPlayerId": "PLY_000064",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "65090f1bebe41f5c2785443179dbb5f72fcc1db0f2866f091028746c46e42dc6"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "KIADTIPHON UDOM",
+      "dateOfBirth": "2000-06-26",
+      "canonicalPlayerId": "PLY_000065",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "e5390d8a8219d920e478f4bacc9a50af085a7a288d94ea040c94f5e806017c1b"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "CHATTARIN PATEETIN",
+      "dateOfBirth": "2001-01-29",
+      "canonicalPlayerId": "PLY_000066",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "43dd0f0eb78a82534769f719a49fcb293566563aed89da41677fda23e840483c"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "WARUTH BUNSUK",
+      "dateOfBirth": "1997-08-23",
+      "canonicalPlayerId": "PLY_000067",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "1bd071e51e17041711c6adb0885be75c391a3283f2b6f6bfb510441c67e4c4f9"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "ARTIT PHIRABAN",
+      "dateOfBirth": "1992-03-01",
+      "canonicalPlayerId": "PLY_000068",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "a64e28777b0191c3b33ca83a0de704c8c937f207f0d4fedab2078d2a793dbb1d"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "SIWAKORN SANGWONG",
+      "dateOfBirth": "1997-02-06",
+      "canonicalPlayerId": "PLY_000069",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "bacd0df0542de54f2cc540dffbeb2b1353f0a9d3a54060b8e1ab9abdffd063d6"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "JETNIPIT POMPA",
+      "dateOfBirth": "2006-01-06",
+      "canonicalPlayerId": "PLY_000070",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "452d78a86f285a267f37fab09456e492ef20e2166cd6217f71aa55415223c8ad"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "ARTIT PROMKUN",
+      "dateOfBirth": "1995-05-07",
+      "canonicalPlayerId": "PLY_000071",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "d86ee33e48bbb735124182e643bf627cb9c885e3dc502640e9776e311fa936aa"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "AMNART PAMORNPRASERT",
+      "dateOfBirth": "1996-02-16",
+      "canonicalPlayerId": "PLY_000072",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "085c20eef4df895e0d3b98ee7dc02956185aad6b5d582377a02bc9766a49e011"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "ADISAK NARATTHO",
+      "dateOfBirth": "1998-09-04",
+      "canonicalPlayerId": "PLY_000073",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "06e1cb151afd0baa8b0364e607cea098da4620ea849bad092c911030b5641485"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "TAKDANAI KLOMKLIENG",
+      "dateOfBirth": "1997-08-03",
+      "canonicalPlayerId": "PLY_000074",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "0a1936cf46deaae52e9c0d167a01a6e41b262defdfb44a99bb9fdaeaac728891"
+    },
+    {
+      "season": "2026/27",
+      "club": "Phrae United",
+      "reportedName": "Kittisak Phutchan",
+      "dateOfBirth": "2001-02-02",
+      "canonicalPlayerId": "PLY_000075",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "facb89ff015ec29fa35bb1739094a116ff92b16b39bdff8a34d38ad7394abe8f"
+    }
+  ]
+}

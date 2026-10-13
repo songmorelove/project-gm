@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEWED_PERSON_REHEARSAL_SCHEMA_ONLY",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "reviewedAt": "2026-10-11T19:57:03Z",
+  "reviewer": "Main agent",
+  "schemaSha256": "35c9ac9940e27b5dc0cbd3e4686752b26dc3ab47d0ddb030607dd3406e6a5b6c",
+  "preflightPath": "data-staging/thai-league-2/2025-26/edition-208-corroborated-person-schema-observation-20261012.json",
+  "canCommit": false,
+  "noExternalInsertHooks": true,
+  "noSequenceDefaults": true,
+  "findings": [
+    "Fresh schema byte-equivalent after stable JSON digest to previously reviewed five-table schema; 35 columns, no default/identity/generated expressions, 13 ordinary btree indexes, no rules.",
+    "Two constraint triggers use project_gm_validate_player_foundation for SELECT validation, date casts and exceptions only; no network calls or nontransactional inserts. Observation trigger is UPDATE-only.",
+    "All internal triggers are enabled pg_catalog RI_FKey functions. No deletes, permissions changes, schema changes or external hooks in this rehearsal.",
+    "Fact CHECK allows officialName, not fullName. v1 stopped before SQL and corrected separately to v2 without changing any IDs or values.",
+    "RLS and ACL remain unchanged. 64 other app tables are fingerprinted, including memberships, performance/report/audience and user-facing workflow tables."
+  ]
+}

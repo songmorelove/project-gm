@@ -1,6 +1,15 @@
 "use client";
 import {boundedFetch as fetch} from '@/application/request';
+import {planLoadFailure,planSaveFailure} from '@/application/plan-feedback';
 import { useWorkspaceHeaders, useClubWorkspace } from './club-workspace';
+import {TacticSelectionBoard,PREVIEW_BENCH_LIMIT} from './tactic-selection-board';
+import {linkedSlots} from '@/application/linked-shapes';
+import {TacticalBoard} from './tactical-board';
+import {initialTactic,tacticSelectionUrl} from '@/application/tactic-selection';
+import {fingerprint,useUnsavedChanges} from './coaching-library';
+import {PlanLibraryMenu} from './plan-library-menu';
+import {useCoachingConfirm} from './coaching-confirm';
+import {plannerLineUp,plannerSchema,type CoachingDocument} from '@/application/coaching-documents';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent, type PointerEvent as ReactPointerEvent } from "react";
 import {
@@ -83,12 +92,14 @@ export type TacticEditorPersistence = {
 export function TacticsView({ squad, fixturePersistence }: { squad: readonly SquadPlayer[]; fixturePersistence?: TacticEditorPersistence }) {
   const workspaceHeaders=useWorkspaceHeaders();
   const workspace=useClubWorkspace();
-  const [activePhase, setActivePhase] = useState<TacticPhase>("formation");
+  const [activePhase, setActivePhase] = useState<TacticPhase>(fixturePersistence ? "formation" : "in-possession");
   const [tacticName, setTacticName] = useState("Untitled Master Tactic");
   const [baseFormation, setBaseFormation] = useState<FormationName>("4-3-3");
   const [phaseFormations, setPhaseFormations] = useState<TacticPhaseFormations>(defaultPhaseFormations);
   const [placements, setPlacements] = useState<TacticPlacements>(() => createEmptyPlacements(defaultPhaseFormations));
   const [xiPlayerIds, setXiPlayerIds] = useState<string[]>([]);
+  const [editorView,setEditorView]=useState<'tactics'|'board'>('tactics');
+  const [boardOpened,setBoardOpened]=useState(false);
   const [benchPlayerIds, setBenchPlayerIds] = useState<string[]>([]);
   const [selectedPlayerId, setSelectedPlayerId] = useState<string | null>(null);
   const [lastEdited, setLastEdited] = useState<string | null>(null);
@@ -100,7 +111,17 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
   const [isActive, setIsActive] = useState(true);
   const [isDefault, setIsDefault] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const [libraryLoadError,setLibraryLoadError]=useState('');
+  const [libraryLoaded,setLibraryLoaded]=useState(false);
   const [error, setError] = useState("");
+  const [depthPlans,setDepthPlans]=useState<CoachingDocument[]>([]);
+  const confirmation=useCoachingConfirm();
+  const [importMessage,setImportMessage]=useState('');
+  const draft={version:1 as const,name:tacticName,baseFormation,phaseFormations,placements,xiPlayerIds,benchPlayerIds,lastEdited:''};
+  const comparable=(t:Tactic)=>({name:t.name,baseFormation:t.baseFormation,phaseFormations:t.phaseFormations,placements:t.placements,xiPlayerIds:t.xiPlayerIds,benchPlayerIds:t.benchPlayerIds});
+  const lineUpDirty=isHydrated&&fingerprint(comparable(draft))!==fingerprint(comparable(selectedTactic??emptyTactic()));
+  useUnsavedChanges(lineUpDirty);
   const [pointerDraggingId, setPointerDraggingId] = useState<string | null>(null);
   const [pointerDropTarget, setPointerDropTarget] = useState<string | null>(null);
   const pointerDragRef = useRef<{ playerId: string; startX: number; startY: number; moved: boolean } | null>(null);
@@ -116,6 +137,9 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
   const selectedPlayer = selectedPlayerId ? playerMap.get(selectedPlayerId) ?? null : null;
 
   const restore = useCallback((tactic: TacticEditorRecord | null) => {
+    if (!fixturePersistence && typeof window !== 'undefined') {
+      window.history.replaceState(window.history.state, '', tacticSelectionUrl(window.location.href, tactic?.id ?? null));
+    }
     const saved = tactic ?? (fixturePersistence ? {...emptyTactic(),name:"Fixture tactical plan"} : emptyTactic());
     setSelectedTactic(tactic);
     setTacticName(saved.name);
@@ -128,22 +152,44 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
     setIsActive(tactic?.isActive ?? true);
     setIsDefault(tactic?.isDefault ?? false);
     setSelectedPlayerId(null);
-    setSaveFeedback("idle");
+    setSaveFeedback(tactic ? "saved" : "idle");
   }, [fixturePersistence]);
+
+  async function reloadLibrary(){
+    if(busy)return;setBusy(true);setRefreshing(true);setLibraryLoadError('');
+    try{const r=await fetch('/api/tactics',{cache:'no-store',headers:workspaceHeaders});if(!r.ok)throw Error(planLoadFailure(r.status));const data=await r.json();setTactics(data.tactics);setCanWrite(data.canWrite);setLibraryLoaded(true);}
+    catch(e){setLibraryLoadError(e instanceof Error?e.message:'Could not refresh plans.');}finally{setBusy(false);setRefreshing(false);}
+  }
+  async function openTactic(t:TacticEditorRecord|null){if(lineUpDirty&&!await confirmation.confirm('Replace unsaved Line Up changes?'))return;restore(t);setError('');setImportMessage('');}
+  async function loadDepthPlans(){setError('');try{const r=await fetch('/api/coaching-documents?kind=planner',{headers:workspaceHeaders,cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error);setDepthPlans(data.documents);if(!data.documents.length)setImportMessage('Save a plan in Squad Planner first.');}catch(e){setError(e instanceof Error?e.message:'Could not load depth plans.');}}
+  async function importDepth(id:string){
+    const record=depthPlans.find(p=>p.id===id);if(!record||!canWrite||busy)return;
+    if(lineUpDirty&&!await confirmation.confirm('Replace unsaved Line Up changes with a new Planner copy?'))return;
+    const plan=plannerSchema.parse(record.payload),copy=plannerLineUp(plan);
+    const valid=new Set(squad.map(p=>p.id));
+    const places=Object.fromEntries(Object.entries(copy.places).map(([slot,id])=>[slot,id&&valid.has(id)?id:null]));
+    restore(null);setTacticName((plan.name+' · Line Up').slice(0,120));setBaseFormation(plan.formation);
+    setPhaseFormations(Object.fromEntries(tacticalPhases.map(p=>[p.id,plan.formation])) as TacticPhaseFormations);
+    setPlacements(Object.fromEntries(tacticalPhases.map(p=>[p.id,{...places}])) as TacticPlacements);
+    setXiPlayerIds(Object.values(places).filter((id):id is string=>id!==null));setBenchPlayerIds([]);
+    setImportMessage(`Copied ${plan.name} · r${record.revision}. Choose substitutes, then Save. ${copy.duplicates.length?'Repeated first choices left empty: '+copy.duplicates.join(', ').toUpperCase():''} Planner is unchanged.`);
+  }
 
   useEffect(() => {
     let cancelled = false;
     const load = fixturePersistence ? fixturePersistence.load() : fetch("/api/tactics", { cache: "no-store",headers:workspaceHeaders }).then(async response => {
-      if (!response.ok) throw new Error(response.status === 403 || response.status === 401 ? "Tactics access denied." : "Tactics are unavailable. Try reloading.");
+      if (!response.ok) throw new Error(planLoadFailure(response.status));
       return await response.json() as { tactics: MasterTactic[]; canWrite: boolean };
     });
     void load.then(data => {
       if (cancelled) return;
       setTactics(data.tactics);
       setCanWrite(data.canWrite);
-      restore(data.tactics.find(t => t.isDefault) ?? data.tactics[0] ?? null);
+      setLibraryLoaded(true);
+      setLibraryLoadError('');
+      restore(fixturePersistence ? data.tactics.find(t => t.isDefault) ?? data.tactics[0] ?? null : initialTactic(data.tactics, window.location.href));
       setIsHydrated(true);
-    }).catch(cause => { if (!cancelled) { setError(cause.message); setIsHydrated(true); } });
+    }).catch(cause => { if (!cancelled) { setLibraryLoadError(cause.message); setIsHydrated(true); } });
     return () => { cancelled = true; };
   }, [fixturePersistence, restore, workspaceHeaders]);
 
@@ -217,17 +263,23 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
     ) as TacticPlacements);
   }
 
-  function addToOtherPhase(playerId: string) {
+  function addToOtherPhase(playerId: string, targetSlotId: string) {
     setPlacements((current) => Object.fromEntries(tacticalPhases.map((phase) => {
       if (phase.id === activePhase) return [phase.id, current[phase.id]];
       const phaseSlots = formations[phaseFormations[phase.id]];
-      const firstEmpty = phaseSlots.find((slot) => !current[phase.id][slot.id]);
+      const linked=linkedSlots(activeFormation,phaseFormations[phase.id])[targetSlotId];
+      const preferred=phaseSlots.find(slot=>slot.id===linked);
+      const firstEmpty = fixturePersistence ? phaseSlots.find(slot=>!current[phase.id][slot.id]) : preferred&&!current[phase.id][preferred.id]?preferred:phaseSlots.filter(slot=>!current[phase.id][slot.id]).sort((a,b)=>{
+        if(!preferred)return 0;
+        return ((a.x-preferred.x)**2+(a.y-preferred.y)**2)-((b.x-preferred.x)**2+(b.y-preferred.y)**2);
+      })[0];
       return [phase.id, firstEmpty ? { ...current[phase.id], [firstEmpty.id]: playerId } : current[phase.id]];
     })) as TacticPlacements);
   }
 
   function placePlayer(playerId: string, targetSlotId: string) {
     if (!canWrite || busy) return;
+    if (!activeSlots.some(slot=>slot.id===targetSlotId)) return;
     setSaveFeedback("idle");
     if (!playerMap.has(playerId)) return;
     const currentPhase = placements[activePhase];
@@ -266,12 +318,13 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
     setXiPlayerIds((current) => [...current, playerId]);
     setBenchPlayerIds((current) => current.filter((id) => id !== playerId));
     setPlacements((current) => ({ ...current, [activePhase]: { ...current[activePhase], [targetSlotId]: playerId } }));
-    addToOtherPhase(playerId);
+    addToOtherPhase(playerId, targetSlotId);
     setSelectedPlayerId(null);
   }
 
   function moveToBench(playerId: string) {
     if (!canWrite || busy) return;
+    if (!fixturePersistence && !benchPlayerIds.includes(playerId) && benchPlayerIds.length >= PREVIEW_BENCH_LIMIT) { setError('The provisional bench has 9 players. Remove a substitute first.'); return; }
     setSaveFeedback("idle");
     if (!playerMap.has(playerId)) return;
     setXiPlayerIds((current) => current.filter((id) => id !== playerId));
@@ -315,7 +368,12 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
     if (activePhase === "formation") setBaseFormation(nextFormation);
     setPlacements((current) => ({
       ...current,
-      [activePhase]: Object.fromEntries(nextSlots.map((slot, index) => [slot.id, orderedPlayers[index] ?? null])),
+      [activePhase]: fixturePersistence ? Object.fromEntries(nextSlots.map((slot, index) => [slot.id, orderedPlayers[index] ?? null])) : (()=>{
+        const linked=linkedSlots(activeFormation,nextFormation);
+        const next:Record<string,string|null>=Object.fromEntries(nextSlots.map(slot=>[slot.id,null]));
+        for(const slot of activeSlots)next[linked[slot.id]]=current[activePhase][slot.id]??null;
+        return next;
+      })(),
     }));
   }
 
@@ -324,30 +382,59 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
     setSelectedPlayerId(null);
   }
 
-  async function saveTactic() {
+  async function saveTactic(copy=false) {
     if (!canWrite || busy) return;
     setBusy(true);
     setError("");
     const payload: Tactic = { version: 1, name: tacticName.trim() || "Untitled Master Tactic", baseFormation, phaseFormations, placements, xiPlayerIds, benchPlayerIds, lastEdited: "" };
     try {
-      const command = { id: selectedTactic?.id ?? null, expectedRevision: selectedTactic?.revision ?? null, isActive, isDefault, tactic: payload };
+      const command = { id: copy?null:selectedTactic?.id ?? null, expectedRevision: copy?null:selectedTactic?.revision ?? null, isActive, isDefault:copy?false:isDefault, tactic: payload };
       let tactic: TacticEditorRecord;
       if (fixturePersistence) tactic = await fixturePersistence.save(command);
       else {
         const response = await fetch("/api/tactics", { method: "POST", headers: { "Content-Type": "application/json",...workspaceHeaders }, body: JSON.stringify(command) });
-        if (!response.ok) throw new Error(response.status === 409 ? "Tactic changed. Reload before saving." : "Save failed. Your draft has been kept.");
+        if (!response.ok) throw new Error(planSaveFailure(response.status));
         tactic = (await response.json() as { tactic: MasterTactic }).tactic;
       }
       setTactics(current => [...current.filter(t => t.id !== tactic.id).map(t => tactic.isDefault && t.isDefault ? { ...t, isDefault: false, revision: t.revision + 1 } : t), tactic]);
       restore(tactic);
       setSaveFeedback("saved");
+      setImportMessage('');
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Save failed."); }
     finally { setBusy(false); }
   }
 
+  if (!fixturePersistence) return <>
+    {confirmation.dialog}
+    <nav className="tactic-view-tabs" aria-label="Tactics views">
+      <button aria-current={editorView==='tactics'?'page':undefined} onClick={()=>setEditorView('tactics')}>Line Up</button>
+      <button aria-current={editorView==='board'?'page':undefined} onClick={()=>{setBoardOpened(true);setEditorView('board');}}>Tactical Board</button>
+    </nav>
+    {isHydrated&&boardOpened&&<TacticalBoard squad={squad} places={activePlacements} formation={activeFormation} name={tacticName} source={selectedTactic?{id:selectedTactic.id,name:tacticName,revision:lineUpDirty?null:selectedTactic.revision}:null} canLoadXI={libraryLoaded&&!busy} visible={editorView==='board'}/>}
+    {editorView==='tactics'&&<TacticSelectionBoard
+      squad={squad} name={tacticName} phase={activePhase} formation={activeFormation} places={activePlacements}
+      xi={xiPlayerIds} bench={benchPlayerIds} selected={selectedPlayerId} disabled={!canWrite||busy||!isHydrated}
+      status={!isHydrated?'Loading…':refreshing?'Refreshing…':!libraryLoaded?'Plans unavailable':!canWrite?'Read only':busy?'Saving…':!lineUpDirty&&selectedTactic?`Saved · r${selectedTactic.revision}`:selectedTactic?'Unsaved changes':'New · not saved'}
+      error={error||libraryLoadError||importMessage}
+      onName={value=>{setTacticName(value);setSaveFeedback('idle');}} onPhase={switchPhase} onFormation={changeFormation}
+      onSelect={selectPlayer} onPlace={placePlayer} onBench={moveToBench} onRemove={moveToRemaining} onSave={()=>void saveTactic()}
+      library={<PlanLibraryMenu label="Line Up" records={tactics} currentId={selectedTactic?.id} currentRevision={selectedTactic?.revision}
+        loading={!isHydrated} busy={busy} writable={canWrite} loadError={libraryLoadError}
+        onOpen={id=>{const plan=tactics.find(t=>t.id===id);if(plan)return openTactic(plan);}}
+        onNew={()=>openTactic(null)} onCopy={()=>saveTactic(true)} onRefresh={reloadLibrary}
+        onReopen={selectedTactic&&tactics.some(t=>t.id===selectedTactic.id)?()=>openTactic(tactics.find(t=>t.id===selectedTactic.id)!):undefined}>
+        <button disabled={!canWrite||busy||!isHydrated} onClick={()=>void loadDepthPlans()}>Load Planner choices</button>
+        {depthPlans.length>0&&<select disabled={!canWrite||busy} aria-label="Copy first choices from Planner" value="" onChange={e=>importDepth(e.target.value)}>
+          <option value="" disabled>Select depth plan</option>
+          {depthPlans.map(p=><option key={p.id} value={p.id}>{p.payload.name} · r{p.revision}</option>)}
+        </select>}
+        <small>A Planner copy does not change its source.</small>
+      </PlanLibraryMenu>}
+    />}
+  </>;
   return (
     <section className="tactics-page" data-readonly={!canWrite} aria-label={fixturePersistence ? "Fixture tactical plan workspace" : "Master tactics workspace"}>
-      {error && <p role="alert">{error}</p>}
+      {(error||libraryLoadError) && <p role="alert">{error||libraryLoadError}</p>}
       {!isHydrated && <p role="status">Loading tactics…</p>}
       {isHydrated && !error && tactics.length === 0 && <p role="status">{fixturePersistence ? "No fixture plan created yet. Unsaved internal preparation." : "No saved Master Tactics. This empty draft is not a club tactic until saved."}</p>}
       <div className="tactics-command-bar tactics-library-bar">
@@ -364,7 +451,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
           <label><span>TACTIC NAME</span><input disabled={!canWrite || busy} aria-label="Tactic name" onChange={(event) => { setTacticName(event.target.value); setSaveFeedback("idle"); }} value={tacticName} /></label>
           <div><span>BASE FORMATION</span><strong>{baseFormation}</strong></div>
           <div><span>LAST EDITED</span><strong>{isHydrated ? formatLastEdited(lastEdited) : "Loading…"}</strong></div>
-          {canWrite && <button disabled={busy} className="save-tactic-button" onClick={saveTactic} type="button">{saveFeedback === "saved" ? <Check size={15} /> : <Save size={15} />}{saveFeedback === "saved" ? "SAVED" : "SAVE TACTIC"}</button>}
+          {canWrite && <button disabled={busy} className="save-tactic-button" onClick={()=>void saveTactic()} type="button">{saveFeedback === "saved" ? <Check size={15} /> : <Save size={15} />}{saveFeedback === "saved" ? "SAVED" : "SAVE TACTIC"}</button>}
         </div>
       </header>
 

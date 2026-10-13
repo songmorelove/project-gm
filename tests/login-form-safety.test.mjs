@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createRequire} from 'node:module';
+import ts from 'typescript';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+const require=createRequire(import.meta.url);
+test('server-rendered login cannot submit credentials as a GET before hydration',()=>{
+ const source=readFileSync(new URL('../app/login/page.tsx',import.meta.url),'utf8');
+ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
+ const mod={exports:{}};
+ new Function('require','module','exports',code)(p=>p.endsWith('.css')?{}:require(p),mod,mod.exports);
+ const html=renderToStaticMarkup(React.createElement(mod.exports.default));
+ assert.match(html,/<form(?=[^>]*method="post")(?=[^>]*action="\/api\/auth\/login")[^>]*>/);
+ assert.match(html,/<input(?=[^>]*name="email")(?=[^>]*disabled="")[^>]*>/);
+ assert.match(html,/<input(?=[^>]*name="password")(?=[^>]*disabled="")[^>]*>/);
+ assert.match(html,/<button(?=[^>]*disabled="")(?=[^>]*type="submit")[^>]*>/);
+ assert.match(html,/<noscript>/);
+});

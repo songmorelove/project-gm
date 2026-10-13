@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "status": "HISTORICAL_DIFFERENT_MATCH_VISUAL_CORROBORATION_NOT_IDENTITY",
+  "reviewId": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011",
+  "reviewedAt": "2026-10-10T18:05:34Z",
+  "reviewer": "Codex primary agent: complete rendered-page visual inspection",
+  "inputs": [
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-extraction-candidate-batch02.json",
+      "sha256": "933e7a8e9457ee0b9b541fd4ffd594d0c5c4acdac47a79ede5c6accd86744932"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-extraction-candidate.json",
+      "sha256": "fc9fbf1600f434fba82825e048eace6465025b49b6b09e57ad80fd36d203c7be"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-cross-season-candidates-preview-20261010.json",
+      "sha256": "ec8617cc9baac77dc745e81c820a17d9b1e6fde0b403af5e6b4baf9b6159a966"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-unresolved-selection-queue-20261010.json",
+      "sha256": "8741613409e7f2c488d4dfcd5a4ad82e09e59a92864686c3bc6d2707cf2105cd"
+    }
+  ],
+  "documents": [
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf",
+      "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+      "providerMatchId": 37037,
+      "pagesVisuallyReviewed": [
+        1
+      ]
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+      "sha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+      "providerMatchId": 37385,
+      "pagesVisuallyReviewed": [
+        1,
+        2
+      ]
+    }
+  ],
+  "rendering": {
+    "tool": "pdftoppm",
+    "dpi": 130,
+    "fullPagesInspected": true
+  },
+  "visualReviewPerformed": true,
+  "canImport": false,
+  "canPublish": false,
+  "canonicalBindings": [],
+  "databaseReads": 0,
+  "databaseWrites": 0,
+  "newPlayerAllocations": 0,
+  "summary": {
+    "reviewedPairs": 7,
+    "historicalRowsReviewed": 7,
+    "corroboratingRowsReviewed": 7,
+    "newPairsOutsideCrossSeason52": 7,
+    "pdfFiles": 2,
+    "pagesVisuallyReviewed": 3,
+    "nameOrDobDiscrepancies": 0,
+    "canonicalIdentitiesApproved": 0,
+    "unresolvedSelectionsStillQueued": 128
+  },
+  "limitations": [
+    "Two distinct matches from one official publisher, not independent publishers or canonical identity approval.",
+    "Seven selected pairs only; not a full visual re-review of either document or all retained rows.",
+    "The 37385 unresolved event and shootout issues remain; this review does not approve the full report.",
+    "No season membership, transfer interval, current roster, appearances, minutes, assists or season totals are inferred.",
+    "The frozen 52-row cross-season review, 128-selection queue and four reviewed local links are unchanged."
+  ],
+  "rows": [
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",13]",
+      "sourceGroupId": "SOURCE_GROUP_07aeb9436781ad4dc885307d135db408bd8e369f2345549f163c6c2b3c57a1bb",
+      "historical": {
+        "providerMatchId": 37037,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+        "date": "2026-04-25",
+        "providerClubId": 119,
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "side": "home",
+        "shirtNumber": 13,
+        "nameAsPrinted": "ALEX MERMOZ DJATCHE NANDJE",
+        "dateOfBirth": "2003-11-03",
+        "sourceRowSha256": "2baaaef73318fc15cc0628c08827c21b18ec823a4b8d7607242c4932f839ba03",
+        "documentEvidence": {
+          "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+          "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+          "page": 1,
+          "table": 1,
+          "row": 8,
+          "rawName": "ALEX MERMOZ DJATCHE NANDJE F U23",
+          "jerseyName": "ALEX MERMOZ"
+        },
+        "disposition": "NO_EXACT_INVENTORY_CANDIDATE"
+      },
+      "corroboratingObservation": {
+        "providerMatchId": 37385,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,312]",
+        "season": "2025/26",
+        "tournamentId": 208,
+        "date": "2026-05-23",
+        "home": "PATTANI FC",
+        "away": "NONGBUA PITCHAYA FC",
+        "side": "away",
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "shirtNumber": 13,
+        "nameAsPrinted": "ALEX MERMOZ DJATCHE NANDJE",
+        "dateOfBirth": "2003-11-03",
+        "documentPath": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+        "documentSha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+        "page": 1,
+        "table": 2,
+        "row": 18,
+        "rawName": "ALEX MERMOZ DJATCHE NANDJE F U23"
+      },
+      "fieldsVisuallyChecked": [
+        "fullName",
+        "dateOfBirth",
+        "shirtNumber",
+        "teamSide",
+        "club",
+        "matchHeader"
+      ],
+      "outcome": "DIFFERENT_MATCH_SOURCE_PAIR_VISUALLY_CORROBORATED",
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "nextStep": "REQUIRES_FRESH_CANONICAL_AND_BATCH_COLLISION_REVIEW"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",99]",
+      "sourceGroupId": "SOURCE_GROUP_efc5ef54b1ae36ef3d3fc3fbd5a732f2e6cf60ee1415a238327bfd801c29f811",
+      "historical": {
+        "providerMatchId": 37037,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+        "date": "2026-04-25",
+        "providerClubId": 119,
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "side": "home",
+        "shirtNumber": 99,
+        "nameAsPrinted": "JARDEL CAPISTRANO",
+        "dateOfBirth": "1989-10-10",
+        "sourceRowSha256": "2701f59ad25ffb3c8612c1d2f90dc1f90a6f5442e62437e7db38c41929cc5956",
+        "documentEvidence": {
+          "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+          "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+          "page": 1,
+          "table": 1,
+          "row": 14,
+          "rawName": "JARDEL CAPISTRANO F",
+          "jerseyName": "JARDEL"
+        },
+        "disposition": "NO_EXACT_INVENTORY_CANDIDATE"
+      },
+      "corroboratingObservation": {
+        "providerMatchId": 37385,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,312]",
+        "season": "2025/26",
+        "tournamentId": 208,
+        "date": "2026-05-23",
+        "home": "PATTANI FC",
+        "away": "NONGBUA PITCHAYA FC",
+        "side": "away",
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "shirtNumber": 99,
+        "nameAsPrinted": "JARDEL CAPISTRANO",
+        "dateOfBirth": "1989-10-10",
+        "documentPath": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+        "documentSha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+        "page": 1,
+        "table": 2,
+        "row": 14,
+        "rawName": "JARDEL CAPISTRANO F"
+      },
+      "fieldsVisuallyChecked": [
+        "fullName",
+        "dateOfBirth",
+        "shirtNumber",
+        "teamSide",
+        "club",
+        "matchHeader"
+      ],
+      "outcome": "DIFFERENT_MATCH_SOURCE_PAIR_VISUALLY_CORROBORATED",
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "nextStep": "REQUIRES_FRESH_CANONICAL_AND_BATCH_COLLISION_REVIEW"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",69]",
+      "sourceGroupId": "SOURCE_GROUP_e57a8aa6a9af04a0687b77b492507d04cbb802d92ef6c31a20faf34982186826",
+      "historical": {
+        "providerMatchId": 37037,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+        "date": "2026-04-25",
+        "providerClubId": 119,
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "side": "home",
+        "shirtNumber": 69,
+        "nameAsPrinted": "PAKORN SEEKAEWNIT",
+        "dateOfBirth": "2002-07-26",
+        "sourceRowSha256": "2256acca3318e1afa7932af010f8a35fa6c679061b21869c62134d37f604affe",
+        "documentEvidence": {
+          "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+          "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+          "page": 1,
+          "table": 1,
+          "row": 23,
+          "rawName": "PAKORN SEEKAEWNIT U23",
+          "jerseyName": "PAKORN"
+        },
+        "disposition": "NO_EXACT_INVENTORY_CANDIDATE"
+      },
+      "corroboratingObservation": {
+        "providerMatchId": 37385,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,312]",
+        "season": "2025/26",
+        "tournamentId": 208,
+        "date": "2026-05-23",
+        "home": "PATTANI FC",
+        "away": "NONGBUA PITCHAYA FC",
+        "side": "away",
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "shirtNumber": 69,
+        "nameAsPrinted": "PAKORN SEEKAEWNIT",
+        "dateOfBirth": "2002-07-26",
+        "documentPath": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+        "documentSha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+        "page": 2,
+        "table": 1,
+        "row": 6,
+        "rawName": "PAKORN SEEKAEWNIT U23"
+      },
+      "fieldsVisuallyChecked": [
+        "fullName",
+        "dateOfBirth",
+        "shirtNumber",
+        "teamSide",
+        "club",
+        "matchHeader"
+      ],
+      "outcome": "DIFFERENT_MATCH_SOURCE_PAIR_VISUALLY_CORROBORATED",
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "nextStep": "REQUIRES_FRESH_CANONICAL_AND_BATCH_COLLISION_REVIEW"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",3]",
+      "sourceGroupId": "SOURCE_GROUP_f20faf64efcbf9fe4833b92a995cdef261454733ee0a26279a4283c13e2df0de",
+      "historical": {
+        "providerMatchId": 37037,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+        "date": "2026-04-25",
+        "providerClubId": 119,
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "side": "home",
+        "shirtNumber": 3,
+        "nameAsPrinted": "PANTAKAN KASEMKULWIRAI",
+        "dateOfBirth": "1997-08-13",
+        "sourceRowSha256": "96d093992f73af72bf73896453579565c655c55a3d8eff0eb384fdace4d91739",
+        "documentEvidence": {
+          "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+          "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "rawName": "PANTAKAN KASEMKULWIRAI",
+          "jerseyName": "K.PANTAKAN"
+        },
+        "disposition": "NO_EXACT_INVENTORY_CANDIDATE"
+      },
+      "corroboratingObservation": {
+        "providerMatchId": 37385,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,312]",
+        "season": "2025/26",
+        "tournamentId": 208,
+        "date": "2026-05-23",
+        "home": "PATTANI FC",
+        "away": "NONGBUA PITCHAYA FC",
+        "side": "away",
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "shirtNumber": 3,
+        "nameAsPrinted": "PANTAKAN KASEMKULWIRAI",
+        "dateOfBirth": "1997-08-13",
+        "documentPath": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+        "documentSha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+        "page": 1,
+        "table": 2,
+        "row": 16,
+        "rawName": "PANTAKAN KASEMKULWIRAI"
+      },
+      "fieldsVisuallyChecked": [
+        "fullName",
+        "dateOfBirth",
+        "shirtNumber",
+        "teamSide",
+        "club",
+        "matchHeader"
+      ],
+      "outcome": "DIFFERENT_MATCH_SOURCE_PAIR_VISUALLY_CORROBORATED",
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "nextStep": "REQUIRES_FRESH_CANONICAL_AND_BATCH_COLLISION_REVIEW"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",41]",
+      "sourceGroupId": "SOURCE_GROUP_6beeae108461ebbb921c13e1f6518a4f1ecfb576394cd2169d9eb816e670ef00",
+      "historical": {
+        "providerMatchId": 37037,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+        "date": "2026-04-25",
+        "providerClubId": 119,
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "side": "home",
+        "shirtNumber": 41,
+        "nameAsPrinted": "PHANTHAKAN ARTSOMBUN",
+        "dateOfBirth": "2004-07-15",
+        "sourceRowSha256": "0988ee41832a5bb53c69ea3e77b2fc6fecdecdd29631304ef74727cc98e6d29d",
+        "documentEvidence": {
+          "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+          "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+          "page": 1,
+          "table": 1,
+          "row": 13,
+          "rawName": "PHANTHAKAN ARTSOMBUN U21",
+          "jerseyName": "PHANTHAKAN"
+        },
+        "disposition": "NO_EXACT_INVENTORY_CANDIDATE"
+      },
+      "corroboratingObservation": {
+        "providerMatchId": 37385,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,312]",
+        "season": "2025/26",
+        "tournamentId": 208,
+        "date": "2026-05-23",
+        "home": "PATTANI FC",
+        "away": "NONGBUA PITCHAYA FC",
+        "side": "away",
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "shirtNumber": 41,
+        "nameAsPrinted": "PHANTHAKAN ARTSOMBUN",
+        "dateOfBirth": "2004-07-15",
+        "documentPath": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+        "documentSha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+        "page": 2,
+        "table": 1,
+        "row": 5,
+        "rawName": "PHANTHAKAN ARTSOMBUN U21"
+      },
+      "fieldsVisuallyChecked": [
+        "fullName",
+        "dateOfBirth",
+        "shirtNumber",
+        "teamSide",
+        "club",
+        "matchHeader"
+      ],
+      "outcome": "DIFFERENT_MATCH_SOURCE_PAIR_VISUALLY_CORROBORATED",
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "nextStep": "REQUIRES_FRESH_CANONICAL_AND_BATCH_COLLISION_REVIEW"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",83]",
+      "sourceGroupId": "SOURCE_GROUP_2edc6e2943b11e798493c19baffdd34897dfecf168bb0813a6102301e3422174",
+      "historical": {
+        "providerMatchId": 37037,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+        "date": "2026-04-25",
+        "providerClubId": 119,
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "side": "home",
+        "shirtNumber": 83,
+        "nameAsPrinted": "SUCHIN YEN-AROM",
+        "dateOfBirth": "1991-02-21",
+        "sourceRowSha256": "6f39857a96cc228273ae9c16aabea0f70d39d8c2aabf888e4255a80e9da4eb01",
+        "documentEvidence": {
+          "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+          "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+          "page": 1,
+          "table": 1,
+          "row": 25,
+          "rawName": "SUCHIN YEN-AROM GK",
+          "jerseyName": "YEN-AROM"
+        },
+        "disposition": "NO_EXACT_INVENTORY_CANDIDATE"
+      },
+      "corroboratingObservation": {
+        "providerMatchId": 37385,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,312]",
+        "season": "2025/26",
+        "tournamentId": 208,
+        "date": "2026-05-23",
+        "home": "PATTANI FC",
+        "away": "NONGBUA PITCHAYA FC",
+        "side": "away",
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "shirtNumber": 83,
+        "nameAsPrinted": "SUCHIN YEN-AROM",
+        "dateOfBirth": "1991-02-21",
+        "documentPath": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+        "documentSha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+        "page": 2,
+        "table": 1,
+        "row": 7,
+        "rawName": "SUCHIN YEN-AROM GK"
+      },
+      "fieldsVisuallyChecked": [
+        "fullName",
+        "dateOfBirth",
+        "shirtNumber",
+        "teamSide",
+        "club",
+        "matchHeader"
+      ],
+      "outcome": "DIFFERENT_MATCH_SOURCE_PAIR_VISUALLY_CORROBORATED",
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "nextStep": "REQUIRES_FRESH_CANONICAL_AND_BATCH_COLLISION_REVIEW"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",14]",
+      "sourceGroupId": "SOURCE_GROUP_0d49ce347a2583d9989f35c3e00e2088b012f82cd816e9351cf3628ba530dd5b",
+      "historical": {
+        "providerMatchId": 37037,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+        "date": "2026-04-25",
+        "providerClubId": 119,
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "side": "home",
+        "shirtNumber": 14,
+        "nameAsPrinted": "THANAWUT PHOCHAI",
+        "dateOfBirth": "2005-12-02",
+        "sourceRowSha256": "4a946948c842739bd43001197cc5e2953edfb59da24239dd96ac5a64f4d5a7bb",
+        "documentEvidence": {
+          "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+          "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+          "page": 1,
+          "table": 1,
+          "row": 19,
+          "rawName": "THANAWUT PHOCHAI U21",
+          "jerseyName": "THANAWUT"
+        },
+        "disposition": "NO_EXACT_INVENTORY_CANDIDATE"
+      },
+      "corroboratingObservation": {
+        "providerMatchId": 37385,
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,312]",
+        "season": "2025/26",
+        "tournamentId": 208,
+        "date": "2026-05-23",
+        "home": "PATTANI FC",
+        "away": "NONGBUA PITCHAYA FC",
+        "side": "away",
+        "clubAsPrinted": "NONGBUA PITCHAYA FC",
+        "shirtNumber": 14,
+        "nameAsPrinted": "THANAWUT PHOCHAI",
+        "dateOfBirth": "2005-12-02",
+        "documentPath": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+        "documentSha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+        "page": 1,
+        "table": 2,
+        "row": 19,
+        "rawName": "THANAWUT PHOCHAI U21"
+      },
+      "fieldsVisuallyChecked": [
+        "fullName",
+        "dateOfBirth",
+        "shirtNumber",
+        "teamSide",
+        "club",
+        "matchHeader"
+      ],
+      "outcome": "DIFFERENT_MATCH_SOURCE_PAIR_VISUALLY_CORROBORATED",
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "nextStep": "REQUIRES_FRESH_CANONICAL_AND_BATCH_COLLISION_REVIEW"
+    }
+  ]
+}
+

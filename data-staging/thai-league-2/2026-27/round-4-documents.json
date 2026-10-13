@@ -1,0 +1,112 @@
+{
+  "observedOn": "2026-09-26",
+  "source": "https://thaileague.co.th/results/224",
+  "tournament": "BYD SEAL 5 LEAGUE II 2026/27",
+  "documents": [
+    {
+      "cardIndex": 1,
+      "status": "PUBLISHED_LOCAL_BROWSER_QC_PASS",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-e2556124-3032-4698-ae0e-5a055c48608f.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/58d25c2f-b774-44b3-a150-dca7dea67284.pdf"
+        }
+      ],
+      "sourceMatchNumber": 35
+    },
+    {
+      "cardIndex": 2,
+      "status": "PUBLISHED_LOCAL_BROWSER_QC_PASS",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-3012536c-153d-4cff-bb27-daf8e1e6464d.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/bdc49213-fc19-4d3d-afb9-9f2493436631.pdf"
+        }
+      ],
+      "sourceMatchNumber": 33
+    },
+    {
+      "cardIndex": 3,
+      "status": "PUBLISHED_LOCAL_BROWSER_QC_PASS",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-48ecf34c-20f6-4e54-b6b0-2a4edf95322e.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/96c7c0f5-087f-4ec9-9091-2fcd6443ed16.pdf"
+        }
+      ],
+      "sourceMatchNumber": 34
+    },
+    {
+      "cardIndex": 4,
+      "status": "PUBLISHED_LOCAL_BROWSER_QC_PASS",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-f10611a1-9467-480c-8797-a10d0f8d7431.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/f03eef1c-e622-43e2-99f9-dabe0f014457.pdf"
+        }
+      ],
+      "sourceMatchNumber": 32
+    },
+    {
+      "cardIndex": 5,
+      "status": "PUBLISHED_LOCAL_BROWSER_QC_PASS",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-541dba63-9ace-4164-b691-331d14b31be6.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/e068c7bf-4cfa-43d0-b577-4b1197e5deb9.pdf"
+        }
+      ],
+      "sourceMatchNumber": 31
+    },
+    {
+      "cardIndex": 6,
+      "status": "PUBLISHED_LOCAL_BROWSER_QC_PASS",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-4480fb1d-c279-4e84-b150-064b2cb33ab1.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/a11c6315-729b-452d-acb2-ec974d38c2d7.pdf"
+        }
+      ],
+      "sourceMatchNumber": 30
+    },
+    {
+      "cardIndex": 7,
+      "status": "PUBLISHED_LOCAL_BROWSER_QC_PASS",
+      "files": [
+        {
+          "filename": "starting-list-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-9a0a1555-3ebb-4d4e-abe8-acbc4424da35.pdf"
+        },
+        {
+          "filename": "match-report-en.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/075f68e2-52f2-45fc-9512-d181d3447b0e.pdf"
+        }
+      ],
+      "sourceMatchNumber": 28
+    }
+  ]
+}

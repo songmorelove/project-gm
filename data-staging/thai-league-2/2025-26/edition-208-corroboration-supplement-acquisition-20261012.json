@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "status": "ARCHIVED_STARTING_LISTS_NOT_IDENTITY_APPROVAL",
+  "entryUrl": "https://thaileague.co.th/results/224",
+  "observedFilters": {
+    "season": "2025/2026",
+    "tournament": "BYD SEAL 5 LEAGUE II",
+    "matchDay": "32 (T2)",
+    "club": "All Clubs"
+  },
+  "seasonLabel": "2025/26",
+  "tournamentId": 208,
+  "kind": "starting_list",
+  "language": "en",
+  "canImport": false,
+  "canPublish": false,
+  "databaseWrites": false,
+  "documents": [
+    {
+      "providerMatchId": 37025,
+      "sourceMatchNumber": 282,
+      "date": "2026-04-04",
+      "teams": [
+        "KASETSART FC",
+        "TRAT FC"
+      ],
+      "providerClubIds": [
+        126,
+        116
+      ],
+      "tournamentTeamIds": [
+        6434,
+        6443
+      ],
+      "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-9b17f070-b2b3-419a-980a-3154577051b3.pdf",
+      "filename": "corroboration-matchday32-20261012/37025-starting-list-en.pdf",
+      "bytes": 174908,
+      "sha256": "98be98051ddf66789e15f009f83739915877a41d7f778a291a5a37a04d3ef816",
+      "archivedAt": "2026-10-11T20:47:49.991Z"
+    },
+    {
+      "providerMatchId": 37023,
+      "sourceMatchNumber": 284,
+      "date": "2026-04-04",
+      "teams": [
+        "CHIANGMAI UNITED",
+        "RASISALAI UNITED"
+      ],
+      "providerClubIds": [
+        127,
+        196
+      ],
+      "tournamentTeamIds": [
+        6439,
+        6444
+      ],
+      "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-9ad65391-615c-47fa-a8fa-122b957e3f09.pdf",
+      "filename": "corroboration-matchday32-20261012/37023-starting-list-en.pdf",
+      "bytes": 177197,
+      "sha256": "c6d18452ee89f856bbaa0bc20d3ad8ba60fbf098abaa0a87868545adcfed3e88",
+      "archivedAt": "2026-10-11T20:47:50.130Z"
+    },
+    {
+      "providerMatchId": 37022,
+      "sourceMatchNumber": 285,
+      "date": "2026-04-05",
+      "teams": [
+        "NONGBUA PITCHAYA FC",
+        "KHON KAEN UNITED"
+      ],
+      "providerClubIds": [
+        119,
+        48
+      ],
+      "tournamentTeamIds": [
+        6429,
+        6431
+      ],
+      "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-cc9afed8-14a3-430a-a1d5-afbcad7a9252.pdf",
+      "filename": "corroboration-matchday32-20261012/37022-starting-list-en.pdf",
+      "bytes": 179863,
+      "sha256": "9f5fa882e0b3593ab4618855e9ffec19866fb5fb283d6af821bed5157e65778b",
+      "archivedAt": "2026-10-11T20:47:50.180Z"
+    },
+    {
+      "providerMatchId": 37021,
+      "sourceMatchNumber": 286,
+      "date": "2026-04-05",
+      "teams": [
+        "BANGKOK FC",
+        "NAKHONSI UNITED"
+      ],
+      "providerClubIds": [
+        27,
+        90
+      ],
+      "tournamentTeamIds": [
+        6436,
+        6432
+      ],
+      "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-113d664a-1f31-4f35-8b31-b2a47a2f503e.pdf",
+      "filename": "corroboration-matchday32-20261012/37021-starting-list-en.pdf",
+      "bytes": 177415,
+      "sha256": "1ece61a8e53dc185ccee12d378af46cbe4f52456bacbd7dbe425d130ec86c855",
+      "archivedAt": "2026-10-11T20:47:50.230Z"
+    }
+  ]
+}

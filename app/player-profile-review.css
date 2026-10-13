@@ -1,0 +1,68 @@
+/* A single information layout at every viewport; zoom never changes the data. */
+.gm-product-shell .player-dossier{padding:16px 20px;max-width:1440px;width:100%;min-width:0}
+.profile-navigation{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+.profile-navigation .dossier-back{margin:0;font-size:12px}
+.profile-viewport{width:100%;overflow:auto;overscroll-behavior:contain}
+/* The workspace header already occupies its own grid row. A legacy viewport
+   minimum on the inner app shell adds blank page scroll below a fitted dossier. */
+.gm-product-shell .gm-content>.app-shell:has(>.player-dossier){min-height:0}
+.gm-product-shell .gm-content:has(>.app-shell>.player-dossier){padding-block:8px}
+.profile-canvas{width:1000px;min-width:1000px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:0 24px;transform-origin:top left}
+.gm-product-shell .profile-canvas .dossier-header{grid-column:1/-1;flex-wrap:nowrap;gap:18px;padding:16px 0 20px;border-bottom:1px solid var(--gm-line)}
+.gm-product-shell .profile-canvas .dossier-header h1{font-size:28px;letter-spacing:-.025em;margin:5px 0 8px}
+.profile-canvas .dossier-header p{font-size:12px;color:var(--gm-muted)}
+.profile-canvas .dossier-actions{margin-left:auto;position:relative;align-self:center;white-space:nowrap}
+.profile-canvas .dossier-actions summary{border-radius:7px;background:var(--gm-surface);padding:9px 12px}
+.profile-canvas .dossier-actions[open]{background:var(--gm-surface);z-index:2}
+.profile-action-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:210px;padding:6px;background:var(--gm-surface);border:1px solid var(--gm-line);border-radius:8px;box-shadow:0 8px 24px #10243b18}
+.profile-action-menu a{display:block;padding:10px;border-radius:4px}
+.profile-action-menu a:hover{background:var(--gm-raised)}
+.player-dossier :is(button,summary,a):focus-visible{outline:2px solid var(--gm-accent);outline-offset:3px}
+@media(max-width:480px){.gm-product-shell .player-dossier{padding:12px}.profile-navigation{gap:8px}.profile-navigation .dossier-back{font-size:11px}}
+.profile-overview-label{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:14px 0;color:var(--gm-accent);font-size:11px;font-weight:700;letter-spacing:.07em;border-bottom:1px solid var(--gm-line)}
+.profile-overview-label span{color:var(--gm-muted);letter-spacing:0;font-weight:400}
+.gm-product-shell .profile-canvas .dossier-positions{grid-column:1;grid-row:3;margin:0;padding:20px 0;border:0;border-bottom:1px solid var(--gm-line);border-radius:0;background:transparent}
+.profile-canvas .dossier-positions p{font-size:11px;line-height:1.6;max-width:260px}
+.gm-product-shell .profile-canvas .dossier-season{grid-column:2;grid-row:3;margin:0;padding:20px 0;border-bottom:1px solid var(--gm-line)}
+.profile-canvas .dossier-season dl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.profile-canvas .dossier-season dd{font-size:32px;line-height:1.3;margin:6px 0;color:var(--gm-text)}
+.profile-canvas .dossier-season p{font-size:11px;color:var(--gm-muted);margin-top:12px}
+.gm-product-shell .profile-canvas .dossier-grid{grid-column:1;grid-row:4;display:flex;flex-direction:column;gap:0}
+.gm-product-shell .profile-canvas .dossier-grid>section{padding:20px 0;border:0;border-bottom:1px solid var(--gm-line);border-radius:0;background:transparent}
+.profile-canvas h2{font-size:14px;margin:0 0 14px;font-weight:700}
+.profile-matches{grid-column:2;grid-row:4;padding:20px 0}
+.profile-match-head{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:10px;padding:12px;background:var(--gm-raised);font-size:11px;color:var(--gm-muted);border-bottom:1px solid var(--gm-line)}
+.profile-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:230px;text-align:center;border-bottom:1px solid var(--gm-line);color:var(--gm-muted);padding:24px}
+.profile-empty strong{font-size:13px;color:var(--gm-text)}.profile-empty p{font-size:12px;max-width:370px;line-height:1.7;margin:0}
+.profile-canvas .dossier-sources{grid-column:1/-1;padding:14px 0;margin:12px 0 0;border-top:1px solid var(--gm-line)}
+.profile-canvas .dossier-sources summary{cursor:pointer;font-size:11px}.profile-canvas .dossier-sources a{text-decoration:underline;margin-left:8px}
+
+/* Fluid desktop composition. Keep text at native size; reclaim vertical space
+   through layout rather than scaling the entire profile into a corner. */
+.gm-product-shell .player-dossier{max-width:none;padding:0}
+.profile-canvas[data-fit=true]{width:100%;min-width:800px;grid-template-columns:minmax(220px,28%) minmax(0,1fr);column-gap:24px}
+.gm-product-shell .profile-canvas .dossier-header{padding:8px 0 12px;gap:14px}
+.gm-product-shell .profile-canvas .dossier-header h1{font-size:24px}
+.profile-overview-label{padding:9px 0}
+.gm-product-shell .profile-canvas .dossier-positions,
+.gm-product-shell .profile-canvas .dossier-season{padding:12px 0}
+.profile-canvas .dossier-season dl{margin-top:8px}
+.profile-canvas .dossier-season dd{font-size:28px;margin:3px 0}
+.profile-canvas .dossier-season p{margin-top:6px}
+.profile-canvas h2{margin-bottom:10px}
+.gm-product-shell .profile-canvas .dossier-grid>section{padding:12px 0}
+.profile-matches{padding:12px 0;display:flex;flex-direction:column}
+/* Reserve room for the profile header/details; overflow belongs to match rows. */
+.player-dossier .opponent-history-scroll{max-height:clamp(120px,calc(100dvh - 570px),260px)}
+.profile-empty{min-height:140px;flex:1;padding:16px;gap:8px}
+.profile-canvas .dossier-sources{padding:8px 0;margin-top:4px}
+.gm-product-shell .profile-canvas .detail-line{min-height:26px;padding:5px 0;font-size:12px;line-height:16px}
+.gm-product-shell .profile-canvas .dossier-header :is(.player-portrait,.portrait-placeholder){height:64px;min-height:64px;width:56px;min-width:56px}
+@media(min-width:900px) and (max-height:650px){
+ .gm-product-shell .profile-canvas .dossier-grid{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+ .profile-matches{grid-column:1/-1;grid-row:5}
+ .profile-empty{min-height:0;flex-direction:row;justify-content:flex-start;padding:8px}
+ .profile-empty p{max-width:none}
+ .profile-match-head{display:none}
+ .profile-canvas .dossier-sources{grid-row:6}
+}

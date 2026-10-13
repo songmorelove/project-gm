@@ -1,0 +1,10 @@
+{
+  "status": "IN_TRANSACTION_CHECKS_PASSED_NOT_COMMITTED",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "observedAt": "2026-10-09T22:54:54.241Z",
+  "preflightAt": "2026-10-09T22:51:36.081Z",
+  "insertedRows": 66,
+  "constraintsForced": true,
+  "protectedUnchanged": true,
+  "foundationExactDelta": true
+}

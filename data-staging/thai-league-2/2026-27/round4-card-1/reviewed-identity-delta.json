@@ -1,0 +1,441 @@
+{
+  "status": "REVIEWED_PROPOSAL_NOT_COMMITTED",
+  "batchId": "PIPE03_MATCH35_BILINGUAL_20260929",
+  "reviewedOn": "2026-09-29",
+  "reviewReference": "docs/PIPE03_IDENTITY_IMPORT.md",
+  "sourceReference": "[\"thaileague\",\"2026/27\",226,35]",
+  "expected": {
+    "playerCount": 38,
+    "performanceCount": 8,
+    "reportRevision": 1,
+    "reportHash": "452342dff69de524707847c5d77c8ad2d7f4164a08a1d7dcec1a508f1c6d969d",
+    "existingBindingsHash": "798d3efdc737a479ec1688ce4f876dd7f117b5c4830bb37221ab85afeb8af746"
+  },
+  "documentHashes": [
+    "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+    "041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f"
+  ],
+  "sharedDobReview": {
+    "dateOfBirth": "1999-06-23",
+    "selections": [
+      [
+        "home",
+        1
+      ],
+      [
+        "away",
+        5
+      ]
+    ],
+    "decision": "DISTINCT_PEOPLE_DOCUMENT_REVIEW"
+  },
+  "proposed": [
+    {
+      "proposedPlayerId": "PLY_000039",
+      "side": "home",
+      "shirtNumber": 1,
+      "reportedName": "VARUTH WONGSOMSAK",
+      "localName": "วรุฒ วงค์สมศักดิ์",
+      "dateOfBirth": "1999-06-23",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 0
+    },
+    {
+      "proposedPlayerId": "PLY_000040",
+      "side": "home",
+      "shirtNumber": 6,
+      "reportedName": "YOTSAKORN NATTHASIT",
+      "localName": "ยศกร นาถสิทธิ์",
+      "dateOfBirth": "2004-05-29",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 3
+    },
+    {
+      "proposedPlayerId": "PLY_000041",
+      "side": "home",
+      "shirtNumber": 7,
+      "reportedName": "KARN JORATES",
+      "localName": "กานต์ จรเทศ",
+      "dateOfBirth": "1997-01-09",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 4
+    },
+    {
+      "proposedPlayerId": "PLY_000042",
+      "side": "home",
+      "shirtNumber": 11,
+      "reportedName": "RATTAPONG PROMLA",
+      "localName": "รัฐพงศ์ พรมลา",
+      "dateOfBirth": "2006-06-03",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 7
+    },
+    {
+      "proposedPlayerId": "PLY_000043",
+      "side": "home",
+      "shirtNumber": 15,
+      "reportedName": "NOPPANON KOTCHPALAYUK",
+      "localName": "นพนนท์ คชพลายุกต์",
+      "dateOfBirth": "1991-08-02",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 9
+    },
+    {
+      "proposedPlayerId": "PLY_000044",
+      "side": "home",
+      "shirtNumber": 23,
+      "reportedName": "SOMKID CHAMNARNSILP",
+      "localName": "สมคิด ชํานาญศิลป์",
+      "dateOfBirth": "1993-01-07",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 15
+    },
+    {
+      "proposedPlayerId": "PLY_000045",
+      "side": "home",
+      "shirtNumber": 34,
+      "reportedName": "NARONGRIT BOONSUK",
+      "localName": "นรงฤทธิ์ บุญสุข",
+      "dateOfBirth": "1992-06-04",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 19
+    },
+    {
+      "proposedPlayerId": "PLY_000046",
+      "side": "home",
+      "shirtNumber": 39,
+      "reportedName": "SUPRAVEE MIPRATHANG",
+      "localName": "สุประวีณ์ มีประทัง",
+      "dateOfBirth": "1996-07-19",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 21
+    },
+    {
+      "proposedPlayerId": "PLY_000047",
+      "side": "home",
+      "shirtNumber": 4,
+      "reportedName": "PHARANYU UPALA",
+      "localName": "ภรัณยู อุปละ",
+      "dateOfBirth": "1991-06-19",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 1
+    },
+    {
+      "proposedPlayerId": "PLY_000048",
+      "side": "home",
+      "shirtNumber": 14,
+      "reportedName": "KRITHAWU SODACHAN",
+      "localName": "กรีฑาวุธ โสดาจันทร์",
+      "dateOfBirth": "2006-09-18",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 8
+    },
+    {
+      "proposedPlayerId": "PLY_000049",
+      "side": "home",
+      "shirtNumber": 17,
+      "reportedName": "GORAWIT WONGKRAI",
+      "localName": "กรวิชญ์ วงไกร",
+      "dateOfBirth": "2004-12-27",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 11
+    },
+    {
+      "proposedPlayerId": "PLY_000050",
+      "side": "home",
+      "shirtNumber": 19,
+      "reportedName": "THITIKIT SAMERJAI",
+      "localName": "ฐิติกิตต์ เสมอใจ",
+      "dateOfBirth": "2001-11-28",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 12
+    },
+    {
+      "proposedPlayerId": "PLY_000051",
+      "side": "home",
+      "shirtNumber": 20,
+      "reportedName": "JIRAPONG PUNGVIRAVONG",
+      "localName": "จิระพงษ์ พึ่งวีระวงศ์",
+      "dateOfBirth": "2006-09-20",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 13
+    },
+    {
+      "proposedPlayerId": "PLY_000052",
+      "side": "home",
+      "shirtNumber": 22,
+      "reportedName": "THAMMAYUT RAKBUN",
+      "localName": "ธรรมยุต รักบุญ",
+      "dateOfBirth": "1997-03-07",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 14
+    },
+    {
+      "proposedPlayerId": "PLY_000053",
+      "side": "home",
+      "shirtNumber": 24,
+      "reportedName": "JONAH NATAN DUCHOWNY",
+      "localName": "โจนา นาธาร ดูโชว์นี่",
+      "dateOfBirth": "2005-06-02",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 16
+    },
+    {
+      "proposedPlayerId": "PLY_000054",
+      "side": "home",
+      "shirtNumber": 27,
+      "reportedName": "NAVAPAN THIANCHAI",
+      "localName": "นวพรรษ เทียนไชย",
+      "dateOfBirth": "2003-01-27",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 17
+    },
+    {
+      "proposedPlayerId": "PLY_000055",
+      "side": "home",
+      "shirtNumber": 36,
+      "reportedName": "TANED BENYAPAD",
+      "localName": "ธเนศ เบญพาด",
+      "dateOfBirth": "1986-01-19",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 20
+    },
+    {
+      "proposedPlayerId": "PLY_000056",
+      "side": "home",
+      "shirtNumber": 89,
+      "reportedName": "CHANOTHAI KONGMENG",
+      "localName": "ชโนทัย คงเหม็ง",
+      "dateOfBirth": "2006-03-07",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 47
+    },
+    {
+      "proposedPlayerId": "PLY_000057",
+      "side": "home",
+      "shirtNumber": 95,
+      "reportedName": "APHIWAT HANCHAI",
+      "localName": "อภิวัฒน์ หารใจ",
+      "dateOfBirth": "1999-03-01",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 51
+    },
+    {
+      "proposedPlayerId": "PLY_000058",
+      "side": "away",
+      "shirtNumber": 5,
+      "reportedName": "THANAKORN JAIPET",
+      "localName": "ธณกร ใจเพชร",
+      "dateOfBirth": "1999-06-23",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 2
+    },
+    {
+      "proposedPlayerId": "PLY_000059",
+      "side": "away",
+      "shirtNumber": 14,
+      "reportedName": "DECHA MOOHUMMARD",
+      "localName": "เดชา มูฮัมหมัด",
+      "dateOfBirth": "1997-12-11",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 8
+    },
+    {
+      "proposedPlayerId": "PLY_000060",
+      "side": "away",
+      "shirtNumber": 22,
+      "reportedName": "PONGSIL TANA",
+      "localName": "พงศ์ศิลป์ ทานา",
+      "dateOfBirth": "1992-08-27",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 13
+    },
+    {
+      "proposedPlayerId": "PLY_000061",
+      "side": "away",
+      "shirtNumber": 23,
+      "reportedName": "PONGSAKORN TAKUM",
+      "localName": "พงศกร ตาคํา",
+      "dateOfBirth": "1992-08-20",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 14
+    },
+    {
+      "proposedPlayerId": "PLY_000062",
+      "side": "away",
+      "shirtNumber": 29,
+      "reportedName": "NIPHITPON HADCHAN",
+      "localName": "นิพิฐพนธ์ หาดจันทร์",
+      "dateOfBirth": "2002-01-29",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 19
+    },
+    {
+      "proposedPlayerId": "PLY_000063",
+      "side": "away",
+      "shirtNumber": 37,
+      "reportedName": "EKKALARP HANPANICHKIJ",
+      "localName": "เอกลาภ หาญพานิชกิจ",
+      "dateOfBirth": "1995-04-24",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 21
+    },
+    {
+      "proposedPlayerId": "PLY_000064",
+      "side": "away",
+      "shirtNumber": 49,
+      "reportedName": "CHAIYASIT POPOON",
+      "localName": "ชัยสิทธิ์ เพาะพูล",
+      "dateOfBirth": "2006-09-03",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 24
+    },
+    {
+      "proposedPlayerId": "PLY_000065",
+      "side": "away",
+      "shirtNumber": 93,
+      "reportedName": "KIADTIPHON UDOM",
+      "localName": "เกียรติพล อุดม",
+      "dateOfBirth": "2000-06-26",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 28
+    },
+    {
+      "proposedPlayerId": "PLY_000066",
+      "side": "away",
+      "shirtNumber": 6,
+      "reportedName": "CHATTARIN PATEETIN",
+      "localName": "ฉัตริน พาทีทิน",
+      "dateOfBirth": "2001-01-29",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 3
+    },
+    {
+      "proposedPlayerId": "PLY_000067",
+      "side": "away",
+      "shirtNumber": 8,
+      "reportedName": "WARUTH BUNSUK",
+      "localName": "วรุฒน์ บุญสุข",
+      "dateOfBirth": "1997-08-23",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 5
+    },
+    {
+      "proposedPlayerId": "PLY_000068",
+      "side": "away",
+      "shirtNumber": 19,
+      "reportedName": "ARTIT PHIRABAN",
+      "localName": "อาทิตย์ ภีระบรรณ",
+      "dateOfBirth": "1992-03-01",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 12
+    },
+    {
+      "proposedPlayerId": "PLY_000069",
+      "side": "away",
+      "shirtNumber": 24,
+      "reportedName": "SIWAKORN SANGWONG",
+      "localName": "ศิวกร แสงวงศ์",
+      "dateOfBirth": "1997-02-06",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 15
+    },
+    {
+      "proposedPlayerId": "PLY_000070",
+      "side": "away",
+      "shirtNumber": 25,
+      "reportedName": "JETNIPIT POMPA",
+      "localName": "เจตนิพิฐ ป้อมภา",
+      "dateOfBirth": "2006-01-06",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 16
+    },
+    {
+      "proposedPlayerId": "PLY_000071",
+      "side": "away",
+      "shirtNumber": 27,
+      "reportedName": "ARTIT PROMKUN",
+      "localName": "อาทิตย์ พรหมขันธ์",
+      "dateOfBirth": "1995-05-07",
+      "englishPage": 1,
+      "localPage": 1,
+      "rosterRowIndex": 17
+    },
+    {
+      "proposedPlayerId": "PLY_000072",
+      "side": "away",
+      "shirtNumber": 28,
+      "reportedName": "AMNART PAMORNPRASERT",
+      "localName": "อํานาจ ภมรประเสริฐ",
+      "dateOfBirth": "1996-02-16",
+      "englishPage": 2,
+      "localPage": 2,
+      "rosterRowIndex": 18
+    },
+    {
+      "proposedPlayerId": "PLY_000073",
+      "side": "away",
+      "shirtNumber": 30,
+      "reportedName": "ADISAK NARATTHO",
+      "localName": "อดิศักดิ์ นารัตน์โท",
+      "dateOfBirth": "1998-09-04",
+      "englishPage": 2,
+      "localPage": 2,
+      "rosterRowIndex": 20
+    },
+    {
+      "proposedPlayerId": "PLY_000074",
+      "side": "away",
+      "shirtNumber": 42,
+      "reportedName": "TAKDANAI KLOMKLIENG",
+      "localName": "ทักดนัย กลมเกลี้ยง",
+      "dateOfBirth": "1997-08-03",
+      "englishPage": 2,
+      "localPage": 2,
+      "rosterRowIndex": 23
+    },
+    {
+      "proposedPlayerId": "PLY_000075",
+      "side": "away",
+      "shirtNumber": 77,
+      "reportedName": "Kittisak Phutchan",
+      "localName": "กิตติศักดิ์ พุฒจันทร์",
+      "dateOfBirth": "2001-02-02",
+      "englishPage": 2,
+      "localPage": 2,
+      "rosterRowIndex": 25
+    }
+  ]
+}

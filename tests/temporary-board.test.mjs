@@ -1,0 +1,112 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+
+const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
+const transpile=source=>ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,jsxFactory:'h',target:ts.ScriptTarget.ES2022}}).outputText;
+const shapes={};new Function('exports',transpile(read('../application/tactic-shapes.ts')))(shapes);
+const source=read('../app/tactical-board.tsx');
+const flatten=node=>node&&typeof node==='object'?[node,...(node.children??[]).flat(Infinity).flatMap(flatten)]:[];
+const text=node=>typeof node==='string'?node:(node?.children??[]).flat(Infinity).map(text).join('');
+
+function fixture(temporary=true){
+ const instances=new Map(),effects=[],dirty=[],confirmations=[],forbidden=[];
+ let current=null,cursor=0,libraryCalls=0,accept=true,nextId=0;
+ const forbid=label=>()=>{forbidden.push(label);throw Error('Forbidden temporary Board operation: '+label);};
+ const storage=new Proxy({},{get:(_target,key)=>forbid('storage.'+String(key))(),set:(_target,key)=>forbid('storage write '+String(key))()});
+ const browser={scrollY:0,addEventListener(){},removeEventListener(){},fetch:forbid('window.fetch'),localStorage:storage,sessionStorage:storage};
+ const h=(tag,props,...children)=>({tag,props:props??{},children});
+ const hooks={
+  useState(initial){const slot=cursor++;if(!(slot in current))current[slot]={value:typeof initial==='function'?initial():initial};const cell=current[slot];return [cell.value,next=>{cell.value=typeof next==='function'?next(cell.value):next;}];},
+  useRef(initial){const slot=cursor++;if(!(slot in current))current[slot]={current:initial};return current[slot];},
+  useEffect(effect,deps){const slot=cursor++,prior=current[slot];if(prior&&deps.every((dep,index)=>Object.is(dep,prior.deps[index])))return;const cell={deps,cleanup:null};current[slot]=cell;effects.push(()=>{prior?.cleanup?.();cell.cleanup=effect();});},
+ };
+ const require=name=>{
+  if(name==='react')return hooks;
+  if(name==='@/application/tactic-shapes')return shapes;
+  if(name==='@/application/coaching-documents')return {boardSchema:{parse:value=>value}};
+  if(name==='./coaching-confirm')return {useCoachingConfirm:options=>({dialog:null,confirm:async message=>{confirmations.push({message,options});return accept;}})};
+  if(name==='./coaching-library')return {useCoachingLibrary:()=>{libraryCalls++;return {blocked:false,loading:false,busy:false,dirty:false,error:'',fresh(){}};},CoachingLibraryControls:()=>h('div',{'aria-label':'board library'},'Plans','Save')};
+  if(name==='lucide-react')return new Proxy({},{get:()=>()=>null});
+  if(name.endsWith('.css'))return {};
+  throw Error(name);
+ };
+ const exports={};
+ new Function('require','exports','h','fetch','localStorage','sessionStorage','window','ResizeObserver','DOMPoint','crypto','React',transpile(source))(
+  require,exports,h,forbid('fetch'),storage,storage,browser,class{observe(){}disconnect(){}},class{constructor(x,y){this.x=x;this.y=y;}matrixTransform(){return {x:this.x,y:this.y};}},{randomUUID:()=>`local-object-${++nextId}`},{Fragment:'fragment'});
+ const props={temporary,squad:[{id:'keeper',name:'Avery Keeper'},{id:'forward',name:'Blake Forward'}],places:{gk:'keeper'},formation:'4-3-3',name:'Practice',canLoadXI:true,visible:true,onDirtyChange:value=>dirty.push(value)};
+ function expand(node,path='root'){
+  if(!node||typeof node!=='object')return node;
+  if(typeof node.tag==='function'){
+   const key=path+'/'+node.tag.name,previous=current,previousCursor=cursor;
+   current=instances.get(key)??[];instances.set(key,current);cursor=0;
+   const result=node.tag({...node.props,children:node.children});current=previous;cursor=previousCursor;
+   return expand(result,key);
+  }
+  if(node.props.ref){
+   node.props.ref.current={getBoundingClientRect:()=>({top:100,width:1000,height:640}),getScreenCTM:()=>({inverse:()=>({})}),querySelectorAll:()=>[]};
+  }
+  return {...node,children:node.children.flat(Infinity).map((child,index)=>expand(child,path+'/'+index))};
+ }
+ const render=changes=>{Object.assign(props,changes);const tree=expand(h(exports.TacticalBoard,props));while(effects.length)effects.shift()();return tree;};
+ return {render,dirty,confirmations,allow:value=>{accept=value;},libraryCalls:()=>libraryCalls,assertNoPersistence:()=>{assert.equal(libraryCalls,0);assert.deepEqual(forbidden,[]);}};
+}
+const labelled=(tree,label)=>flatten(tree).find(node=>node.props['aria-label']===label);
+const button=(tree,label)=>flatten(tree).find(node=>node.tag==='button'&&text(node).includes(label));
+const objects=tree=>flatten(tree).filter(node=>node.props['data-board-item']);
+const xOf=node=>flatten(node).find(child=>child.tag==='circle').props.cx;
+const pointer=(x,y)=>({button:0,clientX:x,clientY:y,pointerId:1,target:{closest:()=>null},currentTarget:{setPointerCapture(){}}});
+
+test('temporary Board renders interactive tools without the library, files, exports, or persistence reads',()=>{
+ const q=fixture(),tree=q.render(),nodes=flatten(tree);
+ assert.equal(objects(tree).length,1);
+ assert.equal(labelled(tree,'Board name').props.disabled,false);
+ for(const label of ['↖ Move','● Opponent','⚽ Ball','↗ Run','⇢ Pass','▧ Zone','T Text'])assert.equal(labelled(tree,label).props.disabled,false,label);
+ assert.ok(button(tree,'Load current XI'));assert.ok(button(tree,'Full screen'));
+ assert.equal(labelled(tree,'board library'),undefined);
+ assert.ok(!nodes.some(node=>node.props.type==='file'||node.props.className==='tb-file'));
+ assert.doesNotMatch(text(tree),/Download backup|Import board file|Export PNG|Save|Plans/);
+ assert.deepEqual(q.dirty,[false]);q.assertNoPersistence();
+});
+
+test('Board movement, dirty reporting and undo/redo survive hidden tab changes',()=>{
+ const q=fixture();let tree=q.render(),player=objects(tree)[0];const initialX=xOf(player);
+ player.props.onKeyDown({key:'ArrowRight',preventDefault(){}});tree=q.render();
+ assert.equal(xOf(objects(tree)[0]),initialX+10);assert.equal(q.dirty.at(-1),true);
+ tree=q.render({visible:false});assert.equal(tree.props.hidden,true);assert.equal(xOf(objects(tree)[0]),initialX+10);
+ tree=q.render({visible:true});assert.equal(xOf(objects(tree)[0]),initialX+10);
+ labelled(tree,'↶ Undo').props.onClick();tree=q.render();assert.equal(xOf(objects(tree)[0]),initialX);assert.equal(q.dirty.at(-1),false);
+ labelled(tree,'↷ Redo').props.onClick();tree=q.render();assert.equal(xOf(objects(tree)[0]),initialX+10);assert.equal(q.dirty.at(-1),true);
+ q.assertNoPersistence();
+});
+
+test('Line Up prop changes leave Board alone until explicit confirmed Load current XI; replacement is undoable',async()=>{
+ const q=fixture();q.render();let tree=q.render({places:{st:'forward'}});
+ assert.equal(objects(tree)[0].props['data-board-item'],'keeper');
+ q.allow(false);await button(tree,'Load current XI').props.onClick();tree=q.render();
+ assert.equal(objects(tree)[0].props['data-board-item'],'keeper');assert.equal(q.confirmations[0].options.temporary,true);
+ q.allow(true);await button(tree,'Load current XI').props.onClick();tree=q.render();
+ assert.equal(objects(tree)[0].props['data-board-item'],'forward');assert.equal(q.dirty.at(-1),true);
+ labelled(tree,'↶ Undo').props.onClick();tree=q.render();assert.equal(objects(tree)[0].props['data-board-item'],'keeper');
+ assert.equal(q.dirty.at(-1),false);q.assertNoPersistence();
+});
+
+test('drawing and placement remain available in temporary mode and participate in undo/redo',()=>{
+ const q=fixture();let tree=q.render();labelled(tree,'⇢ Pass').props.onClick();tree=q.render();
+ labelled(tree,'Interactive tactical pitch').props.onPointerDown(pointer(250,200));tree=q.render();
+ labelled(tree,'Interactive tactical pitch').props.onPointerMove(pointer(450,350));tree=q.render();
+ labelled(tree,'Interactive tactical pitch').props.onPointerUp();tree=q.render();
+ const pass=labelled(tree,'pass: pass');assert.ok(pass);assert.ok(flatten(pass).some(node=>node.tag==='line'&&node.props.strokeDasharray==='10 8'));
+ labelled(tree,'↶ Undo').props.onClick();tree=q.render();assert.equal(objects(tree).length,1);
+ labelled(tree,'↷ Redo').props.onClick();tree=q.render();assert.equal(objects(tree).length,2);
+ labelled(tree,'● Opponent').props.onClick();tree=q.render();labelled(tree,'Interactive tactical pitch').props.onPointerDown(pointer(500,400));tree=q.render();
+ assert.equal(objects(tree).length,3);assert.ok(labelled(tree,'opponent: 1'));q.assertNoPersistence();
+});
+
+test('a fresh mount starts from the passed XI and historical mode retains its library and file controls',()=>{
+ const fresh=fixture();assert.equal(objects(fresh.render()).length,1);fresh.assertNoPersistence();
+ const legacy=fixture(false),tree=legacy.render();assert.equal(legacy.libraryCalls(),1);
+ assert.ok(labelled(tree,'board library'));assert.ok(labelled(tree,'Open board file'));
+ assert.match(text(tree),/Download backup/);assert.match(text(tree),/Export PNG/);
+});

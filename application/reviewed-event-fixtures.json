@@ -1,0 +1,147 @@
+{
+  "status": "REVIEWED",
+  "editionId": "CPS_ENG008_001",
+  "readerClubId": "CLB_POLICE_TERO",
+  "manifestHashes": [
+    "0d4aae1a5c8ed3e89bdca65a23cc1baf88ecebcf8e4f92767e3d29063c4d350a",
+    "1102c98bc4b9aca1bbf1ba43f3cae0addcfd9b61572ced9f30731b60fbb5a5bf"
+  ],
+  "bindings": [
+    {
+      "eventId": "EVT_PIPE03_20260930_0001",
+      "editionId": "CPS_ENG008_001",
+      "providerNamespace": "thaileague",
+      "providerEventKey": "37655",
+      "homeClubId": "CLB_POLICE_TERO",
+      "awayClubId": "CLB_ENG008_001",
+      "home": "Police Tero FC",
+      "away": "MUANG LOEI UNITED",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,6]",
+      "reviewReference": "PIPE03_NEXT4_PUBLICATION_CANDIDATE_20260930",
+      "evidenceSha256": "259d29b231b884ff673f93ba84cfc3c2350caedb4ccf9d71839d443d27ed98e7",
+      "target": {
+        "kind": "snapshot",
+        "fixtureKey": "[\"snapshot\",\"2026/27\",226,1,\"Police Tero FC\",\"MUANG LOEI UNITED\"]"
+      }
+    },
+    {
+      "eventId": "EVT_PIPE03_20260930_0002",
+      "editionId": "CPS_ENG008_001",
+      "providerNamespace": "thaileague",
+      "providerEventKey": "37669",
+      "homeClubId": "CLB_ENG008_002",
+      "awayClubId": "CLB_POLICE_TERO",
+      "home": "PATTAYA UNITED",
+      "away": "Police Tero FC",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,10]",
+      "reviewReference": "PIPE03_NEXT4_PUBLICATION_CANDIDATE_20260930",
+      "evidenceSha256": "259d29b231b884ff673f93ba84cfc3c2350caedb4ccf9d71839d443d27ed98e7",
+      "target": {
+        "kind": "snapshot",
+        "fixtureKey": "[\"snapshot\",\"2026/27\",226,2,\"PATTAYA UNITED\",\"Police Tero FC\"]"
+      }
+    },
+    {
+      "eventId": "EVT_PIPE03_20260930_0003",
+      "editionId": "CPS_ENG008_001",
+      "providerNamespace": "thaileague",
+      "providerEventKey": "37677",
+      "homeClubId": "CLB_POLICE_TERO",
+      "awayClubId": "CLB_ENG008_003",
+      "home": "Police Tero FC",
+      "away": "SONGKHLA FC",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,20]",
+      "reviewReference": "PIPE03_NEXT4_PUBLICATION_CANDIDATE_20260930",
+      "evidenceSha256": "259d29b231b884ff673f93ba84cfc3c2350caedb4ccf9d71839d443d27ed98e7",
+      "target": {
+        "kind": "snapshot",
+        "fixtureKey": "[\"snapshot\",\"2026/27\",226,3,\"Police Tero FC\",\"SONGKHLA FC\"]"
+      }
+    },
+    {
+      "eventId": "EVT_PIPE03_20260930_0004",
+      "editionId": "CPS_ENG008_001",
+      "providerNamespace": "thaileague",
+      "providerEventKey": "37686",
+      "homeClubId": "CLB_ENG008_004",
+      "awayClubId": "CLB_POLICE_TERO",
+      "home": "Khon Kaen United",
+      "away": "Police Tero FC",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,29]",
+      "reviewReference": "PIPE03_NEXT4_PUBLICATION_CANDIDATE_20260930",
+      "evidenceSha256": "259d29b231b884ff673f93ba84cfc3c2350caedb4ccf9d71839d443d27ed98e7",
+      "target": {
+        "kind": "snapshot",
+        "fixtureKey": "[\"snapshot\",\"2026/27\",226,4,\"Khon Kaen United\",\"Police Tero FC\"]"
+      }
+    },
+    {
+      "eventId": "EVT_PIPE03_20261005_0001",
+      "editionId": "CPS_ENG008_001",
+      "providerNamespace": "thaileague",
+      "providerEventKey": "37658",
+      "homeClubId": "CLB_ENG008_015",
+      "awayClubId": "CLB_ENG008_002",
+      "home": "Chiangmai United",
+      "away": "PATTAYA UNITED",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,3]",
+      "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+      "evidenceSha256": "3238b1ae2ca4f898f1f297baedcb27d4f85a628e10b865ede7c039c16b0180e1",
+      "target": {
+        "kind": "snapshot",
+        "fixtureKey": "[\"snapshot\",\"2026/27\",226,1,\"Chiangmai United\",\"PATTAYA UNITED\"]"
+      }
+    },
+    {
+      "eventId": "EVT_PIPE03_20261005_0002",
+      "editionId": "CPS_ENG008_001",
+      "providerNamespace": "thaileague",
+      "providerEventKey": "37654",
+      "homeClubId": "CLB_ENG008_017",
+      "awayClubId": "CLB_ENG008_016",
+      "home": "Chainat Hornbill",
+      "away": "Phrae United",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,7]",
+      "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+      "evidenceSha256": "3238b1ae2ca4f898f1f297baedcb27d4f85a628e10b865ede7c039c16b0180e1",
+      "target": {
+        "kind": "snapshot",
+        "fixtureKey": "[\"snapshot\",\"2026/27\",226,1,\"Chainat Hornbill\",\"Phrae United\"]"
+      }
+    },
+    {
+      "eventId": "EVT_PIPE03_20261005_0003",
+      "editionId": "CPS_ENG008_001",
+      "providerNamespace": "thaileague",
+      "providerEventKey": "37661",
+      "homeClubId": "CLB_ENG008_016",
+      "awayClubId": "CLB_ENG008_013",
+      "home": "Phrae United",
+      "away": "Nakhonpathom United",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,18]",
+      "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+      "evidenceSha256": "3238b1ae2ca4f898f1f297baedcb27d4f85a628e10b865ede7c039c16b0180e1",
+      "target": {
+        "kind": "snapshot",
+        "fixtureKey": "[\"snapshot\",\"2026/27\",226,2,\"Phrae United\",\"Nakhonpathom United\"]"
+      }
+    },
+    {
+      "eventId": "EVT_PIPE03_20261005_0004",
+      "editionId": "CPS_ENG008_001",
+      "providerNamespace": "thaileague",
+      "providerEventKey": "37674",
+      "homeClubId": "CLB_ENG008_017",
+      "awayClubId": "CLB_ENG008_002",
+      "home": "Chainat Hornbill",
+      "away": "PATTAYA UNITED",
+      "sourceReference": "[\"thaileague\",\"2026/27\",226,23]",
+      "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+      "evidenceSha256": "3238b1ae2ca4f898f1f297baedcb27d4f85a628e10b865ede7c039c16b0180e1",
+      "target": {
+        "kind": "snapshot",
+        "fixtureKey": "[\"snapshot\",\"2026/27\",226,3,\"Chainat Hornbill\",\"PATTAYA UNITED\"]"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1330 @@
+[
+  {
+    "status": "DOCUMENT_REVIEW_NOT_CANONICAL_IDENTITY",
+    "sourceReference": [
+      "thaileague",
+      "2026/27",
+      226,
+      6
+    ],
+    "folder": "round1-card-29",
+    "document": "starting-list-en.pdf",
+    "sha256": "4bbebf002fc50524861bb54f8d7dd6c2ed82b46712719bc98304055be2c2bfc0",
+    "pageCount": 2,
+    "columns": [
+      "side",
+      "shirtNumber",
+      "documentName",
+      "dateOfBirth",
+      "page"
+    ],
+    "rows": [
+      [
+        "home",
+        3,
+        "JEFERSON DE SOUSA FERREIRA",
+        "1995-11-24",
+        1
+      ],
+      [
+        "home",
+        6,
+        "SATTAWAS LEELA",
+        "2003-02-17",
+        1
+      ],
+      [
+        "home",
+        7,
+        "VALDOMIRO SOARES EGGRES",
+        "1988-02-08",
+        1
+      ],
+      [
+        "home",
+        9,
+        "PEDRO HENRIQUE CORTES OLIVEIRA GOIS",
+        "1992-01-17",
+        1
+      ],
+      [
+        "home",
+        11,
+        "KEI SANO",
+        "1992-04-03",
+        1
+      ],
+      [
+        "home",
+        13,
+        "HEMMARAS PHUMMARIN",
+        "2007-01-11",
+        1
+      ],
+      [
+        "home",
+        17,
+        "THANAKORN SINGKHOKKRUAD",
+        "2003-02-24",
+        1
+      ],
+      [
+        "home",
+        18,
+        "ANIPONG KIJKAM",
+        "1999-09-06",
+        1
+      ],
+      [
+        "home",
+        19,
+        "SIRAWAT KAEWMANEEWAN",
+        "2005-11-03",
+        1
+      ],
+      [
+        "home",
+        21,
+        "EAKAPHAT JAENOODUANG",
+        "2006-04-09",
+        1
+      ],
+      [
+        "home",
+        23,
+        "THANACHAI NATHANAKOOL",
+        "2003-01-19",
+        1
+      ],
+      [
+        "home",
+        2,
+        "SPHON NOIWONG",
+        "2005-09-07",
+        1
+      ],
+      [
+        "home",
+        4,
+        "THANAKON SATHANPHONG",
+        "1998-06-12",
+        1
+      ],
+      [
+        "home",
+        5,
+        "KITPHOM BUNSAN",
+        "1993-11-29",
+        1
+      ],
+      [
+        "home",
+        8,
+        "THEERAPAT KAEWPHUNG",
+        "2000-12-26",
+        1
+      ],
+      [
+        "home",
+        14,
+        "THANAKRIT TONDEE",
+        "2007-11-02",
+        1
+      ],
+      [
+        "home",
+        16,
+        "Nakarin Woochueku",
+        "2005-04-14",
+        1
+      ],
+      [
+        "home",
+        20,
+        "KEMACHART SUKTO",
+        "2007-08-10",
+        1
+      ],
+      [
+        "home",
+        22,
+        "DATCHRIT CHOTICHUTIPISAL",
+        "2005-03-12",
+        1
+      ],
+      [
+        "home",
+        24,
+        "PATCHARAPOL INTANEE",
+        "1998-10-12",
+        1
+      ],
+      [
+        "home",
+        30,
+        "ISSAMA-AIN YAPRAJAN",
+        "2003-10-15",
+        1
+      ],
+      [
+        "home",
+        66,
+        "JIRATTIKARN VAPILAI",
+        "1997-11-23",
+        1
+      ],
+      [
+        "home",
+        99,
+        "SURIYA MAHASARN",
+        "2006-10-17",
+        1
+      ],
+      [
+        "away",
+        7,
+        "SEUNGWON LEE",
+        "1997-04-20",
+        1
+      ],
+      [
+        "away",
+        8,
+        "NOPPHON PHONKAM",
+        "1996-07-19",
+        1
+      ],
+      [
+        "away",
+        9,
+        "TARA NDAO",
+        "1999-02-23",
+        1
+      ],
+      [
+        "away",
+        17,
+        "JANSADA KANHA",
+        "1998-10-04",
+        1
+      ],
+      [
+        "away",
+        23,
+        "APHIWAT CHAENBAN",
+        "1998-05-28",
+        1
+      ],
+      [
+        "away",
+        27,
+        "YANNARIT SUKCHAROEN",
+        "1998-01-20",
+        1
+      ],
+      [
+        "away",
+        28,
+        "RUAN SANTOS QUADROS DE ALMEIDA",
+        "1995-08-05",
+        1
+      ],
+      [
+        "away",
+        35,
+        "PIROT EAMMAK",
+        "1992-07-04",
+        1
+      ],
+      [
+        "away",
+        41,
+        "THIAGO DUCHATSCH MOREIRA",
+        "1997-04-16",
+        1
+      ],
+      [
+        "away",
+        47,
+        "ANUCHA KAEOKANHA",
+        "2004-04-08",
+        1
+      ],
+      [
+        "away",
+        88,
+        "WORRARIT MUNGKHUN",
+        "2004-12-09",
+        1
+      ],
+      [
+        "away",
+        4,
+        "WORAWUT NAMVECH",
+        "1995-07-04",
+        1
+      ],
+      [
+        "away",
+        10,
+        "TANA CHANABUT",
+        "1983-10-02",
+        1
+      ],
+      [
+        "away",
+        11,
+        "TEERAPONG MALAI",
+        "1997-02-08",
+        1
+      ],
+      [
+        "away",
+        18,
+        "ANUWAT PHIKULSRI",
+        "1999-01-30",
+        1
+      ],
+      [
+        "away",
+        22,
+        "WINITON DUANGCHAI",
+        "1998-11-07",
+        1
+      ],
+      [
+        "away",
+        24,
+        "Rachata Chanlao",
+        "2003-01-10",
+        1
+      ],
+      [
+        "away",
+        26,
+        "NARATIP YOUGPROMMA",
+        "1994-05-26",
+        2
+      ],
+      [
+        "away",
+        45,
+        "APHIRAK SUANKAN",
+        "2002-07-09",
+        2
+      ],
+      [
+        "away",
+        80,
+        "JAKKAPHAT PHUTTHONGSRI",
+        "2000-06-11",
+        2
+      ],
+      [
+        "away",
+        97,
+        "PUNTAKID POMBUPPA",
+        "2004-01-09",
+        2
+      ]
+    ],
+    "reviewedOn": "2026-09-30",
+    "review": "Both rendered pages visually inspected at 110 dpi; names and DOB columns compared with extraction, including continuation-page rows. No competition-statistics columns imported."
+  },
+  {
+    "status": "DOCUMENT_REVIEW_NOT_CANONICAL_IDENTITY",
+    "sourceReference": [
+      "thaileague",
+      "2026/27",
+      226,
+      10
+    ],
+    "folder": "round2-card-26",
+    "document": "starting-list-en.pdf",
+    "sha256": "bff9938844e045911d74bfc8cf68f837185a7df9523cb2e348b4b79e6ee28934",
+    "pageCount": 2,
+    "columns": [
+      "side",
+      "shirtNumber",
+      "documentName",
+      "dateOfBirth",
+      "page"
+    ],
+    "rows": [
+      [
+        "home",
+        1,
+        "VARUTH WONGSOMSAK",
+        "1999-06-23",
+        1
+      ],
+      [
+        "home",
+        4,
+        "PHARANYU UPALA",
+        "1991-06-19",
+        1
+      ],
+      [
+        "home",
+        5,
+        "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+        "1990-12-09",
+        1
+      ],
+      [
+        "home",
+        8,
+        "THANAPONG BOONTAB",
+        "1995-08-24",
+        1
+      ],
+      [
+        "home",
+        10,
+        "MERITAN SHABANI",
+        "1999-03-15",
+        1
+      ],
+      [
+        "home",
+        15,
+        "NOPPANON KOTCHPALAYUK",
+        "1991-08-02",
+        1
+      ],
+      [
+        "home",
+        23,
+        "SOMKID CHAMNARNSILP",
+        "1993-01-07",
+        1
+      ],
+      [
+        "home",
+        39,
+        "SUPRAVEE MIPRATHANG",
+        "1996-07-19",
+        1
+      ],
+      [
+        "home",
+        70,
+        "TIAGO OLIVEIRA DE SOUZA",
+        "1988-02-05",
+        1
+      ],
+      [
+        "home",
+        77,
+        "ANDRE LUIS LEITE",
+        "1986-02-19",
+        1
+      ],
+      [
+        "home",
+        95,
+        "APHIWAT HANCHAI",
+        "1999-03-01",
+        1
+      ],
+      [
+        "home",
+        6,
+        "YOTSAKORN NATTHASIT",
+        "2004-05-29",
+        1
+      ],
+      [
+        "home",
+        7,
+        "KARN JORATES",
+        "1997-01-09",
+        1
+      ],
+      [
+        "home",
+        11,
+        "RATTAPONG PROMLA",
+        "2006-06-03",
+        1
+      ],
+      [
+        "home",
+        17,
+        "GORAWIT WONGKRAI",
+        "2004-12-27",
+        1
+      ],
+      [
+        "home",
+        19,
+        "THITIKIT SAMERJAI",
+        "2001-11-28",
+        1
+      ],
+      [
+        "home",
+        20,
+        "JIRAPONG PUNGVIRAVONG",
+        "2006-09-20",
+        1
+      ],
+      [
+        "home",
+        22,
+        "THAMMAYUT RAKBUN",
+        "1997-03-07",
+        1
+      ],
+      [
+        "home",
+        24,
+        "JONAH NATAN DUCHOWNY",
+        "2005-06-02",
+        1
+      ],
+      [
+        "home",
+        27,
+        "NAVAPAN THIANCHAI",
+        "2003-01-27",
+        1
+      ],
+      [
+        "home",
+        34,
+        "NARONGRIT BOONSUK",
+        "1992-06-04",
+        1
+      ],
+      [
+        "home",
+        36,
+        "TANED BENYAPAD",
+        "1986-01-19",
+        1
+      ],
+      [
+        "home",
+        89,
+        "CHANOTHAI KONGMENG",
+        "2006-03-07",
+        1
+      ],
+      [
+        "away",
+        3,
+        "JEFERSON DE SOUSA FERREIRA",
+        "1995-11-24",
+        1
+      ],
+      [
+        "away",
+        6,
+        "SATTAWAS LEELA",
+        "2003-02-17",
+        1
+      ],
+      [
+        "away",
+        7,
+        "VALDOMIRO SOARES EGGRES",
+        "1988-02-08",
+        1
+      ],
+      [
+        "away",
+        8,
+        "THEERAPAT KAEWPHUNG",
+        "2000-12-26",
+        1
+      ],
+      [
+        "away",
+        11,
+        "KEI SANO",
+        "1992-04-03",
+        1
+      ],
+      [
+        "away",
+        13,
+        "HEMMARAS PHUMMARIN",
+        "2007-01-11",
+        1
+      ],
+      [
+        "away",
+        17,
+        "THANAKORN SINGKHOKKRUAD",
+        "2003-02-24",
+        1
+      ],
+      [
+        "away",
+        18,
+        "ANIPONG KIJKAM",
+        "1999-09-06",
+        1
+      ],
+      [
+        "away",
+        19,
+        "SIRAWAT KAEWMANEEWAN",
+        "2005-11-03",
+        1
+      ],
+      [
+        "away",
+        21,
+        "EAKAPHAT JAENOODUANG",
+        "2006-04-09",
+        1
+      ],
+      [
+        "away",
+        23,
+        "THANACHAI NATHANAKOOL",
+        "2003-01-19",
+        1
+      ],
+      [
+        "away",
+        2,
+        "SPHON NOIWONG",
+        "2005-09-07",
+        1
+      ],
+      [
+        "away",
+        4,
+        "THANAKON SATHANPHONG",
+        "1998-06-12",
+        1
+      ],
+      [
+        "away",
+        5,
+        "KITPHOM BUNSAN",
+        "1993-11-29",
+        1
+      ],
+      [
+        "away",
+        10,
+        "SIAM YAPP",
+        "2004-05-27",
+        1
+      ],
+      [
+        "away",
+        16,
+        "Nakarin Woochueku",
+        "2005-04-14",
+        1
+      ],
+      [
+        "away",
+        20,
+        "KEMACHART SUKTO",
+        "2007-08-10",
+        1
+      ],
+      [
+        "away",
+        22,
+        "DATCHRIT CHOTICHUTIPISAL",
+        "2005-03-12",
+        2
+      ],
+      [
+        "away",
+        24,
+        "PATCHARAPOL INTANEE",
+        "1998-10-12",
+        2
+      ],
+      [
+        "away",
+        30,
+        "ISSAMA-AIN YAPRAJAN",
+        "2003-10-15",
+        2
+      ],
+      [
+        "away",
+        47,
+        "APIDET JANNGAM",
+        "2002-03-10",
+        2
+      ],
+      [
+        "away",
+        66,
+        "JIRATTIKARN VAPILAI",
+        "1997-11-23",
+        2
+      ],
+      [
+        "away",
+        99,
+        "SURIYA MAHASARN",
+        "2006-10-17",
+        2
+      ]
+    ],
+    "reviewedOn": "2026-09-30",
+    "review": "Both rendered pages visually inspected at 110 dpi; names and DOB columns compared with extraction, including continuation-page rows. No competition-statistics columns imported."
+  },
+  {
+    "status": "DOCUMENT_REVIEW_NOT_CANONICAL_IDENTITY",
+    "sourceReference": [
+      "thaileague",
+      "2026/27",
+      226,
+      20
+    ],
+    "folder": "round3-card-16",
+    "document": "starting-list-en.pdf",
+    "sha256": "c40b2a7cbc65a0dc785283e016aebde5f2aeed86a6c9ed6a3728cb173b797bec",
+    "pageCount": 2,
+    "columns": [
+      "side",
+      "shirtNumber",
+      "documentName",
+      "dateOfBirth",
+      "page"
+    ],
+    "rows": [
+      [
+        "home",
+        3,
+        "JEFERSON DE SOUSA FERREIRA",
+        "1995-11-24",
+        1
+      ],
+      [
+        "home",
+        6,
+        "SATTAWAS LEELA",
+        "2003-02-17",
+        1
+      ],
+      [
+        "home",
+        7,
+        "VALDOMIRO SOARES EGGRES",
+        "1988-02-08",
+        1
+      ],
+      [
+        "home",
+        13,
+        "HEMMARAS PHUMMARIN",
+        "2007-01-11",
+        1
+      ],
+      [
+        "home",
+        17,
+        "THANAKORN SINGKHOKKRUAD",
+        "2003-02-24",
+        1
+      ],
+      [
+        "home",
+        18,
+        "ANIPONG KIJKAM",
+        "1999-09-06",
+        1
+      ],
+      [
+        "home",
+        19,
+        "SIRAWAT KAEWMANEEWAN",
+        "2005-11-03",
+        1
+      ],
+      [
+        "home",
+        21,
+        "EAKAPHAT JAENOODUANG",
+        "2006-04-09",
+        1
+      ],
+      [
+        "home",
+        23,
+        "THANACHAI NATHANAKOOL",
+        "2003-01-19",
+        1
+      ],
+      [
+        "home",
+        47,
+        "APIDET JANNGAM",
+        "2002-03-10",
+        1
+      ],
+      [
+        "home",
+        66,
+        "JIRATTIKARN VAPILAI",
+        "1997-11-23",
+        1
+      ],
+      [
+        "home",
+        2,
+        "SPHON NOIWONG",
+        "2005-09-07",
+        1
+      ],
+      [
+        "home",
+        4,
+        "THANAKON SATHANPHONG",
+        "1998-06-12",
+        1
+      ],
+      [
+        "home",
+        5,
+        "KITPHOM BUNSAN",
+        "1993-11-29",
+        1
+      ],
+      [
+        "home",
+        14,
+        "THANAKRIT TONDEE",
+        "2007-11-02",
+        1
+      ],
+      [
+        "home",
+        16,
+        "Nakarin Woochueku",
+        "2005-04-14",
+        1
+      ],
+      [
+        "home",
+        20,
+        "KEMACHART SUKTO",
+        "2007-08-10",
+        1
+      ],
+      [
+        "home",
+        22,
+        "DATCHRIT CHOTICHUTIPISAL",
+        "2005-03-12",
+        1
+      ],
+      [
+        "home",
+        24,
+        "PATCHARAPOL INTANEE",
+        "1998-10-12",
+        1
+      ],
+      [
+        "home",
+        25,
+        "KRITTIN KONTRONG",
+        "2007-12-28",
+        1
+      ],
+      [
+        "home",
+        27,
+        "APICHON KRAIYAWONG",
+        "2004-04-03",
+        1
+      ],
+      [
+        "home",
+        30,
+        "ISSAMA-AIN YAPRAJAN",
+        "2003-10-15",
+        1
+      ],
+      [
+        "home",
+        99,
+        "SURIYA MAHASARN",
+        "2006-10-17",
+        1
+      ],
+      [
+        "away",
+        1,
+        "JIRUNPONG THAMMASIHA",
+        "1996-11-30",
+        1
+      ],
+      [
+        "away",
+        6,
+        "NOBPARUT RAKSACHUM",
+        "2004-03-02",
+        1
+      ],
+      [
+        "away",
+        9,
+        "AMARILDO DE ANDRADE PEDRO JUNIOR",
+        "1999-12-23",
+        1
+      ],
+      [
+        "away",
+        11,
+        "THIAGO RODRIGUES DA SILVA",
+        "1996-01-06",
+        1
+      ],
+      [
+        "away",
+        18,
+        "TACHANON NAKARAWONG",
+        "1996-11-18",
+        1
+      ],
+      [
+        "away",
+        27,
+        "ALEX FLAVIO SANTOS LUZ",
+        "1993-01-21",
+        1
+      ],
+      [
+        "away",
+        30,
+        "THEPPITAK PHOLJUANG",
+        "1998-07-30",
+        1
+      ],
+      [
+        "away",
+        31,
+        "SAMPAN KESI",
+        "1999-07-03",
+        1
+      ],
+      [
+        "away",
+        39,
+        "WARADORN UN ART",
+        "1996-07-01",
+        1
+      ],
+      [
+        "away",
+        69,
+        "RITTIPORN WHANCHUEN",
+        "1994-08-16",
+        1
+      ],
+      [
+        "away",
+        91,
+        "PHONGSAKON TRISAT",
+        "2001-03-19",
+        1
+      ],
+      [
+        "away",
+        4,
+        "SITTHICHAI CHIMRUEANG",
+        "2001-10-21",
+        1
+      ],
+      [
+        "away",
+        5,
+        "ABDULHAFIS NIBU",
+        "1991-10-02",
+        1
+      ],
+      [
+        "away",
+        7,
+        "STEEVEN JEEL LANGIL",
+        "1988-03-04",
+        1
+      ],
+      [
+        "away",
+        10,
+        "SARAWUT THONGKOT",
+        "1998-01-15",
+        1
+      ],
+      [
+        "away",
+        19,
+        "BASREE SANRON",
+        "2002-11-19",
+        1
+      ],
+      [
+        "away",
+        24,
+        "NIRAS BU-NGA",
+        "1995-10-14",
+        1
+      ],
+      [
+        "away",
+        50,
+        "JEDTARIN BUNCHOD",
+        "1997-03-02",
+        1
+      ],
+      [
+        "away",
+        73,
+        "Lennard Chantawat Wurster",
+        "2006-08-09",
+        2
+      ]
+    ],
+    "reviewedOn": "2026-09-30",
+    "review": "Both rendered pages visually inspected at 110 dpi; names and DOB columns compared with extraction, including continuation-page rows. No competition-statistics columns imported."
+  },
+  {
+    "status": "DOCUMENT_REVIEW_NOT_CANONICAL_IDENTITY",
+    "sourceReference": [
+      "thaileague",
+      "2026/27",
+      226,
+      29
+    ],
+    "folder": "match-29",
+    "document": "starting-list-en.pdf",
+    "sha256": "3de340eed915cd8696be01e97590e775da24eb4742275301fb95bf8d54ee0b00",
+    "pageCount": 2,
+    "columns": [
+      "side",
+      "shirtNumber",
+      "documentName",
+      "dateOfBirth",
+      "page"
+    ],
+    "rows": [
+      [
+        "home",
+        5,
+        "WASUSIWAKIT PHOSRIRIT",
+        "1992-06-27",
+        1
+      ],
+      [
+        "home",
+        10,
+        "ROSALVO CANDIDO ROSA JUNIOR",
+        "1991-12-28",
+        1
+      ],
+      [
+        "home",
+        14,
+        "KITTICHAI YAIDEE",
+        "2002-02-09",
+        1
+      ],
+      [
+        "home",
+        19,
+        "DAEHEE KWON",
+        "1989-08-16",
+        1
+      ],
+      [
+        "home",
+        21,
+        "PONGSAPARK TANGSAP",
+        "2003-11-20",
+        1
+      ],
+      [
+        "home",
+        22,
+        "JIRADET TAICHANKONG",
+        "2006-02-28",
+        1
+      ],
+      [
+        "home",
+        26,
+        "FLORIAN LAURENT MYCKAEL COSYN",
+        "1999-04-12",
+        1
+      ],
+      [
+        "home",
+        36,
+        "THANACHAI NOORACH",
+        "1992-03-18",
+        1
+      ],
+      [
+        "home",
+        54,
+        "PHALITCHOK CHITSOMPONG",
+        "2006-02-13",
+        1
+      ],
+      [
+        "home",
+        70,
+        "ALLAN NORBERT JEAN-CLAUDE CARNEVA",
+        "1998-02-05",
+        1
+      ],
+      [
+        "home",
+        99,
+        "JETSADA BATCHARI",
+        "1997-09-16",
+        1
+      ],
+      [
+        "home",
+        2,
+        "JAKKRAPONG SANMAHUNG",
+        "2002-04-06",
+        1
+      ],
+      [
+        "home",
+        4,
+        "RONNAYOD MINGMITWAN",
+        "1998-09-14",
+        1
+      ],
+      [
+        "home",
+        7,
+        "Veeraphong Aon-pean",
+        "2001-07-21",
+        1
+      ],
+      [
+        "home",
+        11,
+        "WATTHANA THONGKHAM",
+        "2002-03-30",
+        1
+      ],
+      [
+        "home",
+        16,
+        "PHANUPHON YATKRATHOK",
+        "2008-08-31",
+        1
+      ],
+      [
+        "home",
+        17,
+        "WEERAWAT JIRAPUKSIRI",
+        "1994-05-18",
+        1
+      ],
+      [
+        "home",
+        24,
+        "KITTIPAT INTHAWONG",
+        "2003-10-31",
+        1
+      ],
+      [
+        "home",
+        27,
+        "ONGSA SINGTHONG",
+        "2005-04-09",
+        1
+      ],
+      [
+        "home",
+        55,
+        "CHAINARONG BOONKERD",
+        "1996-11-21",
+        1
+      ],
+      [
+        "home",
+        77,
+        "JAKREE PANKAM",
+        "1992-04-06",
+        1
+      ],
+      [
+        "home",
+        91,
+        "SETTAWUT WONGSAI",
+        "1997-05-07",
+        1
+      ],
+      [
+        "home",
+        92,
+        "CHITSANUPHONG CHOTI",
+        "2001-09-29",
+        1
+      ],
+      [
+        "away",
+        3,
+        "JEFERSON DE SOUSA FERREIRA",
+        "1995-11-24",
+        1
+      ],
+      [
+        "away",
+        6,
+        "SATTAWAS LEELA",
+        "2003-02-17",
+        1
+      ],
+      [
+        "away",
+        7,
+        "VALDOMIRO SOARES EGGRES",
+        "1988-02-08",
+        1
+      ],
+      [
+        "away",
+        9,
+        "PEDRO HENRIQUE CORTES OLIVEIRA GOIS",
+        "1992-01-17",
+        1
+      ],
+      [
+        "away",
+        13,
+        "HEMMARAS PHUMMARIN",
+        "2007-01-11",
+        1
+      ],
+      [
+        "away",
+        17,
+        "THANAKORN SINGKHOKKRUAD",
+        "2003-02-24",
+        1
+      ],
+      [
+        "away",
+        18,
+        "ANIPONG KIJKAM",
+        "1999-09-06",
+        1
+      ],
+      [
+        "away",
+        19,
+        "SIRAWAT KAEWMANEEWAN",
+        "2005-11-03",
+        1
+      ],
+      [
+        "away",
+        21,
+        "EAKAPHAT JAENOODUANG",
+        "2006-04-09",
+        1
+      ],
+      [
+        "away",
+        23,
+        "THANACHAI NATHANAKOOL",
+        "2003-01-19",
+        1
+      ],
+      [
+        "away",
+        66,
+        "JIRATTIKARN VAPILAI",
+        "1997-11-23",
+        1
+      ],
+      [
+        "away",
+        2,
+        "SPHON NOIWONG",
+        "2005-09-07",
+        1
+      ],
+      [
+        "away",
+        4,
+        "THANAKON SATHANPHONG",
+        "1998-06-12",
+        1
+      ],
+      [
+        "away",
+        5,
+        "KITPHOM BUNSAN",
+        "1993-11-29",
+        1
+      ],
+      [
+        "away",
+        11,
+        "KEI SANO",
+        "1992-04-03",
+        1
+      ],
+      [
+        "away",
+        16,
+        "Nakarin Woochueku",
+        "2005-04-14",
+        1
+      ],
+      [
+        "away",
+        30,
+        "ISSAMA-AIN YAPRAJAN",
+        "2003-10-15",
+        1
+      ],
+      [
+        "away",
+        47,
+        "APIDET JANNGAM",
+        "2002-03-10",
+        2
+      ],
+      [
+        "away",
+        70,
+        "WONGSAKORN SAENRUECHA",
+        "2000-04-15",
+        2
+      ],
+      [
+        "away",
+        77,
+        "PAVARIT BOONMALERT",
+        "2007-10-13",
+        2
+      ],
+      [
+        "away",
+        99,
+        "SURIYA MAHASARN",
+        "2006-10-17",
+        2
+      ]
+    ],
+    "reviewedOn": "2026-09-30",
+    "review": "Both rendered pages visually inspected at 110 dpi; names and DOB columns compared with extraction, including continuation-page rows. No competition-statistics columns imported."
+  }
+]

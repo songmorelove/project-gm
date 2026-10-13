@@ -1,0 +1,470 @@
+{
+  "classification": "Public Fact",
+  "season": "2026/27",
+  "tournament": 226,
+  "sourceMatchNumber": 26,
+  "date": "2026-09-17",
+  "kickoff": "18:00",
+  "venue": "Chanthaburi Stadium",
+  "home": "CHANTHABURI FC",
+  "away": "Kasetsart FC",
+  "homeScore": 2,
+  "awayScore": 0,
+  "attendance": 1579,
+  "referee": "EKKACHAI PHETCHAM",
+  "formation": null,
+  "statistics": null,
+  "lineage": {
+    "observedOn": "2026-09-26",
+    "sourceUrl": "https://thaileague.co.th/results/224",
+    "documents": [
+      {
+        "filename": "starting-list-en.pdf",
+        "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-ea358875-53b9-4084-8dcd-51c8c5ce9c1b.pdf",
+        "sha256": "81c1a403118908e76034fc946c5a74bb77060e6f14aab2786940bd7e777a5d33"
+      },
+      {
+        "filename": "match-report-en.pdf",
+        "url": "https://competition.tl.prod.c0d1um.io/media/tmp/32bff548-ebd8-4b2d-8458-c8264c131384.pdf",
+        "sha256": "473cbb14b991831200119f16688dd748cd1e07a920dee73517517b7d0eb10bd0"
+      }
+    ],
+    "review": "All four PDF pages visually reviewed. Starting List supplies names, positions, selection and captains; Match Report supplies events. Event icons manually classified. First-half stoppage events ordered before second half.",
+    "notes": []
+  },
+  "lineups": {
+    "home": [
+      {
+        "number": 4,
+        "name": "MAXX PETER CREEVEY",
+        "position": "DF",
+        "starter": true,
+        "captain": true
+      },
+      {
+        "number": 7,
+        "name": "NOPPHAKAO PRACHOBKLANG",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 8,
+        "name": "SIRAWUT KENGNOK",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 9,
+        "name": "BRUNO CUNHA CANTANHEDE",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 11,
+        "name": "PANUPONG HANSURI",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 19,
+        "name": "APICHOK SEERAWONG",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 21,
+        "name": "PRIN GOONCHON",
+        "position": "GK",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 24,
+        "name": "PHANUPHONG PHONSA",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 44,
+        "name": "AMIRHOSSEIN NEMATI",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 81,
+        "name": "AMADOU OUATTARA",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 90,
+        "name": "VANDER LUIS SILVA SOUZA",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 6,
+        "name": "NORRASETH LUKTHONG",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 10,
+        "name": "SUWIT PAIPROMRAT",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 14,
+        "name": "THANAWAT UEATHANAPHAISARN",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 15,
+        "name": "ABDULHAFIS BERAHENG",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 17,
+        "name": "WORAPHOB THAWEESUK",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 22,
+        "name": "CHINNAWAT PRACHUAPMON",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 23,
+        "name": "NARAKORN NOOMCHANSAKUL",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 28,
+        "name": "CHATCHAI SAENGDAO",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 29,
+        "name": "KRITSANA JAMNIANKARN",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 33,
+        "name": "THANIN PLODKEAW",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 35,
+        "name": "NATTHAPHON KANNIKA",
+        "position": "GK",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 67,
+        "name": "APHINAN SONTHING",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      }
+    ],
+    "away": [
+      {
+        "number": 1,
+        "name": "THIRAWOOTH SRAUNSON",
+        "position": "GK",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 4,
+        "name": "CAIO MAIA DE GODOY",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 7,
+        "name": "ATA JESSE INIA",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 9,
+        "name": "NATTACHAI SRISUWAN",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 11,
+        "name": "RUNGRAT PHUMICHANTUK",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 15,
+        "name": "NETIPHONG SANMAHUNG",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 16,
+        "name": "SIWAKORN CHAKKUPRASART",
+        "position": "MF",
+        "starter": true,
+        "captain": true
+      },
+      {
+        "number": 18,
+        "name": "WATCHARAKORN MANOWORN",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 23,
+        "name": "ADISAK SOSUNGNOEN",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 47,
+        "name": "ARUCHA DUANGDAO",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 54,
+        "name": "NATTAWUT SUKSAMRAN",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 5,
+        "name": "Teeradon Poonsawat",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 6,
+        "name": "Jakkarin Kaewprom",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 14,
+        "name": "PHODCHARA CHAINARONG",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 17,
+        "name": "KANTAPHAT NIVASAKUL",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 19,
+        "name": "CHATCHAI NANTHAWICHIANRIT",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 25,
+        "name": "AZIKE EKENE VICTOR",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 28,
+        "name": "WORACHAI JAOPRAKAM",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 30,
+        "name": "CHONMAPOOM CHUPAYAKKA",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 43,
+        "name": "ITTIKORN KANSRANG",
+        "position": "GK",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 77,
+        "name": "SATTAWAT SAKPROM",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 99,
+        "name": "SIWAT RAWANGPA",
+        "position": "GK",
+        "starter": false,
+        "captain": false
+      }
+    ]
+  },
+  "events": [
+    {
+      "minute": 5,
+      "side": "home",
+      "type": "goal",
+      "player": 9
+    },
+    {
+      "minute": 38,
+      "side": "home",
+      "type": "substitution",
+      "player": 15,
+      "out": 19
+    },
+    {
+      "minute": 39,
+      "side": "away",
+      "type": "yellow",
+      "player": 16
+    },
+    {
+      "minute": 50,
+      "side": "home",
+      "type": "goal",
+      "player": 81
+    },
+    {
+      "minute": 54,
+      "side": "away",
+      "type": "yellow",
+      "player": 4
+    },
+    {
+      "minute": 58,
+      "side": "away",
+      "type": "substitution",
+      "player": 17,
+      "out": 23
+    },
+    {
+      "minute": 58,
+      "side": "away",
+      "type": "substitution",
+      "player": 25,
+      "out": 9
+    },
+    {
+      "minute": 60,
+      "side": "home",
+      "type": "yellow",
+      "player": 4
+    },
+    {
+      "minute": 67,
+      "side": "away",
+      "type": "substitution",
+      "player": 19,
+      "out": 54
+    },
+    {
+      "minute": 68,
+      "side": "home",
+      "type": "substitution",
+      "player": 10,
+      "out": 7
+    },
+    {
+      "minute": 69,
+      "side": "home",
+      "type": "yellow",
+      "player": 9
+    },
+    {
+      "minute": 73,
+      "side": "home",
+      "type": "substitution",
+      "player": 28,
+      "out": 4
+    },
+    {
+      "minute": 73,
+      "side": "home",
+      "type": "substitution",
+      "player": 14,
+      "out": 24
+    },
+    {
+      "minute": 76,
+      "side": "home",
+      "type": "yellow",
+      "player": 8
+    },
+    {
+      "minute": 79,
+      "side": "away",
+      "type": "substitution",
+      "player": 30,
+      "out": 11
+    },
+    {
+      "minute": 79,
+      "side": "away",
+      "type": "substitution",
+      "player": 28,
+      "out": 7
+    },
+    {
+      "minute": 89,
+      "side": "home",
+      "type": "yellow",
+      "player": 15
+    }
+  ],
+  "reviewStatus": "REVIEWED"
+}

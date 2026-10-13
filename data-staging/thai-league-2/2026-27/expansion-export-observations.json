@@ -1,0 +1,48 @@
+{
+  "status": "BROWSER_EXPORT_REFERENCE_OBSERVATION_NOT_IMPORT_APPROVAL",
+  "observedOn": "2026-10-04",
+  "canImport": false,
+  "pageUrl": "https://thaileague.co.th/results/224",
+  "selectedSeason": "2026/2027",
+  "selectedTournament": "BYD SEAL 5 LEAGUE II 2026/27",
+  "method": "Each selected match card's English Starting List button was clicked in the official results UI. The observed export request URL and resulting PDF URL were paired per interaction; each result URL matches the archived starting-list lineage.",
+  "limitations": "The export URL retains tournament=224 although the visible selection and archived report edition are 226. Do not derive edition from that parameter. Fresh PDF bytes and match-day API state flags were not captured; these are export references only, not canonical event IDs or approval to publish.",
+  "entries": [
+    {
+      "sourceMatchNumber": 3,
+      "folder": "round1-card-33",
+      "providerMatchKey": "37658",
+      "exportUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/exports-competition-match/?match_id=37658&type=start_list_public&is_thai_language=false&tournament=224",
+      "resultDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-4e445a8c-6e0c-43f2-8444-e9866db4d238.pdf",
+      "document": "starting-list-en.pdf",
+      "canonicalEventId": null
+    },
+    {
+      "sourceMatchNumber": 7,
+      "folder": "round1-card-30",
+      "providerMatchKey": "37654",
+      "exportUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/exports-competition-match/?match_id=37654&type=start_list_public&is_thai_language=false&tournament=224",
+      "resultDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-43dcf1f1-dda3-4182-b15e-2fa7280266fa.pdf",
+      "document": "starting-list-en.pdf",
+      "canonicalEventId": null
+    },
+    {
+      "sourceMatchNumber": 18,
+      "folder": "round2-card-18",
+      "providerMatchKey": "37661",
+      "exportUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/exports-competition-match/?match_id=37661&type=start_list_public&is_thai_language=false&tournament=224",
+      "resultDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-3d7de16c-8bdb-44c4-80f0-b70fbafe6e5b.pdf",
+      "document": "starting-list-en.pdf",
+      "canonicalEventId": null
+    },
+    {
+      "sourceMatchNumber": 23,
+      "folder": "round3-card-14",
+      "providerMatchKey": "37674",
+      "exportUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/exports-competition-match/?match_id=37674&type=start_list_public&is_thai_language=false&tournament=224",
+      "resultDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-5fecdf00-dff3-402d-ab1c-144275928bea.pdf",
+      "document": "starting-list-en.pdf",
+      "canonicalEventId": null
+    }
+  ]
+}

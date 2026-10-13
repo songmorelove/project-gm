@@ -1,0 +1,4605 @@
+{
+  "schemaVersion": 1,
+  "status": "OFFLINE_EXTRACTION_REVIEW",
+  "canImport": false,
+  "allScopeComplete": false,
+  "reviewId": "TL2_208_EXTRACTION_REVIEW_20261009",
+  "reviewSha256": "3eeb3e4352db00792e0bc5e09dd2dd71761c7e03c8b94d8306f11d013d91b1a1",
+  "ledgerSha256": "e70f5509fbb638bbaaa22efcbfd9cff59b74faa6b8532dba3df5347f2ba7d907",
+  "inventorySha256": "1a35a96aee1502854d776f3642e27a16ab654ab1134f3a427492ea75d0ca15a0",
+  "matches": [
+    {
+      "providerMatchId": 37042,
+      "tournamentId": 208,
+      "seasonLabel": "2025/26",
+      "documents": [
+        {
+          "kind": "starting_list",
+          "filename": "report-samples-20261009/37042-starting-list-en.pdf",
+          "bytes": 180705,
+          "sha256": "5ee1fbe9738d91c38971af47d8298e124bff8d1363cfd2799c8da62be2825e00",
+          "archivedAt": "2026-10-09T11:23:08.550Z"
+        },
+        {
+          "kind": "match_report",
+          "filename": "report-samples-20261009/37042-match-report-en.pdf",
+          "bytes": 185909,
+          "sha256": "91854112c227e69b64f33d5789720dfc474639f07b228619ae4ba878d51dda17",
+          "archivedAt": "2026-10-09T11:24:40.398Z"
+        }
+      ],
+      "header": {
+        "sourceMatchNumber": 301,
+        "date": "2026-04-25",
+        "kickoffAsPrinted": "18:00",
+        "venueAsPrinted": "Huaimah Stadium",
+        "score": {
+          "home": 0,
+          "away": 2,
+          "shootout": null
+        }
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 12
+        }
+      },
+      "lineups": {
+        "home": [
+          {
+            "number": 5,
+            "name": "THANAKORN JAIPET",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "rawName": "THANAKORN JAIPET",
+            "jerseyName": "T.JAIPHET",
+            "dobRaw": "23-06-1999"
+          },
+          {
+            "number": 6,
+            "name": "CHATTARIN PATEETIN",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "rawName": "CHATTARIN PATEETIN",
+            "jerseyName": "CHATTARIN",
+            "dobRaw": "29-01-2001"
+          },
+          {
+            "number": 8,
+            "name": "WARUTH BUNSUK",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "rawName": "WARUTH BUNSUK",
+            "jerseyName": "◌B.WARUT",
+            "dobRaw": "23-08-1997"
+          },
+          {
+            "number": 9,
+            "name": "JOSE NILSON DOS SANTOS SILVA",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "rawName": "JOSE NILSON DOS SANTOS SILVA F",
+            "jerseyName": "NILSON",
+            "dobRaw": "06-04-1991"
+          },
+          {
+            "number": 10,
+            "name": "TAKU ITO",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "rawName": "TAKU ITO A",
+            "jerseyName": "TAKU",
+            "dobRaw": "08-10-1993"
+          },
+          {
+            "number": 11,
+            "name": "DECHA MOOHUMMARD",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "rawName": "DECHA MOOHUMMARD",
+            "jerseyName": "DECHA",
+            "dobRaw": "11-12-1997"
+          },
+          {
+            "number": 17,
+            "name": "RANGSIMAN SRUAMPRAKUM",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "rawName": "RANGSIMAN SRUAMPRAKUM",
+            "jerseyName": "RANGSIMAN",
+            "dobRaw": "22-04-1995"
+          },
+          {
+            "number": 23,
+            "name": "PONGSAKORN TAKUM",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "rawName": "PONGSAKORN TAKUM",
+            "jerseyName": "PONGSAKORN",
+            "dobRaw": "20-08-1992"
+          },
+          {
+            "number": 37,
+            "name": "EKKALARP HANPANICHKIJ",
+            "position": "MF",
+            "starter": true,
+            "captain": true,
+            "page": 1,
+            "table": 1,
+            "row": 12,
+            "rawName": "EKKALARP HANPANICHKIJ (C)",
+            "jerseyName": "EKKALARP",
+            "dobRaw": "24-04-1995"
+          },
+          {
+            "number": 70,
+            "name": "FILIPE VASCONCELOS PAIM",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 13,
+            "rawName": "FILIPE VASCONCELOS PAIM F",
+            "jerseyName": "FILIPE",
+            "dobRaw": "23-05-1997"
+          },
+          {
+            "number": 93,
+            "name": "KIADTIPHON UDOM",
+            "position": "GK",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 14,
+            "rawName": "KIADTIPHON UDOM GK",
+            "jerseyName": "A.KIADTIPHON",
+            "dobRaw": "26-06-2000"
+          },
+          {
+            "number": 2,
+            "name": "KANDANAI THAWORNSAK",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 16,
+            "rawName": "KANDANAI THAWORNSAK",
+            "jerseyName": "KANDANAI",
+            "dobRaw": "06-07-1995"
+          },
+          {
+            "number": 7,
+            "name": "NETHITHORN KAEWCHAROEN",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 17,
+            "rawName": "NETHITHORN KAEWCHAROEN",
+            "jerseyName": "NETITHORN",
+            "dobRaw": "31-07-2001"
+          },
+          {
+            "number": 14,
+            "name": "PANUPONG WONGPILA",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 18,
+            "rawName": "PANUPONG WONGPILA U23",
+            "jerseyName": "PANUPONG",
+            "dobRaw": "15-02-2003"
+          },
+          {
+            "number": 19,
+            "name": "ARTIT PHIRABAN",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 19,
+            "rawName": "ARTIT PHIRABAN",
+            "jerseyName": "ARTIT",
+            "dobRaw": "01-03-1992"
+          },
+          {
+            "number": 20,
+            "name": "ANUKUN FOMTHAISONG",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 20,
+            "rawName": "ANUKUN FOMTHAISONG",
+            "jerseyName": "ANUKUN",
+            "dobRaw": "02-03-1997"
+          },
+          {
+            "number": 22,
+            "name": "PONGSIL TANA",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 21,
+            "rawName": "PONGSIL TANA",
+            "jerseyName": "MR.TIDE",
+            "dobRaw": "27-08-1992"
+          },
+          {
+            "number": 24,
+            "name": "SIWAKORN SANGWONG",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 22,
+            "rawName": "SIWAKORN SANGWONG",
+            "jerseyName": "SIWAKORN",
+            "dobRaw": "06-02-1997"
+          },
+          {
+            "number": 28,
+            "name": "AMNART PAMORNPRASERT",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 23,
+            "rawName": "AMNART PAMORNPRASERT",
+            "jerseyName": "AMNART",
+            "dobRaw": "16-02-1996"
+          },
+          {
+            "number": 30,
+            "name": "ADISAK NARATTHO",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 24,
+            "rawName": "ADISAK NARATTHO",
+            "jerseyName": "ADISAK",
+            "dobRaw": "04-09-1998"
+          },
+          {
+            "number": 35,
+            "name": "WEERAVUT KAYEM",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 25,
+            "rawName": "WEERAVUT KAYEM",
+            "jerseyName": "W.KAYEM",
+            "dobRaw": "23-03-1993"
+          },
+          {
+            "number": 42,
+            "name": "TAKDANAI KLOMKLIENG",
+            "position": "GK",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 26,
+            "rawName": "TAKDANAI KLOMKLIENG GK",
+            "jerseyName": "TAKDANAI",
+            "dobRaw": "03-08-1997"
+          },
+          {
+            "number": 57,
+            "name": "RACHAN PRASITTTONG",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 27,
+            "rawName": "RACHAN PRASITTTONG",
+            "jerseyName": "RACHAN",
+            "dobRaw": "07-03-1999"
+          }
+        ],
+        "away": [
+          {
+            "number": 2,
+            "name": "THANAKRIT PHONTHONGTIN",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 4,
+            "rawName": "THANAKRIT PHONTHONGTIN U23",
+            "jerseyName": "THANAKRIT",
+            "dobRaw": "21-01-2002"
+          },
+          {
+            "number": 5,
+            "name": "METHUS WORAPANICHAKARN",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 5,
+            "rawName": "METHUS WORAPANICHAKARN",
+            "jerseyName": "METHUS",
+            "dobRaw": "10-09-1999"
+          },
+          {
+            "number": 9,
+            "name": "DOUGLAS ROSA TARDIN",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 6,
+            "rawName": "DOUGLAS ROSA TARDIN F",
+            "jerseyName": "TARDIN",
+            "dobRaw": "08-01-1992"
+          },
+          {
+            "number": 10,
+            "name": "PHEEMPHAPOB VIRIYACHANCHAI",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 7,
+            "rawName": "PHEEMPHAPOB VIRIYACHANCHAI",
+            "jerseyName": "PHEEMPHAPOB",
+            "dobRaw": "13-08-1999"
+          },
+          {
+            "number": 17,
+            "name": "TEERANAT RUENGSAMOOT",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 8,
+            "rawName": "TEERANAT RUENGSAMOOT",
+            "jerseyName": "TEERANAT",
+            "dobRaw": "29-11-2000"
+          },
+          {
+            "number": 19,
+            "name": "KIADTISAK CHAODON",
+            "position": "GK",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 9,
+            "rawName": "KIADTISAK CHAODON GK",
+            "jerseyName": "KIATTISAK.C",
+            "dobRaw": "19-07-1999"
+          },
+          {
+            "number": 23,
+            "name": "SUNCHAI CHAOLAOKHWAN",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 10,
+            "rawName": "SUNCHAI CHAOLAOKHWAN",
+            "jerseyName": "SUNCHAI",
+            "dobRaw": "13-03-2000"
+          },
+          {
+            "number": 37,
+            "name": "KAZUTAKA SATO",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 11,
+            "rawName": "KAZUTAKA SATO A",
+            "jerseyName": "KAZUTAKA",
+            "dobRaw": "20-12-1998"
+          },
+          {
+            "number": 38,
+            "name": "POOMIPAT KANTANET",
+            "position": "MF",
+            "starter": true,
+            "captain": true,
+            "page": 1,
+            "table": 2,
+            "row": 12,
+            "rawName": "POOMIPAT KANTANET (C)",
+            "jerseyName": "POOMIPAT",
+            "dobRaw": "21-05-1995"
+          },
+          {
+            "number": 47,
+            "name": "AUTTAPON SANGTONG",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 13,
+            "rawName": "AUTTAPON SANGTONG U21",
+            "jerseyName": "AUTTAPON",
+            "dobRaw": "29-04-2004"
+          },
+          {
+            "number": 88,
+            "name": "NUTTHAPONG CHUEKAMUT",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 14,
+            "rawName": "NUTTHAPONG CHUEKAMUT U23",
+            "jerseyName": "NUTTHAPONG",
+            "dobRaw": "21-12-2003"
+          },
+          {
+            "number": 4,
+            "name": "BANJONG PHADUNGPATTANODOM",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 16,
+            "rawName": "BANJONG PHADUNGPATTANODOM",
+            "jerseyName": "BANJONG",
+            "dobRaw": "11-10-1993"
+          },
+          {
+            "number": 7,
+            "name": "TAIGA MATSUNAGA",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 17,
+            "rawName": "TAIGA MATSUNAGA A",
+            "jerseyName": "TAIGA",
+            "dobRaw": "04-12-1998"
+          },
+          {
+            "number": 8,
+            "name": "PITIPOL PRACHAYAMONGKOL",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 18,
+            "rawName": "PITIPOL PRACHAYAMONGKOL",
+            "jerseyName": "PITIPOL",
+            "dobRaw": "06-12-1998"
+          },
+          {
+            "number": 11,
+            "name": "Nopphakao Prachobklang",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 19,
+            "rawName": "Nopphakao Prachobklang U23",
+            "jerseyName": "NOPPHAKAO",
+            "dobRaw": "26-03-2002"
+          },
+          {
+            "number": 18,
+            "name": "CHINNAWAT PRACHUAPMON",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "rawName": "CHINNAWAT PRACHUAPMON U21",
+            "jerseyName": "OWEN",
+            "dobRaw": "04-03-2004"
+          },
+          {
+            "number": 21,
+            "name": "KYLIAN DENDOUNE",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "rawName": "KYLIAN DENDOUNE U21",
+            "jerseyName": "KYLIAN",
+            "dobRaw": "21-03-2005"
+          },
+          {
+            "number": 28,
+            "name": "PARINYA AUTAPOL",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "rawName": "PARINYA AUTAPOL",
+            "jerseyName": "PARINYA.A",
+            "dobRaw": "30-01-1988"
+          },
+          {
+            "number": 30,
+            "name": "KITITAD KHAMKAEW",
+            "position": "GK",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "rawName": "KITITAD KHAMKAEW GK",
+            "jerseyName": "KITTITAD",
+            "dobRaw": "30-01-1998"
+          },
+          {
+            "number": 45,
+            "name": "THANATHON CHANPHET",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "rawName": "THANATHON CHANPHET U23",
+            "jerseyName": "THANATHON",
+            "dobRaw": "07-02-2002"
+          },
+          {
+            "number": 48,
+            "name": "THITIPAT EKARUNPONG",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "rawName": "THITIPAT EKARUNPONG U21",
+            "jerseyName": "THITIPAT",
+            "dobRaw": "05-01-2005"
+          },
+          {
+            "number": 83,
+            "name": "RITTIKAI NISAITONG",
+            "position": "GK",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "rawName": "RITTIKAI NISAITONG GK",
+            "jerseyName": "RITTIKRAI",
+            "dobRaw": "17-01-1989"
+          },
+          {
+            "number": 89,
+            "name": "KRIDSADA LIMSEEPUT",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "rawName": "KRIDSADA LIMSEEPUT",
+            "jerseyName": "KRIDSADA",
+            "dobRaw": "04-06-2001"
+          }
+        ]
+      },
+      "rawEventRows": [
+        {
+          "order": 1,
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "rawText": "PONGSAKORN TAKUM [23] (PONGSAKORN) 21'",
+          "minuteRaw": "21",
+          "side": "home",
+          "player": 23,
+          "name": "PONGSAKORN TAKUM"
+        },
+        {
+          "order": 2,
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "rawText": "32' THANAKRIT PHONTHONGTIN [2] (THANAKRIT)",
+          "minuteRaw": "32",
+          "side": "away",
+          "player": 2,
+          "name": "THANAKRIT PHONTHONGTIN"
+        },
+        {
+          "order": 3,
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "rawText": "WARUTH BUNSUK [8] (ฺฺB.WARUT) 37'",
+          "minuteRaw": "37",
+          "side": "home",
+          "player": 8,
+          "name": "WARUTH BUNSUK"
+        },
+        {
+          "order": 4,
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "rawText": "41' THANAKRIT PHONTHONGTIN [2] (THANAKRIT)",
+          "minuteRaw": "41",
+          "side": "away",
+          "player": 2,
+          "name": "THANAKRIT PHONTHONGTIN"
+        },
+        {
+          "order": 5,
+          "page": 1,
+          "table": 1,
+          "row": 6,
+          "rawText": "46' KRIDSADA LIMSEEPUT [89] (KRIDSADA)",
+          "minuteRaw": "46",
+          "side": "away",
+          "player": 89,
+          "name": "KRIDSADA LIMSEEPUT"
+        },
+        {
+          "order": 6,
+          "page": 1,
+          "table": 1,
+          "row": 7,
+          "rawText": "46' NUTTHAPONG CHUEKAMUT [88] (NUTTHAPONG)",
+          "minuteRaw": "46",
+          "side": "away",
+          "player": 88,
+          "name": "NUTTHAPONG CHUEKAMUT"
+        },
+        {
+          "order": 7,
+          "page": 1,
+          "table": 1,
+          "row": 8,
+          "rawText": "ARTIT PHIRABAN [19] (ARTIT) 50'",
+          "minuteRaw": "50",
+          "side": "home",
+          "player": 19,
+          "name": "ARTIT PHIRABAN"
+        },
+        {
+          "order": 8,
+          "page": 2,
+          "table": 1,
+          "row": 1,
+          "rawText": "FILIPE VASCONCELOS PAIM [70] (FILIPE) 50'",
+          "minuteRaw": "50",
+          "side": "home",
+          "player": 70,
+          "name": "FILIPE VASCONCELOS PAIM"
+        },
+        {
+          "order": 9,
+          "page": 2,
+          "table": 1,
+          "row": 2,
+          "rawText": "69' DOUGLAS ROSA TARDIN [9] (TARDIN)",
+          "minuteRaw": "69",
+          "side": "away",
+          "player": 9,
+          "name": "DOUGLAS ROSA TARDIN"
+        },
+        {
+          "order": 10,
+          "page": 2,
+          "table": 1,
+          "row": 3,
+          "rawText": "SIWAKORN SANGWONG [24] (SIWAKORN) 70'",
+          "minuteRaw": "70",
+          "side": "home",
+          "player": 24,
+          "name": "SIWAKORN SANGWONG"
+        },
+        {
+          "order": 11,
+          "page": 2,
+          "table": 1,
+          "row": 4,
+          "rawText": "WARUTH BUNSUK [8] (W.BUNSUK) 70'",
+          "minuteRaw": "70",
+          "side": "home",
+          "player": 8,
+          "name": "WARUTH BUNSUK"
+        },
+        {
+          "order": 12,
+          "page": 2,
+          "table": 1,
+          "row": 5,
+          "rawText": "NETHITHORN KAEWCHAROEN [7] (NETITHORN) 70'",
+          "minuteRaw": "70",
+          "side": "home",
+          "player": 7,
+          "name": "NETHITHORN KAEWCHAROEN"
+        },
+        {
+          "order": 13,
+          "page": 2,
+          "table": 1,
+          "row": 6,
+          "rawText": "DECHA MOOHUMMARD [11] (M.DECHA) 70'",
+          "minuteRaw": "70",
+          "side": "home",
+          "player": 11,
+          "name": "DECHA MOOHUMMARD"
+        },
+        {
+          "order": 14,
+          "page": 2,
+          "table": 1,
+          "row": 7,
+          "rawText": "70' BANJONG PHADUNGPATTANODOM [4] (BANJONG)",
+          "minuteRaw": "70",
+          "side": "away",
+          "player": 4,
+          "name": "BANJONG PHADUNGPATTANODOM"
+        },
+        {
+          "order": 15,
+          "page": 2,
+          "table": 1,
+          "row": 8,
+          "rawText": "70' METHUS WORAPANICHAKARN [5] (METHUS)",
+          "minuteRaw": "70",
+          "side": "away",
+          "player": 5,
+          "name": "METHUS WORAPANICHAKARN"
+        },
+        {
+          "order": 16,
+          "page": 2,
+          "table": 1,
+          "row": 9,
+          "rawText": "76' CHINNAWAT PRACHUAPMON [18] (OWEN)",
+          "minuteRaw": "76",
+          "side": "away",
+          "player": 18,
+          "name": "CHINNAWAT PRACHUAPMON"
+        },
+        {
+          "order": 17,
+          "page": 2,
+          "table": 1,
+          "row": 10,
+          "rawText": "76' DOUGLAS ROSA TARDIN [9] (TARDIN)",
+          "minuteRaw": "76",
+          "side": "away",
+          "player": 9,
+          "name": "DOUGLAS ROSA TARDIN"
+        },
+        {
+          "order": 18,
+          "page": 2,
+          "table": 1,
+          "row": 11,
+          "rawText": "PONGSIL TANA [22] (MR.TIDE) 77'",
+          "minuteRaw": "77",
+          "side": "home",
+          "player": 22,
+          "name": "PONGSIL TANA"
+        },
+        {
+          "order": 19,
+          "page": 2,
+          "table": 1,
+          "row": 12,
+          "rawText": "RANGSIMAN SRUAMPRAKUM [17] (RANGSIMAN) 77'",
+          "minuteRaw": "77",
+          "side": "home",
+          "player": 17,
+          "name": "RANGSIMAN SRUAMPRAKUM"
+        },
+        {
+          "order": 20,
+          "page": 2,
+          "table": 1,
+          "row": 13,
+          "rawText": "AMNART PAMORNPRASERT [28] (AMNART) 77'",
+          "minuteRaw": "77",
+          "side": "home",
+          "player": 28,
+          "name": "AMNART PAMORNPRASERT"
+        },
+        {
+          "order": 21,
+          "page": 2,
+          "table": 1,
+          "row": 14,
+          "rawText": "CHATTARIN PATEETIN [6] (C.PATEETIN) 77'",
+          "minuteRaw": "77",
+          "side": "home",
+          "player": 6,
+          "name": "CHATTARIN PATEETIN"
+        }
+      ],
+      "inPlayCandidateEvents": [
+        {
+          "order": 1,
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "rawText": "PONGSAKORN TAKUM [23] (PONGSAKORN) 21'",
+          "minuteRaw": "21",
+          "side": "home",
+          "player": 23,
+          "name": "PONGSAKORN TAKUM",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 2,
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "rawText": "32' THANAKRIT PHONTHONGTIN [2] (THANAKRIT)",
+          "minuteRaw": "32",
+          "side": "away",
+          "player": 2,
+          "name": "THANAKRIT PHONTHONGTIN",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 3,
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "rawText": "WARUTH BUNSUK [8] (ฺฺB.WARUT) 37'",
+          "minuteRaw": "37",
+          "side": "home",
+          "player": 8,
+          "name": "WARUTH BUNSUK",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 4,
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "rawText": "41' THANAKRIT PHONTHONGTIN [2] (THANAKRIT)",
+          "minuteRaw": "41",
+          "side": "away",
+          "player": 2,
+          "name": "THANAKRIT PHONTHONGTIN",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "46",
+          "side": "away",
+          "playerIn": 89,
+          "playerOut": 88,
+          "sourceOrders": [
+            5,
+            6
+          ],
+          "sourceRows": [
+            {
+              "order": 5,
+              "page": 1,
+              "table": 1,
+              "row": 6,
+              "rawText": "46' KRIDSADA LIMSEEPUT [89] (KRIDSADA)",
+              "minuteRaw": "46",
+              "side": "away",
+              "player": 89,
+              "name": "KRIDSADA LIMSEEPUT",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 6,
+              "page": 1,
+              "table": 1,
+              "row": 7,
+              "rawText": "46' NUTTHAPONG CHUEKAMUT [88] (NUTTHAPONG)",
+              "minuteRaw": "46",
+              "side": "away",
+              "player": 88,
+              "name": "NUTTHAPONG CHUEKAMUT",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "50",
+          "side": "home",
+          "playerIn": 19,
+          "playerOut": 70,
+          "sourceOrders": [
+            7,
+            8
+          ],
+          "sourceRows": [
+            {
+              "order": 7,
+              "page": 1,
+              "table": 1,
+              "row": 8,
+              "rawText": "ARTIT PHIRABAN [19] (ARTIT) 50'",
+              "minuteRaw": "50",
+              "side": "home",
+              "player": 19,
+              "name": "ARTIT PHIRABAN",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 8,
+              "page": 2,
+              "table": 1,
+              "row": 1,
+              "rawText": "FILIPE VASCONCELOS PAIM [70] (FILIPE) 50'",
+              "minuteRaw": "50",
+              "side": "home",
+              "player": 70,
+              "name": "FILIPE VASCONCELOS PAIM",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "order": 9,
+          "page": 2,
+          "table": 1,
+          "row": 2,
+          "rawText": "69' DOUGLAS ROSA TARDIN [9] (TARDIN)",
+          "minuteRaw": "69",
+          "side": "away",
+          "player": 9,
+          "name": "DOUGLAS ROSA TARDIN",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "70",
+          "side": "home",
+          "playerIn": 24,
+          "playerOut": 8,
+          "sourceOrders": [
+            10,
+            11
+          ],
+          "sourceRows": [
+            {
+              "order": 10,
+              "page": 2,
+              "table": 1,
+              "row": 3,
+              "rawText": "SIWAKORN SANGWONG [24] (SIWAKORN) 70'",
+              "minuteRaw": "70",
+              "side": "home",
+              "player": 24,
+              "name": "SIWAKORN SANGWONG",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 11,
+              "page": 2,
+              "table": 1,
+              "row": 4,
+              "rawText": "WARUTH BUNSUK [8] (W.BUNSUK) 70'",
+              "minuteRaw": "70",
+              "side": "home",
+              "player": 8,
+              "name": "WARUTH BUNSUK",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "70",
+          "side": "home",
+          "playerIn": 7,
+          "playerOut": 11,
+          "sourceOrders": [
+            12,
+            13
+          ],
+          "sourceRows": [
+            {
+              "order": 12,
+              "page": 2,
+              "table": 1,
+              "row": 5,
+              "rawText": "NETHITHORN KAEWCHAROEN [7] (NETITHORN) 70'",
+              "minuteRaw": "70",
+              "side": "home",
+              "player": 7,
+              "name": "NETHITHORN KAEWCHAROEN",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 13,
+              "page": 2,
+              "table": 1,
+              "row": 6,
+              "rawText": "DECHA MOOHUMMARD [11] (M.DECHA) 70'",
+              "minuteRaw": "70",
+              "side": "home",
+              "player": 11,
+              "name": "DECHA MOOHUMMARD",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "70",
+          "side": "away",
+          "playerIn": 4,
+          "playerOut": 5,
+          "sourceOrders": [
+            14,
+            15
+          ],
+          "sourceRows": [
+            {
+              "order": 14,
+              "page": 2,
+              "table": 1,
+              "row": 7,
+              "rawText": "70' BANJONG PHADUNGPATTANODOM [4] (BANJONG)",
+              "minuteRaw": "70",
+              "side": "away",
+              "player": 4,
+              "name": "BANJONG PHADUNGPATTANODOM",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 15,
+              "page": 2,
+              "table": 1,
+              "row": 8,
+              "rawText": "70' METHUS WORAPANICHAKARN [5] (METHUS)",
+              "minuteRaw": "70",
+              "side": "away",
+              "player": 5,
+              "name": "METHUS WORAPANICHAKARN",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "76",
+          "side": "away",
+          "playerIn": 18,
+          "playerOut": 9,
+          "sourceOrders": [
+            16,
+            17
+          ],
+          "sourceRows": [
+            {
+              "order": 16,
+              "page": 2,
+              "table": 1,
+              "row": 9,
+              "rawText": "76' CHINNAWAT PRACHUAPMON [18] (OWEN)",
+              "minuteRaw": "76",
+              "side": "away",
+              "player": 18,
+              "name": "CHINNAWAT PRACHUAPMON",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 17,
+              "page": 2,
+              "table": 1,
+              "row": 10,
+              "rawText": "76' DOUGLAS ROSA TARDIN [9] (TARDIN)",
+              "minuteRaw": "76",
+              "side": "away",
+              "player": 9,
+              "name": "DOUGLAS ROSA TARDIN",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "77",
+          "side": "home",
+          "playerIn": 22,
+          "playerOut": 17,
+          "sourceOrders": [
+            18,
+            19
+          ],
+          "sourceRows": [
+            {
+              "order": 18,
+              "page": 2,
+              "table": 1,
+              "row": 11,
+              "rawText": "PONGSIL TANA [22] (MR.TIDE) 77'",
+              "minuteRaw": "77",
+              "side": "home",
+              "player": 22,
+              "name": "PONGSIL TANA",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 19,
+              "page": 2,
+              "table": 1,
+              "row": 12,
+              "rawText": "RANGSIMAN SRUAMPRAKUM [17] (RANGSIMAN) 77'",
+              "minuteRaw": "77",
+              "side": "home",
+              "player": 17,
+              "name": "RANGSIMAN SRUAMPRAKUM",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "77",
+          "side": "home",
+          "playerIn": 28,
+          "playerOut": 6,
+          "sourceOrders": [
+            20,
+            21
+          ],
+          "sourceRows": [
+            {
+              "order": 20,
+              "page": 2,
+              "table": 1,
+              "row": 13,
+              "rawText": "AMNART PAMORNPRASERT [28] (AMNART) 77'",
+              "minuteRaw": "77",
+              "side": "home",
+              "player": 28,
+              "name": "AMNART PAMORNPRASERT",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 21,
+              "page": 2,
+              "table": 1,
+              "row": 14,
+              "rawText": "CHATTARIN PATEETIN [6] (C.PATEETIN) 77'",
+              "minuteRaw": "77",
+              "side": "home",
+              "player": 6,
+              "name": "CHATTARIN PATEETIN",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        }
+      ],
+      "shootoutObservations": [],
+      "unresolvedObservations": [],
+      "unsupportedEventObservations": [],
+      "confirmedGoalCount": {
+        "home": 0,
+        "away": 2
+      },
+      "issues": [],
+      "extractionChecksPassed": true,
+      "canImport": false,
+      "identityBindings": [],
+      "assists": null,
+      "minutesPlayed": null,
+      "formation": null,
+      "matchDuration": null
+    },
+    {
+      "providerMatchId": 37386,
+      "tournamentId": 208,
+      "seasonLabel": "2025/26",
+      "documents": [
+        {
+          "kind": "starting_list",
+          "filename": "report-samples-20261009/37386-starting-list-en.pdf",
+          "bytes": 177075,
+          "sha256": "f7077c264aaee741f9620bbd186cf8546a4bc6adaf1f7fc6cbeb6353ec874100",
+          "archivedAt": "2026-10-09T11:21:24.954Z"
+        },
+        {
+          "kind": "match_report",
+          "filename": "report-samples-20261009/37386-match-report-en.pdf",
+          "bytes": 186015,
+          "sha256": "9ce7e1b85a3ef6110d76b6fb313e30429a6f2cbe2701d440368a50d5f08a8639",
+          "archivedAt": "2026-10-09T11:22:12.751Z"
+        }
+      ],
+      "header": {
+        "sourceMatchNumber": 307,
+        "date": "2026-05-02",
+        "kickoffAsPrinted": "18:00",
+        "venueAsPrinted": "Khao Plong Stadium",
+        "score": {
+          "home": 1,
+          "away": 3,
+          "shootout": null
+        }
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 9
+        }
+      },
+      "lineups": {
+        "home": [
+          {
+            "number": 4,
+            "name": "TANIN KIATLERTTHAM",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "rawName": "TANIN KIATLERTTHAM",
+            "jerseyName": "TANIN",
+            "dobRaw": "23-08-2000"
+          },
+          {
+            "number": 5,
+            "name": "JAIN JEONG",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "rawName": "JAIN JEONG A",
+            "jerseyName": "JEONG",
+            "dobRaw": "25-02-2001"
+          },
+          {
+            "number": 7,
+            "name": "MONGKONCHAI KONGJUMPA",
+            "position": "MF",
+            "starter": true,
+            "captain": true,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "rawName": "MONGKONCHAI KONGJUMPA (C)",
+            "jerseyName": "MONGKONCHAI",
+            "dobRaw": "30-05-1988"
+          },
+          {
+            "number": 10,
+            "name": "PATIPANCHAI PHOTHEP",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "rawName": "PATIPANCHAI PHOTHEP U23",
+            "jerseyName": "PATIPANCHAI",
+            "dobRaw": "21-07-2003"
+          },
+          {
+            "number": 17,
+            "name": "FITTAREE KHADEAREE",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "rawName": "FITTAREE KHADEAREE U23",
+            "jerseyName": "FITTAREE",
+            "dobRaw": "17-11-2002"
+          },
+          {
+            "number": 18,
+            "name": "THATPICHA AUKSONSRI",
+            "position": "GK",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "rawName": "THATPICHA AUKSONSRI GK",
+            "jerseyName": "THATPICHA",
+            "dobRaw": "14-06-1994"
+          },
+          {
+            "number": 21,
+            "name": "TANASORN JANTHRAKHOT",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "rawName": "TANASORN JANTHRAKHOT U23",
+            "jerseyName": "TANASORN",
+            "dobRaw": "12-08-2002"
+          },
+          {
+            "number": 27,
+            "name": "BAZIL SAMAKGIJ",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "rawName": "BAZIL SAMAKGIJ U23",
+            "jerseyName": "BAZIL",
+            "dobRaw": "08-06-2002"
+          },
+          {
+            "number": 28,
+            "name": "FRANCISCO JADSON SILVA DO NASCIMENTO",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 12,
+            "rawName": "FRANCISCO JADSON SILVA DO NASCIMENTO F",
+            "jerseyName": "JOTA",
+            "dobRaw": "27-03-1997"
+          },
+          {
+            "number": 77,
+            "name": "TATSUHIDE SHIMIZU",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 13,
+            "rawName": "TATSUHIDE SHIMIZU A",
+            "jerseyName": "TATSUHIDE",
+            "dobRaw": "04-01-1996"
+          },
+          {
+            "number": 99,
+            "name": "AMARILDO DE ANDRADE PEDRO JUNIOR",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 14,
+            "rawName": "AMARILDO DE ANDRADE PEDRO JUNIOR F",
+            "jerseyName": "AMARILDO JR.",
+            "dobRaw": "23-12-1999"
+          },
+          {
+            "number": 8,
+            "name": "KRITTAPOT KONGLA",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 16,
+            "rawName": "KRITTAPOT KONGLA",
+            "jerseyName": "KRITTAPOT",
+            "dobRaw": "15-11-1999"
+          },
+          {
+            "number": 11,
+            "name": "THANCHOT SONSRI",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 17,
+            "rawName": "THANCHOT SONSRI U23",
+            "jerseyName": "THANACHOT",
+            "dobRaw": "07-07-2002"
+          },
+          {
+            "number": 14,
+            "name": "SIRASET AEKPRATHUMCHAI",
+            "position": "GK",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 18,
+            "rawName": "SIRASET AEKPRATHUMCHAI U23 GK",
+            "jerseyName": "SIRASET",
+            "dobRaw": "08-04-2003"
+          },
+          {
+            "number": 19,
+            "name": "Kandith Kaewchotchuangkool",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 19,
+            "rawName": "Kandith Kaewchotchuangkool U21",
+            "jerseyName": "KANDITH",
+            "dobRaw": "01-07-2005"
+          },
+          {
+            "number": 20,
+            "name": "Anuwat Matarat",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 20,
+            "rawName": "Anuwat Matarat U23",
+            "jerseyName": "ANUWAT M.",
+            "dobRaw": "14-12-2002"
+          },
+          {
+            "number": 23,
+            "name": "PIYARUCK KWANGKAEW",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 21,
+            "rawName": "PIYARUCK KWANGKAEW",
+            "jerseyName": "PIYARUCK",
+            "dobRaw": "06-01-2001"
+          },
+          {
+            "number": 24,
+            "name": "PIYAROT KWANGKAEW",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 22,
+            "rawName": "PIYAROT KWANGKAEW",
+            "jerseyName": "PIYAROT",
+            "dobRaw": "06-01-2001"
+          },
+          {
+            "number": 29,
+            "name": "THITIWAT PHRANMAEN",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 23,
+            "rawName": "THITIWAT PHRANMAEN",
+            "jerseyName": "PHRANMAEN",
+            "dobRaw": "02-07-1999"
+          },
+          {
+            "number": 60,
+            "name": "WISARUT POOMSRIKAEW",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 24,
+            "rawName": "WISARUT POOMSRIKAEW U21",
+            "jerseyName": "WISARUT",
+            "dobRaw": "09-08-2008"
+          },
+          {
+            "number": 73,
+            "name": "AKKHARAPHON MONGKHONSAKHON",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 25,
+            "rawName": "AKKHARAPHON MONGKHONSAKHON U21",
+            "jerseyName": "AKKHARAPHON",
+            "dobRaw": "23-11-2006"
+          },
+          {
+            "number": 79,
+            "name": "NAWINMET CHEAWCHAN",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 26,
+            "rawName": "NAWINMET CHEAWCHAN U21",
+            "jerseyName": "NAWINMET",
+            "dobRaw": "30-05-2006"
+          },
+          {
+            "number": 89,
+            "name": "THAMMAKAI JAIDEE",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 27,
+            "rawName": "THAMMAKAI JAIDEE U21",
+            "jerseyName": "T.JAIDEE",
+            "dobRaw": "15-11-2004"
+          }
+        ],
+        "away": [
+          {
+            "number": 2,
+            "name": "EKKACHAI SAMRE",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 4,
+            "rawName": "EKKACHAI SAMRE",
+            "jerseyName": "EKKACHAI",
+            "dobRaw": "28-11-1988"
+          },
+          {
+            "number": 7,
+            "name": "ADITHEP CHAISRIANAN",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 5,
+            "rawName": "ADITHEP CHAISRIANAN",
+            "jerseyName": "ADITHEP",
+            "dobRaw": "10-10-2001"
+          },
+          {
+            "number": 10,
+            "name": "FELIPE MUNDIM NUNES",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 6,
+            "rawName": "FELIPE MUNDIM NUNES F",
+            "jerseyName": "FELIPE NUNES",
+            "dobRaw": "20-05-1990"
+          },
+          {
+            "number": 26,
+            "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+            "position": "DF",
+            "starter": true,
+            "captain": true,
+            "page": 1,
+            "table": 2,
+            "row": 7,
+            "rawName": "MARLON HENRIQUE BRANDAO DA SILVA F (C)",
+            "jerseyName": "M.SILVA",
+            "dobRaw": "19-08-1991"
+          },
+          {
+            "number": 32,
+            "name": "ANUWA KOOWING",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 8,
+            "rawName": "ANUWA KOOWING",
+            "jerseyName": "ANUWA",
+            "dobRaw": "03-04-2001"
+          },
+          {
+            "number": 36,
+            "name": "KITTIPHONG BUATHONG",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 9,
+            "rawName": "KITTIPHONG BUATHONG",
+            "jerseyName": "KITTIPHONG",
+            "dobRaw": "01-10-1992"
+          },
+          {
+            "number": 42,
+            "name": "NARUEPHON PROOMIMAS",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 10,
+            "rawName": "NARUEPHON PROOMIMAS",
+            "jerseyName": "NARUEPHON",
+            "dobRaw": "25-02-1996"
+          },
+          {
+            "number": 64,
+            "name": "THIRAPAK PRUEANGNA",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 11,
+            "rawName": "THIRAPAK PRUEANGNA",
+            "jerseyName": "THIRAPAK",
+            "dobRaw": "15-08-2001"
+          },
+          {
+            "number": 90,
+            "name": "IMRON HAYIYUSOH",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 12,
+            "rawName": "IMRON HAYIYUSOH",
+            "jerseyName": "IMRON",
+            "dobRaw": "08-10-2000"
+          },
+          {
+            "number": 96,
+            "name": "CARLOS DE ALMEIDA PAREDE NETO",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 13,
+            "rawName": "CARLOS DE ALMEIDA PAREDE NETO F",
+            "jerseyName": "CARLOS NETO",
+            "dobRaw": "15-03-1996"
+          },
+          {
+            "number": 99,
+            "name": "MUHAMMAT MAMAH",
+            "position": "GK",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 14,
+            "rawName": "MUHAMMAT MAMAH GK",
+            "jerseyName": "MUHAMMAT",
+            "dobRaw": "09-12-2001"
+          },
+          {
+            "number": 5,
+            "name": "RATTHAKRON THONGKAE",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 16,
+            "rawName": "RATTHAKRON THONGKAE",
+            "jerseyName": "RATTHAKORN",
+            "dobRaw": "26-04-1999"
+          },
+          {
+            "number": 8,
+            "name": "Chukid Wanpraphao",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 17,
+            "rawName": "Chukid Wanpraphao",
+            "jerseyName": "CHUKID",
+            "dobRaw": "02-07-2001"
+          },
+          {
+            "number": 9,
+            "name": "JANEPOB PHOKHI",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "rawName": "JANEPOB PHOKHI",
+            "jerseyName": "JANEPOB",
+            "dobRaw": "04-04-1996"
+          },
+          {
+            "number": 15,
+            "name": "ABDULHAKIM CEHSANI",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "rawName": "ABDULHAKIM CEHSANI",
+            "jerseyName": "ABDULHAKIM",
+            "dobRaw": "24-03-1995"
+          },
+          {
+            "number": 16,
+            "name": "SHUTO ONO",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "rawName": "SHUTO ONO A",
+            "jerseyName": "SHUTO ONO",
+            "dobRaw": "23-02-2001"
+          },
+          {
+            "number": 19,
+            "name": "ITTIPON KHAMPLIW",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "rawName": "ITTIPON KHAMPLIW",
+            "jerseyName": "ITTIPON",
+            "dobRaw": "26-10-1996"
+          },
+          {
+            "number": 25,
+            "name": "AMRAN BUNGOSAYU",
+            "position": "GK",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "rawName": "AMRAN BUNGOSAYU GK",
+            "jerseyName": "AMRAN",
+            "dobRaw": "10-02-1996"
+          },
+          {
+            "number": 30,
+            "name": "ADAM LASSAMANO",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "rawName": "ADAM LASSAMANO",
+            "jerseyName": "LASSAMANO",
+            "dobRaw": "10-10-1997"
+          },
+          {
+            "number": 40,
+            "name": "KIRATI KAEWNONGDANG",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "rawName": "KIRATI KAEWNONGDANG",
+            "jerseyName": "KIRATI",
+            "dobRaw": "16-04-1997"
+          }
+        ]
+      },
+      "rawEventRows": [
+        {
+          "order": 1,
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "rawText": "8' FELIPE MUNDIM NUNES [10] (FELIPE NUNES)",
+          "minuteRaw": "8",
+          "side": "away",
+          "player": 10,
+          "name": "FELIPE MUNDIM NUNES"
+        },
+        {
+          "order": 2,
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "rawText": "12' MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA)",
+          "minuteRaw": "12",
+          "side": "away",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA"
+        },
+        {
+          "order": 3,
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "rawText": "THANCHOT SONSRI [11] (THANACHOT) 24'",
+          "minuteRaw": "24",
+          "side": "home",
+          "player": 11,
+          "name": "THANCHOT SONSRI"
+        },
+        {
+          "order": 4,
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "rawText": "FITTAREE KHADEAREE [17] (FITTAREE) 24'",
+          "minuteRaw": "24",
+          "side": "home",
+          "player": 17,
+          "name": "FITTAREE KHADEAREE"
+        },
+        {
+          "order": 5,
+          "page": 1,
+          "table": 1,
+          "row": 6,
+          "rawText": "PATIPANCHAI PHOTHEP [10] (PATIPANCHAI) 36'",
+          "minuteRaw": "36",
+          "side": "home",
+          "player": 10,
+          "name": "PATIPANCHAI PHOTHEP"
+        },
+        {
+          "order": 6,
+          "page": 1,
+          "table": 1,
+          "row": 7,
+          "rawText": "THANCHOT SONSRI [11] (THANACHOT) 41'",
+          "minuteRaw": "41",
+          "side": "home",
+          "player": 11,
+          "name": "THANCHOT SONSRI"
+        },
+        {
+          "order": 7,
+          "page": 2,
+          "table": 1,
+          "row": 1,
+          "rawText": "ANUWAT MATARAT [20] (ANUWAT M.) 53'",
+          "minuteRaw": "53",
+          "side": "home",
+          "player": 20,
+          "name": "ANUWAT MATARAT"
+        },
+        {
+          "order": 8,
+          "page": 2,
+          "table": 1,
+          "row": 2,
+          "rawText": "BAZIL SAMAKGIJ [27] (BAZIL) 53'",
+          "minuteRaw": "53",
+          "side": "home",
+          "player": 27,
+          "name": "BAZIL SAMAKGIJ"
+        },
+        {
+          "order": 9,
+          "page": 2,
+          "table": 1,
+          "row": 3,
+          "rawText": "56' NARUEPHON PROOMIMAS [42] (NARUEPHON)",
+          "minuteRaw": "56",
+          "side": "away",
+          "player": 42,
+          "name": "NARUEPHON PROOMIMAS"
+        },
+        {
+          "order": 10,
+          "page": 2,
+          "table": 1,
+          "row": 4,
+          "rawText": "58' ITTIPON KHAMPLIW [19] (ITTIPON)",
+          "minuteRaw": "58",
+          "side": "away",
+          "player": 19,
+          "name": "ITTIPON KHAMPLIW"
+        },
+        {
+          "order": 11,
+          "page": 2,
+          "table": 1,
+          "row": 5,
+          "rawText": "58' NARUEPHON PROOMIMAS [42] (NARUEPHON)",
+          "minuteRaw": "58",
+          "side": "away",
+          "player": 42,
+          "name": "NARUEPHON PROOMIMAS"
+        },
+        {
+          "order": 12,
+          "page": 2,
+          "table": 1,
+          "row": 6,
+          "rawText": "61' IMRON HAYIYUSOH [90] (IMRON)",
+          "minuteRaw": "61",
+          "side": "away",
+          "player": 90,
+          "name": "IMRON HAYIYUSOH"
+        },
+        {
+          "order": 13,
+          "page": 2,
+          "table": 1,
+          "row": 7,
+          "rawText": "AMARILDO DE ANDRADE PEDRO JUNIOR [99] (AMARILDO JR.) 69'",
+          "minuteRaw": "69",
+          "side": "home",
+          "player": 99,
+          "name": "AMARILDO DE ANDRADE PEDRO JUNIOR"
+        },
+        {
+          "order": 14,
+          "page": 2,
+          "table": 1,
+          "row": 8,
+          "rawText": "71' MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA)",
+          "minuteRaw": "71",
+          "side": "away",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA"
+        },
+        {
+          "order": 15,
+          "page": 2,
+          "table": 1,
+          "row": 9,
+          "rawText": "KRITTAPOT KONGLA [8] (KRITTAPOT) 80'",
+          "minuteRaw": "80",
+          "side": "home",
+          "player": 8,
+          "name": "KRITTAPOT KONGLA"
+        },
+        {
+          "order": 16,
+          "page": 2,
+          "table": 1,
+          "row": 10,
+          "rawText": "TANIN KIATLERTTHAM [4] (TANIN) 80'",
+          "minuteRaw": "80",
+          "side": "home",
+          "player": 4,
+          "name": "TANIN KIATLERTTHAM"
+        },
+        {
+          "order": 17,
+          "page": 2,
+          "table": 1,
+          "row": 11,
+          "rawText": "WISARUT POOMSRIKAEW [60] (WISARUT) 80'",
+          "minuteRaw": "80",
+          "side": "home",
+          "player": 60,
+          "name": "WISARUT POOMSRIKAEW"
+        },
+        {
+          "order": 18,
+          "page": 2,
+          "table": 1,
+          "row": 12,
+          "rawText": "TANASORN JANTHRAKHOT [21] (TANASORN) 80'",
+          "minuteRaw": "80",
+          "side": "home",
+          "player": 21,
+          "name": "TANASORN JANTHRAKHOT"
+        },
+        {
+          "order": 19,
+          "page": 2,
+          "table": 1,
+          "row": 13,
+          "rawText": "THITIWAT PHRANMAEN [29] (PHRANMAEN) 80'",
+          "minuteRaw": "80",
+          "side": "home",
+          "player": 29,
+          "name": "THITIWAT PHRANMAEN"
+        },
+        {
+          "order": 20,
+          "page": 2,
+          "table": 1,
+          "row": 14,
+          "rawText": "PATIPANCHAI PHOTHEP [10] (P.PATIPANCHAI) 80'",
+          "minuteRaw": "80",
+          "side": "home",
+          "player": 10,
+          "name": "PATIPANCHAI PHOTHEP"
+        },
+        {
+          "order": 21,
+          "page": 2,
+          "table": 1,
+          "row": 15,
+          "rawText": "86' SHUTO ONO [16] (SHUTO ONO)",
+          "minuteRaw": "86",
+          "side": "away",
+          "player": 16,
+          "name": "SHUTO ONO"
+        },
+        {
+          "order": 22,
+          "page": 2,
+          "table": 1,
+          "row": 16,
+          "rawText": "86' IMRON HAYIYUSOH [90] (IMRON)",
+          "minuteRaw": "86",
+          "side": "away",
+          "player": 90,
+          "name": "IMRON HAYIYUSOH"
+        },
+        {
+          "order": 23,
+          "page": 2,
+          "table": 1,
+          "row": 17,
+          "rawText": "86' ADAM LASSAMANO [30] (LASSAMANO)",
+          "minuteRaw": "86",
+          "side": "away",
+          "player": 30,
+          "name": "ADAM LASSAMANO"
+        },
+        {
+          "order": 24,
+          "page": 2,
+          "table": 1,
+          "row": 18,
+          "rawText": "86' ADITHEP CHAISRIANAN [7] (ADITHEP)",
+          "minuteRaw": "86",
+          "side": "away",
+          "player": 7,
+          "name": "ADITHEP CHAISRIANAN"
+        },
+        {
+          "order": 25,
+          "page": 2,
+          "table": 1,
+          "row": 19,
+          "rawText": "90+7' CHUKID WANPRAPHAO [8] (CHUKID)",
+          "minuteRaw": "90+7",
+          "side": "away",
+          "player": 8,
+          "name": "CHUKID WANPRAPHAO"
+        },
+        {
+          "order": 26,
+          "page": 2,
+          "table": 1,
+          "row": 20,
+          "rawText": "90+7' FELIPE MUNDIM NUNES [10] (FELIPE NUNES)",
+          "minuteRaw": "90+7",
+          "side": "away",
+          "player": 10,
+          "name": "FELIPE MUNDIM NUNES"
+        },
+        {
+          "order": 27,
+          "page": 2,
+          "table": 1,
+          "row": 21,
+          "rawText": "90+7' RATTHAKRON THONGKAE [5] (RATTHAKORN)",
+          "minuteRaw": "90+7",
+          "side": "away",
+          "player": 5,
+          "name": "RATTHAKRON THONGKAE"
+        },
+        {
+          "order": 28,
+          "page": 2,
+          "table": 1,
+          "row": 22,
+          "rawText": "90+7' EKKACHAI SAMRE [2] (EKKACHAI)",
+          "minuteRaw": "90+7",
+          "side": "away",
+          "player": 2,
+          "name": "EKKACHAI SAMRE"
+        }
+      ],
+      "inPlayCandidateEvents": [
+        {
+          "order": 1,
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "rawText": "8' FELIPE MUNDIM NUNES [10] (FELIPE NUNES)",
+          "minuteRaw": "8",
+          "side": "away",
+          "player": 10,
+          "name": "FELIPE MUNDIM NUNES",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 2,
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "rawText": "12' MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA)",
+          "minuteRaw": "12",
+          "side": "away",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "24",
+          "side": "home",
+          "playerIn": 11,
+          "playerOut": 17,
+          "sourceOrders": [
+            3,
+            4
+          ],
+          "sourceRows": [
+            {
+              "order": 3,
+              "page": 1,
+              "table": 1,
+              "row": 4,
+              "rawText": "THANCHOT SONSRI [11] (THANACHOT) 24'",
+              "minuteRaw": "24",
+              "side": "home",
+              "player": 11,
+              "name": "THANCHOT SONSRI",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 4,
+              "page": 1,
+              "table": 1,
+              "row": 5,
+              "rawText": "FITTAREE KHADEAREE [17] (FITTAREE) 24'",
+              "minuteRaw": "24",
+              "side": "home",
+              "player": 17,
+              "name": "FITTAREE KHADEAREE",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "order": 5,
+          "page": 1,
+          "table": 1,
+          "row": 6,
+          "rawText": "PATIPANCHAI PHOTHEP [10] (PATIPANCHAI) 36'",
+          "minuteRaw": "36",
+          "side": "home",
+          "player": 10,
+          "name": "PATIPANCHAI PHOTHEP",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 6,
+          "page": 1,
+          "table": 1,
+          "row": 7,
+          "rawText": "THANCHOT SONSRI [11] (THANACHOT) 41'",
+          "minuteRaw": "41",
+          "side": "home",
+          "player": 11,
+          "name": "THANCHOT SONSRI",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "53",
+          "side": "home",
+          "playerIn": 20,
+          "playerOut": 27,
+          "sourceOrders": [
+            7,
+            8
+          ],
+          "sourceRows": [
+            {
+              "order": 7,
+              "page": 2,
+              "table": 1,
+              "row": 1,
+              "rawText": "ANUWAT MATARAT [20] (ANUWAT M.) 53'",
+              "minuteRaw": "53",
+              "side": "home",
+              "player": 20,
+              "name": "ANUWAT MATARAT",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 8,
+              "page": 2,
+              "table": 1,
+              "row": 2,
+              "rawText": "BAZIL SAMAKGIJ [27] (BAZIL) 53'",
+              "minuteRaw": "53",
+              "side": "home",
+              "player": 27,
+              "name": "BAZIL SAMAKGIJ",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "order": 9,
+          "page": 2,
+          "table": 1,
+          "row": 3,
+          "rawText": "56' NARUEPHON PROOMIMAS [42] (NARUEPHON)",
+          "minuteRaw": "56",
+          "side": "away",
+          "player": 42,
+          "name": "NARUEPHON PROOMIMAS",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "58",
+          "side": "away",
+          "playerIn": 19,
+          "playerOut": 42,
+          "sourceOrders": [
+            10,
+            11
+          ],
+          "sourceRows": [
+            {
+              "order": 10,
+              "page": 2,
+              "table": 1,
+              "row": 4,
+              "rawText": "58' ITTIPON KHAMPLIW [19] (ITTIPON)",
+              "minuteRaw": "58",
+              "side": "away",
+              "player": 19,
+              "name": "ITTIPON KHAMPLIW",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 11,
+              "page": 2,
+              "table": 1,
+              "row": 5,
+              "rawText": "58' NARUEPHON PROOMIMAS [42] (NARUEPHON)",
+              "minuteRaw": "58",
+              "side": "away",
+              "player": 42,
+              "name": "NARUEPHON PROOMIMAS",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "order": 12,
+          "page": 2,
+          "table": 1,
+          "row": 6,
+          "rawText": "61' IMRON HAYIYUSOH [90] (IMRON)",
+          "minuteRaw": "61",
+          "side": "away",
+          "player": 90,
+          "name": "IMRON HAYIYUSOH",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "order": 13,
+          "page": 2,
+          "table": 1,
+          "row": 7,
+          "rawText": "AMARILDO DE ANDRADE PEDRO JUNIOR [99] (AMARILDO JR.) 69'",
+          "minuteRaw": "69",
+          "side": "home",
+          "player": 99,
+          "name": "AMARILDO DE ANDRADE PEDRO JUNIOR",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "order": 14,
+          "page": 2,
+          "table": 1,
+          "row": 8,
+          "rawText": "71' MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA)",
+          "minuteRaw": "71",
+          "side": "away",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "80",
+          "side": "home",
+          "playerIn": 8,
+          "playerOut": 4,
+          "sourceOrders": [
+            15,
+            16
+          ],
+          "sourceRows": [
+            {
+              "order": 15,
+              "page": 2,
+              "table": 1,
+              "row": 9,
+              "rawText": "KRITTAPOT KONGLA [8] (KRITTAPOT) 80'",
+              "minuteRaw": "80",
+              "side": "home",
+              "player": 8,
+              "name": "KRITTAPOT KONGLA",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 16,
+              "page": 2,
+              "table": 1,
+              "row": 10,
+              "rawText": "TANIN KIATLERTTHAM [4] (TANIN) 80'",
+              "minuteRaw": "80",
+              "side": "home",
+              "player": 4,
+              "name": "TANIN KIATLERTTHAM",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "80",
+          "side": "home",
+          "playerIn": 60,
+          "playerOut": 21,
+          "sourceOrders": [
+            17,
+            18
+          ],
+          "sourceRows": [
+            {
+              "order": 17,
+              "page": 2,
+              "table": 1,
+              "row": 11,
+              "rawText": "WISARUT POOMSRIKAEW [60] (WISARUT) 80'",
+              "minuteRaw": "80",
+              "side": "home",
+              "player": 60,
+              "name": "WISARUT POOMSRIKAEW",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 18,
+              "page": 2,
+              "table": 1,
+              "row": 12,
+              "rawText": "TANASORN JANTHRAKHOT [21] (TANASORN) 80'",
+              "minuteRaw": "80",
+              "side": "home",
+              "player": 21,
+              "name": "TANASORN JANTHRAKHOT",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "80",
+          "side": "home",
+          "playerIn": 29,
+          "playerOut": 10,
+          "sourceOrders": [
+            19,
+            20
+          ],
+          "sourceRows": [
+            {
+              "order": 19,
+              "page": 2,
+              "table": 1,
+              "row": 13,
+              "rawText": "THITIWAT PHRANMAEN [29] (PHRANMAEN) 80'",
+              "minuteRaw": "80",
+              "side": "home",
+              "player": 29,
+              "name": "THITIWAT PHRANMAEN",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 20,
+              "page": 2,
+              "table": 1,
+              "row": 14,
+              "rawText": "PATIPANCHAI PHOTHEP [10] (P.PATIPANCHAI) 80'",
+              "minuteRaw": "80",
+              "side": "home",
+              "player": 10,
+              "name": "PATIPANCHAI PHOTHEP",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "86",
+          "side": "away",
+          "playerIn": 16,
+          "playerOut": 90,
+          "sourceOrders": [
+            21,
+            22
+          ],
+          "sourceRows": [
+            {
+              "order": 21,
+              "page": 2,
+              "table": 1,
+              "row": 15,
+              "rawText": "86' SHUTO ONO [16] (SHUTO ONO)",
+              "minuteRaw": "86",
+              "side": "away",
+              "player": 16,
+              "name": "SHUTO ONO",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 22,
+              "page": 2,
+              "table": 1,
+              "row": 16,
+              "rawText": "86' IMRON HAYIYUSOH [90] (IMRON)",
+              "minuteRaw": "86",
+              "side": "away",
+              "player": 90,
+              "name": "IMRON HAYIYUSOH",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "86",
+          "side": "away",
+          "playerIn": 30,
+          "playerOut": 7,
+          "sourceOrders": [
+            23,
+            24
+          ],
+          "sourceRows": [
+            {
+              "order": 23,
+              "page": 2,
+              "table": 1,
+              "row": 17,
+              "rawText": "86' ADAM LASSAMANO [30] (LASSAMANO)",
+              "minuteRaw": "86",
+              "side": "away",
+              "player": 30,
+              "name": "ADAM LASSAMANO",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 24,
+              "page": 2,
+              "table": 1,
+              "row": 18,
+              "rawText": "86' ADITHEP CHAISRIANAN [7] (ADITHEP)",
+              "minuteRaw": "86",
+              "side": "away",
+              "player": 7,
+              "name": "ADITHEP CHAISRIANAN",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "90+7",
+          "side": "away",
+          "playerIn": 8,
+          "playerOut": 10,
+          "sourceOrders": [
+            25,
+            26
+          ],
+          "sourceRows": [
+            {
+              "order": 25,
+              "page": 2,
+              "table": 1,
+              "row": 19,
+              "rawText": "90+7' CHUKID WANPRAPHAO [8] (CHUKID)",
+              "minuteRaw": "90+7",
+              "side": "away",
+              "player": 8,
+              "name": "CHUKID WANPRAPHAO",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 26,
+              "page": 2,
+              "table": 1,
+              "row": 20,
+              "rawText": "90+7' FELIPE MUNDIM NUNES [10] (FELIPE NUNES)",
+              "minuteRaw": "90+7",
+              "side": "away",
+              "player": 10,
+              "name": "FELIPE MUNDIM NUNES",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "90+7",
+          "side": "away",
+          "playerIn": 5,
+          "playerOut": 2,
+          "sourceOrders": [
+            27,
+            28
+          ],
+          "sourceRows": [
+            {
+              "order": 27,
+              "page": 2,
+              "table": 1,
+              "row": 21,
+              "rawText": "90+7' RATTHAKRON THONGKAE [5] (RATTHAKORN)",
+              "minuteRaw": "90+7",
+              "side": "away",
+              "player": 5,
+              "name": "RATTHAKRON THONGKAE",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 28,
+              "page": 2,
+              "table": 1,
+              "row": 22,
+              "rawText": "90+7' EKKACHAI SAMRE [2] (EKKACHAI)",
+              "minuteRaw": "90+7",
+              "side": "away",
+              "player": 2,
+              "name": "EKKACHAI SAMRE",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        }
+      ],
+      "shootoutObservations": [],
+      "unresolvedObservations": [],
+      "unsupportedEventObservations": [],
+      "confirmedGoalCount": {
+        "home": 1,
+        "away": 3
+      },
+      "issues": [],
+      "extractionChecksPassed": true,
+      "canImport": false,
+      "identityBindings": [],
+      "assists": null,
+      "minutesPlayed": null,
+      "formation": null,
+      "matchDuration": null
+    },
+    {
+      "providerMatchId": 37385,
+      "tournamentId": 208,
+      "seasonLabel": "2025/26",
+      "documents": [
+        {
+          "kind": "starting_list",
+          "filename": "report-samples-20261009/37385-starting-list-en.pdf",
+          "bytes": 175275,
+          "sha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+          "archivedAt": "2026-10-09T11:18:17.886Z"
+        },
+        {
+          "kind": "match_report",
+          "filename": "report-samples-20261009/37385-match-report-en.pdf",
+          "bytes": 190901,
+          "sha256": "2eed34a96c807d211b59a1fa4668cf738c3395f569ffd720428bfd8acf18bed2",
+          "archivedAt": "2026-10-09T11:20:18.104Z"
+        }
+      ],
+      "header": {
+        "sourceMatchNumber": 312,
+        "date": "2026-05-23",
+        "kickoffAsPrinted": "18:00",
+        "venueAsPrinted": "Pattani Stadium",
+        "score": {
+          "home": 2,
+          "away": 1,
+          "shootout": {
+            "home": 5,
+            "away": 4
+          }
+        }
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 8
+        }
+      },
+      "lineups": {
+        "home": [
+          {
+            "number": 2,
+            "name": "EKKACHAI SAMRE",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "rawName": "EKKACHAI SAMRE",
+            "jerseyName": "EKKACHAI",
+            "dobRaw": "28-11-1988"
+          },
+          {
+            "number": 7,
+            "name": "ADITHEP CHAISRIANAN",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "rawName": "ADITHEP CHAISRIANAN",
+            "jerseyName": "ADITHEP",
+            "dobRaw": "10-10-2001"
+          },
+          {
+            "number": 10,
+            "name": "FELIPE MUNDIM NUNES",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "rawName": "FELIPE MUNDIM NUNES F",
+            "jerseyName": "FELIPE NUNES",
+            "dobRaw": "20-05-1990"
+          },
+          {
+            "number": 19,
+            "name": "ITTIPON KHAMPLIW",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "rawName": "ITTIPON KHAMPLIW",
+            "jerseyName": "ITTIPON",
+            "dobRaw": "26-10-1996"
+          },
+          {
+            "number": 26,
+            "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+            "position": "DF",
+            "starter": true,
+            "captain": true,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "rawName": "MARLON HENRIQUE BRANDAO DA SILVA F (C)",
+            "jerseyName": "M.SILVA",
+            "dobRaw": "19-08-1991"
+          },
+          {
+            "number": 32,
+            "name": "ANUWA KOOWING",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "rawName": "ANUWA KOOWING",
+            "jerseyName": "ANUWA",
+            "dobRaw": "03-04-2001"
+          },
+          {
+            "number": 36,
+            "name": "KITTIPHONG BUATHONG",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "rawName": "KITTIPHONG BUATHONG",
+            "jerseyName": "KITTIPHONG",
+            "dobRaw": "01-10-1992"
+          },
+          {
+            "number": 64,
+            "name": "THIRAPAK PRUEANGNA",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "rawName": "THIRAPAK PRUEANGNA",
+            "jerseyName": "THIRAPAK",
+            "dobRaw": "15-08-2001"
+          },
+          {
+            "number": 90,
+            "name": "IMRON HAYIYUSOH",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 12,
+            "rawName": "IMRON HAYIYUSOH",
+            "jerseyName": "IMRON",
+            "dobRaw": "08-10-2000"
+          },
+          {
+            "number": 96,
+            "name": "CARLOS DE ALMEIDA PAREDE NETO",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 13,
+            "rawName": "CARLOS DE ALMEIDA PAREDE NETO F",
+            "jerseyName": "CARLOS NETO",
+            "dobRaw": "15-03-1996"
+          },
+          {
+            "number": 99,
+            "name": "MUHAMMAT MAMAH",
+            "position": "GK",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 14,
+            "rawName": "MUHAMMAT MAMAH GK",
+            "jerseyName": "MUHAMMAT",
+            "dobRaw": "09-12-2001"
+          },
+          {
+            "number": 4,
+            "name": "TINNAKORN ASURIN",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 16,
+            "rawName": "TINNAKORN ASURIN",
+            "jerseyName": "TINNAKORN A.",
+            "dobRaw": "19-02-1990"
+          },
+          {
+            "number": 5,
+            "name": "RATTHAKRON THONGKAE",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 17,
+            "rawName": "RATTHAKRON THONGKAE",
+            "jerseyName": "RATTHAKORN",
+            "dobRaw": "26-04-1999"
+          },
+          {
+            "number": 8,
+            "name": "Chukid Wanpraphao",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 18,
+            "rawName": "Chukid Wanpraphao",
+            "jerseyName": "CHUKID",
+            "dobRaw": "02-07-2001"
+          },
+          {
+            "number": 9,
+            "name": "JANEPOB PHOKHI",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 19,
+            "rawName": "JANEPOB PHOKHI",
+            "jerseyName": "JANEPOB",
+            "dobRaw": "04-04-1996"
+          },
+          {
+            "number": 11,
+            "name": "RUSHDAN KATEMMADEE",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 20,
+            "rawName": "RUSHDAN KATEMMADEE",
+            "jerseyName": "RUSHDAN",
+            "dobRaw": "25-07-1998"
+          },
+          {
+            "number": 15,
+            "name": "ABDULHAKIM CEHSANI",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 21,
+            "rawName": "ABDULHAKIM CEHSANI",
+            "jerseyName": "ABDULHAKIM",
+            "dobRaw": "24-03-1995"
+          },
+          {
+            "number": 16,
+            "name": "SHUTO ONO",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 22,
+            "rawName": "SHUTO ONO A",
+            "jerseyName": "SHUTO ONO",
+            "dobRaw": "23-02-2001"
+          },
+          {
+            "number": 17,
+            "name": "PROMMIN PINKEAW",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 23,
+            "rawName": "PROMMIN PINKEAW U23",
+            "jerseyName": "PROMMIN",
+            "dobRaw": "19-06-2002"
+          },
+          {
+            "number": 25,
+            "name": "AMRAN BUNGOSAYU",
+            "position": "GK",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 24,
+            "rawName": "AMRAN BUNGOSAYU GK",
+            "jerseyName": "AMRAN",
+            "dobRaw": "10-02-1996"
+          },
+          {
+            "number": 30,
+            "name": "ADAM LASSAMANO",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 25,
+            "rawName": "ADAM LASSAMANO",
+            "jerseyName": "LASSAMANO",
+            "dobRaw": "10-10-1997"
+          },
+          {
+            "number": 40,
+            "name": "KIRATI KAEWNONGDANG",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 26,
+            "rawName": "KIRATI KAEWNONGDANG",
+            "jerseyName": "KIRATI",
+            "dobRaw": "16-04-1997"
+          },
+          {
+            "number": 42,
+            "name": "NARUEPHON PROOMIMAS",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 1,
+            "row": 27,
+            "rawName": "NARUEPHON PROOMIMAS",
+            "jerseyName": "NARUEPHON",
+            "dobRaw": "25-02-1996"
+          }
+        ],
+        "away": [
+          {
+            "number": 5,
+            "name": "ADISAK WAENLOR",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 4,
+            "rawName": "ADISAK WAENLOR",
+            "jerseyName": "ADISAK",
+            "dobRaw": "07-02-1994"
+          },
+          {
+            "number": 7,
+            "name": "NORRASETH LUKTHONG",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 5,
+            "rawName": "NORRASETH LUKTHONG",
+            "jerseyName": "NORRASETH",
+            "dobRaw": "06-09-1994"
+          },
+          {
+            "number": 10,
+            "name": "KENTO NAGASAKI",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 6,
+            "rawName": "KENTO NAGASAKI A",
+            "jerseyName": "KENTO",
+            "dobRaw": "05-06-1990"
+          },
+          {
+            "number": 11,
+            "name": "THANAYUT JITTABUD",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 7,
+            "rawName": "THANAYUT JITTABUD",
+            "jerseyName": "TANAYUT",
+            "dobRaw": "11-02-1999"
+          },
+          {
+            "number": 16,
+            "name": "JAKKRAWUT SONGMA",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 8,
+            "rawName": "JAKKRAWUT SONGMA",
+            "jerseyName": "JAKKRAWUT",
+            "dobRaw": "13-01-1996"
+          },
+          {
+            "number": 17,
+            "name": "JAKKRIT SONGMA",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 9,
+            "rawName": "JAKKRIT SONGMA",
+            "jerseyName": "JAKKRIT",
+            "dobRaw": "13-01-1996"
+          },
+          {
+            "number": 18,
+            "name": "KITTISAK MOOSAWAT",
+            "position": "GK",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 10,
+            "rawName": "KITTISAK MOOSAWAT GK",
+            "jerseyName": "KITTISAK",
+            "dobRaw": "18-01-1989"
+          },
+          {
+            "number": 19,
+            "name": "APISIT SAENSEEKHAMMUAN",
+            "position": "DF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 11,
+            "rawName": "APISIT SAENSEEKHAMMUAN U23",
+            "jerseyName": "APISIT",
+            "dobRaw": "11-10-2002"
+          },
+          {
+            "number": 27,
+            "name": "WUTTHICHAI MAROM",
+            "position": "DF",
+            "starter": true,
+            "captain": true,
+            "page": 1,
+            "table": 2,
+            "row": 12,
+            "rawName": "WUTTHICHAI MAROM (C)",
+            "jerseyName": "WUTTHICHAI",
+            "dobRaw": "24-08-1994"
+          },
+          {
+            "number": 33,
+            "name": "CAIO RODRIGUES DA CRUZ",
+            "position": "MF",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 13,
+            "rawName": "CAIO RODRIGUES DA CRUZ F",
+            "jerseyName": "CAIO",
+            "dobRaw": "19-02-1994"
+          },
+          {
+            "number": 99,
+            "name": "JARDEL CAPISTRANO",
+            "position": "FW",
+            "starter": true,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 14,
+            "rawName": "JARDEL CAPISTRANO F",
+            "jerseyName": "JARDEL",
+            "dobRaw": "10-10-1989"
+          },
+          {
+            "number": 3,
+            "name": "PANTAKAN KASEMKULWIRAI",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 16,
+            "rawName": "PANTAKAN KASEMKULWIRAI",
+            "jerseyName": "K.PANTAKAN",
+            "dobRaw": "13-08-1997"
+          },
+          {
+            "number": 6,
+            "name": "TEERAPONG PALACHOM",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 17,
+            "rawName": "TEERAPONG PALACHOM",
+            "jerseyName": "TEERAPONG",
+            "dobRaw": "22-11-1996"
+          },
+          {
+            "number": 13,
+            "name": "ALEX MERMOZ DJATCHE NANDJE",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 18,
+            "rawName": "ALEX MERMOZ DJATCHE NANDJE F U23",
+            "jerseyName": "ALEX MERMOZ",
+            "dobRaw": "03-11-2003"
+          },
+          {
+            "number": 14,
+            "name": "THANAWUT PHOCHAI",
+            "position": "FW",
+            "starter": false,
+            "captain": false,
+            "page": 1,
+            "table": 2,
+            "row": 19,
+            "rawName": "THANAWUT PHOCHAI U21",
+            "jerseyName": "THANAWUT",
+            "dobRaw": "02-12-2005"
+          },
+          {
+            "number": 36,
+            "name": "THIANCHAI CHANTRA",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "rawName": "THIANCHAI CHANTRA U23",
+            "jerseyName": "THIANCHAI",
+            "dobRaw": "06-07-2003"
+          },
+          {
+            "number": 41,
+            "name": "PHANTHAKAN ARTSOMBUN",
+            "position": "DF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "rawName": "PHANTHAKAN ARTSOMBUN U21",
+            "jerseyName": "PHANTHAKAN",
+            "dobRaw": "15-07-2004"
+          },
+          {
+            "number": 69,
+            "name": "PAKORN SEEKAEWNIT",
+            "position": "MF",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "rawName": "PAKORN SEEKAEWNIT U23",
+            "jerseyName": "PAKORN",
+            "dobRaw": "26-07-2002"
+          },
+          {
+            "number": 83,
+            "name": "SUCHIN YEN-AROM",
+            "position": "GK",
+            "starter": false,
+            "captain": false,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "rawName": "SUCHIN YEN-AROM GK",
+            "jerseyName": "YEN-AROM",
+            "dobRaw": "21-02-1991"
+          }
+        ]
+      },
+      "rawEventRows": [
+        {
+          "order": 1,
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "rawText": "0' KENTO NAGASAKI [10] (KENTO)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 10,
+          "name": "KENTO NAGASAKI"
+        },
+        {
+          "order": 2,
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "rawText": "0' ALEX MERMOZ DJATCHE NANDJE [13] (ALEX MERMOZ)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 13,
+          "name": "ALEX MERMOZ DJATCHE NANDJE"
+        },
+        {
+          "order": 3,
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "rawText": "0' THANAWUT PHOCHAI [14] (THANAWUT)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 14,
+          "name": "THANAWUT PHOCHAI"
+        },
+        {
+          "order": 4,
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "rawText": "KITTIPHONG BUATHONG [36] (KITTIPHONG) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 36,
+          "name": "KITTIPHONG BUATHONG"
+        },
+        {
+          "order": 5,
+          "page": 1,
+          "table": 1,
+          "row": 6,
+          "rawText": "JANEPOB PHOKHI [9] (JANEPOB) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 9,
+          "name": "JANEPOB PHOKHI"
+        },
+        {
+          "order": 6,
+          "page": 1,
+          "table": 1,
+          "row": 7,
+          "rawText": "TINNAKORN ASURIN [4] (TINNAKORN A.) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 4,
+          "name": "TINNAKORN ASURIN"
+        },
+        {
+          "order": 7,
+          "page": 1,
+          "table": 1,
+          "row": 8,
+          "rawText": "EKKACHAI SAMRE [2] (EKKACHAI) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 2,
+          "name": "EKKACHAI SAMRE"
+        },
+        {
+          "order": 8,
+          "page": 1,
+          "table": 1,
+          "row": 9,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA"
+        },
+        {
+          "order": 9,
+          "page": 1,
+          "table": 1,
+          "row": 10,
+          "rawText": "0' JARDEL CAPISTRANO [99] (JARDEL)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 99,
+          "name": "JARDEL CAPISTRANO"
+        },
+        {
+          "order": 10,
+          "page": 1,
+          "table": 1,
+          "row": 11,
+          "rawText": "0' CAIO RODRIGUES DA CRUZ [33] (CAIO)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 33,
+          "name": "CAIO RODRIGUES DA CRUZ"
+        },
+        {
+          "order": 11,
+          "page": 2,
+          "table": 1,
+          "row": 1,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 24'",
+          "minuteRaw": "24",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA"
+        },
+        {
+          "order": 12,
+          "page": 2,
+          "table": 1,
+          "row": 2,
+          "rawText": "ITTIPON KHAMPLIW [19] (ITTIPON) 26'",
+          "minuteRaw": "26",
+          "side": "home",
+          "player": 19,
+          "name": "ITTIPON KHAMPLIW"
+        },
+        {
+          "order": 13,
+          "page": 2,
+          "table": 1,
+          "row": 3,
+          "rawText": "46' ALEX MERMOZ DJATCHE NANDJE [13] (ALEX MERMOZ)",
+          "minuteRaw": "46",
+          "side": "away",
+          "player": 13,
+          "name": "ALEX MERMOZ DJATCHE NANDJE"
+        },
+        {
+          "order": 14,
+          "page": 2,
+          "table": 1,
+          "row": 4,
+          "rawText": "46' THANAYUT JITTABUD [11] (TANAYUT)",
+          "minuteRaw": "46",
+          "side": "away",
+          "player": 11,
+          "name": "THANAYUT JITTABUD"
+        },
+        {
+          "order": 15,
+          "page": 2,
+          "table": 1,
+          "row": 5,
+          "rawText": "46' PAKORN SEEKAEWNIT [69] (PAKORN)",
+          "minuteRaw": "46",
+          "side": "away",
+          "player": 69,
+          "name": "PAKORN SEEKAEWNIT"
+        },
+        {
+          "order": 16,
+          "page": 2,
+          "table": 1,
+          "row": 6,
+          "rawText": "46' NORRASETH LUKTHONG [7] (NORRASETH)",
+          "minuteRaw": "46",
+          "side": "away",
+          "player": 7,
+          "name": "NORRASETH LUKTHONG"
+        },
+        {
+          "order": 17,
+          "page": 2,
+          "table": 1,
+          "row": 7,
+          "rawText": "45+5' JAKKRAWUT SONGMA [16] (JAKKRAWUT)",
+          "minuteRaw": "45+5",
+          "side": "away",
+          "player": 16,
+          "name": "JAKKRAWUT SONGMA"
+        },
+        {
+          "order": 18,
+          "page": 2,
+          "table": 1,
+          "row": 8,
+          "rawText": "TINNAKORN ASURIN [4] (TINNAKORN A.) 62'",
+          "minuteRaw": "62",
+          "side": "home",
+          "player": 4,
+          "name": "TINNAKORN ASURIN"
+        },
+        {
+          "order": 19,
+          "page": 2,
+          "table": 1,
+          "row": 9,
+          "rawText": "ITTIPON KHAMPLIW [19] (ITTIPON) 62'",
+          "minuteRaw": "62",
+          "side": "home",
+          "player": 19,
+          "name": "ITTIPON KHAMPLIW"
+        },
+        {
+          "order": 20,
+          "page": 2,
+          "table": 1,
+          "row": 10,
+          "rawText": "JANEPOB PHOKHI [9] (JANEPOB) 62'",
+          "minuteRaw": "62",
+          "side": "home",
+          "player": 9,
+          "name": "JANEPOB PHOKHI"
+        },
+        {
+          "order": 21,
+          "page": 2,
+          "table": 1,
+          "row": 11,
+          "rawText": "IMRON HAYIYUSOH [90] (IMRON) 62'",
+          "minuteRaw": "62",
+          "side": "home",
+          "player": 90,
+          "name": "IMRON HAYIYUSOH"
+        },
+        {
+          "order": 22,
+          "page": 2,
+          "table": 1,
+          "row": 12,
+          "rawText": "72' PHANTHAKAN ARTSOMBUN [41] (PHANTHAKAN)",
+          "minuteRaw": "72",
+          "side": "away",
+          "player": 41,
+          "name": "PHANTHAKAN ARTSOMBUN"
+        },
+        {
+          "order": 23,
+          "page": 2,
+          "table": 1,
+          "row": 13,
+          "rawText": "72' JAKKRIT SONGMA [17] (JAKKRIT)",
+          "minuteRaw": "72",
+          "side": "away",
+          "player": 17,
+          "name": "JAKKRIT SONGMA"
+        },
+        {
+          "order": 24,
+          "page": 2,
+          "table": 1,
+          "row": 14,
+          "rawText": "CHUKID WANPRAPHAO [8] (CHUKID) 77'",
+          "minuteRaw": "77",
+          "side": "home",
+          "player": 8,
+          "name": "CHUKID WANPRAPHAO"
+        },
+        {
+          "order": 25,
+          "page": 2,
+          "table": 1,
+          "row": 15,
+          "rawText": "ADITHEP CHAISRIANAN [7] (ADITHEP) 77'",
+          "minuteRaw": "77",
+          "side": "home",
+          "player": 7,
+          "name": "ADITHEP CHAISRIANAN"
+        },
+        {
+          "order": 26,
+          "page": 2,
+          "table": 1,
+          "row": 16,
+          "rawText": "77' PANTAKAN KASEMKULWIRAI [3] (K.PANTAKAN)",
+          "minuteRaw": "77",
+          "side": "away",
+          "player": 3,
+          "name": "PANTAKAN KASEMKULWIRAI"
+        },
+        {
+          "order": 27,
+          "page": 2,
+          "table": 1,
+          "row": 17,
+          "rawText": "77' WUTTHICHAI MAROM [27] (WUTTHICHAI)",
+          "minuteRaw": "77",
+          "side": "away",
+          "player": 27,
+          "name": "WUTTHICHAI MAROM"
+        },
+        {
+          "order": 28,
+          "page": 2,
+          "table": 1,
+          "row": 18,
+          "rawText": "77' TEERAPONG PALACHOM [6] (TEERAPONG)",
+          "minuteRaw": "77",
+          "side": "away",
+          "player": 6,
+          "name": "TEERAPONG PALACHOM"
+        },
+        {
+          "order": 29,
+          "page": 2,
+          "table": 1,
+          "row": 19,
+          "rawText": "77' APISIT SAENSEEKHAMMUAN [19] (APISIT)",
+          "minuteRaw": "77",
+          "side": "away",
+          "player": 19,
+          "name": "APISIT SAENSEEKHAMMUAN"
+        },
+        {
+          "order": 30,
+          "page": 2,
+          "table": 1,
+          "row": 20,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 81'",
+          "minuteRaw": "81",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA"
+        },
+        {
+          "order": 31,
+          "page": 2,
+          "table": 1,
+          "row": 21,
+          "rawText": "81' ALEX MERMOZ DJATCHE NANDJE [13] (ALEX MERMOZ)",
+          "minuteRaw": "81",
+          "side": "away",
+          "player": 13,
+          "name": "ALEX MERMOZ DJATCHE NANDJE"
+        },
+        {
+          "order": 32,
+          "page": 2,
+          "table": 1,
+          "row": 22,
+          "rawText": "KIRATI KAEWNONGDANG [40] (KIRATI) 89'",
+          "minuteRaw": "89",
+          "side": "home",
+          "player": 40,
+          "name": "KIRATI KAEWNONGDANG"
+        },
+        {
+          "order": 33,
+          "page": 2,
+          "table": 1,
+          "row": 23,
+          "rawText": "ANUWA KOOWING [32] (ANUWA) 89'",
+          "minuteRaw": "89",
+          "side": "home",
+          "player": 32,
+          "name": "ANUWA KOOWING"
+        },
+        {
+          "order": 34,
+          "page": 2,
+          "table": 1,
+          "row": 24,
+          "rawText": "91' THANAWUT PHOCHAI [14] (THANAWUT)",
+          "minuteRaw": "91",
+          "side": "away",
+          "player": 14,
+          "name": "THANAWUT PHOCHAI"
+        },
+        {
+          "order": 35,
+          "page": 2,
+          "table": 1,
+          "row": 25,
+          "rawText": "91' JAKKRAWUT SONGMA [16] (JAKKRAWUT)",
+          "minuteRaw": "91",
+          "side": "away",
+          "player": 16,
+          "name": "JAKKRAWUT SONGMA"
+        },
+        {
+          "order": 36,
+          "page": 2,
+          "table": 1,
+          "row": 26,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 90+3'",
+          "minuteRaw": "90+3",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA"
+        },
+        {
+          "order": 37,
+          "page": 2,
+          "table": 1,
+          "row": 27,
+          "rawText": "94' ADISAK WAENLOR [5] (ADISAK)",
+          "minuteRaw": "94",
+          "side": "away",
+          "player": 5,
+          "name": "ADISAK WAENLOR"
+        },
+        {
+          "order": 38,
+          "page": 2,
+          "table": 1,
+          "row": 28,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 90+5'",
+          "minuteRaw": "90+5",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA"
+        },
+        {
+          "order": 39,
+          "page": 2,
+          "table": 1,
+          "row": 29,
+          "rawText": "SHUTO ONO [16] (SHUTO ONO) 100'",
+          "minuteRaw": "100",
+          "side": "home",
+          "player": 16,
+          "name": "SHUTO ONO"
+        },
+        {
+          "order": 40,
+          "page": 2,
+          "table": 1,
+          "row": 30,
+          "rawText": "FELIPE MUNDIM NUNES [10] (FELIPE NUNES) 100'",
+          "minuteRaw": "100",
+          "side": "home",
+          "player": 10,
+          "name": "FELIPE MUNDIM NUNES"
+        },
+        {
+          "order": 41,
+          "page": 2,
+          "table": 1,
+          "row": 31,
+          "rawText": "NARUEPHON PROOMIMAS [42] (NARUEPHON) 100'",
+          "minuteRaw": "100",
+          "side": "home",
+          "player": 42,
+          "name": "NARUEPHON PROOMIMAS"
+        },
+        {
+          "order": 42,
+          "page": 2,
+          "table": 1,
+          "row": 32,
+          "rawText": "THIRAPAK PRUEANGNA [64] (THIRAPAK) 100'",
+          "minuteRaw": "100",
+          "side": "home",
+          "player": 64,
+          "name": "THIRAPAK PRUEANGNA"
+        },
+        {
+          "order": 43,
+          "page": 2,
+          "table": 1,
+          "row": 33,
+          "rawText": "90+11' PAKORN SEEKAEWNIT [69] (PAKORN)",
+          "minuteRaw": "90+11",
+          "side": "away",
+          "player": 69,
+          "name": "PAKORN SEEKAEWNIT"
+        },
+        {
+          "order": 44,
+          "page": 2,
+          "table": 1,
+          "row": 34,
+          "rawText": "109' JARDEL CAPISTRANO [99] (JARDEL)",
+          "minuteRaw": "109",
+          "side": "away",
+          "player": 99,
+          "name": "JARDEL CAPISTRANO"
+        },
+        {
+          "order": 45,
+          "page": 2,
+          "table": 1,
+          "row": 35,
+          "rawText": "KIRATI KAEWNONGDANG [40] (KIRATI) 111'",
+          "minuteRaw": "111",
+          "side": "home",
+          "player": 40,
+          "name": "KIRATI KAEWNONGDANG"
+        }
+      ],
+      "inPlayCandidateEvents": [
+        {
+          "order": 11,
+          "page": 2,
+          "table": 1,
+          "row": 1,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 24'",
+          "minuteRaw": "24",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "order": 12,
+          "page": 2,
+          "table": 1,
+          "row": 2,
+          "rawText": "ITTIPON KHAMPLIW [19] (ITTIPON) 26'",
+          "minuteRaw": "26",
+          "side": "home",
+          "player": 19,
+          "name": "ITTIPON KHAMPLIW",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "46",
+          "side": "away",
+          "playerIn": 13,
+          "playerOut": 11,
+          "sourceOrders": [
+            13,
+            14
+          ],
+          "sourceRows": [
+            {
+              "order": 13,
+              "page": 2,
+              "table": 1,
+              "row": 3,
+              "rawText": "46' ALEX MERMOZ DJATCHE NANDJE [13] (ALEX MERMOZ)",
+              "minuteRaw": "46",
+              "side": "away",
+              "player": 13,
+              "name": "ALEX MERMOZ DJATCHE NANDJE",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 14,
+              "page": 2,
+              "table": 1,
+              "row": 4,
+              "rawText": "46' THANAYUT JITTABUD [11] (TANAYUT)",
+              "minuteRaw": "46",
+              "side": "away",
+              "player": 11,
+              "name": "THANAYUT JITTABUD",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "46",
+          "side": "away",
+          "playerIn": 69,
+          "playerOut": 7,
+          "sourceOrders": [
+            15,
+            16
+          ],
+          "sourceRows": [
+            {
+              "order": 15,
+              "page": 2,
+              "table": 1,
+              "row": 5,
+              "rawText": "46' PAKORN SEEKAEWNIT [69] (PAKORN)",
+              "minuteRaw": "46",
+              "side": "away",
+              "player": 69,
+              "name": "PAKORN SEEKAEWNIT",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 16,
+              "page": 2,
+              "table": 1,
+              "row": 6,
+              "rawText": "46' NORRASETH LUKTHONG [7] (NORRASETH)",
+              "minuteRaw": "46",
+              "side": "away",
+              "player": 7,
+              "name": "NORRASETH LUKTHONG",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "order": 17,
+          "page": 2,
+          "table": 1,
+          "row": 7,
+          "rawText": "45+5' JAKKRAWUT SONGMA [16] (JAKKRAWUT)",
+          "minuteRaw": "45+5",
+          "side": "away",
+          "player": 16,
+          "name": "JAKKRAWUT SONGMA",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "62",
+          "side": "home",
+          "playerIn": 4,
+          "playerOut": 19,
+          "sourceOrders": [
+            18,
+            19
+          ],
+          "sourceRows": [
+            {
+              "order": 18,
+              "page": 2,
+              "table": 1,
+              "row": 8,
+              "rawText": "TINNAKORN ASURIN [4] (TINNAKORN A.) 62'",
+              "minuteRaw": "62",
+              "side": "home",
+              "player": 4,
+              "name": "TINNAKORN ASURIN",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 19,
+              "page": 2,
+              "table": 1,
+              "row": 9,
+              "rawText": "ITTIPON KHAMPLIW [19] (ITTIPON) 62'",
+              "minuteRaw": "62",
+              "side": "home",
+              "player": 19,
+              "name": "ITTIPON KHAMPLIW",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "62",
+          "side": "home",
+          "playerIn": 9,
+          "playerOut": 90,
+          "sourceOrders": [
+            20,
+            21
+          ],
+          "sourceRows": [
+            {
+              "order": 20,
+              "page": 2,
+              "table": 1,
+              "row": 10,
+              "rawText": "JANEPOB PHOKHI [9] (JANEPOB) 62'",
+              "minuteRaw": "62",
+              "side": "home",
+              "player": 9,
+              "name": "JANEPOB PHOKHI",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 21,
+              "page": 2,
+              "table": 1,
+              "row": 11,
+              "rawText": "IMRON HAYIYUSOH [90] (IMRON) 62'",
+              "minuteRaw": "62",
+              "side": "home",
+              "player": 90,
+              "name": "IMRON HAYIYUSOH",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "72",
+          "side": "away",
+          "playerIn": 41,
+          "playerOut": 17,
+          "sourceOrders": [
+            22,
+            23
+          ],
+          "sourceRows": [
+            {
+              "order": 22,
+              "page": 2,
+              "table": 1,
+              "row": 12,
+              "rawText": "72' PHANTHAKAN ARTSOMBUN [41] (PHANTHAKAN)",
+              "minuteRaw": "72",
+              "side": "away",
+              "player": 41,
+              "name": "PHANTHAKAN ARTSOMBUN",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 23,
+              "page": 2,
+              "table": 1,
+              "row": 13,
+              "rawText": "72' JAKKRIT SONGMA [17] (JAKKRIT)",
+              "minuteRaw": "72",
+              "side": "away",
+              "player": 17,
+              "name": "JAKKRIT SONGMA",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "77",
+          "side": "home",
+          "playerIn": 8,
+          "playerOut": 7,
+          "sourceOrders": [
+            24,
+            25
+          ],
+          "sourceRows": [
+            {
+              "order": 24,
+              "page": 2,
+              "table": 1,
+              "row": 14,
+              "rawText": "CHUKID WANPRAPHAO [8] (CHUKID) 77'",
+              "minuteRaw": "77",
+              "side": "home",
+              "player": 8,
+              "name": "CHUKID WANPRAPHAO",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 25,
+              "page": 2,
+              "table": 1,
+              "row": 15,
+              "rawText": "ADITHEP CHAISRIANAN [7] (ADITHEP) 77'",
+              "minuteRaw": "77",
+              "side": "home",
+              "player": 7,
+              "name": "ADITHEP CHAISRIANAN",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "77",
+          "side": "away",
+          "playerIn": 3,
+          "playerOut": 27,
+          "sourceOrders": [
+            26,
+            27
+          ],
+          "sourceRows": [
+            {
+              "order": 26,
+              "page": 2,
+              "table": 1,
+              "row": 16,
+              "rawText": "77' PANTAKAN KASEMKULWIRAI [3] (K.PANTAKAN)",
+              "minuteRaw": "77",
+              "side": "away",
+              "player": 3,
+              "name": "PANTAKAN KASEMKULWIRAI",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 27,
+              "page": 2,
+              "table": 1,
+              "row": 17,
+              "rawText": "77' WUTTHICHAI MAROM [27] (WUTTHICHAI)",
+              "minuteRaw": "77",
+              "side": "away",
+              "player": 27,
+              "name": "WUTTHICHAI MAROM",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "77",
+          "side": "away",
+          "playerIn": 6,
+          "playerOut": 19,
+          "sourceOrders": [
+            28,
+            29
+          ],
+          "sourceRows": [
+            {
+              "order": 28,
+              "page": 2,
+              "table": 1,
+              "row": 18,
+              "rawText": "77' TEERAPONG PALACHOM [6] (TEERAPONG)",
+              "minuteRaw": "77",
+              "side": "away",
+              "player": 6,
+              "name": "TEERAPONG PALACHOM",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 29,
+              "page": 2,
+              "table": 1,
+              "row": 19,
+              "rawText": "77' APISIT SAENSEEKHAMMUAN [19] (APISIT)",
+              "minuteRaw": "77",
+              "side": "away",
+              "player": 19,
+              "name": "APISIT SAENSEEKHAMMUAN",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "order": 31,
+          "page": 2,
+          "table": 1,
+          "row": 21,
+          "rawText": "81' ALEX MERMOZ DJATCHE NANDJE [13] (ALEX MERMOZ)",
+          "minuteRaw": "81",
+          "side": "away",
+          "player": 13,
+          "name": "ALEX MERMOZ DJATCHE NANDJE",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "89",
+          "side": "home",
+          "playerIn": 40,
+          "playerOut": 32,
+          "sourceOrders": [
+            32,
+            33
+          ],
+          "sourceRows": [
+            {
+              "order": 32,
+              "page": 2,
+              "table": 1,
+              "row": 22,
+              "rawText": "KIRATI KAEWNONGDANG [40] (KIRATI) 89'",
+              "minuteRaw": "89",
+              "side": "home",
+              "player": 40,
+              "name": "KIRATI KAEWNONGDANG",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 33,
+              "page": 2,
+              "table": 1,
+              "row": 23,
+              "rawText": "ANUWA KOOWING [32] (ANUWA) 89'",
+              "minuteRaw": "89",
+              "side": "home",
+              "player": 32,
+              "name": "ANUWA KOOWING",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "91",
+          "side": "away",
+          "playerIn": 14,
+          "playerOut": 16,
+          "sourceOrders": [
+            34,
+            35
+          ],
+          "sourceRows": [
+            {
+              "order": 34,
+              "page": 2,
+              "table": 1,
+              "row": 24,
+              "rawText": "91' THANAWUT PHOCHAI [14] (THANAWUT)",
+              "minuteRaw": "91",
+              "side": "away",
+              "player": 14,
+              "name": "THANAWUT PHOCHAI",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 35,
+              "page": 2,
+              "table": 1,
+              "row": 25,
+              "rawText": "91' JAKKRAWUT SONGMA [16] (JAKKRAWUT)",
+              "minuteRaw": "91",
+              "side": "away",
+              "player": 16,
+              "name": "JAKKRAWUT SONGMA",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "order": 36,
+          "page": 2,
+          "table": 1,
+          "row": 26,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 90+3'",
+          "minuteRaw": "90+3",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 37,
+          "page": 2,
+          "table": 1,
+          "row": 27,
+          "rawText": "94' ADISAK WAENLOR [5] (ADISAK)",
+          "minuteRaw": "94",
+          "side": "away",
+          "player": 5,
+          "name": "ADISAK WAENLOR",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 38,
+          "page": 2,
+          "table": 1,
+          "row": 28,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 90+5'",
+          "minuteRaw": "90+5",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+          "type": "goal",
+          "reviewEvidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "100",
+          "side": "home",
+          "playerIn": 16,
+          "playerOut": 10,
+          "sourceOrders": [
+            39,
+            40
+          ],
+          "sourceRows": [
+            {
+              "order": 39,
+              "page": 2,
+              "table": 1,
+              "row": 29,
+              "rawText": "SHUTO ONO [16] (SHUTO ONO) 100'",
+              "minuteRaw": "100",
+              "side": "home",
+              "player": 16,
+              "name": "SHUTO ONO",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 40,
+              "page": 2,
+              "table": 1,
+              "row": 30,
+              "rawText": "FELIPE MUNDIM NUNES [10] (FELIPE NUNES) 100'",
+              "minuteRaw": "100",
+              "side": "home",
+              "player": 10,
+              "name": "FELIPE MUNDIM NUNES",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "type": "substitution",
+          "minuteRaw": "100",
+          "side": "home",
+          "playerIn": 42,
+          "playerOut": 64,
+          "sourceOrders": [
+            41,
+            42
+          ],
+          "sourceRows": [
+            {
+              "order": 41,
+              "page": 2,
+              "table": 1,
+              "row": 31,
+              "rawText": "NARUEPHON PROOMIMAS [42] (NARUEPHON) 100'",
+              "minuteRaw": "100",
+              "side": "home",
+              "player": 42,
+              "name": "NARUEPHON PROOMIMAS",
+              "type": "on",
+              "reviewEvidence": "Blue upward arrow visually inspected in this event row."
+            },
+            {
+              "order": 42,
+              "page": 2,
+              "table": 1,
+              "row": 32,
+              "rawText": "THIRAPAK PRUEANGNA [64] (THIRAPAK) 100'",
+              "minuteRaw": "100",
+              "side": "home",
+              "player": 64,
+              "name": "THIRAPAK PRUEANGNA",
+              "type": "off",
+              "reviewEvidence": "Red downward arrow visually inspected in this event row."
+            }
+          ]
+        },
+        {
+          "order": 43,
+          "page": 2,
+          "table": 1,
+          "row": 33,
+          "rawText": "90+11' PAKORN SEEKAEWNIT [69] (PAKORN)",
+          "minuteRaw": "90+11",
+          "side": "away",
+          "player": 69,
+          "name": "PAKORN SEEKAEWNIT",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 44,
+          "page": 2,
+          "table": 1,
+          "row": 34,
+          "rawText": "109' JARDEL CAPISTRANO [99] (JARDEL)",
+          "minuteRaw": "109",
+          "side": "away",
+          "player": 99,
+          "name": "JARDEL CAPISTRANO",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "order": 45,
+          "page": 2,
+          "table": 1,
+          "row": 35,
+          "rawText": "KIRATI KAEWNONGDANG [40] (KIRATI) 111'",
+          "minuteRaw": "111",
+          "side": "home",
+          "player": 40,
+          "name": "KIRATI KAEWNONGDANG",
+          "type": "yellow",
+          "reviewEvidence": "Yellow rectangle visually inspected in this event row."
+        }
+      ],
+      "shootoutObservations": [
+        {
+          "order": 1,
+          "page": 1,
+          "table": 1,
+          "row": 2,
+          "rawText": "0' KENTO NAGASAKI [10] (KENTO)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 10,
+          "name": "KENTO NAGASAKI",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 2,
+          "page": 1,
+          "table": 1,
+          "row": 3,
+          "rawText": "0' ALEX MERMOZ DJATCHE NANDJE [13] (ALEX MERMOZ)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 13,
+          "name": "ALEX MERMOZ DJATCHE NANDJE",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 3,
+          "page": 1,
+          "table": 1,
+          "row": 4,
+          "rawText": "0' THANAWUT PHOCHAI [14] (THANAWUT)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 14,
+          "name": "THANAWUT PHOCHAI",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 4,
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "rawText": "KITTIPHONG BUATHONG [36] (KITTIPHONG) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 36,
+          "name": "KITTIPHONG BUATHONG",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 5,
+          "page": 1,
+          "table": 1,
+          "row": 6,
+          "rawText": "JANEPOB PHOKHI [9] (JANEPOB) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 9,
+          "name": "JANEPOB PHOKHI",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 6,
+          "page": 1,
+          "table": 1,
+          "row": 7,
+          "rawText": "TINNAKORN ASURIN [4] (TINNAKORN A.) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 4,
+          "name": "TINNAKORN ASURIN",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 7,
+          "page": 1,
+          "table": 1,
+          "row": 8,
+          "rawText": "EKKACHAI SAMRE [2] (EKKACHAI) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 2,
+          "name": "EKKACHAI SAMRE",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 8,
+          "page": 1,
+          "table": 1,
+          "row": 9,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 0'",
+          "minuteRaw": "0",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 9,
+          "page": 1,
+          "table": 1,
+          "row": 10,
+          "rawText": "0' JARDEL CAPISTRANO [99] (JARDEL)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 99,
+          "name": "JARDEL CAPISTRANO",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        },
+        {
+          "order": 10,
+          "page": 1,
+          "table": 1,
+          "row": 11,
+          "rawText": "0' CAIO RODRIGUES DA CRUZ [33] (CAIO)",
+          "minuteRaw": "0",
+          "side": "away",
+          "player": 33,
+          "name": "CAIO RODRIGUES DA CRUZ",
+          "type": "shootout_attempt",
+          "reviewEvidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown.",
+          "outcome": null,
+          "kickSequence": null
+        }
+      ],
+      "unresolvedObservations": [
+        {
+          "order": 30,
+          "page": 2,
+          "table": 1,
+          "row": 20,
+          "rawText": "MARLON HENRIQUE BRANDAO DA SILVA [26] (M.SILVA) 81'",
+          "minuteRaw": "81",
+          "side": "home",
+          "player": 26,
+          "name": "MARLON HENRIQUE BRANDAO DA SILVA",
+          "type": "unresolved",
+          "reviewEvidence": "Goal-like glyph at Marlon 81 minutes is not corroborated by the player goal annotation or the printed score. The document does not explain its semantics; do not label it as a goal or a cancelled goal."
+        }
+      ],
+      "unsupportedEventObservations": [],
+      "confirmedGoalCount": {
+        "home": 2,
+        "away": 1
+      },
+      "issues": [
+        {
+          "code": "UNRESOLVED_EVENT_SEMANTICS",
+          "orders": [
+            30
+          ]
+        },
+        {
+          "code": "SHOOTOUT_SEPARATE_FROM_RUNTIME_EVENTS",
+          "count": 10
+        }
+      ],
+      "extractionChecksPassed": false,
+      "canImport": false,
+      "identityBindings": [],
+      "assists": null,
+      "minutesPlayed": null,
+      "formation": null,
+      "matchDuration": null
+    }
+  ],
+  "limitations": [
+    "Match-local observations only; no canonical fixture/player bindings.",
+    "Manual icon review is mandatory and bound to each exact row and PDF bytes.",
+    "Source row order retained, not certified chronology or elapsed minutes.",
+    "Starting List cumulative competition statistics are not match statistics.",
+    "Checks do not establish registration completeness, assists, duration or publication readiness."
+  ]
+}

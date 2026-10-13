@@ -1,0 +1,503 @@
+{
+  "status": "READ_ONLY_EXPANSION_REFERENCE_SNAPSHOT",
+  "canImport": false,
+  "writesPerformed": 0,
+  "target": "fkfzuvuiqlvioamcnyqe",
+  "observedAt": "2026-10-04 17:41:04.607593+00",
+  "readOnly": true,
+  "scope": {
+    "editionId": "CPS_ENG008_001",
+    "clubIds": [
+      "CLB_ENG008_002",
+      "CLB_ENG008_013",
+      "CLB_ENG008_015",
+      "CLB_ENG008_016",
+      "CLB_ENG008_017"
+    ],
+    "playerIds": [
+      "PLY_000031",
+      "PLY_000032",
+      "PLY_000033",
+      "PLY_000034",
+      "PLY_000035",
+      "PLY_000037",
+      "PLY_000038",
+      "PLY_000039",
+      "PLY_000040",
+      "PLY_000041",
+      "PLY_000042",
+      "PLY_000043",
+      "PLY_000044",
+      "PLY_000045",
+      "PLY_000046",
+      "PLY_000047",
+      "PLY_000049",
+      "PLY_000050",
+      "PLY_000051",
+      "PLY_000052",
+      "PLY_000053",
+      "PLY_000055",
+      "PLY_000056",
+      "PLY_000057",
+      "PLY_000058",
+      "PLY_000059",
+      "PLY_000060",
+      "PLY_000061",
+      "PLY_000062",
+      "PLY_000063",
+      "PLY_000064",
+      "PLY_000065",
+      "PLY_000066",
+      "PLY_000067",
+      "PLY_000068",
+      "PLY_000069",
+      "PLY_000070",
+      "PLY_000071",
+      "PLY_000072",
+      "PLY_000073",
+      "PLY_000074",
+      "PLY_000075"
+    ],
+    "providerKeys": [
+      "37658",
+      "37654",
+      "37661",
+      "37674"
+    ],
+    "sourceReferences": [
+      "[\"thaileague\",\"2026/27\",226,3]",
+      "[\"thaileague\",\"2026/27\",226,7]",
+      "[\"thaileague\",\"2026/27\",226,18]",
+      "[\"thaileague\",\"2026/27\",226,23]"
+    ]
+  },
+  "fingerprint": "a4050dd5c24e76b933ff0adcb39eda4488510e797fa39e00dcfc93430189ff4d",
+  "clubs": [
+    {
+      "id": "CLB_ENG008_002",
+      "name": "Pattaya United",
+      "official_name": "พัทยา ยูไนเต็ด",
+      "evidence_id": "EVD_OBS_ENG013_022"
+    },
+    {
+      "id": "CLB_ENG008_013",
+      "name": "Nakhon Pathom United",
+      "official_name": "นครปฐม ยูไนเต็ด",
+      "evidence_id": "EVD_OBS_ENG013_025"
+    },
+    {
+      "id": "CLB_ENG008_015",
+      "name": "Chiangmai United",
+      "official_name": "เชียงใหม่ ยูไนเต็ด",
+      "evidence_id": "EVD_OBS_ENG013_021"
+    },
+    {
+      "id": "CLB_ENG008_016",
+      "name": "Phrae United",
+      "official_name": "แพร่ ยูไนเต็ด",
+      "evidence_id": "EVD_OBS_ENG013_030"
+    },
+    {
+      "id": "CLB_ENG008_017",
+      "name": "Chainat Hornbill",
+      "official_name": "ชัยนาท ฮอร์นบิล",
+      "evidence_id": "EVD_OBS_ENG013_029"
+    }
+  ],
+  "aliases": [
+    {
+      "club_id": "CLB_ENG008_002",
+      "name": "พัทยา ยูไนเต็ด",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_022"
+    },
+    {
+      "club_id": "CLB_ENG008_013",
+      "name": "นครปฐม ยูไนเต็ด",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_025"
+    },
+    {
+      "club_id": "CLB_ENG008_015",
+      "name": "เชียงใหม่ ยูไนเต็ด",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_021"
+    },
+    {
+      "club_id": "CLB_ENG008_016",
+      "name": "แพร่ ยูไนเต็ด",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_030"
+    },
+    {
+      "club_id": "CLB_ENG008_017",
+      "name": "ชัยนาท ฮอร์นบิล",
+      "locale": "th",
+      "provider_namespace": null,
+      "source_entity_id": null,
+      "evidence_id": "EVD_OBS_ENG013_029"
+    }
+  ],
+  "editions": [
+    {
+      "edition_id": "CPS_ENG008_001",
+      "competition_id": "CMP_ENG008_001",
+      "football_season_id": "FSE_ENG013_2026_27",
+      "sponsored_name": null,
+      "evidence_id": "EVD_ENG013_T2",
+      "label": "2026/27",
+      "start_year": 2026,
+      "end_year": 2027
+    }
+  ],
+  "participants": [
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_002",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_022"
+    },
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_013",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_025"
+    },
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_015",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_021"
+    },
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_016",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_030"
+    },
+    {
+      "competition_season_id": "CPS_ENG008_001",
+      "club_id": "CLB_ENG008_017",
+      "source_record_id": "SRC_ENG008_001",
+      "evidence_id": "EVD_OBS_ENG013_029"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EVD_ENG013_T2",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "https://thaileague.co.th/v1/news-index/%E0%B9%80%E0%B8%9B%E0%B8%94%E0%B8%AB%E0%B8%A7%E0%B9%80%E0%B8%94%E0%B8%AD%E0%B8%94-%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%87%E0%B8%97%E0%B8%AD%E0%B8%87-%E0%B8%9A%E0%B8%81-%E0%B8%AD%E0%B8%95%E0%B8%A3%E0%B8%94%E0%B8%95%E0%B8%96-%E0%B8%A8%E0%B8%81%E0%B8%9A%E0%B8%A7%E0%B8%B2%E0%B8%A2%E0%B8%94-%E0%B8%8B%E0%B8%A5%E0%B9%84%E0%B8%9F%E0%B8%A7-%E0%B8%A5%E0%B8%81%E0%B8%AA%E0%B8%AD%E0%B8%87-202627-%E0%B8%99%E0%B8%84%E0%B8%A3%E0%B8%9B%E0%B8%90%E0%B8%A1-%E0%B8%9B%E0%B8%B0%E0%B8%97%E0%B8%B0-%E0%B9%82%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%8A-%E0%B8%9E%E0%B8%A5%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%8D%E0%B8%88%E0%B8%99-%E0%B8%A5%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%95%E0%B8%A7%E0%B8%94%E0%B8%84%E0%B8%A1-%E0%B8%9E%E0%B8%97-%E0%B8%AA%E0%B8%95%E0%B8%A5-%E0%B8%9A%E0%B8%81%E0%B9%81%E0%B8%A1%E0%B8%95%E0%B8%8A%E0%B8%A7%E0%B8%84%E0%B9%81%E0%B8%A3%E0%B8%81/",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_021",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_022",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_025",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_029",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    },
+    {
+      "id": "EVD_OBS_ENG013_030",
+      "source_record_id": "SRC_ENG013_T2",
+      "source_entity_id": null,
+      "reference": "2026/27 announcement: MATCHDAY 1",
+      "category": "VerifiedFact",
+      "verification": "Verified"
+    }
+  ],
+  "players": [
+    {
+      "id": "PLY_000031",
+      "name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+      "full_name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+      "date_of_birth": "1990-12-09"
+    },
+    {
+      "id": "PLY_000032",
+      "name": "MERITAN SHABANI",
+      "full_name": "MERITAN SHABANI",
+      "date_of_birth": "1999-03-15"
+    },
+    {
+      "id": "PLY_000033",
+      "name": "TIAGO OLIVEIRA DE SOUZA",
+      "full_name": "TIAGO OLIVEIRA DE SOUZA",
+      "date_of_birth": "1988-02-05"
+    },
+    {
+      "id": "PLY_000034",
+      "name": "ANDRE LUIS LEITE",
+      "full_name": "ANDRE LUIS LEITE",
+      "date_of_birth": "1986-02-19"
+    },
+    {
+      "id": "PLY_000035",
+      "name": "KENTO NAGASAKI",
+      "full_name": "KENTO NAGASAKI",
+      "date_of_birth": "1990-06-05"
+    },
+    {
+      "id": "PLY_000037",
+      "name": "TAKU ITO",
+      "full_name": "TAKU ITO",
+      "date_of_birth": "1993-10-08"
+    },
+    {
+      "id": "PLY_000038",
+      "name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+      "full_name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+      "date_of_birth": "1995-10-26"
+    },
+    {
+      "id": "PLY_000039",
+      "name": "VARUTH WONGSOMSAK",
+      "full_name": "VARUTH WONGSOMSAK",
+      "date_of_birth": "1999-06-23"
+    },
+    {
+      "id": "PLY_000040",
+      "name": "YOTSAKORN NATTHASIT",
+      "full_name": "YOTSAKORN NATTHASIT",
+      "date_of_birth": "2004-05-29"
+    },
+    {
+      "id": "PLY_000041",
+      "name": "KARN JORATES",
+      "full_name": "KARN JORATES",
+      "date_of_birth": "1997-01-09"
+    },
+    {
+      "id": "PLY_000042",
+      "name": "RATTAPONG PROMLA",
+      "full_name": "RATTAPONG PROMLA",
+      "date_of_birth": "2006-06-03"
+    },
+    {
+      "id": "PLY_000043",
+      "name": "NOPPANON KOTCHPALAYUK",
+      "full_name": "NOPPANON KOTCHPALAYUK",
+      "date_of_birth": "1991-08-02"
+    },
+    {
+      "id": "PLY_000044",
+      "name": "SOMKID CHAMNARNSILP",
+      "full_name": "SOMKID CHAMNARNSILP",
+      "date_of_birth": "1993-01-07"
+    },
+    {
+      "id": "PLY_000045",
+      "name": "NARONGRIT BOONSUK",
+      "full_name": "NARONGRIT BOONSUK",
+      "date_of_birth": "1992-06-04"
+    },
+    {
+      "id": "PLY_000046",
+      "name": "SUPRAVEE MIPRATHANG",
+      "full_name": "SUPRAVEE MIPRATHANG",
+      "date_of_birth": "1996-07-19"
+    },
+    {
+      "id": "PLY_000047",
+      "name": "PHARANYU UPALA",
+      "full_name": "PHARANYU UPALA",
+      "date_of_birth": "1991-06-19"
+    },
+    {
+      "id": "PLY_000049",
+      "name": "GORAWIT WONGKRAI",
+      "full_name": "GORAWIT WONGKRAI",
+      "date_of_birth": "2004-12-27"
+    },
+    {
+      "id": "PLY_000050",
+      "name": "THITIKIT SAMERJAI",
+      "full_name": "THITIKIT SAMERJAI",
+      "date_of_birth": "2001-11-28"
+    },
+    {
+      "id": "PLY_000051",
+      "name": "JIRAPONG PUNGVIRAVONG",
+      "full_name": "JIRAPONG PUNGVIRAVONG",
+      "date_of_birth": "2006-09-20"
+    },
+    {
+      "id": "PLY_000052",
+      "name": "THAMMAYUT RAKBUN",
+      "full_name": "THAMMAYUT RAKBUN",
+      "date_of_birth": "1997-03-07"
+    },
+    {
+      "id": "PLY_000053",
+      "name": "JONAH NATAN DUCHOWNY",
+      "full_name": "JONAH NATAN DUCHOWNY",
+      "date_of_birth": "2005-06-02"
+    },
+    {
+      "id": "PLY_000055",
+      "name": "TANED BENYAPAD",
+      "full_name": "TANED BENYAPAD",
+      "date_of_birth": "1986-01-19"
+    },
+    {
+      "id": "PLY_000056",
+      "name": "CHANOTHAI KONGMENG",
+      "full_name": "CHANOTHAI KONGMENG",
+      "date_of_birth": "2006-03-07"
+    },
+    {
+      "id": "PLY_000057",
+      "name": "APHIWAT HANCHAI",
+      "full_name": "APHIWAT HANCHAI",
+      "date_of_birth": "1999-03-01"
+    },
+    {
+      "id": "PLY_000058",
+      "name": "THANAKORN JAIPET",
+      "full_name": "THANAKORN JAIPET",
+      "date_of_birth": "1999-06-23"
+    },
+    {
+      "id": "PLY_000059",
+      "name": "DECHA MOOHUMMARD",
+      "full_name": "DECHA MOOHUMMARD",
+      "date_of_birth": "1997-12-11"
+    },
+    {
+      "id": "PLY_000060",
+      "name": "PONGSIL TANA",
+      "full_name": "PONGSIL TANA",
+      "date_of_birth": "1992-08-27"
+    },
+    {
+      "id": "PLY_000061",
+      "name": "PONGSAKORN TAKUM",
+      "full_name": "PONGSAKORN TAKUM",
+      "date_of_birth": "1992-08-20"
+    },
+    {
+      "id": "PLY_000062",
+      "name": "NIPHITPON HADCHAN",
+      "full_name": "NIPHITPON HADCHAN",
+      "date_of_birth": "2002-01-29"
+    },
+    {
+      "id": "PLY_000063",
+      "name": "EKKALARP HANPANICHKIJ",
+      "full_name": "EKKALARP HANPANICHKIJ",
+      "date_of_birth": "1995-04-24"
+    },
+    {
+      "id": "PLY_000064",
+      "name": "CHAIYASIT POPOON",
+      "full_name": "CHAIYASIT POPOON",
+      "date_of_birth": "2006-09-03"
+    },
+    {
+      "id": "PLY_000065",
+      "name": "KIADTIPHON UDOM",
+      "full_name": "KIADTIPHON UDOM",
+      "date_of_birth": "2000-06-26"
+    },
+    {
+      "id": "PLY_000066",
+      "name": "CHATTARIN PATEETIN",
+      "full_name": "CHATTARIN PATEETIN",
+      "date_of_birth": "2001-01-29"
+    },
+    {
+      "id": "PLY_000067",
+      "name": "WARUTH BUNSUK",
+      "full_name": "WARUTH BUNSUK",
+      "date_of_birth": "1997-08-23"
+    },
+    {
+      "id": "PLY_000068",
+      "name": "ARTIT PHIRABAN",
+      "full_name": "ARTIT PHIRABAN",
+      "date_of_birth": "1992-03-01"
+    },
+    {
+      "id": "PLY_000069",
+      "name": "SIWAKORN SANGWONG",
+      "full_name": "SIWAKORN SANGWONG",
+      "date_of_birth": "1997-02-06"
+    },
+    {
+      "id": "PLY_000070",
+      "name": "JETNIPIT POMPA",
+      "full_name": "JETNIPIT POMPA",
+      "date_of_birth": "2006-01-06"
+    },
+    {
+      "id": "PLY_000071",
+      "name": "ARTIT PROMKUN",
+      "full_name": "ARTIT PROMKUN",
+      "date_of_birth": "1995-05-07"
+    },
+    {
+      "id": "PLY_000072",
+      "name": "AMNART PAMORNPRASERT",
+      "full_name": "AMNART PAMORNPRASERT",
+      "date_of_birth": "1996-02-16"
+    },
+    {
+      "id": "PLY_000073",
+      "name": "ADISAK NARATTHO",
+      "full_name": "ADISAK NARATTHO",
+      "date_of_birth": "1998-09-04"
+    },
+    {
+      "id": "PLY_000074",
+      "name": "TAKDANAI KLOMKLIENG",
+      "full_name": "TAKDANAI KLOMKLIENG",
+      "date_of_birth": "1997-08-03"
+    },
+    {
+      "id": "PLY_000075",
+      "name": "Kittisak Phutchan",
+      "full_name": "Kittisak Phutchan",
+      "date_of_birth": "2001-02-02"
+    }
+  ],
+  "events": [],
+  "revisions": [],
+  "reports": [],
+  "performances": [],
+  "links": [],
+  "audiences": []
+}

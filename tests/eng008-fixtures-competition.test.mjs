@@ -132,11 +132,15 @@ test("database authorization requires fixtures:read before either canonical repo
   assert.deepEqual(calls, []);
 });
 
-test("Calendar, Fixtures, and Competition remain consumers of server application contracts", async () => {
+test("server fixture contracts remain loaded; current Matchday snapshot UI has no privileged DB access", async () => {
   const [page, client] = await Promise.all([read("app/squad-page.tsx"), read("app/project-gm-client.tsx")]);
   assert.match(page, /queries\.getFixtures\(\)/);
   assert.match(page, /queries\.getCompetitions\(/);
-  assert.match(client, /<ScheduleView fixtureSource=\{fixtureSource\} fixtures=\{fixtures\} mode=\{activeView\}/);
-  assert.match(client, /<CompetitionView competition=\{competition\}/);
+  // Matchday is the approved snapshot pilot, not yet the canonical live read
+  // path. Do not claim the removed ScheduleView/CompetitionView are rendered.
+  assert.match(client, /<MatchdayHub key=\{activeView\} mode=\{activeView\} clubName=\{clubName\}/);
+  const hub = await read("app/matchday-hub.tsx");
+  assert.match(hub, /matches-normalized\.json/);
+  assert.doesNotMatch(hub, /project_gm_|SUPABASE|service_role|SECRET_KEY/);
   assert.doesNotMatch(client, /fixture-data|project_gm_|SUPABASE|service_role/);
 });

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "status": "ARCHIVED_STARTING_LISTS_NOT_IDENTITY_APPROVAL",
+  "entryUrl": "https://thaileague.co.th/results/224",
+  "observedFilters": {"season": "2025/2026", "tournament": "BYD SEAL 5 LEAGUE II", "matchDay": "33 (T2)", "club": "All Clubs"},
+  "seasonLabel": "2025/26",
+  "tournamentId": 208,
+  "kind": "starting_list",
+  "language": "en",
+  "canImport": false,
+  "canPublish": false,
+  "databaseWrites": false,
+  "documents": [
+    {"providerMatchId":37030,"sourceMatchNumber":295,"date":"2026-04-19","teams":["KHON KAEN UNITED","KASETSART FC"],"providerClubIds":[48,126],"tournamentTeamIds":[6431,6434],"documentUrl":"https://competition.tl.prod.c0d1um.io/media/tmp/2-513fb705-1452-43e7-99c2-77294b487242.pdf","filename":"corroboration-matchday33-20261012/37030-starting-list-en.pdf","bytes":176218,"sha256":"e48f5594f115a2c415ea86b6acc15a950398c0dafb7bf9505ecacdf0797ea674","archivedAt":"2026-10-11T19:16:20.932Z"},
+    {"providerMatchId":37029,"sourceMatchNumber":296,"date":"2026-04-19","teams":["NAKHONPATHOM UNITED","BANGKOK FC"],"providerClubIds":[19,27],"tournamentTeamIds":[6430,6436],"documentUrl":"https://competition.tl.prod.c0d1um.io/media/tmp/2-615b8283-f9bf-4b46-bb54-822e907a1d99.pdf","filename":"corroboration-matchday33-20261012/37029-starting-list-en.pdf","bytes":182094,"sha256":"4b60275b66163c300d8c2a9190a84170ab24dbc1d0b4139ff1035a3d97cbfbf8","archivedAt":"2026-10-11T19:16:21.067Z"},
+    {"providerMatchId":37028,"sourceMatchNumber":297,"date":"2026-04-19","teams":["TRAT FC","CHAINAT HORNBILL"],"providerClubIds":[116,111],"tournamentTeamIds":[6443,6441],"documentUrl":"https://competition.tl.prod.c0d1um.io/media/tmp/2-a760bb8a-9e60-412a-8746-9bd57d2b189a.pdf","filename":"corroboration-matchday33-20261012/37028-starting-list-en.pdf","bytes":176965,"sha256":"c0ae056a1534938069d531f139bffdd33698a39e194599a42c98674d62a3c6cd","archivedAt":"2026-10-11T19:16:21.115Z"},
+    {"providerMatchId":37036,"sourceMatchNumber":289,"date":"2026-04-18","teams":["RASISALAI UNITED","MAHASARAKHAM SBT FC"],"providerClubIds":[196,63],"tournamentTeamIds":[6444,6437],"documentUrl":"https://competition.tl.prod.c0d1um.io/media/tmp/2-786c2485-2fd6-4053-b3c3-f7307eda1a89.pdf","filename":"corroboration-matchday33-20261012/37036-starting-list-en.pdf","bytes":177594,"sha256":"6149a26a8911e2dc72eed8a1b92de5125b3e9ef12d1b8301cd35aeef1d8dbda0","archivedAt":"2026-10-11T19:16:21.152Z"},
+    {"providerMatchId":37034,"sourceMatchNumber":291,"date":"2026-04-18","teams":["CHIANGMAI UNITED","NONGBUA PITCHAYA FC"],"providerClubIds":[127,119],"tournamentTeamIds":[6439,6429],"documentUrl":"https://competition.tl.prod.c0d1um.io/media/tmp/2-c8b96a10-eab2-456a-8653-780aac4c1cef.pdf","filename":"corroboration-matchday33-20261012/37034-starting-list-en.pdf","bytes":177789,"sha256":"cbea9be861efe3ad8909e068aaa3a1c999544a0ff2fb5068d8894f0c53527fe6","archivedAt":"2026-10-11T19:16:21.187Z"}
+  ]
+}

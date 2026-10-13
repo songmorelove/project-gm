@@ -1,0 +1,49 @@
+{
+  "status": "COMMITTED_AND_RECONCILED",
+  "observedAt": "2026-10-05T17:36:56Z",
+  "localDate": "2026-10-06",
+  "target": "fkfzuvuiqlvioamcnyqe",
+  "editionId": "CPS_ENG008_001",
+  "readerClubId": "CLB_POLICE_TERO",
+  "reviewReference": "OWNER_APPROVED_P3_T2_CATALOG_VALIDATION_20261006",
+  "authorization": "Owner approved proceeding after the explicit request for read-only T2 2026/27 edition access for existing Police Tero members with fixtures:read, validation only, including later published events in this edition. No anonymous access or write permission.",
+  "audience": {
+    "edition_id": "CPS_ENG008_001",
+    "reader_club_id": "CLB_POLICE_TERO",
+    "active": true,
+    "review_reference": "OWNER_APPROVED_P3_T2_CATALOG_VALIDATION_20261006"
+  },
+  "rehearsal": {
+    "transaction": "ROLLBACK",
+    "retainedAudiencesAfterFreshRead": 0,
+    "authorizedEvents": 8,
+    "authorizedRevisions": 8,
+    "authorizedLinks": 8,
+    "outsiderEvents": 0,
+    "outsiderLinks": 0,
+    "outsiderAudiences": 0,
+    "anonymousCatalogTableSelect": false,
+    "authenticatedAudienceWrite": false,
+    "otherProjectTablesUnchanged": 71
+  },
+  "commit": {
+    "audienceDelta": 1,
+    "authorizedEvents": 8,
+    "authorizedRevisions": 8,
+    "authorizedLinks": 8,
+    "outsiderEvents": 0,
+    "outsiderLinks": 0,
+    "outsiderAudiences": 0,
+    "anonymousCatalogTableSelect": false,
+    "authenticatedAudienceWrite": false,
+    "otherProjectTablesUnchanged": 71,
+    "separateReadConfirmedExactRow": true
+  },
+  "verificationBoundary": "SQL role/JWT-sub RLS checks and post-commit readback; not a browser-user-token REST proof. Browser QC is recorded separately in PIPE03_COMBINED_PUBLICATION.md.",
+  "schemaChanges": 0,
+  "policyChanges": 0,
+  "roleChanges": 0,
+  "footballDataWrites": 0,
+  "schedulerEnabled": false,
+  "productionDeployment": false
+}

@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "status": "HISTORICAL_PERSON_EVIDENCE_NOT_APPROVAL",
+  "reviewId": "PIPE03_E208_PERSON_EVIDENCE_20261010",
+  "canImport": false,
+  "writesPerformed": 0,
+  "newPlayerAllocations": 0,
+  "canonicalBindings": [],
+  "databaseObservations": {
+    "personAt": "2026-10-10T09:40:40.765753+00:00",
+    "publicationAt": "2026-10-10T09:43:42.83614+00:00",
+    "atomicTogether": false,
+    "personCount": 75,
+    "projectId": "fkfzuvuiqlvioamcnyqe",
+    "candidateOnlyRelations": true
+  },
+  "summary": {
+    "matches": 3,
+    "selections": 132,
+    "candidateSelections": 5,
+    "corroboratedCandidates": 4,
+    "heldNameVariants": 1,
+    "selectionsWithoutCandidates": 127,
+    "linkedSelections": 0,
+    "importRows": 0
+  },
+  "rows": [
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",8]",
+      "providerMatchId": 37039,
+      "canonicalEventId": "EVT_PIPE03_TL208_37039",
+      "candidatePlayerId": "PLY_000018",
+      "outcome": "CORROBORATED_CANDIDATE_NOT_APPROVAL",
+      "historical": {
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,304]",
+        "date": "2026-04-25",
+        "club": "KASETSART FC",
+        "canonicalClubId": "CLB_ENG008_007",
+        "side": "home",
+        "shirtNumber": 8,
+        "name": "THEERAPAT KAEWPHUNG",
+        "dateOfBirth": "2000-12-26",
+        "starter": true,
+        "document": {
+          "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+          "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+          "page": 1,
+          "table": 1,
+          "row": 5,
+          "rawName": "THEERAPAT KAEWPHUNG",
+          "jerseyName": "THEERAPAT"
+        }
+      },
+      "current": {
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,6]",
+        "date": "2026-09-06",
+        "club": "Police Tero FC",
+        "side": "home",
+        "shirtNumber": 8,
+        "name": "THEERAPAT KAEWPHUNG",
+        "dateOfBirth": "2000-12-26",
+        "path": "data-staging/thai-league-2/2026-27/round1-card-29/starting-list-en.pdf",
+        "sha256": "4bbebf002fc50524861bb54f8d7dd6c2ed82b46712719bc98304055be2c2bfc0",
+        "page": 1,
+        "reportRevision": 1,
+        "reportHash": "d108bf396dae638d18c010e73bdad2dfc733d4c12a0854c2d55633b2cb092098",
+        "existingCanonicalPublication": true,
+        "local": {
+          "name": "ธีรภัทร แก้วผึ่ง",
+          "sha256": "4a5528fe4074fda2cc31e3be5a577fdc59115ff75dbb7f3f793e57c581c06411",
+          "path": "data-staging/thai-league-2/2026-27/round1-card-29/starting-list-th.pdf",
+          "page": 1,
+          "canonicalAliasApproved": false
+        }
+      },
+      "canonicalReference": {
+        "id": "PLY_000018",
+        "name": "Theerapat Kaewphung",
+        "full_name": "Theerapat Kaewphung",
+        "date_of_birth": "2000-12-26"
+      },
+      "evidenceNotes": [
+        "Same full name and DOB across official dated starting lists; current published canonical performance corroborates the candidate. Different club and shirt facts are retained, no transfer date inferred."
+      ],
+      "canonicalPlayerId": null,
+      "crossSeasonIdentityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "canImport": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",89]",
+      "providerMatchId": 37039,
+      "canonicalEventId": "EVT_PIPE03_TL208_37039",
+      "candidatePlayerId": "PLY_000041",
+      "outcome": "CORROBORATED_CANDIDATE_NOT_APPROVAL",
+      "historical": {
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,304]",
+        "date": "2026-04-25",
+        "club": "KASETSART FC",
+        "canonicalClubId": "CLB_ENG008_007",
+        "side": "home",
+        "shirtNumber": 89,
+        "name": "KARN JORATES",
+        "dateOfBirth": "1997-01-09",
+        "starter": true,
+        "document": {
+          "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+          "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+          "page": 1,
+          "table": 1,
+          "row": 13,
+          "rawName": "KARN JORATES",
+          "jerseyName": "KARN"
+        }
+      },
+      "current": {
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,35]",
+        "date": "2026-09-20",
+        "club": "PATTAYA UNITED",
+        "side": "home",
+        "shirtNumber": 7,
+        "name": "KARN JORATES",
+        "dateOfBirth": "1997-01-09",
+        "path": "data-staging/thai-league-2/2026-27/round4-card-1/starting-list-en.pdf",
+        "sha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "page": 1,
+        "reportRevision": 1,
+        "reportHash": "452342dff69de524707847c5d77c8ad2d7f4164a08a1d7dcec1a508f1c6d969d",
+        "existingCanonicalPublication": true,
+        "local": null
+      },
+      "canonicalReference": {
+        "id": "PLY_000041",
+        "name": "KARN JORATES",
+        "full_name": "KARN JORATES",
+        "date_of_birth": "1997-01-09"
+      },
+      "evidenceNotes": [
+        "Same full name and DOB across official dated starting lists; current published canonical performance corroborates the candidate. Different club and shirt facts are retained, no transfer date inferred."
+      ],
+      "canonicalPlayerId": null,
+      "crossSeasonIdentityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "canImport": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",24]",
+      "providerMatchId": 37039,
+      "canonicalEventId": "EVT_PIPE03_TL208_37039",
+      "candidatePlayerId": "PLY_000013",
+      "outcome": "HOLD_CANONICAL_NAME_VARIANT",
+      "historical": {
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,304]",
+        "date": "2026-04-25",
+        "club": "KASETSART FC",
+        "canonicalClubId": "CLB_ENG008_007",
+        "side": "home",
+        "shirtNumber": 24,
+        "name": "PATCHARAPOL INTANEE",
+        "dateOfBirth": "1998-10-12",
+        "starter": false,
+        "document": {
+          "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+          "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+          "page": 1,
+          "table": 1,
+          "row": 21,
+          "rawName": "PATCHARAPOL INTANEE",
+          "jerseyName": "PATCHARAPOL"
+        }
+      },
+      "current": {
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,6]",
+        "date": "2026-09-06",
+        "club": "Police Tero FC",
+        "side": "home",
+        "shirtNumber": 24,
+        "name": "PATCHARAPOL INTANEE",
+        "dateOfBirth": "1998-10-12",
+        "path": "data-staging/thai-league-2/2026-27/round1-card-29/starting-list-en.pdf",
+        "sha256": "4bbebf002fc50524861bb54f8d7dd6c2ed82b46712719bc98304055be2c2bfc0",
+        "page": 1,
+        "reportRevision": 1,
+        "reportHash": "d108bf396dae638d18c010e73bdad2dfc733d4c12a0854c2d55633b2cb092098",
+        "existingCanonicalPublication": false,
+        "local": {
+          "name": "พัชรพล อินทนี",
+          "sha256": "4a5528fe4074fda2cc31e3be5a577fdc59115ff75dbb7f3f793e57c581c06411",
+          "path": "data-staging/thai-league-2/2026-27/round1-card-29/starting-list-th.pdf",
+          "page": 1,
+          "canonicalAliasApproved": false
+        }
+      },
+      "canonicalReference": {
+        "id": "PLY_000013",
+        "name": "Patcharapol Inthanee",
+        "full_name": "Patcharapol Inthanee",
+        "date_of_birth": "1998-10-12"
+      },
+      "evidenceNotes": [
+        "Historical and current documents agree on PATCHARAPOL INTANEE and DOB; canonical record says Patcharapol Inthanee.",
+        "Current Thai row is additional document evidence, not an approved canonical alias. No published PLY_000013 performance in the two inspected reports."
+      ],
+      "canonicalPlayerId": null,
+      "crossSeasonIdentityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "canImport": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",2]",
+      "providerMatchId": 37038,
+      "canonicalEventId": "EVT_PIPE03_TL208_37038",
+      "candidatePlayerId": "PLY_000046",
+      "outcome": "CORROBORATED_CANDIDATE_NOT_APPROVAL",
+      "historical": {
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,305]",
+        "date": "2026-04-25",
+        "club": "BANGKOK FC",
+        "canonicalClubId": "CLB_ENG013_064",
+        "side": "home",
+        "shirtNumber": 2,
+        "name": "SUPRAVEE MIPRATHANG",
+        "dateOfBirth": "1996-07-19",
+        "starter": false,
+        "document": {
+          "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+          "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+          "page": 1,
+          "table": 1,
+          "row": 16,
+          "rawName": "SUPRAVEE MIPRATHANG",
+          "jerseyName": "SUPRAVEE"
+        }
+      },
+      "current": {
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,35]",
+        "date": "2026-09-20",
+        "club": "PATTAYA UNITED",
+        "side": "home",
+        "shirtNumber": 39,
+        "name": "SUPRAVEE MIPRATHANG",
+        "dateOfBirth": "1996-07-19",
+        "path": "data-staging/thai-league-2/2026-27/round4-card-1/starting-list-en.pdf",
+        "sha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "page": 1,
+        "reportRevision": 1,
+        "reportHash": "452342dff69de524707847c5d77c8ad2d7f4164a08a1d7dcec1a508f1c6d969d",
+        "existingCanonicalPublication": true,
+        "local": null
+      },
+      "canonicalReference": {
+        "id": "PLY_000046",
+        "name": "SUPRAVEE MIPRATHANG",
+        "full_name": "SUPRAVEE MIPRATHANG",
+        "date_of_birth": "1996-07-19"
+      },
+      "evidenceNotes": [
+        "Same full name and DOB across official dated starting lists; current published canonical performance corroborates the candidate. Different club and shirt facts are retained, no transfer date inferred."
+      ],
+      "canonicalPlayerId": null,
+      "crossSeasonIdentityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "canImport": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",10]",
+      "providerMatchId": 37037,
+      "canonicalEventId": "EVT_PIPE03_TL208_37037",
+      "candidatePlayerId": "PLY_000035",
+      "outcome": "CORROBORATED_CANDIDATE_NOT_APPROVAL",
+      "historical": {
+        "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+        "date": "2026-04-25",
+        "club": "NONGBUA PITCHAYA FC",
+        "canonicalClubId": "CLB_ENG008_009",
+        "side": "home",
+        "shirtNumber": 10,
+        "name": "KENTO NAGASAKI",
+        "dateOfBirth": "1990-06-05",
+        "starter": true,
+        "document": {
+          "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+          "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+          "page": 1,
+          "table": 1,
+          "row": 7,
+          "rawName": "KENTO NAGASAKI A",
+          "jerseyName": "KENTO"
+        }
+      },
+      "current": {
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,35]",
+        "date": "2026-09-20",
+        "club": "Phrae United",
+        "side": "away",
+        "shirtNumber": 7,
+        "name": "KENTO NAGASAKI",
+        "dateOfBirth": "1990-06-05",
+        "path": "data-staging/thai-league-2/2026-27/round4-card-1/starting-list-en.pdf",
+        "sha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+        "page": 1,
+        "reportRevision": 1,
+        "reportHash": "452342dff69de524707847c5d77c8ad2d7f4164a08a1d7dcec1a508f1c6d969d",
+        "existingCanonicalPublication": true,
+        "local": null
+      },
+      "canonicalReference": {
+        "id": "PLY_000035",
+        "name": "KENTO NAGASAKI",
+        "full_name": "KENTO NAGASAKI",
+        "date_of_birth": "1990-06-05"
+      },
+      "evidenceNotes": [
+        "Historical raw trailing A is a separate ASEAN marker in the visual legend, not a surname or captain marker.",
+        "Same full name and DOB across official dated starting lists; current published canonical performance corroborates the candidate. Different club and shirt are retained, no transfer inferred."
+      ],
+      "canonicalPlayerId": null,
+      "crossSeasonIdentityApproved": false,
+      "membershipVerified": false,
+      "transferDate": null,
+      "canImport": false
+    }
+  ],
+  "evidenceSha256": "479052c250ccd8842f90bfd8d4a132b19140c2dbe99d4a50a15a84066f1acdfe",
+  "limitations": [
+    "Document matches plus existing publication corroborate candidates, not cross-season identity approval.",
+    "Current and historical club/shirt facts remain separate; no transfer dates or season membership inferred.",
+    "Unmatched selections are observations, not confirmed new people.",
+    "Two read-only observations have separate timestamps; they are not one atomic or continuously fresh snapshot.",
+    "No player, report, audience, private fixture or UI publication is changed."
+  ]
+}

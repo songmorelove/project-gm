@@ -1,0 +1,1354 @@
+[
+  {
+    "status": "DOCUMENT_REVIEW_NOT_CANONICAL_IDENTITY",
+    "sourceReference": [
+      "thaileague",
+      "2026/27",
+      226,
+      6
+    ],
+    "folder": "round1-card-29",
+    "document": "starting-list-th.pdf",
+    "sha256": "4a5528fe4074fda2cc31e3be5a577fdc59115ff75dbb7f3f793e57c581c06411",
+    "pageCount": 2,
+    "columns": [
+      "side",
+      "shirtNumber",
+      "documentName",
+      "dateOfBirth",
+      "page"
+    ],
+    "rows": [
+      [
+        "home",
+        3,
+        "JEFERSON DE SOUSA FERREIRA",
+        "1995-11-24",
+        1
+      ],
+      [
+        "home",
+        6,
+        "ศตวรรษ ลีลา",
+        "2003-02-17",
+        1
+      ],
+      [
+        "home",
+        7,
+        "VALDOMIRO SOARES EGGRES",
+        "1988-02-08",
+        1
+      ],
+      [
+        "home",
+        9,
+        "PEDRO HENRIQUE CORTES OLIVEIRA GOIS",
+        "1992-01-17",
+        1
+      ],
+      [
+        "home",
+        11,
+        "KEI SANO",
+        "1992-04-03",
+        1
+      ],
+      [
+        "home",
+        13,
+        "เหมรัศมิ์ ภุมรินทร์",
+        "2007-01-11",
+        1
+      ],
+      [
+        "home",
+        17,
+        "ธนกร สิงห์โคกกรวด",
+        "2003-02-24",
+        1
+      ],
+      [
+        "home",
+        18,
+        "อณิพงษ์ กิจคาม",
+        "1999-09-06",
+        1
+      ],
+      [
+        "home",
+        19,
+        "ศิรวัฒน์ แก้วมณีวรรณ",
+        "2005-11-03",
+        1
+      ],
+      [
+        "home",
+        21,
+        "เอกภัทร เจ๊หนูด้วง",
+        "2006-04-09",
+        1
+      ],
+      [
+        "home",
+        23,
+        "ธนชัย นาถธนกุล",
+        "2003-01-19",
+        1
+      ],
+      [
+        "home",
+        2,
+        "สพล น้อยวงษ์",
+        "2005-09-07",
+        1
+      ],
+      [
+        "home",
+        4,
+        "ธนากร สถานพงษ์",
+        "1998-06-12",
+        1
+      ],
+      [
+        "home",
+        5,
+        "กฤษณ์พรหม บุญสาร",
+        "1993-11-29",
+        1
+      ],
+      [
+        "home",
+        8,
+        "ธีรภัทร แก้วผึ่ง",
+        "2000-12-26",
+        1
+      ],
+      [
+        "home",
+        14,
+        "ธนกฤต ทนดี",
+        "2007-11-02",
+        1
+      ],
+      [
+        "home",
+        16,
+        "นครินทร์ วูชือกู่",
+        "2005-04-14",
+        1
+      ],
+      [
+        "home",
+        20,
+        "เขมชาติ สุขโต",
+        "2007-08-10",
+        1
+      ],
+      [
+        "home",
+        22,
+        "เดชฤทธิ์ โชติชุติไพศาล",
+        "2005-03-12",
+        1
+      ],
+      [
+        "home",
+        24,
+        "พัชรพล อินทนี",
+        "1998-10-12",
+        1
+      ],
+      [
+        "home",
+        30,
+        "อิสมาอีล ยาประจัน",
+        "2003-10-15",
+        1
+      ],
+      [
+        "home",
+        66,
+        "จิรัฐติกาล วาพิลัย",
+        "1997-11-23",
+        1
+      ],
+      [
+        "home",
+        99,
+        "สุริยา มหาสาร",
+        "2006-10-17",
+        1
+      ],
+      [
+        "away",
+        7,
+        "SEUNGWON LEE",
+        "1997-04-20",
+        1
+      ],
+      [
+        "away",
+        8,
+        "นพพล พลคํา",
+        "1996-07-19",
+        1
+      ],
+      [
+        "away",
+        9,
+        "TARA NDAO",
+        "1999-02-23",
+        1
+      ],
+      [
+        "away",
+        17,
+        "เจษฎา กันหา",
+        "1998-10-04",
+        1
+      ],
+      [
+        "away",
+        23,
+        "อภิวัฒน์ ชื่นบาน",
+        "1998-05-28",
+        1
+      ],
+      [
+        "away",
+        27,
+        "ญาณฤทธิ์ สุขเจริญ",
+        "1998-01-20",
+        1
+      ],
+      [
+        "away",
+        28,
+        "RUAN SANTOS QUADROS DE ALMEIDA",
+        "1995-08-05",
+        1
+      ],
+      [
+        "away",
+        35,
+        "ไพโรจน์ เอี่ยมมาก",
+        "1992-07-04",
+        1
+      ],
+      [
+        "away",
+        41,
+        "THIAGO DUCHATSCH MOREIRA",
+        "1997-04-16",
+        1
+      ],
+      [
+        "away",
+        47,
+        "อนุชา แก้วกันหา",
+        "2004-04-08",
+        1
+      ],
+      [
+        "away",
+        88,
+        "วรฤทธิ์ มุงคุณ",
+        "2004-12-09",
+        1
+      ],
+      [
+        "away",
+        4,
+        "วรวุฒิ นามเวช",
+        "1995-07-04",
+        1
+      ],
+      [
+        "away",
+        10,
+        "ธนา ชะนะบุตร",
+        "1983-10-02",
+        1
+      ],
+      [
+        "away",
+        11,
+        "ธีรพงษ์ มาลัย",
+        "1997-02-08",
+        1
+      ],
+      [
+        "away",
+        18,
+        "อนุวัฒน์ พิกุลศรี",
+        "1999-01-30",
+        1
+      ],
+      [
+        "away",
+        22,
+        "นายวินิทร ดวงชัย",
+        "1998-11-07",
+        1
+      ],
+      [
+        "away",
+        24,
+        "รชต จันทร์เหลา",
+        "2003-01-10",
+        1
+      ],
+      [
+        "away",
+        26,
+        "นราธิป ยุ่งพรมมา",
+        "1994-05-26",
+        2
+      ],
+      [
+        "away",
+        45,
+        "อภิรักษ์ สวนกัน",
+        "2002-07-09",
+        2
+      ],
+      [
+        "away",
+        80,
+        "จักรพรรดิ์ พุทธทองศรี",
+        "2000-06-11",
+        2
+      ],
+      [
+        "away",
+        97,
+        "พันธกิจ ป้อมบุปผา",
+        "2004-01-09",
+        2
+      ]
+    ],
+    "reviewedOn": "2026-09-30",
+    "review": "Both pages visually inspected. Printed selection order, shirt numbers and DOBs corroborate the English document. Raw extracted Thai glyphs preserved; not a canonical identity approval.",
+    "sourcePage": "https://thaileague.co.th/results/224",
+    "exportUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/exports-competition-match/?match_id=37655&type=start_list_public&is_thai_language=true&tournament=224",
+    "downloadUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-b51f8f83-497a-4a3d-ac0d-89c0e1138c18.pdf",
+    "exportScopeNote": "UI export retained page tournament=224 while selected tournament and document are League II 226. Match IDs and document header independently verified; query parameter is not edition evidence."
+  },
+  {
+    "status": "DOCUMENT_REVIEW_NOT_CANONICAL_IDENTITY",
+    "sourceReference": [
+      "thaileague",
+      "2026/27",
+      226,
+      10
+    ],
+    "folder": "round2-card-26",
+    "document": "starting-list-th.pdf",
+    "sha256": "ac8214e5c011a24e9027c3860aa21d6e43db291ab2129aaecd15fa131053fc10",
+    "pageCount": 2,
+    "columns": [
+      "side",
+      "shirtNumber",
+      "documentName",
+      "dateOfBirth",
+      "page"
+    ],
+    "rows": [
+      [
+        "home",
+        1,
+        "วรุฒ วงค์สมศักดิ์",
+        "1999-06-23",
+        1
+      ],
+      [
+        "home",
+        4,
+        "ภรัณยู อุปละ",
+        "1991-06-19",
+        1
+      ],
+      [
+        "home",
+        5,
+        "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+        "1990-12-09",
+        1
+      ],
+      [
+        "home",
+        8,
+        "ธนพงษ์ บุญทับ",
+        "1995-08-24",
+        1
+      ],
+      [
+        "home",
+        10,
+        "MERITAN SHABANI",
+        "1999-03-15",
+        1
+      ],
+      [
+        "home",
+        15,
+        "นพนนท์ คชพลายุกต์",
+        "1991-08-02",
+        1
+      ],
+      [
+        "home",
+        23,
+        "สมคิด ชํานาญศิลป์",
+        "1993-01-07",
+        1
+      ],
+      [
+        "home",
+        39,
+        "สุประวีณ์ มีประทัง",
+        "1996-07-19",
+        1
+      ],
+      [
+        "home",
+        70,
+        "TIAGO OLIVEIRA DE SOUZA",
+        "1988-02-05",
+        1
+      ],
+      [
+        "home",
+        77,
+        "ANDRE LUIS LEITE",
+        "1986-02-19",
+        1
+      ],
+      [
+        "home",
+        95,
+        "อภิวัฒน์ หารใจ",
+        "1999-03-01",
+        1
+      ],
+      [
+        "home",
+        6,
+        "ยศกร นาถสิทธิ์",
+        "2004-05-29",
+        1
+      ],
+      [
+        "home",
+        7,
+        "กานต์ จรเทศ",
+        "1997-01-09",
+        1
+      ],
+      [
+        "home",
+        11,
+        "รัฐพงศ์ พรมลา",
+        "2006-06-03",
+        1
+      ],
+      [
+        "home",
+        17,
+        "กรวิชญ์ วงไกร",
+        "2004-12-27",
+        1
+      ],
+      [
+        "home",
+        19,
+        "ฐิติกิตต์ เสมอใจ",
+        "2001-11-28",
+        1
+      ],
+      [
+        "home",
+        20,
+        "จิระพงษ์ พึ่งวีระวงศ์",
+        "2006-09-20",
+        1
+      ],
+      [
+        "home",
+        22,
+        "ธรรมยุต รักบุญ",
+        "1997-03-07",
+        1
+      ],
+      [
+        "home",
+        24,
+        "โจนา นาธาร ดูโชว์นี่",
+        "2005-06-02",
+        1
+      ],
+      [
+        "home",
+        27,
+        "นวพรรษ เทียนไชย",
+        "2003-01-27",
+        1
+      ],
+      [
+        "home",
+        34,
+        "นรงฤทธิ์ บุญสุข",
+        "1992-06-04",
+        1
+      ],
+      [
+        "home",
+        36,
+        "ธเนศ เบญพาด",
+        "1986-01-19",
+        1
+      ],
+      [
+        "home",
+        89,
+        "ชโนทัย คงเหม็ง",
+        "2006-03-07",
+        1
+      ],
+      [
+        "away",
+        3,
+        "JEFERSON DE SOUSA FERREIRA",
+        "1995-11-24",
+        1
+      ],
+      [
+        "away",
+        6,
+        "ศตวรรษ ลีลา",
+        "2003-02-17",
+        1
+      ],
+      [
+        "away",
+        7,
+        "VALDOMIRO SOARES EGGRES",
+        "1988-02-08",
+        1
+      ],
+      [
+        "away",
+        8,
+        "ธีรภัทร แก้วผึ่ง",
+        "2000-12-26",
+        1
+      ],
+      [
+        "away",
+        11,
+        "KEI SANO",
+        "1992-04-03",
+        1
+      ],
+      [
+        "away",
+        13,
+        "เหมรัศมิ์ ภุมรินทร์",
+        "2007-01-11",
+        1
+      ],
+      [
+        "away",
+        17,
+        "ธนกร สิงห์โคกกรวด",
+        "2003-02-24",
+        1
+      ],
+      [
+        "away",
+        18,
+        "อณิพงษ์ กิจคาม",
+        "1999-09-06",
+        1
+      ],
+      [
+        "away",
+        19,
+        "ศิรวัฒน์ แก้วมณีวรรณ",
+        "2005-11-03",
+        1
+      ],
+      [
+        "away",
+        21,
+        "เอกภัทร เจ๊หนูด้วง",
+        "2006-04-09",
+        1
+      ],
+      [
+        "away",
+        23,
+        "ธนชัย นาถธนกุล",
+        "2003-01-19",
+        1
+      ],
+      [
+        "away",
+        2,
+        "สพล น้อยวงษ์",
+        "2005-09-07",
+        1
+      ],
+      [
+        "away",
+        4,
+        "ธนากร สถานพงษ์",
+        "1998-06-12",
+        1
+      ],
+      [
+        "away",
+        5,
+        "กฤษณ์พรหม บุญสาร",
+        "1993-11-29",
+        1
+      ],
+      [
+        "away",
+        10,
+        "สยาม แยปป์",
+        "2004-05-27",
+        1
+      ],
+      [
+        "away",
+        16,
+        "นครินทร์ วูชือกู่",
+        "2005-04-14",
+        1
+      ],
+      [
+        "away",
+        20,
+        "เขมชาติ สุขโต",
+        "2007-08-10",
+        1
+      ],
+      [
+        "away",
+        22,
+        "เดชฤทธิ์ โชติชุติไพศาล",
+        "2005-03-12",
+        2
+      ],
+      [
+        "away",
+        24,
+        "พัชรพล อินทนี",
+        "1998-10-12",
+        2
+      ],
+      [
+        "away",
+        30,
+        "อิสมาอีล ยาประจัน",
+        "2003-10-15",
+        2
+      ],
+      [
+        "away",
+        47,
+        "อภิเดช จันทร์งาม",
+        "2002-03-10",
+        2
+      ],
+      [
+        "away",
+        66,
+        "จิรัฐติกาล วาพิลัย",
+        "1997-11-23",
+        2
+      ],
+      [
+        "away",
+        99,
+        "สุริยา มหาสาร",
+        "2006-10-17",
+        2
+      ]
+    ],
+    "reviewedOn": "2026-09-30",
+    "review": "Both pages visually inspected. Printed selection order, shirt numbers and DOBs corroborate the English document. Raw extracted Thai glyphs preserved; not a canonical identity approval.",
+    "sourcePage": "https://thaileague.co.th/results/224",
+    "exportUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/exports-competition-match/?match_id=37669&type=start_list_public&is_thai_language=true&tournament=224",
+    "downloadUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-2bc24acb-f66f-4e56-a518-724c3cc9ae84.pdf",
+    "exportScopeNote": "UI export retained page tournament=224 while selected tournament and document are League II 226. Match IDs and document header independently verified; query parameter is not edition evidence."
+  },
+  {
+    "status": "DOCUMENT_REVIEW_NOT_CANONICAL_IDENTITY",
+    "sourceReference": [
+      "thaileague",
+      "2026/27",
+      226,
+      20
+    ],
+    "folder": "round3-card-16",
+    "document": "starting-list-th.pdf",
+    "sha256": "3e202d0d28f0b717d4d46fb8f5c9f19892e03ad6ac82873131cdafceb67f8409",
+    "pageCount": 2,
+    "columns": [
+      "side",
+      "shirtNumber",
+      "documentName",
+      "dateOfBirth",
+      "page"
+    ],
+    "rows": [
+      [
+        "home",
+        3,
+        "JEFERSON DE SOUSA FERREIRA",
+        "1995-11-24",
+        1
+      ],
+      [
+        "home",
+        6,
+        "ศตวรรษ ลีลา",
+        "2003-02-17",
+        1
+      ],
+      [
+        "home",
+        7,
+        "VALDOMIRO SOARES EGGRES",
+        "1988-02-08",
+        1
+      ],
+      [
+        "home",
+        13,
+        "เหมรัศมิ์ ภุมรินทร์",
+        "2007-01-11",
+        1
+      ],
+      [
+        "home",
+        17,
+        "ธนกร สิงห์โคกกรวด",
+        "2003-02-24",
+        1
+      ],
+      [
+        "home",
+        18,
+        "อณิพงษ์ กิจคาม",
+        "1999-09-06",
+        1
+      ],
+      [
+        "home",
+        19,
+        "ศิรวัฒน์ แก้วมณีวรรณ",
+        "2005-11-03",
+        1
+      ],
+      [
+        "home",
+        21,
+        "เอกภัทร เจ๊หนูด้วง",
+        "2006-04-09",
+        1
+      ],
+      [
+        "home",
+        23,
+        "ธนชัย นาถธนกุล",
+        "2003-01-19",
+        1
+      ],
+      [
+        "home",
+        47,
+        "อภิเดช จันทร์งาม",
+        "2002-03-10",
+        1
+      ],
+      [
+        "home",
+        66,
+        "จิรัฐติกาล วาพิลัย",
+        "1997-11-23",
+        1
+      ],
+      [
+        "home",
+        2,
+        "สพล น้อยวงษ์",
+        "2005-09-07",
+        1
+      ],
+      [
+        "home",
+        4,
+        "ธนากร สถานพงษ์",
+        "1998-06-12",
+        1
+      ],
+      [
+        "home",
+        5,
+        "กฤษณ์พรหม บุญสาร",
+        "1993-11-29",
+        1
+      ],
+      [
+        "home",
+        14,
+        "ธนกฤต ทนดี",
+        "2007-11-02",
+        1
+      ],
+      [
+        "home",
+        16,
+        "นครินทร์ วูชือกู่",
+        "2005-04-14",
+        1
+      ],
+      [
+        "home",
+        20,
+        "เขมชาติ สุขโต",
+        "2007-08-10",
+        1
+      ],
+      [
+        "home",
+        22,
+        "เดชฤทธิ์ โชติชุติไพศาล",
+        "2005-03-12",
+        1
+      ],
+      [
+        "home",
+        24,
+        "พัชรพล อินทนี",
+        "1998-10-12",
+        1
+      ],
+      [
+        "home",
+        25,
+        "กฤติน คนตรง",
+        "2007-12-28",
+        1
+      ],
+      [
+        "home",
+        27,
+        "อภิชน ไกรยะวงษ์",
+        "2004-04-03",
+        1
+      ],
+      [
+        "home",
+        30,
+        "อิสมาอีล ยาประจัน",
+        "2003-10-15",
+        1
+      ],
+      [
+        "home",
+        99,
+        "สุริยา มหาสาร",
+        "2006-10-17",
+        1
+      ],
+      [
+        "away",
+        1,
+        "จิรัญญ์พงษ์ ธรรมสีหา",
+        "1996-11-30",
+        1
+      ],
+      [
+        "away",
+        6,
+        "นพรุจ รักษาชุม",
+        "2004-03-02",
+        1
+      ],
+      [
+        "away",
+        9,
+        "AMARILDO DE ANDRADE PEDRO JUNIOR",
+        "1999-12-23",
+        1
+      ],
+      [
+        "away",
+        11,
+        "THIAGO RODRIGUES DA SILVA",
+        "1996-01-06",
+        1
+      ],
+      [
+        "away",
+        18,
+        "ธัชนนท์ นคราวงศ์",
+        "1996-11-18",
+        1
+      ],
+      [
+        "away",
+        27,
+        "ALEX FLAVIO SANTOS LUZ",
+        "1993-01-21",
+        1
+      ],
+      [
+        "away",
+        30,
+        "เทพพิทักษ์ พูลจวง",
+        "1998-07-30",
+        1
+      ],
+      [
+        "away",
+        31,
+        "สัมพันธ์ เกษี",
+        "1999-07-03",
+        1
+      ],
+      [
+        "away",
+        39,
+        "วราดร อุ่นอาจ",
+        "1996-07-01",
+        1
+      ],
+      [
+        "away",
+        69,
+        "ฤทธิพร หวานชื่น",
+        "1994-08-16",
+        1
+      ],
+      [
+        "away",
+        91,
+        "พงศกร ตรีสาตร์",
+        "2001-03-19",
+        1
+      ],
+      [
+        "away",
+        4,
+        "สิทธิชัย ฉิมเรือง",
+        "2001-10-21",
+        1
+      ],
+      [
+        "away",
+        5,
+        "อับดุลฮาฟิส นิบู",
+        "1991-10-02",
+        1
+      ],
+      [
+        "away",
+        7,
+        "STEEVEN JEEL LANGIL",
+        "1988-03-04",
+        1
+      ],
+      [
+        "away",
+        10,
+        "ศราวุธ ทองโกฎิ์",
+        "1998-01-15",
+        1
+      ],
+      [
+        "away",
+        19,
+        "บัสรี สันหรน",
+        "2002-11-19",
+        1
+      ],
+      [
+        "away",
+        24,
+        "นิราศ บุหง่า",
+        "1995-10-14",
+        1
+      ],
+      [
+        "away",
+        50,
+        "เจตริน บุญโชติ",
+        "1997-03-02",
+        1
+      ],
+      [
+        "away",
+        73,
+        "เลนนาร์ดฉันทวัฒน์ วูร์สเทอร์",
+        "2006-08-09",
+        2
+      ]
+    ],
+    "reviewedOn": "2026-09-30",
+    "review": "Both pages visually inspected. Printed selection order, shirt numbers and DOBs corroborate the English document. Raw extracted Thai glyphs preserved; not a canonical identity approval.",
+    "sourcePage": "https://thaileague.co.th/results/224",
+    "exportUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/exports-competition-match/?match_id=37677&type=start_list_public&is_thai_language=true&tournament=224",
+    "downloadUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-2600732a-f56f-47f2-9880-57237f3edcc9.pdf",
+    "exportScopeNote": "UI export retained page tournament=224 while selected tournament and document are League II 226. Match IDs and document header independently verified; query parameter is not edition evidence."
+  },
+  {
+    "status": "DOCUMENT_REVIEW_NOT_CANONICAL_IDENTITY",
+    "sourceReference": [
+      "thaileague",
+      "2026/27",
+      226,
+      29
+    ],
+    "folder": "match-29",
+    "document": "starting-list-th.pdf",
+    "sha256": "514c61954d52d045b34a1e4d3cd05888b3bc6bc24c59dc20ea2b34488b5de6f4",
+    "pageCount": 2,
+    "columns": [
+      "side",
+      "shirtNumber",
+      "documentName",
+      "dateOfBirth",
+      "page"
+    ],
+    "rows": [
+      [
+        "home",
+        5,
+        "วสุศิวกิจ ภูสีฤทธิ์",
+        "1992-06-27",
+        1
+      ],
+      [
+        "home",
+        10,
+        "ROSALVO CANDIDO ROSA JUNIOR",
+        "1991-12-28",
+        1
+      ],
+      [
+        "home",
+        14,
+        "กิตติชัย ใยดี",
+        "2002-02-09",
+        1
+      ],
+      [
+        "home",
+        19,
+        "DAEHEE KWON",
+        "1989-08-16",
+        1
+      ],
+      [
+        "home",
+        21,
+        "พงศภัค ตั้งทรัพย์",
+        "2003-11-20",
+        1
+      ],
+      [
+        "home",
+        22,
+        "จิระเดช ใต้จันทร์กอง",
+        "2006-02-28",
+        1
+      ],
+      [
+        "home",
+        26,
+        "FLORIAN LAURENT MYCKAEL COSYN",
+        "1999-04-12",
+        1
+      ],
+      [
+        "home",
+        36,
+        "ธณชัย หนูราช",
+        "1992-03-18",
+        1
+      ],
+      [
+        "home",
+        54,
+        "ผลิตโชค จิตสมพงษ์",
+        "2006-02-13",
+        1
+      ],
+      [
+        "home",
+        70,
+        "ALLAN NORBERT JEAN-CLAUDE CARNEVA",
+        "1998-02-05",
+        1
+      ],
+      [
+        "home",
+        99,
+        "เจษฎา บาทชารี",
+        "1997-09-16",
+        1
+      ],
+      [
+        "home",
+        2,
+        "จักรพงษ์ แสนมะฮุง",
+        "2002-04-06",
+        1
+      ],
+      [
+        "home",
+        4,
+        "รณยศ มิ่งมิตรวัน",
+        "1998-09-14",
+        1
+      ],
+      [
+        "home",
+        7,
+        "วีรพงศ์ อ้นเพียร",
+        "2001-07-21",
+        1
+      ],
+      [
+        "home",
+        11,
+        "วัฒนา ทองคํา",
+        "2002-03-30",
+        1
+      ],
+      [
+        "home",
+        16,
+        "ภาณุพล ญาติกระโทก",
+        "2008-08-31",
+        1
+      ],
+      [
+        "home",
+        17,
+        "วีรวัฒน์ จิรภักสิริ",
+        "1994-05-18",
+        1
+      ],
+      [
+        "home",
+        24,
+        "กิตติพัศ อินทวงษ์",
+        "2003-10-31",
+        1
+      ],
+      [
+        "home",
+        27,
+        "องศา สิงห์ทอง",
+        "2005-04-09",
+        1
+      ],
+      [
+        "home",
+        55,
+        "ชัยณรงค์ บุญเกิด",
+        "1996-11-21",
+        1
+      ],
+      [
+        "home",
+        77,
+        "จักรี ปันคํา",
+        "1992-04-06",
+        1
+      ],
+      [
+        "home",
+        91,
+        "เสฏฐวุฒิ วงค์สาย",
+        "1997-05-07",
+        1
+      ],
+      [
+        "home",
+        92,
+        "ชิษณุพงษ์ โชติ",
+        "2001-09-29",
+        1
+      ],
+      [
+        "away",
+        3,
+        "JEFERSON DE SOUSA FERREIRA",
+        "1995-11-24",
+        1
+      ],
+      [
+        "away",
+        6,
+        "ศตวรรษ ลีลา",
+        "2003-02-17",
+        1
+      ],
+      [
+        "away",
+        7,
+        "VALDOMIRO SOARES EGGRES",
+        "1988-02-08",
+        1
+      ],
+      [
+        "away",
+        9,
+        "PEDRO HENRIQUE CORTES OLIVEIRA GOIS",
+        "1992-01-17",
+        1
+      ],
+      [
+        "away",
+        13,
+        "เหมรัศมิ์ ภุมรินทร์",
+        "2007-01-11",
+        1
+      ],
+      [
+        "away",
+        17,
+        "ธนกร สิงห์โคกกรวด",
+        "2003-02-24",
+        1
+      ],
+      [
+        "away",
+        18,
+        "อณิพงษ์ กิจคาม",
+        "1999-09-06",
+        1
+      ],
+      [
+        "away",
+        19,
+        "ศิรวัฒน์ แก้วมณีวรรณ",
+        "2005-11-03",
+        1
+      ],
+      [
+        "away",
+        21,
+        "เอกภัทร เจ๊หนูด้วง",
+        "2006-04-09",
+        1
+      ],
+      [
+        "away",
+        23,
+        "ธนชัย นาถธนกุล",
+        "2003-01-19",
+        1
+      ],
+      [
+        "away",
+        66,
+        "จิรัฐติกาล วาพิลัย",
+        "1997-11-23",
+        1
+      ],
+      [
+        "away",
+        2,
+        "สพล น้อยวงษ์",
+        "2005-09-07",
+        1
+      ],
+      [
+        "away",
+        4,
+        "ธนากร สถานพงษ์",
+        "1998-06-12",
+        1
+      ],
+      [
+        "away",
+        5,
+        "กฤษณ์พรหม บุญสาร",
+        "1993-11-29",
+        1
+      ],
+      [
+        "away",
+        11,
+        "KEI SANO",
+        "1992-04-03",
+        1
+      ],
+      [
+        "away",
+        16,
+        "นครินทร์ วูชือกู่",
+        "2005-04-14",
+        1
+      ],
+      [
+        "away",
+        30,
+        "อิสมาอีล ยาประจัน",
+        "2003-10-15",
+        1
+      ],
+      [
+        "away",
+        47,
+        "อภิเดช จันทร์งาม",
+        "2002-03-10",
+        2
+      ],
+      [
+        "away",
+        70,
+        "วงศกร แสนชา",
+        "2000-04-15",
+        2
+      ],
+      [
+        "away",
+        77,
+        "ปวริศ บุญมาเลิศ",
+        "2007-10-13",
+        2
+      ],
+      [
+        "away",
+        99,
+        "สุริยา มหาสาร",
+        "2006-10-17",
+        2
+      ]
+    ],
+    "reviewedOn": "2026-09-30",
+    "review": "Both pages visually inspected. Printed selection order, shirt numbers and DOBs corroborate the English document. Raw extracted Thai glyphs preserved; not a canonical identity approval.",
+    "sourcePage": "https://thaileague.co.th/results/224",
+    "exportUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/exports-competition-match/?match_id=37686&type=start_list_public&is_thai_language=true&tournament=224",
+    "downloadUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-9bafb9b0-1ef2-477d-af35-c75da6e8b165.pdf",
+    "exportScopeNote": "UI export retained page tournament=224 while selected tournament and document are League II 226. Match IDs and document header independently verified; query parameter is not edition evidence.",
+    "textWarnings": [
+      {
+        "side": "away",
+        "shirtNumber": 70,
+        "field": "documentName",
+        "issue": "Extracted surname contains a private-use glyph. Preserve raw extraction; require explicit transcription review before exact roster/canonical linking."
+      }
+    ]
+  }
+]

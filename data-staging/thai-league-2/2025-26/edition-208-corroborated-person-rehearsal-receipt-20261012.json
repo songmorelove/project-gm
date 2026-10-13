@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "status": "VALIDATION_PERSON_REHEARSAL_ROLLED_BACK",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "canCommit": false,
+  "canPublish": false,
+  "tentativeInserts": 310,
+  "committedRows": 0,
+  "updates": 0,
+  "deletes": 0,
+  "insertCounts": {
+    "sourceRecords": 5,
+    "sourcePolicies": 5,
+    "people": 60,
+    "observations": 120,
+    "facts": 120
+  },
+  "personInventoryRestored": true,
+  "protectedRestored": true,
+  "schemaUnchanged": true,
+  "inventoryTables": 8,
+  "protectedTables": 64,
+  "beforeAt": "2026-10-11T19:59:40.365Z",
+  "insideAt": "2026-10-11T20:00:20.659Z",
+  "afterAt": "2026-10-11T20:00:21.357Z",
+  "proposalSha256": "c7b59055658f76d61624bb5ee5c8cdf4da9701c6424d1cbc0f3a1e40ca3ffcde",
+  "preflightSha256": "fd0666e986b7607a93ec76f13b42f4726128950ea1abdd071049196c81fd4103",
+  "insideSha256": "17c300d9578e1991cf836a4d79615fbe474910e11c94a91660bc419a9445fae3",
+  "postflightSha256": "cd30db4dace56854b3d14ce84473028548d5be735449450a2e60546c87098ae2",
+  "approvalSha256": "a4f932b38585a0748a0377b36dd6eed77b99870e962619e099fba2db72dd9f73",
+  "schemaSha256": "35c9ac9940e27b5dc0cbd3e4686752b26dc3ab47d0ddb030607dd3406e6a5b6c",
+  "sqlSha256": "6f7fe4bd0b490d0afc09dee0ad6673b744ad9c7da073d96c9a7f0db61ed75689"
+}

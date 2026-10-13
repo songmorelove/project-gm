@@ -1,0 +1,8 @@
+/* Explicit app tokens keep the confirmation legible in body and fullscreen portals. */
+.coaching-confirm{background:var(--gm-surface,#fbfcfe);color:var(--gm-text,#172840);border:1px solid var(--gm-line,#d4dee9);border-radius:14px;box-shadow:0 24px 80px #10203040;max-height:calc(100dvh - 32px);overflow:auto}
+.coaching-confirm [data-slot=alert-dialog-title]{margin:0;font-size:18px;line-height:1.4}
+.coaching-confirm [data-slot=alert-dialog-description]{margin:0;color:var(--gm-muted,#51637a);font-size:14px;line-height:1.6}
+.coaching-confirm [data-slot=alert-dialog-footer] button{min-height:44px;padding:10px 16px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.coaching-confirm [data-slot=alert-dialog-footer] [data-slot=alert-dialog-cancel]{background:var(--gm-surface,#fbfcfe);color:var(--gm-text,#172840);border:1px solid var(--gm-line,#d4dee9)}
+.coaching-confirm [data-slot=alert-dialog-footer] [data-slot=alert-dialog-action]{background:#971334;color:#fff;border:1px solid #971334}
+.coaching-confirm [data-slot=alert-dialog-footer] [data-slot=alert-dialog-action]:hover{background:#7c102c}

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "status": "OFFICIAL_TABLE_SPOTCHECK_NOT_COMPLETE_REGISTRATION",
+  "observedOn": "2026-10-10",
+  "url": "https://thaileague.co.th/club-details/224?club=27&tournamentTeam=6436&tournament=208",
+  "providerClubId": 27,
+  "tournamentTeamId": 6436,
+  "tournamentId": 208,
+  "clubHeading": "BANGKOK FC",
+  "selectedSeason": "2025/2026",
+  "selectedTournament": "BYD SEAL 5 LEAGUE II",
+  "method": "Read-only official browser inspection. Direct URL initially displayed the 2026/2027 season selector and an empty table; explicitly selected 2025/2026 and waited for visible table content before recording these rows.",
+  "columns": ["shirtNumber", "nameAsPrinted", "positionAsPrinted", "countryCodeAsPrinted"],
+  "rows": [
+    [10, "WICHAYA PORNPRASART", "FW", "TH"],
+    [37, "KAN KLEABPHUENG", "MF", "TH"],
+    [67, "ATA JESSE INIA", "FW", "AU"],
+    [77, "ALEX PRIN AMATAVIVADHANA", "MF", "TH"],
+    [99, "NONTHAPHUT PANAIMTHON", "FW", "TH"]
+  ],
+  "rowCountObserved": 5,
+  "paginationControlsObserved": [],
+  "playerProfileLinksObserved": [],
+  "dateOfBirthExposed": false,
+  "providerPlayerIdsCaptured": false,
+  "canImport": false,
+  "completeRegistrationClaimed": false,
+  "canonicalBindings": [],
+  "writesPerformed": 0,
+  "limitations": [
+    "Five rendered rows do not establish the full season roster; the archived final match starting list contains 23 Bangkok selections.",
+    "Absence from this table is not evidence of player nonexistence, transfer, deregistration or permission to remove match selections.",
+    "No DOB or player profile ID is available from the rendered table inspected; names alone do not confirm identity.",
+    "Season statistics visible in other columns were not imported or reinterpreted as per-match facts.",
+    "Only this club page and selected filter state were checked; this does not measure all clubs or provider availability."
+  ]
+}

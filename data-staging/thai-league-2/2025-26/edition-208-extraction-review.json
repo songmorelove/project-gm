@@ -1,0 +1,1424 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "TL2_208_EXTRACTION_REVIEW_20261009",
+  "status": "OFFLINE_EXTRACTION_REVIEW",
+  "canImport": false,
+  "tournamentId": 208,
+  "seasonLabel": "2025/26",
+  "reviewedAt": "2026-10-09T16:04:45Z",
+  "ledgerSha256": "e70f5509fbb638bbaaa22efcbfd9cff59b74faa6b8532dba3df5347f2ba7d907",
+  "inventorySha256": "1a35a96aee1502854d776f3642e27a16ab654ab1134f3a427492ea75d0ca15a0",
+  "method": "Main agent inspected all six archived PDFs as rendered pages: reports at 130 DPI and starting lists at 110 DPI. Manual event-icon decisions are anchored to exact extracted row text, document location and archived bytes through the availability ledger. No source fetching or canonical bindings.",
+  "limitations": [
+    "Review-only observations, not approved application data or a complete-season dataset.",
+    "Starting List cumulative competition-stat columns are excluded from match facts.",
+    "No real direct-red or second-yellow example occurs in these three samples; preservation is covered synthetically only.",
+    "The final retains ten separate shoot-out observations with unknown individual outcome/order and one unresolved event at 81 minutes.",
+    "Source row order does not establish period or elapsed playing time; no minutes/assists/formation inferred."
+  ],
+  "matches": [
+    {
+      "providerMatchId": 37042,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 0,
+        "away": 2,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 12
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "21",
+            "side": "home",
+            "player": 23,
+            "rawTextSha256": "bf8ab48b4e77a69dc9a074fffb57095899bac902444f111c7053782ad21eb15d"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "32",
+            "side": "away",
+            "player": 2,
+            "rawTextSha256": "d45a9682ad3fee8bad7c198fdd11df00ab50f40ba5c38fc99d7b882fe1fc2206"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "37",
+            "side": "home",
+            "player": 8,
+            "rawTextSha256": "a94d86ce180a91511ee4b9f6fb41f30635c0facdc660627ebe0238eef85b06b2"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "41",
+            "side": "away",
+            "player": 2,
+            "rawTextSha256": "2e0cf8185fc60e8f0754c6a161e037b5cf1a0bb1486f2aca199d66ae30c75989"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 89,
+            "rawTextSha256": "40298b37060d946907731f58f86933d9d31499f73ca9261c30d969a4525d6b02"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 88,
+            "rawTextSha256": "9408f9e65ff7f2228eca0606b3aa131e53dd0f79dd4cbaba3fce2b03f5142ecd"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "50",
+            "side": "home",
+            "player": 19,
+            "rawTextSha256": "791d67262c5e67e0fb0e4cfe7b2592d9e6342a09bcd2f82b60af37612d368c2b"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "50",
+            "side": "home",
+            "player": 70,
+            "rawTextSha256": "f516c1a026b39685f79717eb153f41d51c988bc659222351daef0962a7539e56"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "69",
+            "side": "away",
+            "player": 9,
+            "rawTextSha256": "ad0834ae49a82b50723a6d984deccac557b347a93b563908ebafbfb322ecf8db"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "70",
+            "side": "home",
+            "player": 24,
+            "rawTextSha256": "e6c0943e25fa8b39ebcdaa010ea78fa11a784929f2d6817f5ef9aeb23d26403c"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "70",
+            "side": "home",
+            "player": 8,
+            "rawTextSha256": "5eb84d6ebd3935b6360c4782b49cbf6fdfa818a1c68c84e8e6383f064ef49631"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "70",
+            "side": "home",
+            "player": 7,
+            "rawTextSha256": "8e294cfe12676d366e4d5a16df4ff8520d51ee42c431d7d5f2c8a196425e935a"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "70",
+            "side": "home",
+            "player": 11,
+            "rawTextSha256": "ca2f703458f41ce3cb3536798f5e1118674f2a1cc192bc954cf7a4c33c517bb4"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "70",
+            "side": "away",
+            "player": 4,
+            "rawTextSha256": "b9bfa1e7d2daa2a352df22af256264212f92282636c348e1e8d398f539b72b0b"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "70",
+            "side": "away",
+            "player": 5,
+            "rawTextSha256": "1551382e18d7de731f2faa2cd9fd5be2c7d9d21af7d58b00516274065930354f"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "76",
+            "side": "away",
+            "player": 18,
+            "rawTextSha256": "f2cdc7be031deb5325c77c45ce7673a51c3fdb0a6f78aea0c6e92ce80561d17f"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "76",
+            "side": "away",
+            "player": 9,
+            "rawTextSha256": "23b98ca9eafd8fb2d0175566845fa672861f1301c3fb5a7e13acbb8001ba4c4f"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "77",
+            "side": "home",
+            "player": 22,
+            "rawTextSha256": "d2a34bb4abba8d72683145ddc4404e711a57fb4c4eb7c1b0f8ee8b69b78549d9"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "77",
+            "side": "home",
+            "player": 17,
+            "rawTextSha256": "abea81e440e37b90506f48bdf834ea0a246d2c26d9013d1c2de0fa7e2a2a9b85"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "77",
+            "side": "home",
+            "player": 28,
+            "rawTextSha256": "41fa8b54e4b3e5e0ecaf5c28b0871b299c600fca50a7a6805bffa848228ce5c5"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "77",
+            "side": "home",
+            "player": 6,
+            "rawTextSha256": "b1b02707fc018091e001f5b0fd31a834a0aaf2ba4d0314c2a2772bd56b62b7a5"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37386,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 1,
+        "away": 3,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 9
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "8",
+            "side": "away",
+            "player": 10,
+            "rawTextSha256": "38967dacfd0e17233cacd8fccbcfaf9ea2c55908248eeaffbbda8e60278a4e93"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "12",
+            "side": "away",
+            "player": 26,
+            "rawTextSha256": "b8cad641358c29dd689fab8eb3e3ee01a7d599187d63480ce21d8f72cdd1572a"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "24",
+            "side": "home",
+            "player": 11,
+            "rawTextSha256": "1fdd3e903bcd4b1bd30cfed7d93177c3ad838081be4c82af1000e24ba92b71b0"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "24",
+            "side": "home",
+            "player": 17,
+            "rawTextSha256": "f73b7f5d92505fa4cf3c5c69ea623bcd3a9a6d631bdcbaa080e2c6753693be4c"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "36",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "bf51282df49baca4e3fd87e73f7434ead899f85045740c81b7af9af948edb6ac"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "41",
+            "side": "home",
+            "player": 11,
+            "rawTextSha256": "5f018703fa2fb87bde1c90e6f610cde1ba62425e18210c2f7e24f57710e7e48a"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "53",
+            "side": "home",
+            "player": 20,
+            "rawTextSha256": "637607c157ef34737f0193a132b70b1be7cbe149a025ce3e8edb27bd8ef4e6df"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "53",
+            "side": "home",
+            "player": 27,
+            "rawTextSha256": "21994d0133c9e627236eec5f61786cdfd3c335d5fea0d1e9fea25e27bce8ef88"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "56",
+            "side": "away",
+            "player": 42,
+            "rawTextSha256": "803a043b6c7284e8f137e8de3dbec887e729f5126862f1ec086191ffc858cc88"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "58",
+            "side": "away",
+            "player": 19,
+            "rawTextSha256": "ffc4d36b8112a7bd0f0daf8e338848ceb9855cad6eca938c314545516ea2ab98"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "58",
+            "side": "away",
+            "player": 42,
+            "rawTextSha256": "a50a750b9d65f2151fb662d78526ebc3f139797027acb1b02ec10cb64f14bd10"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "61",
+            "side": "away",
+            "player": 90,
+            "rawTextSha256": "47578e26eb5b06c62b511c54cb129f480f78029061f05882b59659e8407ca679"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "69",
+            "side": "home",
+            "player": 99,
+            "rawTextSha256": "b212747d296193cd14626d081c3b15be199cc8422f715325fb1af19edcdf4c4d"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "71",
+            "side": "away",
+            "player": 26,
+            "rawTextSha256": "83d353b2d468e96e9d3181290c8687d3f83474e2a1b8e406e74257e5ed2f1cbd"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 8,
+            "rawTextSha256": "b8220fc4a00d8285bef07c6e1f912c25defd7bdec5eaccf8f72ab2ff9546e152"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 4,
+            "rawTextSha256": "690767db36f0b73588f4d8232e22f68c334afeee3233a6b9c19677c0b16563f0"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 60,
+            "rawTextSha256": "1e1fc00ec3c20a8f680b58bf327aa969dd64225537953b0b40e493ca95164468"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 21,
+            "rawTextSha256": "165d875c68be23861a18c7d0e7f751d177a18a3604efd1d4916988bf131fd67a"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 29,
+            "rawTextSha256": "43d003d10f1d64a38b4b3e513d4e1de9e2b05231573f999c918665a85a1cff5f"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "d0b0f342d0c35455cef47f90e501775c7b3c31b4a56a60e2257c75d85118ac2a"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 15,
+            "minuteRaw": "86",
+            "side": "away",
+            "player": 16,
+            "rawTextSha256": "4f22c6474eb9203ec356f1f26a2d68d351f31361db8e48a3e1c8ebb61a7b4d83"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 16,
+            "minuteRaw": "86",
+            "side": "away",
+            "player": 90,
+            "rawTextSha256": "9893aeec59222673cf45c9d12cd6455ad18f6f9eb10e727fb62c2e41b9e84b52"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 17,
+            "minuteRaw": "86",
+            "side": "away",
+            "player": 30,
+            "rawTextSha256": "4e5689d5c74b06d274081ff1312277a7350947ec608a89185e6b948638422c90"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 18,
+            "minuteRaw": "86",
+            "side": "away",
+            "player": 7,
+            "rawTextSha256": "a3714e6bcdafdbd2bc4135b95bfc6629db3be74a795f9bd1868355f1d1fbb306"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 25,
+            "page": 2,
+            "table": 1,
+            "row": 19,
+            "minuteRaw": "90+7",
+            "side": "away",
+            "player": 8,
+            "rawTextSha256": "3e9d152265eb67ec168fd1c7e228a1daa4ace7819bcc8a3bed94dc5731f0da23"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 26,
+            "page": 2,
+            "table": 1,
+            "row": 20,
+            "minuteRaw": "90+7",
+            "side": "away",
+            "player": 10,
+            "rawTextSha256": "37dc824f60b72aa62e75080294f28e1164d726790ac99277b31470cc86ab3d4c"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 27,
+            "page": 2,
+            "table": 1,
+            "row": 21,
+            "minuteRaw": "90+7",
+            "side": "away",
+            "player": 5,
+            "rawTextSha256": "19356fe0a4bd227d9ce2bbb8f9144692a72e8dd24639ce0fdc76d59a65dbd219"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 28,
+            "page": 2,
+            "table": 1,
+            "row": 22,
+            "minuteRaw": "90+7",
+            "side": "away",
+            "player": 2,
+            "rawTextSha256": "aaa4b9e4ff199ad1e38a8fdce6e0d0916e765a1de1a0cf230a124b77d697991b"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37385,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 2,
+        "away": 1,
+        "shootout": {
+          "home": 5,
+          "away": 4
+        }
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 8
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "0",
+            "side": "away",
+            "player": 10,
+            "rawTextSha256": "61b3345085e0918ff6d662f71affe8313933af2f17515f9aec7cb551160be7ac"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "0",
+            "side": "away",
+            "player": 13,
+            "rawTextSha256": "a73996e7abec06d4b5ff4cbae0f99edea33d8e6a769a39ddf82190677f51db9f"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "0",
+            "side": "away",
+            "player": 14,
+            "rawTextSha256": "3cc80f635dda2d4f15e4d0741b14f6273e4fbe5eec6cd1c06940cc03720c8fdb"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "0",
+            "side": "home",
+            "player": 36,
+            "rawTextSha256": "f8bc26e2d5d56de958272d2ad617a3c0748e4d25f9e3d625ef4597ecfbe592a9"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "0",
+            "side": "home",
+            "player": 9,
+            "rawTextSha256": "159c32dbd1d6beb5b60cbb5594df8b3a474730692d0f63c45ba73e00948b7f77"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "0",
+            "side": "home",
+            "player": 4,
+            "rawTextSha256": "f8b6623abf46e14742433b6003f94357884d08f56733f0808a0b7b900d50d7ab"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "0",
+            "side": "home",
+            "player": 2,
+            "rawTextSha256": "e503631da9cdd2eea9bda88d5ddf3c62616db061b925b6b9a4da9fda6193fa05"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "0",
+            "side": "home",
+            "player": 26,
+            "rawTextSha256": "10f0d8422772f17e1ead55bdfb39b7b00f04166cdbc437c866c76d63def71eba"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "0",
+            "side": "away",
+            "player": 99,
+            "rawTextSha256": "9c54ce69c690c6f192ac0e3f151986cbcc2218d3a93f316cefe5bcd16f08b182"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "0",
+            "side": "away",
+            "player": 33,
+            "rawTextSha256": "afaba3aff30af22adc91ca11ae6adb93771aec592137a5e77fc163f9001d915b"
+          },
+          "kind": "shootout_attempt",
+          "evidence": "Final report zero-minute row: bracketed header score and P1-P5/P3N player annotations establish shoot-out context. Individual outcome and actual kick sequence remain unknown."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "24",
+            "side": "home",
+            "player": 26,
+            "rawTextSha256": "0a612fcf4dade569be2c54413acff546cd3c5d72e959cac889fe5ce093216a72"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "26",
+            "side": "home",
+            "player": 19,
+            "rawTextSha256": "491e5e1cbd35effffa09703bc17a5587828ebef810ef79e41061ace09f542954"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 13,
+            "rawTextSha256": "9a2405bc74bcce489c11482598960db754c89e7b32f3313033d725120a534298"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 11,
+            "rawTextSha256": "4fc3440d9b785049911d3274d17ec2feddcb93efa90d7285de7446b4e3e52eaf"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 69,
+            "rawTextSha256": "ab445b883dcd6dc02b1ab818ea19cfeb02bc31ccf3483cfd101febe37aeb7c66"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 7,
+            "rawTextSha256": "7e5838f5c6201e1496eb784466e63ecd3ac58428f92bed3fabbed444a7a3a0d8"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "45+5",
+            "side": "away",
+            "player": 16,
+            "rawTextSha256": "42df579f6098977b15429c4d2d5281bceb2ca4a34ab5e3901c1e9416a86da222"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "62",
+            "side": "home",
+            "player": 4,
+            "rawTextSha256": "53a471b8422d47fb8e66205743156eab579b3009f1a8d62defe28a1702fa3039"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "62",
+            "side": "home",
+            "player": 19,
+            "rawTextSha256": "f9e6b515aef6b6852fa0dc357eb252fdf016ceb6f7550516d7e48ef802c3d592"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "62",
+            "side": "home",
+            "player": 9,
+            "rawTextSha256": "1ce8a91155c5bc023f115ef8766c2826721fe5ead197f8ca33370d342f674220"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "62",
+            "side": "home",
+            "player": 90,
+            "rawTextSha256": "7fb1c0922e6a42fd4cbc3dff60389c3067a6e74b859503699554c0e0d8019b01"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "72",
+            "side": "away",
+            "player": 41,
+            "rawTextSha256": "0233db378e1e50cec646d6268806c00f234d6391e1d7f644bc6ab1a001df0340"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "72",
+            "side": "away",
+            "player": 17,
+            "rawTextSha256": "d3dac2c5e75f27729fb3efbd0ff29e33a2556410aaae8085ded2f6048be06595"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "77",
+            "side": "home",
+            "player": 8,
+            "rawTextSha256": "00b0aadcae9e5500c42e0abe2581a925dc230973ab78f75e45b28f1ce871eb76"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 25,
+            "page": 2,
+            "table": 1,
+            "row": 15,
+            "minuteRaw": "77",
+            "side": "home",
+            "player": 7,
+            "rawTextSha256": "3ee3d277efcfc4fb6e42775abbbda36f79a2138cc7d14600ee31bd744889ad29"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 26,
+            "page": 2,
+            "table": 1,
+            "row": 16,
+            "minuteRaw": "77",
+            "side": "away",
+            "player": 3,
+            "rawTextSha256": "02df30c75189baace2af071d49f2d5f5405cd9989b0dd13bddc017ebccbc3478"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 27,
+            "page": 2,
+            "table": 1,
+            "row": 17,
+            "minuteRaw": "77",
+            "side": "away",
+            "player": 27,
+            "rawTextSha256": "c824438f6530416663b18907898c5e6d5550e7225728620be84bbbcefec73609"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 28,
+            "page": 2,
+            "table": 1,
+            "row": 18,
+            "minuteRaw": "77",
+            "side": "away",
+            "player": 6,
+            "rawTextSha256": "d4bf84959dc9fbd8e0570cbbd4142fc264397318ea82796f05490d4c801ea7d5"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 29,
+            "page": 2,
+            "table": 1,
+            "row": 19,
+            "minuteRaw": "77",
+            "side": "away",
+            "player": 19,
+            "rawTextSha256": "564c14dbf5068e3fb414150cba72f9f9b98819b48fb44a2b3c2fc3ec39fc09f2"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 30,
+            "page": 2,
+            "table": 1,
+            "row": 20,
+            "minuteRaw": "81",
+            "side": "home",
+            "player": 26,
+            "rawTextSha256": "cafb418cfeb3d8a8ffa0501b68505ecb70f1571a6a7e8ce30dfb530a1228818b"
+          },
+          "kind": "unresolved",
+          "evidence": "Goal-like glyph at Marlon 81 minutes is not corroborated by the player goal annotation or the printed score. The document does not explain its semantics; do not label it as a goal or a cancelled goal."
+        },
+        {
+          "locator": {
+            "order": 31,
+            "page": 2,
+            "table": 1,
+            "row": 21,
+            "minuteRaw": "81",
+            "side": "away",
+            "player": 13,
+            "rawTextSha256": "5a8a40aabc2b4ff245e5ba9a8dfed6f3616eaaa873efe27763095c53cb350ef1"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 32,
+            "page": 2,
+            "table": 1,
+            "row": 22,
+            "minuteRaw": "89",
+            "side": "home",
+            "player": 40,
+            "rawTextSha256": "066867e4bb1f6e0997fd3c608248410d6833ce00e86f2e8c634bbc2390fdc85b"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 33,
+            "page": 2,
+            "table": 1,
+            "row": 23,
+            "minuteRaw": "89",
+            "side": "home",
+            "player": 32,
+            "rawTextSha256": "f74cfaca8e221a853096311dc92ef8244657a9b1c7b0137a4f93d643943d3518"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 34,
+            "page": 2,
+            "table": 1,
+            "row": 24,
+            "minuteRaw": "91",
+            "side": "away",
+            "player": 14,
+            "rawTextSha256": "8c557ead73f33a5f65180a565afc8e2c23ad834df8f422bb3ed571263d10f1b4"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 35,
+            "page": 2,
+            "table": 1,
+            "row": 25,
+            "minuteRaw": "91",
+            "side": "away",
+            "player": 16,
+            "rawTextSha256": "5ff0e979c73c30fdcf5ba4b2e7ad5910a1426107644c5d1c089fc959eb5cd674"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 36,
+            "page": 2,
+            "table": 1,
+            "row": 26,
+            "minuteRaw": "90+3",
+            "side": "home",
+            "player": 26,
+            "rawTextSha256": "14c4fe177db414c492b869e960b6b92d7a0ac82d0349212312c5c0ecd757f4c5"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 37,
+            "page": 2,
+            "table": 1,
+            "row": 27,
+            "minuteRaw": "94",
+            "side": "away",
+            "player": 5,
+            "rawTextSha256": "31df1e799c1c766a31370279b8b82b1e59b56c237c71c521bed3b67643b5f4b4"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 38,
+            "page": 2,
+            "table": 1,
+            "row": 28,
+            "minuteRaw": "90+5",
+            "side": "home",
+            "player": 26,
+            "rawTextSha256": "0afbd7c1035741c9de04073c0f600b6814a6496ba5c153b9d1089d51ba1b1fcf"
+          },
+          "kind": "goal",
+          "evidence": "Ball glyph visually inspected in this non-shootout event row and corroborated by the player's event annotation on report page 1."
+        },
+        {
+          "locator": {
+            "order": 39,
+            "page": 2,
+            "table": 1,
+            "row": 29,
+            "minuteRaw": "100",
+            "side": "home",
+            "player": 16,
+            "rawTextSha256": "e0620bcc414b8c7abedf86deaea9b4b96bfca7ffc580eaed727fc2b3a8128c8d"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 40,
+            "page": 2,
+            "table": 1,
+            "row": 30,
+            "minuteRaw": "100",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "f71933c5956f017243b4f64c5c5dc954f419ad5460bc8771b7721605462ccd70"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 41,
+            "page": 2,
+            "table": 1,
+            "row": 31,
+            "minuteRaw": "100",
+            "side": "home",
+            "player": 42,
+            "rawTextSha256": "db4928707cc5aaf4c168188d8404176dafb375a9feb923be95616e1aea48ab48"
+          },
+          "kind": "on",
+          "evidence": "Blue upward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 42,
+            "page": 2,
+            "table": 1,
+            "row": 32,
+            "minuteRaw": "100",
+            "side": "home",
+            "player": 64,
+            "rawTextSha256": "4b3ce1efa9a06105561fdc215dd6dcb24aecc9b046aaa648fa1f70f7dcdfab94"
+          },
+          "kind": "off",
+          "evidence": "Red downward arrow visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 43,
+            "page": 2,
+            "table": 1,
+            "row": 33,
+            "minuteRaw": "90+11",
+            "side": "away",
+            "player": 69,
+            "rawTextSha256": "51d4b4cc597476c1d3383bf1093af5eea38a80613cbd44ccb6d43dfd330862f1"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 44,
+            "page": 2,
+            "table": 1,
+            "row": 34,
+            "minuteRaw": "109",
+            "side": "away",
+            "player": 99,
+            "rawTextSha256": "ed9c305576e5ad64287a6477215d0ec983fdc1ea42c3729bec1ce5605ac9ee8b"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 45,
+            "page": 2,
+            "table": 1,
+            "row": 35,
+            "minuteRaw": "111",
+            "side": "home",
+            "player": 40,
+            "rawTextSha256": "391bddba39e859ecc9c54f7bb6a1d9bb4d2fa1cb92df2cfd96fdc78cb7e41fee"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangle visually inspected in this event row."
+        }
+      ]
+    }
+  ]
+}

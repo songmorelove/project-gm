@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import {loginOriginStatus} from '@/application/login-origin.server';
 import { requestWorkspaceOptions } from '@/application/request-workspace.server';
 import { AuthenticationRequiredError, AuthorizationDeniedError } from "@/application/authorization";
 import { masterTacticsApplication } from "@/application/server-application";
@@ -8,7 +9,7 @@ import { TacticConflictError, TacticValidationError } from "@/application/master
 export const dynamic = "force-dynamic";
 function json(body: unknown, status = 200) { return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } }); }
 async function handle(request: NextRequest, write: boolean) {
-  if (write && request.headers.get("origin") !== new URL(request.url).origin) return json({ ok: false }, 403);
+  if(write){const status=loginOriginStatus(request);if(status!==200)return json({ok:false},status);}
   try {
     const app = await masterTacticsApplication(request.cookies.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value,requestWorkspaceOptions(request));
     if (!write) return json({ tactics: await app.read(), canWrite: app.canWrite });

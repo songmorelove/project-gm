@@ -1,0 +1,32 @@
+{
+  "status": "HEADER_EVIDENCE_ONLY_NOT_IDENTITY_APPROVAL",
+  "reviewedOn": "2026-09-29",
+  "scope": "Match report page 1: printed match number, date, kickoff, home/away, venue and score. No new player identity review or event reclassification.",
+  "canImport": false,
+  "entries": [
+    {
+      "folder": "round1-card-29",
+      "candidatePrivateMatchId": "MCH_ENG008_001",
+      "reportSha256": "420b520f2412b0fc20b9a2e09df8f14de263a990e26b31df5bed5170cf285b9c",
+      "facts": {"season":"2026/27","tournament":226,"sourceMatchNumber":6,"date":"2026-09-06","kickoff":"18:00","venue":"NT STADIUM","home":"Police Tero FC","away":"MUANG LOEI UNITED","homeScore":1,"awayScore":0}
+    },
+    {
+      "folder": "round2-card-26",
+      "candidatePrivateMatchId": "MCH_ENG008_002",
+      "reportSha256": "7aab4578447019729f228faf8dc7764646e91c63eb727ba8e2b4bc665b44f698",
+      "facts": {"season":"2026/27","tournament":226,"sourceMatchNumber":10,"date":"2026-09-11","kickoff":"19:00","venue":"Nong Prue Stadium","home":"PATTAYA UNITED","away":"Police Tero FC","homeScore":0,"awayScore":3}
+    },
+    {
+      "folder": "round3-card-16",
+      "candidatePrivateMatchId": "MCH_ENG008_003",
+      "reportSha256": "d4f95d86d047c0f4d60653ae14105457ecd31b348c95c1035ba6bd07c2ffa24f",
+      "facts": {"season":"2026/27","tournament":226,"sourceMatchNumber":20,"date":"2026-09-15","kickoff":"18:30","venue":"NT STADIUM","home":"Police Tero FC","away":"SONGKHLA FC","homeScore":0,"awayScore":3}
+    },
+    {
+      "folder": "match-29",
+      "candidatePrivateMatchId": "MCH_ENG008_004",
+      "reportSha256": "440ecc727c64619010afc0a193ce433e075d555f218b84752582934719b89ded",
+      "facts": {"season":"2026/27","tournament":226,"sourceMatchNumber":29,"date":"2026-09-19","kickoff":"18:00","venue":"Khonkaen Stadium","home":"Khon Kaen United","away":"Police Tero FC","homeScore":2,"awayScore":0}
+    }
+  ]
+}

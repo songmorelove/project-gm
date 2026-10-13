@@ -2,8 +2,9 @@
 export const productModules = [
  {id:'home',label:'Home',href:'/home',dev:true},
  {id:'squad',label:'Squad',href:'/#squad'},
- {id:'planner',label:'Squad Planner',href:'/squad-planner'},
  {id:'tactics',label:'Tactics',href:'/tactics'},
+ {id:'opposition',label:'Opposition Report',href:'/#opposition'},
+ {id:'planner',label:'Squad Planner',href:'/squad-planner'},
  {id:'staff',label:'Staff',href:'/staff',dev:true},
  {id:'training',label:'Training',href:'/training'},
  {id:'medical',label:'Medical Center',href:'/medical',dev:true},
@@ -15,11 +16,35 @@ export const productModules = [
  {id:'development',label:'Development Center',href:'/development',dev:true},
 ] as const;
 export type ProductModuleId=typeof productModules[number]['id'];
+type NavigationGroup={label:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
+// Presentation navigation only: parked URLs, permissions and domain data stay unchanged.
+export const navigationGroups:readonly NavigationGroup[]=[
+ {label:'Squad',primary:'squad',members:['squad']},
+ {label:'Tactics',primary:'tactics',members:['tactics']},
+ {label:'Opposition Report',primary:'opposition',members:['opposition']},
+ {label:'Matchday',primary:'schedule',members:['schedule','competitions']},
+];
+const parkedNavigationGroups:readonly NavigationGroup[]=[
+ {label:'Home',primary:'home',members:['home']},
+ {label:'Recruitment',primary:'recruitment',members:['planner','scouting','recruitment']},
+ {label:'Performance',primary:'training',members:['training','medical','development']},
+ {label:'Club',primary:'staff',members:['staff','finances']},
+];
+export function navigationGroupForModule(current:ProductModuleId):NavigationGroup {
+ return navigationGroups.find(g=>g.members.includes(current))
+  ??parkedNavigationGroups.find(g=>g.members.includes(current))
+  ??{label:productModules.find(m=>m.id===current)?.label??current,primary:current,members:[current]};
+}
+export function usesMatchdayHubNavigation(location:string):boolean {
+ const u=new URL(location||'/', 'http://local.invalid');
+ return u.pathname==='/'&&['#calendar','#fixtures','#competitions'].includes(u.hash);
+}
 export function activeProductModule(location:string):ProductModuleId {
  const u=new URL(location||'/', 'http://local.invalid');
  if(u.pathname==='/squad-planner'||u.hash==='#squad-planner'||u.hash==='#squad-depth')return 'planner';
  if(u.pathname==='/scouting')return u.searchParams.get('view')==='Pipeline'||u.searchParams.get('view')==='Recruitment'?'recruitment':'scouting';
- if(u.pathname.startsWith('/matches/')||u.pathname==='/opponents'||u.pathname.startsWith('/schedule')||['#calendar','#fixtures'].includes(u.hash))return 'schedule';
+ if(u.pathname==='/opponents'||u.hash==='#opposition')return 'opposition';
+ if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||['#calendar','#fixtures'].includes(u.hash))return 'schedule';
  if(u.hash==='#competitions')return 'competitions';
  if(u.hash==='#tactics')return 'tactics';
  return productModules.find(m=>m.href===u.pathname)?.id??'squad';

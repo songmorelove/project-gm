@@ -1,0 +1,37 @@
+{
+  "status": "PASSED_ROLLBACK_ONLY",
+  "observedAt": "2026-10-04T19:44:27.630Z",
+  "target": "fkfzuvuiqlvioamcnyqe",
+  "manifestHash": "1102c98bc4b9aca1bbf1ba43f3cae0addcfd9b61572ced9f30731b60fbb5a5bf",
+  "eventId": "EVT_PIPE03_20261005_0001",
+  "sourceReference": "[\"thaileague\",\"2026/27\",226,3]",
+  "durableWrites": false,
+  "synthetic": true,
+  "failurePoints": [1, 2, 3, 4, 5, 15, 25, 26],
+  "checks": [
+    "default correction dry-run and original replay retain the committed baseline",
+    "eight failures cover both retirements, both inserts, first/middle/last performance and final link; no partial correction",
+    "either stale token is rejected without changing the current publication",
+    "simulated lost savepoint acknowledgement yields an exact receipt; external observer never sees synthetic revision 2",
+    "revision 2 rebuilds 21 histories; original JSON and historical receipt remain valid; duplicate and out-of-order retries cannot add/revert stats",
+    "existing authorized reader sees only revision 2 and 21 histories; unrelated user sees zero, with no access changes",
+    "synthetic event-first/late-report flow retains one event revision; failed final link rolls back histories and retry attaches exactly once",
+    "outer rollback restores all project table contents; original receipt is current and no synthetic revision remains"
+  ],
+  "tablesUnchanged": 72,
+  "lateReport": {
+    "eventId": "EVT_SYNTHETIC_P3_LATE_20261005",
+    "eventRevision": 1,
+    "reportRevision": 1,
+    "performanceCount": 21,
+    "retained": false
+  },
+  "baselinePerformanceCount": 21,
+  "authorizedCurrentPerformanceCount": 21,
+  "unrelatedUserPerformanceCount": 0,
+  "baselineRevision": 1,
+  "syntheticRevision": 2,
+  "retainedSyntheticRevisions": 0,
+  "beforeFingerprint": "8bf0043a49a0528265a622a4eb6b68d4bc1f3fc4542b258742524fe8e2aebd48",
+  "afterFingerprint": "8bf0043a49a0528265a622a4eb6b68d4bc1f3fc4542b258742524fe8e2aebd48"
+}

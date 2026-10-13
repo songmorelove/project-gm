@@ -1,0 +1,7 @@
+.tablet-orientation-hint{display:none}
+@media (min-width:600px) and (max-width:1100px) and (orientation:portrait){
+ .tablet-orientation-hint{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 32px);padding:12px 14px;border:1px solid var(--gm-line);border-radius:10px;background:var(--gm-surface);color:var(--gm-text);box-shadow:0 4px 20px #10243b18;font-size:13px}
+ .tablet-orientation-hint small{display:block;font-size:11px;color:var(--gm-muted);margin-top:3px}
+ .tablet-orientation-hint button{display:grid;place-items:center;min-width:44px;min-height:44px;border:0;border-radius:6px;background:transparent;color:inherit;cursor:pointer}
+ .tablet-orientation-hint button:focus-visible{outline:2px solid var(--gm-accent);outline-offset:2px}
+}

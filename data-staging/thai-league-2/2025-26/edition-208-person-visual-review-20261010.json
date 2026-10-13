@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "status": "HISTORICAL_PERSON_VISUAL_REVIEW_NOT_APPROVAL",
+  "reviewId": "PIPE03_E208_PERSON_EVIDENCE_20261010",
+  "reviewedOn": "2026-10-10",
+  "reviewedAt": "2026-10-10T09:50:17.000Z",
+  "personInventory": {
+    "rows": 75,
+    "sha256": "2d8ff2f541101ce9201069c205fbc7f7f59bc1db6d81513c6a1703c1e4506a33"
+  },
+  "canImport": false,
+  "visualReview": {
+    "historicalPages": [
+      {
+        "providerMatchId": 37039,
+        "pages": [
+          1
+        ]
+      },
+      {
+        "providerMatchId": 37038,
+        "pages": [
+          1
+        ]
+      },
+      {
+        "providerMatchId": 37037,
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "currentPages": [
+      "tero6-en:1",
+      "tero6-th:1",
+      "match35-en:1"
+    ],
+    "scope": "Six freshly rendered pages inspected for the five selected person candidates only; no new whole-document event review."
+  },
+  "inputs": {
+    "identity": {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-identity-dry-run-batch02.json",
+      "sha256": "d3bdb7cf02078997ed5fec032a596ca9d5993b4d551fa91df0e31957e4379eb7"
+    },
+    "observation": {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-person-observation-20261010.json",
+      "sha256": "3c5eb3d4f52ba9a84afa2e97b5eb75b56e72f7ef213772aa5a6134953de8a867"
+    },
+    "publication": {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-person-publication-observation-20261010.json",
+      "sha256": "2446080ab82b8c737aa6ff654c34d6f28be23eb734d927a9bb07305b6dfff3fa"
+    },
+    "receipt": {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-event-commit-receipt-20261010.json",
+      "sha256": "9f6efa16cb8f03ebb11d33496b624843b9b37667cde97e0dd7431fd09a0fbc80"
+    },
+    "crosswalk": {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-event-crosswalk-preview-20261010.json",
+      "sha256": "5251742554093a2f52a7d6627b71f5d835703dce20c9cbde8515c43210a1a1fb"
+    },
+    "nextEnglish": {
+      "path": "data-staging/thai-league-2/2026-27/next-selection-dob-observations.json",
+      "sha256": "4b78248fb8bef36f61f1ffd72eeb53841112bf1cbb20e9be89f41cd513e6c5bc"
+    },
+    "nextThai": {
+      "path": "data-staging/thai-league-2/2026-27/next-selection-local-observations.json",
+      "sha256": "98be5db5b382a72812b8fb5d5990eff1e095e549ba4eb3cfc3f8ec12de64074b"
+    },
+    "match35English": {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-1/identity-observations.json",
+      "sha256": "da419fbe5afd412cd5811eb1b968718d59fad859d920c0963a93b95496a17680"
+    }
+  },
+  "referenceDocuments": [
+    {
+      "key": "tero6-en",
+      "inputKey": "nextEnglish",
+      "sourceReference": [
+        "thaileague",
+        "2026/27",
+        226,
+        6
+      ],
+      "path": "data-staging/thai-league-2/2026-27/round1-card-29/starting-list-en.pdf",
+      "date": "2026-09-06",
+      "home": "Police Tero FC",
+      "away": "MUANG LOEI UNITED",
+      "sha256": "4bbebf002fc50524861bb54f8d7dd6c2ed82b46712719bc98304055be2c2bfc0",
+      "pagesVisuallyReviewed": [
+        1
+      ]
+    },
+    {
+      "key": "match35-en",
+      "inputKey": "match35English",
+      "sourceReference": [
+        "thaileague",
+        "2026/27",
+        226,
+        35
+      ],
+      "path": "data-staging/thai-league-2/2026-27/round4-card-1/starting-list-en.pdf",
+      "date": "2026-09-20",
+      "home": "PATTAYA UNITED",
+      "away": "Phrae United",
+      "sha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "pagesVisuallyReviewed": [
+        1
+      ]
+    },
+    {
+      "key": "tero6-th",
+      "inputKey": "nextThai",
+      "sourceReference": [
+        "thaileague",
+        "2026/27",
+        226,
+        6
+      ],
+      "path": "data-staging/thai-league-2/2026-27/round1-card-29/starting-list-th.pdf",
+      "date": "2026-09-06",
+      "home": "Police Tero FC",
+      "away": "MUANG LOEI UNITED",
+      "sha256": "4a5528fe4074fda2cc31e3be5a577fdc59115ff75dbb7f3f793e57c581c06411",
+      "pagesVisuallyReviewed": [
+        1
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",8]",
+      "historicalRowSha256": "dead3fa9f9425044f49970b56df9d6f53810540a4596d175f0374bf3693fb993",
+      "candidatePlayerId": "PLY_000018",
+      "canonicalRecordSha256": "4876df7c91d03f763cca606baa48403e1b00da21bf5ad021c9055599b0d9bc9e",
+      "currentDocumentKey": "tero6-en",
+      "currentSide": "home",
+      "currentShirtNumber": 8,
+      "localDocumentKey": "tero6-th",
+      "localNameAsReviewed": "ธีรภัทร แก้วผึ่ง",
+      "outcome": "CORROBORATED_CANDIDATE_NOT_APPROVAL",
+      "notes": [
+        "Same full name and DOB across official dated starting lists; current published canonical performance corroborates the candidate. Different club and shirt facts are retained, no transfer date inferred."
+      ]
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",89]",
+      "historicalRowSha256": "eb1aa0593e53205f90e6198957c76f4dfe4000b0ebe44ad6c37981230e3b89f6",
+      "candidatePlayerId": "PLY_000041",
+      "canonicalRecordSha256": "5f76862cc78bbc7ca71e1527ac68dcf3852f2b81cefa177d6528c455a660669f",
+      "currentDocumentKey": "match35-en",
+      "currentSide": "home",
+      "currentShirtNumber": 7,
+      "outcome": "CORROBORATED_CANDIDATE_NOT_APPROVAL",
+      "notes": [
+        "Same full name and DOB across official dated starting lists; current published canonical performance corroborates the candidate. Different club and shirt facts are retained, no transfer date inferred."
+      ]
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",24]",
+      "historicalRowSha256": "9fb53661605c52a6d879601ddedec0967c45f91ed8fc7a57451f53067c016d8e",
+      "candidatePlayerId": "PLY_000013",
+      "canonicalRecordSha256": "15b11948f56bcddb594b725da431d407df460cce64fb0793246f023aa43353cd",
+      "currentDocumentKey": "tero6-en",
+      "currentSide": "home",
+      "currentShirtNumber": 24,
+      "localDocumentKey": "tero6-th",
+      "localNameAsReviewed": "พัชรพล อินทนี",
+      "outcome": "HOLD_CANONICAL_NAME_VARIANT",
+      "notes": [
+        "Historical and current documents agree on PATCHARAPOL INTANEE and DOB; canonical record says Patcharapol Inthanee.",
+        "Current Thai row is additional document evidence, not an approved canonical alias. No published PLY_000013 performance in the two inspected reports."
+      ]
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",2]",
+      "historicalRowSha256": "bc97b0d9a5e1b45a8cc838ce569ad247400781448413070a4e63ea9d4230201c",
+      "candidatePlayerId": "PLY_000046",
+      "canonicalRecordSha256": "87ee92f46a3790b32546fd775becd44e65ce78c07bdf4fb9b9bd894911c99c24",
+      "currentDocumentKey": "match35-en",
+      "currentSide": "home",
+      "currentShirtNumber": 39,
+      "outcome": "CORROBORATED_CANDIDATE_NOT_APPROVAL",
+      "notes": [
+        "Same full name and DOB across official dated starting lists; current published canonical performance corroborates the candidate. Different club and shirt facts are retained, no transfer date inferred."
+      ]
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",10]",
+      "historicalRowSha256": "5a88fd67cb2acd55af75fd51628cf6fbb193cf3c6ec39e38e14dbdf85559d005",
+      "candidatePlayerId": "PLY_000035",
+      "canonicalRecordSha256": "cc7d91ecc47eaa068b745255e9bb742e77bb9e2e62e0f7d3d2683f0c461bf418",
+      "currentDocumentKey": "match35-en",
+      "currentSide": "away",
+      "currentShirtNumber": 7,
+      "outcome": "CORROBORATED_CANDIDATE_NOT_APPROVAL",
+      "notes": [
+        "Historical raw trailing A is a separate ASEAN marker in the visual legend, not a surname or captain marker.",
+        "Same full name and DOB across official dated starting lists; current published canonical performance corroborates the candidate. Different club and shirt are retained, no transfer inferred."
+      ]
+    }
+  ]
+}

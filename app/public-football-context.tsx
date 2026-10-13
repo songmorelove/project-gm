@@ -1,0 +1,74 @@
+"use client";
+
+import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {observeWorkspaceLocation} from '../application/workspace-location';
+import {useCoachingConfirm} from './coaching-confirm';
+import {publicClubs,publicSeasons,readPublicFootballContext,publicFootballUrl,publicFootballHref,DEFAULT_PUBLIC_CLUB_ID,DEFAULT_PUBLIC_SEASON} from '../application/public-football-context';
+import './public-football-context.css';
+
+type ViewingContext={
+ ready:boolean;
+ selection:ReturnType<typeof readPublicFootballContext>;
+ href:(target:string)=>string;
+ change:(update:{clubId?:string;season?:string})=>void;
+};
+const Context=createContext<ViewingContext|null>(null);
+export const usePublicFootballContext=()=>useContext(Context);
+
+// Public football context is URL-only. It never changes membership cookies,
+// workspace headers, credentials, or the authorization context for API readers.
+export function PublicFootballProvider({children}:{children:ReactNode}){
+ const [location,setLocation]=useState<string|null>(null);
+ const {confirm,cancel,dialog}=useCoachingConfirm({temporary:true,title:'Switch team or season?',confirmLabel:'Switch and start again',cancelLabel:'Keep this practice'});
+ const changeRequest=useRef(0),mounted=useRef(false);
+ useEffect(()=>{
+  mounted.current=true;
+  let previous:string|null=null;
+  const stop=observeWorkspaceLocation(next=>{
+   if(next!==previous){previous=next;changeRequest.current++;cancel();}
+   setLocation(next);
+  });
+  return()=>{mounted.current=false;cancel();stop();};
+ },[cancel]);
+ const selection=useMemo(()=>readPublicFootballContext(new URL(location??'/','http://public-context.local')),[location]);
+ const href=useCallback((target:string)=>publicFootballHref(target,new URL(location??'/','http://public-context.local')),[location]);
+ const change=useCallback(async(update:{clubId?:string;season?:string})=>{
+  const origin=window.location.href;
+  const next=publicFootballUrl(origin,{mainClubId:update.clubId,season:update.season});
+  const request=++changeRequest.current;
+  cancel();
+  if(next.href===origin)return;
+  const editing=window.location.pathname==='/tactics'||window.location.hash==='#tactics';
+  const destination=readPublicFootballContext(next);
+  if(editing&&!await confirm(`Switch to ${destination.club?.name??'the selected team'} · ${destination.season}? This ends your current practice and checks for the latest available XI.`))return;
+  // A pending dialog must never send the user back to a page/context they left.
+  if(!mounted.current||request!==changeRequest.current||window.location.href!==origin)return;
+  history.pushState(null,'',next);
+  window.dispatchEvent(new Event('gm-navigation'));
+ },[confirm,cancel]);
+ return <Context.Provider value={{ready:location!==null,selection,href,change}}>{children}{dialog}</Context.Provider>;
+}
+
+export function PublicClubSwitcher(){
+ const context=usePublicFootballContext();
+ if(!context)return null;
+ const {selection,change,ready}=context;
+ return <section className="gm-viewing-controls" aria-label="Football viewing context">
+  <label><span>Main club</span><select aria-label="Main club" disabled={!ready} value={ready?selection.club?.id??'':''} onChange={event=>change({clubId:event.target.value})}>
+   {(!ready||!selection.club)&&<option value="" disabled>{ready?'Choose a club':'Loading club…'}</option>}
+   {publicClubs.map(club=><option key={club.id} value={club.id}>{club.name}</option>)}
+  </select></label>
+  <label><span>Season</span><select aria-label="Viewing season" disabled={!ready} value={selection.season} onChange={event=>change({season:event.target.value})}>
+   {!publicSeasons.some(season=>season.label===selection.season)&&<option value={selection.season} disabled>Season unavailable</option>}
+   {publicSeasons.map(season=><option key={season.label} value={season.label} disabled={!season.available}>{season.label}{season.available?'':' — Not available'}</option>)}
+  </select></label>
+ </section>;
+}
+
+export function PublicContextUnavailable({title='Football data',message}:{title?:string;message?:string}){
+ const context=usePublicFootballContext();
+ const invalid=context?.selection.error;
+ return <section className="gm-public-empty" aria-label={title}><h1>{title}</h1><p>{message??(invalid==='unknown-club'?'This club is not available.':'Data is not available for this season yet.')}</p>
+  {invalid&&<button type="button" onClick={()=>context?.change(invalid==='unknown-club'?{clubId:DEFAULT_PUBLIC_CLUB_ID}:{season:DEFAULT_PUBLIC_SEASON})}>{invalid==='unknown-club'?'View Police Tero FC':'View 2026/27'}</button>}
+ </section>;
+}

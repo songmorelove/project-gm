@@ -1,0 +1,397 @@
+{
+  "status": "REVIEWED_FOR_ROLLBACK_REHEARSAL_ONLY",
+  "canImport": false,
+  "reviewedOn": "2026-09-30",
+  "reviewReference": "PIPE03_NEXT4_EXISTING_IDENTITIES_20260930",
+  "review": "Explicit 37-player review: exact documented name or pre-existing reviewed alias, exact known canonical DOB, same club and season reference. Four starting-list PDFs inspected on all eight pages. Shirt differences retained, not used as identity. No new people, no DOB enrichment, no fuzzy matching.",
+  "inventoryHash": "2d8ff2f541101ce9201069c205fbc7f7f59bc1db6d81513c6a1703c1e4506a33",
+  "documentsHash": "5a2b96d91ba3195d67c152a28897e49765c775ad210ce3fa2fe312fd843c6d04",
+  "entries": [
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "SATTAWAS LEELA",
+      "dateOfBirth": "2003-02-17",
+      "canonicalPlayerId": "PLY_000017",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "e11f521b2e86f8610645eff839b95a33884862102d98a3fa70347a3d8ea5b538"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "KEI SANO",
+      "dateOfBirth": "1992-04-03",
+      "canonicalPlayerId": "PLY_000024",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "ea7fd58bb33f54f6da0f845900da3b7957cfcbb7a0fc4a86edc108f4f7432f34"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "THANAKORN SINGKHOKKRUAD",
+      "dateOfBirth": "2003-02-24",
+      "canonicalPlayerId": "PLY_000010",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "3f0673fe07549ee92cb7a9072738bc63129fa7d1a351d464bd0e4c111b00b4aa"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "ANIPONG KIJKAM",
+      "dateOfBirth": "1999-09-06",
+      "canonicalPlayerId": "PLY_000001",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "ea9fa43da1340c3f31e785ca6ae61239cd5caa0bcae28637c1cd33dab902d0ec"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "SIRAWAT KAEWMANEEWAN",
+      "dateOfBirth": "2005-11-03",
+      "canonicalPlayerId": "PLY_000025",
+      "reviewedAliases": [
+        "Title",
+        "ศิรวัฒน์ แก้วมณีวรรณ"
+      ],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "0b53f7c4dd1de67c760b5d86445c0b40bc5a8091e6b07db1712b909a31d517c4"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "EAKAPHAT JAENOODUANG",
+      "dateOfBirth": "2006-04-09",
+      "canonicalPlayerId": "PLY_000012",
+      "reviewedAliases": [
+        "Sunday"
+      ],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "b22be8a52b29060c63cd4e1fd10ebe8635d0f17839d8ab1f536f06255bbb7cbd"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "THANACHAI NATHANAKOOL",
+      "dateOfBirth": "2003-01-19",
+      "canonicalPlayerId": "PLY_000004",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "882b1bac1db5e4a845e13c34772fd1bb7447e1438e046241e6a9e85d2562e3eb"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "SPHON NOIWONG",
+      "dateOfBirth": "2005-09-07",
+      "canonicalPlayerId": "PLY_000011",
+      "reviewedAliases": [
+        "Sphon Noiwong",
+        "สพล น้อยวงษ์"
+      ],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "b022a810215a2f3cfc774492ec036736095a04f26ea5ec135a167f84c86d04fc"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "THEERAPAT KAEWPHUNG",
+      "dateOfBirth": "2000-12-26",
+      "canonicalPlayerId": "PLY_000018",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "97c177a8c05432c589fa3bbeab4be7a9baea50909aece255760c86d7139b13cb"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "THANAKRIT TONDEE",
+      "dateOfBirth": "2007-11-02",
+      "canonicalPlayerId": "PLY_000030",
+      "reviewedAliases": [
+        "Thanakrit Thondee",
+        "ธนกฤต ทนดี"
+      ],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "8b0945ff12d69aeedcaf418839b0dad2d543f12ad6668c20f40ef53f3d379d20"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "Nakarin Woochueku",
+      "dateOfBirth": "2005-04-14",
+      "canonicalPlayerId": "PLY_000019",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "04342adb0635c88a6435318bb67057be8f5ffc6266b15372cedd743903c67112"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "SURIYA MAHASARN",
+      "dateOfBirth": "2006-10-17",
+      "canonicalPlayerId": "PLY_000003",
+      "reviewedAliases": [
+        "สุริยา มหาศาล"
+      ],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "34e4a7c8f293263f213bc15d3da423a8b20d6d173201fb650a71a1b0dfd2b618"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "VARUTH WONGSOMSAK",
+      "dateOfBirth": "1999-06-23",
+      "canonicalPlayerId": "PLY_000039",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "7533e724437633e9e47453dc747f3407db3fc61bd5b788027e9fb8138dceb799"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "PHARANYU UPALA",
+      "dateOfBirth": "1991-06-19",
+      "canonicalPlayerId": "PLY_000047",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "ba0d52cb43b7171d946dc2176d3ff5e18bfdff3b74836c706c7176120c856473"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+      "dateOfBirth": "1990-12-09",
+      "canonicalPlayerId": "PLY_000031",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "d6d17056144b56193e8b74137b3b628c9a482a93d18b566d104192bb4d88af16"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "MERITAN SHABANI",
+      "dateOfBirth": "1999-03-15",
+      "canonicalPlayerId": "PLY_000032",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "78097d1c3532a05c3ea05e9c0313539b6ee943462283ec92222700a1fe680ac1"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "NOPPANON KOTCHPALAYUK",
+      "dateOfBirth": "1991-08-02",
+      "canonicalPlayerId": "PLY_000043",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "b562dfe03d63bca588dda35db826859f8520082ea3ded72bd3d1eba2f2af0606"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "SOMKID CHAMNARNSILP",
+      "dateOfBirth": "1993-01-07",
+      "canonicalPlayerId": "PLY_000044",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "2beb729e35bcc7b8f26a07f0a85905ceb87cd968a041a9c976119a827b711b05"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "SUPRAVEE MIPRATHANG",
+      "dateOfBirth": "1996-07-19",
+      "canonicalPlayerId": "PLY_000046",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "0c1834b04a96a87a901fa360359b65ccbdaaa98802fb15f18079b2bc92073949"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "TIAGO OLIVEIRA DE SOUZA",
+      "dateOfBirth": "1988-02-05",
+      "canonicalPlayerId": "PLY_000033",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "b4961ee486c45081b4cd7ab8f1c134a4e951e87ad555256b5a2420a840dcad0d"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "ANDRE LUIS LEITE",
+      "dateOfBirth": "1986-02-19",
+      "canonicalPlayerId": "PLY_000034",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_IDENTITY_IMPORT",
+      "referenceEvidenceHash": "b276b56a8f19435f60f18d7220d0331b86f18e428356e054ff91b16a59668c17"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "APHIWAT HANCHAI",
+      "dateOfBirth": "1999-03-01",
+      "canonicalPlayerId": "PLY_000057",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "de1fec800f9af3a51f8c064c55d6b41baf729da9983f1cb0b2919c2952aaed3f"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "YOTSAKORN NATTHASIT",
+      "dateOfBirth": "2004-05-29",
+      "canonicalPlayerId": "PLY_000040",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "dba563479ad03d71949546614beadefc89f6b76c5938e227aac510671cf052e3"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "KARN JORATES",
+      "dateOfBirth": "1997-01-09",
+      "canonicalPlayerId": "PLY_000041",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "946420ff812f3de75b609d7f861cc4403e309395b4a98c04b69177b9eca66148"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "RATTAPONG PROMLA",
+      "dateOfBirth": "2006-06-03",
+      "canonicalPlayerId": "PLY_000042",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "c0dbc02d672bd1b7fc3fdacfef428b79b0036d09975f21a677f67112a1a72e1a"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "GORAWIT WONGKRAI",
+      "dateOfBirth": "2004-12-27",
+      "canonicalPlayerId": "PLY_000049",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "9d73d6067cc4466c9bee65c9b75d84c7e3d94e39305f2df84ac6bf73ddd08212"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "THITIKIT SAMERJAI",
+      "dateOfBirth": "2001-11-28",
+      "canonicalPlayerId": "PLY_000050",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "9dc3a9741de1385da407db8e07ae4c1c50ea312c7e82e93c4ff6ee7294764e77"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "JIRAPONG PUNGVIRAVONG",
+      "dateOfBirth": "2006-09-20",
+      "canonicalPlayerId": "PLY_000051",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "637808aa2ef98eda8ce959780a97213000249bd1127f53276f7626cffd70cdf3"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "THAMMAYUT RAKBUN",
+      "dateOfBirth": "1997-03-07",
+      "canonicalPlayerId": "PLY_000052",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "87149568e3b78607a1682fd6d47f84b8276fc4eab44637ce2e54b1fb9b59a0ba"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "JONAH NATAN DUCHOWNY",
+      "dateOfBirth": "2005-06-02",
+      "canonicalPlayerId": "PLY_000053",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "2b901a84aa17a66524569c76bba36064bc2b3b904dff13bf388974bb878f9461"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "NAVAPAN THIANCHAI",
+      "dateOfBirth": "2003-01-27",
+      "canonicalPlayerId": "PLY_000054",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "232e991d89890da232f6ae4e14a4100c8171cd19325917bd1d5b6ba172a5b934"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "NARONGRIT BOONSUK",
+      "dateOfBirth": "1992-06-04",
+      "canonicalPlayerId": "PLY_000045",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "6bab873fce6327f5e042fe09d9f10542314f1eb5a87e9b7b2dcb6af46e701f39"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "TANED BENYAPAD",
+      "dateOfBirth": "1986-01-19",
+      "canonicalPlayerId": "PLY_000055",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "2e52641efeec96d48c248cc21946f9fe9ffacce7fc3147f0499bd5eec38b6a4b"
+    },
+    {
+      "season": "2026/27",
+      "club": "PATTAYA UNITED",
+      "reportedName": "CHANOTHAI KONGMENG",
+      "dateOfBirth": "2006-03-07",
+      "canonicalPlayerId": "PLY_000056",
+      "reviewedAliases": [],
+      "referenceEvidence": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md",
+      "referenceEvidenceHash": "bda5a415827b69846903a601daf1f4ce172152a49c343fe78b0e95241125e9a1"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "SIAM YAPP",
+      "dateOfBirth": "2004-05-27",
+      "canonicalPlayerId": "PLY_000023",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "c402cd68fc48f5735178de206fee5506da94ba01ce90d0d30e03e4d8c01136e6"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "APIDET JANNGAM",
+      "dateOfBirth": "2002-03-10",
+      "canonicalPlayerId": "PLY_000022",
+      "reviewedAliases": [],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "ed01eb103283637f8dbab82dae31ccaf87f84002359dd5d16f818097f3e789d8"
+    },
+    {
+      "season": "2026/27",
+      "club": "Police Tero FC",
+      "reportedName": "APICHON KRAIYAWONG",
+      "dateOfBirth": "2004-04-03",
+      "canonicalPlayerId": "PLY_000014",
+      "reviewedAliases": [
+        "Apichon Kraiyawong",
+        "อภิชน ไกรยะวงษ์"
+      ],
+      "referenceEvidence": "ENG006_SQUAD_PLAYER_V1",
+      "referenceEvidenceHash": "5e0068addfb2c9b048f7802bd731be214e7e6e1614f95c64fd8ee49f7f93c679"
+    }
+  ]
+}

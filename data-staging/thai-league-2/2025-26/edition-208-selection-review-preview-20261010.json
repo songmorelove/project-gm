@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEWED_SELECTIONS_OFFLINE_ONLY",
+  "reviewReference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+  "canImport": false,
+  "canPublish": false,
+  "writesPerformed": 0,
+  "newPlayerAllocations": 0,
+  "databaseWritesAuthorized": false,
+  "commands": [],
+  "canonicalDatabaseBindingsAdded": 0,
+  "evidenceSha256": "f68d64d6bf2b5a740694213ee77ee4379ff3a055e215fc3b34a37ade3f9c6397",
+  "sourceEvidenceAt": {
+    "personAt": "2026-10-10T09:40:40.765753+00:00",
+    "publicationAt": "2026-10-10T09:43:42.83614+00:00",
+    "atomicTogether": false,
+    "personCount": 75,
+    "projectId": "fkfzuvuiqlvioamcnyqe",
+    "candidateOnlyRelations": true
+  },
+  "reviewedBindings": [
+    {
+      "fixtureReference": "[\"thaileague\",\"2025/26\",208,304]",
+      "side": "home",
+      "shirtNumber": 8,
+      "reportedName": "THEERAPAT KAEWPHUNG",
+      "club": "KASETSART FC",
+      "canonicalPlayerId": "PLY_000018",
+      "reviewReference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+      "evidenceSha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65"
+    },
+    {
+      "fixtureReference": "[\"thaileague\",\"2025/26\",208,304]",
+      "side": "home",
+      "shirtNumber": 89,
+      "reportedName": "KARN JORATES",
+      "club": "KASETSART FC",
+      "canonicalPlayerId": "PLY_000041",
+      "reviewReference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+      "evidenceSha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65"
+    },
+    {
+      "fixtureReference": "[\"thaileague\",\"2025/26\",208,305]",
+      "side": "home",
+      "shirtNumber": 2,
+      "reportedName": "SUPRAVEE MIPRATHANG",
+      "club": "BANGKOK FC",
+      "canonicalPlayerId": "PLY_000046",
+      "reviewReference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+      "evidenceSha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6"
+    },
+    {
+      "fixtureReference": "[\"thaileague\",\"2025/26\",208,306]",
+      "side": "home",
+      "shirtNumber": 10,
+      "reportedName": "KENTO NAGASAKI",
+      "club": "NONGBUA PITCHAYA FC",
+      "canonicalPlayerId": "PLY_000035",
+      "reviewReference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+      "evidenceSha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc"
+    }
+  ],
+  "matches": [
+    {
+      "providerMatchId": 37039,
+      "sourceReference": "[\"thaileague\",\"2025/26\",208,304]",
+      "eventId": "EVT_PIPE03_TL208_37039",
+      "privateFixtureId": null,
+      "eventRevisionAsObserved": 1,
+      "eventHashAsObserved": "9a02c1c7a0a4c2ea690734fedfd5a4c99c81b4784016f94fc719c86483a61afb",
+      "reportFingerprint": "d307e5a1b55653fc85ad4f8f795bfedea90d7f7ca63af599d3c7a27a992f3d8f",
+      "reportDatabaseRevision": null,
+      "localProjectionRevision": 1,
+      "status": "BLOCKED_UNRESOLVED_SELECTION_IDENTITIES",
+      "canPublish": false,
+      "selectionCount": 45,
+      "reviewedSelectionCount": 2,
+      "unresolvedSelectionCount": 43,
+      "sourceEventCount": 19,
+      "draftPerformances": [
+        {
+          "fixtureReference": "[\"thaileague\",\"2025/26\",208,304]",
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",8]",
+          "canonicalPlayerId": "PLY_000018",
+          "club": "KASETSART FC",
+          "name": "THEERAPAT KAEWPHUNG",
+          "shirtNumber": 8,
+          "starter": true,
+          "appeared": true,
+          "goals": 0,
+          "ownGoals": 0,
+          "minutes": null,
+          "assists": null,
+          "identityReview": {
+            "reference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+            "evidenceSha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65"
+          },
+          "eventId": "EVT_PIPE03_TL208_37039",
+          "privateFixtureId": null,
+          "localProjectionRevision": 1,
+          "clubId": "CLB_ENG008_007"
+        },
+        {
+          "fixtureReference": "[\"thaileague\",\"2025/26\",208,304]",
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",89]",
+          "canonicalPlayerId": "PLY_000041",
+          "club": "KASETSART FC",
+          "name": "KARN JORATES",
+          "shirtNumber": 89,
+          "starter": true,
+          "appeared": true,
+          "goals": 1,
+          "ownGoals": 0,
+          "minutes": null,
+          "assists": null,
+          "identityReview": {
+            "reference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+            "evidenceSha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65"
+          },
+          "eventId": "EVT_PIPE03_TL208_37039",
+          "privateFixtureId": null,
+          "localProjectionRevision": 1,
+          "clubId": "CLB_ENG008_007"
+        }
+      ],
+      "unresolved": [
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",7]",
+          "name": "DENIS PAUL KUN DARBELLAY",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",10]",
+          "name": "ISMAIL SASSI",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",14]",
+          "name": "LESLIE ADJEI ABLORH",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",15]",
+          "name": "QUERAN VERSET",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",18]",
+          "name": "JESSADAKORN NOYSRI",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",25]",
+          "name": "NATHAPHAT WANNAMAT",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",47]",
+          "name": "ARUCHA DUANGDAO",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",50]",
+          "name": "KRITSANA DAOKRAJAI",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",93]",
+          "name": "JAEYONG LEE",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",1]",
+          "name": "SIWAT RAWANGPA",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",5]",
+          "name": "Teeradon Poonsawat",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",11]",
+          "name": "CHOLSATIEN POOLWORALUK",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",19]",
+          "name": "TANINNAT ATHISARAWORAMETH",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",22]",
+          "name": "BHASSAKON SONGVEIJKASEM",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",24]",
+          "name": "PATCHARAPOL INTANEE",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",26]",
+          "name": "SUPASAK SARAPEE",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",28]",
+          "name": "WORACHAI JAOPRAKAM",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",30]",
+          "name": "CHONMAPOOM CHUPAYAKKA",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",66]",
+          "name": "CHANAKORN KONGSOUBCHAT",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",76]",
+          "name": "VORAMETH YODSANIT",
+          "club": "KASETSART FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",3]",
+          "name": "ANUYUT MUDLEM",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",5]",
+          "name": "KRITAPAT VICHAIDIT",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",7]",
+          "name": "WOOGEUN JEONG",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",9]",
+          "name": "WORAWUT NOISRI",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",10]",
+          "name": "MINGUK SEO",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",11]",
+          "name": "KANTAPONG BANDASAK",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",18]",
+          "name": "NATDANAI SANGTA",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",20]",
+          "name": "KIADTISAK NANTAVICHIANRIT",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",36]",
+          "name": "PAPHAWIN SIRITHONGSOPHA",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",66]",
+          "name": "CHATCHON JAIRANGSEE",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",77]",
+          "name": "JAKREE PANKAM",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",6]",
+          "name": "SAKARIN SANAJAG",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",13]",
+          "name": "PHUMNIWAT THUHA",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",15]",
+          "name": "BAS VAN DER HEIJDEN",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",19]",
+          "name": "POORIDET JAMES KRISTAN",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",21]",
+          "name": "PATTARA SOIMALAI",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",22]",
+          "name": "MOUHOUB NAIT MERABET",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",23]",
+          "name": "VARINTORN WATCHARAPRINGAM",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",27]",
+          "name": "SUWIJAK MOONKEAW",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",28]",
+          "name": "WISET MONSIKANPHON",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",44]",
+          "name": "THANATHORN NAMCHAN",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",47]",
+          "name": "chonnaphat wongkham",
+          "club": "CHIANGMAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",99]",
+          "name": "ATHASET THONGNAK",
+          "club": "CHIANGMAI UNITED"
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37038,
+      "sourceReference": "[\"thaileague\",\"2025/26\",208,305]",
+      "eventId": "EVT_PIPE03_TL208_37038",
+      "privateFixtureId": null,
+      "eventRevisionAsObserved": 1,
+      "eventHashAsObserved": "dde45491a000a3187335f7130018df7966ce11a1bce463cecae0c1ad115fd8b0",
+      "reportFingerprint": "5f3a1a93132c48c8b397ff1255057db2c18e6fe8a8a86fafa997a4ddc4b990fb",
+      "reportDatabaseRevision": null,
+      "localProjectionRevision": 1,
+      "status": "BLOCKED_UNRESOLVED_SELECTION_IDENTITIES",
+      "canPublish": false,
+      "selectionCount": 43,
+      "reviewedSelectionCount": 1,
+      "unresolvedSelectionCount": 42,
+      "sourceEventCount": 14,
+      "draftPerformances": [
+        {
+          "fixtureReference": "[\"thaileague\",\"2025/26\",208,305]",
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",2]",
+          "canonicalPlayerId": "PLY_000046",
+          "club": "BANGKOK FC",
+          "name": "SUPRAVEE MIPRATHANG",
+          "shirtNumber": 2,
+          "starter": false,
+          "appeared": false,
+          "goals": 0,
+          "ownGoals": 0,
+          "minutes": null,
+          "assists": null,
+          "identityReview": {
+            "reference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+            "evidenceSha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6"
+          },
+          "eventId": "EVT_PIPE03_TL208_37038",
+          "privateFixtureId": null,
+          "localProjectionRevision": 1,
+          "clubId": "CLB_ENG013_064"
+        }
+      ],
+      "unresolved": [
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",3]",
+          "name": "THANANAT RUNGRAMPAN",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",7]",
+          "name": "CHARYL YANNIC CHAPPUIS",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",8]",
+          "name": "TAKAHIRO TEZUKA",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",11]",
+          "name": "PADUNGSAK PHOTHINAK",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",14]",
+          "name": "SAKDA KOOMGUN",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",17]",
+          "name": "PHATTHARAPHOL KUMSUK",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",36]",
+          "name": "SITTHICHOK MOOL-ON",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",45]",
+          "name": "YANNASIT SUKCHAROEN",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",65]",
+          "name": "THITAWEE AUKSORNSRI",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",70]",
+          "name": "DEYVISON FERNANDES DE OLIVEIRA SILVERIO",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",99]",
+          "name": "NONTHAPHUT PANAIMTHON",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",10]",
+          "name": "WICHAYA PORNPRASART",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",15]",
+          "name": "WARAKORN HUATWISET",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",23]",
+          "name": "JAVIER AUGUSTINE GAYOSO",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",24]",
+          "name": "RATTAPOOM LONLUE",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",25]",
+          "name": "NATTHAPONG JETSADANG",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",28]",
+          "name": "YANNARIT SUKCHAROEN",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",33]",
+          "name": "ADISAK SEEBUNMEE",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",37]",
+          "name": "GAN KLEABPHUENG",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",67]",
+          "name": "ATA JESSE INIA",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",80]",
+          "name": "THANAKRIT LAORKAI",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",91]",
+          "name": "KANE DEVID JIRAKIT KIDWELL",
+          "club": "BANGKOK FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",1]",
+          "name": "NAWI CHAIPHETR",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",12]",
+          "name": "NATTHAWAT THOBANSONG",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",14]",
+          "name": "NATTAWUT MUNSUWAN",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",21]",
+          "name": "CHAYAPOL SUPMA",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",29]",
+          "name": "CRISLAN HENRIQUE",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",31]",
+          "name": "THEPPITAK PHOLJUANG",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",32]",
+          "name": "SAKSIT JITVIJAN",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",37]",
+          "name": "NATTAPONG HAMONTREE",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",39]",
+          "name": "SIRAWUT KENGNOK",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",51]",
+          "name": "SIRISAK FAIDONG",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",88]",
+          "name": "SEKSIT SRISAI",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",3]",
+          "name": "SUPHOT WONGHOI",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",4]",
+          "name": "YODRAK NAMUANGRAK",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",8]",
+          "name": "THANAWAT UEATHANAPHAISARN",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",9]",
+          "name": "THAN PAING",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",10]",
+          "name": "PHILLERSON NATAN SILVA DE OLIVEIRA",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",20]",
+          "name": "PAKAPOL BOONCHUAY",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",30]",
+          "name": "PEERAPONG RUENNIN",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",41]",
+          "name": "STEVIA EGBUS MIKUNI",
+          "club": "TRAT FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",66]",
+          "name": "NATTAWAT WONGSRI",
+          "club": "TRAT FC"
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37037,
+      "sourceReference": "[\"thaileague\",\"2025/26\",208,306]",
+      "eventId": "EVT_PIPE03_TL208_37037",
+      "privateFixtureId": null,
+      "eventRevisionAsObserved": 1,
+      "eventHashAsObserved": "0cc3c474e34c73309087c9f80f3e2ff85626f42270bf115a56c586d32614e727",
+      "reportFingerprint": "0336ec2672e735ee652982c410cfbfcc47ccb34cf07010b38c0106625180e952",
+      "reportDatabaseRevision": null,
+      "localProjectionRevision": 1,
+      "status": "BLOCKED_UNRESOLVED_SELECTION_IDENTITIES",
+      "canPublish": false,
+      "selectionCount": 44,
+      "reviewedSelectionCount": 1,
+      "unresolvedSelectionCount": 43,
+      "sourceEventCount": 18,
+      "draftPerformances": [
+        {
+          "fixtureReference": "[\"thaileague\",\"2025/26\",208,306]",
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",10]",
+          "canonicalPlayerId": "PLY_000035",
+          "club": "NONGBUA PITCHAYA FC",
+          "name": "KENTO NAGASAKI",
+          "shirtNumber": 10,
+          "starter": true,
+          "appeared": true,
+          "goals": 0,
+          "ownGoals": 0,
+          "minutes": null,
+          "assists": null,
+          "identityReview": {
+            "reference": "PIPE03_E208_SELECTION_IDENTITIES_20261010",
+            "evidenceSha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc"
+          },
+          "eventId": "EVT_PIPE03_TL208_37037",
+          "privateFixtureId": null,
+          "localProjectionRevision": 1,
+          "clubId": "CLB_ENG008_009"
+        }
+      ],
+      "unresolved": [
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",3]",
+          "name": "PANTAKAN KASEMKULWIRAI",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",5]",
+          "name": "ADISAK WAENLOR",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",8]",
+          "name": "REUNGYOS JANCHAICHIT",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",13]",
+          "name": "ALEX MERMOZ DJATCHE NANDJE",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",18]",
+          "name": "KITTISAK MOOSAWAT",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",19]",
+          "name": "APISIT SAENSEEKHAMMUAN",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",33]",
+          "name": "CAIO RODRIGUES DA CRUZ",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",36]",
+          "name": "THIANCHAI CHANTRA",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",41]",
+          "name": "PHANTHAKAN ARTSOMBUN",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",99]",
+          "name": "JARDEL CAPISTRANO",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",6]",
+          "name": "TEERAPONG PALACHOM",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",7]",
+          "name": "NORRASETH LUKTHONG",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",11]",
+          "name": "THANAYUT JITTABUD",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",14]",
+          "name": "THANAWUT PHOCHAI",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",16]",
+          "name": "JAKKRAWUT SONGMA",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",17]",
+          "name": "JAKKRIT SONGMA",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",22]",
+          "name": "PATTARATRON BURANSUK",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",69]",
+          "name": "PAKORN SEEKAEWNIT",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",77]",
+          "name": "PEERANAN BAUKHAI",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",83]",
+          "name": "SUCHIN YEN-AROM",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",95]",
+          "name": "PANUPONG PHUAKPHRALAP",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",97]",
+          "name": "◌NUTTHAWAT LAKSANANGAM",
+          "club": "NONGBUA PITCHAYA FC"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",3]",
+          "name": "CHOTIKA MUEANTA",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",8]",
+          "name": "NATCHANON YONGSAKOOL",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",10]",
+          "name": "GILBERTO MACEDO DA MACENA",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",19]",
+          "name": "APHISIT NUSONSALA",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",20]",
+          "name": "WICHIT TANEE",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",22]",
+          "name": "PHITCHANON CHANLUNG",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",30]",
+          "name": "THITIPHONG PHOTUMTHA",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",32]",
+          "name": "SOMYOT PONGSUWAN",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",37]",
+          "name": "ALBERTO MOREIRA GOUVEA",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",75]",
+          "name": "PHUMEWORAPOL WANNABUTR",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",77]",
+          "name": "NATTAPON YONGSAKOOL",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",11]",
+          "name": "CHATCHAI NANTHAWICHIANRIT",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",25]",
+          "name": "CHAWANTHANANCHAI SIRICHOO",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",31]",
+          "name": "TEERAPOL ANUPAN",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",34]",
+          "name": "APINAT SUKSANGUAN",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",40]",
+          "name": "HAMED BAKHTIARI",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",44]",
+          "name": "WICHIT KONGSINKAEW",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",55]",
+          "name": "YINGYONG BUTNGAM",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",56]",
+          "name": "Natthaphob Chaimongkhon",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",91]",
+          "name": "PHONGSAKON TRISAT",
+          "club": "RASISALAI UNITED"
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",99]",
+          "name": "SAKKONGPOP SUKPRASERT",
+          "club": "RASISALAI UNITED"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "matches": 3,
+    "selections": 132,
+    "reviewedLocalLinks": 4,
+    "unresolvedSelections": 128,
+    "uniqueReviewedPlayers": 4,
+    "publishableReports": 0,
+    "draftPerformances": 4
+  },
+  "limitations": [
+    "Four exact selection links are reviewed locally, not persisted identities or publication authority.",
+    "Dated database observations are not a fresh preflight; any write requires current state and separate scope review.",
+    "No private fixture, alias, membership, transfer date, roster fact, audience or season ranking is created.",
+    "Report revision 1 here is local projection only; reportDatabaseRevision is unknown, not an absent-baseline assertion.",
+    "Source events remain unchanged; minutes and assists stay unknown."
+  ]
+}

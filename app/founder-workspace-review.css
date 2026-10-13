@@ -1,0 +1,20 @@
+/* Founder local review: readable facts and direct, keyboard-accessible planning. */
+.gm-product-shell .dossier-positions{border:1px solid var(--gm-line);border-radius:10px;padding:18px 20px;background:var(--gm-surface);margin:16px 0}
+.dossier-positions h2{font-size:16px;margin:0 0 12px}.dossier-positions>div{display:flex;gap:8px;flex-wrap:wrap}.dossier-positions p{font-size:13px;color:var(--gm-muted);margin:12px 0 0}
+.dossier-positions .position-chip{padding:7px 10px;border-radius:6px;font-weight:700;display:inline-flex;gap:8px;align-items:center}.dossier-positions small{font-size:12px;font-weight:400}
+.dossier-positions [data-position-group=GK]{background:#d4f5e4;color:#125637}.dossier-positions [data-position-group=DEF]{background:#fff0bc;color:#705000}.dossier-positions [data-position-group=MID]{background:#dcecff;color:#154d8c}.dossier-positions [data-position-group=ATT]{background:#ffe0e7;color:#942340}
+.planner-depth-v2 .planner-choose{width:100%;min-height:34px;border:0;border-top:1px solid #d9e2ec;background:#f5f8fc;color:#284b72;font-size:13px;text-align:center;border-radius:0 0 6px 6px}.planner-choose:hover{background:#e5edf7}
+.planner-picker{background:var(--gm-surface,#fff);color:var(--gm-text,#172b49);padding:24px;gap:16px;width:min(440px,100%);max-height:100dvh;overflow:auto}.planner-picker input{padding:12px;border:1px solid var(--gm-border,#d8e1ed);border-radius:7px;width:100%}.planner-picker ul{list-style:none;padding:0;margin:0}.planner-picker li+li{border-top:1px solid var(--gm-border,#d8e1ed)}.planner-picker li button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:14px 8px;background:transparent;border:0;text-align:left}.planner-picker li button:hover{background:var(--gm-raised,#edf3fa)}.planner-picker strong{display:block;font-size:14px}.planner-picker small{display:block;color:var(--gm-muted,#52677f);font-size:13px;margin-top:4px}.planner-picker button:focus-visible,.planner-choose:focus-visible{outline:3px solid #3278c8;outline-offset:2px}
+.planner-depth-v2 .planner-position-detail>.planner-add{display:none}
+/* Shared work surfaces: same control rhythm, without changing module workflows. */
+.gm-product-shell :is(.scouting-workspace,.training-workspace,.opponent-workspace,.match-centre){width:100%;max-width:1600px}
+.gm-product-shell :is(.scouting-workspace,.training-workspace,.opponent-workspace) h2{font-size:18px;font-weight:650;line-height:1.4}
+.gm-product-shell :is(.scouting-workspace,.training-workspace,.opponent-workspace) label{font-size:14px;font-weight:500}
+.gm-product-shell :is(.scouting-workspace,.training-workspace,.opponent-workspace) :is(input:not([type=checkbox]),select,textarea){border-radius:7px;min-height:40px;background:var(--gm-surface);color:var(--gm-text)}
+.gm-product-shell :is(.scouting-workspace,.training-workspace,.opponent-workspace) :is(input,select,textarea,button,a):focus-visible{outline:2px solid #3278c8;outline-offset:3px}
+.gm-product-shell .scouting-filters{align-items:end;gap:12px;background:var(--gm-raised)}
+.gm-product-shell .scouting-filters label{margin:0;flex:1 1 140px}.gm-product-shell .scouting-filters label:first-child{flex:2 1 220px}
+.gm-product-shell .scouting-comparison article{border-radius:9px;margin-top:8px}.gm-product-shell .scouting-comparison h3{margin:18px 0 8px;font-size:14px;color:var(--gm-muted)}
+.gm-product-shell .training-week article{border-radius:6px;padding:12px}.gm-product-shell .training-week article>p{color:var(--gm-muted);font-size:13px}.gm-product-shell .training-week h2{font-size:14px}
+.gm-product-shell .training-block{border-radius:8px;background:var(--gm-raised)}
+@media(max-width:640px){.gm-product-shell .scouting-filters label{flex-basis:calc(50% - 12px)}.gm-product-shell .scouting-filters label:first-child{flex-basis:100%}.gm-product-shell .dossier-positions{padding:14px}}

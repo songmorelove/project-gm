@@ -1,0 +1,127 @@
+{
+  "observedOn": "2026-09-30",
+  "status": "SELECTED_PUBLIC_REFERENCE_FIELDS",
+  "canImport": false,
+  "tournamentSourceUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-public/?latest_activated_season=True&show_in_public_website=True",
+  "teamSourceUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=226",
+  "tournament": {
+    "id": 226,
+    "name": "บีวายดี ซีล ไฟว์ ลีกสอง 2026/27",
+    "name_en": "BYD SEAL 5 LEAGUE II 2026/27",
+    "season": 33,
+    "season_start_date": "2026-07-01",
+    "season_end_date": "2027-06-30",
+    "tier": 2,
+    "tournament_type_name_en": "League and cup"
+  },
+  "teams": [
+    {
+      "id": 7145,
+      "club_id": 106,
+      "name": "เมืองทอง ยูไนเต็ด",
+      "name_en": "Muangthong United"
+    },
+    {
+      "id": 7144,
+      "club_id": 50,
+      "name": "นครราชสีมา มาสด้า เอฟซี",
+      "name_en": "Nakhonratchasima Mazda FC"
+    },
+    {
+      "id": 7143,
+      "club_id": 180,
+      "name": "พลังกาญจน์ เอฟซี",
+      "name_en": "KANCHANABURI POWER FC"
+    },
+    {
+      "id": 7142,
+      "club_id": 119,
+      "name": "หนองบัว พิชญ เอฟซี",
+      "name_en": "Nongbua Pitchaya FC"
+    },
+    {
+      "id": 7141,
+      "club_id": 94,
+      "name": "โปลิศ เทโร เอฟซี",
+      "name_en": "Police Tero FC"
+    },
+    {
+      "id": 7140,
+      "club_id": 111,
+      "name": "ชัยนาท ฮอร์นบิล",
+      "name_en": "Chainat Hornbill"
+    },
+    {
+      "id": 7139,
+      "club_id": 48,
+      "name": "ขอนแก่น ยูไนเต็ด",
+      "name_en": "Khon Kaen United"
+    },
+    {
+      "id": 7138,
+      "club_id": 63,
+      "name": "มหาสารคาม ซีซี เอฟซี",
+      "name_en": "MAHASARAKHAM CC FC"
+    },
+    {
+      "id": 7137,
+      "club_id": 42,
+      "name": "แพร่ ยูไนเต็ด",
+      "name_en": "Phrae United"
+    },
+    {
+      "id": 7136,
+      "club_id": 127,
+      "name": "เชียงใหม่ ยูไนเต็ด",
+      "name_en": "Chiangmai United"
+    },
+    {
+      "id": 7135,
+      "club_id": 77,
+      "name": "พัทยา ยูไนเต็ด",
+      "name_en": "PATTAYA UNITED"
+    },
+    {
+      "id": 7134,
+      "club_id": 182,
+      "name": "สงขลา เอฟซี",
+      "name_en": "SONGKHLA FC"
+    },
+    {
+      "id": 7133,
+      "club_id": 23,
+      "name": "จันทบุรี เอฟซี",
+      "name_en": "CHANTHABURI FC"
+    },
+    {
+      "id": 7132,
+      "club_id": 19,
+      "name": "นครปฐม ยูไนเต็ด",
+      "name_en": "Nakhonpathom United"
+    },
+    {
+      "id": 7131,
+      "club_id": 126,
+      "name": "เกษตรศาสตร์ เอฟซี",
+      "name_en": "Kasetsart FC"
+    },
+    {
+      "id": 7130,
+      "club_id": 47,
+      "name": "อุตรดิตถ์ เอฟซี",
+      "name_en": "UTTARADIT FC"
+    },
+    {
+      "id": 7129,
+      "club_id": 1158,
+      "name": "พีที สตูล เอฟซี",
+      "name_en": "PT SATUN FC"
+    },
+    {
+      "id": 7128,
+      "club_id": 102,
+      "name": "เมืองเลย ยูไนเต็ด",
+      "name_en": "MUANG LOEI UNITED"
+    }
+  ]
+}

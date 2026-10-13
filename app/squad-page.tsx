@@ -8,6 +8,8 @@ import {
 } from "@/application/authorization";
 import { PROJECT_GM_ACCESS_TOKEN_COOKIE } from "@/application/session";
 import { cookies } from "next/headers";
+import { ArrowUpRight, LockKeyhole, ShieldCheck } from 'lucide-react';
+import './access-screen.css';
 
 
 
@@ -24,12 +26,13 @@ export default async function SquadPage({planner=false}:{planner?:boolean}) {
     }
     if (error instanceof AuthenticationRequiredError) {
       return (
-        <main className="gm-message" aria-labelledby="project-gm-access-denied">
-          <section>
-            <p>PROJECT GM</p>
-            <h1 id="project-gm-access-denied">Access denied</h1>
-            <p>Sign in with an account that has access to this club.</p><a href="/login">Sign in</a>
+        <main className="gm-access" aria-labelledby="project-gm-access-denied">
+          <header className="gm-access-brand"><span className="gm-access-monogram" aria-hidden="true">GM<span>↗</span></span><div><strong>PROJECT GM</strong><span>FOOTBALL DEPARTMENT</span></div></header>
+          <section className="gm-access-card">
+            <div className="gm-access-visual" aria-hidden="true"><div className="gm-access-pitch"><i/><b/><em/></div><span className="gm-access-lock"><LockKeyhole size={28} strokeWidth={1.5}/></span><span className="gm-access-visual-label">YOUR CLUB. ONE WORKSPACE.</span></div>
+            <div className="gm-access-content"><p className="gm-access-eyebrow">CLUB WORKSPACE</p><h1 id="project-gm-access-denied">Your next move<br/>starts here.</h1><p className="gm-access-description">Sign in to access your football department.<br/>Use an account authorized for your club.</p><a className="gm-access-cta" href="/login">Sign in to your workspace<ArrowUpRight size={20} aria-hidden="true"/></a><div className="gm-access-security"><ShieldCheck size={16} aria-hidden="true"/><span>Club access is protected. Sign-in required.</span></div></div>
           </section>
+          <footer className="gm-access-footer"><span>PROJECT GM</span><span>Football decisions. Connected.</span></footer>
         </main>
       );
     }

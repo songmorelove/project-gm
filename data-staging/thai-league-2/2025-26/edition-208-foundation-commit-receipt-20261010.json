@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "status": "VALIDATION_FOUNDATION_COMMITTED_AND_READ_BACK",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "approvalId": "PIPE03_E208_FOUNDATION_20261010",
+  "approvalSha256": "dee96fc56cb3c73aac0342fea1d611b87317adafd2ef24cfa1c9b3423a257085",
+  "rehearsalReceiptSha256": "7188efb9cbe457ed4bf4b85c5da1bb3749896b1c5f75b700d8c2eff3d233c439",
+  "committedRows": 66,
+  "updatedRows": 0,
+  "deletedRows": 0,
+  "independentReadback": true,
+  "beforeAt": "2026-10-09T23:31:24.157Z",
+  "insideAt": "2026-10-09T23:34:08.904Z",
+  "afterAt": "2026-10-09T23:34:26.396Z",
+  "exactDelta": true,
+  "baselinePreserved": true,
+  "protectedUnchanged": true,
+  "schemaUnchanged": true,
+  "foundationTables": 13,
+  "protectedTables": 21,
+  "inputSha256": {
+    "review": "1a6c3dbca9ee694c0402b123afb6649d21b0bfc4bf3feeb850dbc96cf3ca2f0c",
+    "canonical": "32e5dad91fd3d046448f459850b73fe45dd96a866dbe81db4e277fa1accc2a81",
+    "inventory": "1a35a96aee1502854d776f3642e27a16ab654ab1134f3a427492ea75d0ca15a0",
+    "mahasarakhamReview": "68c48449525e2e044352d0ab38f22423ca07a4d5decf483659ea1b1d552bb976",
+    "provider": "f548ce762e97457a3a1c95a06e8ac1b3d6808f96f867705c3e33f2f421b00684",
+    "retainedParticipants": "f6b34c288034378b9597104ad2474a8a49e8bddebff4c310fdc4170e364adbb0"
+  },
+  "beforeSha256": "d2f449c06722c014fbd5efd5ffe0c547c027dc5f733a8dbf2f4b37a4f39a074e",
+  "insideSha256": "66078876658390972204ea8e2f035bf26824a6b0f989ff0acccb6c0ab54af002",
+  "afterSha256": "8441d3a2562f46ef794bd1f981a1154fdf08a21833d0aa0508fcb25779fc64b4",
+  "schemaSha256": "05121bcd66b3d61af79939b44848edfbba07834c72f7102d07c9fcd06c1d84e3",
+  "insertedRows": {
+    "clubAliases": [
+      {
+        "id": "ALS_PIPE03_E208_TT_6437",
+        "name": "มหาสารคาม เอสบีที เอฟซี",
+        "locale": "th",
+        "club_id": "CLB_ENG008_014",
+        "evidence_id": "EVD_PIPE03_E208_TT_6437",
+        "source_entity_id": null,
+        "provider_namespace": null
+      },
+      {
+        "id": "ALS_PIPE03_E208_TT_6443",
+        "name": "ตราด เอฟซี",
+        "locale": "th",
+        "club_id": "CLB_PIPE03_TRAT",
+        "evidence_id": "EVD_PIPE03_E208_TT_6443",
+        "source_entity_id": null,
+        "provider_namespace": null
+      }
+    ],
+    "clubDetails": [
+      {
+        "club_id": "CLB_ENG008_014",
+        "country_id": "CTY_TH",
+        "short_name": null,
+        "evidence_id": "EVD_PIPE03_E208_TT_6437",
+        "official_name": "มหาสารคาม เอสบีที เอฟซี"
+      },
+      {
+        "club_id": "CLB_PIPE03_TRAT",
+        "country_id": "CTY_TH",
+        "short_name": null,
+        "evidence_id": "EVD_PIPE03_E208_TT_6443",
+        "official_name": "ตราด เอฟซี"
+      }
+    ],
+    "clubs": [
+      {
+        "id": "CLB_PIPE03_TRAT",
+        "name": "Trat FC",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      }
+    ],
+    "competitionDetails": [],
+    "competitionSeasons": [
+      {
+        "id": "CPS_PIPE03_T2_2025_26",
+        "season_id": null,
+        "competition_id": "CMP_ENG008_001",
+        "source_record_id": "SRC_PIPE03_E208_META"
+      }
+    ],
+    "competitions": [],
+    "countries": [],
+    "editionDetails": [
+      {
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_EDITION",
+        "competition_id": "CMP_ENG008_001",
+        "sponsored_name": null,
+        "unresolved_count": 0,
+        "football_season_id": "FSE_PIPE03_2025_26",
+        "expected_participants": 18
+      }
+    ],
+    "evidence": [
+      {
+        "id": "EVD_PIPE03_E208_EDITION",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-public/?show_in_public_website=true&season_id=32",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:20:24.898+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament:208",
+        "source_record_id": "SRC_PIPE03_E208_META"
+      },
+      {
+        "id": "EVD_PIPE03_E208_SEASON",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-public/?show_in_public_website=true&season_id=32",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:20:24.898+00:00",
+        "verification": "Verified",
+        "source_entity_id": "season:32",
+        "source_record_id": "SRC_PIPE03_E208_META"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6429",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6429",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6430",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6430",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6431",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6431",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6432",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6432",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6433",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6433",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6434",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6434",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6436",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6436",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6437",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6437",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6438",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6438",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6439",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6439",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6440",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6440",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6441",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6441",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6442",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6442",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6443",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6443",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6444",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6444",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6445",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6445",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6446",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6446",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      },
+      {
+        "id": "EVD_PIPE03_E208_TT_6511",
+        "category": "PublicFact",
+        "reference": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "verified_at": "2026-10-09T22:25:59+00:00",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "verification": "Verified",
+        "source_entity_id": "tournament_team:6511",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS"
+      }
+    ],
+    "footballSeasons": [
+      {
+        "id": "FSE_PIPE03_2025_26",
+        "label": "2025/26",
+        "end_year": 2026,
+        "start_year": 2025,
+        "evidence_id": "EVD_PIPE03_E208_SEASON"
+      }
+    ],
+    "participantEvidence": [
+      {
+        "club_id": "CLB_ENG008_002",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6511"
+      },
+      {
+        "club_id": "CLB_ENG008_003",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6445"
+      },
+      {
+        "club_id": "CLB_ENG008_004",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6431"
+      },
+      {
+        "club_id": "CLB_ENG008_007",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6434"
+      },
+      {
+        "club_id": "CLB_ENG008_009",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6429"
+      },
+      {
+        "club_id": "CLB_ENG008_011",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6442"
+      },
+      {
+        "club_id": "CLB_ENG008_013",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6430"
+      },
+      {
+        "club_id": "CLB_ENG008_014",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6437"
+      },
+      {
+        "club_id": "CLB_ENG008_015",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6439"
+      },
+      {
+        "club_id": "CLB_ENG008_016",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6438"
+      },
+      {
+        "club_id": "CLB_ENG008_017",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6441"
+      },
+      {
+        "club_id": "CLB_ENG013_001",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6446"
+      },
+      {
+        "club_id": "CLB_ENG013_006",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6440"
+      },
+      {
+        "club_id": "CLB_ENG013_007",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6444"
+      },
+      {
+        "club_id": "CLB_ENG013_064",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6436"
+      },
+      {
+        "club_id": "CLB_ENG013_076",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6432"
+      },
+      {
+        "club_id": "CLB_PIPE03_TRAT",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6443"
+      },
+      {
+        "club_id": "CLB_POLICE_TERO",
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "evidence_id": "EVD_PIPE03_E208_TT_6433"
+      }
+    ],
+    "participants": [
+      {
+        "club_id": "CLB_ENG008_002",
+        "ordinal": 18,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_003",
+        "ordinal": 16,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_004",
+        "ordinal": 3,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_007",
+        "ordinal": 6,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_009",
+        "ordinal": 1,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_011",
+        "ordinal": 13,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_013",
+        "ordinal": 2,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_014",
+        "ordinal": 8,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_015",
+        "ordinal": 10,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_016",
+        "ordinal": 9,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG008_017",
+        "ordinal": 12,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG013_001",
+        "ordinal": 17,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG013_006",
+        "ordinal": 11,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG013_007",
+        "ordinal": 15,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG013_064",
+        "ordinal": 7,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_ENG013_076",
+        "ordinal": 4,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_PIPE03_TRAT",
+        "ordinal": 14,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      },
+      {
+        "club_id": "CLB_POLICE_TERO",
+        "ordinal": 5,
+        "data_status": "Public",
+        "source_record_id": "SRC_PIPE03_E208_TEAMS",
+        "competition_season_id": "CPS_PIPE03_T2_2025_26"
+      }
+    ],
+    "sourceRecords": [
+      {
+        "id": "SRC_PIPE03_E208_META",
+        "source_url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-public/?show_in_public_website=true&season_id=32",
+        "source_name": "Thai League public edition 208 metadata",
+        "retrieved_at": "2026-10-09T22:20:24.898+00:00",
+        "data_category": "PublicFact"
+      },
+      {
+        "id": "SRC_PIPE03_E208_TEAMS",
+        "source_url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=208",
+        "source_name": "Thai League public edition 208 participants",
+        "retrieved_at": "2026-10-09T22:19:53.328+00:00",
+        "data_category": "PublicFact"
+      }
+    ]
+  },
+  "retryPolicy": "Do not replay after unknown outcome; reconcile live complete/absent/partial state first.",
+  "rollbackPolicy": "No automatic delete path. Recheck exact row images and every incoming dependency before any approved reversal.",
+  "transport": "Supabase MCP execute_sql completed COMMIT; separate read-only postflight transaction",
+  "sqlSha256": "46180a66f9c8a54bd75d2f142b329a0d0d1d33aed526a39210257fa33758cd82"
+}

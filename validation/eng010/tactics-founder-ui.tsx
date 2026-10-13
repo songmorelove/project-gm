@@ -1,0 +1,10 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import {ClubWorkspaceShell} from '../../app/club-workspace';
+import {TacticsView} from '../../app/tactics';
+import {StaticDataAdapter} from '../../application/adapters/static-data-adapter';
+import {ProjectGmQueryService} from '../../application/query-service';
+import '../../app/globals.css';
+const workspace={clubId:'CLB_POLICE_TERO',seasonId:'SEA_2026_27',clubName:'Police Tero FC',seasonLabel:'2026/27',badgeUrl:null,membershipIds:['LOCAL']};
+const q=new ProjectGmQueryService(new StaticDataAdapter());
+createRoot(document.getElementById('root')!).render(<ClubWorkspaceShell workspace={workspace} workspaces={[workspace]}><TacticsView squad={q.getSquad()}/></ClubWorkspaceShell>);

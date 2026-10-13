@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "status": "VISUAL_EXTRACTION_FAILURE_REVIEW_NOT_IDENTITY",
+  "reviewedAt": "2026-10-10T17:25:45Z",
+  "reviewedOnBangkok": "2026-10-11",
+  "canImport": false,
+  "canPublish": false,
+  "databaseReads": 0,
+  "databaseWrites": 0,
+  "canonicalBindings": [],
+  "newPlayerAllocations": 0,
+  "originalArtifactsChanged": false,
+  "input": {
+    "path": "data-staging/thai-league-2/2025-26/edition-208-current-season-dob-extraction-20261010.json",
+    "sha256": "1caf53a80f3f09ef534e6ecf1ffe2eb8e4bf6d154871bc724c83fd39b9ea827d"
+  },
+  "originalExtractor": {
+    "path": "scripts/extract-next-selection-dobs.py",
+    "sha256": "4b0b45a8c9e8d48a11653aade242b9c468e450285cf641240aef1023902a7577",
+    "changed": false
+  },
+  "method": "Fresh Poppler rendering at 130 DPI and full-page visual inspection of page 1 of five Starting Lists, plus page 1 of match 36 Match Report. Compared pypdf text and pdfplumber table cells to retained report JSON. Diagnostic scan continued beyond the first strict failure without changing source data.",
+  "coordinateConvention": "Page, extracted table and extracted row are one-based; table row counts include heading/merged rows. These are pdfplumber coordinates, not a provider player ID.",
+  "summary": {
+    "failedDocumentsReviewed": 5,
+    "retainedReportSelections": 218,
+    "originalStrictPatternUniqueHitRows": 212,
+    "originalStrictPatternBlockedRows": 6,
+    "sourceRowsVisuallyReviewed": 6,
+    "retainedReportSpellingErrors": 1,
+    "caseOnlyExtractionFailures": 1,
+    "joinedShirtNameExtractionFailures": 4,
+    "unresolvedOfficialSourceConflictsInReviewedRows": 0
+  },
+  "entries": [
+    {
+      "folder": "match-36",
+      "sourceReference": ["thaileague", "2026/27", 226, 36],
+      "reportPath": "data-staging/thai-league-2/2026-27/match-36/report.json",
+      "reportSha256": "3932f1da34752636a07f19ce25bfb09ddb58b6a3a7f777aaef2b3889ac456f36",
+      "documentPath": "data-staging/thai-league-2/2026-27/match-36/starting-list-en.pdf",
+      "documentSha256": "9996fac71260f6f1724dd0601ec123d392b40d9db4feeecc5ff37239b122fa3c",
+      "pagesVisuallyReviewed": [1],
+      "reportSelectionCount": 45,
+      "originalStrictError": "AssertionError: REVIEW_EXTRACTION 36 home 26: 0",
+      "corroboratingDocument": {
+        "path": "data-staging/thai-league-2/2026-27/match-36/match-report-en.pdf",
+        "sha256": "419733a7d916bc4368569bbf40069f0cf12ff5e3b667b0b11897f50d8187a9c8",
+        "pagesVisuallyReviewed": [1]
+      },
+      "rows": [
+        {
+          "reviewedRowId": "TL226_36_HOME_26",
+          "side": "home", "shirtNumber": 26, "page": 1, "table": 1, "row": 9,
+          "reportName": "SURACHET KHUNNU", "documentName": "SURACHETT KHUNNU",
+          "jerseyName": "SURACHETT", "position": "DF", "starter": true,
+          "dobRaw": "29-06-1995", "dateOfBirth": "1995-06-29",
+          "condition": "EXACT_RETAINED_REPORT_NAME_AMENDMENT_FOR_EXTRACTION_ONLY",
+          "classification": "RETAINED_REPORT_TRANSCRIPTION_ERROR",
+          "explanation": "Both official PDFs print SURACHETT KHUNNU. The retained report JSON omits the second T. This record preserves both spellings and does not overwrite the retained report or create an alias."
+        },
+        {
+          "reviewedRowId": "TL226_36_AWAY_8",
+          "side": "away", "shirtNumber": 8, "page": 1, "table": 2, "row": 5,
+          "reportName": "Sirawut Kengnok", "documentName": "SIRAWUT KENGNOK",
+          "jerseyName": "SIRAWUT", "position": "MF", "starter": true,
+          "dobRaw": "25-05-2000", "dateOfBirth": "2000-05-25",
+          "condition": "EXACT_CASE_ONLY_DOCUMENT_NAME_FOR_EXTRACTION",
+          "classification": "CASE_SENSITIVE_EXTRACTION_DEFECT",
+          "explanation": "Starting List prints uppercase SIRAWUT KENGNOK; Match Report page 1 and retained report print Sirawut Kengnok. The original regex is case-sensitive. No spelling repair or identity assertion is needed."
+        }
+      ]
+    },
+    {
+      "folder": "round1-card-27",
+      "sourceReference": ["thaileague", "2026/27", 226, 9],
+      "reportPath": "data-staging/thai-league-2/2026-27/round1-card-27/report.json",
+      "reportSha256": "70b8c3a4a7b14d938d39bc5dfb72ef54fc0aa14fd155662784624a4410fcc6fe",
+      "documentPath": "data-staging/thai-league-2/2026-27/round1-card-27/starting-list-en.pdf",
+      "documentSha256": "5aa7cc46cba881f92324ab370d8474689d57069de6852b0aee95785ebed50db6",
+      "pagesVisuallyReviewed": [1], "reportSelectionCount": 44,
+      "originalStrictError": "AssertionError: REVIEW_EXTRACTION 9 home 36: 0",
+      "rows": [{
+        "reviewedRowId": "TL226_9_HOME_36",
+        "side": "home", "shirtNumber": 36, "page": 1, "table": 1, "row": 11,
+        "reportName": "ชาติเวท สิงห์โต", "documentName": "ชาติเวท สิงห์โต",
+        "jerseyName": "CHATWET", "position": "DF", "starter": true,
+        "dobRaw": "22-09-1996", "dateOfBirth": "1996-09-22",
+        "condition": "EXACT_JOINED_SHIRT_AND_THAI_NAME_BOUNDARY",
+        "classification": "EXTRACTED_TEXT_BOUNDARY_DEFECT",
+        "extractedNamePrefix": "36ชาติเวท สิงห์โต",
+        "explanation": "PDF and retained JSON names agree. pypdf joins the shirt to the Thai name without whitespace; the original regex requires whitespace after 36. The stored Thai string is intact."
+      }]
+    },
+    {
+      "folder": "round2-card-23",
+      "sourceReference": ["thaileague", "2026/27", 226, 13],
+      "reportPath": "data-staging/thai-league-2/2026-27/round2-card-23/report.json",
+      "reportSha256": "528fee0d6e400f5bf6fe9c91d1a1767a1636b4d32ac8299f4c42ce82389d1b1b",
+      "documentPath": "data-staging/thai-league-2/2026-27/round2-card-23/starting-list-en.pdf",
+      "documentSha256": "654abf60a68b955ab916c1d360876fef2f5154578168897f64cb788c85ef4db6",
+      "pagesVisuallyReviewed": [1], "reportSelectionCount": 46,
+      "originalStrictError": "AssertionError: REVIEW_EXTRACTION 13 away 36: 0",
+      "rows": [{
+        "reviewedRowId": "TL226_13_AWAY_36",
+        "side": "away", "shirtNumber": 36, "page": 1, "table": 2, "row": 11,
+        "reportName": "ชาติเวท สิงห์โต", "documentName": "ชาติเวท สิงห์โต",
+        "jerseyName": "CHATWET", "position": "DF", "starter": true,
+        "dobRaw": "22-09-1996", "dateOfBirth": "1996-09-22",
+        "condition": "EXACT_JOINED_SHIRT_AND_THAI_NAME_BOUNDARY",
+        "classification": "EXTRACTED_TEXT_BOUNDARY_DEFECT",
+        "extractedNamePrefix": "36ชาติเวท สิงห์โต",
+        "explanation": "PDF and retained JSON names agree; the missing extracted whitespace after 36 defeats the original strict regex."
+      }]
+    },
+    {
+      "folder": "round3-card-15",
+      "sourceReference": ["thaileague", "2026/27", 226, 21],
+      "reportPath": "data-staging/thai-league-2/2026-27/round3-card-15/report.json",
+      "reportSha256": "ac9e89c3486072f8ffa028148be9f93a34842f8e99463455fad1730c6a150b40",
+      "documentPath": "data-staging/thai-league-2/2026-27/round3-card-15/starting-list-en.pdf",
+      "documentSha256": "cfdf7ee2e1a99c05644a0c1420e722d2418d3b0e28e88377df691f66bb77db99",
+      "pagesVisuallyReviewed": [1], "reportSelectionCount": 40,
+      "originalStrictError": "AssertionError: REVIEW_EXTRACTION 21 home 36: 0",
+      "rows": [{
+        "reviewedRowId": "TL226_21_HOME_36",
+        "side": "home", "shirtNumber": 36, "page": 1, "table": 1, "row": 10,
+        "reportName": "ชาติเวท สิงห์โต", "documentName": "ชาติเวท สิงห์โต",
+        "jerseyName": "CHATWET", "position": "DF", "starter": true,
+        "dobRaw": "22-09-1996", "dateOfBirth": "1996-09-22",
+        "condition": "EXACT_JOINED_SHIRT_AND_THAI_NAME_BOUNDARY",
+        "classification": "EXTRACTED_TEXT_BOUNDARY_DEFECT",
+        "extractedNamePrefix": "36ชาติเวท สิงห์โต",
+        "explanation": "PDF and retained JSON names agree; the missing extracted whitespace after 36 defeats the original strict regex."
+      }]
+    },
+    {
+      "folder": "round4-card-4",
+      "sourceReference": ["thaileague", "2026/27", 226, 32],
+      "reportPath": "data-staging/thai-league-2/2026-27/round4-card-4/report.json",
+      "reportSha256": "d95714f5d1ba2734845645b75b8467446c0f1e7554cebf13be80c38179afcac3",
+      "documentPath": "data-staging/thai-league-2/2026-27/round4-card-4/starting-list-en.pdf",
+      "documentSha256": "1ef1107da059817583d1c33817f43ca058c86c037456491a190facfd52507404",
+      "pagesVisuallyReviewed": [1], "reportSelectionCount": 43,
+      "originalStrictError": "AssertionError: REVIEW_EXTRACTION 32 away 36: 0",
+      "rows": [{
+        "reviewedRowId": "TL226_32_AWAY_36",
+        "side": "away", "shirtNumber": 36, "page": 1, "table": 2, "row": 11,
+        "reportName": "ชาติเวท สิงห์โต", "documentName": "ชาติเวท สิงห์โต",
+        "jerseyName": "CHATWET", "position": "DF", "starter": true,
+        "dobRaw": "22-09-1996", "dateOfBirth": "1996-09-22",
+        "condition": "EXACT_JOINED_SHIRT_AND_THAI_NAME_BOUNDARY",
+        "classification": "EXTRACTED_TEXT_BOUNDARY_DEFECT",
+        "extractedNamePrefix": "36ชาติเวท สิงห์โต",
+        "explanation": "PDF and retained JSON names agree; the missing extracted whitespace after 36 defeats the original strict regex. Nongbua home #36 THIANCHAI CHANTRA is a separate source selection, not this away row."
+      }]
+    }
+  ],
+  "limitations": [
+    "Only the six blocking selection rows were visually verified; rendering and inspecting their full pages does not constitute identity or event review of every row on those pages.",
+    "212 other rows had unique original-pattern text hits in a diagnostic scan. They are not newly visually reviewed or canonically linked by this record.",
+    "No DOB is supplied by the retained report JSON; the dates recorded here are printed Starting List observations only.",
+    "No transliteration or global spelling alias is approved. The exact SURACHETT spelling is a source-row amendment for separate extraction only.",
+    "Original failed-extraction snapshot, extractor, reports and PDFs remain unchanged; no prior outcome is silently rewritten.",
+    "This record does not increase canonical identity coverage, registration completeness, appearances or published player performances."
+  ]
+}

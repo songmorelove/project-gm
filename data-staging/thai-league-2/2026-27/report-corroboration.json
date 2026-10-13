@@ -1,0 +1,36 @@
+{
+  "observedOn": "2026-09-26",
+  "source": "https://thaileague.co.th/results/224",
+  "reviews": [
+    {
+      "sourceMatchNumber": 24,
+      "status": "RESOLVED_PUBLISHED_LOCAL",
+      "files": [
+        {
+          "filename": "round3-card-12/match-report-th.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/e107a8b5-3a69-49a7-b149-08aab851625d.pdf",
+          "sha256": "2fd6b9e093e3c8dd49283d41ed47e86cef3d5ca72f82c85ba9ed7c8c4a9d53e6"
+        }
+      ],
+      "decision": [
+        "Away 7: EN and TH Match Reports agree on yellow events at 33 and 40. Starting List explicitly records Y=2 and 2Y=1 (expulsion due to second yellow). The immediately preceding Match 15 Starting List has no Y/2Y for this player; both preceding reports contain no cards for him. The 40-minute event is classified second_yellow using the explicit 2Y field, not two icons alone.",
+        "Starting List cumulative minutes for away 7 show 270 despite the recorded 2Y. Cumulative minute totals are not imported or presented as match minutes.",
+        "Corroborating previous Starting List: ../round2-card-20/starting-list-en.pdf; exact archived URL and hash in that report.json."
+      ]
+    },
+    {
+      "sourceMatchNumber": 27,
+      "status": "HELD",
+      "files": [
+        {
+          "filename": "round3-card-9/match-report-th.pdf",
+          "url": "https://competition.tl.prod.c0d1um.io/media/tmp/462fe96a-fafa-4923-9ed9-6636a8c59884.pdf",
+          "sha256": "9a3e0b8f239d51b90dacc361ed66248df983af45448c482c1307c3241fbfae18"
+        }
+      ],
+      "decision": [
+        "All two TH Match Report pages visually reviewed. EN and TH both retain header 2-0 but event goal icons for home 9 at 45+2, home 7 at 53 and home 48 at 85. Player summary marks only 7 and 48 as scorers. No event removed without explicit corrected evidence. Fixture result remains visible; detailed candidate stays unpublished."
+      ]
+    }
+  ]
+}

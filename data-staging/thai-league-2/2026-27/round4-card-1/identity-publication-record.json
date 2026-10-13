@@ -1,0 +1,13 @@
+{
+ "status":"COMMITTED_VALIDATION",
+ "project":"fkfzuvuiqlvioamcnyqe",
+ "batchId":"PIPE03_MATCH35_BILINGUAL_20260929",
+ "committedOn":"2026-09-29",
+ "manifestHash":"dbda2a728bce1e32656f91bcfbd63d8ba6f86e905695440ada61afc3da587aa4",
+ "receiptDigest":"3842072834669876e7c888e1e2fa25c3560ccf2cf210ad8806d7aef42d03340b",
+ "insertedPlayers":37,
+ "insertedPerformances":37,
+ "independentReadback":"COMMITTED",
+ "replay":"NO_CHANGE",
+ "productionDeployed":false
+}

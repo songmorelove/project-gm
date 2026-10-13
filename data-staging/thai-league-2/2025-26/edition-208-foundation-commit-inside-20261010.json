@@ -1,0 +1,14 @@
+{
+  "status": "IN_TRANSACTION_FOUNDATION_COMMIT_CHECKS_PASSED",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "approvalId": "PIPE03_E208_FOUNDATION_20261010",
+  "observedAt": "2026-10-09T23:34:08.904Z",
+  "inputSha256": "a6419e4096056685983792162eb5084b2b1920c8588f05b164eb59372a92e13a",
+  "preflightAt": "2026-10-09T23:31:24.157Z",
+  "insertedRows": 66,
+  "approvalSha256": "dee96fc56cb3c73aac0342fea1d611b87317adafd2ef24cfa1c9b3423a257085",
+  "constraintsForced": true,
+  "protectedUnchanged": true,
+  "foundationExactDelta": true,
+  "rehearsalReceiptSha256": "7188efb9cbe457ed4bf4b85c5da1bb3749896b1c5f75b700d8c2eff3d233c439"
+}

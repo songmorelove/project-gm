@@ -1,0 +1,427 @@
+{
+  "status": "EXPANSION_EVIDENCE_REVIEW_NOT_IDENTITY_APPROVAL",
+  "reviewedOn": "2026-10-04",
+  "scope": "Reports 3, 7, 18, 23; archived English starting lists and match-report headers only. No provider event mapping, identity approval, database read or publication.",
+  "visualReview": "Inspected both starting-list pages per report and page 1 of each match report. Compared the 80 explicitly listed candidate selection keys, names, DOBs and page positions with the printed rows. Other 96 extracted observations are not identity-reviewed. Match events and minutes were not re-reviewed.",
+  "referenceHash": "35525f02812fe9f3c6551652badc2d1674e6b44b21e3335f95055460cc244563",
+  "referenceFiles": [
+    {
+      "path": "round4-card-1/reviewed-identity-delta.json",
+      "sha256": "4be879d4a035eae1346f47c5dd5118d768c9fcfe399eba3e41bd7e917d2c5878"
+    },
+    {
+      "path": "round4-card-1/identity-publication-record.json",
+      "sha256": "25dcd087dc6f4a0120fadb7334b535343a7bb8e46d6e1bf2b96fa1afb73fb7e5"
+    },
+    {
+      "path": "round4-card-1/identity-observations-th.json",
+      "sha256": "35637e6e6db1492e6790b0e6932cdfae66676250c711f016aea53b3f710a80ae"
+    },
+    {
+      "path": "round4-card-1/starting-list-th.pdf",
+      "sha256": "041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f"
+    }
+  ],
+  "entries": [
+    {
+      "folder": "round1-card-33",
+      "reportFileSha256": "d91a473daac2fcb83922088d4334619432113f20fa64b95d2f1ba771b8dc52b1",
+      "observationsHash": "e162546d058ceb6e94d6537ae8dc838ca3439312aff1f163f4abe8330df01b34",
+      "header": {
+        "season": "2026/27",
+        "tournament": 226,
+        "sourceMatchNumber": 3,
+        "date": "2026-09-05",
+        "kickoff": "18:30",
+        "venue": "100th ANNIVERSARY CMRU SPORT CENTER STADIUM",
+        "home": "Chiangmai United",
+        "away": "PATTAYA UNITED",
+        "homeScore": 0,
+        "awayScore": 1
+      },
+      "matchReportSha256": "dce729d9f65d4a0df1d1d86a6eee1bdcc8b93e2b09c71bd99198b26b8f428571",
+      "reviewedSelectionKeys": [
+        [
+          "away",
+          1
+        ],
+        [
+          "away",
+          4
+        ],
+        [
+          "away",
+          5
+        ],
+        [
+          "away",
+          10
+        ],
+        [
+          "away",
+          15
+        ],
+        [
+          "away",
+          23
+        ],
+        [
+          "away",
+          39
+        ],
+        [
+          "away",
+          70
+        ],
+        [
+          "away",
+          77
+        ],
+        [
+          "away",
+          95
+        ],
+        [
+          "away",
+          6
+        ],
+        [
+          "away",
+          7
+        ],
+        [
+          "away",
+          11
+        ],
+        [
+          "away",
+          17
+        ],
+        [
+          "away",
+          19
+        ],
+        [
+          "away",
+          20
+        ],
+        [
+          "away",
+          22
+        ],
+        [
+          "away",
+          24
+        ],
+        [
+          "away",
+          34
+        ],
+        [
+          "away",
+          36
+        ],
+        [
+          "away",
+          89
+        ]
+      ]
+    },
+    {
+      "folder": "round1-card-30",
+      "reportFileSha256": "0b9375447922a670b3240a627dd4310a838878d0146e6c76ce419c3edef525c0",
+      "observationsHash": "580e23f7a7e69029db51b2a7a77a05a5f3205516684db0d67d02f8ed426c1766",
+      "header": {
+        "season": "2026/27",
+        "tournament": 226,
+        "sourceMatchNumber": 7,
+        "date": "2026-09-06",
+        "kickoff": "18:00",
+        "venue": "Khao Plong Stadium",
+        "home": "Chainat Hornbill",
+        "away": "Phrae United",
+        "homeScore": 3,
+        "awayScore": 1
+      },
+      "matchReportSha256": "b1746e2aa192412bdc9081869d2e52cbf58c37af9d56dd6263bdd729ce297d1d",
+      "reviewedSelectionKeys": [
+        [
+          "away",
+          5
+        ],
+        [
+          "away",
+          7
+        ],
+        [
+          "away",
+          10
+        ],
+        [
+          "away",
+          14
+        ],
+        [
+          "away",
+          22
+        ],
+        [
+          "away",
+          23
+        ],
+        [
+          "away",
+          24
+        ],
+        [
+          "away",
+          37
+        ],
+        [
+          "away",
+          93
+        ],
+        [
+          "away",
+          95
+        ],
+        [
+          "away",
+          6
+        ],
+        [
+          "away",
+          8
+        ],
+        [
+          "away",
+          19
+        ],
+        [
+          "away",
+          25
+        ],
+        [
+          "away",
+          27
+        ],
+        [
+          "away",
+          28
+        ],
+        [
+          "away",
+          29
+        ],
+        [
+          "away",
+          30
+        ],
+        [
+          "away",
+          77
+        ]
+      ]
+    },
+    {
+      "folder": "round2-card-18",
+      "reportFileSha256": "9a3825063d9ad7db4c2c1ccad5b7f220dd52eafdb148bbac1a450d1a678d50ec",
+      "observationsHash": "3f7ccea24b09970cc10f9e12e42dccbd0ecf46746af18aeec2060a657e0591cb",
+      "header": {
+        "season": "2026/27",
+        "tournament": 226,
+        "sourceMatchNumber": 18,
+        "date": "2026-09-13",
+        "kickoff": "19:00",
+        "venue": "Huaimah Stadium",
+        "home": "Phrae United",
+        "away": "Nakhonpathom United",
+        "homeScore": 0,
+        "awayScore": 0
+      },
+      "matchReportSha256": "e71b6d920ee05ff2a700fc106f563d954fc6b2650d4ddbd194b4f79e54cdef23",
+      "reviewedSelectionKeys": [
+        [
+          "home",
+          5
+        ],
+        [
+          "home",
+          7
+        ],
+        [
+          "home",
+          8
+        ],
+        [
+          "home",
+          10
+        ],
+        [
+          "home",
+          19
+        ],
+        [
+          "home",
+          22
+        ],
+        [
+          "home",
+          37
+        ],
+        [
+          "home",
+          93
+        ],
+        [
+          "home",
+          95
+        ],
+        [
+          "home",
+          6
+        ],
+        [
+          "home",
+          14
+        ],
+        [
+          "home",
+          23
+        ],
+        [
+          "home",
+          24
+        ],
+        [
+          "home",
+          25
+        ],
+        [
+          "home",
+          27
+        ],
+        [
+          "home",
+          28
+        ],
+        [
+          "home",
+          29
+        ],
+        [
+          "home",
+          30
+        ],
+        [
+          "home",
+          42
+        ],
+        [
+          "home",
+          49
+        ],
+        [
+          "home",
+          77
+        ]
+      ]
+    },
+    {
+      "folder": "round3-card-14",
+      "reportFileSha256": "c2d5cb45d46803ae933df2b438cd451970fa9d6f5830527502eec73848950a5f",
+      "observationsHash": "f784cc48ed52d804019814f210ba5c225e007d1dfd1d4523df20d9df8f11087b",
+      "header": {
+        "season": "2026/27",
+        "tournament": 226,
+        "sourceMatchNumber": 23,
+        "date": "2026-09-16",
+        "kickoff": "18:00",
+        "venue": "Khao Plong Stadium",
+        "home": "Chainat Hornbill",
+        "away": "PATTAYA UNITED",
+        "homeScore": 0,
+        "awayScore": 0
+      },
+      "matchReportSha256": "0a653cef8205dff29ed06e6016f9f19b52e458447deea6248b2f2d3eb0f365ac",
+      "reviewedSelectionKeys": [
+        [
+          "away",
+          1
+        ],
+        [
+          "away",
+          4
+        ],
+        [
+          "away",
+          6
+        ],
+        [
+          "away",
+          10
+        ],
+        [
+          "away",
+          20
+        ],
+        [
+          "away",
+          23
+        ],
+        [
+          "away",
+          34
+        ],
+        [
+          "away",
+          36
+        ],
+        [
+          "away",
+          39
+        ],
+        [
+          "away",
+          70
+        ],
+        [
+          "away",
+          5
+        ],
+        [
+          "away",
+          7
+        ],
+        [
+          "away",
+          11
+        ],
+        [
+          "away",
+          15
+        ],
+        [
+          "away",
+          17
+        ],
+        [
+          "away",
+          19
+        ],
+        [
+          "away",
+          22
+        ],
+        [
+          "away",
+          89
+        ],
+        [
+          "away",
+          95
+        ]
+      ]
+    }
+  ]
+}

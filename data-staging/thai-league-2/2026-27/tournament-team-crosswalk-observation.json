@@ -1,0 +1,28 @@
+{
+  "status": "PROVIDER_RELATION_OBSERVED_CANONICAL_MAPPING_PENDING",
+  "observedOn": "2026-09-30",
+  "sourceUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=226",
+  "capture": "Selected id, club_id and name_en fields from the public dropdown response; not a raw response archive.",
+  "tournamentId": 226,
+  "canImport": false,
+  "teams": [
+    {"id":7145,"club_id":106,"name_en":"Muangthong United"},
+    {"id":7144,"club_id":50,"name_en":"Nakhonratchasima Mazda FC"},
+    {"id":7143,"club_id":180,"name_en":"KANCHANABURI POWER FC"},
+    {"id":7142,"club_id":119,"name_en":"Nongbua Pitchaya FC"},
+    {"id":7141,"club_id":94,"name_en":"Police Tero FC"},
+    {"id":7140,"club_id":111,"name_en":"Chainat Hornbill"},
+    {"id":7139,"club_id":48,"name_en":"Khon Kaen United"},
+    {"id":7138,"club_id":63,"name_en":"MAHASARAKHAM CC FC"},
+    {"id":7137,"club_id":42,"name_en":"Phrae United"},
+    {"id":7136,"club_id":127,"name_en":"Chiangmai United"},
+    {"id":7135,"club_id":77,"name_en":"PATTAYA UNITED"},
+    {"id":7134,"club_id":182,"name_en":"SONGKHLA FC"},
+    {"id":7133,"club_id":23,"name_en":"CHANTHABURI FC"},
+    {"id":7132,"club_id":19,"name_en":"Nakhonpathom United"},
+    {"id":7131,"club_id":126,"name_en":"Kasetsart FC"},
+    {"id":7130,"club_id":47,"name_en":"UTTARADIT FC"},
+    {"id":7129,"club_id":1158,"name_en":"PT SATUN FC"},
+    {"id":7128,"club_id":102,"name_en":"MUANG LOEI UNITED"}
+  ]
+}

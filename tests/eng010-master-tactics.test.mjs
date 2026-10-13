@@ -145,6 +145,8 @@ test("ENG-010 browser no longer reads or writes localStorage football state and 
   assert.match(ui, /Select tactic/);
   assert.match(ui, /New tactic/);
   assert.match(ui, /\/api\/tactics/);
-  assert.match(route, /request.headers.get\("origin"\)/);
+  assert.match(route, /loginOriginStatus\(request\)/);
+  const origin = await readFile(new URL('../application/login-origin.server.ts',import.meta.url),'utf8');
+  assert.match(origin,/request.headers.get\('origin'\) === configured/);
   assert.match(route, /no-store/);
 });

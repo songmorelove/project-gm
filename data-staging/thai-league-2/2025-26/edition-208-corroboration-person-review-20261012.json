@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 1,
+  "status": "VISUALLY_REVIEWED_PERSON_PAIRS_OFFLINE_ONLY",
+  "reviewedAt": "2026-10-11T19:32:06Z",
+  "reviewer": "Codex primary agent",
+  "canImport": false,
+  "canPublish": false,
+  "identityApproved": false,
+  "canonicalBindings": [],
+  "reviewedFields": [
+    "fullName",
+    "dateOfBirth",
+    "shirtNumber",
+    "teamSide",
+    "club",
+    "matchHeader"
+  ],
+  "sourceReview": "edition-208-corroboration-visual-review-20261012.json",
+  "originalPagesReviewed": [
+    {
+      "providerMatchId": 37039,
+      "pages": [
+        1,
+        2
+      ],
+      "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65"
+    },
+    {
+      "providerMatchId": 37038,
+      "pages": [
+        1,
+        2
+      ],
+      "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6"
+    },
+    {
+      "providerMatchId": 37037,
+      "pages": [
+        1,
+        2
+      ],
+      "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc"
+    }
+  ],
+  "rendering": {
+    "tool": "pypdfium2",
+    "scale": 1.8,
+    "fullOriginalPagesInspected": 6,
+    "reusedFullCorroboratingPageReview": 10
+  },
+  "rows": [
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",7]",
+      "historicalRowSha256": "5efd5560716ecc6cf6d1f635db5b03e4e751d8a13a2fe0f99ae274b1354db2aa",
+      "corroboratingRowSha256": "0aea09c4173da90ba27476a21521b5f43ed154d8a6bf34f94ac99581b35cf1b9"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",10]",
+      "historicalRowSha256": "6304fd752fa75270c17386a34cf3cc86d88ef7be51dae438debb73a60f3ca1c4",
+      "corroboratingRowSha256": "8778021cff80d184fb6a82ea14bfc4b436da9b0a251d29408f20465c0e7d3277"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",15]",
+      "historicalRowSha256": "ac074e296ed00dbe1937d2540658ce14de7fabcdb84c003636bef38703439399",
+      "corroboratingRowSha256": "247cb33927617199db0eb288c7ee127b8cc80ca83f27177346792fc65fbf9215"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",25]",
+      "historicalRowSha256": "9853b7e514d5db86e4229730ded7d9765d5059cfe1ba924a93a7e20a1e3446ca",
+      "corroboratingRowSha256": "e6fdd3187d368404779b27c40d7b977694d98cf16bf004dce4f745b127c4f2e0"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",50]",
+      "historicalRowSha256": "68de1a4702b1966e3b0ec13040a5cd2495a56ef79f453bf95aa48cbe405b74ba",
+      "corroboratingRowSha256": "858e6661315386bcfb3666b1a9cf77bd8c867e1bd35a3bbd0a788df2941cb094"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",11]",
+      "historicalRowSha256": "cb6d7b21dcab73deb220b5713db894a393eedeef60a961e0fb00b39180cb5ef4",
+      "corroboratingRowSha256": "cde847907a4c0d267cd8b8e6db008faada60f41746077d06ad6742bc233345e1"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",19]",
+      "historicalRowSha256": "5ff48341a17176bb34a47ea03540015ad4b73c32fbc95253070aa1148f24ef36",
+      "corroboratingRowSha256": "c7ca3adff9536403653fc7f70ed09fa77da756513aa696602150497abed7d5d3"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",22]",
+      "historicalRowSha256": "f98c30e3a95a4b612b6fc0afdc4467dea3bb679f5a1fdeb38e29206fe6733a54",
+      "corroboratingRowSha256": "0ace3e5292ad9034e46458f16e6c6ac85db85a28723327b1e0189506b70b95a9"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",26]",
+      "historicalRowSha256": "6d5ff7917e74858e83be546ad441804f70c12f4db656fad5a865559a88438ffd",
+      "corroboratingRowSha256": "9f27685cf40ced1eb95024249bf2f47e4966162441c7d56fec3342e132635f80"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",3]",
+      "historicalRowSha256": "c2cd5c3ff3f8b4b92af38e0eff485ae8b746499a4b7d95d2609b8aef55c1538f",
+      "corroboratingRowSha256": "5b8402e3fc56a10b4196541509fc4d537189267376f44d96f833bca8ad376a35"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",36]",
+      "historicalRowSha256": "689e727d6eedd758e1e4d21e22e6971ab140ec6695e25b6c02b61081eea500c5",
+      "corroboratingRowSha256": "c77a37b3f8e1a37d56a7dd68b5bec291ad16bf5dcd901e4a4504f4eb5b6164cb"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",22]",
+      "historicalRowSha256": "04276f2e777f4b3ab7af8a98f891599b9ec9a9f8f961fd9527d9b7760cc1762d",
+      "corroboratingRowSha256": "9f63b11cff8b648b44f1f7a2464da69ddb461b42b42d0588f240fd1bf273026f"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",23]",
+      "historicalRowSha256": "e0d64f12e923a1e8d07a02e18ea92b8e25ef0ce5f7c47728b6296972099d2437",
+      "corroboratingRowSha256": "ac103c69f7c005ec9fce330cdb79ada8235447058e62ef3125e3979c81a89c7f"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",3]",
+      "historicalRowSha256": "40b68032f2f57f6252d983a70ed23940e025527ee197c850280a38d77be9c27f",
+      "corroboratingRowSha256": "c61e547468fbf79e0b0aa55de1ba4d0da9648cff860006df16e8f07871945308"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",7]",
+      "historicalRowSha256": "11ce606c0e54293d84f6293c07bd907f6aec176a95fa8ed37f2e2d930120d22b",
+      "corroboratingRowSha256": "1b35903b3b17441a9f1c851cf1aeaf0e8353ea82a9ecf136d143647eef9af88a"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",8]",
+      "historicalRowSha256": "287ca0693076591f6adb1898c553e41eb46bfdbc2f9229f1f841d7960e673f57",
+      "corroboratingRowSha256": "16174ae19742c895290f60bd4f6dd8922076d29ba799a371a4329987710654c5"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",11]",
+      "historicalRowSha256": "bfd63f271e4cc7f075c47c2d852f473bf18fa1ea591cc80d0a765d88081ae076",
+      "corroboratingRowSha256": "990e2117176171829b819ce416ee0ed7f2afae1fee9d96a72a26d2df87b24566"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",14]",
+      "historicalRowSha256": "baa3fc08bdc237f01c1ed817f58f460d2ba83cd65569df2424908a276c1b86bb",
+      "corroboratingRowSha256": "43d5c7324f5e4a03ef5dec1872d15149f9236d8d08c0c86c8568ec4253e2cd55"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",17]",
+      "historicalRowSha256": "bb8afb4b579f6e4bb268eb457b843fb59d0942e035b2c80f3d17db915fd52de6",
+      "corroboratingRowSha256": "9295f55ab2027c01769c760f7342c22287f1dd0da75c10047498aa2e34accf50"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",36]",
+      "historicalRowSha256": "1a4ef739f22a1e8da86d65cec948e4780d3081a82594e835ce96181235fac4ff",
+      "corroboratingRowSha256": "f022d021dfef02bca9a3deecc2b89ae28b41836f97670b4c89cfa22db21f06d2"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",45]",
+      "historicalRowSha256": "90009cc55e9df32c10d5f6418c0cec78702d8c293c956e2c6c732a41ac5fe1ec",
+      "corroboratingRowSha256": "7a6af166855e5dd35f8e59788641603bb7c48511894300d45d3d4c407f068b23"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",65]",
+      "historicalRowSha256": "d1cac1827f8e01c0feeb7b821d00230c4f6a97a6304f8695d08ed86f099c957c",
+      "corroboratingRowSha256": "f8ef3f2c3d0a4648a0def368c97c4d96bbbf1a54cf24e98813aa3ae0cabc4eb3"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",70]",
+      "historicalRowSha256": "1d64c90967d8a71d3fa6b272f7478a361c3ce65a95b1799bb9060ab18df3c9c0",
+      "corroboratingRowSha256": "33fd4072da4ecafee8d3b36c0b9bb5678700b705689dbaf10831d9928a593158"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",99]",
+      "historicalRowSha256": "ed7608bc3a96ab2be8508a5388bc1ec26be525d46215c9ca6146480b7bb3a797",
+      "corroboratingRowSha256": "d8880fb6d8e1505245ca69865e295924ce5e7231edb84c28924b7b82d37b304c"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",10]",
+      "historicalRowSha256": "12fca42ed66618097be87b40ac1c3daacdf78a19c0526fa0d98e4bf6104828bd",
+      "corroboratingRowSha256": "4728ccd4e7c6dd5acf1e2c8a4f5735291c86703db5febbf58c4d04410728e43a"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",15]",
+      "historicalRowSha256": "bd42fcca272343d84210a64551589b2b57fa34ed3be57f68dab6c9e8200859ef",
+      "corroboratingRowSha256": "40c2f30dbef6bd7f9a713174446c1a58152b58f733e26d2f7bf2860cfedac2c7"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",23]",
+      "historicalRowSha256": "09d9edfc8d1d3815d4e3b77d51f57dabe5b7b5ab24fe852db6494822ff0ba255",
+      "corroboratingRowSha256": "0dd7b657cf0135996abcc8b3c6b6fff233fb6e575ddbfdea706a204c16e140d7"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",24]",
+      "historicalRowSha256": "7ae65e8d679f5d88c1ef3639321c8ed5da4537739576174238d603e1fa91fa89",
+      "corroboratingRowSha256": "3bb490a500eda9e66db5819adb6aa04ff7536e36c3a19ca4b71d9b72f4e68e49"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",25]",
+      "historicalRowSha256": "e16e35cce03542b47153db3c46f8f4ad28146a28b73bcafae229ff731dd70807",
+      "corroboratingRowSha256": "26c757c1a411ab034bf71a15c502e8496493c864dfeda37c766cb62c158d961d"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",28]",
+      "historicalRowSha256": "67b27282c467bb08d890e268c746abccfc0ff88dc15c52eaebcdcd86fa593572",
+      "corroboratingRowSha256": "19f5514babe9d2c86ee1dec93c43a67a77f3ba4f865b477fa72455421e35b63a"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",37]",
+      "historicalRowSha256": "b1b81f2c86a1f296823ccc3f52cb230e798e957410285ed8bbc147032084f0df",
+      "corroboratingRowSha256": "de12ff356edb3539bb79542344385dbd8a4bae7720e4aadc22373a1dc0be8d6d"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",91]",
+      "historicalRowSha256": "ece2128a830afb86edf26a413173989294fce028b256f3c32bd87089fc73490e",
+      "corroboratingRowSha256": "391db7393078a7a2daaad4b38e5ac497937f60f1af67bf4074ec3dee644ee596"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",1]",
+      "historicalRowSha256": "8f285bdb1a1bdcc44328180b2fc8c1468967e33de19d70805f7a5a0f17ca951f",
+      "corroboratingRowSha256": "0c1bf21f1ed0d351e2aa3dd5f8d4983ddf3df27dc2616adb78316f381b4d17dc"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",14]",
+      "historicalRowSha256": "ce13338896447557e656b09da6ebe1872385b1853e6cacadcaa15d88ea9ece53",
+      "corroboratingRowSha256": "65594b6ceeffa7267ed1ef8a2bfc025bc5172ff579d441bf0a7efc32d3c7b7ea"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",29]",
+      "historicalRowSha256": "207fcbbfc87974d2009b084a09d20cb451ca6eff52992bcbdb88f519b011a736",
+      "corroboratingRowSha256": "c2ca35de5ee9a562ed74634424b5dc5bcc7bcca926a85b4b1324b43bb2a4a537"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",32]",
+      "historicalRowSha256": "797ba01d5afa3ccd9e59962f5a43dac8e19f520de14e9505fe3635f880d2053a",
+      "corroboratingRowSha256": "872c6f8b678a26d865d1dc2f40a470c8cb5d45c4f842d0bb639574eb39b64280"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",51]",
+      "historicalRowSha256": "42e59ad452529027593baeb0c062a9911291a1155517c717643bf52e0a335c27",
+      "corroboratingRowSha256": "283c51a60d4e43a9acca6a2f2702c0218d5c6598203d724cb4ca5b8bd16a4e55"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",88]",
+      "historicalRowSha256": "91fc03a42929c38489757619781fc305a18ef5587d6626715e324406f4d947f3",
+      "corroboratingRowSha256": "05490b83941b32424532b36ee82e4d2a318b6616a620e8a7b3cd1a455dbde015"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",4]",
+      "historicalRowSha256": "c2414b15740bbf0a5244cbd0d903eff05824efbdcbab4c6065ae31abc3f240ce",
+      "corroboratingRowSha256": "ad0c5ad91f04bc7b0dcf1cbc6d8ae2dcff071c47b1cdc64edc60c6501ce432ea"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",9]",
+      "historicalRowSha256": "4414cff140c72bd8d660623f5e580e7d3e75bcb5ef26d68400ac9f69a065fad5",
+      "corroboratingRowSha256": "3650ee647e6e13fdb4438471231b08ea051a2a21387eb5045cf4443f060ea12c"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",10]",
+      "historicalRowSha256": "7cf7c1ba19e48f5f5ab5020507573b2cca9c44d91ddb617c52cda2fd28dbf137",
+      "corroboratingRowSha256": "14c2478868ca137a9cbb46ecfde72617c4e6e8e628fd55bca90ee22fef042eff"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",30]",
+      "historicalRowSha256": "6aefec71fb33f40635702a69d880a4c1dd972ba4d53748c43820835a9930b265",
+      "corroboratingRowSha256": "1bbfda24d315d6683f3a077c2fdd299ab1bceb2743d369eb211e03d7c4eef65c"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",41]",
+      "historicalRowSha256": "c78be1ddd3af85db20e0606c45076ece3f5ab356d3f07a47d3215e2a96490872",
+      "corroboratingRowSha256": "55e214d0047230c0904f72273a0b34080e9812acde3ae28a2abee52bc78e7d67"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",3]",
+      "historicalRowSha256": "041ce5221e116347b9fb2a1bcccf47be96975d3a6aace0ad9a77f9cd595e7d50",
+      "corroboratingRowSha256": "53c0d44c58b3efec1a01b817c2233ad3c6243f417b4e3e9f5ca0a01fda85002e"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",8]",
+      "historicalRowSha256": "75b3012c85a0d46812a5bb1ed66d6529ae9fa796b61d6b064ba19a6a4abd4779",
+      "corroboratingRowSha256": "f0287a03f2bc0dbfeea20e986598a2d659a31ed07a7de491afd7f6db563c942e"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",10]",
+      "historicalRowSha256": "2cd0a4b9e11ccd84c307914c5457c517b18e7ee913009551f501aae3c6d0878a",
+      "corroboratingRowSha256": "977ac566c82597fcad383c4a975bbfdcf949a8c252ad8274d7d300e6d83c5b56"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",19]",
+      "historicalRowSha256": "484359a76cc6b363202fac3cc1c12b3b10b610d233fb68ec0a7b3619cea809dc",
+      "corroboratingRowSha256": "9b4b42cabb318b8dd8c3ba6f45e99e854bb7888ee2d7cf36f1760f3a86456e63"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",20]",
+      "historicalRowSha256": "8dcccee44a87b01504e156bae706455b3eff71eb3edbfb2f70a9e5b8dba7688c",
+      "corroboratingRowSha256": "944222c9204981ff6e1146e675241babf9361892a43da28f6de0475efcc2e2c1"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",30]",
+      "historicalRowSha256": "b5983ffefcc0562f09d72a886275120a63b7d0c5d5b7805f15ddd9a19ec32884",
+      "corroboratingRowSha256": "9cd890ca79b7635af09f0b6be9f608c462ecc8d24c103644692c8c083603022c"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",32]",
+      "historicalRowSha256": "fd4ae2179ff70c1753d9466f5820c9824ada58351b35b8610cf48b7d55e48485",
+      "corroboratingRowSha256": "c3f0ef14d4e53abbdcda6082766393d72fcc058762472ea39dd7aa5be4a4a642"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",37]",
+      "historicalRowSha256": "7e88a75efa3f1ecc9fc45965e8469d72824f51344c9991fbbedbb17d87c5c523",
+      "corroboratingRowSha256": "b75d07c131eb6815df34bb751bc857ac6d33239acf7de0d233300a030b6a619f"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",75]",
+      "historicalRowSha256": "f1102bddadfc763357fcf0616d45c81e12799fd60e7ba37b2e62d81e9f719816",
+      "corroboratingRowSha256": "a0c24b4423447fa82a2356eeaa62632d182c6c0500de54a766fceecb44b1a62f"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",77]",
+      "historicalRowSha256": "9106ea89b452b7a192ea99f87ce029011f795e0a537e0cef5d0dfa4bbafa34f0",
+      "corroboratingRowSha256": "ec1545b3402ba1aae38cc0fc5b544e6981c87f90f050669da9d32773be957b53"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",25]",
+      "historicalRowSha256": "601401af4002d1017be868586e99fcb73be809ff582ce5e7de0b5ab2b2bc17a3",
+      "corroboratingRowSha256": "f225ea5c8681d184bcf8be2386f1ac8466194db77d752b9894bc77c383ccefa1"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",34]",
+      "historicalRowSha256": "ab922fd43f99a46eabd57d9e4dc0dddfaaeb2f6f5ac3a432327b2932d3df107d",
+      "corroboratingRowSha256": "f06fa3556c8ec43625722377c2a0b1f9dafcae9f02f8b3158cee2a1248eed2e4"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",40]",
+      "historicalRowSha256": "b3e349cda4476fe712272f7066a92826c679679eb13720658b79b2a74a4e179a",
+      "corroboratingRowSha256": "8d4d27815eb9917d9f261d61c3438611843fda0b6cc6bfc3b051d9e2c4b05e32"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",44]",
+      "historicalRowSha256": "50de7bc2fdf24110151b9ae775ae13e0edc94c142159f07e98e834dfb7365aa4",
+      "corroboratingRowSha256": "179ad3d261595cc9b402803581546b89509f9ff7447f4574c1e39a7b06c11640"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",55]",
+      "historicalRowSha256": "98650c87cfe485978bab1b2f12581b39b92b4a971248715b45a498ca756d5ad7",
+      "corroboratingRowSha256": "c156521bd26da0700722761ab16532e0281971f416e92bc321cae5e5b4b68030"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",56]",
+      "historicalRowSha256": "56e618c95305dd52b637023d5b54cde00ab9ba5cdd0fc4ee3a993e308bc007a9",
+      "corroboratingRowSha256": "742d683651b968c00410df422d2d09dcd06bd1a2a166872f52783adfd7d9c662"
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",99]",
+      "historicalRowSha256": "216a463562b4dac3838b15831fc338e4d955cab196169173907e42cac63fb433",
+      "corroboratingRowSha256": "c38b3d183c92465def218377ef9185412abfa4e4297543f206113f03a0dff99f"
+    }
+  ],
+  "manualDispositions": [
+    {
+      "id": "BANGKOK_DISTINCT_SOURCE_ROWS_20261012",
+      "decision": "DISTINCT_PROVISIONAL_PEOPLE_NOT_CANONICAL_APPROVAL",
+      "names": [
+        "YANNASIT SUKCHAROEN",
+        "YANNARIT SUKCHAROEN"
+      ],
+      "dateOfBirth": "1998-01-20",
+      "providerClubId": 27,
+      "shirts": [
+        45,
+        28
+      ],
+      "matches": [
+        {
+          "providerMatchId": 37038,
+          "side": "home",
+          "pages": [
+            1,
+            1
+          ],
+          "positions": [
+            "GK",
+            "DF"
+          ]
+        },
+        {
+          "providerMatchId": 37029,
+          "side": "away",
+          "pages": [
+            1,
+            2
+          ],
+          "positions": [
+            "GK",
+            "DF"
+          ]
+        }
+      ],
+      "reason": "Both official Starting Lists simultaneously list these different names as separate selections with distinct shirts, jersey names and positions. Preserve two provisional people and the shared-DOB evidence. No alias, family relationship or canonical merge is inferred.",
+      "reconsidersPriorHold": "YANNARIT SUKCHAROEN only; the frozen prior hold stays unchanged as history"
+    },
+    {
+      "id": "RASISALAI_DISTINCT_SOURCE_ROWS_20261012",
+      "decision": "DISTINCT_PROVISIONAL_PEOPLE_NOT_CANONICAL_APPROVAL",
+      "names": [
+        "NATCHANON YONGSAKOOL",
+        "NATTAPON YONGSAKOOL"
+      ],
+      "dateOfBirth": "2001-02-14",
+      "providerClubId": 196,
+      "shirts": [
+        8,
+        77
+      ],
+      "matches": [
+        {
+          "providerMatchId": 37037,
+          "side": "away",
+          "pages": [
+            1,
+            1
+          ],
+          "positions": [
+            "MF",
+            "MF"
+          ]
+        },
+        {
+          "providerMatchId": 37036,
+          "side": "home",
+          "pages": [
+            1,
+            1
+          ],
+          "positions": [
+            "MF",
+            "MF"
+          ]
+        }
+      ],
+      "reason": "Both official Starting Lists simultaneously print two distinct names, shirts and jersey names. Preserve two provisional people without inferring a family relationship or resolving the source DOB beyond its printed value."
+    }
+  ],
+  "remainingHold": "PATCHARAPOL INTANEE requires an explicit canonical spelling bridge; never create a duplicate of PLY_000013.",
+  "limitations": [
+    "This explicit source-row classification is not approval to allocate IDs or write the database.",
+    "Previous 59/10/2 evidence snapshot is retained unchanged; this review adds a scoped reconsideration of one hold."
+  ]
+}

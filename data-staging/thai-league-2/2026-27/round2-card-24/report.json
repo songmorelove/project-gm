@@ -1,0 +1,441 @@
+{
+  "classification": "Public Fact",
+  "season": "2026/27",
+  "tournament": 226,
+  "sourceMatchNumber": 12,
+  "date": "2026-09-12",
+  "kickoff": "18:30",
+  "venue": "Khonkaen Stadium",
+  "home": "Khon Kaen United",
+  "away": "MAHASARAKHAM CC FC",
+  "homeScore": 3,
+  "awayScore": 0,
+  "attendance": 5145,
+  "referee": "SAPUDING KALONG",
+  "formation": null,
+  "statistics": null,
+  "lineage": {
+    "observedOn": "2026-09-26",
+    "sourceUrl": "https://thaileague.co.th/results/224",
+    "documents": [
+      {
+        "filename": "starting-list-en.pdf",
+        "url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-48d9233f-f5b9-4e73-865b-41414876c926.pdf",
+        "sha256": "e1bafba347508c138cd712563dcc95e0ee91a011e1a7bf953bfd40819a2ce330"
+      },
+      {
+        "filename": "match-report-en.pdf",
+        "url": "https://competition.tl.prod.c0d1um.io/media/tmp/f8b1826e-a48b-46df-821e-7d4d3cb966d9.pdf",
+        "sha256": "27ee456877feaa074ae3949596a4ef2fa7757a9a60b18a6e59929b7a90db750c"
+      }
+    ],
+    "review": "All PDF pages visually reviewed. Starting List supplies names, positions, selection and captains; Match Report supplies events. Event icons manually classified. First-half stoppage events ordered before second half.",
+    "notes": [
+      "Away 7 own goal at 12 explicitly marked (OG) in Match Report; beneficiary is home."
+    ]
+  },
+  "lineups": {
+    "home": [
+      {
+        "number": 4,
+        "name": "RONNAYOD MINGMITWAN",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 5,
+        "name": "WASUSIWAKIT PHOSRIRIT",
+        "position": "DF",
+        "starter": true,
+        "captain": true
+      },
+      {
+        "number": 7,
+        "name": "VEERAPHONG AON-PEAN",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 10,
+        "name": "ROSALVO CANDIDO ROSA JUNIOR",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 14,
+        "name": "KITTICHAI YAIDEE",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 17,
+        "name": "WEERAWAT JIRAPUKSIRI",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 19,
+        "name": "DAEHEE KWON",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 22,
+        "name": "JIRADET TAICHANKONG",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 36,
+        "name": "THANACHAI NOORACH",
+        "position": "GK",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 92,
+        "name": "CHITSANUPHONG CHOTI",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 99,
+        "name": "JETSADA BATCHARI",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 2,
+        "name": "JAKKRAPONG SANMAHUNG",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 11,
+        "name": "WATTHANA THONGKHAM",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 16,
+        "name": "PHANUPHON YATKRATHOK",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 21,
+        "name": "Pongsapark Tangsap",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 24,
+        "name": "KITTIPAT INTHAWONG",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 26,
+        "name": "FLORIAN LAURENT MYCKAEL COSYN",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 27,
+        "name": "ONGSA SINGTHONG",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 54,
+        "name": "PHALITCHOK CHITSOMPONG",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 55,
+        "name": "CHAINARONG BOONKERD",
+        "position": "GK",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 70,
+        "name": "ALLAN NORBERT JEAN-CLAUDE CARNEVA",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 71,
+        "name": "SITTISAK PHADASIT",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 91,
+        "name": "SETTAWUT WONGSAI",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      }
+    ],
+    "away": [
+      {
+        "number": 4,
+        "name": "SAVIO DOS SANTOS MACIEL",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 6,
+        "name": "HYUN KANG",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 7,
+        "name": "SATSANAPONG WATTAYUCHUTIKUL",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 8,
+        "name": "SUNDY WONGDERREE",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 9,
+        "name": "GILDO HENRIQUE MALTA DE ARAUJO",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 10,
+        "name": "CHENROP SAMPHAODI",
+        "position": "FW",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 15,
+        "name": "KITTIKOON JAMSUWAN",
+        "position": "GK",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 23,
+        "name": "CHITCHANOK XAYSENSOURINTHONE",
+        "position": "FW",
+        "starter": true,
+        "captain": true
+      },
+      {
+        "number": 28,
+        "name": "PARINYA AUTAPOL",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 36,
+        "name": "PETCHARAT CHOTIPALA",
+        "position": "DF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 42,
+        "name": "RICHARD PRAVUT GERTSCH",
+        "position": "MF",
+        "starter": true,
+        "captain": false
+      },
+      {
+        "number": 17,
+        "name": "kantinan chanmunti",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 18,
+        "name": "CHALOEMPAT PLOYWANRATTANA",
+        "position": "GK",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 19,
+        "name": "APIWIT SAMURMUEN",
+        "position": "FW",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 24,
+        "name": "PRASITTICHAI PERM",
+        "position": "DF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 29,
+        "name": "TEERAPAK PUNBOONCHU",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 33,
+        "name": "EUNSU KANG",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 77,
+        "name": "PHUTARESS CHANTASOM",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 91,
+        "name": "abib-ali sikder",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      },
+      {
+        "number": 99,
+        "name": "JADSADA KETWIRIYAKAM",
+        "position": "MF",
+        "starter": false,
+        "captain": false
+      }
+    ]
+  },
+  "events": [
+    {
+      "minute": 12,
+      "side": "away",
+      "type": "own_goal",
+      "player": 7
+    },
+    {
+      "minute": 40,
+      "side": "home",
+      "type": "goal",
+      "player": 7
+    },
+    {
+      "minute": 46,
+      "side": "away",
+      "type": "substitution",
+      "player": 24,
+      "out": 36
+    },
+    {
+      "minute": 46,
+      "side": "away",
+      "type": "substitution",
+      "player": 17,
+      "out": 8
+    },
+    {
+      "minute": 48,
+      "side": "away",
+      "type": "yellow",
+      "player": 9
+    },
+    {
+      "minute": 50,
+      "side": "home",
+      "type": "goal",
+      "player": 10
+    },
+    {
+      "minute": 69,
+      "side": "home",
+      "type": "substitution",
+      "player": 26,
+      "out": 92
+    },
+    {
+      "minute": 69,
+      "side": "home",
+      "type": "substitution",
+      "player": 70,
+      "out": 99
+    },
+    {
+      "minute": 73,
+      "side": "away",
+      "type": "substitution",
+      "player": 91,
+      "out": 7
+    },
+    {
+      "minute": 73,
+      "side": "away",
+      "type": "substitution",
+      "player": 33,
+      "out": 42
+    },
+    {
+      "minute": 73,
+      "side": "away",
+      "type": "substitution",
+      "player": 77,
+      "out": 6
+    },
+    {
+      "minute": 81,
+      "side": "home",
+      "type": "substitution",
+      "player": 21,
+      "out": 17
+    },
+    {
+      "minute": 81,
+      "side": "home",
+      "type": "substitution",
+      "player": 91,
+      "out": 10
+    },
+    {
+      "minute": 85,
+      "side": "home",
+      "type": "substitution",
+      "player": 11,
+      "out": 7
+    }
+  ],
+  "reviewStatus": "REVIEWED"
+}

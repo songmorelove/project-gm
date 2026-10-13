@@ -1,0 +1,22 @@
+{
+  "status":"REVIEWED_FOR_ROLLBACK_REHEARSAL_ONLY",
+  "canImport":false,
+  "reviewedOn":"2026-09-30",
+  "reviewReference":"PIPE03_NEXT4_CLUB_EDITION_20260930",
+  "review":"Manual crosswalk review: explicit provider club_id relation, matching Thai official name and English match label, canonical participant evidence for the same edition, and all four ordered private fixture references/date/kickoff corroborated. No player or club allocated. Event IDs used by rehearsal are synthetic and must not be committed.",
+  "canonicalObservationHash":"6ee62e3aa0fa43ccfdddf44ccc65b644704c7917a5eacc73621a8647a5a6bb4c",
+  "edition":{"providerTournamentId":226,"providerSeasonId":33,"canonicalEditionId":"CPS_ENG008_001","footballSeasonId":"FSE_ENG013_2026_27","season":"2026/27","evidenceId":"EVD_ENG013_T2"},
+  "clubs":[
+    {"providerClubId":94,"tournamentTeamId":7141,"canonicalClubId":"CLB_POLICE_TERO","evidenceId":"EVD_OBS_ENG013_027"},
+    {"providerClubId":102,"tournamentTeamId":7128,"canonicalClubId":"CLB_ENG008_001","evidenceId":"EVD_OBS_ENG013_028"},
+    {"providerClubId":77,"tournamentTeamId":7135,"canonicalClubId":"CLB_ENG008_002","evidenceId":"EVD_OBS_ENG013_022"},
+    {"providerClubId":182,"tournamentTeamId":7134,"canonicalClubId":"CLB_ENG008_003","evidenceId":"EVD_OBS_ENG013_020"},
+    {"providerClubId":48,"tournamentTeamId":7139,"canonicalClubId":"CLB_ENG008_004","evidenceId":"EVD_OBS_ENG013_024"}
+  ],
+  "fixtures":[
+    {"reportNumber":6,"providerEventId":37655,"privateFixtureId":"MCH_ENG008_001"},
+    {"reportNumber":10,"providerEventId":37669,"privateFixtureId":"MCH_ENG008_002"},
+    {"reportNumber":20,"providerEventId":37677,"privateFixtureId":"MCH_ENG008_003"},
+    {"reportNumber":29,"providerEventId":37686,"privateFixtureId":"MCH_ENG008_004"}
+  ]
+}

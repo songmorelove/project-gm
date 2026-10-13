@@ -1,0 +1,236 @@
+{
+  "status": "LOCAL_OBSERVATION_NOT_CANONICAL_IMPORT",
+  "observedOn": "2026-09-30",
+  "clubName": "Police Tero FC",
+  "season": "2026/2027",
+  "sourceUrl": "https://thaileague.co.th/club-details/224?club=94&tournamentTeam=7141&tournament=226",
+  "sourceIdentifiers": {
+    "club": "94",
+    "tournamentTeam": "7141",
+    "tournament": "226"
+  },
+  "scope": "English Players table, explicitly selected 2026/2027 and BYD SEAL 5 LEAGUE II 2026/27. Not registration or canonical identity approval. No season statistics copied.",
+  "localNameColumns": ["shirtNumber", "nameAsDisplayedInThaiUI"],
+  "localNames": [
+    [1,"รัตนัย ส่องแสงจันทร์"],[2,"สพล น้อยวงษ์"],[3,"JEFERSON DE SOUSA FERREIRA"],
+    [4,"ธนากร สถานพงษ์"],[5,"กฤษณ์พรหม บุญสาร"],[6,"ศตวรรษ ลีลา"],
+    [7,"VALDOMIRO SOARES EGGRES"],[8,"ธีรภัทร แก้วผึ่ง"],[9,"PEDRO HENRIQUE CORTES OLIVEIRA GOIS"],
+    [10,"สยาม แยปป์"],[11,"KEI SANO"],[13,"เหมรัศมิ์ ภุมรินทร์"],[14,"ธนกฤต ทนดี"],
+    [15,"กิตติศักดิ์ แดงสกุล"],[16,"นครินทร์ วูชือกู่"],[17,"ธนกร สิงห์โคกกรวด"],
+    [18,"อณิพงษ์ กิจคาม"],[19,"ศิรวัฒน์ แก้วมณีวรรณ"],[20,"เขมชาติ สุขโต"],
+    [21,"เอกภัทร เจ๊หนูด้วง"],[22,"เดชฤทธิ์ โชติชุติไพศาล"],[23,"ธนชัย นาถธนกุล"],
+    [24,"พัชรพล อินทนี"],[25,"กฤติน คนตรง"],[27,"อภิชน ไกรยะวงษ์"],[30,"อิสมาอีล ยาประจัน"],
+    [31,"ธัญพิสิษฐ์ เหมปันดัน"],[47,"อภิเดช จันทร์งาม"],[55,"อาณาภัทร นาคงาม"],
+    [66,"จิรัฐติกาล วาพิลัย"],[70,"วงศกร แสนฤาชา"],[77,"ปวริศ บุญมาเลิศ"],[99,"สุริยา มหาสาร"]
+  ],
+  "localNameReview": "Same 33 visible rows read after changing the page language to Thai; same season, tournament, shirts, positions and countries. PDF private-use glyph remains separately flagged, not silently normalized.",
+  "pageCounts": [
+    33
+  ],
+  "columns": [
+    "shirtNumber",
+    "nameAsDisplayed",
+    "positionAsDisplayed",
+    "countryCodeAsDisplayed"
+  ],
+  "rows": [
+    [
+      1,
+      "RATTANAI SONGSANGCHAN",
+      "GK",
+      "TH"
+    ],
+    [
+      2,
+      "SPHON NOIWONG",
+      "DF",
+      "TH"
+    ],
+    [
+      3,
+      "JEFERSON DE SOUSA FERREIRA",
+      "DF",
+      "BR"
+    ],
+    [
+      4,
+      "THANAKON SATHANPHONG",
+      "DF",
+      "TH"
+    ],
+    [
+      5,
+      "KITPHOM BUNSAN",
+      "DF",
+      "TH"
+    ],
+    [
+      6,
+      "SATTAWAS LEELA",
+      "MF",
+      "TH"
+    ],
+    [
+      7,
+      "VALDOMIRO SOARES EGGRES",
+      "FW",
+      "BR"
+    ],
+    [
+      8,
+      "THEERAPAT KAEWPHUNG",
+      "MF",
+      "TH"
+    ],
+    [
+      9,
+      "PEDRO HENRIQUE CORTES OLIVEIRA GOIS",
+      "FW",
+      "TL"
+    ],
+    [
+      10,
+      "SIAM YAPP",
+      "FW",
+      "TH"
+    ],
+    [
+      11,
+      "KEI SANO",
+      "MF",
+      "JP"
+    ],
+    [
+      13,
+      "HEMMARAS PHUMMARIN",
+      "MF",
+      "TH"
+    ],
+    [
+      14,
+      "THANAKRIT TONDEE",
+      "FW",
+      "TH"
+    ],
+    [
+      15,
+      "KITTISAK DANGSAKUL",
+      "MF",
+      "TH"
+    ],
+    [
+      16,
+      "Nakarin Woochueku",
+      "MF",
+      "TH"
+    ],
+    [
+      17,
+      "THANAKORN SINGKHOKKRUAD",
+      "DF",
+      "TH"
+    ],
+    [
+      18,
+      "ANIPONG KIJKAM",
+      "GK",
+      "TH"
+    ],
+    [
+      19,
+      "SIRAWAT KAEWMANEEWAN",
+      "MF",
+      "TH"
+    ],
+    [
+      20,
+      "KEMACHART SUKTO",
+      "FW",
+      "TH"
+    ],
+    [
+      21,
+      "Eakaphat Jaenooduang",
+      "DF",
+      "TH"
+    ],
+    [
+      22,
+      "DATCHRIT CHOTICHUTIPISAL",
+      "DF",
+      "TH"
+    ],
+    [
+      23,
+      "THANACHAI NATHANAKOOL",
+      "DF",
+      "TH"
+    ],
+    [
+      24,
+      "PATCHARAPOL INTANEE",
+      "MF",
+      "TH"
+    ],
+    [
+      25,
+      "KRITTIN KONTRONG",
+      "GK",
+      "TH"
+    ],
+    [
+      27,
+      "APICHON KRAIYAWONG",
+      "MF",
+      "TH"
+    ],
+    [
+      30,
+      "ISSAMA-AIN YAPRAJAN",
+      "MF",
+      "TH"
+    ],
+    [
+      31,
+      "THANPHISIT HEMPANDAN",
+      "FW",
+      "TH"
+    ],
+    [
+      47,
+      "APIDET JANNGAM",
+      "MF",
+      "TH"
+    ],
+    [
+      55,
+      "ANAPAT NAKNGAM",
+      "DF",
+      "TH"
+    ],
+    [
+      66,
+      "JIRATTIKARN VAPILAI",
+      "MF",
+      "TH"
+    ],
+    [
+      70,
+      "WONGSAKORN SAENRUECHA",
+      "FW",
+      "TH"
+    ],
+    [
+      77,
+      "PAVARIT BOONMALERT",
+      "MF",
+      "TH"
+    ],
+    [
+      99,
+      "SURIYA MAHASARN",
+      "GK",
+      "TH"
+    ]
+  ]
+}

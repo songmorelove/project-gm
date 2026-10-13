@@ -1,0 +1,68 @@
+import pilot from '../data-staging/thai-league-2/2026-27/match-29/report.json';
+import match36 from '../data-staging/thai-league-2/2026-27/match-36/report.json';
+import match35 from '../data-staging/thai-league-2/2026-27/round4-card-1/report.json';
+import match33 from '../data-staging/thai-league-2/2026-27/round4-card-2/report.json';
+import match34 from '../data-staging/thai-league-2/2026-27/round4-card-3/report.json';
+import match32 from '../data-staging/thai-league-2/2026-27/round4-card-4/report.json';
+import match31 from '../data-staging/thai-league-2/2026-27/round4-card-5/report.json';
+import match30 from '../data-staging/thai-league-2/2026-27/round4-card-6/report.json';
+import match28 from '../data-staging/thai-league-2/2026-27/round4-card-7/report.json';
+import match26 from '../data-staging/thai-league-2/2026-27/round3-card-10/report.json';
+import match25 from '../data-staging/thai-league-2/2026-27/round3-card-11/report.json';
+import match22 from '../data-staging/thai-league-2/2026-27/round3-card-13/report.json';
+import match23 from '../data-staging/thai-league-2/2026-27/round3-card-14/report.json';
+import match21 from '../data-staging/thai-league-2/2026-27/round3-card-15/report.json';
+import match20 from '../data-staging/thai-league-2/2026-27/round3-card-16/report.json';
+import match19 from '../data-staging/thai-league-2/2026-27/round3-card-17/report.json';
+import match24 from '../data-staging/thai-league-2/2026-27/round3-card-12/report.json';
+
+import match18 from '../data-staging/thai-league-2/2026-27/round2-card-18/report.json';
+import match17 from '../data-staging/thai-league-2/2026-27/round2-card-19/report.json';
+import match15 from '../data-staging/thai-league-2/2026-27/round2-card-20/report.json';
+import match16 from '../data-staging/thai-league-2/2026-27/round2-card-21/report.json';
+import match14 from '../data-staging/thai-league-2/2026-27/round2-card-22/report.json';
+import match13 from '../data-staging/thai-league-2/2026-27/round2-card-23/report.json';
+import match12 from '../data-staging/thai-league-2/2026-27/round2-card-24/report.json';
+import match11 from '../data-staging/thai-league-2/2026-27/round2-card-25/report.json';
+import match10 from '../data-staging/thai-league-2/2026-27/round2-card-26/report.json';
+import match9 from '../data-staging/thai-league-2/2026-27/round1-card-27/report.json';
+import match8 from '../data-staging/thai-league-2/2026-27/round1-card-28/report.json';
+import match6 from '../data-staging/thai-league-2/2026-27/round1-card-29/report.json';
+import match7 from '../data-staging/thai-league-2/2026-27/round1-card-30/report.json';
+import match5 from '../data-staging/thai-league-2/2026-27/round1-card-31/report.json';
+import match4 from '../data-staging/thai-league-2/2026-27/round1-card-32/report.json';
+import match3 from '../data-staging/thai-league-2/2026-27/round1-card-33/report.json';
+import match2 from '../data-staging/thai-league-2/2026-27/round1-card-34/report.json';
+import match1 from '../data-staging/thai-league-2/2026-27/round1-card-35/report.json';
+
+export type MatchReport = {
+ season:string; tournament:number; sourceMatchNumber:number;
+ date:string; kickoff:string|null; venue:string|null; home:string; away:string;
+ homeScore:number; awayScore:number; attendance:number|null; referee:string|null;
+ formation:null; statistics:null;
+ lineups:Record<'home'|'away',Array<{number:number; name:string; position:string|null; starter:boolean; captain:boolean}>>;
+ events:Array<{minute:number|string; side:string; type:string; player:number; out?:number}>;
+};
+// Only reports approved for publication belong here; staging alone is not approval.
+const publishedReports:MatchReport[]=[match18,match17,match15,match16,match14,match13,match12,match11,match10,match9,match8,match6,match7,match5,match4,match3,match2,match1,match19,match20,match21,match22,match23,match24,match25,match26,match28,pilot,match30,match31,match32,match33,match34,match35,match36];
+export const archivedMatchReports:readonly MatchReport[]=publishedReports;
+export function getArchivedReportByReference(reference:string):MatchReport|null {
+ return publishedReports.find(r=>JSON.stringify(['thaileague',r.season,r.tournament,r.sourceMatchNumber])===reference)??null;
+}
+export function getMatchReport(game:{date:string;home:string;away:string;homeScore:number|null;awayScore:number|null}, season='2026/27'):MatchReport|null {
+ return publishedReports.find(r=>season===r.season && game.date===r.date && game.home===r.home && game.away===r.away && game.homeScore===r.homeScore && game.awayScore===r.awayScore)??null;
+}
+
+type ReportEvent = MatchReport['events'][number];
+export function isScoringEvent(event:ReportEvent):boolean {
+ return ['goal','penalty_goal','own_goal'].includes(event.type);
+}
+// Keep the player's original team in the event; only score credit changes for an own goal.
+export function scoringSide(event:ReportEvent):'home'|'away'|null {
+ if (!isScoringEvent(event) || !['home','away'].includes(event.side)) return null;
+ return event.type==='own_goal' ? (event.side==='home'?'away':'home') : event.side as 'home'|'away';
+}
+export function matchEventLabel(type:string):string {
+ return ({goal:'Goal',penalty_goal:'Penalty goal',own_goal:'Own goal',yellow:'Yellow card',
+  second_yellow:'Second yellow · Sent off',substitution:'Substitution'} as Record<string,string>)[type]??'Event';
+}

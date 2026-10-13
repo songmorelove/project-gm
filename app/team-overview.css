@@ -1,0 +1,45 @@
+.to-page{height:100%;min-height:0;display:flex;flex-direction:column;gap:18px;color:#192e43;padding:4px 0}
+.to-page button,.to-page select{font:inherit;cursor:pointer}
+.to-page button:focus-visible,.to-page select:focus-visible,.to-scroll:focus-visible{outline:2px solid #9d1538;outline-offset:3px}
+.to-heading{display:flex;align-items:center;gap:18px;flex:none}
+.to-heading>.md-crest{width:52px;height:58px}
+.to-heading h1{font-size:26px;letter-spacing:-.7px;margin:0;outline:none}
+.to-heading p{font-size:12px;color:#738296;margin:6px 0 0}
+.to-heading select{margin-left:auto;max-width:240px}
+.to-page select,.to-back{background:white;border:1px solid #dce3eb;border-radius:8px;padding:10px 13px;color:#233b51;font-size:12px!important}
+.to-back{display:inline-flex;align-items:center;gap:8px;width:max-content}
+.to-tabs{display:flex;gap:26px;border-bottom:1px solid #dce3eb;flex:none}
+.to-tabs button{border:0;border-bottom:3px solid transparent;padding:12px 0;background:none;color:#697d90;font-size:13px;font-weight:600}
+.to-tabs button[aria-pressed=true]{border-color:#a01039;color:#a01039}
+.to-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:22px;flex:1;min-height:0}
+.to-main,.to-side{display:flex;flex-direction:column;gap:20px;min-height:0}
+.to-statistics{background:#192e43;color:#fff;border-radius:12px;display:grid;grid-template-columns:repeat(3,1fr);padding:24px;gap:20px}
+.to-statistics small,.to-next>small{font-size:10px;letter-spacing:1.3px;color:#b6c8d4}
+.to-statistics strong{display:block;font-size:38px;margin-top:10px;line-height:1}
+.to-statistics em{font-style:normal;font-size:16px;color:#b6c8d4}
+.to-statistics p{grid-column:1/-1;display:flex;gap:24px;margin:0;padding-top:18px;border-top:1px solid #ffffff25;color:#b6c8d4;font-size:12px}
+.to-statistics p b{color:#fff;margin-left:6px}
+.to-panel{border:1px solid #e0e6ec;border-radius:12px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.to-panel>header{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.to-panel h2{margin:0;font-size:16px}.to-panel header small{font-size:11px;color:#7a899a;font-weight:400}
+.to-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin}
+.to-results,.to-fixtures,.to-upcoming,.to-match-detail{flex:1}
+.to-match-row{display:grid;grid-template-columns:72px 28px minmax(0,1fr) 46px 64px 25px 16px;gap:12px;align-items:center;width:100%;padding:16px 20px;border:0;border-top:1px solid #edf0f4;background:white;text-align:left;color:#233b51;font-size:12px!important}
+.to-match-row:hover,.to-upcoming button:hover{background:#faf1f4}
+.to-match-row strong{overflow-wrap:anywhere;font-weight:600}
+.to-match-row time small{display:block;color:#8796a4;font-size:10px;margin-top:5px}
+.to-match-row b{text-align:center;white-space:nowrap}
+.to-venue{font-size:10px;color:#7a899a}
+.to-result{display:grid;place-items:center;border-radius:4px;background:#eef2f5;height:24px;font-size:10px}
+.to-result[data-result=W]{background:#e0f1e7;color:#216d45}.to-result[data-result=L]{background:#f9e3e9;color:#a01039}
+.to-next{background:linear-gradient(145deg,#213c51,#142b3c);padding:24px;border-radius:12px;color:white}
+.to-next-clubs{display:grid;grid-template-columns:1fr 24px 1fr;align-items:center;gap:12px;margin:24px 0}
+.to-next-clubs>div{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;font-size:13px}
+.to-next-clubs .md-crest{width:44px;height:50px}
+.to-next-clubs>span{font-size:12px;color:#9ab1c1}
+.to-next p{font-size:11px;color:#c3d1dc;text-align:center;line-height:1.5}
+.to-next button{display:flex;align-items:center;justify-content:space-between;border:1px solid #ffffff25;border-radius:7px;background:#ffffff12;color:white;width:100%;padding:12px;margin-top:18px;font-size:12px}
+.to-upcoming button{display:grid;grid-template-columns:1fr 18px;width:100%;text-align:left;gap:7px;padding:16px 20px;background:none;border:0;border-top:1px solid #edf0f4;color:#233b51}
+.to-upcoming button small{grid-column:1/-1;color:#7a899a;font-size:10px}.to-upcoming strong{font-size:12px}
+.to-match-detail>.to-back{margin:16px 20px}.to-match-detail .md-report{max-width:900px;width:100%;align-self:center}
+.to-empty{padding:24px;color:#7a899a;font-size:12px}

@@ -1,0 +1,140 @@
+{
+  "status": "LOCAL_PREVIEW_NOT_IMPORT_AUTHORIZATION",
+  "season": "2026/2027",
+  "competitionSeasonId": "CPS_ENG008_001",
+  "observedOn": "2026-09-25",
+  "evidenceFiles": [
+    "scripts/generate-eng008-seed.mjs",
+    "supabase/seeds/eng013-participants.review.json",
+    "docs/MAHASARAKHAM_IDENTITY_REVIEW_ENG_013.md"
+  ],
+  "liveDatabaseChecked": false,
+  "entries": [
+    {
+      "displayName": "Khon Kaen United",
+      "candidateClubId": "CLB_ENG008_004",
+      "observationId": "OBS_ENG013_024",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "UTTARADIT FC",
+      "candidateClubId": "CLB_ENG008_010",
+      "observationId": "OBS_ENG013_017",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "MUANG LOEI UNITED",
+      "candidateClubId": "CLB_ENG008_001",
+      "observationId": "OBS_ENG013_028",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "Nongbua Pitchaya FC",
+      "candidateClubId": "CLB_ENG008_009",
+      "observationId": "OBS_ENG013_031",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "Chainat Hornbill",
+      "candidateClubId": "CLB_ENG008_017",
+      "observationId": "OBS_ENG013_029",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "Muangthong United",
+      "candidateClubId": "CLB_ENG008_008",
+      "observationId": "OBS_ENG013_018",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "PT SATUN FC",
+      "candidateClubId": "CLB_ENG008_012",
+      "observationId": "OBS_ENG013_033",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "KANCHANABURI POWER FC",
+      "candidateClubId": "CLB_ENG008_006",
+      "observationId": "OBS_ENG013_034",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "Chiangmai United",
+      "candidateClubId": "CLB_ENG008_015",
+      "observationId": "OBS_ENG013_021",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "Police Tero FC",
+      "candidateClubId": "CLB_POLICE_TERO",
+      "observationId": "OBS_ENG013_027",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "SONGKHLA FC",
+      "candidateClubId": "CLB_ENG008_003",
+      "observationId": "OBS_ENG013_020",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "CHANTHABURI FC",
+      "candidateClubId": "CLB_ENG008_011",
+      "observationId": "OBS_ENG013_023",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "Nakhonpathom United",
+      "candidateClubId": "CLB_ENG008_013",
+      "observationId": "OBS_ENG013_025",
+      "status": "spelling_review",
+      "basis": "Nakhonpathom United vs Nakhon Pathom United"
+    },
+    {
+      "displayName": "Phrae United",
+      "candidateClubId": "CLB_ENG008_016",
+      "observationId": "OBS_ENG013_030",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "PATTAYA UNITED",
+      "candidateClubId": "CLB_ENG008_002",
+      "observationId": "OBS_ENG013_022",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    },
+    {
+      "displayName": "MAHASARAKHAM CC FC",
+      "candidateClubId": null,
+      "observationId": "OBS_ENG013_019",
+      "status": "unresolved",
+      "basis": "CC/SBT continuity unresolved; do not merge"
+    },
+    {
+      "displayName": "Nakhonratchasima Mazda FC",
+      "candidateClubId": "CLB_ENG008_005",
+      "observationId": "OBS_ENG013_026",
+      "status": "spelling_review",
+      "basis": "Nakhonratchasima Mazda FC vs Nakhon Ratchasima Mazda FC"
+    },
+    {
+      "displayName": "Kasetsart FC",
+      "candidateClubId": "CLB_ENG008_007",
+      "observationId": "OBS_ENG013_032",
+      "status": "existing_mapping_candidate",
+      "basis": "Existing English label, ignoring letter case, plus reviewed tier-2 participation"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "status": "OWNER_APPROVED_ROLLBACK_ONLY_PERSON_REHEARSAL",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "recordedAt": "2026-10-11T19:57:03Z",
+  "recordedAtMeaning": "Agent recording time, not user message timestamp",
+  "userReply": "จะดไปครับผม",
+  "requestAccepted": "Rehearse 60 proposed people / 310 insert rows on validation, roll back all changes, and independently read back. No permanent commit or publication.",
+  "proposal": {
+    "path": "data-staging/thai-league-2/2025-26/edition-208-corroborated-person-write-proposal-v2-20261012.json",
+    "sha256": "c7b59055658f76d61624bb5ee5c8cdf4da9701c6424d1cbc0f3a1e40ca3ffcde",
+    "contentSha256": "9827114808cfae81593990b0302d3d92f9ea0a9808eb025e97b45250db76c946"
+  },
+  "technicalCorrection": {
+    "originalProposalSha256": "b76f75eebef3a71fc1a20cf5d72528cacfa2fb1af8c8805330844794ce51c370",
+    "reason": "Map 60 name evidence field labels from fullName to schema-supported officialName. No identity, fact value, row ID, insert count or source change.",
+    "authorizationBasis": "User approved the bounded rollback-only workflow. This implementation correction does not assert that the user separately reviewed generated v2 bytes."
+  },
+  "authorizedAction": "ROLLBACK_ONLY_REHEARSAL",
+  "canCommit": false,
+  "canPublish": false,
+  "allowedInserts": {
+    "sourceRecords": 5,
+    "sourcePolicies": 5,
+    "people": 60,
+    "observations": 120,
+    "facts": 120
+  },
+  "allowedUpdates": 0,
+  "allowedDeletes": 0,
+  "excluded": [
+    "permanent commit",
+    "production",
+    "schema/auth/RLS changes",
+    "membership",
+    "event selection bindings",
+    "report/performance publication",
+    "scheduler",
+    "UI changes"
+  ]
+}

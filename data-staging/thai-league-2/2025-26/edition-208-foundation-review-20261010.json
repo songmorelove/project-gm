@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "status": "REVIEWED_FOUNDATION_PROPOSAL_NOT_COMMIT_APPROVAL",
+  "reviewId": "PIPE03_E208_FOUNDATION_20261010",
+  "reviewedAt": "2026-10-09T22:25:59Z",
+  "canImport": false,
+  "writesPerformed": 0,
+  "scope": {
+    "season": "2025/26",
+    "tournamentId": 208,
+    "competitionId": "CMP_ENG008_001",
+    "countryId": "CTY_TH"
+  },
+  "proposedIds": {
+    "footballSeason": "FSE_PIPE03_2025_26",
+    "edition": "CPS_PIPE03_T2_2025_26"
+  },
+  "clubDecisions": [
+    {
+      "providerClubId": 77,
+      "tournamentTeamId": 6511,
+      "canonicalClubId": "CLB_ENG008_002",
+      "action": "reuse",
+      "reviewedName": "Pattaya United",
+      "reviewedOfficialName": "พัทยา ยูไนเต็ด",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_022",
+      "qualification": null
+    },
+    {
+      "providerClubId": 82,
+      "tournamentTeamId": 6446,
+      "canonicalClubId": "CLB_ENG013_001",
+      "action": "reuse",
+      "reviewedName": "ปัตตานี เอฟซี",
+      "reviewedOfficialName": "ปัตตานี เอฟซี",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_001",
+      "qualification": null
+    },
+    {
+      "providerClubId": 182,
+      "tournamentTeamId": 6445,
+      "canonicalClubId": "CLB_ENG008_003",
+      "action": "reuse",
+      "reviewedName": "Songkhla FC",
+      "reviewedOfficialName": "สงขลา เอฟซี",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_020",
+      "qualification": null
+    },
+    {
+      "providerClubId": 196,
+      "tournamentTeamId": 6444,
+      "canonicalClubId": "CLB_ENG013_007",
+      "action": "reuse",
+      "reviewedName": "ราษีไศล ยูไนเต็ด",
+      "reviewedOfficialName": "ราษีไศล ยูไนเต็ด",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_007",
+      "qualification": null
+    },
+    {
+      "providerClubId": 116,
+      "tournamentTeamId": 6443,
+      "canonicalClubId": "CLB_PIPE03_TRAT",
+      "action": "propose_new",
+      "reviewedName": "Trat FC",
+      "reviewedOfficialName": null,
+      "basis": "NEW_OFFICIAL_CLUB",
+      "retainedObservationId": null,
+      "qualification": "All 103 canonical clubs, 102 club_details and 102 aliases inspected; no Trat/ตราด candidate. Official 208 provider club116 / team6443 and Trat UI support a proposed new canonical club."
+    },
+    {
+      "providerClubId": 23,
+      "tournamentTeamId": 6442,
+      "canonicalClubId": "CLB_ENG008_011",
+      "action": "reuse",
+      "reviewedName": "Chanthaburi FC",
+      "reviewedOfficialName": "จันทบุรี เอฟซี",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_023",
+      "qualification": null
+    },
+    {
+      "providerClubId": 111,
+      "tournamentTeamId": 6441,
+      "canonicalClubId": "CLB_ENG008_017",
+      "action": "reuse",
+      "reviewedName": "Chainat Hornbill",
+      "reviewedOfficialName": "ชัยนาท ฮอร์นบิล",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_029",
+      "qualification": null
+    },
+    {
+      "providerClubId": 100,
+      "tournamentTeamId": 6440,
+      "canonicalClubId": "CLB_ENG013_006",
+      "action": "reuse",
+      "reviewedName": "ศรีสะเกษ ยูไนเต็ด",
+      "reviewedOfficialName": "ศรีสะเกษ ยูไนเต็ด",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_006",
+      "qualification": null
+    },
+    {
+      "providerClubId": 127,
+      "tournamentTeamId": 6439,
+      "canonicalClubId": "CLB_ENG008_015",
+      "action": "reuse",
+      "reviewedName": "Chiangmai United",
+      "reviewedOfficialName": "เชียงใหม่ ยูไนเต็ด",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_021",
+      "qualification": null
+    },
+    {
+      "providerClubId": 42,
+      "tournamentTeamId": 6438,
+      "canonicalClubId": "CLB_ENG008_016",
+      "action": "reuse",
+      "reviewedName": "Phrae United",
+      "reviewedOfficialName": "แพร่ ยูไนเต็ด",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_030",
+      "qualification": null
+    },
+    {
+      "providerClubId": 63,
+      "tournamentTeamId": 6437,
+      "canonicalClubId": "CLB_ENG008_014",
+      "action": "reuse",
+      "reviewedName": "Mahasarakham SBT FC",
+      "reviewedOfficialName": null,
+      "basis": "PRIOR_SBT_ONLY",
+      "retainedObservationId": null,
+      "qualification": "Historical SBT participant only: canonical name Mahasarakham SBT FC matches official 208 SBT names and retained FA_PRIOR_T2 observation. Does not bind current CC, resolve OBS_ENG013_019, or change edition226 coverage."
+    },
+    {
+      "providerClubId": 27,
+      "tournamentTeamId": 6436,
+      "canonicalClubId": "CLB_ENG013_064",
+      "action": "reuse",
+      "reviewedName": "บางกอก เอฟซี",
+      "reviewedOfficialName": "บางกอก เอฟซี",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_082",
+      "qualification": "Bangkok FC / บางกอก เอฟซี only, not Bangkok United or Prime Bangkok."
+    },
+    {
+      "providerClubId": 126,
+      "tournamentTeamId": 6434,
+      "canonicalClubId": "CLB_ENG008_007",
+      "action": "reuse",
+      "reviewedName": "Kasetsart FC",
+      "reviewedOfficialName": "เกษตรศาสตร์ เอฟซี",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_032",
+      "qualification": null
+    },
+    {
+      "providerClubId": 94,
+      "tournamentTeamId": 6433,
+      "canonicalClubId": "CLB_POLICE_TERO",
+      "action": "reuse",
+      "reviewedName": "Police Tero FC",
+      "reviewedOfficialName": "โปลิศ เทโร เอฟซี",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_027",
+      "qualification": null
+    },
+    {
+      "providerClubId": 90,
+      "tournamentTeamId": 6432,
+      "canonicalClubId": "CLB_ENG013_076",
+      "action": "reuse",
+      "reviewedName": "นครศรี ยูไนเต็ด",
+      "reviewedOfficialName": "นครศรี ยูไนเต็ด",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_094",
+      "qualification": null
+    },
+    {
+      "providerClubId": 48,
+      "tournamentTeamId": 6431,
+      "canonicalClubId": "CLB_ENG008_004",
+      "action": "reuse",
+      "reviewedName": "Khon Kaen United",
+      "reviewedOfficialName": "ขอนแก่น ยูไนเต็ด",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_024",
+      "qualification": null
+    },
+    {
+      "providerClubId": 19,
+      "tournamentTeamId": 6430,
+      "canonicalClubId": "CLB_ENG008_013",
+      "action": "reuse",
+      "reviewedName": "Nakhon Pathom United",
+      "reviewedOfficialName": "นครปฐม ยูไนเต็ด",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_025",
+      "qualification": null
+    },
+    {
+      "providerClubId": 119,
+      "tournamentTeamId": 6429,
+      "canonicalClubId": "CLB_ENG008_009",
+      "action": "reuse",
+      "reviewedName": "Nongbua Pitchaya FC",
+      "reviewedOfficialName": "หนองบัว พิชญ เอฟซี",
+      "basis": "EXACT_RETAINED_THAI_IDENTITY",
+      "retainedObservationId": "OBS_ENG013_031",
+      "qualification": null
+    }
+  ],
+  "inputs": {
+    "canonical": {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-foundation-observation-20261010.json",
+      "sha256": "32e5dad91fd3d046448f459850b73fe45dd96a866dbe81db4e277fa1accc2a81"
+    },
+    "provider": {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-foundation-provider-observation-20261010.json",
+      "sha256": "f548ce762e97457a3a1c95a06e8ac1b3d6808f96f867705c3e33f2f421b00684"
+    },
+    "inventory": {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-inventory-observation.json",
+      "sha256": "1a35a96aee1502854d776f3642e27a16ab654ab1134f3a427492ea75d0ca15a0"
+    },
+    "retainedParticipants": {
+      "path": "supabase/seeds/eng013-participants.review.json",
+      "sha256": "f6b34c288034378b9597104ad2474a8a49e8bddebff4c310fdc4170e364adbb0"
+    },
+    "mahasarakhamReview": {
+      "path": "supabase/seeds/eng013-mahasarakham-identity.review.json",
+      "sha256": "68c48449525e2e044352d0ab38f22423ca07a4d5decf483659ea1b1d552bb976"
+    }
+  },
+  "baselineCounts": {
+    "clubs": 103,
+    "evidence": 105,
+    "countries": 1,
+    "clubAliases": 102,
+    "clubDetails": 102,
+    "competitions": 3,
+    "participants": 103,
+    "sourceRecords": 22,
+    "editionDetails": 3,
+    "footballSeasons": 1,
+    "competitionDetails": 3,
+    "competitionSeasons": 3,
+    "participantEvidence": 102
+  },
+  "crossSeasonRenameApproved": false,
+  "globalProviderAliasesApproved": false,
+  "notes": [
+    "These are manually reviewed edition208-only proposal decisions, not a database commit approval or a generated exact-name auto-merge.",
+    "Sixteen reused clubs have the exact Thai official name in both the complete fresh canonical observation and fresh bilingual edition208 response. Prior approvals support identity only, not historical participation.",
+    "Fresh provider participants, not current-year ENG013 participants, establish 2025/26 membership.",
+    "No globally reusable provider club alias will be inserted. The reviewed provider-club/tournament-team crosswalk stays scoped to 208 in this packet.",
+    "Proposed IDs are local candidate labels, not IDs allocated or present in the database.",
+    "Two proposed missing club_details rows (Trat and prior SBT) would make these reference clubs visible through the existing reference-catalog policy, not grant workspace membership or event audiences.",
+    "No sponsor rename, logo, stadium, player, fixture, event, role, grant, UI or scheduler change is included."
+  ]
+}

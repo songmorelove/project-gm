@@ -1,5 +1,7 @@
 # Project GM product information architecture — UX-002
 
+> Historical navigation baseline. Current grouping is in `app/product-navigation.ts`; current presentation direction is `docs/COACH_FACING_UI_RULES.md`. The Match Reports placeholder description below predates the implemented score-report library and is not a requirement to restore a DEV placeholder.
+
 Founder-approved local UX direction. This changes navigation/presentation, not the canonical architecture or backend capabilities. No publication, deployment or main merge is authorized by this ticket.
 
 ## One product map

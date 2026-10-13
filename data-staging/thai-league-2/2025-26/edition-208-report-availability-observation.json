@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "observationId": "TL2_208_REPORT_AVAILABILITY_20261009",
+  "tournamentId": 208,
+  "seasonLabel": "2025/26",
+  "inventory": {
+    "filename": "edition-208-inventory-observation.json",
+    "observationId": "TL2_208_INVENTORY_20261009",
+    "sha256": "1a35a96aee1502854d776f3642e27a16ab654ab1134f3a427492ea75d0ca15a0"
+  },
+  "documentScope": [
+    {
+      "kind": "starting_list",
+      "language": "en"
+    },
+    {
+      "kind": "match_report",
+      "language": "en"
+    }
+  ],
+  "recordedAt": "2026-10-09T11:25:36Z",
+  "canImport": false,
+  "purpose": "Controlled report-availability sample only; not a complete report collection, parsed football dataset, publication packet or runtime refresh.",
+  "selectionRationale": "Three purposive samples across regular matchday 34, semifinal first leg and final second leg; five distinct teams. This is not a random or representative availability sample.",
+  "entryContext": {
+    "entryUrl": "https://thaileague.co.th/results/224",
+    "seasonSelector": "2025/2026",
+    "tournamentSelector": "BYD SEAL 5 LEAGUE II",
+    "stageSelector": "All Stages",
+    "matchDaySelector": "All Match Day",
+    "clubSelector": "All Clubs",
+    "resultsPage": 1
+  },
+  "inspectionMethod": "Opened each EN document from the matching official result card; followed its observed print link for a normal TLS-verified public GET. Downloaded with exclusive-create and inspected every archived page rendered by Poppler at 105 DPI. Header, date, printed match number, teams, document kind and continuation pages were checked manually. ObservedAt is inspection completion, not first publication time.",
+  "acquisitionNotes": [
+    "curl.exe failed locally with Schannel SEC_E_NO_CREDENTIALS before acquisition; the same observed public URL succeeded using normal Node fetch with certificate validation enabled. This was not provider absence or an authentication bypass.",
+    "The Phrae Match Report viewer opened after an initial control wait timed out. Subsequent visible content and matching archived pages verified success; the timeout alone was not recorded as missing.",
+    "Archive archivedAt values are filesystem write timestamps from exclusive-create downloads in this run. PDF creation metadata is not source publication time."
+  ],
+  "limitations": [
+    "Unlisted slots are not_checked, not unavailable. The inventory has 312 results-associated match IDs plus one unresolved record 35804 outside results; both EN document kinds are tracked separately.",
+    "Only six documents across three matches were inspected; TH versions and the other 309 results were not checked in this ledger.",
+    "Temporary document URLs can expire or regenerate; local bytes and SHA-256 are retained without asserting permanent provider URLs.",
+    "Availability and header inspection do not validate every player identity or event. No structured football-event parsing, canonical binding, minutes calculation, assists completeness or season leaderboard publication is approved by this observation.",
+    "Season comes from the selected official results context and dated inventory, not a separately printed season label on every PDF.",
+    "Source rights/rate policy, non-results record lineage, registration completeness and after-match publication delay remain unverified."
+  ],
+  "entries": [
+    {
+      "providerMatchId": 37385,
+      "kind": "starting_list",
+      "language": "en",
+      "status": "available",
+      "attempts": [
+        {
+          "observedAt": "2026-10-09T11:20:43Z",
+          "channel": "official_browser_viewer",
+          "entryUrl": "https://thaileague.co.th/results/224",
+          "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-e5117430-2ecc-4b53-9706-ce10b21f3b77.pdf",
+          "outcome": "available",
+          "opened": true,
+          "pageCount": 2,
+          "contextReview": {
+            "tournamentId": 208,
+            "seasonLabel": "2025/26",
+            "sourceMatchNumber": 312,
+            "date": "2026-05-23",
+            "homeTournamentTeamId": 6446,
+            "awayTournamentTeamId": 6429,
+            "printedHomeTeam": "PATTANI FC",
+            "printedAwayTeam": "NONGBUA PITCHAYA FC",
+            "printedDocumentKind": "STARTING LIST",
+            "pagesInspected": [
+              1,
+              2
+            ]
+          },
+          "archive": {
+            "filename": "report-samples-20261009/37385-starting-list-en.pdf",
+            "bytes": 175275,
+            "sha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d",
+            "archivedAt": "2026-10-09T11:18:17.886Z"
+          },
+          "evidence": "Official result-card context and both archived rendered pages inspected. Match number/date/teams/document kind agree; availability only, not structured event approval."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37385,
+      "kind": "match_report",
+      "language": "en",
+      "status": "available",
+      "attempts": [
+        {
+          "observedAt": "2026-10-09T11:20:43Z",
+          "channel": "official_browser_viewer",
+          "entryUrl": "https://thaileague.co.th/results/224",
+          "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/20829cc2-4448-46ab-83ef-5d597f24791e.pdf",
+          "outcome": "available",
+          "opened": true,
+          "pageCount": 2,
+          "contextReview": {
+            "tournamentId": 208,
+            "seasonLabel": "2025/26",
+            "sourceMatchNumber": 312,
+            "date": "2026-05-23",
+            "homeTournamentTeamId": 6446,
+            "awayTournamentTeamId": 6429,
+            "printedHomeTeam": "PATTANI FC",
+            "printedAwayTeam": "NONGBUA PITCHAYA FC",
+            "printedDocumentKind": "MATCH REPORT",
+            "pagesInspected": [
+              1,
+              2
+            ]
+          },
+          "archive": {
+            "filename": "report-samples-20261009/37385-match-report-en.pdf",
+            "bytes": 190901,
+            "sha256": "2eed34a96c807d211b59a1fa4668cf738c3395f569ffd720428bfd8acf18bed2",
+            "archivedAt": "2026-10-09T11:20:18.104Z"
+          },
+          "evidence": "Official result-card context and both archived rendered pages inspected. Match number/date/teams/document kind agree; availability only, not structured event approval."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37386,
+      "kind": "starting_list",
+      "language": "en",
+      "status": "available",
+      "attempts": [
+        {
+          "observedAt": "2026-10-09T11:21:46Z",
+          "channel": "official_browser_viewer",
+          "entryUrl": "https://thaileague.co.th/results/224",
+          "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-038141e1-e0b9-4c84-b2ff-827228abcd0e.pdf",
+          "outcome": "available",
+          "opened": true,
+          "pageCount": 2,
+          "contextReview": {
+            "tournamentId": 208,
+            "seasonLabel": "2025/26",
+            "sourceMatchNumber": 307,
+            "date": "2026-05-02",
+            "homeTournamentTeamId": 6441,
+            "awayTournamentTeamId": 6446,
+            "printedHomeTeam": "CHAINAT HORNBILL",
+            "printedAwayTeam": "PATTANI FC",
+            "printedDocumentKind": "STARTING LIST",
+            "pagesInspected": [
+              1,
+              2
+            ]
+          },
+          "archive": {
+            "filename": "report-samples-20261009/37386-starting-list-en.pdf",
+            "bytes": 177075,
+            "sha256": "f7077c264aaee741f9620bbd186cf8546a4bc6adaf1f7fc6cbeb6353ec874100",
+            "archivedAt": "2026-10-09T11:21:24.954Z"
+          },
+          "evidence": "Official result-card context and both archived rendered pages inspected. Match number/date/teams/document kind agree; availability only, not structured event approval."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37386,
+      "kind": "match_report",
+      "language": "en",
+      "status": "available",
+      "attempts": [
+        {
+          "observedAt": "2026-10-09T11:22:34Z",
+          "channel": "official_browser_viewer",
+          "entryUrl": "https://thaileague.co.th/results/224",
+          "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/c663a392-48e5-4a4a-a5dc-21cdc8e43dd0.pdf",
+          "outcome": "available",
+          "opened": true,
+          "pageCount": 2,
+          "contextReview": {
+            "tournamentId": 208,
+            "seasonLabel": "2025/26",
+            "sourceMatchNumber": 307,
+            "date": "2026-05-02",
+            "homeTournamentTeamId": 6441,
+            "awayTournamentTeamId": 6446,
+            "printedHomeTeam": "CHAINAT HORNBILL",
+            "printedAwayTeam": "PATTANI FC",
+            "printedDocumentKind": "MATCH REPORT",
+            "pagesInspected": [
+              1,
+              2
+            ]
+          },
+          "archive": {
+            "filename": "report-samples-20261009/37386-match-report-en.pdf",
+            "bytes": 186015,
+            "sha256": "9ce7e1b85a3ef6110d76b6fb313e30429a6f2cbe2701d440368a50d5f08a8639",
+            "archivedAt": "2026-10-09T11:22:12.751Z"
+          },
+          "evidence": "Official result-card context and both archived rendered pages inspected. Match number/date/teams/document kind agree; availability only, not structured event approval."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37042,
+      "kind": "starting_list",
+      "language": "en",
+      "status": "available",
+      "attempts": [
+        {
+          "observedAt": "2026-10-09T11:23:31Z",
+          "channel": "official_browser_viewer",
+          "entryUrl": "https://thaileague.co.th/results/224",
+          "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-838c9b76-baf9-4fc7-a6b1-8b203b6769bc.pdf",
+          "outcome": "available",
+          "opened": true,
+          "pageCount": 2,
+          "contextReview": {
+            "tournamentId": 208,
+            "seasonLabel": "2025/26",
+            "sourceMatchNumber": 301,
+            "date": "2026-04-25",
+            "homeTournamentTeamId": 6438,
+            "awayTournamentTeamId": 6430,
+            "printedHomeTeam": "PHRAE UNITED",
+            "printedAwayTeam": "NAKHONPATHOM UNITED",
+            "printedDocumentKind": "STARTING LIST",
+            "pagesInspected": [
+              1,
+              2
+            ]
+          },
+          "archive": {
+            "filename": "report-samples-20261009/37042-starting-list-en.pdf",
+            "bytes": 180705,
+            "sha256": "5ee1fbe9738d91c38971af47d8298e124bff8d1363cfd2799c8da62be2825e00",
+            "archivedAt": "2026-10-09T11:23:08.550Z"
+          },
+          "evidence": "Official result-card context and both archived rendered pages inspected. Match number/date/teams/document kind agree; availability only, not structured event approval."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37042,
+      "kind": "match_report",
+      "language": "en",
+      "status": "available",
+      "attempts": [
+        {
+          "observedAt": "2026-10-09T11:25:02Z",
+          "channel": "official_browser_viewer",
+          "entryUrl": "https://thaileague.co.th/results/224",
+          "documentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/eddcf30f-321c-4b7e-94ac-53be1a464e1f.pdf",
+          "outcome": "available",
+          "opened": true,
+          "pageCount": 2,
+          "contextReview": {
+            "tournamentId": 208,
+            "seasonLabel": "2025/26",
+            "sourceMatchNumber": 301,
+            "date": "2026-04-25",
+            "homeTournamentTeamId": 6438,
+            "awayTournamentTeamId": 6430,
+            "printedHomeTeam": "PHRAE UNITED",
+            "printedAwayTeam": "NAKHONPATHOM UNITED",
+            "printedDocumentKind": "MATCH REPORT",
+            "pagesInspected": [
+              1,
+              2
+            ]
+          },
+          "archive": {
+            "filename": "report-samples-20261009/37042-match-report-en.pdf",
+            "bytes": 185909,
+            "sha256": "91854112c227e69b64f33d5789720dfc474639f07b228619ae4ba878d51dda17",
+            "archivedAt": "2026-10-09T11:24:40.398Z"
+          },
+          "evidence": "Official result-card context and both archived rendered pages inspected. Match number/date/teams/document kind agree; availability only, not structured event approval."
+        }
+      ]
+    }
+  ]
+}

@@ -28,7 +28,9 @@ test("anonymous HTML requests fail closed without rendering Squad data", async (
   );
   const html = await response.text();
   assert.match(html, /<title>Project GM — Football Department<\/title>/);
-  assert.match(html, /Access denied/);
+  // Stable access boundary, independent of the approved marketing copy.
+  assert.match(html, /id="project-gm-access-denied"/);
+  assert.match(html, /href="\/login"/);
   assert.doesNotMatch(html, /aria-label="First team squad table"/);
   assert.doesNotMatch(html, /PLY_000001/);
   assert.doesNotMatch(html, />30<\/strong><small>PLAYERS<\/small>/);

@@ -1,6 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import {MatchdayHub} from './matchday-hub';
+import {OppositionReport} from './opposition-report';
+import {usePublicFootballContext,PublicContextUnavailable} from './public-football-context';
+import {PublicSquad} from './public-squad';
+import {PresentationTactics} from './presentation-tactics';
+import {PlayerMatchHistory} from './player-match-history';
+import './player-profile-review.css';
+import {WorkspaceTopControls} from './workspace-top-controls';
+import {positionGroup} from "./squad-filters";
 import { TrainingCalendarAgenda } from './training-calendar';
 import { useClubWorkspace } from './club-workspace';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -16,7 +25,6 @@ import {
   ChevronUp,
   ChevronsUpDown,
   Clock3,
-  Database,
   LayoutGrid,
   MapPin,
   ShieldCheck,
@@ -34,7 +42,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Slider } from "@/components/ui/slider";
 import type {
   Competition,
   DataStatus,
@@ -46,7 +53,6 @@ import type {
 } from "@/application/contracts";
 import { SquadPlanner } from "./squad-planner";
 import "./ux001.css";
-import { TacticsView } from "./tactics";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
 const policeTeroCrestUrl = "/assets/clubs/police-tero.png";
@@ -68,7 +74,7 @@ type SortKey =
   | "form";
 
 type SortDirection = "asc" | "desc";
-type AppView = "squad" | "tactics" | "calendar" | "fixtures" | "competitions";
+type AppView = "squad" | "tactics" | "opposition" | "calendar" | "fixtures" | "competitions";
 
 function getAge(dateOfBirth: string | null, cutoff: string) {
   if (!dateOfBirth) return null;
@@ -170,15 +176,15 @@ function ClubBadge({ name, compact = false }: { name: string; compact?: boolean 
 const navItems = [
   { label: "Squad", icon: UsersRound, view: "squad" as AppView },
   { label: "Tactics", icon: LayoutGrid, view: "tactics" as AppView },
-  { label: "Calendar", icon: CalendarDays, view: "calendar" as AppView },
-  { label: "Fixtures", icon: Clock3, view: "fixtures" as AppView },
-  { label: "Competitions", icon: Trophy, view: "competitions" as AppView },
+  { label: "Opposition Report", icon: ShieldCheck, view: "opposition" as AppView },
+  { label: "Matchday", icon: CalendarDays, view: "calendar" as AppView },
 ];
 
 const viewLabels: Record<AppView, string> = {
   squad: "Squad",
   tactics: "Tactics",
-  calendar: "Calendar",
+  opposition: "Opposition Report",
+  calendar: "Matchday",
   fixtures: "Fixtures",
   competitions: "Competitions",
 };
@@ -273,6 +279,7 @@ function ScheduleView({ mode, fixtures, fixtureSource,canReadTraining }: { mode:
             <button aria-label="Next month" disabled={visibleMonth === lastMonth} onClick={() => changeMonth(1)} type="button"><ArrowRight size={16} /></button>
           </div>
         </header>
+        <div className="calendar-mobile-agenda" aria-label="Monthly fixture agenda">{monthFixtures.length===0?<p>No recorded fixtures this month.</p>:monthFixtures.map(fixture=><button key={fixture.id} type="button" aria-pressed={fixture.id===selectedFixtureId} aria-label={`Select ${fixture.opponent} fixture`} onClick={()=>selectFixture(fixture)}><time>{fixtureDateParts(fixture).day} {calendarMonthNames[visibleMonth%12].slice(0,3)}</time><span><strong>{fixture.opponent}</strong><small>{fixture.homeAway==='H'?'Home':'Away'} · {fixture.time} · MD {fixture.matchday}</small></span><span aria-hidden="true">›</span></button>)}</div>
         <div className="calendar-weekdays">{calendarWeekdays.map((day) => <span key={day}>{day}</span>)}</div>
         <div className="calendar-grid">
           {cells.map((cell, index) => {
@@ -402,14 +409,14 @@ function CompetitionView({ competition, fixtureSource, squad, competitiveMatches
         <div className="competition-season">
           <span>DATA CUT-OFF</span>
           <strong>{fixtureSource.verifiedAt?.toUpperCase() ?? "UNKNOWN"}</strong>
-          <small><i /> PRE-SEASON</small>
+          <small><i /> RECORDED CLUBS</small>
         </div>
       </header>
 
       <article className="league-table-card" aria-label={`${competition.name} standings`}>
         <header className="league-table-heading">
           <div><span>LEAGUE TABLE</span><h2>{competition.name} standings</h2></div>
-          <div className="table-status"><strong>PRE-SEASON</strong><span>Position not assigned before Matchday 1</span></div>
+          <div className="table-status"><strong>NO VERIFIED STANDINGS</strong><span>Club list only · table order is not a ranking</span></div>
         </header>
         <Table className="competition-table">
           <TableHeader>
@@ -439,19 +446,19 @@ function CompetitionView({ competition, fixtureSource, squad, competitiveMatches
                       <div><strong>{club}</strong>{isPoliceTero ? <small>YOUR CLUB</small> : null}</div>
                     </div>
                   </TableCell>
-                  {["P", "W", "D", "L", "GF", "GA", "GD", "PTS"].map((stat) => <TableCell className={stat === "PTS" ? "points-cell" : ""} key={stat}>0</TableCell>)}
+                  {["P", "W", "D", "L", "GF", "GA", "GD", "PTS"].map((stat) => <TableCell className={stat === "PTS" ? "points-cell" : ""} key={stat}>—</TableCell>)}
                   <TableCell><div className="standings-form" aria-label="No form recorded">{Array.from({ length: 5 }, (_, index) => <i key={index}>—</i>)}</div></TableCell>
                 </TableRow>
               );
             })}
           </TableBody>
         </Table>
-        <footer className="league-table-note"><ShieldCheck size={14} /><span>All {competition.clubNames.length} participating clubs are loaded. Statistics remain 0 until a result is source-verified.</span></footer>
+        <footer className="league-table-note"><ShieldCheck size={14} /><span>All {competition.clubNames.length} participating clubs are loaded. Standings are not available in this view; unknown statistics are shown as —.</span></footer>
       </article>
 
       <section className="performance-hub" aria-label="Player performance centre">
         <header className="performance-hub-heading">
-          <div><span>PLAYER PERFORMANCE CENTRE</span><h2>Competition leaders &amp; Team of the Week</h2></div>
+          <div><span>PLAYER PERFORMANCE CENTRE</span><h2>Recorded squad performance</h2></div>
           <p><ShieldCheck size={14} /> Statistics activate only after source-verified match data is loaded.</p>
         </header>
 
@@ -480,10 +487,10 @@ function CompetitionView({ competition, fixtureSource, squad, competitiveMatches
                 </div>;
               })}
             </div>
-            <footer><BarChart3 size={14} /><span>Pre-season: goals and assists are tied at 0; ratings require match-event data.</span></footer>
+            <footer><BarChart3 size={14} /><span>Squad statistics only, not league-wide rankings. — means no recorded value.</span></footer>
           </article>
 
-          <article className="totw-card">
+          <details className="totw-card"><summary>Team of the Week · unavailable</summary>
             <header>
               <div><span>MATCHDAY XI</span><h3>Team of the Week</h3></div>
               <strong><Award size={14} /> 4–3–3</strong>
@@ -493,8 +500,8 @@ function CompetitionView({ competition, fixtureSource, squad, competitiveMatches
               <div className="pitch-circle" />
               {teamOfWeekSlots.map((position, index) => <span className={`totw-slot slot-${index + 1}`} key={`${position}-${index}`}><i><UserRound size={14} /></i><strong>{position}</strong><small>TBD</small></span>)}
             </div>
-            <div className="totw-lock"><Star size={15} /><div><strong>Unlocks after Matchday 1</strong><span>The XI will be selected from verified player ratings—not editorial guesswork.</span></div></div>
-          </article>
+            <div className="totw-lock"><Star size={15} /><div><strong>Not available</strong><span>No verified competition-wide selection is recorded.</span></div></div>
+          </details>
         </div>
 
       </section>
@@ -554,18 +561,49 @@ export type ProjectGmClientProps = {
   competition: Competition | null;
 };
 
-export default function ProjectGmClient({ initialSurface="list", canReadTraining=false, canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource }: ProjectGmClientProps) {
+export default function ProjectGmClient(props:ProjectGmClientProps){
+ const context=usePublicFootballContext();
+ if(props.initialSurface==='depth'||!context)return <ProjectGmContent {...props}/>;
+ if(!context.ready)return <p role="status">Loading club…</p>;
+ if(context.selection.error)return <PublicContextUnavailable/>;
+ return <ProjectGmContent key={context.selection.key} {...props} viewingClub={context.selection.club!.name} viewingSeason={context.selection.season}/>;
+}
+
+function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWriteSquadDepth, competition, squad, squadDepth, squadSeason, fixtures, fixtureSource,viewingClub,viewingSeason }: ProjectGmClientProps&{viewingClub?:string;viewingSeason?:string}) {
   const workspace=useClubWorkspace();
-  const clubName=workspace?.clubName??'Club';
+  const clubName=viewingClub??workspace?.clubName??'Club';
+  const seasonLabel=viewingSeason??squadSeason.label;
+  const publicSquad=Boolean(viewingClub&&(viewingClub!==workspace?.clubName||seasonLabel!==workspace?.seasonLabel));
   const [activeView, setActiveView] = useState<AppView>("squad");
   const [squadSurface, setSquadSurface] = useState<"list" | "depth">(initialSurface);
-  const [search,setSearch]=useState('');
-  const [positionFilter,setPositionFilter]=useState('All');
+  const [squadZoom,setSquadZoom]=useState(1);
+  const [profileZoom,setProfileZoom]=useState(1);
+  const [profileAutoFit,setProfileAutoFit]=useState(true);
+  const profileViewport=useRef<HTMLDivElement>(null);
+  function fitProfile(){
+    const viewport=profileViewport.current,canvas=viewport?.firstElementChild as HTMLElement|null;
+    if(!viewport||!canvas)return;
+    // Fit is a fluid layout at readable size, not shrink-to-height.
+    // Only narrow screens scale the same desktop composition down.
+    setProfileZoom(Math.min(1,viewport.clientWidth/800));
+  }
   const [sortKey, setSortKey] = useState<SortKey>("number");
   const [sortDirection, setSortDirection] = useState<SortDirection>("asc");
   const [selectedPlayer, setSelectedPlayer] = useState<SquadPlayer | null>(null);
-  const [scrollPercent, setScrollPercent] = useState(0);
-  const [tableHasOverflow, setTableHasOverflow] = useState(false);
+  useEffect(()=>{
+    if(!selectedPlayer||!profileAutoFit)return;
+    const viewport=profileViewport.current;
+    if(!viewport)return;
+    let frame=0;
+    const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(fitProfile);};
+    const observer=new ResizeObserver(update);
+    observer.observe(viewport);
+    if(viewport.firstElementChild)observer.observe(viewport.firstElementChild);
+    window.addEventListener('resize',update);
+    window.visualViewport?.addEventListener('resize',update);
+    update();
+    return()=>{cancelAnimationFrame(frame);observer.disconnect();window.removeEventListener('resize',update);window.visualViewport?.removeEventListener('resize',update);};
+  },[selectedPlayer,profileAutoFit]);
   const [isDraggingTable, setIsDraggingTable] = useState(false);
   const tableScrollRef = useRef<HTMLDivElement>(null);
   const dragStateRef = useRef({ active: false, moved: false, startX: 0, startScrollLeft: 0 });
@@ -573,18 +611,17 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
 
   const readLocation = useCallback(() => {
     const [viewPart, playerId] = window.location.hash.replace(/^#/, "").split("/");
-    const nextView = navItems.some((item) => item.view === viewPart) ? viewPart as AppView : "squad";
+    const nextView = Object.hasOwn(viewLabels,viewPart) ? viewPart as AppView : "squad";
     setActiveView(nextView);
     setSquadSurface(window.location.pathname==="/squad-planner" || viewPart==="squad-planner" || viewPart==="squad-depth" ? "depth" : initialSurface);
-    setSelectedPlayer(nextView === "squad" && playerId ? squad.find((player) => player.id === playerId) ?? null : null);
-  }, [squad,initialSurface]);
+    setSelectedPlayer(!publicSquad&&nextView === "squad" && playerId ? squad.find((player) => player.id === playerId) ?? null : null);
+  }, [squad,initialSurface,publicSquad]);
 
   function getTableScroller() {
     return tableScrollRef.current?.querySelector<HTMLDivElement>("[data-slot='table-container']") ?? null;
   }
 
-  const positionGroups:Record<string,readonly string[]>={GK:['GK'],DEF:['CB','RB','LB','RWB','LWB'],MID:['DM','CM','AM'],ATT:['RW','LW','ST']};
-  const visiblePlayers=squad.filter(player=>player.name.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())&&(positionFilter==='All'||positionGroups[positionFilter]?.includes(player.positionCode??'')));
+  const visiblePlayers=squad;
   const sortedPlayers = useMemo(() => [...squad].sort((a, b) => {
     const aValue = sortValue(a, sortKey, squadSeason.competitiveMatchesPlayed,squadSeason.cutoff);
     const bValue = sortValue(b, sortKey, squadSeason.competitiveMatchesPlayed,squadSeason.cutoff);
@@ -596,29 +633,6 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
       : String(aValue).localeCompare(String(bValue));
     return (sortDirection === "asc" ? comparison : -comparison) || a.name.localeCompare(b.name);
   }), [sortDirection, sortKey, squad, squadSeason.competitiveMatchesPlayed,squadSeason.cutoff]);
-
-  useEffect(() => {
-    const table = getTableScroller();
-    if (!table) return;
-
-    const updateNavigator = () => {
-      const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
-      setTableHasOverflow(maxScroll > 1);
-      setScrollPercent(maxScroll > 0 ? (table.scrollLeft / maxScroll) * 100 : 0);
-    };
-
-    updateNavigator();
-    const observer = new ResizeObserver(updateNavigator);
-    observer.observe(table);
-    table.addEventListener("scroll", updateNavigator, { passive: true });
-    window.addEventListener("resize", updateNavigator);
-
-    return () => {
-      observer.disconnect();
-      table.removeEventListener("scroll", updateNavigator);
-      window.removeEventListener("resize", updateNavigator);
-    };
-  }, []);
 
   useEffect(() => {
     if (!window.location.hash) window.history.replaceState(null, "", "#squad");
@@ -644,17 +658,6 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
     setSortDirection("asc");
   }
 
-  function scrollTable(direction: -1 | 1) {
-    getTableScroller()?.scrollBy({ left: direction * 430, behavior: "smooth" });
-  }
-
-  function setTableScroll(values: number[]) {
-    const table = getTableScroller();
-    if (!table) return;
-    const maxScroll = Math.max(table.scrollWidth - table.clientWidth, 0);
-    table.scrollLeft = (values[0] / 100) * maxScroll;
-    setScrollPercent(values[0]);
-  }
 
   function startTableDrag(event: React.PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
@@ -755,8 +758,8 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
         </div></>}
 
         <div className="workspace-body" hidden={Boolean(selectedPlayer)}>
-          {activeView === "squad" ? <>
-            {squadSurface === "list" && <header className="gm-squad-heading"><h1>Squad</h1><p>{clubName} · {squadSeason.label}</p></header>}
+          {activeView === "squad" && publicSquad ? <PublicSquad club={clubName} season={seasonLabel}/> : activeView === "squad" ? <>
+            {squadSurface === "list" && <header className="squad-page-heading"><h1>Squad</h1><p><span>{squadSeason.label}</span><span aria-hidden="true">·</span><span>{competition?.name??'League not recorded'}</span></p><div className="squad-zoom" role="group" aria-label="Table zoom"><button aria-label="Zoom out table" disabled={squadZoom<=.2} onClick={()=>setSquadZoom(z=>Math.max(.2,z-.1))}>−</button><button aria-label="Reset table zoom" onClick={()=>setSquadZoom(1)}>{Math.round(squadZoom*100)}%</button><button aria-label="Zoom in table" disabled={squadZoom>=1.5} onClick={()=>setSquadZoom(z=>Math.min(1.5,z+.1))}>+</button><button onClick={()=>{const host=tableScrollRef.current,table=host?.querySelector('table');if(host&&table)setSquadZoom(Math.max(.2,Math.min(1,host.clientWidth/(table.getBoundingClientRect().width/squadZoom))));}}>Fit</button></div></header>}
             {squadSurface === "depth" ? (
               <SquadPlanner
                 canWrite={canWriteSquadDepth}
@@ -768,29 +771,12 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
                 }}
               />
             ) : <>
-            <section className="data-panel" aria-label="First team squad table">
-            <div className="gm-roster-toolbar"><div role="group" aria-label="Filter squad positions">{['All','GK','DEF','MID','ATT'].map(group=><button key={group} type="button" aria-pressed={positionFilter===group} onClick={()=>setPositionFilter(group)}>{group}</button>)}</div><label><span className="sr-only">Search players</span><input type="search" placeholder="Search players…" value={search} onChange={event=>setSearch(event.target.value)}/></label></div>
+            <section className="data-panel squad-review squad-show-all" aria-label="First team squad table">
             <ul className="gm-squad-mobile" aria-label="Squad players">
-              {sortedPlayers.filter(player=>visiblePlayers.includes(player)).map(player=><li key={player.id}><button onClick={()=>openPlayer(player)} aria-label={'Open '+player.name+' profile'}><span className="gm-mobile-number">{player.shirtNumber??'—'}</span><PlayerPortrait player={player}/><span className="gm-mobile-identity"><strong>{player.name}</strong><small>{player.positionCode??'Unknown position'} · Age {getAge(player.dateOfBirth,squadSeason.cutoff)??'—'}</small></span><ChevronRight size={18}/></button></li>)}
-              {!visiblePlayers.length&&<li>No players match these filters.</li>}
+              {sortedPlayers.filter(player=>visiblePlayers.includes(player)).map(player=><li key={player.id}><button onClick={()=>openPlayer(player)} aria-label={'Open '+player.name+' profile'}><span className="gm-mobile-number">{player.shirtNumber??'—'}</span><PlayerPortrait player={player}/><span className="gm-mobile-identity"><strong>{player.name}</strong><small><span className="position-chip" data-position-group={positionGroup(player.positionCode)}>{player.positionCode??'Unknown'}</span> · Age {getAge(player.dateOfBirth,squadSeason.cutoff)??'—'}</small></span><ChevronRight size={18}/></button></li>)}
+              {!visiblePlayers.length&&<li>No players recorded for this squad.</li>}
             </ul>
 
-            <div className={tableHasOverflow ? "table-navigator" : "table-navigator is-hidden"} aria-label="Table horizontal navigation">
-              <span className="navigator-label">HOLD + DRAG TABLE</span>
-              <button aria-label="Show previous columns" disabled={!tableHasOverflow || scrollPercent <= 0} onClick={() => scrollTable(-1)} type="button"><ArrowLeft size={14} /></button>
-              <Slider
-                aria-label="Scroll across squad table columns"
-                className="navigator-slider"
-                disabled={!tableHasOverflow}
-                max={100}
-                min={0}
-                onValueChange={setTableScroll}
-                step={0.5}
-                value={[scrollPercent]}
-              />
-              <button aria-label="Show next columns" disabled={!tableHasOverflow || scrollPercent >= 99.5} onClick={() => scrollTable(1)} type="button"><ArrowRight size={14} /></button>
-              <span className="navigator-edge">{scrollPercent < 50 ? "IDENTITY" : "PERFORMANCE"}</span>
-            </div>
 
             <div
               className={isDraggingTable ? "table-scroll is-dragging" : "table-scroll"}
@@ -804,7 +790,7 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
               onKeyDown={event=>{if(event.target===event.currentTarget&&["ArrowLeft","ArrowRight"].includes(event.key)){event.preventDefault();getTableScroller()?.scrollBy({left:event.key==="ArrowRight"?120:-120});}}}
               ref={tableScrollRef}
             >
-              <Table className="squad-table">
+              <Table className="squad-table" style={{zoom:squadZoom}}>
                 <TableHeader>
                   <TableRow>
                     <SortableHead label="NO." sortKey="number" activeKey={sortKey} direction={sortDirection} onSort={handleSort} className="number-col sticky-number" />
@@ -815,11 +801,11 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
                     <SortableHead label="HEIGHT" sortKey="height" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
                     <SortableHead label="FOOT" sortKey="foot" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
                     <SortableHead label="CONTRACT EXPIRES" sortKey="contract" activeKey={sortKey} direction={sortDirection} onSort={handleSort} />
-                    <TableHead aria-label="Open details" className="open-col" />
+                    <SortableHead label="APPS" sortKey="appearances" activeKey={sortKey} direction={sortDirection} onSort={handleSort}/><SortableHead label="GOALS" sortKey="goals" activeKey={sortKey} direction={sortDirection} onSort={handleSort}/><SortableHead label="ASSISTS" sortKey="assists" activeKey={sortKey} direction={sortDirection} onSort={handleSort}/><SortableHead label="AVG RATING" sortKey="rating" activeKey={sortKey} direction={sortDirection} onSort={handleSort}/><TableHead aria-label="Open details" className="open-col" />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {visiblePlayers.length===0&&<TableRow><TableCell colSpan={9}>No players match these filters.</TableCell></TableRow>}
+                  {visiblePlayers.length===0&&<TableRow><TableCell colSpan={13}>No players recorded for this squad.</TableCell></TableRow>}
                   {sortedPlayers.filter(player=>visiblePlayers.includes(player)).map((player) => {
                     return (
                       <TableRow className="player-row" key={player.id} onClick={() => openPlayer(player)} onKeyDown={(event) => {
@@ -827,13 +813,13 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
                       }} tabIndex={0}>
                         <TableCell className="shirt-number sticky-number">{player.shirtNumber ?? "—"}</TableCell>
                         <TableCell className="sticky-player"><div className="player-cell"><PlayerPortrait player={player} /><div><strong>{player.name}</strong></div></div></TableCell>
-                        <TableCell><span className={player.positionCode ? "position-chip" : "position-chip unknown"}>{player.positionCode ?? "—"}</span></TableCell>
+                        <TableCell><span data-position-group={positionGroup(player.positionCode)} className={player.positionCode ? "position-chip" : "position-chip unknown"}>{player.positionCode ?? "—"}</span></TableCell>
                         <TableCell>{player.nationality || "—"}</TableCell>
                         <TableCell>{getAge(player.dateOfBirth,squadSeason.cutoff) ?? "—"}</TableCell>
                         <TableCell>{player.heightCm ? `${player.heightCm} cm` : "—"}</TableCell>
                         <TableCell>{player.preferredFoot || "—"}</TableCell>
                         <TableCell>{player.contractEnd ? formatDate(player.contractEnd) : <span className="unknown-value">—</span>}</TableCell>
-                        <TableCell><ChevronRight className="row-arrow" size={17} /></TableCell>
+                        <TableCell>{getStat(player,"appearances",squadSeason.competitiveMatchesPlayed)??'—'}</TableCell><TableCell>{getStat(player,"goals",squadSeason.competitiveMatchesPlayed)??'—'}</TableCell><TableCell>{getStat(player,"assists",squadSeason.competitiveMatchesPlayed)??'—'}</TableCell><TableCell>{player.averageRating?.toFixed(2)??'—'}</TableCell><TableCell><ChevronRight className="row-arrow" size={17} /></TableCell>
                       </TableRow>
                     );
                   })}
@@ -842,26 +828,29 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
             </div>
             </section>
 
-            <footer className="data-disclaimer"><Database size={15} /><span>{visiblePlayers.length} of {squad.length} players · Source snapshot {squadSeason.cutoff}. Unknown values remain —.</span></footer>
             </>}
-          </> : activeView === "tactics" ? <TacticsView squad={squad} /> : activeView === "competitions" ? (competition?<CompetitionView competition={competition} competitiveMatchesPlayed={squadSeason.competitiveMatchesPlayed} fixtureSource={fixtureSource} squad={squad} />:<section><h1>Competitions</h1><p>No competition context recorded for this club season.</p></section>) : <ScheduleView fixtureSource={fixtureSource} fixtures={fixtures} mode={activeView} canReadTraining={canReadTraining} />}
+          </> : activeView === "tactics" ? <PresentationTactics squad={squad} /> : activeView === "opposition" ? <OppositionReport key={clubName+':'+seasonLabel} mainClub={clubName} season={seasonLabel}/> : <MatchdayHub key={activeView+':'+clubName+':'+seasonLabel} mode={activeView} clubName={clubName} season={seasonLabel}/>}
         </div>
       </section>
 
       {selectedPlayer && <section className="player-dossier" aria-label="Player profile">
-        <button className="dossier-back" autoFocus onClick={closePlayer}>← Back to Squad {squadSurface==="depth"?"Planner":"List"}</button>
+        <WorkspaceTopControls><div className="profile-navigation"><button className="dossier-back" aria-label="Back to Squad" onClick={closePlayer}><ArrowLeft size={16}/> Back</button><div className="squad-zoom" role="group" aria-label="Profile zoom"><button aria-label="Zoom out profile" disabled={profileZoom<=.1} onClick={()=>{setProfileAutoFit(false);setProfileZoom(z=>Math.max(.1,z-.1));}}>−</button><button aria-label="Reset profile zoom" onClick={()=>{setProfileAutoFit(false);setProfileZoom(1);}}>{Math.round(profileZoom*100)}%</button><button aria-label="Zoom in profile" disabled={profileZoom>=1.5} onClick={()=>{setProfileAutoFit(false);setProfileZoom(z=>Math.min(1.5,z+.1));}}>+</button><button aria-pressed={profileAutoFit} title="Fit entire profile to screen; automatically follows window size" onClick={()=>{setProfileAutoFit(true);fitProfile();}}>Fit</button></div></div></WorkspaceTopControls>
+        <div className="profile-viewport" ref={profileViewport}><div className="profile-canvas" data-fit={profileAutoFit} style={{zoom:profileZoom}}>
         <header className="dossier-header">
           <PlayerPortrait player={selectedPlayer} large />
           <div><p>{clubName} · {squadSeason.label} · #{selectedPlayer.shirtNumber??"—"}</p><h1>{selectedPlayer.name}</h1><p>{selectedPlayer.positionCode??"Unknown position"} · {selectedPlayer.nationality||"Unknown nationality"} · {getAge(selectedPlayer.dateOfBirth,squadSeason.cutoff)??"—"} years</p></div>
-          <details className="dossier-actions"><summary>Player actions</summary><a href={"/scouting?player="+encodeURIComponent(selectedPlayer.id)}>Scouting / Recruitment</a><a href={"/training?player="+encodeURIComponent(selectedPlayer.id)}>Training participation</a></details>
+          {viewingClub===undefined&&<details className="dossier-actions"><summary>Player actions</summary><div className="profile-action-menu"><a href={"/scouting?player="+encodeURIComponent(selectedPlayer.id)}>Scouting / Recruitment</a><a href={"/training?player="+encodeURIComponent(selectedPlayer.id)}>Training participation</a></div></details>}
         </header>
+        <div className="profile-overview-label">PLAYER OVERVIEW <span>{competition?.name??'Competition not recorded'} · {squadSeason.label}</span></div>
         <section className="dossier-season"><h2>Current season · {squadSeason.label}</h2><dl>
           <div><dt>Appearances</dt><dd>{getStat(selectedPlayer,"appearances",squadSeason.competitiveMatchesPlayed)??"—"}</dd></div>
           <div><dt>Goals</dt><dd>{getStat(selectedPlayer,"goals",squadSeason.competitiveMatchesPlayed)??"—"}</dd></div>
           <div><dt>Assists</dt><dd>{getStat(selectedPlayer,"assists",squadSeason.competitiveMatchesPlayed)??"—"}</dd></div>
           <div><dt>Average rating</dt><dd>{selectedPlayer.averageRating?.toFixed(2)??"—"}</dd></div>
         </dl><p>As of {squadSeason.cutoff}. Unavailable statistics remain —.</p></section>
-        <div className="dossier-grid"><section><h2>Player information</h2>
+        <PlayerMatchHistory playerId={selectedPlayer.id}/>
+        <section className="dossier-positions"><h2>Playing positions</h2><div>{[...new Set([selectedPlayer.positionCode,...squadDepth.groups.filter(g=>g.players.some(p=>p.playerId===selectedPlayer.id)).map(g=>g.positionCode)].filter((p):p is string=>Boolean(p)))].map(code=><span className="position-chip" data-position-group={positionGroup(code)} key={code}>{code}{code===selectedPlayer.positionCode&&<small>Primary</small>}</span>)}</div><p>{selectedPlayer.positionCode?'Recorded positions only. Additional positions are not assumed from your tactical plan.':'Position not recorded. Tactical assignments do not establish a factual playing position.'}</p></section>
+        <div className="dossier-grid"><section><h2>Personal details</h2>
           <ValueLine label="Position" value={selectedPlayer.positionCode??"Unknown"} />
           <ValueLine label="Nationality" value={[selectedPlayer.nationality,selectedPlayer.secondNationality].filter(Boolean).join(" / ")||"Unknown"} />
           <ValueLine label="Date of birth" value={formatDate(selectedPlayer.dateOfBirth)} />
@@ -873,7 +862,8 @@ export default function ProjectGmClient({ initialSurface="list", canReadTraining
           <ValueLine label="Contract expires" value={formatDate(selectedPlayer.contractEnd)} status={selectedPlayer.contractDataStatus} />
           <ValueLine label="Loan status" value={selectedPlayer.loanStatus||"Unknown"} />
         </section></div>
-        <details className="dossier-sources"><summary>Data sources</summary><p>Squad: {selectedPlayer.squadSourceName??"Unknown"} {selectedPlayer.squadSourceUrl&&<a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">View source</a>}</p><p>Contract: {selectedPlayer.contractSourceName??"Unknown"} {selectedPlayer.contractSourceUrl&&<a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">View source</a>}</p></details>
+        <details className="dossier-sources"><summary>Data sources · Season reference date {squadSeason.cutoff}</summary><p>Squad: {selectedPlayer.squadSourceName??"Unknown"} {selectedPlayer.squadSourceUrl&&<a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">View source</a>}</p><p>Contract: {selectedPlayer.contractSourceName??"Unknown"} {selectedPlayer.contractSourceUrl&&<a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">View source</a>}</p></details>
+        </div></div>
       </section>}
     </main>
   );

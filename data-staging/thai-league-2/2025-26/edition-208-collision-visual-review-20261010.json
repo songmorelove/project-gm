@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "status": "DISTINCT_SELECTION_VISUAL_REVIEW_NOT_PERSON_IDENTITY",
+  "reviewId": "PIPE03_E208_DOB_COLLISIONS_20261010",
+  "reviewedAt": "2026-10-10T16:38:19.027Z",
+  "canImport": false,
+  "canPublish": false,
+  "writesPerformed": 0,
+  "canonicalBindings": [],
+  "input": {
+    "path": "data-staging/thai-league-2/2025-26/edition-208-unresolved-selection-queue-20261010.json",
+    "sha256": "8741613409e7f2c488d4dfcd5a4ad82e09e59a92864686c3bc6d2707cf2105cd",
+    "semanticFingerprint": "0061281360e15e4901c4da285f8af231a5d9568f1e5670d2ee3dc02046e86db1"
+  },
+  "visualScope": "Two freshly rendered starting-list first pages only; names, shirts, DOB, roles and starter/bench placement for six selected rows. Not full-document event review.",
+  "documents": [
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf",
+      "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+      "pagesVisuallyReviewed": [
+        1
+      ]
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf",
+      "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+      "pagesVisuallyReviewed": [
+        1
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "dateOfBirth": "1996-01-13",
+      "providerMatchId": 37037,
+      "side": "home",
+      "outcome": "DISTINCT_SOURCE_SELECTIONS_DO_NOT_MERGE",
+      "canonicalIdentityApproved": false,
+      "biologicalRelationshipClaimed": false,
+      "observations": [
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",16]",
+          "name": "JAKKRAWUT SONGMA",
+          "shirtNumber": 16,
+          "starter": false,
+          "dateOfBirth": "1996-01-13",
+          "positionAsPrinted": "FW",
+          "sourceRowSha256": "34cdf1c9f3f9cada1d00fb8bd8b916a0c1998a528fa44d5ef3959dd550a44820",
+          "documentEvidence": {
+            "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+            "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+            "page": 1,
+            "table": 1,
+            "row": 20,
+            "rawName": "JAKKRAWUT SONGMA",
+            "jerseyName": "JAKKRAWUT"
+          }
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",17]",
+          "name": "JAKKRIT SONGMA",
+          "shirtNumber": 17,
+          "starter": false,
+          "dateOfBirth": "1996-01-13",
+          "positionAsPrinted": "DF",
+          "sourceRowSha256": "2d3872d67c83fc9ca210841c2261e452107a4ab8d420e89eb3b778a4e6f94feb",
+          "documentEvidence": {
+            "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+            "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+            "page": 1,
+            "table": 1,
+            "row": 21,
+            "rawName": "JAKKRIT SONGMA",
+            "jerseyName": "JAKKRIT"
+          }
+        }
+      ]
+    },
+    {
+      "dateOfBirth": "1998-01-20",
+      "providerMatchId": 37038,
+      "side": "home",
+      "outcome": "DISTINCT_SOURCE_SELECTIONS_DO_NOT_MERGE",
+      "canonicalIdentityApproved": false,
+      "biologicalRelationshipClaimed": false,
+      "observations": [
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",45]",
+          "name": "YANNASIT SUKCHAROEN",
+          "shirtNumber": 45,
+          "starter": true,
+          "dateOfBirth": "1998-01-20",
+          "positionAsPrinted": "GK",
+          "sourceRowSha256": "3bb92716d137d74c1cb5d3eb70facf337df730a6f3256208dfc8c10a02258c63",
+          "documentEvidence": {
+            "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+            "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "rawName": "YANNASIT SUKCHAROEN GK",
+            "jerseyName": "YANNASIT"
+          }
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",28]",
+          "name": "YANNARIT SUKCHAROEN",
+          "shirtNumber": 28,
+          "starter": false,
+          "dateOfBirth": "1998-01-20",
+          "positionAsPrinted": "DF",
+          "sourceRowSha256": "86bf84e107a2470f5ade8a03ddced9607570b513ab8ec17fa6e4f76b635db7f8",
+          "documentEvidence": {
+            "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+            "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+            "page": 1,
+            "table": 1,
+            "row": 22,
+            "rawName": "YANNARIT SUKCHAROEN",
+            "jerseyName": "YANNARIT"
+          }
+        }
+      ]
+    },
+    {
+      "dateOfBirth": "2001-02-14",
+      "providerMatchId": 37037,
+      "side": "away",
+      "outcome": "DISTINCT_SOURCE_SELECTIONS_DO_NOT_MERGE",
+      "canonicalIdentityApproved": false,
+      "biologicalRelationshipClaimed": false,
+      "observations": [
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",8]",
+          "name": "NATCHANON YONGSAKOOL",
+          "shirtNumber": 8,
+          "starter": true,
+          "dateOfBirth": "2001-02-14",
+          "positionAsPrinted": "MF",
+          "sourceRowSha256": "e884ef769b9b62d1cf511060148d97b2eca5a7f6545e75b523f8be269ad90ba5",
+          "documentEvidence": {
+            "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+            "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+            "page": 1,
+            "table": 2,
+            "row": 5,
+            "rawName": "NATCHANON YONGSAKOOL",
+            "jerseyName": "NATCHANON"
+          }
+        },
+        {
+          "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",77]",
+          "name": "NATTAPON YONGSAKOOL",
+          "shirtNumber": 77,
+          "starter": true,
+          "dateOfBirth": "2001-02-14",
+          "positionAsPrinted": "MF",
+          "sourceRowSha256": "94d2daac305f7953b752b8ca33992dcdfa47b0407c737ddc8633e38dce1b3e49",
+          "documentEvidence": {
+            "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+            "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+            "page": 1,
+            "table": 2,
+            "row": 14,
+            "rawName": "NATTAPON YONGSAKOOL",
+            "jerseyName": "NATTAPON"
+          }
+        }
+      ]
+    }
+  ],
+  "markerErratum": {
+    "providerMatchId": 37037,
+    "side": "home",
+    "shirtNumber": 10,
+    "name": "KENTO NAGASAKI",
+    "page": 1,
+    "actualLegend": {
+      "A": "ASIA",
+      "S": "ASEAN"
+    },
+    "correctedClaim": "The trailing A is an ASIA eligibility marker, not part of the name and not captain.",
+    "priorIncorrectClaim": "A was described as ASEAN.",
+    "affectedFrozenFiles": [
+      "data-staging/thai-league-2/2025-26/edition-208-person-visual-review-20261010.json",
+      "data-staging/thai-league-2/2025-26/edition-208-person-evidence-review-20261010.json"
+    ],
+    "frozenFilesChanged": false,
+    "identityLinksChanged": false
+  },
+  "limitations": [
+    "These observations establish separate source selections, not verified canonical persons, correct birth dates or family relationships.",
+    "All six remain in the unresolved identity queue. No aliases, allocations, memberships or transfers are created.",
+    "Existing historical evidence packets remain frozen; this dated record corrects the marker prose without changing source bytes or four reviewed local links."
+  ]
+}

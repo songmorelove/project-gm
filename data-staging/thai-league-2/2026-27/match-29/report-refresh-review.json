@@ -1,0 +1,31 @@
+{
+  "status": "CONTENT_IDENTICAL_CREATION_DATE_ONLY_NOT_IMPORT_APPROVAL",
+  "observedOn": "2026-09-30",
+  "providerMatchId": 37686,
+  "sourceMatchNumber": 29,
+  "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/c61f22ab-9b89-49ce-9d8f-4437179a8ecc.pdf",
+  "discovery": "Match Report EN button for Khon Kaen United vs Police Tero FC; browser pageAssets resource inventory",
+  "archivedFile": "match-report-en.pdf",
+  "refreshedFile": "provider-refresh-2026-09-30.pdf",
+  "archivedSha256": "440ecc727c64619010afc0a193ce433e075d555f218b84752582934719b89ded",
+  "refreshedSha256": "7b2799845759a3eedc8068e9794d05974f0d5251238a9fb47bf8ce5f18bb9d3b",
+  "bytesEach": 422295,
+  "pagesEach": 2,
+  "archivedCreationDate": "D:20260926001618+07'00",
+  "refreshedCreationDate": "D:20260930030429+07'00",
+  "creationDateOccurrences": 1,
+  "bytesIdenticalAfterSingleCreationDateReplacement": true,
+  "extractedTextEqualByPage": [true, true],
+  "rendering": {
+    "tool": "Poppler pdftoppm",
+    "dpi": 72,
+    "bothVersionsPngSha256ByPage": [
+      "a6bad5cdd82f88eb9c573278497b2eb520c47fcfad647a909075e7a0772c1e49",
+      "fb2a67aacd74dba10449211e02ed8d851c8f97eac0c43ef5732ca4fdd6ae7366"
+    ],
+    "visualReview": "Both refreshed pages inspected; report 29, Khon Kaen 2-0 Police Tero, 19 September 2026 18:00, selections and events. Both page rasters equal archived renders."
+  },
+  "parserNote": "pypdf reported repeated dictionary-key warnings in both files; text extraction succeeded. Independent Poppler renders and full-byte comparison support parity.",
+  "canImport": false,
+  "originalLineagePreserved": true
+}

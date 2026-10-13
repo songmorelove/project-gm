@@ -6,9 +6,11 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "typecheck": "tsc --noEmit --incremental false",
+    "types:check": "node scripts/preview-worker-runtime-types.mjs --check",
     "install:ci": "bash scripts/install-ci.sh",
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
-    "build": "bash scripts/build-verified.sh",
+    "build": "node scripts/build-local.mjs",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
     "test": "npm run build && node --test tests/*.test.mjs",
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
@@ -57,6 +59,7 @@
     "drizzle-kit": "0.31.10",
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
+    "pg": "8.23.0",
     "react-server-dom-webpack": "19.2.6",
     "tailwindcss": "4.2.1",
     "tw-animate-css": "^1.4.0",
@@ -66,5 +69,5 @@
     "wrangler": "4.92.0"
   },
   "type": "module",
-  "displayName": "Project GM \u2014 Police Tero Squad"
+  "displayName": "Project GM — Police Tero Squad"
 }

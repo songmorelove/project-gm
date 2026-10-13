@@ -1,0 +1,16 @@
+{
+  "status": "PASSED_COMMITTED_READBACK",
+  "manifestHash": "1102c98bc4b9aca1bbf1ba43f3cae0addcfd9b61572ced9f30731b60fbb5a5bf",
+  "observedAt": "2026-10-04T18:34:54.575Z",
+  "results": [
+    {"eventId":"EVT_PIPE03_20261005_0001","performances":21,"replay":"NO_CHANGE"},
+    {"eventId":"EVT_PIPE03_20261005_0002","performances":19,"replay":"NO_CHANGE"},
+    {"eventId":"EVT_PIPE03_20261005_0003","performances":21,"replay":"NO_CHANGE"},
+    {"eventId":"EVT_PIPE03_20261005_0004","performances":19,"replay":"NO_CHANGE"}
+  ],
+  "authorizedPerformanceCount": 80,
+  "authorizedReportCount": 4,
+  "unrelatedUserPerformanceCount": 0,
+  "unrelatedUserReportCount": 0,
+  "newWrites": 0
+}

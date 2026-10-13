@@ -1,0 +1,23 @@
+{
+  "status": "PASSED_ROLLBACK_ONLY_NOT_COMMIT_AUTHORIZATION",
+  "recordedOn": "2026-10-05",
+  "target": "fkfzuvuiqlvioamcnyqe",
+  "canImport": false,
+  "durableWrites": 0,
+  "candidateManifestHash": "1102c98bc4b9aca1bbf1ba43f3cae0addcfd9b61572ced9f30731b60fbb5a5bf",
+  "preflightCommand": "node --env-file=.env.pipe03.local validation/pipe03-expansion-preflight.mjs",
+  "rehearsalCommand": "node --env-file=.env.pipe03.local validation/pipe03-next-batch-rehearsal.mjs --expansion-candidate",
+  "tablesUnchangedAfterRollback": 72,
+  "beforeAndAfterFingerprint": "195662af87db6c44129e960f56cbb580af9809368c9ba17ffc061553346c05b9",
+  "inTransactionDelta": {"events":4,"eventRevisions":4,"reportRevisions":4,"performances":80,"links":4},
+  "checks": [
+    "Fresh read-only snapshot matched reviewed canonical references and 42 existing players; no proposed-ID/provider-key/report collisions.",
+    "Default dry-run and 20 injected write failures left the preceding in-transaction state unchanged.",
+    "Four successful savepoint-contained writes produced exact receipts; immediate replay returned NO_CHANGE.",
+    "Independent observer did not see uncommitted events.",
+    "Existing authorized reader saw four reports and 80 histories; unrelated test identity saw none. No event audience was granted.",
+    "All other tables remained unchanged during rehearsal; all 72 tables matched before/after rollback from an independent connection.",
+    "Independent receipt reconciliation returned NOT_OBSERVED after rollback for all four candidate events."
+  ],
+  "limitations": "No durable commit, production deployment, schedule activation or authenticated browser QC. This is validation-only evidence, not production readiness or a future-state guarantee. Publication requires exact scoped authorization and fresh preflight."
+}

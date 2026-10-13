@@ -1,3 +1,3 @@
-import FutureModulePage from '../../future-module';
+import {redirect} from 'next/navigation';
 export const dynamic='force-dynamic';
-export default function Page(){return <FutureModulePage module="match-reports"/>;}
+export default function Page(){redirect('/?matchday=reports#fixtures');}

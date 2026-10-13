@@ -1,0 +1,28 @@
+import {z} from 'zod';
+import {formations} from './tactic-shapes';
+import type {FormationName} from './contracts';
+
+const playerId=z.string().regex(/^PLY_\d{6}$/);
+const name=z.string().trim().min(1).max(120);
+const source=z.object({id:z.string().max(80),name,revision:z.number().int().positive().nullable()}).strict().nullable().optional();
+export const boardItemSchema=z.object({
+ id:z.string().min(1).max(80),kind:z.enum(['player','opponent','ball','arrow','pass','zone','text']),
+ x:z.number().finite().min(0).max(1000),y:z.number().finite().min(0).max(640),
+ x2:z.number().finite().min(0).max(1000).optional(),y2:z.number().finite().min(0).max(640).optional(),label:z.string().max(160),
+}).strict().refine(i=>(i.x2===undefined)===(i.y2===undefined),'Both endpoints are required');
+export const boardSchema=z.object({name,items:z.array(boardItemSchema).max(200),half:z.boolean().optional(),source}).strict().refine(b=>new Set(b.items.map(i=>i.id)).size===b.items.length,'Duplicate board object');
+export const plannerSchema=z.object({name,formation:z.custom<FormationName>(v=>typeof v==='string'&&Object.hasOwn(formations,v)),slots:z.record(z.array(playerId).max(100).refine(ids=>new Set(ids).size===ids.length,'Duplicate player in position'))}).strict().refine(p=>Object.keys(p.slots).every(k=>formations[p.formation]?.some(s=>s.id===k)),'Unknown formation position');
+export type CoachingBoard=z.infer<typeof boardSchema>;
+export type PlannerDocument=z.infer<typeof plannerSchema>;
+export type DocumentKind='planner'|'board';
+export type CoachingDocument={id:string;kind:DocumentKind;revision:number;payload:PlannerDocument|CoachingBoard;updated_at:string;data_category:'InternalData'};
+export function parseDocument(kind:DocumentKind,value:unknown){return kind==='planner'?plannerSchema.parse(value):boardSchema.parse(value);}
+export const documentCommand=z.object({id:z.string().uuid(),expectedRevision:z.number().int().nonnegative(),kind:z.enum(['planner','board']),payload:z.unknown()}).strict();
+
+// Depth choices may repeat across positions, but a Line Up must never repeat a player.
+// Ambiguous first choices are left empty for the coach to resolve explicitly.
+export function plannerLineUp(plan:PlannerDocument){
+ const used=new Set<string>(),duplicates:string[]=[];
+ const places=Object.fromEntries(formations[plan.formation].map(s=>{const id=plan.slots[s.id]?.[0]??null;if(id&&used.has(id)){duplicates.push(s.id);return[s.id,null];}if(id)used.add(id);return[s.id,id];}));
+ return{places,duplicates,xi:[...used]};
+}

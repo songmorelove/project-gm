@@ -1,0 +1,487 @@
+{
+  "status": "LOCAL_OBSERVATION_NOT_CANONICAL_IMPORT",
+  "observedOn": "2026-09-25",
+  "clubName": "Khon Kaen United",
+  "season": "2026/2027",
+  "tournament": "BYD SEAL 5 LEAGUE II 2026/27",
+  "sourceUrl": "https://thaileague.co.th/club-details/224?club=48&tournamentTeam=7139&tournament=226",
+  "sourceIdentifiers": {
+    "club": "48",
+    "tournamentTeam": "7139",
+    "tournament": "226"
+  },
+  "scope": "Players table on season-filtered club page; not independently confirmed as first-team registration list",
+  "pageCounts": [
+    40,
+    10
+  ],
+  "columns": [
+    "shirtNumber",
+    "nameAsDisplayed",
+    "positionAsDisplayed",
+    "countryCodeAsDisplayed",
+    "appearancesAsDisplayed",
+    "goalsAsDisplayed",
+    "minutesAsDisplayed"
+  ],
+  "playerProfileIdsAvailable": false,
+  "rows": [
+    [
+      2,
+      "จักรพงษ์ แสนมะฮุง",
+      "DF",
+      "TH",
+      2,
+      0,
+      31
+    ],
+    [
+      3,
+      "เพชรภูวดล ครสิงห์",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      4,
+      "รณยศ มิ่งมิตรวัน",
+      "MF",
+      "TH",
+      4,
+      0,
+      241
+    ],
+    [
+      5,
+      "วสุศิวกิจ ภูสีฤทธิ์",
+      "DF",
+      "TH",
+      4,
+      0,
+      360
+    ],
+    [
+      7,
+      "วีรพงศ์ อ้นเพียร",
+      "MF",
+      "TH",
+      4,
+      2,
+      293
+    ],
+    [
+      10,
+      "ROSALVO CANDIDO ROSA JUNIOR",
+      "FW",
+      "BR",
+      4,
+      2,
+      248
+    ],
+    [
+      11,
+      "วัฒนา ทองคำ",
+      "MF",
+      "TH",
+      1,
+      0,
+      5
+    ],
+    [
+      14,
+      "กิตติชัย ใยดี",
+      "DF",
+      "TH",
+      4,
+      0,
+      360
+    ],
+    [
+      16,
+      "ภาณุพล ญาติกระโทก",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      17,
+      "วีรวัฒน์ จิรภักสิริ",
+      "MF",
+      "TH",
+      4,
+      0,
+      254
+    ],
+    [
+      19,
+      "DAEHEE KWON",
+      "DF",
+      "KR",
+      4,
+      1,
+      360
+    ],
+    [
+      21,
+      "พงศภัค ตั้งทรัพย์",
+      "MF",
+      "TH",
+      4,
+      0,
+      95
+    ],
+    [
+      22,
+      "จิระเดช ใต้จันทร์กอง",
+      "DF",
+      "TH",
+      4,
+      0,
+      360
+    ],
+    [
+      24,
+      "กิตติพัศ อินทวงษ์",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      26,
+      "FLORIAN LAURENT MYCKAEL COSYN",
+      "MF",
+      "FR",
+      4,
+      0,
+      199
+    ],
+    [
+      27,
+      "องศา สิงห์ทอง",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      28,
+      "อชิตพล กินเสน",
+      "FW",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      29,
+      "ณัฐภัทร มากท้วม",
+      "GK",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      36,
+      "ธณชัย หนูราช",
+      "GK",
+      "TH",
+      4,
+      0,
+      360
+    ],
+    [
+      37,
+      "ธนารักษ์ อินพรมมา",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      41,
+      "ภูสิทธิ สุขร่วม",
+      "FW",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      42,
+      "ธีรภัทร ทองห่อ",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      43,
+      "ศิรวิชญ์ คงประเสริฐ",
+      "FW",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      44,
+      "ทักษิณ พรมคุณ",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      45,
+      "กฤตภาส พูนล้น",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      46,
+      "ธนชิต บุญเพ็ง",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      47,
+      "กรวิก โกฎหอม",
+      "FW",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      48,
+      "วิทยา จิตเย็น",
+      "GK",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      49,
+      "เอกรัตน์ ยมนา",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      52,
+      "ตรีกวินท์ อินทร์ประเสริฐ",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      54,
+      "ผลิตโชค จิตสมพงษ์",
+      "FW",
+      "TH",
+      2,
+      0,
+      90
+    ],
+    [
+      55,
+      "ชัยณรงค์ บุญเกิด",
+      "GK",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      62,
+      "ทรงภพ นุชิต",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      64,
+      "ธนวิน อินทร์ธรรมมา",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      69,
+      "ณัฐพงศ์ ทองจอก",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      70,
+      "ALLAN NORBERT JEAN-CLAUDE CARNEVA",
+      "MF",
+      "FR",
+      4,
+      0,
+      236
+    ],
+    [
+      71,
+      "สิทธิศักดิ์ ผาดาสิทธิ์",
+      "FW",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      73,
+      "ธีระศักดิ์ รอดห้วย",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      76,
+      "รพีภัทร ผาดไธสง",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      77,
+      "จักรี ปันคำ",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      81,
+      "กฤตภาส พิทักษ์",
+      "GK",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      87,
+      "เกษมสันต์ ปักเคธาติ",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      88,
+      "ธนพล กุลธานี",
+      "MF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      90,
+      "วชิรศักย์ ริ้วดำ",
+      "FW",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      91,
+      "เสฏฐวุฒิ วงค์สาย",
+      "FW",
+      "TH",
+      3,
+      0,
+      68
+    ],
+    [
+      92,
+      "ชิษณุพงษ์ โชติ",
+      "MF",
+      "TH",
+      4,
+      1,
+      210
+    ],
+    [
+      95,
+      "สุรนาท วงรักษา",
+      "FW",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      97,
+      "ธนทัต ลาภโชค",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      98,
+      "อรรถวุฒิ ศรีสว่าง",
+      "DF",
+      "TH",
+      0,
+      0,
+      0
+    ],
+    [
+      99,
+      "เจษฎา บาทชารี",
+      "MF",
+      "TH",
+      3,
+      0,
+      190
+    ]
+  ],
+  "caveats": [
+    "Player goals total 6 versus team goalsFor 7; cause not established, do not force reconcile.",
+    "Positions are GK/DF/MF/FW only; no precise role inferred.",
+    "Player names are mixed Thai/Latin; no invented transliteration.",
+    "No player profile links exposed in collected table cells; shirt numbers are not canonical player IDs.",
+    "Goal Against -3 observed for goalkeeper on source; excluded from normalized pilot fields."
+  ]
+}

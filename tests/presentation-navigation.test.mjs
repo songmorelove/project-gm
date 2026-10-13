@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import ts from 'typescript';
+
+const source=readFileSync(new URL('../app/product-navigation.ts',import.meta.url),'utf8');
+const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const {productModules,navigationGroups,activeProductModule,navigationGroupForModule,usesMatchdayHubNavigation}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+
+test('presentation menu has exactly four ordered pages with working module targets',()=>{
+ assert.deepEqual(navigationGroups.map(g=>g.label),['Squad','Tactics','Opposition Report','Matchday']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/#squad','/tactics','/#opposition','/#calendar']);
+ assert.equal(new Set(navigationGroups.flatMap(g=>g.members)).size,navigationGroups.flatMap(g=>g.members).length);
+});
+
+test('opposition report owns its hash route and keeps the legacy opponent page under the same menu',()=>{
+ for(const route of ['/#opposition','/?opponent=Phrae+United#opposition','/opponents','/opponents?match=MCH_001']) {
+  assert.equal(activeProductModule(route),'opposition',route);
+  assert.equal(navigationGroupForModule(activeProductModule(route)).label,'Opposition Report');
+ }
+});
+
+test('Matchday owns competitions, fixtures, results and individual match routes',()=>{
+ for(const route of ['/#calendar','/#fixtures','/?matchday=reports#fixtures','/#competitions','/?team=Phrae+United#competitions','/matches/MCH_001','/schedule/match-reports']) {
+  assert.equal(navigationGroupForModule(activeProductModule(route)).primary,'schedule',route);
+ }
+ assert.equal(activeProductModule('/#competitions'),'competitions');
+ assert.equal(navigationGroups.some(g=>g.primary==='competitions'),false);
+});
+
+test('parked routes retain valid context without returning to the primary menu',()=>{
+ const parked={
+  '/home':'home','/squad-planner':'planner','/#squad-depth':'planner','/staff':'staff',
+  '/training':'training','/medical':'medical','/scouting':'scouting',
+  '/scouting?view=Pipeline':'recruitment','/finances':'finances','/development':'development',
+ };
+ for(const [route,id] of Object.entries(parked)) {
+  assert.equal(activeProductModule(route),id,route);
+  assert.equal(navigationGroups.some(g=>g.members.includes(id)),false,route);
+  const group=navigationGroupForModule(id);
+  assert.ok(group.members.includes(id),route);
+  assert.ok(productModules.some(m=>m.id===group.primary),route);
+ }
+ for(const entry of productModules) assert.ok(navigationGroupForModule(entry.id).members.includes(entry.id));
+});
+
+test('Matchday hub uses its own tabs while legacy match pages retain shell navigation',()=>{
+ for(const route of ['/#calendar','/#fixtures','/?matchday=reports#fixtures','/#competitions','/?team=Phrae+United#competitions']) assert.equal(usesMatchdayHubNavigation(route),true,route);
+ for(const route of ['/matches/MCH_001','/schedule/match-reports','/opponents','/#opposition','/tactics#fixtures','']) assert.equal(usesMatchdayHubNavigation(route),false,route);
+ const shell=readFileSync(new URL('../app/club-workspace.tsx',import.meta.url),'utf8');
+ assert.match(shell,/const group=navigationGroupForModule\(current\)/);
+ assert.match(shell,/group\.members\.length>1&&group\.primary!=='schedule'/);
+ assert.match(shell,/current==='schedule'&&!usesMatchdayHubNavigation\(location\)&&<ScheduleNavigation/);
+});
+
+test('Squad and Tactics preserve deep links and safe default ownership',()=>{
+ for(const route of ['','/','/#squad','/#squad/PLY_000002','/#unknown']) assert.equal(activeProductModule(route),'squad',route);
+ for(const route of ['/tactics','/#tactics','/tactics?view=board']) assert.equal(activeProductModule(route),'tactics',route);
+});

@@ -1,0 +1,1387 @@
+{
+  "schemaVersion": 1,
+  "status": "OFFLINE_SUPPLEMENT_PERSON_WRITE_PROPOSAL_REQUIRES_APPROVAL",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "canImport": false,
+  "canPublish": false,
+  "identityApproved": false,
+  "databaseReads": 0,
+  "databaseWrites": 0,
+  "allocatedPlayerIds": [],
+  "reservedPlayerIds": [],
+  "canonicalBindings": [],
+  "commands": [],
+  "inventorySnapshot": {
+    "path": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-write-inventory-20261012.json",
+    "observedAt": "2026-10-11T21:14:56Z",
+    "query": {
+      "path": "validation/pipe03-historical-person-write-inventory-read.sql",
+      "sha256": "744102d5760a7909ac3469c80a43a485b41dbf52a26db980b23b5d5876ec04e5"
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "application/player-identity-review.mjs",
+      "sha256": "7da29a1fc5016e1baf6735017a172a8a8352daa5ef0458f0aa118acd2a2dd019"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37021-starting-list-en.pdf",
+      "sha256": "1ece61a8e53dc185ccee12d378af46cbe4f52456bacbd7dbe425d130ec86c855"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37022-starting-list-en.pdf",
+      "sha256": "9f5fa882e0b3593ab4618855e9ffec19866fb5fb283d6af821bed5157e65778b"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37023-starting-list-en.pdf",
+      "sha256": "c6d18452ee89f856bbaa0bc20d3ad8ba60fbf098abaa0a87868545adcfed3e88"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37025-starting-list-en.pdf",
+      "sha256": "98be98051ddf66789e15f009f83739915877a41d7f778a291a5a37a04d3ef816"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-corroborated-person-selection-preview-20261012.json",
+      "sha256": "2c4848e3d9c0f701725e2a55072cc7c085938b4b6fe6810e37eb9d33533e874f"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-corroboration-person-review-20261012.json",
+      "sha256": "0d8dc9f5d0ea466354ca71552ca66732d2d244aaeeefc15116dbd78114337400"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json",
+      "sha256": "67fdba786ba68c1e7c14b14dd61935b9167be2296c8d756f7063309972ef475c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-extraction-20261012.json",
+      "sha256": "fb2a620314a50f6d6e5861769f02a6975fddfd7f0449e68f28ce9066ae43f8f7"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-preview-20261012.json",
+      "sha256": "6da44d8ce6f27aee8086cd183f3a55da905fbbd3109257e7f313aa85ce3acc98"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-visual-review-20261012.json",
+      "sha256": "a06750a7a4b5fe59f6d8213c0dc766c83578c103f2aa249e833463e930a238f4"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-cross-season-candidates-preview-20261010.json",
+      "sha256": "ec8617cc9baac77dc745e81c820a17d9b1e6fde0b403af5e6b4baf9b6159a966"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-cross-season-canonical-inventory-20261011.json",
+      "sha256": "7a7500b1698fb40ef9c64ea98b25bdf35311dd35561449aeb5539419147139ae"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-cross-season-person-proposal-20261011.json",
+      "sha256": "fb54762f355346b36a645ef7328f3e92c18182cc82c51b1a8b8bbd610d4d9829"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-cross-season-visual-checklist-20261011.json",
+      "sha256": "6e27c5c413bbfe6f7558b93273cd3afde2e3ba35cac8e542b3f8b5a61e893bc3"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-cross-season-visual-review-20261011.json",
+      "sha256": "b777aef67535aee682fab2dd674e135a795e2f898a772c884a28cd14dbcb8b9c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-current-season-dob-extraction-20261010.json",
+      "sha256": "1caf53a80f3f09ef534e6ecf1ffe2eb8e4bf6d154871bc724c83fd39b9ea827d"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-different-match-visual-review-20261011.json",
+      "sha256": "187b8d1c5dda83c00a29d953d1076cf33a225d04535c5f8a654aacb8fe1ae8f8"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-extraction-candidate-batch02.json",
+      "sha256": "933e7a8e9457ee0b9b541fd4ffd594d0c5c4acdac47a79ede5c6accd86744932"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-extraction-candidate.json",
+      "sha256": "fc9fbf1600f434fba82825e048eace6465025b49b6b09e57ad80fd36d203c7be"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-identity-dry-run-batch02.json",
+      "sha256": "d3bdb7cf02078997ed5fec032a596ca9d5993b4d551fa91df0e31957e4379eb7"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-person-batch-proposal-20261011.json",
+      "sha256": "be0483d7227d38f917a4b09c6c2cb5b97f70a55ab8b3ac38a5aad7befa519fc5"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-person-write-inventory-20261011.json",
+      "sha256": "3bfa73e45fa3f623ea426cc1e1d1c22f780d1c7ac647dd70aee2ed4ecd6870a4"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-person-write-proposal-20261011.json",
+      "sha256": "f790f3ea373a2ef22bbd5b152be88b2993ab18771d4c680dc82f6af5095fad9e"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json",
+      "sha256": "03fa54bf2cc4d5bbbc1d0e349c5aea72489a20666f63fdfb3188607354dd4336"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-inventory-20261012.json",
+      "sha256": "da4507135818256915c1f08b39d124da33934cfad48af7a5d9db646785da00b3"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json",
+      "sha256": "6179b48bec3a82cee798e2bc62d778faaada3da949289fe9b32c9e9c235702bd"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-write-inventory-20261012.json",
+      "sha256": "09192439796f2798c10828cbaa5aa3aaf1f7d612dc2a01243b728122d3022abf"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/edition-208-unresolved-selection-queue-20261010.json",
+      "sha256": "8741613409e7f2c488d4dfcd5a4ad82e09e59a92864686c3bc6d2707cf2105cd"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf",
+      "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf",
+      "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf",
+      "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf",
+      "sha256": "77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/chainat-players.json",
+      "sha256": "49d2eabdb985ab65d9780d79c631d3f8194a5a49aa622c4405011542843020a1"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/chanthaburi-players.json",
+      "sha256": "2b26e64b00ea229d6bbd84bab7fb361f4fa570b9d1d2da1e591f6ccecfdb4fcf"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/chiangmai-players.json",
+      "sha256": "c876d130b20d60f3c6fdbebfe6d91d7b5c2470434fa2a01c9eb88dd0f29fc07f"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/kanchanaburi-players.json",
+      "sha256": "ac7fe54e66b18051e67a0ec6541d75a94713126d033cae94c938b8d0038b3665"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/kasetsart-players.json",
+      "sha256": "016301b953fe5b73a0b9ea86c62354d7c622ebd85676c2754f8a04eab7d1ee9a"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/khon-kaen-players.json",
+      "sha256": "3abce6c2b4cafbb857aadc4242b0a0bc4dbe4d331dec76128fdfcc96b390cc37"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/mahasarakham-players.json",
+      "sha256": "984146f103feea969593bca5a37b41dcc063025e06f2d5929ec6855b9e0fd5f9"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/match-29/report.json",
+      "sha256": "ae94e76065a36a32aa966b522661d7b3f6c6b680da2c1330bf8a2781f9600c9c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/match-29/starting-list-en.pdf",
+      "sha256": "3de340eed915cd8696be01e97590e775da24eb4742275301fb95bf8d54ee0b00"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/match-36/report.json",
+      "sha256": "3932f1da34752636a07f19ce25bfb09ddb58b6a3a7f777aaef2b3889ac456f36"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/match-36/starting-list-en.pdf",
+      "sha256": "9996fac71260f6f1724dd0601ec123d392b40d9db4feeecc5ff37239b122fa3c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/muang-loei-players.json",
+      "sha256": "b8eb03d7d991948d32a05e2936e4b996a8a55f600227b5440bf88d2383fe05a7"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/muangthong-players.json",
+      "sha256": "91fc7a8321669890b65d29f60ae04840ebc0b67506c54afe2d3133cf44e1fe0f"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/nakhonpathom-players.json",
+      "sha256": "e241cc343e986c2f4495e02993869af40c2828f77618e6dba45232593ba8355a"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/nakhonratchasima-players.json",
+      "sha256": "1a12df03845cfa6915baf8e75b629c24084789aadc388d29a24e72e04093866d"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/next-tero-roster-observation.json",
+      "sha256": "5333f63756b66700842f1536313617cb37a02a9f4dedf5c44f4371d651f9326b"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/nongbua-players.json",
+      "sha256": "112561a5f8431f85f55a4e3252a24efa4cc35575278ace37c8c8b93cde15c51d"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/pattaya-players.json",
+      "sha256": "2573af50f324e933d623b2143cfd9b25287a2a3613dff95a3d0e8fef0917090c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/phrae-players.json",
+      "sha256": "15b501b670c2bcdd0f7f6315f7e24147c27ff7720891080ec8b4012fa55b979e"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-27/report.json",
+      "sha256": "70b8c3a4a7b14d938d39bc5dfb72ef54fc0aa14fd155662784624a4410fcc6fe"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-27/starting-list-en.pdf",
+      "sha256": "5aa7cc46cba881f92324ab370d8474689d57069de6852b0aee95785ebed50db6"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-28/report.json",
+      "sha256": "1f8c80ec48fcc35232882081302ed2480e69dedfb87628aaa422645cdc6ec387"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf",
+      "sha256": "9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-29/report.json",
+      "sha256": "730bf0ecd909928dee35b83c690784d2c530826acfaad184c091581e1628bc74"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-29/starting-list-en.pdf",
+      "sha256": "4bbebf002fc50524861bb54f8d7dd6c2ed82b46712719bc98304055be2c2bfc0"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-30/report.json",
+      "sha256": "0b9375447922a670b3240a627dd4310a838878d0146e6c76ce419c3edef525c0"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-30/starting-list-en.pdf",
+      "sha256": "befe2da6f9503139d2c2d1a1fa9741bdee471e2f5d72947a12d8283cde8bd9c8"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-31/report.json",
+      "sha256": "6923ed77a7a091b926d4d38b260624c0f162374e51f78d9426e6f6de88760321"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-31/starting-list-en.pdf",
+      "sha256": "7b2dbd018072a0d6fd331ac4e907e194afbcc265f8bae509799e0f8fd07d2b81"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-32/report.json",
+      "sha256": "3fe39884fd36a7fa61aac32faeb784375ad53dfe7acbd52c77c9fa983ecf1208"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-32/starting-list-en.pdf",
+      "sha256": "c3ceda4612e8cf4918c7e8e04b372ca9fbdb19454521ff8c631b2dc49dcfe686"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-33/report.json",
+      "sha256": "d91a473daac2fcb83922088d4334619432113f20fa64b95d2f1ba771b8dc52b1"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-33/starting-list-en.pdf",
+      "sha256": "d71d02e53bc05f6e989f962c4d558cd61d97836c453a90f7979e330c4d656644"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-34/report.json",
+      "sha256": "51faf21ac5ea0b33e42a95a549cd2eb53748f195dcae8d37be70905a4e411a70"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-34/starting-list-en.pdf",
+      "sha256": "cce4401d56511719cda1fda52069c4bd09f81aefb0792afc9274601c2698b182"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-35/report.json",
+      "sha256": "c8c0d6a7502207c145a394a2d56ebb837a2df83d16b6d0f622f470f347ea8b5a"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round1-card-35/starting-list-en.pdf",
+      "sha256": "d21a549e7100ac7f0aca6580737dfff59f2394cc6ed8142f6e297642fdad98be"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-18/report.json",
+      "sha256": "9a3825063d9ad7db4c2c1ccad5b7f220dd52eafdb148bbac1a450d1a678d50ec"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-18/starting-list-en.pdf",
+      "sha256": "9d33fb73d6269478a067d3db4c60e8b911c6f38223577fdd6d324f4cdc044560"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-19/report.json",
+      "sha256": "7bac3dc5488f985c0ea555d0e41968aa2b96df094b1fb008a560ecf1df081eb0"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-19/starting-list-en.pdf",
+      "sha256": "dcb084535fde6868bb1cc350106dd04b5b2d5aad2cac7b6998d22641d9b1b1bc"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-20/report.json",
+      "sha256": "47e4ab99d166e74ae8c0d06c1c3b95876828713a84e30a43d36d5cb3cbbb3951"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-20/starting-list-en.pdf",
+      "sha256": "48de388ee523c62a4afc2d7ab6a39f6950488f673e4a807edcf08f557331a664"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-21/report.json",
+      "sha256": "a59ee5ac539c4e8d6d3a51746e1580b7494c09fefe17621a817abf83de0ccf4b"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-21/starting-list-en.pdf",
+      "sha256": "06e5329c606da2b522157ff49cf6a6f606b92ee719ea7b375a7626be6e56187d"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-22/report.json",
+      "sha256": "3faf72acf300c24c165fba51da7f8635993a2b3e6ef8e7ac42e3f1ee6d539301"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-22/starting-list-en.pdf",
+      "sha256": "921ec434a7e8d8abd1f1df7ce46b2ca198fdfec2181ad2dbfee2ed4d24fae367"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-23/report.json",
+      "sha256": "528fee0d6e400f5bf6fe9c91d1a1767a1636b4d32ac8299f4c42ce82389d1b1b"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-23/starting-list-en.pdf",
+      "sha256": "654abf60a68b955ab916c1d360876fef2f5154578168897f64cb788c85ef4db6"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-24/report.json",
+      "sha256": "9101b3e823168f4d7e24cf0029fa25588dace2e03c3b8b3f959c47522cde26a9"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-24/starting-list-en.pdf",
+      "sha256": "e1bafba347508c138cd712563dcc95e0ee91a011e1a7bf953bfd40819a2ce330"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-25/report.json",
+      "sha256": "1a2fd4083603570bd6edb2aa9bd1d059c7a400dc34b098b10d385a17b829ef0c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-25/starting-list-en.pdf",
+      "sha256": "45b89810c2d042231d8e482ade409714e1186975bccff01bd12a7c634814d842"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-26/report.json",
+      "sha256": "f17a48b09a89a3ca1349c67ee02b5ae0acf3fc9e6856c5a3c6403b8594592a60"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round2-card-26/starting-list-en.pdf",
+      "sha256": "bff9938844e045911d74bfc8cf68f837185a7df9523cb2e348b4b79e6ee28934"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-10/report.json",
+      "sha256": "7e4f0827814d6e3683b6d53fcbc452c39cca901a33231e2ee1ba9e9753b23a53"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-10/starting-list-en.pdf",
+      "sha256": "81c1a403118908e76034fc946c5a74bb77060e6f14aab2786940bd7e777a5d33"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-11/report.json",
+      "sha256": "9f84bf6a4adaded930dd8a01ae54176d7d59f563464c1041ed675f6dbd596e73"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-11/starting-list-en.pdf",
+      "sha256": "3c66011dac9526408a306ddcfbe7eaae321af77d230b0ab0e6221874592cbdfe"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-12/report.json",
+      "sha256": "5defe27d5d6c2d98ae994ec36230d631e090b2c2dc446031e8cccabb39be7421"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-12/starting-list-en.pdf",
+      "sha256": "d880428b5ad769a3c9f08cb07c8fb03dcf9e4b6c514a4da76e536409f8891b24"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-13/report.json",
+      "sha256": "f3d2afe5a39fbefe28513bd332dac5682af8122923b9910bc2559ab337a4720e"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-13/starting-list-en.pdf",
+      "sha256": "7e10dca3e23508f2661d348e5b20d87bc7eb8f97ca66f968f739f1f115693ef7"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-14/report.json",
+      "sha256": "c2d5cb45d46803ae933df2b438cd451970fa9d6f5830527502eec73848950a5f"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-14/starting-list-en.pdf",
+      "sha256": "cdb0ffa2bec007bf4d25680e00aec24b3f13ba8f52138cb2ca49851ffcd3cc0f"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-15/report.json",
+      "sha256": "ac9e89c3486072f8ffa028148be9f93a34842f8e99463455fad1730c6a150b40"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-15/starting-list-en.pdf",
+      "sha256": "cfdf7ee2e1a99c05644a0c1420e722d2418d3b0e28e88377df691f66bb77db99"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-16/report.json",
+      "sha256": "5d016e31d393a3bf2a46b9b721bf3c56b8f8ca9e960671dcbc8a2fc3e5abadc6"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-16/starting-list-en.pdf",
+      "sha256": "c40b2a7cbc65a0dc785283e016aebde5f2aeed86a6c9ed6a3728cb173b797bec"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-17/report.json",
+      "sha256": "f8862471760ac2ec9e8ca7f7f27e361925af19c021d47b3da38c2df57dbc873a"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf",
+      "sha256": "9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-1/report.json",
+      "sha256": "7ba02a535a69187d36649a9c9305ab9737066d64bafb77f5af7ff4f28f60c9f1"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-1/starting-list-en.pdf",
+      "sha256": "fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-2/report.json",
+      "sha256": "ba787d068fa4a7971913ff79c00da922b84d7bba8a8ed32bf4da83e46c96c713"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-2/starting-list-en.pdf",
+      "sha256": "647d450be298c8e88d3f62de7837b5c34e81609153e5dad74bd90cccd751d8c6"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-3/report.json",
+      "sha256": "d3c8b1369221d04cdd1cb782e7986b8751cf51e6c037aff706a16912ef8be706"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-3/starting-list-en.pdf",
+      "sha256": "56773e082f2066ed05fa279faa49dc1421dff5e26c11600efbd47e4ea20f7e1e"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-4/report.json",
+      "sha256": "d95714f5d1ba2734845645b75b8467446c0f1e7554cebf13be80c38179afcac3"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-4/starting-list-en.pdf",
+      "sha256": "1ef1107da059817583d1c33817f43ca058c86c037456491a190facfd52507404"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-5/report.json",
+      "sha256": "a5bdd425ef3fd5d54abcae94ed8857b3a75257913724ea057a9d435c26e59d44"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-5/starting-list-en.pdf",
+      "sha256": "985b06f0525cfd1d8bd1ea7738f1144e2ec11d08c7d3cf4a33fabc97a5a5345b"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-6/report.json",
+      "sha256": "51e7d18128d63c8fd81d7be40e8b04244b9a932f2678d68c5ec8122f6efac19c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-6/starting-list-en.pdf",
+      "sha256": "d56eed1186f575111b8b5d1821be14797c6cc267f02b266aff01538a17700cb3"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-7/report.json",
+      "sha256": "3d530037b9c0ba827ad2eeeee8a91ef8b238808c30423e24b40311ca500d7cc7"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/round4-card-7/starting-list-en.pdf",
+      "sha256": "f0b8f3fa67295056588d3604795a398c5b0be364e1d05cf84d09b2792b92dadd"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/satun-players.json",
+      "sha256": "da2f69f35aca2d55403061ef40d1870374913b6858e2124b75b9642cf53b468e"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/songkhla-players.json",
+      "sha256": "bc8f148c8508f657994eb3ba0875e0d3f3ebd4574fc4077a2f0647a34e8ae46e"
+    },
+    {
+      "path": "data-staging/thai-league-2/2026-27/uttaradit-players.json",
+      "sha256": "fce0de568140ce2039902f7f96d2903f15a8265ebb0675bc18634ddd0c20d8a8"
+    },
+    {
+      "path": "scripts/extract-next-selection-dobs.py",
+      "sha256": "4b0b45a8c9e8d48a11653aade242b9c468e450285cf641240aef1023902a7577"
+    },
+    {
+      "path": "scripts/preview-historical-corroboration-supplement.mjs",
+      "sha256": "1f353815cacb6506faba1abc9f731480a74888ed7907193e2ef6a09dd63556c1"
+    },
+    {
+      "path": "scripts/propose-historical-cross-season-people.mjs",
+      "sha256": "0ab21b702060af0b276d29935f7c594dfe352a9a6e670990aa673f64bc642eaf"
+    },
+    {
+      "path": "scripts/propose-historical-person-write.mjs",
+      "sha256": "f8591de9a3b74283a30f0f4ae6cac1285c780f0d39b48c89ee8e854d41a3b589"
+    },
+    {
+      "path": "scripts/propose-supplement-historical-people.mjs",
+      "sha256": "48c27e7b6d6c637954a32b306ef37087a861deb7f43e37b12ab468528f907073"
+    },
+    {
+      "path": "scripts/propose-supplement-person-write.mjs",
+      "sha256": "9209984103c77be10c2d31120308972b96fd0d21efe6e1b73dfa7cdcc282084e"
+    },
+    {
+      "path": "validation/pipe03-cross-season-person-inventory-read.sql",
+      "sha256": "7fca99a06c3457add2568e2f5d8a85c9f55280e850ee34994dbe3cd38d4bccdd"
+    },
+    {
+      "path": "validation/pipe03-historical-person-write-inventory-read.sql",
+      "sha256": "744102d5760a7909ac3469c80a43a485b41dbf52a26db980b23b5d5876ec04e5"
+    }
+  ],
+  "baseline": {
+    "sourceRecords": {
+      "count": 42,
+      "sha256": "5139da288c1876a42436ffd281bee530fda8eba548c4f953928d23e5ee0ceaca"
+    },
+    "sourcePolicies": {
+      "count": 20,
+      "sha256": "5d6b18f131ea088f9c5c470901160794de9b6c169f6bf89fd2cf3226847d841b"
+    },
+    "people": {
+      "count": 192,
+      "sha256": "95727f6d1d61fcd6c66a524a9b4f0dea98d1a95182bd4f826fc82590c20e644e"
+    },
+    "observations": {
+      "count": 316,
+      "sha256": "948842dc4990b23459c6d00a06724581aa5f148005b5f3e7efa178244ea64f11"
+    },
+    "facts": {
+      "count": 324,
+      "sha256": "620bce4601188495b7cbb43f5b12a71c80c507205734f6be4189bf5847f9f7e6"
+    },
+    "aliases": {
+      "count": 17,
+      "sha256": "64afde5b99e400bce5e07d318b87d82c35cbb4434303b14e965032f9b51da2c7"
+    },
+    "aliasEvidence": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "sourceIdentities": {
+      "count": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "documents": [
+    {
+      "path": "data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37021-starting-list-en.pdf",
+      "sha256": "1ece61a8e53dc185ccee12d378af46cbe4f52456bacbd7dbe425d130ec86c855",
+      "matchReference": [
+        "thaileague",
+        "2025/26",
+        208,
+        286
+      ],
+      "metadataPath": "data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json",
+      "directDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-113d664a-1f31-4f35-8b31-b2a47a2f503e.pdf",
+      "entryUrl": "https://thaileague.co.th/results/224",
+      "urlPrecision": "document",
+      "acquisition": {
+        "recordedValue": "2026-10-11T20:47:50.230Z",
+        "precision": "timestamp",
+        "basis": "recorded archive write time"
+      },
+      "action": "PROPOSE_INSERT",
+      "proposedSource": {
+        "id": "SRC_PIPE03_E208_M286_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 286 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-113d664a-1f31-4f35-8b31-b2a47a2f503e.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-11T20:47:50.230Z"
+      },
+      "proposedPolicy": {
+        "id": "SRC_PIPE03_E208_M286_SL_EN",
+        "namespace": "thaileague:2025-26:208:286:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 1ece61a8e53dc185ccee12d378af46cbe4f52456bacbd7dbe425d130ec86c855; data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json; recorded archive write time; no redistribution license asserted."
+      },
+      "metadataHash": "67fdba786ba68c1e7c14b14dd61935b9167be2296c8d756f7063309972ef475c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37022-starting-list-en.pdf",
+      "sha256": "9f5fa882e0b3593ab4618855e9ffec19866fb5fb283d6af821bed5157e65778b",
+      "matchReference": [
+        "thaileague",
+        "2025/26",
+        208,
+        285
+      ],
+      "metadataPath": "data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json",
+      "directDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-cc9afed8-14a3-430a-a1d5-afbcad7a9252.pdf",
+      "entryUrl": "https://thaileague.co.th/results/224",
+      "urlPrecision": "document",
+      "acquisition": {
+        "recordedValue": "2026-10-11T20:47:50.180Z",
+        "precision": "timestamp",
+        "basis": "recorded archive write time"
+      },
+      "action": "PROPOSE_INSERT",
+      "proposedSource": {
+        "id": "SRC_PIPE03_E208_M285_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 285 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-cc9afed8-14a3-430a-a1d5-afbcad7a9252.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-11T20:47:50.180Z"
+      },
+      "proposedPolicy": {
+        "id": "SRC_PIPE03_E208_M285_SL_EN",
+        "namespace": "thaileague:2025-26:208:285:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 9f5fa882e0b3593ab4618855e9ffec19866fb5fb283d6af821bed5157e65778b; data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json; recorded archive write time; no redistribution license asserted."
+      },
+      "metadataHash": "67fdba786ba68c1e7c14b14dd61935b9167be2296c8d756f7063309972ef475c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37025-starting-list-en.pdf",
+      "sha256": "98be98051ddf66789e15f009f83739915877a41d7f778a291a5a37a04d3ef816",
+      "matchReference": [
+        "thaileague",
+        "2025/26",
+        208,
+        282
+      ],
+      "metadataPath": "data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json",
+      "directDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-9b17f070-b2b3-419a-980a-3154577051b3.pdf",
+      "entryUrl": "https://thaileague.co.th/results/224",
+      "urlPrecision": "document",
+      "acquisition": {
+        "recordedValue": "2026-10-11T20:47:49.991Z",
+        "precision": "timestamp",
+        "basis": "recorded archive write time"
+      },
+      "action": "PROPOSE_INSERT",
+      "proposedSource": {
+        "id": "SRC_PIPE03_E208_M282_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 282 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-9b17f070-b2b3-419a-980a-3154577051b3.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-11T20:47:49.991Z"
+      },
+      "proposedPolicy": {
+        "id": "SRC_PIPE03_E208_M282_SL_EN",
+        "namespace": "thaileague:2025-26:208:282:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 98be98051ddf66789e15f009f83739915877a41d7f778a291a5a37a04d3ef816; data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json; recorded archive write time; no redistribution license asserted."
+      },
+      "metadataHash": "67fdba786ba68c1e7c14b14dd61935b9167be2296c8d756f7063309972ef475c"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf",
+      "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+      "matchReference": [
+        "thaileague",
+        "2025/26",
+        208,
+        306
+      ],
+      "metadataPath": "data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json",
+      "directDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-193e0e3e-fdbe-487b-86da-0a407608f54e.pdf",
+      "entryUrl": "https://thaileague.co.th/results/224",
+      "urlPrecision": "document",
+      "acquisition": {
+        "recordedValue": "2026-10-09T16:21:19.053Z",
+        "precision": "timestamp",
+        "basis": "recorded archive write time"
+      },
+      "proposedSource": {
+        "id": "SRC_PIPE03_E208_M306_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 306 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-193e0e3e-fdbe-487b-86da-0a407608f54e.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-09T16:21:19.053Z"
+      },
+      "proposedPolicy": {
+        "id": "SRC_PIPE03_E208_M306_SL_EN",
+        "namespace": "thaileague:2025-26:208:306:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json; recorded archive write time; no redistribution license asserted."
+      },
+      "action": "REUSE_UNCHANGED",
+      "existingSource": {
+        "id": "SRC_PIPE03_E208_M306_SL_EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-193e0e3e-fdbe-487b-86da-0a407608f54e.pdf",
+        "source_name": "Thai League 2025/26 edition 208 match 306 Starting List EN",
+        "retrieved_at": "2026-10-09T16:21:19.053+00:00",
+        "data_category": "PublicFact"
+      },
+      "existingPolicy": {
+        "id": "SRC_PIPE03_E208_M306_SL_EN",
+        "rights": "OfficialApproved",
+        "namespace": "thaileague:2025-26:208:306:starting-list-en:person-review",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json; recorded archive write time; no redistribution license asserted."
+      },
+      "metadataHash": "03fa54bf2cc4d5bbbc1d0e349c5aea72489a20666f63fdfb3188607354dd4336"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf",
+      "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+      "matchReference": [
+        "thaileague",
+        "2025/26",
+        208,
+        305
+      ],
+      "metadataPath": "data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json",
+      "directDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-42c3a2d1-87c7-401a-b6a6-a17d64c220e4.pdf",
+      "entryUrl": "https://thaileague.co.th/results/224",
+      "urlPrecision": "document",
+      "acquisition": {
+        "recordedValue": "2026-10-09T16:21:18.951Z",
+        "precision": "timestamp",
+        "basis": "recorded archive write time"
+      },
+      "proposedSource": {
+        "id": "SRC_PIPE03_E208_M305_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 305 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-42c3a2d1-87c7-401a-b6a6-a17d64c220e4.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-09T16:21:18.951Z"
+      },
+      "proposedPolicy": {
+        "id": "SRC_PIPE03_E208_M305_SL_EN",
+        "namespace": "thaileague:2025-26:208:305:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json; recorded archive write time; no redistribution license asserted."
+      },
+      "action": "REUSE_UNCHANGED",
+      "existingSource": {
+        "id": "SRC_PIPE03_E208_M305_SL_EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-42c3a2d1-87c7-401a-b6a6-a17d64c220e4.pdf",
+        "source_name": "Thai League 2025/26 edition 208 match 305 Starting List EN",
+        "retrieved_at": "2026-10-09T16:21:18.951+00:00",
+        "data_category": "PublicFact"
+      },
+      "existingPolicy": {
+        "id": "SRC_PIPE03_E208_M305_SL_EN",
+        "rights": "OfficialApproved",
+        "namespace": "thaileague:2025-26:208:305:starting-list-en:person-review",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json; recorded archive write time; no redistribution license asserted."
+      },
+      "metadataHash": "03fa54bf2cc4d5bbbc1d0e349c5aea72489a20666f63fdfb3188607354dd4336"
+    },
+    {
+      "path": "data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf",
+      "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+      "matchReference": [
+        "thaileague",
+        "2025/26",
+        208,
+        304
+      ],
+      "metadataPath": "data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json",
+      "directDocumentUrl": "https://competition.tl.prod.c0d1um.io/media/tmp/2-21e7fb0c-784a-459e-ab9e-648594e8ab1a.pdf",
+      "entryUrl": "https://thaileague.co.th/results/224",
+      "urlPrecision": "document",
+      "acquisition": {
+        "recordedValue": "2026-10-09T16:21:18.852Z",
+        "precision": "timestamp",
+        "basis": "recorded archive write time"
+      },
+      "proposedSource": {
+        "id": "SRC_PIPE03_E208_M304_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 304 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-21e7fb0c-784a-459e-ab9e-648594e8ab1a.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-09T16:21:18.852Z"
+      },
+      "proposedPolicy": {
+        "id": "SRC_PIPE03_E208_M304_SL_EN",
+        "namespace": "thaileague:2025-26:208:304:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json; recorded archive write time; no redistribution license asserted."
+      },
+      "action": "REUSE_UNCHANGED",
+      "existingSource": {
+        "id": "SRC_PIPE03_E208_M304_SL_EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-21e7fb0c-784a-459e-ab9e-648594e8ab1a.pdf",
+        "source_name": "Thai League 2025/26 edition 208 match 304 Starting List EN",
+        "retrieved_at": "2026-10-09T16:21:18.852+00:00",
+        "data_category": "PublicFact"
+      },
+      "existingPolicy": {
+        "id": "SRC_PIPE03_E208_M304_SL_EN",
+        "rights": "OfficialApproved",
+        "namespace": "thaileague:2025-26:208:304:starting-list-en:person-review",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; data-staging/thai-league-2/2025-26/edition-208-report-availability-batch02.json; recorded archive write time; no redistribution license asserted."
+      },
+      "metadataHash": "03fa54bf2cc4d5bbbc1d0e349c5aea72489a20666f63fdfb3188607354dd4336"
+    }
+  ],
+  "decisions": [
+    {
+      "provisionalPersonKey": "PROPOSED_E208_SUPPLEMENT_b28fb4b7dac7116873b6",
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",14]",
+      "proposedPlayerId": "PLY_000193",
+      "decision": "PROPOSE_NEW_PERSON_FROM_REVIEWED_SOURCE_PAIR",
+      "approved": false,
+      "reviewReference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json",
+      "manualDisposition": null,
+      "proposedCore": {
+        "name": "LESLIE ADJEI ABLORH",
+        "fullName": "LESLIE ADJEI ABLORH",
+        "dateOfBirth": "1988-06-08"
+      },
+      "observationIds": {
+        "historical": "OBS_PIPE03_E208_421967022323ca107c041fc1",
+        "corroborating": "OBS_PIPE03_E208_84b4c641b0f89b46e8bd0ac3"
+      }
+    },
+    {
+      "provisionalPersonKey": "PROPOSED_E208_SUPPLEMENT_f0e75c9e959e9b645024",
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",76]",
+      "proposedPlayerId": "PLY_000194",
+      "decision": "PROPOSE_NEW_PERSON_FROM_REVIEWED_SOURCE_PAIR",
+      "approved": false,
+      "reviewReference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json",
+      "manualDisposition": null,
+      "proposedCore": {
+        "name": "VORAMETH YODSANIT",
+        "fullName": "VORAMETH YODSANIT",
+        "dateOfBirth": "2005-10-08"
+      },
+      "observationIds": {
+        "historical": "OBS_PIPE03_E208_24c467a11a511497ebb407cd",
+        "corroborating": "OBS_PIPE03_E208_48d325cac76cd8eca5901a74"
+      }
+    },
+    {
+      "provisionalPersonKey": "PROPOSED_E208_SUPPLEMENT_9b2914756665141fa401",
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",33]",
+      "proposedPlayerId": "PLY_000195",
+      "decision": "PROPOSE_NEW_PERSON_FROM_REVIEWED_SOURCE_PAIR",
+      "approved": false,
+      "reviewReference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json",
+      "manualDisposition": null,
+      "proposedCore": {
+        "name": "ADISAK SEEBUNMEE",
+        "fullName": "ADISAK SEEBUNMEE",
+        "dateOfBirth": "2000-01-12"
+      },
+      "observationIds": {
+        "historical": "OBS_PIPE03_E208_4229f2b3e1c02bf278aa5f83",
+        "corroborating": "OBS_PIPE03_E208_69a7b1a942ec1696ade6a71d"
+      }
+    },
+    {
+      "provisionalPersonKey": "PROPOSED_E208_SUPPLEMENT_ca71f2f6795ed552ebc2",
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",3]",
+      "proposedPlayerId": "PLY_000196",
+      "decision": "PROPOSE_NEW_PERSON_FROM_REVIEWED_SOURCE_PAIR",
+      "approved": false,
+      "reviewReference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json",
+      "manualDisposition": null,
+      "proposedCore": {
+        "name": "SUPHOT WONGHOI",
+        "fullName": "SUPHOT WONGHOI",
+        "dateOfBirth": "1987-05-29"
+      },
+      "observationIds": {
+        "historical": "OBS_PIPE03_E208_2bbd7cbea4acdd672dfa9616",
+        "corroborating": "OBS_PIPE03_E208_98a5c39e2f8edb0c12565de0"
+      }
+    },
+    {
+      "provisionalPersonKey": "PROPOSED_E208_SUPPLEMENT_7231371550415a580505",
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",95]",
+      "proposedPlayerId": "PLY_000197",
+      "decision": "PROPOSE_NEW_PERSON_FROM_REVIEWED_SOURCE_PAIR",
+      "approved": false,
+      "reviewReference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json",
+      "manualDisposition": null,
+      "proposedCore": {
+        "name": "PANUPONG PHUAKPHRALAP",
+        "fullName": "PANUPONG PHUAKPHRALAP",
+        "dateOfBirth": "2002-10-09"
+      },
+      "observationIds": {
+        "historical": "OBS_PIPE03_E208_32618a4c4248f2ae08782213",
+        "corroborating": "OBS_PIPE03_E208_cf3c72fde2ce8fdfb83b1404"
+      }
+    }
+  ],
+  "inserts": {
+    "sourceRecords": [
+      {
+        "id": "SRC_PIPE03_E208_M286_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 286 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-113d664a-1f31-4f35-8b31-b2a47a2f503e.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-11T20:47:50.230Z"
+      },
+      {
+        "id": "SRC_PIPE03_E208_M285_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 285 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-cc9afed8-14a3-430a-a1d5-afbcad7a9252.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-11T20:47:50.180Z"
+      },
+      {
+        "id": "SRC_PIPE03_E208_M282_SL_EN",
+        "source_name": "Thai League 2025/26 edition 208 match 282 Starting List EN",
+        "source_url": "https://competition.tl.prod.c0d1um.io/media/tmp/2-9b17f070-b2b3-419a-980a-3154577051b3.pdf",
+        "data_category": "PublicFact",
+        "retrieved_at": "2026-10-11T20:47:49.991Z"
+      }
+    ],
+    "sourcePolicies": [
+      {
+        "id": "SRC_PIPE03_E208_M286_SL_EN",
+        "namespace": "thaileague:2025-26:208:286:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 1ece61a8e53dc185ccee12d378af46cbe4f52456bacbd7dbe425d130ec86c855; data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json; recorded archive write time; no redistribution license asserted."
+      },
+      {
+        "id": "SRC_PIPE03_E208_M285_SL_EN",
+        "namespace": "thaileague:2025-26:208:285:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 9f5fa882e0b3593ab4618855e9ffec19866fb5fb283d6af821bed5157e65778b; data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json; recorded archive write time; no redistribution license asserted."
+      },
+      {
+        "id": "SRC_PIPE03_E208_M282_SL_EN",
+        "namespace": "thaileague:2025-26:208:282:starting-list-en:person-review",
+        "rights": "OfficialApproved",
+        "reference": "Proposed validation person review only; requires owner approval before insertion. Archived SHA256 98be98051ddf66789e15f009f83739915877a41d7f778a291a5a37a04d3ef816; data-staging/thai-league-2/2025-26/edition-208-corroboration-supplement-acquisition-20261012.json; recorded archive write time; no redistribution license asserted."
+      }
+    ],
+    "people": [
+      {
+        "id": "PLY_000193",
+        "name": "LESLIE ADJEI ABLORH",
+        "full_name": "LESLIE ADJEI ABLORH",
+        "nationality": null,
+        "second_nationality": null,
+        "date_of_birth": "1988-06-08",
+        "height_cm": null,
+        "preferred_foot": null,
+        "photo_url": null,
+        "last_updated_at": "2026-10-11T21:14:56Z"
+      },
+      {
+        "id": "PLY_000194",
+        "name": "VORAMETH YODSANIT",
+        "full_name": "VORAMETH YODSANIT",
+        "nationality": null,
+        "second_nationality": null,
+        "date_of_birth": "2005-10-08",
+        "height_cm": null,
+        "preferred_foot": null,
+        "photo_url": null,
+        "last_updated_at": "2026-10-11T21:14:56Z"
+      },
+      {
+        "id": "PLY_000195",
+        "name": "ADISAK SEEBUNMEE",
+        "full_name": "ADISAK SEEBUNMEE",
+        "nationality": null,
+        "second_nationality": null,
+        "date_of_birth": "2000-01-12",
+        "height_cm": null,
+        "preferred_foot": null,
+        "photo_url": null,
+        "last_updated_at": "2026-10-11T21:14:56Z"
+      },
+      {
+        "id": "PLY_000196",
+        "name": "SUPHOT WONGHOI",
+        "full_name": "SUPHOT WONGHOI",
+        "nationality": null,
+        "second_nationality": null,
+        "date_of_birth": "1987-05-29",
+        "height_cm": null,
+        "preferred_foot": null,
+        "photo_url": null,
+        "last_updated_at": "2026-10-11T21:14:56Z"
+      },
+      {
+        "id": "PLY_000197",
+        "name": "PANUPONG PHUAKPHRALAP",
+        "full_name": "PANUPONG PHUAKPHRALAP",
+        "nationality": null,
+        "second_nationality": null,
+        "date_of_birth": "2002-10-09",
+        "height_cm": null,
+        "preferred_foot": null,
+        "photo_url": null,
+        "last_updated_at": "2026-10-11T21:14:56Z"
+      }
+    ],
+    "observations": [
+      {
+        "id": "OBS_PIPE03_E208_421967022323ca107c041fc1",
+        "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",14]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000193",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "LESLIE ADJEI ABLORH",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 7; proposed person PROPOSED_E208_SUPPLEMENT_b28fb4b7dac7116873b6; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_84b4c641b0f89b46e8bd0ac3",
+        "source_id": "SRC_PIPE03_E208_M282_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,282]\",\"home\",14]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000193",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "LESLIE ADJEI ABLORH",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37025-starting-list-en.pdf; SHA256 98be98051ddf66789e15f009f83739915877a41d7f778a291a5a37a04d3ef816; page 1, table 1, row 7; proposed person PROPOSED_E208_SUPPLEMENT_b28fb4b7dac7116873b6; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_24c467a11a511497ebb407cd",
+        "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",76]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000194",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "VORAMETH YODSANIT",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 26; proposed person PROPOSED_E208_SUPPLEMENT_f0e75c9e959e9b645024; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_48d325cac76cd8eca5901a74",
+        "source_id": "SRC_PIPE03_E208_M282_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,282]\",\"home\",76]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000194",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "VORAMETH YODSANIT",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37025-starting-list-en.pdf; SHA256 98be98051ddf66789e15f009f83739915877a41d7f778a291a5a37a04d3ef816; page 1, table 1, row 25; proposed person PROPOSED_E208_SUPPLEMENT_f0e75c9e959e9b645024; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_4229f2b3e1c02bf278aa5f83",
+        "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",33]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000195",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ADISAK SEEBUNMEE",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 1, row 23; proposed person PROPOSED_E208_SUPPLEMENT_9b2914756665141fa401; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_69a7b1a942ec1696ade6a71d",
+        "source_id": "SRC_PIPE03_E208_M286_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,286]\",\"home\",33]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000195",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "ADISAK SEEBUNMEE",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37021-starting-list-en.pdf; SHA256 1ece61a8e53dc185ccee12d378af46cbe4f52456bacbd7dbe425d130ec86c855; page 1, table 1, row 23; proposed person PROPOSED_E208_SUPPLEMENT_9b2914756665141fa401; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_2bbd7cbea4acdd672dfa9616",
+        "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",3]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000196",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "SUPHOT WONGHOI",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 2, row 16; proposed person PROPOSED_E208_SUPPLEMENT_ca71f2f6795ed552ebc2; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_98a5c39e2f8edb0c12565de0",
+        "source_id": "SRC_PIPE03_E208_M282_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,282]\",\"away\",3]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000196",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "SUPHOT WONGHOI",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37025-starting-list-en.pdf; SHA256 98be98051ddf66789e15f009f83739915877a41d7f778a291a5a37a04d3ef816; page 1, table 2, row 4; proposed person PROPOSED_E208_SUPPLEMENT_ca71f2f6795ed552ebc2; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_32618a4c4248f2ae08782213",
+        "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",95]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000197",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "PANUPONG PHUAKPHRALAP",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 26; proposed person PROPOSED_E208_SUPPLEMENT_7231371550415a580505; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      },
+      {
+        "id": "OBS_PIPE03_E208_cf3c72fde2ce8fdfb83b1404",
+        "source_id": "SRC_PIPE03_E208_M285_SL_EN",
+        "source_player_id": null,
+        "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,285]\",\"home\",95]",
+        "observed_at": "2026-10-11T21:03:37Z",
+        "player_id": "PLY_000197",
+        "state": "Verified",
+        "review_basis": "IndependentEvidence",
+        "observed_name": "PANUPONG PHUAKPHRALAP",
+        "review_reference": "data-staging/thai-league-2/2025-26/edition-208-supplement-person-proposal-20261012.json; data-staging/thai-league-2/2025-26/corroboration-matchday32-20261012/37022-starting-list-en.pdf; SHA256 9f5fa882e0b3593ab4618855e9ffec19866fb5fb283d6af821bed5157e65778b; page 1, table 1, row 27; proposed person PROPOSED_E208_SUPPLEMENT_7231371550415a580505; same-name/DOB source pair from one publisher, not provider-ID proof; requires explicit person approval"
+      }
+    ],
+    "facts": [
+      {
+        "id": "FACT_PIPE03_E208_PLY_000193_officialName",
+        "player_id": "PLY_000193",
+        "observation_id": "OBS_PIPE03_E208_421967022323ca107c041fc1",
+        "field": "officialName",
+        "value": "LESLIE ADJEI ABLORH",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000193_dob",
+        "player_id": "PLY_000193",
+        "observation_id": "OBS_PIPE03_E208_421967022323ca107c041fc1",
+        "field": "dob",
+        "value": "1988-06-08",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000194_officialName",
+        "player_id": "PLY_000194",
+        "observation_id": "OBS_PIPE03_E208_24c467a11a511497ebb407cd",
+        "field": "officialName",
+        "value": "VORAMETH YODSANIT",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000194_dob",
+        "player_id": "PLY_000194",
+        "observation_id": "OBS_PIPE03_E208_24c467a11a511497ebb407cd",
+        "field": "dob",
+        "value": "2005-10-08",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000195_officialName",
+        "player_id": "PLY_000195",
+        "observation_id": "OBS_PIPE03_E208_4229f2b3e1c02bf278aa5f83",
+        "field": "officialName",
+        "value": "ADISAK SEEBUNMEE",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000195_dob",
+        "player_id": "PLY_000195",
+        "observation_id": "OBS_PIPE03_E208_4229f2b3e1c02bf278aa5f83",
+        "field": "dob",
+        "value": "2000-01-12",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000196_officialName",
+        "player_id": "PLY_000196",
+        "observation_id": "OBS_PIPE03_E208_2bbd7cbea4acdd672dfa9616",
+        "field": "officialName",
+        "value": "SUPHOT WONGHOI",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000196_dob",
+        "player_id": "PLY_000196",
+        "observation_id": "OBS_PIPE03_E208_2bbd7cbea4acdd672dfa9616",
+        "field": "dob",
+        "value": "1987-05-29",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000197_officialName",
+        "player_id": "PLY_000197",
+        "observation_id": "OBS_PIPE03_E208_32618a4c4248f2ae08782213",
+        "field": "officialName",
+        "value": "PANUPONG PHUAKPHRALAP",
+        "state": "Verified"
+      },
+      {
+        "id": "FACT_PIPE03_E208_PLY_000197_dob",
+        "player_id": "PLY_000197",
+        "observation_id": "OBS_PIPE03_E208_32618a4c4248f2ae08782213",
+        "field": "dob",
+        "value": "2002-10-09",
+        "state": "Verified"
+      }
+    ]
+  },
+  "summary": {
+    "proposedPeople": 5,
+    "proposedObservations": 10,
+    "proposedNameDobFacts": 10,
+    "proposedSourceRecords": 3,
+    "proposedSourcePolicies": 3,
+    "reusedSourceRecords": 3,
+    "reusedSourcePolicies": 3,
+    "totalProposedInserts": 31,
+    "proposedUpdates": 0,
+    "proposedDeletes": 0,
+    "manualClassifiedPeople": 0,
+    "heldSelections": 1,
+    "remainingWithoutReviewedPair": 5
+  },
+  "retainedQueue": [
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",24]",
+      "providerMatchId": 37039,
+      "providerClubId": 126,
+      "name": "PATCHARAPOL INTANEE",
+      "dateOfBirth": "1998-10-12",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 1,
+        "row": 21,
+        "rawName": "PATCHARAPOL INTANEE",
+        "jerseyName": "PATCHARAPOL"
+      },
+      "status": "RETAINED_IDENTITY_HOLD",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",6]",
+      "providerMatchId": 37039,
+      "providerClubId": 127,
+      "name": "SAKARIN SANAJAG",
+      "dateOfBirth": "2004-05-14",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 2,
+        "row": 16,
+        "rawName": "SAKARIN SANAJAG U21",
+        "jerseyName": "SAKARIN"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",15]",
+      "providerMatchId": 37039,
+      "providerClubId": 127,
+      "name": "BAS VAN DER HEIJDEN",
+      "dateOfBirth": "2007-11-18",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37039-starting-list-en.pdf",
+        "sha256": "05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65",
+        "page": 1,
+        "table": 2,
+        "row": 18,
+        "rawName": "BAS VAN DER HEIJDEN U21",
+        "jerseyName": "VAN DER HEIJDEN"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",80]",
+      "providerMatchId": 37038,
+      "providerClubId": 27,
+      "name": "THANAKRIT LAORKAI",
+      "dateOfBirth": "2003-12-22",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37038-starting-list-en.pdf",
+        "sha256": "e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6",
+        "page": 1,
+        "table": 1,
+        "row": 26,
+        "rawName": "THANAKRIT LAORKAI U23",
+        "jerseyName": "THANAKRIT"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",97]",
+      "providerMatchId": 37037,
+      "providerClubId": 119,
+      "name": "◌NUTTHAWAT LAKSANANGAM",
+      "dateOfBirth": "2003-04-04",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 1,
+        "row": 27,
+        "rawName": "◌NUTTHAWAT LAKSANANGAM U23",
+        "jerseyName": "NATTAWAT"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    },
+    {
+      "matchLocalReference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",31]",
+      "providerMatchId": 37037,
+      "providerClubId": 196,
+      "name": "TEERAPOL ANUPAN",
+      "dateOfBirth": "2007-04-10",
+      "historicalEvidence": {
+        "filename": "report-batch02-20261009/37037-starting-list-en.pdf",
+        "sha256": "e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc",
+        "page": 1,
+        "table": 2,
+        "row": 18,
+        "rawName": "TEERAPOL ANUPAN U21",
+        "jerseyName": "TEERAPOL"
+      },
+      "status": "NO_EXACT_PAIR_IN_ACQUIRED_DOCUMENTS",
+      "matchingRows": [],
+      "sameClubBirthDateCollisions": [],
+      "canonicalPlayerId": null,
+      "identityApproved": false,
+      "membershipVerified": false
+    }
+  ],
+  "requirementsBeforeWrite": [
+    "Explicit owner approval of these 5 person decisions and 3 new source policies, restricted to validation. Conditional Verified/OfficialApproved values are not approval.",
+    "Fresh full inventory plus schema and protected-table checks; exact baseline validation under locks in a rollback-only rehearsal before a separately authorized commit.",
+    "Three exact source/policy pairs are reused unchanged, never upserted. Any baseline drift or partial insert blocks the entire batch.",
+    "Player IDs are proposed, not reserved. Rebuild and reapprove if IDs or evidence change.",
+    "IndependentEvidence denotes visually corroborated different match documents from the SAME publisher, not independent providers or provider-player IDs.",
+    "No manual same-DOB exemptions are permitted in this batch; no aliases, inferred family relationships, registrations, memberships, event-selection bindings, performances, audiences or UI publication.",
+    "Five missing pairs and the Patcharapol spelling hold remain unresolved. This does not complete the historical league.",
+    "last_updated_at is the inventory timestamp, not provider publication time. Source archive timestamps retain their actual recorded precision."
+  ],
+  "observationTimeBasis": "Person collision inventory timestamp; not a visual-review instant or provider publication time. Supplemental visual review retains day precision.",
+  "offlineDelta": {
+    "status": "EXACT_INSERT_PROPOSAL",
+    "proposedInserts": 31,
+    "noOps": 0
+  }
+}

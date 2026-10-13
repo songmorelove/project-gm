@@ -1,0 +1,66 @@
+{
+  "status": "CANDIDATE_REQUIRES_LIVE_PREFLIGHT_AND_AUTHORIZATION",
+  "canImport": false,
+  "writesPerformed": 0,
+  "manifest": {
+    "version": 1,
+    "projectRef": "fkfzuvuiqlvioamcnyqe",
+    "reviewReference": "P2_EXPANSION_CANDIDATE_20261005",
+    "inputHash": "d369d128aa7bd32dce8c36ace5428736661a527e989b3d4ff4e236a602dfa713",
+    "canonicalSnapshotHash": "a4050dd5c24e76b933ff0adcb39eda4488510e797fa39e00dcfc93430189ff4d",
+    "identityReviewHash": "9cbd12d04cad0cd29c062e47f1a787249f983331c8f95a865c89bf4ac16e1ba4",
+    "eventReviewHash": "bf93daf4b851f1f8ee8e5b88a703a77668764908b9986b069067242715e36c12",
+    "providerObservationHash": "43b8016d1d456cfcf1308a08a979a03eaffea3b25656f901f8c9ed4f8ef36d62",
+    "delta": {
+      "events": 4,
+      "eventRevisions": 4,
+      "reportRevisions": 4,
+      "performances": 80,
+      "links": 4,
+      "players": 0,
+      "clubs": 0,
+      "privateFixtures": 0,
+      "coachingRecords": 0,
+      "audienceChanges": 0
+    },
+    "events": [
+      {
+        "eventId": "EVT_PIPE03_20261005_0001",
+        "providerKey": "37658",
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,3]",
+        "eventHash": "7c2b302e7d0d7001f9df81b08c302be163bc5b2dace5b3e160095d8abca64f00",
+        "reportHash": "fdddbff97bea9d12474ee1291476a16ae0b8aced879c3009ce353f0ff5cf0489",
+        "performanceHash": "6138e3438aca9af0f1a23a5662761749bc5b9129c9139250f2605f4512af001e",
+        "performanceCount": 21
+      },
+      {
+        "eventId": "EVT_PIPE03_20261005_0002",
+        "providerKey": "37654",
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,7]",
+        "eventHash": "125770b44c5142fe426ed75e6675bc87d40bc0912be0a146c1a5bacca8b99e7a",
+        "reportHash": "74d4e164e40911dc7c2e0148295283bb91d3e014a6dbbf73bec7338ca3b8e159",
+        "performanceHash": "ea31e4dbae9c57be64284c3289d8f353bbf269b1be54167cea39bafa76ebbaf0",
+        "performanceCount": 19
+      },
+      {
+        "eventId": "EVT_PIPE03_20261005_0003",
+        "providerKey": "37661",
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,18]",
+        "eventHash": "10b1a78670670fb8dfe1b1d46eb4bc4f916f7568d0ddc220697ca31e3c8c29b4",
+        "reportHash": "815243775f75ee067e28f7f2ab6f76c13ca720913662eac27ff4b81d3f85c7f1",
+        "performanceHash": "79064d6d5133f06d7a869969a3a9ac40add84cc291b2e0cd30011edcbe5ca6e6",
+        "performanceCount": 21
+      },
+      {
+        "eventId": "EVT_PIPE03_20261005_0004",
+        "providerKey": "37674",
+        "sourceReference": "[\"thaileague\",\"2026/27\",226,23]",
+        "eventHash": "73ad23e4700560a251a28be48433662ddac8744876eb9418d18684162ecb536c",
+        "reportHash": "679c9f1a3ba74a5246ef82242c50a93731c3fc1544a2b176fbd067795b71c8fe",
+        "performanceHash": "02ea07ceacf1a9ae3f23469891417fec5826b5113850ab112f1bc8d818686fef",
+        "performanceCount": 19
+      }
+    ]
+  },
+  "manifestHash": "1102c98bc4b9aca1bbf1ba43f3cae0addcfd9b61572ced9f30731b60fbb5a5bf"
+}

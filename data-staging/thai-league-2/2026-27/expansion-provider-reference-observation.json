@@ -1,0 +1,52 @@
+{
+  "status": "READ_ONLY_PROVIDER_REFERENCE_SUBSET",
+  "canImport": false,
+  "observedAt": "2026-10-04T17:42:01.650Z",
+  "tournamentSourceUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-public/?latest_activated_season=True&show_in_public_website=True",
+  "teamSourceUrl": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=226",
+  "tournament": [
+    {
+      "id": 226,
+      "name": "บีวายดี ซีล ไฟว์ ลีกสอง 2026/27",
+      "name_en": "BYD SEAL 5 LEAGUE II 2026/27",
+      "season": 33,
+      "season_start_date": "2026-07-01",
+      "season_end_date": "2027-06-30",
+      "tier": 2
+    }
+  ],
+  "teams": [
+    {
+      "id": 7140,
+      "club_id": 111,
+      "name": "ชัยนาท ฮอร์นบิล",
+      "name_en": "Chainat Hornbill"
+    },
+    {
+      "id": 7137,
+      "club_id": 42,
+      "name": "แพร่ ยูไนเต็ด",
+      "name_en": "Phrae United"
+    },
+    {
+      "id": 7136,
+      "club_id": 127,
+      "name": "เชียงใหม่ ยูไนเต็ด",
+      "name_en": "Chiangmai United"
+    },
+    {
+      "id": 7135,
+      "club_id": 77,
+      "name": "พัทยา ยูไนเต็ด",
+      "name_en": "PATTAYA UNITED"
+    },
+    {
+      "id": 7132,
+      "club_id": 19,
+      "name": "นครปฐม ยูไนเต็ด",
+      "name_en": "Nakhonpathom United"
+    }
+  ],
+  "teamRowsReturned": 18,
+  "capture": "Five selected teams out of 18 returned; one selected tournament. Only identity/edition fields retained, not a full feed archive."
+}

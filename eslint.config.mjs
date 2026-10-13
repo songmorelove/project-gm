@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
     "work/eng016-browser-cache/**",
     "work/eng017-browser-cache/**",
     "next-env.d.ts",
+    "worker/d1.generated.d.ts",
   ]),
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],

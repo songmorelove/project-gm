@@ -1,0 +1,2811 @@
+{
+  "schemaVersion": 1,
+  "reviewId": "TL2_208_EXTRACTION_REVIEW_BATCH02_20261010",
+  "status": "OFFLINE_EXTRACTION_REVIEW",
+  "canImport": false,
+  "tournamentId": 208,
+  "seasonLabel": "2025/26",
+  "reviewedAt": "2026-10-09T19:24:36.646Z",
+  "ledgerSha256": "03fa54bf2cc4d5bbbc1d0e349c5aea72489a20666f63fdfb3188607354dd4336",
+  "inventorySha256": "1a35a96aee1502854d776f3642e27a16ab654ab1134f3a427492ea75d0ca15a0",
+  "method": "All 28 pages of the 14 archived PDFs were visually inspected alongside exact extracted rows. Main agent reviewed 37045, 37038, 37032 and 37031 at 120 DPI; a parallel reviewer reviewed 37041, 37039 and 37037 at 140 DPI. Decisions are bound to exact row text/location and PDF bytes via the cumulative availability ledger. No new source fetching, canonical identity binding or database writes.",
+  "limitations": [
+    "Seven additional match-local samples only; the original three-match review and candidate remain separate and unchanged.",
+    "Starting List cumulative competition statistics are not per-match facts or proof of complete season registrations.",
+    "Printed names that conflict between Starting List and Match Report remain unresolved; shirt number within one fixture does not establish a canonical player identity.",
+    "One goal-like event at 6 minutes in 37032 conflicts with the player summary and score; retained unresolved, not deleted or treated as a cancelled goal.",
+    "Direct red in 37031 is preserved separately because the current runtime event contract does not yet support it; no observed second-yellow sample in this batch.",
+    "Source row order is retained even where 45+ notation follows 46+ rows; no period, elapsed minutes, assists, formation or duration inferred.",
+    "An extraction-check pass is not import/publication approval. All matches still require canonical fixture/player review."
+  ],
+  "matches": [
+    {
+      "providerMatchId": 37045,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 1,
+        "away": 1,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 11
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "24",
+            "side": "home",
+            "player": 64,
+            "rawTextSha256": "02c2f2fa2bd7b515896d4877c0ed68e59d873bbb4d6946322f469b115fc9347c"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "29",
+            "side": "away",
+            "player": 9,
+            "rawTextSha256": "6c429f64bc7efeed8194256a47b9a9d2dda1ca6acb2a8258db13b45492db05a7"
+          },
+          "kind": "penalty_goal",
+          "evidence": "Football glyph at 29 minutes in the event table and Pedro Henrique Cortes Oliveira Gois (#9, away) report summary marked 29' (P). Counts once as a penalty goal."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "32",
+            "side": "home",
+            "player": 15,
+            "rawTextSha256": "d20ac10a97023bbf5170cc9b55d562d557097b9570bfe3f53c64f5c9487834d4"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "32",
+            "side": "home",
+            "player": 64,
+            "rawTextSha256": "135e03253744057a5f76b12e29e9abe2a8112c02d76b8224e7676fb1d2f697d1"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "41",
+            "side": "away",
+            "player": 2,
+            "rawTextSha256": "c521489e61e1e6d0d4f79cd648742fa6d231476ae01e49e6b5c59b98b37a3036"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "46",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "cbea0726cd948aa824fd7bee42da59389b771120b76fa8040bbeee5dbe99e453"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 69,
+            "rawTextSha256": "9ccf0d75ec51adf035f16ec38d00c71b9864ea22789ba1f54ecfec182e29e599"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 7,
+            "rawTextSha256": "5079525fdedb3b9dd58c7136e96797431c67a8c784f1cd8ffb54d413f10c5a16"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 58,
+            "rawTextSha256": "32100390c4b4bffcf4d6261ab728d3efcde13a6d579432f284da466f0d27e9ba"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 4,
+            "rawTextSha256": "1a2b1e7b25721f195be5352df6491af3323f35a6fad1ee30102517401debf082"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 30,
+            "rawTextSha256": "1a29a8e4e588a36e478460754b95c55c12414efa2d97ac54f539969b8efbae3c"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 6,
+            "rawTextSha256": "703ed5658e0af87da1b302df7fb777937b9827a82538cb452569da4c29479de7"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 11,
+            "rawTextSha256": "e5493fb7f89e91305009f0dcc9cf1a9ade5a35ebf5e3a5c2861b0221b9695afa"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 9,
+            "rawTextSha256": "57b46aa999cace0b14bb9e9bc5c08974c098e5146f4ba050f337c23ccd4d6bbf"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "46",
+            "side": "home",
+            "player": 14,
+            "rawTextSha256": "d0b98099b2a6dfc813837ee9838087cb94b7afd851db5a1894b95cde38833301"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "46",
+            "side": "home",
+            "player": 52,
+            "rawTextSha256": "a521722c6e020d77d97be9b721a92d82771bbd82d51766a4a0b71500d4eadc87"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "66",
+            "side": "away",
+            "player": 58,
+            "rawTextSha256": "e610d242456af90bf2d9090bf82cc9930a8d640e620eaa3f051beb4be9515cae"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "74",
+            "side": "away",
+            "player": 15,
+            "rawTextSha256": "30b1322edcab66b91ea17d663024941409b103d181cb3f84d76ae8f4f2130da4"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "74",
+            "side": "away",
+            "player": 2,
+            "rawTextSha256": "eb935e3f145741fe85958268e56c839ee66b6750767b7ea741da227f5047e610"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 17,
+            "rawTextSha256": "6b20f4216ce0aa4b0496f68539105dec6fac2c46ea34d5b74a3fd0f91d3fcdbf"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 15,
+            "rawTextSha256": "5d6a0e84170d51bca462d859b8b7a289d7d44a224bb393468636f21c62ba74b0"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 15,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 11,
+            "rawTextSha256": "18752575fd04f35e2f358a5ab7c3f3f3b952777ff3335067de79b2a6d20b75af"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 16,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 9,
+            "rawTextSha256": "0ef6b3d1768c337669280050c94158decbfb2c233be10f3eaf7a925831555ded"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 17,
+            "minuteRaw": "86",
+            "side": "away",
+            "player": 30,
+            "rawTextSha256": "9c1c0bcfef3b21ebe376462a52ace3ace23264327155168363657691e624ba42"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 25,
+            "page": 2,
+            "table": 1,
+            "row": 18,
+            "minuteRaw": "90+6",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "7676401ae2629288688f01571126a7c70e4b9286b794f22e9b433d48e48549eb"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 26,
+            "page": 2,
+            "table": 1,
+            "row": 19,
+            "minuteRaw": "90+6",
+            "side": "home",
+            "player": 4,
+            "rawTextSha256": "0976d6f7e4ec25762e132ea31a77c0f5917049305ee80c4102cad5ef32f65f86"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 27,
+            "page": 2,
+            "table": 1,
+            "row": 20,
+            "minuteRaw": "90+6",
+            "side": "home",
+            "player": 7,
+            "rawTextSha256": "1de73bf99496ac38a6be05350ae3f09e6289be2f1e9d6e6a407fb81aeccca165"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        }
+      ],
+      "documentIssues": [
+        {
+          "code": "SELECTION_NAME_REQUIRES_REVIEW",
+          "evidence": "Home #98 has different printed names in Starting List and Match Report. There is no event row for this player; neither name is silently treated as an approved alias.",
+          "references": [
+            {
+              "kind": "starting_list",
+              "page": 1,
+              "side": "home",
+              "player": 98,
+              "context": "Selection name: TIRAPON THANACHARTKUN"
+            },
+            {
+              "kind": "match_report",
+              "page": 1,
+              "side": "home",
+              "player": 98,
+              "context": "Player summary: THINNANAT KEERATIVACHARAWIT (TIRAPON)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37041,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 2,
+        "away": 2,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 10
+        },
+        "away": {
+          "starters": 11,
+          "bench": 12
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "18",
+            "side": "away",
+            "player": 54,
+            "rawTextSha256": "0fffc135b6131b8b946c751904ef2b6a0b12df79b3eb7eecaa41671910ae899d"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "35",
+            "side": "home",
+            "player": 25,
+            "rawTextSha256": "0b9c8cc04f15f113d2ae98b4b14dbfc7f7bd1f8d9e97e1b1076188f90a97d6a8"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "45",
+            "side": "home",
+            "player": 2,
+            "rawTextSha256": "34164f06e20f130359fffe61e2ac9fb0a944d679f89d0ea5a5c0627a0d756ff6"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "45+1",
+            "side": "home",
+            "player": 19,
+            "rawTextSha256": "ebf2f0eed13b76818384e0466f3f96a03a73523f715b0f5a2c74aede87aef6c5"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "45+1",
+            "side": "home",
+            "player": 37,
+            "rawTextSha256": "2cc0d725208ea4c94cbd9ab7530138e0bad42be31441066ba8fa83a00df1d859"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "61",
+            "side": "away",
+            "player": 19,
+            "rawTextSha256": "9b1012efd7c47ce2367d467b2c206981a6788533ebe898dc2ca85d2938c9c287"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "61",
+            "side": "home",
+            "player": 95,
+            "rawTextSha256": "e6044fceaed1e15ebfe6da1f5a6550b1af50e1d31e210d6491abf6647d82f485"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "61",
+            "side": "home",
+            "player": 7,
+            "rawTextSha256": "d971b1cdd952aa687c50ff2c9360ea7001291c85b50f77ceb9174dfa517a1786"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "66",
+            "side": "home",
+            "player": 39,
+            "rawTextSha256": "12599e6c427e3f10e30a357200e439ed2f82a72e97f3f964fda2dc7e03e40118"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "67",
+            "side": "away",
+            "player": 6,
+            "rawTextSha256": "0b6ffe6827d6654a505d4f14df20433b23f0f70805fa82769b1c9d797112634b"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 1,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "67",
+            "side": "away",
+            "player": 92,
+            "rawTextSha256": "b77f091c35ba5389a19e76e6c26903c96d6fd61694cf9b786b1cf7c69e374155"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 1,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "67",
+            "side": "away",
+            "player": 20,
+            "rawTextSha256": "a5561c7f5080f2a9222a6a7c033a3f975ce2bd570752c55ea848d4b91aabb9e7"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "67",
+            "side": "away",
+            "player": 9,
+            "rawTextSha256": "4721217ad87aa35bd479473ad28b4959ba473088adaf618f60c2e3a72fbf8231"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "68",
+            "side": "away",
+            "player": 41,
+            "rawTextSha256": "26fbe88910dc97f24e5b09aefdc4655226bc3c6a43da74664746a1690780fa97"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "75",
+            "side": "away",
+            "player": 6,
+            "rawTextSha256": "c8ee344d959e5aa12c7af4e6bfda9bf017f17d7c90016d87eb59033b83825752"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "77",
+            "side": "home",
+            "player": 39,
+            "rawTextSha256": "37e659decb8d666a082ac7ba0c4cc209797cbc243f48d42f255d5285627a1638"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "78",
+            "side": "home",
+            "player": 18,
+            "rawTextSha256": "c7c6404172a5dc62cb19b3776c83b665d4774f39958b8f9c43ec2ed22a90f1b9"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "78",
+            "side": "home",
+            "player": 2,
+            "rawTextSha256": "d82ecd4d84083c2e27dc5a8903ef571e9e691812a3b44687c356e996e75eda12"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "78",
+            "side": "home",
+            "player": 91,
+            "rawTextSha256": "eb0c2c8573a8bcbe987d528355f25c9af708829eee9009ba2e29ab2bdf7842ed"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "78",
+            "side": "home",
+            "player": 14,
+            "rawTextSha256": "b38f4984901b0567a20876264740b519ecf364c6bf753a20900f6a25ba3017a6"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "79",
+            "side": "away",
+            "player": 8,
+            "rawTextSha256": "8bac4a3c99f9870659d2ce11cb526e71c7ac6fe734704aba7ca6b6f8749f3a8d"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "84",
+            "side": "away",
+            "player": 7,
+            "rawTextSha256": "3d90c0eabee35c1dbc2da50296877a7f67201afe80d38eeb449bbc10ba393a78"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "84",
+            "side": "away",
+            "player": 8,
+            "rawTextSha256": "9d6a6b2f63a139132957d783e9a844c5661a3b0e7c2d121283e1bcfdfa1cfeea"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "90",
+            "side": "away",
+            "player": 5,
+            "rawTextSha256": "44f3237d88b14a93d6defa66ce03b8136b997e0c4f2f5e90e72406957bfbde16"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron at 90 minutes for away #5, followed by the matching downward chevron. The event name NETIPHONG SANMAHUNG differs from Starting List NETIPONG SANMAHUNG; preserve both and leave identity unresolved."
+        },
+        {
+          "locator": {
+            "order": 25,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "90",
+            "side": "away",
+            "player": 54,
+            "rawTextSha256": "61e87be52c9901eea8a03280b44f09f2d75cd29d1cb5ef13c0986df6d343d05e"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37039,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 3,
+        "away": 4,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 11
+        },
+        "away": {
+          "starters": 11,
+          "bench": 12
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "20",
+            "side": "away",
+            "player": 7,
+            "rawTextSha256": "6b52ba65ead8521a0a81340d35859ad9855daab4464637bac1b0b52c1ae6360b"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "42",
+            "side": "away",
+            "player": 3,
+            "rawTextSha256": "a928ec43b3323ea1816cb0dd3bf3180a59627365581b46a9f1f336f276ec9174"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "46",
+            "side": "home",
+            "player": 22,
+            "rawTextSha256": "021f25b70165b7f41efd5339cf4fe85329bd1b31b5090451c3aa0594d0c4c1d8"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "46",
+            "side": "home",
+            "player": 50,
+            "rawTextSha256": "782bab38629b61724c1db6327f01216520443c79188603f9e88217243d496659"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "48",
+            "side": "away",
+            "player": 10,
+            "rawTextSha256": "47a42c08ca59710c41cb458a1e7f93213b29d36d18bd014a53ed60fed1154861"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "49",
+            "side": "home",
+            "player": 8,
+            "rawTextSha256": "19060cac61a2bbaf3a01ee482bc80e707bfa7c2d28e12f32d8bf906098354eef"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "45+6",
+            "side": "home",
+            "player": 89,
+            "rawTextSha256": "da285edecafe6695c8faa91f66af59e056247cc558fed03a613f3906d741bcaf"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "57",
+            "side": "away",
+            "player": 6,
+            "rawTextSha256": "333f6d06a26243216cb50b21f884b6edb2d4bc92d599105aeb681c40365b0e70"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "57",
+            "side": "away",
+            "player": 11,
+            "rawTextSha256": "c1bfbea45eb169ef5b4f30259b2ebc54d836397c89e08fcf6c3bace2ccfbbdec"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "57",
+            "side": "away",
+            "player": 99,
+            "rawTextSha256": "b6e3cf86b32eb570aa68c5229dd7afa4e27023ed2c6f97d932a3d1bddff46ac3"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 1,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "57",
+            "side": "away",
+            "player": 18,
+            "rawTextSha256": "b5fe3922a006a256b56c05e90f525c786326b399897970832a37b10ba334254c"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "58",
+            "side": "home",
+            "player": 30,
+            "rawTextSha256": "b36efeb5b1f6538c2ffe237c8303eb8607e901ee393d90dff4ede7a9295ad122"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "58",
+            "side": "home",
+            "player": 15,
+            "rawTextSha256": "97d0562dd424110bdc2c9d7f2c2d0e5e71c51fdbccf33c5f124f2ea2f2431b6f"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "58",
+            "side": "home",
+            "player": 19,
+            "rawTextSha256": "39ec51822ed693832b684a284f958e2b607d71f89d83fb4adbf85f18a3721e44"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "58",
+            "side": "home",
+            "player": 8,
+            "rawTextSha256": "5da7541ab737fddecc3d1066606994285e32b1ecd2c0448ad4d866a87d231c92"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "63",
+            "side": "away",
+            "player": 44,
+            "rawTextSha256": "8766ed51631306741e29e0c0ddfbd7a084dee6c73aa5471998b3d13aef4fdf1b"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "63",
+            "side": "away",
+            "player": 9,
+            "rawTextSha256": "a9bb93c50bbf58f208c38dda67355c38736e48ed1d21307fb642f8524a9e86ac"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "67",
+            "side": "away",
+            "player": 7,
+            "rawTextSha256": "531f265c5b097eec91d392a08430b538f231d330b7f67fa96b02ab00ea45e01b"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "79",
+            "side": "away",
+            "player": 15,
+            "rawTextSha256": "dd0cb312a5a6b2ba4a64292144bff42de3f44bd31278146275630b156bb03635"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "79",
+            "side": "away",
+            "player": 3,
+            "rawTextSha256": "88c22f9be038f8ea9fa0dd34b413d25c3186b247ee671a4c820e4e536ff7b43c"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "79",
+            "side": "away",
+            "player": 47,
+            "rawTextSha256": "023c6927048463cc6e94d4986830149e129e98eea3026fb8a5209c9c287283f4"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "79",
+            "side": "away",
+            "player": 20,
+            "rawTextSha256": "d8dedc154a971f4a4096e293587f78798b9311818189b65e8ec6299364064be4"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "84",
+            "side": "home",
+            "player": 26,
+            "rawTextSha256": "7641bc2609d543b0a9fd13bf57a1bd0d760f8b9bcb3e48ce30291b61ef91cddf"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "84",
+            "side": "home",
+            "player": 89,
+            "rawTextSha256": "d686c938db843ac083407cab6c4247e3e1cad4fe68033e786694f478811a9493"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 25,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "85",
+            "side": "home",
+            "player": 22,
+            "rawTextSha256": "9cf43baa38a7a37e3860ba8e08b21161b8c356111335c4ea695a73ef67a5d465"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 26,
+            "page": 2,
+            "table": 1,
+            "row": 15,
+            "minuteRaw": "87",
+            "side": "away",
+            "player": 99,
+            "rawTextSha256": "d36d0e45565be51fdb0cc2617a6f87e806581bdb34ca5d5950d788ca092fcc08"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 27,
+            "page": 2,
+            "table": 1,
+            "row": 16,
+            "minuteRaw": "89",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "62d53511d9b04fa11eb696c3c72c9e3205937933c03d8ed1106fbf7b7e340d49"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 28,
+            "page": 2,
+            "table": 1,
+            "row": 17,
+            "minuteRaw": "90+5",
+            "side": "home",
+            "player": 18,
+            "rawTextSha256": "1a61b86b4617508d7c6b21a75c59525f29600568c754d476a8cfcabcfcc72640"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37038,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 1,
+        "away": 1,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 9
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "15",
+            "side": "home",
+            "player": 70,
+            "rawTextSha256": "d7109e92d33533947ff76a421556b6e93ab89e0a18d975ec1642a9975616cbee"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "43",
+            "side": "away",
+            "player": 29,
+            "rawTextSha256": "d02fe007f3cd66d8d94d5ccf30915878b4a1553c300f19968685c4625fe9c4b1"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 3,
+            "rawTextSha256": "68cc8580970490aa9725b4556490ba7c86245710a868a9977812578b3af6d50d"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 12,
+            "rawTextSha256": "1ef08557ef9c988515eada7eb5122d040af6c52d63c11d59242c860da91291bf"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 20,
+            "rawTextSha256": "65aa6d57042df4f59c098fb336a8bb069e85c21f4f1d6eaafa241c879ab2c24b"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 39,
+            "rawTextSha256": "a095246af846e81da6d81e1a05b118ed18fef69b78d2eb1539e358a4b33f2ce0"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 10,
+            "rawTextSha256": "3cdaf56cd9209f5d50a7a33274d95ac47fb9de6c85db6e7b6a5cc928e6ddf6d8"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 14,
+            "rawTextSha256": "7a09ee7ad94d6a1cc45608ddf01338cbf0d9e7b31711eac4772767da3c91d7c9"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "66",
+            "side": "home",
+            "player": 24,
+            "rawTextSha256": "c5bc236c12704e902ec7e6c26fcce1eeb8f102ae761120a47e843cc26c113479"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "66",
+            "side": "home",
+            "player": 17,
+            "rawTextSha256": "7a25acbb9f93c8b6156fe7f6dafca12f417798b67932b1b237028e1047264d40"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "66",
+            "side": "home",
+            "player": 23,
+            "rawTextSha256": "b02d418e6317ebbaa10ec0b10236d7414b389742def7c52d7cab8754b1a3941a"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "66",
+            "side": "home",
+            "player": 99,
+            "rawTextSha256": "0ce96a1cc0c48b34d92baadc9ba92560923a7d8fdfac0832c3c0332f2f648ef0"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "76",
+            "side": "home",
+            "player": 67,
+            "rawTextSha256": "81802a48551e396bd9609519bf97a1e2d3c9c8fde63ca255155a9373b4eda6cd"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "76",
+            "side": "home",
+            "player": 7,
+            "rawTextSha256": "be2c2e1f0351bacf443c28ace88cbfe1aa21ecbe671153e33b427a22093c47c5"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "81",
+            "side": "away",
+            "player": 9,
+            "rawTextSha256": "ec0e0ec619e83b8218620a6584d5a5d5472eb3734bd0a14a3bbf90ecf0b54948"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "81",
+            "side": "away",
+            "player": 37,
+            "rawTextSha256": "f1636a3b4025590a6c110c8854fba9fd53640b733827e1e8672e9f58c6aa0d7b"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "83",
+            "side": "home",
+            "player": 14,
+            "rawTextSha256": "2f15feda942656f97aad6e51d4eb97dab80e76a5d3672a0b1e62c15bf73944a8"
+          },
+          "kind": "own_goal",
+          "evidence": "Football glyph at 83 minutes for Sakda Koomgun (#14, home); report player summary explicitly marks 83' (OG). Own goal is credited to away, not counted as an ordinary goal for the player's side."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "88",
+            "side": "home",
+            "player": 33,
+            "rawTextSha256": "d2d425041dd4af72f4ed33d0c7185b4f29c356b330a5a231d24d8a8523383041"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "88",
+            "side": "home",
+            "player": 36,
+            "rawTextSha256": "205d7bc61def13f40c27dcf01c9248b63e1d104ca9785d6e701e48ed1e28ea06"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "88",
+            "side": "home",
+            "player": 28,
+            "rawTextSha256": "11eccac76d9335438b487f6017fd0689dbf5fbaaeb96001c1087f8d2f2b43973"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "88",
+            "side": "home",
+            "player": 8,
+            "rawTextSha256": "7333f5f2dbd3a8bc870dcb4cde0970f618499202a40eb11a49945592e91601b3"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "89",
+            "side": "home",
+            "player": 67,
+            "rawTextSha256": "4b983ad25299c745c00639fd8fbbede6cb24c6b2ca25672c3f4978dcdda56c67"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "90+2",
+            "side": "away",
+            "player": 41,
+            "rawTextSha256": "3500143612fd22f001545be0cf0b0a41b208b358f5b1dc759ece25b7012112ff"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "90+2",
+            "side": "away",
+            "player": 31,
+            "rawTextSha256": "fe1a3172a601d30ce17952706b8ddd73ff5e41bd058df70b1a0e141ddaa5558b"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37037,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 3,
+        "away": 3,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 10
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "21",
+            "side": "home",
+            "player": 33,
+            "rawTextSha256": "48f6c3beb71f9e9cc9b583b85559ea2f201b7e685a4aabcd8844fd95d21cbd1c"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "25",
+            "side": "away",
+            "player": 8,
+            "rawTextSha256": "d2a8b65d0be2d453523825bb0d92613964631eb00e7e662df2b72c45cc54ff9f"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "35",
+            "side": "home",
+            "player": 33,
+            "rawTextSha256": "24bfa1c7ac00e255d469e76ebdd92fee44b5b9e92890fecc82760f39ddbf3d7d"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "45",
+            "side": "away",
+            "player": 37,
+            "rawTextSha256": "1505c9ef8c5bd9f41c424e6d65b8ecfded6121190e0149bd93392b6b2cab469b"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 44,
+            "rawTextSha256": "c8b7438c8f7449cda4def226c6369caf11dd8384a42c1a43508a143494bcac0d"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "46",
+            "side": "away",
+            "player": 22,
+            "rawTextSha256": "10e5c1c8d0743a0ad531ee44e052624e08ff847df0f98a92a65357c85136a87b"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "52",
+            "side": "away",
+            "player": 20,
+            "rawTextSha256": "00fdae50aca1ce7bfde4037dcfebfb5b8e136df9851ceb5b26a780ccbfa4f22f"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "56",
+            "side": "home",
+            "player": 69,
+            "rawTextSha256": "00a1467715ded6d8eb18ef3ae3d254c4b3c3f91d9744f9a9b188da78be24f499"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "56",
+            "side": "home",
+            "player": 8,
+            "rawTextSha256": "59166fa22f919e38e6a7f2937cfd75fa4edf0bea0ac1a5700fad82a50a307765"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "57",
+            "side": "home",
+            "player": 19,
+            "rawTextSha256": "c7a6222dc6fa736b76af5674d5e5d1ee0dcb4b1692d19384ac3db18163405e1a"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "62",
+            "side": "away",
+            "player": 91,
+            "rawTextSha256": "4e9a4b71edc1ac816d66637cc5745e6fb1ab1bf90da417e5a98842634846c3f7"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "62",
+            "side": "away",
+            "player": 3,
+            "rawTextSha256": "b67421462e8c02bcd48781f2655d52c9fa7be0e0555e898d2b97a977eff3b33b"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "62",
+            "side": "away",
+            "player": 25,
+            "rawTextSha256": "b9241192e67e36e4efe589dcde9b0ced2e0c8d95a1e37615348987806304b1df"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "62",
+            "side": "away",
+            "player": 19,
+            "rawTextSha256": "ac245eb6b5bfb8ebd382691c9b7fd92751b4fa0ba4be16e77e8e2328540f66e2"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "67",
+            "side": "home",
+            "player": 77,
+            "rawTextSha256": "41deea5c677e93a438d0841e83d6102c6461aa87bad203fa80c42dc6898beb68"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "67",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "da2e836acb5b561dae4ff73f1f19a24cb384047b2e380ce5deed45fba9c20d77"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "67",
+            "side": "home",
+            "player": 16,
+            "rawTextSha256": "fb11e54c611a308a2193e9c32c6ff3fced9308122437e237bc60660fcf0b452a"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "67",
+            "side": "home",
+            "player": 33,
+            "rawTextSha256": "d1c55d910b2c17abd149c1531be2ba8069a07c62a03daac0eade8fa925c3cf40"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "68",
+            "side": "home",
+            "player": 99,
+            "rawTextSha256": "638b485e2250a24b4ad798e7a861e152e9773235f3b801c23074627cd718d22e"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 6,
+            "rawTextSha256": "54cbe2f6eeb4e5756f860b41b648ffc324851d32fb22bfba4d1173045fcb64b6"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 19,
+            "rawTextSha256": "93316889888d356c9378c5e7a94b4098af9a0147ecac22176e243923241d2e70"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 11,
+            "rawTextSha256": "47bb718a8d50aca6b1833a23d5002569173f1fa4b9eb95e6ff64646c9c243550"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "80",
+            "side": "home",
+            "player": 13,
+            "rawTextSha256": "0344f29d596454de98294c2c8dffcf4f3c2ded0791215bf7d13ea313ea9f0c21"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "84",
+            "side": "away",
+            "player": 11,
+            "rawTextSha256": "0c66e22bc8477451ef8736f1caaecc278684511f043fd4ed4623a881ac808811"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 25,
+            "page": 2,
+            "table": 1,
+            "row": 15,
+            "minuteRaw": "84",
+            "side": "away",
+            "player": 10,
+            "rawTextSha256": "e57f8712ad4b24449d66f9300833f87b036306ed3596060f9f28912bd6d8aff9"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 26,
+            "page": 2,
+            "table": 1,
+            "row": 16,
+            "minuteRaw": "87",
+            "side": "away",
+            "player": 31,
+            "rawTextSha256": "c66381d0f8cf4f89694d9b0dd61a7bab6ee95417da81aec69480cb585595a77b"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 27,
+            "page": 2,
+            "table": 1,
+            "row": 17,
+            "minuteRaw": "87",
+            "side": "away",
+            "player": 20,
+            "rawTextSha256": "60ce1cd134e12156782bb639c7f6f93fe75e1eea1c15edea8eb0771a30583878"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 28,
+            "page": 2,
+            "table": 1,
+            "row": 18,
+            "minuteRaw": "90+5",
+            "side": "away",
+            "player": 44,
+            "rawTextSha256": "ba2a62af068b7b564040582cd0bbf026bb2ed9dc01375926fcba7ea4a7aa3c74"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37032,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 3,
+        "away": 3,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 11
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "6",
+            "side": "home",
+            "player": 9,
+            "rawTextSha256": "27e51c2021a0ccda7ccf9be2bb276f4b19e522261a9f21cd2b8c4857c545f8a0"
+          },
+          "kind": "unresolved",
+          "evidence": "Event table shows a football-like glyph for Gregory Rocha Mendes Da Silva (#9, home) at 6 minutes, but his report summary shows only a goal and yellow at 75 minutes. Treating this extra row as a goal would contradict the printed 3-3 score. Keep unresolved; do not invent a cancellation or change the minute."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "19",
+            "side": "away",
+            "player": 19,
+            "rawTextSha256": "9edaa3b18d08c0a294187b11d21b040677fec21b64cd1e955889a3e31922d4c5"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "45",
+            "side": "away",
+            "player": 45,
+            "rawTextSha256": "6d90065f2ade4c61e0c98a4585db1bade3a4fe8490631c2ac9d97a1d341b54c8"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "49",
+            "side": "away",
+            "player": 3,
+            "rawTextSha256": "aa9220063101ddb4a63e04e1164e832efb615db226ec9db00191e32218a8392e"
+          },
+          "kind": "own_goal",
+          "evidence": "Football glyph at 49 minutes for Daehee Kwon (#3, away); report player summary explicitly marks 49' (OG). Own goal is credited to home."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "51",
+            "side": "away",
+            "player": 7,
+            "rawTextSha256": "5f0fef01d90775a2ba004f58b5399e70ee0152f0cec56ca8b22cb0e6410a6912"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "51",
+            "side": "away",
+            "player": 77,
+            "rawTextSha256": "1badbff6fb59e295140203f0ecc5a450df3c64e3bf93c6318271242c31986c93"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "57",
+            "side": "home",
+            "player": 93,
+            "rawTextSha256": "2a7139895fd1eadea94a36a9095f93da549c3ba1d12cc3de328e3ba3d35a2c0b"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "59",
+            "side": "away",
+            "player": 19,
+            "rawTextSha256": "3b8438f8d3cd0683eb3442e38be51a459475c16709797e5a0dcc81087f4bfcca"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "64",
+            "side": "home",
+            "player": 99,
+            "rawTextSha256": "d650ece808443d47fd6c5e11d18ba9ee0d5a0fef619dc6db1213a6951d8cfc7b"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "64",
+            "side": "home",
+            "player": 88,
+            "rawTextSha256": "417a0201c948ed55d83614dfb81b7354c24867898b195f05965228c3510703eb"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "69",
+            "side": "home",
+            "player": 27,
+            "rawTextSha256": "60c5faa704b81ea7f287825f3fd74cf796a6eb5a71f0fb65e82d94d0471668a6"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "69",
+            "side": "home",
+            "player": 11,
+            "rawTextSha256": "1252b0b33f6e27f820818ec05700fad15853581595b5b579e4a7582677f7d2b2"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "71",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "c477260b8c00d5a96b354c8dd58a824727c8b2cbb2c5d0e897c0c764086dda85"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "71",
+            "side": "home",
+            "player": 10,
+            "rawTextSha256": "c477260b8c00d5a96b354c8dd58a824727c8b2cbb2c5d0e897c0c764086dda85"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "75",
+            "side": "home",
+            "player": 9,
+            "rawTextSha256": "d2a585f67eedf79a0051b1d9f323ba9b47a8e4a0502674661237f5d9e048830c"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "75",
+            "side": "home",
+            "player": 9,
+            "rawTextSha256": "d2a585f67eedf79a0051b1d9f323ba9b47a8e4a0502674661237f5d9e048830c"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "76",
+            "side": "away",
+            "player": 19,
+            "rawTextSha256": "bc9a9dabd7a2519beb027f95c54208ed544238ebb2f235c57c6cdcaa4906e83e"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "83",
+            "side": "away",
+            "player": 11,
+            "rawTextSha256": "4d23d12044c3eadb207ee3de4b0df485b7ea63c8c5a1d79e4e63e341106009df"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "84",
+            "side": "home",
+            "player": 27,
+            "rawTextSha256": "0a2b206e8104c4615f827b6aca5d9ca6505c8087187505e15f0c50a0290e3fba"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "87",
+            "side": "away",
+            "player": 37,
+            "rawTextSha256": "76b285325ff3bd70d4bf47a16bd0c6d1c415db9001762b43f04d96a4f6d1666a"
+          },
+          "kind": "goal",
+          "evidence": "Football glyph visually inspected in this event row and corroborated by the player's goal marker in the report summary; no penalty or own-goal qualifier."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 15,
+            "minuteRaw": "90+7",
+            "side": "home",
+            "player": 14,
+            "rawTextSha256": "c21704cf6c0aa66ebde799225ed2825304691d9223c5d955b64282f149f9e9ce"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 16,
+            "minuteRaw": "90+7",
+            "side": "home",
+            "player": 93,
+            "rawTextSha256": "499eaa594a68bb26cf353e46eaa32ef5be9963cc28caf7e94756863c743e144d"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 17,
+            "minuteRaw": "90+7",
+            "side": "home",
+            "player": 5,
+            "rawTextSha256": "c690b1179243a864261fd5b8e928c710fc780c8f10db7a9a34fc82002cb33638"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 18,
+            "minuteRaw": "90+7",
+            "side": "home",
+            "player": 27,
+            "rawTextSha256": "996d6cedd4e5373bad34ddb56e0cf1e4aa1506d311f41288c30a12c171d0a02b"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        }
+      ],
+      "documentIssues": [
+        {
+          "code": "SOURCE_EVENT_CONFLICT",
+          "evidence": "An extra goal-like event at 6 minutes is not corroborated by the player summary and would make the home score 4 rather than the printed 3. Keep the exact row unresolved pending separate source review.",
+          "references": [
+            {
+              "kind": "match_report",
+              "page": 1,
+              "side": "home",
+              "player": 9,
+              "context": "Match Events first data row: Gregory Rocha Mendes Da Silva #9, football-like glyph, 6'."
+            },
+            {
+              "kind": "match_report",
+              "page": 1,
+              "side": "home",
+              "player": 9,
+              "context": "Player summary: goal at 75' and yellow card at 75'; report header 3-3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "providerMatchId": 37031,
+      "startingPagesInspected": [
+        1,
+        2
+      ],
+      "reportPagesInspected": [
+        1,
+        2
+      ],
+      "score": {
+        "home": 0,
+        "away": 1,
+        "shootout": null
+      },
+      "selectionCounts": {
+        "home": {
+          "starters": 11,
+          "bench": 12
+        },
+        "away": {
+          "starters": 11,
+          "bench": 12
+        }
+      },
+      "events": [
+        {
+          "locator": {
+            "order": 1,
+            "page": 1,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "9",
+            "side": "home",
+            "player": 13,
+            "rawTextSha256": "a91ce2e53fc987bd6b1590d8ea203039cb04cba454dce938e60c3d20ee71246d"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 2,
+            "page": 1,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "11",
+            "side": "away",
+            "player": 5,
+            "rawTextSha256": "92f3baac4ed84826189b993b82169abb5b78192723b2de48409416dc14d6d06d"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 3,
+            "page": 1,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "46",
+            "side": "home",
+            "player": 9,
+            "rawTextSha256": "e86c07e18432d340c00df607cbe1447db062a96cfd10e04375a165c7f0c046b4"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 4,
+            "page": 1,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "46",
+            "side": "home",
+            "player": 73,
+            "rawTextSha256": "afc7f39cc73303479dfc1f280e85e8ace1c65b839d5e29432edb6a6d13e8a055"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 5,
+            "page": 1,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "45+3",
+            "side": "away",
+            "player": 24,
+            "rawTextSha256": "906e0822343d0bfc9272a4e017245fc6100412eb08474f7997ee5befb48f7578"
+          },
+          "kind": "red",
+          "evidence": "Solid red rectangular card visually inspected in this event row and the player summary. Retained as direct-red observation, not silently converted to second yellow or published through the current runtime contract."
+        },
+        {
+          "locator": {
+            "order": 6,
+            "page": 1,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "58",
+            "side": "home",
+            "player": 31,
+            "rawTextSha256": "a54a4b0a1a01020a423d34c30e646499db8462c3ca88893469cadeacb7134d40"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 7,
+            "page": 1,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "65",
+            "side": "away",
+            "player": 10,
+            "rawTextSha256": "9eb565b2248900961c9e341d8c3b4e44c0eeb472a570ef87b25a377ca511aaac"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 8,
+            "page": 1,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "65",
+            "side": "away",
+            "player": 19,
+            "rawTextSha256": "2306b086463f66f14c5a719d657973c3083f318725d9883e3dd1fa19b80af4d4"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 9,
+            "page": 1,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "65",
+            "side": "away",
+            "player": 91,
+            "rawTextSha256": "b9f04d2c7ddd7d35ef42b3e0b9e43c0ea64290183a111a70ce8aa50025b8ffd0"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 10,
+            "page": 1,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "65",
+            "side": "away",
+            "player": 9,
+            "rawTextSha256": "1785c345591fe10a08a51f1aa966d863236fa6445113a704f5ec19b0155a8fe9"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 11,
+            "page": 2,
+            "table": 1,
+            "row": 1,
+            "minuteRaw": "71",
+            "side": "home",
+            "player": 24,
+            "rawTextSha256": "c9e122936c64d622fe2ecde4ea76f07603d4fa250c3e0219b78bd0de22e96f9a"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 12,
+            "page": 2,
+            "table": 1,
+            "row": 2,
+            "minuteRaw": "71",
+            "side": "home",
+            "player": 7,
+            "rawTextSha256": "b09d7c00814a5a7c8a6255c0a02b097669c7e47d12d767ba4ff12ac757005f97"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 13,
+            "page": 2,
+            "table": 1,
+            "row": 3,
+            "minuteRaw": "76",
+            "side": "away",
+            "player": 21,
+            "rawTextSha256": "2fcc2776cabff35c792f50c74a73428aebcc780be23e94c201fbcb70dce7a795"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 14,
+            "page": 2,
+            "table": 1,
+            "row": 4,
+            "minuteRaw": "76",
+            "side": "away",
+            "player": 14,
+            "rawTextSha256": "5cdba492c6d14c0912d58accdd0292a44312f3985044e6f5604af614e9d07b3f"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 15,
+            "page": 2,
+            "table": 1,
+            "row": 5,
+            "minuteRaw": "76",
+            "side": "away",
+            "player": 6,
+            "rawTextSha256": "aa3cbd7d36be843269bd1fcca485d45e0ba6fd5d79f1736635521e498f763c18"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 16,
+            "page": 2,
+            "table": 1,
+            "row": 6,
+            "minuteRaw": "76",
+            "side": "away",
+            "player": 66,
+            "rawTextSha256": "79bffa52e016f1f8b120ead86488af9f5bf9af41f1261c019748ca56dc7b6b81"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 17,
+            "page": 2,
+            "table": 1,
+            "row": 7,
+            "minuteRaw": "77",
+            "side": "away",
+            "player": 6,
+            "rawTextSha256": "809ed36ac90608d26ad22ad5fca403a07d0b6ce6daff3941800016bb5f768b21"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 18,
+            "page": 2,
+            "table": 1,
+            "row": 8,
+            "minuteRaw": "81",
+            "side": "home",
+            "player": 14,
+            "rawTextSha256": "c3d864dc5d0862627e34fdb1406e95457f6d64e7a58fd14bc653ce5cf2e9c261"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 19,
+            "page": 2,
+            "table": 1,
+            "row": 9,
+            "minuteRaw": "85",
+            "side": "away",
+            "player": 21,
+            "rawTextSha256": "7afbccd5b481b603c0bd5f9c4ed7ccbf74a89f0aa2423d17d97b4dab6267f75a"
+          },
+          "kind": "penalty_goal",
+          "evidence": "Football glyph at 85 minutes for Mohamed Essameldin Abouelella Sabe (#21, away); player summary explicitly marks 85' (P). Counts once as a penalty goal."
+        },
+        {
+          "locator": {
+            "order": 20,
+            "page": 2,
+            "table": 1,
+            "row": 10,
+            "minuteRaw": "86",
+            "side": "home",
+            "player": 28,
+            "rawTextSha256": "311fd7ad12572178458caffd5dc1c61fb873d6ff2680247a13090546a0aa2a31"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 21,
+            "page": 2,
+            "table": 1,
+            "row": 11,
+            "minuteRaw": "86",
+            "side": "home",
+            "player": 13,
+            "rawTextSha256": "9b3c5eb3c170aab4856d36fe675aa5b9f5981c535122bfb76825632f8d1923d8"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 22,
+            "page": 2,
+            "table": 1,
+            "row": 12,
+            "minuteRaw": "86",
+            "side": "home",
+            "player": 32,
+            "rawTextSha256": "7b41845ca0351661c91d39a3d2af5ca9e27c07720f7f31b018481f70dcd02ae2"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 23,
+            "page": 2,
+            "table": 1,
+            "row": 13,
+            "minuteRaw": "86",
+            "side": "home",
+            "player": 6,
+            "rawTextSha256": "a727a1d31960ad421ec6bc5d039defc140cce2bc5368d2297cc041267ac373ee"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        },
+        {
+          "locator": {
+            "order": 24,
+            "page": 2,
+            "table": 1,
+            "row": 14,
+            "minuteRaw": "87",
+            "side": "away",
+            "player": 21,
+            "rawTextSha256": "f7e0080b687871c40d9aa84f76fee21b58fee34a2bdfa084f3c8a840128826d1"
+          },
+          "kind": "yellow",
+          "evidence": "Yellow rectangular card visually inspected in this event row."
+        },
+        {
+          "locator": {
+            "order": 25,
+            "page": 2,
+            "table": 1,
+            "row": 15,
+            "minuteRaw": "90+2",
+            "side": "away",
+            "player": 22,
+            "rawTextSha256": "bea2ad1a082523493f665fa1357d8264511b7f6faf56b84bc63dcea162fc4532"
+          },
+          "kind": "on",
+          "evidence": "Blue upward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute downward chevron."
+        },
+        {
+          "locator": {
+            "order": 26,
+            "page": 2,
+            "table": 1,
+            "row": 16,
+            "minuteRaw": "90+2",
+            "side": "away",
+            "player": 17,
+            "rawTextSha256": "c71b88fa1fe66264a630dd80452439b2c21e582b7362c0cc0779f49b8a203be8"
+          },
+          "kind": "off",
+          "evidence": "Red downward chevron visually inspected in this event row; paired only with the adjacent same-side, same-minute upward chevron."
+        }
+      ]
+    }
+  ]
+}

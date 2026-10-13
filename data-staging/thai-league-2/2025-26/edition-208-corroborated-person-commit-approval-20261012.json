@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "status": "OWNER_APPROVED_VALIDATION_PERSON_COMMIT",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "recordedAt": "2026-10-11T20:21:15.000Z",
+  "recordedAtMeaning": "Agent recording time, not user message timestamp",
+  "userReply": "ลุยต่อได้ครับผม",
+  "requestAccepted": "Permanently commit the rehearsed 60 people / 310 rows on validation only, then independently read back every row. No production or publication.",
+  "authorizedAction": "COMMIT_EXACT_REHEARSED_PERSON_BATCH",
+  "proposalSha256": "c7b59055658f76d61624bb5ee5c8cdf4da9701c6424d1cbc0f3a1e40ca3ffcde",
+  "proposalPath": "data-staging/thai-league-2/2025-26/edition-208-corroborated-person-write-proposal-v2-20261012.json",
+  "rehearsalReceiptSha256": "8bda02b0986f72b60284e70984254a580a6334f51f62ad02142b067c1ecf2fb0",
+  "insertCounts": {
+    "sourceRecords": 5,
+    "sourcePolicies": 5,
+    "people": 60,
+    "observations": 120,
+    "facts": 120
+  },
+  "insertedRows": 310,
+  "updatedRows": 0,
+  "deletedRows": 0,
+  "canPublish": false,
+  "excluded": [
+    "production",
+    "schema/auth/RLS changes",
+    "membership",
+    "event selection bindings",
+    "report/performance publication",
+    "scheduler",
+    "UI changes"
+  ],
+  "retainedLimitations": [
+    "Two different match documents from the same publisher, not provider-player ID evidence.",
+    "Four distinct-source people retain two explicit same-DOB collision dispositions.",
+    "Ten missing pairs and one Patcharapol spelling hold remain unresolved.",
+    "Three source-policy pairs are reused unchanged; v2 maps officialName correctly and preserves all v1 IDs and values."
+  ]
+}

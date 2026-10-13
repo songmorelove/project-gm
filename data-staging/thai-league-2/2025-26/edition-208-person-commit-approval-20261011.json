@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "status": "OWNER_APPROVED_VALIDATION_PERSON_COMMIT",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "projectName": "project-gm-validation",
+  "recordedAt": "2026-10-11T08:57:01.000Z",
+  "recordedAtMeaning": "Agent recording time, not the original user-message timestamp.",
+  "userResponse": "ลุยต่อครับผม",
+  "approvalContext": "Continue after the explicit request to permanently commit the same rehearsed 311 rows to validation only. No production or web publication.",
+  "authorizedAction": "COMMIT_EXACT_REHEARSED_PERSON_BATCH",
+  "proposalSha256": "f790f3ea373a2ef22bbd5b152be88b2993ab18771d4c680dc82f6af5095fad9e",
+  "rehearsalReceiptSha256": "688215c1dc0702452bfa2ca146c5030cbf7f3a9d0392c3b4843fb114832704dc",
+  "insertCounts": {
+    "sourceRecords": 13,
+    "sourcePolicies": 13,
+    "people": 57,
+    "observations": 114,
+    "facts": 114
+  },
+  "insertedRows": 311,
+  "updatedRows": 0,
+  "deletedRows": 0,
+  "canPublish": false,
+  "excluded": [
+    "production",
+    "audiences",
+    "schema/auth/RLS",
+    "memberships",
+    "event-selection bindings",
+    "performances",
+    "UI/runtime",
+    "scheduler"
+  ],
+  "retryPolicy": "Reconcile live state after any unknown outcome; never retry the write blindly."
+}

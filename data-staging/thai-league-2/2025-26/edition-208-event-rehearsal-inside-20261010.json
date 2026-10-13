@@ -1,0 +1,95 @@
+{
+  "status": "IN_TRANSACTION_EVENT_CHECKS_PASSED_NOT_COMMITTED",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "exactDelta": true,
+  "observedAt": "2026-10-10T07:46:52.959Z",
+  "planSha256": "6ce8e204dcc898b7aa7889402c4a8c14396266028f8064c9e56ec0f74f61ccdd",
+  "preflightAt": "2026-10-10T07:45:25.547Z",
+  "insertedRows": 6,
+  "tentativeRows": {
+    "events": [
+      {
+        "id": "EVT_PIPE03_TL208_37039",
+        "published": true,
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "away_club_id": "CLB_ENG008_015",
+        "home_club_id": "CLB_ENG008_007",
+        "evidence_sha256": "f64bb0a95dd2b906a00d9c7aaed63153c81f49207fc9fc1279f7391e5b5d0ea5",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010",
+        "provider_event_key": "37039",
+        "provider_namespace": "thaileague"
+      },
+      {
+        "id": "EVT_PIPE03_TL208_37038",
+        "published": true,
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "away_club_id": "CLB_PIPE03_TRAT",
+        "home_club_id": "CLB_ENG013_064",
+        "evidence_sha256": "391ec7550e997717a14acdfc9904855a99fe833835b1529824959fa7316eddcb",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010",
+        "provider_event_key": "37038",
+        "provider_namespace": "thaileague"
+      },
+      {
+        "id": "EVT_PIPE03_TL208_37037",
+        "published": true,
+        "edition_id": "CPS_PIPE03_T2_2025_26",
+        "away_club_id": "CLB_ENG013_007",
+        "home_club_id": "CLB_ENG008_009",
+        "evidence_sha256": "d4acd9a22295499103b55024838e529a7ddfca50782f59704493080aecd4639d",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010",
+        "provider_event_key": "37037",
+        "provider_namespace": "thaileague"
+      }
+    ],
+    "eventRevisions": [
+      {
+        "status": "FINISHED",
+        "event_id": "EVT_PIPE03_TL208_37039",
+        "revision": 1,
+        "published": true,
+        "away_score": 4,
+        "created_at": "2026-10-10T07:45:25.547Z",
+        "home_score": 3,
+        "kickoff_at": null,
+        "local_date": "2026-04-25",
+        "venue_name": "Insee Chantarasatit Stadium",
+        "content_sha256": "9a02c1c7a0a4c2ea690734fedfd5a4c99c81b4784016f94fc719c86483a61afb",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010"
+      },
+      {
+        "status": "FINISHED",
+        "event_id": "EVT_PIPE03_TL208_37038",
+        "revision": 1,
+        "published": true,
+        "away_score": 1,
+        "created_at": "2026-10-10T07:45:25.547Z",
+        "home_score": 1,
+        "kickoff_at": null,
+        "local_date": "2026-04-25",
+        "venue_name": "Chalerm Phrakiat Bang Mod Stadium",
+        "content_sha256": "dde45491a000a3187335f7130018df7966ce11a1bce463cecae0c1ad115fd8b0",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010"
+      },
+      {
+        "status": "FINISHED",
+        "event_id": "EVT_PIPE03_TL208_37037",
+        "revision": 1,
+        "published": true,
+        "away_score": 3,
+        "created_at": "2026-10-10T07:45:25.547Z",
+        "home_score": 3,
+        "kickoff_at": null,
+        "local_date": "2026-04-25",
+        "venue_name": "Pitchaya Stadium",
+        "content_sha256": "0cc3c474e34c73309087c9f80f3e2ff85626f42270bf115a56c586d32614e727",
+        "review_reference": "PIPE03_E208_EVENT_CROSSWALK_20261010"
+      }
+    ]
+  },
+  "preflightSha256": "ce39a3988a884ab61464a7e2fda0823fe794d06ca719db913a77b4a6fff72f4d",
+  "schemaUnchanged": true,
+  "constraintsForced": true,
+  "protectedUnchanged": true,
+  "foundationUnchanged": true
+}

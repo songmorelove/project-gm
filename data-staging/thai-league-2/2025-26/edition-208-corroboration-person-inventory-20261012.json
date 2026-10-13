@@ -1,0 +1,3252 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_CROSS_SEASON_PERSON_INVENTORY",
+  "projectId": "fkfzuvuiqlvioamcnyqe",
+  "projectName": "project-gm-validation",
+  "canImport": false,
+  "databaseWrites": 0,
+  "query": {
+    "path": "validation/pipe03-cross-season-person-inventory-read.sql",
+    "sha256": "7fca99a06c3457add2568e2f5d8a85c9f55280e850ee34994dbe3cd38d4bccdd"
+  },
+  "people": [
+    {
+      "id": "PLY_000001",
+      "name": "Anipong Kijkam",
+      "full_name": "Anipong Kijkam",
+      "date_of_birth": "1999-09-06"
+    },
+    {
+      "id": "PLY_000002",
+      "name": "Chawin Chumthong",
+      "full_name": "Chawin Chumthong",
+      "date_of_birth": "2009-01-16"
+    },
+    {
+      "id": "PLY_000003",
+      "name": "Suriya Mahasarn",
+      "full_name": "Suriya Mahasarn",
+      "date_of_birth": "2006-10-17"
+    },
+    {
+      "id": "PLY_000004",
+      "name": "Thanachai Nathanakool",
+      "full_name": "Thanachai Nathanakool",
+      "date_of_birth": "2003-01-19"
+    },
+    {
+      "id": "PLY_000005",
+      "name": "Jeferson Sousa",
+      "full_name": "Jeferson Sousa",
+      "date_of_birth": "1995-11-24"
+    },
+    {
+      "id": "PLY_000006",
+      "name": "Anaphat Nakngam",
+      "full_name": "Anaphat Nakngam",
+      "date_of_birth": "2004-07-09"
+    },
+    {
+      "id": "PLY_000007",
+      "name": "Kittisak Dangsakul",
+      "full_name": "Kittisak Dangsakul",
+      "date_of_birth": "2005-10-14"
+    },
+    {
+      "id": "PLY_000008",
+      "name": "Thanakon Sathanpong",
+      "full_name": "Thanakon Sathanpong",
+      "date_of_birth": "1998-06-12"
+    },
+    {
+      "id": "PLY_000009",
+      "name": "Worabhop Pongsuwan",
+      "full_name": "Worabhop Pongsuwan",
+      "date_of_birth": "1997-02-23"
+    },
+    {
+      "id": "PLY_000010",
+      "name": "Thanakorn Singkhokkruad",
+      "full_name": "Thanakorn Singkhokkruad",
+      "date_of_birth": "2003-02-24"
+    },
+    {
+      "id": "PLY_000011",
+      "name": "Saphon Noiwong",
+      "full_name": "Saphon Noiwong",
+      "date_of_birth": "2005-09-07"
+    },
+    {
+      "id": "PLY_000012",
+      "name": "Eakaphat Jaenooduang",
+      "full_name": "Eakaphat Jaenooduang",
+      "date_of_birth": "2006-04-09"
+    },
+    {
+      "id": "PLY_000013",
+      "name": "Patcharapol Inthanee",
+      "full_name": "Patcharapol Inthanee",
+      "date_of_birth": "1998-10-12"
+    },
+    {
+      "id": "PLY_000014",
+      "name": "Apichorn Kraiyawong",
+      "full_name": "Apichorn Kraiyawong",
+      "date_of_birth": "2004-04-03"
+    },
+    {
+      "id": "PLY_000015",
+      "name": "Hemmaras Phummarin",
+      "full_name": "Hemmaras Phummarin",
+      "date_of_birth": null
+    },
+    {
+      "id": "PLY_000016",
+      "name": "Dechrit Chotichutipaisan",
+      "full_name": "Dechrit Chotichutipaisan",
+      "date_of_birth": null
+    },
+    {
+      "id": "PLY_000017",
+      "name": "Sattawas Leela",
+      "full_name": "Sattawas Leela",
+      "date_of_birth": "2003-02-17"
+    },
+    {
+      "id": "PLY_000018",
+      "name": "Theerapat Kaewphung",
+      "full_name": "Theerapat Kaewphung",
+      "date_of_birth": "2000-12-26"
+    },
+    {
+      "id": "PLY_000019",
+      "name": "Nakarin Woochueku",
+      "full_name": "Nakarin Woochueku",
+      "date_of_birth": "2005-04-14"
+    },
+    {
+      "id": "PLY_000020",
+      "name": "Issamaain Yaprajan",
+      "full_name": "Issamaain Yaprajan",
+      "date_of_birth": null
+    },
+    {
+      "id": "PLY_000021",
+      "name": "Jirattikan Vapilai",
+      "full_name": "Jirattikan Vapilai",
+      "date_of_birth": "1997-11-23"
+    },
+    {
+      "id": "PLY_000022",
+      "name": "Apidet Janngam",
+      "full_name": "Apidet Janngam",
+      "date_of_birth": "2002-03-10"
+    },
+    {
+      "id": "PLY_000023",
+      "name": "Siam Yapp",
+      "full_name": "Siam Yapp",
+      "date_of_birth": "2004-05-27"
+    },
+    {
+      "id": "PLY_000024",
+      "name": "Kei Sano",
+      "full_name": "Kei Sano",
+      "date_of_birth": "1992-04-03"
+    },
+    {
+      "id": "PLY_000025",
+      "name": "Sirawat Kaewmaneewan",
+      "full_name": "Sirawat Kaewmaneewan",
+      "date_of_birth": "2005-11-03"
+    },
+    {
+      "id": "PLY_000026",
+      "name": "Pedro Henrique",
+      "full_name": "Pedro Henrique",
+      "date_of_birth": "1992-01-17"
+    },
+    {
+      "id": "PLY_000027",
+      "name": "Valdo",
+      "full_name": "Valdo",
+      "date_of_birth": "1988-02-08"
+    },
+    {
+      "id": "PLY_000028",
+      "name": "Washington Brandao",
+      "full_name": "Washington Brandao",
+      "date_of_birth": "1990-08-18"
+    },
+    {
+      "id": "PLY_000029",
+      "name": "Khemachart Sukto",
+      "full_name": "Khemachart Sukto",
+      "date_of_birth": null
+    },
+    {
+      "id": "PLY_000030",
+      "name": "Thanakrit Tondee",
+      "full_name": "Thanakrit Tondee",
+      "date_of_birth": "2007-11-02"
+    },
+    {
+      "id": "PLY_000031",
+      "name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+      "full_name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+      "date_of_birth": "1990-12-09"
+    },
+    {
+      "id": "PLY_000032",
+      "name": "MERITAN SHABANI",
+      "full_name": "MERITAN SHABANI",
+      "date_of_birth": "1999-03-15"
+    },
+    {
+      "id": "PLY_000033",
+      "name": "TIAGO OLIVEIRA DE SOUZA",
+      "full_name": "TIAGO OLIVEIRA DE SOUZA",
+      "date_of_birth": "1988-02-05"
+    },
+    {
+      "id": "PLY_000034",
+      "name": "ANDRE LUIS LEITE",
+      "full_name": "ANDRE LUIS LEITE",
+      "date_of_birth": "1986-02-19"
+    },
+    {
+      "id": "PLY_000035",
+      "name": "KENTO NAGASAKI",
+      "full_name": "KENTO NAGASAKI",
+      "date_of_birth": "1990-06-05"
+    },
+    {
+      "id": "PLY_000036",
+      "name": "KAINA NUNES DA SILVA AMARANTE",
+      "full_name": "KAINA NUNES DA SILVA AMARANTE",
+      "date_of_birth": "1997-05-31"
+    },
+    {
+      "id": "PLY_000037",
+      "name": "TAKU ITO",
+      "full_name": "TAKU ITO",
+      "date_of_birth": "1993-10-08"
+    },
+    {
+      "id": "PLY_000038",
+      "name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+      "full_name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+      "date_of_birth": "1995-10-26"
+    },
+    {
+      "id": "PLY_000039",
+      "name": "VARUTH WONGSOMSAK",
+      "full_name": "VARUTH WONGSOMSAK",
+      "date_of_birth": "1999-06-23"
+    },
+    {
+      "id": "PLY_000040",
+      "name": "YOTSAKORN NATTHASIT",
+      "full_name": "YOTSAKORN NATTHASIT",
+      "date_of_birth": "2004-05-29"
+    },
+    {
+      "id": "PLY_000041",
+      "name": "KARN JORATES",
+      "full_name": "KARN JORATES",
+      "date_of_birth": "1997-01-09"
+    },
+    {
+      "id": "PLY_000042",
+      "name": "RATTAPONG PROMLA",
+      "full_name": "RATTAPONG PROMLA",
+      "date_of_birth": "2006-06-03"
+    },
+    {
+      "id": "PLY_000043",
+      "name": "NOPPANON KOTCHPALAYUK",
+      "full_name": "NOPPANON KOTCHPALAYUK",
+      "date_of_birth": "1991-08-02"
+    },
+    {
+      "id": "PLY_000044",
+      "name": "SOMKID CHAMNARNSILP",
+      "full_name": "SOMKID CHAMNARNSILP",
+      "date_of_birth": "1993-01-07"
+    },
+    {
+      "id": "PLY_000045",
+      "name": "NARONGRIT BOONSUK",
+      "full_name": "NARONGRIT BOONSUK",
+      "date_of_birth": "1992-06-04"
+    },
+    {
+      "id": "PLY_000046",
+      "name": "SUPRAVEE MIPRATHANG",
+      "full_name": "SUPRAVEE MIPRATHANG",
+      "date_of_birth": "1996-07-19"
+    },
+    {
+      "id": "PLY_000047",
+      "name": "PHARANYU UPALA",
+      "full_name": "PHARANYU UPALA",
+      "date_of_birth": "1991-06-19"
+    },
+    {
+      "id": "PLY_000048",
+      "name": "KRITHAWU SODACHAN",
+      "full_name": "KRITHAWU SODACHAN",
+      "date_of_birth": "2006-09-18"
+    },
+    {
+      "id": "PLY_000049",
+      "name": "GORAWIT WONGKRAI",
+      "full_name": "GORAWIT WONGKRAI",
+      "date_of_birth": "2004-12-27"
+    },
+    {
+      "id": "PLY_000050",
+      "name": "THITIKIT SAMERJAI",
+      "full_name": "THITIKIT SAMERJAI",
+      "date_of_birth": "2001-11-28"
+    },
+    {
+      "id": "PLY_000051",
+      "name": "JIRAPONG PUNGVIRAVONG",
+      "full_name": "JIRAPONG PUNGVIRAVONG",
+      "date_of_birth": "2006-09-20"
+    },
+    {
+      "id": "PLY_000052",
+      "name": "THAMMAYUT RAKBUN",
+      "full_name": "THAMMAYUT RAKBUN",
+      "date_of_birth": "1997-03-07"
+    },
+    {
+      "id": "PLY_000053",
+      "name": "JONAH NATAN DUCHOWNY",
+      "full_name": "JONAH NATAN DUCHOWNY",
+      "date_of_birth": "2005-06-02"
+    },
+    {
+      "id": "PLY_000054",
+      "name": "NAVAPAN THIANCHAI",
+      "full_name": "NAVAPAN THIANCHAI",
+      "date_of_birth": "2003-01-27"
+    },
+    {
+      "id": "PLY_000055",
+      "name": "TANED BENYAPAD",
+      "full_name": "TANED BENYAPAD",
+      "date_of_birth": "1986-01-19"
+    },
+    {
+      "id": "PLY_000056",
+      "name": "CHANOTHAI KONGMENG",
+      "full_name": "CHANOTHAI KONGMENG",
+      "date_of_birth": "2006-03-07"
+    },
+    {
+      "id": "PLY_000057",
+      "name": "APHIWAT HANCHAI",
+      "full_name": "APHIWAT HANCHAI",
+      "date_of_birth": "1999-03-01"
+    },
+    {
+      "id": "PLY_000058",
+      "name": "THANAKORN JAIPET",
+      "full_name": "THANAKORN JAIPET",
+      "date_of_birth": "1999-06-23"
+    },
+    {
+      "id": "PLY_000059",
+      "name": "DECHA MOOHUMMARD",
+      "full_name": "DECHA MOOHUMMARD",
+      "date_of_birth": "1997-12-11"
+    },
+    {
+      "id": "PLY_000060",
+      "name": "PONGSIL TANA",
+      "full_name": "PONGSIL TANA",
+      "date_of_birth": "1992-08-27"
+    },
+    {
+      "id": "PLY_000061",
+      "name": "PONGSAKORN TAKUM",
+      "full_name": "PONGSAKORN TAKUM",
+      "date_of_birth": "1992-08-20"
+    },
+    {
+      "id": "PLY_000062",
+      "name": "NIPHITPON HADCHAN",
+      "full_name": "NIPHITPON HADCHAN",
+      "date_of_birth": "2002-01-29"
+    },
+    {
+      "id": "PLY_000063",
+      "name": "EKKALARP HANPANICHKIJ",
+      "full_name": "EKKALARP HANPANICHKIJ",
+      "date_of_birth": "1995-04-24"
+    },
+    {
+      "id": "PLY_000064",
+      "name": "CHAIYASIT POPOON",
+      "full_name": "CHAIYASIT POPOON",
+      "date_of_birth": "2006-09-03"
+    },
+    {
+      "id": "PLY_000065",
+      "name": "KIADTIPHON UDOM",
+      "full_name": "KIADTIPHON UDOM",
+      "date_of_birth": "2000-06-26"
+    },
+    {
+      "id": "PLY_000066",
+      "name": "CHATTARIN PATEETIN",
+      "full_name": "CHATTARIN PATEETIN",
+      "date_of_birth": "2001-01-29"
+    },
+    {
+      "id": "PLY_000067",
+      "name": "WARUTH BUNSUK",
+      "full_name": "WARUTH BUNSUK",
+      "date_of_birth": "1997-08-23"
+    },
+    {
+      "id": "PLY_000068",
+      "name": "ARTIT PHIRABAN",
+      "full_name": "ARTIT PHIRABAN",
+      "date_of_birth": "1992-03-01"
+    },
+    {
+      "id": "PLY_000069",
+      "name": "SIWAKORN SANGWONG",
+      "full_name": "SIWAKORN SANGWONG",
+      "date_of_birth": "1997-02-06"
+    },
+    {
+      "id": "PLY_000070",
+      "name": "JETNIPIT POMPA",
+      "full_name": "JETNIPIT POMPA",
+      "date_of_birth": "2006-01-06"
+    },
+    {
+      "id": "PLY_000071",
+      "name": "ARTIT PROMKUN",
+      "full_name": "ARTIT PROMKUN",
+      "date_of_birth": "1995-05-07"
+    },
+    {
+      "id": "PLY_000072",
+      "name": "AMNART PAMORNPRASERT",
+      "full_name": "AMNART PAMORNPRASERT",
+      "date_of_birth": "1996-02-16"
+    },
+    {
+      "id": "PLY_000073",
+      "name": "ADISAK NARATTHO",
+      "full_name": "ADISAK NARATTHO",
+      "date_of_birth": "1998-09-04"
+    },
+    {
+      "id": "PLY_000074",
+      "name": "TAKDANAI KLOMKLIENG",
+      "full_name": "TAKDANAI KLOMKLIENG",
+      "date_of_birth": "1997-08-03"
+    },
+    {
+      "id": "PLY_000075",
+      "name": "Kittisak Phutchan",
+      "full_name": "Kittisak Phutchan",
+      "date_of_birth": "2001-02-02"
+    },
+    {
+      "id": "PLY_000076",
+      "name": "MINGUK SEO",
+      "full_name": "MINGUK SEO",
+      "date_of_birth": "2003-12-19"
+    },
+    {
+      "id": "PLY_000077",
+      "name": "KANTAPONG BANDASAK",
+      "full_name": "KANTAPONG BANDASAK",
+      "date_of_birth": "1991-01-04"
+    },
+    {
+      "id": "PLY_000078",
+      "name": "PHUMNIWAT THUHA",
+      "full_name": "PHUMNIWAT THUHA",
+      "date_of_birth": "1994-06-13"
+    },
+    {
+      "id": "PLY_000079",
+      "name": "NATDANAI SANGTA",
+      "full_name": "NATDANAI SANGTA",
+      "date_of_birth": "2000-04-04"
+    },
+    {
+      "id": "PLY_000080",
+      "name": "POORIDET JAMES KRISTAN",
+      "full_name": "POORIDET JAMES KRISTAN",
+      "date_of_birth": "2005-05-25"
+    },
+    {
+      "id": "PLY_000081",
+      "name": "KIADTISAK NANTAVICHIANRIT",
+      "full_name": "KIADTISAK NANTAVICHIANRIT",
+      "date_of_birth": "2000-11-08"
+    },
+    {
+      "id": "PLY_000082",
+      "name": "PATTARA SOIMALAI",
+      "full_name": "PATTARA SOIMALAI",
+      "date_of_birth": "2001-08-27"
+    },
+    {
+      "id": "PLY_000083",
+      "name": "SUWIJAK MOONKEAW",
+      "full_name": "SUWIJAK MOONKEAW",
+      "date_of_birth": "2001-11-01"
+    },
+    {
+      "id": "PLY_000084",
+      "name": "WISET MONSIKANPHON",
+      "full_name": "WISET MONSIKANPHON",
+      "date_of_birth": "2002-10-06"
+    },
+    {
+      "id": "PLY_000085",
+      "name": "THANATHORN NAMCHAN",
+      "full_name": "THANATHORN NAMCHAN",
+      "date_of_birth": "2001-09-23"
+    },
+    {
+      "id": "PLY_000086",
+      "name": "chonnaphat wongkham",
+      "full_name": "chonnaphat wongkham",
+      "date_of_birth": "2004-08-06"
+    },
+    {
+      "id": "PLY_000087",
+      "name": "KRITAPAT VICHAIDIT",
+      "full_name": "KRITAPAT VICHAIDIT",
+      "date_of_birth": "2002-05-03"
+    },
+    {
+      "id": "PLY_000088",
+      "name": "CHATCHON JAIRANGSEE",
+      "full_name": "CHATCHON JAIRANGSEE",
+      "date_of_birth": "1995-05-19"
+    },
+    {
+      "id": "PLY_000089",
+      "name": "JAKREE PANKAM",
+      "full_name": "JAKREE PANKAM",
+      "date_of_birth": "1992-04-06"
+    },
+    {
+      "id": "PLY_000090",
+      "name": "WOOGEUN JEONG",
+      "full_name": "WOOGEUN JEONG",
+      "date_of_birth": "1991-03-01"
+    },
+    {
+      "id": "PLY_000091",
+      "name": "ATHASET THONGNAK",
+      "full_name": "ATHASET THONGNAK",
+      "date_of_birth": "2005-12-22"
+    },
+    {
+      "id": "PLY_000092",
+      "name": "WORAWUT NOISRI",
+      "full_name": "WORAWUT NOISRI",
+      "date_of_birth": "2005-02-16"
+    },
+    {
+      "id": "PLY_000093",
+      "name": "JESSADAKORN NOYSRI",
+      "full_name": "JESSADAKORN NOYSRI",
+      "date_of_birth": "1999-07-18"
+    },
+    {
+      "id": "PLY_000094",
+      "name": "SIWAT RAWANGPA",
+      "full_name": "SIWAT RAWANGPA",
+      "date_of_birth": "2001-08-30"
+    },
+    {
+      "id": "PLY_000095",
+      "name": "WORACHAI JAOPRAKAM",
+      "full_name": "WORACHAI JAOPRAKAM",
+      "date_of_birth": "2000-07-28"
+    },
+    {
+      "id": "PLY_000096",
+      "name": "CHONMAPOOM CHUPAYAKKA",
+      "full_name": "CHONMAPOOM CHUPAYAKKA",
+      "date_of_birth": "2006-11-05"
+    },
+    {
+      "id": "PLY_000097",
+      "name": "ARUCHA DUANGDAO",
+      "full_name": "ARUCHA DUANGDAO",
+      "date_of_birth": "2004-08-12"
+    },
+    {
+      "id": "PLY_000098",
+      "name": "Teeradon Poonsawat",
+      "full_name": "Teeradon Poonsawat",
+      "date_of_birth": "2006-05-23"
+    },
+    {
+      "id": "PLY_000099",
+      "name": "CHANAKORN KONGSOUBCHAT",
+      "full_name": "CHANAKORN KONGSOUBCHAT",
+      "date_of_birth": "2005-09-30"
+    },
+    {
+      "id": "PLY_000100",
+      "name": "JAEYONG LEE",
+      "full_name": "JAEYONG LEE",
+      "date_of_birth": "2001-12-05"
+    },
+    {
+      "id": "PLY_000101",
+      "name": "NATTHAWAT THOBANSONG",
+      "full_name": "NATTHAWAT THOBANSONG",
+      "date_of_birth": "1998-04-22"
+    },
+    {
+      "id": "PLY_000102",
+      "name": "PAKAPOL BOONCHUAY",
+      "full_name": "PAKAPOL BOONCHUAY",
+      "date_of_birth": "2003-08-20"
+    },
+    {
+      "id": "PLY_000103",
+      "name": "CHAYAPOL SUPMA",
+      "full_name": "CHAYAPOL SUPMA",
+      "date_of_birth": "1998-06-15"
+    },
+    {
+      "id": "PLY_000104",
+      "name": "THEPPITAK PHOLJUANG",
+      "full_name": "THEPPITAK PHOLJUANG",
+      "date_of_birth": "1998-07-30"
+    },
+    {
+      "id": "PLY_000105",
+      "name": "NATTAPONG HAMONTREE",
+      "full_name": "NATTAPONG HAMONTREE",
+      "date_of_birth": "2005-10-13"
+    },
+    {
+      "id": "PLY_000106",
+      "name": "SIRAWUT KENGNOK",
+      "full_name": "SIRAWUT KENGNOK",
+      "date_of_birth": "2000-05-25"
+    },
+    {
+      "id": "PLY_000107",
+      "name": "NATTAWAT WONGSRI",
+      "full_name": "NATTAWAT WONGSRI",
+      "date_of_birth": "1994-07-20"
+    },
+    {
+      "id": "PLY_000108",
+      "name": "THANAWAT UEATHANAPHAISARN",
+      "full_name": "THANAWAT UEATHANAPHAISARN",
+      "date_of_birth": "2000-03-14"
+    },
+    {
+      "id": "PLY_000109",
+      "name": "ATA JESSE INIA",
+      "full_name": "ATA JESSE INIA",
+      "date_of_birth": "2000-04-25"
+    },
+    {
+      "id": "PLY_000110",
+      "name": "CHATCHAI NANTHAWICHIANRIT",
+      "full_name": "CHATCHAI NANTHAWICHIANRIT",
+      "date_of_birth": "1994-07-27"
+    },
+    {
+      "id": "PLY_000111",
+      "name": "PHITCHANON CHANLUNG",
+      "full_name": "PHITCHANON CHANLUNG",
+      "date_of_birth": "1997-04-07"
+    },
+    {
+      "id": "PLY_000112",
+      "name": "PHONGSAKON TRISAT",
+      "full_name": "PHONGSAKON TRISAT",
+      "date_of_birth": "2001-03-19"
+    },
+    {
+      "id": "PLY_000113",
+      "name": "THANAYUT JITTABUD",
+      "full_name": "THANAYUT JITTABUD",
+      "date_of_birth": "1999-02-11"
+    },
+    {
+      "id": "PLY_000114",
+      "name": "ALEX MERMOZ DJATCHE NANDJE",
+      "full_name": "ALEX MERMOZ DJATCHE NANDJE",
+      "date_of_birth": "2003-11-03"
+    },
+    {
+      "id": "PLY_000115",
+      "name": "THANAWUT PHOCHAI",
+      "full_name": "THANAWUT PHOCHAI",
+      "date_of_birth": "2005-12-02"
+    },
+    {
+      "id": "PLY_000116",
+      "name": "JAKKRAWUT SONGMA",
+      "full_name": "JAKKRAWUT SONGMA",
+      "date_of_birth": "1996-01-13"
+    },
+    {
+      "id": "PLY_000117",
+      "name": "JAKKRIT SONGMA",
+      "full_name": "JAKKRIT SONGMA",
+      "date_of_birth": "1996-01-13"
+    },
+    {
+      "id": "PLY_000118",
+      "name": "KITTISAK MOOSAWAT",
+      "full_name": "KITTISAK MOOSAWAT",
+      "date_of_birth": "1989-01-18"
+    },
+    {
+      "id": "PLY_000119",
+      "name": "APISIT SAENSEEKHAMMUAN",
+      "full_name": "APISIT SAENSEEKHAMMUAN",
+      "date_of_birth": "2002-10-11"
+    },
+    {
+      "id": "PLY_000120",
+      "name": "PATTARATRON BURANSUK",
+      "full_name": "PATTARATRON BURANSUK",
+      "date_of_birth": "2007-10-24"
+    },
+    {
+      "id": "PLY_000121",
+      "name": "CAIO RODRIGUES DA CRUZ",
+      "full_name": "CAIO RODRIGUES DA CRUZ",
+      "date_of_birth": "1994-02-19"
+    },
+    {
+      "id": "PLY_000122",
+      "name": "THIANCHAI CHANTRA",
+      "full_name": "THIANCHAI CHANTRA",
+      "date_of_birth": "2003-07-06"
+    },
+    {
+      "id": "PLY_000123",
+      "name": "PANTAKAN KASEMKULWIRAI",
+      "full_name": "PANTAKAN KASEMKULWIRAI",
+      "date_of_birth": "1997-08-13"
+    },
+    {
+      "id": "PLY_000124",
+      "name": "PHANTHAKAN ARTSOMBUN",
+      "full_name": "PHANTHAKAN ARTSOMBUN",
+      "date_of_birth": "2004-07-15"
+    },
+    {
+      "id": "PLY_000125",
+      "name": "ADISAK WAENLOR",
+      "full_name": "ADISAK WAENLOR",
+      "date_of_birth": "1994-02-07"
+    },
+    {
+      "id": "PLY_000126",
+      "name": "PAKORN SEEKAEWNIT",
+      "full_name": "PAKORN SEEKAEWNIT",
+      "date_of_birth": "2002-07-26"
+    },
+    {
+      "id": "PLY_000127",
+      "name": "TEERAPONG PALACHOM",
+      "full_name": "TEERAPONG PALACHOM",
+      "date_of_birth": "1996-11-22"
+    },
+    {
+      "id": "PLY_000128",
+      "name": "PEERANAN BAUKHAI",
+      "full_name": "PEERANAN BAUKHAI",
+      "date_of_birth": "2005-06-17"
+    },
+    {
+      "id": "PLY_000129",
+      "name": "NORRASETH LUKTHONG",
+      "full_name": "NORRASETH LUKTHONG",
+      "date_of_birth": "1994-09-06"
+    },
+    {
+      "id": "PLY_000130",
+      "name": "SUCHIN YEN-AROM",
+      "full_name": "SUCHIN YEN-AROM",
+      "date_of_birth": "1991-02-21"
+    },
+    {
+      "id": "PLY_000131",
+      "name": "REUNGYOS JANCHAICHIT",
+      "full_name": "REUNGYOS JANCHAICHIT",
+      "date_of_birth": "1997-06-23"
+    },
+    {
+      "id": "PLY_000132",
+      "name": "JARDEL CAPISTRANO",
+      "full_name": "JARDEL CAPISTRANO",
+      "date_of_birth": "1989-10-10"
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "สุริยา มหาศาล",
+      "ordinal": 0,
+      "player_id": "PLY_000003"
+    },
+    {
+      "alias": "อาณาภัทร นาคงาม",
+      "ordinal": 0,
+      "player_id": "PLY_000006"
+    },
+    {
+      "alias": "Raul",
+      "ordinal": 1,
+      "player_id": "PLY_000006"
+    },
+    {
+      "alias": "Woraphop Pongsuwan",
+      "ordinal": 0,
+      "player_id": "PLY_000009"
+    },
+    {
+      "alias": "Sphon Noiwong",
+      "ordinal": 0,
+      "player_id": "PLY_000011"
+    },
+    {
+      "alias": "สพล น้อยวงษ์",
+      "ordinal": 1,
+      "player_id": "PLY_000011"
+    },
+    {
+      "alias": "Sunday",
+      "ordinal": 0,
+      "player_id": "PLY_000012"
+    },
+    {
+      "alias": "Apichon Kraiyawong",
+      "ordinal": 0,
+      "player_id": "PLY_000014"
+    },
+    {
+      "alias": "อภิชน ไกรยะวงษ์",
+      "ordinal": 1,
+      "player_id": "PLY_000014"
+    },
+    {
+      "alias": "เดชฤทธิ์ โชติชุติไพศาล",
+      "ordinal": 0,
+      "player_id": "PLY_000016"
+    },
+    {
+      "alias": "Issamain Yaprajan",
+      "ordinal": 0,
+      "player_id": "PLY_000020"
+    },
+    {
+      "alias": "Jirattikal Vapilai",
+      "ordinal": 0,
+      "player_id": "PLY_000021"
+    },
+    {
+      "alias": "Title",
+      "ordinal": 0,
+      "player_id": "PLY_000025"
+    },
+    {
+      "alias": "ศิรวัฒน์ แก้วมณีวรรณ",
+      "ordinal": 1,
+      "player_id": "PLY_000025"
+    },
+    {
+      "alias": "Washington Brandao dos Santos",
+      "ordinal": 0,
+      "player_id": "PLY_000028"
+    },
+    {
+      "alias": "Thanakrit Thondee",
+      "ordinal": 0,
+      "player_id": "PLY_000030"
+    },
+    {
+      "alias": "ธนกฤต ทนดี",
+      "ordinal": 1,
+      "player_id": "PLY_000030"
+    }
+  ],
+  "observedAt": "2026-10-11T19:32:07Z",
+  "observations": [
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000039",
+      "state": "Verified",
+      "player_id": "PLY_000039",
+      "reference": "match35:home:1",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "VARUTH WONGSOMSAK",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000040",
+      "state": "Verified",
+      "player_id": "PLY_000040",
+      "reference": "match35:home:6",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "YOTSAKORN NATTHASIT",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000041",
+      "state": "Verified",
+      "player_id": "PLY_000041",
+      "reference": "match35:home:7",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KARN JORATES",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000042",
+      "state": "Verified",
+      "player_id": "PLY_000042",
+      "reference": "match35:home:11",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "RATTAPONG PROMLA",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000043",
+      "state": "Verified",
+      "player_id": "PLY_000043",
+      "reference": "match35:home:15",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NOPPANON KOTCHPALAYUK",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000044",
+      "state": "Verified",
+      "player_id": "PLY_000044",
+      "reference": "match35:home:23",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SOMKID CHAMNARNSILP",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000045",
+      "state": "Verified",
+      "player_id": "PLY_000045",
+      "reference": "match35:home:34",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NARONGRIT BOONSUK",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000046",
+      "state": "Verified",
+      "player_id": "PLY_000046",
+      "reference": "match35:home:39",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SUPRAVEE MIPRATHANG",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000047",
+      "state": "Verified",
+      "player_id": "PLY_000047",
+      "reference": "match35:home:4",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHARANYU UPALA",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000048",
+      "state": "Verified",
+      "player_id": "PLY_000048",
+      "reference": "match35:home:14",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KRITHAWU SODACHAN",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000049",
+      "state": "Verified",
+      "player_id": "PLY_000049",
+      "reference": "match35:home:17",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "GORAWIT WONGKRAI",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000050",
+      "state": "Verified",
+      "player_id": "PLY_000050",
+      "reference": "match35:home:19",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THITIKIT SAMERJAI",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000051",
+      "state": "Verified",
+      "player_id": "PLY_000051",
+      "reference": "match35:home:20",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JIRAPONG PUNGVIRAVONG",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000052",
+      "state": "Verified",
+      "player_id": "PLY_000052",
+      "reference": "match35:home:22",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THAMMAYUT RAKBUN",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000053",
+      "state": "Verified",
+      "player_id": "PLY_000053",
+      "reference": "match35:home:24",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JONAH NATAN DUCHOWNY",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000054",
+      "state": "Verified",
+      "player_id": "PLY_000054",
+      "reference": "match35:home:27",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NAVAPAN THIANCHAI",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000055",
+      "state": "Verified",
+      "player_id": "PLY_000055",
+      "reference": "match35:home:36",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "TANED BENYAPAD",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000056",
+      "state": "Verified",
+      "player_id": "PLY_000056",
+      "reference": "match35:home:89",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHANOTHAI KONGMENG",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000057",
+      "state": "Verified",
+      "player_id": "PLY_000057",
+      "reference": "match35:home:95",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "APHIWAT HANCHAI",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000058",
+      "state": "Verified",
+      "player_id": "PLY_000058",
+      "reference": "match35:away:5",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANAKORN JAIPET",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000059",
+      "state": "Verified",
+      "player_id": "PLY_000059",
+      "reference": "match35:away:14",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "DECHA MOOHUMMARD",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000060",
+      "state": "Verified",
+      "player_id": "PLY_000060",
+      "reference": "match35:away:22",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PONGSIL TANA",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000061",
+      "state": "Verified",
+      "player_id": "PLY_000061",
+      "reference": "match35:away:23",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PONGSAKORN TAKUM",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000062",
+      "state": "Verified",
+      "player_id": "PLY_000062",
+      "reference": "match35:away:29",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NIPHITPON HADCHAN",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000063",
+      "state": "Verified",
+      "player_id": "PLY_000063",
+      "reference": "match35:away:37",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "EKKALARP HANPANICHKIJ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000064",
+      "state": "Verified",
+      "player_id": "PLY_000064",
+      "reference": "match35:away:49",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHAIYASIT POPOON",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000065",
+      "state": "Verified",
+      "player_id": "PLY_000065",
+      "reference": "match35:away:93",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KIADTIPHON UDOM",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000066",
+      "state": "Verified",
+      "player_id": "PLY_000066",
+      "reference": "match35:away:6",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHATTARIN PATEETIN",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000067",
+      "state": "Verified",
+      "player_id": "PLY_000067",
+      "reference": "match35:away:8",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WARUTH BUNSUK",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000068",
+      "state": "Verified",
+      "player_id": "PLY_000068",
+      "reference": "match35:away:19",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ARTIT PHIRABAN",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000069",
+      "state": "Verified",
+      "player_id": "PLY_000069",
+      "reference": "match35:away:24",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SIWAKORN SANGWONG",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000070",
+      "state": "Verified",
+      "player_id": "PLY_000070",
+      "reference": "match35:away:25",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JETNIPIT POMPA",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000071",
+      "state": "Verified",
+      "player_id": "PLY_000071",
+      "reference": "match35:away:27",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ARTIT PROMKUN",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000072",
+      "state": "Verified",
+      "player_id": "PLY_000072",
+      "reference": "match35:away:28",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "AMNART PAMORNPRASERT",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000073",
+      "state": "Verified",
+      "player_id": "PLY_000073",
+      "reference": "match35:away:30",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ADISAK NARATTHO",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000074",
+      "state": "Verified",
+      "player_id": "PLY_000074",
+      "reference": "match35:away:42",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "TAKDANAI KLOMKLIENG",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_EN_PLY_000075",
+      "state": "Verified",
+      "player_id": "PLY_000075",
+      "reference": "match35:away:77",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "Kittisak Phutchan",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000039",
+      "state": "Verified",
+      "player_id": "PLY_000039",
+      "reference": "match35:home:1",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "วรุฒ วงค์สมศักดิ์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000040",
+      "state": "Verified",
+      "player_id": "PLY_000040",
+      "reference": "match35:home:6",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ยศกร นาถสิทธิ์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000041",
+      "state": "Verified",
+      "player_id": "PLY_000041",
+      "reference": "match35:home:7",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "กานต์ จรเทศ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000042",
+      "state": "Verified",
+      "player_id": "PLY_000042",
+      "reference": "match35:home:11",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "รัฐพงศ์ พรมลา",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000043",
+      "state": "Verified",
+      "player_id": "PLY_000043",
+      "reference": "match35:home:15",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "นพนนท์ คชพลายุกต์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000044",
+      "state": "Verified",
+      "player_id": "PLY_000044",
+      "reference": "match35:home:23",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "สมคิด ชํานาญศิลป์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000045",
+      "state": "Verified",
+      "player_id": "PLY_000045",
+      "reference": "match35:home:34",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "นรงฤทธิ์ บุญสุข",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000046",
+      "state": "Verified",
+      "player_id": "PLY_000046",
+      "reference": "match35:home:39",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "สุประวีณ์ มีประทัง",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000047",
+      "state": "Verified",
+      "player_id": "PLY_000047",
+      "reference": "match35:home:4",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ภรัณยู อุปละ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000048",
+      "state": "Verified",
+      "player_id": "PLY_000048",
+      "reference": "match35:home:14",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "กรีฑาวุธ โสดาจันทร์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000049",
+      "state": "Verified",
+      "player_id": "PLY_000049",
+      "reference": "match35:home:17",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "กรวิชญ์ วงไกร",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000050",
+      "state": "Verified",
+      "player_id": "PLY_000050",
+      "reference": "match35:home:19",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ฐิติกิตต์ เสมอใจ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000051",
+      "state": "Verified",
+      "player_id": "PLY_000051",
+      "reference": "match35:home:20",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "จิระพงษ์ พึ่งวีระวงศ์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000052",
+      "state": "Verified",
+      "player_id": "PLY_000052",
+      "reference": "match35:home:22",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ธรรมยุต รักบุญ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000053",
+      "state": "Verified",
+      "player_id": "PLY_000053",
+      "reference": "match35:home:24",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "โจนา นาธาร ดูโชว์นี่",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000054",
+      "state": "Verified",
+      "player_id": "PLY_000054",
+      "reference": "match35:home:27",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "นวพรรษ เทียนไชย",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000055",
+      "state": "Verified",
+      "player_id": "PLY_000055",
+      "reference": "match35:home:36",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ธเนศ เบญพาด",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000056",
+      "state": "Verified",
+      "player_id": "PLY_000056",
+      "reference": "match35:home:89",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ชโนทัย คงเหม็ง",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000057",
+      "state": "Verified",
+      "player_id": "PLY_000057",
+      "reference": "match35:home:95",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "อภิวัฒน์ หารใจ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000058",
+      "state": "Verified",
+      "player_id": "PLY_000058",
+      "reference": "match35:away:5",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ธณกร ใจเพชร",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000059",
+      "state": "Verified",
+      "player_id": "PLY_000059",
+      "reference": "match35:away:14",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "เดชา มูฮัมหมัด",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000060",
+      "state": "Verified",
+      "player_id": "PLY_000060",
+      "reference": "match35:away:22",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "พงศ์ศิลป์ ทานา",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000061",
+      "state": "Verified",
+      "player_id": "PLY_000061",
+      "reference": "match35:away:23",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "พงศกร ตาคํา",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000062",
+      "state": "Verified",
+      "player_id": "PLY_000062",
+      "reference": "match35:away:29",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "นิพิฐพนธ์ หาดจันทร์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000063",
+      "state": "Verified",
+      "player_id": "PLY_000063",
+      "reference": "match35:away:37",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "เอกลาภ หาญพานิชกิจ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000064",
+      "state": "Verified",
+      "player_id": "PLY_000064",
+      "reference": "match35:away:49",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ชัยสิทธิ์ เพาะพูล",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000065",
+      "state": "Verified",
+      "player_id": "PLY_000065",
+      "reference": "match35:away:93",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "เกียรติพล อุดม",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000066",
+      "state": "Verified",
+      "player_id": "PLY_000066",
+      "reference": "match35:away:6",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ฉัตริน พาทีทิน",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000067",
+      "state": "Verified",
+      "player_id": "PLY_000067",
+      "reference": "match35:away:8",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "วรุฒน์ บุญสุข",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000068",
+      "state": "Verified",
+      "player_id": "PLY_000068",
+      "reference": "match35:away:19",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "อาทิตย์ ภีระบรรณ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000069",
+      "state": "Verified",
+      "player_id": "PLY_000069",
+      "reference": "match35:away:24",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ศิวกร แสงวงศ์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000070",
+      "state": "Verified",
+      "player_id": "PLY_000070",
+      "reference": "match35:away:25",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "เจตนิพิฐ ป้อมภา",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000071",
+      "state": "Verified",
+      "player_id": "PLY_000071",
+      "reference": "match35:away:27",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "อาทิตย์ พรหมขันธ์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000072",
+      "state": "Verified",
+      "player_id": "PLY_000072",
+      "reference": "match35:away:28",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "อํานาจ ภมรประเสริฐ",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000073",
+      "state": "Verified",
+      "player_id": "PLY_000073",
+      "reference": "match35:away:30",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "อดิศักดิ์ นารัตน์โท",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000074",
+      "state": "Verified",
+      "player_id": "PLY_000074",
+      "reference": "match35:away:42",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ทักดนัย กลมเกลี้ยง",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_BILINGUAL_TH_PLY_000075",
+      "state": "Verified",
+      "player_id": "PLY_000075",
+      "reference": "match35:away:77",
+      "source_id": "SRC_PIPE03_MATCH35_TH_REVIEW",
+      "observed_at": "2026-09-29T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "กิตติศักดิ์ พุฒจันทร์",
+      "review_reference": "PIPE03_MATCH35_BILINGUAL_20260929; docs/PIPE03_IDENTITY_IMPORT.md; sha256 041dedf2768f13d4653d483c07be0721c46b19196604d98206cea7c06b57760f",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_0014bd155f3bd428ed960d68",
+      "state": "Verified",
+      "player_id": "PLY_000102",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",20]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PAKAPOL BOONCHUAY",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 2, row 21; proposed person PROPOSED_E208_PERSON_0014bd155f3bd428ed96; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_02a2e9bb468458ab79488f15",
+      "state": "Verified",
+      "player_id": "PLY_000128",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",77]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PEERANAN BAUKHAI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 24; proposed person PROPOSED_E208_PERSON_02a2e9bb468458ab7948; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_05abb0feb226f1fa7bd7bcfb",
+      "state": "Verified",
+      "player_id": "PLY_000112",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,20]\",\"away\",91]",
+      "source_id": "SRC_PIPE03_E226_M20_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHONGSAKON TRISAT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-16/starting-list-en.pdf; SHA256 c40b2a7cbc65a0dc785283e016aebde5f2aeed86a6c9ed6a3728cb173b797bec; page 1, table 2, row 14; proposed person PROPOSED_E208_PERSON_71aa571b497ada375084; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_065c036f8a09fe46ee791f39",
+      "state": "Verified",
+      "player_id": "PLY_000090",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",7]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WOOGEUN JEONG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 6; proposed person PROPOSED_E208_PERSON_065c036f8a09fe46ee79; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_091e66884a069f777b8ae9f7",
+      "state": "Verified",
+      "player_id": "PLY_000095",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,17]\",\"home\",28]",
+      "source_id": "SRC_PIPE03_E226_M17_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WORACHAI JAOPRAKAM",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-19/starting-list-en.pdf; SHA256 dcb084535fde6868bb1cc350106dd04b5b2d5aad2cac7b6998d22641d9b1b1bc; page 1, table 1, row 23; proposed person PROPOSED_E208_PERSON_93064eaef46d32ae0e2b; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_0f4caf821408090663456ad9",
+      "state": "Verified",
+      "player_id": "PLY_000116",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",16]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JAKKRAWUT SONGMA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 20; proposed person PROPOSED_E208_PERSON_0f4caf82140809066345; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_10080f3e6d85b7bc36e7f5ac",
+      "state": "Verified",
+      "player_id": "PLY_000100",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",93]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JAEYONG LEE",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 14; proposed person PROPOSED_E208_PERSON_b8a925d17d47b582c02c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_102badd55a49ec2c08a0751a",
+      "state": "Verified",
+      "player_id": "PLY_000103",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",21]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHAYAPOL SUPMA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 2, row 7; proposed person PROPOSED_E208_PERSON_102badd55a49ec2c08a0; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_11f867b9cd1a2b82a8563287",
+      "state": "Verified",
+      "player_id": "PLY_000081",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",20]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KIADTISAK NANTAVICHIANRIT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 11; proposed person PROPOSED_E208_PERSON_11f867b9cd1a2b82a856; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_13930a04609a7db8a842ab69",
+      "state": "Verified",
+      "player_id": "PLY_000116",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",16]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JAKKRAWUT SONGMA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 22; proposed person PROPOSED_E208_PERSON_0f4caf82140809066345; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_1ce8b0b0dc19c6a74f69a8e0",
+      "state": "Verified",
+      "player_id": "PLY_000079",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",18]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NATDANAI SANGTA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 10; proposed person PROPOSED_E208_PERSON_1ce8b0b0dc19c6a74f69; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_1fb9043a8c6a5f1767ac800a",
+      "state": "Verified",
+      "player_id": "PLY_000110",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"away\",19]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHATCHAI NANTHAWICHIANRIT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 2, row 20; proposed person PROPOSED_E208_PERSON_527bab6160caf30e3f7d; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_21a883842ce560948996b224",
+      "state": "Verified",
+      "player_id": "PLY_000099",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",66]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHANAKORN KONGSOUBCHAT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 25; proposed person PROPOSED_E208_PERSON_21a883842ce560948996; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_2bc0478bac1f1ed143df5ff0",
+      "state": "Verified",
+      "player_id": "PLY_000077",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",11]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KANTAPONG BANDASAK",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 9; proposed person PROPOSED_E208_PERSON_2bc0478bac1f1ed143df; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_2c5429a4a6a48b47cb429005",
+      "state": "Verified",
+      "player_id": "PLY_000121",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",33]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CAIO RODRIGUES DA CRUZ",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 11; proposed person PROPOSED_E208_PERSON_2c5429a4a6a48b47cb42; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_304236050667c453616f90a8",
+      "state": "Verified",
+      "player_id": "PLY_000097",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"away\",47]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ARUCHA DUANGDAO",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 2, row 13; proposed person PROPOSED_E208_PERSON_7195c727c1b832505ebb; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_385b4c48a33b0e8f9664b464",
+      "state": "Verified",
+      "player_id": "PLY_000086",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,30]\",\"away\",47]",
+      "source_id": "SRC_PIPE03_E226_M30_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "chonnaphat wongkham",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round4-card-6/starting-list-en.pdf; SHA256 d56eed1186f575111b8b5d1821be14797c6cc267f02b266aff01538a17700cb3; page 2, table 1, row 5; proposed person PROPOSED_E208_PERSON_8bcadb211b4fbf245e30; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_3a718043a4d589c0b47c5baf",
+      "state": "Verified",
+      "player_id": "PLY_000088",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",66]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHATCHON JAIRANGSEE",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 13; proposed person PROPOSED_E208_PERSON_3a718043a4d589c0b47c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_3a7d25a76b77a5fba15cc47c",
+      "state": "Verified",
+      "player_id": "PLY_000092",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,3]\",\"home\",9]",
+      "source_id": "SRC_PIPE03_E226_M3_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WORAWUT NOISRI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-33/starting-list-en.pdf; SHA256 d71d02e53bc05f6e989f962c4d558cd61d97836c453a90f7979e330c4d656644; page 1, table 1, row 7; proposed person PROPOSED_E208_PERSON_bb20d5e2a93ff5b8a27a; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_3baad20823bb600322c04999",
+      "state": "Verified",
+      "player_id": "PLY_000131",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",21]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "REUNGYOS JANCHAICHIT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 24; proposed person PROPOSED_E208_PERSON_8524d3921bf97732677c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_3bc3a24081e5656b769c39a8",
+      "state": "Verified",
+      "player_id": "PLY_000106",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,15]\",\"away\",8]",
+      "source_id": "SRC_PIPE03_E226_M15_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SIRAWUT KENGNOK",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-20/starting-list-en.pdf; SHA256 48de388ee523c62a4afc2d7ab6a39f6950488f673e4a807edcf08f557331a664; page 1, table 2, row 6; proposed person PROPOSED_E208_PERSON_bac21c6cf064f456af75; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_3e7893392cdd8cd0642f5ea2",
+      "state": "Verified",
+      "player_id": "PLY_000115",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",14]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANAWUT PHOCHAI",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 19; proposed person PROPOSED_E208_PERSON_3e7893392cdd8cd0642f; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_3f4a9106312ccb41a270198a",
+      "state": "Verified",
+      "player_id": "PLY_000109",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"away\",7]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ATA JESSE INIA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 2, row 5; proposed person PROPOSED_E208_PERSON_664af6f4c14628d4cc59; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_458488b2f7f798cf9a5e9320",
+      "state": "Verified",
+      "player_id": "PLY_000125",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",5]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ADISAK WAENLOR",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 5; proposed person PROPOSED_E208_PERSON_458488b2f7f798cf9a5e; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_49da6a4a983bb93709ef0141",
+      "state": "Verified",
+      "player_id": "PLY_000122",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",36]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THIANCHAI CHANTRA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 27; proposed person PROPOSED_E208_PERSON_579e7e7b47a0c839471d; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_4ab5a2b3b49a149076af9cd2",
+      "state": "Verified",
+      "player_id": "PLY_000080",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",12]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "POORIDET JAMES KRISTAN",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 18; proposed person PROPOSED_E208_PERSON_9445e12cd78ffacda535; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_4b630f75ad606841883306ff",
+      "state": "Verified",
+      "player_id": "PLY_000085",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",44]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANATHORN NAMCHAN",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 2, table 1, row 7; proposed person PROPOSED_E208_PERSON_4b630f75ad6068418833; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_4ca00db2a7907598c519134e",
+      "state": "Verified",
+      "player_id": "PLY_000123",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,312]\",\"away\",3]",
+      "source_id": "SRC_PIPE03_E208_M312_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PANTAKAN KASEMKULWIRAI",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf; SHA256 77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d; page 1, table 2, row 16; proposed person PROPOSED_E208_PERSON_7c0ee84f4bddc8b9282c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_4d86e4c1998a91b2c93b54f7",
+      "state": "Verified",
+      "player_id": "PLY_000094",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,17]\",\"home\",99]",
+      "source_id": "SRC_PIPE03_E226_M17_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SIWAT RAWANGPA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-19/starting-list-en.pdf; SHA256 dcb084535fde6868bb1cc350106dd04b5b2d5aad2cac7b6998d22641d9b1b1bc; page 1, table 1, row 27; proposed person PROPOSED_E208_PERSON_ec2c9b5f8a28a3db2aff; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_4f7cbeb24269ce3a6cade905",
+      "state": "Verified",
+      "player_id": "PLY_000108",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",8]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANAWAT UEATHANAPHAISARN",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 2, row 18; proposed person PROPOSED_E208_PERSON_4f7cbeb24269ce3a6cad; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_5233c17c56eace8a2c25bcd5",
+      "state": "Verified",
+      "player_id": "PLY_000120",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",22]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PATTARATRON BURANSUK",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 25; proposed person PROPOSED_E208_PERSON_6ae4714f4dda7b65c7cb; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_527bab6160caf30e3f7d0439",
+      "state": "Verified",
+      "player_id": "PLY_000110",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",11]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHATCHAI NANTHAWICHIANRIT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 2, row 16; proposed person PROPOSED_E208_PERSON_527bab6160caf30e3f7d; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_549d34759f839b547a61d487",
+      "state": "Verified",
+      "player_id": "PLY_000104",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",31]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THEPPITAK PHOLJUANG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 2, row 9; proposed person PROPOSED_E208_PERSON_549d34759f839b547a61; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_579e7e7b47a0c839471d5cf4",
+      "state": "Verified",
+      "player_id": "PLY_000122",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",36]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THIANCHAI CHANTRA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 12; proposed person PROPOSED_E208_PERSON_579e7e7b47a0c839471d; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_5b1424f08e3a2ffaf9afbef8",
+      "state": "Verified",
+      "player_id": "PLY_000104",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,20]\",\"away\",30]",
+      "source_id": "SRC_PIPE03_E226_M20_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THEPPITAK PHOLJUANG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-16/starting-list-en.pdf; SHA256 c40b2a7cbc65a0dc785283e016aebde5f2aeed86a6c9ed6a3728cb173b797bec; page 1, table 2, row 10; proposed person PROPOSED_E208_PERSON_549d34759f839b547a61; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_5e9850bd641648e013d1aece",
+      "state": "Verified",
+      "player_id": "PLY_000096",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,17]\",\"home\",30]",
+      "source_id": "SRC_PIPE03_E226_M17_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHONMAPOOM CHUPAYAKKA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-19/starting-list-en.pdf; SHA256 dcb084535fde6868bb1cc350106dd04b5b2d5aad2cac7b6998d22641d9b1b1bc; page 1, table 1, row 24; proposed person PROPOSED_E208_PERSON_a8bac1d4a84954c1f529; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_5f9a59ce108539d48b090057",
+      "state": "Verified",
+      "player_id": "PLY_000084",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",28]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WISET MONSIKANPHON",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 2, table 1, row 6; proposed person PROPOSED_E208_PERSON_5f9a59ce108539d48b09; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_6130f0b2df2173e8c4b6dbcc",
+      "state": "Verified",
+      "player_id": "PLY_000101",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,1]\",\"away\",22]",
+      "source_id": "SRC_PIPE03_E226_M1_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NATTHAWAT THOBANSONG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-35/starting-list-en.pdf; SHA256 d21a549e7100ac7f0aca6580737dfff59f2394cc6ed8142f6e297642fdad98be; page 1, table 2, row 18; proposed person PROPOSED_E208_PERSON_d155d3f40a05f0ec3291; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_61f6f7cf9a168a1d3cdcabde",
+      "state": "Verified",
+      "player_id": "PLY_000078",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",13]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHUMNIWAT THUHA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 9; proposed person PROPOSED_E208_PERSON_efe86a198fcad4d64e68; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_627018ca880d5b0477956a31",
+      "state": "Verified",
+      "player_id": "PLY_000108",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,15]\",\"away\",14]",
+      "source_id": "SRC_PIPE03_E226_M15_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANAWAT UEATHANAPHAISARN",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-20/starting-list-en.pdf; SHA256 48de388ee523c62a4afc2d7ab6a39f6950488f673e4a807edcf08f557331a664; page 1, table 2, row 18; proposed person PROPOSED_E208_PERSON_4f7cbeb24269ce3a6cad; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_6476c0276e8b812e35e3b629",
+      "state": "Verified",
+      "player_id": "PLY_000132",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",99]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JARDEL CAPISTRANO",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 14; proposed person PROPOSED_E208_PERSON_6476c0276e8b812e35e3; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_664af6f4c14628d4cc5902f3",
+      "state": "Verified",
+      "player_id": "PLY_000109",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"home\",67]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ATA JESSE INIA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 1, row 25; proposed person PROPOSED_E208_PERSON_664af6f4c14628d4cc59; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_67bf86999776fc548e4a85ea",
+      "state": "Verified",
+      "player_id": "PLY_000099",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,17]\",\"home\",26]",
+      "source_id": "SRC_PIPE03_E226_M17_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHANAKORN KONGSOUBCHAT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-19/starting-list-en.pdf; SHA256 dcb084535fde6868bb1cc350106dd04b5b2d5aad2cac7b6998d22641d9b1b1bc; page 1, table 1, row 22; proposed person PROPOSED_E208_PERSON_21a883842ce560948996; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_69625145916326d2e4c662cd",
+      "state": "Verified",
+      "player_id": "PLY_000098",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,17]\",\"home\",5]",
+      "source_id": "SRC_PIPE03_E226_M17_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "Teeradon Poonsawat",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-19/starting-list-en.pdf; SHA256 dcb084535fde6868bb1cc350106dd04b5b2d5aad2cac7b6998d22641d9b1b1bc; page 1, table 1, row 17; proposed person PROPOSED_E208_PERSON_a45715d6532d3591b7d2; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_6966c3611307fd456546bfed",
+      "state": "Verified",
+      "player_id": "PLY_000118",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",18]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KITTISAK MOOSAWAT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 9; proposed person PROPOSED_E208_PERSON_6966c3611307fd456546; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_6a5c703b167bb7732e796b15",
+      "state": "Verified",
+      "player_id": "PLY_000130",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",83]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SUCHIN YEN-AROM",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 25; proposed person PROPOSED_E208_PERSON_6a5c703b167bb7732e79; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_6ae4714f4dda7b65c7cbd70b",
+      "state": "Verified",
+      "player_id": "PLY_000120",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",22]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PATTARATRON BURANSUK",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 22; proposed person PROPOSED_E208_PERSON_6ae4714f4dda7b65c7cb; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_70adbb827ae1677576feafc4",
+      "state": "Verified",
+      "player_id": "PLY_000119",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",19]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "APISIT SAENSEEKHAMMUAN",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 10; proposed person PROPOSED_E208_PERSON_70adbb827ae1677576fe; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_7195c727c1b832505ebb29e3",
+      "state": "Verified",
+      "player_id": "PLY_000097",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",47]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ARUCHA DUANGDAO",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 11; proposed person PROPOSED_E208_PERSON_7195c727c1b832505ebb; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_71aa571b497ada375084ec5c",
+      "state": "Verified",
+      "player_id": "PLY_000112",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",91]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHONGSAKON TRISAT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 2, table 1, row 5; proposed person PROPOSED_E208_PERSON_71aa571b497ada375084; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_78be696c074bf8df64506c5f",
+      "state": "Verified",
+      "player_id": "PLY_000091",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",99]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ATHASET THONGNAK",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 27; proposed person PROPOSED_E208_PERSON_b2ce2c13ef03987235dd; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_792977cc47b66fbbd3a3835f",
+      "state": "Verified",
+      "player_id": "PLY_000103",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",15]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHAYAPOL SUPMA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 7; proposed person PROPOSED_E208_PERSON_102badd55a49ec2c08a0; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_7c0ee84f4bddc8b9282c1dc0",
+      "state": "Verified",
+      "player_id": "PLY_000123",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",3]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PANTAKAN KASEMKULWIRAI",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 4; proposed person PROPOSED_E208_PERSON_7c0ee84f4bddc8b9282c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_7d1f06e4a66e1915112a76dc",
+      "state": "Verified",
+      "player_id": "PLY_000130",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,312]\",\"away\",83]",
+      "source_id": "SRC_PIPE03_E208_M312_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SUCHIN YEN-AROM",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf; SHA256 77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d; page 2, table 1, row 7; proposed person PROPOSED_E208_PERSON_6a5c703b167bb7732e79; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_8524d3921bf97732677cea81",
+      "state": "Verified",
+      "player_id": "PLY_000131",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",8]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "REUNGYOS JANCHAICHIT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 6; proposed person PROPOSED_E208_PERSON_8524d3921bf97732677c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_85c1ceb5d75f6076a5c800e5",
+      "state": "Verified",
+      "player_id": "PLY_000114",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",13]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ALEX MERMOZ DJATCHE NANDJE",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 8; proposed person PROPOSED_E208_PERSON_85c1ceb5d75f6076a5c8; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_8bcadb211b4fbf245e306dad",
+      "state": "Verified",
+      "player_id": "PLY_000086",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",47]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "chonnaphat wongkham",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 2, table 1, row 8; proposed person PROPOSED_E208_PERSON_8bcadb211b4fbf245e30; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_8d77086c904af36e7b569898",
+      "state": "Verified",
+      "player_id": "PLY_000126",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",69]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PAKORN SEEKAEWNIT",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 23; proposed person PROPOSED_E208_PERSON_8d77086c904af36e7b56; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_8f3ed5fa2a528c3512ee5b2c",
+      "state": "Verified",
+      "player_id": "PLY_000087",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,3]\",\"home\",3]",
+      "source_id": "SRC_PIPE03_E226_M3_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KRITAPAT VICHAIDIT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-33/starting-list-en.pdf; SHA256 d71d02e53bc05f6e989f962c4d558cd61d97836c453a90f7979e330c4d656644; page 1, table 1, row 17; proposed person PROPOSED_E208_PERSON_fbee9265c8b99d36ff0a; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_90d93020ec8e859719dbfc5b",
+      "state": "Verified",
+      "player_id": "PLY_000102",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,15]\",\"home\",20]",
+      "source_id": "SRC_PIPE03_E226_M15_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PAKAPOL BOONCHUAY",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-20/starting-list-en.pdf; SHA256 48de388ee523c62a4afc2d7ab6a39f6950488f673e4a807edcf08f557331a664; page 1, table 1, row 18; proposed person PROPOSED_E208_PERSON_0014bd155f3bd428ed96; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_917edc96872be6451c34c54d",
+      "state": "Verified",
+      "player_id": "PLY_000083",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",27]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SUWIJAK MOONKEAW",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 2, table 1, row 5; proposed person PROPOSED_E208_PERSON_917edc96872be6451c34; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_93064eaef46d32ae0e2bbb18",
+      "state": "Verified",
+      "player_id": "PLY_000095",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",28]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WORACHAI JAOPRAKAM",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 23; proposed person PROPOSED_E208_PERSON_93064eaef46d32ae0e2b; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_9445e12cd78ffacda5359159",
+      "state": "Verified",
+      "player_id": "PLY_000080",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",19]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "POORIDET JAMES KRISTAN",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 19; proposed person PROPOSED_E208_PERSON_9445e12cd78ffacda535; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_94cd4b5e7a8a3bdf3f544866",
+      "state": "Verified",
+      "player_id": "PLY_000107",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",66]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NATTAWAT WONGSRI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 2, table 1, row 5; proposed person PROPOSED_E208_PERSON_94cd4b5e7a8a3bdf3f54; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_99f248923f4da8362f160188",
+      "state": "Verified",
+      "player_id": "PLY_000082",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,15]\",\"home\",21]",
+      "source_id": "SRC_PIPE03_E226_M15_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PATTARA SOIMALAI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-20/starting-list-en.pdf; SHA256 48de388ee523c62a4afc2d7ab6a39f6950488f673e4a807edcf08f557331a664; page 1, table 1, row 19; proposed person PROPOSED_E208_PERSON_a86853618b2e938389b3; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a00d6b9ae87e0ad5a642ec12",
+      "state": "Verified",
+      "player_id": "PLY_000085",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",44]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANATHORN NAMCHAN",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 12; proposed person PROPOSED_E208_PERSON_4b630f75ad6068418833; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a01c81901aa53ff9cb2d5d64",
+      "state": "Verified",
+      "player_id": "PLY_000118",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",18]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KITTISAK MOOSAWAT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 8; proposed person PROPOSED_E208_PERSON_6966c3611307fd456546; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a0d1ff9ae3d2d670fed82675",
+      "state": "Verified",
+      "player_id": "PLY_000128",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",77]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PEERANAN BAUKHAI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 14; proposed person PROPOSED_E208_PERSON_02a2e9bb468458ab7948; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a2b3ce9188b75b17543153d6",
+      "state": "Verified",
+      "player_id": "PLY_000117",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",17]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JAKKRIT SONGMA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 23; proposed person PROPOSED_E208_PERSON_b076aab82d6e4c086a73; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a45715d6532d3591b7d2506c",
+      "state": "Verified",
+      "player_id": "PLY_000098",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",5]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "Teeradon Poonsawat",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 17; proposed person PROPOSED_E208_PERSON_a45715d6532d3591b7d2; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a6f8d7e88d8b842a347c1688",
+      "state": "Verified",
+      "player_id": "PLY_000089",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",77]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JAKREE PANKAM",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 14; proposed person PROPOSED_E208_PERSON_a6f8d7e88d8b842a347c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a8257c840244038f14e142c7",
+      "state": "Verified",
+      "player_id": "PLY_000105",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",37]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NATTAPONG HAMONTREE",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 2, row 11; proposed person PROPOSED_E208_PERSON_a8257c840244038f14e1; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a86853618b2e938389b30578",
+      "state": "Verified",
+      "player_id": "PLY_000082",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",21]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PATTARA SOIMALAI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 20; proposed person PROPOSED_E208_PERSON_a86853618b2e938389b3; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a8bac1d4a84954c1f529b4f1",
+      "state": "Verified",
+      "player_id": "PLY_000096",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",30]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHONMAPOOM CHUPAYAKKA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 24; proposed person PROPOSED_E208_PERSON_a8bac1d4a84954c1f529; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a9a26d9330f04ca4dfda3845",
+      "state": "Verified",
+      "player_id": "PLY_000132",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,312]\",\"away\",99]",
+      "source_id": "SRC_PIPE03_E208_M312_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JARDEL CAPISTRANO",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf; SHA256 77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d; page 1, table 2, row 14; proposed person PROPOSED_E208_PERSON_6476c0276e8b812e35e3; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_a9eab22bc964bc679f11d9f5",
+      "state": "Verified",
+      "player_id": "PLY_000125",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",5]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ADISAK WAENLOR",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 16; proposed person PROPOSED_E208_PERSON_458488b2f7f798cf9a5e; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_b076aab82d6e4c086a73a544",
+      "state": "Verified",
+      "player_id": "PLY_000117",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",17]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JAKKRIT SONGMA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 21; proposed person PROPOSED_E208_PERSON_b076aab82d6e4c086a73; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_b2ce2c13ef03987235dd684d",
+      "state": "Verified",
+      "player_id": "PLY_000091",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",99]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ATHASET THONGNAK",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 2, table 1, row 9; proposed person PROPOSED_E208_PERSON_b2ce2c13ef03987235dd; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_b3916266c93b0b5fe3126b4c",
+      "state": "Verified",
+      "player_id": "PLY_000114",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,312]\",\"away\",13]",
+      "source_id": "SRC_PIPE03_E208_M312_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ALEX MERMOZ DJATCHE NANDJE",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf; SHA256 77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d; page 1, table 2, row 18; proposed person PROPOSED_E208_PERSON_85c1ceb5d75f6076a5c8; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_b523c3c2bb14db9bc2fca4cd",
+      "state": "Verified",
+      "player_id": "PLY_000088",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",66]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CHATCHON JAIRANGSEE",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 13; proposed person PROPOSED_E208_PERSON_3a718043a4d589c0b47c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_b54c56dd669a124fa3f42dcb",
+      "state": "Verified",
+      "player_id": "PLY_000127",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",6]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "TEERAPONG PALACHOM",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 17; proposed person PROPOSED_E208_PERSON_bfba15d6fda9a5ee4578; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_b8a925d17d47b582c02ccb93",
+      "state": "Verified",
+      "player_id": "PLY_000100",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",93]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JAEYONG LEE",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 14; proposed person PROPOSED_E208_PERSON_b8a925d17d47b582c02c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_b8ae6710347b010682c3da93",
+      "state": "Verified",
+      "player_id": "PLY_000126",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,312]\",\"away\",69]",
+      "source_id": "SRC_PIPE03_E208_M312_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PAKORN SEEKAEWNIT",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf; SHA256 77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d; page 2, table 1, row 6; proposed person PROPOSED_E208_PERSON_8d77086c904af36e7b56; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_bac21c6cf064f456af750632",
+      "state": "Verified",
+      "player_id": "PLY_000106",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",39]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SIRAWUT KENGNOK",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 2, row 12; proposed person PROPOSED_E208_PERSON_bac21c6cf064f456af75; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_bb20d5e2a93ff5b8a27a1c23",
+      "state": "Verified",
+      "player_id": "PLY_000092",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",9]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WORAWUT NOISRI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 7; proposed person PROPOSED_E208_PERSON_bb20d5e2a93ff5b8a27a; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_bc37d1f4f62d7edfc11eb56e",
+      "state": "Verified",
+      "player_id": "PLY_000079",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",18]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NATDANAI SANGTA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 20; proposed person PROPOSED_E208_PERSON_1ce8b0b0dc19c6a74f69; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_bdd7e0866ed16fac83702c5d",
+      "state": "Verified",
+      "player_id": "PLY_000113",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",11]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANAYUT JITTABUD",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 18; proposed person PROPOSED_E208_PERSON_bdd7e0866ed16fac8370; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_beff8d77b178b26406bec699",
+      "state": "Verified",
+      "player_id": "PLY_000093",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",18]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JESSADAKORN NOYSRI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 9; proposed person PROPOSED_E208_PERSON_beff8d77b178b26406be; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_bfba15d6fda9a5ee45784e9c",
+      "state": "Verified",
+      "player_id": "PLY_000127",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",6]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "TEERAPONG PALACHOM",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 16; proposed person PROPOSED_E208_PERSON_bfba15d6fda9a5ee4578; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_c1aa5cc3027646dc9d25a9fd",
+      "state": "Verified",
+      "player_id": "PLY_000119",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",19]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "APISIT SAENSEEKHAMMUAN",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 9; proposed person PROPOSED_E208_PERSON_70adbb827ae1677576fe; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_c24dc7cf33caff5f177c97bf",
+      "state": "Verified",
+      "player_id": "PLY_000111",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",39]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHITCHANON CHANLUNG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 23; proposed person PROPOSED_E208_PERSON_e34e1368726a59f4712f; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_c989b0718cee9e3099b084ee",
+      "state": "Verified",
+      "player_id": "PLY_000124",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",41]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHANTHAKAN ARTSOMBUN",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 13; proposed person PROPOSED_E208_PERSON_c989b0718cee9e3099b0; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_cc67df824f1b996b4f13d9a1",
+      "state": "Verified",
+      "player_id": "PLY_000121",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",33]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "CAIO RODRIGUES DA CRUZ",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 12; proposed person PROPOSED_E208_PERSON_2c5429a4a6a48b47cb42; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_d155d3f40a05f0ec329118f4",
+      "state": "Verified",
+      "player_id": "PLY_000101",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,305]\",\"away\",12]",
+      "source_id": "SRC_PIPE03_E208_M305_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NATTHAWAT THOBANSONG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37038-starting-list-en.pdf; SHA256 e45663ef13cd7cddee6c12935f11c5420359f6d308db01ccaad6adc67fb8dba6; page 1, table 2, row 5; proposed person PROPOSED_E208_PERSON_d155d3f40a05f0ec3291; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_d17e7c874e6d7f3e56456b25",
+      "state": "Verified",
+      "player_id": "PLY_000083",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",14]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SUWIJAK MOONKEAW",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 19; proposed person PROPOSED_E208_PERSON_917edc96872be6451c34; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_d1a2fa32c3dc50ceaa7a300d",
+      "state": "Verified",
+      "player_id": "PLY_000105",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",37]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NATTAPONG HAMONTREE",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 13; proposed person PROPOSED_E208_PERSON_a8257c840244038f14e1; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_d52ed118cd518cc81848582d",
+      "state": "Verified",
+      "player_id": "PLY_000113",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,8]\",\"home\",11]",
+      "source_id": "SRC_PIPE03_E226_M8_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANAYUT JITTABUD",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-28/starting-list-en.pdf; SHA256 9c7f3adf93789b603453ef6c49d53c70ab0ed16bd1ef0cc081d3637391d3d2d8; page 1, table 1, row 20; proposed person PROPOSED_E208_PERSON_bdd7e0866ed16fac8370; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_db8573a57ade6dc1f86e18ae",
+      "state": "Verified",
+      "player_id": "PLY_000076",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",10]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "MINGUK SEO",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 8; proposed person PROPOSED_E208_PERSON_db8573a57ade6dc1f86e; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_dd01cd6ca5aa11a9ff2d1dfe",
+      "state": "Verified",
+      "player_id": "PLY_000076",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",10]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "MINGUK SEO",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 8; proposed person PROPOSED_E208_PERSON_db8573a57ade6dc1f86e; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_ddfcda20fc70dc6e1f7ca225",
+      "state": "Verified",
+      "player_id": "PLY_000090",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",7]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WOOGEUN JEONG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 6; proposed person PROPOSED_E208_PERSON_065c036f8a09fe46ee79; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_e34e1368726a59f4712fc4aa",
+      "state": "Verified",
+      "player_id": "PLY_000111",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"away\",22]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHITCHANON CHANLUNG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 2, row 9; proposed person PROPOSED_E208_PERSON_e34e1368726a59f4712f; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_e789ee7cee3c048b636aab2d",
+      "state": "Verified",
+      "player_id": "PLY_000077",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",11]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KANTAPONG BANDASAK",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 17; proposed person PROPOSED_E208_PERSON_2bc0478bac1f1ed143df; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_e820bcba447b23d96c71e472",
+      "state": "Verified",
+      "player_id": "PLY_000081",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",20]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KIADTISAK NANTAVICHIANRIT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 11; proposed person PROPOSED_E208_PERSON_11f867b9cd1a2b82a856; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_ec2c9b5f8a28a3db2affa873",
+      "state": "Verified",
+      "player_id": "PLY_000094",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"home\",1]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "SIWAT RAWANGPA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 1, row 16; proposed person PROPOSED_E208_PERSON_ec2c9b5f8a28a3db2aff; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_edc22e347a4aa4eababdf5fa",
+      "state": "Verified",
+      "player_id": "PLY_000084",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,19]\",\"home\",23]",
+      "source_id": "SRC_PIPE03_E226_M19_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "WISET MONSIKANPHON",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round3-card-17/starting-list-en.pdf; SHA256 9327563cc5a2bf42c3ce32475be99b3c07e2cdffa29cdb3878e124bbef6e4a4b; page 1, table 1, row 21; proposed person PROPOSED_E208_PERSON_5f9a59ce108539d48b09; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_ef50d51d2058d2f6759339d8",
+      "state": "Verified",
+      "player_id": "PLY_000124",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,312]\",\"away\",41]",
+      "source_id": "SRC_PIPE03_E208_M312_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHANTHAKAN ARTSOMBUN",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf; SHA256 77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d; page 2, table 1, row 5; proposed person PROPOSED_E208_PERSON_c989b0718cee9e3099b0; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_efe86a198fcad4d64e6870df",
+      "state": "Verified",
+      "player_id": "PLY_000078",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",13]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "PHUMNIWAT THUHA",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 17; proposed person PROPOSED_E208_PERSON_efe86a198fcad4d64e68; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_f1a265707af5bc89a16c5023",
+      "state": "Verified",
+      "player_id": "PLY_000093",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,1]\",\"away\",18]",
+      "source_id": "SRC_PIPE03_E226_M1_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JESSADAKORN NOYSRI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round1-card-35/starting-list-en.pdf; SHA256 d21a549e7100ac7f0aca6580737dfff59f2394cc6ed8142f6e297642fdad98be; page 1, table 2, row 8; proposed person PROPOSED_E208_PERSON_beff8d77b178b26406be; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_f23b78a720dea4fded4492e1",
+      "state": "Verified",
+      "player_id": "PLY_000115",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,312]\",\"away\",14]",
+      "source_id": "SRC_PIPE03_E208_M312_SL_EN",
+      "observed_at": "2026-10-10T18:05:34+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "THANAWUT PHOCHAI",
+      "review_reference": "PIPE03_E208_DIFFERENT_MATCH_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-samples-20261009/37385-starting-list-en.pdf; SHA256 77c35e51d4ceb312f0759377b3d513f1b6cbb065d8011a0e076f0c51ad6dec5d; page 1, table 2, row 19; proposed person PROPOSED_E208_PERSON_3e7893392cdd8cd0642f; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_f664c6672b1959e3ab35a3af",
+      "state": "Verified",
+      "player_id": "PLY_000129",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,15]\",\"away\",6]",
+      "source_id": "SRC_PIPE03_E226_M15_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NORRASETH LUKTHONG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-20/starting-list-en.pdf; SHA256 48de388ee523c62a4afc2d7ab6a39f6950488f673e4a807edcf08f557331a664; page 1, table 2, row 5; proposed person PROPOSED_E208_PERSON_fa37580d67ee02f0414b; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_f6884306fa96be7342e8e6fc",
+      "state": "Verified",
+      "player_id": "PLY_000107",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,17]\",\"away\",5]",
+      "source_id": "SRC_PIPE03_E226_M17_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NATTAWAT WONGSRI",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/round2-card-19/starting-list-en.pdf; SHA256 dcb084535fde6868bb1cc350106dd04b5b2d5aad2cac7b6998d22641d9b1b1bc; page 1, table 2, row 4; proposed person PROPOSED_E208_PERSON_94cd4b5e7a8a3bdf3f54; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_f7de9fde23ae02976c79abe7",
+      "state": "Verified",
+      "player_id": "PLY_000089",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2026/27\\\",226,29]\",\"home\",77]",
+      "source_id": "SRC_PIPE03_E226_M29_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "JAKREE PANKAM",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2026-27/match-29/starting-list-en.pdf; SHA256 3de340eed915cd8696be01e97590e775da24eb4742275301fb95bf8d54ee0b00; page 1, table 1, row 25; proposed person PROPOSED_E208_PERSON_a6f8d7e88d8b842a347c; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_fa37580d67ee02f0414b19c8",
+      "state": "Verified",
+      "player_id": "PLY_000129",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,306]\",\"home\",7]",
+      "source_id": "SRC_PIPE03_E208_M306_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "NORRASETH LUKTHONG",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37037-starting-list-en.pdf; SHA256 e596e0e751ef166bc3ba49813d3b5517e647c6c3749c58fec2c482ccecdaacdc; page 1, table 1, row 17; proposed person PROPOSED_E208_PERSON_fa37580d67ee02f0414b; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_E208_fbee9265c8b99d36ff0af9c0",
+      "state": "Verified",
+      "player_id": "PLY_000087",
+      "reference": "[\"[\\\"thaileague\\\",\\\"2025/26\\\",208,304]\",\"away\",5]",
+      "source_id": "SRC_PIPE03_E208_M304_SL_EN",
+      "observed_at": "2026-10-10T17:29:28+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KRITAPAT VICHAIDIT",
+      "review_reference": "PIPE03_E208_CROSS_SEASON_VISUAL_20261011; data-staging/thai-league-2/2025-26/report-batch02-20261009/37039-starting-list-en.pdf; SHA256 05025aa0e58ae70d5abb927bacbdaa513e3e81cf680f554c6d8c6180f0562f65; page 1, table 2, row 5; proposed person PROPOSED_E208_PERSON_fbee9265c8b99d36ff0a; same-name/DOB source pair, not provider-ID proof; requires explicit person approval",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_PLY_000031",
+      "state": "Verified",
+      "player_id": "PLY_000031",
+      "reference": "match35:home:5",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-27T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "EVSON PATRICIO VASCONCELOS DO NASCIMENTO",
+      "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_PLY_000032",
+      "state": "Verified",
+      "player_id": "PLY_000032",
+      "reference": "match35:home:10",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-27T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "MERITAN SHABANI",
+      "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_PLY_000033",
+      "state": "Verified",
+      "player_id": "PLY_000033",
+      "reference": "match35:home:70",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-27T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "TIAGO OLIVEIRA DE SOUZA",
+      "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_PLY_000034",
+      "state": "Verified",
+      "player_id": "PLY_000034",
+      "reference": "match35:home:77",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-27T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "ANDRE LUIS LEITE",
+      "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_PLY_000035",
+      "state": "Verified",
+      "player_id": "PLY_000035",
+      "reference": "match35:away:7",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-27T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KENTO NAGASAKI",
+      "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_PLY_000036",
+      "state": "Verified",
+      "player_id": "PLY_000036",
+      "reference": "match35:away:9",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-27T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "KAINA NUNES DA SILVA AMARANTE",
+      "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_PLY_000037",
+      "state": "Verified",
+      "player_id": "PLY_000037",
+      "reference": "match35:away:10",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-27T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "TAKU ITO",
+      "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+      "source_player_id": null
+    },
+    {
+      "id": "OBS_PIPE03_PLY_000038",
+      "state": "Verified",
+      "player_id": "PLY_000038",
+      "reference": "match35:away:95",
+      "source_id": "SRC_PIPE03_MATCH35",
+      "observed_at": "2026-09-27T00:00:00+00:00",
+      "review_basis": "IndependentEvidence",
+      "observed_name": "VICTOR CLEMENTE DE OLIVEIRA CAPINAN",
+      "review_reference": "Starting List name+DOB visually checked; sha256 fb35e2d5d6c5375cb90cee3da3b315113ad54092cffdf20042b4516f85356e11; same full name, shirt and club in reviewed report and season roster; docs/PIPE03_IDENTITY_IMPORT.md",
+      "source_player_id": null
+    }
+  ],
+  "aliasEvidence": [],
+  "sourceIdentities": [],
+  "transactionReadOnly": "on",
+  "transactionIsolation": "repeatable read"
+}
