@@ -1,0 +1,54 @@
+# Demo plan — Police Tero application (current)
+
+Updated 14 Oct 2026. Target: demo-ready **14 Nov 2026** (buffer to 21 Nov). Owner: Film.
+Full plan with demo script: Claude Doc "Project GM — แผนพัฒนาสู่เดโม Police Tero".
+Older roadmap/history: [PROJECT_PM_ROADMAP.md](PROJECT_PM_ROADMAP.md) (historical evidence, not the current queue).
+
+## What the demo must prove
+
+1. A usable **next-opponent report** for Police Tero.
+2. **Try a line-up** from the latest real XI on the tactics board.
+3. **Post-match data arrives by itself**: official Thai League API + PDFs → validated → on screen, with a run log.
+
+## Phases
+
+| Phase | Dates | Scope | Exit check |
+|---|---|---|---|
+| 0 Setup | 14–17 Oct | GitHub workflow, short docs, one-click scripts, demo mode without login | build + tests green in cloud |
+| 1 Data | 18–27 Oct | `tl-sync` pipeline: official API + PDFs → parsed → validated → published dataset; stats from match reports; Result pending state; Data status page | Tero + next opponent match thaileague.co.th exactly |
+| 2 Polish | 28 Oct–7 Nov | TH/EN switch, opponent key players, one squad table for all clubs, real positions in Tactics, tablet/phone | Film runs the 7-scene script without a stumble |
+| 3 Rehearse | 8–14 Nov | Corner Report 3D teaser (one real corner), 90-day plan page, final data refresh, 2-min clip | ready to visit |
+
+## Decisions (14 Oct)
+
+- Demo runs locally on Film's laptop; no login in demo mode; no public deploy.
+- Demo data is a **published dataset produced by the pipeline** (files in the repo), so the demo works offline and
+  needs no database login. Supabase sync of the same dataset is optional and only via `update-data.bat`.
+- Owner running `update-data.bat` = approval to write to the **validation** Supabase project only.
+- Data scope: T2 2026/27 first; code is competition/season-agnostic for T1/T3/FA Cup/League Cup later.
+
+## Official source (verified 14 Oct from the browser)
+
+Base `https://competition.tl.prod.c0d1um.io/thaileague/api/` (public JSON, used by thaileague.co.th):
+
+| Endpoint | Gives |
+|---|---|
+| `tournament-public/?latest_activated_season=True&show_in_public_website=True` | competitions + ids (T2 2026/27 = 226) |
+| `match-day-match-public/?tournament=<id>&only_valid_match=true&page=<n>` (+`match_status=results`) | fixtures/results, scores, venue, matchday, `is_ca_approve` |
+| `stage-standing-public/dashboard/?tournament=<id>` | standings + last results |
+| `player-public/top_scorers/?tournament=<id>` | official goals per person (TH + EN names, `person_id`) |
+| `exports-competition-match/?match_id=<id>&type=start_list_public\|match_summary_public&is_thai_language=<bool>&tournament=<id>` | `{pdf_url}` for starting list / match report PDF |
+
+The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
+
+## Known pre-existing test failures (baseline 14 Oct, 1134 tests)
+
+- 20 historical 2025/26 pipeline tests: `REVIEWED_INPUT_BYTES_DRIFT` — input JSON was hashed with Windows CRLF bytes;
+  Git normalised to LF on commit. Not a product bug.
+- `CLI migration and rollback working files are LF-stable` — same line-ending cause.
+- `server fixture contracts remain loaded…` (eng008) — stale regex vs current `project-gm-client.tsx`.
+
+## Status log
+
+- 14 Oct — Live site QC (Squad stats all 0 as of 26 Aug; results stop ~20 Sep; MD5/MD6 shown as upcoming).
+  Repo moved to GitHub branch `claude-workspace-20261014`; docs simplified; API endpoints confirmed.

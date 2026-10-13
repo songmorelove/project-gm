@@ -8,6 +8,8 @@
 
 ## เอกสารหลัก — เลือกอ่านตามงาน (8)
 
+- [DEMO_PLAN.md](DEMO_PLAN.md) — **แผนปัจจุบัน (14 ต.ค. 2026)**
+- [STACK_HANDOFF.md](STACK_HANDOFF.md) — stack, Supabase, แหล่งข้อมูลทางการ
 - [COACH_FACING_UI_RULES.md](COACH_FACING_UI_RULES.md)
 - [DEVELOPMENT.md](DEVELOPMENT.md)
 - [PILOT_OWNER_REVIEW.md](PILOT_OWNER_REVIEW.md) — ผลรับ/QC เดิมเก็บตามวันที่; ยังไม่รับรุ่นพรีเซนต์ใหม่
@@ -188,3 +190,8 @@
 - [Owner review ฉบับก่อนตรวจซ้ำ](archive/2026-10-02/PILOT_OWNER_REVIEW_BEFORE_RECHECK.md)
 
 ไม่รวมเอกสาร dependency/vendor, work/tmp และสำเนาใน eng019-clean-candidate เป็นแผนปัจจุบันของ checkout นี้
+
+## Archive 14 ต.ค. 2026
+
+- [AGENTS_BEFORE_DEMO_PLAN.md](archive/2026-10-14/AGENTS_BEFORE_DEMO_PLAN.md)
+- [CLAUDE_HANDOFF.md](archive/2026-10-14/CLAUDE_HANDOFF.md)

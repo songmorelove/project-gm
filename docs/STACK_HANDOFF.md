@@ -10,11 +10,11 @@
 
 Read in this order:
 
-1. [`docs/PROJECT_PM_ROADMAP.md`](docs/PROJECT_PM_ROADMAP.md) — current product goal, active queue, latest dated work state.
-2. [`docs/README.md`](docs/README.md) — document navigation and how to treat historical records.
-3. [`docs/PROJECT_GM_ARCHITECTURE_V1.md`](docs/PROJECT_GM_ARCHITECTURE_V1.md) and [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) — architecture and local development.
-4. [`docs/THAI_FOOTBALL_POST_MATCH_PLAN.md`](docs/THAI_FOOTBALL_POST_MATCH_PLAN.md), [`docs/PIPE_01_SOURCE_COVERAGE.md`](docs/PIPE_01_SOURCE_COVERAGE.md), and the named receipts linked there — data-source coverage and what has/has not been published.
-5. [`docs/PILOT_RELEASE_PLAN.md`](docs/PILOT_RELEASE_PLAN.md) — presentation acceptance criteria.
+1. [`docs/PROJECT_PM_ROADMAP.md`](PROJECT_PM_ROADMAP.md) — current product goal, active queue, latest dated work state.
+2. [`docs/README.md`](README.md) — document navigation and how to treat historical records.
+3. [`docs/PROJECT_GM_ARCHITECTURE_V1.md`](PROJECT_GM_ARCHITECTURE_V1.md) and [`docs/DEVELOPMENT.md`](DEVELOPMENT.md) — architecture and local development.
+4. [`docs/THAI_FOOTBALL_POST_MATCH_PLAN.md`](THAI_FOOTBALL_POST_MATCH_PLAN.md), [`docs/PIPE_01_SOURCE_COVERAGE.md`](PIPE_01_SOURCE_COVERAGE.md), and the named receipts linked there — data-source coverage and what has/has not been published.
+5. [`docs/PILOT_RELEASE_PLAN.md`](PILOT_RELEASE_PLAN.md) — presentation acceptance criteria.
 
 The roadmap is the current plan. Old `FINAL`, `COMPLETE`, or `READY` milestone documents are historical evidence for that milestone, not proof of current product readiness. Do not continue an old migration/batch merely because a historical runbook says it is next.
 

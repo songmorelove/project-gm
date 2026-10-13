@@ -1,27 +1,26 @@
-# Project GM Engineering Rules
+# Project GM — working rules
 
-These rules apply to the entire repository.
+Project GM is Film's portfolio demo for a football-data role at Police Tero FC: a
+football-department web app (Squad/Profile, Tactics, Opposition Report, Matchday)
+built on official Thai League data. Current plan and status: [docs/DEMO_PLAN.md](docs/DEMO_PLAN.md).
+Stack and data-source reference: [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md).
 
-## Documentation reading order
+## Hard rules
 
-- Start with `docs/README.md`, then `docs/PROJECT_PM_ROADMAP.md`. Use `docs/DEVELOPMENT.md` for local tooling and only the relevant guide section, acceptance record or evidence for the task; the full illustrated guide/catalog is not mandatory reading each turn.
-- Use `docs/DOCUMENT_CATALOG.md` to find historical evidence and technical references. Historical checkpoints, candidate snapshots and drafts are not fresh instructions or current completion claims.
-- Update the existing roadmap for current status; do not append competing “latest” checkpoints or create repetitive handoff documents. Preserve dated evidence and safety/authorization boundaries.
+1. **Secrets** — never open, print, copy or commit `.env*` files, keys, tokens or passwords.
+2. **No deploy** to any public host and **no production database** work without the owner asking for that exact action.
+3. **Database writes** go only to the Supabase validation project and only through a script the owner
+   runs himself (`update-data.bat`); every run is logged and reversible. Agents never write to a database directly.
+4. **No invented football facts.** Every published fact comes from an official source with its URL, retrieval
+   time and hash. Unknown stays unknown (shown as "—"), never 0.
+5. **Don't destroy history.** Old docs and data artifacts move to `docs/archive/` or stay in place; nothing is deleted.
 
-## Product and engineering constraints
+## How to work
 
-- `docs/PROJECT_GM_ARCHITECTURE_V1.md` is the locked product scope and canonical architecture.
-- Do not add modules outside the locked architecture.
-- Do not fabricate football data.
-- Preserve source lineage for every public or verified football fact.
-- Distinguish Public Fact, Verified Fact, Internal Data, and Analysis in data models. Clarify in UI only when confusion affects a decision (for example planned versus actual lineup); do not repeat source/classification badges across everyday screens.
-- Coach-facing UI: one concise title, compact controls, football information first. Preserve provenance in metadata/docs, not permanent banners or technical footers. Missing data uses a short neutral empty state.
-- Current presentation direction: `docs/COACH_FACING_UI_RULES.md`. Historical audits and older drafts are not new UI requirements.
-- Preserve the approved UI, including subsequent owner-approved changes. Production v14 is the historical baseline, not an instruction to revert those approved changes; new visible changes still require task authorization.
-- Prefer incremental changes over broad rewrites.
-- Run the appropriate build, automated tests, and focused interaction checks before completing engineering work.
-- Do not perform a production deployment unless explicitly authorized by the Product Owner.
-- Do not introduce external data ingestion without explicit approval for each source.
-
-For Markdown-only work, run `node scripts/check-docs.mjs` and review factual scope; an application build is not required unless runtime code also changes. The checker verifies document structure/links, not football accuracy or release readiness.
-
+- Small, reversible changes on the `claude-workspace-*` branch; commit when tests pass; never force-push.
+- Before finishing a change: `npm run typecheck`, `npm run build`, and the relevant `node --test tests/<file>.test.mjs`.
+  Known pre-existing failures (Windows CRLF hash drift in historical 2025/26 pipeline tests) are listed in DEMO_PLAN.md.
+- UI: English and Thai via the translation files; light, professional, football information first; no source/audit
+  banners on coach screens; must work on laptop (1440), tablet (1180) and phone (390).
+- Code must not hard-code a single league or season: competitions and seasons are data.
+- Docs: update [docs/DEMO_PLAN.md](docs/DEMO_PLAN.md) for status; don't create new handoff files.

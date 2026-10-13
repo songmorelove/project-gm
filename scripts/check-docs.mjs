@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 // Keep this explicit: being new or linked from the catalog does not make a
 // historical checkpoint current policy. --active can add named current guides.
 export const ACTIVE_DOCS = Object.freeze([
-  'README.md', 'AGENTS.md', 'docs/README.md', 'docs/DOCUMENT_CATALOG.md', 'docs/DEVELOPMENT.md',
+  'README.md', 'AGENTS.md', 'docs/README.md', 'docs/DEMO_PLAN.md', 'docs/STACK_HANDOFF.md', 'docs/DOCUMENT_CATALOG.md', 'docs/DEVELOPMENT.md',
   'docs/PROJECT_PM_ROADMAP.md', 'docs/PROJECT_GM_ARCHITECTURE_V1.md',
   'docs/COACH_FACING_UI_RULES.md', 'docs/PROJECT_GM_SYSTEM_GUIDE_2026_10_01.md',
   'docs/PILOT_OWNER_REVIEW.md', 'docs/PILOT_RELEASE_PLAN.md',
