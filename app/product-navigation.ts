@@ -14,6 +14,7 @@ export const productModules = [
  {id:'recruitment',label:'Recruitment',href:'/scouting?view=Pipeline'},
  {id:'finances',label:'Finances',href:'/finances',dev:true},
  {id:'development',label:'Development Center',href:'/development',dev:true},
+ {id:'data',label:'Data status',href:'/data-status'},
 ] as const;
 export type ProductModuleId=typeof productModules[number]['id'];
 type NavigationGroup={label:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
@@ -23,6 +24,7 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Tactics',primary:'tactics',members:['tactics']},
  {label:'Opposition Report',primary:'opposition',members:['opposition']},
  {label:'Matchday',primary:'schedule',members:['schedule','competitions']},
+ {label:'Data status',primary:'data',members:['data']},
 ];
 const parkedNavigationGroups:readonly NavigationGroup[]=[
  {label:'Home',primary:'home',members:['home']},

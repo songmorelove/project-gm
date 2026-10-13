@@ -156,6 +156,14 @@ export function buildDataset(dir, { tournamentId, season, generatedAt = new Date
       if (playerGoals > teamGoals) mismatch.push(`${teamById.get(Number(teamId)).name} ${playerGoals}>${teamGoals}`);
     }
     check('Player goals never exceed team goals', mismatch.length === 0, mismatch.join(', ') || 'all teams');
+    const tooMany = [];
+    for (const [teamId, players] of Object.entries(squads)) {
+      const games = finished.filter(m => m.homeTeamId === Number(teamId) || m.awayTeamId === Number(teamId)).length;
+      for (const p of players) if ((p.stats.appearances ?? 0) > games) tooMany.push(`${p.name} ${p.stats.appearances}>${games}`);
+    }
+    check('Player appearances never exceed team games', tooMany.length === 0, tooMany.slice(0, 5).join(', ') || `${Object.values(squads).flat().length} players`);
+    const minutesOver = Object.values(squads).flat().filter(p => (p.stats.minutes ?? 0) > (p.stats.appearances ?? 0) * 130);
+    check('Minutes are plausible for appearances', minutesOver.length === 0, minutesOver.slice(0, 5).map(p => p.name).join(', ') || 'all players');
   }
 
   return {
@@ -174,6 +182,7 @@ function main() {
   const list = (tournaments.results ?? tournaments);
   const wanted = args.tournament ? [Number(args.tournament)] : readdirSync(join(base, season)).filter(d => /^\d+$/.test(d)).map(Number);
   mkdirSync(join(ROOT, 'data', 'public'), { recursive: true });
+  const index = [];
   for (const id of wanted) {
     const meta = list.find(t => t.id === id);
     const dataset = buildDataset(join(base, season, String(id)), { tournamentId: id, season: { id: Number(season), name: meta?.name_en ?? null } });
@@ -184,7 +193,13 @@ function main() {
     console.log(`  ${meta?.name_en ?? id}: ${dataset.matches.length} matches, latest result ${dataset.latestResultDate ?? '—'}, ` +
       `${Object.values(dataset.squads).flat().length} players, checks ${dataset.checks.length - failed.length}/${dataset.checks.length} passed`);
     for (const c of failed) console.log(`  ! CHECK FAILED: ${c.name} (${c.detail})`);
+    index.push({ id, name: meta?.name_en ?? null, nameTh: meta?.name ?? null, file: `thaileague-${id}.json`,
+      latestResultDate: dataset.latestResultDate, matches: dataset.matches.length,
+      finished: dataset.matches.filter(m => m.eventStatus === 'FINISHED').length, teams: dataset.teams.length,
+      players: Object.values(dataset.squads).flat().length, checks: dataset.checks, sources: dataset.sources });
   }
+  if (!args.tournament) writeFileSync(join(ROOT, 'data', 'public', 'index.json'),
+    JSON.stringify({ generatedAt: new Date().toISOString(), season: Number(season), datasets: index }, null, 1) + '\n');
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
