@@ -58,6 +58,7 @@ function hookFixture(){
  const states=[],effects=[],pending=[],exports={},timers=new Map();let cursor=0,timerId=0,refreshListener=null,workspace={clubId,seasonId:'SEA_2026_27'};
  const require=name=>{
   if(name==='react')return {useState:init=>{const i=cursor++;if(!(i in states))states[i]=init;return [states[i],v=>states[i]=typeof v==='function'?v(states[i]):v]},useEffect:fn=>effects.push(fn)};
+  if(name.endsWith('demo-mode'))return {isDemoWorkspace:w=>w?.clubId==='DEMO_PUBLIC_POLICE_TERO'};
   if(name.endsWith('club-workspace'))return {useClubWorkspace:()=>workspace,useWorkspaceHeaders:()=>workspace?{'X-Project-GM-Workspace':`${workspace.clubId}:${workspace.seasonId}`}:{}};
   if(name.endsWith('matchday-event-catalog.mjs'))return reader;
   if(name.endsWith('read-refresh.mjs'))return {subscribeReadRefresh:fn=>{refreshListener=fn;return ()=>{refreshListener=null}}};

@@ -89,7 +89,7 @@ export function verifyDocuments(records, readBytes) {
 export function auditCoverage(root=new URL('../',import.meta.url)){
  const bytes=path=>readFileSync(new URL(path,root));
  const json=path=>JSON.parse(bytes(path).toString('utf8'));
- const rosters=rosterPaths(bytes('application/team-players.ts').toString('utf8')).map(json);
+ const rosters=rosterPaths(bytes('application/snapshot-roster-registry.ts').toString('utf8')).map(json);
  const records=publishedPaths(bytes('application/match-report.ts').toString('utf8')).map(path=>({path,report:json(path)}));
  // This loader is deliberately edition-specific; do not silently mix cups into T2.
  if(rosters.some(r=>String(r.sourceIdentifiers?.tournament)!=='226')||records.some(r=>r.report.tournament!==226))throw new Error('T2 tournament mismatch; review inventory adapter');

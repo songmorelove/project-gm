@@ -21,6 +21,8 @@ function fixture(){
   if(name.endsWith('match-report-read.mjs'))return reader;
   if(name.endsWith('actual-match-report'))return {ActualMatchReport:function ActualMatchReport(){}};
   if(name.endsWith('read-refresh.mjs'))return {subscribeReadRefresh:fn=>{refreshListener=fn;return ()=>{refreshListener=null}}};
+  if(name.endsWith('demo-mode'))return {isDemoWorkspace:w=>w?.clubId==='DEMO_PUBLIC_POLICE_TERO'};
+  if(name.endsWith('club-workspace'))return {useClubWorkspace:()=>null};
   throw Error(name);
  };
  const h=(tag,props,...children)=>({tag:typeof tag==='function'?tag.name:tag,props,children});
@@ -74,6 +76,7 @@ test('corrected score/date/venue update selected header and fixture list without
   if(name==='react')return {useState:init=>{const i=cursor++;if(!(i in states))states[i]=typeof init==='function'?init():init;return [states[i],next=>{states[i]=typeof next==='function'?next(states[i]):next}]},useEffect:()=>{},useMemo:fn=>fn(),useCallback:fn=>fn,useRef:()=>({current:null})};
   if(name.endsWith('official-snapshot.json'))return {default:snapshot};
   if(name.endsWith('matches-normalized.json'))return {default:schedule};
+  if(name.endsWith('public-dataset'))return {thaiLeague2:{matches:schedule.matches}};
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};
   if(name.endsWith('published-match-report'))return {PublishedMatchReport:'PublishedMatchReport'};

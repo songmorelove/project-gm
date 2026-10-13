@@ -3,7 +3,8 @@
 import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, List, MapPin, ShieldCheck, Trophy} from 'lucide-react';
 import snapshot from '@/data-staging/thai-league-2/2026-27/official-snapshot.json';
-import schedule from '@/data-staging/thai-league-2/2026-27/matches-normalized.json';
+import {thaiLeague2} from '@/application/public-dataset';
+const schedule={matches:thaiLeague2.matches};
 import './matchday-hub.css';
 import {ClubCrest as Crest} from './club-crest';
 import {TeamOverview,useTeamRoute} from './team-overview';

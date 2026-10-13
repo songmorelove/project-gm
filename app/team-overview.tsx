@@ -2,7 +2,8 @@
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {ArrowLeft,ArrowUpRight,ChevronRight} from 'lucide-react';
 import snapshot from '@/data-staging/thai-league-2/2026-27/official-snapshot.json';
-import schedule from '@/data-staging/thai-league-2/2026-27/matches-normalized.json';
+import {thaiLeague2} from '@/application/public-dataset';
+const schedule={matches:thaiLeague2.matches};
 import {isResult,matchKey,teamOverview,teamScore,type TeamMatch} from '@/application/team-overview';
 import {ClubCrest} from './club-crest';
 import './team-overview.css';

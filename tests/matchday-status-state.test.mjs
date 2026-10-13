@@ -25,6 +25,7 @@ function fixture(){
    return [states[i],next=>{states[i]=typeof next==='function'?next(states[i]):next}]},useEffect:()=>{},useMemo:fn=>fn(),useCallback:fn=>fn,useRef:()=>({current:null})};
   if(name.endsWith('official-snapshot.json'))return {default:snapshot};
   if(name.endsWith('matches-normalized.json'))return {default:schedule};
+  if(name.endsWith('public-dataset'))return {thaiLeague2:{matches:schedule.matches}};
   if(name.endsWith('reviewed-event-fixtures.json'))return {default:registry};
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};
@@ -84,7 +85,8 @@ test('upcoming excludes postponed/cancelled events; other-status filter can stil
   let nodes=q.render();nodes.find(n=>n.props?.['aria-label']==='Filter match status').props.onChange({target:{value:'Upcoming'}});
   nodes=q.render();assert.ok(!nodes.some(n=>n.tag==='Score'&&n.props.game.fixtureKey===row.fixtureKey));
   nodes.find(n=>n.props?.['aria-label']==='Filter match status').props.onChange({target:{value:'Other statuses'}});
-  nodes=q.render();const games=nodes.filter(n=>n.tag==='button'&&n.children.flat().some(c=>c?.tag==='Score'));
+  // Other past fixtures without an official score now also count as 'Result pending' (another status).
+  nodes=q.render();const games=nodes.filter(n=>n.tag==='button'&&n.children.flat().some(c=>c?.tag==='Score'&&c.props.game.fixtureKey===row.fixtureKey));
   assert.equal(games.length,1);assert.equal(games[0].children.flat().find(n=>n.tag==='Score').props.game.eventStatus,status);
  }
 });

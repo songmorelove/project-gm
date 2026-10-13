@@ -1,0 +1,50 @@
+/**
+ * The official public dataset built by scripts/tl-sync (data/public/*.json).
+ * Read-only presentation data with provider ids and source hashes; never a
+ * canonical identity or a club workspace grant.
+ */
+import t2 from '../data/public/thaileague-226.json';
+
+export type PublicStats = {
+  appearances: number | null; starts: number | null; subIn: number | null; subOut: number | null; unusedSub: number | null;
+  minutes: number | null; goals: number | null; assists: number | null; penaltyGoals: number | null; ownGoals: number | null;
+  yellowCards: number | null; redCards: number | null; cleanSheets: number | null; goalsAgainst: number | null;
+};
+export type PublicPlayer = {
+  providerPersonId: number; teamId: number; team: string | null; shirtNumber: number | null; name: string; nameTh: string | null;
+  shirtName: string | null; position: 'GK' | 'DF' | 'MF' | 'FW' | null; nationality: string | null; nationalityCode: string | null;
+  dateOfBirth: string | null; heightCm: number | null; photo: string | null; stats: PublicStats;
+};
+export type PublicMatch = {
+  providerMatchId: number; tournament: number; /** League matchday number (cup rounds will need their own type). */ round: number; stage: string | null; date: string | null;
+  kickoffAsDisplayed: string; home: string; away: string; homeTh: string | null; awayTh: string | null; homeTeamId: number; awayTeamId: number;
+  homeScore: number | null; awayScore: number | null; homePenalties: number | null; awayPenalties: number | null;
+  venue: string | null; venueTh: string | null; attendance: number | null;
+  eventStatus?: 'FINISHED' | 'SCHEDULED' | 'CANCELLED'; officialReportApproved: boolean;
+  sourceStatus: 'listed_result' | 'listed_fixture'; sourceUrl: string;
+};
+export type PublicStanding = {
+  teamId: number; team: string | null; teamTh: string | null; rank: number | null; played: number | null; won: number | null;
+  drawn: number | null; lost: number | null; goalsFor: number | null; goalsAgainst: number | null; goalDifference: number | null;
+  points: number | null; form: ('W' | 'D' | 'L')[]; nextMatchId: number | null;
+};
+export type PublicTeam = { id: number; clubId: number | null; name: string; nameTh: string | null; logo: string | null };
+export type PublicDataset = {
+  schemaVersion: 1; generatedAt: string; season: { id: number; name: string | null }; tournament: number;
+  competition?: { id: number; name: string | null; nameTh: string | null };
+  sources: { file: string; sha256: string }[]; latestResultDate: string | null;
+  teams: PublicTeam[]; matches: PublicMatch[]; standings: PublicStanding[];
+  topScorers: { providerPersonId: number; name: string | null; nameTh: string | null; goals: number | null }[];
+  squads: Record<string, PublicPlayer[]>; checks: { name: string; ok: boolean; detail: string }[];
+};
+
+export const thaiLeague2 = t2 as unknown as PublicDataset;
+
+export function publicTeamByName(name: string, dataset: PublicDataset = thaiLeague2): PublicTeam | null {
+  return dataset.teams.find(t => t.name === name) ?? null;
+}
+
+export function publicSquad(clubName: string, dataset: PublicDataset = thaiLeague2): PublicPlayer[] | null {
+  const team = publicTeamByName(clubName, dataset);
+  return team ? dataset.squads[String(team.id)] ?? null : null;
+}

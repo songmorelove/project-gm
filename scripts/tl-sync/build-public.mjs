@@ -56,7 +56,8 @@ export function normalizeMatch(m, tournamentId) {
     awayPenalties: finished && (m.home_penalty_goal_count || m.away_penalty_goal_count) ? int(m.away_penalty_goal_count) : null,
     venue: text(m.stadium_name_en), venueTh: text(m.stadium_name),
     attendance: finished ? int(m.attendance_number) : null,
-    eventStatus: status,
+    // Unknown provider codes are left out so the UI shows them as neither result nor fixture.
+    eventStatus: status === 'UNKNOWN' ? undefined : status,
     officialReportApproved: Boolean(m.is_ca_approve),
     sourceStatus: finished ? 'listed_result' : 'listed_fixture',
     sourceUrl: `https://competition.tl.prod.c0d1um.io/thaileague/api/match-day-match-public/${m.id}/`,
@@ -67,7 +68,7 @@ const POSITION = { GK: 'GK', DF: 'DF', MF: 'MF', FW: 'FW' };
 export function normalizePlayer(p, team) {
   return {
     providerPersonId: p.id,
-    teamId: team.id, team: text(team.name_en),
+    teamId: team.id, team: text(team.name) ?? text(team.name_en),
     shirtNumber: int(p.tnm_shirt_number) ?? int(p.shirt_number),
     name: displayName(p.full_name_en) ?? displayName(`${p.first_name_en ?? ''} ${p.last_name_en ?? ''}`),
     nameTh: text(p.full_name) ?? text(`${p.first_name ?? ''} ${p.last_name ?? ''}`),
@@ -82,7 +83,8 @@ export function normalizePlayer(p, team) {
       minutes: int(p.total_time), goals: int(p.goal_for), assists: int(p.total_assist),
       penaltyGoals: int(p.penalty_goal), ownGoals: int(p.own_goal),
       yellowCards: int(p.yellow_card), redCards: (int(p.red_card_serious_foul_play) ?? 0) + (int(p.red_card_violent_conduct) ?? 0) + (int(p.second_yellow_count) ?? 0),
-      cleanSheets: int(p.clean_sheet), goalsAgainst: int(p.goal_against),
+      // The provider stores goals conceded as a negative number.
+      cleanSheets: int(p.clean_sheet), goalsAgainst: int(p.goal_against) === null ? null : Math.abs(p.goal_against),
     },
   };
 }

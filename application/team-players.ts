@@ -1,27 +1,19 @@
-import pilot from '../data-staging/thai-league-2/2026-27/khon-kaen-players.json';
-import kasetsart from '../data-staging/thai-league-2/2026-27/kasetsart-players.json';
-import chainat from '../data-staging/thai-league-2/2026-27/chainat-players.json';
-import phrae from '../data-staging/thai-league-2/2026-27/phrae-players.json';
-import nongbua from '../data-staging/thai-league-2/2026-27/nongbua-players.json';
-import chiangmai from '../data-staging/thai-league-2/2026-27/chiangmai-players.json';
-import nakhonpathom from '../data-staging/thai-league-2/2026-27/nakhonpathom-players.json';
-import chanthaburi from '../data-staging/thai-league-2/2026-27/chanthaburi-players.json';
-import pattaya from '../data-staging/thai-league-2/2026-27/pattaya-players.json';
-import songkhla from '../data-staging/thai-league-2/2026-27/songkhla-players.json';
-import satun from '../data-staging/thai-league-2/2026-27/satun-players.json';
-import kanchanaburi from '../data-staging/thai-league-2/2026-27/kanchanaburi-players.json';
-import muangthong from '../data-staging/thai-league-2/2026-27/muangthong-players.json';
-import nakhonratchasima from '../data-staging/thai-league-2/2026-27/nakhonratchasima-players.json';
-import mahasarakham from '../data-staging/thai-league-2/2026-27/mahasarakham-players.json';
-import muangLoei from '../data-staging/thai-league-2/2026-27/muang-loei-players.json';
-import uttaradit from '../data-staging/thai-league-2/2026-27/uttaradit-players.json';
-import tero from '../data-staging/thai-league-2/2026-27/next-tero-roster-observation.json';
-import {rosterRowToTeamPlayer,teamPlayerObservationReference} from './team-player-observation.mjs';
+import {publicSquad,type PublicPlayer,type PublicStats} from './public-dataset';
 
-export type TeamPlayer={rowKey:string;shirtNumber:number;name:string;position:string;country:string};
-// Snapshot-scoped display reference, never a canonical player identity.
-export function teamPlayerReference(player:TeamPlayer){
- return teamPlayerObservationReference(player);
+/** Presentation row for any club's squad, built from the official public dataset. */
+export type TeamPlayer={
+ rowKey:string;providerPersonId:number;shirtNumber:number|null;name:string;nameTh:string|null;
+ position:string;country:string;dateOfBirth:string|null;heightCm:number|null;stats:PublicStats;
+};
+
+function toTeamPlayer(p:PublicPlayer):TeamPlayer{
+ return {rowKey:`tl-person-${p.providerPersonId}`,providerPersonId:p.providerPersonId,shirtNumber:p.shirtNumber,name:p.name,nameTh:p.nameTh,
+  position:p.position??'—',country:p.nationality??'—',dateOfBirth:p.dateOfBirth,heightCm:p.heightCm,stats:p.stats};
+}
+
+// Stable within the official provider: the person id, not a canonical player identity.
+export function teamPlayerReference(player:Pick<TeamPlayer,'providerPersonId'>){
+ return `tl-person-${player.providerPersonId}`;
 }
 export function getTeamPlayer(club:string,reference:string){
  return getTeamPlayers(club)?.find(player=>teamPlayerReference(player)===reference)??null;
@@ -41,15 +33,17 @@ export function teamPlayerUrl(currentUrl:string,club:string,player:TeamPlayer){
  url.searchParams.set('opponentPlayer',reference);
  return url;
 }
-const datasets=[pilot,kasetsart,chainat,phrae,nongbua,chiangmai,nakhonpathom,chanthaburi,pattaya,songkhla,satun,kanchanaburi,muangthong,nakhonratchasima,mahasarakham,muangLoei,uttaradit,tero];
-// Read-only presentation records, not canonical players or registration assertions.
+/** Read-only presentation records from the official public dataset; null when the club is not in it. */
 export function getTeamPlayers(club:string):TeamPlayer[]|null{
- const dataset=datasets.find(d=>d.clubName===club);
- if(!dataset)return null;
- return dataset.rows.map((r,i)=>rosterRowToTeamPlayer(dataset,r,i));
+ return publicSquad(club)?.map(toTeamPlayer)??null;
 }
+export type TeamPlayerSort='number'|'name'|'appearances'|'minutes'|'goals'|'assists';
+const statSort:Partial<Record<TeamPlayerSort,keyof PublicStats>>={appearances:'appearances',minutes:'minutes',goals:'goals',assists:'assists'};
 export function filterTeamPlayers(players:TeamPlayer[],query:string,position:string,sort:string){
  const q=query.trim().normalize('NFC').toLocaleLowerCase();
- return players.filter(p=>(position==='All'||p.position===position)&&(!q||p.name.normalize('NFC').toLocaleLowerCase().includes(q)||String(p.shirtNumber)===q))
- .sort((a,b)=>sort==='name'?a.name.localeCompare(b.name,'th')||a.shirtNumber-b.shirtNumber:a.shirtNumber-b.shirtNumber);
+ const byNumber=(a:TeamPlayer,b:TeamPlayer)=>(a.shirtNumber??999)-(b.shirtNumber??999)||a.name.localeCompare(b.name);
+ const stat=statSort[sort as TeamPlayerSort];
+ return players.filter(p=>(position==='All'||p.position===position)&&(!q||p.name.normalize('NFC').toLocaleLowerCase().includes(q)||
+  (p.nameTh??'').normalize('NFC').toLocaleLowerCase().includes(q)||String(p.shirtNumber)===q))
+ .sort((a,b)=>stat?((b.stats[stat]??-1)-(a.stats[stat]??-1)||byNumber(a,b)):sort==='name'?a.name.localeCompare(b.name,'en')||byNumber(a,b):byNumber(a,b));
 }

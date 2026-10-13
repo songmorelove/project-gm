@@ -6,7 +6,7 @@
 .tp-search button{display:flex;padding:2px;border:0;background:none;color:#78899a}
 .tp-scroll{flex:1}.tp-scroll table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
 .tp-scroll th{position:sticky;top:0;z-index:1;background:#edf2f6;color:#61778c;text-align:left;font-size:11px;padding:15px 22px}
-.tp-scroll th:first-child{width:75px;text-align:center}.tp-scroll th:nth-child(2){width:52%}.tp-scroll th:nth-child(3){width:110px}
+.tp-scroll th:first-child{width:64px;text-align:center}.tp-scroll th:nth-child(2){width:auto}.tp-scroll th:nth-child(3){width:72px}.tp-scroll th:nth-child(4){width:120px}.tp-scroll th.tp-num{width:64px}
 .tp-scroll td{padding:14px 22px;border-bottom:1px solid #edf0f4;color:#273e52;overflow-wrap:anywhere}
 .tp-scroll td:first-child{text-align:center;color:#7b8c9c;font-variant-numeric:tabular-nums}
 .tp-scroll td:nth-child(2){font-weight:600}.tp-scroll tr:hover td{background:#fafbfd}
@@ -23,3 +23,8 @@
 .opponent-history-pages{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;font-size:11px;color:var(--gm-muted)}
 .opponent-history-pages button,.opponent-dossier .profile-empty button{border:1px solid var(--gm-line);border-radius:6px;background:var(--gm-surface);color:var(--gm-text);padding:8px 12px;font:inherit;cursor:pointer}
 .opponent-history-pages button:disabled{opacity:.45;cursor:default}
+
+/* Official season statistics columns */
+.tp-panel th.tp-num, .tp-panel td.tp-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 8px; padding-right: 14px; }
+.tp-scroll td:nth-child(4){overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-panel .tp-name-th { display: block; font-size: .78rem; color: var(--muted-foreground, #64748b); margin-top: 2px; }

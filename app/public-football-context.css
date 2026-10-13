@@ -7,6 +7,6 @@
 .gm-public-empty button{padding:10px 14px;border:1px solid var(--gm-line);border-radius:7px;background:var(--gm-surface);color:var(--gm-accent);cursor:pointer}
 .gm-public-squad{display:flex;flex-direction:column;gap:16px;min-height:320px;min-width:0}
 .gm-public-squad>header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}.gm-public-squad>header h1{margin:0}.gm-public-squad>header p{margin:0;color:var(--gm-muted)}
-.gm-public-squad>.tp-panel,.gm-public-squad>.tp-profile-shell{min-height:0;flex:1}.gm-public-squad .tp-controls{flex-wrap:wrap}.gm-public-squad .tp-scroll{overscroll-behavior:contain;min-height:0}.gm-public-squad .tp-scroll table{min-width:650px}
+.gm-public-squad>.tp-panel,.gm-public-squad>.tp-profile-shell{min-height:0;flex:1}.gm-public-squad .tp-controls{flex-wrap:wrap}.gm-public-squad .tp-scroll{overscroll-behavior:contain;min-height:0}.gm-public-squad .tp-scroll table{min-width:900px}
 .gm-product-shell .gm-content>.app-shell:has(.gm-public-squad){min-height:0}
 @media (900px <= width < 1360px){.gm-sidebar>.gm-viewing-controls{display:none}}

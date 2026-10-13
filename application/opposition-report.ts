@@ -53,7 +53,7 @@ export function buildOppositionReport({mainClub,selectedOpponent,matches,asOf,cl
     .filter(name=>validName(name)&&name!==mainClub)
     .sort((a,b)=>a.localeCompare(b,'en'));
   const dated=matches.map((match,index)=>({match,index})).filter(({match})=>validTeams(match)&&validDate(match.date));
-  const nextFixture=dated.filter(({match})=>involves(match,mainClub)&&isFixtureUpcoming(match)&&match.date!>=asOf)
+  const nextFixture=dated.filter(({match})=>involves(match,mainClub)&&isFixtureUpcoming(match,asOf)&&match.date!>=asOf)
     .sort((a,b)=>a.match.date!.localeCompare(b.match.date!)||a.index-b.index)[0]?.match??null;
   const nextOpponent=nextFixture?(nextFixture.home===mainClub?nextFixture.away:nextFixture.home):null;
   const mode=selectedOpponent===null||selectedOpponent===undefined?'next':'explore';

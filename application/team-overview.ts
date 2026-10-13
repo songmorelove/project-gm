@@ -13,7 +13,7 @@ export function teamOverview(name:string, standings:(string|number)[][], matches
   const fixtures=matches.filter(m=>m.home===name||m.away===name)
     .sort(compareFixtureDates);
   return {name,row,fixtures,results:fixtures.filter(isResult).reverse(),
-    upcoming:fixtures.filter(m=>isFixtureUpcoming(m)&&m.date!==null&&m.date>=asOf)};
+    upcoming:fixtures.filter(m=>isFixtureUpcoming(m,asOf)&&m.date!==null&&m.date>=asOf)};
 }
 export function teamScore(m:TeamMatch,name:string) {
   if(!isResult(m)) return null;

@@ -1,7 +1,7 @@
 "use client";
 
 import {useCallback,useMemo,useState} from 'react';
-import schedule from '@/data-staging/thai-league-2/2026-27/matches-normalized.json';
+import {thaiLeague2} from '@/application/public-dataset';
 import {archivedMatchReports,type MatchReport} from '../application/match-report';
 import {createFixtureCatalog,applyPublishedFixture} from '../application/matchday-catalog.mjs';
 import {reconcileReviewedEvents} from '../application/reviewed-event-projection.mjs';
@@ -10,7 +10,7 @@ import type {TeamMatch} from '../application/team-overview';
 import {useEventCatalog} from './use-event-catalog';
 
 export type CatalogFixture=TeamMatch&{fixtureKey:string;sourceReference:string|null;reportRevision:number|null;eventAvailability?:'available'|'unavailable'};
-const initialGames:CatalogFixture[]=createFixtureCatalog(schedule.matches,archivedMatchReports);
+const initialGames:CatalogFixture[]=createFixtureCatalog(thaiLeague2.matches,archivedMatchReports);
 
 /** Same revision and workspace boundaries as the Matchday reader. No writes. */
 export function useFixtureCatalog(){

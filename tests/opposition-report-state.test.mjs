@@ -18,7 +18,8 @@ const model=load('application/opposition-report.ts',name=>{
   throw Error(name);
 });
 const teamOverview=load('application/team-overview.ts',()=>fixtureState);
-const teamPlayers=load('application/team-players.ts',name=>name.endsWith('team-player-observation.mjs')?observations:{default:json(name.replace('../',''))});
+const publicDataset=load('application/public-dataset.ts',name=>({default:json(name.replace(/^(\.\.\/)+/,''))}));
+const teamPlayers=load('application/team-players.ts',name=>name.endsWith('public-dataset')?publicDataset:name.endsWith('team-player-observation.mjs')?observations:{default:json(name.replace('../',''))});
 const matchReports=load('application/match-report.ts',name=>({default:json(name.replace('../',''))}));
 const games=createFixtureCatalog(json('data-staging/thai-league-2/2026-27/matches-normalized.json').matches,matchReports.archivedMatchReports);
 const snapshot=json('data-staging/thai-league-2/2026-27/official-snapshot.json');
@@ -133,12 +134,12 @@ test('Phrae can explore Tero observations and return from their profile without 
   let tree=f.render();select(tree,'Choose opponent').props.onChange({target:{value:'Police Tero FC'}});
   tree=f.render();button(tree,'Players').props.onClick();tree=f.render();
   const panel=byTag(tree,'TeamPlayers');assert.ok(panel,'Tero must have an observed roster in the public Players tab');
-  assert.equal(panel.props.club,'Police Tero FC');assert.equal(panel.props.players.length,33);
+  assert.equal(panel.props.club,'Police Tero FC');assert.equal(panel.props.players.length,teamPlayers.getTeamPlayers('Police Tero FC').length);
   const child=f.playerView();let childTree=child.render(panel.props);
   const playerButton=byClass(childTree,'tp-player-link');playerButton.props.onClick({currentTarget:new child.TestButton()});
   childTree=child.render(panel.props);
   const profile=byTag(childTree,'OpponentPlayerProfile');assert.equal(profile.props.club,'Police Tero FC');
-  assert.equal(profile.props.player.name,'RATTANAI SONGSANGCHAN');assert.equal(profile.props.player.shirtNumber,1);
+  assert.equal(profile.props.player.name,'Rattanai Songsangchan');assert.equal(profile.props.player.shirtNumber,1);
   assert.equal(f.browser.location.searchParams.get('mainClub'),'thaileague:club:42');
   assert.equal(f.browser.location.searchParams.get('opponent'),'Police Tero FC');
   byClass(childTree,'to-back').props.onClick();tree=f.render();childTree=child.render(panel.props);

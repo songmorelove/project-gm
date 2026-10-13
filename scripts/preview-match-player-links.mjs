@@ -113,7 +113,7 @@ export function previewLeagueRosterLinks({season,tournament,clubs,rosters,report
 
 export function loadLeagueRosterLinks(root=new URL('../',import.meta.url)){
  const readText=path=>readFileSync(new URL(path,root),'utf8'),read=path=>JSON.parse(readText(path));
- const paths=rosterPaths(readText('application/team-players.ts'));
+ const paths=rosterPaths(readText('application/snapshot-roster-registry.ts'));
  const rosters=paths.map(read);
  const clubs=rosters.map(r=>({name:r.clubName,providerClubId:Number(r.sourceIdentifiers.club)}));
  // Check against the edition's full observed fixture-club inventory, not just
