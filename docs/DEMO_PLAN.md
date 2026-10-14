@@ -52,6 +52,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 14 Oct (night) — **Match-report reader** (`scripts/tl-sync/match-events.mjs`): goals, penalties, own goals,
+  cards and substitutions read from the official match-report PDF (event icons classified by pixel colour; (P)/(OG)
+  marks from the line-up block). Agrees event-for-event with all 35 human-reviewed reports. A match is published with
+  events only when they reconcile with the line-up and the official score: 50/51 T2 matches; 1 held back
+  (Muang Loei 2–0 Phrae, 17 Sep: the official report lists 3 goals). Shown on Data status.
+
 - 14 Oct (late) — **Phase 2 started early.** TH/EN switch covers Squad, profile, Opposition, Tactics, Matchday,
   Competitions, team pages, match reports and Data status (Thai club/player names from the official dataset;
   starting-list players linked to the squad by club + shirt number + name, 2090/2099). Matchday league table,

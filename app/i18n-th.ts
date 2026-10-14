@@ -88,7 +88,7 @@ export const th:Record<string,string>={
  'Every finished match has a score':'ทุกนัดที่จบแล้วมีสกอร์','Standings games played = results listed':'จำนวนนัดในตาราง = จำนวนผลการแข่ง',
  'Standings goals = sum of match scores':'ประตูในตาราง = ผลรวมสกอร์ทุกนัด','Player goals never exceed team goals':'ประตูผู้เล่นไม่เกินประตูทีม',
  'Player appearances never exceed team games':'นัดที่ผู้เล่นลงไม่เกินนัดของทีม','Implausible or missing heights shown as unknown':'ส่วนสูงที่ผิดปกติหรือไม่มี แสดงเป็นไม่ทราบ',
- 'Minutes are plausible for appearances':'นาทีที่ลงเล่นสอดคล้องกับจำนวนนัด',
+ 'Minutes are plausible for appearances':'นาทีที่ลงเล่นสอดคล้องกับจำนวนนัด','Line-ups read from official starting lists':'อ่านรายชื่อตัวจริงจากใบรายชื่อทางการ','Match events agree with the official score':'เหตุการณ์ในแมตช์ตรงกับสกอร์ทางการ',
  // Matchday & league table
  'Matchday workspace':'แมตช์เดย์','Competitions workspace':'รายการแข่งขัน','Calendar':'ปฏิทิน','Fixtures & reports':'โปรแกรมและรายงาน','Matchday views':'มุมมองแมตช์เดย์',
  'Refresh matches':'รีเฟรชรายการแข่ง',"Couldn’t refresh matches.":'รีเฟรชรายการแข่งไม่ได้','Retry':'ลองใหม่','Club':'ทีม','All clubs':'ทุกทีม','Filter club':'กรองทีม',

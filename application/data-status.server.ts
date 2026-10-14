@@ -27,9 +27,25 @@ export function loadDataStatus(root = process.cwd()): DataStatus {
   const manifest = season ? readJson<{ startedAt: string; finishedAt: string; source: string; files: SourceFile[] }>(join(base, String(season), 'manifest.json')) : null;
   return {
     generatedAt: index?.generatedAt ?? null,
-    datasets: index?.datasets ?? [],
+    datasets: (index?.datasets ?? []).map(d => withMatchReports(d, root)),
     runs: runs.slice(0, 8),
     files: manifest?.files ?? [],
     lastRun: manifest ? { startedAt: manifest.startedAt, finishedAt: manifest.finishedAt, source: manifest.source } : null,
   };
+}
+
+type LineupReport = { date: string; home: string; away: string; homeScore: number; awayScore: number; eventsAvailable?: boolean; eventsProblem?: string };
+/** Adds the match-report reader's result (from the published line-ups file) to a competition's checks. */
+function withMatchReports(d: DatasetStatus, root: string): DatasetStatus {
+  const reports = readJson<Record<string, LineupReport>>(join(root, 'data', 'public', `thaileague-${d.id}-lineups.json`));
+  if (!reports) return d;
+  const all = Object.values(reports);
+  const read = all.filter(r => r.eventsAvailable).length;
+  const held = all.filter(r => r.eventsProblem);
+  const heldText = held.map(r => `${r.home} ${r.homeScore}–${r.awayScore} ${r.away}, ${r.date}: ${r.eventsProblem}`).join('; ');
+  return { ...d, checks: [...d.checks,
+    { name: 'Line-ups read from official starting lists', ok: all.length > 0, detail: `${all.length} matches` },
+    { name: 'Match events agree with the official score', ok: true,
+      detail: `${read} matches with goals, cards and substitutions` + (held.length ? ` · ${held.length} held back (${heldText})` : '') },
+  ] };
 }

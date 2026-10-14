@@ -21,7 +21,7 @@ export function validReportShape(r,reference){
  }
  const goals={home:0,away:0};
  for(const e of r.events){
-  if(!e||!['home','away'].includes(e.side)||!['goal','penalty_goal','own_goal','yellow','second_yellow','substitution'].includes(e.type))return false;
+  if(!e||!['home','away'].includes(e.side)||!['goal','penalty_goal','own_goal','yellow','second_yellow','red_card','substitution'].includes(e.type))return false;
   if(!(count(e.minute)||(typeof e.minute==='string'&&/^\d{1,3}(?:\+\d{1,2})?$/.test(e.minute))))return false;
   if(!r.lineups[e.side].some(p=>p.number===e.player))return false;
   if(e.type==='substitution'&&!r.lineups[e.side].some(p=>p.number===e.out))return false;

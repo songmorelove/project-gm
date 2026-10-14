@@ -18,7 +18,7 @@ export function ActualMatchReport({report:r,refreshing=false,onRefresh}:{report:
     <h4>{tr('Goals')}</h4>
     {r.eventsAvailable===false?<p className="md-caption">{tr('Goal scorers will appear when the official match report is processed. Line-ups are available.')}</p>:!goals.length&&<p className="md-caption">{tr('No goals scored.')}</p>}
     <ol className="actual-events actual-goals">{goals.map((e,i)=><li key={i}>
-     <b>{e.minute}′</b><div>
+     <b>{`${e.minute}′`}</b><div>
       <small>{teamTr(r[scoringSide(e)!])} · {tr(matchEventLabel(e.type))}</small>
       <span>{name(e.side,e.player)}{e.type==='own_goal'?' (OG)':e.type==='penalty_goal'?' (P)':''}</span>
      </div>
@@ -33,7 +33,7 @@ export function ActualMatchReport({report:r,refreshing=false,onRefresh}:{report:
      </table>
     </section>)}
    </article>)}</div>:r.eventsAvailable===false?<p className="md-caption">{tr('Match events will appear when the official match report is processed.')}</p>:<ol className="actual-events">{r.events.map((e,i)=><li key={i}>
-    <b>{e.minute}′</b><div>
+    <b>{`${e.minute}′`}</b><div>
      <small>{teamTr(r[e.side as 'home'|'away'])} · {tr(matchEventLabel(e.type))}</small>
      <span>{e.type==='substitution'?tr('IN')+' · ':''}{name(e.side,e.player)}</span>
      {e.type==='own_goal'&&<span className="md-caption">{tr('Goal for {team}',{team:teamTr(r[scoringSide(e)!])})}</span>}

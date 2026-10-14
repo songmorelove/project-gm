@@ -96,3 +96,5 @@ body:has(.md-viewport){overflow:hidden}
 .md-compact .md-round-panel .md-scroll{max-height:none}
 .md-compact .md-league-detail[open]{width:auto}
 .md-compact .md-table-panel th:nth-child(7),.md-compact .md-table-panel td:nth-child(7),.md-compact .md-table-panel th:nth-child(8),.md-compact .md-table-panel td:nth-child(8),.md-compact .md-table-panel th:nth-child(11),.md-compact .md-table-panel td:nth-child(11){display:none}
+.actual-events li>b{flex:none;white-space:nowrap}
+:root[lang=th] .md-league-detail[open] summary:after{content:" · คลิกเพื่อปิด"}

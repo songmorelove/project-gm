@@ -94,5 +94,5 @@ export function scoringSide(event:ReportEvent):'home'|'away'|null {
 }
 export function matchEventLabel(type:string):string {
  return ({goal:'Goal',penalty_goal:'Penalty goal',own_goal:'Own goal',yellow:'Yellow card',
-  second_yellow:'Second yellow · Sent off',substitution:'Substitution'} as Record<string,string>)[type]??'Event';
+  second_yellow:'Second yellow · Sent off',red_card:'Red card',substitution:'Substitution'} as Record<string,string>)[type]??'Event';
 }

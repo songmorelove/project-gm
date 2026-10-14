@@ -14,6 +14,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readStartingList } from './starting-list.mjs';
+import { readMatchEvents } from './match-events.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const sha256 = text => createHash('sha256').update(text).digest('hex');
@@ -217,6 +218,17 @@ export async function buildLineups(pdfDir, dataset, seasonLabel) {
       headCoaches: { home: home.headCoach, away: away.headCoach },
       lineage: { document: 'starting-list-en.pdf', providerMatchId: m.providerMatchId, sha256: sha256(bytes) },
     };
+    // Goals, cards and substitutions from the official match report, only when they reconcile
+    // with this line-up and the official score; otherwise the line-up stays on its own.
+    const reportFile = join(pdfDir, `${m.providerMatchId}-match-report-en.pdf`);
+    if (existsSync(reportFile)) {
+      const reportBytes = readFileSync(reportFile);
+      const report = out[m.providerMatchId];
+      const read = await readMatchEvents(reportBytes, { lineups: report.lineups, homeScore: m.homeScore, awayScore: m.awayScore });
+      report.lineage.matchReport = { document: 'match-report-en.pdf', sha256: sha256(reportBytes) };
+      if (read.events) { report.events = read.events; report.eventsAvailable = true; }
+      else { report.eventsProblem = read.problem; problems.push(`${m.providerMatchId}: match report not used (${read.problem})`); }
+    }
   }
   return { lineups: out, problems };
 }
@@ -249,8 +261,9 @@ async function main() {
       const finishedIds = new Set(dataset.matches.filter(m => m.eventStatus === 'FINISHED').map(m => String(m.providerMatchId)));
       const merged = Object.fromEntries(Object.entries({ ...previous, ...lineups }).filter(([key]) => finishedIds.has(key)));
       writeFileSync(lineupFile, JSON.stringify(merged) + '\n');
-      console.log(`  ${meta?.name_en ?? id}: ${Object.keys(lineups).length} line-ups read from starting lists (${Object.keys(merged).length} total)` + (problems.length ? `, ${problems.length} skipped` : ''));
-      for (const p of problems.slice(0, 10)) console.log(`  ! LINE-UP SKIPPED: ${p}`);
+      console.log(`  ${meta?.name_en ?? id}: ${Object.keys(lineups).length} line-ups read from starting lists (${Object.keys(merged).length} total), ` +
+        `${Object.values(merged).filter(r => r.eventsAvailable).length} with goals/cards/substitutions` + (problems.length ? `, ${problems.length} notes` : ''));
+      for (const p of problems.slice(0, 10)) console.log(`  ! NOTE: ${p}`);
     }
     index.push({ id, name: meta?.name_en ?? null, nameTh: meta?.name ?? null, file: `thaileague-${id}.json`,
       latestResultDate: dataset.latestResultDate, matches: dataset.matches.length,

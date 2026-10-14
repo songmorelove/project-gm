@@ -17,7 +17,7 @@ export function validatePostMatch(report) {
  if(!Array.isArray(report.events))return [...issues,'missing_events'];
  const goals={home:0,away:0};
  for(const e of report.events){
-  if(!['home','away'].includes(e.side)||!['goal','penalty_goal','own_goal','yellow','second_yellow','substitution'].includes(e.type)){issues.push('unsupported_event');continue;}
+  if(!['home','away'].includes(e.side)||!['goal','penalty_goal','own_goal','yellow','second_yellow','red_card','substitution'].includes(e.type)){issues.push('unsupported_event');continue;}
   const players=report.lineups?.[e.side]??[];
   if(!players.some(p=>p.number===e.player)||(e.type==='substitution'&&!players.some(p=>p.number===e.out)))issues.push('unresolved_event_player');
   if(['goal','penalty_goal','own_goal'].includes(e.type))goals[e.type==='own_goal'?(e.side==='home'?'away':'home'):e.side]++;
