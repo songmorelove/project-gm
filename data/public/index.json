@@ -1,17 +1,25 @@
 {
- "generatedAt": "2026-10-14T14:30:43.485Z",
+ "generatedAt": "2026-10-14T18:45:55.619Z",
  "season": 33,
+ "seasons": [
+  33,
+  32
+ ],
  "datasets": [
   {
    "id": 224,
+   "season": 33,
+   "seasonLabel": "2026/27",
+   "kind": "T1",
    "name": "BYD SEALION 6 LEAGUE I 2026/27",
    "nameTh": "บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง 2026/27",
    "file": "thaileague-224.json",
+   "lineupsFile": "thaileague-224-lineups.json",
    "latestResultDate": "2026-10-11",
    "matches": 240,
    "finished": 32,
    "teams": 16,
-   "players": 0,
+   "players": 651,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -27,6 +35,26 @@
      "name": "Standings goals = sum of match scores",
      "ok": true,
      "detail": "94 vs 94"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "651 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "5 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
     }
    ],
    "sources": [
@@ -45,34 +73,42 @@
     {
      "file": "top-scorers.json",
      "sha256": "7e881a17cc58ae79fc57a1543a8b4d2d1e43f7024537d3fd8d6bdd8c7d6ac664"
+    },
+    {
+     "file": "players.json",
+     "sha256": "8e8527b575d25bdc4c1a7e1875a2267df59af85b846b7fd7d0d3407b3d032dc4"
     }
    ]
   },
   {
    "id": 226,
+   "season": 33,
+   "seasonLabel": "2026/27",
+   "kind": "T2",
    "name": "BYD SEAL 5 LEAGUE II 2026/27",
    "nameTh": "บีวายดี ซีล ไฟว์ ลีกสอง 2026/27",
    "file": "thaileague-226.json",
+   "lineupsFile": "thaileague-226-lineups.json",
    "latestResultDate": "2026-10-14",
    "matches": 306,
-   "finished": 51,
+   "finished": 52,
    "teams": 18,
    "players": 666,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "51 finished"
+     "detail": "52 finished"
     },
     {
      "name": "Standings games played = results listed",
      "ok": true,
-     "detail": "18 teams; 1 match(es) still in progress"
+     "detail": "18 teams"
     },
     {
      "name": "Standings goals = sum of match scores",
      "ok": true,
-     "detail": "130 vs 130"
+     "detail": "134 vs 134"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -98,7 +134,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "062bbd795bd5b9ab25a5155604cf77cd07b3a52e1bcc6ece5fa435c030d964de"
+     "sha256": "d78b3b983e34256bc7dc9a011868303b48a1cc1c0b1e0e5f673e8bf94af2a83b"
     },
     {
      "file": "teams.json",
@@ -106,33 +142,57 @@
     },
     {
      "file": "standings.json",
-     "sha256": "b82a8d3fd681163f45d8c3b978d1b92b2082ca24468adf073ddb00df77e3d03c"
+     "sha256": "144332278aca9ffbf7b4d6f92095fef2be6863e96e4756716b41fd70f98e11a5"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "b71e7cb3af3700da02013fdb3b531dcb2ed7ce749f80150ee62ace62e94b2fa2"
+     "sha256": "12334e846ae8e41f26c8fb5702892738204b72eb2c20f869ebb0522eee013f25"
     },
     {
      "file": "players.json",
-     "sha256": "702a54ac8fb5880324a804e4d33162bdc555f8b626157f91f0b1ed4bb5311052"
+     "sha256": "facf3966c5ea2cf66d475797addfc76c927e61b6c7f849733de65842db3c7e94"
     }
    ]
   },
   {
    "id": 228,
+   "season": 33,
+   "seasonLabel": "2026/27",
+   "kind": "T3",
    "name": "BYD DOLPHIN LEAGUE III 2026/27",
    "nameTh": "บีวายดี ดอลฟิน ลีกสาม 2026/27",
    "file": "thaileague-228.json",
+   "lineupsFile": "thaileague-228-lineups.json",
    "latestResultDate": "2026-10-12",
    "matches": 728,
    "finished": 116,
    "teams": 69,
-   "players": 0,
+   "players": 2262,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
      "detail": "116 finished"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "2262 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "27 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
     }
    ],
    "sources": [
@@ -151,19 +211,27 @@
     {
      "file": "top-scorers.json",
      "sha256": "d3986010930ab0d618e8361326f8b1d413970e96853b4392b5e2abc79a03aa46"
+    },
+    {
+     "file": "players.json",
+     "sha256": "39d285a6511348d66250f05d4cb149dc0ddc47f098a9a8a6c50981c2e3e72362"
     }
    ]
   },
   {
    "id": 230,
+   "season": 33,
+   "seasonLabel": "2026/27",
+   "kind": "cup",
    "name": "CHANG FA CUP 2026/27",
    "nameTh": "ช้าง เอฟเอ คัพ 2569/70",
    "file": "thaileague-230.json",
+   "lineupsFile": "thaileague-230-lineups.json",
    "latestResultDate": "2026-09-23",
    "matches": 18,
    "finished": 18,
    "teams": 82,
-   "players": 0,
+   "players": 2547,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -179,6 +247,26 @@
      "name": "Standings goals = sum of match scores",
      "ok": true,
      "detail": "82 vs 82"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "2547 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "25 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
     }
    ],
    "sources": [
@@ -197,24 +285,52 @@
     {
      "file": "top-scorers.json",
      "sha256": "71179ac43b4b670e7499678fd9a553659de053b4e2888377b12cd80ce5a376c6"
+    },
+    {
+     "file": "players.json",
+     "sha256": "0597318a460238b03535d4edfc8d4f2c5de199e4b72c1bd06c204c126f3a58fc"
     }
    ]
   },
   {
    "id": 231,
+   "season": 33,
+   "seasonLabel": "2026/27",
+   "kind": "cup",
    "name": "MUANGTHAI CUP 2026/27",
    "nameTh": "เมืองไทย คัพ 2026/27",
    "file": "thaileague-231.json",
+   "lineupsFile": "thaileague-231-lineups.json",
    "latestResultDate": "2026-10-07",
    "matches": 47,
    "finished": 30,
    "teams": 78,
-   "players": 0,
+   "players": 1710,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
      "detail": "30 finished"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "1710 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "24 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
     }
    ],
    "sources": [
@@ -233,6 +349,340 @@
     {
      "file": "top-scorers.json",
      "sha256": "e6337e4c4d13d6fa55af91e929d0abe3e02f7813c0d770e93aecf3083c369591"
+    },
+    {
+     "file": "players.json",
+     "sha256": "2b2091e413ea1cfbfade403ae1c55c39d30aad04476171ee1582219c5426da19"
+    }
+   ]
+  },
+  {
+   "id": 207,
+   "season": 32,
+   "seasonLabel": "2025/26",
+   "kind": "T1",
+   "name": "BYD SEALION 6 LEAGUE I 2025/26",
+   "nameTh": "บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง",
+   "file": "thaileague-207.json",
+   "lineupsFile": "thaileague-207-lineups.json",
+   "latestResultDate": "2026-05-10",
+   "matches": 240,
+   "finished": 240,
+   "teams": 16,
+   "players": 188,
+   "checks": [
+    {
+     "name": "Every finished match has a score",
+     "ok": true,
+     "detail": "240 finished"
+    },
+    {
+     "name": "Standings games played = results listed",
+     "ok": true,
+     "detail": "16 teams"
+    },
+    {
+     "name": "Standings goals = sum of match scores",
+     "ok": true,
+     "detail": "642 vs 642"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "188 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "2 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
+    }
+   ],
+   "sources": [
+    {
+     "file": "matches.json",
+     "sha256": "fde2b19ea85162a3b699754447902495f6a8287c0c2bf3a4c8a2e514ddbc6ebd"
+    },
+    {
+     "file": "teams.json",
+     "sha256": "79261545af1fda76be30691929097784a537cf61d1a76f086a9298e0daa9928d"
+    },
+    {
+     "file": "standings.json",
+     "sha256": "f81eb7f35a402eaf8487efc7f1cf9f4dc136ab7efa2c9c994ba591b56d6be9f2"
+    },
+    {
+     "file": "top-scorers.json",
+     "sha256": "ba246803d41397d4e42576023ab48299d47fc45d23d051d403ad7ed4145503ee"
+    },
+    {
+     "file": "players.json",
+     "sha256": "bcaaeb8f54bcd9ea9bf5d23b1ea2e59e1e431a74d463fca19fefd0a83c4fbd67"
+    }
+   ]
+  },
+  {
+   "id": 208,
+   "season": 32,
+   "seasonLabel": "2025/26",
+   "kind": "T2",
+   "name": "BYD SEAL 5 LEAGUE II 2025/26",
+   "nameTh": "บีวายดี ซีล ไฟว์ ลีกสอง",
+   "file": "thaileague-208.json",
+   "lineupsFile": "thaileague-208-lineups.json",
+   "latestResultDate": "2026-05-23",
+   "matches": 313,
+   "finished": 312,
+   "teams": 18,
+   "players": 107,
+   "checks": [
+    {
+     "name": "Every finished match has a score",
+     "ok": true,
+     "detail": "312 finished"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "107 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "1 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
+    }
+   ],
+   "sources": [
+    {
+     "file": "matches.json",
+     "sha256": "f9ce642d68db4c4b6dce7d86852bda0bd94501bb78d3fae0fa3e75c74cbfb478"
+    },
+    {
+     "file": "teams.json",
+     "sha256": "8570008762ef41f52ac95dc6dccc6b1e5e82aeada7dd829e7fe606703f4c54f2"
+    },
+    {
+     "file": "standings.json",
+     "sha256": "400457bc8f1cf246be413eb5abf57b4be0a9fa03011291343a9a0ae864f1083e"
+    },
+    {
+     "file": "top-scorers.json",
+     "sha256": "1bff1ffd4286d9328c5a62e7cff1dd3728364add01ae4f19918b6b8dafb461eb"
+    },
+    {
+     "file": "players.json",
+     "sha256": "c918797603a08bc7794bbca561d2af6e58299ac8788821cf61ccfe1abea0e752"
+    }
+   ]
+  },
+  {
+   "id": 209,
+   "season": 32,
+   "seasonLabel": "2025/26",
+   "kind": "T3",
+   "name": "BYD DOLPHIN LEAGUE III 2025/26",
+   "nameTh": "บีวายดี ดอลฟิน ลีกสาม",
+   "file": "thaileague-209.json",
+   "lineupsFile": "thaileague-209-lineups.json",
+   "latestResultDate": "2026-06-14",
+   "matches": 756,
+   "finished": 750,
+   "teams": 68,
+   "players": 601,
+   "checks": [
+    {
+     "name": "Every finished match has a score",
+     "ok": true,
+     "detail": "750 finished"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": false,
+     "detail": "CHIANGRAI  TSC  FC 30>29"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": false,
+     "detail": "Nattawut Dantrawen 20>18"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "7 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
+    }
+   ],
+   "sources": [
+    {
+     "file": "matches.json",
+     "sha256": "ad66908e97faf9ca2404f870ee4d841eaa64382fea0ff22b8d5c4c16db192984"
+    },
+    {
+     "file": "teams.json",
+     "sha256": "e7b064d6d9d6e09d0bdb991add45e3b5b5f1db81f3ff1f83efa973da4b620530"
+    },
+    {
+     "file": "standings.json",
+     "sha256": "e46702382aebc0526498692aedf7c2a4fdfd8c0760e11d2cf13785e1cd1ca483"
+    },
+    {
+     "file": "top-scorers.json",
+     "sha256": "681ce9d6665150131f4663c1b24527c027fe46b736775ada7510c026000ad333"
+    },
+    {
+     "file": "players.json",
+     "sha256": "9aa9c853b8a97afdad90f1573ec5e7796c097fb76ff34d4063b41fc7724b5f7a"
+    }
+   ]
+  },
+  {
+   "id": 213,
+   "season": 32,
+   "seasonLabel": "2025/26",
+   "kind": "cup",
+   "name": "CHANG FA CUP 2025/26",
+   "nameTh": "ช้าง เอฟเอ คัพ 2568/69",
+   "file": "thaileague-213.json",
+   "lineupsFile": "thaileague-213-lineups.json",
+   "latestResultDate": "2026-05-31",
+   "matches": 94,
+   "finished": 94,
+   "teams": 96,
+   "players": 885,
+   "checks": [
+    {
+     "name": "Every finished match has a score",
+     "ok": true,
+     "detail": "94 finished"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "885 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "9 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
+    }
+   ],
+   "sources": [
+    {
+     "file": "matches.json",
+     "sha256": "eec5abc625e783cbb9e03315e59c94610a54a2b846c3e44d22952fbdcf6c40c4"
+    },
+    {
+     "file": "teams.json",
+     "sha256": "792d4dacf7107a60a9e83ddc21fe167f106dd43f2fb6c799ec84a047e92983a2"
+    },
+    {
+     "file": "standings.json",
+     "sha256": "87a5f6eab9f641fc0cfad6178be8c16ce980e0278e3d2ad15bd7fdafe4e5c40e"
+    },
+    {
+     "file": "top-scorers.json",
+     "sha256": "e647260753af029a080f605625cc0e456b668c7031ab2d8291f6f32369821df5"
+    },
+    {
+     "file": "players.json",
+     "sha256": "74bc34696bec3a112d27fd77866063b1a54938f58095ba5566bb7dc5faa7807e"
+    }
+   ]
+  },
+  {
+   "id": 214,
+   "season": 32,
+   "seasonLabel": "2025/26",
+   "kind": "cup",
+   "name": "MUANG THAI CUP 2025/26",
+   "nameTh": "เมืองไทย คัพ",
+   "file": "thaileague-214.json",
+   "lineupsFile": "thaileague-214-lineups.json",
+   "latestResultDate": "2026-05-24",
+   "matches": 79,
+   "finished": 79,
+   "teams": 80,
+   "players": 621,
+   "checks": [
+    {
+     "name": "Every finished match has a score",
+     "ok": true,
+     "detail": "79 finished"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "621 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "7 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
+    }
+   ],
+   "sources": [
+    {
+     "file": "matches.json",
+     "sha256": "c6b1b3020f407ba4515a9e86d8c6f6032fe0869de9ae93cae3ede8e16eb01c90"
+    },
+    {
+     "file": "teams.json",
+     "sha256": "f8858fc21ec8861550203bc16b6b092a8b5cea0251db70904aa54ed82c2a1bc1"
+    },
+    {
+     "file": "standings.json",
+     "sha256": "c889e820a0dc028274def8afc5b01a713c8b027db5bdf733681daa66ac4ee23c"
+    },
+    {
+     "file": "top-scorers.json",
+     "sha256": "79ea390f0b365200a7e5b8cde58e7720be25470d6c7b718a559ae3e19d24189f"
+    },
+    {
+     "file": "players.json",
+     "sha256": "f20f80d55241b17245b438379a3ce3bd1d65eece656ee285a26e3f6f4341ca0d"
     }
    ]
   }
