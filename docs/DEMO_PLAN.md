@@ -52,6 +52,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 14 Oct (late) — **Phase 2 started early.** TH/EN switch covers Squad, profile, Opposition, Tactics, Matchday,
+  Competitions, team pages, match reports and Data status (Thai club/player names from the official dataset;
+  starting-list players linked to the squad by club + shirt number + name, 2090/2099). Matchday league table,
+  form and season totals now come from official standings (the 25 Sep snapshot is no longer read by the app).
+  Phone layouts: stacked Matchday/Tactics, compact squad table, menu button. Next: match-report PDF event reader
+  (goals/cards/subs), then Corner Report teaser and 90-day plan page.
+
 - 14 Oct (night) — Data status page (`/data-status`: sources, freshness, 14+ automated checks, update history);
   Opposition **Key players** (goals, minutes, cards → profile); **starting-list PDF reader** in Node
   (`scripts/tl-sync/starting-list.mjs`, agrees with all 35 human-reviewed line-ups) feeding Tactics' latest XI
