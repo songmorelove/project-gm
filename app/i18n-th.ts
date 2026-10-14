@@ -141,4 +141,8 @@ export const th:Record<string,string>={
  "Post-match pack within hours of the final whistle: result, line-ups, events, set pieces":'สรุปหลังเกมภายในไม่กี่ชั่วโมงหลังจบ: ผล รายชื่อ เหตุการณ์ ลูกตั้งเตะ',
  "Review with the coaching staff and agree the next quarter's priorities":'ทบทวนกับทีมโค้ช และตกลงลำดับความสำคัญของไตรมาสถัดไป',
  'Set-piece preparation backed by tagged video, not memory.':'เตรียมลูกตั้งเตะจากวิดีโอที่บันทึกไว้ ไม่ใช่จากความจำ',
+ // Multi-competition
+ 'Loading {season}…':'กำลังโหลดฤดูกาล {season}…','If this does not finish, no official data has been downloaded for this season yet.':'ถ้าโหลดไม่เสร็จ แปลว่ายังไม่ได้ดึงข้อมูลทางการของฤดูกาลนี้',
+ 'Cup competition: no league table. Results by round are on the right.':'รายการถ้วยไม่มีตารางคะแนน ดูผลแต่ละรอบได้ทางขวา','Filter competition':'กรองรายการแข่ง','All competitions':'ทุกรายการ',
+ '{n} teams':'{n} ทีม',
 };

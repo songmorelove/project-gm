@@ -28,6 +28,7 @@ function boundary(path,exportName){
     if(name==='./public-football-context')return {usePublicFootballContext:()=>state.context,PublicContextUnavailable};
     if(name==='./club-workspace')return {useClubWorkspace:()=>state.workspace};
     if(name==='./tactics')return {TacticsView};
+    if(name.endsWith('football-store'))return {seasonData:()=>({seasonLabel:'2026/27'})};
     if(name==='./temporary-tactics')return {TemporaryTacticsWorkspace};
     // ProjectGmClient's wrapper must not execute hooks or descend into its
     // account-backed content while its public selection is unresolved.

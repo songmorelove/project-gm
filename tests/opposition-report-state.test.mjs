@@ -20,7 +20,8 @@ const model=load('application/opposition-report.ts',name=>{
 });
 const teamOverview=load('application/team-overview.ts',()=>fixtureState);
 const publicDataset=load('application/public-dataset.ts',name=>({default:json(name.replace(/^(\.\.\/)+/,''))}));
-const teamPlayers=load('application/team-players.ts',name=>name.endsWith('public-dataset')?publicDataset:name.endsWith('team-player-observation.mjs')?observations:{default:json(name.replace('../',''))});
+const footballStore=load('application/football-store.ts',name=>({default:json(name.replace(/^(\.\.\/)+/,''))}));
+const teamPlayers=load('application/team-players.ts',name=>name.endsWith('football-store')?footballStore:name.endsWith('public-dataset')?publicDataset:name.endsWith('team-player-observation.mjs')?observations:{default:json(name.replace('../',''))});
 // This suite replays the 25 Sep fixture snapshot, so only the reviewed archive applies.
 const matchReports=load('application/match-report.ts',name=>name.endsWith('-lineups.json')?{default:{}}:({default:json(name.replace('../',''))}));
 const games=createFixtureCatalog(json('data-staging/thai-league-2/2026-27/matches-normalized.json').matches,matchReports.archivedMatchReports);
@@ -87,6 +88,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('matchday-fixture-state.mjs'))return fixtureState;
     if(name.endsWith('official-snapshot.json'))return {default:snapshot};
     if(name.endsWith('public-dataset'))return publicDatasetStub({table:snapshot.standings});
+    if(name.endsWith('football-store'))return {...footballStore,clubNames:()=>snapshot.standings.map(r=>String(r[1]))};
     if(name.endsWith('opponent-patterns-card'))return {OpponentPatternsCard:'OpponentPatternsCard'};
     if(name.endsWith('club-crest'))return {ClubCrest:'ClubCrest'};
     if(name.endsWith('use-fixture-catalog'))return {useFixtureCatalog:()=>catalog};
@@ -262,7 +264,7 @@ test('season mismatch hides current-season fixture, roster, results and report c
   for(const panel of ['briefing','players','lineups','matches']){
     const url=route.oppositionUrl(baseUrl,{selectedOpponent:nextOpponent,panel,matchKey:latest.fixtureKey});
     const tree=fixture({href:url.href,season:'2025/26'}).render();
-    assert.match(visibleText(tree),/No match list available for\s+2025\/26/);
+    assert.match(visibleText(tree),/Loading\s+2025\/26/);
     for(const tag of ['TeamPlayers','PublishedMatchReport'])assert.equal(byTag(tree,tag),undefined);
     for(const name of ['or-hero','or-results','or-stats'])assert.equal(byClass(tree,name),undefined);
   }

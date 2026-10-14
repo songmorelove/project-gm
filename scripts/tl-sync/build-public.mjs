@@ -95,6 +95,7 @@ export function normalizePlayer(p, team) {
 export function normalizeStanding(s) {
   return {
     teamId: s.tournament_team, team: text(s.tournament_team_name_en), teamTh: text(s.tournament_team_name),
+    group: text(s.stage_name_en), groupTh: text(s.stage_name),
     rank: int(s.current_rank), played: int(s.match_play), won: int(s.win), drawn: int(s.draw), lost: int(s.lose),
     goalsFor: int(s.goal_for), goalsAgainst: int(s.goal_against), goalDifference: int(s.goal_difference), points: int(s.point),
     form: (s.last_match_result ?? []).map(r => r.result).filter(r => ['W', 'D', 'L'].includes(r)),

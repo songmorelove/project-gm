@@ -7,7 +7,9 @@ export const reportReference=r=>JSON.stringify(['thaileague',r.season,r.tourname
 export function createFixtureCatalog(matches,reports,season='2026/27',tournament=226){
  const seen=new Set(),refs=new Set();
  const catalog=matches.map(m=>{
-  const fixtureKey=JSON.stringify(['snapshot',season,tournament,m.round,m.home,m.away]);
+  let fixtureKey=JSON.stringify(['snapshot',season,tournament,m.round,m.home,m.away]);
+  // Cups can repeat a pairing in one round (two legs): the official match id keeps them apart.
+  if(seen.has(fixtureKey)&&m.providerMatchId)fixtureKey=JSON.stringify(['snapshot',season,tournament,m.round,m.home,m.away,m.providerMatchId]);
   if(seen.has(fixtureKey))throw Error('Ambiguous snapshot fixture');seen.add(fixtureKey);
   return {...m,fixtureKey,sourceReference:null,reportRevision:null};
  });

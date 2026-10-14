@@ -43,10 +43,10 @@ test('explicit empty, display-name, canonical and unknown IDs fail closed withou
   }
 });
 
-test('known historical season is explicitly unavailable and malformed seasons are distinct invalid context',()=>{
-  assert.deepEqual(publicSeasons,[{label:'2026/27',available:true},{label:'2025/26',available:false}]);
+test('the previous season is available and malformed or unsynced seasons are distinct invalid context',()=>{
+  assert.deepEqual(publicSeasons,[{label:'2026/27',available:true},{label:'2025/26',available:true}]);
   const prior=readPublicFootballContext('https://workspace.test/?mainClub=thaileague%3Aclub%3A42&season=2025%2F26');
-  assert.equal(prior.club.name,'Phrae United');assert.equal(prior.error,'unavailable-season');assert.equal(prior.available,false);
+  assert.equal(prior.club.name,'Phrae United');assert.equal(prior.error,null);assert.equal(prior.available,true);
   for(const season of ['', '2026/2027','2024/25','SEA_2026_27']){
     const url=new URL(base);url.searchParams.set('season',season);
     const context=readPublicFootballContext(url);assert.equal(context.season,season);assert.equal(context.error,'unknown-season');assert.equal(context.available,false);
@@ -66,7 +66,7 @@ test('season changes clear player hashes and plan selections without changing th
   const start='https://workspace.test/?mainClub=thaileague%3Aclub%3A42&lineUp=plan&opponentPlayer=person#squad/PLY_000001';
   const next=publicFootballUrl(start,{season:'2025/26'});
   assert.equal(next.hash,'#squad');assert.equal(next.searchParams.get('mainClub'),'thaileague:club:42');assert.equal(next.searchParams.has('lineUp'),false);
-  assert.equal(readPublicFootballContext(next).error,'unavailable-season');
+  assert.equal(readPublicFootballContext(next).error,null);assert.equal(readPublicFootballContext(next).season,'2025/26');
   const tactics=publicFootballUrl('https://workspace.test/tactics?lineUp=old&board=old',{mainClubId:'thaileague:club:42'});
   assert.equal(tactics.pathname,'/tactics');assert.equal(tactics.searchParams.has('lineUp'),false);assert.equal(tactics.searchParams.has('board'),false);
 });
@@ -106,5 +106,5 @@ test('invalid and missing context remain exact across navigation, full refresh a
     publicFootballUrl(selected,{season:'2025/26'}).href];
   const states=history.map(readPublicFootballContext);
   for(const index of [3,2,1,0,1,2,3])assert.deepEqual(readPublicFootballContext(new URL(history[index])),states[index]);
-  assert.equal(states[0].club.name,'Police Tero FC');assert.equal(states[1].club.name,'Phrae United');assert.equal(states[3].available,false);
+  assert.equal(states[0].club.name,'Police Tero FC');assert.equal(states[1].club.name,'Phrae United');assert.equal(states[3].available,true);
 });

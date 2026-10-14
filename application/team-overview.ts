@@ -1,6 +1,6 @@
 import {isFixtureResult,isFixtureUpcoming,compareFixtureDates} from './matchday-fixture-state.mjs';
 export type TeamMatch = {
-  round:number; date:string|null; kickoffAsDisplayed:string; home:string; away:string;
+  round:number|string; /** Official competition id (league or cup). */ tournament?:number; date:string|null; kickoffAsDisplayed:string; home:string; away:string;
   homeScore:number|null; awayScore:number|null; venue:string|null;
   fixtureKey?:string; sourceReference?:string|null; reportRevision?:number|null;
   eventStatus?:'SCHEDULED'|'FINISHED'|'POSTPONED'|'CANCELLED'|'ABANDONED';

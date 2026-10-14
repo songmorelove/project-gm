@@ -51,11 +51,10 @@ export const publicClubs:readonly PublicFootballClub[]=Object.freeze(observedClu
     sourceFile:`data-staging/thai-league-2/2026-27/${file}`,...(badgeUrl?{badgeUrl}:{})});
 }));
 
-// The previous season is known from the source audit, but has no checked-in
-// runtime catalog. Availability here is the bounded local slice, not all leagues.
+// Both seasons are synced from the official API (all leagues and cups) by scripts/tl-sync.
 export const publicSeasons:readonly Readonly<{label:string;available:boolean}>[]=Object.freeze([
   Object.freeze({label:'2026/27',available:true}),
-  Object.freeze({label:'2025/26',available:false}),
+  Object.freeze({label:'2025/26',available:true}),
 ]);
 
 /** Missing queries default; explicit empty/unknown values never fall back. */

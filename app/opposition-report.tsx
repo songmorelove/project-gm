@@ -8,7 +8,10 @@ import {getTeamPlayers,teamPlayerUrl,type TeamPlayer} from '../application/team-
 import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
 import {teamScore,type TeamMatch} from '../application/team-overview';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
-import {standingsTable} from '@/application/public-dataset';
+import {clubNames,seasonData,competitionById,competitionShort,competitionKind as kindOfDataset} from '@/application/football-store';
+const competitionKind=(d:ReturnType<typeof competitionById>)=>d?kindOfDataset(d):null;
+/** Short cup name for result rows (league rows need no tag). */
+const cupLabel=(id:number)=>tr(competitionShort(competitionById(id)));
 import {ClubCrest} from './club-crest';
 import {TeamPlayers} from './team-players';
 import {PublishedMatchReport} from './published-match-report';
@@ -17,17 +20,16 @@ import {useFixtureCatalog,type CatalogFixture} from './use-fixture-catalog';
 import './matchday-hub.css';
 import './team-overview.css';
 import './opposition-report.css';
-import {tr,teamTr,personTr} from './i18n';
+import {tr,teamTr,personTr,useI18n,currentLocale} from './i18n';
 
 const panels=():Record<OppositionPanel,string>=>({briefing:tr('Briefing'),lineups:tr('Lineups'),players:tr('Players'),matches:tr('Matches')});
-const clubs=standingsTable().map(row=>row[1]);
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 
 function ResultList({matches,opponent,onOpen}:{matches:TeamMatch[];opponent:string;onOpen:(match:TeamMatch)=>void}){
  return <div className="or-result-scroll" tabIndex={0} role="region" aria-label="Recent opponent results">
   {matches.length?<table className="or-results"><thead><tr><th>{tr('Date')}</th><th>{tr('Opponent')}</th><th>{tr('H/A')}</th><th>{tr('Score')}</th><th>{tr('Form')}</th><th><span className="sr-only">{tr('Report')}</span></th></tr></thead><tbody>
    {matches.map(match=>{const score=teamScore(match,opponent)!;const other=match.home===opponent?match.away:match.home;return <tr key={match.fixtureKey??[match.date,match.home,match.away].join('|')}>
-    <td>{dateLabel(match.date,{day:'numeric',month:'short'})}</td><td><ClubCrest name={other}/><span>{teamTr(other)}</span></td><td>{match.home===opponent?tr('H'):tr('A')}</td>
+    <td>{dateLabel(match.date,{day:'numeric',month:'short'})}</td><td><ClubCrest name={other}/><span>{teamTr(other)}{match.tournament&&competitionKind(competitionById(match.tournament))==='cup'&&<small className="or-comp-tag">{cupLabel(match.tournament)}</small>}</span></td><td>{match.home===opponent?tr('H'):tr('A')}</td>
     <td><strong>{score.scored} – {score.conceded}</strong></td><td><span className="or-result" data-result={score.result} aria-label={score.result==='W'?tr('Win'):score.result==='D'?tr('Draw'):tr('Loss')}>{tr(score.result)}</span></td>
     <td><button type="button" data-report-key={match.fixtureKey} aria-label={`${tr('Match report')}: ${teamTr(match.home)} ${tr('vs')} ${teamTr(match.away)}, ${match.date}`} onClick={()=>onOpen(match)}><ChevronRight size={18}/></button></td>
    </tr>;})}
@@ -76,7 +78,10 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  // Re-evaluate a day boundary on focus, without polling or moving the user's tab.
  useEffect(()=>{const update=()=>setAsOf(today());addEventListener('focus',update);return()=>removeEventListener('focus',update);},[]);
  const change=useCallback((update:Parameters<typeof oppositionUrl>[1])=>{const url=oppositionUrl(location.href,update);history.pushState(null,'',url);setRoute(readOppositionRoute(url));},[]);
- const availableSeason=season==='2026/27';
+ // Every competition of the season: the next opponent may come from the league or a cup.
+ const availableSeason=seasonData().seasonLabel===season;
+ const clubs=clubNames();
+ const {locale}=useI18n();
  const model=useMemo(()=>buildOppositionReport({mainClub,selectedOpponent:route?.selectedOpponent,matches:availableSeason?catalog.games:[],asOf,clubNames:availableSeason?clubs:[]}),[mainClub,route?.selectedOpponent,catalog.games,asOf,availableSeason]);
  const opponent=model.opponentName,fixture=model.mode==='next'?model.nextFixture:null;
  const panel=route?.panel??'briefing';
@@ -105,8 +110,8 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
    <label className="or-select"><Search size={16}/><span className="sr-only">{tr('Choose opponent')}</span><select aria-label={tr('Choose opponent')} value={opponent??''} onChange={event=>change({selectedOpponent:event.target.value})}><option value="" disabled>{tr('Choose an opponent')}</option>{model.opponentOptions.map(name=><option key={name} value={name}>{teamTr(name)}</option>)}</select></label>
   </div>
   {catalog.status==='error'&&<p className="or-load-note" role="status">{tr('Could not check for updates. Showing the last available match list.')} <button type="button" onClick={catalog.retry}>{tr('Try again')}</button></p>}
-  {!route?<div className="or-empty" role="status">{tr('Opening opposition report…')}</div>:!availableSeason?<div className="or-empty"><h2>No match list available for {season}</h2><p>Opponent preparation is currently available for Thai League 2 · 2026/27.</p></div>:!opponent?<div className="or-empty" role="status"><UsersRound size={28}/><h2>{model.mode==='explore'?tr('Choose an opponent'):catalog.status==='loading'?tr('Checking the next match…'):catalog.status==='error'?tr('Next match could not be confirmed'):tr('No upcoming fixture available')}</h2><p>{model.selectionError==='own-club'?tr('Choose a different club to prepare against.'):model.mode==='explore'?tr('Select a team above to explore a possible matchup.'):tr('You can still explore another opponent using the selector above.')}</p></div>:<>
-   <article className="or-hero" data-compact={panel!=='briefing'}><div className="or-match-label"><span>{fixture?tr('NEXT SCHEDULED MATCH'):tr('EXPLORING AN OPPONENT')}</span><span>{fixture?tr('Thai League 2')+' · '+season:tr('Your club stays {club}',{club:teamTr(mainClub)})}</span></div><div className="or-matchup"><div className="or-club"><ClubCrest name={mainClub}/><div><small>{tr('YOUR CLUB')}</small><h2>{teamTr(mainClub)}</h2></div></div><span className="or-versus">{tr('vs')}</span><div className="or-club or-opponent"><ClubCrest name={opponent}/><div><small>{tr('OPPONENT')}</small><h2>{teamTr(opponent)}</h2></div></div></div>
+  {!route?<div className="or-empty" role="status">{tr('Opening opposition report…')}</div>:!availableSeason?<div className="or-empty"><h2>{tr('Loading {season}…',{season})}</h2><p>{tr('If this does not finish, no official data has been downloaded for this season yet.')}</p></div>:!opponent?<div className="or-empty" role="status"><UsersRound size={28}/><h2>{model.mode==='explore'?tr('Choose an opponent'):catalog.status==='loading'?tr('Checking the next match…'):catalog.status==='error'?tr('Next match could not be confirmed'):tr('No upcoming fixture available')}</h2><p>{model.selectionError==='own-club'?tr('Choose a different club to prepare against.'):model.mode==='explore'?tr('Select a team above to explore a possible matchup.'):tr('You can still explore another opponent using the selector above.')}</p></div>:<>
+   <article className="or-hero" data-compact={panel!=='briefing'}><div className="or-match-label"><span>{fixture?tr('NEXT SCHEDULED MATCH'):tr('EXPLORING AN OPPONENT')}</span><span>{fixture?`${(locale==='th'?competitionById(fixture.tournament??0)?.competition?.nameTh:null)??competitionById(fixture.tournament??0)?.competition?.name??season}`:tr('Your club stays {club}',{club:teamTr(mainClub)})}</span></div><div className="or-matchup"><div className="or-club"><ClubCrest name={mainClub}/><div><small>{tr('YOUR CLUB')}</small><h2>{teamTr(mainClub)}</h2></div></div><span className="or-versus">{tr('vs')}</span><div className="or-club or-opponent"><ClubCrest name={opponent}/><div><small>{tr('OPPONENT')}</small><h2>{teamTr(opponent)}</h2></div></div></div>
     <div className="or-fixture-meta">{fixture?<><span><CalendarDays size={16}/>{dateLabel(fixture.date,{day:'numeric',month:'long',year:'numeric'})}</span><span><MapPin size={16}/>{fixture.venue??tr('Venue to be confirmed')}</span><b>{fixture.home===mainClub?tr('HOME'):tr('AWAY')}</b></>:<><span><Search size={16}/>{tr('Explore their recent matches and players.')}</span>{model.nextOpponent&&<button type="button" onClick={()=>change({selectedOpponent:null})}>{tr('Back to next opponent')} <ArrowRight size={15}/></button>}</>}</div>
    </article>
    <nav className="or-tabs" aria-label="Opposition report sections">{(Object.entries(panels()) as [OppositionPanel,string][]).map(([key,label])=><button type="button" key={key} aria-current={panel===key?'page':undefined} onClick={()=>change({panel:key,matchKey:null})}>{label}</button>)}</nav>

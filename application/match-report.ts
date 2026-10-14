@@ -49,38 +49,46 @@ export type MatchReport = {
 };
 // Only reports approved for publication belong here; staging alone is not approval.
 const publishedReports:MatchReport[]=[match18,match17,match15,match16,match14,match13,match12,match11,match10,match9,match8,match6,match7,match5,match4,match3,match2,match1,match19,match20,match21,match22,match23,match24,match25,match26,match28,pilot,match30,match31,match32,match33,match34,match35,match36];
-// Newer matches: line-ups read from official starting-list PDFs by scripts/tl-sync, added only
-// where no reviewed full report exists for the same date, teams and score.
+// Newer matches and other competitions: line-ups (and events, when they reconcile) read from official
+// PDFs by scripts/tl-sync, added only where no reviewed report exists for the same match.
 const sameMatch=(a:MatchReport,b:MatchReport)=>a.date===b.date&&a.home===b.home&&a.away===b.away&&a.homeScore===b.homeScore&&a.awayScore===b.awayScore;
-const reviewedCount=publishedReports.length;
 // Starting lists print names in capitals. Link each player to the official squad entry with the
 // same club and shirt number *and* a shared name word, then show the squad's display and Thai names.
 // No link → the printed name stays as it is.
-type SquadEntry={providerPersonId:number;team:string;shirtNumber:number|null;name:string;nameTh:string|null;shirtName?:string|null};
-const squadByTeam=new Map<string,SquadEntry[]>();
-for(const p of Object.values((officialSeason as unknown as {squads:Record<string,SquadEntry[]>}).squads).flat()){
- const key=p.team.toUpperCase();squadByTeam.set(key,[...(squadByTeam.get(key)??[]),p]);
-}
+export type SquadEntry={providerPersonId:number;team:string|null;shirtNumber:number|null;name:string;nameTh:string|null;shirtName?:string|null};
 const words=(n:string)=>new Set(n.toUpperCase().split(/[^A-Z]+/).filter(w=>w.length>2));
-function linkPlayers(report:MatchReport):MatchReport{
- const side=(team:string,list:MatchReport['lineups']['home'])=>list.map(p=>{
-  const printed=words(p.name);
-  const hit=(squadByTeam.get(team.toUpperCase())??[]).find(s=>s.shirtNumber===p.number&&[...words(s.name),...words(s.shirtName??'')].some(w=>printed.has(w)));
-  return hit?{...p,name:hit.name,nameTh:hit.nameTh,providerPersonId:hit.providerPersonId}:p;
- });
- return {...report,lineups:{home:side(report.home,report.lineups.home),away:side(report.away,report.lineups.away)}};
+function linker(squads:readonly SquadEntry[]){
+ const byTeam=new Map<string,SquadEntry[]>();
+ for(const p of squads){if(!p.team)continue;const key=p.team.toUpperCase();byTeam.set(key,[...(byTeam.get(key)??[]),p]);}
+ return (report:MatchReport):MatchReport=>{
+  const side=(team:string,list:MatchReport['lineups']['home'])=>list.map(p=>{
+   const printed=words(p.name);
+   const hit=(byTeam.get(team.toUpperCase())??[]).find(s=>s.shirtNumber===p.number&&[...words(s.name),...words(s.shirtName??'')].some(w=>printed.has(w)));
+   return hit?{...p,name:hit.name,nameTh:hit.nameTh,providerPersonId:hit.providerPersonId}:p;
+  });
+  return {...report,lineups:{home:side(report.home,report.lineups.home),away:side(report.away,report.lineups.away)}};
+ };
 }
-for(const lineup of Object.values(officialLineups as unknown as Record<string,MatchReport>)){
- const clash=publishedReports.some(r=>sameMatch(r,lineup)||(r.season===lineup.season&&r.tournament===lineup.tournament&&r.sourceMatchNumber===lineup.sourceMatchNumber));
- if(!clash)publishedReports.push(linkPlayers(lineup));
+/** Reviewed reports plus the official line-up files of a season (one record per match). */
+export function buildArchive(lineupFiles:readonly Record<string,unknown>[],squads:readonly SquadEntry[]):MatchReport[]{
+ const link=linker(squads),out=[...publishedReports];
+ for(const file of lineupFiles)for(const lineup of Object.values(file as Record<string,MatchReport>)){
+  const clash=out.some(r=>sameMatch(r,lineup)||(r.season===lineup.season&&r.tournament===lineup.tournament&&r.sourceMatchNumber===lineup.sourceMatchNumber));
+  if(!clash)out.push(link(lineup));
+ }
+ return out;
 }
-export const reviewedReportCount=reviewedCount;
-export const archivedMatchReports:readonly MatchReport[]=publishedReports;
+const bundledSquads=Object.values((officialSeason as unknown as {squads:Record<string,SquadEntry[]>}).squads).flat();
+let archive:MatchReport[]=buildArchive([officialLineups as unknown as Record<string,unknown>],bundledSquads);
+export const reviewedReportCount=publishedReports.length;
+/** Live binding: replaced when the season's data loads (see app/football-data.tsx). */
+export let archivedMatchReports:readonly MatchReport[]=archive;
+export function setArchive(reports:MatchReport[]){archive=reports;archivedMatchReports=reports;}
 export function getArchivedReportByReference(reference:string):MatchReport|null {
- return publishedReports.find(r=>JSON.stringify(['thaileague',r.season,r.tournament,r.sourceMatchNumber])===reference)??null;
+ return archive.find(r=>JSON.stringify(['thaileague',r.season,r.tournament,r.sourceMatchNumber])===reference)??null;
 }
 export function getMatchReport(game:{date:string;home:string;away:string;homeScore:number|null;awayScore:number|null}, season='2026/27'):MatchReport|null {
- return publishedReports.find(r=>season===r.season && game.date===r.date && game.home===r.home && game.away===r.away && game.homeScore===r.homeScore && game.awayScore===r.awayScore)??null;
+ return archive.find(r=>season===r.season && game.date===r.date && game.home===r.home && game.away===r.away && game.homeScore===r.homeScore && game.awayScore===r.awayScore)??null;
 }
 
 type ReportEvent = MatchReport['events'][number];

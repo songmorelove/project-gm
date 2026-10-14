@@ -98,3 +98,7 @@ body:has(.md-viewport){overflow:hidden}
 .md-compact .md-table-panel th:nth-child(7),.md-compact .md-table-panel td:nth-child(7),.md-compact .md-table-panel th:nth-child(8),.md-compact .md-table-panel td:nth-child(8),.md-compact .md-table-panel th:nth-child(11),.md-compact .md-table-panel td:nth-child(11){display:none}
 .actual-events li>b{flex:none;white-space:nowrap}
 :root[lang=th] .md-league-detail[open] summary:after{content:" · คลิกเพื่อปิด"}
+.md-competitions{display:flex;flex-wrap:wrap;gap:8px}
+.md-competitions button{border:1px solid var(--md-line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--md-ink)}
+.md-competitions button[aria-pressed=true]{background:var(--md-red);border-color:var(--md-red);color:#fff}
+.md-table-group+.md-table-group{margin-top:18px}.md-table-group h3{margin:6px 4px 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--md-muted)}

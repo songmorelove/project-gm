@@ -1,16 +1,14 @@
 "use client";
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {ArrowLeft,ArrowUpRight,ChevronRight} from 'lucide-react';
-import {thaiLeague2,standingsTable} from '@/application/public-dataset';
-import {tr,teamTr} from './i18n';
-const schedule={matches:thaiLeague2.matches};
+import {allMatches,leagueOf,standingsGroups,seasonData} from '@/application/football-store';
+import {tr,teamTr,useI18n} from './i18n';
 import {isResult,matchKey,teamOverview,teamScore,type TeamMatch} from '@/application/team-overview';
 import {ClubCrest} from './club-crest';
 import './team-overview.css';
 import {getTeamPlayers} from '@/application/team-players';
 import {TeamPlayers} from './team-players';
 import {fixtureDateLabel as date,fixtureStatusLabel,isFixtureUpcoming,bangkokToday} from '../application/matchday-fixture-state.mjs';
-const table=standingsTable();
 const show=(v:string|number|null|undefined)=>v===null||v===undefined?'—':v;
 
 export function useTeamRoute(){
@@ -23,7 +21,12 @@ export function useTeamRoute(){
  function open(name:string|null){const url=new URL(location.href);url.searchParams.delete('opponentPlayer');if(name)url.searchParams.set('team',name);else url.searchParams.delete('team');history.pushState(null,'',url.toString());setName(name)}
  return {name,open};
 }
-export function TeamOverview({name,onBack,onTeam,renderMatch,matches=schedule.matches}:{name:string;onBack:()=>void;onTeam:(name:string)=>void;renderMatch:(m:TeamMatch)=>ReactNode;matches?:TeamMatch[]}){
+export function TeamOverview({name,onBack,onTeam,renderMatch,matches=allMatches()}:{name:string;onBack:()=>void;onTeam:(name:string)=>void;renderMatch:(m:TeamMatch)=>ReactNode;matches?:TeamMatch[]}){
+ // The club's own league table (its group, for regional leagues); cups have no table.
+ const {locale}=useI18n();
+ const league=leagueOf(name);
+ const group=league?standingsGroups(league).find(g=>g.rows.some(r=>r[1]===name))??null:null;
+ const table=group?.rows??[];
  const model=teamOverview(name,table,matches,bangkokToday());
  const players=getTeamPlayers(name);
  const [tab,setTab]=useState('Overview');
@@ -61,7 +64,7 @@ export function TeamOverview({name,onBack,onTeam,renderMatch,matches=schedule.ma
  }):<p className="to-empty">{tr('No matches available.')}</p>}
  const list=filter==='Results'?model.results:filter==='Upcoming'?model.fixtures.filter(isFixtureUpcoming):filter==='Other statuses'?model.fixtures.filter(m=>!isResult(m)&&!isFixtureUpcoming(m)):model.fixtures;
  return <section className="to-page" ref={page} aria-label={tr('Team overview')}>
-  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{tr('Thai League 2')} · 2026/27</p></div>
+  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?((locale==='th'?league.competition?.nameTh:null)??league.competition?.name):'—'}{group?.group&&standingsGroups(league!).length>1?` · ${(locale==='th'?group.groupTh:null)??group.group}`:''} · {seasonData().seasonLabel}</p></div>
    <select aria-label={tr('Select team')} value={name} onChange={e=>onTeam(e.target.value)}>{table.map(r=><option key={r[1]} value={r[1]}>{teamTr(r[1])}</option>)}</select>
   </header>
   <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}</nav>

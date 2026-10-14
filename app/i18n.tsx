@@ -7,7 +7,7 @@
  */
 import {createContext,Fragment,useCallback,useContext,useEffect,useMemo,useState,type ReactNode} from 'react';
 import {th} from './i18n-th';
-import {thaiLeague2} from '@/application/public-dataset';
+import {teamThai} from '@/application/football-store';
 import {setDisplayLocale,displayLocale} from '../application/display-locale.mjs';
 export {displayLocale};
 
@@ -16,14 +16,14 @@ const STORAGE_KEY='gm-locale';
 type I18n={locale:Locale;setLocale:(l:Locale)=>void;t:(text:string,vars?:Record<string,string|number>)=>string;teamName:(name:string)=>string;personName:(name:string,nameTh?:string|null)=>string};
 
 const fill=(text:string,vars?:Record<string,string|number>)=>vars?text.replace(/\{(\w+)\}/g,(_,k)=>String(vars[k]??`{${k}}`)):text;
-const teamTh=new Map(thaiLeague2.teams.map(t=>[t.name,t.nameTh]));
 const thai=(s:string|null|undefined)=>Boolean(s&&/[฀-๿]/.test(s));
 
 // The provider remounts its subtree when the language changes, so these module-level
 // helpers can be used anywhere in a render (including inside non-hook helpers).
 let current:Locale='en';
+export const currentLocale=()=>current;
 export const tr=(text:string,vars?:Record<string,string|number>)=>fill(current==='th'?th[text]??text:text,vars);
-export const teamTr=(name:string)=>current==='th'?teamTh.get(name)??name:name;
+export const teamTr=(name:string)=>current==='th'?teamThai(name)??name:name;
 export const personTr=(name:string,nameTh?:string|null)=>current==='th'&&thai(nameTh)?nameTh!:name;
 const fallback:I18n={locale:'en',setLocale:()=>{},t:fill,teamName:n=>n,personName:n=>n};
 const Context=createContext<I18n>(fallback);
@@ -36,7 +36,7 @@ export function LocaleProvider({children}:{children:ReactNode}){
  const value=useMemo<I18n>(()=>({
   locale,setLocale,
   t:(text,vars)=>fill(locale==='th'?th[text]??text:text,vars),
-  teamName:name=>locale==='th'?teamTh.get(name)??name:name,
+  teamName:name=>locale==='th'?teamThai(name)??name:name,
   personName:(name,nameTh)=>locale==='th'&&thai(nameTh)?nameTh!:name,
  }),[locale,setLocale]);
  current=locale;setDisplayLocale(locale);

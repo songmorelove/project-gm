@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {i18nStub,publicDatasetStub} from './helpers/ui-stubs.mjs';
+import {i18nStub,publicDatasetStub,footballStoreStub} from './helpers/ui-stubs.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
@@ -27,6 +27,8 @@ function fixture(){
   if(name.endsWith('official-snapshot.json'))return {default:snapshot};
   if(name.endsWith('matches-normalized.json'))return {default:schedule};
   if(name.endsWith('public-dataset'))return publicDatasetStub({matches:schedule.matches,table:snapshot.standings});
+  if(name.endsWith('football-store'))return footballStoreStub({matches:schedule.matches,table:snapshot.standings});
+  if(name.endsWith('use-fixture-catalog'))return {seasonGames:()=>catalog.createFixtureCatalog(schedule.matches,reports)};
   if(name==='./i18n')return i18nStub;
   if(name.endsWith('reviewed-event-fixtures.json'))return {default:registry};
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
@@ -134,13 +136,13 @@ test('accepted event facts do not roll back to archive between reads and do not 
  assert.equal(game.eventStatus,undefined);assert.equal(game.sourceReference,row.sourceReference);
 });
 
-test('unavailable seasons never mount the match reader or show current-season fixtures',()=>{
+test('a season whose data is not loaded never mounts the match reader or shows current-season fixtures',()=>{
  const q=fixture();
  for(const mode of ['calendar','fixtures','competitions']) {
   const nodes=q.mount({mode,clubName:'Phrae United',season:'2025/26'});
   assert.equal(q.catalogReads(),0);
   assert.ok(!nodes.some(node=>['MatchdayContent','MatchDetail','Score'].includes(node.tag)));
-  assert.match(JSON.stringify(nodes),/No match list available for/);
+  assert.match(JSON.stringify(nodes),/Loading 2025\/26/);
   assert.match(JSON.stringify(nodes),/2025\/26/);
  }
 });

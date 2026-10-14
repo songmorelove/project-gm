@@ -16,7 +16,7 @@ export type PublicPlayer = {
   dateOfBirth: string | null; heightCm: number | null; photo: string | null; stats: PublicStats;
 };
 export type PublicMatch = {
-  providerMatchId: number; tournament: number; /** League matchday number (cup rounds will need their own type). */ round: number; stage: string | null; date: string | null;
+  providerMatchId: number; tournament: number; /** League matchday number, or the cup round name. */ round: number | string; stage: string | null; date: string | null;
   kickoffAsDisplayed: string; home: string; away: string; homeTh: string | null; awayTh: string | null; homeTeamId: number; awayTeamId: number;
   homeScore: number | null; awayScore: number | null; homePenalties: number | null; awayPenalties: number | null;
   venue: string | null; venueTh: string | null; attendance: number | null;
@@ -24,14 +24,14 @@ export type PublicMatch = {
   sourceStatus: 'listed_result' | 'listed_fixture'; sourceUrl: string;
 };
 export type PublicStanding = {
-  teamId: number; team: string | null; teamTh: string | null; rank: number | null; played: number | null; won: number | null;
+  teamId: number; team: string | null; teamTh: string | null; /** Group or stage of the table (T3 regions, cup rounds). */ group?: string | null; groupTh?: string | null; rank: number | null; played: number | null; won: number | null;
   drawn: number | null; lost: number | null; goalsFor: number | null; goalsAgainst: number | null; goalDifference: number | null;
   points: number | null; form: ('W' | 'D' | 'L')[]; nextMatchId: number | null;
 };
 export type PublicTeam = { id: number; clubId: number | null; name: string; nameTh: string | null; logo: string | null };
 export type PublicDataset = {
   schemaVersion: 1; generatedAt: string; season: { id: number; name: string | null }; tournament: number;
-  competition?: { id: number; name: string | null; nameTh: string | null };
+  competition?: { id: number; name: string | null; nameTh: string | null; kind?: 'T1' | 'T2' | 'T3' | 'cup'; seasonLabel?: string | null };
   sources: { file: string; sha256: string }[]; latestResultDate: string | null;
   teams: PublicTeam[]; matches: PublicMatch[]; standings: PublicStanding[];
   topScorers: { providerPersonId: number; name: string | null; nameTh: string | null; goals: number | null }[];

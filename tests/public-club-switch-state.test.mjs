@@ -102,7 +102,7 @@ test('legacy hash Tactics and season changes use the same asynchronous guard',as
   f.mount().change({season:'2025/26'});assert.equal(f.requests.length,1);assert.equal(f.browser.location.href,before);
   f.requests[0].resolve(false);await tick();assert.equal(f.browser.location.href,before);
   f.value().change({season:'2025/26'});f.requests[1].resolve(true);await tick();
-  assert.equal(f.value().selection.error,'unavailable-season');assert.equal(f.browser.location.hash,'#tactics');
+  assert.equal(f.value().selection.season,'2025/26');assert.equal(f.value().selection.error,null);assert.equal(f.browser.location.hash,'#tactics');
 });
 
 test('read-only pages switch immediately without a confirmation and keep the appropriate page',async()=>{

@@ -1,5 +1,5 @@
 import test from 'node:test';
-import {i18nStub,publicDatasetStub} from './helpers/ui-stubs.mjs';
+import {i18nStub,publicDatasetStub,footballStoreStub} from './helpers/ui-stubs.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
@@ -79,6 +79,8 @@ test('corrected score/date/venue update selected header and fixture list without
   if(name.endsWith('official-snapshot.json'))return {default:snapshot};
   if(name.endsWith('matches-normalized.json'))return {default:schedule};
   if(name.endsWith('public-dataset'))return publicDatasetStub({matches:schedule.matches,table:snapshot.standings});
+  if(name.endsWith('football-store'))return footballStoreStub({matches:schedule.matches,table:snapshot.standings});
+  if(name.endsWith('use-fixture-catalog'))return {seasonGames:()=>catalog.createFixtureCatalog(schedule.matches,[archive])};
   if(name==='./i18n')return i18nStub;
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};

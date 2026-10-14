@@ -10,6 +10,7 @@ import {UsersRound,CalendarDays,Trophy,Presentation,Dumbbell,ClipboardList,Searc
 import {workspaceKey,type ClubWorkspace} from '@/application/club-context';
 import {isDemoWorkspace} from '@/application/demo-mode';
 import {LocaleProvider,LanguageSwitch,useI18n} from './i18n';
+import {FootballDataProvider} from './football-data';
 import './ux-cleanup.css';
 import './ux001.css';
 import {Sheet,SheetContent,SheetTrigger,SheetTitle,SheetDescription} from '@/components/ui/sheet';
@@ -52,7 +53,7 @@ function NavigationScrollHint(){
 }
 export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  // Theme sits outside the language provider: switching language remounts the page, not the theme script.
- return <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></PublicFootballProvider></LocaleProvider></ThemeProvider>;
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
 }
 function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  const viewing=usePublicFootballContext();

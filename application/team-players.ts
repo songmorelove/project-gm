@@ -1,4 +1,5 @@
-import {publicSquad,type PublicPlayer,type PublicStats} from './public-dataset';
+import type {PublicPlayer,PublicStats} from './public-dataset';
+import {squadOf} from './football-store';
 
 /** Presentation row for any club's squad, built from the official public dataset. */
 export type TeamPlayer={
@@ -35,7 +36,7 @@ export function teamPlayerUrl(currentUrl:string,club:string,player:TeamPlayer){
 }
 /** Read-only presentation records from the official public dataset; null when the club is not in it. */
 export function getTeamPlayers(club:string):TeamPlayer[]|null{
- return publicSquad(club)?.map(toTeamPlayer)??null;
+ return squadOf(club)?.map(toTeamPlayer)??null;
 }
 export type TeamPlayerSort='number'|'name'|'appearances'|'minutes'|'goals'|'assists';
 const statSort:Partial<Record<TeamPlayerSort,keyof PublicStats>>={appearances:'appearances',minutes:'minutes',goals:'goals',assists:'assists'};
