@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-14T18:45:55.619Z",
+ "generatedAt": "2026-10-14T19:24:42.716Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "8e8527b575d25bdc4c1a7e1875a2267df59af85b846b7fd7d0d3407b3d032dc4"
+     "sha256": "702d2c37c8726252dbd11eaaa327e3e12009e5bed5d4683ce72257d32544686c"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "facf3966c5ea2cf66d475797addfc76c927e61b6c7f849733de65842db3c7e94"
+     "sha256": "fa0a89d78033b2c4880154a018db2cdc403e24f6b01e7bcbc35afebd75e8f872"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "39d285a6511348d66250f05d4cb149dc0ddc47f098a9a8a6c50981c2e3e72362"
+     "sha256": "922519bc04a9d44e2608d44a66baf4949d1c58664a19d77b1ff3b1c256c84daa"
     }
    ]
   },
@@ -288,7 +288,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "0597318a460238b03535d4edfc8d4f2c5de199e4b72c1bd06c204c126f3a58fc"
+     "sha256": "407efce05c2c4e5ef6d5c5ccae73da0d27e3af8cca4e80d69e59160eed9885a6"
     }
    ]
   },
@@ -352,7 +352,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "2b2091e413ea1cfbfade403ae1c55c39d30aad04476171ee1582219c5426da19"
+     "sha256": "333c8f5a638f0a77ef7232aafc4a5a5ba285e654a18f4de82c40cf150a22221f"
     }
    ]
   },
@@ -369,7 +369,7 @@
    "matches": 240,
    "finished": 240,
    "teams": 16,
-   "players": 188,
+   "players": 569,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -426,7 +426,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "bcaaeb8f54bcd9ea9bf5d23b1ea2e59e1e431a74d463fca19fefd0a83c4fbd67"
+     "sha256": "dffd9acb388cde963a6d4b3588a49147f7c31519292d5d5f8aed4a12e1b727ba"
     }
    ]
   },
@@ -443,7 +443,7 @@
    "matches": 313,
    "finished": 312,
    "teams": 18,
-   "players": 107,
+   "players": 667,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -490,7 +490,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "c918797603a08bc7794bbca561d2af6e58299ac8788821cf61ccfe1abea0e752"
+     "sha256": "0617d28bc3b5aeafd54bac9cbd591cdd176c81611b3a5aa1f99cd1bc7b86da5d"
     }
    ]
   },
@@ -507,7 +507,7 @@
    "matches": 756,
    "finished": 750,
    "teams": 68,
-   "players": 601,
+   "players": 2478,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -554,7 +554,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "9aa9c853b8a97afdad90f1573ec5e7796c097fb76ff34d4063b41fc7724b5f7a"
+     "sha256": "86bf108c0ccaca048a6e2900cd59ea0887d65d4f33f34abadf7fa0dcc2b65cf6"
     }
    ]
   },
@@ -571,7 +571,7 @@
    "matches": 94,
    "finished": 94,
    "teams": 96,
-   "players": 885,
+   "players": 2424,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -618,7 +618,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "74bc34696bec3a112d27fd77866063b1a54938f58095ba5566bb7dc5faa7807e"
+     "sha256": "c1fe97ec8be47b15a06da8dddc838c3890301e2ccac5a73b0ae74672889804d9"
     }
    ]
   },
@@ -635,7 +635,7 @@
    "matches": 79,
    "finished": 79,
    "teams": 80,
-   "players": 621,
+   "players": 2020,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -682,7 +682,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "f20f80d55241b17245b438379a3ce3bd1d65eece656ee285a26e3f6f4341ca0d"
+     "sha256": "8f78405980f5f16607e837391b527125fe68fff97f5648805609f5d7e25053e2"
     }
    ]
   }
