@@ -7,7 +7,8 @@ import ts from 'typescript';
 const source=readFileSync(new URL('../app/workspace-skip-link.tsx',import.meta.url),'utf8');
 const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
 const mod={exports:{}};
-new Function('require','module','exports',code)(createRequire(import.meta.url),mod,mod.exports);
+const nodeRequire=createRequire(import.meta.url);
+new Function('require','module','exports',code)(name=>name==='./i18n'?{tr:t=>t}:nodeRequire(name),mod,mod.exports);
 const link=mod.exports.WorkspaceSkipLink();
 
 function activate({target=true,...modifiers}={}) {
