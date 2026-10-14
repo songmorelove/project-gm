@@ -50,3 +50,21 @@
 .or-key-name{flex:1;min-width:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}.or-key-name small{display:block;font-weight:400;color:var(--or-muted);font-size:11px}
 .or-key-grid strong{font-size:15px;font-variant-numeric:tabular-nums}
 @media (max-width:900px){.or-key-grid{grid-template-columns:1fr}}
+
+.or-patterns>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.or-patterns>header span{color:var(--or-muted);font-size:12px}
+.or-patterns-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:8px}
+.or-patterns h3{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--or-muted);margin:0 0 10px}
+.or-patterns h3 small{text-transform:none;letter-spacing:0;font-weight:400}
+.or-legend{display:flex;gap:14px;font-size:12px;color:var(--or-muted);margin-bottom:6px}.or-legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.or-legend .scored::before,.or-bar.scored{background:#1f7a52}.or-legend .conceded::before,.or-bar.conceded{background:#b3263f}
+.or-periods{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.or-periods li{display:grid;grid-template-columns:62px 1fr;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;align-items:center}
+.or-period-label{grid-row:1/3;font-size:12px;color:var(--or-muted);font-variant-numeric:tabular-nums}
+.or-bar{display:block;height:12px;min-width:2px;border-radius:2px;color:#fff;font-size:10px;line-height:12px;padding-left:4px;font-weight:600;box-sizing:border-box}
+.or-mini-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.or-mini-stats div{background:var(--or-soft,#f5f7fa);border-radius:8px;padding:10px}.or-mini-stats dt{font-size:11px;color:var(--or-muted)}.or-mini-stats dd{margin:4px 0 0;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.or-usual{list-style:none;margin:0;padding:0}
+.or-usual li{display:grid;grid-template-columns:30px minmax(0,1fr) 30px 24px;gap:8px;align-items:center;padding:6px 2px;border-bottom:1px solid var(--or-line);font-size:13px}
+.or-usual small{color:var(--or-muted);font-size:11px}.or-usual strong{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:900px){.or-patterns-grid{grid-template-columns:1fr}}
+.or-patterns-grid{padding:16px 18px 18px}.or-patterns{margin-top:16px}

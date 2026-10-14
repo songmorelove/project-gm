@@ -87,6 +87,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('matchday-fixture-state.mjs'))return fixtureState;
     if(name.endsWith('official-snapshot.json'))return {default:snapshot};
     if(name.endsWith('public-dataset'))return publicDatasetStub({table:snapshot.standings});
+    if(name.endsWith('opponent-patterns-card'))return {OpponentPatternsCard:'OpponentPatternsCard'};
     if(name.endsWith('club-crest'))return {ClubCrest:'ClubCrest'};
     if(name.endsWith('use-fixture-catalog'))return {useFixtureCatalog:()=>catalog};
     throw Error(name);
