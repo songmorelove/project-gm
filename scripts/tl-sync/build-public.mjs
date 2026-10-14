@@ -337,7 +337,8 @@ async function main() {
       const seasonLabel = seasonLabelOf(meta);
       const name = meta?.name_en ? (/\d{4}\/\d{2}|\b20\d\d\b/.test(meta.name_en) ? meta.name_en.trim() : `${meta.name_en.trim()} ${seasonLabel}`) : null;
       const dataset = buildDataset(join(base, season, String(id)), { tournamentId: id, season: { id: Number(season), name: seasonLabel } });
-      dataset.competition = { id, name, nameTh: meta?.name ?? null, kind: competitionKind(meta), seasonLabel };
+      const nameTh = meta?.name ? (/\d{4}/.test(meta.name) ? meta.name.trim() : `${meta.name.trim()} ${seasonLabel}`) : null;
+      dataset.competition = { id, name, nameTh, kind: competitionKind(meta), seasonLabel };
       const failed = dataset.checks.filter(c => !c.ok);
       console.log(`  ${name ?? id}: ${dataset.matches.length} matches, latest result ${dataset.latestResultDate ?? '—'}, ` +
         `${Object.values(dataset.squads).flat().length} players, checks ${dataset.checks.length - failed.length}/${dataset.checks.length} passed`);
@@ -362,7 +363,7 @@ async function main() {
       const allLineups = existsSync(lineupFile) ? JSON.parse(readFileSync(lineupFile, 'utf8')) : {};
       squadsFromLineups(dataset, allLineups);
       writeFileSync(join(ROOT, 'data', 'public', `thaileague-${id}.json`), JSON.stringify(dataset) + '\n');
-      index.push({ id, season: Number(season), seasonLabel, kind: competitionKind(meta), name, nameTh: meta?.name ?? null,
+      index.push({ id, season: Number(season), seasonLabel, kind: competitionKind(meta), name, nameTh,
         file: `thaileague-${id}.json`, lineupsFile: existsSync(join(ROOT, 'data', 'public', `thaileague-${id}-lineups.json`)) ? `thaileague-${id}-lineups.json` : null,
         latestResultDate: dataset.latestResultDate, matches: dataset.matches.length,
         finished: dataset.matches.filter(m => m.eventStatus === 'FINISHED').length, teams: dataset.teams.length,

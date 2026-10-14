@@ -25,7 +25,9 @@ const isCup=(d:PublicDataset|null)=>Boolean(d&&competitionKind(d)==='cup');
 /** Competition name in the current language, from the official data. */
 export function competitionLabel(id:number|null|undefined,locale:string){
  const d=id?competitionById(id):null;
- return d?((locale==='th'?d.competition?.nameTh:null)??d.competition?.name??String(id)):'—';
+ if(!d)return '—';
+ const th=d.competition?.nameTh&&!/\d{4}/.test(d.competition.nameTh)&&d.competition.seasonLabel?`${d.competition.nameTh} ${d.competition.seasonLabel}`:d.competition?.nameTh;
+ return (locale==='th'?th:null)??d.competition?.name??String(id);
 }
 function competitionTotals(d:PublicDataset){
  const finished=d.matches.filter(m=>m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.awayScore!==null);

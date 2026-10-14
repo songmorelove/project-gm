@@ -19,7 +19,10 @@ export function DataStatusView({ status }: { status: DataStatus }) {
   const detail = (text: string) => locale !== "th" ? text : text
     .replace(/(\d+) match\(es\) still in progress/g, "ยังแข่งไม่จบ $1 นัด").replace(/(\d+) finished/g, "จบแล้ว $1 นัด")
     .replace(/(\d+) teams/g, "$1 ทีม").replace(/(\d+) players/g, "ผู้เล่น $1 คน").replace(/(\d+) matches with goals, cards and substitutions/g, "$1 นัดมีประตู ใบเหลือง/แดง และการเปลี่ยนตัว").replace(/(\d+) held back/g, "พัก $1 นัดไว้ตรวจ").replace(/(\d+) matches/g, "$1 นัด").replace(/all teams/g, "ทุกทีม").replace(/all players/g, "ผู้เล่นทุกคน");
-  const competition = (d: { id: number; name: string | null; nameTh: string | null }) => (locale === "th" ? d.nameTh : null) ?? d.name ?? String(d.id);
+  const competition = (d: { id: number; name: string | null; nameTh: string | null; seasonLabel?: string | null }) => {
+    const th = d.nameTh && !/\d{4}/.test(d.nameTh) && d.seasonLabel ? `${d.nameTh} ${d.seasonLabel}` : d.nameTh;
+    return (locale === "th" ? th : null) ?? d.name ?? String(d.id);
+  };
   return (
     <section className="ds-page" aria-labelledby="ds-title">
       <header className="ds-heading">

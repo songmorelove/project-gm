@@ -4,7 +4,7 @@ import { join } from 'node:path';
 /** Read-only summary of the official data pipeline outputs on disk (data/public + data/thaileague). */
 export type DataCheck = { name: string; ok: boolean; detail: string };
 export type DatasetStatus = {
-  id: number; name: string | null; nameTh: string | null; latestResultDate: string | null;
+  id: number; name: string | null; nameTh: string | null; seasonLabel?: string | null; latestResultDate: string | null;
   matches: number; finished: number; teams: number; players: number; checks: DataCheck[];
 };
 export type SyncRun = { startedAt: string; finishedAt: string; competitions: number; errors: number };

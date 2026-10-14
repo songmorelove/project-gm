@@ -39,7 +39,8 @@ Base `https://competition.tl.prod.c0d1um.io/thaileague/api/` (public JSON, used 
 | `player-public/top_scorers/?tournament=<id>` | official goals per person (TH + EN names, `person_id`) |
 | `exports-competition-match/?match_id=<id>&type=start_list_public\|match_summary_public&is_thai_language=<bool>&tournament=<id>` | `{pdf_url}` for starting list / match report PDF |
 | `tournament-team-dropdown-public/?tournament=<id>` | teams (ids, TH/EN names, logos) |
-| `player-public/all_players_search/?tournament=<id>&tournament_team=<team>` | squad + official season stats per player (apps, starts, minutes, goals, assists, cards) |
+| `player-public/all_players_search/?tournament=<id>&tournament_team=<team>` | squad + official season stats per player (apps, starts, minutes, goals, assists, cards); past seasons list only players still at the club |
+| `tournament-public/?show_in_public_website=True` (all pages) | every season's competitions (2025/26: 207, 208, 209, 213, 214) |
 
 The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
@@ -51,6 +52,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 - `server fixture contracts remain loaded…` (eng008) — stale regex vs current `project-gm-client.tsx`.
 
 ## Status log
+
+- 15 Oct — **All competitions, two seasons.** Pipeline syncs Thai League 1/2/3, FA Cup and League Cup for 2026/27
+  and 2025/26 (squads + English starting lists and match reports). 1,694 of 1,723 finished matches have official
+  line-ups and 1,642 have goals/cards/substitutions; the rest are held back with the reason on Data status (mostly
+  reports whose own events do not add up to their score). App loads every competition of the selected season:
+  Matchday competition chips/filter, T3 regional tables, cup rounds; Opposition uses the next real fixture in any
+  competition. Past-season squads are completed from line-ups (the official list only keeps current players).
+  Known: T3 2025/26 has 2 failing official-data checks (player totals vs team totals).
 
 - 14 Oct (late night) — Opposition Briefing gets season patterns (goals by 15-min period, cards, first change,
   most-used starters) from official reports; **90-day plan** page (`/plan`); first **2-minute clip** drafts (TH/EN,
