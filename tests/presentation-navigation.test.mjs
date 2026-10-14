@@ -9,7 +9,7 @@ const {productModules,navigationGroups,activeProductModule,navigationGroupForMod
 
 test('presentation menu has the four coach pages plus Data status and the 90-day plan, with working module targets',()=>{
  assert.deepEqual(navigationGroups.map(g=>g.label),['Squad','Tactics','Opposition Report','Matchday','Data status','90-day plan']);
- assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/#squad','/tactics','/#opposition','/#calendar','/data-status']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/#squad','/tactics','/#opposition','/#calendar','/data-status','/plan']);
  assert.equal(new Set(navigationGroups.flatMap(g=>g.members)).size,navigationGroups.flatMap(g=>g.members).length);
 });
 
