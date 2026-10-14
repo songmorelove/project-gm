@@ -14,10 +14,12 @@ where node >nul 2>&1 || (echo Node not found.>>"%LOG%" & echo Node.js is not ins
 echo Checking project packages...
 call npm install --no-audit --no-fund >>"%LOG%" 2>&1 || (echo npm install failed.>>"%LOG%" & echo Package install failed - Claude will read update-log.txt & pause & exit /b 1)
 
-echo [2/3] Downloading official data from thaileague.co.th (1-3 minutes)...
-node scripts\tl-sync\sync.mjs >>"%LOG%" 2>&1 || (echo Sync failed.>>"%LOG%" & echo Download failed - Claude will read update-log.txt & pause & exit /b 1)
-node scripts\tl-sync\build-public.mjs >>"%LOG%" 2>&1 || (echo Build failed.>>"%LOG%" & echo Data check failed - Claude will read update-log.txt & pause & exit /b 1)
-type "%LOG%" | findstr /C:"played" /C:"checks" /C:"FAILED"
+echo [2/3] Downloading official data from thaileague.co.th
+echo       (first run with all competitions and two seasons: 30-60 minutes; later runs: a few minutes)
+set TL_LOG=%LOG%
+node scripts\tl-sync\sync.mjs || (echo Sync failed.>>"%LOG%" & echo Download failed - Claude will read update-log.txt & pause & exit /b 1)
+echo       Reading line-ups and match reports...
+node scripts\tl-sync\build-public.mjs || (echo Build failed.>>"%LOG%" & echo Data check failed - Claude will read update-log.txt & pause & exit /b 1)
 
 echo [3/3] Saving the new data to GitHub...
 git add data/thaileague data/public >>"%LOG%" 2>&1

@@ -14,7 +14,8 @@ function fakeApi() {
   const routes = [
     [/tournament-public\//, () => json({ results: [
       { id: 226, name_en: 'BYD SEAL 5 LEAGUE II 2026/27', season: 33 },
-      { id: 229, name_en: 'PEA U-21 YOUNGSTER LEAGUE 2026/27', season: 33 }] })],
+      { id: 229, name_en: 'PEA U-21 YOUNGSTER LEAGUE 2026/27', season: 33 },
+      { id: 199, name_en: 'CHANG FA CUP 2024/25', season: 31 }] })],
     [/match-day-match-public\/.*page=1/, () => json({ next: `${API}match-day-match-public/?tournament=226&page=2`,
       results: [match(1, 2, '2026-10-10'), match(2, 2, '2026-10-13', false)] })],
     [/match-day-match-public\/.*page=2/, () => json({ next: null, results: [match(3, 0, '2026-10-17')] })],
@@ -37,7 +38,9 @@ function fakeApi() {
 
 test('parseArgs reads tournament lists and the no-pdfs switch', () => {
   assert.deepEqual(parseArgs(['--tournaments=224,226', '--rosters=226', '--no-pdfs']),
-    { tournaments: [224, 226], rosters: [226], pdfs: [226], withPdfs: false });
+    { tournaments: [224, 226], seasons: 2, rosters: [226], pdfs: 'all', withPdfs: false });
+  assert.deepEqual(parseArgs([]), { tournaments: null, seasons: 2, rosters: 'all', pdfs: 'all', withPdfs: true });
+  assert.equal(parseArgs(['--seasons=1']).seasons, 1);
 });
 
 test('sync stores verbatim API data with lineage and logs the run', async () => {
@@ -48,14 +51,16 @@ test('sync stores verbatim API data with lineage and logs the run', async () => 
   try {
     const record = await run(parseArgs([]), () => {}, root);
     // Only the senior-men main competitions are picked by default (U-21 excluded).
-    assert.deepEqual(Object.keys(record.summary), ['226']);
+    // Default is the latest two seasons that have a main competition (here 33 and 31).
+    assert.deepEqual(record.seasons, [33, 31]);
+    assert.deepEqual(Object.keys(record.summary).sort(), ['199', '226']);
     const s = record.summary[226];
     assert.equal(s.matches, 3);
     assert.equal(s.finished, 2);
     assert.equal(s.latestResult, '2026-10-13');
     assert.equal(s.players, 3);
-    // Two finished matches, but only the CA-approved one gets PDFs (3 documents).
-    assert.deepEqual(s.pdfs, { downloaded: 3, cached: 0, failed: 0 });
+    // Two finished matches, but only the CA-approved one gets PDFs (English starting list + match report).
+    assert.deepEqual(s.pdfs, { downloaded: 2, cached: 0, failed: 0 });
 
     const dir = join(root, 'data', 'thaileague', '33', '226');
     const matches = JSON.parse(readFileSync(join(dir, 'matches.json'), 'utf8'));
@@ -74,7 +79,7 @@ test('sync stores verbatim API data with lineage and logs the run', async () => 
 
     // Second run re-uses cached PDFs instead of downloading again.
     const again = await run(parseArgs([]), () => {}, root);
-    assert.deepEqual(again.summary[226].pdfs, { downloaded: 0, cached: 3, failed: 0 });
+    assert.deepEqual(again.summary[226].pdfs, { downloaded: 0, cached: 2, failed: 0 });
   } finally {
     globalThis.fetch = realFetch;
     rmSync(root, { recursive: true, force: true });

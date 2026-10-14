@@ -7,7 +7,7 @@
  * provider id; the dataset records which source files (and their hashes) it was
  * built from. Unknown values stay null — never 0.
  *
- * Usage: node scripts/tl-sync/build-public.mjs [--season=33] [--tournament=226]
+ * Usage: node scripts/tl-sync/build-public.mjs [--season=33] [--tournament=226]   (default: every synced season)
  */
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
@@ -195,13 +195,29 @@ const upper = s => (s ?? '').toUpperCase().replace(/\s+/g, ' ').trim();
  * matches. Each sheet must agree with the fixture (date + both team names) or it is skipped
  * with a reason. Output follows the app's MatchReport shape with events marked unavailable.
  */
-export async function buildLineups(pdfDir, dataset, seasonLabel) {
+// Bump when the starting-list or match-report reader changes, so cached reads are redone.
+export const READER_VERSION = 2;
+
+export async function buildLineups(pdfDir, dataset, seasonLabel, previous = {}) {
   const out = {}, problems = [];
+  let reads = 0;
   if (!existsSync(pdfDir)) return { lineups: null, problems: ['no local PDF cache'] };
   for (const m of dataset.matches.filter(x => x.eventStatus === 'FINISHED')) {
     const file = join(pdfDir, `${m.providerMatchId}-starting-list-en.pdf`);
     if (!existsSync(file)) continue;
     const bytes = readFileSync(file);
+    const reportFile = join(pdfDir, `${m.providerMatchId}-match-report-en.pdf`);
+    const reportBytes = existsSync(reportFile) ? readFileSync(reportFile) : null;
+    // Same PDFs, same official fixture and same reader -> reuse the earlier read (keeps updates fast).
+    const before = previous[m.providerMatchId];
+    if (before?.lineage?.readerVersion === READER_VERSION && before.lineage.sha256 === sha256(bytes) &&
+        (before.lineage.matchReport?.sha256 ?? null) === (reportBytes ? sha256(reportBytes) : null) &&
+        before.date === m.date && before.home === m.home && before.away === m.away && before.homeScore === m.homeScore && before.awayScore === m.awayScore) {
+      out[m.providerMatchId] = before;
+      if (before.eventsProblem) problems.push(`${m.providerMatchId}: match report not used (${before.eventsProblem})`);
+      continue;
+    }
+    if (++reads % 100 === 0) console.log(`    ${reads} new match documents read…`);
     let sheet;
     try { sheet = await readStartingList(bytes); } catch (error) { problems.push(`${m.providerMatchId}: ${error.message}`); continue; }
     const [home, away] = sheet.teams;
@@ -216,13 +232,11 @@ export async function buildLineups(pdfDir, dataset, seasonLabel) {
       home: m.home, away: m.away, homeScore: m.homeScore, awayScore: m.awayScore, attendance: m.attendance, referee: null,
       formation: null, statistics: null, lineups: { home: players(home), away: players(away) }, events: [], eventsAvailable: false,
       headCoaches: { home: home.headCoach, away: away.headCoach },
-      lineage: { document: 'starting-list-en.pdf', providerMatchId: m.providerMatchId, sha256: sha256(bytes) },
+      lineage: { document: 'starting-list-en.pdf', providerMatchId: m.providerMatchId, sha256: sha256(bytes), readerVersion: READER_VERSION },
     };
     // Goals, cards and substitutions from the official match report, only when they reconcile
     // with this line-up and the official score; otherwise the line-up stays on its own.
-    const reportFile = join(pdfDir, `${m.providerMatchId}-match-report-en.pdf`);
-    if (existsSync(reportFile)) {
-      const reportBytes = readFileSync(reportFile);
+    if (reportBytes) {
       const report = out[m.providerMatchId];
       const read = await readMatchEvents(reportBytes, { lineups: report.lineups, homeScore: m.homeScore, awayScore: m.awayScore });
       report.lineage.matchReport = { document: 'match-report-en.pdf', sha256: sha256(reportBytes) };
@@ -233,45 +247,74 @@ export async function buildLineups(pdfDir, dataset, seasonLabel) {
   return { lineups: out, problems };
 }
 
+/** "2025-06-26" -> "2025/26" (Thai League seasons run mid-year to mid-year). */
+export const seasonLabelOf = meta => {
+  const fromName = (meta?.name_en ?? '').match(/(\d{4}\/\d{2})/)?.[1];
+  if (fromName) return fromName;
+  const y = Number(String(meta?.season_start_date ?? '').slice(0, 4));
+  return y ? `${y}/${String((y + 1) % 100).padStart(2, '0')}` : null;
+};
+/** League tier 1-3, or 'cup'. */
+export const competitionKind = meta => /CUP/i.test(meta?.name_en ?? '') ? 'cup'
+  : /\bLEAGUE III\b|THAI LEAGUE 3/i.test(meta?.name_en ?? '') ? 'T3'
+  : /\bLEAGUE II\b|^MUANG THAI LEAGUE$/i.test((meta?.name_en ?? '').trim()) ? 'T2' : 'T1';
+
 async function main() {
   const args = Object.fromEntries(process.argv.slice(2).map(a => a.replace(/^--/, '').split('=')));
   const base = join(ROOT, 'data', 'thaileague');
-  const season = args.season ?? readdirSync(base).filter(d => /^\d+$/.test(d)).sort((a, b) => b - a)[0];
-  const tournaments = JSON.parse(readFileSync(join(base, season, 'tournaments.json'), 'utf8'));
-  const list = (tournaments.results ?? tournaments);
-  const wanted = args.tournament ? [Number(args.tournament)] : readdirSync(join(base, season)).filter(d => /^\d+$/.test(d)).map(Number);
+  const seasons = (args.season ? [args.season] : readdirSync(base).filter(d => /^\d+$/.test(d) && existsSync(join(base, d, 'tournaments.json'))))
+    .sort((a, b) => b - a);
   mkdirSync(join(ROOT, 'data', 'public'), { recursive: true });
+  const indexFile = join(ROOT, 'data', 'public', 'index.json');
   const index = [];
-  for (const id of wanted) {
-    const meta = list.find(t => t.id === id);
-    const dataset = buildDataset(join(base, season, String(id)), { tournamentId: id, season: { id: Number(season), name: meta?.name_en ?? null } });
-    dataset.competition = { id, name: meta?.name_en ?? null, nameTh: meta?.name ?? null };
-    const out = join(ROOT, 'data', 'public', `thaileague-${id}.json`);
-    writeFileSync(out, JSON.stringify(dataset) + '\n');
-    const failed = dataset.checks.filter(c => !c.ok);
-    console.log(`  ${meta?.name_en ?? id}: ${dataset.matches.length} matches, latest result ${dataset.latestResultDate ?? '—'}, ` +
-      `${Object.values(dataset.squads).flat().length} players, checks ${dataset.checks.length - failed.length}/${dataset.checks.length} passed`);
-    for (const c of failed) console.log(`  ! CHECK FAILED: ${c.name} (${c.detail})`);
-    const seasonLabel = (meta?.name_en ?? '').match(/(\d{4}\/\d{2})/)?.[1] ?? null;
-    const { lineups, problems } = await buildLineups(join(ROOT, 'data-raw', 'thaileague', 'pdf', String(id)), dataset, seasonLabel);
-    if (lineups && Object.keys(lineups).length) {
-      // Merge: a machine with fewer cached PDFs must never drop line-ups read elsewhere.
+  for (const season of seasons) {
+    const tournaments = JSON.parse(readFileSync(join(base, season, 'tournaments.json'), 'utf8'));
+    const list = (tournaments.results ?? tournaments);
+    const wanted = args.tournament ? [Number(args.tournament)] : readdirSync(join(base, season)).filter(d => /^\d+$/.test(d)).map(Number);
+    for (const id of wanted) {
+      const meta = list.find(t => t.id === id);
+      const seasonLabel = seasonLabelOf(meta);
+      const name = meta?.name_en ? (/\d{4}\/\d{2}|\b20\d\d\b/.test(meta.name_en) ? meta.name_en.trim() : `${meta.name_en.trim()} ${seasonLabel}`) : null;
+      const dataset = buildDataset(join(base, season, String(id)), { tournamentId: id, season: { id: Number(season), name: seasonLabel } });
+      dataset.competition = { id, name, nameTh: meta?.name ?? null, kind: competitionKind(meta), seasonLabel };
+      writeFileSync(join(ROOT, 'data', 'public', `thaileague-${id}.json`), JSON.stringify(dataset) + '\n');
+      const failed = dataset.checks.filter(c => !c.ok);
+      console.log(`  ${name ?? id}: ${dataset.matches.length} matches, latest result ${dataset.latestResultDate ?? '—'}, ` +
+        `${Object.values(dataset.squads).flat().length} players, checks ${dataset.checks.length - failed.length}/${dataset.checks.length} passed`);
+      for (const c of failed) console.log(`  ! CHECK FAILED: ${c.name} (${c.detail})`);
       const lineupFile = join(ROOT, 'data', 'public', `thaileague-${id}-lineups.json`);
       const previous = existsSync(lineupFile) ? JSON.parse(readFileSync(lineupFile, 'utf8')) : {};
-      const finishedIds = new Set(dataset.matches.filter(m => m.eventStatus === 'FINISHED').map(m => String(m.providerMatchId)));
-      const merged = Object.fromEntries(Object.entries({ ...previous, ...lineups }).filter(([key]) => finishedIds.has(key)));
-      writeFileSync(lineupFile, JSON.stringify(merged) + '\n');
-      console.log(`  ${meta?.name_en ?? id}: ${Object.keys(lineups).length} line-ups read from starting lists (${Object.keys(merged).length} total), ` +
-        `${Object.values(merged).filter(r => r.eventsAvailable).length} with goals/cards/substitutions` + (problems.length ? `, ${problems.length} notes` : ''));
-      for (const p of problems.slice(0, 10)) console.log(`  ! NOTE: ${p}`);
+      const { lineups, problems } = await buildLineups(join(ROOT, 'data-raw', 'thaileague', 'pdf', String(id)), dataset, seasonLabel, previous);
+      if (lineups && Object.keys(lineups).length) {
+        // Merge: a machine with fewer cached PDFs must never drop line-ups read elsewhere.
+        const finishedIds = new Set(dataset.matches.filter(m => m.eventStatus === 'FINISHED').map(m => String(m.providerMatchId)));
+        // A re-read without the match-report PDF on this machine keeps the events read earlier.
+        const fresh = Object.fromEntries(Object.entries(lineups).map(([key, r]) =>
+          [key, !r.lineage.matchReport && previous[key]?.lineage?.matchReport ? previous[key] : r]));
+        const merged = Object.fromEntries(Object.entries({ ...previous, ...fresh }).filter(([key]) => finishedIds.has(key)));
+        writeFileSync(lineupFile, JSON.stringify(merged) + '\n');
+        console.log(`  ${name ?? id}: ${Object.keys(lineups).length} line-ups read from starting lists (${Object.keys(merged).length} total), ` +
+          `${Object.values(merged).filter(r => r.eventsAvailable).length} with goals/cards/substitutions` + (problems.length ? `, ${problems.length} notes` : ''));
+        for (const p of problems.slice(0, 5)) console.log(`  ! NOTE: ${p}`);
+        if (problems.length > 5) console.log(`  ! ...and ${problems.length - 5} more notes`);
+      }
+      index.push({ id, season: Number(season), seasonLabel, kind: competitionKind(meta), name, nameTh: meta?.name ?? null,
+        file: `thaileague-${id}.json`, lineupsFile: existsSync(join(ROOT, 'data', 'public', `thaileague-${id}-lineups.json`)) ? `thaileague-${id}-lineups.json` : null,
+        latestResultDate: dataset.latestResultDate, matches: dataset.matches.length,
+        finished: dataset.matches.filter(m => m.eventStatus === 'FINISHED').length, teams: dataset.teams.length,
+        players: Object.values(dataset.squads).flat().length, checks: dataset.checks, sources: dataset.sources });
     }
-    index.push({ id, name: meta?.name_en ?? null, nameTh: meta?.name ?? null, file: `thaileague-${id}.json`,
-      latestResultDate: dataset.latestResultDate, matches: dataset.matches.length,
-      finished: dataset.matches.filter(m => m.eventStatus === 'FINISHED').length, teams: dataset.teams.length,
-      players: Object.values(dataset.squads).flat().length, checks: dataset.checks, sources: dataset.sources });
   }
-  if (!args.tournament) writeFileSync(join(ROOT, 'data', 'public', 'index.json'),
-    JSON.stringify({ generatedAt: new Date().toISOString(), season: Number(season), datasets: index }, null, 1) + '\n');
+  if (!args.tournament) writeFileSync(indexFile,
+    JSON.stringify({ generatedAt: new Date().toISOString(), season: Number(seasons[0]), seasons: seasons.map(Number), datasets: index }, null, 1) + '\n');
 }
 
+// When TL_LOG is set (update-data.bat), everything printed also goes to that log file.
+if (process.env.TL_LOG) {
+  const { appendFileSync: append } = await import('node:fs');
+  for (const level of ['log', 'error']) {
+    const original = console[level].bind(console);
+    console[level] = (...args) => { original(...args); try { append(process.env.TL_LOG, args.join(' ') + '\n'); } catch {} };
+  }
+}
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main().catch(error => { console.error(error); process.exit(1); });
