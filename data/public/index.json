@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-14T19:24:42.716Z",
+ "generatedAt": "2026-10-14T20:00:49.918Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "702d2c37c8726252dbd11eaaa327e3e12009e5bed5d4683ce72257d32544686c"
+     "sha256": "ffab75af4f5d35e117f7703be420ce87a54f72afe353168c824b14af257c1bca"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "fa0a89d78033b2c4880154a018db2cdc403e24f6b01e7bcbc35afebd75e8f872"
+     "sha256": "1153372c2ee93c306217eddf67ad8460fb66e6ccd242bdaec76d6736af42133b"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "922519bc04a9d44e2608d44a66baf4949d1c58664a19d77b1ff3b1c256c84daa"
+     "sha256": "da4bd6e4109870aabd604539ff79a074111dedcf69d1d8eb38667a78cfc6be86"
     }
    ]
   },
@@ -288,7 +288,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "407efce05c2c4e5ef6d5c5ccae73da0d27e3af8cca4e80d69e59160eed9885a6"
+     "sha256": "23e8d8ce71627582e0683758b52ee0b72020244eae5f3ce4ad5d04ab1b7cec76"
     }
    ]
   },
@@ -352,7 +352,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "333c8f5a638f0a77ef7232aafc4a5a5ba285e654a18f4de82c40cf150a22221f"
+     "sha256": "f71bcae9a0ff374223ea7fbfcd0b47519278c7665af002cd14b09ca16fa0d9d7"
     }
    ]
   },
@@ -362,7 +362,7 @@
    "seasonLabel": "2025/26",
    "kind": "T1",
    "name": "BYD SEALION 6 LEAGUE I 2025/26",
-   "nameTh": "บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง",
+   "nameTh": "บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง 2025/26",
    "file": "thaileague-207.json",
    "lineupsFile": "thaileague-207-lineups.json",
    "latestResultDate": "2026-05-10",
@@ -426,7 +426,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "dffd9acb388cde963a6d4b3588a49147f7c31519292d5d5f8aed4a12e1b727ba"
+     "sha256": "89055c83fb55d59cd67fec497a3f4ecddb83a36df27d6677ebf15d4e92fab113"
     }
    ]
   },
@@ -436,7 +436,7 @@
    "seasonLabel": "2025/26",
    "kind": "T2",
    "name": "BYD SEAL 5 LEAGUE II 2025/26",
-   "nameTh": "บีวายดี ซีล ไฟว์ ลีกสอง",
+   "nameTh": "บีวายดี ซีล ไฟว์ ลีกสอง 2025/26",
    "file": "thaileague-208.json",
    "lineupsFile": "thaileague-208-lineups.json",
    "latestResultDate": "2026-05-23",
@@ -490,7 +490,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "0617d28bc3b5aeafd54bac9cbd591cdd176c81611b3a5aa1f99cd1bc7b86da5d"
+     "sha256": "04877ee5d6c687d9a631d04f52a2e36bb1cf2cfcb8eba2614fa9af64a6edf916"
     }
    ]
   },
@@ -500,14 +500,14 @@
    "seasonLabel": "2025/26",
    "kind": "T3",
    "name": "BYD DOLPHIN LEAGUE III 2025/26",
-   "nameTh": "บีวายดี ดอลฟิน ลีกสาม",
+   "nameTh": "บีวายดี ดอลฟิน ลีกสาม 2025/26",
    "file": "thaileague-209.json",
    "lineupsFile": "thaileague-209-lineups.json",
    "latestResultDate": "2026-06-14",
    "matches": 756,
    "finished": 750,
    "teams": 68,
-   "players": 2478,
+   "players": 2479,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -554,7 +554,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "86bf108c0ccaca048a6e2900cd59ea0887d65d4f33f34abadf7fa0dcc2b65cf6"
+     "sha256": "5636fe9005bca76bba0cfb26bebefd0251b105fe9a267165dcbda7df0ea0a67b"
     }
    ]
   },
@@ -571,7 +571,7 @@
    "matches": 94,
    "finished": 94,
    "teams": 96,
-   "players": 2424,
+   "players": 2480,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -618,7 +618,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "c1fe97ec8be47b15a06da8dddc838c3890301e2ccac5a73b0ae74672889804d9"
+     "sha256": "8a4573a9c591a9f53561cf42be820bf9a8c9fe530bd5baec5d924af0f5111646"
     }
    ]
   },
@@ -628,14 +628,14 @@
    "seasonLabel": "2025/26",
    "kind": "cup",
    "name": "MUANG THAI CUP 2025/26",
-   "nameTh": "เมืองไทย คัพ",
+   "nameTh": "เมืองไทย คัพ 2025/26",
    "file": "thaileague-214.json",
    "lineupsFile": "thaileague-214-lineups.json",
    "latestResultDate": "2026-05-24",
    "matches": 79,
    "finished": 79,
    "teams": 80,
-   "players": 2020,
+   "players": 2027,
    "checks": [
     {
      "name": "Every finished match has a score",
@@ -682,7 +682,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "8f78405980f5f16607e837391b527125fe68fff97f5648805609f5d7e25053e2"
+     "sha256": "12db70490aa5a2653e246be9e462bb74cd49be6b9c7e4f29300beeb1f1f8aac2"
     }
    ]
   }
