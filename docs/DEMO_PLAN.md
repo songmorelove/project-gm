@@ -52,6 +52,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 14 Oct (late night) — Opposition Briefing gets season patterns (goals by 15-min period, cards, first change,
+  most-used starters) from official reports; **90-day plan** page (`/plan`); first **2-minute clip** drafts (TH/EN,
+  silent with captions) recorded by `scripts/demo/record-clip.mjs` — re-record after the final data refresh.
+
 - 14 Oct (night) — **Match-report reader** (`scripts/tl-sync/match-events.mjs`): goals, penalties, own goals,
   cards and substitutions read from the official match-report PDF (event icons classified by pixel colour; (P)/(OG)
   marks from the line-up block). Agrees event-for-event with all 35 human-reviewed reports. A match is published with
