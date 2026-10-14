@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useMemo, useRef, useState, type ReactNode} from 'react';
 import {ArrowUpRight, CalendarDays, ChevronLeft, ChevronRight, List, MapPin, ShieldCheck, Trophy} from 'lucide-react';
-import {thaiLeague2} from '@/application/public-dataset';
+import {thaiLeague2,standingsTable} from '@/application/public-dataset';
 const schedule={matches:thaiLeague2.matches};
 import './matchday-hub.css';
 import {ClubCrest as Crest} from './club-crest';
@@ -20,8 +20,7 @@ import {tr,teamTr,personTr,useI18n} from './i18n';
 type Game = Omit<typeof schedule.matches[number],'venue'|'date'> & {date:string|null;venue:string|null;fixtureKey:string;sourceReference:string|null;reportRevision:number|null;eventAvailability?:'available'|'unavailable';eventStatus?:'SCHEDULED'|'FINISHED'|'POSTPONED'|'CANCELLED'|'ABANDONED'};
 const initialGames:Game[] = createFixtureCatalog(schedule.matches,archivedMatchReports);
 // League table and form come from the official standings in the published dataset (unknown stays "—").
-type TableRow=readonly [number|null,string,number|null,number|null,number|null,number|null,number|null,number|null,number|null,number|null,string];
-const table:TableRow[]=thaiLeague2.standings.filter(s=>s.team).map(s=>[s.rank,s.team!,s.played,s.won,s.drawn,s.lost,s.goalsFor,s.goalsAgainst,s.goalDifference,s.points,s.form.join('')] as const);
+const table=standingsTable();
 const clubs = table.map(r=>r[1]);
 const finishedGames=thaiLeague2.matches.filter(m=>m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.awayScore!==null);
 const leagueGoals=finishedGames.reduce((n,m)=>n+m.homeScore!+m.awayScore!,0);

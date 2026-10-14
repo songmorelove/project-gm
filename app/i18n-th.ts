@@ -109,4 +109,15 @@ export const th:Record<string,string>={
  'SEASON STANDINGS':'ตารางคะแนนฤดูกาล','League table':'ตารางคะแนน','League standings table':'ตารางคะแนน','Order':'เรียงตาม','Official rank':'อันดับทางการ','Points':'คะแนน',
  'COMPETITION':'รายการ','PLAYED':'แข่งแล้ว','GOALS SCORED':'ประตูรวม','SELECTED CLUB':'ทีมที่เลือก','Results to {date}':'ผลถึง {date}','{n} rounds completed':'จบครบ {n} แมตช์เดย์',
  '{n} per completed match':'เฉลี่ย {n} ต่อนัด','{n} points':'{n} คะแนน','P':'แข่ง','GF':'ได้','GA':'เสีย','GD':'ต่าง','Pts':'แต้ม',
+ // Team overview & match report
+ 'Team overview':'ภาพรวมทีม','Latest result':'ผลล่าสุด','{n} recorded starters · Actual lineup, not a predicted formation.':'ตัวจริง {n} คนตามที่ลงสนามจริง · ไม่ใช่การคาดเดาแผน','Select team':'เลือกทีม','Team views':'มุมมองทีม','Back to {view}':'กลับไป{view}','Season statistics':'สถิติฤดูกาล',
+ 'LEAGUE POSITION':'อันดับในลีก','POINTS':'คะแนน','Won':'ชนะ','Drawn':'เสมอ','Lost':'แพ้','Recent results':'ผลการแข่งล่าสุด','Latest first · team score first':'ล่าสุดก่อน · สกอร์ทีมนี้ก่อน',
+ 'Recent team results':'ผลการแข่งล่าสุดของทีม','NEXT MATCH':'นัดถัดไป','Home':'เหย้า','Away':'เยือน','No upcoming fixture available.':'ยังไม่มีโปรแกรมนัดถัดไป',
+ 'No matches available.':'ยังไม่มีรายการแข่ง','Team match filter':'กรองนัดของทีม','Team fixtures':'โปรแกรมของทีม','All':'ทั้งหมด',
+ 'Report sections':'ส่วนของรายงาน','Refresh match report':'รีเฟรชรายงานแมตช์','Goal scorers will appear when the official match report is processed. Line-ups are available.':'รายชื่อผู้ทำประตูจะแสดงเมื่ออ่านรายงานแมตช์ทางการแล้ว ตอนนี้ดูรายชื่อผู้เล่นได้',
+ 'No goals scored.':'ไม่มีประตู','Attendance':'ผู้ชม','Referee':'ผู้ตัดสิน','Pos.':'ตำแหน่ง','Match events will appear when the official match report is processed.':'เหตุการณ์ในแมตช์จะแสดงเมื่ออ่านรายงานทางการแล้ว',
+ 'IN':'เข้า','OUT':'ออก','Goal for {team}':'ประตูให้ {team}','Goal':'ประตู','Penalty goal':'ประตูจากจุดโทษ','Own goal':'ทำเข้าประตูตัวเอง','Yellow card':'ใบเหลือง',
+ 'Second yellow · Sent off':'ใบเหลืองที่สอง · ถูกไล่ออก','Substitution':'เปลี่ยนตัว','Event':'เหตุการณ์',
+ 'Loading match report…':'กำลังโหลดรายงานแมตช์…','Match report is temporarily unavailable.':'รายงานแมตช์ยังไม่พร้อมชั่วคราว','No current report available.':'ยังไม่มีรายงานล่าสุด',
+ 'Check for updates':'ตรวจข้อมูลใหม่','Saved report':'รายงานที่บันทึกไว้','View saved report':'ดูรายงานที่บันทึกไว้',
 };

@@ -7,7 +7,7 @@ export type TeamMatch = {
 };
 export const isResult = (m:TeamMatch) => isFixtureResult(m);
 export const matchKey = (m:TeamMatch) => m.fixtureKey??[m.date,m.round,m.home,m.away].join('|');
-export function teamOverview(name:string, standings:(string|number)[][], matches:TeamMatch[], asOf:string) {
+export function teamOverview(name:string, standings:readonly (readonly (string|number|null)[])[], matches:TeamMatch[], asOf:string) {
   const row=standings.find(r=>r[1]===name);
   if(!row) return null;
   const fixtures=matches.filter(m=>m.home===name||m.away===name)

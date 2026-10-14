@@ -48,3 +48,11 @@ export function publicSquad(clubName: string, dataset: PublicDataset = thaiLeagu
   const team = publicTeamByName(clubName, dataset);
   return team ? dataset.squads[String(team.id)] ?? null : null;
 }
+
+/** League table rows in the classic order: rank, club, P, W, D, L, GF, GA, GD, Pts, form ("WDL…"). Unknown = null. */
+export type StandingsRow = readonly [number | null, string, number | null, number | null, number | null, number | null,
+  number | null, number | null, number | null, number | null, string];
+export function standingsTable(dataset: PublicDataset = thaiLeague2): StandingsRow[] {
+  return dataset.standings.filter(s => s.team).map(s => [s.rank, s.team!, s.played, s.won, s.drawn, s.lost,
+    s.goalsFor, s.goalsAgainst, s.goalDifference, s.points, s.form.join('')] as const);
+}

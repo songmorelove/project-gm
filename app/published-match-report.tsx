@@ -6,6 +6,7 @@ import {ActualMatchReport} from './actual-match-report';
 import {subscribeReadRefresh} from '../application/read-refresh.mjs';
 import {useClubWorkspace} from './club-workspace';
 import {isDemoWorkspace} from '../application/demo-mode';
+import {tr,teamTr,personTr} from './i18n';
 
 type ReportTarget={reference:string;home:string;away:string;minimumRevision?:number|null};
 export function PublishedMatchReport({archive,target,onReport,renderReport}:{archive?:MatchReport|null;target?:ReportTarget;onReport?:(report:MatchReport,revision:number)=>void;renderReport?:(report:MatchReport,options:{refreshing:boolean;onRefresh?:()=>void})=>ReactNode}){
@@ -45,10 +46,10 @@ export function PublishedMatchReport({archive,target,onReport,renderReport}:{arc
  // Explicit saved-copy choice only after a successful empty response, never on
  // authentication/provider errors. No claim that RLS-empty means never published.
  if(demo&&savedArchive)return renderReport?<Fragment key={reference+':archive'}>{renderReport(savedArchive,{refreshing:false})}</Fragment>:<ActualMatchReport key={reference+':archive'} report={savedArchive} refreshing={false}/>;
- if(current?.status==='unavailable'&&saved===reference&&savedArchive)return <><p className="md-caption">Saved report <button type="button" onClick={refresh}>Check for updates</button></p>{renderReport?<Fragment key={reference+':saved'}>{renderReport(savedArchive,{refreshing:false})}</Fragment>:<ActualMatchReport key={reference+':saved'} report={savedArchive}/>}</>;
- return <section className="md-report" aria-label="Match report"><div className="md-data-gap" role="status">
-  <h4>{!current?'Loading match report…':current.status==='error'?'Match report is temporarily unavailable.':'No current report available.'}</h4>
-  {current?.status==='error'&&<button type="button" onClick={()=>setAttempt(v=>v+1)}>Try again</button>}
-  {current?.status==='unavailable'&&(savedArchive?<button type="button" onClick={()=>setSaved(reference)}>View saved report</button>:<button type="button" onClick={()=>setAttempt(v=>v+1)}>Check for updates</button>)}
+ if(current?.status==='unavailable'&&saved===reference&&savedArchive)return <><p className="md-caption">{tr('Saved report')} <button type="button" onClick={refresh}>{tr('Check for updates')}</button></p>{renderReport?<Fragment key={reference+':saved'}>{renderReport(savedArchive,{refreshing:false})}</Fragment>:<ActualMatchReport key={reference+':saved'} report={savedArchive}/>}</>;
+ return <section className="md-report" aria-label={tr('Match report')}><div className="md-data-gap" role="status">
+  <h4>{!current?tr('Loading match report…'):current.status==='error'?tr('Match report is temporarily unavailable.'):tr('No current report available.')}</h4>
+  {current?.status==='error'&&<button type="button" onClick={()=>setAttempt(v=>v+1)}>{tr('Try again')}</button>}
+  {current?.status==='unavailable'&&(savedArchive?<button type="button" onClick={()=>setSaved(reference)}>{tr('View saved report')}</button>:<button type="button" onClick={()=>setAttempt(v=>v+1)}>{tr('Check for updates')}</button>)}
  </div></section>;
 }

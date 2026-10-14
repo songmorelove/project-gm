@@ -1,15 +1,17 @@
 "use client";
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {ArrowLeft,ArrowUpRight,ChevronRight} from 'lucide-react';
-import snapshot from '@/data-staging/thai-league-2/2026-27/official-snapshot.json';
-import {thaiLeague2} from '@/application/public-dataset';
+import {thaiLeague2,standingsTable} from '@/application/public-dataset';
+import {tr,teamTr} from './i18n';
 const schedule={matches:thaiLeague2.matches};
 import {isResult,matchKey,teamOverview,teamScore,type TeamMatch} from '@/application/team-overview';
 import {ClubCrest} from './club-crest';
 import './team-overview.css';
 import {getTeamPlayers} from '@/application/team-players';
 import {TeamPlayers} from './team-players';
-import {fixtureDateLabel as date,fixtureStatusLabel,isFixtureUpcoming} from '../application/matchday-fixture-state.mjs';
+import {fixtureDateLabel as date,fixtureStatusLabel,isFixtureUpcoming,bangkokToday} from '../application/matchday-fixture-state.mjs';
+const table=standingsTable();
+const show=(v:string|number|null|undefined)=>v===null||v===undefined?'—':v;
 
 export function useTeamRoute(){
  // Public History API calls must not echo framework-internal history markers.
@@ -22,7 +24,7 @@ export function useTeamRoute(){
  return {name,open};
 }
 export function TeamOverview({name,onBack,onTeam,renderMatch,matches=schedule.matches}:{name:string;onBack:()=>void;onTeam:(name:string)=>void;renderMatch:(m:TeamMatch)=>ReactNode;matches?:TeamMatch[]}){
- const model=teamOverview(name,snapshot.standings,matches,snapshot.observedOn);
+ const model=teamOverview(name,table,matches,bangkokToday());
  const players=getTeamPlayers(name);
  const [tab,setTab]=useState('Overview');
  useEffect(()=>{const read=()=>{if(new URLSearchParams(location.search).has('opponentPlayer'))setTab('Squad')};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
@@ -45,37 +47,37 @@ export function TeamOverview({name,onBack,onTeam,renderMatch,matches=schedule.ma
   setMatch(m);
  }
  useEffect(()=>{title.current?.focus()},[]);
- const back=<button className="to-back" onClick={onBack}><ArrowLeft size={16}/>Competitions</button>;
+ const back=<button className="to-back" onClick={onBack}><ArrowLeft size={16}/>{tr('Competitions')}</button>;
  if(!model)return <section className="to-page">{back}<h1 ref={title} tabIndex={-1}>Team not found</h1></section>;
  const next=model.upcoming[0];
  function rows(list:TeamMatch[]){return list.length?list.map(m=>{
   const opponent=m.home===name?m.away:m.home, score=teamScore(m,name);
   return <button className="to-match-row" key={matchKey(m)} onClick={()=>openMatch(m)}>
-   <time>{date(m.date)}<small>MW {m.round}</small></time>
-   <ClubCrest name={opponent}/><strong>{opponent}</strong><span className="to-venue">{m.home===name?'Home':'Away'}</span>
-   <b>{score?score.scored+' – '+score.conceded:isFixtureUpcoming(m)?m.kickoffAsDisplayed:fixtureStatusLabel(m)}</b>
-   <span className="to-result" data-result={score?.result}>{score?.result??'–'}</span><ChevronRight size={15}/>
+   <time>{date(m.date)}<small>{tr('MD')} {m.round}</small></time>
+   <ClubCrest name={opponent}/><strong>{teamTr(opponent)}</strong><span className="to-venue">{m.home===name?tr('Home'):tr('Away')}</span>
+   <b>{score?score.scored+' – '+score.conceded:isFixtureUpcoming(m)?m.kickoffAsDisplayed:tr(fixtureStatusLabel(m))}</b>
+   <span className="to-result" data-result={score?.result}>{score?tr(score.result):'–'}</span><ChevronRight size={15}/>
   </button>
- }):<p className="to-empty">No matches available.</p>}
+ }):<p className="to-empty">{tr('No matches available.')}</p>}
  const list=filter==='Results'?model.results:filter==='Upcoming'?model.fixtures.filter(isFixtureUpcoming):filter==='Other statuses'?model.fixtures.filter(m=>!isResult(m)&&!isFixtureUpcoming(m)):model.fixtures;
- return <section className="to-page" ref={page} aria-label="Team overview">
-  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{name}</h1><p title={'Updated '+snapshot.observedOn}>Thai League 2 · 2026/27</p></div>
-   <select aria-label="Select team" value={name} onChange={e=>onTeam(e.target.value)}>{snapshot.standings.map(r=><option key={String(r[1])}>{r[1]}</option>)}</select>
+ return <section className="to-page" ref={page} aria-label={tr('Team overview')}>
+  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{tr('Thai League 2')} · 2026/27</p></div>
+   <select aria-label={tr('Select team')} value={name} onChange={e=>onTeam(e.target.value)}>{table.map(r=><option key={r[1]} value={r[1]}>{teamTr(r[1])}</option>)}</select>
   </header>
-  <nav className="to-tabs" aria-label="Team views">{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{t}</button>)}</nav>
-  {match?<article className="to-panel to-match-detail"><button className="to-back" onClick={()=>setMatch(null)}><ArrowLeft size={16}/>Back to {tab.toLowerCase()}</button><div className="to-scroll" tabIndex={0}>{renderMatch(model.fixtures.find(m=>matchKey(m)===matchKey(match))??match)}</div></article>:
+  <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}</nav>
+  {match?<article className="to-panel to-match-detail"><button className="to-back" onClick={()=>setMatch(null)}><ArrowLeft size={16}/>{tr('Back to {view}',{view:tr(tab)})}</button><div className="to-scroll" tabIndex={0}>{renderMatch(model.fixtures.find(m=>matchKey(m)===matchKey(match))??match)}</div></article>:
   tab==='Squad'&&players?<TeamPlayers players={players} club={name}/>:tab==='Overview'?<div className="to-grid">
    <div className="to-main">
-    <section className="to-statistics" aria-label="Season statistics">
-     <div><small>LEAGUE POSITION</small><strong>{model.row[0]}<em> / 18</em></strong></div><div><small>POINTS</small><strong>{model.row[9]}</strong></div><div><small>PLAYED</small><strong>{model.row[2]}</strong></div>
-     <p><span>Won <b>{model.row[3]}</b></span><span>Drawn <b>{model.row[4]}</b></span><span>Lost <b>{model.row[5]}</b></span><span>Goals <b>{model.row[6]} : {model.row[7]}</b></span><span>GD <b>{Number(model.row[8])>0?'+':''}{model.row[8]}</b></span></p>
+    <section className="to-statistics" aria-label={tr('Season statistics')}>
+     <div><small>{tr('LEAGUE POSITION')}</small><strong>{show(model.row[0])}<em> / {table.length}</em></strong></div><div><small>{tr('POINTS')}</small><strong>{show(model.row[9])}</strong></div><div><small>{tr('PLAYED')}</small><strong>{show(model.row[2])}</strong></div>
+     <p><span>{tr('Won')} <b>{show(model.row[3])}</b></span><span>{tr('Drawn')} <b>{show(model.row[4])}</b></span><span>{tr('Lost')} <b>{show(model.row[5])}</b></span><span>{tr('Goals')} <b>{show(model.row[6])} : {show(model.row[7])}</b></span><span>{tr('GD')} <b>{Number(model.row[8])>0?'+':''}{show(model.row[8])}</b></span></p>
     </section>
-    <article className="to-panel to-results"><header><h2>Recent results</h2><small>Latest first · team score first</small></header><div className="to-scroll" tabIndex={0} aria-label="Recent team results">{rows(model.results)}</div></article>
+    <article className="to-panel to-results"><header><h2>{tr('Recent results')}</h2><small>{tr('Latest first · team score first')}</small></header><div className="to-scroll" tabIndex={0} aria-label={tr('Recent team results')}>{rows(model.results)}</div></article>
    </div>
    <aside className="to-side">
-    <article className="to-next"><small>NEXT MATCH</small>{next?<><div className="to-next-clubs"><div><ClubCrest name={next.home}/><strong>{next.home}</strong></div><span>vs</span><div><ClubCrest name={next.away}/><strong>{next.away}</strong></div></div><p>{date(next.date)} · {next.kickoffAsDisplayed} · {next.home===name?'Home':'Away'}</p><p>{next.venue??'Venue to be confirmed'}</p><button onClick={()=>openMatch(next)}>View fixture <ArrowUpRight size={16}/></button></>:<p>No upcoming fixture available.</p>}</article>
-    <article className="to-panel to-upcoming"><header><h2>Upcoming</h2></header><div className="to-scroll" tabIndex={0}>{model.upcoming.slice(1,6).map(m=><button key={matchKey(m)} onClick={()=>openMatch(m)}><small>{date(m.date)} · {m.home===name?'Home':'Away'}</small><strong>{m.home===name?m.away:m.home}</strong><ChevronRight size={14}/></button>)}</div></article>
+    <article className="to-next"><small>{tr('NEXT MATCH')}</small>{next?<><div className="to-next-clubs"><div><ClubCrest name={next.home}/><strong>{teamTr(next.home)}</strong></div><span>{tr('vs')}</span><div><ClubCrest name={next.away}/><strong>{teamTr(next.away)}</strong></div></div><p>{date(next.date)} · {next.kickoffAsDisplayed} · {next.home===name?tr('Home'):tr('Away')}</p><p>{next.venue??tr('Venue to be confirmed')}</p><button onClick={()=>openMatch(next)}>{tr('View fixture')} <ArrowUpRight size={16}/></button></>:<p>{tr('No upcoming fixture available.')}</p>}</article>
+    <article className="to-panel to-upcoming"><header><h2>{tr('Upcoming')}</h2></header><div className="to-scroll" tabIndex={0}>{model.upcoming.slice(1,6).map(m=><button key={matchKey(m)} onClick={()=>openMatch(m)}><small>{date(m.date)} · {m.home===name?tr('Home'):tr('Away')}</small><strong>{teamTr(m.home===name?m.away:m.home)}</strong><ChevronRight size={14}/></button>)}</div></article>
    </aside>
-  </div>:<article className="to-panel to-fixtures"><header><h2>Fixtures & results <small>{list.length} matches</small></h2><select aria-label="Team match filter" value={filter} onChange={e=>setFilter(e.target.value)}>{['All','Results','Upcoming','Other statuses'].map(f=><option key={f}>{f}</option>)}</select></header><div className="to-scroll" tabIndex={0} aria-label="Team fixtures">{rows(list)}</div></article>}
+  </div>:<article className="to-panel to-fixtures"><header><h2>{tr('Fixtures & results')} <small>{tr('{n} matches',{n:list.length})}</small></h2><select aria-label={tr('Team match filter')} value={filter} onChange={e=>setFilter(e.target.value)}>{['All','Results','Upcoming','Other statuses'].map(f=><option key={f} value={f}>{tr(f)}</option>)}</select></header><div className="to-scroll" tabIndex={0} aria-label={tr('Team fixtures')}>{rows(list)}</div></article>}
  </section>;
 }

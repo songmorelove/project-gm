@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {i18nStub} from './helpers/ui-stubs.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -121,7 +122,7 @@ test('special scoring events retain player identity, correct score credit and un
  const component=readFileSync(new URL('../app/actual-match-report.tsx',import.meta.url),'utf8');
  const compiled=ts.transpileModule(component,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  const exports={};
- new Function('require','exports',compiled)(id=>id==='../application/match-report'?api:id==='./club-crest'?{ClubCrest:()=>null}:require(id),exports);
+ new Function('require','exports',compiled)(id=>id==='../application/match-report'?api:id==='./club-crest'?{ClubCrest:()=>null}:id==='./i18n'?i18nStub:id==='../application/display-locale.mjs'?{displayLocale:()=>'en-GB'}:require(id),exports);
  const React=require('react'),{renderToStaticMarkup}=require('react-dom/server');
  for(const number of [5,7,12,16,17]){
   const report=reports.find(r=>r.sourceMatchNumber===number);

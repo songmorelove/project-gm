@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {i18nStub,publicDatasetStub} from './helpers/ui-stubs.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
@@ -25,8 +26,8 @@ function fixture(){
    return [states[i],next=>{states[i]=typeof next==='function'?next(states[i]):next}]},useEffect:()=>{},useMemo:fn=>fn(),useCallback:fn=>fn,useRef:()=>({current:null})};
   if(name.endsWith('official-snapshot.json'))return {default:snapshot};
   if(name.endsWith('matches-normalized.json'))return {default:schedule};
-  if(name.endsWith('public-dataset'))return {thaiLeague2:{...JSON.parse(readFileSync(new URL('../data/public/thaileague-226.json',import.meta.url),'utf8')),matches:schedule.matches}};
-  if(name==='./i18n')return {tr:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamTr:n=>n,personTr:n=>n,displayLocale:()=>'en-GB',useI18n:()=>({locale:'en',t:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamName:n=>n,personName:n=>n})};
+  if(name.endsWith('public-dataset'))return publicDatasetStub({matches:schedule.matches,table:snapshot.standings});
+  if(name==='./i18n')return i18nStub;
   if(name.endsWith('reviewed-event-fixtures.json'))return {default:registry};
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};

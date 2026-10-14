@@ -8,7 +8,7 @@ import {getTeamPlayers,teamPlayerUrl,type TeamPlayer} from '../application/team-
 import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
 import {teamScore,type TeamMatch} from '../application/team-overview';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
-import snapshot from '@/data-staging/thai-league-2/2026-27/official-snapshot.json';
+import {standingsTable} from '@/application/public-dataset';
 import {ClubCrest} from './club-crest';
 import {TeamPlayers} from './team-players';
 import {PublishedMatchReport} from './published-match-report';
@@ -19,7 +19,7 @@ import './opposition-report.css';
 import {tr,teamTr,personTr} from './i18n';
 
 const panels=():Record<OppositionPanel,string>=>({briefing:tr('Briefing'),lineups:tr('Lineups'),players:tr('Players'),matches:tr('Matches')});
-const clubs=snapshot.standings.map(row=>String(row[1]));
+const clubs=standingsTable().map(row=>row[1]);
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 
 function ResultList({matches,opponent,onOpen}:{matches:TeamMatch[];opponent:string;onOpen:(match:TeamMatch)=>void}){
@@ -28,7 +28,7 @@ function ResultList({matches,opponent,onOpen}:{matches:TeamMatch[];opponent:stri
    {matches.map(match=>{const score=teamScore(match,opponent)!;const other=match.home===opponent?match.away:match.home;return <tr key={match.fixtureKey??[match.date,match.home,match.away].join('|')}>
     <td>{dateLabel(match.date,{day:'numeric',month:'short'})}</td><td><ClubCrest name={other}/><span>{teamTr(other)}</span></td><td>{match.home===opponent?tr('H'):tr('A')}</td>
     <td><strong>{score.scored} – {score.conceded}</strong></td><td><span className="or-result" data-result={score.result} aria-label={score.result==='W'?tr('Win'):score.result==='D'?tr('Draw'):tr('Loss')}>{tr(score.result)}</span></td>
-    <td><button type="button" data-report-key={match.fixtureKey} aria-label={`Open report: ${match.home} vs ${match.away}, ${match.date}`} onClick={()=>onOpen(match)}><ChevronRight size={18}/></button></td>
+    <td><button type="button" data-report-key={match.fixtureKey} aria-label={`${tr('Match report')}: ${teamTr(match.home)} ${tr('vs')} ${teamTr(match.away)}, ${match.date}`} onClick={()=>onOpen(match)}><ChevronRight size={18}/></button></td>
    </tr>;})}
   </tbody></table>:<div className="or-empty"><p>{tr('No completed matches available for this opponent.')}</p></div>}
  </div>;
@@ -39,11 +39,11 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
  if(!side)return <p>{tr('Lineup unavailable for this opponent.')}</p>;
  const players=report.lineups[side],starters=players.filter(player=>player.starter);
  return <article className="or-lineup" aria-label="Opponent match lineup" aria-busy={refreshing}>
-  <header><div><p className="or-eyebrow">{tr('ACTUAL MATCH LINEUP')}</p><h2>{teamTr(opponent)}</h2><p>{dateLabel(report.date)} · {report.home} {report.homeScore} – {report.awayScore} {report.away}</p></div>{onRefresh&&<button type="button" disabled={refreshing} onClick={onRefresh}><RefreshCw size={15}/>{refreshing?tr('Checking…'):tr('Refresh')}</button>}</header>
+  <header><div><p className="or-eyebrow">{tr('ACTUAL MATCH LINEUP')}</p><h2>{teamTr(opponent)}</h2><p>{dateLabel(report.date)} · {teamTr(report.home)} {report.homeScore} – {report.awayScore} {teamTr(report.away)}</p></div>{onRefresh&&<button type="button" disabled={refreshing} onClick={onRefresh}><RefreshCw size={15}/>{refreshing?tr('Checking…'):tr('Refresh')}</button>}</header>
   <div className="or-lineup-columns">{[true,false].map(starter=><section key={String(starter)}><h3>{starter?tr('Starting XI'):tr('Substitutes')} <span>{players.filter(player=>player.starter===starter).length}</span></h3>
-   <div className="or-lineup-scroll" tabIndex={0} role="region" aria-label={starter?'Starting XI players':'Substitute players'}><table><thead><tr><th>{tr('No.')}</th><th>{tr('Player')}</th><th>{tr('Position')}</th></tr></thead><tbody>{players.filter(player=>player.starter===starter).map(player=><tr key={player.number}><td>{player.number}</td><td>{player.name}{player.captain&&<b className="or-captain" title={tr('Captain')} aria-label={tr('Captain')}>C</b>}</td><td>{player.position??'—'}</td></tr>)}</tbody></table></div>
+   <div className="or-lineup-scroll" tabIndex={0} role="region" aria-label={starter?'Starting XI players':'Substitute players'}><table><thead><tr><th>{tr('No.')}</th><th>{tr('Player')}</th><th>{tr('Position')}</th></tr></thead><tbody>{players.filter(player=>player.starter===starter).map(player=><tr key={player.number}><td>{player.number}</td><td>{personTr(player.name,player.nameTh)}{player.captain&&<b className="or-captain" title={tr('Captain')} aria-label={tr('Captain')}>C</b>}</td><td>{player.position??'—'}</td></tr>)}</tbody></table></div>
   </section>)}</div>
-  <p className="or-note"><Check size={14}/> {starters.length} recorded starters · Actual lineup, not a predicted formation.</p>
+  <p className="or-note"><Check size={14}/> {tr('{n} recorded starters · Actual lineup, not a predicted formation.',{n:starters.length})}</p>
  </article>;
 }
 
@@ -113,7 +113,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     {panel==='briefing'?<><div className="or-brief-heading"><h2>{tr('Recent form')}</h2><p>{model.form.played?tr('Last {n} available matches · Latest first',{n:model.form.played}):tr('No completed matches available')}</p></div><dl className="or-stats"><div><dt>{tr('Wins')}</dt><dd>{model.form.played?model.form.won:'—'}<span>/ {tr('{n} matches',{n:model.form.played})}</span></dd></div><div><dt>{tr('Draws / losses')}</dt><dd>{model.form.played?`${model.form.drawn} / ${model.form.lost}`:'—'}</dd></div><div><dt>{tr('Goals scored')}</dt><dd>{model.form.played?model.form.scored:'—'}</dd></div><div><dt>{tr('Goals conceded')}</dt><dd>{model.form.played?model.form.conceded:'—'}</dd></div></dl>
      <div className="or-brief-grid"><article className="or-card"><header><h2>{tr('Results at a glance')}</h2><button type="button" onClick={()=>change({panel:'matches'})}>{tr('All matches')} <ArrowRight size={15}/></button></header><ResultList matches={model.recentResults} opponent={opponent} onOpen={openMatch}/></article><aside className="or-card or-prepare"><p className="or-eyebrow">{tr('GET TO KNOW THE OPPONENT')}</p><h2>{tr('Who took the field?')}</h2><p>{tr('Review the actual selection from their latest completed match.')}</p>{latest&&<div className="or-latest"><small>{dateLabel(latest.date)}</small><strong>{teamTr(latest.home)} <span>{latest.homeScore} – {latest.awayScore}</span> {teamTr(latest.away)}</strong></div>}<button className="or-primary" type="button" onClick={()=>{setLineupSelection(null);change({panel:'lineups'});}}>{tr('View latest lineup')} <ArrowRight size={16}/></button><button className="or-player-shortcut" type="button" onClick={()=>change({panel:'players'})}><UsersRound size={17}/><span>Explore their players{players&&<small>{tr('{n} players in the available squad',{n:players.length})}</small>}</span><ChevronRight size={17}/></button></aside></div><KeyPlayers players={players} club={opponent} nextOpponent={model.mode==='next'}/>
     </>:panel==='players'?players?<TeamPlayers key={opponent} club={opponent} players={players} backLabel={tr('Back to Players')}/>:<div className="or-empty"><h2>{tr('Player list not available yet')}</h2></div>:panel==='lineups'?<>
-     {allResults.length>0&&<label className="or-lineup-picker">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {game.home} vs {game.away}{index===0?' · Latest result':''}</option>)}</select></label>}
+     {allResults.length>0&&<label className="or-lineup-picker">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {teamTr(game.home)} {tr('vs')} {teamTr(game.away)}{index===0?' · '+tr('Latest result'):''}</option>)}</select></label>}
      {lineupGame?reportFor(lineupGame,true):<div className="or-empty"><h2>{tr('No completed match lineup available')}</h2></div>}
     </>:route.matchKey?<><button className="or-back" type="button" onClick={leaveMatch}><ArrowLeft size={16}/>{tr('Back to opponent matches')}</button>{requestedMatch?reportFor(catalog.games.find(game=>game.fixtureKey===requestedMatch.fixtureKey)!):<div className="or-empty"><h2>{tr('This match is not in this opponent’s completed matches')}</h2><p>{tr('Return to the match list to choose another report.')}</p></div>}</>:<article className="or-card"><header><h2>{tr('Completed matches')}</h2><span>{tr('{n} available',{n:allResults.length})}</span></header><ResultList matches={allResults} opponent={opponent} onOpen={openMatch}/></article>}
    </div>
