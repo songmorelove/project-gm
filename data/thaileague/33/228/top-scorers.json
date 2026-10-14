@@ -18,6 +18,15 @@
   "goal_for": 5
  },
  {
+  "person_id": 88037,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
+  "first_name": "MARCELO",
+  "last_name": "DE SOUSA SILVA",
+  "first_name_en": "MARCELO",
+  "last_name_en": "DE SOUSA SILVA",
+  "goal_for": 5
+ },
+ {
   "person_id": 1330,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260916-163439-4ed5027e-b167-4b09-b507-5176dec57ec0",
   "first_name": "DIEGO",
@@ -27,13 +36,13 @@
   "goal_for": 5
  },
  {
-  "person_id": 88037,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
-  "first_name": "MARCELO",
-  "last_name": "DE SOUSA SILVA",
-  "first_name_en": "MARCELO",
-  "last_name_en": "DE SOUSA SILVA",
-  "goal_for": 5
+  "person_id": 94867,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-153116-4ebcd362-100f-4e44-a857-18f2d4306f9a.png",
+  "first_name": "CRISTHYAN",
+  "last_name": "NOTO SOUZA",
+  "first_name_en": "CRISTHYAN",
+  "last_name_en": "NOTO SOUZA",
+  "goal_for": 4
  },
  {
   "person_id": 83877,
@@ -54,15 +63,6 @@
   "goal_for": 4
  },
  {
-  "person_id": 94867,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-153116-4ebcd362-100f-4e44-a857-18f2d4306f9a.png",
-  "first_name": "CRISTHYAN",
-  "last_name": "NOTO SOUZA",
-  "first_name_en": "CRISTHYAN",
-  "last_name_en": "NOTO SOUZA",
-  "goal_for": 4
- },
- {
   "person_id": 9990,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260923-160219-217de33f-72df-41a8-97f9-e9f50d78f7b7.png",
   "first_name": "จักรกริช",
@@ -72,21 +72,21 @@
   "goal_for": 4
  },
  {
-  "person_id": 95394,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260916-095600-638521c1-4aff-4123-b1ef-ace87f9dd883.png",
-  "first_name": "LOPES",
-  "last_name": "MAEL DLNIS",
-  "first_name_en": "LOPES",
-  "last_name_en": "MAEL DLNIS",
-  "goal_for": 3
- },
- {
   "person_id": 85114,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-144449-cd25d026-8925-4c62-8d54-3d5e2c7e94ff.png",
   "first_name": "OIBO",
   "last_name": "OKHAI GODSPOWER",
   "first_name_en": "OIBO",
   "last_name_en": "OKHAI GODSPOWER",
+  "goal_for": 3
+ },
+ {
+  "person_id": 2013,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-224242-664bb413-d901-4fd1-8dec-182646c872ec.png",
+  "first_name": "วีรภัทร",
+  "last_name": "มีกำไร",
+  "first_name_en": "VEERAPAT",
+  "last_name_en": "MEKHUMRAI",
   "goal_for": 3
  }
 ]

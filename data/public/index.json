@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-13T23:04:24.412Z",
+ "generatedAt": "2026-10-14T13:11:33.475Z",
  "season": 33,
  "datasets": [
   {
@@ -66,8 +66,8 @@
     },
     {
      "name": "Standings games played = results listed",
-     "ok": true,
-     "detail": "18 teams"
+     "ok": false,
+     "detail": "Nakhonpathom United, CHANTHABURI FC, SONGKHLA FC, PATTAYA UNITED, MAHASARAKHAM CC FC, Kasetsart FC"
     },
     {
      "name": "Standings goals = sum of match scores",
@@ -98,7 +98,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "0537a41f77359b370f518fd8ad4ad1d577b39a28677ec52abac92a774b680fbd"
+     "sha256": "39c558396625f297d1ae17acbe1dde4a3984782f8afb45498369a0925ebca3c8"
     },
     {
      "file": "teams.json",
@@ -106,7 +106,7 @@
     },
     {
      "file": "standings.json",
-     "sha256": "210a092aaf73b8b96746df4a33a4a636c58b076781c485cb5f4bb2fbaa69291c"
+     "sha256": "bb257d430b545007f52ed2dd65967537198e52121778e7c3bb3dba6e55e02f38"
     },
     {
      "file": "top-scorers.json",
@@ -114,7 +114,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "76f71d802873bd6065774c13580f2fa9fe51fcaf218b3f0dd7541340626269c1"
+     "sha256": "12fdd46cd0549f6c7c2462e045573d6ba0e710be1d1ceb4719790256cf390094"
     }
    ]
   },
@@ -138,7 +138,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "2f170a362597713f365cb3d0e584eb0a39ea38f6d7810e5cb97776ff4904c567"
+     "sha256": "973a4d7af322e42a924a3a5d0a67b4d7cc9cd790f89a24d22efff901e4512f32"
     },
     {
      "file": "teams.json",
@@ -146,11 +146,11 @@
     },
     {
      "file": "standings.json",
-     "sha256": "7ccaad0e6054c36021d8505f254ab21cadf2349711c0f3bd2653ff4b8b21d05b"
+     "sha256": "416523494256416ef570ac8f466e2cc24c116252bf640a48171028fddea5254f"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "407f110335f3ed132263e87a0f8e6f62a64476212d95b6809095927419ed936f"
+     "sha256": "d3986010930ab0d618e8361326f8b1d413970e96853b4392b5e2abc79a03aa46"
     }
    ]
   },
@@ -232,7 +232,7 @@
     },
     {
      "file": "top-scorers.json",
-     "sha256": "3af3934acf8963e0fb2f49565cf5697d5428b835ca97922ac28bb8f555b212cf"
+     "sha256": "e6337e4c4d13d6fa55af91e929d0abe3e02f7813c0d770e93aecf3083c369591"
     }
    ]
   }
