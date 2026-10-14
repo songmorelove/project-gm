@@ -23,6 +23,7 @@ function fixture(temporary=true){
   useEffect(effect,deps){const slot=cursor++,prior=current[slot];if(prior&&deps.every((dep,index)=>Object.is(dep,prior.deps[index])))return;const cell={deps,cleanup:null};current[slot]=cell;effects.push(()=>{prior?.cleanup?.();cell.cleanup=effect();});},
  };
  const require=name=>{
+  if(name==='./i18n')return {tr:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamTr:n=>n,personTr:n=>n,displayLocale:()=>'en-GB',useI18n:()=>({locale:'en',t:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamName:n=>n,personName:n=>n})};
   if(name==='react')return hooks;
   if(name==='@/application/tactic-shapes')return shapes;
   if(name==='@/application/coaching-documents')return {boardSchema:{parse:value=>value}};

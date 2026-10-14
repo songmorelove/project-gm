@@ -13,15 +13,24 @@ import {TacticalBoard} from './tactical-board';
 import {useCoachingConfirm} from './coaching-confirm';
 import {useUnsavedChanges} from './coaching-library';
 import './temporary-tactics.css';
+import {tr,teamTr,personTr} from './i18n';
 
 type Seed=Extract<ReturnType<typeof buildTemporaryTacticsSeed>,{status:'available'}>;
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 
+/** Presentation only: official Thai names (when the line-up was linked to the squad) and a readable match label. */
+function localiseSeed<T extends ReturnType<typeof buildTemporaryTacticsSeed>>(seed:T,report:MatchReport):T{
+ if(seed.status!=='available')return seed;
+ const thai=new Map([...report.lineups.home,...report.lineups.away].map(p=>[p.name,p.nameTh??null]));
+ return {...seed,matchLabel:`${fixtureDateLabel(report.date,{day:'numeric',month:'short',year:'numeric'})} · ${teamTr(report.home)} ${report.homeScore}–${report.awayScore} ${teamTr(report.away)}`,
+  squad:seed.squad.map(p=>({...p,name:personTr(p.name,thai.get(p.name)),fullName:personTr(p.fullName,thai.get(p.fullName))}))};
+}
+
 /** This bridge receives validated reports only. Editable state never lives under a revision-keyed report. */
 export function PracticeSeedCandidate({report,club,season,refreshing,onReady}:{report:MatchReport;club:string;season:string;refreshing:boolean;onReady:(seed:Seed)=>void}){
- const seed=useMemo(()=>buildTemporaryTacticsSeed({report,club,season}),[report,club,season]);
+ const seed=useMemo(()=>localiseSeed(buildTemporaryTacticsSeed({report,club,season}),report),[report,club,season]);
  useEffect(()=>{if(!refreshing&&seed.status==='available')onReady(seed);},[seed,refreshing,onReady]);
- return <p role="status">{seed.status==='available'?'Preparing the recorded XI…':'A complete starting XI is not available for this match. Choose another match.'}</p>;
+ return <p role="status">{seed.status==='available'?tr('Preparing the recorded XI…'):tr('A complete starting XI is not available for this match. Choose another match.')}</p>;
 }
 
 export function TemporaryTacticsWorkspace({club,season}:{club:string;season:string}){
@@ -44,16 +53,16 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
   liveRequest.current=null;
   setLoaded({seed,generation});setChoosing(false);
  },[requestScope,choosing,expired,club,season,generation,game?.sourceReference,game?.eventAvailability,catalog.status]);
- const reset=async()=>{if(!await confirmation.confirm('Start again from the latest available match XI? This replaces the experimental Line Up and Board once the XI is ready.'))return;invalidate();setSelection(null);setChoosing(true);catalog.retry();};
+ const reset=async()=>{if(!await confirmation.confirm(tr('Start again from the latest available match XI? This replaces the experimental Line Up and Board once the XI is ready.')))return;invalidate();setSelection(null);setChoosing(true);catalog.retry();};
  const renderSeed=useCallback((report:MatchReport,options:{refreshing:boolean})=><PracticeSeedCandidate report={report} club={club} season={season} refreshing={options.refreshing} onReady={ready}/>,[club,season,ready]);
  return <section className="practice-page" aria-label="Temporary Tactics">
   {confirmation.dialog}
-  {expired?<section className="practice-start" role="status"><h1>Start a new practice</h1><p>This practice belongs to an earlier visit. Start again to check the latest available XI.</p><button onClick={()=>{invalidate();setLoaded(null);setAsOf(day());setExpired(false);setSelection(null);setChoosing(true);catalog.retry();}}>Start new practice</button></section>:<>
-   {choosing&&<section className="practice-start" aria-label="Choose starting XI"><header><div><h1>Tactics</h1><p>{club} · {season}</p></div>{loaded&&<button onClick={()=>{invalidate();setChoosing(false);}}>Keep current practice</button>}</header>
-    <p>Start with the recorded players, then try your own arrangement.</p>
-    {catalog.status==='loading'?<p role="status">Checking latest matches…</p>:catalog.status==='error'?<div role="status"><p>Could not check the match list.</p><button onClick={catalog.retry}>Try again</button></div>:<>
-     {results.length>0?<label>Starting match<select aria-label="Starting match" value={game?.fixtureKey??''} onChange={event=>{invalidate();setSelection(event.target.value);}}>{results.map((match,index)=><option key={match.fixtureKey} value={match.fixtureKey}>{fixtureDateLabel(match.date)} · {match.home} vs {match.away}{index===0?' · Latest available result':''}</option>)}</select></label>:<p>No completed match is available for this club.</p>}
-     {game?.eventAvailability==='unavailable'?<div role="status"><p>Match details are temporarily unavailable.</p><button onClick={catalog.retry}>Check again</button></div>:game?.sourceReference?<PublishedMatchReport key={generation+':'+game.sourceReference} target={{reference:game.sourceReference,home:game.home,away:game.away,minimumRevision:game.reportRevision}} archive={getArchivedReportByReference(game.sourceReference)} onReport={catalog.acceptReport} renderReport={renderSeed}/>:game?<p role="status">The XI for this match is not available yet. Choose another dated match above.</p>:null}
+  {expired?<section className="practice-start" role="status"><h1>{tr('Start a new practice')}</h1><p>{tr('This practice belongs to an earlier visit. Start again to check the latest available XI.')}</p><button onClick={()=>{invalidate();setLoaded(null);setAsOf(day());setExpired(false);setSelection(null);setChoosing(true);catalog.retry();}}>{tr('Start new practice')}</button></section>:<>
+   {choosing&&<section className="practice-start" aria-label="Choose starting XI"><header><div><h1>{tr('Tactics')}</h1><p>{teamTr(club)} · {season}</p></div>{loaded&&<button onClick={()=>{invalidate();setChoosing(false);}}>{tr('Keep current practice')}</button>}</header>
+    <p>{tr('Start with the recorded players, then try your own arrangement.')}</p>
+    {catalog.status==='loading'?<p role="status">{tr('Checking latest matches…')}</p>:catalog.status==='error'?<div role="status"><p>{tr('Could not check the match list.')}</p><button onClick={catalog.retry}>{tr('Try again')}</button></div>:<>
+     {results.length>0?<label>{tr('Starting match')}<select aria-label={tr('Starting match')} value={game?.fixtureKey??''} onChange={event=>{invalidate();setSelection(event.target.value);}}>{results.map((match,index)=><option key={match.fixtureKey} value={match.fixtureKey}>{fixtureDateLabel(match.date)} · {teamTr(match.home)} {tr('vs')} {teamTr(match.away)}{index===0?' · '+tr('Latest available result'):''}</option>)}</select></label>:<p>{tr('No completed match is available for this club.')}</p>}
+     {game?.eventAvailability==='unavailable'?<div role="status"><p>{tr('Match details are temporarily unavailable.')}</p><button onClick={catalog.retry}>{tr('Check again')}</button></div>:game?.sourceReference?<PublishedMatchReport key={generation+':'+game.sourceReference} target={{reference:game.sourceReference,home:game.home,away:game.away,minimumRevision:game.reportRevision}} archive={getArchivedReportByReference(game.sourceReference)} onReport={catalog.acceptReport} renderReport={renderSeed}/>:game?<p role="status">{tr('The XI for this match is not available yet. Choose another dated match above.')}</p>:null}
     </>}
    </section>}
    {loaded&&<div hidden={choosing}><TemporaryTacticsEditor key={loaded.generation} seed={loaded.seed} onReset={()=>void reset()}/></div>}
@@ -69,9 +78,9 @@ export function TemporaryTacticsEditor({seed,onReset}:{seed:Seed;onReset:()=>voi
  useUnsavedChanges(dirty);
  const edit=(action:PracticeAction)=>{setTactic(current=>editPracticeLineup(current,action,seed.squad.map(player=>player.id),seed.benchLimit));setSelected(null);};
  return <>
-  <header className="practice-heading"><nav aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>setTab('lineup')}>Line Up</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>{setBoardOpened(true);setTab('board');}}>Tactical Board</button></nav><button onClick={onReset}>Reset to latest XI</button></header>
-  <div className="practice-context"><p>{seed.matchLabel}</p><span title="Kept only while this Tactics page is open. Leaving or reloading starts again.">Temporary practice · Not saved</span></div>
-  {tab==='lineup'&&<TacticSelectionBoard temporary benchLimit={seed.benchLimit} squad={seed.squad} name={tactic.name} phase={phase} formation={tactic.phaseFormations[phase]} places={tactic.placements[phase]} xi={tactic.xiPlayerIds} bench={tactic.benchPlayerIds} selected={selected} disabled={false} status="Experimental layout · Matchday players" error="" onName={()=>{}} onPhase={()=>{}} onFormation={formation=>edit({type:'formation',formation,phase})} onSelect={id=>setSelected(current=>current===id?null:id)} onPlace={(player,slot)=>edit({type:'place',player,slot,phase})} onBench={player=>edit({type:'bench',player})} onRemove={player=>edit({type:'remove',player})} onSave={()=>{}} library={null}/>}
+  <header className="practice-heading"><nav aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>setTab('lineup')}>{tr('Line Up')}</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>{setBoardOpened(true);setTab('board');}}>{tr('Tactical Board')}</button></nav><button onClick={onReset}>{tr('Reset to latest XI')}</button></header>
+  <div className="practice-context"><p>{seed.matchLabel}</p><span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>
+  {tab==='lineup'&&<TacticSelectionBoard temporary benchLimit={seed.benchLimit} squad={seed.squad} name={tactic.name} phase={phase} formation={tactic.phaseFormations[phase]} places={tactic.placements[phase]} xi={tactic.xiPlayerIds} bench={tactic.benchPlayerIds} selected={selected} disabled={false} status={tr('Experimental layout · Matchday players')} error="" onName={()=>{}} onPhase={()=>{}} onFormation={formation=>edit({type:'formation',formation,phase})} onSelect={id=>setSelected(current=>current===id?null:id)} onPlace={(player,slot)=>edit({type:'place',player,slot,phase})} onBench={player=>edit({type:'bench',player})} onRemove={player=>edit({type:'remove',player})} onSave={()=>{}} library={null}/>}
   {boardOpened&&<TacticalBoard temporary onDirtyChange={setBoardDirty} squad={seed.squad} places={tactic.placements[phase]} formation={tactic.phaseFormations[phase]} name={tactic.name} canLoadXI={true} visible={tab==='board'}/>}
  </>;
 }

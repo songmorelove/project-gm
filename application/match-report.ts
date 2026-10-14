@@ -1,5 +1,6 @@
 import pilot from '../data-staging/thai-league-2/2026-27/match-29/report.json';
 import officialLineups from '../data/public/thaileague-226-lineups.json';
+import officialSeason from '../data/public/thaileague-226.json';
 import match36 from '../data-staging/thai-league-2/2026-27/match-36/report.json';
 import match35 from '../data-staging/thai-league-2/2026-27/round4-card-1/report.json';
 import match33 from '../data-staging/thai-league-2/2026-27/round4-card-2/report.json';
@@ -41,7 +42,7 @@ export type MatchReport = {
  date:string; kickoff:string|null; venue:string|null; home:string; away:string;
  homeScore:number; awayScore:number; attendance:number|null; referee:string|null;
  formation:null; statistics:null;
- lineups:Record<'home'|'away',Array<{number:number; name:string; position:string|null; starter:boolean; captain:boolean}>>;
+ lineups:Record<'home'|'away',Array<{number:number; name:string; position:string|null; starter:boolean; captain:boolean; nameTh?:string|null; providerPersonId?:number}>>;
  events:Array<{minute:number|string; side:string; type:string; player:number; out?:number}>;
  /** false = line-up from the official starting list; goals/cards/substitutions not processed yet. */
  eventsAvailable?:boolean;
@@ -52,9 +53,26 @@ const publishedReports:MatchReport[]=[match18,match17,match15,match16,match14,ma
 // where no reviewed full report exists for the same date, teams and score.
 const sameMatch=(a:MatchReport,b:MatchReport)=>a.date===b.date&&a.home===b.home&&a.away===b.away&&a.homeScore===b.homeScore&&a.awayScore===b.awayScore;
 const reviewedCount=publishedReports.length;
+// Starting lists print names in capitals. Link each player to the official squad entry with the
+// same club and shirt number *and* a shared name word, then show the squad's display and Thai names.
+// No link → the printed name stays as it is.
+type SquadEntry={providerPersonId:number;team:string;shirtNumber:number|null;name:string;nameTh:string|null;shirtName?:string|null};
+const squadByTeam=new Map<string,SquadEntry[]>();
+for(const p of Object.values((officialSeason as unknown as {squads:Record<string,SquadEntry[]>}).squads).flat()){
+ const key=p.team.toUpperCase();squadByTeam.set(key,[...(squadByTeam.get(key)??[]),p]);
+}
+const words=(n:string)=>new Set(n.toUpperCase().split(/[^A-Z]+/).filter(w=>w.length>2));
+function linkPlayers(report:MatchReport):MatchReport{
+ const side=(team:string,list:MatchReport['lineups']['home'])=>list.map(p=>{
+  const printed=words(p.name);
+  const hit=(squadByTeam.get(team.toUpperCase())??[]).find(s=>s.shirtNumber===p.number&&[...words(s.name),...words(s.shirtName??'')].some(w=>printed.has(w)));
+  return hit?{...p,name:hit.name,nameTh:hit.nameTh,providerPersonId:hit.providerPersonId}:p;
+ });
+ return {...report,lineups:{home:side(report.home,report.lineups.home),away:side(report.away,report.lineups.away)}};
+}
 for(const lineup of Object.values(officialLineups as unknown as Record<string,MatchReport>)){
  const clash=publishedReports.some(r=>sameMatch(r,lineup)||(r.season===lineup.season&&r.tournament===lineup.tournament&&r.sourceMatchNumber===lineup.sourceMatchNumber));
- if(!clash)publishedReports.push(lineup);
+ if(!clash)publishedReports.push(linkPlayers(lineup));
 }
 export const reviewedReportCount=reviewedCount;
 export const archivedMatchReports:readonly MatchReport[]=publishedReports;

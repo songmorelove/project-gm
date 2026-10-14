@@ -1,4 +1,5 @@
 "use client";
+import {tr} from './i18n';
 
 export function WorkspaceSkipLink() {
   return <a className="gm-skip-content" href="#gm-main-content" onClick={event => {
@@ -9,5 +10,5 @@ export function WorkspaceSkipLink() {
     // keyboard focus only; keep both the selected view and its deep-link context.
     event.preventDefault();
     workspace.focus();
-  }}>Skip to workspace</a>;
+  }}>{tr('Skip to workspace')}</a>;
 }

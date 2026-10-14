@@ -54,6 +54,7 @@ function fixture(exportName='TemporaryTacticsWorkspace'){
     useLayoutEffect(fn,deps){react.useEffect(fn,deps);},
   };
   const imports=name=>{
+    if(name==='./i18n')return {tr:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamTr:n=>n,personTr:n=>n,displayLocale:()=>'en-GB',useI18n:()=>({locale:'en',t:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamName:n=>n,personName:n=>n})};
     if(name==='react')return react;
     if(name.endsWith('/temporary-tactics'))return seeds;
     if(name.endsWith('/temporary-lineup'))return edits;
