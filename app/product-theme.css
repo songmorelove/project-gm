@@ -96,3 +96,5 @@ body{background:var(--gm-canvas);color:var(--gm-text)}
 .gm-language{display:inline-flex;border:1px solid #d6dee7;border-radius:8px;overflow:hidden;margin:6px 0}
 .gm-language button{border:0;background:transparent;padding:6px 12px;font:inherit;font-size:12px;font-weight:600;color:#5b7086;cursor:pointer}
 .gm-language button[aria-pressed=true]{background:#a01039;color:#fff}
+
+@media(max-width:760px){.gm-crest-trigger{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gm-line);border-radius:10px;padding:6px 10px}}

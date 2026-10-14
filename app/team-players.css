@@ -28,3 +28,12 @@
 .tp-panel th.tp-num, .tp-panel td.tp-num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 8px; padding-right: 14px; }
 .tp-scroll td:nth-child(4){overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tp-panel .tp-name-th { display: block; font-size: .78rem; color: var(--muted-foreground, #64748b); margin-top: 2px; }
+/* Phone: number, player, position, apps and goals; the rest is in the player profile. */
+@media(max-width:600px){
+ .tp-panel table{min-width:0!important;width:100%}
+ .tp-panel th:nth-child(4),.tp-panel td:nth-child(4),.tp-panel th:nth-child(6),.tp-panel td:nth-child(6),.tp-panel th:nth-child(7),.tp-panel td:nth-child(7),
+ .tp-panel th:nth-child(9),.tp-panel td:nth-child(9),.tp-panel th:nth-child(10),.tp-panel td:nth-child(10){display:none}
+ .tp-panel th,.tp-panel td{padding-left:6px!important;padding-right:6px!important}
+ .tp-search,.tp-search input{width:100%}
+ .tp-scroll th:first-child{width:34px}.tp-scroll th:nth-child(3){width:50px}.tp-scroll th.tp-num{width:46px}
+}

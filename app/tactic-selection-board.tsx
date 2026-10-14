@@ -21,7 +21,8 @@ export function TacticSelectionBoard(p:Props){
    const parent=board.parentElement;
    const padding=parent?getComputedStyle(parent):null;
    const available=parent?parent.clientWidth-parseFloat(padding!.paddingLeft)-parseFloat(padding!.paddingRight):800;
-   const scale=Math.min(1,available/800);
+   // Phones stack pitch and list at full size instead of shrinking the desktop board.
+   const scale=available<700?1:Math.min(1,available/800);
    board.style.zoom=String(scale);
    board.style.width=scale<1?'800px':'100%';
    const table=board.querySelector('.selection-tables');

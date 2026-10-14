@@ -33,8 +33,10 @@ function Form({name}:{name:string}){const row=table.find(r=>r[1]===name);return 
 
 function MatchdayViewport({children}:{children:ReactNode}){
  const host=useRef<HTMLDivElement>(null);
- const [size,setSize]=useState({width:1100,height:720});
+ const [size,setSize]=useState({width:typeof window==='undefined'?1100:Math.min(1100,window.innerWidth),height:720});
  useEffect(()=>{const el=host.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:Math.max(200,window.innerHeight-r.top-12)})};measure();const ro=new ResizeObserver(measure);ro.observe(el);window.addEventListener('resize',measure);return()=>{ro.disconnect();window.removeEventListener('resize',measure)}},[]);
+ // Phones get a stacked, scrolling layout instead of a scaled-down desktop canvas.
+ if(size.width<760)return <div className="md-compact" ref={host}>{children}</div>;
  const zoom=Math.min(1,size.width/1100);
  return <div className="md-viewport" ref={host} style={{height:size.height}}><div className="md-canvas-viewport"><div className="md-canvas" style={{zoom,width:Math.max(1100,size.width/zoom),height:size.height/zoom}}>{children}</div></div></div>;
 }

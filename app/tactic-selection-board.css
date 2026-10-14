@@ -284,3 +284,21 @@ html:has(.selection-tactics),body:has(.selection-tactics){height:100%;overflow:h
  .selection-tactics .selection-tables th button{min-height:44px}
  .selection-tactics .selection-toolbar :is(input,select,button){min-height:44px}
 }
+
+@container workspace (max-width:700px){.selection-tables table{min-width:0;}.selection-tables th:last-child,.selection-tables td:last-child{display:none;}.selection-pitch{width:100%;}}
+/* Phone: pitch on top at a natural size, the selection list below; the page scrolls. */
+@media (max-width:700px){
+ .selection-tactics,.selection-tactics .selection-layout{display:flex!important;flex-direction:column!important;gap:14px}
+ .selection-tactics .selection-pitch{height:auto!important;aspect-ratio:.72!important;width:100%!important;--field-height:520px}
+ .selection-tactics .selection-tables{width:100%}
+ .selection-tactics .selection-table-scroll{height:auto!important;max-height:none!important;overflow:visible!important}
+ .selection-tactics .selection-toolbar{flex-wrap:wrap!important}
+ .selection-tables table{min-width:0}
+ .selection-tables th:last-child,.selection-tables td:last-child{display:none}
+}
+@media (max-width:700px){
+ .selection-tactics .selection-composition{display:flex!important;flex-direction:column!important;width:100%}
+ .selection-tactics .selection-layout{width:100%!important;grid-column:auto!important}
+ html:has(.selection-tactics),body:has(.selection-tactics){overflow:auto!important;height:auto!important}
+ .gm-content:has(.selection-tactics){overflow:visible!important;height:auto!important}
+}
