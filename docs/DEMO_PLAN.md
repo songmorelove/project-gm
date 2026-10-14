@@ -53,6 +53,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 15 Oct (later) — **Held-back match reports: 46 of 52 now read.** Two official-report patterns handled without
+  guessing: (1) the events table sometimes lists a goal that was not awarded; when the table does not add up, only
+  goals the report's own line-up block also shows (same side and minute) are kept, and the result must still equal
+  the official score; (2) a report can print a different shirt number than the starting list (Kamphaengphet 2025/26:
+  100 vs 10) — the player is matched by full name when exactly one line-up player has it. The 35 reviewed T2 reports
+  are unchanged. Applies on the next `update-data.bat` run (held reports are re-read automatically). 6 stay held.
+
 - 15 Oct — **All competitions, two seasons.** Pipeline syncs Thai League 1/2/3, FA Cup and League Cup for 2026/27
   and 2025/26 (squads + English starting lists and match reports). 1,694 of 1,723 finished matches have official
   line-ups and 1,642 have goals/cards/substitutions; the rest are held back with the reason on Data status (mostly

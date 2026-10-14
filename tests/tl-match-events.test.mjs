@@ -54,6 +54,24 @@ test('a report whose goals do not add up to the official score is held back, not
   assert.match(buildEvents({ raw: [{ minute: 5, side: 'home', player: 20, kind: 'sub_in' }], marks: [] }, { lineups, homeScore: 0, awayScore: 0 }).problem, /substitution pairs/);
 });
 
+test('a table goal the line-up block does not show is dropped only when that makes the score agree', () => {
+  const raw = [{ minute: 12, side: 'home', player: 9, kind: 'goal' }, { minute: 66, side: 'away', player: 5, kind: 'goal' }];
+  const blockGoals = [{ side: 'home', minute: 12 }];
+  const { events } = buildEvents({ raw, marks: [], blockGoals }, { lineups, homeScore: 1, awayScore: 0 });
+  assert.deepEqual(events.map(e => `${e.side}${e.minute}`), ['home12']);
+  // Without the confirmation the match stays held back.
+  assert.match(buildEvents({ raw, marks: [], blockGoals: [] }, { lineups, homeScore: 1, awayScore: 0 }).problem, /do not match/);
+  // A report that already agrees is untouched by the block.
+  assert.equal(buildEvents({ raw, marks: [], blockGoals: [] }, { lineups, homeScore: 1, awayScore: 1 }).events.length, 2);
+});
+
+test('a report shirt number that differs from the starting list is matched by the full name', () => {
+  const named = { home: lineups.home.map(p => ({ ...p, name: p.number === 10 ? 'RAYNER MORAES COSTA' : `P${p.number}` })), away: lineups.away };
+  const raw = [{ minute: 61, side: 'home', player: 100, name: 'Rayner  Moraes Costa', kind: 'goal' }];
+  assert.deepEqual(buildEvents({ raw, marks: [] }, { lineups: named, homeScore: 1, awayScore: 0 }).events, [{ minute: 61, side: 'home', type: 'goal', player: 10 }]);
+  assert.match(buildEvents({ raw: [{ ...raw[0], name: 'SOMEONE ELSE' }], marks: [] }, { lineups: named, homeScore: 1, awayScore: 0 }).problem, /not in the home line-up/);
+});
+
 test('published line-ups with events are valid reports; held-back matches carry no events', () => {
   const reports = JSON.parse(readFileSync(new URL('../data/public/thaileague-226-lineups.json', import.meta.url), 'utf8'));
   for (const [id, r] of Object.entries(reports)) {

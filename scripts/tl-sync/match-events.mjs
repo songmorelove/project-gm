@@ -105,6 +105,16 @@ export function parseMatchEvents({ rows, icons }) {
     });
   }
 
+  // Goal icons in the line-up block, each with the minute printed to its right ("66'"). The events
+  // table sometimes also lists goals the referee did not award; the block shows only counted goals.
+  const blockGoals = [];
+  for (const c of icons.filter(c => c.page === rows[start].page && c.kind === 'goal' && c.y > rows[start].y + 10)) {
+    const row = block.find(r => Math.abs(r.y - c.y) < 3);
+    const text = row?.items.find(i => i.x > c.x && i.x < c.x + 14)?.s;
+    const minute = text?.match(/^(\d{1,3}(?:\+\d{1,2})?)'/); // "65'" or "65' (P)"
+    if (minute) blockGoals.push({ side: c.x < 297 ? 'home' : 'away', minute: minuteValue(minute[1] + "'") });
+  }
+
   const raw = [], special = { home: 0, away: 0 };
   const tableRows = rows.slice(start + 1);
   const minuteOf = row => row.items.filter(i => MINUTE.test(i.s) && i.x > 220 && i.x < 400);
@@ -131,16 +141,42 @@ export function parseMatchEvents({ rows, icons }) {
     const icon = icons.filter(c => c.page === row.page && Math.abs(c.y - row.y) < 3 &&
       (side === 'home' ? c.x > mx - 40 && c.x < mx - 15 : c.x > mx + 22 && c.x < mx + 48));
     if (icon.length !== 1 || !icon[0].kind) throw new Error(`Unreadable event icon at ${minuteItems[0].s} (${left || right})`);
-    raw.push({ minute: minuteValue(minuteItems[0].s), side, player: Number(number[1]), kind: icon[0].kind });
+    const name = (left || right).split('[')[0].replace(/\s+/g, ' ').trim();
+    raw.push({ minute: minuteValue(minuteItems[0].s), side, player: Number(number[1]), name, kind: icon[0].kind });
   });
-  return { raw, marks, special };
+  return { raw, marks, special, blockGoals };
 }
 
 /**
  * Raw rows -> report events in the app's shape, checked against the line-up and the score.
  * lineups: { home: [{number, starter}], away: [...] }. Returns { events } or { problem }.
  */
-export function buildEvents({ raw, marks, special = { home: 0, away: 0 } }, { lineups, homeScore, awayScore }) {
+export function buildEvents(parsed, match) {
+  // A report can print a different shirt number than the official starting list for the same
+  // player (re-registered numbers). Use the starting-list number when the full name matches one player.
+  const key = n => String(n ?? '').replace(/\s+/g, ' ').trim().toUpperCase();
+  parsed = { ...parsed, raw: parsed.raw.map(e => {
+    const team = match.lineups[e.side];
+    if (!e.name || team.some(p => p.number === e.player)) return e;
+    const same = team.filter(p => key(p.name) === key(e.name));
+    return same.length === 1 ? { ...e, player: same[0].number } : e;
+  }) };
+  const first = reconcile(parsed, match);
+  if (!first.problem?.startsWith('goals ') || !parsed.blockGoals) return first;
+  // Second reading: keep only the table goals the line-up block confirms (same side and minute).
+  const left = [...parsed.blockGoals];
+  const raw = parsed.raw.filter(e => {
+    if (e.kind !== 'goal') return true;
+    const i = left.findIndex(g => g.side === e.side && String(g.minute) === String(e.minute));
+    if (i < 0) return false;
+    left.splice(i, 1);
+    return true;
+  });
+  const second = reconcile({ ...parsed, raw }, match);
+  return second.problem ? first : second;
+}
+
+function reconcile({ raw, marks, special = { home: 0, away: 0 } }, { lineups, homeScore, awayScore }) {
   const events = [];
   const shown = new Set();
   // Substitutions: per side and minute, the n-th "in" pairs with the n-th "out".
