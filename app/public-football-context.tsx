@@ -5,6 +5,7 @@ import {observeWorkspaceLocation} from '../application/workspace-location';
 import {useCoachingConfirm} from './coaching-confirm';
 import {publicClubs,publicSeasons,readPublicFootballContext,publicFootballUrl,publicFootballHref,DEFAULT_PUBLIC_CLUB_ID,DEFAULT_PUBLIC_SEASON} from '../application/public-football-context';
 import './public-football-context.css';
+import {useI18n} from './i18n';
 
 type ViewingContext={
  ready:boolean;
@@ -53,14 +54,15 @@ export function PublicClubSwitcher(){
  const context=usePublicFootballContext();
  if(!context)return null;
  const {selection,change,ready}=context;
+ const {t,teamName}=useI18n();
  return <section className="gm-viewing-controls" aria-label="Football viewing context">
-  <label><span>Main club</span><select aria-label="Main club" disabled={!ready} value={ready?selection.club?.id??'':''} onChange={event=>change({clubId:event.target.value})}>
-   {(!ready||!selection.club)&&<option value="" disabled>{ready?'Choose a club':'Loading club…'}</option>}
-   {publicClubs.map(club=><option key={club.id} value={club.id}>{club.name}</option>)}
+  <label><span>{t('Main club')}</span><select aria-label="Main club" disabled={!ready} value={ready?selection.club?.id??'':''} onChange={event=>change({clubId:event.target.value})}>
+   {(!ready||!selection.club)&&<option value="" disabled>{ready?t('Choose a club'):t('Loading club…')}</option>}
+   {publicClubs.map(club=><option key={club.id} value={club.id}>{teamName(club.name)}</option>)}
   </select></label>
-  <label><span>Season</span><select aria-label="Viewing season" disabled={!ready} value={selection.season} onChange={event=>change({season:event.target.value})}>
-   {!publicSeasons.some(season=>season.label===selection.season)&&<option value={selection.season} disabled>Season unavailable</option>}
-   {publicSeasons.map(season=><option key={season.label} value={season.label} disabled={!season.available}>{season.label}{season.available?'':' — Not available'}</option>)}
+  <label><span>{t('Season')}</span><select aria-label="Viewing season" disabled={!ready} value={selection.season} onChange={event=>change({season:event.target.value})}>
+   {!publicSeasons.some(season=>season.label===selection.season)&&<option value={selection.season} disabled>{t('Season unavailable')}</option>}
+   {publicSeasons.map(season=><option key={season.label} value={season.label} disabled={!season.available}>{season.label}{season.available?'':' — '+t('Not available')}</option>)}
   </select></label>
  </section>;
 }

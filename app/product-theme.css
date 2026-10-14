@@ -91,3 +91,8 @@ body{background:var(--gm-canvas);color:var(--gm-text)}
 .app-shell .squad-table .shirt-number{font-size:12px!important;font-weight:500}
 .gm-product-shell .gm-squad-heading{margin-bottom:14px;gap:16px}.gm-product-shell .gm-squad-heading h1{font-size:30px}
 @media(max-width:760px){.gm-roster-toolbar{flex-wrap:wrap}.gm-roster-toolbar label,.gm-roster-toolbar input{width:100%}.app-shell .squad-table{--number-width:36px;--player-width:180px}.app-shell .squad-table .player-cell strong{font-size:12px}.gm-product-shell .gm-squad-heading h1{font-size:25px}}
+
+/* Language switch (EN / ไทย) */
+.gm-language{display:inline-flex;border:1px solid #d6dee7;border-radius:8px;overflow:hidden;margin:6px 0}
+.gm-language button{border:0;background:transparent;padding:6px 12px;font:inherit;font-size:12px;font-weight:600;color:#5b7086;cursor:pointer}
+.gm-language button[aria-pressed=true]{background:#a01039;color:#fff}
