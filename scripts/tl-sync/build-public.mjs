@@ -196,6 +196,66 @@ const upper = s => (s ?? '').toUpperCase().replace(/\s+/g, ' ').trim();
  * matches. Each sheet must agree with the fixture (date + both team names) or it is skipped
  * with a reason. Output follows the app's MatchReport shape with events marked unavailable.
  */
+/**
+ * Past-season official squads list only players still registered with the club. When the official
+ * list is shorter than the players who actually appeared on the club's starting lists, the squad is
+ * rebuilt from those line-ups (official entries kept where shirt number and name agree). Counts are
+ * taken from the published official reports; a figure that needs events from a match whose events
+ * were not read stays unknown (null).
+ */
+export function squadsFromLineups(dataset, lineups) {
+  const words = n => new Set(String(n ?? '').toUpperCase().split(/[^A-Z]+/).filter(w => w.length > 2));
+  const minuteOf = m => typeof m === 'number' ? m : Number(String(m).split('+')[0]) + Number(String(m).split('+')[1] ?? 0) / 100;
+  const sources = {};
+  for (const team of dataset.teams) {
+    const reports = Object.values(lineups).filter(r => upper(r.home) === upper(team.name) || upper(r.away) === upper(team.name));
+    if (!reports.length) continue;
+    const finished = dataset.matches.filter(m => m.eventStatus === 'FINISHED' && (m.homeTeamId === team.id || m.awayTeamId === team.id)).length;
+    // Season totals only when every finished match of the club was read (line-ups; events for the rest).
+    const allLineups = reports.length === finished;
+    const allEvents = allLineups && reports.every(r => r.eventsAvailable);
+    const people = new Map();
+    for (const r of reports) {
+      const side = upper(r.home) === upper(team.name) ? 'home' : 'away';
+      const events = r.eventsAvailable ? r.events.filter(e => e.side === side) : [];
+      for (const p of r.lineups[side]) {
+        const key = `${p.number}|${[...words(p.name)].sort().join(' ')}`;
+        const row = people.get(key) ?? { number: p.number, name: p.name, position: p.position, starts: 0, apps: 0, minutes: 0, goals: 0, yellow: 0, red: 0 };
+        if (p.starter) row.starts++;
+        if (r.eventsAvailable) {
+          const off = events.find(e => e.type === 'substitution' && e.out === p.number);
+          const on = events.find(e => e.type === 'substitution' && e.player === p.number);
+          const sent = events.find(e => (e.type === 'second_yellow' || e.type === 'red_card') && e.player === p.number);
+          const end = Math.min(90, off ? minuteOf(off.minute) : 90, sent ? minuteOf(sent.minute) : 90);
+          if (p.starter) { row.apps++; row.minutes += Math.round(end); }
+          else if (on) { row.apps++; row.minutes += Math.max(0, Math.round(end - minuteOf(on.minute))); }
+          row.goals += events.filter(e => (e.type === 'goal' || e.type === 'penalty_goal') && e.player === p.number).length;
+          row.yellow += events.filter(e => e.type === 'yellow' && e.player === p.number).length;
+          row.red += sent ? 1 : 0;
+        }
+        people.set(key, row);
+      }
+    }
+    const official = dataset.squads[team.id] ?? [];
+    if (people.size <= official.length) continue;
+    sources[team.id] = 'match-reports';
+    dataset.squads[team.id] = [...people.values()].map(row => {
+      const match = official.find(o => o.shirtNumber === row.number && [...words(o.name), ...words(o.shirtName)].some(w => words(row.name).has(w)));
+      if (match) return match;
+      return {
+        providerPersonId: null, teamId: team.id, team: team.name, shirtNumber: row.number, name: displayName(row.name), nameTh: null, shirtName: null,
+        position: ['GK', 'DF', 'MF', 'FW'].includes(row.position) ? row.position : null, nationality: null, nationalityCode: null,
+        dateOfBirth: null, heightCm: null, photo: null,
+        stats: { appearances: allEvents ? row.apps : null, starts: allLineups ? row.starts : null, subIn: null, subOut: null, unusedSub: null,
+          minutes: allEvents ? row.minutes : null, goals: allEvents ? row.goals : null, assists: null, penaltyGoals: null, ownGoals: null,
+          yellowCards: allEvents ? row.yellow : null, redCards: allEvents ? row.red : null, cleanSheets: null, goalsAgainst: null },
+      };
+    });
+  }
+  dataset.squadSources = sources;
+  return dataset;
+}
+
 // Bump when the starting-list or match-report reader changes, so cached reads are redone.
 export const READER_VERSION = 3;
 
@@ -278,7 +338,6 @@ async function main() {
       const name = meta?.name_en ? (/\d{4}\/\d{2}|\b20\d\d\b/.test(meta.name_en) ? meta.name_en.trim() : `${meta.name_en.trim()} ${seasonLabel}`) : null;
       const dataset = buildDataset(join(base, season, String(id)), { tournamentId: id, season: { id: Number(season), name: seasonLabel } });
       dataset.competition = { id, name, nameTh: meta?.name ?? null, kind: competitionKind(meta), seasonLabel };
-      writeFileSync(join(ROOT, 'data', 'public', `thaileague-${id}.json`), JSON.stringify(dataset) + '\n');
       const failed = dataset.checks.filter(c => !c.ok);
       console.log(`  ${name ?? id}: ${dataset.matches.length} matches, latest result ${dataset.latestResultDate ?? '—'}, ` +
         `${Object.values(dataset.squads).flat().length} players, checks ${dataset.checks.length - failed.length}/${dataset.checks.length} passed`);
@@ -299,6 +358,10 @@ async function main() {
         for (const p of problems.slice(0, 5)) console.log(`  ! NOTE: ${p}`);
         if (problems.length > 5) console.log(`  ! ...and ${problems.length - 5} more notes`);
       }
+      // Complete past-season squads from the official line-ups when the registration list is short.
+      const allLineups = existsSync(lineupFile) ? JSON.parse(readFileSync(lineupFile, 'utf8')) : {};
+      squadsFromLineups(dataset, allLineups);
+      writeFileSync(join(ROOT, 'data', 'public', `thaileague-${id}.json`), JSON.stringify(dataset) + '\n');
       index.push({ id, season: Number(season), seasonLabel, kind: competitionKind(meta), name, nameTh: meta?.name ?? null,
         file: `thaileague-${id}.json`, lineupsFile: existsSync(join(ROOT, 'data', 'public', `thaileague-${id}-lineups.json`)) ? `thaileague-${id}-lineups.json` : null,
         latestResultDate: dataset.latestResultDate, matches: dataset.matches.length,

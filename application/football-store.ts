@@ -79,7 +79,7 @@ export function standingsGroups(d: PublicDataset): { group: string | null; group
     if (!s.team) continue;
     const key = s.group ?? '';
     const g = groups.get(key) ?? { group: s.group ?? null, groupTh: s.groupTh ?? null, rows: [] };
-    g.rows.push([s.rank, s.team, s.played, s.won, s.drawn, s.lost, s.goalsFor, s.goalsAgainst, s.goalDifference, s.points, s.form.join('')] as const);
+    g.rows.push([s.rank, s.team, s.played, s.won, s.drawn, s.lost, s.goalsFor, s.goalsAgainst, s.goalDifference, s.points, s.form.slice(0, 5).join('')] as const);
     groups.set(key, g);
   }
   return [...groups.values()];

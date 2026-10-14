@@ -80,3 +80,30 @@ test('dataset refuses a match that points to an unknown team', () => {
     assert.throws(() => buildDataset(dir, { tournamentId: 226 }), /unknown team/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
+
+test('a short past-season registration list is completed from the official line-ups without guessing totals', async () => {
+  const { squadsFromLineups } = await import('../scripts/tl-sync/build-public.mjs');
+  const xi = n => Array.from({ length: 11 }, (_, i) => ({ number: i + 1 + n, name: `PLAYER ${String.fromCharCode(65 + i)}${n}`, position: i ? 'MF' : 'GK', starter: true, captain: false }));
+  const report = (events, eventsAvailable = true) => ({ home: 'A FC', away: 'B FC', lineups: { home: [...xi(0), { number: 30, name: 'SUB PLAYER', position: 'FW', starter: false, captain: false }], away: xi(50) }, events, eventsAvailable });
+  const fresh = () => ({
+    teams: [{ id: 1, name: 'A FC' }, { id: 2, name: 'B FC' }],
+    matches: [1, 2].map(id => ({ providerMatchId: id, eventStatus: 'FINISHED', homeTeamId: 1, awayTeamId: 2 })),
+    squads: { 1: [{ providerPersonId: 9, shirtNumber: 1, name: 'Player A0', shirtName: null, stats: { appearances: 2 } }] },
+  });
+  const dataset = fresh();
+  squadsFromLineups(dataset, {
+    1: report([{ minute: 60, side: 'home', type: 'substitution', player: 30, out: 2 }, { minute: 70, side: 'home', type: 'goal', player: 30 }]),
+    2: report([]),
+  });
+  const a = dataset.squads[1];
+  assert.equal(a.length, 12);
+  assert.equal(a.find(p => p.shirtNumber === 1).providerPersonId, 9, 'official entry kept');
+  const sub = a.find(p => p.shirtNumber === 30);
+  assert.deepEqual([sub.stats.appearances, sub.stats.starts, sub.stats.minutes, sub.stats.goals], [1, 0, 30, 1]);
+  assert.equal(a.find(p => p.shirtNumber === 2).stats.minutes, 60 + 90);
+  // One match without events -> event-based totals unknown, starts still known.
+  const partial = fresh();
+  squadsFromLineups(partial, { 1: report([], false), 2: report([]) });
+  const again = partial.squads[1].find(p => p.shirtNumber === 3);
+  assert.equal(again.stats.appearances, null); assert.equal(again.stats.starts, 2);
+});

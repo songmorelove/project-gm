@@ -55,7 +55,7 @@ const sameMatch=(a:MatchReport,b:MatchReport)=>a.date===b.date&&a.home===b.home&
 // Starting lists print names in capitals. Link each player to the official squad entry with the
 // same club and shirt number *and* a shared name word, then show the squad's display and Thai names.
 // No link → the printed name stays as it is.
-export type SquadEntry={providerPersonId:number;team:string|null;shirtNumber:number|null;name:string;nameTh:string|null;shirtName?:string|null};
+export type SquadEntry={providerPersonId:number|null;team:string|null;shirtNumber:number|null;name:string;nameTh:string|null;shirtName?:string|null};
 const words=(n:string)=>new Set(n.toUpperCase().split(/[^A-Z]+/).filter(w=>w.length>2));
 function linker(squads:readonly SquadEntry[]){
  const byTeam=new Map<string,SquadEntry[]>();
@@ -64,7 +64,7 @@ function linker(squads:readonly SquadEntry[]){
   const side=(team:string,list:MatchReport['lineups']['home'])=>list.map(p=>{
    const printed=words(p.name);
    const hit=(byTeam.get(team.toUpperCase())??[]).find(s=>s.shirtNumber===p.number&&[...words(s.name),...words(s.shirtName??'')].some(w=>printed.has(w)));
-   return hit?{...p,name:hit.name,nameTh:hit.nameTh,providerPersonId:hit.providerPersonId}:p;
+   return hit?{...p,name:hit.name,nameTh:hit.nameTh,...(hit.providerPersonId!==null?{providerPersonId:hit.providerPersonId}:{})}:p;
   });
   return {...report,lineups:{home:side(report.home,report.lineups.home),away:side(report.away,report.lineups.away)}};
  };

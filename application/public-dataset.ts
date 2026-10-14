@@ -11,7 +11,8 @@ export type PublicStats = {
   yellowCards: number | null; redCards: number | null; cleanSheets: number | null; goalsAgainst: number | null;
 };
 export type PublicPlayer = {
-  providerPersonId: number; teamId: number; team: string | null; shirtNumber: number | null; name: string; nameTh: string | null;
+  /** Official person id; null for a player known only from official line-ups (past seasons). */
+  providerPersonId: number | null; teamId: number; team: string | null; shirtNumber: number | null; name: string; nameTh: string | null;
   shirtName: string | null; position: 'GK' | 'DF' | 'MF' | 'FW' | null; nationality: string | null; nationalityCode: string | null;
   dateOfBirth: string | null; heightCm: number | null; photo: string | null; stats: PublicStats;
 };

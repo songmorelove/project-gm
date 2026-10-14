@@ -3,18 +3,18 @@ import {squadOf} from './football-store';
 
 /** Presentation row for any club's squad, built from the official public dataset. */
 export type TeamPlayer={
- rowKey:string;providerPersonId:number;shirtNumber:number|null;name:string;nameTh:string|null;
+ rowKey:string;providerPersonId:number|null;shirtNumber:number|null;name:string;nameTh:string|null;
  position:string;country:string;dateOfBirth:string|null;heightCm:number|null;stats:PublicStats;
 };
 
 function toTeamPlayer(p:PublicPlayer):TeamPlayer{
- return {rowKey:`tl-person-${p.providerPersonId}`,providerPersonId:p.providerPersonId,shirtNumber:p.shirtNumber,name:p.name,nameTh:p.nameTh,
+ return {rowKey:p.providerPersonId!==null?`tl-person-${p.providerPersonId}`:`tl-lineup-${p.teamId}-${p.shirtNumber}-${p.name.replace(/\W+/g,'-')}`,providerPersonId:p.providerPersonId,shirtNumber:p.shirtNumber,name:p.name,nameTh:p.nameTh,
   position:p.position??'—',country:p.nationality??'—',dateOfBirth:p.dateOfBirth,heightCm:p.heightCm,stats:p.stats};
 }
 
 // Stable within the official provider: the person id, not a canonical player identity.
-export function teamPlayerReference(player:Pick<TeamPlayer,'providerPersonId'>){
- return `tl-person-${player.providerPersonId}`;
+export function teamPlayerReference(player:Pick<TeamPlayer,'providerPersonId'|'rowKey'>){
+ return player.rowKey;
 }
 export function getTeamPlayer(club:string,reference:string){
  return getTeamPlayers(club)?.find(player=>teamPlayerReference(player)===reference)??null;
