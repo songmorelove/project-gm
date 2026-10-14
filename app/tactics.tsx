@@ -35,6 +35,7 @@ import type {
 import { emptyTactic, type MasterTactic } from "@/application/master-tactics";
 
 import { tacticalPhases, formations, formationNames, defaultPhaseFormations, createEmptyPlacements } from "@/application/tactic-shapes";
+import {displayLocale} from '../application/display-locale.mjs';
 
 function playerInitials(name: string) {
   return name.split(" ").map((part) => part[0]).join("").slice(0, 2).toUpperCase();
@@ -42,7 +43,7 @@ function playerInitials(name: string) {
 
 function formatLastEdited(value: string | null) {
   if (!value) return "Not saved";
-  return new Intl.DateTimeFormat("en-GB", {
+  return new Intl.DateTimeFormat(displayLocale(), {
     day: "2-digit",
     month: "short",
     year: "numeric",

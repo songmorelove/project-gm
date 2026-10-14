@@ -1,9 +1,10 @@
 import { CheckCircle2, XCircle, DatabaseZap, Download, ShieldCheck, MonitorSmartphone } from "lucide-react";
 import type { DataStatus } from "@/application/data-status.server";
 import "./data-status.css";
+import {displayLocale} from '../application/display-locale.mjs';
 
-const bangkok = (iso: string | null) => iso ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }).format(new Date(iso)) : "—";
-const day = (date: string | null) => date ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(date + "T12:00:00Z")) : "—";
+const bangkok = (iso: string | null) => iso ? new Intl.DateTimeFormat(displayLocale(), { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }).format(new Date(iso)) : "—";
+const day = (date: string | null) => date ? new Intl.DateTimeFormat(displayLocale(), { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(date + "T12:00:00Z")) : "—";
 const seconds = (a: string, b: string) => Math.max(0, Math.round((Date.parse(b) - Date.parse(a)) / 1000));
 
 export function DataStatusView({ status }: { status: DataStatus }) {
@@ -23,7 +24,7 @@ export function DataStatusView({ status }: { status: DataStatus }) {
       <ol className="ds-pipeline" aria-label="Data pipeline">
         <li><Download size={20} aria-hidden /><div><strong>Download</strong><span>{files} official files · thaileague.co.th</span></div></li>
         <li><ShieldCheck size={20} aria-hidden /><div><strong>Check</strong><span>{passed}/{checks.length} automated checks passed</span></div></li>
-        <li><DatabaseZap size={20} aria-hidden /><div><strong>Publish</strong><span>{records.toLocaleString("en-GB")} matches and players</span></div></li>
+        <li><DatabaseZap size={20} aria-hidden /><div><strong>Publish</strong><span>{records.toLocaleString(displayLocale())} matches and players</span></div></li>
         <li><MonitorSmartphone size={20} aria-hidden /><div><strong>Coach screens</strong><span>Squad · Opposition · Matchday · Tactics</span></div></li>
       </ol>
 

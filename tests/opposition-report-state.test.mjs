@@ -63,7 +63,7 @@ function viewHarness(path,exportName,imports,browser){
   const react={useState(initial){const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;
     return [slots[i],next=>{const value=typeof next==='function'?next(slots[i]):next;if(!Object.is(value,slots[i])){slots[i]=value;changed=true}}]},
     useEffect:effect,useLayoutEffect:effect,useMemo:fn=>fn(),useCallback:fn=>fn,useRef(initial){const i=cursor++;if(!(i in slots))slots[i]={current:initial};return slots[i]},Fragment:'fragment'};
-  const require=name=>name==='react'?react:name==='lucide-react'||name.endsWith('.css')?{}:imports(name);
+  const require=name=>name==='./i18n'?{tr:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamTr:n=>n,personTr:n=>n,displayLocale:()=>'en-GB',useI18n:()=>({locale:'en',t:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamName:n=>n,personName:n=>n})}:name==='react'?react:name==='lucide-react'||name.endsWith('.css')?{}:imports(name);
   const h=(tag,props,...children)=>typeof tag==='function'&&['ResultList','OpponentLineup'].includes(tag.name)?tag({...props,children}):({tag:typeof tag==='function'?tag.name:tag,props:props??{},children});
   class TestButton {focus(){browser.document.activeElement=this}}
   class TestDate extends Date {constructor(...args){super(...(args.length?args:['2026-10-07T05:00:00Z']))}}

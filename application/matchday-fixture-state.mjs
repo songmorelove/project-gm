@@ -1,3 +1,4 @@
+import {displayLocale} from './display-locale.mjs';
 // Shared by calendar, fixture list, selected detail and team fixtures.
 export const isFixtureResult=m=>(!m.eventStatus||m.eventStatus==='FINISHED')&&m.homeScore!==null&&m.awayScore!==null;
 /** Today's calendar date in Thailand (fixtures are dated in local time). */
@@ -11,5 +12,5 @@ export const fixtureScoreLabel=m=>isFixtureResult(m)?`${m.homeScore} – ${m.awa
 export const compareFixtureDates=(a,b)=>(a.date??'9999-12-31').localeCompare(b.date??'9999-12-31')||a.kickoffAsDisplayed.localeCompare(b.kickoffAsDisplayed);
 /** @param {string|null} date @param {Intl.DateTimeFormatOptions} [options] */
 export function fixtureDateLabel(date,options={day:'numeric',month:'short'}){
- return date?new Intl.DateTimeFormat('en-GB',{...options,timeZone:'UTC'}).format(new Date(date+'T12:00:00Z')):'Date to be confirmed';
+ return date?new Intl.DateTimeFormat(displayLocale(),{...options,timeZone:'UTC'}).format(new Date(date+'T12:00:00Z')):'Date to be confirmed';
 }

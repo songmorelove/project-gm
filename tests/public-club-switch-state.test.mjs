@@ -56,6 +56,7 @@ function fixture(path=initialPath){
     if(name.endsWith('/public-football-context'))return publicModel;
     if(name==='./coaching-confirm')return {useCoachingConfirm:value=>{options=value;return {confirm,cancel,dialog:h('StyledConfirmation',{options:value})};}};
     if(name.endsWith('.css'))return {};
+    if(name==='./i18n')return {tr:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamTr:n=>n,personTr:n=>n,displayLocale:()=>'en-GB',useI18n:()=>({locale:'en',t:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamName:n=>n,personName:n=>n})};
     throw Error('Unexpected import: '+name);
   };
   const exports={};new Function('require','exports','h','React','window','history','document','fetch','localStorage','sessionStorage',compile('app/public-football-context.tsx'))(
