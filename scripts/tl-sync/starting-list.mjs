@@ -59,10 +59,18 @@ export function parseStartingList(rows) {
   const vsRow = rows.find(r => r.items.some(i => i.s === 'VS'));
   const titleTeams = new Set(vsRow ? vsRow.items.filter(i => i.s !== 'VS').map(i => norm(i.s)) : []);
   const teams = [];
-  let team = null, section = 'starters';
+  let team = null, section = 'starters', closed = true, lastLeft = null;
   for (const row of rows) {
     const [first, second] = row.items;
     if (!first) continue;
+    // The column header ("#  Name  Pos ...") opens a team block; its name is the last left-margin
+    // line above it (used when the name differs from the title line and no kit colours are printed).
+    if (first.s === '#' && closed && lastLeft) {
+      const existing = teams.find(t => t.name === lastLeft);
+      if (!existing) { team = { name: lastLeft, headCoach: null, starters: [], substitutes: [] }; teams.push(team); section = 'starters'; closed = false; }
+      continue;
+    }
+    if (first.x < 45 && !/^\d/.test(first.s) && !/:/.test(first.s) && !/^(#|Substitutes|Competition Statistic)$/.test(first.s) && row.items.length <= 2) lastLeft = first.s.replace(/\s+/g, ' ');
     // Team header: one of the two clubs named in the title line, at the left margin (kit colours,
     // when printed, sit on the right: "RED, RED, RED").
     const headerName = first.x < 45 && !/^\d/.test(first.s) && (titleTeams.has(norm(first.s)) || (second && second.x > 380 && /,/.test(second.s)));
@@ -71,11 +79,12 @@ export function parseStartingList(rows) {
       const existing = teams.find(t => t.name === name);
       if (existing) { team = existing; } // same team continues on the next page (keeps its section)
       else { team = { name, headCoach: null, starters: [], substitutes: [] }; teams.push(team); section = 'starters'; }
+      closed = false;
       continue;
     }
     if (!team) continue;
     if (first.s === 'Substitutes') { section = 'substitutes'; continue; }
-    if (/^Head Coach:?$/.test(first.s)) { team.headCoach = /^Team Manager/.test(second?.s ?? '') ? null : second?.s.replace(/\s*\(\s*\w+\s*\)\s*$/, '').trim() || null; continue; }
+    if (/^Head Coach:?$/.test(first.s)) { closed = true; team.headCoach = /^Team Manager/.test(second?.s ?? '') ? null : second?.s.replace(/\s*\(\s*\w+\s*\)\s*$/, '').trim() || null; continue; }
     const player = playerRow(row.items);
     if (player) team[section].push(player);
   }

@@ -282,7 +282,9 @@ export async function buildLineups(pdfDir, dataset, seasonLabel, previous = {}) 
     let sheet;
     try { sheet = await readStartingList(bytes); } catch (error) { problems.push(`${m.providerMatchId}: ${error.message}`); continue; }
     const [home, away] = sheet.teams;
-    if (sheet.date !== m.date || upper(home.name) !== upper(m.home) || upper(away.name) !== upper(m.away)) {
+    // Sheets sometimes print the club's long name ("ROI-ET ALAN FOOTBALL CLUB" for "ROI-ET ALAN").
+    const sameClub = (a, b) => { const x = upper(a).replace(/\s+/g, ' ').trim(), y = upper(b).replace(/\s+/g, ' ').trim(); return x === y || x.startsWith(y + ' ') || y.startsWith(x + ' '); };
+    if (sheet.date !== m.date || !sameClub(home.name, m.home) || !sameClub(away.name, m.away)) {
       problems.push(`${m.providerMatchId}: sheet does not match fixture`); continue;
     }
     const players = t => [...t.starters.map(p => ({ ...p, starter: true })), ...t.substitutes.map(p => ({ ...p, starter: false }))]
