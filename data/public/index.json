@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-14T13:11:33.475Z",
+ "generatedAt": "2026-10-14T13:14:23.409Z",
  "season": 33,
  "datasets": [
   {
@@ -66,8 +66,8 @@
     },
     {
      "name": "Standings games played = results listed",
-     "ok": false,
-     "detail": "Nakhonpathom United, CHANTHABURI FC, SONGKHLA FC, PATTAYA UNITED, MAHASARAKHAM CC FC, Kasetsart FC"
+     "ok": true,
+     "detail": "18 teams; 4 match(es) still in progress"
     },
     {
      "name": "Standings goals = sum of match scores",

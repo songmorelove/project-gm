@@ -155,8 +155,8 @@ export async function run(opts = parseArgs(process.argv.slice(2)), log = console
       entry.pdfs = { downloaded: got.filter(g => !g.cached && !g.failed).length, cached: got.filter(g => g.cached).length,
         failed: got.filter(g => g.failed).length };
     }
-    log(`  ${entry.finished}/${entry.matches} played · latest ${entry.latestResult ?? '—'}` +
-      (entry.players ? ` · ${entry.players} players` : '') + (entry.pdfs ? ` · PDFs +${entry.pdfs.downloaded} (${entry.pdfs.failed} failed)` : ''));
+    log(`  ${entry.finished}/${entry.matches} played | latest ${entry.latestResult ?? '—'}` +
+      (entry.players ? ` | ${entry.players} players` : '') + (entry.pdfs ? ` | PDFs +${entry.pdfs.downloaded} (${entry.pdfs.failed} failed)` : ''));
   }
 
   const runRecord = { startedAt, finishedAt: new Date().toISOString(), seasonId, source: API, summary, errors,

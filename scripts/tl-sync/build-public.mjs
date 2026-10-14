@@ -144,8 +144,17 @@ export function buildDataset(dir, { tournamentId, season, generatedAt = new Date
   if (singleTable) {
     const playedFromMatches = new Map();
     for (const m of finished) for (const id of [m.homeTeamId, m.awayTeamId]) playedFromMatches.set(id, (playedFromMatches.get(id) ?? 0) + 1);
+    // The official table updates during a match; the result is listed when the match is approved.
+    // A team that is exactly one game ahead in the table AND has an unfinished match dated on/before
+    // the build day is "in progress", not an error.
+    const buildDay = new Date((Number.isFinite(Date.parse(generatedAt)) ? Date.parse(generatedAt) : Date.now()) + 7 * 3600_000).toISOString().slice(0, 10);
+    const inProgress = matches.filter(m => m.eventStatus !== 'FINISHED' && m.eventStatus !== 'CANCELLED' && m.date && m.date <= buildDay);
+    const busy = new Set(inProgress.flatMap(m => [m.homeTeamId, m.awayTeamId]));
     const mismatched = standings.filter(s => (playedFromMatches.get(s.teamId) ?? 0) !== s.played);
-    check('Standings games played = results listed', mismatched.length === 0, mismatched.map(s => s.team).join(', ') || `${standings.length} teams`);
+    const explained = mismatched.filter(s => busy.has(s.teamId) && s.played === (playedFromMatches.get(s.teamId) ?? 0) + 1);
+    const unexplained = mismatched.filter(s => !explained.includes(s));
+    check('Standings games played = results listed', unexplained.length === 0,
+      unexplained.map(s => s.team).join(', ') || (explained.length ? `${standings.length} teams; ${inProgress.length} match(es) still in progress` : `${standings.length} teams`));
     const goals = finished.reduce((n, m) => n + m.homeScore + m.awayScore, 0);
     const tableGoals = standings.reduce((n, s) => n + (s.goalsFor ?? 0), 0);
     check('Standings goals = sum of match scores', goals === tableGoals, `${goals} vs ${tableGoals}`);
@@ -234,8 +243,13 @@ async function main() {
     const seasonLabel = (meta?.name_en ?? '').match(/(\d{4}\/\d{2})/)?.[1] ?? null;
     const { lineups, problems } = await buildLineups(join(ROOT, 'data-raw', 'thaileague', 'pdf', String(id)), dataset, seasonLabel);
     if (lineups && Object.keys(lineups).length) {
-      writeFileSync(join(ROOT, 'data', 'public', `thaileague-${id}-lineups.json`), JSON.stringify(lineups) + '\n');
-      console.log(`  ${meta?.name_en ?? id}: ${Object.keys(lineups).length} line-ups read from starting lists` + (problems.length ? `, ${problems.length} skipped` : ''));
+      // Merge: a machine with fewer cached PDFs must never drop line-ups read elsewhere.
+      const lineupFile = join(ROOT, 'data', 'public', `thaileague-${id}-lineups.json`);
+      const previous = existsSync(lineupFile) ? JSON.parse(readFileSync(lineupFile, 'utf8')) : {};
+      const finishedIds = new Set(dataset.matches.filter(m => m.eventStatus === 'FINISHED').map(m => String(m.providerMatchId)));
+      const merged = Object.fromEntries(Object.entries({ ...previous, ...lineups }).filter(([key]) => finishedIds.has(key)));
+      writeFileSync(lineupFile, JSON.stringify(merged) + '\n');
+      console.log(`  ${meta?.name_en ?? id}: ${Object.keys(lineups).length} line-ups read from starting lists (${Object.keys(merged).length} total)` + (problems.length ? `, ${problems.length} skipped` : ''));
       for (const p of problems.slice(0, 10)) console.log(`  ! LINE-UP SKIPPED: ${p}`);
     }
     index.push({ id, name: meta?.name_en ?? null, nameTh: meta?.name ?? null, file: `thaileague-${id}.json`,
