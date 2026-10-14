@@ -1,0 +1,21 @@
+.plan-page{display:flex;flex-direction:column;gap:20px;padding:8px 4px 32px;color:#192e43;max-width:1240px}
+.plan-eyebrow{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#a01039}
+.plan-heading h1{font-size:30px;margin:0;letter-spacing:-.02em}.plan-heading p:last-child{margin:8px 0 0;color:#61778c;font-size:15px;max-width:680px;line-height:1.5}
+.plan-today{background:#192e43;color:#fff;border-radius:12px;padding:18px 22px}
+.plan-today h2{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;font-weight:600}.plan-today h2 svg{color:#5fd39a}
+.plan-today h2 small{margin-left:auto;font-weight:400;color:#b7c6d4;font-size:12px}
+.plan-today ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.plan-today li{display:flex;flex-direction:column;gap:4px;padding-left:12px;border-left:1px solid #ffffff26}
+.plan-today strong{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.plan-today span{font-size:12px;color:#b7c6d4;line-height:1.35}
+.plan-phases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.plan-phase{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #e1e8ef;border-radius:12px;padding:20px;border-top:4px solid #a01039}
+.plan-phase:nth-child(2){border-top-color:#c4475f}.plan-phase:nth-child(3){border-top-color:#e08a9b}
+.plan-phase header{display:flex;justify-content:space-between;align-items:center;color:#a01039}
+.plan-days{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.plan-phase h2{margin:0;font-size:18px;line-height:1.3}
+.plan-goal{margin:0;color:#45596d;font-size:13px;line-height:1.5}
+.plan-phase ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.plan-phase ul li{display:flex;gap:8px;font-size:13px;line-height:1.45}.plan-phase ul svg{flex:none;margin-top:3px;color:#8aa0b4}
+.plan-outcome{margin:6px 0 0;padding:12px;background:#f6f0f2;border-radius:8px;font-size:13px;line-height:1.45}
+@media(max-width:1100px){.plan-phases{grid-template-columns:1fr}.plan-today ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.plan-today ul{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-today h2{flex-wrap:wrap}.plan-today h2 small{margin-left:0;width:100%}.plan-heading h1{font-size:24px}}

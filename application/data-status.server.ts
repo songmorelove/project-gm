@@ -49,3 +49,19 @@ function withMatchReports(d: DatasetStatus, root: string): DatasetStatus {
       detail: `${read} matches with goals, cards and substitutions` + (held.length ? ` · ${held.length} held back (${heldText})` : '') },
   ] };
 }
+
+export type PipelineSummary = { competitions: number; finished: number; players: number; lineups: number; withEvents: number; checks: number; checksPassed: number; latestResultDate: string | null };
+/** Headline numbers for what the pipeline already does (used by the 90-day plan page). */
+export function loadPipelineSummary(root = process.cwd()): PipelineSummary {
+  const status = loadDataStatus(root);
+  const reports = status.datasets.flatMap(d => Object.values(readJson<Record<string, { eventsAvailable?: boolean }>>(join(root, 'data', 'public', `thaileague-${d.id}-lineups.json`)) ?? {}));
+  const checks = status.datasets.flatMap(d => d.checks);
+  return {
+    competitions: status.datasets.length,
+    finished: status.datasets.reduce((n, d) => n + d.finished, 0),
+    players: status.datasets.reduce((n, d) => n + d.players, 0),
+    lineups: reports.length, withEvents: reports.filter(r => r.eventsAvailable).length,
+    checks: checks.length, checksPassed: checks.filter(c => c.ok).length,
+    latestResultDate: status.datasets.map(d => d.latestResultDate).filter((d): d is string => Boolean(d)).sort().at(-1) ?? null,
+  };
+}
