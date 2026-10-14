@@ -271,7 +271,8 @@ export async function buildLineups(pdfDir, dataset, seasonLabel, previous = {}) 
     const reportBytes = existsSync(reportFile) ? readFileSync(reportFile) : null;
     // Same PDFs, same official fixture and same reader -> reuse the earlier read (keeps updates fast).
     const before = previous[m.providerMatchId];
-    if (before?.lineage?.readerVersion === READER_VERSION && before.lineage.sha256 === sha256(bytes) &&
+    // Held-back reports are always read again (a reader fix may resolve them).
+    if (before?.lineage?.readerVersion === READER_VERSION && !before.eventsProblem && before.lineage.sha256 === sha256(bytes) &&
         (before.lineage.matchReport?.sha256 ?? null) === (reportBytes ? sha256(reportBytes) : null) &&
         before.date === m.date && before.home === m.home && before.away === m.away && before.homeScore === m.homeScore && before.awayScore === m.awayScore) {
       out[m.providerMatchId] = before;

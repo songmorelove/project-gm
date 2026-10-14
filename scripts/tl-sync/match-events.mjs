@@ -91,6 +91,10 @@ export function parseMatchEvents({ rows, icons }) {
     let last = null;
     cells.forEach((text, index) => {
       if (numberOf(text)) last = Number(numberOf(text));
+      // The mark can wrap onto the next line: "... 61'" then "(OG) 62".
+      const wrapped = text.match(/^\((OG|P)\)/);
+      const before = [cells[index - 1], cells[index - 2]].map(c => c?.match(/(\d{1,3}(?:\+\d{1,2})?)'\s*$/)).find(Boolean);
+      if (wrapped && before && last !== null) marks.push({ side, player: last, minute: minuteValue(before[1] + "'"), mark: wrapped[1] });
       for (const m of text.matchAll(/(\d{1,3}(?:\+\d{1,2})?)'\s*\((OG|P)\)/g)) {
         const next = cells[index + 1] ?? '';
         const below = !numberOf(text) && /^\[\s*\d{1,3}\s*\]\s*(GK|DF|MF|FW)?\s*$/.test(next) ? Number(numberOf(next)) : null;
