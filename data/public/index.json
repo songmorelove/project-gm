@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-14T13:14:23.409Z",
+ "generatedAt": "2026-10-14T14:30:43.485Z",
  "season": 33,
  "datasets": [
   {
@@ -53,26 +53,26 @@
    "name": "BYD SEAL 5 LEAGUE II 2026/27",
    "nameTh": "บีวายดี ซีล ไฟว์ ลีกสอง 2026/27",
    "file": "thaileague-226.json",
-   "latestResultDate": "2026-10-13",
+   "latestResultDate": "2026-10-14",
    "matches": 306,
-   "finished": 48,
+   "finished": 51,
    "teams": 18,
    "players": 666,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "48 finished"
+     "detail": "51 finished"
     },
     {
      "name": "Standings games played = results listed",
      "ok": true,
-     "detail": "18 teams; 4 match(es) still in progress"
+     "detail": "18 teams; 1 match(es) still in progress"
     },
     {
      "name": "Standings goals = sum of match scores",
      "ok": true,
-     "detail": "118 vs 118"
+     "detail": "130 vs 130"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -98,7 +98,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "39c558396625f297d1ae17acbe1dde4a3984782f8afb45498369a0925ebca3c8"
+     "sha256": "062bbd795bd5b9ab25a5155604cf77cd07b3a52e1bcc6ece5fa435c030d964de"
     },
     {
      "file": "teams.json",
@@ -106,15 +106,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "bb257d430b545007f52ed2dd65967537198e52121778e7c3bb3dba6e55e02f38"
+     "sha256": "b82a8d3fd681163f45d8c3b978d1b92b2082ca24468adf073ddb00df77e3d03c"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "46bdcf5a34ec466fc063b130a4e71ed0fe04b2b9343363b85d74638e2d1e9270"
+     "sha256": "b71e7cb3af3700da02013fdb3b531dcb2ed7ce749f80150ee62ace62e94b2fa2"
     },
     {
      "file": "players.json",
-     "sha256": "12fdd46cd0549f6c7c2462e045573d6ba0e710be1d1ceb4719790256cf390094"
+     "sha256": "702a54ac8fb5880324a804e4d33162bdc555f8b626157f91f0b1ed4bb5311052"
     }
    ]
   },
