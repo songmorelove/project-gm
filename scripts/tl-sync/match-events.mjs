@@ -101,31 +101,42 @@ export function parseMatchEvents({ rows, icons }) {
     });
   }
 
-  const raw = [];
-  for (const row of rows.slice(start + 1)) {
-    const minuteItems = row.items.filter(i => MINUTE.test(i.s) && i.x > 230 && i.x < 340);
-    if (minuteItems.length !== 1) continue;
-    const left = row.items.filter(i => i.x < minuteItems[0].x - 5).map(i => i.s).join(' ');
-    const right = row.items.filter(i => i.x > minuteItems[0].x + 20).map(i => i.s).join(' ');
-    if (Boolean(left) === Boolean(right)) throw new Error(`Event row on both or neither side: ${left} | ${right}`);
+  const raw = [], special = { home: 0, away: 0 };
+  const tableRows = rows.slice(start + 1);
+  const minuteOf = row => row.items.filter(i => MINUTE.test(i.s) && i.x > 220 && i.x < 400);
+  tableRows.forEach((row, index) => {
+    const minuteItems = minuteOf(row);
+    if (minuteItems.length !== 1) return;
+    const mx = minuteItems[0].x;
+    // Minute 0' rows are the penalty shoot-out, which is not part of the match score.
+    if (minuteValue(minuteItems[0].s) === 0) return;
+    const sideText = (r, side) => r.items.filter(i => side === 'home' ? i.x < mx - 5 : i.x > mx + 20).map(i => i.s).join(' ');
+    let left = sideText(row, 'home'), right = sideText(row, 'away');
+    // A long name wraps onto two lines; the minute can sit on either line or between them.
+    if (!/\[\d{1,3}\]/.test(left + right)) {
+      const near = [tableRows[index - 1], tableRows[index + 1]].filter(r => r && r.page === row.page && Math.abs(r.y - row.y) < 9 && !minuteOf(r).length);
+      for (const r of near) { left = [sideText(r, 'home'), left].filter(Boolean).join(' '); right = [sideText(r, 'away'), right].filter(Boolean).join(' '); }
+    }
+    if (Boolean(left) === Boolean(right)) throw new Error(`Event row on both or neither side at ${minuteItems[0].s}`);
     const side = left ? 'home' : 'away';
+    // An awarded result ("SPECIAL SCORE") is a goal for that side with no scorer.
+    if (/^SPECIAL SCORE$/i.test((left || right).trim())) { special[side]++; return; }
     const number = (left || right).match(/\[(\d{1,3})\]/);
     if (!number) throw new Error(`Event row without a shirt number: ${left || right}`);
     // Icons sit in fixed slots either side of the minute column (the column moves between reports).
-    const mx = minuteItems[0].x;
     const icon = icons.filter(c => c.page === row.page && Math.abs(c.y - row.y) < 3 &&
       (side === 'home' ? c.x > mx - 40 && c.x < mx - 15 : c.x > mx + 22 && c.x < mx + 48));
     if (icon.length !== 1 || !icon[0].kind) throw new Error(`Unreadable event icon at ${minuteItems[0].s} (${left || right})`);
     raw.push({ minute: minuteValue(minuteItems[0].s), side, player: Number(number[1]), kind: icon[0].kind });
-  }
-  return { raw, marks };
+  });
+  return { raw, marks, special };
 }
 
 /**
  * Raw rows -> report events in the app's shape, checked against the line-up and the score.
  * lineups: { home: [{number, starter}], away: [...] }. Returns { events } or { problem }.
  */
-export function buildEvents({ raw, marks }, { lineups, homeScore, awayScore }) {
+export function buildEvents({ raw, marks, special = { home: 0, away: 0 } }, { lineups, homeScore, awayScore }) {
   const events = [];
   const shown = new Set();
   // Substitutions: per side and minute, the n-th "in" pairs with the n-th "out".
@@ -163,7 +174,7 @@ export function buildEvents({ raw, marks }, { lineups, homeScore, awayScore }) {
     if (!team.has(e.player) || (e.out !== undefined && !team.has(e.out))) return { problem: `player ${e.player} not in the ${e.side} line-up` };
     if (e.type === 'substitution' && (team.get(e.player).starter)) return { problem: `substitute ${e.player} was a starter` };
   }
-  const credit = { home: 0, away: 0 };
+  const credit = { home: special.home, away: special.away };
   for (const e of events) {
     if (e.type === 'goal' || e.type === 'penalty_goal') credit[e.side]++;
     if (e.type === 'own_goal') credit[e.side === 'home' ? 'away' : 'home']++;

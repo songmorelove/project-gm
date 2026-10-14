@@ -54,13 +54,19 @@ export function parseStartingList(rows) {
   const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const date = dm ? `${dm[3]}-${String(months.indexOf(dm[2]) + 1).padStart(2, '0')}-${dm[1].padStart(2, '0')}` : null;
 
+  // Title line: "HOME CLUB   VS   AWAY CLUB".
+  const norm = t => t.replace(/\s+/g, ' ').trim().toUpperCase();
+  const vsRow = rows.find(r => r.items.some(i => i.s === 'VS'));
+  const titleTeams = new Set(vsRow ? vsRow.items.filter(i => i.s !== 'VS').map(i => norm(i.s)) : []);
   const teams = [];
   let team = null, section = 'starters';
   for (const row of rows) {
     const [first, second] = row.items;
     if (!first) continue;
-    // Team header: name at the left margin + kit colours on the right ("RED, RED, RED").
-    if (first.x < 45 && second && second.x > 380 && /,/.test(second.s) && !/^\d/.test(first.s)) {
+    // Team header: one of the two clubs named in the title line, at the left margin (kit colours,
+    // when printed, sit on the right: "RED, RED, RED").
+    const headerName = first.x < 45 && !/^\d/.test(first.s) && (titleTeams.has(norm(first.s)) || (second && second.x > 380 && /,/.test(second.s)));
+    if (headerName) {
       const name = first.s.replace(/\s+/g, ' ');
       const existing = teams.find(t => t.name === name);
       if (existing) { team = existing; } // same team continues on the next page (keeps its section)

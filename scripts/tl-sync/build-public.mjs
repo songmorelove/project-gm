@@ -197,7 +197,7 @@ const upper = s => (s ?? '').toUpperCase().replace(/\s+/g, ' ').trim();
  * with a reason. Output follows the app's MatchReport shape with events marked unavailable.
  */
 // Bump when the starting-list or match-report reader changes, so cached reads are redone.
-export const READER_VERSION = 2;
+export const READER_VERSION = 3;
 
 export async function buildLineups(pdfDir, dataset, seasonLabel, previous = {}) {
   const out = {}, problems = [];
