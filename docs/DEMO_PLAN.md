@@ -53,6 +53,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 15 Oct (03:00 run) — After the update: 1,704/1,723 line-ups and 1,698 with events (6 reports held: their tables and
+  line-up blocks disagree). Starting-list reader now also joins a very long name printed above and below the shirt
+  number (Esan Fighter, 4 sheets) and accepts a sheet whose starting goalkeeper is printed with an outfield position
+  (Assumption United 2025/26, 14 sheets; positions shown as printed). Left out: League Cup match 39069 (Suphanburi FC)
+  lists two different players as #55. Expected after the next update: 1,722/1,723 line-ups.
+
 - 15 Oct (later) — **Held-back match reports: 46 of 52 now read.** Two official-report patterns handled without
   guessing: (1) the events table sometimes lists a goal that was not awarded; when the table does not add up, only
   goals the report's own line-up block also shows (same side and minute) are kept, and the result must still equal

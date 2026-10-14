@@ -44,8 +44,33 @@ function playerRow(items) {
   };
 }
 
+/**
+ * A very long name wraps: the first part prints on the line above the shirt number and the rest
+ * (with any flags) on the line below, leaving the number row without a name. Join those lines.
+ */
+function mergeWrappedNames(rows) {
+  const nameOnly = r => r && r.items[0].x > 45 && r.items[0].x < 60 && r.items.every(i => i.x < 255);
+  const out = [];
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i], [first, second] = row.items;
+    const bare = first && first.x < 45 && /^\d{1,3}$/.test(first.s) && second && second.x >= 255;
+    if (!bare) { out.push(row); continue; }
+    const yOf = r => r.items[0].y;
+    const near = r => r && r.page === row.page && Math.abs(yOf(r) - yOf(row)) < 9 && nameOnly(r);
+    const above = near(out[out.length - 1]) ? out.pop() : null;
+    const below = near(rows[i + 1]) ? rows[++i] : null;
+    const parts = [above, below].filter(Boolean).flatMap(r => r.items);
+    const name = parts.filter(it => it.x < 60).map(it => it.s).join(' ');
+    if (!name) { if (above) out.push(above); if (below) i--; out.push(row); continue; }
+    const flags = parts.filter(it => it.x >= 60);
+    out.push({ ...row, items: [first, { s: name, x: 50, y: first.y }, ...flags, ...row.items.slice(1)].sort((a, b) => a.x - b.x) });
+  }
+  return out;
+}
+
 /** Rows (from pdfRows) -> { matchNumber, date, kickoff, teams: [{ name, headCoach, starters, substitutes }] }. */
 export function parseStartingList(rows) {
+  rows = mergeWrappedNames(rows);
   const text = rows.map(r => r.items.map(i => i.s).join(' '));
   if (!text.some(t => /STARTING LIST/.test(t))) throw new Error('Not a starting list');
   const matchNumber = Number(text.join('\n').match(/Match No\.\s*(\d+)/)?.[1]) || null;
@@ -98,7 +123,8 @@ export function validateStartingList(sheet) {
     if (t.starters.length !== 11) throw new Error(`${t.name}: ${t.starters.length} starters`);
     const numbers = [...t.starters, ...t.substitutes].map(p => p.number);
     if (new Set(numbers).size !== numbers.length) throw new Error(`${t.name}: duplicate shirt number`);
-    if (t.starters.filter(p => p.position === 'GK').length !== 1) throw new Error(`${t.name}: starting goalkeeper count`);
+    // Some clubs' sheets print their goalkeeper with an outfield position; positions are shown as printed.
+    if (t.starters.filter(p => p.position === 'GK').length > 1) throw new Error(`${t.name}: starting goalkeeper count`);
     if ([...t.starters, ...t.substitutes].filter(p => p.captain).length > 1) throw new Error(`${t.name}: more than one captain`);
   }
   return sheet;

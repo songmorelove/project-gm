@@ -27,9 +27,11 @@ test('lookup rejects a wrong date, team, score or season',async()=>{
   assert.equal(getMatchReport({...r,homeScore:r.homeScore+1}),null);
   assert.equal(getMatchReport(r,'2025/26'),null);
  }
- // Card 9 was never human-reviewed: it may only resolve to the official starting-list line-up, never to events.
+ // Card 9 was never human-reviewed: its events table lists a 45+2' goal the official 2-0 score and the report's
+ // own line-up block do not have. It may resolve to the line-up only, or to the two confirmed goals, never the extra one.
  const card9=getMatchReport(read('round3-card-9/candidate.json'));
- assert.ok(card9===null||(card9.eventsAvailable===false&&card9.events.length===0));
+ const goals=card9?.events.filter(e=>/goal/.test(e.type)).map(e=>`${e.minute}/${e.side}/${e.player}`)??[];
+ assert.ok(card9===null||card9.eventsAvailable===false||JSON.stringify(goals)===JSON.stringify(['53/home/7','85/home/48']),goals.join(' '));
  const resolved=getMatchReport(read('round3-card-12/candidate.json'));
  assert.equal(resolved.events.find(e=>e.minute===40).type,'second_yellow');
 });
