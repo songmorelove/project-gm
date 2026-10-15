@@ -53,6 +53,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 15 Oct (09:43 run) — **Data complete for the demo:** 1,722/1,723 finished matches with official line-ups, 1,716 with
+  goals/cards/substitutions (10 competitions, 2 seasons). Only League Cup 39069 is missing (official sheet lists two
+  players as #55). QA at 1440/1180/390 in EN and TH: no console errors; fixed the phone Matchday filter overflow,
+  Thai league name on Squad, Thai club name in the phone header, and the Data status source count (now JSON files +
+  match PDFs). 2-minute clips re-recorded (TH/EN, ~1:45) from this data.
+
 - 15 Oct (03:00 run) — After the update: 1,704/1,723 line-ups and 1,698 with events (6 reports held: their tables and
   line-up blocks disagree). Starting-list reader now also joins a very long name printed above and below the shirt
   number (Esan Fighter, 4 sheets) and accepts a sheet whose starting goalkeeper is printed with an outfield position
