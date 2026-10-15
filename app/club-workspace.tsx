@@ -73,7 +73,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
  const publicPage=['home','squad','tactics','opposition','schedule','competitions','data','plan'].includes(current);
- const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??'Choose a club':'Loading club…':workspace.clubName;
+ const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??t('Choose a club'):t('Loading club…'):workspace.clubName;
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
  const displayedBadge=publicPage&&viewing?crestManifest.clubs.find(club=>club.name===displayedClub)?.src:workspace.badgeUrl;
  const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,competitions:Trophy,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap};

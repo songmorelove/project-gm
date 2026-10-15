@@ -26,6 +26,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
  const {t,teamName,personName,locale}=useI18n();
  const club=context?.ready?context.selection.club?.name??null:null;
  const season=context?.selection.season??'';
+ if(context&&!context.ready)return <div className="hp-loading" role="status" aria-busy="true"/>;
  if(!club)return <PublicContextUnavailable title={t('Choose a club')} message={t('Pick a club to see what is new.')}/>;
  if(seasonData().seasonLabel!==season)return <div className="hp-loading" role="status">{t('Loading {season}…',{season})}</div>;
 
