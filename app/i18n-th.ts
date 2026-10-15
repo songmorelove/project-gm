@@ -41,7 +41,7 @@ export const th:Record<string,string>={
  'Win':'ชนะ','Draw':'เสมอ','Loss':'แพ้','No completed matches available for this opponent.':'ยังไม่มีผลการแข่งของทีมนี้',
  'GET TO KNOW THE OPPONENT':'ทำความรู้จักคู่แข่ง','Who took the field?':'ใครลงสนามบ้าง?','Review the actual selection from their latest completed match.':'ดูรายชื่อที่ลงเล่นจริงในนัดล่าสุดของทีมนี้',
  'View latest lineup':'ดูรายชื่อนัดล่าสุด','{n} players in the available squad':'มีผู้เล่น {n} คนในทีม',
- 'Key players':'ผู้เล่นที่ต้องจับตา','Official season totals':'สถิติทางการทั้งฤดูกาล','Cards':'ใบเหลือง/แดง',
+ 'Key players':'ผู้เล่นที่ต้องจับตา','Official season totals':'สถิติทางการทั้งฤดูกาล','Official season totals · all competitions':'สถิติทางการทั้งฤดูกาล · ทุกรายการ','Cards':'ใบเหลือง/แดง',
  'No goals recorded yet.':'ยังไม่มีใครยิงประตู','No minutes recorded yet.':'ยังไม่มีข้อมูลนาทีที่ลงเล่น','No cards recorded yet.':'ยังไม่มีใบเหลือง/แดง',
  'ACTUAL MATCH LINEUP':'รายชื่อที่ลงเล่นจริง','Starting XI':'ตัวจริง','Substitutes':'ตัวสำรอง','Captain':'กัปตัน','Lineup unavailable for this opponent.':'ไม่มีรายชื่อของทีมนี้',
  'Lineup match':'นัดที่ดูรายชื่อ','No completed match lineup available':'ยังไม่มีรายชื่อของนัดที่แข่งแล้ว','Player list not available yet':'ยังไม่มีรายชื่อผู้เล่น',
@@ -144,5 +144,15 @@ export const th:Record<string,string>={
  // Multi-competition
  'Loading {season}…':'กำลังโหลดฤดูกาล {season}…','If this does not finish, no official data has been downloaded for this season yet.':'ถ้าโหลดไม่เสร็จ แปลว่ายังไม่ได้ดึงข้อมูลทางการของฤดูกาลนี้',
  'Cup competition: no league table. Results by round are on the right.':'รายการถ้วยไม่มีตารางคะแนน ดูผลแต่ละรอบได้ทางขวา','Filter competition':'กรองรายการแข่ง','All competitions':'ทุกรายการ',
+'Thai League 1':'ไทยลีก 1','Thai League 3':'ไทยลีก 3','FA Cup':'เอฟเอคัพ','League Cup':'ลีกคัพ',
+'Official totals for {club} in every competition this season.':'สถิติทางการกับ{club} ทุกรายการในฤดูกาลนี้',
+'This season by competition':'ฤดูกาลนี้แยกตามรายการ','Other seasons and clubs':'ฤดูกาลและทีมอื่น','Match log':'บันทึกรายนัด',
+'Role':'บทบาท','Came on {m}′':'ลงเป็นตัวสำรอง {m}′','Unused substitute':'สำรองไม่ได้ลง','On the bench':'มีชื่อเป็นตัวสำรอง',
+'Show all {n} matches':'ดูทั้งหมด {n} นัด','Show fewer':'ย่อ','Loading career…':'กำลังโหลดประวัติ…',
+'No other season or club in the official data.':'ไม่มีฤดูกาลหรือทีมอื่นในข้อมูลทางการ',
+'From official team sheets and match reports.':'จากใบรายชื่อและรายงานแมตช์ทางการ',
+'No official team sheet lists this player for {club} this season.':'ยังไม่มีใบรายชื่อทางการที่มีชื่อผู้เล่นคนนี้กับ{club} ในฤดูกาลนี้',
+'League only':'เฉพาะลีก',
+
  '{n} teams':'{n} ทีม',
 };

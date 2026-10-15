@@ -1,0 +1,21 @@
+.pc-block{margin-top:22px}
+.pc-block h2{font-size:15px;margin:0 0 10px}
+.pc-scroll{overflow-x:auto;border:1px solid var(--gm-line,#e3e8ef);border-radius:10px;background:var(--gm-surface,#fff)}
+.pc-table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.pc-table th,.pc-table td{padding:9px 12px;border-bottom:1px solid var(--gm-line,#eef1f5);text-align:right;white-space:nowrap}
+.pc-table thead th{font-size:11px;font-weight:600;color:var(--gm-muted,#64748b);background:var(--gm-table-header,#f6f8fb)}
+.pc-table th:first-child,.pc-table td:first-child,.pc-log td:nth-child(2){text-align:left}
+.pc-table tbody th{font-weight:600}
+.pc-table small{display:block;font-weight:400;font-size:11px;color:var(--gm-muted,#64748b);margin-top:2px}
+.pc-table tbody tr:last-child>*{border-bottom:0}
+.pc-total>*{background:var(--gm-table-header,#f6f8fb);font-weight:700}
+.pc-score{display:inline-block;min-width:44px;text-align:center;padding:2px 8px;border-radius:6px;font-weight:700;background:var(--gm-raised,#eef1f5)}
+.pc-score[data-result=W]{background:color-mix(in srgb,var(--gm-success,#17663a) 16%,transparent);color:var(--gm-success,#17663a)}.pc-score[data-result=L]{background:color-mix(in srgb,var(--gm-danger,#9b1c31) 14%,transparent);color:var(--gm-danger,#9b1c31)}
+.pc-note{font-size:12px;color:var(--gm-muted,#64748b);margin:8px 0 0}
+.pc-more{margin-top:10px;background:none;border:1px solid var(--gm-line,#e3e8ef);border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer;color:inherit}
+@media (max-width:600px){.pc-table th,.pc-table td{padding:8px 8px;font-size:12px}}
+/* The opponent dossier keeps its one-page overview (scaled to width) and scrolls into the career below. */
+.tp-profile-shell .opponent-dossier{flex:none;overflow:visible;min-height:auto}
+.or-page:has(.tp-profile-shell) .tp-profile-shell{overflow:auto}
+.pc-after{padding:0 4px 24px;max-width:1000px}
+.pc-after .pc-block:first-child{margin-top:8px}

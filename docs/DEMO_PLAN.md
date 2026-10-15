@@ -53,6 +53,16 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 15 Oct (evening) — **One player across competitions and seasons.** Pipeline post-pass (`scripts/tl-sync/people.mjs`)
+  joins squad rows on the official person id (consistent across every competition and season: 4,698 people) and
+  links players rebuilt from team sheets only on clear evidence (same full name, or same birth date + a shared name);
+  otherwise they stay separate. Output: `personKey` + `seasonTotals` (club's season in all competitions) on squad rows,
+  person index in `data/public/people-NN.json` (32 small files). Starting-list birth dates are now kept in line-ups
+  (cached sheets get them on the next update without re-reading match reports). App: profile shows this season by
+  competition, other seasons/clubs and an official match log; squad table and opposition key players use all
+  competitions by default. Cross-check: match log vs official per-competition apps/starts agree for 7,801/7,836
+  2026/27 squad rows (the rest are official-data inconsistencies). Profile header no longer hard-codes T2 2026/27.
+
 - 15 Oct (09:43 run) — **Data complete for the demo:** 1,722/1,723 finished matches with official line-ups, 1,716 with
   goals/cards/substitutions (10 competitions, 2 seasons). Only League Cup 39069 is missing (official sheet lists two
   players as #55). QA at 1440/1180/390 in EN and TH: no console errors; fixed the phone Matchday filter overflow,

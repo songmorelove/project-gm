@@ -4,13 +4,15 @@ export function observeProfileCanvasFit(box, content, {
   Observer = globalThis.ResizeObserver,
   requestFrame = callback => requestAnimationFrame(callback),
   cancelFrame = id => cancelAnimationFrame(id),
+  // Width only: the profile scrolls with sections below it instead of shrinking to one screen.
+  widthOnly = false,
 } = {}) {
   let frame = null, disposed = false;
   content.style.width = '1000px';
   const fit = () => {
     frame = null;
     if (disposed || box.clientWidth <= 8 || box.clientHeight <= 8 || content.scrollHeight <= 0) return;
-    const next = String(Math.max(.1, Math.min(1, (box.clientWidth - 8) / 1000, (box.clientHeight - 8) / content.scrollHeight)));
+    const next = String(Math.max(.1, Math.min(1, (box.clientWidth - 8) / 1000, widthOnly ? 1 : (box.clientHeight - 8) / content.scrollHeight)));
     if (content.style.zoom !== next) content.style.zoom = next;
   };
   const observer = new Observer(() => {

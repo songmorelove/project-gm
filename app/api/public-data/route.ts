@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 // Published official data (data/public), read-only. Only the pipeline's own file names are served.
 export const dynamic = "force-dynamic";
-const ALLOWED = /^(index|thaileague-\d{1,6}(-lineups)?)\.json$/;
+const ALLOWED = /^(index|thaileague-\d{1,6}(-lineups)?|people-\d{2})\.json$/;
 
 export async function GET(request: NextRequest) {
   const file = request.nextUrl.searchParams.get("file") ?? "";

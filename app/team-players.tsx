@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {ArrowLeft,Search,X} from 'lucide-react';
-import {filterTeamPlayers,getTeamPlayer,teamPlayerUrl,type TeamPlayer} from '@/application/team-players';
+import {filterTeamPlayers,getTeamPlayer,teamPlayerUrl,withScope,type StatScope,type TeamPlayer} from '@/application/team-players';
 import './team-players.css';
 import {OpponentPlayerProfile} from './opponent-player-profile';
 import {useI18n} from './i18n';
@@ -28,12 +28,16 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const {t,personName}=useI18n();
  const [query,setQuery]=useState(''),[position,setPosition]=useState('All'),[sort,setSort]=useState('number');
  const scroll=useRef<HTMLDivElement>(null);
- const rows=filterTeamPlayers(players,query,position,sort);
- useEffect(()=>{scroll.current?.scrollTo({top:0})},[query,position,sort]);
+ // Season in every competition (league + cups) when the club played more than one; otherwise this competition.
+ const multi=players.some(p=>p.seasonCompetitions.length>1);
+ const [scope,setScope]=useState<StatScope>('all');
+ const rows=filterTeamPlayers(withScope(players,multi?scope:'competition'),query,position,sort);
+ useEffect(()=>{scroll.current?.scrollTo({top:0})},[query,position,sort,scope]);
  return <><article className="to-panel tp-panel" aria-label="Team players" style={reference!==null?{display:'none'}:undefined}>
   <header><h2>{t('Players')} <small aria-live="polite">{rows.length===players.length?players.length:rows.length+' / '+players.length}</small></h2>
    <div className="tp-controls"><label className="tp-search"><Search size={16}/><input aria-label="Search team players" placeholder={t('Name or number')} value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear player search" onClick={()=>setQuery('')}><X size={14}/></button>}</label>
     <select aria-label="Player position" value={position} onChange={e=>setPosition(e.target.value)}><option value="All">{t('All positions')}</option>{['GK','DF','MF','FW'].map(p=><option key={p}>{p}</option>)}</select>
+    {multi&&<select aria-label="Stats scope" value={scope} onChange={e=>setScope(e.target.value as StatScope)}><option value="all">{t('All competitions')}</option><option value="competition">{t('League only')}</option></select>}
     <select aria-label="Sort players" value={sort} onChange={e=>setSort(e.target.value)}><option value="number">{t('Shirt number')}</option><option value="name">{t('Player name')}</option><option value="appearances">{t('Most appearances')}</option><option value="minutes">{t('Most minutes')}</option><option value="goals">{t('Most goals')}</option><option value="assists">{t('Most assists')}</option></select>
    </div>
   </header>

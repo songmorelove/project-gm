@@ -14,6 +14,8 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readStartingList } from './starting-list.mjs';
+import { buildPeople } from './people.mjs';
+import { personShard, PERSON_SHARDS } from '../../application/person-shard.mjs';
 import { readMatchEvents } from './match-events.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
@@ -220,7 +222,8 @@ export function squadsFromLineups(dataset, lineups) {
       const events = r.eventsAvailable ? r.events.filter(e => e.side === side) : [];
       for (const p of r.lineups[side]) {
         const key = `${p.number}|${[...words(p.name)].sort().join(' ')}`;
-        const row = people.get(key) ?? { number: p.number, name: p.name, position: p.position, starts: 0, apps: 0, minutes: 0, goals: 0, yellow: 0, red: 0 };
+        const row = people.get(key) ?? { number: p.number, name: p.name, position: p.position, dob: null, starts: 0, apps: 0, minutes: 0, goals: 0, yellow: 0, red: 0 };
+        row.dob ??= p.dateOfBirth ?? null;
         if (p.starter) row.starts++;
         if (r.eventsAvailable) {
           const off = events.find(e => e.type === 'substitution' && e.out === p.number);
@@ -245,7 +248,7 @@ export function squadsFromLineups(dataset, lineups) {
       return {
         providerPersonId: null, teamId: team.id, team: team.name, shirtNumber: row.number, name: displayName(row.name), nameTh: null, shirtName: null,
         position: ['GK', 'DF', 'MF', 'FW'].includes(row.position) ? row.position : null, nationality: null, nationalityCode: null,
-        dateOfBirth: null, heightCm: null, photo: null,
+        dateOfBirth: row.dob, heightCm: null, photo: null,
         stats: { appearances: allEvents ? row.apps : null, starts: allLineups ? row.starts : null, subIn: null, subOut: null, unusedSub: null,
           minutes: allEvents ? row.minutes : null, goals: allEvents ? row.goals : null, assists: null, penaltyGoals: null, ownGoals: null,
           yellowCards: allEvents ? row.yellow : null, redCards: allEvents ? row.red : null, cleanSheets: null, goalsAgainst: null },
@@ -258,6 +261,24 @@ export function squadsFromLineups(dataset, lineups) {
 
 // Bump when the starting-list or match-report reader changes, so cached reads are redone.
 export const READER_VERSION = 3;
+
+/**
+ * Line-ups read before birth dates were kept get them from the same starting list (text only, quick).
+ * The sheet must list exactly the same shirt numbers; otherwise the earlier read is kept unchanged.
+ */
+async function withBirthDates(report, bytes) {
+  const players = [...report.lineups.home, ...report.lineups.away];
+  if (players.every(p => 'dateOfBirth' in p)) return report;
+  let sheet;
+  try { sheet = await readStartingList(bytes); } catch { return report; }
+  const fill = (list, team) => {
+    const all = [...team.starters, ...team.substitutes];
+    if (all.length !== list.length || !list.every(p => all.some(q => q.number === p.number))) return null;
+    return list.map(p => ({ ...p, dateOfBirth: all.find(q => q.number === p.number).dateOfBirth ?? null }));
+  };
+  const home = fill(report.lineups.home, sheet.teams[0]), away = fill(report.lineups.away, sheet.teams[1]);
+  return home && away ? { ...report, lineups: { home, away } } : report;
+}
 
 export async function buildLineups(pdfDir, dataset, seasonLabel, previous = {}) {
   const out = {}, problems = [];
@@ -275,7 +296,7 @@ export async function buildLineups(pdfDir, dataset, seasonLabel, previous = {}) 
     if (before?.lineage?.readerVersion === READER_VERSION && !before.eventsProblem && before.lineage.sha256 === sha256(bytes) &&
         (before.lineage.matchReport?.sha256 ?? null) === (reportBytes ? sha256(reportBytes) : null) &&
         before.date === m.date && before.home === m.home && before.away === m.away && before.homeScore === m.homeScore && before.awayScore === m.awayScore) {
-      out[m.providerMatchId] = before;
+      out[m.providerMatchId] = await withBirthDates(before, bytes);
       if (before.eventsProblem) problems.push(`${m.providerMatchId}: match report not used (${before.eventsProblem})`);
       continue;
     }
@@ -289,7 +310,7 @@ export async function buildLineups(pdfDir, dataset, seasonLabel, previous = {}) 
       problems.push(`${m.providerMatchId}: sheet does not match fixture`); continue;
     }
     const players = t => [...t.starters.map(p => ({ ...p, starter: true })), ...t.substitutes.map(p => ({ ...p, starter: false }))]
-      .map(p => ({ number: p.number, name: p.name, position: p.position, starter: p.starter, captain: p.captain }));
+      .map(p => ({ number: p.number, name: p.name, position: p.position, starter: p.starter, captain: p.captain, dateOfBirth: p.dateOfBirth ?? null }));
     out[m.providerMatchId] = {
       season: seasonLabel, tournament: m.tournament, sourceMatchNumber: sheet.matchNumber, date: m.date,
       kickoff: /^\d{2}:\d{2}$/.test(m.kickoffAsDisplayed) ? m.kickoffAsDisplayed : null, venue: m.venue,
@@ -372,6 +393,19 @@ async function main() {
         finished: dataset.matches.filter(m => m.eventStatus === 'FINISHED').length, teams: dataset.teams.length,
         players: Object.values(dataset.squads).flat().length, checks: dataset.checks, sources: dataset.sources });
     }
+  }
+  // One identity per player across every competition and season: personKey + season totals on squad rows,
+  // and the person index in small files (data/public/people-NN.json).
+  if (!args.tournament && !args.season) {
+    const files = index.map(e => join(ROOT, 'data', 'public', e.file));
+    const datasets = files.map(f => JSON.parse(readFileSync(f, 'utf8')));
+    const people = buildPeople(datasets);
+    datasets.forEach((d, i) => writeFileSync(files[i], JSON.stringify(d) + '\n'));
+    const shards = Array.from({ length: PERSON_SHARDS }, () => ({}));
+    for (const p of people) shards[Number(personShard(p.key).match(/\d+/)[0])][p.key] = p;
+    shards.forEach((s, i) => writeFileSync(join(ROOT, 'data', 'public', `people-${String(i).padStart(2, '0')}.json`), JSON.stringify(s) + '\n'));
+    const linked = people.filter(p => p.personId !== null).length;
+    console.log(`  Players: ${people.length} people across ${index.length} competitions (${linked} with an official person id)`);
   }
   if (!args.tournament) writeFileSync(indexFile,
     JSON.stringify({ generatedAt: new Date().toISOString(), season: Number(seasons[0]), seasons: seasons.map(Number), datasets: index }, null, 1) + '\n');
