@@ -61,6 +61,19 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   (weakness / danger / watch, computed from official reports and silent below 3 read matches), a 0–90′ goal timing
   chart with the median first change, a side-by-side league comparison, and the hero shows the countdown and
   official kick-off. Hero kick-off rule: official HH:MM listing shown, otherwise "to be confirmed".
+- 16 Oct — **A3 FM24/FM26-inspired layout, step 1** (mockups approved by Film 15 Oct). Shell: red club bar
+  (club, league · season, "Change club or season", official-data freshness linking to Data status, language,
+  settings) over a white section bar; the side rail is gone on laptop/tablet; phone keeps the red compact bar and
+  bottom tabs (Home · Squad · Opponent · Matchday · More). New **Home** page (`/home`, FM26 "Portal"): "What you
+  need to know today" built only from published data (data update and check counts, next opponent's latest result
+  with scorers, our latest result, fixtures in the next 21 days, official checks that disagree) beside the next
+  match, a 5-row league table window, last-5 form and upcoming fixtures. **Squad** (FM24): table is the default,
+  sortable headers (sort remembered per viewer), position colour strip, age, last-5 involvement squares from the
+  official team sheets (started / came on / unused / not in the matchday squad), minutes-share bar, and a
+  selected-player side panel (season numbers, last 5 matches, earlier seasons from the person index, "Open full
+  profile"); cards stay as the alternative view. **Opposition**: form chips and the head coach from the latest
+  official team sheet in the hero; most-used starters shown on a pitch by registered position, labelled "not a
+  predicted formation". Next: Matchday, Tactics, Profile, Data status and Plan in the same style.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).

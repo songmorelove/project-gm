@@ -1,6 +1,6 @@
 // UX-002: a single product map for desktop, mobile and route ownership.
 export const productModules = [
- {id:'home',label:'Home',href:'/home',dev:true},
+ {id:'home',label:'Home',href:'/home'},
  {id:'squad',label:'Squad',href:'/#squad'},
  {id:'tactics',label:'Tactics',href:'/tactics'},
  {id:'opposition',label:'Opposition Report',href:'/#opposition'},
@@ -21,6 +21,7 @@ export type ProductModuleId=typeof productModules[number]['id'];
 type NavigationGroup={label:string;/** Short label for the phone tab bar. */short?:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
 // Presentation navigation only: parked URLs, permissions and domain data stay unchanged.
 export const navigationGroups:readonly NavigationGroup[]=[
+ {label:'Home',primary:'home',members:['home']},
  {label:'Squad',primary:'squad',members:['squad']},
  {label:'Tactics',primary:'tactics',members:['tactics']},
  {label:'Opposition Report',short:'Opponent',primary:'opposition',members:['opposition']},
@@ -29,7 +30,6 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'90-day plan',primary:'plan',members:['plan']},
 ];
 const parkedNavigationGroups:readonly NavigationGroup[]=[
- {label:'Home',primary:'home',members:['home']},
  {label:'Recruitment',primary:'recruitment',members:['planner','scouting','recruitment']},
  {label:'Performance',primary:'training',members:['training','medical','development']},
  {label:'Club',primary:'staff',members:['staff','finances']},

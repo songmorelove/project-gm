@@ -13,7 +13,7 @@ export type IndexEntry = {
   id: number; season: number; seasonLabel: string | null; kind: CompetitionKind; name: string | null; nameTh: string | null;
   file: string; lineupsFile: string | null; latestResultDate: string | null; matches: number; finished: number; teams: number; players: number;
 };
-export type SeasonData = { seasonLabel: string; competitions: PublicDataset[]; lineups: Record<string, unknown>[] };
+export type SeasonData = { seasonLabel: string; competitions: PublicDataset[]; lineups: Record<string, unknown>[]; /** When the published data was built (index.json). */ generatedAt?: string | null };
 
 const bundled = t2 as unknown as PublicDataset;
 let state: SeasonData = { seasonLabel: '2026/27', competitions: [bundled], lineups: [] };

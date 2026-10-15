@@ -7,7 +7,8 @@
 import {useMemo} from 'react';
 import {archivedMatchReports} from '../application/match-report';
 import {opponentPatterns,median} from '../application/opponent-patterns';
-import {leagueOf} from '../application/football-store';
+import {leagueOf,seasonData} from '../application/football-store';
+import type {TeamMatch} from '../application/team-overview';
 import {withScope,type TeamPlayer} from '../application/team-players';
 import {tr,teamTr,personTr} from './i18n';
 
@@ -89,4 +90,26 @@ export function TaleOfTheTape({mainClub,opponent}:{mainClub:string;opponent:stri
   </div>)}
   <p className="or-tape-note">{tr('#{a} vs #{b} in the table · {n} matches each',{a:a.rank??'—',b:b.rank??'—',n:a.played===b.played?String(a.played):`${a.played}/${b.played}`})}</p>
  </article>;
+}
+
+/** Last results as W/D/L chips, oldest → newest (the list arrives latest first). */
+export function FormChips({matches,club}:{matches:TeamMatch[];club:string}){
+ if(!matches.length)return null;
+ const rows=[...matches].reverse().map(m=>{const home=m.home===club,f=(home?m.homeScore:m.awayScore)??0,a=(home?m.awayScore:m.homeScore)??0;
+  return {key:m.fixtureKey??`${m.date}-${m.home}`,r:f>a?'W':f<a?'L':'D',label:`${teamTr(home?m.away:m.home)} ${f}–${a}`};});
+ return <span className="or-form-chips" role="img" aria-label={tr('Form')+': '+rows.map(x=>x.label).join(', ')}>{rows.map(x=><i key={x.key} data-result={x.r} title={x.label}>{tr(x.r==='W'?'W':x.r==='L'?'L':'D')}</i>)}</span>;
+}
+
+const titleCase=(n:string)=>/[a-z]/.test(n)?n:n.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,c=>c.toUpperCase());
+/** The head coach printed on the club's most recent official team sheet this season, or null. */
+export function headCoachOf(club:string):{name:string;date:string}|null{
+ const key=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
+ let best:{name:string;date:string}|null=null;
+ for(const file of seasonData().lineups??[])for(const v of Object.values(file)){
+  const r=v as {date:string;home:string;away:string;headCoaches?:{home?:string|null;away?:string|null}};
+  const side=key(r.home)===key(club)?'home':key(r.away)===key(club)?'away':null;
+  const name=side?r.headCoaches?.[side]:null;
+  if(name&&(!best||r.date>best.date))best={name:titleCase(name),date:r.date};
+ }
+ return best;
 }

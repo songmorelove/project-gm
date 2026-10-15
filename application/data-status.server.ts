@@ -57,7 +57,8 @@ function withMatchReports(d: DatasetStatus, root: string): DatasetStatus {
   ] };
 }
 
-export type PipelineSummary = { competitions: number; finished: number; players: number; lineups: number; withEvents: number; checks: number; checksPassed: number; latestResultDate: string | null };
+export type PipelineSummary = { competitions: number; finished: number; players: number; lineups: number; withEvents: number; checks: number; checksPassed: number; latestResultDate: string | null;
+  generatedAt?: string | null; issues?: { competition: string | null; competitionTh: string | null; name: string; detail: string }[] };
 /** Headline numbers for what the pipeline already does (used by the 90-day plan page). */
 export function loadPipelineSummary(root = process.cwd()): PipelineSummary {
   const status = loadDataStatus(root);
@@ -70,5 +71,7 @@ export function loadPipelineSummary(root = process.cwd()): PipelineSummary {
     lineups: reports.length, withEvents: reports.filter(r => r.eventsAvailable).length,
     checks: checks.length, checksPassed: checks.filter(c => c.ok).length,
     latestResultDate: status.datasets.map(d => d.latestResultDate).filter((d): d is string => Boolean(d)).sort().at(-1) ?? null,
+    generatedAt: status.generatedAt,
+    issues: status.datasets.flatMap(d => d.checks.filter(c => !c.ok).map(c => ({ competition: d.name, competitionTh: d.nameTh, name: c.name, detail: c.detail }))),
   };
 }

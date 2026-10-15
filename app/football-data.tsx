@@ -16,11 +16,11 @@ const get=async<T,>(file:string):Promise<T>=>{
 };
 
 export async function loadSeason(seasonLabel:string){
- const index=await get<{datasets:IndexEntry[]}>('index.json');
+ const index=await get<{generatedAt?:string;datasets:IndexEntry[]}>('index.json');
  const entries=index.datasets.filter(d=>d.seasonLabel===seasonLabel||(!d.seasonLabel&&seasonLabel==='2026/27'));
  const competitions=await Promise.all(entries.map(d=>get<PublicDataset>(d.file)));
  const lineups=await Promise.all(entries.filter(d=>d.lineupsFile).map(d=>get<Record<string,unknown>>(d.lineupsFile!).catch(()=>({}))));
- return {competitions,lineups};
+ return {competitions,lineups,generatedAt:index.generatedAt??null};
 }
 
 export function FootballDataProvider({children}:{children:ReactNode}){
@@ -29,11 +29,11 @@ export function FootballDataProvider({children}:{children:ReactNode}){
  const [version,setVersion]=useState(dataVersion());
  useEffect(()=>{
   let live=true;
-  loadSeason(season).then(({competitions,lineups})=>{
+  loadSeason(season).then(({competitions,lineups,generatedAt})=>{
    if(!live||!competitions.length)return;
    const squads:SquadEntry[]=competitions.flatMap(d=>Object.values(d.squads).flat());
    setArchive(buildArchive(lineups,squads));
-   setSeasonData({seasonLabel:season,competitions,lineups});
+   setSeasonData({seasonLabel:season,competitions,lineups,generatedAt});
    setVersion(dataVersion());
   }).catch(()=>{/* keep the bundled Thai League 2 data */});
   return()=>{live=false;};

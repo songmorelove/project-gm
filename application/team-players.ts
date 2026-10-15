@@ -45,8 +45,8 @@ export type StatScope='competition'|'all';
 export function withScope(players:TeamPlayer[],scope:StatScope):TeamPlayer[]{
  return scope==='all'?players.map(p=>p.seasonTotals?{...p,stats:{...p.stats,...p.seasonTotals}}:p):players;
 }
-export type TeamPlayerSort='number'|'name'|'appearances'|'minutes'|'goals'|'assists';
-const statSort:Partial<Record<TeamPlayerSort,keyof PublicStats>>={appearances:'appearances',minutes:'minutes',goals:'goals',assists:'assists'};
+export type TeamPlayerSort='number'|'name'|'appearances'|'starts'|'minutes'|'goals'|'assists'|'yellowCards';
+const statSort:Partial<Record<TeamPlayerSort,keyof PublicStats>>={appearances:'appearances',starts:'starts',minutes:'minutes',goals:'goals',assists:'assists',yellowCards:'yellowCards'};
 export function filterTeamPlayers(players:TeamPlayer[],query:string,position:string,sort:string){
  const q=query.trim().normalize('NFC').toLocaleLowerCase();
  const byNumber=(a:TeamPlayer,b:TeamPlayer)=>(a.shirtNumber??999)-(b.shirtNumber??999)||a.name.localeCompare(b.name);

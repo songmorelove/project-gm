@@ -19,6 +19,9 @@ import {AppearanceSettings} from './appearance-settings';
 import {WorkspaceSkipLink} from './workspace-skip-link';
 import {observeWorkspaceLocation} from '@/application/workspace-location';
 import {PublicFootballProvider,PublicClubSwitcher,usePublicFootballContext} from './public-football-context';
+import {seasonData,leagueOf,competitionShort} from '@/application/football-store';
+import {displayLocale} from '@/application/display-locale.mjs';
+import {Check as CheckIcon} from 'lucide-react';
 import crestManifest from '@/data-staging/thai-league-2/2026-27/club-crests.json';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
 import './product-theme.css';
@@ -62,12 +65,14 @@ export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:Cl
 }
 function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  const viewing=usePublicFootballContext();
- const {t,teamName}=useI18n();
+ const {t:tr,teamName,locale}=useI18n();
+ // 'Home' already means the home side (เหย้า) in the dictionary; the section name gets its own key.
+ const t=((k:string,v?:Record<string,string|number>)=>k==='Home'&&locale!=='en'?tr('Home (section)'):tr(k,v)) as typeof tr;
  const [location,setLocation]=useState(''),[open,setOpen]=useState(false),[signingOut,setSigningOut]=useState(false),[accountError,setAccountError]=useState('');
  useEffect(()=>observeWorkspaceLocation(value=>{setLocation(value);setOpen(false);}),[]);
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
- const publicPage=['squad','tactics','opposition','schedule','competitions','data','plan'].includes(current);
+ const publicPage=['home','squad','tactics','opposition','schedule','competitions','data','plan'].includes(current);
  const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??'Choose a club':'Loading club…':workspace.clubName;
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
  const displayedBadge=publicPage&&viewing?crestManifest.clubs.find(club=>club.name===displayedClub)?.src:workspace.badgeUrl;
@@ -76,13 +81,25 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={()=>setOpen(false)} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
  const crest=displayedBadge?<Image className="gm-team-crest" src={displayedBadge} alt={displayedClub+' crest'} width={40} height={44} unoptimized/>:<span className="gm-team-crest-fallback">{displayedClub.slice(0,2)}</span>;
  const content=<><div className="gm-brand">{crest}<div>{teamName(displayedClub)}<small>PROJECT GM</small></div></div>{publicPage?<PublicClubSwitcher/>:<ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/>} {navigation}{isDemoWorkspace(workspace)?<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>{t('Demo · official public data')}</p><LanguageSwitch/><AppearanceSettings/></div>:<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>Signed-in workspace user</p><LanguageSwitch/>{publicPage&&<details className="gm-account-workspaces"><summary>Account workspace</summary><ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/></details>}<AppearanceSettings/><button disabled={signingOut} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setSigningOut(true);setAccountError('');try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setAccountError('Sign out failed. Try again.');setSigningOut(false);}}}>Log Out</button>{accountError&&<p role="alert">{accountError}</p>}</div>}</>;
+ // FM-style club bar (desktop): club identity, viewing context, data freshness, language and settings.
+ const viewedLeague=publicPage&&viewing?.ready&&viewing.selection.club?leagueOf(viewing.selection.club.name):null;
+ const built=seasonData().generatedAt;
+ const builtAt=built?new Date(built):null;
+ const fresh=builtAt&&!Number.isNaN(builtAt.getTime())?{day:new Intl.DateTimeFormat(displayLocale(),{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}).format(builtAt),time:new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(builtAt)}:null;
+ const clubBar=<header className="gm-clubbar">{crest}<div className="gm-clubbar-id"><strong>{teamName(displayedClub)}</strong><small>{[viewedLeague?t(competitionShort(viewedLeague)):null,displayedSeason].filter(Boolean).join(' · ')}</small></div>
+  {publicPage&&<details className="gm-clubbar-context"><summary>{t('Change club or season')}</summary><div><PublicClubSwitcher/></div></details>}
+  {fresh&&<a className="gm-clubbar-fresh" href="/data-status"><CheckIcon size={18} aria-hidden/><span><small>{fresh.day}</small><strong>{t('Official data {time}',{time:fresh.time})}</strong></span></a>}
+  <div className="gm-clubbar-tools"><LanguageSwitch/><AppearanceSettings/></div></header>;
+ const topNav=<nav className="gm-topnav" aria-label="Main sections">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon size={18} aria-hidden/><span>{t(g.label)}</span></a>;})}</nav>;
  return <WorkspaceContext.Provider value={workspace}><div className="gm-shell gm-product-shell">
+ {clubBar}{topNav}
  {['squad','planner','tactics'].includes(current)&&<TabletOrientationHint/>}
  <aside className="gm-sidebar"><button ref={railTrigger} className="gm-rail-expand gm-crest-trigger" aria-expanded={open} aria-haspopup="dialog" aria-label="Expand navigation" title="Expand navigation" onClick={()=>setOpen(true)}>{crest}</button>{content}<NavigationScrollHint/></aside>
- <header className="gm-mobile-bar"><Sheet open={open} onOpenChange={setOpen}><SheetTrigger ref={navTrigger} className="gm-crest-trigger" title="Open navigation" aria-label="Open navigation"><MenuIcon size={18} aria-hidden/>{crest}</SheetTrigger><SheetContent side="left" className="gm-mobile-drawer" onCloseAutoFocus={event=>{event.preventDefault();(railTrigger.current?.getBoundingClientRect().width?railTrigger.current:navTrigger.current)?.focus();}}><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}<NavigationScrollHint/></SheetContent></Sheet><div className="gm-mobile-identity"><div><strong>{teamName(displayedClub)}</strong><small>PROJECT GM · {displayedSeason}</small></div></div><div id="workspace-top-controls"/></header>
- <nav className="gm-tabbar" aria-label="Main sections">{navigationGroups.slice(0,4).map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon aria-hidden/><span>{t(g.short??g.label)}</span></a>;})}<button type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)}><MenuIcon aria-hidden/><span>{t('More')}</span></button></nav>
+ <header className="gm-mobile-bar"><Sheet open={open} onOpenChange={setOpen}><SheetTrigger ref={navTrigger} className="gm-crest-trigger" title="Open navigation" aria-label="Open navigation"><MenuIcon size={18} aria-hidden/>{crest}</SheetTrigger><SheetContent side="left" className="gm-mobile-drawer" onCloseAutoFocus={event=>{event.preventDefault();(railTrigger.current?.getBoundingClientRect().width?railTrigger.current:navTrigger.current)?.focus();}}><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}<NavigationScrollHint/></SheetContent></Sheet><div className="gm-mobile-identity"><div><strong>{teamName(displayedClub)}</strong><small>{[viewedLeague?t(competitionShort(viewedLeague)):'PROJECT GM',displayedSeason].join(' · ')}</small></div></div><div id="workspace-top-controls"/></header>
+ <nav className="gm-tabbar" aria-label="Main sections">{navigationGroups.filter(g=>TAB_BAR.includes(g.primary)).map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon aria-hidden/><span>{t(g.short??g.label)}</span></a>;})}<button type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)}><MenuIcon aria-hidden/><span>{t('More')}</span></button></nav>
  <WorkspaceSkipLink/><div className="gm-content" id="gm-main-content" tabIndex={-1}>{group.members.length>1&&group.primary!=='schedule'&&<div className="gm-schedule-context"><p>{group.label}</p><nav aria-label={`${group.label} sections`}>{group.members.map(id=>{const m=productModules.find(m=>m.id===id)!;return <a key={id} href={m.href} aria-current={current===id?'page':undefined}>{id==='recruitment'?'Pipeline':m.label}{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav></div>}{current==='schedule'&&!usesMatchdayHubNavigation(location)&&<ScheduleNavigation location={location}/>} {children}</div></div></WorkspaceContext.Provider>;
 }
+const TAB_BAR:readonly string[]=['home','squad','opposition','schedule'];
 export function ScheduleNavigation({location}:{location:string}){
  const match=location.startsWith('/matches/'),opponent=location.startsWith('/opponents');
  return <div className="gm-schedule-context"><p>Schedule{match?' / Match Centre':opponent?' / Opponent Intelligence':''}</p><nav aria-label="Schedule views"><a href="/#calendar" aria-current={location.includes('#calendar')?'page':undefined}>Calendar</a><a href="/#fixtures" aria-current={location.includes('#fixtures')?'page':undefined}>Fixtures</a><a href="/schedule/match-reports" aria-current={location.startsWith('/schedule/match-reports')?'page':undefined}>Match Reports <small className="dev-badge">DEV</small></a></nav></div>;

@@ -131,3 +131,20 @@
  .or-opponent{text-align:center}
  .gm-product-shell .or-rank{font-size:12px}
 }
+
+/* A3 (FM "Next Opposition"): form chips and coach in the hero, most-used starters on a pitch. */
+.or-form-chips{display:flex;gap:4px;margin-top:8px}
+.or-form-chips i{font-style:normal;width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:var(--gm-draw)}
+.or-form-chips i[data-result=W]{background:var(--gm-success)}.or-form-chips i[data-result=L]{background:var(--gm-loss)}
+.or-coach{margin:6px 0 0;font-size:13px;color:var(--gm-muted)}.or-coach b{color:var(--gm-text);font-weight:600}
+.or-pitch{position:relative;display:flex;flex-direction:column;justify-content:space-around;gap:10px;min-height:300px;padding:16px 8px;border-radius:12px;
+ background:repeating-linear-gradient(180deg,#2E7D4F 0 36px,#2A7449 36px 72px);border:2px solid #24643F;overflow:hidden}
+.or-pitch::before{content:"";position:absolute;left:8%;right:8%;top:50%;border-top:2px solid rgba(255,255,255,.35)}
+.or-pitch::after{content:"";position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+.or-pitch-line{position:relative;z-index:1;display:flex;justify-content:space-evenly;gap:6px}
+.or-pitch-player{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;max-width:90px;color:#fff;text-align:center}
+.or-pitch-player b{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;color:#0F2239;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.or-pitch-player[data-position=GK] b{background:#F2C14E}
+.or-pitch-player>span{font-size:12px;font-weight:600;line-height:1.2;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.or-pitch-player small{font-size:11px;color:#D6F0DF}
+.or-pitch-note{margin:8px 0 0;font-size:12px;color:var(--gm-muted)}
