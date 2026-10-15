@@ -19,3 +19,10 @@
 .or-page:has(.tp-profile-shell) .tp-profile-shell{overflow:auto}
 .pc-after{padding:0 4px 24px;max-width:1000px}
 .pc-after .pc-block:first-child{margin-top:8px}
+/* Phone: the dossier becomes one readable column instead of a scaled-down page. */
+@media(max-width:760px){
+ .opponent-dossier .profile-canvas{width:auto!important;min-width:0!important;zoom:1!important;display:flex!important;flex-direction:column;gap:4px}
+ .opponent-dossier .profile-canvas .dossier-season dl{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .opponent-dossier .profile-canvas .dossier-season dd{font-size:26px}
+ .opponent-dossier .profile-canvas .dossier-header h1{font-size:22px}
+}

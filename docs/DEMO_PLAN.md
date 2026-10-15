@@ -53,6 +53,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 15 Oct (night) — **A2 design applied** (chosen from 3 directions on the "Project GM — UI directions" canvas, refined from
+  Sofascore, Hudl/StatsBomb, FotMob, Opta Analyst and Apple Sports references). Light "analyst desk" look: one
+  Thai+Latin family (Anuphan, bundled for offline), navy ink, Police Tero red only for active state and key numbers,
+  16px cards, sentence-case labels. Phone: bottom tab bar (Squad · Tactics · Opponent · Matchday · More), whole-page
+  scroll on Opposition, profile as one readable column. Opposition briefing now opens with three data takeaways
+  (weakness / danger / watch, computed from official reports and silent below 3 read matches), a 0–90′ goal timing
+  chart with the median first change, a side-by-side league comparison, and the hero shows the countdown and
+  official kick-off. Hero kick-off rule: official HH:MM listing shown, otherwise "to be confirmed".
+
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
 
