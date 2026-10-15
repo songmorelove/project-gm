@@ -15,7 +15,6 @@ import './ux-cleanup.css';
 import './ux001.css';
 import {Sheet,SheetContent,SheetTrigger,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import {ThemeProvider} from 'next-themes';
-import {AppearanceSettings} from './appearance-settings';
 import {WorkspaceSkipLink} from './workspace-skip-link';
 import {observeWorkspaceLocation} from '@/application/workspace-location';
 import {PublicFootballProvider,PublicClubSwitcher,usePublicFootballContext} from './public-football-context';
@@ -62,7 +61,7 @@ function NavigationScrollHint(){
 }
 export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  // Theme sits outside the language provider: switching language remounts the page, not the theme script.
- return <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
 }
 function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  const viewing=usePublicFootballContext();
@@ -81,7 +80,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const group=navigationGroupForModule(current);
  const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={()=>setOpen(false)} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
  const crest=displayedBadge?<Image className="gm-team-crest" src={displayedBadge} alt={displayedClub+' crest'} width={40} height={44} unoptimized/>:<span className="gm-team-crest-fallback">{displayedClub.slice(0,2)}</span>;
- const content=<><div className="gm-brand">{crest}<div>{teamName(displayedClub)}<small>PROJECT GM</small></div></div>{publicPage?<PublicClubSwitcher/>:<ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/>} {navigation}{isDemoWorkspace(workspace)?<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>{t('Demo · official public data')}</p><LanguageSwitch/><AppearanceSettings/></div>:<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>Signed-in workspace user</p><LanguageSwitch/>{publicPage&&<details className="gm-account-workspaces"><summary>Account workspace</summary><ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/></details>}<AppearanceSettings/><button disabled={signingOut} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setSigningOut(true);setAccountError('');try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setAccountError('Sign out failed. Try again.');setSigningOut(false);}}}>Log Out</button>{accountError&&<p role="alert">{accountError}</p>}</div>}</>;
+ const content=<><div className="gm-brand">{crest}<div>{teamName(displayedClub)}<small>PROJECT GM</small></div></div>{publicPage?<PublicClubSwitcher/>:<ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/>} {navigation}{isDemoWorkspace(workspace)?<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>{t('Demo · official public data')}</p><LanguageSwitch/></div>:<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>Signed-in workspace user</p><LanguageSwitch/>{publicPage&&<details className="gm-account-workspaces"><summary>Account workspace</summary><ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/></details>}<button disabled={signingOut} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setSigningOut(true);setAccountError('');try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setAccountError('Sign out failed. Try again.');setSigningOut(false);}}}>Log Out</button>{accountError&&<p role="alert">{accountError}</p>}</div>}</>;
  // FM-style club bar (desktop): club identity, viewing context, data freshness, language and settings.
  const viewedLeague=publicPage&&viewing?.ready&&viewing.selection.club?leagueOf(viewing.selection.club.name):null;
  const built=seasonData().generatedAt;
@@ -90,7 +89,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const clubBar=<header className="gm-clubbar">{crest}<div className="gm-clubbar-id"><strong>{teamName(displayedClub)}</strong><small>{[viewedLeague?t(competitionShort(viewedLeague)):null,displayedSeason].filter(Boolean).join(' · ')}</small></div>
   {publicPage&&<details className="gm-clubbar-context"><summary>{t('Change club or season')}</summary><div><PublicClubSwitcher/></div></details>}
   {fresh&&<a className="gm-clubbar-fresh" href="/data-status"><CheckIcon size={18} aria-hidden/><span><small>{fresh.day}</small><strong>{t('Official data {time}',{time:fresh.time})}</strong></span></a>}
-  <div className="gm-clubbar-tools"><LanguageSwitch/><AppearanceSettings/></div></header>;
+  <div className="gm-clubbar-tools"><LanguageSwitch/></div></header>;
  const topNav=<nav className="gm-topnav" aria-label="Main sections">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon size={18} aria-hidden/><span>{t(g.label)}</span></a>;})}</nav>;
  return <WorkspaceContext.Provider value={workspace}><div className="gm-shell gm-product-shell">
  {clubBar}{topNav}

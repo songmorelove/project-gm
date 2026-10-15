@@ -98,3 +98,10 @@
 .gm-product-shell .dossier-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
 .gm-product-shell .dossier-facts li{font-size:13px;font-weight:600;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
 @media(max-width:760px){.gm-product-shell .opponent-dossier .profile-canvas header.dossier-hero{padding:16px;gap:14px}.gm-product-shell .dossier-number{width:56px;height:56px;font-size:26px}.gm-product-shell .opponent-dossier .profile-canvas .dossier-hero h1{font-size:22px}}
+
+/* ---------- Opposition: segmented Next / Explore toggle ---------- */
+.gm-product-shell .or-mode{gap:2px;padding:3px;border-radius:12px;background:var(--gm-raised);border:0;box-shadow:none}
+.gm-product-shell .or-mode button{min-height:38px;padding:0 16px;border-radius:9px;border:0;background:none;color:var(--gm-muted);font-size:14px;font-weight:500;box-shadow:none}
+.gm-product-shell .or-mode button[aria-pressed=true]{background:var(--gm-surface);color:var(--gm-text);font-weight:700;box-shadow:0 1px 2px rgb(15 34 57/.12)}
+.gm-product-shell .or-heading h1{font-size:28px}
+.gm-product-shell.gm-shell .or-heading .or-eyebrow{letter-spacing:0;font-size:13px;font-weight:600;text-transform:none}

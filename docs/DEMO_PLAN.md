@@ -80,6 +80,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Tactics: page title with segmented Line Up / Tactical Board and the source match as context. Player profile:
   FM-style header (shirt number in the position colour, name, position · nationality · age · height) and full
   width; the squad glance strip hides while a profile is open.
+- 16 Oct — **A3 finishing pass.** Dark mode was unreadable on most pages (older stylesheets hard-code light
+  colours in 150+ places), so the app is locked to the light theme for the demo (`forcedTheme="light"`) and the
+  Settings button (theme only) is removed; reversible in `club-workspace.tsx`. Home on tablet/phone now follows the
+  approved mockup: next match first, then "What you need to know today", then table and fixtures. The parked
+  `/opponents` page redirects to the Opposition Report in the public demo. Opposition Next/Explore toggle and
+  heading match the segmented style; Thai eyebrow labels no longer letter-spaced. Full sweep: 11 views × 1440 /
+  1180 / 390 × EN / TH, no horizontal scroll, no console errors.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
