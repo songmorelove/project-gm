@@ -1,5 +1,5 @@
 import type {PublicPlayer,PublicStats} from './public-dataset';
-import {squadOf} from './football-store';
+import {squadOf,allMatches} from './football-store';
 
 /** Presentation row for any club's squad, built from the official public dataset. */
 export type TeamPlayer={
@@ -54,4 +54,30 @@ export function filterTeamPlayers(players:TeamPlayer[],query:string,position:str
  return players.filter(p=>(position==='All'||p.position===position)&&(!q||p.name.normalize('NFC').toLocaleLowerCase().includes(q)||
   (p.nameTh??'').normalize('NFC').toLocaleLowerCase().includes(q)||String(p.shirtNumber)===q))
  .sort((a,b)=>stat?((b.stats[stat]??-1)-(a.stats[stat]??-1)||byNumber(a,b)):sort==='name'?a.name.localeCompare(b.name,'en')||byNumber(a,b):byNumber(a,b));
+}
+
+/** Minutes a player could have played for the club: its finished matches in the given competitions × 90. */
+export function availableMinutes(club:string,tournaments:number[]):number|null{
+ if(!tournaments.length)return null;
+ const n=allMatches().filter(m=>m.eventStatus==='FINISHED'&&tournaments.includes(m.tournament)&&(m.home===club||m.away===club)).length;
+ return n?n*90:null;
+}
+/** Age in whole years on a given day (YYYY-MM-DD); null when the birth date is unknown. */
+export function ageOn(dateOfBirth:string|null,day:string):number|null{
+ if(!dateOfBirth)return null;
+ const [y,m,d]=dateOfBirth.split('-').map(Number),[Y,M,D]=day.split('-').map(Number);
+ return Y-y-((M<m||(M===m&&D<d))?1:0);
+}
+export type SquadGlance={registered:number;used:number;foreign:number;minutesAge:number|null;topScorer:TeamPlayer|null;topGoals:number;topCount:number};
+/** Squad facts from official squads and season totals (unknown figures are left out, never counted as 0). */
+export function squadGlance(players:TeamPlayer[],day:string):SquadGlance{
+ const minutesOf=(p:TeamPlayer)=>(p.seasonTotals??p.stats).minutes;
+ const used=players.filter(p=>(minutesOf(p)??0)>0);
+ let weight=0,sum=0;
+ for(const p of used){const age=ageOn(p.dateOfBirth,day),m=minutesOf(p)!;if(age===null)continue;sum+=age*m;weight+=m;}
+ const goals=(p:TeamPlayer)=>(p.seasonTotals??p.stats).goals??0;
+ const top=[...players].sort((a,b)=>goals(b)-goals(a)||(minutesOf(b)??0)-(minutesOf(a)??0))[0]??null;
+ return {registered:players.length,used:used.length,foreign:players.filter(p=>p.country!=='—'&&p.country!=='Thailand').length,
+  minutesAge:weight?Math.round(sum/weight*10)/10:null,topScorer:top&&goals(top)>0?top:null,
+  topGoals:top?goals(top):0,topCount:top&&goals(top)>0?players.filter(p=>goals(p)===goals(top)).length:0};
 }

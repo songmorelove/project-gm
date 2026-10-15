@@ -1,12 +1,14 @@
 "use client";
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {ArrowLeft,Search,X} from 'lucide-react';
-import {filterTeamPlayers,getTeamPlayer,teamPlayerUrl,withScope,type StatScope,type TeamPlayer} from '@/application/team-players';
+import {ageOn,availableMinutes,filterTeamPlayers,getTeamPlayer,teamPlayerUrl,withScope,type StatScope,type TeamPlayer} from '@/application/team-players';
+import {LayoutGrid,Rows3} from 'lucide-react';
+import {leagueOf} from '@/application/football-store';
 import './team-players.css';
 import {OpponentPlayerProfile} from './opponent-player-profile';
 import {useI18n} from './i18n';
 
-export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel='Opponent player profile'}:{players:TeamPlayer[];club:string;backLabel?:string;profileLabel?:string}){
+export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel='Opponent player profile',initialView='table'}:{players:TeamPlayer[];club:string;backLabel?:string;profileLabel?:string;initialView?:'cards'|'table'}){
  const [reference,setReference]=useState<string|null>(null);
  const openedHere=useRef(false),returnFocus=useRef<HTMLButtonElement|null>(null),savedScroll=useRef(0);
  const detailTitle=useRef<HTMLHeadingElement>(null);
@@ -32,19 +34,32 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const multi=players.some(p=>p.seasonCompetitions.length>1);
  const [scope,setScope]=useState<StatScope>('all');
  const rows=filterTeamPlayers(withScope(players,multi?scope:'competition'),query,position,sort);
+ const [view,setView]=useState<'cards'|'table'>(initialView);
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+ const scoped=multi?scope:'competition';
+ const POS=[['GK','Goalkeepers'],['DF','Defenders'],['MF','Midfielders'],['FW','Forwards'],['—','Position not recorded']] as const;
  useEffect(()=>{scroll.current?.scrollTo({top:0})},[query,position,sort,scope]);
  return <><article className="to-panel tp-panel" aria-label="Team players" style={reference!==null?{display:'none'}:undefined}>
   <header><h2>{t('Players')} <small aria-live="polite">{rows.length===players.length?players.length:rows.length+' / '+players.length}</small></h2>
-   <div className="tp-controls"><label className="tp-search"><Search size={16}/><input aria-label="Search team players" placeholder={t('Name or number')} value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear player search" onClick={()=>setQuery('')}><X size={14}/></button>}</label>
+   <div className="tp-controls"><div className="tp-view" role="group" aria-label={t('View')}><button type="button" aria-pressed={view==='cards'} onClick={()=>setView('cards')}><LayoutGrid size={16} aria-hidden/>{t('Player cards')}</button><button type="button" aria-pressed={view==='table'} onClick={()=>setView('table')}><Rows3 size={16} aria-hidden/>{t('Table')}</button></div><label className="tp-search"><Search size={16}/><input aria-label="Search team players" placeholder={t('Name or number')} value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear player search" onClick={()=>setQuery('')}><X size={14}/></button>}</label>
     <select aria-label="Player position" value={position} onChange={e=>setPosition(e.target.value)}><option value="All">{t('All positions')}</option>{['GK','DF','MF','FW'].map(p=><option key={p}>{p}</option>)}</select>
     {multi&&<select aria-label="Stats scope" value={scope} onChange={e=>setScope(e.target.value as StatScope)}><option value="all">{t('All competitions')}</option><option value="competition">{t('League only')}</option></select>}
     <select aria-label="Sort players" value={sort} onChange={e=>setSort(e.target.value)}><option value="number">{t('Shirt number')}</option><option value="name">{t('Player name')}</option><option value="appearances">{t('Most appearances')}</option><option value="minutes">{t('Most minutes')}</option><option value="goals">{t('Most goals')}</option><option value="assists">{t('Most assists')}</option></select>
    </div>
   </header>
   <div className="to-scroll tp-scroll" ref={scroll} tabIndex={0} aria-label="Team players table">
+   {view==='cards'?<div className="tp-cards">{POS.map(([code,label])=>{const group=rows.filter(p=>(p.position==='—'?'—':p.position)===code||(code==='—'&&!['GK','DF','MF','FW'].includes(p.position)));if(!group.length)return null;
+    return <section key={code} aria-label={t(label)}><h3>{t(label)} <span>{group.length}</span></h3><div className="tp-card-grid">{group.map(p=>{
+     const min=p.stats.minutes,avail=availableMinutes(club,scoped==='all'?p.seasonCompetitions:leagueOf(club)?[leagueOf(club)!.tournament]:[]),share=min!==null&&avail?Math.min(1,min/avail):null,age=ageOn(p.dateOfBirth,today);
+     return <button key={p.rowKey} type="button" className="tp-card" onClick={e=>openPlayer(p,e.currentTarget)}>
+      <span className="tp-card-no">{p.shirtNumber??'—'}</span>
+      <span className="tp-card-name"><strong>{personName(p.name,p.nameTh)}</strong><small>{[t(p.country),age!==null?t('{n} yrs',{n:age}):null].filter(Boolean).join(' · ')}</small></span>
+      <span className="tp-card-minutes"><span><b>{min??'—'}′</b>{share!==null&&<em>{Math.round(share*100)}%</em>}</span><i><s style={{width:`${(share??0)*100}%`}}/></i></span>
+      <span className="tp-card-stats"><span>{t('Apps')} <b>{p.stats.appearances??'—'}</b></span><span>{t('Starts')} <b>{p.stats.starts??'—'}</b></span><span>{t('Goals')} <b>{p.stats.goals??'—'}</b></span><span>{t('YC')} <b>{p.stats.yellowCards??'—'}</b></span></span>
+     </button>;})}</div></section>;})}</div>:<>
    <table><thead><tr><th scope="col">{t('No.')}</th><th scope="col">{t('Player')}</th><th scope="col">{t('Pos')}</th><th scope="col">{t('Country')}</th><th scope="col" className="tp-num" title={t('Appearances')}>{t('Apps')}</th><th scope="col" className="tp-num" title={t('Starts')}>{t('Starts')}</th><th scope="col" className="tp-num" title={t('Minutes played')}>{t('Min')}</th><th scope="col" className="tp-num" title={t('Goals')}>{t('Goals')}</th><th scope="col" className="tp-num" title={t('Assists')}>{t('Ast')}</th><th scope="col" className="tp-num" title={t('Yellow cards')}>{t('YC')}</th></tr></thead>
     <tbody>{rows.map(p=><tr key={p.rowKey}><td>{p.shirtNumber??'—'}</td><td><button className="tp-player-link" onClick={e=>openPlayer(p,e.currentTarget)}>{personName(p.name,p.nameTh)}</button>{p.nameTh&&/[\u0E00-\u0E7F]/.test(p.nameTh)&&<small className="tp-name-th" lang={personName(p.name,p.nameTh)===p.name?'th':'en'}>{personName(p.name,p.nameTh)===p.name?p.nameTh:p.name}</small>}</td><td><span className="tp-position" data-position={p.position}>{p.position}</span></td><td>{t(p.country)}</td>{(['appearances','starts','minutes','goals','assists','yellowCards'] as const).map(k=><td key={k} className="tp-num">{p.stats[k]??'—'}</td>)}</tr>)}</tbody>
-   </table>{rows.length===0&&<div className="tp-empty"><p>{t('No players match these filters.')}</p><button className="to-back" onClick={()=>{setQuery('');setPosition('All')}}>{t('Reset filters')}</button></div>}
+   </table></>}{rows.length===0&&<div className="tp-empty"><p>{t('No players match these filters.')}</p><button className="to-back" onClick={()=>{setQuery('');setPosition('All')}}>{t('Reset filters')}</button></div>}
   </div>
  </article>{reference!==null&&<article className="to-panel tp-profile-shell" aria-label={profileLabel}>
   <button className="to-back" onClick={back}><ArrowLeft size={16}/>{backLabel}</button>

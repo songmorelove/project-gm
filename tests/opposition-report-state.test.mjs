@@ -99,6 +99,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     playerView(){return viewHarness('app/team-players.tsx','TeamPlayers',name=>{
       if(name.endsWith('application/team-players'))return teamPlayers;
       if(name.endsWith('opponent-player-profile'))return {OpponentPlayerProfile:'OpponentPlayerProfile'};
+      if(name.endsWith('football-store'))return {leagueOf:()=>null};
       throw Error(name);
     },browser)}};
 }

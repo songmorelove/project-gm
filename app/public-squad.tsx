@@ -1,11 +1,23 @@
 "use client";
 import {useEffect,useRef,useState} from 'react';
-import {getTeamPlayers} from '../application/team-players';
+import {getTeamPlayers,squadGlance} from '../application/team-players';
 import {seasonData,leagueOf} from '../application/football-store';
 import {TeamPlayers} from './team-players';
 import {PublicContextUnavailable} from './public-football-context';
 import './team-overview.css';
 import {useI18n} from './i18n';
+
+function Glance({players}:{players:NonNullable<ReturnType<typeof getTeamPlayers>>}){
+ const {t,personName}=useI18n();
+ const g=squadGlance(players,new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()));
+ const top=g.topScorer;
+ return <section className="sq-glance" aria-label={t('Squad at a glance')}>
+  <div><span>{t('Players used')}</span><strong>{g.used}<small> / {g.registered}</small></strong><p>{t('played at least one minute this season')}</p></div>
+  <div><span>{t('Age by minutes played')}</span><strong>{g.minutesAge??'—'}</strong><p>{t('average age, weighted by minutes')}</p></div>
+  <div><span>{t('Foreign players')}</span><strong>{g.foreign}</strong><p>{t('in the registered squad')}</p></div>
+  <div><span>{t('Top scorer')}</span><strong className="sq-name">{!top?'—':g.topCount>1?t('{n} players',{n:g.topCount}):personName(top.name,top.nameTh)}</strong><p>{!top?t('No goals recorded yet.'):g.topCount>1?t('{n} goal each · all competitions',{n:g.topGoals}):t(g.topGoals===1?'{n} goal · all competitions':'{n} goals · all competitions',{n:g.topGoals})}</p></div>
+ </section>;
+}
 
 export function PublicSquad({club,season}:{club:string;season:string}){
  const page=useRef<HTMLElement>(null),[height,setHeight]=useState<number>();
@@ -16,6 +28,7 @@ export function PublicSquad({club,season}:{club:string;season:string}){
  const leagueName=(locale==='th'?league?.competition?.nameTh:null)??league?.competition?.name;
  return <section ref={page} className="gm-public-squad" style={{height}} aria-label={`${club} squad`}>
   <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {season}{leagueName?` · ${leagueName}`:''}</p></header>
-  {players?<TeamPlayers key={club+':'+season} players={players} club={club} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}
+  {players&&<Glance players={players}/>}
+  {players?<TeamPlayers key={club+':'+season} players={players} club={club} profileLabel={t('Player profile')} backLabel={t('Back to Squad')} initialView="cards"/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}
  </section>;
 }

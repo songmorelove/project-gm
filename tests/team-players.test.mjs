@@ -80,3 +80,13 @@ test('search covers English and Thai names and exact shirt numbers; sorting neve
  assert.ok(byNumber.every((p,i)=>i===0||(byNumber[i-1].shirtNumber??999)<=(p.shirtNumber??999)));
  assert.equal(JSON.stringify(tero),before);
 });
+
+test('squad glance counts only known facts: used players, minutes-weighted age, foreign players, top scorer ties',()=>{
+ const {squadGlance,ageOn}=mod;
+ assert.equal(ageOn('2000-10-16','2026-10-15'),25);assert.equal(ageOn('2000-10-15','2026-10-15'),26);assert.equal(ageOn(null,'2026-10-15'),null);
+ const p=(name,country,dob,minutes,goals)=>({rowKey:name,name,nameTh:null,country,dateOfBirth:dob,stats:{minutes,goals},seasonTotals:null});
+ const g=squadGlance([p('A','Thailand','2000-01-01',900,2),p('B','Brazil','1990-01-01',100,2),p('C','Thailand',null,0,0),p('D','—','1995-01-01',null,null)],'2026-10-15');
+ assert.equal(g.registered,4);assert.equal(g.used,2);assert.equal(g.foreign,1);
+ assert.equal(g.minutesAge,Math.round((26*900+36*100)/1000*10)/10);
+ assert.equal(g.topGoals,2);assert.equal(g.topCount,2);
+});

@@ -37,3 +37,26 @@
  .tp-search,.tp-search input{width:100%}
  .tp-scroll th:first-child{width:34px}.tp-scroll th:nth-child(3){width:50px}.tp-scroll th.tp-num{width:46px}
 }
+/* ---- A2 squad: position groups of player cards (15 Oct 2026) ---- */
+.tp-view{display:inline-flex;background:var(--gm-raised);border-radius:10px;padding:3px;gap:2px}
+.tp-view button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--gm-muted);font:inherit;font-size:13px;cursor:pointer}
+.tp-view button[aria-pressed=true]{background:var(--gm-surface);color:var(--gm-text);font-weight:600;box-shadow:0 1px 2px rgb(15 34 57/.12)}
+.tp-cards{display:flex;flex-direction:column;gap:22px;padding:4px 20px 24px}
+.tp-cards h3{margin:0 0 10px;font-size:16px;font-weight:700;display:flex;gap:8px;align-items:baseline}
+.tp-cards h3 span{font-size:13px;font-weight:500;color:var(--gm-muted)}
+.tp-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tp-card{display:grid;grid-template-columns:44px minmax(0,1fr);grid-template-areas:"no name" "min min" "stats stats";gap:10px 12px;text-align:left;font:inherit;color:var(--gm-text);
+ background:var(--gm-surface);border:1px solid var(--gm-line);border-radius:14px;padding:14px 16px;cursor:pointer}
+.tp-card:hover{border-color:color-mix(in srgb,var(--gm-accent) 45%,var(--gm-line))}
+.tp-card-no{grid-area:no;font-size:24px;font-weight:700;color:var(--gm-accent);line-height:1.1;font-variant-numeric:tabular-nums}
+.tp-card-name{grid-area:name;display:flex;flex-direction:column;min-width:0}
+.tp-card-name strong{font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.tp-card-name small{font-size:12px;color:var(--gm-muted);margin-top:2px}
+.tp-card-minutes{grid-area:min;display:flex;flex-direction:column;gap:5px}
+.tp-card-minutes>span{display:flex;justify-content:space-between;font-size:13px}
+.tp-card-minutes em{font-style:normal;color:var(--gm-muted)}
+.tp-card-minutes i{display:block;height:6px;border-radius:3px;background:var(--gm-raised);overflow:hidden}
+.tp-card-minutes s{display:block;height:100%;background:var(--gm-text);border-radius:3px;text-decoration:none}
+.tp-card-stats{grid-area:stats;display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--gm-muted);border-top:1px solid var(--gm-line);padding-top:8px}
+.tp-card-stats b{color:var(--gm-text);font-size:13px;margin-left:2px}
+@media(max-width:760px){.tp-cards{padding:4px 12px 20px}.tp-card-grid{grid-template-columns:1fr}}
