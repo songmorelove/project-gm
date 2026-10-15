@@ -73,7 +73,7 @@ body:has(.md-viewport){overflow:hidden}
 .md-compact .md-hub{min-width:0;gap:14px;padding:0}
 .md-compact .md-heading{flex-wrap:wrap;gap:8px 12px}
 .md-compact .md-controls{flex-wrap:wrap;gap:10px}
-.md-compact .md-controls label{flex:1 1 140px}.md-compact .md-controls select{flex:1;min-width:0}
+.md-compact .md-controls label{flex:1 1 140px;min-width:0;max-width:100%}.md-compact .md-controls select{flex:1;min-width:0}
 .md-compact .md-main-layout,.md-compact .md-league-layout{display:flex;flex-direction:column;height:auto;min-height:0;gap:14px}
 .md-compact .md-schedule-panel,.md-compact .md-table-panel{min-height:0}
 .md-compact .md-scroll{max-height:none;overflow:visible}

@@ -80,7 +80,7 @@ export const th:Record<string,string>={
  'Duplicate selected':'คัดลอกที่เลือก','This board does not change Line Up':'กระดานนี้ไม่เปลี่ยนการจัดตัว',
  // Data status
  'Official Thai League data · last update {time} (Bangkok)':'ข้อมูลทางการไทยลีก · อัปเดตล่าสุด {time} (เวลาไทย)','Data pipeline':'ขั้นตอนข้อมูล',
- 'Download':'ดึงข้อมูล','{n} official files · thaileague.co.th':'ไฟล์ทางการ {n} ไฟล์ · thaileague.co.th','Check':'ตรวจสอบ',
+ 'Download':'ดึงข้อมูล','{n} official files · thaileague.co.th':'ไฟล์ทางการ {n} ไฟล์ · thaileague.co.th','{n} official data files + {m} match PDFs · thaileague.co.th':'ไฟล์ข้อมูลทางการ {n} ไฟล์ + PDF แมตช์ {m} ไฟล์ · thaileague.co.th','Check':'ตรวจสอบ',
  '{passed}/{total} automated checks passed':'ผ่านการตรวจอัตโนมัติ {passed}/{total} ข้อ','Publish':'เผยแพร่','{n} matches and players':'แมตช์และผู้เล่น {n} รายการ',
  'Coach screens':'หน้าจอโค้ช','Opposition':'คู่แข่ง','Competitions':'รายการแข่งขัน','Competition':'รายการ','Results to':'ผลถึงวันที่','Played':'แข่งแล้ว','Teams':'ทีม','Checks':'การตรวจ',
  'Automated checks':'การตรวจอัตโนมัติ','Passed':'ผ่าน','Failed':'ไม่ผ่าน','Update history':'ประวัติการอัปเดต','Started':'เริ่ม','Time':'ใช้เวลา','Warnings':'คำเตือน',

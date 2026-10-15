@@ -11,6 +11,8 @@ export type SyncRun = { startedAt: string; finishedAt: string; competitions: num
 export type SourceFile = { file: string; url: string; retrievedAt: string; sha256: string; items?: number };
 export type DataStatus = {
   generatedAt: string | null; datasets: DatasetStatus[]; runs: SyncRun[]; files: SourceFile[];
+  /** Official PDFs read (starting lists + match reports) behind the published line-ups and events. */
+  documents: number;
   lastRun: { startedAt: string; finishedAt: string; source: string } | null;
 };
 
@@ -23,13 +25,18 @@ export function loadDataStatus(root = process.cwd()): DataStatus {
   const runs = runsText.split('\n').filter(Boolean).map(line => JSON.parse(line) as { startedAt: string; finishedAt: string; summary: Record<string, unknown>; errors: number })
     .map(r => ({ startedAt: r.startedAt, finishedAt: r.finishedAt, competitions: Object.keys(r.summary ?? {}).length, errors: r.errors ?? 0 }))
     .sort((a, b) => b.startedAt.localeCompare(a.startedAt));
-  const season = index?.season ?? (existsSync(base) ? readdirSync(base).filter(d => /^\d+$/.test(d)).sort().at(-1) : undefined);
-  const manifest = season ? readJson<{ startedAt: string; finishedAt: string; source: string; files: SourceFile[] }>(join(base, String(season), 'manifest.json')) : null;
+  type Manifest = { startedAt: string; finishedAt: string; source: string; files: SourceFile[] };
+  const seasons = existsSync(base) ? readdirSync(base).filter(d => /^\d+$/.test(d)).sort().reverse() : [];
+  const manifests = seasons.map(s => readJson<Manifest>(join(base, s, 'manifest.json'))).filter((m): m is Manifest => Boolean(m));
+  const manifest = manifests.find((_, i) => seasons[i] === String(index?.season)) ?? manifests[0] ?? null;
+  const documents = (index?.datasets ?? []).reduce((n, d) => n + Object.values(readJson<Record<string, { lineage?: { matchReport?: unknown } }>>(
+    join(root, 'data', 'public', `thaileague-${d.id}-lineups.json`)) ?? {}).reduce((k, r) => k + 1 + (r.lineage?.matchReport ? 1 : 0), 0), 0);
   return {
     generatedAt: index?.generatedAt ?? null,
     datasets: (index?.datasets ?? []).map(d => withMatchReports(d, root)),
     runs: runs.slice(0, 8),
-    files: manifest?.files ?? [],
+    files: manifests.flatMap(m => m.files),
+    documents,
     lastRun: manifest ? { startedAt: manifest.startedAt, finishedAt: manifest.finishedAt, source: manifest.source } : null,
   };
 }

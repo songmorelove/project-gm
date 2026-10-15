@@ -33,7 +33,7 @@ export function DataStatusView({ status }: { status: DataStatus }) {
       </header>
 
       <ol className="ds-pipeline" aria-label={tr('Data pipeline')}>
-        <li><Download size={20} aria-hidden /><div><strong>{tr('Download')}</strong><span>{tr('{n} official files · thaileague.co.th',{n:files})}</span></div></li>
+        <li><Download size={20} aria-hidden /><div><strong>{tr('Download')}</strong><span>{tr('{n} official data files + {m} match PDFs · thaileague.co.th',{n:files,m:status.documents.toLocaleString('en-US')})}</span></div></li>
         <li><ShieldCheck size={20} aria-hidden /><div><strong>{tr('Check')}</strong><span>{tr('{passed}/{total} automated checks passed',{passed,total:checks.length})}</span></div></li>
         <li><DatabaseZap size={20} aria-hidden /><div><strong>{tr('Publish')}</strong><span>{tr('{n} matches and players',{n:records.toLocaleString(displayLocale())})}</span></div></li>
         <li><MonitorSmartphone size={20} aria-hidden /><div><strong>{tr('Coach screens')}</strong><span>{[tr('Squad'),tr('Opposition'),tr('Matchday'),tr('Tactics')].join(' · ')}</span></div></li>

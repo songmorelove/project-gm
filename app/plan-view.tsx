@@ -38,9 +38,9 @@ const phases: Phase[] = [
 export function PlanView({ summary: s }: { summary: PipelineSummary }) {
   const today = [
     { value: s.competitions, label: tr("competitions synced") },
-    { value: s.finished.toLocaleString(), label: tr("official results") },
-    { value: s.players.toLocaleString(), label: tr("players with season stats") },
-    { value: s.withEvents, label: tr("match reports read automatically") },
+    { value: s.finished.toLocaleString("en-US"), label: tr("official results") },
+    { value: s.players.toLocaleString("en-US"), label: tr("players with season stats") },
+    { value: s.withEvents.toLocaleString("en-US"), label: tr("match reports read automatically") },
     { value: `${s.checksPassed}/${s.checks}`, label: tr("automated checks passed") },
   ];
   return (
