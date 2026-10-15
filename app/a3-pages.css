@@ -1,0 +1,100 @@
+/*
+ * A3 (FM24/FM26-inspired) page polish, loaded after the A2 theme. Readable type sizes, white cards,
+ * W/D/L colour only where a result is shown, red reserved for the active state. Layout logic stays in
+ * each page's own stylesheet.
+ */
+
+/* ---------- Matchday ---------- */
+.gm-product-shell .md-hub{--md-ink:var(--gm-text);--md-muted:var(--gm-muted);--md-line:var(--gm-line);--md-red:var(--gm-accent);font-size:14px}
+.gm-product-shell .md-heading{padding:4px 0 0}
+.gm-product-shell .md-heading h1{font-size:28px;letter-spacing:-.01em}
+.gm-product-shell .md-heading>p{font-size:14px;color:var(--gm-muted)}
+.gm-product-shell .md-eyebrow{display:block;font-size:13px;letter-spacing:0;font-weight:600}
+/* Sub-tabs as a segmented control (FM26 secondary navigation). */
+.gm-product-shell .md-tabs{display:inline-flex;align-self:flex-start;gap:2px;padding:3px;border-radius:12px;background:var(--gm-raised);border:0}
+.gm-product-shell .md-tabs a{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:9px;border:0;font-size:14px;font-weight:500;color:var(--gm-muted);text-decoration:none}
+.gm-product-shell .md-tabs a.active{background:var(--gm-surface);color:var(--gm-text);font-weight:700;box-shadow:0 1px 2px rgb(15 34 57/.12)}
+.gm-product-shell .md-tabs a.active svg{color:var(--gm-accent)}
+.gm-product-shell .md-controls label,.gm-product-shell .md-table-panel header label{font-size:13px}
+.gm-product-shell .md-hub select,.gm-product-shell .md-month-controls input{min-height:38px;border-radius:10px;font-size:14px}
+.gm-product-shell :is(.md-schedule-panel,.md-table-panel,.md-detail){border-radius:16px}
+.gm-product-shell .md-weekdays span{font-size:12px;font-weight:600}
+/* Calendar: legible day cells; our results coloured W/D/L, the next match in red. */
+.gm-product-shell .md-canvas .md-day{padding:6px}
+.gm-product-shell .md-canvas .md-day>span{font-size:13px;line-height:16px;font-weight:600}
+.gm-product-shell .md-canvas .md-day button{padding:6px 7px;gap:2px;margin-top:4px;border-radius:8px}
+.gm-product-shell .md-canvas .md-day button strong{font-size:12px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;overflow-wrap:normal}
+.gm-product-shell .md-canvas .md-day button>*{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gm-product-shell .md-canvas .md-day button small,.gm-product-shell .md-canvas .md-day button span{font-size:11px;line-height:1.25}
+.gm-product-shell .md-day button[data-result]{border-left:4px solid var(--gm-draw);background:var(--gm-surface)}
+.gm-product-shell .md-day button[data-result=W]{border-left-color:var(--gm-success);background:color-mix(in srgb,var(--gm-success) 9%,var(--gm-surface))}
+.gm-product-shell .md-day button[data-result=L]{border-left-color:var(--gm-loss);background:color-mix(in srgb,var(--gm-loss) 9%,var(--gm-surface))}
+/* Fixture list: date column, crests, score pill coloured by our result. */
+.gm-product-shell .md-fixture-list>button{grid-template-columns:104px minmax(0,1fr) 72px minmax(0,1fr) 16px;padding:14px 16px;font-size:14px}
+.gm-product-shell .md-fixture-list time b{font-size:14px}
+.gm-product-shell .md-fixture-list time small{font-size:12px;line-height:1.35}
+.gm-product-shell .md-fixture-list .md-match-team{font-size:14px;font-weight:600}
+.gm-product-shell .md-fixture-list .md-score{font-size:15px;border-radius:8px;min-height:34px}
+.gm-product-shell .md-fixture-list>button[data-result] .md-score{color:#fff;background:var(--gm-draw)}
+.gm-product-shell .md-fixture-list>button[data-result=W] .md-score{background:var(--gm-success)}
+.gm-product-shell .md-fixture-list>button[data-result=L] .md-score{background:var(--gm-loss)}
+/* Form strings (league table and match preview): solid W/D/L squares like Home. */
+.gm-product-shell .md-form{gap:4px}
+.gm-product-shell .md-form i{font-style:normal;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;background:var(--gm-draw);border:0}
+.gm-product-shell .md-form i[data-result]{color:#fff}
+.gm-product-shell .md-form i[data-result=W]{background:var(--gm-success)}
+.gm-product-shell .md-form i[data-result=L]{background:var(--gm-loss)}
+.gm-product-shell .md-versus-form span,.gm-product-shell .md-caption{font-size:12px}
+.gm-product-shell .md-detail-tabs button{font-size:14px}
+/* Competitions: readable table and summary labels. */
+.gm-product-shell .md-table-panel table{font-size:14px}
+.gm-product-shell .md-table-panel th{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+.gm-product-shell .md-league-summary span{font-size:13px;letter-spacing:0;text-transform:none}
+.gm-product-shell .md-league-summary small{font-size:12px}
+.gm-product-shell .md-mini-match,.gm-product-shell .md-round-panel{font-size:14px}
+.gm-product-shell .md-competitions button{font-size:14px}
+.gm-product-shell .md-fixture-list .md-score{display:grid;place-items:center}
+.gm-product-shell .md-scoreboard small{font-size:12px}
+.gm-product-shell .md-scoreboard>div{font-size:14px}
+.gm-product-shell .md-detail-kicker{font-size:13px}
+.gm-product-shell .md-detail-kicker{text-transform:none;letter-spacing:0}
+.gm-product-shell .md-league-summary small{font-size:13px;letter-spacing:0;color:#C3D0DC}
+.gm-product-shell .md-league-summary p,.gm-product-shell .md-league-summary div>span:last-child{font-size:13px}
+/* Calendar rows keep a readable minimum height; the month scrolls inside the card on shorter screens. */
+.gm-product-shell .md-canvas .md-calendar{height:auto;min-height:calc(100% - 35px);grid-auto-rows:minmax(92px,1fr)}
+.gm-product-shell .md-canvas .md-day{overflow:visible}
+.gm-product-shell .md-mini-match{font-size:14px}
+.gm-product-shell .md-mini-match small{font-size:12px}
+.gm-product-shell .md-mini-match{border-radius:12px}
+.gm-product-shell .md-mini-match>small{font-size:12px}
+.gm-product-shell .md-mini-match>span{font-size:14px}
+
+/* ---------- Tactics ---------- */
+.gm-product-shell .practice-heading{border-bottom:0;padding-bottom:0;justify-content:flex-start;gap:20px;flex-wrap:wrap}
+.gm-product-shell .practice-title{margin:0;font-size:28px;font-weight:700}
+.gm-product-shell .practice-heading>button{margin-left:auto}
+.gm-product-shell .practice-heading nav{gap:2px;padding:3px;border-radius:12px;background:var(--gm-raised)}
+.gm-product-shell .practice-heading nav button{min-height:38px;padding:0 16px;border-radius:9px;border:0;color:var(--gm-muted);font-size:14px;font-weight:500}
+.gm-product-shell .practice-heading nav button[aria-current=page]{background:var(--gm-surface);color:var(--gm-text);font-weight:700;box-shadow:0 1px 2px rgb(15 34 57/.12)}
+.gm-product-shell .practice-context{padding:10px 0 4px;border-top:1px solid var(--gm-line);margin-top:12px}
+.gm-product-shell .practice-context p{margin:0;font-size:15px;font-weight:600;color:var(--gm-text)}
+.gm-product-shell .practice-context span{font-size:12px;color:var(--gm-muted);background:var(--gm-raised);border-radius:20px;padding:3px 10px}
+@media(max-width:760px){.gm-product-shell .practice-title{font-size:24px;width:100%}.gm-product-shell .practice-heading>button{margin-left:0}}
+
+/* ---------- Data status & plan ---------- */
+.gm-product-shell .ds-card,.gm-product-shell .plan-card{border-radius:16px}
+.gm-product-shell .ds-section table{font-size:14px}
+.gm-product-shell .ds-section th{font-size:12px;font-weight:600;letter-spacing:0;text-transform:none}
+
+/* ---------- Player profile (FM-style header) ---------- */
+.gm-public-squad:has(.tp-profile-shell)>.sq-glance{display:none}
+.gm-product-shell .opponent-dossier .profile-canvas[data-fit=true]{max-width:none;width:100%!important}
+.gm-product-shell .opponent-dossier .profile-canvas header.dossier-hero{display:flex!important;align-items:center;gap:20px;padding:20px 22px;border-radius:16px;background:#0F2239;color:#fff;margin-bottom:12px;grid-column:1/-1}
+.gm-product-shell .opponent-dossier .profile-canvas .dossier-hero p{margin:0;color:#B9C6D6;font-size:14px}
+.gm-product-shell .opponent-dossier .profile-canvas .dossier-hero h1{margin:2px 0;font-size:28px;color:#fff;line-height:1.25}
+.gm-product-shell .dossier-number{flex:none;width:72px;height:72px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;background:var(--pos,#5A6B80)}
+.gm-product-shell .dossier-hero[data-position=GK]{--pos:#2F8F5B}.gm-product-shell .dossier-hero[data-position=DF]{--pos:#C7962B}
+.gm-product-shell .dossier-hero[data-position=MF]{--pos:#3C6FA8}.gm-product-shell .dossier-hero[data-position=FW]{--pos:#B5122F}
+.gm-product-shell .dossier-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
+.gm-product-shell .dossier-facts li{font-size:13px;font-weight:600;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
+@media(max-width:760px){.gm-product-shell .opponent-dossier .profile-canvas header.dossier-hero{padding:16px;gap:14px}.gm-product-shell .dossier-number{width:56px;height:56px;font-size:26px}.gm-product-shell .opponent-dossier .profile-canvas .dossier-hero h1{font-size:22px}}

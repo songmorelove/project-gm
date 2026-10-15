@@ -1,7 +1,7 @@
 "use client";
 import {useLayoutEffect,useRef,type RefObject} from 'react';
 import {PlayerMatchHistory} from './player-match-history';
-import type {TeamPlayer} from '@/application/team-players';
+import {ageOn,type TeamPlayer} from '@/application/team-players';
 import {getPublishedRosterIdentity} from '@/application/published-roster-identities.mjs';
 import {observeProfileCanvasFit} from '@/application/profile-canvas-fit.mjs';
 import './player-profile-review.css';
@@ -29,7 +29,8 @@ export function OpponentPlayerProfile({player,club,titleRef}:{player:TeamPlayer;
   return observeProfileCanvasFit(box,content,{widthOnly:true});
  },[player]);
  return <div ref={viewport} className="player-dossier opponent-dossier"><div ref={canvas} className="profile-canvas" data-fit="true">
- <header className="dossier-header"><div className="portrait-placeholder large" aria-label="Player portrait placeholder"><span className="portrait-position">{player.position}</span><strong>{player.name.split(/\s+/).slice(0,2).map(s=>s[0]).join('')}</strong></div><div><p>{teamName(club)} · {season}{player.shirtNumber!==null?` · #${player.shirtNumber}`:''}</p><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>{player.nameTh&&/[\u0E00-\u0E7F]/.test(player.nameTh)&&<p>{personName(player.name,player.nameTh)===player.name?player.nameTh:player.name}</p>}<p>{player.position} · {t(country)}</p></div></header>
+ <header className="dossier-header dossier-hero" data-position={player.position}><span className="dossier-number" aria-label={player.shirtNumber!==null?`${t('Shirt number')} ${player.shirtNumber}`:undefined}>{player.shirtNumber??'—'}</span><div><p>{teamName(club)} · {season}</p><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>{player.nameTh&&/[\u0E00-\u0E7F]/.test(player.nameTh)&&<p>{personName(player.name,player.nameTh)===player.name?player.nameTh:player.name}</p>}
+  <ul className="dossier-facts"><li>{player.position}</li><li>{t(country)}</li>{(()=>{const age=ageOn(born,new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()));return age!==null?<li>{t('{n} yrs',{n:age})}</li>:null})()}{height?<li>{height} cm</li>:null}</ul></div></header>
  <div className="profile-overview-label">{t('PLAYER OVERVIEW')} <span>{league?`${t(league)} · `:''}{season}</span></div>
  <PlayerSeasonTotals player={player} club={club}/>
  <section className="dossier-positions"><h2>{t('Playing positions')}</h2><div><span className="position-chip" data-position-group={player.position==='GK'?'GK':player.position==='DF'?'DEF':player.position==='FW'?'ATT':'MID'}>{player.position}</span></div><p>{t('Recorded position group. Specific playing roles are not available.')}</p></section>

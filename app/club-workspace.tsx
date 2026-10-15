@@ -33,6 +33,7 @@ import '@fontsource/anuphan/500.css';
 import '@fontsource/anuphan/600.css';
 import '@fontsource/anuphan/700.css';
 import './a2-theme.css';
+import './a3-pages.css';
 const WorkspaceContext=createContext<ClubWorkspace|null>(null);
 export const useClubWorkspace=()=>useContext(WorkspaceContext);
 export function useWorkspaceHeaders(): Record<string,string> {

@@ -74,6 +74,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   profile"); cards stay as the alternative view. **Opposition**: form chips and the head coach from the latest
   official team sheet in the hero; most-used starters shown on a pitch by registered position, labelled "not a
   predicted formation". Next: Matchday, Tactics, Profile, Data status and Plan in the same style.
+- 16 Oct — **A3 step 2** (`app/a3-pages.css`, loaded after the A2 theme). Matchday: segmented sub-tabs, readable
+  calendar cells (rows keep a minimum height and scroll inside the card), our results coloured W/D/L in the
+  calendar and fixture list, solid W/D/L form squares, competition and sponsor names no longer lower-cased.
+  Tactics: page title with segmented Line Up / Tactical Board and the source match as context. Player profile:
+  FM-style header (shirt number in the position colour, name, position · nationality · age · height) and full
+  width; the squad glance strip hides while a profile is open.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).

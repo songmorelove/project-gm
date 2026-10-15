@@ -53,9 +53,9 @@ html body{font-family:var(--gm-font);font-feature-settings:"tnum" 1;-webkit-font
 }
 
 /* Labels above content: sentence case, no tracking (the source strings stay as written). */
-.gm-product-shell :is(.or-eyebrow,.md-eyebrow,.plan-eyebrow,.competition-kicker,.md-detail-kicker,.squad-depth-kicker,.or-match-label>span:first-child,.md-stat dt,.competition-metrics span,.gm-product-shell .or-club small){
+.gm-product-shell :is(.or-eyebrow,.md-eyebrow,.plan-eyebrow,.competition-kicker,.squad-depth-kicker,.or-match-label>span:first-child,.md-stat dt,.competition-metrics span,.gm-product-shell .or-club small){
   text-transform:lowercase;letter-spacing:0;font-size:13px;font-weight:600}
-.gm-product-shell :is(.or-eyebrow,.md-eyebrow,.plan-eyebrow,.competition-kicker,.md-detail-kicker,.squad-depth-kicker,.or-match-label>span:first-child,.or-club small)::first-letter{text-transform:uppercase}
+.gm-product-shell :is(.or-eyebrow,.md-eyebrow,.plan-eyebrow,.competition-kicker,.squad-depth-kicker,.or-match-label>span:first-child,.or-club small)::first-letter{text-transform:uppercase}
 .gm-product-shell :is(.md-schedule-panel,.md-table-panel,.md-round-panel,.md-league-summary,.md-scoreboard,.md-viewport,.md-report,.ds-section,.plan-phase,.plan-today,.to-panel){border-radius:var(--gm-card-radius)}
 .gm-product-shell :is(thead th){letter-spacing:0}
 
