@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildPeople, nameKey, seasonTotals } from '../scripts/tl-sync/people.mjs';
+import { buildPeople, nameKey, seasonTotals, sameSpelling } from '../scripts/tl-sync/people.mjs';
 import { personShard } from '../application/person-shard.mjs';
 
 const stats = (apps, minutes) => ({ appearances: apps, starts: apps, minutes, goals: 0, assists: 0, yellowCards: 0, redCards: 0 });
@@ -34,6 +34,17 @@ test('a player rebuilt from starting lists joins an official person only on clea
   assert.notEqual(otherBirth.personKey, 'p42');
   assert.match(stranger.personKey, /^l:/);
   assert.equal(people.find(p => p.key === 'p42').name, 'Krittapak Seangsawat');
+});
+
+test('a birth date links another spelling of the same name, never a different name', () => {
+  assert.equal(sameSpelling('Ciaudio Rafael Do Nascimento Santos', 'Claudio Rafael Do Nascimento Santos'), true);
+  assert.equal(sameSpelling('Athit Berg', 'Athitstephen Berg'), true);
+  assert.equal(sameSpelling('Leandro Assumpcao Da Silva', 'Thiago Rodrigues Da Silva'), false);
+  assert.equal(sameSpelling('Napat Phaosiri', 'Napat Suemanotham'), false);
+  const official = row({ providerPersonId: 9, name: 'Thiago Rodrigues Da Silva', dateOfBirth: '1996-01-06' });
+  const other = row({ name: 'LEANDRO ASSUMPCAO DA SILVA', team: 'X FC', dateOfBirth: '1996-01-06' });
+  buildPeople([ds(1, 'T1', '2026/27', [official]), ds(2, 'T1', '2025/26', [other])]);
+  assert.match(other.personKey, /^l:/);
 });
 
 test('unknown figures stay unknown in season totals; names compare by words', () => {

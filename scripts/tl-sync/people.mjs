@@ -4,7 +4,7 @@
  * The official squads carry a person id that is the same in every Thai League competition and season,
  * so those rows join on it. Rows rebuilt from starting lists (players no longer registered) carry no id:
  * they join an official person only when the evidence is unambiguous (same full name, or same date of
- * birth and a shared name), otherwise they stay their own person, scoped to the club unless the date of
+ * birth and the same name in another spelling), otherwise they stay their own person, scoped to the club unless the date of
  * birth is known. Nothing is guessed: a doubtful link stays two people.
  */
 
@@ -13,6 +13,24 @@ const STAT_KEYS = ['appearances', 'starts', 'minutes', 'goals', 'assists', 'yell
 export const nameWords = name => String(name ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
   .toUpperCase().split(/[^A-Z]+/).filter(w => w.length > 1);
 export const nameKey = name => [...new Set(nameWords(name))].sort().join(' ');
+
+const distance = (a, b) => {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+};
+const closeWord = (a, b) => a === b || (Math.min(a.length, b.length) >= 3 && (a.startsWith(b) || b.startsWith(a) || a.endsWith(b) || b.endsWith(a)))
+  || distance(a, b) <= (Math.min(a.length, b.length) >= 5 ? 2 : 1);
+/**
+ * Two spellings of one name: every word of the shorter name matches a word of the other (typos, a printed
+ * short form, transliteration). A changed first name or surname is not the same spelling; it stays two people.
+ */
+export function sameSpelling(a, b) {
+  const [x, y] = [nameWords(a).filter(w => w.length > 2), nameWords(b).filter(w => w.length > 2)].sort((p, q) => p.length - q.length);
+  return x.length > 0 && x.every(w => y.some(v => closeWord(w, v)));
+}
 
 /** Sum one season's competitions; a figure missing in any competition makes the total unknown. */
 export function seasonTotals(entries) {
@@ -55,8 +73,7 @@ export function buildPeople(datasets) {
     const sameName = (byName.get(n) ?? []).filter(agrees);
     if (sameName.length === 1) return sameName[0];
     if (dob) {
-      const words = new Set(nameWords(row.name).filter(w => w.length > 2));
-      const sameBirth = (byBirth.get(dob) ?? []).filter(key => nameWords(official(key).name).some(w => words.has(w)));
+      const sameBirth = (byBirth.get(dob) ?? []).filter(key => sameSpelling(row.name, official(key).name));
       if (sameBirth.length === 1) return sameBirth[0];
     }
     return `l:${n}|${dob ?? row.team}`;

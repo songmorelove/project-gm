@@ -53,6 +53,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
+  spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
+
 - 15 Oct (evening) — **One player across competitions and seasons.** Pipeline post-pass (`scripts/tl-sync/people.mjs`)
   joins squad rows on the official person id (consistent across every competition and season: 4,698 people) and
   links players rebuilt from team sheets only on clear evidence (same full name, or same birth date + a shared name);
