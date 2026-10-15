@@ -1,0 +1,53 @@
+/*
+ * A2 "analyst desk" design system (chosen 15 Oct 2026): calm light canvas, white cards, navy ink,
+ * Police Tero red used sparingly for the active state and key numbers, one Thai+Latin family (Anuphan,
+ * bundled so the demo works offline). Loaded last; overrides tokens and shell, not page logic.
+ */
+:root:root:root{
+  --gm-canvas:#EEF1F4;--gm-sidebar:#FFFFFF;--gm-surface:#FFFFFF;--gm-raised:#E6EBF1;--gm-line:#D6DDE5;
+  --gm-text:#0F2239;--gm-muted:#5A6B80;--gm-accent:#B5122F;--gm-accent-text:#9E0F29;--gm-selected:#F7E3E7;
+  --gm-success:#1F7A4D;--gm-warning:#8A5A00;--gm-danger:#B42318;--gm-loss:#C2410C;--gm-draw:#6B7785;
+  --gm-table-header:#F4F6F9;--gm-table-row:#FFFFFF;--gm-table-hover:#F7F9FB;--gm-neutral:#5A6B80;
+  --gm-radius:10px;--gm-card-radius:16px;--gm-font:'Anuphan','Segoe UI',system-ui,sans-serif;
+  --ring:#B5122F;--radius:10px;
+}
+:root:root:root[data-theme="dark"]{
+  --gm-canvas:#0E1A28;--gm-sidebar:#122235;--gm-surface:#152738;--gm-raised:#1E3349;--gm-line:#2B4258;
+  --gm-text:#EEF2F6;--gm-muted:#A5B4C5;--gm-accent:#E04A5F;--gm-accent-text:#F59AA8;--gm-selected:#3A2232;
+  --gm-success:#7FD0A3;--gm-warning:#E6C776;--gm-danger:#F1A2B1;--gm-loss:#F29B70;--gm-draw:#A5B4C5;
+  --gm-table-header:#122235;--gm-table-row:#152738;--gm-table-hover:#1A2E42;--ring:#F59AA8;
+}
+html body{font-family:var(--gm-font);font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+.gm-product-shell,.gm-product-shell :is(button,input,select,textarea),.gm-mobile-drawer{font-family:var(--gm-font)}
+/* Display numbers and headings that used condensed system fonts now share the one family. */
+.gm-product-shell :is(h1,h2,h3,.kickoff,.fixture-date strong,.competition-identity h1,.competition-metrics strong,.matchday-number,.player-count strong,.record-number,.squad-depth-header h1,.depth-position>span){font-family:var(--gm-font);letter-spacing:-.01em;text-transform:none}
+
+/* Shell: white rail, larger targets, rounded active pill. */
+@media(min-width:761px){.gm-product-shell.gm-shell{grid-template-columns:232px minmax(0,1fr)}}
+.gm-product-shell.gm-shell{background:var(--gm-canvas)}
+.gm-product-shell.gm-shell .gm-sidebar,.gm-mobile-drawer{background:var(--gm-sidebar);padding:22px 14px;gap:18px}
+.gm-product-shell.gm-shell .nav-item,.gm-mobile-drawer .nav-item{min-height:44px;padding:0 12px;border-radius:10px;font-size:15px;color:var(--gm-text);gap:12px}
+.gm-product-shell.gm-shell .nav-item>svg,.gm-mobile-drawer .nav-item>svg{width:20px;height:20px;color:var(--gm-muted)}
+.gm-product-shell.gm-shell .nav-item.active,.gm-mobile-drawer .nav-item.active{background:var(--gm-selected);color:var(--gm-accent-text);font-weight:600}
+.gm-product-shell.gm-shell .nav-item.active>svg,.gm-mobile-drawer .nav-item.active>svg{color:var(--gm-accent)}
+.gm-product-shell.gm-shell .gm-brand,.gm-mobile-drawer .gm-brand{letter-spacing:0;font-size:15px;font-weight:700}
+.gm-product-shell.gm-shell .gm-context select,.gm-mobile-drawer .gm-context select{min-height:40px;border-radius:10px;font-size:14px}
+
+/* Cards and tables everywhere pick up the softer radius. */
+.gm-product-shell :is(.or-card,.to-panel,.md-panel,.ds-card,.plan-card,.or-hero,.tp-panel,.tp-profile-shell){border-radius:var(--gm-card-radius)}
+.gm-product-shell table{font-variant-numeric:tabular-nums}
+.gm-product-shell select{border-radius:10px}
+
+/* Phone: bottom tab bar for the main sections (FotMob-style labelled icons), menu sheet for the rest. */
+.gm-tabbar{display:none}
+@media(max-width:760px){
+  .gm-tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:var(--gm-surface);border-top:1px solid var(--gm-line);padding:0 0 env(safe-area-inset-bottom)}
+  .gm-tabbar a,.gm-tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;
+    font:500 11px/1.2 var(--gm-font);color:var(--gm-muted);text-decoration:none;background:none;border:0;padding:6px 2px;cursor:pointer}
+  .gm-tabbar svg{width:22px;height:22px}
+  .gm-tabbar [aria-current="page"]{color:var(--gm-accent);font-weight:700}
+  .gm-product-shell.gm-shell{display:block}
+  .gm-product-shell .gm-content{padding-bottom:76px}
+  .gm-mobile-bar{min-height:60px;background:var(--gm-surface)}
+}

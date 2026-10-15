@@ -90,6 +90,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('public-dataset'))return publicDatasetStub({table:snapshot.standings});
     if(name.endsWith('football-store'))return {...footballStore,clubNames:()=>snapshot.standings.map(r=>String(r[1]))};
     if(name.endsWith('opponent-patterns-card'))return {OpponentPatternsCard:'OpponentPatternsCard'};
+    if(name.endsWith('opposition-briefing'))return {Takeaways:'Takeaways',TaleOfTheTape:'TaleOfTheTape',countdownLabel:()=>null,daysUntil:()=>null,standingOf:()=>null};
     if(name.endsWith('club-crest'))return {ClubCrest:'ClubCrest'};
     if(name.endsWith('use-fixture-catalog'))return {useFixtureCatalog:()=>catalog};
     throw Error(name);
@@ -106,7 +107,9 @@ test('Next shows the real fixture, Explore retains main club and removes fixture
   const f=fixture();let tree=f.render(),hero=byClass(tree,'or-hero');
   assert.match(visibleText(hero),/NEXT SCHEDULED MATCH/);assert.ok(visibleText(hero).includes(nextOpponent));
   assert.ok(visibleText(hero).includes(initial.nextFixture.venue));
-  assert.ok(!visibleText(hero).includes(initial.nextFixture.kickoffAsDisplayed),'unverified snapshot kickoff must not appear as confirmed');
+  // The kickoff shown is the official listing's HH:MM time; anything else reads "to be confirmed".
+  const kickoff=initial.nextFixture.kickoffAsDisplayed;
+  assert.ok(/^\d{2}:\d{2}$/.test(kickoff)?visibleText(hero).includes(kickoff):/Kick-off to be confirmed/.test(visibleText(hero)));
   select(tree,'Choose opponent').props.onChange({target:{value:'Phrae United'}});
   tree=f.render();hero=byClass(tree,'or-hero');
   assert.equal(button(tree,'Explore opponent').props['aria-pressed'],true);

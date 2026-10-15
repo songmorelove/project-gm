@@ -18,12 +18,12 @@ export const productModules = [
  {id:'plan',label:'90-day plan',href:'/plan'},
 ] as const;
 export type ProductModuleId=typeof productModules[number]['id'];
-type NavigationGroup={label:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
+type NavigationGroup={label:string;/** Short label for the phone tab bar. */short?:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
 // Presentation navigation only: parked URLs, permissions and domain data stay unchanged.
 export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Squad',primary:'squad',members:['squad']},
  {label:'Tactics',primary:'tactics',members:['tactics']},
- {label:'Opposition Report',primary:'opposition',members:['opposition']},
+ {label:'Opposition Report',short:'Opponent',primary:'opposition',members:['opposition']},
  {label:'Matchday',primary:'schedule',members:['schedule','competitions']},
  {label:'Data status',primary:'data',members:['data']},
  {label:'90-day plan',primary:'plan',members:['plan']},

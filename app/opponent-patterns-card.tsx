@@ -20,12 +20,15 @@ export function OpponentPatternsCard({club,season}:{club:string;season:string}){
   <div className="or-patterns-grid">
    <section aria-label={tr('Goals by period')}>
     <h3>{tr('Goals by period')}</h3>
-    <div className="or-legend"><span className="scored">{tr('Scored')}</span><span className="conceded">{tr('Conceded')}</span></div>
-    <ol className="or-periods">{p.periods.map(x=><li key={x.label}>
-     <span className="or-period-label">{x.label}′</span>
-     <span className="or-bar scored" style={{width:`${x.scored/max*100}%`}} aria-label={`${tr('Scored')} ${x.scored}`}>{x.scored||''}</span>
-     <span className="or-bar conceded" style={{width:`${x.conceded/max*100}%`}} aria-label={`${tr('Conceded')} ${x.conceded}`}>{x.conceded||''}</span>
-    </li>)}</ol>
+    <div className="or-timeline" role="img" aria-label={p.periods.map(x=>`${x.label}′: ${tr('Scored')} ${x.scored}, ${tr('Conceded')} ${x.conceded}`).join('; ')}>
+     <span className="or-axis-label scored">{tr('Scored')}</span><span className="or-axis-label conceded">{tr('Conceded')}</span>
+     <div className="or-columns-wrap"><ol className="or-columns">{p.periods.map(x=><li key={x.label}>
+      <div className="or-col-up"><b>{x.scored||''}</b><i style={{height:`${Math.round(x.scored/max*60)}px`}}/></div>
+      <div className="or-col-down"><i style={{height:`${Math.round(x.conceded/max*60)}px`}}/><b>{x.conceded||''}</b></div>
+      <span>{x.label}′</span>
+     </li>)}</ol>
+     {firstSub!==null&&<span className="or-sub-marker" style={{left:`${Math.min(100,firstSub/90*100)}%`}}><em>{tr('First change ~{m}′',{m:firstSub})}</em></span>}</div>
+    </div>
     <dl className="or-mini-stats">
      <div><dt>{tr('Yellow cards')}</dt><dd>{p.eventMatches?p.yellow:'—'}</dd></div>
      <div><dt>{tr('Sent off')}</dt><dd>{p.eventMatches?p.sentOff:'—'}</dd></div>

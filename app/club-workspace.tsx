@@ -25,6 +25,11 @@ import './product-theme.css';
 import './responsive-layout.css';
 import './founder-workspace-review.css';
 import './fm-workspace.css';
+import '@fontsource/anuphan/400.css';
+import '@fontsource/anuphan/500.css';
+import '@fontsource/anuphan/600.css';
+import '@fontsource/anuphan/700.css';
+import './a2-theme.css';
 const WorkspaceContext=createContext<ClubWorkspace|null>(null);
 export const useClubWorkspace=()=>useContext(WorkspaceContext);
 export function useWorkspaceHeaders(): Record<string,string> {
@@ -75,6 +80,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  {['squad','planner','tactics'].includes(current)&&<TabletOrientationHint/>}
  <aside className="gm-sidebar"><button ref={railTrigger} className="gm-rail-expand gm-crest-trigger" aria-expanded={open} aria-haspopup="dialog" aria-label="Expand navigation" title="Expand navigation" onClick={()=>setOpen(true)}>{crest}</button>{content}<NavigationScrollHint/></aside>
  <header className="gm-mobile-bar"><Sheet open={open} onOpenChange={setOpen}><SheetTrigger ref={navTrigger} className="gm-crest-trigger" title="Open navigation" aria-label="Open navigation"><MenuIcon size={18} aria-hidden/>{crest}</SheetTrigger><SheetContent side="left" className="gm-mobile-drawer" onCloseAutoFocus={event=>{event.preventDefault();(railTrigger.current?.getBoundingClientRect().width?railTrigger.current:navTrigger.current)?.focus();}}><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}<NavigationScrollHint/></SheetContent></Sheet><div className="gm-mobile-identity"><div><strong>{teamName(displayedClub)}</strong><small>PROJECT GM · {displayedSeason}</small></div></div><div id="workspace-top-controls"/></header>
+ <nav className="gm-tabbar" aria-label="Main sections">{navigationGroups.slice(0,4).map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon aria-hidden/><span>{t(g.short??g.label)}</span></a>;})}<button type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)}><MenuIcon aria-hidden/><span>{t('More')}</span></button></nav>
  <WorkspaceSkipLink/><div className="gm-content" id="gm-main-content" tabIndex={-1}>{group.members.length>1&&group.primary!=='schedule'&&<div className="gm-schedule-context"><p>{group.label}</p><nav aria-label={`${group.label} sections`}>{group.members.map(id=>{const m=productModules.find(m=>m.id===id)!;return <a key={id} href={m.href} aria-current={current===id?'page':undefined}>{id==='recruitment'?'Pipeline':m.label}{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav></div>}{current==='schedule'&&!usesMatchdayHubNavigation(location)&&<ScheduleNavigation location={location}/>} {children}</div></div></WorkspaceContext.Provider>;
 }
 export function ScheduleNavigation({location}:{location:string}){
