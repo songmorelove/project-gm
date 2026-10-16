@@ -1,13 +1,11 @@
 "use client";
 
 import {useState} from 'react';
-import manifest from '@/data-staging/thai-league-2/2026-27/club-crests.json';
-
-const assets = new Map(manifest.clubs.map(club => [club.name, club.src]));
+import {crestSrc} from '@/application/club-crests';
 
 /** Presentation-only mapping; does not reconcile canonical club identities. */
 export function ClubCrest({name}: {name: string}) {
-  const src = assets.get(name);
+  const src = crestSrc(name);
   const [failedSrc, setFailedSrc] = useState<string>();
   const showImage = Boolean(src && failedSrc !== src);
   const initials = name.replace(/\b(FC|UNITED)\b/gi, '').trim()

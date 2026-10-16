@@ -20,9 +20,11 @@ set TL_LOG=%LOG%
 node scripts\tl-sync\sync.mjs || (echo Sync failed.>>"%LOG%" & echo Download failed - Claude will read update-log.txt & pause & exit /b 1)
 echo       Reading line-ups and match reports...
 node scripts\tl-sync\build-public.mjs || (echo Build failed.>>"%LOG%" & echo Data check failed - Claude will read update-log.txt & pause & exit /b 1)
+echo       Club crests...
+node scripts\tl-sync\crests.mjs >>"%LOG%" 2>&1 || (echo Crests step failed - continuing without new crests.>>"%LOG%")
 
 echo [3/3] Saving the new data to GitHub...
-git add data/thaileague data/public >>"%LOG%" 2>&1
+git add data/thaileague data/public public/assets/clubs/tl >>"%LOG%" 2>&1
 git diff --cached --quiet && (echo No data changes.>>"%LOG%") || (
   git commit -q -m "Data: official Thai League sync %DATE% %TIME%" >>"%LOG%" 2>&1
   git push github %BRANCH% >>"%LOG%" 2>&1 || (echo Push failed.>>"%LOG%" & echo Saved locally but push failed - Claude will read update-log.txt & pause & exit /b 1)

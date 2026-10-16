@@ -8,7 +8,8 @@ const compile=path=>ts.transpileModule(readFileSync(new URL(path,root),'utf8'),{
   compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.React,jsxFactory:'h'},
 }).outputText;
 function load(path,imports){const exports={};new Function('require','exports',compile(path))(imports,exports);return exports;}
-const publicModel=load('application/public-football-context.ts',name=>({default:JSON.parse(readFileSync(new URL(name.replace('../',''),root),'utf8'))}));
+const legacyCrests=JSON.parse(readFileSync(new URL('data-staging/thai-league-2/2026-27/club-crests.json',root),'utf8'));
+const publicModel=load('application/public-football-context.ts',name=>name==='./club-crests'?{crestSrc:n=>legacyCrests.clubs.find(c=>c.name===n)?.src}:({default:JSON.parse(readFileSync(new URL(name.replace('../',''),root),'utf8'))}));
 const {observeWorkspaceLocation}=load('application/workspace-location.ts',()=>{throw Error('Unexpected import');});
 const club='thaileague:club:94',other='thaileague:club:42',third='thaileague:club:77';
 const initialPath='/tactics?mainClub=thaileague%3Aclub%3A94&season=2026%2F27&lineUp=old-plan&board=old-board';

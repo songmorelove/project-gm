@@ -12,7 +12,7 @@ function fixture(){
  const exports={};
  const require=(name)=>{
   if(name==='react')return {useState:()=>[state,value=>{state=value}]};
-  if(name.endsWith('club-crests.json'))return {default:manifest};
+  if(name.endsWith('club-crests'))return {crestSrc:n=>manifest.clubs.find(c=>c.name===n)?.src};
   throw Error('Unexpected import '+name);
  };
  const h=(tag,props,...children)=>({tag,props,children});

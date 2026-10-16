@@ -21,7 +21,7 @@ import {PublicFootballProvider,PublicClubSwitcher,usePublicFootballContext} from
 import {seasonData,leagueOf,competitionShort} from '@/application/football-store';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {Check as CheckIcon} from 'lucide-react';
-import crestManifest from '@/data-staging/thai-league-2/2026-27/club-crests.json';
+import {crestSrc} from '@/application/club-crests';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
 import './product-theme.css';
 import './responsive-layout.css';
@@ -75,7 +75,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const publicPage=['home','squad','tactics','opposition','schedule','competitions','data','plan'].includes(current);
  const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??t('Choose a club'):t('Loading club…'):workspace.clubName;
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
- const displayedBadge=publicPage&&viewing?crestManifest.clubs.find(club=>club.name===displayedClub)?.src:workspace.badgeUrl;
+ const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
  const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,competitions:Trophy,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap};
  const group=navigationGroupForModule(current);
  const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={()=>setOpen(false)} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;

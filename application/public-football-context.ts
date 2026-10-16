@@ -1,4 +1,4 @@
-import crests from '../data-staging/thai-league-2/2026-27/club-crests.json';
+import {crestSrc} from './club-crests';
 
 export type PublicFootballClub={
   /** Provider identity for public viewing, never a canonical or workspace ID. */
@@ -46,7 +46,7 @@ const observedClubs:readonly (readonly [number,string,string])[]=[
   [47,'UTTARADIT FC','uttaradit-players.json'],
 ];
 export const publicClubs:readonly PublicFootballClub[]=Object.freeze(observedClubs.map(([providerClubId,name,file])=>{
-  const badgeUrl=crests.clubs.find(club=>club.name===name)?.src;
+  const badgeUrl=crestSrc(name);
   return Object.freeze({id:`thaileague:club:${providerClubId}`,providerClubId,name,
     sourceFile:`data-staging/thai-league-2/2026-27/${file}`,...(badgeUrl?{badgeUrl}:{})});
 }));

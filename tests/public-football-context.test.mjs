@@ -7,7 +7,9 @@ const root=new URL('../',import.meta.url),json=path=>JSON.parse(readFileSync(new
 const source=readFileSync(new URL('application/public-football-context.ts',root),'utf8');
 const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const exports={};
-new Function('require','exports',code)(path=>({default:json(path.replace('../',''))}),exports);
+// Crest lookup stub: the Thai League 2 reference set (official crests arrive with the next data update).
+const crestStub={crestSrc:name=>json('data-staging/thai-league-2/2026-27/club-crests.json').clubs.find(c=>c.name===name)?.src};
+new Function('require','exports',code)(path=>path==='./club-crests'?crestStub:({default:json(path.replace('../',''))}),exports);
 const {publicClubs,publicSeasons,DEFAULT_PUBLIC_CLUB_ID,DEFAULT_PUBLIC_SEASON,readPublicFootballContext,publicFootballUrl,publicFootballHref}=exports;
 const base='https://workspace.test/#squad';
 
