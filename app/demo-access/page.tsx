@@ -1,0 +1,29 @@
+import { safeNext } from "@/application/demo-gate";
+
+export const dynamic = "force-dynamic";
+export const metadata = { title: "Project GM", robots: { index: false, follow: false } };
+
+// Private demo sign-in. Plain HTML form (works without JavaScript and in in-app browsers), Thai + English.
+export default async function DemoAccess({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
+  const query = await searchParams;
+  const next = safeNext(query.next);
+  return <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#EEF1F4", padding: 16, fontFamily: "'Anuphan','Segoe UI',system-ui,sans-serif", color: "#0F2239" }}>
+    <form method="post" action="/api/demo-access" style={{ width: "100%", maxWidth: 380, background: "#fff", border: "1px solid #D6DDE5", borderRadius: 16, overflow: "hidden" }}>
+      <div style={{ background: "#B5122F", color: "#fff", padding: "18px 22px" }}>
+        <div style={{ fontSize: 13, color: "#F6CDD5" }}>Project GM · Police Tero FC</div>
+        <h1 style={{ margin: "4px 0 0", fontSize: 22 }}>เดโมส่วนตัว · Private demo</h1>
+      </div>
+      <div style={{ padding: 22, display: "flex", flexDirection: "column", gap: 14 }}>
+        <p style={{ margin: 0, fontSize: 14, color: "#5A6B80", lineHeight: 1.6 }}>ใส่รหัสผ่านเพื่อเปิดเดโม<br />Enter the password to open the demo.</p>
+        <input type="hidden" name="next" value={next} />
+        <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600 }}>
+          รหัสผ่าน · Password
+          <input name="password" type="password" autoComplete="current-password" required autoFocus
+            style={{ minHeight: 44, border: "1px solid #D6DDE5", borderRadius: 10, padding: "0 12px", fontSize: 16 }} />
+        </label>
+        {query.error && <p role="alert" style={{ margin: 0, fontSize: 14, color: "#B42318" }}>รหัสผ่านไม่ถูกต้อง · Incorrect password</p>}
+        <button type="submit" style={{ minHeight: 44, border: 0, borderRadius: 10, background: "#B5122F", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>เข้าสู่เดโม · Open demo</button>
+      </div>
+    </form>
+  </main>;
+}
