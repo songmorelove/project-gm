@@ -8,9 +8,14 @@ Stack and data-source reference: [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md).
 ## Hard rules
 
 1. **Secrets** — never open, print, copy or commit `.env*` files, keys, tokens or passwords.
-2. **No deploy** to any public host and **no production database** work without the owner asking for that exact action.
-3. **Database writes** go only to the Supabase validation project and only through a script the owner
-   runs himself (`update-data.bat`); every run is logged and reversible. Agents never write to a database directly.
+2. **Hosting** — the demo is hosted on Vercel (owner approved 16 Oct 2026), **password-protected and not indexed**
+   (`proxy.ts`, `DEMO_PASSWORD` set by the owner in Vercel; `public/robots.txt`). The owner creates and signs in to
+   host accounts himself. Any other public host, removing the password, or any **production database** work still
+   needs the owner to ask for that exact action.
+3. **Data updates** — official data is refreshed by the scheduled GitHub Actions job `update-data.yml` (owner approved
+   16 Oct 2026) or by `update-data.bat`; both only download official data (read-only) and commit files, every run is
+   logged in `data/thaileague/runs.jsonl` and reversible through git. **Database writes** still go only to the Supabase
+   validation project through a script the owner runs himself; agents never write to a database directly.
 4. **No invented football facts.** Every published fact comes from an official source with its URL, retrieval
    time and hash. Unknown stays unknown (shown as "—"), never 0.
 5. **Don't destroy history.** Old docs and data artifacts move to `docs/archive/` or stay in place; nothing is deleted.

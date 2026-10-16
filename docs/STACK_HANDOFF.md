@@ -141,7 +141,8 @@ There is no safe universal shell command sequence for steps 1–7 because extrac
 
 - **Outside this repository but used in development:** a Codex-bundled Python runtime was used for local PDF work; the Python library `pdfplumber` is referenced by extractors. Browser/PDF visual review uses a human browser and/or Playwright/Chromium. Availability/paths on another workstation must be checked there; do not assume the bundled runtime transfers to the next AI.
 - **Hosted services evidenced:** the Supabase validation project above; the official Thai League public website/API. Old records describe a non-production Render validation web service, but current status was not verified here.
-- **Schedulers/workers:** no active Cloudflare Cron, Render Cron, Render Workflow, queue, or recurring job was established by current repository evidence. The post-match plan explicitly says scheduling/live ingestion requires a separate approval. Do not create or turn on a recurring task implicitly.
+- **Hosting (approved by the owner 16 Oct 2026):** Vercel, connected by the owner to `songmorelove/project-gm`, production branch `claude-workspace-20261014`. `vercel.json` builds with `next build` (the local `npm run build` uses vinext). Environment variables set by the owner in Vercel: `PROJECT_GM_PUBLIC_DEMO=1` and `DEMO_PASSWORD` (value never in git). `proxy.ts` asks for the password (HTTP Basic; any user name) and sends `X-Robots-Tag: noindex`; on Vercel a missing `DEMO_PASSWORD` returns 503 instead of publishing the site. `public/robots.txt` disallows all crawlers. Data files are bundled with the deployment (`/api/public-data` reads `data/public`).
+- **Scheduler (approved by the owner 16 Oct 2026):** `.github/workflows/update-data.yml` runs daily at 23:37 and 10:07 Bangkok (and on demand) — `sync.mjs`, `build-public.mjs`, `crests.mjs` — then commits `data/thaileague`, `data/public` and `public/assets/clubs/tl` to the demo branch; Vercel redeploys on that push. Read-only downloads, no credentials, no database. Scheduled workflows only run from the repository's default branch, so the default branch is set to `claude-workspace-20261014`. If GitHub's runners cannot reach the official API, `update-data.bat` on the owner's PC remains the fallback (same steps). No other recurring job exists; do not add one implicitly.
 - **Python requirements:** use a compatible Python and install/reuse `pdfplumber` only in a controlled environment; preserve extractor version and raw PDFs. `Poppler` is not proven as a requirement for these `pdfplumber` readers; do not claim it is required without checking the specific script.
 
 ## 6. Dated data state and open work
@@ -174,6 +175,8 @@ Names found in tracked code, not a complete setup guide and not permission to po
 SUPABASE_URL
 SUPABASE_PUBLISHABLE_KEY
 PROJECT_GM_ENVIRONMENT
+PROJECT_GM_PUBLIC_DEMO
+DEMO_PASSWORD
 PROJECT_GM_PUBLIC_ORIGIN
 PROJECT_GM_DATA_ADAPTER
 PROJECT_GM_SUPABASE_URL

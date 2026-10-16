@@ -87,6 +87,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   `/opponents` page redirects to the Opposition Report in the public demo. Opposition Next/Explore toggle and
   heading match the segmented style; Thai eyebrow labels no longer letter-spaced. Full sweep: 11 views × 1440 /
   1180 / 390 × EN / TH, no horizontal scroll, no console errors.
+- 16 Oct (night) — **Hosting and automatic data (owner approved).** Official club crests for every competition
+  (`scripts/tl-sync/crests.mjs`, local files with source URL + hash; filled on the next data run). Vercel setup
+  prepared: `vercel.json` (`next build`, verified locally), password gate + noindex (`proxy.ts`, `DEMO_PASSWORD` set
+  by Film in Vercel), `robots.txt`. Production build serves every page in < 0.4 s (dev mode needed tens of seconds
+  on first visits). Scheduled GitHub Actions job `update-data.yml` (23:37 and 10:07 Bangkok + manual run); whether
+  GitHub's runners can reach the official API is still to be confirmed by the first manual run. AGENTS.md rules 2–3
+  updated to match. Waiting on Film: set the repo default branch, create the Vercel project, set the two variables.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
