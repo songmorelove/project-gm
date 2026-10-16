@@ -656,7 +656,7 @@
   "referee_contact_point": "",
   "match_commissioner_contact_point": "",
   "general_coordinator_contact_point": "",
-  "is_enable_player_transaction": true,
+  "is_enable_player_transaction": false,
   "is_enable_staff_transaction": true,
   "team_staff_request_enabled": true,
   "team_players_request_enabled": true,
