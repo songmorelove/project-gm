@@ -94,6 +94,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   on first visits). Scheduled GitHub Actions job `update-data.yml` (23:37 and 10:07 Bangkok + manual run); whether
   GitHub's runners can reach the official API is still to be confirmed by the first manual run. AGENTS.md rules 2–3
   updated to match. Waiting on Film: set the repo default branch, create the Vercel project, set the two variables.
+- 17 Oct (early) — **Live.** Repo default branch set to `claude-workspace-20261014` (repo is private). Vercel project
+  created by Film (Hobby), production branch `claude-workspace-20261014`, domain `project-gm-eight.vercel.app`, password
+  page `/demo-access` verified on the live site (401/redirect without sign-in, noindex, robots.txt). First manual run of
+  `update-data.yml` **succeeded in ~27 min** — GitHub's runners can reach the official API — committed 1,725 line-ups /
+  1,719 read reports and 153 official crests, and Vercel redeployed by itself. Scheduled runs: 23:37 and 10:07 Bangkok.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
