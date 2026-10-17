@@ -59,7 +59,8 @@ function fixture(exportName='TemporaryTacticsWorkspace'){
     if(name.endsWith('/temporary-tactics'))return seeds;
     if(name.endsWith('/temporary-lineup'))return edits;
     if(name.endsWith('/opposition-report'))return opposition;
-    if(name.endsWith('/match-report'))return {getArchivedReportByReference:value=>value===reference(report)?report:null};
+    if(name.endsWith('/match-report'))return {getArchivedReportByReference:value=>value===reference(report)?report:null,archivedMatchReports:[]};
+    if(name.endsWith('/opponent-board'))return {latestOpponentXI:()=>null};
     if(name.endsWith('/matchday-fixture-state.mjs'))return fixtureState;
     if(name==='./use-fixture-catalog')return {useFixtureCatalog:()=>catalog};
     if(name==='./club-workspace')return {useClubWorkspace:()=>({clubId:'reader-club',seasonId:'reader-season'})};

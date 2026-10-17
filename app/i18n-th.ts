@@ -200,4 +200,7 @@ export const th:Record<string,string>={
  'Frame {n}: drag players to where they move.':'เฟรม {n}: ลากผู้เล่นไปยังตำแหน่งที่เคลื่อนที่ไป','Add a second frame first: press + and move players.':'เพิ่มเฟรมที่สองก่อน: กด + แล้วลากผู้เล่น',
  'Suits {role}':'เหมาะกับ {role}','Other players':'ผู้เล่นอื่น','All players':'ผู้เล่นทั้งหมด','Leave this position empty':'ปล่อยตำแหน่งนี้ว่าง',
  'Drop a player here to make them a substitute':'ลากผู้เล่นมาวางตรงนี้เพื่อเป็นตัวสำรอง','Drop a player here to leave them out':'ลากผู้เล่นมาวางตรงนี้เพื่อไม่เลือก',
+ 'Load opponent XI':'โหลด 11 ตัวคู่แข่ง','Replace the opponents on the board with their latest XI? You can undo this.':'แทนที่คู่แข่งบนบอร์ดด้วย 11 ตัวล่าสุดของเขา? ย้อนกลับได้',
+ '{team} XI from {date}, arranged by listed position (GK/DF/MF/FW), not their actual shape.':'11 ตัวจริงของ {team} นัด {date} จัดวางตามตำแหน่งที่ลงทะเบียน (GK/DF/MF/FW) ไม่ใช่รูปแบบการเล่นจริงของเขา',
+ '{team}: starting XI from their latest match ({date})':'{team}: 11 ตัวจริงจากนัดล่าสุด ({date})',
 };

@@ -7,7 +7,10 @@ import {boardSchema,type CoachingBoard} from '@/application/coaching-documents';
 import {useCoachingConfirm} from './coaching-confirm';
 import './tactical-board.css';
 import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,ImageDown,Play,Pause,Plus,Minus,Repeat,Video} from 'lucide-react';
-import {tr} from './i18n';
+import {tr,teamTr,personTr} from './i18n';
+import {opponentPlacement,type OpponentXI} from '@/application/opponent-board';
+import {fixtureDateLabel} from '@/application/matchday-fixture-state.mjs';
+import {Users} from 'lucide-react';
 
 /*
  * Tactical Board — "pitch first" (inspired by classic magnetic boards): one slim toolbar, the pitch
@@ -44,7 +47,7 @@ function wave(x1:number,y1:number,x2:number,y2:number){
  return d+`L${x2} ${y2}`;
 }
 
-type TacticalBoardProps={squad:readonly SquadPlayer[];places:Record<string,string|null>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void};
+type TacticalBoardProps={opponentXI?:OpponentXI|null;squad:readonly SquadPlayer[];places:Record<string,string|null>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void};
 function useBoardState({squad,places,formation,name,source=null}:TacticalBoardProps){
  const seed=():Board=>({name:(name+' · Board').slice(0,120),source,items:formations[formation].flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:(100-slot.y)*10,y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
  const [board,setBoard]=useState<Board>(seed),[past,setPast]=useState<Board[]>([]),[future,setFuture]=useState<Board[]>([]),[tool,setTool]=useState<Tool>('select'),[selected,setSelected]=useState<string|null>(null),[half,setHalf]=useState(false),[colour,setColour]=useState<Colour>('white'),[message,setMessage]=useState(''),[frame,setFrame]=useState(0);
@@ -63,7 +66,7 @@ function PersistentTacticalBoard(props:TacticalBoardProps){
  const library=useCoachingLibrary<Board>('board',{...state.board,half:state.half},p=>{state.setBoard(p);state.setHalf(p.half??false);state.setPast([]);state.setFuture([]);state.setSelected(null);state.setMessage('');state.setFrame(0);});
  return <TacticalBoardEditor {...props} state={state} library={library}/>;
 }
-function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,state,library}:TacticalBoardProps&{state:ReturnType<typeof useBoardState>;library?:ReturnType<typeof useCoachingLibrary<Board>>}){
+function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,state,library,opponentXI}:TacticalBoardProps&{state:ReturnType<typeof useBoardState>;library?:ReturnType<typeof useCoachingLibrary<Board>>}){
  const {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,frame:rawFrame,setFrame,initial}=state;
  const frames=(board.frames??[]) as Frame[],frameCount=frames.length+1,frame=Math.min(rawFrame,frames.length);
  const [playT,setPlayT]=useState<number|null>(null),[loop,setLoop]=useState(false),[speed,setSpeed]=useState(1),[recording,setRecording]=useState(false);
@@ -101,7 +104,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  function toBoard(clientX:number,clientY:number){const matrix=svg.current?.getScreenCTM();if(!matrix)return{x:0,y:0};const p=new DOMPoint(clientX,clientY).matrixTransform(matrix.inverse());return portrait?{x:clamp(width-p.y,width),y:clamp(p.x,height)}:{x:clamp(p.x,width),y:clamp(p.y,height)};}
  function placed(kind:Place,p:{x:number;y:number}):Item{
   const id=crypto.randomUUID();
-  if(kind==='opponent')return {id,kind:'opponent',...p,label:String(firstFree(items.filter(i=>i.kind==='opponent').map(i=>Number(i.label)).filter(Number.isFinite)))};
+  if(kind==='opponent')return {id,kind:'opponent',...p,label:String(firstFree(items.filter(i=>i.kind==='opponent').map(i=>i.number??Number(i.label)).filter(Number.isFinite)))};
   if(kind==='home')return {id,kind:'player',...p,label:'',number:firstFree(items.filter(i=>i.kind==='player'&&typeof i.number==='number').map(i=>i.number!))};
   return {id,kind,...p,label:''};
  }
@@ -129,6 +132,15 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
    // Read the latest board through a ref: this listener was created when the drag started.
    if(d.moved){d.suppressClick=true;const r=svg.current?.getBoundingClientRect();if(r&&ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)latest.current.drop(d.kind,ev.clientX,ev.clientY);}};
   window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',onUp);
+ }
+ async function loadOpponent(){
+  if(disabled||!opponentXI)return;
+  if(items.some(i=>i.kind==='opponent')&&!await confirmation.confirm(tr('Replace the opponents on the board with their latest XI? You can undo this.')))return;
+  const placed=opponentPlacement(opponentXI.players).map(p=>({id:crypto.randomUUID(),kind:'opponent' as const,x:p.x,y:p.y,label:personTr(p.name,p.nameTh).slice(0,80),...(p.number>=0&&p.number<=99?{number:p.number}:{})}));
+  const kept=board.items.filter(i=>i.kind!=='opponent');
+  if(kept.length+placed.length>200){setMessage(tr('This board has reached 200 objects. Remove an object before adding another.'));return;}
+  commit({...board,items:[...kept,...placed],...(board.frames?{frames:board.frames.map(f=>Object.fromEntries(Object.entries(f).filter(([id])=>kept.some(i=>i.id===id))))}:{})});setHalf(false);setSelected(null);
+  setMessage(tr('{team} XI from {date}, arranged by listed position (GK/DF/MF/FW), not their actual shape.',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})}));
  }
  function addFrame(){if(disabled||frames.length>=30)return;stopPlay();commit({...board,frames:[...frames.slice(0,frame),{},...frames.slice(frame)]});setFrame(frame+1);setSelected(null);setTool('select');setMessage(tr('Frame {n}: drag players to where they move.',{n:frame+2}));}
  function deleteFrame(){if(disabled||frame<=0)return;stopPlay();commit({...board,frames:frames.filter((_,k)=>k!==frame-1)});setFrame(frame-1);}
@@ -169,7 +181,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   const map:Record<string,Tool>={v:'select',m:'select',r:'arrow',p:'pass',d:'dribble',z:'zone',t:'text',o:'opponent',b:'ball',c:'cone',h:'home'};
   if(map[k]){setTool(map[k]);setSelected(null);}
  }
- const nextOpponent=firstFree(items.filter(i=>i.kind==='opponent').map(i=>Number(i.label)).filter(Number.isFinite));
+ const nextOpponent=firstFree(items.filter(i=>i.kind==='opponent').map(i=>i.number??Number(i.label)).filter(Number.isFinite));
  const nextHome=firstFree(items.filter(i=>i.kind==='player'&&typeof i.number==='number').map(i=>i.number!));
  const chip=(kind:Place,size=34)=>kind==='ball'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#fff" stroke="#1b2b23" strokeWidth="2"/><path d="M20 13l6 4-2 7h-8l-2-7z" fill="#1b2b23"/></svg>:kind==='cone'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8l11 22H9z" fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></svg>:<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill={kind==='home'?HOME:AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{kind==='home'?nextHome:nextOpponent}</text></svg>;
  const hint=playT!==null?(recording?tr('Recording video…'):tr('Playing')+` · ${tr('Frame')} ${Math.min(frameCount,Math.floor(playT)+1)}/${frameCount}`):frame>0&&tool==='select'?tr('Frame {n}: drag players to where they move.',{n:frame+1}):tool==='select'?tr('Drag to move · double-click to edit · Delete removes'):LINES.includes(tool as Kind)||tool==='zone'?tr('Drag on the pitch to draw'):tool==='text'?tr('Click the pitch to add a note'):tr('Click the pitch to place');
@@ -183,6 +195,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   <div className="tb-actions">
    <select disabled={disabled} aria-label="Pitch view" value={half?'half':'full'} onChange={e=>setHalf(e.target.value==='half')}><option value="full">{tr('Full pitch')}</option><option value="half">{tr('Left half pitch')}</option></select>
    <button disabled={disabled||!canLoadXI} title={canLoadXI?tr('Put the Line Up XI on the board'):temporary?tr('Choose a Line Up first'):tr('Load Line Up plans first')} onClick={async()=>{if(board.items.length&&!await confirmation.confirm(tr('Replace the board with the current Line Up XI? You can undo this.')))return;commit(seed());setHalf(false);setSelected(null);setFrame(0);}}><RefreshCw size={15}/><span>{tr('Load current XI')}</span></button>
+   {opponentXI&&<button disabled={disabled} onClick={loadOpponent} title={tr('{team}: starting XI from their latest match ({date})',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})})}><Users size={15}/><span>{tr('Load opponent XI')}</span></button>}
    <button onClick={exportImage} title={tr('Save image')}><ImageDown size={16}/><span>{tr('Save image')}</span></button>
    <button onClick={async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.current?.requestFullscreen();}catch{setMessage(tr('Full screen is not supported in this browser.'));}}} title={tr('Full screen')} aria-label={tr('Full screen')}><Maximize2 size={16}/><span className="tb-wide">{tr('Full screen')}</span></button>
    {library&&<details className="tb-file"><summary><FolderOpen size={16}/> {tr('File')}</summary><div className="tb-file-menu"><button disabled={disabled} onClick={()=>{download(new Blob([JSON.stringify({version:1,...board,half})],{type:'application/json'}),'tactical-board.json');setMessage(tr('Backup downloaded. Use Save for club storage.'));}}>{tr('Download backup')}</button><label className="tb-open">{tr('Import board file')}<input disabled={disabled} type="file" accept=".json,application/json" aria-label="Open board file" onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{if(file.size>200000)throw Error();const value=JSON.parse(await file.text());const {version,...payload}=value;if(version!==1)throw Error();const parsed=boardSchema.parse(payload);if(library.dirty&&!await confirmation.confirm(tr('Replace this unsaved board?')))return;commit(parsed);setHalf(parsed.half??false);setSelected(null);setMessage(tr('Board opened as an independent coaching draft.'));}catch{setMessage(tr('Could not open this board. Choose a valid Project GM board file.'));}}}/></label><button onClick={exportImage}>{tr('Export PNG')}</button><small>{tr('Import / export device backups')}</small></div></details>}
@@ -213,7 +226,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
 :i.kind==='text'?<text textAnchor={portrait&&i.x>displayWidth/2?'end':'start'} x={i.x} y={i.y} fill={c} fontSize="20" fontFamily="Arial">{i.label}</text>
 :i.kind==='ball'?<><circle cx={i.x} cy={i.y} r="11" fill="#fff" stroke="#1b2b23" strokeWidth="2"/><path d={`M${i.x} ${i.y-6}l5.5 4-2 6.5h-7l-2-6.5z`} fill="#1b2b23"/></>
 :i.kind==='cone'?<><circle cx={i.x} cy={i.y} r="16" fill="transparent"/><path d={`M${i.x} ${i.y-13}L${i.x+11} ${i.y+9}H${i.x-11}Z`} fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></>
-:<><circle cx={i.x} cy={i.y} r="19" fill={i.kind==='opponent'?AWAY:HOME} stroke="white" strokeWidth="2.5"/><text x={i.x} y={i.y+6} textAnchor="middle" fill="white" fontSize={i.kind==='player'&&i.number===undefined?14:17} fontFamily="Arial" fontWeight="bold">{i.kind==='player'?(i.number??i.label.split(' ').map(w=>w[0]).slice(0,2).join('')):i.label}</text>{i.kind==='player'&&i.label&&<><rect x={i.x-48} y={i.y+23} width="96" height="21" rx="5" fill="#0f2d20d9"/><text x={i.x} y={i.y+38} textAnchor="middle" fill="white" fontSize="14" fontFamily="Arial">{shortName(i.label)}</text><title>{i.label}</title></>}</>}
+:<><circle cx={i.x} cy={i.y} r="19" fill={i.kind==='opponent'?AWAY:HOME} stroke="white" strokeWidth="2.5"/><text x={i.x} y={i.y+6} textAnchor="middle" fill="white" fontSize={i.kind==='player'&&i.number===undefined?14:17} fontFamily="Arial" fontWeight="bold">{i.kind==='player'?(i.number??i.label.split(' ').map(w=>w[0]).slice(0,2).join('')):(i.number??i.label)}</text>{(i.kind==='player'||i.number!==undefined)&&i.label&&<><rect x={i.x-48} y={i.y+23} width="96" height="21" rx="5" fill="#0f2d20d9"/><text x={i.x} y={i.y+38} textAnchor="middle" fill="white" fontSize="14" fontFamily="Arial">{shortName(i.label)}</text><title>{i.label}</title></>}</>}
  {selected===i.id&&tool==='select'&&(DRAWN.includes(i.kind)?<g data-selection="true"><circle data-endpoint="start" cx={i.x} cy={i.y} r="10" fill="#fff" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/><circle data-endpoint="end" cx={i.x2} cy={i.y2} r="10" fill="#fde68a" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/></g>:<circle data-selection="true" cx={i.x} cy={i.y} r="25" fill="none" stroke="#fde68a" strokeWidth="3" pointerEvents="none"/>)}</g>;})}
   </svg>
  </div>

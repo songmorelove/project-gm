@@ -6,6 +6,7 @@ import ts from 'typescript';
 const read=file=>readFileSync(new URL(file,import.meta.url),'utf8');
 const transpile=source=>ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,jsxFactory:'h',target:ts.ScriptTarget.ES2022}}).outputText;
 const shapes={};new Function('exports',transpile(read('../application/tactic-shapes.ts')))(shapes);
+const opponentBoard={};new Function('exports',transpile(read('../application/opponent-board.ts')))(opponentBoard);
 const source=read('../app/tactical-board.tsx');
 const flatten=node=>node&&typeof node==='object'?[node,...(node.children??[]).flat(Infinity).flatMap(flatten)]:[];
 const text=node=>typeof node==='string'?node:(node?.children??[]).flat(Infinity).map(text).join('');
@@ -26,6 +27,8 @@ function fixture(temporary=true){
   if(name==='./i18n')return {tr:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamTr:n=>n,personTr:n=>n,displayLocale:()=>'en-GB',useI18n:()=>({locale:'en',t:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamName:n=>n,personName:n=>n})};
   if(name==='react')return hooks;
   if(name==='@/application/tactic-shapes')return shapes;
+  if(name==='@/application/opponent-board')return opponentBoard;
+  if(name==='@/application/matchday-fixture-state.mjs')return {fixtureDateLabel:d=>d};
   if(name==='@/application/coaching-documents')return {boardSchema:{parse:value=>value}};
   if(name==='./coaching-confirm')return {useCoachingConfirm:options=>({dialog:null,confirm:async message=>{confirmations.push({message,options});return accept;}})};
   if(name==='./coaching-library')return {useCoachingLibrary:()=>{libraryCalls++;return {blocked:false,loading:false,busy:false,dirty:false,error:'',fresh(){}};},CoachingLibraryControls:()=>h('div',{'aria-label':'board library'},'Plans','Save')};
@@ -148,4 +151,18 @@ test('animation frames: a move in frame 2 leaves frame 1 alone, shows a trail, a
  assert.equal(xOf(objects(tree)[0]),start,'frame 1 keeps the starting position');
  labelled(tree,'↶ Undo').props.onClick();tree=q.render();labelled(tree,'↶ Undo').props.onClick();tree=q.render();
  assert.equal(labelled(tree,'Frame 2'),undefined);q.assertNoPersistence();
+});
+
+test('Load opponent XI places their latest starters with numbers and names, replacing earlier opponents (undoable)',async()=>{
+ const q=fixture();let tree=q.render();
+ assert.equal(button(tree,'Load opponent XI'),undefined,'hidden without an opponent XI');
+ const players=['GK','DF','DF','DF','DF','MF','MF','MF','FW','FW','FW'].map((position,i)=>({number:i+2,name:`Rival Player ${i+1}`,position,nameTh:null}));
+ tree=q.render({opponentXI:{opponent:'RIVAL FC',date:'2026-10-11',home:'RIVAL FC',away:'X',homeScore:1,awayScore:4,players}});
+ labelled(tree,'● Opponent').props.onClick();tree=q.render();labelled(tree,'Interactive tactical pitch').props.onPointerDown(pointer(700,300));tree=q.render();
+ await button(tree,'Load opponent XI').props.onClick();tree=q.render();
+ const opponents=objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:'));
+ assert.equal(opponents.length,11);assert.ok(labelled(tree,'opponent: Rival Player 1'));
+ assert.match(text(tree),/arranged by listed position/);assert.equal(q.confirmations.at(-1).options.temporary,true);
+ labelled(tree,'↶ Undo').props.onClick();tree=q.render();
+ assert.equal(objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).length,1);q.assertNoPersistence();
 });

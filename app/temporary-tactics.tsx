@@ -4,7 +4,8 @@ import type {Tactic,TacticPhase} from '../application/contracts';
 import {buildTemporaryTacticsSeed} from '../application/temporary-tactics';
 import {editPracticeLineup,type PracticeAction} from '../application/temporary-lineup';
 import {buildOppositionReport} from '../application/opposition-report';
-import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
+import {getArchivedReportByReference,archivedMatchReports,type MatchReport} from '../application/match-report';
+import {latestOpponentXI,type OpponentXI} from '../application/opponent-board';
 import {fixtureDateLabel} from '../application/matchday-fixture-state.mjs';
 import {useFixtureCatalog} from './use-fixture-catalog';
 import {PublishedMatchReport} from './published-match-report';
@@ -40,6 +41,8 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
  const [choosing,setChoosing]=useState(true),[selection,setSelection]=useState<string|null>(null),[generation,setGeneration]=useState(0);
  const confirmation=useCoachingConfirm({temporary:true});
  const results=useMemo(()=>buildOppositionReport({mainClub:'',selectedOpponent:club,matches:catalog.games,asOf,recentLimit:catalog.games.length}).recentResults,[club,catalog.games,asOf]);
+ // The next opponent's latest official XI, offered on the Tactical Board.
+ const opponentXI=useMemo(()=>{try{return latestOpponentXI(buildOppositionReport({mainClub:club,matches:catalog.games,asOf}).nextOpponent,archivedMatchReports,asOf);}catch{return null;}},[club,catalog.games,asOf]);
  const chosen=selection===null?results[0]:results.find(game=>game.fixtureKey===selection);
  const game=chosen?catalog.games.find(value=>value.fixtureKey===chosen.fixtureKey):null;
  const requestScope=JSON.stringify([club,season,generation,game?.sourceReference,game?.reportRevision,game?.eventAvailability,catalog.status,choosing,expired]);
@@ -65,13 +68,13 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
      {game?.eventAvailability==='unavailable'?<div role="status"><p>{tr('Match details are temporarily unavailable.')}</p><button onClick={catalog.retry}>{tr('Check again')}</button></div>:game?.sourceReference?<PublishedMatchReport key={generation+':'+game.sourceReference} target={{reference:game.sourceReference,home:game.home,away:game.away,minimumRevision:game.reportRevision}} archive={getArchivedReportByReference(game.sourceReference)} onReport={catalog.acceptReport} renderReport={renderSeed}/>:game?<p role="status">{tr('The XI for this match is not available yet. Choose another dated match above.')}</p>:null}
     </>}
    </section>}
-   {loaded&&<div hidden={choosing}><TemporaryTacticsEditor key={loaded.generation} seed={loaded.seed} onReset={()=>void reset()}/></div>}
+   {loaded&&<div hidden={choosing}><TemporaryTacticsEditor key={loaded.generation} seed={loaded.seed} opponentXI={opponentXI} onReset={()=>void reset()}/></div>}
   </>}
  </section>;
 }
 
 let lastTab:'lineup'|'board'='lineup';
-export function TemporaryTacticsEditor({seed,onReset}:{seed:Seed;onReset:()=>void}){
+export function TemporaryTacticsEditor({seed,onReset,opponentXI=null}:{seed:Seed;onReset:()=>void;opponentXI?:OpponentXI|null}){
  const [tactic,setTactic]=useState<Tactic>(()=>structuredClone(seed.tactic));
  const [phase]=useState<TacticPhase>('formation');
  const [selected,setSelected]=useState<string|null>(null),[tab,setTabState]=useState<'lineup'|'board'>(()=>lastTab),[boardOpened,setBoardOpened]=useState(()=>lastTab==='board'),[boardDirty,setBoardDirty]=useState(false);
@@ -84,6 +87,6 @@ export function TemporaryTacticsEditor({seed,onReset}:{seed:Seed;onReset:()=>voi
   <header className="practice-heading"><h1 className="practice-title">{tr('Tactics')}</h1><nav aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>setTab('lineup')}>{tr('Line Up')}</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>{setBoardOpened(true);setTab('board');}}>{tr('Tactical Board')}</button></nav><button onClick={onReset}>{tr('Reset to latest XI')}</button></header>
   <div className="practice-context"><p>{seed.matchLabel}</p><span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>
   {tab==='lineup'&&<TacticSelectionBoard temporary benchLimit={seed.benchLimit} squad={seed.squad} name={tactic.name} phase={phase} formation={tactic.phaseFormations[phase]} places={tactic.placements[phase]} xi={tactic.xiPlayerIds} bench={tactic.benchPlayerIds} selected={selected} disabled={false} status={tr('Experimental layout · Matchday players')} error="" onName={()=>{}} onPhase={()=>{}} onFormation={formation=>edit({type:'formation',formation,phase})} onSelect={id=>setSelected(current=>current===id?null:id)} onPlace={(player,slot)=>edit({type:'place',player,slot,phase})} onBench={player=>edit({type:'bench',player})} onRemove={player=>edit({type:'remove',player})} onSave={()=>{}} library={null}/>}
-  {boardOpened&&<TacticalBoard temporary onDirtyChange={setBoardDirty} squad={seed.squad} places={tactic.placements[phase]} formation={tactic.phaseFormations[phase]} name={tactic.name} canLoadXI={true} visible={tab==='board'}/>}
+  {boardOpened&&<TacticalBoard temporary opponentXI={opponentXI} onDirtyChange={setBoardDirty} squad={seed.squad} places={tactic.placements[phase]} formation={tactic.phaseFormations[phase]} name={tactic.name} canLoadXI={true} visible={tab==='board'}/>}
  </>;
 }

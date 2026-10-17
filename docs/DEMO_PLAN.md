@@ -121,6 +121,17 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   contract | season, by competition, other seasons, match log) instead of a long left column beside an empty right.
   Competitions board tall enough for an 18-team table; 90-day plan uses the full width. Reviewed full-page
   screenshots of every view at 1470×830, 1180×820 and 390×844; click path 26/26 and reachability unchanged.
+- 18 Oct (night) — **Mouse walkthrough fixes.** Thai League 3 reports were dropped because regional groups reuse
+  match numbers (references now add the official match id only for those); Home/Opposition wait for every competition
+  before naming the next match; ranks name their league; Tactical Board page scrolls; phone pages end above the menu
+  bar; one leave-page warning; Data status checks folded. Kasetsart 5–3 arrived with the 01:51 automatic run.
+- 18 Oct (early morning) — **Tactics UX upgrade** (Film: "use tactical-board.com as the model"; ideas only, Project GM
+  styling). Board: pitch first (one toolbar, pitch fits the window), a dock to drag our players, auto-numbered
+  opponents, ball and cones; run/pass/dribble lines in 4 colours; Save image in practice mode; shortcuts
+  (V R P D Z T, Ctrl+Z/Y, Delete). Animation: frames store only moves, dashed trails, play/loop/0.5–2×, Save video
+  (WebM/MP4). Load opponent XI: next opponent's latest official starters, arranged by listed position group and
+  labelled as such. Line Up: shirt numbers, pointer drag (mouse and touch) shirt↔shirt, shirt↔table row,
+  to Substitutes/Not selected; position picker lists players who suit the slot first.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
