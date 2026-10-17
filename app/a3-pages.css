@@ -139,3 +139,19 @@ html body:has(.md-viewport){overflow:visible}
 .gm-product-shell .or-result{color:#fff;background:var(--gm-draw);border-radius:6px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
 .gm-product-shell .or-result[data-result=W]{background:var(--gm-success);color:#fff}
 .gm-product-shell .or-result[data-result=L]{background:var(--gm-loss);color:#fff}
+/* Tactical Board: a usable pitch on any window (it was the window height minus the header, ~130 px on laptops). */
+@media(min-width:761px){.gm-product-shell .gm-tactical-board{height:max(680px,calc(100dvh - var(--tb-top,100px) - 12px))}}
+/* Tactics: the page scrolls (the older board locked html/body to the window height). */
+html:root:has(.selection-tactics),html:root:has(.selection-tactics) body,html:root:has(.gm-tactical-board) body{height:auto;overflow:visible}
+.gm-product-shell.gm-shell .gm-content:has(.selection-tactics),.gm-product-shell.gm-shell .gm-content:has(.gm-tactical-board){overflow:visible;min-height:0}
+/* Profile: left column = positions + personal + contract; right column = season, career and match log. */
+@media(min-width:761px){
+  .gm-product-shell .opponent-dossier .profile-canvas[data-fit=true]{grid-template-columns:minmax(260px,30%) minmax(0,1fr);column-gap:32px;align-items:start}
+  .gm-product-shell .opponent-dossier .profile-canvas .dossier-left{grid-column:1;grid-row:3 / span 2;min-width:0}
+  .gm-product-shell .opponent-dossier .profile-canvas .dossier-left>.dossier-grid{display:flex;flex-direction:column;gap:0}
+  .gm-product-shell .opponent-dossier .profile-canvas .pc-after{grid-column:2;grid-row:4;min-width:0;margin:0}
+  .gm-product-shell .opponent-dossier .profile-canvas .pc-after :is(table,.pc-block){width:100%;max-width:none}
+  .gm-product-shell .opponent-dossier .profile-canvas>:not(.dossier-header):not(.profile-overview-label):not(.dossier-left):not(.dossier-season):not(.pc-after){grid-column:1/-1}
+}
+/* 90-day plan uses the full content width like the other pages. */
+.gm-product-shell .plan-page{max-width:none}

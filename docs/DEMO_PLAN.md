@@ -114,6 +114,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   loads, and Opposition result rows open the match report anywhere on the row. New user-style scripts (kept outside
   the repo): wheel-scroll reachability for 13 views × 7 sizes, and a 26-step click path — production build:
   26/26 at 1470×830, every view reachable.
+- 17 Oct (evening) — **Proportions pass** (Film: "make the layout proportional, whole site"). Tactics Line Up pitch now
+  keeps real pitch proportions from its width (≈1 : 1.42, 480–920 px) with the player list the same height, instead of
+  the leftover window height (players overlapped); the Tactical Board stage is at least 680 px tall (was ~130 px);
+  Tactics no longer locks html/body scrolling. Player profile: two balanced columns (positions, personal details,
+  contract | season, by competition, other seasons, match log) instead of a long left column beside an empty right.
+  Competitions board tall enough for an 18-team table; 90-day plan uses the full width. Reviewed full-page
+  screenshots of every view at 1470×830, 1180×820 and 390×844; click path 26/26 and reachability unchanged.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).

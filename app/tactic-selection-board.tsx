@@ -28,11 +28,13 @@ export function TacticSelectionBoard(p:Props){
    const table=board.querySelector('.selection-tables');
    const pitch=board.querySelector('.selection-pitch');
    if(!table||!pitch)return;
-   const viewHeight=Math.min(window.innerHeight,window.visualViewport?.height??window.innerHeight);
-   const height=viewHeight-table.getBoundingClientRect().top-16;
-   board.style.setProperty('--roster-height',`${Math.max(100,height/scale)}px`);
+   // The pitch keeps a real pitch's proportions (about 68 × 105 m, portrait) from its own width, and the
+   // player list matches its height; when that is taller than the window, the page scrolls.
+   const pitchWidth=pitch.getBoundingClientRect().width/scale;
+   const height=Math.round(Math.min(920,Math.max(480,pitchWidth*1.42)));
+   board.style.setProperty('--roster-height',`${height}px`);
    board.style.setProperty('--roster-row',`${Math.max(18,Math.min(30,(height-28)/Math.max(1,p.squad.length)))}px`);
-   board.style.setProperty('--field-height',`${Math.max(100,(viewHeight-pitch.getBoundingClientRect().top-16)/scale)}px`);
+   board.style.setProperty('--field-height',`${height}px`);
   };
   measure();const observer=new ResizeObserver(measure);observer.observe(board);
   // Keep the wheel off the page only while the board fits the window; when the page is taller, let it scroll.

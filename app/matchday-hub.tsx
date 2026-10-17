@@ -51,10 +51,10 @@ function Form({name}:{name:string}){const row=formRow(name);return <span classNa
 
 // Below this the calendar and match panels become unusable boxes; shorter windows scroll the page instead.
 const MIN_MATCHDAY_HEIGHT=1000;
-function MatchdayViewport({children}:{children:ReactNode}){
+function MatchdayViewport({children,minHeight=MIN_MATCHDAY_HEIGHT}:{children:ReactNode;minHeight?:number}){
  const host=useRef<HTMLDivElement>(null);
  const [size,setSize]=useState({width:typeof window==='undefined'?1100:Math.min(1100,window.innerWidth),height:720});
- useEffect(()=>{const el=host.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:Math.max(MIN_MATCHDAY_HEIGHT,window.innerHeight-(r.top+window.scrollY)-12)})};measure();const ro=new ResizeObserver(measure);ro.observe(el);window.addEventListener('resize',measure);return()=>{ro.disconnect();window.removeEventListener('resize',measure)}},[]);
+ useEffect(()=>{const el=host.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:Math.max(minHeight,window.innerHeight-(r.top+window.scrollY)-12)})};measure();const ro=new ResizeObserver(measure);ro.observe(el);window.addEventListener('resize',measure);return()=>{ro.disconnect();window.removeEventListener('resize',measure)}},[minHeight]);
  // Phones get a stacked, scrolling layout instead of a scaled-down desktop canvas.
  if(size.width<760)return <div className="md-compact" ref={host}>{children}</div>;
  const zoom=Math.min(1,size.width/1100);
@@ -68,7 +68,8 @@ function MatchdayNavigation({mode}:{mode:MatchdayMode}){
 }
 export function MatchdayHub({mode,clubName='Police Tero FC',season='2026/27'}:{mode:MatchdayMode;clubName?:string;season?:string}){
  if(seasonData().seasonLabel!==season)return <section className="md-hub" aria-label={mode==='competitions'?tr('Competitions workspace'):tr('Matchday workspace')}><header className="md-heading"><h1>{mode==='competitions'?tr('Competitions'):tr('Matchday')}</h1><p>{teamTr(clubName)} · {season}</p></header><MatchdayNavigation mode={mode}/><div className="md-data-gap" role="status"><h2>{tr('Loading {season}…',{season})}</h2><p>{tr('If this does not finish, no official data has been downloaded for this season yet.')}</p></div></section>;
- return <MatchdayViewport><MatchdayContent key={JSON.stringify([clubName,season])} mode={mode} clubName={clubName}/></MatchdayViewport>;
+ // The league table needs room for a full 18-team table without an inner scroll box.
+ return <MatchdayViewport minHeight={mode==='competitions'?1220:MIN_MATCHDAY_HEIGHT}><MatchdayContent key={JSON.stringify([clubName,season])} mode={mode} clubName={clubName}/></MatchdayViewport>;
 }
 function MatchdayContent({mode,clubName='Police Tero FC'}:{mode:'calendar'|'fixtures'|'competitions';clubName?:string}){
  const {locale}=useI18n();
