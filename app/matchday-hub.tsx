@@ -54,7 +54,10 @@ const MIN_MATCHDAY_HEIGHT=1000;
 function MatchdayViewport({children,minHeight=MIN_MATCHDAY_HEIGHT}:{children:ReactNode;minHeight?:number}){
  const host=useRef<HTMLDivElement>(null);
  const [size,setSize]=useState({width:typeof window==='undefined'?1100:Math.min(1100,window.innerWidth),height:720});
- useEffect(()=>{const el=host.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:Math.max(minHeight,window.innerHeight-(r.top+window.scrollY)-12)})};measure();const ro=new ResizeObserver(measure);ro.observe(el);window.addEventListener('resize',measure);return()=>{ro.disconnect();window.removeEventListener('resize',measure)}},[minHeight]);
+ useEffect(()=>{const el=host.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();
+  // One-screen layout (a4-fit.css): use exactly the room left in the window.
+  const fit=window.matchMedia('(min-width: 761px) and (min-height: 480px)').matches;
+  setSize({width:r.width,height:fit?Math.max(300,Math.floor(window.innerHeight-r.top-14)):Math.max(minHeight,window.innerHeight-(r.top+window.scrollY)-12)})};measure();const ro=new ResizeObserver(measure);ro.observe(el);window.addEventListener('resize',measure);return()=>{ro.disconnect();window.removeEventListener('resize',measure)}},[minHeight]);
  // Phones get a stacked, scrolling layout instead of a scaled-down desktop canvas.
  if(size.width<760)return <div className="md-compact" ref={host}>{children}</div>;
  const zoom=Math.min(1,size.width/1100);

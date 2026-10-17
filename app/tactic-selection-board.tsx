@@ -25,7 +25,9 @@ export function TacticSelectionBoard(p:Props){
    const padding=parent?getComputedStyle(parent):null;
    const available=parent?parent.clientWidth-parseFloat(padding!.paddingLeft)-parseFloat(padding!.paddingRight):800;
    // Phones stack pitch and list at full size instead of shrinking the desktop board.
-   const scale=available<700?1:Math.min(1,available/800);
+   // One-screen layout (a4-fit.css): the pitch takes the window's remaining height, keeping real proportions.
+   const fit=matchMedia('(min-width: 761px) and (min-height: 480px)').matches;
+   const scale=fit||available<700?1:Math.min(1,available/800);
    board.style.zoom=String(scale);
    board.style.width=scale<1?'800px':'100%';
    const table=board.querySelector('.selection-tables');
@@ -33,6 +35,9 @@ export function TacticSelectionBoard(p:Props){
    if(!table||!pitch)return;
    // The pitch keeps a real pitch's proportions (about 68 × 105 m, portrait) from its own width, and the
    // player list matches its height; when that is taller than the window, the page scrolls.
+   if(fit){const room=Math.max(300,Math.floor(window.innerHeight-pitch.getBoundingClientRect().top-18));
+    board.style.setProperty('--fit-pitch-w',`${Math.round(room/1.42)}px`);board.style.setProperty('--field-height',`${room}px`);board.style.setProperty('--roster-height',`${room}px`);
+    board.style.setProperty('--roster-row',`${Math.max(18,Math.min(30,(room-28)/Math.max(1,p.squad.length)))}px`);return;}
    const pitchWidth=pitch.getBoundingClientRect().width/scale;
    const height=Math.round(Math.min(920,Math.max(480,pitchWidth*1.42)));
    board.style.setProperty('--roster-height',`${height}px`);

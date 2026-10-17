@@ -194,3 +194,5 @@ html:root:has(.gm-tactical-board:not([hidden])){height:auto;overflow:visible}
 .gm-product-shell .selection-tables .selection-row-shirt{touch-action:none}
 .selection-ghost{position:fixed;z-index:1000;transform:translate(-50%,-120%);pointer-events:none;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:20px;background:#fff;color:#18263e;font-size:13px;font-weight:700;box-shadow:0 8px 20px #0003;white-space:nowrap}
 .selection-ghost span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#99173c;color:#fff;font-size:12px}
+/* Briefing column wrappers: plain flow on phones (a4-fit.css lays them out as columns on larger screens). */
+.or-cols,.or-col{display:contents}

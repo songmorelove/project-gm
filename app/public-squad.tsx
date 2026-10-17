@@ -22,12 +22,14 @@ function Glance({players}:{players:NonNullable<ReturnType<typeof getTeamPlayers>
 export function PublicSquad({club,season}:{club:string;season:string}){
  const page=useRef<HTMLElement>(null),[height,setHeight]=useState<number>();
  useEffect(()=>{const element=page.current;if(!element)return;// Fill the window when there is room for a usable table; on short windows let the whole page scroll instead.
- const measure=()=>{const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeight(room>=700&&matchMedia('(min-width: 1101px)').matches?room:undefined);};measure();const observer=new ResizeObserver(measure);observer.observe(element);addEventListener('resize',measure);return()=>{observer.disconnect();removeEventListener('resize',measure)};},[]);
+ const measure=()=>{// One-screen layout (a4-fit.css): CSS sizes the page; only phones flow.
+if(matchMedia('(min-width: 761px) and (min-height: 480px)').matches){setHeight(0);return;}
+const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeight(room>=700&&matchMedia('(min-width: 1101px)').matches?room:undefined);};measure();const observer=new ResizeObserver(measure);observer.observe(element);addEventListener('resize',measure);return()=>{observer.disconnect();removeEventListener('resize',measure)};},[]);
  const players=seasonData().seasonLabel===season?getTeamPlayers(club):null;
  const league=leagueOf(club);
  const {t,teamName}=useI18n();
  const leagueName=league?t(competitionShort(league)):null;
- return <section ref={page} className="gm-public-squad" data-flow={height===undefined?'page':'fit'} style={{height}} aria-label={`${club} squad`}>
+ return <section ref={page} className="gm-public-squad" data-flow={height===undefined?'page':'fit'} style={height?{height}:undefined} aria-label={`${club} squad`}>
   <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p></header>
   {players&&<Glance players={players}/>}
   {players?<TeamPlayers key={club+':'+season} players={players} club={club} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}

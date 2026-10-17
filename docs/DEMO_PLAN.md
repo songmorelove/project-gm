@@ -132,6 +132,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   (WebM/MP4). Load opponent XI: next opponent's latest official starters, arranged by listed position group and
   labelled as such. Line Up: shirt numbers, pointer drag (mouse and touch) shirt↔shirt, shirt↔table row,
   to Substitutes/Not selected; position picker lists players who suit the slot first.
+- 18 Oct (morning) — **One screen per page** (Film: "open a page and see everything, no scrolling"). Laptop/tablet
+  (≥761 px wide, ≥480 px tall; target 1100×620 = Windows display scaling): compact club bar + section bar, the page
+  never scrolls, long lists scroll inside their own panel (`app/a4-fit.css`). Home 2 columns; Squad stat strip + table;
+  profile 3 columns; Opposition one control row, slim match strip, briefing in 3 columns; Tactics pitch sized from the
+  remaining height (real proportions) beside the list; Matchday title/tabs/filters on one row, whole month visible;
+  Data status and 90-day plan in columns. Verified every view at 1100×620, 1180×820, 1280×680, 1366×768, 1440×800,
+  1920×1000 (EN and TH). Phones keep normal page scrolling.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
