@@ -6,7 +6,25 @@
   "last_name": "KUMI",
   "first_name_en": "ERIC",
   "last_name_en": "KUMI",
+  "goal_for": 9
+ },
+ {
+  "person_id": 74892,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260829-115822-8f9de319-534a-49df-9998-2b9a0ea6343c.png",
+  "first_name": "CHINONSO KINGSLEY",
+  "last_name": "THOMAS",
+  "first_name_en": "CHINONSO KINGSLEY",
+  "last_name_en": "THOMAS",
   "goal_for": 6
+ },
+ {
+  "person_id": 13837,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-150017-382af3c7-bbba-4c53-a81e-5b6b01d3acb3.png",
+  "first_name": "ภานุพงศ์",
+  "last_name": "พวกพระลับ",
+  "first_name_en": "PANUPONG",
+  "last_name_en": "PHUAKPHRALAP",
+  "goal_for": 5
  },
  {
   "person_id": 6172,
@@ -15,15 +33,6 @@
   "last_name": "ไกรษร",
   "first_name_en": "ADISAK",
   "last_name_en": "KRAISORN",
-  "goal_for": 5
- },
- {
-  "person_id": 88037,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
-  "first_name": "MARCELO",
-  "last_name": "DE SOUSA SILVA",
-  "first_name_en": "MARCELO",
-  "last_name_en": "DE SOUSA SILVA",
   "goal_for": 5
  },
  {
@@ -36,6 +45,33 @@
   "goal_for": 5
  },
  {
+  "person_id": 88037,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
+  "first_name": "MARCELO",
+  "last_name": "DE SOUSA SILVA",
+  "first_name_en": "MARCELO",
+  "last_name_en": "DE SOUSA SILVA",
+  "goal_for": 5
+ },
+ {
+  "person_id": 46863,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260903-103343-cb1a6d99-4653-4945-a69b-a48804a5c5cb",
+  "first_name": "นนทวัฒน์",
+  "last_name": "บำรุงธรรม",
+  "first_name_en": "NONTAVAT",
+  "last_name_en": "BAMRUNGTHAM",
+  "goal_for": 4
+ },
+ {
+  "person_id": 94873,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-171003-4e6fa0c6-e0ed-4fe3-abf7-5ad9cc8aed44.png",
+  "first_name": "FELIPE AUGUSTO",
+  "last_name": "DE OLIVEIRA",
+  "first_name_en": "FELIPE AUGUSTO",
+  "last_name_en": "DE OLIVEIRA",
+  "goal_for": 4
+ },
+ {
   "person_id": 94867,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-153116-4ebcd362-100f-4e44-a857-18f2d4306f9a.png",
   "first_name": "CRISTHYAN",
@@ -45,48 +81,12 @@
   "goal_for": 4
  },
  {
-  "person_id": 83877,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-151426-2438eb5e-f730-4dc8-813a-abc5ee5f4704.png",
-  "first_name": "ALIU",
-  "last_name": "MICHEAL  ABDUL",
-  "first_name_en": "ALIU",
-  "last_name_en": "MICHEAL  ABDUL",
+  "person_id": 95039,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260904-170535-ec45b21f-6b1f-4c9e-9747-5f4282d60b86.png",
+  "first_name": "YUTA",
+  "last_name": "YAMAGUCHI",
+  "first_name_en": "YUTA",
+  "last_name_en": "YAMAGUCHI",
   "goal_for": 4
- },
- {
-  "person_id": 13837,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-150017-382af3c7-bbba-4c53-a81e-5b6b01d3acb3.png",
-  "first_name": "ภานุพงศ์",
-  "last_name": "พวกพระลับ",
-  "first_name_en": "PANUPONG",
-  "last_name_en": "PHUAKPHRALAP",
-  "goal_for": 4
- },
- {
-  "person_id": 9990,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260923-160219-217de33f-72df-41a8-97f9-e9f50d78f7b7.png",
-  "first_name": "จักรกริช",
-  "last_name": "จิตรสบาย",
-  "first_name_en": "JAKKRIT",
-  "last_name_en": "JITSABAY",
-  "goal_for": 4
- },
- {
-  "person_id": 85114,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-144449-cd25d026-8925-4c62-8d54-3d5e2c7e94ff.png",
-  "first_name": "OIBO",
-  "last_name": "OKHAI GODSPOWER",
-  "first_name_en": "OIBO",
-  "last_name_en": "OKHAI GODSPOWER",
-  "goal_for": 3
- },
- {
-  "person_id": 2013,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-224242-664bb413-d901-4fd1-8dec-182646c872ec.png",
-  "first_name": "วีรภัทร",
-  "last_name": "มีกำไร",
-  "first_name_en": "VEERAPAT",
-  "last_name_en": "MEKHUMRAI",
-  "goal_for": 3
  }
 ]
