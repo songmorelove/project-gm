@@ -6,9 +6,10 @@ const playerId=z.string().regex(/^PLY_\d{6}$/);
 const name=z.string().trim().min(1).max(120);
 const source=z.object({id:z.string().max(80),name,revision:z.number().int().positive().nullable()}).strict().nullable().optional();
 export const boardItemSchema=z.object({
- id:z.string().min(1).max(80),kind:z.enum(['player','opponent','ball','arrow','pass','zone','text']),
+ id:z.string().min(1).max(80),kind:z.enum(['player','opponent','ball','cone','arrow','pass','dribble','zone','text']),
  x:z.number().finite().min(0).max(1000),y:z.number().finite().min(0).max(640),
  x2:z.number().finite().min(0).max(1000).optional(),y2:z.number().finite().min(0).max(640).optional(),label:z.string().max(160),
+ number:z.number().int().min(0).max(99).optional(),color:z.enum(['white','yellow','red','blue']).optional(),
 }).strict().refine(i=>(i.x2===undefined)===(i.y2===undefined),'Both endpoints are required');
 export const boardSchema=z.object({name,items:z.array(boardItemSchema).max(200),half:z.boolean().optional(),source}).strict().refine(b=>new Set(b.items.map(i=>i.id)).size===b.items.length,'Duplicate board object');
 export const plannerSchema=z.object({name,formation:z.custom<FormationName>(v=>typeof v==='string'&&Object.hasOwn(formations,v)),slots:z.record(z.array(playerId).max(100).refine(ids=>new Set(ids).size===ids.length,'Duplicate player in position'))}).strict().refine(p=>Object.keys(p.slots).every(k=>formations[p.formation]?.some(s=>s.id===k)),'Unknown formation position');

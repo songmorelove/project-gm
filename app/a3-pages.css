@@ -140,7 +140,7 @@ html body:has(.md-viewport){overflow:visible}
 .gm-product-shell .or-result[data-result=W]{background:var(--gm-success);color:#fff}
 .gm-product-shell .or-result[data-result=L]{background:var(--gm-loss);color:#fff}
 /* Tactical Board: a usable pitch on any window (it was the window height minus the header, ~130 px on laptops). */
-@media(min-width:761px){.gm-product-shell .gm-tactical-board{height:max(680px,calc(100dvh - var(--tb-top,100px) - 12px))}}
+@media(min-width:761px){.gm-product-shell .gm-tactical-board{height:max(520px,calc(100dvh - var(--tb-top,100px) - 12px))}}
 /* Phones/narrow panes: the header and controls took most of the window, leaving a ~150 px pitch. The page scrolls, so give the board room. */
 @media(max-width:760px){.gm-product-shell .gm-tactical-board{height:max(600px,calc(100dvh - 24px))}}
 /* Tactics: the page scrolls (the older board locked html/body to the window height). */

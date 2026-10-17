@@ -187,4 +187,11 @@ export const th:Record<string,string>={
  'Earlier seasons':'ฤดูกาลก่อนหน้า','{n} apps':'{n} นัด','Open full profile':'เปิดโปรไฟล์เต็ม','Came on':'ลงเป็นตัวสำรอง','Not in the matchday squad':'ไม่มีชื่อในทีมวันแข่ง',
  'Head coach':'หัวหน้าผู้ฝึกสอน','The {n} players with the most starts, placed by registered position. Not a predicted formation.':'{n} ผู้เล่นที่ได้ตัวจริงบ่อยสุด วางตามตำแหน่งที่ลงทะเบียน ไม่ใช่การคาดเดาแผนการเล่น',
  '{a} beat {b} {s}':'{a} ชนะ {b} {s}','{a} lost to {b} {s}':'{a} แพ้ {b} {s}','{a} drew with {b} {s}':'{a} เสมอ {b} {s}',
+ // Tactical Board (pitch first)
+ 'Move':'ย้าย','Run':'วิ่ง','Pass':'ส่งบอล','Dribble':'เลี้ยงบอล','Zone':'พื้นที่','Text':'ข้อความ','Line colour':'สีเส้น','White':'ขาว','Yellow':'เหลือง','Red':'แดง','Blue':'ฟ้า',
+ 'Put the Line Up XI on the board':'นำ 11 ตัวจาก Line Up มาวางบนบอร์ด','Save image':'บันทึกรูป','Click the pitch to add a note':'คลิกบนสนามเพื่อเพิ่มข้อความ',
+ 'Drag to move · double-click to edit · Delete removes':'ลากเพื่อย้าย · ดับเบิลคลิกเพื่อแก้ · กด Delete เพื่อลบ','Drag players from the bar below, or use “Load current XI”.':'ลากผู้เล่นจากแถบด้านล่างลงสนาม หรือกด “โหลด 11 ตัวปัจจุบัน”',
+ 'Ball':'ลูกบอล','Cone':'กรวย','Our player':'ผู้เล่นเรา','Name':'ชื่อ','Drag onto the pitch':'ลากลงสนาม','drag onto the pitch, or click then click the pitch':'ลากลงสนาม หรือคลิกแล้วคลิกบนสนาม',
+ 'players':'คน','Board edits do not change Line Up':'การแก้บอร์ดไม่เปลี่ยน Line Up','Right half hidden, not deleted':'ซ่อนครึ่งขวาไว้ ไม่ได้ลบ','Note':'โน้ต',
+ 'This board has reached 200 objects. Remove an object before adding another.':'บอร์ดนี้มีครบ 200 ชิ้นแล้ว ลบบางชิ้นก่อนเพิ่มใหม่',
 };

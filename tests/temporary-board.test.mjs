@@ -59,15 +59,18 @@ const objects=tree=>flatten(tree).filter(node=>node.props['data-board-item']);
 const xOf=node=>flatten(node).find(child=>child.tag==='circle').props.cx;
 const pointer=(x,y)=>({button:0,clientX:x,clientY:y,pointerId:1,target:{closest:()=>null},currentTarget:{setPointerCapture(){}}});
 
-test('temporary Board renders interactive tools without the library, files, exports, or persistence reads',()=>{
+test('temporary Board renders interactive tools without the library, files or persistence reads (image download only)',()=>{
  const q=fixture(),tree=q.render(),nodes=flatten(tree);
  assert.equal(objects(tree).length,1);
  assert.equal(labelled(tree,'Board name').props.disabled,false);
- for(const label of ['↖ Move','● Opponent','⚽ Ball','↗ Run','⇢ Pass','▧ Zone','T Text'])assert.equal(labelled(tree,label).props.disabled,false,label);
+ for(const label of ['↖ Move','● Opponent','⚽ Ball','↗ Run','⇢ Pass','〰 Dribble','▧ Zone','T Text'])assert.equal(labelled(tree,label).props.disabled,false,label);
  assert.ok(button(tree,'Load current XI'));assert.ok(button(tree,'Full screen'));
  assert.equal(labelled(tree,'board library'),undefined);
  assert.ok(!nodes.some(node=>node.props.type==='file'||node.props.className==='tb-file'));
- assert.doesNotMatch(text(tree),/Download backup|Import board file|Export PNG|Save|Plans/);
+ assert.doesNotMatch(text(tree),/Download backup|Import board file|Export PNG|Plans/);
+ // Saving a picture of the board is a local download, not storage: allowed in temporary mode.
+ assert.ok(button(tree,'Save image'));
+ for(const label of ['● Our player','⚽ Ball','▲ Cone','〰 Dribble'])assert.ok(labelled(tree,label),label);
  assert.deepEqual(q.dirty,[false]);q.assertNoPersistence();
 });
 
@@ -110,4 +113,24 @@ test('a fresh mount starts from the passed XI and historical mode retains its li
  const legacy=fixture(false),tree=legacy.render();assert.equal(legacy.libraryCalls(),1);
  assert.ok(labelled(tree,'board library'));assert.ok(labelled(tree,'Open board file'));
  assert.match(text(tree),/Download backup/);assert.match(text(tree),/Export PNG/);
+});
+
+test('pitch-first tools: dribble draws a wavy arrow, a tap draws nothing, chips number themselves, colours apply',()=>{
+ const q=fixture();let tree=q.render();const pitch=()=>labelled(tree,'Interactive tactical pitch');
+ labelled(tree,'〰 Dribble').props.onClick();tree=q.render();
+ pitch().props.onPointerDown(pointer(300,300));tree=q.render();pitch().props.onPointerUp();tree=q.render();
+ assert.equal(objects(tree).length,1,'a tap with a line tool leaves no zero-length line');
+ labelled(tree,'Yellow').props.onClick();tree=q.render();
+ pitch().props.onPointerDown(pointer(300,300));tree=q.render();pitch().props.onPointerMove(pointer(520,360));tree=q.render();pitch().props.onPointerUp();tree=q.render();
+ const dribble=labelled(tree,'dribble: dribble');assert.ok(dribble);
+ const path=flatten(dribble).find(node=>node.tag==='path');assert.ok(path.props.d.split('L').length>20,'wavy path');assert.equal(path.props.stroke,'#fde047');
+ assert.equal(path.props.markerEnd,'url(#tb-arrow-yellow)');
+ labelled(tree,'● Our player').props.onClick();tree=q.render();
+ pitch().props.onPointerDown(pointer(600,200));tree=q.render();pitch().props.onPointerDown(pointer(650,250));tree=q.render();
+ const numbers=objects(tree).filter(node=>node.props['aria-label']==='player: player').map(node=>flatten(node).find(n=>n.tag==='text').children.flat(Infinity).join(''));
+ assert.deepEqual(numbers,['1','2']);
+ labelled(tree,'● Opponent').props.onClick();tree=q.render();pitch().props.onPointerDown(pointer(700,300));tree=q.render();pitch().props.onPointerDown(pointer(720,320));tree=q.render();
+ assert.ok(labelled(tree,'opponent: 1'));assert.ok(labelled(tree,'opponent: 2'));
+ labelled(tree,'▲ Cone').props.onClick();tree=q.render();pitch().props.onPointerDown(pointer(400,500));tree=q.render();assert.ok(labelled(tree,'cone: cone'));
+ q.assertNoPersistence();
 });
