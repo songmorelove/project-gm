@@ -56,9 +56,17 @@ export function DataStatusView({ status }: { status: DataStatus }) {
       <div className="ds-grid">
         <article className="ds-card">
           <h2>{tr('Automated checks')}</h2>
-          <ul className="ds-checks">{status.datasets.flatMap(d => d.checks.map(c => (
-            <li key={d.id + c.name}>{c.ok ? <CheckCircle2 size={16} className="ok" aria-label={tr('Passed')} /> : <XCircle size={16} className="fail" aria-label={tr('Failed')} />}
-              <div><strong>{tr(c.name)}</strong><span>{competition(d)} · {detail(c.detail)}</span></div></li>)))}</ul>
+          {(() => {
+            // Failed checks first; the rest fold away so the page (not a small inner box) does the scrolling.
+            const all = status.datasets.flatMap(d => d.checks.map(c => ({ d, c }))).sort((a, b) => Number(a.c.ok) - Number(b.c.ok));
+            const item = ({ d, c }: (typeof all)[number]) => <li key={d.id + c.name}>{c.ok ? <CheckCircle2 size={16} className="ok" aria-label={tr('Passed')} /> : <XCircle size={16} className="fail" aria-label={tr('Failed')} />}
+              <div><strong>{tr(c.name)}</strong><span>{competition(d)} · {detail(c.detail)}</span></div></li>;
+            const first = Math.max(6, all.filter(x => !x.c.ok).length);
+            return <>
+              <ul className="ds-checks">{all.slice(0, first).map(item)}</ul>
+              {all.length > first && <details className="ds-more"><summary>{tr('Show all {n} checks', { n: all.length })}</summary><ul className="ds-checks">{all.slice(first).map(item)}</ul></details>}
+            </>;
+          })()}
         </article>
         <article className="ds-card">
           <h2>{tr('Update history')}</h2>

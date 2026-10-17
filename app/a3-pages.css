@@ -157,3 +157,17 @@ html:root:has(.selection-tactics),html:root:has(.selection-tactics) body,html:ro
 }
 /* 90-day plan uses the full content width like the other pages. */
 .gm-product-shell .plan-page{max-width:none}
+/* Phone Tactics: the roster flows with the page (no inner scroll box hiding S9 under the menu bar),
+   and the body must not become its own scroll box, or the red header stops sticking to the top. */
+@media(max-width:760px){
+ .gm-product-shell .selection-tactics .selection-table-scroll{height:auto!important;max-height:none!important;overflow:visible!important}
+ html:root:has(.selection-tactics) body{overflow:visible!important}
+}
+/* Opposition: Key players takes the full row when Side by side is hidden (opponent in another league);
+   names wrap between words, never mid-word ("Thanak orn"). */
+.gm-product-shell .or-a2-grid>:only-child{grid-column:1/-1}
+.gm-product-shell .or-key-name{overflow-wrap:normal;word-break:normal}
+/* Phones: every page ends above the fixed bottom menu bar (Tactics' last substitute sat under it). */
+@media(max-width:760px){.gm-product-shell.gm-shell .gm-content{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
+/* Tactical Board view: the page itself must scroll too (html was locked, cutting off the pitch on shorter screens). */
+html:root:has(.gm-tactical-board:not([hidden])){height:auto;overflow:visible}

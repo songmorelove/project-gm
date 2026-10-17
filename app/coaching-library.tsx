@@ -6,6 +6,7 @@ import {parseDocument,type CoachingDocument,type DocumentKind,type PlannerDocume
 import {useWorkspaceHeaders} from './club-workspace';
 import './coaching-library.css';
 import {useCoachingConfirm} from './coaching-confirm';
+import {tr} from './i18n';
 import {PlanLibraryMenu} from './plan-library-menu';
 export function fingerprint(value:unknown):string {
  if(Array.isArray(value))return '['+value.map(fingerprint).join(',')+']';
@@ -15,7 +16,9 @@ export function fingerprint(value:unknown):string {
 export function useUnsavedChanges(dirty:boolean){
  useEffect(()=>{if(!dirty)return;
   const unload=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};
-  const navigate=(e:MouseEvent)=>{if(e.defaultPrevented)return;const a=(e.target as Element).closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target==='_blank'||a.hasAttribute('download')||a.getAttribute('href')?.startsWith('#gm-'))return;if(a.href!==location.href&&!window.confirm('Leave this page? Unsaved changes will be lost.')){e.preventDefault();e.stopPropagation();}};
+  const navigate=(e:MouseEvent)=>{if(e.defaultPrevented)return;const a=(e.target as Element).closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target==='_blank'||a.hasAttribute('download')||a.getAttribute('href')?.startsWith('#gm-'))return;if(a.href===location.href)return;if(!window.confirm(tr('Leave this page? Unsaved changes will be lost.'))){e.preventDefault();e.stopPropagation();return;}
+   // Already confirmed: don't ask a second time with the browser's own "Leave site?" prompt.
+   window.removeEventListener('beforeunload',unload);};
   window.addEventListener('beforeunload',unload);document.addEventListener('click',navigate,true);
   return()=>{window.removeEventListener('beforeunload',unload);document.removeEventListener('click',navigate,true);};
  },[dirty]);

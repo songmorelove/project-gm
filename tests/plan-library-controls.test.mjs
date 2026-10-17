@@ -18,6 +18,7 @@ const menu=compile('../app/plan-library-menu.tsx',p=>p.endsWith('.css')?{}:requi
 // Pure control rendering only. Persistence hooks are not executed or claimed as tested here.
 const {CoachingLibraryControls}=compile('../app/coaching-library.tsx',p=>{
  if(p==='./plan-library-menu')return menu;
+ if(p==='./i18n')return {tr:s=>s};
  if(p.endsWith('.css')||p.startsWith('@/application/')||p==='./club-workspace'||p==='./coaching-confirm')return {};
  return require(p);
 });
