@@ -105,3 +105,8 @@
 .gm-product-shell .or-mode button[aria-pressed=true]{background:var(--gm-surface);color:var(--gm-text);font-weight:700;box-shadow:0 1px 2px rgb(15 34 57/.12)}
 .gm-product-shell .or-heading h1{font-size:28px}
 .gm-product-shell.gm-shell .or-heading .or-eyebrow{letter-spacing:0;font-size:13px;font-weight:600;text-transform:none}
+
+/* Squad on short windows: the page scrolls as a whole (no tiny inner table box). */
+.gm-public-squad[data-flow=page]>.tp-panel{flex:none;overflow:visible}
+.gm-public-squad[data-flow=page] .tp-scroll{overflow:visible;max-height:none;flex:none}
+.gm-public-squad[data-flow=page] .tp-side{position:static}
