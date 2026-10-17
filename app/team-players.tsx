@@ -15,7 +15,9 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const openedHere=useRef(false),returnFocus=useRef<HTMLButtonElement|null>(null),savedScroll=useRef(0);
  const detailTitle=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{const read=()=>setReference(new URLSearchParams(location.search).get('opponentPlayer'));read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
- useLayoutEffect(()=>{if(reference!==null)detailTitle.current?.focus({preventScroll:true});else if(returnFocus.current){if(scroll.current)scroll.current.scrollTop=savedScroll.current;returnFocus.current.focus({preventScroll:true})}},[reference]);
+ useLayoutEffect(()=>{if(reference!==null){const title=detailTitle.current;title?.focus({preventScroll:true});
+  // When the whole page scrolls (short windows), open the profile at its top, not where the table was.
+  const shell=title?.closest?.('.tp-profile-shell');const top=shell?.getBoundingClientRect?.().top;if(top!==undefined&&top<0)window.scrollTo({top:Math.max(0,window.scrollY+top-80)});}else if(returnFocus.current){if(scroll.current)scroll.current.scrollTop=savedScroll.current;returnFocus.current.focus({preventScroll:true})}},[reference]);
  function openPlayer(player:TeamPlayer,button:HTMLButtonElement){
   returnFocus.current=button;savedScroll.current=scroll.current?.scrollTop??0;
   const url=teamPlayerUrl(location.href,club,player),value=url.searchParams.get('opponentPlayer')!;

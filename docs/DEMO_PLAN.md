@@ -99,6 +99,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   page `/demo-access` verified on the live site (401/redirect without sign-in, noindex, robots.txt). First manual run of
   `update-data.yml` **succeeded in ~27 min** — GitHub's runners can reach the official API — committed 1,725 line-ups /
   1,719 read reports and 153 official crests, and Vercel redeployed by itself. Scheduled runs: 23:37 and 10:07 Bangkok.
+- 17 Oct (afternoon) — **Live user test fixes.** Film found 2025/26 "Squad unavailable" on the hosted site: the
+  2025/26 T3 line-ups file (4.9 MB) exceeded Vercel's ~4.5 MB function response cap, so the whole season failed to load;
+  `/api/public-data` now sends gzip (0.7 MB). Squad on short windows (the app's browser pane) now scrolls as a whole
+  page instead of a tiny inner table, and a profile opened from far down the table starts at its top. Verified on the
+  live site: 2025/26 squad (35 players), Home, Opposition (11 on the pitch, crests), Tactics, Competitions (18 official
+  crests). The 10:07 scheduled data run did not fire (only the manual run is listed); to be checked after 23:37.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
