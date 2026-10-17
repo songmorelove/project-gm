@@ -11,7 +11,9 @@ export const boardItemSchema=z.object({
  x2:z.number().finite().min(0).max(1000).optional(),y2:z.number().finite().min(0).max(640).optional(),label:z.string().max(160),
  number:z.number().int().min(0).max(99).optional(),color:z.enum(['white','yellow','red','blue']).optional(),
 }).strict().refine(i=>(i.x2===undefined)===(i.y2===undefined),'Both endpoints are required');
-export const boardSchema=z.object({name,items:z.array(boardItemSchema).max(200),half:z.boolean().optional(),source}).strict().refine(b=>new Set(b.items.map(i=>i.id)).size===b.items.length,'Duplicate board object');
+// Animation frames after the first: where each moved piece stands in that frame (unlisted pieces stay put).
+const boardFrame=z.record(z.string().min(1).max(80),z.tuple([z.number().finite().min(0).max(1000),z.number().finite().min(0).max(640)]));
+export const boardSchema=z.object({name,items:z.array(boardItemSchema).max(200),half:z.boolean().optional(),frames:z.array(boardFrame).max(30).optional(),source}).strict().refine(b=>new Set(b.items.map(i=>i.id)).size===b.items.length,'Duplicate board object');
 export const plannerSchema=z.object({name,formation:z.custom<FormationName>(v=>typeof v==='string'&&Object.hasOwn(formations,v)),slots:z.record(z.array(playerId).max(100).refine(ids=>new Set(ids).size===ids.length,'Duplicate player in position'))}).strict().refine(p=>Object.keys(p.slots).every(k=>formations[p.formation]?.some(s=>s.id===k)),'Unknown formation position');
 export type CoachingBoard=z.infer<typeof boardSchema>;
 export type PlannerDocument=z.infer<typeof plannerSchema>;

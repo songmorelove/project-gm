@@ -6,7 +6,7 @@ import {useCoachingLibrary,CoachingLibraryControls} from './coaching-library';
 import {boardSchema,type CoachingBoard} from '@/application/coaching-documents';
 import {useCoachingConfirm} from './coaching-confirm';
 import './tactical-board.css';
-import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,ImageDown} from 'lucide-react';
+import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,ImageDown,Play,Pause,Plus,Minus,Repeat,Video} from 'lucide-react';
 import {tr} from './i18n';
 
 /*
@@ -28,6 +28,10 @@ const COLOURS:Record<Colour,string>={white:'#ffffff',yellow:'#fde047',red:'#fb71
 const colourNames:Record<Colour,string>={white:'White',yellow:'Yellow',red:'Red',blue:'Blue'};
 const LINES:Kind[]=['arrow','pass','dribble'];
 const DRAWN:Kind[]=['arrow','pass','dribble','zone'];
+/** Pieces that move between animation frames; lines, zones and notes stay as drawn. */
+const MOVABLE:Kind[]=['player','opponent','ball','cone'];
+type Frame=Record<string,[number,number]>;
+const ease=(u:number)=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
 const HOME='#a20e36',AWAY='#1d5fa8';
 const clamp=(n:number,max:number)=>Math.max(25,Math.min(max-25,n));
 const firstFree=(used:number[])=>{let n=1;while(used.includes(n))n++;return n;};
@@ -43,9 +47,9 @@ function wave(x1:number,y1:number,x2:number,y2:number){
 type TacticalBoardProps={squad:readonly SquadPlayer[];places:Record<string,string|null>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void};
 function useBoardState({squad,places,formation,name,source=null}:TacticalBoardProps){
  const seed=():Board=>({name:(name+' · Board').slice(0,120),source,items:formations[formation].flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:(100-slot.y)*10,y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
- const [board,setBoard]=useState<Board>(seed),[past,setPast]=useState<Board[]>([]),[future,setFuture]=useState<Board[]>([]),[tool,setTool]=useState<Tool>('select'),[selected,setSelected]=useState<string|null>(null),[half,setHalf]=useState(false),[colour,setColour]=useState<Colour>('white'),[message,setMessage]=useState('');
+ const [board,setBoard]=useState<Board>(seed),[past,setPast]=useState<Board[]>([]),[future,setFuture]=useState<Board[]>([]),[tool,setTool]=useState<Tool>('select'),[selected,setSelected]=useState<string|null>(null),[half,setHalf]=useState(false),[colour,setColour]=useState<Colour>('white'),[message,setMessage]=useState(''),[frame,setFrame]=useState(0);
  const [initial]=useState(()=>JSON.stringify({...board,half}));
- return {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,initial};
+ return {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,frame,setFrame,initial};
 }
 export function TacticalBoard(props:TacticalBoardProps){
  return props.temporary?<TemporaryTacticalBoard {...props}/>:<PersistentTacticalBoard {...props}/>;
@@ -56,11 +60,14 @@ function TemporaryTacticalBoard(props:TacticalBoardProps){
 }
 function PersistentTacticalBoard(props:TacticalBoardProps){
  const state=useBoardState(props);
- const library=useCoachingLibrary<Board>('board',{...state.board,half:state.half},p=>{state.setBoard(p);state.setHalf(p.half??false);state.setPast([]);state.setFuture([]);state.setSelected(null);state.setMessage('');});
+ const library=useCoachingLibrary<Board>('board',{...state.board,half:state.half},p=>{state.setBoard(p);state.setHalf(p.half??false);state.setPast([]);state.setFuture([]);state.setSelected(null);state.setMessage('');state.setFrame(0);});
  return <TacticalBoardEditor {...props} state={state} library={library}/>;
 }
 function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,state,library}:TacticalBoardProps&{state:ReturnType<typeof useBoardState>;library?:ReturnType<typeof useCoachingLibrary<Board>>}){
- const {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,initial}=state;
+ const {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,frame:rawFrame,setFrame,initial}=state;
+ const frames=(board.frames??[]) as Frame[],frameCount=frames.length+1,frame=Math.min(rawFrame,frames.length);
+ const [playT,setPlayT]=useState<number|null>(null),[loop,setLoop]=useState(false),[speed,setSpeed]=useState(1),[recording,setRecording]=useState(false);
+ const play=useRef<{raf:number;start:number;recorder?:MediaRecorder;canvas?:HTMLCanvasElement;chunks?:Blob[];drawing?:boolean}|null>(null);
  // Board access is governed by its own authorized library response, not a Line Up read failure.
  const disabled=library?.blocked??false;
  const confirmation=useCoachingConfirm({temporary});
@@ -77,11 +84,20 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
 
  const displayWidth=portrait?height:width,displayHeight=portrait?width:height;
  const items=board.items as Item[];
- const renderItems=items.map(i=>portrait?{...i,x:i.y,y:width-i.x,x2:i.y2,y2:i.x2===undefined?undefined:width-i.x2}:i);
+ /** Where a piece stands in frame k: the last frame up to k that moved it, else its base position. */
+ const at=(i:Item,k:number,list:Frame[]=frames):Item=>{if(!MOVABLE.includes(i.kind)||k<=0)return i;let x=i.x,y=i.y;for(let f=0;f<k&&f<list.length;f++){const p=list[f][i.id];if(p){x=p[0];y=p[1];}}return {...i,x,y};};
+ const posAt=(i:Item,t:number)=>{const s=Math.min(Math.floor(t),frameCount-1),u=ease(Math.min(1,t-s)),a=at(i,s),b=at(i,Math.min(s+1,frameCount-1));return {...i,x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u};};
+ const shown=items.map(i=>playT!==null&&MOVABLE.includes(i.kind)?posAt(i,playT):at(i,frame));
+ const trails=playT===null&&frame>0?items.filter(i=>MOVABLE.includes(i.kind)).map(i=>({id:i.id,from:at(i,frame-1),to:at(i,frame)})).filter(t=>Math.hypot(t.to.x-t.from.x,t.to.y-t.from.y)>2):[];
+ const rot=(i:{x:number;y:number;x2?:number;y2?:number})=>portrait?{...i,x:i.y,y:width-i.x,x2:i.y2,y2:i.x2===undefined?undefined:width-i.x2}:i;
+ const renderItems=shown.map(i=>rot(i) as Item);
  function commit(next:Board){if(disabled)return;setPast(p=>[...p.slice(-49),board]);setFuture([]);setBoard(next);setMessage('');}
  function undo(){if(disabled||!past.length)return;setFuture(f=>[board,...f]);setBoard(past[past.length-1]);setPast(p=>p.slice(0,-1));setSelected(null);}
  function redo(){if(disabled||!future.length)return;setPast(p=>[...p,board]);setBoard(future[0]);setFuture(f=>f.slice(1));}
- function remove(){if(disabled||!selected)return;commit({...board,items:board.items.filter(i=>i.id!==selected)});setSelected(null);}
+ const without=(b:Board,id:string):Board=>({...b,items:b.items.filter(i=>i.id!==id),...(b.frames?{frames:b.frames.map(f=>{const n={...f};delete n[id];return n;})}:{})});
+ function remove(){if(disabled||!selected)return;commit(without(board,selected));setSelected(null);}
+ /** Move a piece in the frame being edited (frame 0 moves its base position). */
+ function placeAt(b:Board,id:string,x:number,y:number,k=frame):Board{const item=b.items.find(i=>i.id===id) as Item|undefined;if(!item||k<=0||!MOVABLE.includes(item.kind))return {...b,items:b.items.map(i=>i.id===id?{...i,x,y}:i)};const list=[...(b.frames??[])];list[k-1]={...list[k-1],[id]:[x,y]};return {...b,frames:list};}
  function toBoard(clientX:number,clientY:number){const matrix=svg.current?.getScreenCTM();if(!matrix)return{x:0,y:0};const p=new DOMPoint(clientX,clientY).matrixTransform(matrix.inverse());return portrait?{x:clamp(width-p.y,width),y:clamp(p.x,height)}:{x:clamp(p.x,width),y:clamp(p.y,height)};}
  function placed(kind:Place,p:{x:number;y:number}):Item{
   const id=crypto.randomUUID();
@@ -90,7 +106,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   return {id,kind,...p,label:''};
  }
  function add(item:Item){if(board.items.length>=200){setMessage(tr('This board has reached 200 objects. Remove an object before adding another.'));return false;}commit({...board,items:[...board.items,item]});setSelected(item.id);return true;}
- function down(e:ReactPointerEvent<SVGSVGElement>){if(disabled||e.button!==0)return;const p=toBoard(e.clientX,e.clientY),id=(e.target as Element).closest('[data-board-item]')?.getAttribute('data-board-item');
+ function down(e:ReactPointerEvent<SVGSVGElement>){if(disabled||e.button!==0||playT!==null)return;const p=toBoard(e.clientX,e.clientY),id=(e.target as Element).closest('[data-board-item]')?.getAttribute('data-board-item');
   if(tool==='select'){setSelected(id??null);if(id){const endpoint=(e.target as Element).getAttribute('data-endpoint');drag.current={before:board,id,start:p,drawing:false,endpoint:endpoint==='start'||endpoint==='end'?endpoint:undefined};e.currentTarget.setPointerCapture(e.pointerId);}return;}
   if(tool==='home'||tool==='opponent'||tool==='ball'||tool==='cone'){add(placed(tool,p));return;}
   if(board.items.length>=200){setMessage(tr('This board has reached 200 objects. Remove an object before adding another.'));return;}
@@ -98,7 +114,9 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   const item:Item={id:crypto.randomUUID(),kind:tool,...p,label:'',x2:p.x,y2:p.y,...(tool==='zone'&&colour==='white'?{color:'yellow' as Colour}:{color:colour})};
   setSelected(item.id);drag.current={before:board,id:item.id,start:p,drawing:true};setBoard({...board,items:[...board.items,item]});e.currentTarget.setPointerCapture(e.pointerId);
  }
- function move(e:ReactPointerEvent<SVGSVGElement>){const d=drag.current;if(!d)return;const p=toBoard(e.clientX,e.clientY);setBoard(current=>({...current,items:current.items.map(i=>{if(i.id!==d.id)return i;if(d.drawing||d.endpoint==='end')return{...i,x2:p.x,y2:p.y};if(d.endpoint==='start')return{...i,x:p.x,y:p.y};const old=d.before.items.find(v=>v.id===i.id)!;const dx=Math.max(-Math.min(old.x,old.x2??old.x),Math.min(width-Math.max(old.x,old.x2??old.x),p.x-d.start.x)),dy=Math.max(-Math.min(old.y,old.y2??old.y),Math.min(height-Math.max(old.y,old.y2??old.y),p.y-d.start.y));const x=old.x+dx,y=old.y+dy;return{...i,x,y,x2:old.x2===undefined?undefined:old.x2+x-old.x,y2:old.y2===undefined?undefined:old.y2+y-old.y};})}));}
+ function move(e:ReactPointerEvent<SVGSVGElement>){const d=drag.current;if(!d)return;if(frameMove(e))return;const p=toBoard(e.clientX,e.clientY);setBoard(current=>({...current,items:current.items.map(i=>{if(i.id!==d.id)return i;if(d.drawing||d.endpoint==='end')return{...i,x2:p.x,y2:p.y};if(d.endpoint==='start')return{...i,x:p.x,y:p.y};const old=at(d.before.items.find(v=>v.id===i.id)! as Item,frame,(d.before.frames??[]) as Frame[]);const dx=Math.max(-Math.min(old.x,old.x2??old.x),Math.min(width-Math.max(old.x,old.x2??old.x),p.x-d.start.x)),dy=Math.max(-Math.min(old.y,old.y2??old.y),Math.min(height-Math.max(old.y,old.y2??old.y),p.y-d.start.y));const x=old.x+dx,y=old.y+dy;return{...i,x,y,x2:old.x2===undefined?undefined:old.x2+x-old.x,y2:old.y2===undefined?undefined:old.y2+y-old.y};})}));}
+ // In frames after the first, a dragged piece's new spot is stored in that frame, not in its base position.
+ function frameMove(e:ReactPointerEvent<SVGSVGElement>){const d=drag.current;if(!d||d.drawing||d.endpoint||frame<=0)return false;const base=d.before.items.find(v=>v.id===d.id) as Item|undefined;if(!base||!MOVABLE.includes(base.kind))return false;const p=toBoard(e.clientX,e.clientY),old=at(base,frame,(d.before.frames??[]) as Frame[]);setBoard(placeAt(d.before,d.id,clamp(old.x+p.x-d.start.x,width),clamp(old.y+p.y-d.start.y,height)));return true;}
  function finish(cancel=false){const d=drag.current;if(!d)return;drag.current=null;if(cancel){setBoard(d.before);return;}
   // A tap with a line tool leaves no zero-length line behind.
   if(d.drawing){const drawn=board.items.find(i=>i.id===d.id);if(drawn&&Math.hypot((drawn.x2??drawn.x)-drawn.x,(drawn.y2??drawn.y)-drawn.y)<12){setBoard(d.before);setSelected(null);return;}}
@@ -112,11 +130,33 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
    if(d.moved){d.suppressClick=true;const r=svg.current?.getBoundingClientRect();if(r&&ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom)latest.current.drop(d.kind,ev.clientX,ev.clientY);}};
   window.addEventListener('pointermove',onMove);window.addEventListener('pointerup',onUp);
  }
+ function addFrame(){if(disabled||frames.length>=30)return;stopPlay();commit({...board,frames:[...frames.slice(0,frame),{},...frames.slice(frame)]});setFrame(frame+1);setSelected(null);setTool('select');setMessage(tr('Frame {n}: drag players to where they move.',{n:frame+2}));}
+ function deleteFrame(){if(disabled||frame<=0)return;stopPlay();commit({...board,frames:frames.filter((_,k)=>k!==frame-1)});setFrame(frame-1);}
+ function stopPlay(){const st=play.current;play.current=null;if(st){cancelAnimationFrame(st.raf);if(st.recorder&&st.recorder.state!=='inactive')st.recorder.stop();}setPlayT(null);}
+ function startPlay(record=false){
+  if(frameCount<2){setMessage(tr('Add a second frame first: press + and move players.'));return;}
+  if(play.current)stopPlay();
+  setSelected(null);const step=1.4/speed,total=frameCount-1,st:NonNullable<typeof play.current>={raf:0,start:performance.now()};
+  if(record){try{const canvas=document.createElement('canvas'),scale=1280/displayWidth;canvas.width=1280;canvas.height=Math.round(displayHeight*scale);
+    const type=['video/webm;codecs=vp9','video/webm','video/mp4'].find(t=>MediaRecorder.isTypeSupported(t));if(!type)throw Error();
+    const recorder=new MediaRecorder(canvas.captureStream(30),{mimeType:type}),chunks:Blob[]=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+    recorder.onstop=()=>{setRecording(false);if(chunks.length){download(new Blob(chunks,{type}),fileName()+(type.includes('mp4')?'.mp4':'.webm'));setMessage(tr('Video saved.'));}};
+    Object.assign(st,{recorder,canvas,chunks});recorder.start();setRecording(true);}catch{setMessage(tr('Video recording is not supported in this browser.'));return;}}
+  play.current=st;setPlayT(0);
+  const tick=(now:number)=>{if(play.current!==st)return;let t=(now-st.start)/1000/step;
+   if(t>=total+(record?.4:0)){if(loop&&!record){st.start=now;t=0;}else{play.current=null;if(st.recorder&&st.recorder.state!=='inactive')st.recorder.stop();setPlayT(null);setFrame(total);return;}}
+   setPlayT(Math.min(t,total));st.raf=requestAnimationFrame(tick);};
+  st.raf=requestAnimationFrame(tick);
+ }
+ // While recording, paint each played moment of the pitch onto the video canvas.
+ useEffect(()=>{const st=play.current;if(!recording||!st?.canvas||!svg.current||st.drawing)return;st.drawing=true;const copy=svg.current.cloneNode(true) as SVGSVGElement;copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('width',String(st.canvas.width));copy.setAttribute('height',String(st.canvas.height));copy.querySelectorAll('[data-selection]').forEach(e=>e.remove());const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));const img=new Image();img.onload=()=>{st.canvas?.getContext('2d')?.drawImage(img,0,0);URL.revokeObjectURL(url);st.drawing=false;};img.onerror=()=>{URL.revokeObjectURL(url);st.drawing=false;};img.src=url;},[playT,recording]);
+ useEffect(()=>()=>{const st=play.current;if(st){cancelAnimationFrame(st.raf);if(st.recorder&&st.recorder.state!=='inactive')st.recorder.stop();}},[]);
+ const fileName=()=>(board.name||'tactical-board').replace(/[^\w฀-๿ -]+/g,'').trim().replace(/\s+/g,'-')||'tactical-board';
  const latest=useRef({drop:(_kind:Place,_x:number,_y:number)=>{}});
  latest.current.drop=(kind,x,y)=>{if(add(placed(kind,toBoard(x,y))))setTool('select');};
  function pickColour(c:Colour){setColour(c);if(current&&(DRAWN.includes(current.kind)||current.kind==='text'))commit({...board,items:board.items.map(i=>i.id===current.id?{...i,color:c}:i)});}
  function download(blob:Blob,file:string){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
- async function exportImage(){try{const copy=svg.current!.cloneNode(true) as SVGSVGElement;copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('width',String(displayWidth*2));copy.setAttribute('height',String(displayHeight*2));copy.querySelectorAll('[data-selection]').forEach(e=>e.remove());const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));const img=new Image();try{await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=reject;img.src=url;});const canvas=document.createElement('canvas');canvas.width=displayWidth*2;canvas.height=displayHeight*2;canvas.getContext('2d')!.drawImage(img,0,0);const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve));if(!blob)throw Error();download(blob,(board.name||'tactical-board').replace(/[^\w฀-๿ -]+/g,'').trim().replace(/\s+/g,'-')+'.png');setMessage(tr('Image exported.'));}finally{URL.revokeObjectURL(url);}}catch{setMessage(tr('Image export failed. Please try again.'));}}
+ async function exportImage(){try{const copy=svg.current!.cloneNode(true) as SVGSVGElement;copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('width',String(displayWidth*2));copy.setAttribute('height',String(displayHeight*2));copy.querySelectorAll('[data-selection]').forEach(e=>e.remove());const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));const img=new Image();try{await new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=reject;img.src=url;});const canvas=document.createElement('canvas');canvas.width=displayWidth*2;canvas.height=displayHeight*2;canvas.getContext('2d')!.drawImage(img,0,0);const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve));if(!blob)throw Error();download(blob,fileName()+'.png');setMessage(tr('Image exported.'));}finally{URL.revokeObjectURL(url);}}catch{setMessage(tr('Image export failed. Please try again.'));}}
  function keys(e:React.KeyboardEvent){
   const typing=(e.target as HTMLElement).closest?.('input,select,textarea');
   if(e.key==='Escape'){setTool('select');setSelected(null);root.current?.querySelectorAll('details[open]').forEach(d=>d.removeAttribute('open'));return;}
@@ -132,7 +172,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  const nextOpponent=firstFree(items.filter(i=>i.kind==='opponent').map(i=>Number(i.label)).filter(Number.isFinite));
  const nextHome=firstFree(items.filter(i=>i.kind==='player'&&typeof i.number==='number').map(i=>i.number!));
  const chip=(kind:Place,size=34)=>kind==='ball'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#fff" stroke="#1b2b23" strokeWidth="2"/><path d="M20 13l6 4-2 7h-8l-2-7z" fill="#1b2b23"/></svg>:kind==='cone'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8l11 22H9z" fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></svg>:<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill={kind==='home'?HOME:AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{kind==='home'?nextHome:nextOpponent}</text></svg>;
- const hint=tool==='select'?tr('Drag to move · double-click to edit · Delete removes'):LINES.includes(tool as Kind)||tool==='zone'?tr('Drag on the pitch to draw'):tool==='text'?tr('Click the pitch to add a note'):tr('Click the pitch to place');
+ const hint=playT!==null?(recording?tr('Recording video…'):tr('Playing')+` · ${tr('Frame')} ${Math.min(frameCount,Math.floor(playT)+1)}/${frameCount}`):frame>0&&tool==='select'?tr('Frame {n}: drag players to where they move.',{n:frame+1}):tool==='select'?tr('Drag to move · double-click to edit · Delete removes'):LINES.includes(tool as Kind)||tool==='zone'?tr('Drag on the pitch to draw'):tool==='text'?tr('Click the pitch to add a note'):tr('Click the pitch to place');
  return <section ref={root} hidden={!visible} className="gm-tactical-board" style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="pitch-first-v3" aria-label="Tactical Board">
 {confirmation.dialog}
  <header className="tb-bar">
@@ -142,7 +182,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   <div className="tb-group tb-history"><button disabled={disabled||!past.length} onClick={undo} aria-label="↶ Undo" title={tr('Undo')+' (Ctrl+Z)'}><Undo2 size={17} aria-hidden="true"/></button><button disabled={disabled||!future.length} onClick={redo} aria-label="↷ Redo" title={tr('Redo')+' (Ctrl+Y)'}><Redo2 size={17} aria-hidden="true"/></button><button disabled={disabled||!selected} onClick={remove} aria-label={tr('Delete selected')} title={tr('Delete selected')+' (Delete)'}><Trash2 size={16} aria-hidden="true"/></button></div>
   <div className="tb-actions">
    <select disabled={disabled} aria-label="Pitch view" value={half?'half':'full'} onChange={e=>setHalf(e.target.value==='half')}><option value="full">{tr('Full pitch')}</option><option value="half">{tr('Left half pitch')}</option></select>
-   <button disabled={disabled||!canLoadXI} title={canLoadXI?tr('Put the Line Up XI on the board'):temporary?tr('Choose a Line Up first'):tr('Load Line Up plans first')} onClick={async()=>{if(board.items.length&&!await confirmation.confirm(tr('Replace the board with the current Line Up XI? You can undo this.')))return;commit(seed());setHalf(false);setSelected(null);}}><RefreshCw size={15}/><span>{tr('Load current XI')}</span></button>
+   <button disabled={disabled||!canLoadXI} title={canLoadXI?tr('Put the Line Up XI on the board'):temporary?tr('Choose a Line Up first'):tr('Load Line Up plans first')} onClick={async()=>{if(board.items.length&&!await confirmation.confirm(tr('Replace the board with the current Line Up XI? You can undo this.')))return;commit(seed());setHalf(false);setSelected(null);setFrame(0);}}><RefreshCw size={15}/><span>{tr('Load current XI')}</span></button>
    <button onClick={exportImage} title={tr('Save image')}><ImageDown size={16}/><span>{tr('Save image')}</span></button>
    <button onClick={async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.current?.requestFullscreen();}catch{setMessage(tr('Full screen is not supported in this browser.'));}}} title={tr('Full screen')} aria-label={tr('Full screen')}><Maximize2 size={16}/><span className="tb-wide">{tr('Full screen')}</span></button>
    {library&&<details className="tb-file"><summary><FolderOpen size={16}/> {tr('File')}</summary><div className="tb-file-menu"><button disabled={disabled} onClick={()=>{download(new Blob([JSON.stringify({version:1,...board,half})],{type:'application/json'}),'tactical-board.json');setMessage(tr('Backup downloaded. Use Save for club storage.'));}}>{tr('Download backup')}</button><label className="tb-open">{tr('Import board file')}<input disabled={disabled} type="file" accept=".json,application/json" aria-label="Open board file" onChange={async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{if(file.size>200000)throw Error();const value=JSON.parse(await file.text());const {version,...payload}=value;if(version!==1)throw Error();const parsed=boardSchema.parse(payload);if(library.dirty&&!await confirmation.confirm(tr('Replace this unsaved board?')))return;commit(parsed);setHalf(parsed.half??false);setSelected(null);setMessage(tr('Board opened as an independent coaching draft.'));}catch{setMessage(tr('Could not open this board. Choose a valid Project GM board file.'));}}}/></label><button onClick={exportImage}>{tr('Export PNG')}</button><small>{tr('Import / export device backups')}</small></div></details>}
@@ -166,7 +206,8 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   <g fill="#e8f5ec"><circle cx="500" cy="320" r="4"/><circle cx="132" cy="320" r="4"/><circle cx="868" cy="320" r="4"/></g>
   <g fill="#ffffff22" stroke="#e8f5ec" strokeWidth="2"><rect x="10" y="284" width="14" height="72"/><rect x="976" y="284" width="14" height="72"/></g>
   </g>
-  {renderItems.map(i=>{const c=COLOURS[i.color??(i.kind==='zone'?'yellow':'white')];return <g key={i.id} data-board-item={i.id} role="button" aria-label={`${i.kind}: ${i.label||i.kind}`} tabIndex={disabled?-1:0} onFocus={()=>setSelected(i.id)} onDoubleClick={()=>{setTool('select');setSelected(i.id);requestAnimationFrame(()=>edit.current?.focus());}} onKeyDown={e=>{if(disabled)return;const offsets:Record<string,[number,number]>={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]};if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.stopPropagation();commit({...board,items:board.items.filter(v=>v.id!==i.id)});setSelected(null);return;}const delta=offsets[e.key];if(!delta)return;e.preventDefault();const original=board.items.find(v=>v.id===i.id)!;const x=clamp(original.x+(portrait?-delta[1]:delta[0]),1000),y=clamp(original.y+(portrait?delta[0]:delta[1]),640);commit({...board,items:board.items.map(v=>v.id===i.id?{...v,x,y,x2:v.x2===undefined?undefined:v.x2+x-original.x,y2:v.y2===undefined?undefined:v.y2+y-original.y}:v)});}} style={{cursor:tool==='select'?'grab':'crosshair'}}>
+  {trails.map(t=>{const a=rot(t.from),b=rot(t.to);return <g key={'trail-'+t.id} className="tb-trail" pointerEvents="none"><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#ffffffaa" strokeWidth="2.5" strokeDasharray="4 6" strokeLinecap="round"/><circle cx={a.x} cy={a.y} r="15" fill="none" stroke="#ffffff88" strokeWidth="2" strokeDasharray="3 4"/></g>;})}
+  {renderItems.map(i=>{const c=COLOURS[i.color??(i.kind==='zone'?'yellow':'white')];return <g key={i.id} data-board-item={i.id} role="button" aria-label={`${i.kind}: ${i.label||i.kind}`} tabIndex={disabled?-1:0} onFocus={()=>setSelected(i.id)} onDoubleClick={()=>{setTool('select');setSelected(i.id);requestAnimationFrame(()=>edit.current?.focus());}} onKeyDown={e=>{if(disabled)return;const offsets:Record<string,[number,number]>={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]};if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.stopPropagation();commit(without(board,i.id));setSelected(null);return;}const delta=offsets[e.key];if(!delta)return;e.preventDefault();const base=board.items.find(v=>v.id===i.id)! as Item,original=at(base,frame);const x=clamp(original.x+(portrait?-delta[1]:delta[0]),1000),y=clamp(original.y+(portrait?delta[0]:delta[1]),640);if(frame>0&&MOVABLE.includes(base.kind)){commit(placeAt(board,i.id,x,y));return;}commit({...board,items:board.items.map(v=>v.id===i.id?{...v,x,y,x2:v.x2===undefined?undefined:v.x2+x-original.x,y2:v.y2===undefined?undefined:v.y2+y-original.y}:v)});}} style={{cursor:tool==='select'?'grab':'crosshair'}}>
 {LINES.includes(i.kind)?<><line x1={i.x} y1={i.y} x2={i.x2} y2={i.y2} stroke="transparent" strokeWidth="22"/>{i.kind==='dribble'?<path d={wave(i.x,i.y,i.x2??i.x,i.y2??i.y)} fill="none" stroke={c} strokeWidth="3" strokeLinejoin="round" markerEnd={`url(#tb-arrow-${i.color??'white'})`}/>:<line x1={i.x} y1={i.y} x2={i.x2} y2={i.y2} stroke={c} strokeWidth="3" strokeLinecap="round" strokeDasharray={i.kind==='pass'?'10 8':undefined} markerEnd={`url(#tb-arrow-${i.color??'white'})`}/>}</>
 :i.kind==='zone'?<rect x={Math.min(i.x,i.x2??i.x)} y={Math.min(i.y,i.y2??i.y)} width={Math.abs((i.x2??i.x)-i.x)} height={Math.abs((i.y2??i.y)-i.y)} rx="6" fill={c+'38'} stroke={c} strokeWidth="2" strokeDasharray="7 5"/>
 :i.kind==='text'?<text textAnchor={portrait&&i.x>displayWidth/2?'end':'start'} x={i.x} y={i.y} fill={c} fontSize="20" fontFamily="Arial">{i.label}</text>
@@ -178,6 +219,16 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  </div>
  <footer className="tb-dock">
   <div className="tb-dock-items" role="toolbar" aria-label={tr('Drag onto the pitch')}><span className="tb-dock-label">{tr('Drag onto the pitch')}</span>{dock.map(([kind,label,text])=><button key={kind} className="tb-chip" disabled={disabled} aria-label={label} aria-pressed={tool===kind} title={`${tr(text)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown(kind,e)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;setTool(kind);setSelected(null);}}>{chip(kind)}<span>{tr(text)}</span></button>)}</div>
+  <div className="tb-anim" role="group" aria-label={tr('Animation')}>
+   <span className="tb-dock-label">{tr('Frames')}</span>
+   <div className="tb-frames">{Array.from({length:frameCount},(_,k)=><button key={k} aria-label={`${tr('Frame')} ${k+1}`} aria-pressed={playT===null?frame===k:Math.min(frameCount-1,Math.floor(playT))===k} disabled={recording} onClick={()=>{stopPlay();setFrame(k);setSelected(null);}}>{k+1}</button>)}</div>
+   <button className="tb-icon" aria-label={tr('Add frame')} title={tr('Add frame: copy this moment, then move players')} disabled={disabled||frames.length>=30||recording} onClick={addFrame}><Plus size={16}/></button>
+   {frame>0&&<button className="tb-icon" aria-label={tr('Delete frame')} title={tr('Delete frame')} disabled={disabled||recording} onClick={deleteFrame}><Minus size={16}/></button>}
+   <button className="tb-play" aria-label={playT!==null?tr('Pause'):tr('Play')} title={frameCount<2?tr('Add a second frame first: press + and move players.'):undefined} disabled={frameCount<2||recording} onClick={()=>playT!==null?stopPlay():startPlay()}>{playT!==null?<Pause size={16}/>:<Play size={16}/>}</button>
+   <button className="tb-icon" aria-label={tr('Loop')} title={tr('Loop')} aria-pressed={loop} disabled={recording} onClick={()=>setLoop(!loop)}><Repeat size={15}/></button>
+   <select aria-label={tr('Speed')} value={speed} disabled={recording} onChange={e=>setSpeed(Number(e.target.value))}><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option></select>
+   <button className="tb-video" disabled={frameCount<2||recording||playT!==null} title={tr('Play once and save it as a video')} onClick={()=>startPlay(true)}><Video size={16}/><span>{recording?tr('Recording…'):tr('Save video')}</span></button>
+  </div>
   <span className="tb-feedback" aria-live="polite">{library?.loading?tr('Loading board…'):library?.busy?tr('Working…'):disabled?tr('Read only'):message||`${board.items.filter(i=>i.kind==='player').length} ${tr('players')} · ${tr('Board edits do not change Line Up')}`}{half?' · '+tr('Right half hidden, not deleted'):''}</span>
  </footer>
  {ghost&&<div className="tb-ghost" style={{left:ghost.x,top:ghost.y}} aria-hidden="true">{chip(ghost.kind,44)}</div>}

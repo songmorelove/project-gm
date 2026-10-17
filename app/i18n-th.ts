@@ -194,4 +194,8 @@ export const th:Record<string,string>={
  'Ball':'ลูกบอล','Cone':'กรวย','Our player':'ผู้เล่นเรา','Name':'ชื่อ','Drag onto the pitch':'ลากลงสนาม','drag onto the pitch, or click then click the pitch':'ลากลงสนาม หรือคลิกแล้วคลิกบนสนาม',
  'players':'คน','Board edits do not change Line Up':'การแก้บอร์ดไม่เปลี่ยน Line Up','Right half hidden, not deleted':'ซ่อนครึ่งขวาไว้ ไม่ได้ลบ','Note':'โน้ต',
  'This board has reached 200 objects. Remove an object before adding another.':'บอร์ดนี้มีครบ 200 ชิ้นแล้ว ลบบางชิ้นก่อนเพิ่มใหม่',
+ 'Animation':'แอนิเมชัน','Frames':'เฟรม','Frame':'เฟรม','Add frame':'เพิ่มเฟรม','Add frame: copy this moment, then move players':'เพิ่มเฟรม: คัดลอกจังหวะนี้ แล้วลากผู้เล่นไปตำแหน่งใหม่','Delete frame':'ลบเฟรม',
+ 'Play':'เล่น','Pause':'หยุด','Loop':'วนซ้ำ','Speed':'ความเร็ว','Save video':'บันทึกวิดีโอ','Recording…':'กำลังบันทึก…','Recording video…':'กำลังบันทึกวิดีโอ…','Playing':'กำลังเล่น',
+ 'Play once and save it as a video':'เล่นหนึ่งรอบแล้วบันทึกเป็นวิดีโอ','Video saved.':'บันทึกวิดีโอแล้ว','Video recording is not supported in this browser.':'เบราว์เซอร์นี้บันทึกวิดีโอไม่ได้',
+ 'Frame {n}: drag players to where they move.':'เฟรม {n}: ลากผู้เล่นไปยังตำแหน่งที่เคลื่อนที่ไป','Add a second frame first: press + and move players.':'เพิ่มเฟรมที่สองก่อน: กด + แล้วลากผู้เล่น',
 };

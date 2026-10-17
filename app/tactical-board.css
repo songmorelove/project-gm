@@ -61,7 +61,7 @@
 
 /* Keep the toolbar on one row on laptops: secondary labels go first, then tool labels. */
 @media(max-width:1600px){.tb-wide{display:none}.tb-actions select{max-width:118px}.tb-name{flex-basis:190px}}
-@media(max-width:1280px){.tb-tools button span,.tb-wide{display:none}.tb-tools button{padding:0;width:36px}}
+@media(max-width:1500px){.tb-tools button span,.tb-wide{display:none}.tb-tools button{padding:0;width:36px}}
 @media(max-width:899px){.tb-name{flex:1 1 100%}.tb-actions{margin-left:0}.tb-feedback{display:none}}
 @media(max-width:600px){
  .tb-bar{gap:6px;padding:5px}
@@ -74,5 +74,21 @@
 }
 @media(pointer:coarse){.tb-group button{height:40px;min-width:40px}.tb-colours button{width:36px}}
 @media(prefers-reduced-motion:reduce){.tb-group button{transition:none}}
+
+/* Animation: frames, play, loop, speed, save video */
+.tb-dock{flex-wrap:wrap}
+.tb-anim{display:flex;align-items:center;gap:4px;padding:3px 4px;border-radius:12px;background:#f1f4f8}
+.tb-anim .tb-dock-label{margin:0 4px 0 6px}
+.tb-frames{display:flex;gap:3px;max-width:340px;overflow-x:auto;scrollbar-width:thin}
+.tb-frames button,.tb-anim .tb-icon,.tb-play{display:inline-grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid transparent;border-radius:8px;background:#fff;color:var(--tb-muted);font-weight:700;cursor:pointer}
+.tb-frames button[aria-pressed=true]{background:var(--tb-accent);color:#fff}
+.tb-anim .tb-icon[aria-pressed=true]{color:var(--tb-accent);border-color:var(--tb-accent)}
+.gm-tactical-board .tb-play{width:40px;background:#123c29;color:#fff}.tb-play:hover:not(:disabled){background:#1b5a3d}
+.tb-anim select{height:34px;padding:0 6px;border:1px solid var(--tb-line);border-radius:8px;background:#fff;font-weight:600}
+.tb-video{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--tb-line);border-radius:8px;background:#fff;font-weight:600;cursor:pointer;white-space:nowrap}
+.tb-video:hover:not(:disabled),.tb-frames button:hover:not(:disabled):not([aria-pressed=true]),.tb-anim .tb-icon:hover:not(:disabled){border-color:#a1435c}
+@media(max-width:1280px){.tb-anim .tb-dock-label{display:none}}
+@media(max-width:600px){.tb-anim{width:100%;flex-wrap:wrap}.tb-video span{display:none}.tb-frames{max-width:100%}}
+@media(pointer:coarse){.tb-frames button,.tb-anim .tb-icon,.tb-play,.tb-anim select,.tb-video{height:40px}}
 
 .tactic-view-tabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;border-bottom:1px solid #d5deea;padding-bottom:6px;flex-wrap:wrap}.tactic-view-tabs button{padding:8px 14px;border:0;border-radius:7px;font:inherit;font-size:13px;font-weight:600;background:transparent;color:#53667c}.tactic-view-tabs button[aria-current=page]{background:#971334;color:white}

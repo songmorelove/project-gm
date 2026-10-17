@@ -134,3 +134,18 @@ test('pitch-first tools: dribble draws a wavy arrow, a tap draws nothing, chips 
  labelled(tree,'▲ Cone').props.onClick();tree=q.render();pitch().props.onPointerDown(pointer(400,500));tree=q.render();assert.ok(labelled(tree,'cone: cone'));
  q.assertNoPersistence();
 });
+
+test('animation frames: a move in frame 2 leaves frame 1 alone, shows a trail, and undo removes the frame',()=>{
+ const q=fixture();let tree=q.render();const start=xOf(objects(tree)[0]);
+ assert.equal(labelled(tree,'Play').props.disabled,true,'one frame cannot play');
+ labelled(tree,'Add frame').props.onClick();tree=q.render();
+ assert.equal(labelled(tree,'Frame 2').props['aria-pressed'],true);
+ objects(tree)[0].props.onKeyDown({key:'ArrowRight',preventDefault(){},stopPropagation(){}});tree=q.render();
+ assert.equal(xOf(objects(tree)[0]),start+10,'moved in frame 2');
+ assert.equal(flatten(tree).filter(n=>n.props.className==='tb-trail').length,1,'movement trail from frame 1');
+ assert.equal(labelled(tree,'Play').props.disabled,false);
+ labelled(tree,'Frame 1').props.onClick();tree=q.render();
+ assert.equal(xOf(objects(tree)[0]),start,'frame 1 keeps the starting position');
+ labelled(tree,'↶ Undo').props.onClick();tree=q.render();labelled(tree,'↶ Undo').props.onClick();tree=q.render();
+ assert.equal(labelled(tree,'Frame 2'),undefined);q.assertNoPersistence();
+});
