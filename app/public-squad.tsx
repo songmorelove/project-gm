@@ -22,7 +22,7 @@ function Glance({players}:{players:NonNullable<ReturnType<typeof getTeamPlayers>
 export function PublicSquad({club,season}:{club:string;season:string}){
  const page=useRef<HTMLElement>(null),[height,setHeight]=useState<number>();
  useEffect(()=>{const element=page.current;if(!element)return;// Fill the window when there is room for a usable table; on short windows let the whole page scroll instead.
- const measure=()=>{const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeight(room>=560?room:undefined);};measure();const observer=new ResizeObserver(measure);observer.observe(element);addEventListener('resize',measure);return()=>{observer.disconnect();removeEventListener('resize',measure)};},[]);
+ const measure=()=>{const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeight(room>=700&&matchMedia('(min-width: 1101px)').matches?room:undefined);};measure();const observer=new ResizeObserver(measure);observer.observe(element);addEventListener('resize',measure);return()=>{observer.disconnect();removeEventListener('resize',measure)};},[]);
  const players=seasonData().seasonLabel===season?getTeamPlayers(club):null;
  const league=leagueOf(club);
  const {t,teamName}=useI18n();

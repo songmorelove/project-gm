@@ -70,10 +70,13 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
  </section>;
 }
 
+let lastTab:'lineup'|'board'='lineup';
 export function TemporaryTacticsEditor({seed,onReset}:{seed:Seed;onReset:()=>void}){
  const [tactic,setTactic]=useState<Tactic>(()=>structuredClone(seed.tactic));
  const [phase]=useState<TacticPhase>('formation');
- const [selected,setSelected]=useState<string|null>(null),[tab,setTab]=useState<'lineup'|'board'>('lineup'),[boardOpened,setBoardOpened]=useState(false),[boardDirty,setBoardDirty]=useState(false);
+ const [selected,setSelected]=useState<string|null>(null),[tab,setTabState]=useState<'lineup'|'board'>(()=>lastTab),[boardOpened,setBoardOpened]=useState(()=>lastTab==='board'),[boardDirty,setBoardDirty]=useState(false);
+ // The editor is rebuilt when the latest match list finishes loading; keep the view the user chose.
+ const setTab=(next:'lineup'|'board')=>{lastTab=next;setTabState(next);};
  const dirty=boardDirty||JSON.stringify(tactic)!==JSON.stringify(seed.tactic);
  useUnsavedChanges(dirty);
  const edit=(action:PracticeAction)=>{setTactic(current=>editPracticeLineup(current,action,seed.squad.map(player=>player.id),seed.benchLimit));setSelected(null);};

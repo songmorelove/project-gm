@@ -109,4 +109,33 @@
 /* Squad on short windows: the page scrolls as a whole (no tiny inner table box). */
 .gm-public-squad[data-flow=page]>.tp-panel{flex:none;overflow:visible}
 .gm-public-squad[data-flow=page] .tp-scroll{overflow:visible;max-height:none;flex:none}
-.gm-public-squad[data-flow=page] .tp-side{position:static}
+.gm-public-squad[data-flow=page] .tp-side{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;min-height:0}
+
+/* ---------- Whole-page scrolling (17 Oct live test) ----------
+ * The older pages fitted themselves to the window and scrolled inside small boxes; under the taller A3 header
+ * those boxes shrank to 80–250 px. Pages now scroll as a whole; inner boxes keep their full height. */
+.gm-product-shell .or-page{height:auto!important}
+.gm-product-shell .or-page>.or-content{overflow:visible;max-height:none;flex:none}
+.gm-product-shell .or-page:has(.tp-profile-shell)>.or-content{overflow:visible}
+.gm-product-shell .or-lineup-scroll{max-height:none;overflow:visible;flex:none}
+.gm-product-shell .or-content>.or-lineup{flex:none}
+.gm-product-shell .or-content .actual-report-scroll{max-height:none;overflow:visible}
+.gm-product-shell .or-content .tp-panel{flex:none}
+.gm-product-shell .or-content .tp-scroll{max-height:none;flex:none}
+.gm-product-shell .or-content :is(.tp-profile-shell,.opponent-dossier),
+.gm-product-shell .gm-public-squad[data-flow=page] :is(.tp-profile-shell,.opponent-dossier){overflow:visible;max-height:none;flex:none}
+/* Matchday: the page may scroll; the board keeps a usable minimum height. */
+html body:has(.md-viewport){overflow:visible}
+.gm-product-shell.gm-shell .gm-content:has(.md-viewport){overflow:visible!important}
+.gm-product-shell .or-content .tp-scroll{overflow:visible}
+.gm-product-shell .or-content .tp-side{top:64px;max-height:calc(100vh - 80px);overflow:auto;min-height:0}
+@media(max-width:1100px){.gm-product-shell .or-content .tp-scroll,.gm-public-squad[data-flow=page] .tp-scroll{overflow-x:auto}}
+/* A scroll that starts over a table or list must continue to the page when that box has nothing more to
+ * scroll (older styles trapped it with overscroll-behavior: contain, so the page felt stuck). */
+.gm-product-shell.gm-shell .gm-content *{overscroll-behavior:auto}
+/* Opposition result rows open the match report anywhere on the row (FM-style), W/D/L as solid chips. */
+.gm-product-shell .or-result-row{cursor:pointer}
+.gm-product-shell .or-result-row:hover td{background:var(--gm-table-hover)}
+.gm-product-shell .or-result{color:#fff;background:var(--gm-draw);border-radius:6px;min-width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-weight:700}
+.gm-product-shell .or-result[data-result=W]{background:var(--gm-success);color:#fff}
+.gm-product-shell .or-result[data-result=L]{background:var(--gm-loss);color:#fff}

@@ -49,10 +49,12 @@ const resultFor=(m:Game,club:string)=>!played(m)||club==='All clubs'||(m.home!==
 function Score({game}:{game:Pick<Game,'homeScore'|'awayScore'|'kickoffAsDisplayed'|'eventStatus'>}){return <strong className={'md-score '+(played(game)?'completed':isFixtureUpcoming(game)?'':'status')}>{fixtureScoreLabel(game)}</strong>;}
 function Form({name}:{name:string}){const row=formRow(name);return <span className="md-form" aria-label={`${tr('Recent form')}: ${row?.[10]||'—'}`}>{String(row?.[10]??'').split('').map((v,i)=><i key={i} data-result={v}>{tr(v)}</i>)}</span>;}
 
+// Below this the calendar and match panels become unusable boxes; shorter windows scroll the page instead.
+const MIN_MATCHDAY_HEIGHT=1000;
 function MatchdayViewport({children}:{children:ReactNode}){
  const host=useRef<HTMLDivElement>(null);
  const [size,setSize]=useState({width:typeof window==='undefined'?1100:Math.min(1100,window.innerWidth),height:720});
- useEffect(()=>{const el=host.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:Math.max(200,window.innerHeight-r.top-12)})};measure();const ro=new ResizeObserver(measure);ro.observe(el);window.addEventListener('resize',measure);return()=>{ro.disconnect();window.removeEventListener('resize',measure)}},[]);
+ useEffect(()=>{const el=host.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();setSize({width:r.width,height:Math.max(MIN_MATCHDAY_HEIGHT,window.innerHeight-(r.top+window.scrollY)-12)})};measure();const ro=new ResizeObserver(measure);ro.observe(el);window.addEventListener('resize',measure);return()=>{ro.disconnect();window.removeEventListener('resize',measure)}},[]);
  // Phones get a stacked, scrolling layout instead of a scaled-down desktop canvas.
  if(size.width<760)return <div className="md-compact" ref={host}>{children}</div>;
  const zoom=Math.min(1,size.width/1100);

@@ -35,7 +35,8 @@ export function TacticSelectionBoard(p:Props){
    board.style.setProperty('--field-height',`${Math.max(100,(viewHeight-pitch.getBoundingClientRect().top-16)/scale)}px`);
   };
   measure();const observer=new ResizeObserver(measure);observer.observe(board);
-  const wheel=(event:WheelEvent)=>{if(event.ctrlKey)return;if(!(event.target as HTMLElement).closest('.selection-table-scroll'))event.preventDefault();};
+  // Keep the wheel off the page only while the board fits the window; when the page is taller, let it scroll.
+  const wheel=(event:WheelEvent)=>{if(event.ctrlKey)return;if(document.documentElement.scrollHeight>window.innerHeight+4)return;if(!(event.target as HTMLElement).closest('.selection-table-scroll'))event.preventDefault();};
   board.addEventListener('wheel',wheel,{passive:false});
   window.visualViewport?.addEventListener('resize',measure);
   window.addEventListener('resize',measure);return()=>{observer.disconnect();board.removeEventListener('wheel',wheel);window.visualViewport?.removeEventListener('resize',measure);window.removeEventListener('resize',measure);};

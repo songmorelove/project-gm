@@ -105,6 +105,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   page instead of a tiny inner table, and a profile opened from far down the table starts at its top. Verified on the
   live site: 2025/26 squad (35 players), Home, Opposition (11 on the pitch, crests), Tactics, Competitions (18 official
   crests). The 10:07 scheduled data run did not fire (only the manual run is listed); to be checked after 23:37.
+- 17 Oct (afternoon, 2) — **Whole-page scrolling + user-style tests.** Film: "stuck everywhere". Root causes: pages
+  fitted to the window scrolled inside boxes that the taller A3 header shrank to 80–250 px (Opposition lineups 80 px,
+  Players 160 px, Matchday locked with `body{overflow:hidden}`), and 25 `overscroll-behavior: contain` rules trapped
+  any wheel/finger scroll that started over a table. Now pages scroll as a whole (Matchday keeps a 1000 px board,
+  Squad fits the window only ≥1101 px wide with ≥700 px room), scroll always continues to the page, the Tactics wheel
+  block applies only when the page fits, the chosen Tactics view survives the editor rebuild after the match list
+  loads, and Opposition result rows open the match report anywhere on the row. New user-style scripts (kept outside
+  the repo): wheel-scroll reachability for 13 views × 7 sizes, and a 26-step click path — production build:
+  26/26 at 1470×830, every view reachable.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
