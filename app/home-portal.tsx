@@ -5,7 +5,7 @@
  */
 import {ChevronRight,Database,FileSearch,Trophy,CalendarDays,TriangleAlert} from 'lucide-react';
 import type {PipelineSummary} from '@/application/data-status.server';
-import {allMatches,competitionById,competitionShort,competitionKind,leagueOf,seasonData,squadOf,standingsGroups} from '@/application/football-store';
+import {allMatches,competitionById,competitionShort,competitionKind,leagueOf,seasonData,seasonLoadState,squadOf,standingsGroups} from '@/application/football-store';
 import type {PublicMatch} from '@/application/public-dataset';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {usePublicFootballContext,PublicContextUnavailable} from './public-football-context';
@@ -28,7 +28,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
  const season=context?.selection.season??'';
  if(context&&!context.ready)return <div className="hp-loading" role="status" aria-busy="true"/>;
  if(!club)return <PublicContextUnavailable title={t('Choose a club')} message={t('Pick a club to see what is new.')}/>;
- if(seasonData().seasonLabel!==season)return <div className="hp-loading" role="status">{t('Loading {season}…',{season})}</div>;
+ if(seasonData().seasonLabel!==season||seasonLoadState()==='pending')return <div className="hp-loading" role="status">{t('Loading {season}…',{season})}</div>;
 
  const today=bangkokDay();
  const date=(d:string,o:Intl.DateTimeFormatOptions={day:'numeric',month:'short'})=>new Intl.DateTimeFormat(displayLocale(),{...o,timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));

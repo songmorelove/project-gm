@@ -1,3 +1,4 @@
+import {referenceOf} from './match-report-read.mjs';
 export const HISTORY_PAGE_SIZE = 5;
 
 export function parseHistoryPage(value) {
@@ -23,7 +24,7 @@ export function readHistoryPage(rows, contentRange, {playerId, readerClubId, pag
     if (row.reader_club_id !== readerClubId || row.published !== true || !r || !Array.isArray(children) || children.length !== 1) throw Error('Audience mismatch');
     const p = children[0].performance;
     if (children[0].player_id !== playerId || p?.canonicalPlayerId !== playerId) throw Error('Player mismatch');
-    const reference = JSON.stringify(['thaileague', r.season, r.tournament, r.sourceMatchNumber]);
+    const reference = referenceOf(r);
     if (!/^\d{4}\/\d{2}$/.test(r.season ?? '') || !count(r.tournament) || !r.tournament || !count(r.sourceMatchNumber) || !r.sourceMatchNumber || row.source_reference !== reference || p.fixtureReference !== reference || !count(row.revision) || !row.revision || p.revision !== row.revision || seen.has(reference)) throw Error('Match identity mismatch');
     seen.add(reference);
     if (typeof r.home !== 'string' || typeof r.away !== 'string' || !r.home.trim() || !r.away.trim() || r.home === r.away || ![r.home, r.away].includes(p.club)) throw Error('Team mismatch');

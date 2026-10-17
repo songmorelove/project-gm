@@ -1,3 +1,4 @@
+import {referenceOf} from './match-report-read.mjs';
 import type {SquadPlayer,Tactic,TacticPlacements} from './contracts';
 import type {MatchReport} from './match-report';
 import {validReportShape} from './match-report-read.mjs';
@@ -78,7 +79,7 @@ export function buildTemporaryTacticsSeed({club,season,report}:{club:string;seas
   if(starters.length!==11)return unavailable('incomplete-starting-xi');
   const opponents=report.lineups[side==='home'?'away':'home'];
   if(!Array.isArray(opponents)||!Array.from(opponents).every(validParticipant))return unavailable('invalid-report');
-  const matchReference=JSON.stringify(['thaileague',report.season,report.tournament,report.sourceMatchNumber]);
+  const matchReference=referenceOf(report);
   if(!validReportShape(report,matchReference))return unavailable('invalid-report');
 
   // The name is part of the observation, not a matching key into another report

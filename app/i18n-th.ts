@@ -157,7 +157,7 @@ export const th:Record<string,string>={
 'Squad at a glance':'ภาพรวมทีม','Players used':'ผู้เล่นที่ได้ลงสนาม','played at least one minute this season':'ลงเล่นอย่างน้อย 1 นาทีในฤดูกาลนี้','Age by minutes played':'อายุตามเวลาลงเล่น','average age, weighted by minutes':'อายุเฉลี่ยถ่วงด้วยนาทีที่ลงเล่น','Foreign players':'ผู้เล่นต่างชาติ','in the registered squad':'ในรายชื่อที่ลงทะเบียน','Top scorer':'ดาวซัลโวทีม','{n} goals · all competitions':'{n} ประตู · ทุกรายการ','{n} goal · all competitions':'{n} ประตู · ทุกรายการ','{n} players':'{n} คน','{n} goal each · all competitions':'คนละ {n} ประตู · ทุกรายการ',
 'Explore their players':'ดูผู้เล่นของคู่แข่ง',
 'Today':'วันนี้','Tomorrow':'พรุ่งนี้','In {n} days':'อีก {n} วัน','Kick-off to be confirmed':'รอยืนยันเวลาเริ่ม',
-'#{n} in the table':'อันดับ {n}','{n} pts':'{n} คะแนน','Weakness':'จุดอ่อน','Danger':'อันตราย','Watch':'จับตา','Three things to know':'สามเรื่องที่ต้องรู้',
+'#{n} in the table':'อันดับ {n}','#{n} in {league}':'อันดับ {n} {league}','#{a} in {la} · #{b} in {lb} (different leagues)':'อันดับ {a} {la} · อันดับ {b} {lb} (คนละลีก)','{n} pts':'{n} คะแนน','Weakness':'จุดอ่อน','Danger':'อันตราย','Watch':'จับตา','Three things to know':'สามเรื่องที่ต้องรู้',
 'No goal in the first 30 minutes yet':'ยังไม่เคยยิงได้ใน 30 นาทีแรก','But {c} conceded in that time, from {m} matches this season.':'แต่เสียไปแล้ว {c} ประตูในช่วงนั้น จาก {m} นัดในฤดูกาลนี้',
 'Most goals conceded: {p}′':'เสียประตูมากที่สุดช่วง {p}′','{c} of {t} goals conceded, from {m} matches this season.':'เสีย {c} จาก {t} ประตู จาก {m} นัดในฤดูกาลนี้',
 'Their first change usually comes around {m}′.':'มักเปลี่ยนตัวแรกราวนาทีที่ {m}','{l} of {t} goals came after the 60th minute':'{l} ใน {t} ประตูมาหลังนาทีที่ 60',

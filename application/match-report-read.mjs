@@ -1,16 +1,19 @@
 // Shared response-shape checks only. No credentials, database or identity allocation.
+// A match is ['thaileague',season,tournament,matchNumber]. Thai League 3 runs regional groups that reuse
+// match numbers, so for those (and only those) the official match id is added as a fifth part.
+export const referenceOf=r=>JSON.stringify(r.providerMatchId?['thaileague',r.season,r.tournament,r.sourceMatchNumber,r.providerMatchId]:['thaileague',r.season,r.tournament,r.sourceMatchNumber]);
 export function parseReportReference(value){
  if(typeof value!=='string'||value.length>160)return null;
  try{
   const r=JSON.parse(value);
-  return Array.isArray(r)&&r.length===4&&r[0]==='thaileague'&&/^\d{4}\/\d{2}$/.test(r[1])&&
+  return Array.isArray(r)&&(r.length===4||r.length===5)&&r[0]==='thaileague'&&/^\d{4}\/\d{2}$/.test(r[1])&&
    r.slice(2).every(n=>Number.isSafeInteger(n)&&n>0)&&JSON.stringify(r)===value?r:null;
  }catch{return null;}
 }
 export function validReportShape(r,reference){
  const scope=parseReportReference(reference),text=v=>typeof v==='string'&&v.trim().length>0;
  const optionalText=v=>v===null||text(v),count=v=>Number.isSafeInteger(v)&&v>=0;
- if(!scope||!r||r.season!==scope[1]||r.tournament!==scope[2]||r.sourceMatchNumber!==scope[3])return false;
+ if(!scope||!r||r.season!==scope[1]||r.tournament!==scope[2]||r.sourceMatchNumber!==scope[3]||(scope[4]??null)!==(r.providerMatchId??null))return false;
  if(!text(r.home)||!text(r.away)||r.home===r.away||!/^\d{4}-\d{2}-\d{2}$/.test(r.date??'')||!Number.isFinite(Date.parse(r.date))||new Date(r.date).toISOString().slice(0,10)!==r.date)return false;
  if(![r.homeScore,r.awayScore].every(count)||!(r.attendance===null||count(r.attendance))||!optionalText(r.venue)||!optionalText(r.referee)||!(r.kickoff===null||/^([01]\d|2[0-3]):[0-5]\d$/.test(r.kickoff??'')))return false;
  if(r.formation!==null||r.statistics!==null||!Array.isArray(r.events))return false;

@@ -38,7 +38,7 @@ import match2 from '../data-staging/thai-league-2/2026-27/round1-card-34/report.
 import match1 from '../data-staging/thai-league-2/2026-27/round1-card-35/report.json';
 
 export type MatchReport = {
- season:string; tournament:number; sourceMatchNumber:number;
+ season:string; tournament:number; sourceMatchNumber:number; providerMatchId?:number;
  date:string; kickoff:string|null; venue:string|null; home:string; away:string;
  homeScore:number; awayScore:number; attendance:number|null; referee:string|null;
  formation:null; statistics:null;
@@ -72,8 +72,15 @@ function linker(squads:readonly SquadEntry[]){
 /** Reviewed reports plus the official line-up files of a season (one record per match). */
 export function buildArchive(lineupFiles:readonly Record<string,unknown>[],squads:readonly SquadEntry[]):MatchReport[]{
  const link=linker(squads),out=[...publishedReports];
- for(const file of lineupFiles)for(const lineup of Object.values(file as Record<string,MatchReport>)){
-  const clash=out.some(r=>sameMatch(r,lineup)||(r.season===lineup.season&&r.tournament===lineup.tournament&&r.sourceMatchNumber===lineup.sourceMatchNumber));
+ // Regional leagues (Thai League 3) reuse match numbers across groups: those matches keep their
+ // official match id (the file key) so each one stays a separate, correctly linked report.
+ const numberKey=(r:MatchReport)=>`${r.season}|${r.tournament}|${r.sourceMatchNumber}`;
+ const uses=new Map<string,number>();
+ for(const file of lineupFiles)for(const lineup of Object.values(file as Record<string,MatchReport>))uses.set(numberKey(lineup),(uses.get(numberKey(lineup))??0)+1);
+ for(const file of lineupFiles)for(const [id,value] of Object.entries(file as Record<string,MatchReport>)){
+  const shared=(uses.get(numberKey(value))??0)>1&&/^\d+$/.test(id);
+  const lineup:MatchReport=shared?{...value,providerMatchId:Number(id)}:value;
+  const clash=out.some(r=>sameMatch(r,lineup)||(!shared&&r.season===lineup.season&&r.tournament===lineup.tournament&&r.sourceMatchNumber===lineup.sourceMatchNumber));
   if(!clash)out.push(link(lineup));
  }
  return out;
@@ -84,8 +91,10 @@ export const reviewedReportCount=publishedReports.length;
 /** Live binding: replaced when the season's data loads (see app/football-data.tsx). */
 export let archivedMatchReports:readonly MatchReport[]=archive;
 export function setArchive(reports:MatchReport[]){archive=reports;archivedMatchReports=reports;}
+// Same as referenceOf in match-report-read.mjs (kept local so this module only imports JSON).
+const referenceOf=(r:MatchReport)=>JSON.stringify(r.providerMatchId?['thaileague',r.season,r.tournament,r.sourceMatchNumber,r.providerMatchId]:['thaileague',r.season,r.tournament,r.sourceMatchNumber]);
 export function getArchivedReportByReference(reference:string):MatchReport|null {
- return archive.find(r=>JSON.stringify(['thaileague',r.season,r.tournament,r.sourceMatchNumber])===reference)??null;
+ return archive.find(r=>referenceOf(r)===reference)??null;
 }
 export function getMatchReport(game:{date:string;home:string;away:string;homeScore:number|null;awayScore:number|null}, season='2026/27'):MatchReport|null {
  return archive.find(r=>season===r.season && game.date===r.date && game.home===r.home && game.away===r.away && game.homeScore===r.homeScore && game.awayScore===r.awayScore)??null;

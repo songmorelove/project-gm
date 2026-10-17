@@ -8,7 +8,7 @@ import {getTeamPlayers,teamPlayerUrl,withScope,type TeamPlayer} from '../applica
 import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
 import {teamScore,type TeamMatch} from '../application/team-overview';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
-import {clubNames,seasonData,competitionById,competitionShort,competitionKind as kindOfDataset} from '@/application/football-store';
+import {clubNames,seasonData,seasonLoadState,competitionById,competitionShort,competitionKind as kindOfDataset} from '@/application/football-store';
 const competitionKind=(d:ReturnType<typeof competitionById>)=>d?kindOfDataset(d):null;
 /** Short cup name for result rows (league rows need no tag). */
 const cupLabel=(id:number)=>tr(competitionShort(competitionById(id)));
@@ -28,7 +28,7 @@ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'n
 
 function RankLine({club,venue}:{club:string;venue:string|null}){
  const s=standingOf(club);
- const parts=[s?.rank?tr('#{n} in the table',{n:s.rank}):null,s?.points!==null&&s?.points!==undefined?tr('{n} pts',{n:s.points}):null,venue].filter(Boolean);
+ const parts=[s?.rank?(s.table?tr('#{n} in {league}',{n:s.rank,league:s.table}):tr('#{n} in the table',{n:s.rank})):null,s?.points!==null&&s?.points!==undefined?tr('{n} pts',{n:s.points}):null,venue].filter(Boolean);
  return parts.length?<p className="or-rank">{parts.join(' · ')}</p>:null;
 }
 
@@ -86,7 +86,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  useEffect(()=>{const update=()=>setAsOf(today());addEventListener('focus',update);return()=>removeEventListener('focus',update);},[]);
  const change=useCallback((update:Parameters<typeof oppositionUrl>[1])=>{const url=oppositionUrl(location.href,update);history.pushState(null,'',url);setRoute(readOppositionRoute(url));},[]);
  // Every competition of the season: the next opponent may come from the league or a cup.
- const availableSeason=seasonData().seasonLabel===season;
+ const availableSeason=seasonData().seasonLabel===season&&seasonLoadState()!=='pending';
  const clubs=clubNames();
  const {locale}=useI18n();
  const model=useMemo(()=>buildOppositionReport({mainClub,selectedOpponent:route?.selectedOpponent,matches:availableSeason?catalog.games:[],asOf,clubNames:availableSeason?clubs:[]}),[mainClub,route?.selectedOpponent,catalog.games,asOf,availableSeason]);

@@ -88,7 +88,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('matchday-fixture-state.mjs'))return fixtureState;
     if(name.endsWith('official-snapshot.json'))return {default:snapshot};
     if(name.endsWith('public-dataset'))return publicDatasetStub({table:snapshot.standings});
-    if(name.endsWith('football-store'))return {...footballStore,clubNames:()=>snapshot.standings.map(r=>String(r[1]))};
+    if(name.endsWith('football-store'))return {...footballStore,seasonLoadState:()=>'loaded',clubNames:()=>snapshot.standings.map(r=>String(r[1]))};
     if(name.endsWith('opponent-patterns-card'))return {OpponentPatternsCard:'OpponentPatternsCard'};
     if(name.endsWith('opposition-briefing'))return {Takeaways:'Takeaways',TaleOfTheTape:'TaleOfTheTape',countdownLabel:()=>null,daysUntil:()=>null,standingOf:()=>null,FormChips:'FormChips',headCoachOf:()=>null};
     if(name.endsWith('club-crest'))return {ClubCrest:'ClubCrest'};
@@ -99,7 +99,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     playerView(){return viewHarness('app/team-players.tsx','TeamPlayers',name=>{
       if(name.endsWith('application/team-players'))return teamPlayers;
       if(name.endsWith('opponent-player-profile'))return {OpponentPlayerProfile:'OpponentPlayerProfile'};
-      if(name.endsWith('football-store'))return {leagueOf:()=>null,seasonData:()=>({seasonLabel:'2026/27',lineups:[]})};
+      if(name.endsWith('football-store'))return {leagueOf:()=>null,competitionShort:()=>'',seasonData:()=>({seasonLabel:'2026/27',lineups:[]})};
       if(name.endsWith('squad-involvement'))return {recentInvolvement:()=>({matches:[],roles:{}})};
       if(name.endsWith('squad-side-panel'))return {SquadSidePanel:'SquadSidePanel'};
       throw Error(name);

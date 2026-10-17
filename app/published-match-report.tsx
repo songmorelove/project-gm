@@ -1,6 +1,6 @@
 "use client";
 import {Fragment,useEffect,useState,type ReactNode} from 'react';
-import {validReportResponse} from '../application/match-report-read.mjs';
+import {validReportResponse,referenceOf} from '../application/match-report-read.mjs';
 import {type MatchReport} from '../application/match-report';
 import {ActualMatchReport} from './actual-match-report';
 import {subscribeReadRefresh} from '../application/read-refresh.mjs';
@@ -10,11 +10,11 @@ import {tr,teamTr,personTr} from './i18n';
 
 type ReportTarget={reference:string;home:string;away:string;minimumRevision?:number|null};
 export function PublishedMatchReport({archive,target,onReport,renderReport}:{archive?:MatchReport|null;target?:ReportTarget;onReport?:(report:MatchReport,revision:number)=>void;renderReport?:(report:MatchReport,options:{refreshing:boolean;onRefresh?:()=>void})=>ReactNode}){
- const reference=target?.reference??(archive?JSON.stringify(['thaileague',archive.season,archive.tournament,archive.sourceMatchNumber]):'');
+ const reference=target?.reference??(archive?referenceOf(archive):'');
  const home=target?.home??archive?.home,away=target?.away??archive?.away;
  const scope=JSON.stringify([reference,home,away]);
  const minimumRevision=target?.minimumRevision??0;
- const savedArchive=archive&&JSON.stringify(['thaileague',archive.season,archive.tournament,archive.sourceMatchNumber])===reference&&archive.home===home&&archive.away===away?archive:null;
+ const savedArchive=archive&&referenceOf(archive)===reference&&archive.home===home&&archive.away===away?archive:null;
  const demo=isDemoWorkspace(useClubWorkspace());
  const [attempt,setAttempt]=useState(0);
  const [saved,setSaved]=useState<string|null>(null);

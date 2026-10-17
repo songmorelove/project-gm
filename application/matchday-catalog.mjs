@@ -1,6 +1,6 @@
-import {parseReportReference,validReportShape} from './match-report-read.mjs';
+import {parseReportReference,validReportShape,referenceOf} from './match-report-read.mjs';
 
-export const reportReference=r=>JSON.stringify(['thaileague',r.season,r.tournament,r.sourceMatchNumber]);
+export const reportReference=referenceOf;
 
 // A LOCAL snapshot anchor, never a provider/canonical event ID. Bind only the
 // frozen, approved baseline once; mutable dates/scores are not runtime identity.

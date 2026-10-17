@@ -4,7 +4,7 @@
  * hands it to the pages. Children remount once the season is loaded so module-level readers see it.
  */
 import {Fragment,useEffect,useState,type ReactNode} from 'react';
-import {setSeasonData,dataVersion,type IndexEntry} from '../application/football-store';
+import {setSeasonData,dataVersion,markSeasonLoadFailed,type IndexEntry} from '../application/football-store';
 import {buildArchive,setArchive,type SquadEntry} from '../application/match-report';
 import type {PublicDataset} from '../application/public-dataset';
 import {usePublicFootballContext} from './public-football-context';
@@ -30,12 +30,13 @@ export function FootballDataProvider({children}:{children:ReactNode}){
  useEffect(()=>{
   let live=true;
   loadSeason(season).then(({competitions,lineups,generatedAt})=>{
-   if(!live||!competitions.length)return;
+   if(!live)return;
+   if(!competitions.length){markSeasonLoadFailed();setVersion(dataVersion());return;}
    const squads:SquadEntry[]=competitions.flatMap(d=>Object.values(d.squads).flat());
    setArchive(buildArchive(lineups,squads));
    setSeasonData({seasonLabel:season,competitions,lineups,generatedAt});
    setVersion(dataVersion());
-  }).catch(()=>{/* keep the bundled Thai League 2 data */});
+  }).catch(()=>{/* keep the bundled Thai League 2 data */if(live){markSeasonLoadFailed();setVersion(dataVersion());}});
   return()=>{live=false;};
  },[season]);
  return <Fragment key={version}>{children}</Fragment>;

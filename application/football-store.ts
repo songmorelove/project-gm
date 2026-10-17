@@ -20,7 +20,12 @@ let state: SeasonData = { seasonLabel: '2026/27', competitions: [bundled], lineu
 let version = 0;
 const listeners = new Set<() => void>();
 
-export function setSeasonData(next: SeasonData) { state = next; version++; cache.clear(); listeners.forEach(fn => fn()); }
+export function setSeasonData(next: SeasonData) { state = next; version++; loadState = 'loaded'; cache.clear(); listeners.forEach(fn => fn()); }
+/** 'pending' while only the bundled Thai League 2 file is present (no cups yet): pages that pick the
+ *  next match wait, so they never show a league fixture ahead of an earlier cup tie. */
+let loadState: 'pending' | 'loaded' | 'failed' = 'pending';
+export const seasonLoadState = () => loadState;
+export function markSeasonLoadFailed() { if (loadState === 'pending') { loadState = 'failed'; version++; listeners.forEach(fn => fn()); } }
 export const seasonData = () => state;
 export const dataVersion = () => version;
 export function onSeasonData(fn: () => void) { listeners.add(fn); return () => { listeners.delete(fn); }; }

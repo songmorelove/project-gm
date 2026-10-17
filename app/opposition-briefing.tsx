@@ -7,7 +7,7 @@
 import {useMemo} from 'react';
 import {archivedMatchReports} from '../application/match-report';
 import {opponentPatterns,median} from '../application/opponent-patterns';
-import {leagueOf,seasonData} from '../application/football-store';
+import {leagueOf,seasonData,competitionShort} from '../application/football-store';
 import type {TeamMatch} from '../application/team-overview';
 import {withScope,type TeamPlayer} from '../application/team-players';
 import {tr,teamTr,personTr} from './i18n';
@@ -24,9 +24,13 @@ export function countdownLabel(days:number|null){
 }
 
 /** League rank and points for a club in its league this season (null when it has no league table). */
+/** The club's own league table row. `table` names the league (and regional group for Thai League 3),
+ *  because a cup opponent's rank is in a different table from ours. */
 export function standingOf(club:string){
- const s=leagueOf(club)?.standings.find(x=>x.team===club);
- return s?{rank:s.rank,points:s.points,played:s.played,won:s.won,goalsFor:s.goalsFor,goalsAgainst:s.goalsAgainst}:null;
+ const league=leagueOf(club),s=league?.standings.find(x=>x.team===club);
+ const group=s?.group&&!/LEAGUE|\d{4}/i.test(s.group)?s.group.charAt(0)+s.group.slice(1).toLowerCase():null;
+ const table=league?[tr(competitionShort(league)),group].filter(Boolean).join(' '):null;
+ return s?{rank:s.rank,points:s.points,played:s.played,won:s.won,goalsFor:s.goalsFor,goalsAgainst:s.goalsAgainst,table}:null;
 }
 
 const POSITION:Record<string,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
@@ -88,7 +92,7 @@ export function TaleOfTheTape({mainClub,opponent}:{mainClub:string;opponent:stri
    <div className="or-tape-values"><strong>{show(x,dec)}</strong><span>{label}</span><strong>{show(y,dec)}</strong></div>
    <div className="or-tape-bars"><span><i style={{width:width(x,max)}}/></span><span><i style={{width:width(y,max)}}/></span></div>
   </div>)}
-  <p className="or-tape-note">{tr('#{a} vs #{b} in the table · {n} matches each',{a:a.rank??'—',b:b.rank??'—',n:a.played===b.played?String(a.played):`${a.played}/${b.played}`})}</p>
+  <p className="or-tape-note">{a.table===b.table?tr('#{a} vs #{b} in the table · {n} matches each',{a:a.rank??'—',b:b.rank??'—',n:a.played===b.played?String(a.played):`${a.played}/${b.played}`}):tr('#{a} in {la} · #{b} in {lb} (different leagues)',{a:a.rank??'—',la:a.table??'—',b:b.rank??'—',lb:b.table??'—'})}</p>
  </article>;
 }
 
