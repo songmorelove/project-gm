@@ -171,3 +171,26 @@ html:root:has(.selection-tactics),html:root:has(.selection-tactics) body,html:ro
 @media(max-width:760px){.gm-product-shell.gm-shell .gm-content{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}}
 /* Tactical Board view: the page itself must scroll too (html was locked, cutting off the pitch on shorter screens). */
 html:root:has(.gm-tactical-board:not([hidden])){height:auto;overflow:visible}
+/* Line Up (FM-style): shirt numbers on the pitch, drop targets light up, picker sorted by position fit. */
+.gm-product-shell .selection-shirt{position:relative;display:inline-grid;place-items:center;line-height:0}
+.gm-product-shell .selection-shirt b{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-size:13px;font-weight:800;line-height:1;color:#fff;pointer-events:none;text-shadow:0 1px 1px #0006}
+.gm-product-shell .selection-marker.drop-target .selection-shirt svg{filter:drop-shadow(0 0 8px #fde047) drop-shadow(0 0 2px #fde047)}
+.gm-product-shell .selection-marker.drop-target strong{outline:2px solid #fde047}
+.gm-product-shell .selection-marker.empty strong{background:#ffffff26;color:#fff;border:1px dashed #ffffffb0;box-shadow:none}
+.gm-product-shell .selection-marker[draggable=true]{cursor:grab}
+.gm-product-shell .selection-tables tbody.drop-target{outline:2px dashed #971334;outline-offset:-2px;background:#fdf2f5}
+.selection-picker[data-slot=sheet-content] .picker-group{margin:12px 0 0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5f7186}
+.selection-picker[data-slot=sheet-content]>button:not([data-slot]):not(.absolute){display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:8px 6px;border-radius:8px;text-align:left}
+.selection-picker[data-slot=sheet-content] .picker-number{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#99173c;color:#fff;font-size:13px;font-weight:800}
+.selection-picker[data-slot=sheet-content] .picker-name{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:600}
+.selection-picker[data-slot=sheet-content] .picker-name small{font-weight:400;color:#5f7186;font-size:12px}
+.selection-picker[data-slot=sheet-content] button em{font-style:normal;font-size:11px;font-weight:700;color:#3a4c62;background:#eef2f6;padding:2px 7px;border-radius:5px}
+.selection-picker[data-slot=sheet-content] button.current{background:#f5e5eb}
+.selection-picker[data-slot=sheet-content]>button.picker-remove{justify-content:center;margin-top:8px;color:#a01537;border:1px solid #f0c9d4}
+.gm-product-shell .selection-tables tr.drop-target{outline:2px solid #971334;outline-offset:-2px;background:#fdf2f5}
+.gm-product-shell .selection-tables tr.drop-hint td{height:40px;text-align:center;font-size:12px;color:#7a8a9c;border:1px dashed #c9d3de;background:#f8fafc}
+.gm-product-shell .selection-marker[data-drag]{cursor:grab;touch-action:none}
+.gm-product-shell .selection-tables tr[data-drop]{cursor:grab}
+.gm-product-shell .selection-tables .selection-row-shirt{touch-action:none}
+.selection-ghost{position:fixed;z-index:1000;transform:translate(-50%,-120%);pointer-events:none;display:flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:20px;background:#fff;color:#18263e;font-size:13px;font-weight:700;box-shadow:0 8px 20px #0003;white-space:nowrap}
+.selection-ghost span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#99173c;color:#fff;font-size:12px}

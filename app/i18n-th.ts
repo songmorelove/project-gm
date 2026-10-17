@@ -198,4 +198,6 @@ export const th:Record<string,string>={
  'Play':'เล่น','Pause':'หยุด','Loop':'วนซ้ำ','Speed':'ความเร็ว','Save video':'บันทึกวิดีโอ','Recording…':'กำลังบันทึก…','Recording video…':'กำลังบันทึกวิดีโอ…','Playing':'กำลังเล่น',
  'Play once and save it as a video':'เล่นหนึ่งรอบแล้วบันทึกเป็นวิดีโอ','Video saved.':'บันทึกวิดีโอแล้ว','Video recording is not supported in this browser.':'เบราว์เซอร์นี้บันทึกวิดีโอไม่ได้',
  'Frame {n}: drag players to where they move.':'เฟรม {n}: ลากผู้เล่นไปยังตำแหน่งที่เคลื่อนที่ไป','Add a second frame first: press + and move players.':'เพิ่มเฟรมที่สองก่อน: กด + แล้วลากผู้เล่น',
+ 'Suits {role}':'เหมาะกับ {role}','Other players':'ผู้เล่นอื่น','All players':'ผู้เล่นทั้งหมด','Leave this position empty':'ปล่อยตำแหน่งนี้ว่าง',
+ 'Drop a player here to make them a substitute':'ลากผู้เล่นมาวางตรงนี้เพื่อเป็นตัวสำรอง','Drop a player here to leave them out':'ลากผู้เล่นมาวางตรงนี้เพื่อไม่เลือก',
 };
