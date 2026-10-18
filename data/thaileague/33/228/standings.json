@@ -3264,100 +3264,6 @@
   "stage": 1207
  },
  {
-  "id": 7793,
-  "tournament_team_name": "บ้านบึง เอฟซี",
-  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20211029-115504-04b2eceb-6eb5-4fce-a917-45abf01bef73.png",
-  "tournament_team_name_en": "BANBUENG FOOTBALL CLUB",
-  "stage_name": "EAST",
-  "stage_name_en": "EAST",
-  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104703-9b5e1c3a-4867-4112-8bd4-a5e5fd2635f6.jpg",
-  "tournament_team_hide_score": false,
-  "last_match_result": [
-   {
-    "date": "2026-10-10",
-    "time": "15:30",
-    "result": "W",
-    "away_team": "เอ็มเอ็นเค เอสซี",
-    "away_team_en": "MNK SC",
-    "away_team_id": 7185,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-39efdd0a-c20f-4a50-a7b6-2d461460c231.jpg",
-    "away_goal_count": 1,
-    "home_goal_count": 3
-   },
-   {
-    "date": "2026-10-03",
-    "time": "18:00",
-    "result": "L",
-    "home_team": "บีเอฟบี พัทยา ซิตี้",
-    "home_team_en": "BFB PATTAYA CITY",
-    "home_team_id": 7184,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-75d2f60b-cb5a-416f-a13d-7edd3a929927.jpg",
-    "away_goal_count": 0,
-    "home_goal_count": 2
-   },
-   {
-    "date": "2026-09-19",
-    "time": "15:30",
-    "result": "L",
-    "away_team": "นาวิกโยธิน เอฟซี",
-    "away_team_en": "MARINES FC",
-    "away_team_id": 7188,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-5ee99edf-24b1-432e-ac31-f05ab971db0f.jpg",
-    "away_goal_count": 2,
-    "home_goal_count": 1
-   }
-  ],
-  "next_match": {
-   "id": 38247,
-   "home_team": 7193,
-   "home_team_name": "สโมสรฟุตบอลกองเรือรบ",
-   "home_team_name_en": "FLEET UNITED",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-208d7ae8-2e4d-4cdc-b357-75fc7890b20d.jpg",
-   "away_team": 7182,
-   "away_team_name": "บ้านบึง เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104703-9b5e1c3a-4867-4112-8bd4-a5e5fd2635f6.jpg",
-   "away_team_name_en": "BANBUENG FOOTBALL CLUB",
-   "start_date": "2026-10-18",
-   "start_time": "15:30:00"
-  },
-  "detail": {
-   "id": 7263,
-   "rank": 8,
-   "is_checked_qualification": false,
-   "is_checked_delegate": false,
-   "is_checked_playoff": false,
-   "organizer": 2,
-   "stage": 1207
-  },
-  "sequence": 0,
-  "current_rank": 8,
-  "previous_rank": null,
-  "match_play": 3,
-  "win": 1,
-  "draw": 0,
-  "lose": 2,
-  "goal_for": 4,
-  "goal_against": 5,
-  "goal_difference": -1,
-  "point": 3,
-  "is_checked": false,
-  "is_checked_delegate": false,
-  "is_checked_playoff": false,
-  "yellow_card": 7,
-  "red_card": 1,
-  "match_result": {},
-  "home_matches_results": {
-   "MNK SC": "3-1",
-   "MARINES FC": "1-2"
-  },
-  "away_matches_results": {
-   "BFB PATTAYA CITY": "2-0"
-  },
-  "organizer": 2,
-  "tournament_team": 7182,
-  "stage": 1207
- },
- {
   "id": 7790,
   "tournament_team_name": "สโมสรฟุตบอลราชนาวี",
   "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20240716-105547-5bf2acfb-b51d-4700-8a75-a76465eb53db.png",
@@ -3449,6 +3355,100 @@
   },
   "organizer": 2,
   "tournament_team": 7191,
+  "stage": 1207
+ },
+ {
+  "id": 7793,
+  "tournament_team_name": "บ้านบึง เอฟซี",
+  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20211029-115504-04b2eceb-6eb5-4fce-a917-45abf01bef73.png",
+  "tournament_team_name_en": "BANBUENG FOOTBALL CLUB",
+  "stage_name": "EAST",
+  "stage_name_en": "EAST",
+  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104703-9b5e1c3a-4867-4112-8bd4-a5e5fd2635f6.jpg",
+  "tournament_team_hide_score": false,
+  "last_match_result": [
+   {
+    "date": "2026-10-10",
+    "time": "15:30",
+    "result": "W",
+    "away_team": "เอ็มเอ็นเค เอสซี",
+    "away_team_en": "MNK SC",
+    "away_team_id": 7185,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-39efdd0a-c20f-4a50-a7b6-2d461460c231.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 3
+   },
+   {
+    "date": "2026-10-03",
+    "time": "18:00",
+    "result": "L",
+    "home_team": "บีเอฟบี พัทยา ซิตี้",
+    "home_team_en": "BFB PATTAYA CITY",
+    "home_team_id": 7184,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-75d2f60b-cb5a-416f-a13d-7edd3a929927.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 2
+   },
+   {
+    "date": "2026-09-19",
+    "time": "15:30",
+    "result": "L",
+    "away_team": "นาวิกโยธิน เอฟซี",
+    "away_team_en": "MARINES FC",
+    "away_team_id": 7188,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-5ee99edf-24b1-432e-ac31-f05ab971db0f.jpg",
+    "away_goal_count": 2,
+    "home_goal_count": 1
+   }
+  ],
+  "next_match": {
+   "id": 38247,
+   "home_team": 7193,
+   "home_team_name": "สโมสรฟุตบอลกองเรือรบ",
+   "home_team_name_en": "FLEET UNITED",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-208d7ae8-2e4d-4cdc-b357-75fc7890b20d.jpg",
+   "away_team": 7182,
+   "away_team_name": "บ้านบึง เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104703-9b5e1c3a-4867-4112-8bd4-a5e5fd2635f6.jpg",
+   "away_team_name_en": "BANBUENG FOOTBALL CLUB",
+   "start_date": "2026-10-18",
+   "start_time": "15:30:00"
+  },
+  "detail": {
+   "id": 7263,
+   "rank": 8,
+   "is_checked_qualification": false,
+   "is_checked_delegate": false,
+   "is_checked_playoff": false,
+   "organizer": 2,
+   "stage": 1207
+  },
+  "sequence": 0,
+  "current_rank": 8,
+  "previous_rank": null,
+  "match_play": 3,
+  "win": 1,
+  "draw": 0,
+  "lose": 2,
+  "goal_for": 4,
+  "goal_against": 5,
+  "goal_difference": -1,
+  "point": 3,
+  "is_checked": false,
+  "is_checked_delegate": false,
+  "is_checked_playoff": false,
+  "yellow_card": 7,
+  "red_card": 1,
+  "match_result": {},
+  "home_matches_results": {
+   "MNK SC": "3-1",
+   "MARINES FC": "1-2"
+  },
+  "away_matches_results": {
+   "BFB PATTAYA CITY": "2-0"
+  },
+  "organizer": 2,
+  "tournament_team": 7182,
   "stage": 1207
  },
  {
