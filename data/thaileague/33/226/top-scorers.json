@@ -9,21 +9,12 @@
   "goal_for": 5
  },
  {
-  "person_id": 94724,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
-  "first_name": "SAMUEL",
-  "last_name": "GOMES DA MATA",
-  "first_name_en": "SAMUEL",
-  "last_name_en": "GOMES DA MATA",
-  "goal_for": 4
- },
- {
-  "person_id": 93737,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115558-b3845ee4-84a8-48ee-b613-828d040bfc5a.png",
-  "first_name": "LUAN",
-  "last_name": "COSTA DE CARVALHO",
-  "first_name_en": "LUAN",
-  "last_name_en": "COSTA DE CARVALHO",
+  "person_id": 87039,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-123122-211a22cc-a00e-4e6a-a33c-9f3b2c5219a0.png",
+  "first_name": "MUBARAK MOHAMMED",
+  "last_name": "AHMED",
+  "first_name_en": "MUBARAK MOHAMMED",
+  "last_name_en": "AHMED",
   "goal_for": 4
  },
  {
@@ -36,6 +27,24 @@
   "goal_for": 4
  },
  {
+  "person_id": 93737,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115558-b3845ee4-84a8-48ee-b613-828d040bfc5a.png",
+  "first_name": "LUAN",
+  "last_name": "COSTA DE CARVALHO",
+  "first_name_en": "LUAN",
+  "last_name_en": "COSTA DE CARVALHO",
+  "goal_for": 4
+ },
+ {
+  "person_id": 94724,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
+  "first_name": "SAMUEL",
+  "last_name": "GOMES DA MATA",
+  "first_name_en": "SAMUEL",
+  "last_name_en": "GOMES DA MATA",
+  "goal_for": 4
+ },
+ {
   "person_id": 5632,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-105816-3941b857-d6dc-402e-9e4e-428438f86ae8.png",
   "first_name": "กฤษฎา",
@@ -43,15 +52,6 @@
   "first_name_en": "KRITSADA",
   "last_name_en": "SRIWANIT",
   "goal_for": 4
- },
- {
-  "person_id": 87039,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-123122-211a22cc-a00e-4e6a-a33c-9f3b2c5219a0.png",
-  "first_name": "MUBARAK MOHAMMED",
-  "last_name": "AHMED",
-  "first_name_en": "MUBARAK MOHAMMED",
-  "last_name_en": "AHMED",
-  "goal_for": 3
  },
  {
   "person_id": 67998,
@@ -63,21 +63,12 @@
   "goal_for": 3
  },
  {
-  "person_id": 1910,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155150-2921ce34-8932-407d-b1ce-e7ee3c1262cd.png",
-  "first_name": "JOHN BAGGIO MARTIAL",
-  "last_name": "RAKOTONOMENJANAHARY",
-  "first_name_en": "JOHN BAGGIO MARTIAL",
-  "last_name_en": "RAKOTONOMENJANAHARY",
-  "goal_for": 3
- },
- {
-  "person_id": 21414,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-195547-f38a801a-d7bf-46fa-acfb-e9659193d1fa.png",
-  "first_name": "ROSALVO",
-  "last_name": "CANDIDO ROSA JUNIOR",
-  "first_name_en": "ROSALVO",
-  "last_name_en": "CANDIDO ROSA JUNIOR",
+  "person_id": 94734,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115355-e3176495-ab23-4a5c-bef0-48ad9d91eae4.png",
+  "first_name": "MATHEUS GABRIEL",
+  "last_name": "GUEDES CAETANO",
+  "first_name_en": "MATHEUS GABRIEL",
+  "last_name_en": "GUEDES CAETANO",
   "goal_for": 3
  },
  {
@@ -87,6 +78,15 @@
   "last_name": "หาดจันทร์",
   "first_name_en": "NIPHITPON",
   "last_name_en": "HADCHAN",
+  "goal_for": 3
+ },
+ {
+  "person_id": 1910,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155150-2921ce34-8932-407d-b1ce-e7ee3c1262cd.png",
+  "first_name": "JOHN BAGGIO MARTIAL",
+  "last_name": "RAKOTONOMENJANAHARY",
+  "first_name_en": "JOHN BAGGIO MARTIAL",
+  "last_name_en": "RAKOTONOMENJANAHARY",
   "goal_for": 3
  }
 ]
