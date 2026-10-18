@@ -11,6 +11,7 @@ import {useFixtureCatalog} from './use-fixture-catalog';
 import {PublishedMatchReport} from './published-match-report';
 import {TacticSelectionBoard} from './tactic-selection-board';
 import {TacticalBoard} from './tactical-board';
+import {lineupExtras} from './lineup-extras';
 import {useCoachingConfirm} from './coaching-confirm';
 import {useUnsavedChanges} from './coaching-library';
 import './temporary-tactics.css';
@@ -73,20 +74,31 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
  </section>;
 }
 
-let lastTab:'lineup'|'board'='lineup';
+// Line Up and Tactical Board are separate menu items on the same page (/tactics, /tactics?view=board).
+const viewFromUrl=():'lineup'|'board'=>typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='board'?'board':'lineup';
 export function TemporaryTacticsEditor({seed,onReset,opponentXI=null}:{seed:Seed;onReset:()=>void;opponentXI?:OpponentXI|null}){
  const [tactic,setTactic]=useState<Tactic>(()=>structuredClone(seed.tactic));
  const [phase]=useState<TacticPhase>('formation');
- const [selected,setSelected]=useState<string|null>(null),[tab,setTabState]=useState<'lineup'|'board'>(()=>lastTab),[boardOpened,setBoardOpened]=useState(()=>lastTab==='board'),[boardDirty,setBoardDirty]=useState(false);
- // The editor is rebuilt when the latest match list finishes loading; keep the view the user chose.
- const setTab=(next:'lineup'|'board')=>{lastTab=next;setTabState(next);};
- const dirty=boardDirty||JSON.stringify(tactic)!==JSON.stringify(seed.tactic);
+ const [selected,setSelected]=useState<string|null>(null),[tab,setTab]=useState<'lineup'|'board'>(viewFromUrl),[boardOpened,setBoardOpened]=useState(()=>viewFromUrl()==='board'),[boardDirty,setBoardDirty]=useState(false);
+ // The top menu switches views without reloading, so the practice line-up and board stay as they are.
+ useEffect(()=>{const read=()=>{const v=viewFromUrl();setTab(v);if(v==='board')setBoardOpened(true);};addEventListener('gm-navigation',read);addEventListener('popstate',read);return()=>{removeEventListener('gm-navigation',read);removeEventListener('popstate',read);};},[]);
+ // Coach-dragged standing positions for the current formation (reset when the formation changes).
+ const [positions,setPositions]=useState<Record<string,{x:number;y:number}>>({});
+ // The rest of the registered squad joins as "Not selected" options; official numbers sit beside every name.
+ const extras=useMemo(()=>lineupExtras(seed.club,seed.squad),[seed]);
+ const squad=useMemo(()=>[...seed.squad,...extras.extra],[seed,extras]);
+ const dirty=boardDirty||JSON.stringify(tactic)!==JSON.stringify(seed.tactic)||Object.keys(positions).length>0;
  useUnsavedChanges(dirty);
- const edit=(action:PracticeAction)=>{setTactic(current=>editPracticeLineup(current,action,seed.squad.map(player=>player.id),seed.benchLimit));setSelected(null);};
+ const edit=(action:PracticeAction)=>{setTactic(current=>editPracticeLineup(current,action,squad.map(player=>player.id),seed.benchLimit));setSelected(null);if(action.type==='formation')setPositions({});};
+ const show=(next:'lineup'|'board')=>{if(next==='board')setBoardOpened(true);setTab(next);
+  if(typeof history!=='undefined'&&typeof location!=='undefined'){const url=new URL(location.href);if(next==='board')url.searchParams.set('view','board');else url.searchParams.delete('view');history.pushState(null,'',url.pathname+url.search+url.hash);dispatchEvent(new Event('gm-navigation'));}};
+ const context=<div className="practice-context"><p>{seed.matchLabel}</p><span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>;
  return <>
-  <header className="practice-heading"><h1 className="practice-title">{tr('Tactics')}</h1><nav aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>setTab('lineup')}>{tr('Line Up')}</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>{setBoardOpened(true);setTab('board');}}>{tr('Tactical Board')}</button></nav><button onClick={onReset}>{tr('Reset to latest XI')}</button></header>
-  <div className="practice-context"><p>{seed.matchLabel}</p><span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>
-  {tab==='lineup'&&<TacticSelectionBoard temporary benchLimit={seed.benchLimit} squad={seed.squad} name={tactic.name} phase={phase} formation={tactic.phaseFormations[phase]} places={tactic.placements[phase]} xi={tactic.xiPlayerIds} bench={tactic.benchPlayerIds} selected={selected} disabled={false} status={tr('Experimental layout · Matchday players')} error="" onName={()=>{}} onPhase={()=>{}} onFormation={formation=>edit({type:'formation',formation,phase})} onSelect={id=>setSelected(current=>current===id?null:id)} onPlace={(player,slot)=>edit({type:'place',player,slot,phase})} onBench={player=>edit({type:'bench',player})} onRemove={player=>edit({type:'remove',player})} onSave={()=>{}} library={null}/>}
-  {boardOpened&&<TacticalBoard temporary opponentXI={opponentXI} onDirtyChange={setBoardDirty} squad={seed.squad} places={tactic.placements[phase]} formation={tactic.phaseFormations[phase]} name={tactic.name} canLoadXI={true} visible={tab==='board'}/>}
+  <header className="practice-heading"><h1 className="practice-title">{tr(tab==='board'?'Tactical Board':'Line Up')}</h1>
+   {/* Phones: the top menu is folded away, so the two views stay one tap apart here. */}
+   <nav className="practice-views" aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>show('lineup')}>{tr('Line Up')}</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>show('board')}>{tr('Tactical Board')}</button></nav>
+   <button onClick={onReset}>{tr('Reset to latest XI')}</button>{context}</header>
+  {tab==='lineup'&&<TacticSelectionBoard temporary benchLimit={seed.benchLimit} squad={squad} info={extras.info} positions={positions} onMove={(slot,x,y)=>setPositions(current=>({...current,[slot]:{x,y}}))} onResetPositions={()=>setPositions({})} name={tactic.name} phase={phase} formation={tactic.phaseFormations[phase]} places={tactic.placements[phase]} xi={tactic.xiPlayerIds} bench={tactic.benchPlayerIds} selected={selected} disabled={false} status={tr('Experimental layout · Whole squad')} error="" onName={()=>{}} onPhase={()=>{}} onFormation={formation=>edit({type:'formation',formation,phase})} onSelect={id=>setSelected(current=>current===id?null:id)} onPlace={(player,slot)=>edit({type:'place',player,slot,phase})} onBench={player=>edit({type:'bench',player})} onRemove={player=>edit({type:'remove',player})} onSave={()=>{}} library={null}/>}
+  {boardOpened&&<TacticalBoard temporary opponentXI={opponentXI} onDirtyChange={setBoardDirty} squad={squad} places={tactic.placements[phase]} positions={positions} formation={tactic.phaseFormations[phase]} name={tactic.name} canLoadXI={true} visible={tab==='board'}/>}
  </>;
 }

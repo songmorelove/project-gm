@@ -10,7 +10,7 @@ import './planner-approved.css';
 import './planner-refresh.css';
 
 // Presentation bands only. The shared formation catalogue and tactical data stay unchanged.
-const bands:Record<FormationName,string[][]>={
+const bandsKnown:Partial<Record<FormationName,string[][]>>={
  '4-3-3':[['lw','st','rw'],['lcm','dm','rcm'],['lb','lcb','rcb','rb'],['gk']],
  '4-2-3-1':[['st'],['lam','am','ram'],['ldm','rdm'],['lb','lcb','rcb','rb'],['gk']],
  '4-4-2':[['lst','rst'],['lm','lcm','rcm','rm'],['lb','lcb','rcb','rb'],['gk']],
@@ -18,6 +18,9 @@ const bands:Record<FormationName,string[][]>={
  '3-5-2':[['lst','rst'],['lwb','lcm','dm','rcm','rwb'],['lcb','cb','rcb'],['gk']],
  '4-1-4-1':[['st'],['lm','lcm','rcm','rm'],['dm'],['lb','lcb','rcb','rb'],['gk']],
 };
+// Other shapes: rows of slots from the attack back to the goalkeeper, grouped by depth on the pitch.
+const bandsFor=(f:FormationName):string[][]=>bandsKnown[f]??Object.values(formations[f].reduce<Record<number,string[]>>((rows,slot)=>{const key=Math.round(slot.y/8);(rows[key]??=[]).push(slot.id);return rows;},{}));
+const bands=new Proxy({} as Record<FormationName,string[][]>,{get:(_,k)=>bandsFor(k as FormationName)});
 type PlayerContext={age:number|null;preferredFoot:string;appearances?:number|null;goals?:number|null;assists?:number|null};
 type DropTarget={slot:string;before:string|null};
 const rankName=(i:number)=>i===0?'First choice':i===1?'Backup':i===2?'Cover':'Further cover';

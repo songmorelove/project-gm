@@ -16,7 +16,10 @@ export function fingerprint(value:unknown):string {
 export function useUnsavedChanges(dirty:boolean){
  useEffect(()=>{if(!dirty)return;
   const unload=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};
-  const navigate=(e:MouseEvent)=>{if(e.defaultPrevented)return;const a=(e.target as Element).closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target==='_blank'||a.hasAttribute('download')||a.getAttribute('href')?.startsWith('#gm-'))return;if(a.href===location.href)return;if(!window.confirm(tr('Leave this page? Unsaved changes will be lost.'))){e.preventDefault();e.stopPropagation();return;}
+  const navigate=(e:MouseEvent)=>{if(e.defaultPrevented)return;const a=(e.target as Element).closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target==='_blank'||a.hasAttribute('download')||a.getAttribute('href')?.startsWith('#gm-'))return;if(a.href===location.href)return;
+   // Line Up ⇄ Tactical Board switch views on the same page and keep the practice; nothing is lost.
+   if(new URL(a.href).pathname==='/tactics'&&location.pathname==='/tactics')return;
+   if(!window.confirm(tr('Leave this page? Unsaved changes will be lost.'))){e.preventDefault();e.stopPropagation();return;}
    // Already confirmed: don't ask a second time with the browser's own "Leave site?" prompt.
    window.removeEventListener('beforeunload',unload);};
   window.addEventListener('beforeunload',unload);document.addEventListener('click',navigate,true);

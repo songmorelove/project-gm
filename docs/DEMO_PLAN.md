@@ -162,6 +162,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   numbers; left: this season by competition and earlier seasons/clubs; right: the full official match log (result,
   started/came on, minutes bar, goals, cards) scrolling on its own. Unknown-only fields (preferred foot, contract) and
   duplicate boxes removed. Previous/next player buttons follow the list order. Same profile in the Opposition Report.
+- 18 Oct (night) — **Line Up and Tactical Board are separate menu items** (Film), on the same page (`/tactics`,
+  `/tactics?view=board`) so switching keeps the practice (no reload, no leave warning). **Line Up, design B** (Film chose
+  B): portrait pitch with a substitutes strip (drag onto the pitch to swap in), the whole squad grouped Starting XI /
+  Substitutes / Not selected with status, last 5, apps, minutes, goals, yellow cards (official numbers; squad players not
+  on the match sheet are added as separate "Not selected" options). 18 formations (was 6). Coaches drag a player to open
+  grass to set his own standing position (reset button; formation change resets); the board loads those positions.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).

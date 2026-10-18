@@ -204,6 +204,9 @@ export const th:Record<string,string>={
  '{team} XI from {date}, arranged by listed position (GK/DF/MF/FW), not their actual shape.':'11 ตัวจริงของ {team} นัด {date} จัดวางตามตำแหน่งที่ลงทะเบียน (GK/DF/MF/FW) ไม่ใช่รูปแบบการเล่นจริงของเขา',
  '{team}: starting XI from their latest match ({date})':'{team}: 11 ตัวจริงจากนัดล่าสุด ({date})',
  'Our team':'ทีมเรา','Not on the board':'ยังไม่อยู่บนบอร์ด','Drag players from the panel on the right, or use “Load current XI”.':'ลากผู้เล่นจากแผงด้านขวาลงสนาม หรือกด “โหลดตัวจริงปัจจุบัน”',
+ // Line Up (design B)
+ 'Experimental layout · Whole squad':'ทดลองจัด · ผู้เล่นทั้งทีม',
+ 'Board':'กระดาน','Drag onto the pitch to swap in':'ลากลงสนามเพื่อเปลี่ยนตัว','Reset positions':'รีเซ็ตตำแหน่งยืน','Players stand where you dragged them. Reset to the formation spots.':'ผู้เล่นยืนตามที่ลากไว้ กดเพื่อกลับไปตำแหน่งตามแผน',
  // Squad (design A)
  'Previous player':'คนก่อน','Next player':'คนถัดไป','This competition':'รายการนี้',
  'Of minutes':'ของนาที','latest on the right':'นัดล่าสุดอยู่ขวาสุด','Min %: share of the minutes the team played':'นาที % = สัดส่วนจากนาทีที่ทีมลงแข่ง',

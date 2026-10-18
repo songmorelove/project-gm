@@ -47,9 +47,9 @@ function wave(x1:number,y1:number,x2:number,y2:number){
  return d+`L${x2} ${y2}`;
 }
 
-type TacticalBoardProps={opponentXI?:OpponentXI|null;squad:readonly SquadPlayer[];places:Record<string,string|null>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void};
-function useBoardState({squad,places,formation,name,source=null}:TacticalBoardProps){
- const seed=():Board=>({name:(name+' · Board').slice(0,120),source,items:formations[formation].flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:(100-slot.y)*10,y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
+type TacticalBoardProps={opponentXI?:OpponentXI|null;squad:readonly SquadPlayer[];places:Record<string,string|null>;positions?:Record<string,{x:number;y:number}>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void};
+function useBoardState({squad,places,positions,formation,name,source=null}:TacticalBoardProps){
+ const seed=():Board=>({name:(name+' · Board').slice(0,120),source,items:formations[formation].map(slot=>({...slot,...positions?.[slot.id]})).flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:(100-slot.y)*10,y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
  const [board,setBoard]=useState<Board>(seed),[past,setPast]=useState<Board[]>([]),[future,setFuture]=useState<Board[]>([]),[tool,setTool]=useState<Tool>('select'),[selected,setSelected]=useState<string|null>(null),[half,setHalf]=useState(false),[colour,setColour]=useState<Colour>('white'),[message,setMessage]=useState(''),[frame,setFrame]=useState(0);
  const [initial]=useState(()=>JSON.stringify({...board,half}));
  return {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,frame,setFrame,initial};

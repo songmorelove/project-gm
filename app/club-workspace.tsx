@@ -6,7 +6,7 @@ import {TabletOrientationHint} from './tablet-orientation-hint';
 import './squad-review.css';
 import {boundedFetch as fetch} from '@/application/request';
 import {createContext,useContext,useState,useMemo,useEffect,useRef} from 'react';
-import {UsersRound,CalendarDays,Trophy,Presentation,Dumbbell,ClipboardList,Search,Home,BriefcaseBusiness,HeartPulse,Wallet,GraduationCap,UserRound,Target,FileSearch,DatabaseZap,Milestone,Menu as MenuIcon} from 'lucide-react';
+import {Shirt,UsersRound,CalendarDays,Trophy,Presentation,Dumbbell,ClipboardList,Search,Home,BriefcaseBusiness,HeartPulse,Wallet,GraduationCap,UserRound,Target,FileSearch,DatabaseZap,Milestone,Menu as MenuIcon} from 'lucide-react';
 import {workspaceKey,type ClubWorkspace} from '@/application/club-context';
 import {isDemoWorkspace} from '@/application/demo-mode';
 import {LocaleProvider,LanguageSwitch,useI18n} from './i18n';
@@ -60,6 +60,12 @@ function NavigationScrollHint(){
  useEffect(()=>{const scroller=ref.current?.closest<HTMLElement>('.gm-sidebar,[data-slot="sheet-content"]');if(!scroller)return;const update=()=>setMore(scroller.scrollHeight-scroller.clientHeight-scroller.scrollTop>8);const observer=new ResizeObserver(update);observer.observe(scroller);Array.from(scroller.children).forEach(child=>observer.observe(child));scroller.addEventListener('scroll',update,{passive:true});update();return()=>{observer.disconnect();scroller.removeEventListener('scroll',update);};},[]);
  return <button ref={ref} className="gm-nav-more" aria-label="Scroll to more navigation items" title="More navigation items" style={{visibility:more?'visible':'hidden'}} onClick={()=>ref.current?.closest('.gm-sidebar,[data-slot="sheet-content"]')?.scrollBy({top:180,behavior:'smooth'})}><span aria-hidden="true">⌄</span></button>;
 }
+/** Line Up and Tactical Board share one page: switching between them keeps the practice in place (no reload). */
+function switchTacticsView(event:React.MouseEvent<HTMLAnchorElement>){
+ const to=new URL(event.currentTarget.href,location.href);
+ if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||location.pathname!=='/tactics'||to.pathname!=='/tactics'||to.origin!==location.origin)return;
+ event.preventDefault();history.pushState(null,'',to.pathname+to.search);dispatchEvent(new Event('gm-navigation'));
+}
 export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  // Theme sits outside the language provider: switching language remounts the page, not the theme script.
  return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
@@ -73,13 +79,13 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  useEffect(()=>observeWorkspaceLocation(value=>{setLocation(value);setOpen(false);}),[]);
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
- const publicPage=['home','squad','tactics','opposition','schedule','competitions','data','plan'].includes(current);
+ const publicPage=['home','squad','tactics','board','opposition','schedule','competitions','data','plan'].includes(current);
  const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??t('Choose a club'):t('Loading club…'):workspace.clubName;
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
- const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,competitions:Trophy,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap};
+ const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,competitions:Trophy,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap};
  const group=navigationGroupForModule(current);
- const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={()=>setOpen(false)} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
+ const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={e=>{setOpen(false);switchTacticsView(e);}} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
  const crest=displayedBadge?<Image className="gm-team-crest" src={displayedBadge} alt={displayedClub+' crest'} width={40} height={44} unoptimized/>:<span className="gm-team-crest-fallback">{displayedClub.slice(0,2)}</span>;
  const content=<><div className="gm-brand">{crest}<div>{teamName(displayedClub)}<small>PROJECT GM</small></div></div>{publicPage?<PublicClubSwitcher/>:<ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/>} {navigation}{isDemoWorkspace(workspace)?<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>{t('Demo · official public data')}</p><LanguageSwitch/></div>:<div className="gm-account"><p className="gm-account-context"><UserRound size={16}/>Signed-in workspace user</p><LanguageSwitch/>{publicPage&&<details className="gm-account-workspaces"><summary>Account workspace</summary><ClubSwitcher active={workspace} workspaces={workspaces} showAccount={false}/></details>}<button disabled={signingOut} onClick={async()=>{if(!window.confirm('Sign out? Unsaved edits will be discarded.'))return;setSigningOut(true);setAccountError('');try{const r=await fetch('/api/auth/session',{method:'DELETE'});if(!r.ok)throw Error();window.location.assign('/login');}catch{setAccountError('Sign out failed. Try again.');setSigningOut(false);}}}>Log Out</button>{accountError&&<p role="alert">{accountError}</p>}</div>}</>;
  // FM-style club bar (desktop): club identity, viewing context, data freshness, language and settings.
@@ -91,7 +97,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
   {publicPage&&<details className="gm-clubbar-context"><summary>{t('Change club or season')}</summary><div><PublicClubSwitcher/></div></details>}
   {fresh&&<span className="gm-clubbar-fresh" title={t('Source: official Thai League data')}><CheckIcon size={18} aria-hidden/><span><small>{fresh.day}</small><strong>{t('Official data {time}',{time:fresh.time})}</strong></span></span>}
   <div className="gm-clubbar-tools"><LanguageSwitch/></div></header>;
- const topNav=<nav className="gm-topnav" aria-label="Main sections">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon size={18} aria-hidden/><span>{t(g.label)}</span></a>;})}</nav>;
+ const topNav=<nav className="gm-topnav" aria-label="Main sections">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} onClick={switchTacticsView} aria-current={active?'page':undefined}><Icon size={18} aria-hidden/><span>{t(g.label)}</span></a>;})}</nav>;
  return <WorkspaceContext.Provider value={workspace}><div className="gm-shell gm-product-shell">
  {clubBar}{topNav}
  {['squad','planner','tactics'].includes(current)&&<TabletOrientationHint/>}

@@ -2,7 +2,8 @@
 export const productModules = [
  {id:'home',label:'Home',href:'/home'},
  {id:'squad',label:'Squad',href:'/#squad'},
- {id:'tactics',label:'Tactics',href:'/tactics'},
+ {id:'tactics',label:'Line Up',href:'/tactics'},
+ {id:'board',label:'Tactical Board',href:'/tactics?view=board'},
  {id:'opposition',label:'Opposition Report',href:'/#opposition'},
  {id:'planner',label:'Squad Planner',href:'/squad-planner'},
  {id:'staff',label:'Staff',href:'/staff',dev:true},
@@ -23,7 +24,8 @@ type NavigationGroup={label:string;/** Short label for the phone tab bar. */shor
 export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Home',primary:'home',members:['home']},
  {label:'Squad',primary:'squad',members:['squad']},
- {label:'Tactics',primary:'tactics',members:['tactics']},
+ {label:'Line Up',primary:'tactics',members:['tactics']},
+ {label:'Tactical Board',short:'Board',primary:'board',members:['board']},
  {label:'Opposition Report',short:'Opponent',primary:'opposition',members:['opposition']},
  {label:'Matchday',primary:'schedule',members:['schedule','competitions']},
 ];
@@ -51,6 +53,7 @@ export function activeProductModule(location:string):ProductModuleId {
  if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||['#calendar','#fixtures'].includes(u.hash))return 'schedule';
  if(u.hash==='#competitions')return 'competitions';
  if(u.hash==='#tactics')return 'tactics';
+ if(u.pathname==='/tactics')return u.searchParams.get('view')==='board'?'board':'tactics';
  return productModules.find(m=>m.href===u.pathname)?.id??'squad';
 }
 export const futureModules={

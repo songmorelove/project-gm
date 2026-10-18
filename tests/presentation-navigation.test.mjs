@@ -8,8 +8,8 @@ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNe
 const {productModules,navigationGroups,activeProductModule,navigationGroupForModule,usesMatchdayHubNavigation}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 test('presentation menu has Home and the four coach pages (Data status and the 90-day plan live in the back office), with working module targets',()=>{
- assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Tactics','Opposition Report','Matchday']);
- assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/#opposition','/#calendar']);
+ assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Line Up','Tactical Board','Opposition Report','Matchday']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar']);
  assert.equal(new Set(navigationGroups.flatMap(g=>g.members)).size,navigationGroups.flatMap(g=>g.members).length);
 });
 
@@ -60,5 +60,7 @@ test('Matchday hub uses its own tabs while legacy match pages retain shell navig
 
 test('Squad and Tactics preserve deep links and safe default ownership',()=>{
  for(const route of ['','/','/#squad','/#squad/PLY_000002','/#unknown']) assert.equal(activeProductModule(route),'squad',route);
- for(const route of ['/tactics','/#tactics','/tactics?view=board']) assert.equal(activeProductModule(route),'tactics',route);
+ for(const route of ['/tactics','/#tactics']) assert.equal(activeProductModule(route),'tactics',route);
+ // Line Up and Tactical Board are separate menu items on the same page.
+ assert.equal(activeProductModule('/tactics?view=board'),'board');
 });
