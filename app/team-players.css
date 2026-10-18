@@ -178,7 +178,7 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
  .gm-product-shell .tp-side h3{font-size:16px}
 }
 @media(max-width:979px){.tp-table-layout{display:block!important}.tp-side{display:none!important}}
-@media(min-width:980px){.tp-table-layout>table{min-width:0!important}}
+@media(min-width:980px){.tp-table-layout table{min-width:0!important}}
 @media(max-width:1100px){.tp-scroll th.tp-num{width:56px}.tp-scroll th.tp-c-min{width:92px}.tp-scroll thead th{font-size:11px}}
 /* Opposition Report wraps this table in its own panel styles: keep the header and tabs plain there. */
 .tp-panel .tp-sort{border:0!important;background:none!important;padding:0!important;min-height:0!important;box-shadow:none!important;border-radius:0!important;font-size:inherit!important}
@@ -189,3 +189,12 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 @media(max-width:760px){.tp-controls{flex-wrap:wrap}.tp-controls .tp-search{flex:1 1 100%}.tp-controls .tp-view{margin-left:0}}
 @media(max-width:760px){.tp-panel>header{flex-direction:column;align-items:stretch}.tp-controls select{flex:1 1 0;min-width:0}}
 @media(max-width:760px){.tp-controls select{flex:1 1 28%}.tp-controls .tp-view{flex:1 1 100%}.tp-controls .tp-view button{flex:1;justify-content:center}}
+/* Laptop/tablet: the table and the player panel are two boxes, each scrolls on its own (mouse wheel). */
+@media(min-width:980px) and (min-height:480px){
+ .gm-product-shell .tp-panel>.tp-scroll:has(.tp-table-layout){display:flex;flex-direction:column;overflow:hidden!important}
+ .tp-scroll:has(.tp-table-layout)>.tp-table-layout{flex:1 1 auto;min-height:0!important;height:auto;align-items:stretch}
+ .tp-table-layout>.tp-table-scroll{min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+ .tp-table-layout>.tp-side{position:static!important;min-height:0!important;max-height:none!important;height:auto;overflow:auto;overscroll-behavior:contain}
+ .tp-scroll:has(.tp-table-layout)>.tp-legend-foot{flex:none;position:static}
+}
+.tp-table-scroll>table{width:100%}

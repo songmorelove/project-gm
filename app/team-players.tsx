@@ -17,9 +17,9 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  useEffect(()=>{const read=()=>setReference(new URLSearchParams(location.search).get('opponentPlayer'));read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
  useLayoutEffect(()=>{if(reference!==null){const title=detailTitle.current;title?.focus({preventScroll:true});
   // When the whole page scrolls (short windows), open the profile at its top, not where the table was.
-  const shell=title?.closest?.('.tp-profile-shell');const top=shell?.getBoundingClientRect?.().top;if(top!==undefined&&top<0)window.scrollTo({top:Math.max(0,window.scrollY+top-80)});}else if(returnFocus.current){if(scroll.current)scroll.current.scrollTop=savedScroll.current;returnFocus.current.focus({preventScroll:true})}},[reference]);
+  const shell=title?.closest?.('.tp-profile-shell');const top=shell?.getBoundingClientRect?.().top;if(top!==undefined&&top<0)window.scrollTo({top:Math.max(0,window.scrollY+top-80)});}else if(returnFocus.current){{const box=scroller();if(box)box.scrollTop=savedScroll.current;}returnFocus.current.focus({preventScroll:true})}},[reference]);
  function openPlayer(player:TeamPlayer,button:HTMLButtonElement){
-  returnFocus.current=button;savedScroll.current=scroll.current?.scrollTop??0;
+  returnFocus.current=button;savedScroll.current=scroller()?.scrollTop??0;
   const url=teamPlayerUrl(location.href,club,player),value=url.searchParams.get('opponentPlayer')!;
   // Let the framework retain its own history state and synchronize this URL.
   history.pushState(null,'',url);openedHere.current=true;setReference(value);
@@ -33,7 +33,9 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const player=reference===null?null:getTeamPlayer(club,reference);
  const {t,personName,teamName}=useI18n();
  const [query,setQuery]=useState(''),[position,setPosition]=useState('All'),[sort,setSort]=useState('number');
- const scroll=useRef<HTMLDivElement>(null);
+ const scroll=useRef<HTMLDivElement>(null),tableScroll=useRef<HTMLDivElement>(null);
+ // On laptops the table and the player panel scroll separately; the table box is the one to remember.
+ const scroller=()=>tableScroll.current&&tableScroll.current.scrollHeight>tableScroll.current.clientHeight?tableScroll.current:scroll.current;
  // Season in every competition (league + cups) when the club played more than one; otherwise this competition.
  const multi=players.some(p=>p.seasonCompetitions.length>1);
  const [scope,setScope]=useState<StatScope>('all');
@@ -42,7 +44,7 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
  const scoped=multi?scope:'competition';
  const POS=[['GK','Goalkeepers'],['DF','Defenders'],['MF','Midfielders'],['FW','Forwards'],['—','Position not recorded']] as const;
- useEffect(()=>{scroll.current?.scrollTo({top:0})},[query,position,sort,scope]);
+ useEffect(()=>{scroll.current?.scrollTo?.({top:0});tableScroll.current?.scrollTo?.({top:0})},[query,position,sort,scope]);
  // The chosen sort is remembered for this viewer (FM keeps your column sort between visits).
  const SORT_KEY='gm-squad-sort',sorts=['number','name','appearances','starts','minutes','goals','assists','yellowCards'];
  useEffect(()=>{try{const saved=localStorage.getItem(SORT_KEY);if(saved&&sorts.includes(saved))setSort(saved)}catch{}},[]);// eslint-disable-line react-hooks/exhaustive-deps
@@ -74,13 +76,13 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
       <span className="tp-card-minutes"><span><b>{min??'—'}′</b>{share!==null&&<em>{Math.round(share*100)}%</em>}</span><i><s style={{width:`${(share??0)*100}%`}}/></i></span>
       <span className="tp-card-stats"><span>{t('Apps')} <b>{p.stats.appearances??'—'}</b></span><span>{t('Starts')} <b>{p.stats.starts??'—'}</b></span><span>{t('Goals')} <b>{p.stats.goals??'—'}</b></span><span>{t('YC')} <b>{p.stats.yellowCards??'—'}</b></span></span>
      </button>;})}</div></section>;})}</div>:<>
-   <div className="tp-table-layout"><table><thead><tr>{sortHead('number','No.','Shirt number','tp-c-no')}{sortHead('name','Player','Player name','tp-c-name')}<th scope="col" className="tp-c-pos">{t('Pos')}</th><th scope="col" className="tp-c-nat">{t('Country')}</th><th scope="col" className="tp-num tp-c-age">{t('Age')}</th><th scope="col" className="tp-c-last" title={t('Involvement in the last {n} matches',{n:recent.matches.length})}>{t('Last {n}',{n:recent.matches.length})}</th>{sortHead('appearances','Apps','Appearances')}{sortHead('starts','Starts','Starts')}{sortHead('minutes','Min','Minutes played','tp-num tp-c-min')}{sortHead('goals','Goals','Goals')}{sortHead('assists','Ast','Assists')}{sortHead('yellowCards','YC','Yellow cards')}</tr></thead>
+   <div className="tp-table-layout"><div className="tp-table-scroll" ref={tableScroll}><table><thead><tr>{sortHead('number','No.','Shirt number','tp-c-no')}{sortHead('name','Player','Player name','tp-c-name')}<th scope="col" className="tp-c-pos">{t('Pos')}</th><th scope="col" className="tp-c-nat">{t('Country')}</th><th scope="col" className="tp-num tp-c-age">{t('Age')}</th><th scope="col" className="tp-c-last" title={t('Involvement in the last {n} matches',{n:recent.matches.length})}>{t('Last {n}',{n:recent.matches.length})}</th>{sortHead('appearances','Apps','Appearances')}{sortHead('starts','Starts','Starts')}{sortHead('minutes','Min','Minutes played','tp-num tp-c-min')}{sortHead('goals','Goals','Goals')}{sortHead('assists','Ast','Assists')}{sortHead('yellowCards','YC','Yellow cards')}</tr></thead>
     <tbody>{rows.map(p=>{const share=shareOf(p),age=ageOf(p),roles=recent.roles[p.rowKey]??[];return <tr key={p.rowKey} data-position={p.position} aria-selected={current?.rowKey===p.rowKey} onClick={()=>setSelected(p.rowKey)}><td>{p.shirtNumber??'—'}</td><td><button className="tp-player-link" onClick={e=>openPlayer(p,e.currentTarget)}>{personName(p.name,p.nameTh)}</button>{p.nameTh&&/[\u0E00-\u0E7F]/.test(p.nameTh)&&<small className="tp-name-th tp-name-alt" lang={personName(p.name,p.nameTh)===p.name?'th':'en'}>{personName(p.name,p.nameTh)===p.name?p.nameTh:p.name}</small>}</td><td><span className="tp-position" data-position={p.position}>{p.position}</span></td><td>{t(p.country)}</td><td className="tp-num">{age??'—'}</td>
      <td><span className="tp-last" role="img" aria-label={roles.map((r,i)=>`${teamName(recent.matches[i].opponent)}: ${t(ROLE[r])}`).join(', ')}>{roles.map((r,i)=><i key={i} data-role={r} title={`${teamName(recent.matches[i].opponent)} · ${t(ROLE[r])}`}/>)}</span></td>
      {(['appearances','starts'] as const).map(k=><td key={k} className="tp-num">{p.stats[k]??'—'}</td>)}
      <td className="tp-num tp-min"><span><b>{p.stats.minutes??'—'}</b>{share!==null&&<em>{Math.round(share*100)}%</em>}</span>{share!==null&&<i aria-hidden><s style={{width:`${share*100}%`}}/></i>}</td>
      {(['goals','assists','yellowCards'] as const).map(k=><td key={k} className="tp-num">{p.stats[k]??'—'}</td>)}</tr>;})}</tbody>
-   </table>{current&&<SquadSidePanel player={current} club={club} age={ageOf(current)} share={shareOf(current)} recent={recent.matches} roles={recent.roles[current.rowKey]??[]} roleLabels={ROLE} onOpen={e=>openPlayer(current,e.currentTarget)}/>}</div>
+   </table></div>{current&&<SquadSidePanel player={current} club={club} age={ageOf(current)} share={shareOf(current)} recent={recent.matches} roles={recent.roles[current.rowKey]??[]} roleLabels={ROLE} onOpen={e=>openPlayer(current,e.currentTarget)}/>}</div>
    {recent.matches.length>0&&<p className="tp-legend tp-legend-foot">{(['started','sub','unused','out'] as const).map(r=><span key={r}><i data-role={r} aria-hidden/>{t(ROLE[r])}</span>)}<span className="tp-legend-note">{t('Last {n}',{n:recent.matches.length})}: {t('latest on the right')} · {t('Min %: share of the minutes the team played')}</span></p>}</>}{rows.length===0&&<div className="tp-empty"><p>{t('No players match these filters.')}</p><button className="to-back" onClick={()=>{setQuery('');setPosition('All')}}>{t('Reset filters')}</button></div>}
   </div>
  </article>{reference!==null&&<article className="to-panel tp-profile-shell" aria-label={profileLabel}>
