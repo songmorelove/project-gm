@@ -10,7 +10,7 @@ export type CareerStats=Pick<PublicStats,'appearances'|'starts'|'minutes'|'goals
 export type CareerEntry={seasonLabel:string|null;tournament:number;kind:'T1'|'T2'|'T3'|'cup'|null;competition:string|null;competitionTh:string|null;
  teamId:number;team:string;shirtNumber:number|null;source:'official-squad'|'match-reports';stats:CareerStats|null};
 export type Person={key:string;personId:number|null;name:string|null;nameTh:string|null;dateOfBirth:string|null;nationality:string|null;
- photo:string|null;heightCm:number|null;position:string|null;entries:CareerEntry[]};
+ photo:string|null;heightCm:number|null;position:string|null;entries:CareerEntry[];nationalityCode?:string|null};
 
 const shards=new Map<string,Promise<Record<string,Person>>>();
 /** Loads the person file that holds this key (one small file per profile). */

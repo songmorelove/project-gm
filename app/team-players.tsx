@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {ArrowLeft,Search,X} from 'lucide-react';
+import {ArrowLeft,ChevronLeft,ChevronRight,Search,X} from 'lucide-react';
 import {ageOn,availableMinutes,countryShort,filterTeamPlayers,getTeamPlayer,teamPlayerUrl,withScope,type StatScope,type TeamPlayer} from '@/application/team-players';
 import {LayoutGrid,Rows3} from 'lucide-react';
 import {leagueOf,seasonData} from '@/application/football-store';
@@ -24,6 +24,11 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
   // Let the framework retain its own history state and synchronize this URL.
   history.pushState(null,'',url);openedHere.current=true;setReference(value);
   if(url.hash==='#opposition')dispatchEvent(new Event('gm-opposition-navigation'));
+ }
+ // Previous/next player keeps the list order (filters and sort) and replaces this history entry.
+ function stepTo(p:TeamPlayer){
+  const url=teamPlayerUrl(location.href,club,p),value=url.searchParams.get('opponentPlayer')!;
+  history.replaceState(null,'',url);setReference(value);setSelected(p.rowKey);
  }
  function back(){
   if(openedHere.current){history.back();return}
@@ -86,7 +91,12 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
    {recent.matches.length>0&&<p className="tp-legend tp-legend-foot">{(['started','sub','unused','out'] as const).map(r=><span key={r}><i data-role={r} aria-hidden/>{t(ROLE[r])}</span>)}<span className="tp-legend-note">{t('Last {n}',{n:recent.matches.length})}: {t('latest on the right')}</span></p>}</>}{rows.length===0&&<div className="tp-empty"><p>{t('No players match these filters.')}</p><button className="to-back" onClick={()=>{setQuery('');setPosition('All')}}>{t('Reset filters')}</button></div>}
   </div>
  </article>{reference!==null&&<article className="to-panel tp-profile-shell" aria-label={profileLabel}>
-  <button className="to-back" onClick={back}><ArrowLeft size={16}/>{backLabel}</button>
+  <div className="tp-profile-bar"><button className="to-back" onClick={back}><ArrowLeft size={16}/>{backLabel}</button>
+   {player&&<span className="tp-crumb">{t('Squad')} › {personName(player.name,player.nameTh)}</span>}
+   {player&&(()=>{const i=rows.findIndex(p=>p.rowKey===player.rowKey);const prev=i>0?rows[i-1]:null,next=i>=0&&i<rows.length-1?rows[i+1]:null;
+    return <nav className="tp-step" aria-label={t('Players')}><button type="button" disabled={!prev} onClick={()=>prev&&stepTo(prev)} title={prev?personName(prev.name,prev.nameTh):undefined}><ChevronLeft size={16} aria-hidden/>{t('Previous player')}</button>
+     <span>{i+1} / {rows.length}</span><button type="button" disabled={!next} onClick={()=>next&&stepTo(next)} title={next?personName(next.name,next.nameTh):undefined}>{t('Next player')}<ChevronRight size={16} aria-hidden/></button></nav>;})()}
+  </div>
   {player?<OpponentPlayerProfile player={player} club={club} titleRef={detailTitle}/>:<h2 ref={detailTitle} tabIndex={-1}>{t('Player unavailable')}</h2>}
  </article>}</>;
 }

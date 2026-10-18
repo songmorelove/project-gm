@@ -205,6 +205,7 @@ export const th:Record<string,string>={
  '{team}: starting XI from their latest match ({date})':'{team}: 11 ตัวจริงจากนัดล่าสุด ({date})',
  'Our team':'ทีมเรา','Not on the board':'ยังไม่อยู่บนบอร์ด','Drag players from the panel on the right, or use “Load current XI”.':'ลากผู้เล่นจากแผงด้านขวาลงสนาม หรือกด “โหลดตัวจริงปัจจุบัน”',
  // Squad (design A)
+ 'Previous player':'คนก่อน','Next player':'คนถัดไป','This competition':'รายการนี้',
  'Of minutes':'ของนาที','latest on the right':'นัดล่าสุดอยู่ขวาสุด','Min %: share of the minutes the team played':'นาที % = สัดส่วนจากนาทีที่ทีมลงแข่ง',
  // Back office (/admin)
  'Total matches':'นัดทั้งหมด','Run status':'สถานะ',

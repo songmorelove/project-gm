@@ -157,6 +157,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   the selected-player panel shows the official photo (falls back to the shirt number), age/country/height/share, last 5
   matches with results, season numbers and the full-profile button, and now stays visible from 980 px wide (Film's
   1100×620 shows 9 rows plus the panel; was ~4 rows and no panel). Same table in the Opposition Report's Players tab.
+- 18 Oct (night) — **Player profile, design A** (Film chose A from two mockups). Slim identity card (official photo or
+  silhouette, shirt number, Thai/English name, position, nationality, age and birth date, height) with this season's six
+  numbers; left: this season by competition and earlier seasons/clubs; right: the full official match log (result,
+  started/came on, minutes bar, goals, cards) scrolling on its own. Unknown-only fields (preferred foot, contract) and
+  duplicate boxes removed. Previous/next player buttons follow the list order. Same profile in the Opposition Report.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).

@@ -69,5 +69,5 @@ test('team and opponent-player navigation use public History API state, not fram
     }
     visit(tree);
   }
-  assert.equal(calls,4);
+  assert.equal(calls,5); // + previous/next player on the profile (replaceState)
 });

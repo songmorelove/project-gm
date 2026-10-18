@@ -1,41 +1,50 @@
 "use client";
-import {useLayoutEffect,useRef,type RefObject} from 'react';
+import {useState,type RefObject} from 'react';
 import {PlayerMatchHistory} from './player-match-history';
-import {ageOn,type TeamPlayer} from '@/application/team-players';
+import {ageOn,countryShort,type TeamPlayer} from '@/application/team-players';
 import {getPublishedRosterIdentity} from '@/application/published-roster-identities.mjs';
-import {observeProfileCanvasFit} from '@/application/profile-canvas-fit.mjs';
 import './player-profile-review.css';
 import {useI18n} from './i18n';
 import {displayLocale} from '../application/display-locale.mjs';
-import {seasonData,leagueOf,competitionShort} from '../application/football-store';
-import {PlayerCareer,PlayerSeasonTotals,usePerson} from './player-career';
+import {seasonData} from '../application/football-store';
+import {PlayerCareer,usePerson} from './player-career';
 
-function Detail({label,value='—'}:{label:string;value?:string}){
- return <div className="detail-line"><span>{label}</span><strong>{value}</strong></div>;
-}
-// Uses the approved Squad dossier's layout classes and typography. Opponents
-// have no internal player actions and missing facts never become invented data.
+const KPIS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
+
+// Player profile (design A, 18 Oct 2026): one slim identity card with this season's numbers, then the season by
+// competition and earlier seasons on the left and the official match log on the right. Only official facts;
+// anything unknown is left out or shown as "—", never 0.
 export function OpponentPlayerProfile({player,club,titleRef}:{player:TeamPlayer;club:string;titleRef:RefObject<HTMLHeadingElement|null>}){
  const identity=getPublishedRosterIdentity(club,player);
  const playerId=typeof identity?.canonicalPlayerId==='string'?identity.canonicalPlayerId:undefined;
  const {t,teamName,personName}=useI18n();
- const season=seasonData().seasonLabel,league=competitionShort(leagueOf(club));
+ const season=seasonData().seasonLabel;
  // Facts missing from a squad rebuilt from team sheets come from the same person's official record.
  const career=usePerson(player.personKey),known=career.person;
  const country=player.country!=='—'?player.country:known?.nationality??'—',born=player.dateOfBirth??known?.dateOfBirth??null,height=player.heightCm??known?.heightCm??null;
- const viewport=useRef<HTMLDivElement>(null),canvas=useRef<HTMLDivElement>(null);
- useLayoutEffect(()=>{
-  const box=viewport.current,content=canvas.current;if(!box||!content)return;
-  return observeProfileCanvasFit(box,content,{widthOnly:true});
- },[player]);
- return <div ref={viewport} className="player-dossier opponent-dossier"><div ref={canvas} className="profile-canvas" data-fit="true">
- <header className="dossier-header dossier-hero" data-position={player.position}><span className="dossier-number" aria-label={player.shirtNumber!==null?`${t('Shirt number')} ${player.shirtNumber}`:undefined}>{player.shirtNumber??'—'}</span><div><p>{teamName(club)} · {season}</p><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>{player.nameTh&&/[\u0E00-\u0E7F]/.test(player.nameTh)&&<p>{personName(player.name,player.nameTh)===player.name?player.nameTh:player.name}</p>}
-  <ul className="dossier-facts"><li>{player.position}</li><li>{t(country)}</li>{(()=>{const age=ageOn(born,new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()));return age!==null?<li>{t('{n} yrs',{n:age})}</li>:null})()}{height?<li>{height} cm</li>:null}</ul></div></header>
- <div className="profile-overview-label">{t('PLAYER OVERVIEW')} <span>{league?`${t(league)} · `:''}{season}</span></div>
- <PlayerSeasonTotals player={player} club={club}/>
- <div className="dossier-left"><section className="dossier-positions"><h2>{t('Playing positions')}</h2><div><span className="position-chip" data-position-group={player.position==='GK'?'GK':player.position==='DF'?'DEF':player.position==='FW'?'ATT':'MID'}>{player.position}</span></div><p>{t('Recorded position group. Specific playing roles are not available.')}</p></section>
- <div className="dossier-grid"><section><h2>{t('Personal details')}</h2><Detail label={t('Position')} value={player.position}/><Detail label={t('Nationality')} value={t(country)}/><Detail label={t('Date of birth')} value={born?new Intl.DateTimeFormat(displayLocale(),{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(born+'T12:00:00Z')):undefined}/><Detail label={t('Height')} value={height?`${height} cm`:undefined}/><Detail label={t('Preferred foot')}/></section><section><h2>{t('Squad & contract')}</h2><Detail label={t('Shirt number')} value={player.shirtNumber!==null?String(player.shirtNumber):undefined}/><Detail label={t('Joined')}/><Detail label={t('Contract expires')}/><Detail label={t('Loan status')}/></section></div></div>
- {/* Career and match log sit in the right column beside personal details (A3 profile layout). */}
- <div className="pc-after"><PlayerCareer player={player} club={club} state={career}/></div>
- {playerId&&<PlayerMatchHistory playerId={playerId}/>}</div></div>;
+ const photoUrl=player.photo??known?.photo??null;
+ const [failed,setFailed]=useState<string|null>(null);
+ const photo=photoUrl&&failed!==photoUrl?photoUrl:null;
+ const age=ageOn(born,new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()));
+ const bornText=born?new Intl.DateTimeFormat(displayLocale(),{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(born+'T12:00:00Z')):null;
+ const other=player.nameTh&&/[฀-๿]/.test(player.nameTh)?(personName(player.name,player.nameTh)===player.name?player.nameTh:player.name):null;
+ const stats=player.seasonTotals??player.stats;
+ const code=countryShort(player.countryCode??known?.nationalityCode);
+ return <div className="player-dossier opponent-dossier pp" data-position={player.position}>
+  <header className="dossier-hero pp-hero">
+   <span className="pp-photo" data-position={player.position}>{photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" referrerPolicy="no-referrer" onError={()=>setFailed(photo)}/></>:<svg viewBox="0 0 40 40" aria-hidden><circle cx="20" cy="14" r="8"/><path d="M5 38c2-9 8-13 15-13s13 4 15 13z"/></svg>}
+    <b aria-label={player.shirtNumber!==null?`${t('Shirt number')} ${player.shirtNumber}`:undefined}>{player.shirtNumber??'—'}</b></span>
+   <div className="pp-who"><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>
+    <p>{other?<>{other} · </>:null}{teamName(club)}</p>
+    <ul className="pp-chips"><li className="pp-pos" data-position={player.position}>{player.position}</li>{country!=='—'&&<li title={t(country)}>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}
+     {age!==null&&<li>{t('{n} yrs',{n:age})}{bornText?` · ${bornText}`:''}</li>}{height?<li>{height} cm</li>:null}</ul></div>
+   <div className="pp-kpis"><dl>{KPIS.map(([k,label])=><div key={k}><dd data-zero={stats[k]===0||undefined}>{stats[k]??'—'}</dd><dt>{t(label)}</dt></div>)}</dl>
+    <p>{season} · {player.seasonTotals?t('All competitions'):t('This competition')}</p></div>
+  </header>
+  <div className="pp-body">
+   <div className="pp-col pp-left"><PlayerCareer player={player} club={club} state={career} part="tables"/></div>
+   <div className="pp-col pp-right"><PlayerCareer player={player} club={club} state={career} part="log"/>
+    {playerId&&<PlayerMatchHistory playerId={playerId}/>}</div>
+  </div>
+ </div>;
 }

@@ -66,3 +66,76 @@
  .profile-match-head{display:none}
  .profile-canvas .dossier-sources{grid-row:6}
 }
+
+/* ---- Player profile, design A (18 Oct 2026): identity card + season numbers, tables left, match log right ---- */
+.tp-profile-bar{display:flex;align-items:center;gap:12px;flex:none;min-width:0}
+.tp-profile-bar .to-back{flex:none}
+.tp-crumb{font-size:13px;color:var(--gm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tp-step{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none;font-size:12px;color:var(--gm-muted)}
+.tp-step button{display:inline-flex;align-items:center;gap:2px;min-height:30px;padding:0 10px;border:1px solid var(--gm-line);border-radius:8px;background:var(--gm-surface);color:var(--gm-text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.tp-step button:disabled{opacity:.4;cursor:default}
+.tp-step button:not(:disabled):hover{border-color:var(--gm-accent);color:var(--gm-accent)}
+.pp{display:flex;flex-direction:column;gap:10px;padding:0!important;max-width:none!important;min-height:0}
+.pp{--pos:#5A6B80}.pp[data-position=GK]{--pos:#2F8F5B}.pp[data-position=DF]{--pos:#C7962B}.pp[data-position=MF]{--pos:#3C6FA8}.pp[data-position=FW]{--pos:#B5122F}
+.gm-product-shell .pp>header.pp-hero,.pp>header.pp-hero{display:flex;align-items:center;gap:16px;padding:12px 16px;border:1px solid var(--gm-line);border-left:5px solid var(--pos);border-radius:12px;background:var(--gm-surface);color:var(--gm-text);margin:0;flex:none}
+.pp-photo{position:relative;flex:none;width:72px;height:72px;border-radius:14px;background:linear-gradient(160deg,#d5dde6,#a8b7c8);display:grid;place-items:center}
+.pp-photo img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px}
+.pp-photo svg{width:44px;fill:#fff;opacity:.9}
+.pp-photo b{position:absolute;right:-7px;bottom:-7px;min-width:26px;padding:1px 7px;border-radius:8px;background:var(--pos);color:#fff;font-size:13px;text-align:center;box-shadow:0 0 0 2px var(--gm-surface)}
+.pp-who{min-width:0}
+.gm-product-shell .pp-who h1,.pp-who h1{margin:0;font-size:22px;line-height:1.25;color:var(--gm-text)}
+.pp-who h1:focus{outline:none}
+.gm-product-shell .pp-who p,.pp-who p{margin:1px 0 6px;font-size:13px;color:var(--gm-muted)}
+.pp-chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pp-chips li{font-size:12px;background:var(--gm-raised);border-radius:7px;padding:2px 8px;color:var(--gm-text)}
+.pp-chips li small{color:var(--gm-muted);font-weight:600}
+.pp-chips .pp-pos{background:color-mix(in srgb,var(--pos) 14%,#fff);color:var(--pos);font-weight:700}
+.pp-kpis{margin-left:auto;flex:none;text-align:right}
+.pp-kpis dl{display:flex;margin:0}
+.pp-kpis dl>div{display:flex;flex-direction:column;align-items:center;padding:0 12px;border-left:1px solid var(--gm-line)}
+.pp-kpis dl>div:first-child{border-left:0}
+.pp-kpis dd{margin:0;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.pp-kpis dt{font-size:11px;color:var(--gm-muted)}
+.pp-kpis p{margin:4px 12px 0;font-size:11px;color:var(--gm-muted)}
+.pp [data-zero]{color:#b7c2ce!important;font-weight:400}
+.pp-body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:10px}
+.pp-col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.pp .pc-block{margin:0;padding:10px 12px;border:1px solid var(--gm-line);border-radius:12px;background:var(--gm-surface);min-height:0}
+.pp .pc-block h2{display:flex;align-items:baseline;gap:8px;font-size:14px;margin:0 0 6px}
+.pp .pc-block h2 small{margin-left:auto;font-size:11px;font-weight:400;color:var(--gm-muted);text-align:right}
+.pp .pc-scroll{border:0;border-radius:0}
+.pp .pc-table th,.pp .pc-table td{padding:6px 8px}
+.pp .pc-table thead th{background:none;border-bottom:1px solid var(--gm-line)}
+.pp .pc-total>*{background:none;border-top:2px solid var(--gm-line)}
+.pp-right>.pc-logblock{flex:1 1 auto;display:flex;flex-direction:column}
+.pp-right>.pc-logblock>.pc-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.pp .pc-log thead th{position:sticky;top:0;background:var(--gm-surface);z-index:1}
+.pp .pc-score{color:#fff!important;min-width:40px;padding:1px 6px;background:#64748b}
+.pp .pc-score[data-result=W]{background:#1f8a54}.pp .pc-score[data-result=L]{background:#c2410c}
+.pc-role{display:inline-flex;align-items:center;gap:6px}
+.pc-role i{width:11px;height:11px;border-radius:3px;background:#0F2239}
+.pc-role[data-role=sub] i{background:#7C93AE}.pc-role:is([data-role=unused],[data-role=bench]) i{background:#fff;box-shadow:inset 0 0 0 1.5px #7C93AE}
+.pc-min i{display:inline-block;width:52px;height:5px;margin-left:6px;border-radius:3px;background:var(--gm-raised);vertical-align:middle;overflow:hidden}
+.pc-min s{display:block;height:100%;background:var(--gm-accent);text-decoration:none}
+/* Laptop/tablet: one screen; the left column and the match log scroll inside their own boxes. */
+@media(min-width:761px) and (min-height:480px){
+ .gm-product-shell .tp-profile-shell>.pp{flex:1 1 auto;min-height:0;overflow:hidden!important}
+ .pp-left{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+@media(max-width:1180px){.pp-kpis dd{font-size:18px}.pp-kpis dl>div{padding:0 8px}.pp-body{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.pp-log-hide{display:none}}
+@media(max-width:1100px){.pp .pc-log :is(th,td):nth-child(7){display:none}.pp .pc-min i{width:36px}}
+/* Phone: one column, page scrolls. */
+@media(max-width:760px){
+ .gm-product-shell .pp>header.pp-hero,.pp>header.pp-hero{flex-wrap:wrap}
+ .pp-kpis{margin-left:0;width:100%;text-align:left}.pp-kpis dl{justify-content:space-between}.pp-kpis dl>div{padding:0 4px}
+ .pp-body{grid-template-columns:1fr}
+ .tp-crumb,.tp-step span{display:none}
+}
+.pp-left>.pc-block{flex:none}
+.pp .pc-log th:nth-child(2),.pp .pc-log td:nth-child(2),.pp .pc-log th:nth-child(4),.pp .pc-log td:nth-child(4){text-align:left}
+.pp .pc-log th:nth-child(3),.pp .pc-log td:nth-child(3){text-align:center}
+.tp-profile-bar .to-back{min-height:32px!important;padding:2px 12px!important;font-size:13px}
+@media(min-width:761px) and (min-height:480px){
+ .gm-product-shell .gm-public-squad:has(.tp-profile-shell)>header{display:none}
+ .gm-product-shell .tp-profile-shell{gap:10px!important}
+}
