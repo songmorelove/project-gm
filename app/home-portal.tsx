@@ -58,7 +58,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
   const time=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(built);
   items.push({key:'data',kind:'data',tag:t('Data update'),when:`${date(day)} ${time}`,title:t('Official Thai League data is in'),
    body:t('{l} line-ups · {e} match reports read · {p} of {c} automated checks passed',{l:summary.lineups.toLocaleString('en-US'),e:summary.withEvents.toLocaleString('en-US'),p:summary.checksPassed,c:summary.checks}),
-   action:t('Data status'),href:'/data-status',fresh:recent(day)});
+   action:t('Fixtures & reports'),href:'/#fixtures',fresh:recent(day)});
  }
  if(opponent){
   const theirs=matches.filter(m=>m.eventStatus==='FINISHED'&&involves(m,opponent)).sort((a,b)=>b.date!.localeCompare(a.date!))[0];
@@ -86,12 +86,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
    title:cups.length?t('{n} matches in {d} days, including {c}',{n:soon.length,d:span,c:[...new Set(cups.map(m=>compName(m.tournament)))].join(', ')}):t('{n} matches in {d} days',{n:soon.length,d:span}),
    body:soon.map(m=>`${teamName(m.home===club?m.away:m.home)} (${m.home===club?t('Home'):t('Away')})`).join(' · '),action:t('Calendar'),href:'/#calendar',fresh:false});
  }
- const issues=summary.issues??[];
- if(issues.length){
-  const i=issues[0];
-  items.push({key:'check',kind:'check',tag:t('Data check'),when:'',title:t('{n} official data checks disagree',{n:issues.length}),
-   body:`${(locale==='th'?i.competitionTh:null)??i.competition??''}: ${t(i.name)} (${i.detail}) · ${t('Shown as published, not corrected')}`,action:t('Details'),href:'/data-status',fresh:false});
- }
+ // Official-data disagreements are listed in the back office (/admin), not on the users' Home.
  const ICON={data:Database,opponent:FileSearch,result:Trophy,fixtures:CalendarDays,check:TriangleAlert};
 
  const league=leagueOf(club);

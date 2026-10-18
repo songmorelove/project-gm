@@ -11,7 +11,9 @@ Stack and data-source reference: [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md).
 2. **Hosting** — the demo is hosted on Vercel (owner approved 16 Oct 2026), **password-protected and not indexed**
    (`proxy.ts`, `DEMO_PASSWORD` set by the owner in Vercel, sign-in page `/demo-access` with an HttpOnly cookie; `public/robots.txt`). The owner creates and signs in to
    host accounts himself. Any other public host, removing the password, or any **production database** work still
-   needs the owner to ask for that exact action.
+   needs the owner to ask for that exact action. The back office (`/admin`: data checks, database inventory, update
+   history, 90-day plan; owner asked 18 Oct 2026) has a second password, `ADMIN_PASSWORD`, set by the owner in Vercel
+   (sign-in `/admin-access`); hosted without it the back office stays locked. It only reads committed files.
 3. **Data updates** — official data is refreshed by the scheduled GitHub Actions job `update-data.yml` (owner approved
    16 Oct 2026) or by `update-data.bat`; both only download official data (read-only) and commit files, every run is
    logged in `data/thaileague/runs.jsonl` and reversible through git. **Database writes** still go only to the Supabase

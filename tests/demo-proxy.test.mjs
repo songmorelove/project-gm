@@ -7,7 +7,7 @@ import ts from 'typescript';
 const t=p=>ts.transpileModule(readFileSync(new URL('../'+p,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const gate={};new Function('require','exports',t('application/demo-gate.ts'))(()=>({}),gate);
 class Res{constructor(body,init={}){this.body=body;this.status=init.status??200;this.headers=new Map(Object.entries(init.headers??{}));}static next(){return new Res(null);}static redirect(url){const r=new Res(null,{status:307});r.location=String(url);return r;}}
-const load=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:(()=>{throw Error(n)})(),exports,{env});return exports.proxy;};
+const load=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env});return exports.proxy;};
 const req=(path,cookie)=>{const u=new URL('https://demo.test'+path);return {nextUrl:Object.assign(u,{clone:()=>new URL(u)}),cookies:{get:k=>k==='gm_demo'&&cookie?{value:cookie}:undefined}};};
 
 test('without the cookie a page goes to the sign-in page and keeps where it was going',async()=>{
@@ -29,4 +29,29 @@ test('on the host a missing DEMO_PASSWORD closes the site; local development sta
 test('after sign-in only same-site paths are followed',()=>{
  assert.equal(gate.safeNext('/tactics'),'/tactics');
  for(const bad of ['https://evil.test','//evil.test','/\\evil.test','',null])assert.equal(gate.safeNext(bad),'/home');
+});
+
+// Back office: its own password (ADMIN_PASSWORD), checked after the demo gate; locked on the host without it.
+const admin={};new Function('require','exports',t('application/admin-gate.ts'))(()=>({}),admin);
+const loadA=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env});return exports.proxy;};
+const reqA=(path,cookies={})=>{const u=new URL('https://demo.test'+path);return {nextUrl:Object.assign(u,{clone:()=>new URL(u)}),cookies:{get:k=>cookies[k]?{value:cookies[k]}:undefined}};};
+test('admin pages need the admin cookie on top of the demo cookie',async()=>{
+ const proxy=loadA({DEMO_PASSWORD:'s3cret',ADMIN_PASSWORD:'b0ss',VERCEL:'1'});
+ const demo=await gate.demoToken('s3cret'),boss=await admin.adminToken('b0ss');
+ const r=await proxy(reqA('/admin/database',{gm_demo:demo}));
+ assert.equal(r.status,307);const u=new URL(r.location);assert.equal(u.pathname,'/admin-access');assert.equal(u.searchParams.get('next'),'/admin/database');
+ assert.equal((await proxy(reqA('/admin/database',{gm_demo:demo,gm_admin:boss}))).status,200);
+ assert.equal((await proxy(reqA('/admin',{gm_demo:demo,gm_admin:await admin.adminToken('other')}))).status,307);
+ assert.equal(new URL((await proxy(reqA('/admin',{gm_admin:boss}))).location).pathname,'/demo-access');
+ assert.equal((await proxy(reqA('/home',{gm_demo:demo}))).status,200);
+ assert.equal((await proxy(reqA('/administrator',{gm_demo:demo}))).status,200);
+});
+test('hosted without ADMIN_PASSWORD the back office stays locked; locally it is open',async()=>{
+ const demo=await gate.demoToken('s3cret');
+ assert.equal((await loadA({DEMO_PASSWORD:'s3cret',VERCEL:'1'})(reqA('/admin',{gm_demo:demo}))).status,307);
+ assert.equal((await loadA({})(reqA('/admin'))).status,200);
+});
+test('after admin sign-in only admin paths are followed',()=>{
+ assert.equal(admin.safeAdminNext('/admin/plan'),'/admin/plan');
+ for(const bad of ['/home','https://evil.test','//admin','/administrator','',null])assert.equal(admin.safeAdminNext(bad),'/admin');
 });

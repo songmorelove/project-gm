@@ -7,9 +7,9 @@ const source=readFileSync(new URL('../app/product-navigation.ts',import.meta.url
 const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
 const {productModules,navigationGroups,activeProductModule,navigationGroupForModule,usesMatchdayHubNavigation}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
-test('presentation menu has Home, the four coach pages, Data status and the 90-day plan, with working module targets',()=>{
- assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Tactics','Opposition Report','Matchday','Data status','90-day plan']);
- assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/#opposition','/#calendar','/data-status','/plan']);
+test('presentation menu has Home and the four coach pages (Data status and the 90-day plan live in the back office), with working module targets',()=>{
+ assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Tactics','Opposition Report','Matchday']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/#opposition','/#calendar']);
  assert.equal(new Set(navigationGroups.flatMap(g=>g.members)).size,navigationGroups.flatMap(g=>g.members).length);
 });
 

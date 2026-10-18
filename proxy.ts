@@ -1,11 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { DEMO_ACCESS_PATH, DEMO_COOKIE, demoToken, sameText } from "./application/demo-gate";
+import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminGateMode, adminToken, isAdminPath } from "./application/admin-gate";
 
 /**
  * Private demo gate for the hosted site (Vercel). The password lives only in the host's environment
  * variable DEMO_PASSWORD, set by the owner; it is never committed. Visitors sign in once on /demo-access
  * (cookie). Every response asks search engines not to index the site, because the official data, crests
  * and photos are not cleared for public redistribution. Local development without DEMO_PASSWORD stays open.
+ *
+ * The back office (/admin/*) has a second gate with its own password (ADMIN_PASSWORD, also set by the owner),
+ * so demo visitors never see it. Hosted without ADMIN_PASSWORD, the back office stays locked.
  */
 const NO_INDEX = "noindex, nofollow, noarchive";
 
@@ -14,23 +18,39 @@ function withNoIndex(response: NextResponse) {
   return response;
 }
 
+function toSignIn(request: NextRequest, path: string) {
+  const url = request.nextUrl.clone();
+  url.pathname = path;
+  url.search = "";
+  url.searchParams.set("next", request.nextUrl.pathname + request.nextUrl.search);
+  return withNoIndex(NextResponse.redirect(url));
+}
+
+async function adminGate(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+  if (!isAdminPath(path)) return withNoIndex(NextResponse.next());
+  const mode = adminGateMode(process.env);
+  if (mode === "open") return withNoIndex(NextResponse.next());
+  const password = process.env.ADMIN_PASSWORD;
+  const cookie = request.cookies.get(ADMIN_COOKIE)?.value ?? "";
+  if (mode === "required" && password && cookie && sameText(cookie, await adminToken(password))) return withNoIndex(NextResponse.next());
+  if (path.startsWith("/api/")) return new NextResponse("Admin sign-in required.", { status: 401, headers: { "X-Robots-Tag": NO_INDEX } });
+  return toSignIn(request, ADMIN_ACCESS_PATH);
+}
+
 export async function proxy(request: NextRequest) {
   const password = process.env.DEMO_PASSWORD;
   if (!password) {
     // On the host a missing password must not silently publish the site.
     if (process.env.VERCEL) return new NextResponse("DEMO_PASSWORD is not set for this deployment.", { status: 503, headers: { "X-Robots-Tag": NO_INDEX } });
-    return withNoIndex(NextResponse.next());
+    return adminGate(request);
   }
   const path = request.nextUrl.pathname;
   if (path === DEMO_ACCESS_PATH || path === "/api/demo-access") return withNoIndex(NextResponse.next());
   const cookie = request.cookies.get(DEMO_COOKIE)?.value ?? "";
-  if (cookie && sameText(cookie, await demoToken(password))) return withNoIndex(NextResponse.next());
+  if (cookie && sameText(cookie, await demoToken(password))) return adminGate(request);
   if (path.startsWith("/api/")) return new NextResponse("Sign in required.", { status: 401, headers: { "X-Robots-Tag": NO_INDEX } });
-  const url = request.nextUrl.clone();
-  url.pathname = DEMO_ACCESS_PATH;
-  url.search = "";
-  url.searchParams.set("next", path + request.nextUrl.search);
-  return withNoIndex(NextResponse.redirect(url));
+  return toSignIn(request, DEMO_ACCESS_PATH);
 }
 
 export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|favicon.svg|robots.txt).*)"] };

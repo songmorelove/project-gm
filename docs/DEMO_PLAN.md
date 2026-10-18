@@ -144,6 +144,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   drag tiles (our player, opponent, ball, cone), our team with "Load current XI" and a bench of squad players not on
   the board (drag or click to add), opponent with "Load opponent XI", frames/play/speed/save image/save video.
   Nothing covers the pitch. Pitch at 1100×620: ~470×300 → 680×435; 1440×800: 961×615; phone 390: portrait 342×534.
+- 18 Oct (evening) — **Back office** (Film: "user pages for users; plan, database and the like in an admin area").
+  `/admin` with its own password (`ADMIN_PASSWORD`, set by Film in Vercel; locked until then): Overview (headline
+  numbers, last/next automatic update, what needs attention), Database (per competition and season: matches, line-ups,
+  events, held reports, checks, file sizes; published files; official source files with hashes), Data checks (moved),
+  Update history (every logged run, schedule, PDFs new/cached/failed), 90-day plan (moved). The user menu is now Home,
+  Squad, Tactics, Opposition Report, Matchday; `/data-status` and `/plan` redirect to the back office; the Home data
+  card opens Fixtures & reports, and official-data disagreements are listed in the back office instead of Home.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).

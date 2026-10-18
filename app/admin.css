@@ -1,0 +1,134 @@
+/* Back office (owner only). Neutral slate frame so it never looks like a club page; one screen on laptops. */
+.adm{--adm-bg:#F3F5F8;--adm-panel:#fff;--adm-ink:#0F172A;--adm-muted:#64748B;--adm-line:#E2E8F0;--adm-side:#0F172A;--adm-side-ink:#CBD5E1;
+  --adm-accent:#B5122F;--adm-ok:#15803D;--adm-ok-bg:#E7F6EC;--adm-warn:#B45309;--adm-warn-bg:#FEF3C7;
+  display:grid;grid-template-columns:224px minmax(0,1fr);height:100dvh;overflow:hidden;background:var(--adm-bg);color:var(--adm-ink);
+  font-family:'Anuphan','Segoe UI',system-ui,sans-serif}
+html:has(.adm),html:has(.adm) body{height:100%;overflow:hidden;margin:0;background:#F3F5F8}
+
+.adm-side{background:var(--adm-side);color:var(--adm-side-ink);display:flex;flex-direction:column;gap:18px;padding:18px 12px;min-height:0}
+.adm-brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:0 6px}
+.adm-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--adm-accent);font-weight:800;font-size:13px;letter-spacing:.04em}
+.adm-brand strong{display:block;font-size:15px}.adm-brand small{display:block;font-size:12px;color:#94A3B8}
+.adm-side nav{display:flex;flex-direction:column;gap:2px}
+.adm-side nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;color:var(--adm-side-ink);text-decoration:none;font-size:14px;font-weight:600}
+.adm-side nav a:hover{background:#1E293B;color:#fff}
+.adm-side nav a[aria-current=page]{background:#fff;color:var(--adm-ink)}
+.adm-side nav a[aria-current=page] svg{color:var(--adm-accent)}
+.adm-side-foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.adm-side-foot form{margin:0}
+.adm-out{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:none;color:#94A3B8;font:inherit;font-size:13px;text-decoration:none;cursor:pointer;text-align:left}
+.adm-out:hover{background:#1E293B;color:#fff}
+.adm .gm-language{display:flex;gap:2px;padding:3px;border-radius:9px;background:#1E293B;align-self:flex-start;margin:0 4px 4px}
+.adm .gm-language button{border:0;border-radius:7px;padding:4px 12px;background:none;color:#94A3B8;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.adm .gm-language button[aria-pressed=true]{background:#fff;color:var(--adm-ink)}
+.adm :focus-visible{outline:2px solid #60A5FA;outline-offset:2px}
+
+.adm-main{min-width:0;min-height:0;overflow:auto;padding:18px 22px}
+.adm-page{min-height:100%;display:flex;flex-direction:column;gap:14px}
+.adm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.adm-kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--adm-muted)}
+.adm-head h1{margin:2px 0 0;font-size:22px;letter-spacing:-.01em}
+.adm-note{margin:2px 0 0;font-size:13px;color:var(--adm-muted)}
+.adm-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:9px;background:var(--adm-ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+
+.adm-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.adm-sched{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.adm-tile{background:var(--adm-panel);border:1px solid var(--adm-line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.adm-tile>span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--adm-muted);font-weight:600}
+.adm-tile strong{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.01em;line-height:1.25}
+.adm-tile small{font-size:12px;color:var(--adm-muted)}
+.adm-tile[data-tone=warn]{border-color:#FCD34D;background:#FFFBEB}
+.adm-tile[data-tone=ok] small{color:var(--adm-ok)}
+
+.adm-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px}
+.adm-card{background:var(--adm-panel);border:1px solid var(--adm-line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;min-width:0;min-height:0}
+.adm-card h2{display:flex;align-items:center;gap:8px;margin:0;font-size:15px}
+.adm-card h2 small{font-size:12px;color:var(--adm-muted);font-weight:600}
+.adm-card h2 svg{color:var(--adm-accent)}
+.adm-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0}
+.adm-facts div{min-width:0}.adm-facts dt{font-size:12px;color:var(--adm-muted)}.adm-facts dd{margin:0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.adm [data-tone=ok]{color:var(--adm-ok)}.adm [data-tone=warn]{color:var(--adm-warn)}
+.adm-links{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap}
+.adm-links a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--adm-accent);text-decoration:none}
+.adm-links a:hover{text-decoration:underline}
+.adm-empty{display:flex;align-items:center;gap:6px;margin:0;color:var(--adm-muted);font-size:13px}
+.adm-list{list-style:none;margin:0;padding:0;min-height:0;overflow:auto;scrollbar-width:thin;display:flex;flex-direction:column}
+.adm-list li{display:flex;flex-direction:column;gap:1px;padding:7px 0;border-bottom:1px solid var(--adm-line);font-size:13px}
+.adm-list li:last-child{border-bottom:0}
+.adm-list b{font-size:13px}.adm-list span{color:var(--adm-ink)}.adm-list em{font-style:normal;color:var(--adm-warn);font-size:12px}
+.adm-short{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.adm-short a{display:block;padding:9px 10px;border:1px solid var(--adm-line);border-radius:9px;color:var(--adm-ink);text-decoration:none;font-size:13px;font-weight:600}
+.adm-short a:hover{border-color:var(--adm-ink)}
+
+.adm-seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:#E2E8F0}
+.adm-seg button{border:0;border-radius:8px;padding:6px 12px;background:none;font:inherit;font-size:13px;font-weight:700;color:var(--adm-muted);cursor:pointer}
+.adm-seg button[aria-pressed=true]{background:#fff;color:var(--adm-ink);box-shadow:0 1px 2px #0f172a1f}
+
+.adm-table-card{flex:1 1 auto;min-height:0}
+.adm-scroll{min-height:0;overflow:auto;scrollbar-width:thin}
+.adm-table{width:100%;border-collapse:collapse;font-size:13px}
+.adm-table thead th{position:sticky;top:0;z-index:1;background:#F8FAFC;text-align:left;font-size:11px;font-weight:700;color:var(--adm-muted);text-transform:uppercase;letter-spacing:.04em;padding:7px 8px;border-bottom:1px solid var(--adm-line);white-space:nowrap}
+.adm-table :is(tbody,tfoot) :is(th,td){padding:7px 8px;border-bottom:1px solid #EEF2F6;text-align:left;font-weight:400;vertical-align:top}
+.adm-table tbody th{font-weight:600;min-width:0}
+.adm-table th small{margin-left:6px;color:var(--adm-muted);font-size:11px;font-weight:400}
+.adm-table tfoot :is(th,td){font-weight:700;border-top:2px solid var(--adm-line);border-bottom:0}
+.adm-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.adm-kind{display:inline-block;min-width:28px;margin-right:8px;padding:1px 6px;border-radius:6px;background:#F1F5F9;color:var(--adm-muted);font-size:11px;font-weight:700;text-align:center}
+.adm-compact :is(th,td){padding:5px 6px!important}
+.adm-table a{color:#1D4ED8;text-decoration:none;overflow-wrap:anywhere}.adm-table a:hover{text-decoration:underline}
+.adm-table code{font-size:12px;color:var(--adm-muted)}
+.adm-foot{margin:0;font-size:12px;color:var(--adm-muted)}
+.adm-db-lower{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;flex:0 1 40%;min-height:0}
+.adm-sources .adm-scroll{flex:1}
+.adm-db .adm-table-card{flex:1 1 60%}
+.adm-updates details summary{cursor:pointer;white-space:nowrap}
+.adm-run-detail{list-style:none;margin:6px 0 2px;padding:0 0 0 14px;display:flex;flex-direction:column;gap:3px;font-weight:400;font-size:12px;color:var(--adm-muted)}
+.adm-run-detail b{color:var(--adm-ink);font-weight:600}
+
+/* Embedded pages that also appear in the club shell (Data checks, 90-day plan). */
+.adm-embed{height:100%;min-height:0}
+.adm-embed>*{flex:1;min-height:0}
+
+/* Laptop/tablet: one screen, long lists scroll in their own panel. */
+@media (min-width:761px) and (min-height:480px){
+  .adm-main{overflow:hidden;display:flex;flex-direction:column}
+  .adm-page{flex:1;min-height:0;height:100%}
+  .adm-page>.adm-table-card{display:flex}
+  .adm-table-card>.adm-scroll{flex:1}
+}
+@media (min-width:761px) and (max-width:1180px){
+  .adm{grid-template-columns:200px minmax(0,1fr)}
+  .adm-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .adm-tile strong{font-size:18px}
+  .adm-main{padding:14px 16px}
+}
+@media (min-width:761px) and (max-height:700px){
+  .adm-tile{padding:7px 10px}.adm-tile strong{font-size:17px}
+  .adm-head h1{font-size:19px}.adm-page{gap:10px}
+  .adm-card{padding:10px 12px;gap:6px}
+  .adm-facts dd{font-size:14px}
+  .adm-short a{padding:6px 8px}
+}
+
+/* Phone: the sidebar becomes a top bar and the page scrolls normally. */
+@media (max-width:760px){
+  .adm{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .adm-side{flex-direction:row;align-items:center;gap:8px;padding:8px 10px;overflow-x:auto;scrollbar-width:none}
+  .adm-brand>span:last-child,.adm-side nav a span,.adm-out span{display:none}
+  .adm-side nav a{padding:7px}
+  .adm-side>*,.adm-side nav a,.adm .gm-language{flex:none}
+  .adm-side,.adm-side-foot{gap:4px}
+  .adm-table tbody th{min-width:150px}
+  .adm-side nav{flex-direction:row}
+  .adm-side-foot{margin:0 0 0 auto;flex-direction:row;align-items:center}
+  .adm .gm-language{margin:0}
+  .adm-main{padding:12px}
+  .adm-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-sched,.adm-grid,.adm-db-lower{grid-template-columns:1fr}
+  .adm-grid{grid-auto-rows:auto}
+  .adm-short{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adm-scroll{max-height:60vh}
+}
+@media (prefers-reduced-motion:reduce){.adm *{transition:none!important}}
+.adm-db-lower>.adm-card{overflow:hidden}
+.adm-db-lower .adm-scroll{flex:1}

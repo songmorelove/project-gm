@@ -26,10 +26,10 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Tactics',primary:'tactics',members:['tactics']},
  {label:'Opposition Report',short:'Opponent',primary:'opposition',members:['opposition']},
  {label:'Matchday',primary:'schedule',members:['schedule','competitions']},
- {label:'Data status',primary:'data',members:['data']},
- {label:'90-day plan',primary:'plan',members:['plan']},
 ];
 const parkedNavigationGroups:readonly NavigationGroup[]=[
+ {label:'Data status',primary:'data',members:['data']},
+ {label:'90-day plan',primary:'plan',members:['plan']},
  {label:'Recruitment',primary:'recruitment',members:['planner','scouting','recruitment']},
  {label:'Performance',primary:'training',members:['training','medical','development']},
  {label:'Club',primary:'staff',members:['staff','finances']},
