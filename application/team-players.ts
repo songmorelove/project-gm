@@ -8,12 +8,14 @@ export type TeamPlayer={
  personKey:string|null;seasonTotals:PublicPlayer['seasonTotals']|null;seasonCompetitions:number[];
  /** Official squad photo URL, when the official site publishes one. */
  photo?:string|null;
+ /** Official nationality code (ISO 3166 alpha-2), when published. */
+ countryCode?:string|null;
 };
 
 function toTeamPlayer(p:PublicPlayer):TeamPlayer{
  return {rowKey:p.providerPersonId!==null?`tl-person-${p.providerPersonId}`:`tl-lineup-${p.teamId}-${p.shirtNumber}-${p.name.replace(/\W+/g,'-')}`,providerPersonId:p.providerPersonId,shirtNumber:p.shirtNumber,name:p.name,nameTh:p.nameTh,
   position:p.position??'—',country:p.nationality??'—',dateOfBirth:p.dateOfBirth,heightCm:p.heightCm,stats:p.stats,
-  personKey:p.personKey??null,seasonTotals:p.seasonTotals??null,seasonCompetitions:p.seasonCompetitions??[],photo:p.photo??null};
+  personKey:p.personKey??null,seasonTotals:p.seasonTotals??null,seasonCompetitions:p.seasonCompetitions??[],photo:p.photo??null,countryCode:p.nationalityCode??null};
 }
 
 // Stable within the official provider: the person id, not a canonical player identity.
@@ -82,4 +84,11 @@ export function squadGlance(players:TeamPlayer[],day:string):SquadGlance{
  return {registered:players.length,used:used.length,foreign:players.filter(p=>p.country!=='—'&&p.country!=='Thailand').length,
   minutesAge:weight?Math.round(sum/weight*10)/10:null,topScorer:top&&goals(top)>0?top:null,
   topGoals:top?goals(top):0,topCount:top&&goals(top)>0?players.filter(p=>goals(p)===goals(top)).length:0};
+}
+
+// ISO 3166-1 alpha-3 for the nationality codes in the official data; a code not listed shows as published.
+const ISO3:Record<string,string>={TH:'THA',BR:'BRA',KR:'KOR',JP:'JPN',NG:'NGA',FR:'FRA',GH:'GHA',PH:'PHL',CM:'CMR',DE:'DEU',GB:'GBR',ES:'ESP',IR:'IRN',AU:'AUS',CI:'CIV',AR:'ARG',PT:'PRT',ID:'IDN',AT:'AUT',CA:'CAN',NL:'NLD',RS:'SRB',MG:'MDG',US:'USA',SG:'SGP',SY:'SYR',CO:'COL',GN:'GIN',MY:'MYS',LU:'LUX',DK:'DNK',OM:'OMN',KH:'KHM',RO:'ROU',CG:'COG',TW:'TWN',MM:'MMR',ZA:'ZAF',AS:'ASM',TT:'TTO',CD:'COD',PL:'POL',BA:'BIH',HR:'HRV',BG:'BGR',IN:'IND',TL:'TLS',TR:'TUR',UA:'UKR',SL:'SLE',EG:'EGY',RU:'RUS',MA:'MAR',ML:'MLI',BO:'BOL',IT:'ITA',IQ:'IRQ',UY:'URY',LA:'LAO',VN:'VNM',CN:'CHN',KP:'PRK',BE:'BEL',SE:'SWE',NO:'NOR',CH:'CHE',IE:'IRL',SN:'SEN',CR:'CRI',MX:'MEX',CL:'CHL',PE:'PER',PY:'PRY',VE:'VEN',EC:'ECU',NZ:'NZL',UZ:'UZB',KZ:'KAZ',LB:'LBN',JO:'JOR',SA:'SAU',AE:'ARE',QA:'QAT',KW:'KWT',BH:'BHR'};
+/** Short nationality label for tables: ISO alpha-3 (THA, BRA); null when the official data has no code. */
+export function countryShort(code:string|null|undefined):string|null{
+ if(!code)return null;const c=code.toUpperCase();return ISO3[c]??c;
 }

@@ -214,3 +214,22 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
  .gm-product-shell .gm-public-squad .tp-posbar button{min-height:28px!important}
  .gm-product-shell .gm-public-squad .tp-view button{min-height:28px!important}
 }
+/* 18 Oct: panel button fixed under its own scrolling body; nationality as a short code; zeros muted; minutes on one line. */
+.tp-side-body{display:flex;flex-direction:column;gap:12px;min-height:0}
+.tp-side-body>dl.tp-side-facts{order:1}.tp-side-body>section:not(.tp-side-season){order:2}.tp-side-body>section.tp-side-season{order:3}.tp-side-body>section:has(.tp-side-career){order:4}
+.tp-side>.tp-side-open{position:static!important;box-shadow:none!important;margin-top:0!important;flex:none}
+@media(min-width:980px) and (min-height:480px){
+ .tp-table-layout>.tp-side{overflow:hidden!important;display:flex;flex-direction:column}
+ .tp-side>header{flex:none}
+ .tp-side>.tp-side-body{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;margin-right:-6px;padding-right:6px}
+}
+.tp-scroll th.tp-c-nat{width:56px!important}.tp-scroll td.tp-nat{font-size:12px;font-weight:600;color:var(--gm-muted);letter-spacing:.02em;cursor:help}
+@media(max-width:1250px){.tp-scroll th.tp-c-nat,.tp-scroll td.tp-nat{display:none!important}}
+@media(max-width:1100px){.tp-scroll th.tp-c-nat{width:46px!important}}
+@media(max-width:600px){.tp-scroll th.tp-c-nat,.tp-scroll td.tp-nat{display:none!important}}
+.tp-scroll td[data-zero]{color:#b7c2ce}
+.tp-scroll td.tp-min{white-space:nowrap}
+.tp-min{display:table-cell}
+.tp-scroll td.tp-min>span{display:inline-block!important;min-width:30px;text-align:right;vertical-align:middle}
+.tp-scroll td.tp-min>i{display:inline-block!important;vertical-align:middle;width:calc(100% - 40px)!important;margin:0 0 0 8px!important}
+.tp-scroll td.tp-min[data-zero] b{color:#b7c2ce;font-weight:400}

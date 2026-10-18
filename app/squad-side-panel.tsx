@@ -27,6 +27,7 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
  return <aside className="tp-side" aria-label={t('Selected player')}>
   <header>{photo?<span className="tp-side-photo" data-position={player.position}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={()=>setPhotoFailed(photo)}/><b>{player.shirtNumber??'—'}</b></span>:<span className="tp-side-no" data-position={player.position}>{player.shirtNumber??'—'}</span>}
    <div><h3>{personName(player.name,player.nameTh)}</h3><small>{other?<>{other} · </>:null}<span className="tp-position" data-position={player.position}>{player.position}</span> · {teamName(club)}</small></div></header>
+  <div className="tp-side-body">
   <dl className="tp-side-facts">{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   <section className="tp-side-season"><h4>{t('This season')}</h4>
    <dl className="tp-side-stats">{STATS.map(([k,label])=><div key={k}><dt>{t(label)}</dt><dd>{player.stats[k]??'—'}</dd></div>)}</dl>
@@ -38,6 +39,7 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
   {earlier.length>0&&<section><h4>{t('Earlier seasons')}</h4>
    <ul className="tp-side-career">{earlier.map(c=><li key={`${c.seasonLabel}|${c.team}`}><span><strong>{c.seasonLabel}</strong><small>{teamName(c.team)}</small></span><span>{t('{n} apps',{n:c.stats.appearances??'—'})} · {c.stats.minutes??'—'}′ · {t('{n} goals',{n:c.stats.goals??'—'})}</span></li>)}</ul>
   </section>}
+  </div>
   <button type="button" className="tp-side-open" onClick={onOpen}>{t('Open full profile')}<ArrowRight size={16} aria-hidden/></button>
  </aside>;
 }
