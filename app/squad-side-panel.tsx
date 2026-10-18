@@ -3,7 +3,7 @@
  * FM24-style side panel for the selected squad row: who the player is, this season in numbers, how he was
  * used in the latest matches and what he did last season. Official figures only; unknown shows "—".
  */
-import type {MouseEvent} from 'react';
+import {useState,type MouseEvent} from 'react';
 import {ArrowRight} from 'lucide-react';
 import type {TeamPlayer} from '@/application/team-players';
 import type {Involvement,RecentMatch} from '@/application/squad-involvement';
@@ -20,13 +20,16 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
  const state=usePerson(player.personKey);
  const season=seasonData().seasonLabel;
  const earlier=state.person?careerSections(state.person,season,club).career.filter(c=>c.seasonLabel&&c.seasonLabel<season).sort((a,b)=>String(b.seasonLabel).localeCompare(String(a.seasonLabel))||String(a.team).localeCompare(String(b.team))).slice(0,2):[];
- const facts=[[t('Position'),player.position],[t('Country'),t(player.country)],[t('Age'),age!==null?String(age):'—'],[t('Height'),player.heightCm?`${player.heightCm} cm`:'—']];
+ const facts=[[t('Age'),age!==null?String(age):'—'],[t('Country'),t(player.country)],[t('Height'),player.heightCm?`${player.heightCm} cm`:'—'],[t('Of minutes'),share!==null?`${Math.round(share*100)}%`:'—']];
+ const [photoFailed,setPhotoFailed]=useState<string|null>(null);
+ const photo=player.photo&&photoFailed!==player.photo?player.photo:null;
+ const other=player.nameTh&&/[\u0E00-\u0E7F]/.test(player.nameTh)?(personName(player.name,player.nameTh)===player.name?player.nameTh:player.name):null;
  return <aside className="tp-side" aria-label={t('Selected player')}>
-  <header><span className="tp-side-no" data-position={player.position}>{player.shirtNumber??'—'}</span><div><h3>{personName(player.name,player.nameTh)}</h3><small>{teamName(club)}</small></div></header>
+  <header>{photo?<span className="tp-side-photo" data-position={player.position}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={()=>setPhotoFailed(photo)}/><b>{player.shirtNumber??'—'}</b></span>:<span className="tp-side-no" data-position={player.position}>{player.shirtNumber??'—'}</span>}
+   <div><h3>{personName(player.name,player.nameTh)}</h3><small>{other?<>{other} · </>:null}<span className="tp-position" data-position={player.position}>{player.position}</span> · {teamName(club)}</small></div></header>
   <dl className="tp-side-facts">{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-  <section><h4>{t('This season')}</h4>
+  <section className="tp-side-season"><h4>{t('This season')}</h4>
    <dl className="tp-side-stats">{STATS.map(([k,label])=><div key={k}><dt>{t(label)}</dt><dd>{player.stats[k]??'—'}</dd></div>)}</dl>
-   {share!==null&&<div className="tp-side-share"><span>{t('Share of available minutes')}</span><b>{Math.round(share*100)}%</b><i aria-hidden><s style={{width:`${share*100}%`}}/></i></div>}
   </section>
   {recent.length>0&&<section><h4>{t('Last {n} matches',{n:recent.length})}</h4>
    <ol className="tp-side-recent">{[...recent].reverse().map((m,i)=>{const r=roles[recent.length-1-i];const res=m.goalsFor>m.goalsAgainst?'W':m.goalsFor<m.goalsAgainst?'L':'D';

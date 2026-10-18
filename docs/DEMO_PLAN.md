@@ -151,6 +151,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Update history (every logged run, schedule, PDFs new/cached/failed), 90-day plan (moved). The user menu is now Home,
   Squad, Tactics, Opposition Report, Matchday; `/data-status` and `/plan` redirect to the back office; the Home data
   card opens Fixtures & reports, and official-data disagreements are listed in the back office instead of Home.
+- 18 Oct (evening) — **Squad page, design A** (Film chose A from two mockups). Position tabs with counts (All/GK/DF/MF/FW)
+  replace the position menu; sort by clicking column headers; one-line rows (other-language name inline on wide screens);
+  minutes show the number, the share of the team's minutes and a bar; the last-5 legend sits at the foot of the table;
+  the selected-player panel shows the official photo (falls back to the shirt number), age/country/height/share, last 5
+  matches with results, season numbers and the full-profile button, and now stays visible from 980 px wide (Film's
+  1100×620 shows 9 rows plus the panel; was ~4 rows and no panel). Same table in the Opposition Report's Players tab.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).
