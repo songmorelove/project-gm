@@ -68,6 +68,7 @@ function fixture(exportName='TemporaryTacticsWorkspace'){
     if(name==='./tactic-selection-board')return {TacticSelectionBoard:'TacticSelectionBoard'};
     if(name==='./tactical-board')return {TacticalBoard:'TacticalBoard'};
     // Season numbers and the rest of the registered squad are presentation extras with their own data source.
+    if(name.endsWith('/tactic-shapes'))return shapes;
     if(name==='./lineup-extras')return {lineupExtras:()=>({extra:[],info:{}})};
     if(name==='./coaching-confirm')return {useCoachingConfirm:options=>{
       state.confirmOptions=options;return {dialog:null,confirm:async message=>{confirmations.push(message);return state.confirmResult;}};

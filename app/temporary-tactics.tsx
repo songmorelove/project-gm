@@ -1,6 +1,7 @@
 "use client";
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
-import type {Tactic,TacticPhase} from '../application/contracts';
+import type {FormationName,Tactic,TacticPhase} from '../application/contracts';
+import {formationNames} from '../application/tactic-shapes';
 import {buildTemporaryTacticsSeed} from '../application/temporary-tactics';
 import {editPracticeLineup,type PracticeAction} from '../application/temporary-lineup';
 import {buildOppositionReport} from '../application/opposition-report';
@@ -95,6 +96,7 @@ export function TemporaryTacticsEditor({seed,onReset,opponentXI=null}:{seed:Seed
  const context=<div className="practice-context"><p>{seed.matchLabel}</p><span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>;
  return <>
   <header className="practice-heading"><h1 className="practice-title">{tr(tab==='board'?'Tactical Board':'Line Up')}</h1>
+   {tab==='lineup'&&<label className="practice-formation"><span>{tr('Formation')}</span><select aria-label={tr('Formation')} value={tactic.phaseFormations[phase]} onChange={e=>edit({type:'formation',formation:e.target.value as FormationName,phase})}>{formationNames.map(f=><option key={f}>{f}</option>)}</select></label>}
    {/* Phones: the top menu is folded away, so the two views stay one tap apart here. */}
    <nav className="practice-views" aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>show('lineup')}>{tr('Line Up')}</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>show('board')}>{tr('Tactical Board')}</button></nav>
    <button onClick={onReset}>{tr('Reset to latest XI')}</button>{context}</header>
