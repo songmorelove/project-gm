@@ -203,4 +203,5 @@ export const th:Record<string,string>={
  'Load opponent XI':'โหลด 11 ตัวคู่แข่ง','Replace the opponents on the board with their latest XI? You can undo this.':'แทนที่คู่แข่งบนบอร์ดด้วย 11 ตัวล่าสุดของเขา? ย้อนกลับได้',
  '{team} XI from {date}, arranged by listed position (GK/DF/MF/FW), not their actual shape.':'11 ตัวจริงของ {team} นัด {date} จัดวางตามตำแหน่งที่ลงทะเบียน (GK/DF/MF/FW) ไม่ใช่รูปแบบการเล่นจริงของเขา',
  '{team}: starting XI from their latest match ({date})':'{team}: 11 ตัวจริงจากนัดล่าสุด ({date})',
+ 'Our team':'ทีมเรา','Not on the board':'ยังไม่อยู่บนบอร์ด','Drag players from the panel on the right, or use “Load current XI”.':'ลากผู้เล่นจากแผงด้านขวาลงสนาม หรือกด “โหลดตัวจริงปัจจุบัน”',
 };

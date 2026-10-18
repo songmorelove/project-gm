@@ -202,19 +202,6 @@
   .gm-product-shell .selection-tactics .selection-toolbar>small{display:none}
   .gm-product-shell .selection-tactics .selection-toolbar label{font-size:12px}
   /* Board: the status line floats over the pitch instead of taking a row of its own. */
-  .gm-product-shell .gm-tactical-board .tb-dock{position:relative;flex-wrap:nowrap}
-  .gm-product-shell .gm-tactical-board .tb-feedback{position:absolute;right:12px;bottom:calc(100% + 18px);max-width:60%;padding:4px 10px;border-radius:7px;background:#0d2a1dcc;color:#e5f1ea;font-size:11px;pointer-events:none;z-index:3}
-  .gm-product-shell .gm-tactical-board .tb-bar{padding:4px 6px;gap:6px}
-  .gm-product-shell .gm-tactical-board .tb-chip{height:36px}
-  .gm-product-shell .gm-tactical-board .tb-dock{padding:4px 8px}
-}
-@media (min-width:761px) and (max-width:1399px) and (min-height:480px){
-  .gm-product-shell .gm-tactical-board .tb-name{display:none}
-  .gm-product-shell .gm-tactical-board .tb-actions>button[title]:not(:has(.lucide-users)):not(:has(.lucide-refresh-cw)) span{display:none}
-  .gm-product-shell .gm-tactical-board .tb-actions select{max-width:104px}
-  .gm-product-shell .gm-tactical-board .tb-chip span{display:none}
-  .gm-product-shell .gm-tactical-board .tb-chip{padding:0 4px}
-  .gm-product-shell .gm-tactical-board .tb-dock-label{display:none}
 }
 @media (min-width:761px) and (min-height:480px){
   .gm-product-shell .selection-tactics .selection-tables :is(td,th){height:30px!important;padding-top:1px!important;padding-bottom:1px!important}
