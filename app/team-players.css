@@ -186,3 +186,6 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 .tp-panel .tp-posbar button[aria-pressed=true]{box-shadow:0 1px 2px rgb(15 34 57/.12)!important}
 .or-content .tp-scroll th.tp-c-last{width:80px}.or-content .tp-scroll th.tp-c-min{width:84px}
 .tp-panel .tp-posbar button{background:none!important}.tp-panel .tp-posbar button[aria-pressed=true]{background:var(--gm-surface)!important}
+@media(max-width:760px){.tp-controls{flex-wrap:wrap}.tp-controls .tp-search{flex:1 1 100%}.tp-controls .tp-view{margin-left:0}}
+@media(max-width:760px){.tp-panel>header{flex-direction:column;align-items:stretch}.tp-controls select{flex:1 1 0;min-width:0}}
+@media(max-width:760px){.tp-controls select{flex:1 1 28%}.tp-controls .tp-view{flex:1 1 100%}.tp-controls .tp-view button{flex:1;justify-content:center}}
