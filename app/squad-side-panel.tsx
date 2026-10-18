@@ -20,7 +20,7 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
  const state=usePerson(player.personKey);
  const season=seasonData().seasonLabel;
  const earlier=state.person?careerSections(state.person,season,club).career.filter(c=>c.seasonLabel&&c.seasonLabel<season).sort((a,b)=>String(b.seasonLabel).localeCompare(String(a.seasonLabel))||String(a.team).localeCompare(String(b.team))).slice(0,2):[];
- const facts=[[t('Age'),age!==null?String(age):'—'],[t('Country'),t(player.country)],[t('Height'),player.heightCm?`${player.heightCm} cm`:'—'],[t('Of minutes'),share!==null?`${Math.round(share*100)}%`:'—']];
+ const facts=[[t('Age'),age!==null?String(age):'—'],[t('Country'),t(player.country)],[t('Height'),player.heightCm?`${player.heightCm} cm`:'—']];
  const [photoFailed,setPhotoFailed]=useState<string|null>(null);
  const photo=player.photo&&photoFailed!==player.photo?player.photo:null;
  const other=player.nameTh&&/[\u0E00-\u0E7F]/.test(player.nameTh)?(personName(player.name,player.nameTh)===player.name?player.nameTh:player.name):null;
