@@ -92,7 +92,9 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  const [portrait,setPortrait]=useState(false),[top,setTop]=useState(100);
  const stage=useRef<HTMLDivElement>(null),edit=useRef<HTMLInputElement>(null);
  const current=board.items.find(i=>i.id===selected) as Item|undefined;
- useEffect(()=>{if(!visible)return;const update=()=>{if(root.current)setTop(Math.max(0,root.current.getBoundingClientRect().top+window.scrollY));const box=svg.current??stage.current;if(box){const r=box.getBoundingClientRect();setPortrait(half||(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 760px)').matches)||r.height>r.width*1.15);}};update();const observer=new ResizeObserver(update);if(stage.current)observer.observe(stage.current);window.addEventListener('resize',update);return()=>{observer.disconnect();window.removeEventListener('resize',update);};},[visible,half]);
+ useEffect(()=>{if(!visible)return;const update=()=>{if(root.current)setTop(Math.max(0,root.current.getBoundingClientRect().top+window.scrollY));// Design A+: the pitch takes the full height; the two team panels share the width left over beside it.
+  const st=stage.current,vb=svg.current?.viewBox?.baseVal;if(st&&vb&&vb.width&&!(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 760px)').matches)){const rail=st.querySelector('.tb-rail') as HTMLElement|null;const h=st.clientHeight-(rail?.offsetHeight??0)-24,w=st.clientWidth-32;st.style.setProperty('--pw',`${Math.floor(Math.max(280,Math.min(w-2*190,h*vb.width/vb.height)))}px`);}
+  const box=svg.current??stage.current;if(box){const r=box.getBoundingClientRect();setPortrait(half||(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 760px)').matches)||r.height>r.width*1.15);}};update();const observer=new ResizeObserver(update);if(stage.current)observer.observe(stage.current);window.addEventListener('resize',update);return()=>{observer.disconnect();window.removeEventListener('resize',update);};},[visible,half]);
 
  const displayWidth=portrait?height:width,displayHeight=portrait?width:height;
  const items=board.items as Item[];
@@ -253,17 +255,19 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
     </div>
    </div>
   </div>
+  <aside className="tb-tray tb-tray-ours" aria-label={tr('Our team')}>
+   <section className="tb-team tb-team-ours">
+    <h3><i style={{background:HOME}}/>{tr('Our team')}</h3>
+    <button className="tb-load" disabled={disabled||!canLoadXI} title={canLoadXI?tr('Put the Line Up XI on the board'):temporary?tr('Choose a Line Up first'):tr('Load Line Up plans first')} onClick={loadXI}><RefreshCw size={14}/><span>{tr('Load current XI')}</span></button>
+    {bench.length>0&&<div className="tb-bench" role="list" aria-label={tr('Not on the board')}>{bench.map(p=><button key={p.id} role="listitem" className="tb-bench-player" disabled={disabled} title={`${p.name} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('home',e,p.id)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('home',{x:300,y:320},p.id)))setTool('select');}}>{playerChip(p,24)}<span>{shortName(p.name)}</span><small>{p.positionCode??''}</small></button>)}</div>}
+   </section>
+  </aside>
   <aside className="tb-tray" aria-label={tr('Drag onto the pitch')}>
    <div className="tb-tray-top">
     {!library&&<input className="tb-name tb-sr" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>}
    </div>
    <div className="tb-status" data-quiet={!(message||library?.loading||library?.busy||disabled||half)||undefined} title={`${board.items.filter(i=>i.kind==='player').length} ${tr('players')} · ${tr('Board edits do not change Line Up')}`}><div className="tb-mode tb-sr" aria-live="polite">{hint}</div>{(message||library?.loading||library?.busy||disabled||half)&&<p className="tb-feedback" aria-live="polite">{library?.loading?tr('Loading board…'):library?.busy?tr('Working…'):disabled?tr('Read only'):message}{half?' · '+tr('Right half hidden, not deleted'):''}</p>}</div>
    <div className="tb-objects" role="toolbar" aria-label={tr('Drag onto the pitch')}>{dockButton('home','● Our player','Our player')}{dockButton('opponent','● Opponent','Opponent')}{dockButton('ball','⚽ Ball','Ball')}{dockButton('cone','▲ Cone','Cone')}</div>
-   <section className="tb-team">
-    <h3><i style={{background:HOME}}/>{tr('Our team')}</h3>
-    <button className="tb-load" disabled={disabled||!canLoadXI} title={canLoadXI?tr('Put the Line Up XI on the board'):temporary?tr('Choose a Line Up first'):tr('Load Line Up plans first')} onClick={loadXI}><RefreshCw size={14}/><span>{tr('Load current XI')}</span></button>
-    {bench.length>0&&<div className="tb-bench" role="list" aria-label={tr('Not on the board')}>{bench.map(p=><button key={p.id} role="listitem" className="tb-bench-player" disabled={disabled} title={`${p.name} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('home',e,p.id)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('home',{x:300,y:320},p.id)))setTool('select');}}>{playerChip(p,24)}<span>{shortName(p.name)}</span><small>{p.positionCode??''}</small></button>)}</div>}
-   </section>
    <section className="tb-team">
     <h3><i style={{background:AWAY}}/>{opponentXI?teamTr(opponentXI.opponent):tr('Opponent')}</h3>
     {opponentXI&&<button className="tb-load" disabled={disabled} onClick={loadOpponent} title={tr('{team}: starting XI from their latest match ({date})',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})})}><Users size={14}/><span>{tr('Load opponent XI')}</span></button>}

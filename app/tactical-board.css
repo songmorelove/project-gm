@@ -159,3 +159,18 @@
 .gm-tactical-board .tb-rail .tb-icon{color:#e5f1ea}
 .gm-tactical-board .tb-rail .tb-icon[aria-pressed=true]{color:var(--tb-accent)}
 .gm-tactical-board .tb-rail .tb-anim-head>span{color:#b9d3c4}
+
+/* ---- v5.1 (19 Oct, Film: too much empty grass): the pitch is as tall as the board allows and sits in the middle;
+   our team (load XI + substitutes) fills the space on the left, pieces and the opponent on the right. ---- */
+@media(min-width:761px){
+ .tb-stage{grid-template-columns:minmax(190px,1fr) var(--pw,minmax(0,2fr)) minmax(190px,1fr)!important;background:#0f2a1c}
+ .tb-stage>svg{grid-column:2!important;grid-row:2;background:transparent!important}
+ .tb-stage>.tb-tray-ours{grid-column:1!important;grid-row:2}
+ .tb-stage>.tb-tray:not(.tb-tray-ours){grid-column:3!important;grid-row:2}
+ .tb-stage>.tb-tray{width:auto!important;max-width:320px;justify-self:stretch}
+ .tb-stage>.tb-tray-ours{justify-self:end;width:100%!important}
+ .tb-tray-ours>.tb-team{flex:1 1 auto!important;min-height:0}
+ .tb-tray-ours .tb-bench{flex:1 1 0}
+ .tb-empty,.tb-inspector{left:50%!important}
+ .tb-inspector{max-width:var(--pw,60%)!important}
+}
