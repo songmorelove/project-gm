@@ -54,6 +54,15 @@ function useBoardState({squad,places,positions,formation,name,source=null}:Tacti
  const [initial]=useState(()=>JSON.stringify({...board,half}));
  return {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,frame,setFrame,initial};
 }
+/** A classic football (white panels, black centre pentagon and five edge patches), drawn at any size. */
+function Football({cx,cy,r}:{cx:number;cy:number;r:number}){
+ const pt=(deg:number,d:number)=>`${(cx+Math.cos(deg*Math.PI/180)*d).toFixed(2)} ${(cy+Math.sin(deg*Math.PI/180)*d).toFixed(2)}`;
+ const ks=[0,1,2,3,4],a=(k:number,off=0)=>-90+k*72+off;
+ const centre='M'+ks.map(k=>pt(a(k),r*.4)).join('L')+'Z';
+ const patches=ks.map(k=>'M'+[pt(a(k,36-15),r*.8),pt(a(k,36),r*.68),pt(a(k,36+15),r*.8),pt(a(k,36+11),r*.97),pt(a(k,36-11),r*.97)].join('L')+'Z').join('');
+ const seams=ks.map(k=>'M'+pt(a(k),r*.4)+'L'+pt(a(k,0),r*.62)+'M'+pt(a(k,36),r*.68)+'L'+pt(a(k,36),r*.5)).join('');
+ return <g aria-hidden="true"><circle cx={cx} cy={cy} r={r} fill="#fff" stroke="#1b2b23" strokeWidth={Math.max(1.2,r*.12)}/><path d={seams} stroke="#1b2b23" strokeWidth={Math.max(.8,r*.07)} fill="none"/><path d={centre+patches} fill="#1b2b23"/></g>;
+}
 export function TacticalBoard(props:TacticalBoardProps){
  return props.temporary?<TemporaryTacticalBoard {...props}/>:<PersistentTacticalBoard {...props}/>;
 }
@@ -185,7 +194,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  }
  const nextOpponent=firstFree(items.filter(i=>i.kind==='opponent').map(i=>i.number??Number(i.label)).filter(Number.isFinite));
  const nextHome=firstFree(items.filter(i=>i.kind==='player'&&typeof i.number==='number').map(i=>i.number!));
- const chip=(kind:Place,size=34)=>kind==='ball'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="#fff" stroke="#1b2b23" strokeWidth="2"/><path d="M20 13l6 4-2 7h-8l-2-7z" fill="#1b2b23"/></svg>:kind==='cone'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8l11 22H9z" fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></svg>:<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill={kind==='home'?HOME:AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{kind==='home'?nextHome:nextOpponent}</text></svg>;
+ const chip=(kind:Place,size=34)=>kind==='ball'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><Football cx={20} cy={20} r={14}/></svg>:kind==='cone'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8l11 22H9z" fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></svg>:<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill={kind==='home'?HOME:AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{kind==='home'?nextHome:nextOpponent}</text></svg>;
  const onBoard=new Set(items.filter(i=>i.kind==='player').map(i=>i.id));
  const bench=squad.filter(p=>!onBoard.has(p.id));
  const playerChip=(p:SquadPlayer,size=30)=><svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill={HOME} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{p.shirtNumber??''}</text></svg>;
@@ -193,7 +202,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  const fullScreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.current?.requestFullscreen();}catch{setMessage(tr('Full screen is not supported in this browser.'));}};
  const dockButton=(kind:Place,label:string,text:string)=><button key={kind} className="tb-chip" disabled={disabled} aria-label={label} aria-pressed={tool===kind} title={`${tr(text)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown(kind,e)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;setTool(kind);setSelected(null);}}>{chip(kind,28)}<span>{tr(text)}</span></button>;
  const hint=playT!==null?(recording?tr('Recording video…'):tr('Playing')+` · ${tr('Frame')} ${Math.min(frameCount,Math.floor(playT)+1)}/${frameCount}`):frame>0&&tool==='select'?tr('Frame {n}: drag players to where they move.',{n:frame+1}):tool==='select'?tr('Drag to move · double-click to edit · Delete removes'):LINES.includes(tool as Kind)||tool==='zone'?tr('Drag on the pitch to draw'):tool==='text'?tr('Click the pitch to add a note'):tr('Click the pitch to place');
- return <section ref={root} hidden={!visible} className="gm-tactical-board" style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="full-pitch-v4" aria-label="Tactical Board">
+ return <section ref={root} hidden={!visible} className="gm-tactical-board" style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="top-toolbar-v5" aria-label="Tactical Board">
 {confirmation.dialog}
  {library&&<header className="tb-libbar">
   <input className="tb-name" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>
@@ -214,40 +223,25 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
 {LINES.includes(i.kind)?<><line x1={i.x} y1={i.y} x2={i.x2} y2={i.y2} stroke="transparent" strokeWidth="22"/>{i.kind==='dribble'?<path d={wave(i.x,i.y,i.x2??i.x,i.y2??i.y)} fill="none" stroke={c} strokeWidth="3.5" strokeLinejoin="round" markerEnd={`url(#tb-arrow-${i.color??'white'})`}/>:<line x1={i.x} y1={i.y} x2={i.x2} y2={i.y2} stroke={c} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={i.kind==='pass'?'10 8':undefined} markerEnd={`url(#tb-arrow-${i.color??'white'})`}/>}</>
 :i.kind==='zone'?<rect x={Math.min(i.x,i.x2??i.x)} y={Math.min(i.y,i.y2??i.y)} width={Math.abs((i.x2??i.x)-i.x)} height={Math.abs((i.y2??i.y)-i.y)} rx="8" fill={c+'30'} stroke={c} strokeWidth="2" strokeDasharray="8 6"/>
 :i.kind==='text'?<text textAnchor={portrait&&i.x>displayWidth/2?'end':'start'} x={i.x} y={i.y} fill={c} fontSize="22" fontWeight="700">{i.label}</text>
-:i.kind==='ball'?<><circle cx={i.x} cy={i.y} r="12" fill="#fff" stroke="#1b2b23" strokeWidth="2"/><path d={`M${i.x} ${i.y-6}l5.5 4-2 6.5h-7l-2-6.5z`} fill="#1b2b23"/></>
+:i.kind==='ball'?<><circle cx={i.x} cy={i.y} r="16" fill="transparent"/><Football cx={i.x} cy={i.y} r={12}/></>
 :i.kind==='cone'?<><circle cx={i.x} cy={i.y} r="16" fill="transparent"/><path d={`M${i.x} ${i.y-13}L${i.x+11} ${i.y+9}H${i.x-11}Z`} fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></>
 :<><circle cx={i.x} cy={i.y} r="22" fill={i.kind==='opponent'?AWAY:HOME} stroke="white" strokeWidth="3"/><text x={i.x} y={i.y+7} textAnchor="middle" fill="white" fontSize={i.kind==='player'&&i.number===undefined?15:19} fontWeight="700">{i.kind==='player'?(i.number??i.label.split(' ').map(w=>w[0]).slice(0,2).join('')):(i.number??i.label)}</text>{(i.kind==='player'||i.number!==undefined)&&i.label&&<><rect x={i.x-50} y={i.y+26} width="100" height="25" rx="6" fill="#0c2619e6"/><text x={i.x} y={i.y+44} textAnchor="middle" fill="white" fontSize="16" fontWeight="600">{shortName(i.label)}</text><title>{i.label}</title></>}</>}
  {selected===i.id&&tool==='select'&&(DRAWN.includes(i.kind)?<g data-selection="true"><circle data-endpoint="start" cx={i.x} cy={i.y} r="10" fill="#fff" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/><circle data-endpoint="end" cx={i.x2} cy={i.y2} r="10" fill="#fde68a" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/></g>:<circle data-selection="true" cx={i.x} cy={i.y} r="28" fill="none" stroke="#fde68a" strokeWidth="3" pointerEvents="none"/>)}</g>;})}
   </svg>
   <div className="tb-rail" role="toolbar" aria-label="Board tools">
-   {tools.map(([id,label,text,key])=>{const Icon=toolIcons[id];return <button key={id} disabled={disabled} aria-label={label} title={`${tr(text)} (${key})`} aria-pressed={tool===id} onClick={()=>{setTool(id);setSelected(null);}}><Icon size={18} aria-hidden="true"/></button>;})}
+   {tools.map(([id,label,text,key])=>{const Icon=toolIcons[id];return <button key={id} disabled={disabled} aria-label={label} title={`${tr(text)} (${key})`} aria-pressed={tool===id} onClick={()=>{setTool(id);setSelected(null);}}><Icon size={18} aria-hidden="true"/><span className="tb-tool-label" aria-hidden="true">{tr(text)}</span></button>;})}
    <hr/>
    <div className="tb-colours" role="radiogroup" aria-label={tr('Line colour')}>{(Object.keys(COLOURS) as Colour[]).map(c=><button key={c} role="radio" aria-checked={colour===c} aria-label={tr(colourNames[c])} title={tr(colourNames[c])} disabled={disabled} onClick={()=>pickColour(c)}><i style={{background:COLOURS[c]}}/></button>)}</div>
    <hr/>
    <button disabled={disabled||!past.length} onClick={undo} aria-label="↶ Undo" title={tr('Undo')+' (Ctrl+Z)'}><Undo2 size={18} aria-hidden="true"/></button>
    <button disabled={disabled||!future.length} onClick={redo} aria-label="↷ Redo" title={tr('Redo')+' (Ctrl+Y)'}><Redo2 size={18} aria-hidden="true"/></button>
    <button disabled={disabled||!selected} onClick={remove} aria-label={tr('Delete selected')} title={tr('Delete selected')+' (Delete)'}><Trash2 size={17} aria-hidden="true"/></button>
-  </div>
-  <aside className="tb-tray" aria-label={tr('Drag onto the pitch')}>
-   <div className="tb-tray-top">
-    {!library&&<input className="tb-name tb-sr" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>}
-    <div className="tb-tray-tools">
+   <span className="tb-rail-gap" aria-hidden="true"/>
+    <div className="tb-tray-tools tb-top-view">
      <select disabled={disabled} aria-label="Pitch view" value={half?'half':'full'} onChange={e=>setHalf(e.target.value==='half')}><option value="full">{tr('Full pitch')}</option><option value="half">{tr('Left half pitch')}</option></select>
      <button className="tb-icon" onClick={fullScreen} title={tr('Full screen')} aria-label={tr('Full screen')}><Maximize2 size={16}/><span className="tb-sr">{tr('Full screen')}</span></button>
     </div>
-   </div>
-   <div className="tb-status" title={`${board.items.filter(i=>i.kind==='player').length} ${tr('players')} · ${tr('Board edits do not change Line Up')}`}><div className="tb-mode" aria-live="polite" title={hint}>{hint}</div>{(message||library?.loading||library?.busy||disabled||half)&&<p className="tb-feedback" aria-live="polite">{library?.loading?tr('Loading board…'):library?.busy?tr('Working…'):disabled?tr('Read only'):message}{half?' · '+tr('Right half hidden, not deleted'):''}</p>}</div>
-   <div className="tb-objects" role="toolbar" aria-label={tr('Drag onto the pitch')}>{dockButton('home','● Our player','Our player')}{dockButton('opponent','● Opponent','Opponent')}{dockButton('ball','⚽ Ball','Ball')}{dockButton('cone','▲ Cone','Cone')}</div>
-   <section className="tb-team">
-    <h3><i style={{background:HOME}}/>{tr('Our team')}</h3>
-    <button className="tb-load" disabled={disabled||!canLoadXI} title={canLoadXI?tr('Put the Line Up XI on the board'):temporary?tr('Choose a Line Up first'):tr('Load Line Up plans first')} onClick={loadXI}><RefreshCw size={14}/><span>{tr('Load current XI')}</span></button>
-    {bench.length>0&&<div className="tb-bench" role="list" aria-label={tr('Not on the board')}>{bench.map(p=><button key={p.id} role="listitem" className="tb-bench-player" disabled={disabled} title={`${p.name} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('home',e,p.id)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('home',{x:300,y:320},p.id)))setTool('select');}}>{playerChip(p,24)}<span>{shortName(p.name)}</span><small>{p.positionCode??''}</small></button>)}</div>}
-   </section>
-   <section className="tb-team">
-    <h3><i style={{background:AWAY}}/>{opponentXI?teamTr(opponentXI.opponent):tr('Opponent')}</h3>
-    {opponentXI&&<button className="tb-load" disabled={disabled} onClick={loadOpponent} title={tr('{team}: starting XI from their latest match ({date})',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})})}><Users size={14}/><span>{tr('Load opponent XI')}</span></button>}
-   </section>
-   <div className="tb-anim" role="group" aria-label={tr('Animation')}>
+   <div className="tb-anim tb-top-anim" role="group" aria-label={tr('Animation')}>
     <div className="tb-anim-head"><span>{tr('Frames')}</span><div className="tb-frames">{Array.from({length:frameCount},(_,k)=><button key={k} aria-label={`${tr('Frame')} ${k+1}`} aria-pressed={playT===null?frame===k:Math.min(frameCount-1,Math.floor(playT))===k} disabled={recording} onClick={()=>{stopPlay();setFrame(k);setSelected(null);}}>{k+1}</button>)}</div><select aria-label={tr('Speed')} value={speed} disabled={recording} onChange={e=>setSpeed(Number(e.target.value))}><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option></select></div>
     <div className="tb-anim-row">
      <button className="tb-icon" aria-label={tr('Add frame')} title={tr('Add frame: copy this moment, then move players')} disabled={disabled||frames.length>=30||recording} onClick={addFrame}><Plus size={16}/></button>
@@ -258,6 +252,22 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
      <button className="tb-icon tb-video" disabled={frameCount<2||recording||playT!==null} title={tr('Play once and save it as a video')} onClick={()=>startPlay(true)}><Video size={15}/><span className="tb-sr">{recording?tr('Recording…'):tr('Save video')}</span></button>
     </div>
    </div>
+  </div>
+  <aside className="tb-tray" aria-label={tr('Drag onto the pitch')}>
+   <div className="tb-tray-top">
+    {!library&&<input className="tb-name tb-sr" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>}
+   </div>
+   <div className="tb-status" data-quiet={!(message||library?.loading||library?.busy||disabled||half)||undefined} title={`${board.items.filter(i=>i.kind==='player').length} ${tr('players')} · ${tr('Board edits do not change Line Up')}`}><div className="tb-mode tb-sr" aria-live="polite">{hint}</div>{(message||library?.loading||library?.busy||disabled||half)&&<p className="tb-feedback" aria-live="polite">{library?.loading?tr('Loading board…'):library?.busy?tr('Working…'):disabled?tr('Read only'):message}{half?' · '+tr('Right half hidden, not deleted'):''}</p>}</div>
+   <div className="tb-objects" role="toolbar" aria-label={tr('Drag onto the pitch')}>{dockButton('home','● Our player','Our player')}{dockButton('opponent','● Opponent','Opponent')}{dockButton('ball','⚽ Ball','Ball')}{dockButton('cone','▲ Cone','Cone')}</div>
+   <section className="tb-team">
+    <h3><i style={{background:HOME}}/>{tr('Our team')}</h3>
+    <button className="tb-load" disabled={disabled||!canLoadXI} title={canLoadXI?tr('Put the Line Up XI on the board'):temporary?tr('Choose a Line Up first'):tr('Load Line Up plans first')} onClick={loadXI}><RefreshCw size={14}/><span>{tr('Load current XI')}</span></button>
+    {bench.length>0&&<div className="tb-bench" role="list" aria-label={tr('Not on the board')}>{bench.map(p=><button key={p.id} role="listitem" className="tb-bench-player" disabled={disabled} title={`${p.name} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('home',e,p.id)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('home',{x:300,y:320},p.id)))setTool('select');}}>{playerChip(p,24)}<span>{shortName(p.name)}</span><small>{p.positionCode??''}</small></button>)}</div>}
+   </section>
+   <section className="tb-team">
+    <h3><i style={{background:AWAY}}/>{opponentXI?teamTr(opponentXI.opponent):tr('Opponent')}</h3>
+    {opponentXI&&<button className="tb-load" disabled={disabled} onClick={loadOpponent} title={tr('{team}: starting XI from their latest match ({date})',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})})}><Users size={14}/><span>{tr('Load opponent XI')}</span></button>}
+   </section>
   </aside>
   {!library?.loading&&!board.items.some(i=>i.kind==='player')&&<div className="tb-empty">{disabled?tr('No XI on this board.'):tr('Drag players from the panel on the right, or use “Load current XI”.')}</div>}
   {current&&tool==='select'&&<div className="tb-inspector"><strong>{current.kind==='player'?(current.label||`#${current.number??''}`):tr(current.kind==='arrow'?'Run':current.kind==='pass'?'Pass':current.kind==='dribble'?'Dribble':current.kind==='zone'?'Zone':current.kind==='text'?'Text':current.kind==='opponent'?'Opponent':current.kind==='cone'?'Cone':'Ball')}</strong>

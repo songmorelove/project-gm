@@ -168,6 +168,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Substitutes / Not selected with status, last 5, apps, minutes, goals, yellow cards (official numbers; squad players not
   on the match sheet are added as separate "Not selected" options). 18 formations (was 6). Coaches drag a player to open
   grass to set his own standing position (reset button; formation change resets); the board loads those positions.
+- 19 Oct (night) — **Tactical Board v5, design A** (Film chose A): one toolbar across the top (tools with labels on wide
+  screens, colours, undo/redo/delete, pitch view, full screen, frames, speed, play, loop, save image/video); the pitch
+  fills the space below on a grass surround (no dark side gaps); one slim panel on the right (pieces, our team with
+  Load current XI and the substitutes, opponent with Load opponent XI). Messages show only when there is one. New
+  football icon (white with black pentagons) on the pitch and in the panel.
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).

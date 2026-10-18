@@ -121,3 +121,41 @@
 @media(prefers-reduced-motion:reduce){.tb-rail>button{transition:none}}
 
 .tactic-view-tabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;border-bottom:1px solid #d5deea;padding-bottom:6px;flex-wrap:wrap}.tactic-view-tabs button{padding:8px 14px;border:0;border-radius:7px;font:inherit;font-size:13px;font-weight:600;background:transparent;color:#53667c}.tactic-view-tabs button[aria-current=page]{background:#971334;color:white}
+
+/* ---- Tactical Board v5 (19 Oct, Film chose design A): one toolbar across the top (tools, colours, undo, pitch view,
+   frames, play, save, full screen), the pitch fills the space below, one slim panel on the right. ---- */
+.tb-stage{--tray:210px;display:grid;grid-template-columns:minmax(0,1fr) var(--tray);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px;background:#0f2a1c}
+.tb-stage>svg{position:static!important;grid-column:1;grid-row:2;width:100%!important;height:100%!important;min-height:0;background:#2a7349;border-radius:10px}
+.tb-rail{position:static!important;transform:none!important;grid-column:1/-1;grid-row:1;width:auto!important;max-height:none!important;flex-direction:row!important;align-items:center;flex-wrap:nowrap;gap:3px!important;padding:5px 8px!important;border-radius:11px!important;overflow-x:auto;overflow-y:hidden;box-shadow:none!important;background:#173826!important}
+.tb-rail>button{width:auto!important;min-width:34px;height:32px!important;padding:0 8px!important;display:inline-flex!important;align-items:center;gap:5px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tb-tool-label{display:none}
+@media(min-width:1180px){.tb-tool-label{display:inline}}
+.tb-rail hr{flex:none;width:1px!important;height:22px;border:0!important;border-left:1px solid var(--tb-glass-line)!important;margin:0 4px!important}
+.tb-rail .tb-colours{flex-direction:row;gap:2px}
+.tb-rail .tb-colours button{width:26px;height:30px}
+.tb-rail-gap{flex:1 1 auto;min-width:6px}
+.tb-top-view{display:flex;align-items:center;gap:4px;flex:none}
+.gm-tactical-board .tb-top-view select{height:30px;padding:0 6px;border:1px solid var(--tb-glass-line);border-radius:8px;background:#0f2a1c;color:#fff;font-size:12px;font-weight:600}
+.tb-top-anim{flex:none;flex-direction:row!important;align-items:center;gap:6px!important;padding:0 0 0 8px!important;margin-left:4px;border-top:0!important;border-left:1px solid var(--tb-glass-line)}
+.tb-top-anim .tb-anim-head,.tb-top-anim .tb-anim-row{display:flex;align-items:center;gap:4px}
+.gm-tactical-board .tb-top-anim .tb-anim-head select{flex:none;width:54px;margin:0;height:30px!important;border:1px solid var(--tb-glass-line);border-radius:8px;background:#0f2a1c;color:#fff;font-size:12px}
+.tb-top-anim .tb-play{flex:none;width:auto;min-width:44px;padding:0 10px;height:30px}
+.tb-top-anim .tb-frames{max-width:200px}
+.tb-tray{position:static!important;grid-column:2;grid-row:2;width:auto!important;min-height:0;top:auto;right:auto;bottom:auto;box-shadow:none!important;background:#173826!important;border-radius:11px!important}
+.tb-status[data-quiet]{display:none}
+.tb-objects .tb-chip{height:38px!important}
+.tb-empty{left:calc((100% - var(--tray)) / 2)!important;top:calc(50% + 20px)!important}
+.tb-inspector{left:calc((100% - var(--tray)) / 2)!important;max-width:calc(100% - var(--tray) - 40px)!important}
+@media(min-width:1500px){.tb-stage{--tray:230px}}
+@media(max-width:760px){
+ .tb-stage{display:flex!important;flex-direction:column;padding:0;background:none}
+ .tb-rail{flex-wrap:wrap!important;justify-content:center;overflow:visible}
+ .tb-rail-gap{flex-basis:100%;height:0}
+ .tb-top-anim{border-left:0;padding:0!important;margin:0}
+ .tb-stage>svg{height:auto!important}
+ .tb-empty,.tb-inspector{left:50%!important}
+}
+.gm-tactical-board .tb-rail{color:#e5f1ea}
+.gm-tactical-board .tb-rail .tb-icon{color:#e5f1ea}
+.gm-tactical-board .tb-rail .tb-icon[aria-pressed=true]{color:var(--tb-accent)}
+.gm-tactical-board .tb-rail .tb-anim-head>span{color:#b9d3c4}
