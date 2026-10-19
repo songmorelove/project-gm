@@ -55,14 +55,15 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
 }
 
 /** Opponent card watch for their next league match (official reports; card rules not yet confirmed for 2026/27). */
-function CardWatch({club,season}:{club:string;season:string}){
- const league=leagueOf(club);
- const w=useMemo(()=>league?clubDiscipline(club,league,kindOfLeague(league),archivedMatchReports,season):null,[club,league,season]);
+function CardWatch({club,season,tournament}:{club:string;season:string;tournament?:number|null}){
+ // The fixture's own competition when there is one (cards count within a competition); else the club's league.
+ const comp=(tournament?competitionById(tournament):null)??leagueOf(club);
+ const w=useMemo(()=>comp?clubDiscipline(club,comp,kindOfLeague(comp),archivedMatchReports,season):null,[club,comp,season]);
  if(!w)return null;
  const name=(p:{number:number;name:string;nameTh:string|null})=>`#${p.number} ${personTr(p.name,p.nameTh).split(' ')[0]}`;
- return <div className="or-cardwatch" title={tr('Next league match · counted from official match reports · card rules not yet confirmed for 2026/27')}>
+ return <div className="or-cardwatch" title={tr('This match’s competition · counted from official match reports · card rules not yet confirmed for 2026/27')}>
   <p><b>{tr('Suspended')}</b> {w.suspended.length?w.suspended.map(p=>`${name(p)} (${p.reason==='red'?tr('red card'):tr('{n} yellows',{n:p.yellows})})`).join(', '):tr('None')}</p>
-  <p><b>{tr('One card from a ban')}</b> {w.atRisk.length?w.atRisk.map(name).join(', '):tr('None')}</p>
+  {w.yellowRule?<p><b>{tr('One card from a ban')}</b> {w.atRisk.length?w.atRisk.map(name).join(', '):tr('None')}</p>:<p>{tr('Sending-offs only · this competition’s yellow-card rule is not recorded')}</p>}
  </div>;
 }
 
@@ -131,7 +132,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
      <article className="or-card or-side-card"><header><h2>{tr('Side by side')}</h2><span>{tr('League this season')}</span></header>
       <TaleOfTheTape mainClub={mainClub} opponent={opponent}/>
       {(()=>{const c=headCoachOf(opponent);return c?<p className="or-coach">{tr('Head coach')}: <b>{c.name}</b></p>:null})()}
-      <CardWatch club={opponent} season={season}/>
+      <CardWatch club={opponent} season={season} tournament={fixture?.tournament??null}/>
       <div className="or-side-links"><button className="or-link" type="button" onClick={()=>{setLineupSelection(null);change({panel:'lineups'});}}>{tr('View latest lineup')} <ArrowRight size={14}/></button><button className="or-link" type="button" onClick={()=>change({panel:'players'})}>{tr('Explore their players')}{players&&<small> · {players.length}</small>} <ArrowRight size={14}/></button></div>
      </article>
     </div>

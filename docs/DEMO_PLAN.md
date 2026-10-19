@@ -274,3 +274,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Other leagues and cups get no zones or card watch until their rules are added.
 - 19 Oct (late) — Squad: Player cards view removed (Film: not useful); the table is the only view on every screen.
 - 20 Oct (00:30) — Coach walk-through at 1280×590 (EN + TH, 23 screens, no page scroll, no console errors). Fixed: home links now say Match results / Match calendar and the result card opens our latest match report; team page back button says League & Stats; cup competitions show results by round across the table area with the top scorers beside it; short zone legend (Champion · Promoted · Play-off · Relegated, caveat as a tooltip); Thai weekday names in the calendar; next matches shown above the match details in the calendar panel; Thai club names no longer break mid-word in the scoreboard; upcoming matches in Match results show the kick-off once.
+- 20 Oct (01:30) — **Squad → Our team** (Film approved after the coach walk-through; site stays read-only, so no
+  saved line-ups yet). New `application/team-analysis.ts` + `app/team-analysis-view.tsx` (tab on the Squad page,
+  `/?squadTab=analysis#squad`): league record with home/away, conceded after 75′; three takeaways (biggest weakness by
+  period and points lost after 75′; goals before/after the first substitution; strongest scoring period); goals by
+  period; late goals that changed results (score at 75′ → full time, points ±); availability (next-match card watch,
+  one yellow from a ban, regulars missing from the latest matchday sheets — reason not in the data); league minutes by
+  position with a "one player" flag; a line on what the official data does not contain. Card watch now follows the
+  next fixture's own competition (cups without a recorded yellow rule count sending-offs only). Home has a
+  "Team watch" card (late goals, card risks, only one goalkeeper used) linking to Our team. Police Tero today:
+  8 of 10 goals conceded after 75′ (−4 points), 8 conceded after the first change vs 2 before, only #18 has played in goal.

@@ -11,6 +11,11 @@ import {displayLocale} from '@/application/display-locale.mjs';
 import {usePublicFootballContext,PublicContextUnavailable} from './public-football-context';
 import {useI18n} from './i18n';
 import {countdownLabel,daysUntil} from './opposition-briefing';
+import {getTeamPlayers} from '@/application/team-players';
+import {archivedMatchReports} from '@/application/match-report';
+import {teamAnalysis} from '@/application/team-analysis';
+import {clubDiscipline,nextMatchDiscipline} from '@/application/discipline';
+import {competitions} from '@/application/football-store';
 import './home-portal.css';
 
 type LineupReport={tournament:number;date:string;home:string;away:string;homeScore:number;awayScore:number;
@@ -78,6 +83,22 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
   const body=r?.eventsAvailable?[ours.length?t('Ours: {g}',{g:ours.join(', ')}):null,them.length?t('Theirs: {g}',{g:them.join(', ')}):null,t('Line-up and events read from the official report')].filter(Boolean).join(' · '):r?t('Line-up read from the official starting list'):t('Waiting for the official match report');
   items.push({key:'result',kind:'result',tag:t('Result'),when:date(last.date!),title:`${teamName(last.home)} ${last.homeScore}–${last.awayScore} ${teamName(last.away)}`,body,action:t('Match report'),href:'/?matchday=reports#fixtures',fresh:recent(last.date)});
  }
+ // Team watch: what the coach should know before picking the team (all counted from official data).
+ {const league=leagueOf(club),players=getTeamPlayers(club);
+  if(league&&players){
+   const season=seasonData().seasonLabel??'';
+   const a=teamAnalysis(club,league,archivedMatchReports,season,players);
+   const next=nextMatchDiscipline(club,competitions(),competitionKind,archivedMatchReports,season,today);
+   const lw=clubDiscipline(club,league,competitionKind(league),archivedMatchReports,season);
+   const lost=-a.lateSwings.reduce((t,x)=>t+Math.min(0,x.pointsChange),0);
+   const notes:string[]=[];
+   for(const p of next?.suspended??[])notes.push(t('#{n} {name} suspended for the next match',{n:p.number,name:personName(p.name,p.nameTh)}));
+   for(const p of (next?.yellowRule?next.atRisk:lw?.atRisk)??[])notes.push(t('#{n} {name}: one more yellow = ban',{n:p.number,name:personName(p.name,p.nameTh)}));
+   const gk=a.depth.find(g=>g.position==='GK');
+   if(gk&&gk.used===1&&gk.registered>1)notes.push(t('Only one goalkeeper has played ({r} registered)',{r:gk.registered}));
+   const title=a.totalConceded&&a.lateConceded*2>a.totalConceded?t('{c} of {t} goals conceded after the 75th minute',{c:a.lateConceded,t:a.totalConceded})+(lost?' · '+t('{n} points lost late',{n:lost}):''):notes.length?t('Before you pick the team'):'';
+   if(title)items.push({key:'team',kind:'check',tag:t('Team watch'),when:t('This season'),title,body:notes.join(' · ')||t('No availability flags from the official data.'),action:t('Our team'),href:'/?squadTab=analysis#squad',fresh:true});
+  }}
  const soon=upcoming.filter(m=>(daysUntil(m.date)??99)<=21);
  if(soon.length>1){
   const span=daysUntil(soon[soon.length-1].date)!-(daysUntil(soon[0].date)??0)+1;

@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {getTeamPlayers,squadGlance} from '../application/team-players';
 import {seasonData,leagueOf,competitionShort} from '../application/football-store';
 import {TeamPlayers} from './team-players';
+import {TeamAnalysisView} from './team-analysis-view';
 import {PublicContextUnavailable} from './public-football-context';
 import './team-overview.css';
 import {useI18n} from './i18n';
@@ -26,12 +27,16 @@ export function PublicSquad({club,season}:{club:string;season:string}){
 if(matchMedia('(min-width: 761px) and (min-height: 480px)').matches){setHeight(0);return;}
 const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeight(room>=700&&matchMedia('(min-width: 1101px)').matches?room:undefined);};measure();const observer=new ResizeObserver(measure);observer.observe(element);addEventListener('resize',measure);return()=>{observer.disconnect();removeEventListener('resize',measure)};},[]);
  const players=seasonData().seasonLabel===season?getTeamPlayers(club):null;
+ // Players | Our team (?squadTab=analysis), kept in the URL so Home can link straight to the analysis.
+ const [tab,setTab]=useState<'players'|'analysis'>('players');
+ useEffect(()=>{const read=()=>setTab(new URLSearchParams(location.search).get('squadTab')==='analysis'?'analysis':'players');read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read);},[]);
+ const choose=(next:'players'|'analysis')=>{setTab(next);const u=new URL(location.href);if(next==='analysis')u.searchParams.set('squadTab','analysis');else u.searchParams.delete('squadTab');history.pushState(history.state,'',u);};
  const league=leagueOf(club);
  const {t,teamName}=useI18n();
  const leagueName=league?t(competitionShort(league)):null;
  return <section ref={page} className="gm-public-squad" data-flow={height===undefined?'page':'fit'} style={height?{height}:undefined} aria-label={`${club} squad`}>
-  <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p></header>
-  {players&&<Glance players={players}/>}
-  {players?<TeamPlayers key={club+':'+season} players={players} club={club} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}
+  <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p>{players&&<nav className="sq-tabs" aria-label={t('Squad sections')}><button type="button" aria-pressed={tab==='players'} onClick={()=>choose('players')}>{t('Players')}</button><button type="button" aria-pressed={tab==='analysis'} onClick={()=>choose('analysis')}>{t('Our team')}</button></nav>}</header>
+  {players&&tab==='analysis'?<TeamAnalysisView club={club} season={season} players={players}/>:<>{players&&<Glance players={players}/>}
+  {players?<TeamPlayers key={club+':'+season} players={players} club={club} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}</>}
  </section>;
 }

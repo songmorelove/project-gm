@@ -7,8 +7,8 @@
 import type {SquadPlayer} from '@/application/contracts';
 import {getTeamPlayers,type TeamPlayer} from '@/application/team-players';
 import {recentInvolvement,sheetRow,type Involvement} from '@/application/squad-involvement';
-import {seasonData,leagueOf,competitionKind} from '@/application/football-store';
-import {clubDiscipline} from '@/application/discipline';
+import {seasonData,leagueOf,competitionKind,competitions} from '@/application/football-store';
+import {clubDiscipline,nextMatchDiscipline} from '@/application/discipline';
 import {archivedMatchReports} from '@/application/match-report';
 import {personTr} from './i18n';
 
@@ -48,7 +48,9 @@ export function lineupExtras(club:string,sheet:readonly SquadPlayer[]):{extra:Sq
  }
  const info:Record<string,LineupInfo>={};
  const league=leagueOf(club);
- const watch=league?clubDiscipline(club,league,competitionKind(league),archivedMatchReports,seasonData().seasonLabel??''):null;
+ // Card watch for the club's next fixture, in that fixture's competition (league or cup).
+ const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+ const watch=nextMatchDiscipline(club,competitions(),competitionKind,archivedMatchReports,seasonData().seasonLabel??'',today)??(league?clubDiscipline(club,league,competitionKind(league),archivedMatchReports,seasonData().seasonLabel??''):null);
  const card=(n:number|null):CardStatus|null=>{if(n===null||!watch)return null;
   const s=watch.suspended.find(p=>p.number===n);if(s)return {state:'suspended',yellows:s.yellows,matchesLeft:s.matchesLeft,reason:s.reason,cardDate:s.cardDate};
   const r=watch.atRisk.find(p=>p.number===n);return r?{state:'risk',yellows:r.yellows,matchesLeft:0,reason:null,cardDate:null}:null;};

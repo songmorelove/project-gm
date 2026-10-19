@@ -132,5 +132,5 @@ function CardChip({card}:{card:NonNullable<LineupInfo['card']>}){
 function CardSummary({info}:{info:Record<string,LineupInfo>}){
  const all=Object.values(info).map(i=>i.card).filter(Boolean) as NonNullable<LineupInfo['card']>[];
  const out=all.filter(c=>c.state==='suspended').length,risk=all.filter(c=>c.state==='risk').length;
- return <span className="sel-card-summary" title={tr('Next league match · counted from official match reports · card rules not yet confirmed for 2026/27')}> · {tr('Suspended')} {out} · {tr('One card from a ban')} {risk}</span>;
+ return <span className="sel-card-summary" title={tr('Next match · counted from official match reports of its competition · card rules not yet confirmed for 2026/27')}> · {tr('Suspended')} {out} · {tr('One card from a ban')} {risk}</span>;
 }

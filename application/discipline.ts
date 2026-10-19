@@ -24,7 +24,11 @@ export type DisciplineEntry={number:number;name:string;nameTh:string|null;yellow
  /** League matches still to serve before playing again (0 = available). */ matchesLeft:number;
  reason:'yellow'|'red'|null;cardDate:string|null};
 export type ClubDiscipline={club:string;nextMatch:{date:string|null;opponent:string;home:boolean}|null;
- suspended:DisciplineEntry[];atRisk:DisciplineEntry[];rules:CardRules;reportsRead:number};
+ suspended:DisciplineEntry[];atRisk:DisciplineEntry[];rules:CardRules;reportsRead:number;
+ tournament:number;/** false = this competition's yellow-card rule is not recorded: only sending-offs are counted. */ yellowRule:boolean};
+
+/** Used when a competition's card rules are not recorded: a sending-off still bans at least the next match. */
+const SENDING_OFF_ONLY:CardRules={yellowBans:[],redCardMinimumBan:1,status:'general',sources:[]};
 
 export function leagueRules(kind:string|null|undefined){return kind?rules.leagues[kind]??null:null;}
 
@@ -32,8 +36,7 @@ const key=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
 const order=(m:number|string)=>{const [a,b]=String(m).split('+');return Number(a)+Number(b??0)/100;};
 
 export function clubDiscipline(club:string,league:PublicDataset,kind:string,reports:readonly MatchReport[],season:string):ClubDiscipline|null{
- const cardRules=rules.leagues[kind]?.cards;
- if(!cardRules)return null;
+ const cardRules=rules.leagues[kind]?.cards??SENDING_OFF_ONLY;
  const mine=reports.filter(r=>r.tournament===league.tournament&&r.season===season&&r.eventsAvailable!==false&&(key(r.home)===key(club)||key(r.away)===key(club)))
   .sort((a,b)=>a.date.localeCompare(b.date));
  // The club's finished league matches, in date order: each one after a card serves one match of a ban.
@@ -76,5 +79,13 @@ export function clubDiscipline(club:string,league:PublicDataset,kind:string,repo
   nextMatch:next?{date:next.date,opponent:next.home===club?next.away:next.home,home:next.home===club}:null,
   suspended:out.filter(p=>p.matchesLeft>0).sort((a,b)=>a.number-b.number),
   atRisk:out.filter(p=>p.matchesLeft===0&&atThreshold(p.yellows)).sort((a,b)=>b.yellows-a.yellows||a.number-b.number),
-  rules:cardRules,reportsRead:mine.length};
+  rules:cardRules,reportsRead:mine.length,tournament:league.tournament,yellowRule:cardRules.yellowBans.length>0};
+}
+
+/** Card watch for the club's next fixture in any competition (cards count within that competition). */
+export function nextMatchDiscipline(club:string,datasets:readonly PublicDataset[],kindOf:(d:PublicDataset)=>string,reports:readonly MatchReport[],season:string,today:string){
+ let best:{d:PublicDataset;date:string}|null=null;
+ for(const d of datasets)for(const m of d.matches)
+  if((m.home===club||m.away===club)&&m.homeScore===null&&m.date&&m.date>=today&&m.eventStatus!=='CANCELLED'&&(!best||m.date<best.date))best={d,date:m.date};
+ return best?clubDiscipline(club,best.d,kindOf(best.d),reports,season):null;
 }

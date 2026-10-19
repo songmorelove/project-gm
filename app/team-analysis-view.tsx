@@ -1,0 +1,85 @@
+"use client";
+/**
+ * Squad → Our team: the club's own season from official data (application/team-analysis.ts):
+ * takeaways, goals by period, late goals that changed results, depth by position and availability signals.
+ */
+import {useMemo} from 'react';
+import {TriangleAlert,TrendingDown,TrendingUp,Repeat2,UserX,ShieldAlert} from 'lucide-react';
+import {archivedMatchReports} from '../application/match-report';
+import {teamAnalysis} from '../application/team-analysis';
+import {absentRegulars} from '../application/team-analysis';
+import {recentInvolvement} from '../application/squad-involvement';
+import {clubDiscipline,nextMatchDiscipline} from '../application/discipline';
+import {leagueOf,competitions,competitionKind,competitionById,competitionShort,seasonData} from '../application/football-store';
+import type {TeamPlayer} from '../application/team-players';
+import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
+import {ClubCrest} from './club-crest';
+import {tr,teamTr,personTr} from './i18n';
+import './team-analysis.css';
+
+const POS:Record<string,string>={GK:'Goalkeepers',DF:'Defenders',MF:'Midfielders',FW:'Forwards'};
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+
+export function TeamAnalysisView({club,season,players}:{club:string;season:string;players:TeamPlayer[]}){
+ const league=leagueOf(club);
+ const a=useMemo(()=>league?teamAnalysis(club,league,archivedMatchReports,season,players):null,[club,league,season,players]);
+ const next=useMemo(()=>nextMatchDiscipline(club,competitions(),competitionKind,archivedMatchReports,season,today()),[club,season]);
+ const leagueWatch=useMemo(()=>league?clubDiscipline(club,league,competitionKind(league),archivedMatchReports,season):null,[club,league,season]);
+ const absent=useMemo(()=>{const r=recentInvolvement(club,players,seasonData().lineups??[]);return absentRegulars(r.roles as Record<string,string[]>,players);},[club,players]);
+ if(!a||!league)return <p className="ta-empty">{tr('No league data for this club yet.')}</p>;
+ const lost=a.lateSwings.reduce((t,s)=>t+Math.min(0,s.pointsChange),0),won=a.lateSwings.reduce((t,s)=>t+Math.max(0,s.pointsChange),0);
+ const scored=a.patterns.periods.map(p=>p.scored),conceded=a.patterns.periods.map(p=>p.conceded);
+ const bestScore=scored.indexOf(Math.max(...scored)),worstConcede=conceded.indexOf(Math.max(...conceded));
+ const max=Math.max(1,...scored,...conceded);
+ const byNumber=(n:number)=>players.find(p=>p.shirtNumber===n);
+ const pname=(n:number,fallback:string)=>{const p=byNumber(n);return `#${n} ${p?personTr(p.name,p.nameTh):fallback}`;};
+ const record=(r:typeof a.home)=>`${r.won}-${r.drawn}-${r.lost}`;
+ const nextComp=next?competitionById(next.tournament):null;
+ const takeaways=[
+  a.totalConceded?{kind:'weak',icon:TrendingDown,label:tr('Biggest weakness'),title:tr('{c} of {t} goals conceded in {p}′',{c:conceded[worstConcede],t:a.totalConceded,p:a.patterns.periods[worstConcede].label}),
+   body:lost?tr('Goals after the 75th minute cost {n} points this season.',{n:-lost}):tr('From {m} official match reports.',{m:a.patterns.eventMatches})}:null,
+  a.subs.matches?{kind:'subs',icon:Repeat2,label:tr('After the first change'),title:tr('Conceded {a} after the first substitution, {b} before',{a:a.subs.after.conceded,b:a.subs.before.conceded}),
+   body:tr('Scored {a} after, {b} before · first change usually around {m}′',{a:a.subs.after.scored,b:a.subs.before.scored,m:a.firstSub??'—'})}:null,
+  a.totalScored?{kind:'strong',icon:TrendingUp,label:tr('Strength'),title:tr('Most goals scored: {p}′',{p:a.patterns.periods[bestScore].label}),
+   body:tr('{s} of {t} goals scored · home {h} pts, away {w} pts',{s:scored[bestScore],t:a.totalScored,h:a.home.points,w:a.away.points})}:null,
+ ].filter(Boolean) as {kind:string;icon:typeof TrendingUp;label:string;title:string;body:string}[];
+ return <section className="ta" aria-label={tr('Our team')}>
+  <dl className="ta-kpis">
+   <div><dt>{tr('League record')}</dt><dd>{record({...a.home,won:a.home.won+a.away.won,drawn:a.home.drawn+a.away.drawn,lost:a.home.lost+a.away.lost} as typeof a.home)}<small> {tr('W-D-L')}</small></dd></div>
+   <div><dt>{tr('Home')}</dt><dd>{record(a.home)}<small> · {tr('{n} pts',{n:a.home.points})}</small></dd></div>
+   <div><dt>{tr('Away')}</dt><dd>{record(a.away)}<small> · {tr('{n} pts',{n:a.away.points})}</small></dd></div>
+   <div><dt>{tr('Goals')}</dt><dd>{a.home.goalsFor+a.away.goalsFor}–{a.home.goalsAgainst+a.away.goalsAgainst}</dd></div>
+   <div data-alert={a.lateConceded*2>a.totalConceded||undefined}><dt>{tr('Conceded after 75′')}</dt><dd>{a.lateConceded}<small> / {a.totalConceded}</small></dd></div>
+  </dl>
+  <div className="ta-tks">{takeaways.map(k=><article key={k.kind} data-kind={k.kind}><span className="ta-ic"><k.icon size={15}/></span><div><em>{k.label}</em><b>{k.title}</b><span>{k.body}</span></div></article>)}</div>
+  <div className="ta-grid">
+   <article className="ta-card"><header><h2>{tr('Goals by period')}</h2><span>{tr('From {n} official match reports this season',{n:a.patterns.eventMatches})}</span></header>
+    <p className="ta-legend"><span data-side="for">{tr('Scored')} {a.totalScored}</span><span data-side="against">{tr('Conceded')} {a.totalConceded}</span></p>
+    <ol className="ta-chart" role="img" aria-label={a.patterns.periods.map(p=>`${p.label}′: ${tr('Scored')} ${p.scored}, ${tr('Conceded')} ${p.conceded}`).join('; ')}>
+     {a.patterns.periods.map((p,i)=><li key={p.label} data-hot={i===worstConcede&&p.conceded>0||undefined}><div>{([['for',p.scored],['against',p.conceded]] as const).map(([side,n])=><span key={side} data-side={side} data-zero={n===0||undefined} style={{height:`${n?Math.round(n/max*100):0}%`}}><b>{n}</b></span>)}</div><small>{p.label}′</small></li>)}
+    </ol>
+   </article>
+   <article className="ta-card"><header><h2>{tr('Late goals that changed results')}</h2><span>{tr('Score at 75′ → full time')}</span></header>
+    {a.lateSwings.length?<ol className="ta-swings">{a.lateSwings.map(s=><li key={s.date+s.opponent} data-change={s.pointsChange<0?'lost':s.pointsChange>0?'won':'same'}>
+     <span className="ta-date">{dateLabel(s.date,{day:'numeric',month:'short'})}</span><ClubCrest name={s.opponent}/><span className="ta-opp">{teamTr(s.opponent)}<small>{s.home?tr('Home'):tr('Away')}</small></span>
+     <span className="ta-score">{s.at75[0]}–{s.at75[1]} → <b>{s.final[0]}–{s.final[1]}</b></span><strong>{s.pointsChange>0?`+${s.pointsChange}`:s.pointsChange<0?String(s.pointsChange):'±0'}</strong></li>)}</ol>:<p className="ta-empty">{tr('No goals after the 75th minute yet.')}</p>}
+    <p className="ta-foot">{tr('Points lost {l} · points won {w} after 75′',{l:-lost,w:won})}</p>
+   </article>
+   <article className="ta-card ta-side">
+    <h3 className="ta-sub"><UserX size={13}/>{tr('Availability')}<small>{next&&nextComp?`${tr('Next match')} · ${tr(competitionShort(nextComp))}`:''}</small></h3>
+    <ul className="ta-avail">
+     {next?.suspended.map(p=><li key={'s'+p.number} data-k="out"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {p.reason==='red'?tr('suspended · red card'):tr('suspended · {n} yellows',{n:p.yellows})}</li>)}
+     {(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).map(p=><li key={'r'+p.number} data-k="risk"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {tr('{n} yellows · one more = ban',{n:p.yellows})}{next&&!next.yellowRule?` (${tr('league')})`:''}</li>)}
+     {absent.map(x=><li key={x.player.rowKey} data-k="absent"><b>#{x.player.shirtNumber} {personTr(x.player.name,x.player.nameTh)}</b> {tr('not in the last {n} matchday squads · reason not in the data',{n:x.outLast})}</li>)}
+     {!next?.suspended.length&&!(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).length&&!absent.length&&<li>{tr('No availability flags from the official data.')}</li>}
+    </ul>
+    <h3 className="ta-sub ta-depth-head">{tr('Depth by position')}<small>{tr('League minutes')}</small></h3>
+    {a.depth.map(g=><section key={g.position} className="ta-depth" data-single={g.topShare>=0.9&&g.total>0||undefined}>
+     <h3>{tr(POS[g.position])}<small>{tr('{u} of {r} used',{u:g.used,r:g.registered})}</small>{g.topShare>=0.9&&g.total>0&&<em><ShieldAlert size={12}/>{tr('One player')}</em>}</h3>
+     <div className="ta-bar" role="img" aria-label={g.players.filter(x=>x.minutes).map(x=>`#${x.player.shirtNumber} ${x.minutes}′`).join(', ')}>{g.players.filter(x=>x.minutes>0).map((x,i)=><i key={x.player.rowKey} style={{flexGrow:x.minutes}} data-i={i%4} title={`#${x.player.shirtNumber} ${personTr(x.player.name,x.player.nameTh)} · ${x.minutes}′`}>{x.share>=0.12?`#${x.player.shirtNumber}`:''}</i>)}</div>
+    </section>)}
+   </article>
+  </div>
+  <p className="ta-coverage"><TriangleAlert size={12}/>{tr('Not in the official data: complete assists, shots, possession, formations and detailed positions (only GK/DF/MF/FW). Injuries are not published.')}</p>
+ </section>;
+}
