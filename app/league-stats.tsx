@@ -35,7 +35,8 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  const zoneRules=competition&&!cup?leagueRules(competitionKind(competition)):null;
  const zoneOf=(rank:number|null)=>rank===null?null:zoneRules?.zones?.find(z=>rank>=z.from&&rank<=z.to)??null;
  const totals=useMemo(()=>competition?competitionTotals(competition,archivedMatchReports,season):null,[competition,season]);
- const groups=useMemo(()=>competition&&!cup?standingsGroups(competition):[],[competition,cup]);
+ // Thai League 3: the viewed club's own region first.
+ const groups=useMemo(()=>competition&&!cup?[...standingsGroups(competition)].sort((a,b)=>Number(b.rows.some(r=>r[1]===clubName))-Number(a.rows.some(r=>r[1]===clubName))):[],[competition,cup,clubName]);
  const leaders=useMemo(()=>competition?playerLeaders(competition):null,[competition]);
  const teams=useMemo(()=>competition?teamStats(competition,archivedMatchReports,season):[],[competition,season]);
  const label=(d:PublicDataset)=>{const th=d.competition?.nameTh;return (locale==='th'&&th?th:d.competition?.name)??String(d.tournament);};

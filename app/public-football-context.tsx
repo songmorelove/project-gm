@@ -50,6 +50,21 @@ export function PublicFootballProvider({children}:{children:ReactNode}){
  return <Context.Provider value={{ready:location!==null,selection,href,change}}>{children}{dialog}</Context.Provider>;
 }
 
+const LEAGUE_ORDER=['T1','T2','T3'];
+const LEAGUE_LABEL:Record<string,string>={T1:'Thai League 1',T2:'Thai League 2',T3:'Thai League 3'};
+/** Clubs grouped by their league (and Thai League 3 region) in the chosen season; others last. */
+function clubGroups(season:string){
+ const groups=new Map<string,{key:string;label:string;region:string|null;order:string;clubs:typeof publicClubs[number][]}>();
+ for(const club of publicClubs){
+  const s=club.seasons?.[season];
+  const key=s?`${s.kind}|${s.group??''}`:'other';
+  const g=groups.get(key)??{key,label:s?LEAGUE_LABEL[s.kind]??s.kind:'Not in a league this season',region:s?.group??null,order:s?`${LEAGUE_ORDER.indexOf(s.kind)}|${s.group??''}`:'9',clubs:[]};
+  g.clubs.push(club);groups.set(key,g);
+ }
+ return [...groups.values()].sort((a,b)=>a.order.localeCompare(b.order)).map(g=>({...g,clubs:[...g.clubs].sort((a,b)=>a.name.localeCompare(b.name,'en'))}));
+}
+const regionName=(r:string)=>r.charAt(0)+r.slice(1).toLowerCase();
+
 export function PublicClubSwitcher(){
  const context=usePublicFootballContext();
  if(!context)return null;
@@ -58,7 +73,7 @@ export function PublicClubSwitcher(){
  return <section className="gm-viewing-controls" aria-label="Football viewing context">
   <label><span>{t('Main club')}</span><select aria-label="Main club" disabled={!ready} value={ready?selection.club?.id??'':''} onChange={event=>change({clubId:event.target.value})}>
    {(!ready||!selection.club)&&<option value="" disabled>{ready?t('Choose a club'):t('Loading club…')}</option>}
-   {publicClubs.map(club=><option key={club.id} value={club.id}>{teamName(club.name)}</option>)}
+   {clubGroups(selection.season).map(g=><optgroup key={g.key} label={g.region?`${t(g.label)} · ${t(regionName(g.region))}`:t(g.label)}>{g.clubs.map(club=><option key={club.id} value={club.id}>{teamName(club.name)}</option>)}</optgroup>)}
   </select></label>
   <label><span>{t('Season')}</span><select aria-label="Viewing season" disabled={!ready} value={selection.season} onChange={event=>change({season:event.target.value})}>
    {!publicSeasons.some(season=>season.label===selection.season)&&<option value={selection.season} disabled>{t('Season unavailable')}</option>}

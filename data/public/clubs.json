@@ -1,0 +1,2027 @@
+{
+ "generatedAt": "2026-10-19T08:49:49.908Z",
+ "source": "data/public/thaileague-*.json (official team lists)",
+ "clubs": [
+  {
+   "clubId": 179,
+   "name": "ACDC FC",
+   "nameTh": "เอซีดีซี เอฟซี",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 24,
+   "name": "ANGTHONG FC",
+   "nameTh": "อ่างทอง เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 62,
+   "name": "ASSUMPTION UNITED",
+   "nameTh": "อัสสัมชัญ ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 1240,
+   "name": "AYUTTHAYA PK FC",
+   "nameTh": "อยุธยา พีเค เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 128,
+   "name": "AYUTTHAYA UNITED",
+   "nameTh": "อยุธยา ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 56,
+   "name": "BANBUENG FOOTBALL CLUB",
+   "nameTh": "บ้านบึง เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 295,
+   "name": "BANGKAPI FC",
+   "nameTh": "บางกะปิ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 27,
+   "name": "BANGKOK FC",
+   "nameTh": "บางกอก เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 61,
+   "name": "BANKHAI UNITED",
+   "nameTh": "บ้านค่าย ยูไนเต็ด",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 902,
+   "name": "BFB PATTAYA CITY",
+   "nameTh": "บีเอฟบี พัทยา ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 21,
+   "name": "BG Pathum United",
+   "nameTh": "บีจี ปทุม ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 996,
+   "name": "BURAPHA UNITED",
+   "nameTh": "บูรพา ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 11,
+   "name": "Buriram United",
+   "nameTh": "บุรีรัมย์ ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 36,
+   "name": "CHACHOENGSAO HI-TEK FC",
+   "nameTh": "ฉะเชิงเทรา ไฮเทค เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 111,
+   "name": "Chainat Hornbill",
+   "nameTh": "ชัยนาท ฮอร์นบิล",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 84,
+   "name": "CHAMCHURI UNITED",
+   "nameTh": "จามจุรี ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 23,
+   "name": "CHANTHABURI FC",
+   "nameTh": "จันทบุรี เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 508,
+   "name": "CHATTRAKAN CITY",
+   "nameTh": "ชาติตระการ ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 117,
+   "name": "Chiangmai FC",
+   "nameTh": "เชียงใหม่ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 127,
+   "name": "Chiangmai United",
+   "nameTh": "เชียงใหม่ ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 521,
+   "name": "CHIANGRAI  TSC  FC",
+   "nameTh": "เชียงราย ทีเอสซี เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 18,
+   "name": "Chonburi FC",
+   "nameTh": "ชลบุรี เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 1208,
+   "name": "CHUMPHON UNITED",
+   "nameTh": "ชุมพร ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 129,
+   "name": "CUSTOMS UNITED",
+   "nameTh": "คัสตอม ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 1375,
+   "name": "ESAN FIGHTER  FC",
+   "nameTh": "อีสาน ไฟท์เตอร์ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 87,
+   "name": "FC YALA",
+   "nameTh": "เอฟซี ยะลา",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 899,
+   "name": "FLEET UNITED",
+   "nameTh": "สโมสรฟุตบอลกองเรือรบ",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 885,
+   "name": "FUTERA UNITED",
+   "nameTh": "ฟูเทร่า ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 66,
+   "name": "HUAHIN CITY",
+   "nameTh": "หัวหิน ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 34,
+   "name": "KAMPHAENGPHET FC",
+   "nameTh": "กำแพงเพชร เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 180,
+   "name": "KANCHANABURI POWER FC",
+   "nameTh": "พลังกาญจน์ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 73,
+   "name": "KASEMBUNDIT UNIVERSITY FC",
+   "nameTh": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 126,
+   "name": "Kasetsart FC",
+   "nameTh": "เกษตรศาสตร์ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 561,
+   "name": "KHELANG UNITED",
+   "nameTh": "เขลางค์ ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 118,
+   "name": "KHON KAEN FC",
+   "nameTh": "ขอนแก่น เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 48,
+   "name": "Khon Kaen United",
+   "nameTh": "ขอนแก่น ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 104,
+   "name": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+   "nameTh": "ขอนแก่นมอดินแดง ฟุตบอลคลับ",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 562,
+   "name": "KORAT CITY",
+   "nameTh": "โคราช ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 88,
+   "name": "KRABI FC",
+   "nameTh": "กระบี่ เอฟซี",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 45,
+   "name": "LAMPHUN WARRIORS",
+   "nameTh": "ลำพูน วอริเออร์",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 227,
+   "name": "LOPBURI POMA FC",
+   "nameTh": "ลพบุรี โพม่า เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 51,
+   "name": "MAEJO UNITED",
+   "nameTh": "แม่โจ้ ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 63,
+   "name": "MAHASARAKHAM CC FC",
+   "nameTh": "มหาสารคาม ซีซี เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 37,
+   "name": "MARINES FC",
+   "nameTh": "นาวิกโยธิน เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 1372,
+   "name": "MNK SC",
+   "nameTh": "เอ็มเอ็นเค เอสซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 102,
+   "name": "MUANG LOEI UNITED",
+   "nameTh": "เมืองเลย ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 878,
+   "name": "MUANG TRANG UNITED",
+   "nameTh": "เมืองตรัง ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 106,
+   "name": "Muangthong United",
+   "nameTh": "เมืองทอง ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 19,
+   "name": "Nakhonpathom United",
+   "nameTh": "นครปฐม ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 50,
+   "name": "Nakhonratchasima Mazda FC",
+   "nameTh": "นครราชสีมา มาสด้า เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 176,
+   "name": "NAKHONSAWAN SEE KHWAE CITY",
+   "nameTh": "นครสวรรค์ สี่แคว ซิตี้",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 90,
+   "name": "NAKHONSI UNITED",
+   "nameTh": "นครศรี ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 1360,
+   "name": "NARA FC",
+   "nameTh": "นรา เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 29,
+   "name": "NARA UNITED",
+   "nameTh": "นรา ยูไนเต็ด",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 112,
+   "name": "NAVY FC",
+   "nameTh": "สโมสรฟุตบอลราชนาวี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 119,
+   "name": "Nongbua Pitchaya FC",
+   "nameTh": "หนองบัว พิชญ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 69,
+   "name": "NONTHABURI UNITED",
+   "nameTh": "นนทบุรี ยูไนเต็ด",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 25,
+   "name": "NORTH BANGKOK UNIVERSITY",
+   "nameTh": "มหาวิทยาลัยนอร์ทกรุงเทพ",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 49,
+   "name": "NORTHERN NAKHONMAESOT UNITED",
+   "nameTh": "นอร์ทเทิร์น นครแม่สอด ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 874,
+   "name": "PADRIEW CITY",
+   "nameTh": "แปดริ้ว ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 498,
+   "name": "PAKNAMPHO FC",
+   "nameTh": "ปากน้ำโพ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 35,
+   "name": "PATHUMTHANI UNIVERSITY",
+   "nameTh": "มหาวิทยาลัยปทุมธานี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 82,
+   "name": "PATTANI FC",
+   "nameTh": "ปัตตานี เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 77,
+   "name": "PATTAYA UNITED",
+   "nameTh": "พัทยา ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 1366,
+   "name": "PHETCHABURI PBRU FC",
+   "nameTh": "เพชรบุรี พีบีอาร์ยู เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 1215,
+   "name": "PHICHIT UNITED 2025",
+   "nameTh": "พิจิตร ยูไนเต็ด 2025",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 39,
+   "name": "PHITSANULOK FC",
+   "nameTh": "พิษณุโลก เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 42,
+   "name": "Phrae United",
+   "nameTh": "แพร่ ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 175,
+   "name": "PHUKET ANDAMAN FC",
+   "nameTh": "ภูเก็ต อันดามัน เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 338,
+   "name": "PITCHAYA BUNDIT COLLEGE",
+   "nameTh": "วิทยาลัยพิชญบัณฑิต",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 74,
+   "name": "PLUAKDAENG UNITED",
+   "nameTh": "ปลวกแดง ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "EAST",
+     "groupTh": "EAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 94,
+   "name": "Police Tero FC",
+   "nameTh": "โปลิศ เทโร เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 46,
+   "name": "Port FC",
+   "nameTh": "การท่าเรือ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 55,
+   "name": "PRIME BANGKOK",
+   "nameTh": "พราม แบงค็อก",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 80,
+   "name": "PSU SURATTHANI CITY",
+   "nameTh": "พีเอสยู สุราษฎร์ธานี ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 107,
+   "name": "PT Prachuap FC",
+   "nameTh": "พีที ประจวบ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 1158,
+   "name": "PT SATUN FC",
+   "nameTh": "พีที สตูล เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 76,
+   "name": "RAJPRACHA",
+   "nameTh": "สโมสรฟุตบอลราชประชา",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 89,
+   "name": "RANONG PJ UNITED",
+   "nameTh": "ระนอง พีเจ ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 196,
+   "name": "RASISALAI UNITED",
+   "nameTh": "ราษีไศล ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 109,
+   "name": "Ratchaburi FC",
+   "nameTh": "ราชบุรี เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 31,
+   "name": "Rayong FC",
+   "nameTh": "ระยอง เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 426,
+   "name": "ROI-ET PB UNITED",
+   "nameTh": "ร้อยเอ็ด พีบี ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 181,
+   "name": "ROYAL THAI AIR FORCE FC",
+   "nameTh": "ทหารอากาศ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 91,
+   "name": "ROYAL THAI ARMY FC",
+   "nameTh": "ทหารบก เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 72,
+   "name": "SAIMIT KABIN UNITED",
+   "nameTh": "สายมิตรกบินทร์ ยูไนเต็ด",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "EAST",
+     "groupTh": "EAST"
+    }
+   }
+  },
+  {
+   "clubId": 393,
+   "name": "Samui United",
+   "nameTh": "สมุย ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 879,
+   "name": "SAMUTSAKHON CITY",
+   "nameTh": "สมุทรสาคร ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 946,
+   "name": "SAMUTSONGKHRAM CITY",
+   "nameTh": "สมุทรสงคราม ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 70,
+   "name": "SARABURI UNITED",
+   "nameTh": "สระบุรี ยูไนเต็ด",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 1241,
+   "name": "SINGBURI WARRIORS",
+   "nameTh": "สิงห์บุรี วอร์ริเออร์",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "CENTRAL",
+     "groupTh": "CENTRAL"
+    }
+   }
+  },
+  {
+   "clubId": 53,
+   "name": "SINGHA CHIANGRAI CITY",
+   "nameTh": "สิงห์ เชียงราย ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 26,
+   "name": "Singha Chiangrai United",
+   "nameTh": "สิงห์ เชียงราย ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 100,
+   "name": "SISAKET UNITED",
+   "nameTh": "ศรีสะเกษ ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 182,
+   "name": "SONGKHLA FC",
+   "nameTh": "สงขลา เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 108,
+   "name": "Sukhothai FC",
+   "nameTh": "สุโขทัย เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 67,
+   "name": "Suphanburi FC",
+   "nameTh": "สุพรรณบุรี เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 99,
+   "name": "SURIN CITY",
+   "nameTh": "สุรินทร์ ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 103,
+   "name": "SURIN KHONGCHEEMOOL FC",
+   "nameTh": "สุรินทร์ โขงชีมูล เอฟซี",
+   "seasons": {
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 1371,
+   "name": "Thailand National Sports University Lampang Campus",
+   "nameTh": "มหาวิทยาลัยการกีฬาแห่งชาติ วิทยาเขตลำปาง",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 398,
+   "name": "THAPLUANG UNITED",
+   "nameTh": "ทัพหลวง ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 929,
+   "name": "THE EASTERN UNIVERSITY OF MANAGEMENT AND TECHNOLOGY",
+   "nameTh": "มหาวิทยาลัยการจัดการและเทคโนโลยีอีสเทิร์น",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 96,
+   "name": "THONBURI UNITED",
+   "nameTh": "ธนบุรี ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 116,
+   "name": "Trat FC",
+   "nameTh": "ตราด เอฟซี",
+   "seasons": {
+    "2025/26": {
+     "kind": "T2",
+     "tournament": 208,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 40,
+   "name": "True Bangkok United",
+   "nameTh": "ทรู แบงค็อก ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 41,
+   "name": "UBON KRUANAPAT FC",
+   "nameTh": "อุบล ครัวนภัส เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 335,
+   "name": "UDON BANJAN UNITED",
+   "nameTh": "อุดร บ้านจั่น ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 178,
+   "name": "UDON UNITED",
+   "nameTh": "อุดร ยูไนเต็ด",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  },
+  {
+   "clubId": 114,
+   "name": "Uthai Thani FC",
+   "nameTh": "อุทัยธานี เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T1",
+     "tournament": 224,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T1",
+     "tournament": 207,
+     "group": null,
+     "groupTh": null
+    }
+   }
+  },
+  {
+   "clubId": 47,
+   "name": "UTTARADIT FC",
+   "nameTh": "อุตรดิตถ์ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T2",
+     "tournament": 226,
+     "group": null,
+     "groupTh": null
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTH",
+     "groupTh": "NORTH"
+    }
+   }
+  },
+  {
+   "clubId": 92,
+   "name": "VRN MUANGNONT  FC",
+   "nameTh": "วีอาร์เอ็น เมืองนนท์ เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "WEST",
+     "groupTh": "WEST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "WEST",
+     "groupTh": "WEST"
+    }
+   }
+  },
+  {
+   "clubId": 1157,
+   "name": "YALA CITY",
+   "nameTh": "ยะลา ซิตี้",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "SOUTH",
+     "groupTh": "SOUTH"
+    }
+   }
+  },
+  {
+   "clubId": 98,
+   "name": "YASOTHON FC",
+   "nameTh": "ยโสธร เอฟซี",
+   "seasons": {
+    "2026/27": {
+     "kind": "T3",
+     "tournament": 228,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    },
+    "2025/26": {
+     "kind": "T3",
+     "tournament": 209,
+     "group": "NORTHEAST",
+     "groupTh": "NORTHEAST"
+    }
+   }
+  }
+ ]
+}

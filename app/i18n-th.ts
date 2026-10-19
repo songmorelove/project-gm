@@ -405,4 +405,11 @@ export const th:Record<string,string>={
  'This match’s competition · counted from official match reports · card rules not yet confirmed for 2026/27':'รายการของนัดนี้ · นับจากรายงานการแข่งขันทางการ · กฎใบเหลืองยังไม่ได้ยืนยันกับปี 2026/27',
  'Sending-offs only · this competition’s yellow-card rule is not recorded':'นับเฉพาะใบแดง · ยังไม่มีกฎใบเหลืองของรายการนี้',
  'Next match · counted from official match reports of its competition · card rules not yet confirmed for 2026/27':'นัดถัดไป · นับจากรายงานการแข่งขันทางการของรายการนั้น · กฎใบเหลืองยังไม่ได้ยืนยันกับปี 2026/27',
+ 'Not in a league this season':'ไม่ได้อยู่ในลีกฤดูกาลนี้',
+ 'North':'ภาคเหนือ',
+ 'Northeast':'ภาคตะวันออกเฉียงเหนือ',
+ 'East':'ภาคตะวันออก',
+ 'West':'ภาคตะวันตก',
+ 'Central':'ภาคกลาง',
+ 'South':'ภาคใต้',
 };

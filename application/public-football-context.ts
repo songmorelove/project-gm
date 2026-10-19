@@ -1,12 +1,17 @@
 import {crestSrc} from './club-crests';
+import clubIndex from '../data/public/clubs.json';
 
 export type PublicFootballClub={
   /** Provider identity for public viewing, never a canonical or workspace ID. */
   id:string;
   providerClubId:number;
   name:string;
-  sourceFile:string;
+  /** Checked-in roster observation (the Thai League 2 reference set); absent for clubs from the club index. */
+  sourceFile?:string;
   badgeUrl?:string;
+  nameTh?:string|null;
+  /** League per season, from data/public/clubs.json (official team lists). */
+  seasons?:Readonly<Record<string,{kind:string;tournament:number;group:string|null;groupTh:string|null}>>;
 };
 export type PublicClub=PublicFootballClub;
 export type PublicFootballContext={
@@ -45,11 +50,21 @@ const observedClubs:readonly (readonly [number,string,string])[]=[
   [182,'SONGKHLA FC','songkhla-players.json'],
   [47,'UTTARADIT FC','uttaradit-players.json'],
 ];
-export const publicClubs:readonly PublicFootballClub[]=Object.freeze(observedClubs.map(([providerClubId,name,file])=>{
-  const badgeUrl=crestSrc(name);
-  return Object.freeze({id:`thaileague:club:${providerClubId}`,providerClubId,name,
-    sourceFile:`data-staging/thai-league-2/2026-27/${file}`,...(badgeUrl?{badgeUrl}:{})});
-}));
+type IndexedClub={clubId:number;name:string;nameTh:string|null;seasons:Record<string,{kind:string;tournament:number;group:string|null;groupTh:string|null}>};
+const indexed=new Map((clubIndex as unknown as {clubs:IndexedClub[]}).clubs.map(c=>[c.clubId,c]));
+const observedIds=new Set(observedClubs.map(([id])=>id));
+// Every league club of every synced season (Thai League 1, 2 and 3), plus the checked-in Thai League 2 reference set.
+export const publicClubs:readonly PublicFootballClub[]=Object.freeze([
+  ...observedClubs.map(([providerClubId,name,file])=>{
+    const badgeUrl=crestSrc(name),row=indexed.get(providerClubId);
+    return Object.freeze({id:`thaileague:club:${providerClubId}`,providerClubId,name,
+      sourceFile:`data-staging/thai-league-2/2026-27/${file}`,...(badgeUrl?{badgeUrl}:{}),...(row?{nameTh:row.nameTh,seasons:row.seasons}:{})});
+  }),
+  ...[...indexed.values()].filter(c=>!observedIds.has(c.clubId)).map(c=>{
+    const badgeUrl=crestSrc(c.name);
+    return Object.freeze({id:`thaileague:club:${c.clubId}`,providerClubId:c.clubId,name:c.name,nameTh:c.nameTh,seasons:c.seasons,...(badgeUrl?{badgeUrl}:{})});
+  }),
+]);
 
 // Both seasons are synced from the official API (all leagues and cups) by scripts/tl-sync.
 export const publicSeasons:readonly Readonly<{label:string;available:boolean}>[]=Object.freeze([

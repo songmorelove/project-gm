@@ -15,11 +15,16 @@ const base='https://workspace.test/#squad';
 
 test('all public viewing IDs and exact labels match the local provider observations and standings',()=>{
   const standings=json('data-staging/thai-league-2/2026-27/official-snapshot.json').standings;
-  assert.equal(publicClubs.length,18);assert.equal(new Set(publicClubs.map(club=>club.id)).size,18);
-  assert.deepEqual(publicClubs.map(club=>club.name).sort(),standings.map(row=>row[1]).sort());
+  // The checked-in Thai League 2 reference set comes first; every other league club follows from data/public/clubs.json.
+  const reference=publicClubs.filter(club=>club.sourceFile);
+  assert.equal(reference.length,18);assert.equal(new Set(publicClubs.map(club=>club.id)).size,publicClubs.length);
+  assert.deepEqual(reference.map(club=>club.name).sort(),standings.map(row=>row[1]).sort());
+  const index=json('data/public/clubs.json').clubs;
+  assert.equal(publicClubs.length,index.length+reference.filter(club=>!index.some(row=>row.clubId===club.providerClubId)).length);
+  for(const row of index)assert.ok(publicClubs.some(club=>club.id===`thaileague:club:${row.clubId}`),row.name);
   const rosters=readdirSync(new URL('data-staging/thai-league-2/2026-27/',root)).filter(file=>file.endsWith('-players.json'));
   assert.equal(rosters.length,17);
-  for(const club of publicClubs){
+  for(const club of reference){
     const observation=json(club.sourceFile);
     assert.equal(club.name,observation.clubName);assert.equal(club.providerClubId,Number(observation.sourceIdentifiers.club));
     assert.equal(club.id,`thaileague:club:${observation.sourceIdentifiers.club}`);
