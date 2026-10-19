@@ -18,9 +18,9 @@ const payload=e=>({status:'available',editionId:registry.editionId,readerClubId:
 const flatten=node=>node&&typeof node==='object'?[node,...(node.children??[]).flat(Infinity).flatMap(flatten)]:[];
 
 function fixture(){
- const source=read('app/matchday-hub.tsx')+'\nexport {MatchdayContent,MatchDetail,Score,MatchdayNavigation};';
+ const source=read('app/matchday-hub.tsx')+'\nexport {MatchdayContent,MatchDetail,Score};';
  const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,jsxFactory:'h',target:ts.ScriptTarget.ES2022}}).outputText;
- const states=[],exports={};let cursor=0,data=null,workspaceId='CLB_POLICE_TERO:SEA_2026_27',context=null,catalogReads=0,mountedKey=null;
+ const states=[],exports={};let ownList=false,cursor=0,data=null,workspaceId='CLB_POLICE_TERO:SEA_2026_27',context=null,catalogReads=0,mountedKey=null;
  const require=name=>{
   if(name==='react')return {useState:init=>{const i=cursor++;if(!(i in states))states[i]=typeof init==='function'?init():init;
    return [states[i],next=>{states[i]=typeof next==='function'?next(states[i]):next}]},useEffect:()=>{},useMemo:fn=>fn(),useCallback:fn=>fn,useRef:()=>({current:null})};
@@ -33,6 +33,7 @@ function fixture(){
   if(name.endsWith('reviewed-event-fixtures.json'))return {default:registry};
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};
+  if(name.endsWith('league-stats'))return {LeagueStats:'LeagueStats'};
   if(name.endsWith('published-match-report'))return {PublishedMatchReport:'PublishedMatchReport'};
   if(name.endsWith('match-report'))return {archivedMatchReports:reports,getArchivedReportByReference:reference=>reports.find(r=>catalog.reportReference(r)===reference)};
   if(name.endsWith('matchday-catalog.mjs'))return catalog;
@@ -45,9 +46,13 @@ function fixture(){
  };
  const h=(tag,props,...children)=>({tag:typeof tag==='function'?tag.name:tag,props,children});
  new Function('require','exports','h','React',code)(require,exports,h,{Fragment:'fragment'});
- return {setEvent:e=>{data=payload(e)},setData:d=>{data=d},setWorkspace:id=>{workspaceId=id;data=null},render:(mode='fixtures')=>{cursor=0;return flatten(exports.MatchdayContent({mode}))},
+ return {setEvent:e=>{data=payload(e)},setData:d=>{data=d},setWorkspace:id=>{workspaceId=id;data=null},render:(mode='fixtures')=>{cursor=0;let nodes=flatten(exports.MatchdayContent({mode}));
+   // Results opens on the league's latest matchweek for every club; these tests follow one club's season list.
+   if(mode==='fixtures'&&!ownList){ownList=true;nodes.find(n=>n.props?.['aria-label']==='Filter competition').props.onChange({target:{value:'all'}});
+    nodes.find(n=>n.props?.['aria-label']==='Filter club').props.onChange({target:{value:'Police Tero FC'}});cursor=0;nodes=flatten(exports.MatchdayContent({mode}));}
+   return nodes;},
   detail:game=>{cursor=100;return exports.MatchDetail({game})},score:game=>exports.Score({game}),
-  setContext:value=>{context=value},catalogReads:()=>catalogReads,navigation:mode=>flatten(exports.MatchdayNavigation({mode})),
+  setContext:value=>{context=value},catalogReads:()=>catalogReads,
   hub:props=>flatten(exports.MatchdayHub(props)),mount:props=>{
    const hub=flatten(exports.MatchdayHub(props)),content=hub.find(node=>node.tag==='MatchdayContent');
    if(!content){states.length=0;mountedKey=null;return hub;}
@@ -154,7 +159,8 @@ test('public club changes remount Matchday filters and the selected fixture for 
  nodes.find(node=>node.props?.['aria-label']==='Filter match status').props.onChange({target:{value:'Results'}});
  assert.equal(q.mount(tero).find(node=>node.props?.['aria-label']==='Filter match status').props.value,'Results');
  nodes=q.mount(pattaya);
- assert.equal(nodes.find(node=>node.props?.['aria-label']==='Filter club').props.value,'PATTAYA UNITED');
+ // Results opens on every club's latest matchweek; the selected match still follows the viewed club.
+ assert.equal(nodes.find(node=>node.props?.['aria-label']==='Filter club').props.value,'All clubs');
  assert.equal(nodes.find(node=>node.props?.['aria-label']==='Filter match status').props.value,'All matches');
  const current=selectedDetail(nodes).props.game;
  assert.ok([current.home,current.away].includes('PATTAYA UNITED'));
@@ -162,12 +168,10 @@ test('public club changes remount Matchday filters and the selected fixture for 
  assert.notEqual(q.hub(tero).find(node=>node.tag==='MatchdayContent').props.key,q.hub(pattaya).find(node=>node.tag==='MatchdayContent').props.key);
 });
 
-test('Matchday tabs and tactics link preserve public context with legacy fallback outside the provider',()=>{
+test('match preparation tactics link preserves public context with legacy fallback outside the provider',()=>{
  const q=fixture(),upcoming=baseline.find(game=>presentation.isFixtureUpcoming(game));
- assert.deepEqual(q.navigation('fixtures').filter(node=>node.tag==='a').map(node=>node.props.href),['/#calendar','/#fixtures','/#competitions']);
  assert.equal(flatten(q.detail(upcoming)).find(node=>node.tag==='a').props.href,'/tactics');
  const href=target=>{const url=new URL(target,'https://workspace.test');url.searchParams.set('viewClub','PHRAE');url.searchParams.set('season','2026/27');return url.pathname+url.search+url.hash;};
  q.setContext({href});
- assert.deepEqual(q.navigation('fixtures').filter(node=>node.tag==='a').map(node=>node.props.href),['/#calendar','/#fixtures','/#competitions'].map(href));
  assert.equal(flatten(q.detail(upcoming)).find(node=>node.tag==='a').props.href,href('/tactics'));
 });

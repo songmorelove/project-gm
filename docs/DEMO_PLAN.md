@@ -250,3 +250,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 - 14 Oct — Live site QC (Squad stats all 0 as of 26 Aug; results stop ~20 Sep; MD5/MD6 shown as upcoming).
   Repo moved to GitHub branch `claude-workspace-20261014`; docs simplified; API endpoints confirmed.
+- 19 Oct (evening) — **Matchday split into three pages + League & Stats** (Film approved the mockups; League & Stats
+  design B). Top menu now: Match calendar (`/#calendar`), Match results (`/#fixtures`), League & Stats
+  (`/#competitions`). Calendar: month grid with the opponent's crest, home/away and score (win/draw/loss colours),
+  "only our club / all matches", other league matches counted per day, match panel with form, match details and the
+  next four matches. Results: league matchweek chips (latest finished first), matches grouped by day with crowd,
+  selected match panel with the official report; club/status filters switch to a season list. League & Stats: tabs
+  Table (league KPIs, official table with Home/Away views computed from results, top scorers, team highlights) ·
+  Player stats (top scorers with minutes per goal, goalkeeper clean sheets, minutes per goal (2+ goals), yellow/red
+  cards) · Team stats (sortable: scored/conceded per match, clean sheets, failed to score, scored first → won, goals
+  76′+, cards, home/away points, average home crowd). Assists are not ranked because the official data records only
+  20 assists for 163 goals (the page says so). New `application/competition-stats.ts`; all figures come from
+  official results, squads and match reports.

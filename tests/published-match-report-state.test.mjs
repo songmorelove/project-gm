@@ -84,6 +84,7 @@ test('corrected score/date/venue update selected header and fixture list without
   if(name==='./i18n')return i18nStub;
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};
+  if(name.endsWith('league-stats'))return {LeagueStats:'LeagueStats'};
   if(name.endsWith('published-match-report'))return {PublishedMatchReport:'PublishedMatchReport'};
   if(name.endsWith('match-report'))return {archivedMatchReports:[archive],getArchivedReportByReference:()=>archive};
   if(name.endsWith('matchday-catalog.mjs'))return catalog;
@@ -101,6 +102,10 @@ test('corrected score/date/venue update selected header and fixture list without
  const render=()=>{cursor=0;return exports.MatchdayContent({mode:'fixtures',clubName:'PATTAYA UNITED'})};
  const flatten=node=>node&&typeof node==='object'?[node,...(node.children??[]).flat(Infinity).flatMap(flatten)]:[];
  let nodes=flatten(render());
+ // Results opens on every club's latest matchweek; follow Pattaya's season list.
+ nodes.find(n=>n.props?.['aria-label']==='Filter competition').props.onChange({target:{value:'all'}});
+ nodes.find(n=>n.props?.['aria-label']==='Filter club').props.onChange({target:{value:'PATTAYA UNITED'}});
+ nodes=flatten(render());
  const buttons=nodes.filter(n=>n.tag==='button'&&n.children.flat().some(c=>c?.tag==='Score'));
  const selected=buttons.find(n=>n.children.flat().some(c=>c?.tag==='Score'&&c.props.game.date===archive.date));assert.ok(selected);
  selected.props.onClick();nodes=flatten(render());

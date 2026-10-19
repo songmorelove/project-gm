@@ -9,8 +9,9 @@ export const productModules = [
  {id:'staff',label:'Staff',href:'/staff',dev:true},
  {id:'training',label:'Training',href:'/training'},
  {id:'medical',label:'Medical Center',href:'/medical',dev:true},
- {id:'schedule',label:'Schedule',href:'/#calendar'},
- {id:'competitions',label:'Competitions',href:'/#competitions'},
+ {id:'schedule',label:'Match calendar',href:'/#calendar'},
+ {id:'fixtures',label:'Match results',href:'/#fixtures'},
+ {id:'competitions',label:'League & Stats',href:'/#competitions'},
  {id:'scouting',label:'Scouting',href:'/scouting'},
  {id:'recruitment',label:'Recruitment',href:'/scouting?view=Pipeline'},
  {id:'finances',label:'Finances',href:'/finances',dev:true},
@@ -27,7 +28,9 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Line Up',primary:'tactics',members:['tactics']},
  {label:'Tactical Board',short:'Board',primary:'board',members:['board']},
  {label:'Opposition Report',short:'Opponent',primary:'opposition',members:['opposition']},
- {label:'Matchday',primary:'schedule',members:['schedule','competitions']},
+ {label:'Match calendar',short:'Calendar',primary:'schedule',members:['schedule']},
+ {label:'Match results',short:'Results',primary:'fixtures',members:['fixtures']},
+ {label:'League & Stats',short:'League',primary:'competitions',members:['competitions']},
 ];
 const parkedNavigationGroups:readonly NavigationGroup[]=[
  {label:'Data status',primary:'data',members:['data']},
@@ -50,7 +53,8 @@ export function activeProductModule(location:string):ProductModuleId {
  if(u.pathname==='/squad-planner'||u.hash==='#squad-planner'||u.hash==='#squad-depth')return 'planner';
  if(u.pathname==='/scouting')return u.searchParams.get('view')==='Pipeline'||u.searchParams.get('view')==='Recruitment'?'recruitment':'scouting';
  if(u.pathname==='/opponents'||u.hash==='#opposition')return 'opposition';
- if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||['#calendar','#fixtures'].includes(u.hash))return 'schedule';
+ if(u.hash==='#fixtures')return 'fixtures';
+ if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||u.hash==='#calendar')return 'schedule';
  if(u.hash==='#competitions')return 'competitions';
  if(u.hash==='#tactics')return 'tactics';
  if(u.pathname==='/tactics')return u.searchParams.get('view')==='board'?'board':'tactics';

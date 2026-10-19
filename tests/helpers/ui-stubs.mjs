@@ -23,6 +23,6 @@ export function footballStoreStub({matches,table,season='2026/27'}={}){
     standingsGroups:()=>[{group:null,groupTh:null,rows:rows()}],
     seasonData:()=>({seasonLabel:season,competitions:[d],lineups:[]}),dataVersion:()=>0,onSeasonData:()=>()=>{},
     allMatches:()=>d.matches,clubNames:()=>[...new Set(d.matches.flatMap(m=>[m.home,m.away]))].sort(),
-    teamThai:()=>null,squadOf:()=>null,teamsByName:()=>new Map(),
+    teamThai:()=>null,squadOf:()=>null,teamsByName:()=>new Map(),competitionShort:()=>'Thai League 2',
   };
 }
