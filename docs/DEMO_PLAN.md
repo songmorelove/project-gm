@@ -173,6 +173,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   fills the space below on a grass surround (no dark side gaps); one slim panel on the right (pieces, our team with
   Load current XI and the substitutes, opponent with Load opponent XI). Messages show only when there is one. New
   football icon (white with black pentagons) on the pitch and in the panel.
+- 19 Oct — **Opposition Report summary, design A** (Film chose A from two mockups): title, mode, opponent picker
+  and the four tabs on one line; a dark fixture strip (both clubs, competition, date and kick-off, venue, home/away,
+  opponent form, countdown); three takeaways in a row; then goals by period (scored vs conceded, zeros muted), recent
+  form (5 results that open the match report, W-D-L and goals, first change, yellow and red cards) and side by side
+  (rank, points, W-D-L, goals for and against from each club's league table, better value in green; clubs in different
+  leagues show each league's name and nothing is compared). Fits one screen at 1100×620 with no inner scrolling;
+  phones stack the cards. All figures come from official match reports, squads and standings; unknown shows "—".
 
 - 15 Oct (20:51 run) — Birth dates now on all 76,088 line-up entries; 5,711 people. A birth date links only another
   spelling of the same name (typo, short form); a changed first name or surname stays two people (7 such pairs).

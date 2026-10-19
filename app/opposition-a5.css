@@ -1,0 +1,119 @@
+/* Opposition Report A5 (owner chose design A, 19 Oct 2026): one-line header with tabs, dark fixture strip,
+   three takeaways in a row, then goals by period · recent form · side by side. No inner scrolling on desktop. */
+.or-page[data-layout=a5]{--a5-navy:#193047;--a5-for:#2563eb;--a5-against:#f97316}
+.or-page[data-layout=a5] .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Fixture strip */
+.gm-product-shell .or-page[data-layout=a5]>.or-hero{display:flex!important;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 14px!important;background:var(--a5-navy)!important;color:#fff;border:0!important;border-radius:12px;box-shadow:none}
+.or-page[data-layout=a5] .or-strip-teams{display:flex;align-items:center;gap:10px;min-width:0}
+.or-page[data-layout=a5] .or-strip-teams b{font-size:15px;font-weight:700;white-space:nowrap}
+.or-page[data-layout=a5] .or-strip-vs{font-size:12px;color:#9fb3c8}
+.or-page[data-layout=a5] .or-strip-teams .md-crest{width:26px!important;height:30px!important;flex:none}
+.gm-product-shell .or-page[data-layout=a5] .or-hero>.or-fixture-meta{display:flex;flex-direction:row!important;align-items:center!important;gap:8px!important;padding:0!important;border:0!important;font-size:12px!important;color:#c7d4e2;min-width:0}
+.or-page[data-layout=a5] .or-fixture-meta>b{margin:0!important;background:#ffffff1f!important;color:#fff;border-radius:6px;padding:2px 7px!important;font-size:10px!important;letter-spacing:.03em}
+.or-page[data-layout=a5] .or-fixture-meta button{color:#fff!important;font-weight:600;min-height:26px!important}
+.or-page[data-layout=a5] .or-strip-form{display:flex;align-items:center;gap:6px;margin-left:auto}
+.or-page[data-layout=a5] .or-strip-form small{font-size:11px;color:#9fb3c8}
+.or-page[data-layout=a5] .or-strip-form .or-form-chips{margin:0!important}
+.or-page[data-layout=a5] .or-hero .or-countdown{background:#ffffff1f!important;color:#fff!important;border-radius:9px;padding:4px 10px!important;font-size:12px!important;font-weight:700;white-space:nowrap}
+
+/* Briefing grid */
+.or-page[data-layout=a5] .or-brief{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr);grid-template-rows:auto minmax(0,1fr);gap:8px;height:100%;min-height:380px}
+.or-page[data-layout=a5] .or-brief>*{margin:0!important;min-height:0}
+.or-page[data-layout=a5] .or-brief .or-takeaways{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.or-page[data-layout=a5] .or-takeaways>article{flex-direction:row!important;align-items:flex-start;gap:10px!important;padding:9px 12px!important;min-height:0}
+.or-page[data-layout=a5] .or-tk-icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none}
+.or-page[data-layout=a5] [data-kind=weakness] .or-tk-icon{background:color-mix(in srgb,var(--gm-success) 16%,transparent);color:var(--gm-success)}
+.or-page[data-layout=a5] [data-kind=danger] .or-tk-icon{background:color-mix(in srgb,var(--gm-loss) 14%,transparent);color:var(--gm-loss)}
+.or-page[data-layout=a5] [data-kind=watch] .or-tk-icon{background:#fef3c7;color:#a16207}
+.or-page[data-layout=a5] .or-takeaways .or-tag{display:block;background:none!important;padding:0!important;font-size:11px!important;font-weight:700;letter-spacing:.03em}
+.or-page[data-layout=a5] [data-kind=weakness] .or-tag{color:var(--gm-success)}
+.or-page[data-layout=a5] [data-kind=danger] .or-tag{color:var(--gm-loss)}
+.or-page[data-layout=a5] [data-kind=watch] .or-tag{color:#a16207}
+.gm-product-shell .or-page[data-layout=a5] .or-takeaways h2{font-size:14px!important;line-height:1.35!important;margin:1px 0 2px!important}
+.or-page[data-layout=a5] .or-takeaways p{font-size:12px!important;line-height:1.4!important}
+
+/* Cards */
+.gm-product-shell .or-page[data-layout=a5] .or-brief .or-card{display:flex;flex-direction:column;padding:10px 12px!important;border-radius:12px}
+.or-page[data-layout=a5] .or-brief .or-card>header{padding:0 0 6px!important;border:0!important;gap:8px;flex:none}
+.gm-product-shell .or-page[data-layout=a5] .or-brief .or-card>header h2{font-size:13px!important;color:var(--gm-muted);font-weight:600;margin:0}
+.or-page[data-layout=a5] .or-brief .or-card>header>span{font-size:11px!important;text-align:right}
+
+/* Goals by period */
+.or-page[data-layout=a5] .or-goals-legend{display:flex;gap:12px;margin:0 0 4px;font-size:11px;color:var(--gm-muted)}
+.or-page[data-layout=a5] .or-goals-legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--a5-for)}
+.or-page[data-layout=a5] .or-goals-legend [data-side=against]::before{background:var(--a5-against)}
+.or-page[data-layout=a5] .or-goals-chart{flex:1;min-height:110px;margin:0;padding:18px 0 0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.or-page[data-layout=a5] .or-goals-chart li{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0}
+.or-page[data-layout=a5] .or-goals-bars{flex:1;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:3px;min-height:0}
+.or-page[data-layout=a5] .or-goals-bars span{position:relative;width:min(14px,40%);min-height:3px;border-radius:4px 4px 0 0;background:var(--a5-for)}
+.or-page[data-layout=a5] .or-goals-bars [data-side=against]{background:var(--a5-against)}
+.or-page[data-layout=a5] .or-goals-bars [data-zero]{background:var(--gm-line)}
+.or-page[data-layout=a5] .or-goals-bars b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:2px;font-size:11px;line-height:1}
+.or-page[data-layout=a5] .or-goals-bars [data-zero] b{color:var(--gm-muted);opacity:.55;font-weight:500}
+.or-page[data-layout=a5] .or-goals-chart small{font-size:10.5px;color:var(--gm-muted);white-space:nowrap}
+
+/* Recent form */
+.or-page[data-layout=a5] .or-form-card>header .or-stats{display:flex!important;gap:10px;margin:0;padding:0!important;border:0!important;background:none!important}
+.or-page[data-layout=a5] .or-form-card>header .or-stats>div{display:flex;gap:4px;align-items:baseline;padding:0!important;border:0!important}
+.or-page[data-layout=a5] .or-form-card>header .or-stats dt{font-size:11px}
+.or-page[data-layout=a5] .or-form-card>header .or-stats dd{margin:0!important;font-size:12px!important;font-weight:700;letter-spacing:0}
+.or-page[data-layout=a5] .or-form-list{list-style:none;margin:0;padding:0;flex:1;min-height:0;overflow:hidden}
+.or-page[data-layout=a5] .or-form-list button{width:100%;display:flex!important;justify-content:flex-start!important;align-items:center;gap:8px!important;min-height:0!important;padding:5px 2px!important;border:0!important;border-bottom:1px solid var(--gm-line)!important;border-radius:0!important;background:none!important;text-align:left;font-size:12.5px!important;color:inherit}
+.or-page[data-layout=a5] .or-form-list li:last-child button{border-bottom:0!important}
+.or-page[data-layout=a5] .or-form-list button:hover{background:var(--gm-table-hover,#f5f8fb)!important}
+.or-page[data-layout=a5] .or-form-list .or-result{min-width:20px;height:20px;font-size:11px;border-radius:5px;flex:none}
+.or-page[data-layout=a5] .or-form-date{width:46px;flex:none;color:var(--gm-muted)}
+.or-page[data-layout=a5] .or-form-ha{width:34px;flex:none;font-size:11px;color:var(--gm-muted)}
+.or-page[data-layout=a5] .or-form-opp{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.or-page[data-layout=a5] .or-form-list strong{font-variant-numeric:tabular-nums}
+.or-page[data-layout=a5] .or-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 0;flex:none}
+.or-page[data-layout=a5] .or-facts>div{background:var(--gm-raised,#f5f8fb);border-radius:9px;padding:6px 8px;display:flex;flex-direction:column}
+.or-page[data-layout=a5] .or-facts dd{margin:0;font-size:17px;font-weight:700;line-height:1.2}
+.or-page[data-layout=a5] .or-facts dt{font-size:10.5px;color:var(--gm-muted);line-height:1.25}
+
+/* Side by side */
+.or-page[data-layout=a5] .or-tape-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.or-page[data-layout=a5] .or-tape-table :is(td,th){padding:3px 2px;border-bottom:1px solid var(--gm-line)}
+.or-page[data-layout=a5] .or-tape-table thead th{font-size:11px;font-weight:500;color:var(--gm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.or-page[data-layout=a5] .or-tape-table thead th:first-child,.or-page[data-layout=a5] .or-tape-table td:first-child{text-align:right}
+.or-page[data-layout=a5] .or-tape-table tbody th{font-weight:400;font-size:11.5px;color:var(--gm-muted);text-align:center}
+.or-page[data-layout=a5] .or-tape-table td{font-weight:700;font-variant-numeric:tabular-nums}
+.or-page[data-layout=a5] .or-tape-table td[data-better]{color:var(--gm-success)}
+.or-page[data-layout=a5] .or-side-card .or-coach{margin:6px 0 0!important;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.or-page[data-layout=a5] .or-side-card>*{flex:none}
+.or-page[data-layout=a5] .or-side-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:auto;padding-top:6px}
+.or-page[data-layout=a5] .or-link{border:0!important;background:none!important;padding:3px 0!important;min-height:0!important;color:var(--or-accent,#971334);font-weight:600;font-size:12.5px!important;gap:4px!important}
+
+/* Opponent picker keeps its own width so the tabs fit on the header line */
+@media (min-width:761px){.gm-product-shell .or-page[data-layout=a5] .or-controls .or-select{flex:0 1 220px;max-width:220px;min-width:150px}}
+.or-page[data-layout=a5] .or-tape-table caption{caption-side:bottom;text-align:left;font-size:11px;color:var(--gm-muted);padding-top:4px}
+.or-page[data-layout=a5] .or-tape-table thead small{display:block;font-size:10px;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Desktop and tablet: header, tabs and tools on one line; content fills the rest */
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .or-page[data-layout=a5]{grid-template-columns:auto auto minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}
+ .gm-product-shell .or-page[data-layout=a5]>.or-heading{grid-column:1;grid-row:1;gap:8px}
+ .gm-product-shell .or-page[data-layout=a5]>.or-heading .or-refresh{width:32px;padding:0!important;justify-content:center}
+ .gm-product-shell .or-page[data-layout=a5]>.or-heading .or-refresh span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .gm-product-shell .or-page[data-layout=a5]>.or-controls{grid-column:2;grid-row:1;justify-content:flex-start}
+ .gm-product-shell .or-page[data-layout=a5]>.or-tabs{grid-column:3!important;grid-row:1!important;justify-self:end;border:0!important;gap:4px!important}
+ .gm-product-shell .or-page[data-layout=a5]>.or-tabs button{min-height:32px!important;padding:0 12px!important;border:0!important;border-radius:8px!important;min-width:0!important;font-size:13px!important}
+ .gm-product-shell .or-page[data-layout=a5]>.or-tabs button[aria-current=page]{background:var(--a5-navy)!important;color:#fff!important}
+ .gm-product-shell .or-page[data-layout=a5]>.or-hero{grid-row:2!important}
+ .gm-product-shell .or-page[data-layout=a5]>:is(.or-content,.or-empty){grid-row:3!important}
+ .gm-product-shell .or-page[data-layout=a5]>.or-load-note{grid-row:4;margin:0}
+ .gm-product-shell .or-page[data-layout=a5]>.or-content:has(>.or-brief){overflow:auto}
+}
+@media (max-width:1000px) and (min-width:761px){
+ .or-page[data-layout=a5] .or-brief{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;height:auto}
+ .or-page[data-layout=a5] .or-goals{grid-column:1/-1;min-height:220px}
+ .or-page[data-layout=a5] .or-strip-form{margin-left:0}
+}
+@media (max-width:760px),(max-height:479px){
+ .or-page[data-layout=a5] .or-brief{grid-template-columns:1fr;grid-template-rows:none;height:auto}
+ .or-page[data-layout=a5] .or-brief .or-takeaways{grid-template-columns:1fr}
+ .or-page[data-layout=a5] .or-goals{min-height:220px}
+ .or-page[data-layout=a5] .or-strip-teams b{font-size:14px;white-space:normal}
+ .or-page[data-layout=a5] .or-strip-form{margin-left:0}
+}

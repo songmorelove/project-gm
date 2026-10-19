@@ -278,4 +278,11 @@ export const th:Record<string,string>={
  '{p} players':'{p} ผู้เล่น',
  'OK':'ปกติ',
  'Source: official Thai League data':'ที่มา: ข้อมูลทางการไทยลีก',
+ 'Rank':'อันดับ',
+ 'W-D-L':'ช-ส-พ',
+ 'Goals for':'ยิงได้',
+ 'Goals against':'เสีย',
+ 'No league table available':'ยังไม่มีตารางคะแนน',
+ 'No match reports yet':'ยังไม่มีรายงานการแข่งขัน',
+ 'Different leagues':'คนละลีก',
 };

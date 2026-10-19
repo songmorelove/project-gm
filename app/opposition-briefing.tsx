@@ -5,6 +5,7 @@
  * the sample is too small; nothing is estimated.
  */
 import {useMemo} from 'react';
+import {Eye,TrendingDown,TriangleAlert} from 'lucide-react';
 import {archivedMatchReports} from '../application/match-report';
 import {opponentPatterns,median} from '../application/opponent-patterns';
 import {leagueOf,seasonData,competitionShort} from '../application/football-store';
@@ -30,7 +31,7 @@ export function standingOf(club:string){
  const league=leagueOf(club),s=league?.standings.find(x=>x.team===club);
  const group=s?.group&&!/LEAGUE|\d{4}/i.test(s.group)?s.group.charAt(0)+s.group.slice(1).toLowerCase():null;
  const table=league?[tr(competitionShort(league)),group].filter(Boolean).join(' '):null;
- return s?{rank:s.rank,points:s.points,played:s.played,won:s.won,goalsFor:s.goalsFor,goalsAgainst:s.goalsAgainst,table}:null;
+ return s?{rank:s.rank,points:s.points,played:s.played,won:s.won,drawn:s.drawn,goalsFor:s.goalsFor,goalsAgainst:s.goalsAgainst,table}:null;
 }
 
 const POSITION:Record<string,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
@@ -64,36 +65,67 @@ export function takeaways(club:string,season:string,players:TeamPlayer[]|null):T
 }
 
 const TAG:Record<Takeaway['kind'],string>={weakness:'Weakness',danger:'Danger',watch:'Watch'};
+const ICON:Record<Takeaway['kind'],typeof Eye>={weakness:TrendingDown,danger:TriangleAlert,watch:Eye};
 export function Takeaways({club,season,players}:{club:string;season:string;players:TeamPlayer[]|null}){
  const list=useMemo(()=>takeaways(club,season,players),[club,season,players]);
  if(!list.length)return null;
  return <section className="or-takeaways" aria-label={tr('Three things to know')}>
-  {list.map(k=><article key={k.kind} data-kind={k.kind}><span className="or-tag">{tr(TAG[k.kind])}</span><h2>{k.title}</h2><p>{k.body}</p></article>)}
+  {list.map(k=>{const Icon=ICON[k.kind];return <article key={k.kind} data-kind={k.kind}><span className="or-tk-icon" aria-hidden="true"><Icon size={15}/></span><div><span className="or-tag">{tr(TAG[k.kind])}</span><h2>{k.title}</h2><p>{k.body}</p></div></article>;})}
  </section>;
 }
 
-/** Both clubs in their league this season, when they share one. */
+/** Both clubs' league rows side by side (rank, points, record, goals), when they share a league. */
 export function TaleOfTheTape({mainClub,opponent}:{mainClub:string;opponent:string}){
  const a=standingOf(mainClub),b=standingOf(opponent);
- if(!a||!b||leagueOf(mainClub)?.tournament!==leagueOf(opponent)?.tournament)return null;
- const per=(x:number|null,p:number|null)=>x!==null&&p?x/p:null;
- const rows:[string,number|null,number|null,number,boolean][]=[
-  [tr('Wins'),a.won,b.won,Math.max(1,a.won??0,b.won??0),false],
-  [tr('Points'),a.points,b.points,Math.max(1,a.points??0,b.points??0),false],
-  [tr('Scored per match'),per(a.goalsFor,a.played),per(b.goalsFor,b.played),Math.max(1,per(a.goalsFor,a.played)??0,per(b.goalsFor,b.played)??0),true],
-  [tr('Conceded per match'),per(a.goalsAgainst,a.played),per(b.goalsAgainst,b.played),Math.max(1,per(a.goalsAgainst,a.played)??0,per(b.goalsAgainst,b.played)??0),true],
+ if(!a&&!b)return <p className="or-tape-note">{tr('No league table available')}</p>;
+ const same=!!a&&!!b&&leagueOf(mainClub)?.tournament===leagueOf(opponent)?.tournament;
+ const none={rank:null,points:null,played:null,won:null,drawn:null,goalsFor:null,goalsAgainst:null,table:null} as unknown as NonNullable<typeof a>;
+ const A=a??none,B=b??none;
+ const v=(x:number|null|undefined)=>x===null||x===undefined?'—':String(x);
+ const lost=(s:NonNullable<typeof a>)=>s.played!==null&&s.won!==null&&s.drawn!==null?s.played-s.won-s.drawn:null;
+ const rec=(s:NonNullable<typeof a>)=>s.won===null||s.drawn===null?'—':`${s.won}-${s.drawn}-${v(lost(s))}`;
+ // Which side is better on a row (lower is better for rank and goals against); ties and unknowns mark neither.
+ const better=(x:number|null,y:number|null,low=false):'o'|'u'|null=>!same||x===null||y===null||x===y?null:(low?x<y:x>y)?'o':'u';
+ const rows:[string,string,string,'o'|'u'|null][]=[
+  [tr('Rank'),'#'+v(B.rank),'#'+v(A.rank),better(B.rank,A.rank,true)],
+  [tr('Points'),v(B.points),v(A.points),better(B.points,A.points)],
+  [tr('W-D-L'),rec(B),rec(A),null],
+  [tr('Goals for'),v(B.goalsFor),v(A.goalsFor),better(B.goalsFor,A.goalsFor)],
+  [tr('Goals against'),v(B.goalsAgainst),v(A.goalsAgainst),better(B.goalsAgainst,A.goalsAgainst,true)],
  ];
- const show=(v:number|null,dec:boolean)=>v===null?'—':dec?v.toFixed(2):String(v);
- const width=(v:number|null,max:number)=>`${v===null?0:Math.round(v/max*100)}%`;
- return <article className="or-card or-tape" aria-label={tr('Side by side')}>
-  <header><h2>{tr('Side by side')}</h2><span>{tr('League this season')}</span></header>
-  <div className="or-tape-clubs"><span>{teamTr(mainClub)}</span><span>{teamTr(opponent)}</span></div>
-  {rows.map(([label,x,y,max,dec])=><div key={label} className="or-tape-row">
-   <div className="or-tape-values"><strong>{show(x,dec)}</strong><span>{label}</span><strong>{show(y,dec)}</strong></div>
-   <div className="or-tape-bars"><span><i style={{width:width(x,max)}}/></span><span><i style={{width:width(y,max)}}/></span></div>
-  </div>)}
-  <p className="or-tape-note">{a.table===b.table?tr('#{a} vs #{b} in the table · {n} matches each',{a:a.rank??'—',b:b.rank??'—',n:a.played===b.played?String(a.played):`${a.played}/${b.played}`}):tr('#{a} in {la} · #{b} in {lb} (different leagues)',{a:a.rank??'—',la:a.table??'—',b:b.rank??'—',lb:b.table??'—'})}</p>
+ return <table className="or-tape-table" aria-label={tr('Side by side')}>
+  <thead><tr><th scope="col">{teamTr(opponent)}{!same&&B.table&&<small>{B.table}</small>}</th><th scope="col">{same?<span className="sr-only">{tr('League this season')}</span>:<small>{tr('Different leagues')}</small>}</th><th scope="col">{teamTr(mainClub)}{!same&&A.table&&<small>{A.table}</small>}</th></tr></thead>
+  <tbody>{rows.map(([label,o,u,best])=><tr key={label}><td data-better={best==='o'||undefined}>{o}</td><th scope="row">{label}</th><td data-better={best==='u'||undefined}>{u}</td></tr>)}</tbody>
+ </table>;
+}
+
+/** Goals for and against in each 15-minute period, from the official match reports read this season. */
+export function GoalsByPeriod({club,season}:{club:string;season:string}){
+ const p=useMemo(()=>opponentPatterns(club,archivedMatchReports,season),[club,season]);
+ const scored=p.periods.reduce((t,x)=>t+x.scored,0),conceded=p.periods.reduce((t,x)=>t+x.conceded,0);
+ const max=Math.max(1,...p.periods.flatMap(x=>[x.scored,x.conceded]));
+ return <article className="or-card or-goals" aria-label={tr('Goals by period')}>
+  <header><h2>{tr('Goals by period')}</h2><span>{p.eventMatches?tr('From {n} official match reports this season',{n:p.eventMatches}):tr('No match reports yet')}</span></header>
+  {p.eventMatches?<>
+   <p className="or-goals-legend"><span data-side="for">{tr('Scored')} {scored}</span><span data-side="against">{tr('Conceded')} {conceded}</span></p>
+   <ol className="or-goals-chart" role="img" aria-label={p.periods.map(x=>`${x.label}′: ${tr('Scored')} ${x.scored}, ${tr('Conceded')} ${x.conceded}`).join('; ')}>
+    {p.periods.map(x=><li key={x.label}><div className="or-goals-bars">
+     {([['for',x.scored],['against',x.conceded]] as const).map(([side,n])=><span key={side} data-side={side} data-zero={n===0||undefined} style={{height:`${n?Math.round(n/max*100):0}%`}}><b>{n}</b></span>)}
+    </div><small>{x.label}′</small></li>)}
+   </ol>
+  </>:<p className="or-tape-note">—</p>}
  </article>;
+}
+
+/** Changes and discipline from the same reports: first substitution (median), yellow and red cards. */
+export function MatchFacts({club,season}:{club:string;season:string}){
+ const p=useMemo(()=>opponentPatterns(club,archivedMatchReports,season),[club,season]);
+ const first=median(p.firstSubMinutes);
+ return <dl className="or-facts">
+  <div><dd>{first!==null?`${first}′`:'—'}</dd><dt>{tr('First change (median)')}</dt></div>
+  <div><dd>{p.eventMatches?p.yellow:'—'}</dd><dt>{tr('Yellow cards')}</dt></div>
+  <div><dd>{p.eventMatches?p.sentOff:'—'}</dd><dt>{tr('Sent off')}</dt></div>
+ </dl>;
 }
 
 /** Last results as W/D/L chips, oldest → newest (the list arrives latest first). */
