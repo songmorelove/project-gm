@@ -272,3 +272,4 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   (2025/26 rules) and the zone format from the 2025/26 season (Wikipedia). The official 2026/27 regulation was not
   found online, so the page says "not yet confirmed for 2026/27"; Film to confirm with the club/league handbook.
   Other leagues and cups get no zones or card watch until their rules are added.
+- 19 Oct (late) — Squad: Player cards view removed (Film: not useful); the table is the only view on every screen.

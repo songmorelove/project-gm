@@ -2,7 +2,6 @@
 import {useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {ArrowLeft,ChevronLeft,ChevronRight,Search,X} from 'lucide-react';
 import {ageOn,availableMinutes,countryShort,filterTeamPlayers,getTeamPlayer,teamPlayerUrl,withScope,type StatScope,type TeamPlayer} from '@/application/team-players';
-import {LayoutGrid,Rows3} from 'lucide-react';
 import {leagueOf,seasonData} from '@/application/football-store';
 import {recentInvolvement,type Involvement} from '@/application/squad-involvement';
 import {SquadSidePanel} from './squad-side-panel';
@@ -45,7 +44,8 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const multi=players.some(p=>p.seasonCompetitions.length>1);
  const [scope,setScope]=useState<StatScope>('all');
  const rows=filterTeamPlayers(withScope(players,multi?scope:'competition'),query,position,sort);
- const [view,setView]=useState<'cards'|'table'>(initialView);
+ // Player cards were removed (owner, 19 Oct 2026): the table is the only view.
+ const [view]=useState<'cards'|'table'>(initialView);
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
  const scoped=multi?scope:'competition';
  const POS=[['GK','Goalkeepers'],['DF','Defenders'],['MF','Midfielders'],['FW','Forwards'],['—','Position not recorded']] as const;
@@ -68,7 +68,7 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
     <select className="tp-pos-select" aria-label="Player position" value={position} onChange={e=>setPosition(e.target.value)}><option value="All">{t('All positions')}</option>{['GK','DF','MF','FW'].map(p=><option key={p}>{p}</option>)}</select>
     {multi&&<select aria-label="Stats scope" value={scope} onChange={e=>setScope(e.target.value as StatScope)}><option value="all">{t('All competitions')}</option><option value="competition">{t('League only')}</option></select>}
     <select className={view==='cards'?'tp-sort-select tp-show':'tp-sort-select'} aria-label="Sort players" value={sort} onChange={e=>chooseSort(e.target.value)}><option value="number">{t('Shirt number')}</option><option value="name">{t('Player name')}</option><option value="appearances">{t('Most appearances')}</option><option value="starts">{t('Most starts')}</option><option value="minutes">{t('Most minutes')}</option><option value="goals">{t('Most goals')}</option><option value="assists">{t('Most assists')}</option><option value="yellowCards">{t('Most yellow cards')}</option></select>
-    <div className="tp-view" role="group" aria-label={t('View')}><button type="button" aria-pressed={view==='cards'} onClick={()=>setView('cards')}><LayoutGrid size={16} aria-hidden/>{t('Player cards')}</button><button type="button" aria-pressed={view==='table'} onClick={()=>setView('table')}><Rows3 size={16} aria-hidden/>{t('Table')}</button></div>
+
    </div>
   </header>
   <div className="to-scroll tp-scroll" ref={scroll} tabIndex={0} aria-label="Team players table">
