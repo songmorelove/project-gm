@@ -4,7 +4,7 @@
  * takeaways, goals by period, late goals that changed results, depth by position and availability signals.
  */
 import {useMemo} from 'react';
-import {TriangleAlert,TrendingDown,TrendingUp,Repeat2,UserX,ShieldAlert} from 'lucide-react';
+import {TriangleAlert,TrendingDown,TrendingUp,Repeat2,UserX} from 'lucide-react';
 import {archivedMatchReports} from '../application/match-report';
 import {teamAnalysis} from '../application/team-analysis';
 import {absentRegulars} from '../application/team-analysis';
@@ -73,11 +73,6 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
      {absent.map(x=><li key={x.player.rowKey} data-k="absent"><b>#{x.player.shirtNumber} {personTr(x.player.name,x.player.nameTh)}</b> {tr('not in the last {n} matchday squads · reason not in the data',{n:x.outLast})}</li>)}
      {!next?.suspended.length&&!(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).length&&!absent.length&&<li>{tr('No availability flags from the official data.')}</li>}
     </ul>
-    <h3 className="ta-sub ta-depth-head">{tr('Depth by position')}<small>{tr('League minutes')}</small></h3>
-    {a.depth.map(g=><section key={g.position} className="ta-depth" data-single={g.topShare>=0.9&&g.total>0||undefined}>
-     <h3>{tr(POS[g.position])}<small>{tr('{u} of {r} used',{u:g.used,r:g.registered})}</small>{g.topShare>=0.9&&g.total>0&&<em><ShieldAlert size={12}/>{tr('One player')}</em>}</h3>
-     <div className="ta-bar" role="img" aria-label={g.players.filter(x=>x.minutes).map(x=>`#${x.player.shirtNumber} ${x.minutes}′`).join(', ')}>{g.players.filter(x=>x.minutes>0).map((x,i)=><i key={x.player.rowKey} style={{flexGrow:x.minutes}} data-i={i%4} title={`#${x.player.shirtNumber} ${personTr(x.player.name,x.player.nameTh)} · ${x.minutes}′`}>{x.share>=0.12?`#${x.player.shirtNumber}`:''}</i>)}</div>
-    </section>)}
    </article>
   </div>
   <p className="ta-coverage"><TriangleAlert size={12}/>{tr('Not in the official data: complete assists, shots, possession, formations and detailed positions (only GK/DF/MF/FW). Injuries are not published.')}</p>

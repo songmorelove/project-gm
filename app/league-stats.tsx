@@ -38,6 +38,8 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  // Thai League 3: the viewed club's own region first.
  const groups=useMemo(()=>competition&&!cup?[...standingsGroups(competition)].sort((a,b)=>Number(b.rows.some(r=>r[1]===clubName))-Number(a.rows.some(r=>r[1]===clubName))):[],[competition,cup,clubName]);
  const leaders=useMemo(()=>competition?playerLeaders(competition):null,[competition]);
+ // Player stats tab: a longer list (top 25) in each card, scrolling inside the card.
+ const longLeaders=useMemo(()=>competition?playerLeaders(competition,25):null,[competition]);
  const teams=useMemo(()=>competition?teamStats(competition,archivedMatchReports,season):[],[competition,season]);
  const label=(d:PublicDataset)=>{const th=d.competition?.nameTh;return (locale==='th'&&th?th:d.competition?.name)??String(d.tournament);};
  const choose=(t:LeagueTab)=>{setTab(t);const u=new URL(location.href);if(t==='table')u.searchParams.delete('stats');else u.searchParams.set('stats',t);history.replaceState(history.state,'',u);};
@@ -73,7 +75,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
      </>}
     </aside>
    </div>
-  </>:tab==='players'?<PlayerStats leaders={leaders}/>:<TeamTable reports={totals?.eventMatches??0} teams={teams} sort={teamSort} onSort={setTeamSort} clubName={clubName} onTeam={onTeam} locale={locale}/>}
+  </>:tab==='players'?<PlayerStats leaders={longLeaders}/>:<TeamTable reports={totals?.eventMatches??0} teams={teams} sort={teamSort} onSort={setTeamSort} clubName={clubName} onTeam={onTeam} locale={locale}/>}
  </section>;
 }
 

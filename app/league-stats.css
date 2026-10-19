@@ -137,3 +137,6 @@
 .ls-table-layout[data-cup] .ls-side{grid-template-columns:1fr}
 .ls-table-layout[data-cup] .md-round-panel .md-scroll{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px;align-content:start}
 .ls-zones{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+/* Player stats tab: longer lists scroll inside each card (owner asked, 20 Oct). */
+.ls-grid4>.ls-card{overflow:hidden!important}
+.ls-grid4>.ls-card>ol{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding-right:4px}

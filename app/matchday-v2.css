@@ -128,3 +128,56 @@
 .gm-product-shell .md-hub.md2 .md-detail-kicker>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .gm-product-shell .md-hub.md2 .md-scoreboard strong{font-size:12px;line-height:1.25;text-wrap:balance;word-break:keep-all;overflow-wrap:normal}
 .gm-product-shell .md-hub.md2 .md2-next{border-top:0;border-bottom:1px solid var(--md-line);padding-top:8px}
+
+/* No inner scrolling on laptops (owner, 20 Oct): the match panel and the matchweek list fit the screen. */
+.md2-compact{display:flex;flex-direction:column;height:100%;min-height:0;padding:6px 12px 6px}
+.md2-ctabs{display:flex;align-items:center;gap:4px;flex:none;margin-bottom:4px}
+.md2-ctabs>button{border:1px solid var(--md-line);background:var(--gm-surface,#fff);border-radius:7px;padding:2px 10px;font-size:12px;color:var(--md-muted);min-height:24px}
+.md2-ctabs>button[aria-pressed=true]{background:#193047;border-color:#193047;color:#fff;font-weight:700}
+.md2-cpager{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--md-muted)}
+.md2-cpager button{display:grid;place-items:center;width:20px;height:20px;border:1px solid var(--md-line);border-radius:5px;background:none;padding:0}
+.md2-cpager button:disabled{opacity:.35}
+.md2-cbody{flex:1;min-height:0;overflow:hidden}
+.md2-events{list-style:none;margin:0;padding:0}
+.md2-events li{display:grid;grid-template-columns:1fr 38px 1fr;align-items:center;height:20px;font-size:11.5px;border-top:1px solid var(--md-line)}
+.md2-events li:first-child{border:0}
+.md2-events li>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md2-events li>span:first-child{text-align:right;padding-right:4px}.md2-events li>span:last-child{padding-left:4px}
+.md2-events b{text-align:center;font-size:11px;color:var(--md-muted)}
+.md2-yc,.md2-rc{display:inline-block;width:7px;height:10px;border-radius:1px;background:#facc15;vertical-align:-1px}.md2-rc{background:#dc2626;margin-left:1px}
+.md2-xi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.md2-xi ol{list-style:none;margin:0;padding:0}
+.md2-xi li{display:flex;gap:5px;height:18px;align-items:center;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.md2-xi li b{width:18px;text-align:right;color:var(--md-muted);flex:none}
+.md2-cfoot{display:flex;justify-content:space-between;gap:8px;margin:4px 0 0;font-size:11px;color:var(--md-muted);flex:none}
+.md2-cfoot:empty{display:none}
+.md2-cfoot a{color:var(--md-red);font-weight:600;display:inline-flex;align-items:center;gap:3px;margin-left:auto}
+.md2-prep{display:flex;flex-direction:column;gap:6px;padding:8px 12px}
+.md2-prep a{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;padding:7px 10px;border-radius:8px;border:1px solid var(--md-line);color:inherit;text-decoration:none}
+.md2-prep a.md-primary{margin:0;background:var(--md-red);color:#fff!important;border-color:var(--md-red)}
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .md-hub.md2 .md-detail{overflow:hidden!important;display:flex;flex-direction:column}
+ .gm-product-shell .md-hub.md2 .md2-detail-body{flex:1 1 auto!important;min-height:0;overflow:hidden!important;display:flex!important;flex-direction:column}
+ .gm-product-shell .md-hub.md2 .md2-detail-body>*{flex:1;min-height:0}
+ .gm-product-shell .md-hub.md2 .md-scoreboard{padding:6px 10px 4px!important}
+ .gm-product-shell .md-hub.md2 .md-scoreboard .md-crest{width:28px!important;height:32px!important}
+ .gm-product-shell .md-hub.md2 .md-scoreboard .md-score{font-size:20px!important;padding:2px 0!important}
+ .gm-product-shell .md-hub.md2 .md-venue{padding:4px 10px!important}
+ .gm-product-shell .md-hub.md2 .md-versus-form{padding:6px 12px 0!important}
+ .gm-product-shell .md-hub.md2 .md2-next button{padding:2px 0}
+ .gm-product-shell .md-hub.md2 .md2-list-panel .md-scroll{overflow:hidden!important}
+ .gm-product-shell .md-hub.md2 .md2-fixtures>section>button{padding:2px 6px!important;min-height:0}
+ .gm-product-shell .md-hub.md2 .md2-fixtures .md-score{padding:1px 0!important;font-size:12.5px}
+ .gm-product-shell .md-hub.md2 .md2-fixtures .md-crest{width:18px!important;height:20px!important}
+ .gm-product-shell .md-hub.md2 .md2-fixtures h3{margin:3px 4px 1px!important;font-size:11px}
+}
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .md-hub.md2 .md2-fixtures>section>button{height:29px!important;line-height:1.1}
+ .gm-product-shell .md-hub.md2 .md2-fixtures .md-score{height:22px;display:flex!important;align-items:center;justify-content:center;line-height:1}
+ .gm-product-shell .md-hub.md2 .md2-fixtures time{line-height:1.1}
+ .gm-product-shell .md-hub.md2 .md2-list-panel>header{padding:5px 10px 4px!important}
+ .md2-xi li{height:16px;font-size:10.5px;display:grid;grid-template-columns:18px minmax(0,1fr);gap:4px}
+ .md2-xi li>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .md2-prep{gap:4px;padding:6px 12px}
+ .md2-prep a{padding:5px 10px;font-size:12px}
+}

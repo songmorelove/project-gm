@@ -70,3 +70,5 @@
 .gm-product-shell .gm-public-squad>header .sq-tabs{margin-left:10px}
 .ta-side>.ta-sub:first-child{margin-top:0;padding-top:0;border-top:0}
 .ta-depth-head{margin-top:8px}
+.ta-swings li{padding:3px 2px}
+.ta-swings{overflow:hidden}

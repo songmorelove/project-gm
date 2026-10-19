@@ -134,13 +134,13 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
     <span className="hp-next-cta">{t('Open opposition report')}</span>
    </a>}
    {group&&window.length>0&&<section className="hp-card" aria-label={t('League table')}>
-    <header><h2>{t('League table')}</h2><span>{groups.length>1?((locale==='th'?group.groupTh:null)??group.group??t(competitionShort(league!))):t(competitionShort(league!))}</span></header>
+    <header><h2>{t('League table')}</h2><a className="hp-more" href={context?.href('/#competitions')??'/#competitions'}>{t('League & Stats')}<ChevronRight size={14} aria-hidden/></a><span>{groups.length>1?((locale==='th'?group.groupTh:null)??group.group??t(competitionShort(league!))):t(competitionShort(league!))}</span></header>
     <table><tbody>{window.map(r=><tr key={String(r[1])} aria-current={r[1]===club?'true':undefined}><td>{r[0]}</td><td>{teamName(String(r[1]))}</td><td>{Number(r[8])>0?`+${r[8]}`:r[8]}</td><td><strong>{r[9]}</strong></td></tr>)}</tbody></table>
     {form.length>0&&<div className="hp-form"><span>{t('Last {n} results',{n:form.length})}</span>{form.map((f,i)=><i key={i} data-result={f}>{t(f)}</i>)}</div>}
    </section>}
    {upcoming.length>0&&<section className="hp-card" aria-label={t('Upcoming fixtures')}>
-    <header><h2>{t('Upcoming fixtures')}</h2></header>
-    <ul className="hp-fixtures">{upcoming.slice(0,3).map(m=><li key={m.providerMatchId}><span>{date(m.date!,{weekday:'short',day:'numeric',month:'short'})}</span><span><strong>{teamName(m.home===club?m.away:m.home)}</strong><small>{[/^\d{2}:\d{2}$/.test(m.kickoffAsDisplayed)?m.kickoffAsDisplayed:null,compName(m.tournament)].filter(Boolean).join(' · ')}</small></span><span>{m.home===club?t('Home'):t('Away')}</span></li>)}</ul>
+    <header><h2>{t('Upcoming fixtures')}</h2><a className="hp-more" href={context?.href('/#calendar')??'/#calendar'}>{t('Match calendar')}<ChevronRight size={14} aria-hidden/></a></header>
+    <ul className="hp-fixtures">{upcoming.slice(0,3).map(m=><li key={m.providerMatchId}><span>{date(m.date!,{day:'numeric',month:'short'})}</span><span><strong>{teamName(m.home===club?m.away:m.home)}</strong><small>{[/^\d{2}:\d{2}$/.test(m.kickoffAsDisplayed)?m.kickoffAsDisplayed:null,compName(m.tournament)].filter(Boolean).join(' · ')}</small></span><span>{m.home===club?t('Home'):t('Away')}</span></li>)}</ul>
    </section>}
   </aside>
  </section>;

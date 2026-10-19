@@ -412,4 +412,13 @@ export const th:Record<string,string>={
  'West':'ภาคตะวันตก',
  'Central':'ภาคกลาง',
  'South':'ภาคใต้',
+ 'Full report in Match results':'ดูรายงานเต็มในผลการแข่งขัน',
+ 'OG':'ทำเข้าประตูตัวเอง',
+ 'pen.':'จุดโทษ',
+ 'No goals':'ไม่มีประตู',
+ 'No goals or cards':'ไม่มีประตูหรือใบเหลือง/แดง',
+ '{n} substitutions':'เปลี่ยนตัว {n} ครั้ง',
+ 'Events not read from the official report yet.':'ยังไม่ได้อ่านเหตุการณ์จากรายงานทางการ',
+ 'Previous':'ก่อนหน้า',
+ 'Next':'ถัดไป',
 };

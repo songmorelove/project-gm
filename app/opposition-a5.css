@@ -125,3 +125,43 @@
 .or-page[data-layout=a5] .or-side-links{flex-direction:row!important;flex-wrap:wrap;gap:2px 14px!important}
 .gm-product-shell .or-page[data-layout=a5] .or-brief .or-side-card{overflow-y:auto;scrollbar-width:thin}
 .or-page[data-layout=a5] .or-tape-table :is(td,th){padding:2px 2px}
+
+/* No inner scrolling on laptops (owner, 20 Oct): compact side-by-side card and line-ups that fit. */
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .or-page[data-layout=a5] .or-brief .or-side-card{overflow:hidden!important}
+ .or-page[data-layout=a5] .or-tape-table{font-size:12px}
+ .or-page[data-layout=a5] .or-tape-table :is(td,th){padding:1px 2px!important;line-height:1.35}
+ .or-page[data-layout=a5] .or-tape-table thead small{display:inline;margin-left:4px}
+ .or-page[data-layout=a5] .or-side-card .or-coach{margin-top:4px!important;font-size:11.5px!important}
+ .or-page[data-layout=a5] .or-cardwatch{margin-top:2px;font-size:11px}
+ .or-page[data-layout=a5] .or-side-links{padding-top:2px}
+ .or-page[data-layout=a5] .or-brief .or-card>header{padding-bottom:3px!important}
+ .gm-product-shell .or-page[data-layout=a5]>.or-content:has(.or-lineup){overflow:hidden!important}
+ .or-page[data-layout=a5] .or-lineup{display:flex;flex-direction:column;height:100%;min-height:0}
+ .or-page[data-layout=a5] .or-lineup>header{padding:6px 12px!important;flex:none}
+ .or-page[data-layout=a5] .or-lineup>header h2{font-size:15px!important;margin:0}
+ .or-page[data-layout=a5] .or-lineup>header p{margin:0;font-size:11.5px}
+ .or-page[data-layout=a5] .or-lineup-columns{flex:1;min-height:0;gap:10px!important}
+ .or-page[data-layout=a5] .or-lineup-columns h3{font-size:12.5px!important;margin:0 0 2px!important}
+ .or-page[data-layout=a5] .or-lineup-scroll{overflow:hidden!important;max-height:none!important}
+ .or-page[data-layout=a5] .or-lineup table :is(th,td){padding:1px 8px!important;font-size:12px;line-height:1.45}
+ .or-page[data-layout=a5] .or-lineup .or-note{margin:2px 12px 4px!important;font-size:11px}
+ .or-page[data-layout=a5] .or-lineup-picker{flex:none}
+}
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .or-page[data-layout=a5]>.or-content:has(.or-lineup){display:flex!important;flex-direction:column;gap:6px!important}
+ .or-page[data-layout=a5] .or-lineup{height:auto!important;flex:1 1 auto;min-height:0!important}
+ .or-page[data-layout=a5] .or-lineup>header .or-eyebrow{display:none}
+ .or-page[data-layout=a5] .or-lineup>header{padding:4px 12px!important}
+ .or-page[data-layout=a5] .or-lineup table :is(th,td){padding:0 8px!important;font-size:11.5px;line-height:17px}
+ .or-page[data-layout=a5] .or-lineup .or-captain{transform:scale(.85)}
+}
+@media (min-width:761px) and (min-height:480px){
+ .or-page[data-layout=a5] .or-lineup{display:grid!important;grid-template-rows:auto minmax(0,1fr) auto;padding:0!important}
+ .or-page[data-layout=a5] .or-lineup>header{padding:6px 12px 2px!important;margin:0!important;border:0!important}
+ .or-page[data-layout=a5] .or-lineup>header>div{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+ .or-page[data-layout=a5] .or-lineup-columns{min-height:0;padding:0 12px!important;align-items:start}
+ .or-page[data-layout=a5] .or-lineup-columns>section{display:flex;flex-direction:column;min-height:0;max-height:100%}
+ .or-page[data-layout=a5] .or-lineup table :is(th,td){line-height:16px;font-size:11.5px}
+ .or-page[data-layout=a5] .or-lineup>.or-note{position:static!important;margin:0!important;padding:3px 12px 5px!important}
+}

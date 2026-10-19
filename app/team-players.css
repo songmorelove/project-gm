@@ -233,3 +233,18 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 .tp-scroll td.tp-min>span{display:inline-block!important;min-width:30px;text-align:right;vertical-align:middle}
 .tp-scroll td.tp-min>i{display:inline-block!important;vertical-align:middle;width:calc(100% - 40px)!important;margin:0 0 0 8px!important}
 .tp-scroll td.tp-min[data-zero] b{color:#b7c2ce;font-weight:400}
+
+/* Side profile fits without scrolling (owner, 20 Oct): compact rows; season numbers are already in the table row. */
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .tp-side>.tp-side-body{overflow:hidden!important;margin-right:0!important;padding-right:0!important;gap:8px!important}
+ .gm-product-shell .tp-side-body>section.tp-side-season,.gm-product-shell .tp-side-body>section:has(.tp-side-career){display:none}
+ .gm-product-shell .tp-side-photo,.gm-product-shell .tp-side-no{width:44px!important;height:44px!important}
+ .gm-product-shell .tp-side h3{font-size:15px!important}
+ .gm-product-shell .tp-side-facts{padding:6px 0!important}
+ .gm-product-shell .tp-side-facts dd{font-size:14px!important}
+ .gm-product-shell .tp-side-recent li{padding:3px 0!important;gap:6px!important}
+ .gm-product-shell .tp-side-recent strong{font-size:12.5px!important}
+ .gm-product-shell .tp-side-recent small{font-size:10.5px!important}
+ .gm-product-shell .tp-side h4{font-size:12px!important;margin:0 0 2px!important}
+ .gm-product-shell .tp-side>.tp-side-open{min-height:34px!important;padding:6px 12px!important;font-size:13px!important}
+}

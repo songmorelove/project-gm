@@ -78,3 +78,10 @@
  .gm-product-shell .hp-fixtures li{padding:3px 0!important;font-size:12px!important}
  .gm-product-shell .hp-fixtures small{font-size:10.5px}
 }
+.hp-card>header{display:flex;align-items:center;gap:8px}
+.hp-card>header>span{margin-left:auto}
+.hp-more{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--gm-accent,#971334);text-decoration:none;white-space:nowrap;padding:2px 8px;border:1px solid var(--gm-line);border-radius:8px;order:3}
+.hp-card>header>.hp-more{margin-left:auto}
+.hp-card>header>.hp-more+span{margin-left:0;order:2}
+.hp-fixtures li>span:first-child{white-space:nowrap}
+@media (min-width:761px) and (max-height:650px){.gm-product-shell .hp-fixtures li:nth-child(n+3){display:none}}

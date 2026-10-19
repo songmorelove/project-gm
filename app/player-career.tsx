@@ -3,7 +3,8 @@
  * Player profile sections built on the one-player-across-competitions index: this season with the club in
  * every competition, earlier seasons/clubs, and the official match log. Unknown figures render as "—".
  */
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
+import {ChevronLeft,ChevronRight} from 'lucide-react';
 import {careerSections,loadPerson,matchLog,type CareerEntry,type CareerStats,type Person} from '@/application/player-career';
 import {seasonData} from '@/application/football-store';
 import type {TeamPlayer} from '@/application/team-players';
@@ -46,9 +47,25 @@ export function usePerson(key:string|null){
  return state.key===key?state:{key,person:null,status:key?'loading' as const:'none' as const};
 }
 
+/** Rows that fit in the element's height (no inner scrolling on laptop screens); null = no limit (phones). */
+function useFitRows(row:number,reserve:number){
+ const ref=useRef<HTMLDivElement>(null),[rows,setRows]=useState<number|null>(null);
+ useEffect(()=>{const el=ref.current;if(!el)return;
+  const measure=()=>{if(!matchMedia('(min-width: 761px) and (min-height: 480px)').matches){setRows(null);return;}
+   setRows(Math.max(2,Math.floor((el.clientHeight-reserve)/row)));};
+  measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect();},[row,reserve]);
+ return [ref,rows] as const;
+}
+function Pager({page,pages,onPage,label}:{page:number;pages:number;onPage:(p:number)=>void;label:string}){
+ if(pages<=1)return null;
+ return <span className="pc-pager" aria-label={label}><button type="button" aria-label="Newer" disabled={page===0} onClick={()=>onPage(page-1)}><ChevronLeft size={14}/></button><b>{page+1}/{pages}</b><button type="button" aria-label="Older" disabled={page>=pages-1} onClick={()=>onPage(page+1)}><ChevronRight size={14}/></button></span>;
+}
+
 export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;club:string;state:ReturnType<typeof usePerson>;part?:'all'|'tables'|'log'}){
  const {t,teamName}=useI18n();
  const [showAll,setShowAll]=useState(false);
+ const [logRef,logRows]=useFitRows(36,34),[careerRef,careerRows]=useFitRows(40,34);
+ const [logPage,setLogPage]=useState(0),[careerPage,setCareerPage]=useState(0);
  const {seasonLabel,lineups}=seasonData();
  const person=state.person;
  if(state.status==='loading')return part==='log'?null:<section className="pc-block" aria-busy="true"><p className="pc-note">{t('Loading career…')}</p></section>;
@@ -56,7 +73,10 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
  const {now,total,career}=careerSections(person,seasonLabel,club);
  const log=matchLog(person,seasonLabel,club,lineups);
  // The profile's log column scrolls on its own, so it lists every match.
- const shown=part==='log'||showAll?log:log.slice(0,8);
+ const logPages=part==='log'&&logRows?Math.max(1,Math.ceil(log.length/logRows)):1,lp=Math.min(logPage,logPages-1);
+ const shown=part==='log'?(logRows?log.slice(lp*logRows,lp*logRows+logRows):log):showAll?log:log.slice(0,8);
+ const careerPages=careerRows?Math.max(1,Math.ceil(career.length/careerRows)):1,cp=Math.min(careerPage,careerPages-1);
+ const careerShown=careerRows?career.slice(cp*careerRows,cp*careerRows+careerRows):career;
  const date=(d:string)=>new Intl.DateTimeFormat(displayLocale(),{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
  const roleText=(r:(typeof log)[number])=>r.role==='started'?t('Started'):r.role==='sub'?t('Came on {m}′',{m:String(r.onMinute??'')}):r.role==='unused'?t('Unused substitute'):t('On the bench');
  const tag=(id:number)=>{const e=person.entries.find(x=>x.tournament===id);return e?t(competitionLabel(e)):''};
@@ -66,13 +86,13 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
     <tbody>{now.map(e=><StatsRow key={e.tournament} label={t(competitionLabel(e))} sub={e.shirtNumber!==null?`#${e.shirtNumber}`:undefined} stats={e.stats}/>)}
      {now.length>1&&<StatsRow label={t('All competitions')} stats={total} strong/>}</tbody></table></div>
   </section>}
-  {part!=='log'&&<section className="pc-block"><h2>{t('Other seasons and clubs')}</h2>
-   {career.length?<div className="pc-scroll"><table className="pc-table"><thead><tr><th scope="col">{t('Season')} · {t('Club')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>
-    <tbody>{career.map(c=><StatsRow key={`${c.seasonLabel}|${c.team}`} label={`${c.seasonLabel} · ${teamName(c.team)}`} sub={c.entries.map(e=>t(competitionLabel(e))).join(' · ')} stats={c.stats}/>)}</tbody></table></div>
+  {part!=='log'&&<section className="pc-block pc-careerblock"><h2>{t('Other seasons and clubs')}<Pager page={cp} pages={careerPages} onPage={setCareerPage} label={t('Other seasons and clubs')}/></h2>
+   {career.length?<div className="pc-scroll" ref={careerRef}><table className="pc-table"><thead><tr><th scope="col">{t('Season')} · {t('Club')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>
+    <tbody>{careerShown.map(c=><StatsRow key={`${c.seasonLabel}|${c.team}`} label={`${c.seasonLabel} · ${teamName(c.team)}`} sub={c.entries.map(e=>t(competitionLabel(e))).join(' · ')} stats={c.stats}/>)}</tbody></table></div>
    :<p className="pc-note">{t('No other season or club in the official data.')}</p>}
   </section>}
-  {part!=='tables'&&<section className="pc-block pc-logblock"><h2>{t('Match log')} · {seasonLabel}{part==='log'&&log.length>0&&<small>{t('{n} matches',{n:log.length})} · {t('From official team sheets and match reports.')}</small>}</h2>
-   {log.length?<><div className="pc-scroll"><table className="pc-table pc-log"><thead><tr><th scope="col">{t('Date')}</th><th scope="col">{t('Opponent')}</th><th scope="col">{t('Result')}</th><th scope="col">{t('Role')}</th><th scope="col">{t('Min')}</th><th scope="col">{t('Goals')}</th><th scope="col">{t('YC')}</th></tr></thead>
+  {part!=='tables'&&<section className="pc-block pc-logblock"><h2>{t('Match log')} · {seasonLabel}{part==='log'&&log.length>0&&<small>{t('{n} matches',{n:log.length})} · {t('From official team sheets and match reports.')}</small>}{part==='log'&&<Pager page={lp} pages={logPages} onPage={setLogPage} label={t('Match log')}/>}</h2>
+   {log.length?<><div className="pc-scroll" ref={part==='log'?logRef:undefined}><table className="pc-table pc-log"><thead><tr><th scope="col">{t('Date')}</th><th scope="col">{t('Opponent')}</th><th scope="col">{t('Result')}</th><th scope="col">{t('Role')}</th><th scope="col">{t('Min')}</th><th scope="col">{t('Goals')}</th><th scope="col">{t('YC')}</th></tr></thead>
     <tbody>{shown.map(r=><tr key={r.id}><td>{date(r.date)}<small>{tag(r.tournament)}</small></td><td>{teamName(r.opponent)}<small>{t(r.venue==='home'?'Home':'Away')}</small></td>
      <td><span className="pc-score" data-result={r.goalsFor>r.goalsAgainst?'W':r.goalsFor<r.goalsAgainst?'L':'D'}>{r.goalsFor}–{r.goalsAgainst}</span></td>
      <td><span className="pc-role" data-role={r.role}><i aria-hidden/>{roleText(r)}</span></td><td className="pc-min" data-zero={r.minutes===0||undefined}>{r.minutes!=null?<>{r.minutes}′<i aria-hidden><s style={{width:`${Math.min(100,r.minutes/90*100)}%`}}/></i></>:'—'}</td><td data-zero={r.goals===0||undefined}>{r.goals?<>⚽ {r.goals}</>:cell(r.goals)}</td><td data-zero={r.yellow===0||undefined}>{cell(r.yellow)}</td></tr>)}</tbody></table></div>
