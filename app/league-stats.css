@@ -105,3 +105,15 @@
 .md-compact .ls-scroll{max-height:none;overflow:visible}
 .md-compact .ls-team-table{min-width:900px}
 .md-compact .ls-teams .ls-scroll{overflow-x:auto}
+
+/* Fit fixes: rows never grow past the screen; side cards scroll inside. */
+.ls-table-layout{grid-template-rows:minmax(0,1fr)}
+.ls-side{grid-template-rows:minmax(0,1fr)}
+.ls-side>.ls-card{overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.ls-side>.ls-card>*{flex:none}
+.ls-grid4{grid-template-rows:minmax(0,1fr)}
+.ls-grid4>.ls-card{overflow-y:auto;scrollbar-width:thin}
+.ls-grid4>.ls-card>*{flex:none}
+.md-canvas .ls-head{flex-wrap:nowrap}
+.ls-head>h1,.ls-tabs{flex:none}
+.gm-product-shell .ls .ls-comps{flex:0 1 auto;min-width:0}
