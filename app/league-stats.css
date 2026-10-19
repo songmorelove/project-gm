@@ -133,3 +133,7 @@
 .ls-zones i{width:9px;height:9px;border-radius:2px;background:var(--zone)}
 .ls-zones [data-zone=champion]{--zone:#ca8a04}.ls-zones [data-zone=promotion]{--zone:#16a34a}.ls-zones [data-zone=playoff]{--zone:#2563eb}.ls-zones [data-zone=relegation]{--zone:#dc2626}
 .ls-zones small{margin-left:auto;font-size:10.5px;font-style:italic}
+/* Cups: results by round take the table's place */
+.ls-table-layout[data-cup] .ls-side{grid-template-columns:1fr}
+.ls-table-layout[data-cup] .md-round-panel .md-scroll{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 18px;align-content:start}
+.ls-zones{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}

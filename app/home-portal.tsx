@@ -58,7 +58,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
   const time=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(built);
   items.push({key:'data',kind:'data',tag:t('Data update'),when:`${date(day)} ${time}`,title:t('Official Thai League data is in'),
    body:t('{l} line-ups · {e} match reports read · {p} of {c} automated checks passed',{l:summary.lineups.toLocaleString('en-US'),e:summary.withEvents.toLocaleString('en-US'),p:summary.checksPassed,c:summary.checks}),
-   action:t('Fixtures & reports'),href:'/#fixtures',fresh:recent(day)});
+   action:t('Match results'),href:'/#fixtures',fresh:recent(day)});
  }
  if(opponent){
   const theirs=matches.filter(m=>m.eventStatus==='FINISHED'&&involves(m,opponent)).sort((a,b)=>b.date!.localeCompare(a.date!))[0];
@@ -76,7 +76,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
   const r=reportOf(last),other=last.home===club?last.away:last.home;
   const ours=r?.eventsAvailable?goals(r,club):[],them=r?.eventsAvailable?goals(r,other):[];
   const body=r?.eventsAvailable?[ours.length?t('Ours: {g}',{g:ours.join(', ')}):null,them.length?t('Theirs: {g}',{g:them.join(', ')}):null,t('Line-up and events read from the official report')].filter(Boolean).join(' · '):r?t('Line-up read from the official starting list'):t('Waiting for the official match report');
-  items.push({key:'result',kind:'result',tag:t('Result'),when:date(last.date!),title:`${teamName(last.home)} ${last.homeScore}–${last.awayScore} ${teamName(last.away)}`,body,action:t('Match report'),href:'/#fixtures',fresh:recent(last.date)});
+  items.push({key:'result',kind:'result',tag:t('Result'),when:date(last.date!),title:`${teamName(last.home)} ${last.homeScore}–${last.awayScore} ${teamName(last.away)}`,body,action:t('Match report'),href:'/?matchday=reports#fixtures',fresh:recent(last.date)});
  }
  const soon=upcoming.filter(m=>(daysUntil(m.date)??99)<=21);
  if(soon.length>1){
@@ -84,7 +84,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
   const cups=soon.filter(m=>{const d=competitionById(m.tournament);return !!d&&competitionKind(d)==='cup';});
   items.push({key:'fixtures',kind:'fixtures',tag:t('Fixtures'),when:`${date(soon[0].date!)} – ${date(soon[soon.length-1].date!)}`,
    title:cups.length?t('{n} matches in {d} days, including {c}',{n:soon.length,d:span,c:[...new Set(cups.map(m=>compName(m.tournament)))].join(', ')}):t('{n} matches in {d} days',{n:soon.length,d:span}),
-   body:soon.map(m=>`${teamName(m.home===club?m.away:m.home)} (${m.home===club?t('Home'):t('Away')})`).join(' · '),action:t('Calendar'),href:'/#calendar',fresh:false});
+   body:soon.map(m=>`${teamName(m.home===club?m.away:m.home)} (${m.home===club?t('Home'):t('Away')})`).join(' · '),action:t('Match calendar'),href:'/#calendar',fresh:false});
  }
  // Official-data disagreements are listed in the back office (/admin), not on the users' Home.
  const ICON={data:Database,opponent:FileSearch,result:Trophy,fixtures:CalendarDays,check:TriangleAlert};

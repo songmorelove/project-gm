@@ -50,7 +50,7 @@ export function TeamOverview({name,onBack,onTeam,renderMatch,matches=allMatches(
   setMatch(m);
  }
  useEffect(()=>{title.current?.focus()},[]);
- const back=<button className="to-back" onClick={onBack}><ArrowLeft size={16}/>{tr('Competitions')}</button>;
+ const back=<button className="to-back" onClick={onBack}><ArrowLeft size={16}/>{tr('League & Stats')}</button>;
  if(!model)return <section className="to-page">{back}<h1 ref={title} tabIndex={-1}>Team not found</h1></section>;
  const next=model.upcoming[0];
  function rows(list:TeamMatch[]){return list.length?list.map(m=>{

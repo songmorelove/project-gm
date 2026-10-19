@@ -13,6 +13,7 @@ import {ClubCrest as Crest} from './club-crest';
 import {tr,teamTr,personTr,useI18n} from './i18n';
 import './league-stats.css';
 
+const ZONE_SHORT:Record<string,string>={champion:'Champion',promotion:'Promoted',playoff:'Play-off',relegation:'Relegated'};
 export type LeagueTab='table'|'players'|'teams';
 const show=(v:number|string|null|undefined)=>v===null||v===undefined?'—':v;
 const pct=(a:number,b:number)=>b?`${Math.round(a/b*100)}%`:'—';
@@ -53,17 +54,19 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
     <div><dt>{tr('Average attendance')}</dt><dd>{num(totals.attendance,locale)}</dd></div>
     <div><dt>{tr('Yellow · red cards')}</dt><dd>{show(totals.yellow)} · {show(totals.red)}<small> {totals.eventMatches?tr('{n} match reports',{n:totals.eventMatches}):''}</small></dd></div>
    </dl>}
-   <div className="ls-table-layout">
+   <div className="ls-table-layout" data-cup={cup||undefined}>
+    {cup?roundPanel:<>
     <article className="md-table-panel ls-card">
      <header><h2>{tr('League table')}</h2>{!cup&&<div className="ls-seg" role="group" aria-label={tr('Table view')}>{(['all','home','away'] as const).map(v=><button key={v} type="button" aria-pressed={venue===v} onClick={()=>setVenue(v)}>{tr(v==='all'?'Overall':v==='home'?'Home':'Away')}</button>)}</div>}<span>{venue==='all'?tr('Official rank · results to {date}',{date:competition.latestResultDate??'—'}):tr('Computed from official results · points, goal difference, goals')}</span></header>
      <div className="ls-scroll" tabIndex={0} aria-label={tr('League standings table')}>{cup?<p className="md-empty-inline">{tr('Cup competition: no league table. Results by round are on the right.')}</p>:groups.map(g=>{
       const rows:StandingsRow[]=venue==='all'?g.rows:venueTable(competition,venue,g.rows.map(r=>r[1])).map((r,i)=>[i+1,r.team,r.played,r.won,r.drawn,r.lost,r.goalsFor,r.goalsAgainst,r.goalsFor-r.goalsAgainst,r.points,''] as const);
       return <section key={g.group??'table'}>{groups.length>1&&<h3>{(locale==='th'?g.groupTh:null)??g.group}</h3>}<table className="ls-table"><thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map(t=><th key={t}>{tr(t)}</th>)}{venue==='all'&&<th>{tr('Last 5')}</th>}</tr></thead>
        <tbody>{rows.map(r=>{const zone=venue==='all'&&groups.length===1?zoneOf(r[0]):null;return <tr key={r[1]} className={r[1]===clubName?'selected':''} data-zone={zone?.kind} title={zone?tr(zone.label):undefined}><td>{show(r[0])}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(r[1])}><Crest name={r[1]}/><span>{teamTr(r[1])}</span></button></td>{r.slice(2,10).map((v,i)=><td key={i} className={i===7?'ls-pts':i===6&&typeof v==='number'&&v>0?'ls-plus':undefined}>{i===6&&typeof v==='number'&&v>0?'+'+v:show(v as number|null)}</td>)}{venue==='all'&&<td><Form value={r[10]}/></td>}</tr>;})}</tbody></table></section>;})}</div>
-     {zoneRules?.zones&&venue==='all'&&groups.length===1&&<p className="ls-zones">{zoneRules.zones.map(z=><span key={z.kind} data-zone={z.kind}><i/>{tr(z.label)}</span>)}<small title={zoneRules.sources.map(x=>x.title).join(' · ')}>{zoneRules.status==='confirmed'?tr('Official format'):tr('Format of last season · not yet confirmed for 2026/27')}</small></p>}
+     {zoneRules?.zones&&venue==='all'&&groups.length===1&&<p className="ls-zones">{zoneRules.zones.map(z=><span key={z.kind} data-zone={z.kind} title={tr(z.label)}><i/>{tr(ZONE_SHORT[z.kind])}</span>)}{zoneRules.status!=='confirmed'&&<small title={zoneRules.sources.map(x=>x.title).join(' · ')}>* {tr('Format of last season')}</small>}</p>}
     </article>
+    </>}
     <aside className="ls-side">
-     {cup?roundPanel:<>
+     {cup?<LeaderCard title={tr('Top scorers')} unit={tr('goals')} list={leaders?.goals.slice(0,5)??[]} line={l=>teamTr(l.team)} onMore={()=>choose('players')}/>:<>
       <LeaderCard title={tr('Top scorers')} unit={tr('goals')} list={leaders?.goals.slice(0,5)??[]} line={l=>`${teamTr(l.team)} · ${l.detail.minutes&&l.detail.goals?tr('{n} min per goal',{n:Math.round(l.detail.minutes/l.detail.goals)}):''}`} onMore={()=>choose('players')}/>
       <TeamHighlights teams={teams} onMore={()=>choose('teams')}/>
      </>}

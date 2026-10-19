@@ -126,3 +126,5 @@
 .gm-product-shell .md-hub.md2 .md-month-controls .md2-today{min-width:max-content;width:auto!important;padding:0 10px}
 .gm-product-shell .md-hub.md2 .md-detail-kicker{white-space:nowrap;gap:8px}
 .gm-product-shell .md-hub.md2 .md-detail-kicker>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.gm-product-shell .md-hub.md2 .md-scoreboard strong{font-size:12px;line-height:1.25;text-wrap:balance;word-break:keep-all;overflow-wrap:normal}
+.gm-product-shell .md-hub.md2 .md2-next{border-top:0;border-bottom:1px solid var(--md-line);padding-top:8px}
