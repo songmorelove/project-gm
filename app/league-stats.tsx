@@ -7,6 +7,7 @@ import {useMemo,useState} from 'react';
 import type {PublicDataset,PublicPlayer,StandingsRow} from '@/application/public-dataset';
 import {competitionKind,standingsGroups} from '@/application/football-store';
 import {archivedMatchReports} from '@/application/match-report';
+import {leagueRules} from '@/application/discipline';
 import {competitionTotals,playerLeaders,teamStats,venueTable,type PlayerLeader,type TeamStats} from '@/application/competition-stats';
 import {ClubCrest as Crest} from './club-crest';
 import {tr,teamTr,personTr,useI18n} from './i18n';
@@ -30,6 +31,8 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  const [venue,setVenue]=useState<'all'|'home'|'away'>('all');
  const [teamSort,setTeamSort]=useState<keyof TeamStats>('goalsForPerMatch');
  const cup=competition?competitionKind(competition)==='cup':false;
+ const zoneRules=competition&&!cup?leagueRules(competitionKind(competition)):null;
+ const zoneOf=(rank:number|null)=>rank===null?null:zoneRules?.zones?.find(z=>rank>=z.from&&rank<=z.to)??null;
  const totals=useMemo(()=>competition?competitionTotals(competition,archivedMatchReports,season):null,[competition,season]);
  const groups=useMemo(()=>competition&&!cup?standingsGroups(competition):[],[competition,cup]);
  const leaders=useMemo(()=>competition?playerLeaders(competition):null,[competition]);
@@ -56,7 +59,8 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
      <div className="ls-scroll" tabIndex={0} aria-label={tr('League standings table')}>{cup?<p className="md-empty-inline">{tr('Cup competition: no league table. Results by round are on the right.')}</p>:groups.map(g=>{
       const rows:StandingsRow[]=venue==='all'?g.rows:venueTable(competition,venue,g.rows.map(r=>r[1])).map((r,i)=>[i+1,r.team,r.played,r.won,r.drawn,r.lost,r.goalsFor,r.goalsAgainst,r.goalsFor-r.goalsAgainst,r.points,''] as const);
       return <section key={g.group??'table'}>{groups.length>1&&<h3>{(locale==='th'?g.groupTh:null)??g.group}</h3>}<table className="ls-table"><thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map(t=><th key={t}>{tr(t)}</th>)}{venue==='all'&&<th>{tr('Last 5')}</th>}</tr></thead>
-       <tbody>{rows.map(r=><tr key={r[1]} className={r[1]===clubName?'selected':''}><td>{show(r[0])}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(r[1])}><Crest name={r[1]}/><span>{teamTr(r[1])}</span></button></td>{r.slice(2,10).map((v,i)=><td key={i} className={i===7?'ls-pts':i===6&&typeof v==='number'&&v>0?'ls-plus':undefined}>{i===6&&typeof v==='number'&&v>0?'+'+v:show(v as number|null)}</td>)}{venue==='all'&&<td><Form value={r[10]}/></td>}</tr>)}</tbody></table></section>;})}</div>
+       <tbody>{rows.map(r=>{const zone=venue==='all'&&groups.length===1?zoneOf(r[0]):null;return <tr key={r[1]} className={r[1]===clubName?'selected':''} data-zone={zone?.kind} title={zone?tr(zone.label):undefined}><td>{show(r[0])}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(r[1])}><Crest name={r[1]}/><span>{teamTr(r[1])}</span></button></td>{r.slice(2,10).map((v,i)=><td key={i} className={i===7?'ls-pts':i===6&&typeof v==='number'&&v>0?'ls-plus':undefined}>{i===6&&typeof v==='number'&&v>0?'+'+v:show(v as number|null)}</td>)}{venue==='all'&&<td><Form value={r[10]}/></td>}</tr>;})}</tbody></table></section>;})}</div>
+     {zoneRules?.zones&&venue==='all'&&groups.length===1&&<p className="ls-zones">{zoneRules.zones.map(z=><span key={z.kind} data-zone={z.kind}><i/>{tr(z.label)}</span>)}<small title={zoneRules.sources.map(x=>x.title).join(' · ')}>{zoneRules.status==='confirmed'?tr('Official format'):tr('Format of last season · not yet confirmed for 2026/27')}</small></p>}
     </article>
     <aside className="ls-side">
      {cup?roundPanel:<>

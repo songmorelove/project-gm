@@ -262,3 +262,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   76′+, cards, home/away points, average home crowd). Assists are not ranked because the official data records only
   20 assists for 163 goals (the page says so). New `application/competition-stats.ts`; all figures come from
   official results, squads and match reports.
+- 19 Oct (night) — **Card watch + table zones** (Film asked). `application/discipline.ts` counts, from the league's
+  official match reports, who misses the club's next **league** match (4/8/12/16 yellows → 1/1/2/3 matches; a
+  sending-off → at least 1; first yellow of a second-yellow match not counted; bans served by the club's next league
+  matches) and who is one yellow from a ban. Shown as chips in Line Up (with a count in the table caption) and as a
+  "Suspended / One card from a ban" line for the opponent in the Opposition Report. League & Stats colours the T2
+  table: champion (gold), promoted (green), play-off 3–6 (blue), relegated 16–18 (red), with a legend.
+  **Rules status:** `data/competition-rules.json` holds the rules with sources — card thresholds from Daily News
+  (2025/26 rules) and the zone format from the 2025/26 season (Wikipedia). The official 2026/27 regulation was not
+  found online, so the page says "not yet confirmed for 2026/27"; Film to confirm with the club/league handbook.
+  Other leagues and cups get no zones or card watch until their rules are added.

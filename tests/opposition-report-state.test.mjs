@@ -90,6 +90,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('public-dataset'))return publicDatasetStub({table:snapshot.standings});
     if(name.endsWith('football-store'))return {...footballStore,seasonLoadState:()=>'loaded',clubNames:()=>snapshot.standings.map(r=>String(r[1]))};
     if(name.endsWith('opponent-patterns-card'))return {OpponentPatternsCard:'OpponentPatternsCard'};
+    if(name.endsWith('application/discipline'))return {clubDiscipline:()=>null};
     if(name.endsWith('opposition-briefing'))return {Takeaways:'Takeaways',TaleOfTheTape:'TaleOfTheTape',countdownLabel:()=>null,daysUntil:()=>null,standingOf:()=>null,FormChips:'FormChips',headCoachOf:()=>null};
     if(name.endsWith('club-crest'))return {ClubCrest:'ClubCrest'};
     if(name.endsWith('use-fixture-catalog'))return {useFixtureCatalog:()=>catalog};

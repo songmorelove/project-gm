@@ -117,3 +117,19 @@
 .md-canvas .ls-head{flex-wrap:nowrap}
 .ls-head>h1,.ls-tabs{flex:none}
 .gm-product-shell .ls .ls-comps{flex:0 1 auto;min-width:0}
+
+/* Table zones (data/competition-rules.json) */
+.ls-table tr[data-zone] td:first-child{box-shadow:inset 3px 0 var(--zone)}
+.ls-table tr[data-zone=champion]{--zone:#ca8a04}
+.ls-table tr[data-zone=promotion]{--zone:#16a34a}
+.ls-table tr[data-zone=playoff]{--zone:#2563eb}
+.ls-table tr[data-zone=relegation]{--zone:#dc2626}
+.ls-table tr[data-zone] td:first-child{font-weight:700;color:var(--zone)}
+.ls-table tr[data-zone=relegation] td{background:color-mix(in srgb,#dc2626 4%,transparent)}
+.ls-table tr[data-zone=champion] td{background:color-mix(in srgb,#ca8a04 6%,transparent)}
+.ls-table tr.selected[data-zone] td:first-child{box-shadow:inset 3px 0 var(--zone),inset 6px 0 var(--gm-accent,#a10e35)}
+.ls-zones{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:6px 0 0;font-size:11px;color:var(--gm-muted);flex:none}
+.ls-zones span{display:inline-flex;align-items:center;gap:4px}
+.ls-zones i{width:9px;height:9px;border-radius:2px;background:var(--zone)}
+.ls-zones [data-zone=champion]{--zone:#ca8a04}.ls-zones [data-zone=promotion]{--zone:#16a34a}.ls-zones [data-zone=playoff]{--zone:#2563eb}.ls-zones [data-zone=relegation]{--zone:#dc2626}
+.ls-zones small{margin-left:auto;font-size:10.5px;font-style:italic}

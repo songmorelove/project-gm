@@ -1,0 +1,80 @@
+/**
+ * Card watch (presentation only): who misses a club's next league match and who is one yellow card away,
+ * counted from the official match reports of that league and the competition's card rules
+ * (data/competition-rules.json, with its sources and confirmation status).
+ *
+ * Counting rules, all stated on the page:
+ * - league matches only (cup cards are counted in their own competition);
+ * - yellow-card thresholds and match bans come from the rules file;
+ * - a sending-off (straight red or second yellow) bans at least the next match; the disciplinary
+ *   committee can add more, which the data does not show;
+ * - the first yellow of a match that ends in a second yellow is not added to the running total;
+ * - a ban is served by the club's next league matches, in date order.
+ */
+import rulesFile from '../data/competition-rules.json';
+import type {MatchReport} from './match-report';
+import type {PublicDataset} from './public-dataset';
+
+export type CardRules={yellowBans:{at:number;matches:number}[];redCardMinimumBan:number;status:string;sources:{title:string;url:string;retrievedAt:string}[]};
+export type ZoneRule={from:number;to:number;kind:'champion'|'promotion'|'playoff'|'relegation';label:string};
+type RulesFile={leagues:Record<string,{zones?:ZoneRule[];cards?:CardRules;status:string;sources:{title:string;url:string;retrievedAt:string}[]}>};
+const rules=rulesFile as unknown as RulesFile;
+
+export type DisciplineEntry={number:number;name:string;nameTh:string|null;yellows:number;
+ /** League matches still to serve before playing again (0 = available). */ matchesLeft:number;
+ reason:'yellow'|'red'|null;cardDate:string|null};
+export type ClubDiscipline={club:string;nextMatch:{date:string|null;opponent:string;home:boolean}|null;
+ suspended:DisciplineEntry[];atRisk:DisciplineEntry[];rules:CardRules;reportsRead:number};
+
+export function leagueRules(kind:string|null|undefined){return kind?rules.leagues[kind]??null:null;}
+
+const key=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
+const order=(m:number|string)=>{const [a,b]=String(m).split('+');return Number(a)+Number(b??0)/100;};
+
+export function clubDiscipline(club:string,league:PublicDataset,kind:string,reports:readonly MatchReport[],season:string):ClubDiscipline|null{
+ const cardRules=rules.leagues[kind]?.cards;
+ if(!cardRules)return null;
+ const mine=reports.filter(r=>r.tournament===league.tournament&&r.season===season&&r.eventsAvailable!==false&&(key(r.home)===key(club)||key(r.away)===key(club)))
+  .sort((a,b)=>a.date.localeCompare(b.date));
+ // The club's finished league matches, in date order: each one after a card serves one match of a ban.
+ const finished=league.matches.filter(m=>(m.home===club||m.away===club)&&m.homeScore!==null&&m.awayScore!==null&&m.date).map(m=>m.date!).sort();
+ const next=league.matches.filter(m=>(m.home===club||m.away===club)&&m.homeScore===null&&m.date&&m.eventStatus!=='CANCELLED').sort((a,b)=>a.date!.localeCompare(b.date!))[0]??null;
+ const players=new Map<number,DisciplineEntry&{bans:{date:string;matches:number;reason:'yellow'|'red'}[]}>();
+ for(const r of mine){
+  const side=key(r.home)===key(club)?'home':'away';
+  const events=r.events.filter(e=>e.side===side).sort((a,b)=>order(a.minute)-order(b.minute));
+  const sentOff=new Set(events.filter(e=>e.type==='second_yellow').map(e=>e.player));
+  for(const e of events){
+   if(e.type!=='yellow'&&e.type!=='red_card'&&e.type!=='second_yellow')continue;
+   const who=r.lineups[side].find(p=>p.number===e.player);
+   const row=players.get(e.player)??{number:e.player,name:who?.name??`#${e.player}`,nameTh:who?.nameTh??null,yellows:0,matchesLeft:0,reason:null,cardDate:null,bans:[]};
+   if(e.type==='yellow'&&!sentOff.has(e.player)){
+    row.yellows++;
+    const ban=cardRules.yellowBans.find(b=>b.at===row.yellows);
+    if(ban)row.bans.push({date:r.date,matches:ban.matches,reason:'yellow'});
+   }else if(e.type!=='yellow'){
+    row.bans.push({date:r.date,matches:cardRules.redCardMinimumBan,reason:'red'});
+   }
+   players.set(e.player,row);
+  }
+ }
+ const out:DisciplineEntry[]=[];
+ for(const row of players.values()){
+  // Bans run one after another: each finished league match after the card serves one match of one ban.
+  let pointer=0,left=0,last:typeof row.bans[number]|null=null;
+  for(const ban of row.bans){
+   const first=finished.findIndex(d=>d>ban.date);
+   const start=Math.max(pointer,first<0?finished.length:first);
+   const served=Math.min(ban.matches,finished.length-start);
+   pointer=start+served;
+   if(ban.matches>served){left+=ban.matches-served;last=ban;}
+  }
+  out.push({number:row.number,name:row.name,nameTh:row.nameTh,yellows:row.yellows,matchesLeft:left,reason:last?.reason??null,cardDate:last?.date??null});
+ }
+ const atThreshold=(y:number)=>cardRules.yellowBans.some(b=>b.at===y+1);
+ return {club,
+  nextMatch:next?{date:next.date,opponent:next.home===club?next.away:next.home,home:next.home===club}:null,
+  suspended:out.filter(p=>p.matchesLeft>0).sort((a,b)=>a.number-b.number),
+  atRisk:out.filter(p=>p.matchesLeft===0&&atThreshold(p.yellows)).sort((a,b)=>b.yellows-a.yellows||a.number-b.number),
+  rules:cardRules,reportsRead:mine.length};
+}

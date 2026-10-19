@@ -117,3 +117,11 @@
  .or-page[data-layout=a5] .or-strip-teams b{font-size:14px;white-space:normal}
  .or-page[data-layout=a5] .or-strip-form{margin-left:0}
 }
+.or-page[data-layout=a5] .or-cardwatch{margin-top:6px;font-size:11.5px;color:var(--gm-muted);flex:none}
+.or-page[data-layout=a5] .or-cardwatch p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.or-page[data-layout=a5] .or-cardwatch b{color:var(--gm-text);font-weight:600;margin-right:4px}
+/* Card watch added (19 Oct night): keep the side card inside the screen */
+.or-page[data-layout=a5] .or-brief{min-height:330px}
+.or-page[data-layout=a5] .or-side-links{flex-direction:row!important;flex-wrap:wrap;gap:2px 14px!important}
+.gm-product-shell .or-page[data-layout=a5] .or-brief .or-side-card{overflow-y:auto;scrollbar-width:thin}
+.or-page[data-layout=a5] .or-tape-table :is(td,th){padding:2px 2px}
