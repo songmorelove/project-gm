@@ -140,7 +140,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
    </section>}
    {upcoming.length>0&&<section className="hp-card" aria-label={t('Upcoming fixtures')}>
     <header><h2>{t('Upcoming fixtures')}</h2></header>
-    <ul className="hp-fixtures">{upcoming.slice(0,4).map(m=><li key={m.providerMatchId}><span>{date(m.date!,{weekday:'short',day:'numeric',month:'short'})}</span><span><strong>{teamName(m.home===club?m.away:m.home)}</strong><small>{[/^\d{2}:\d{2}$/.test(m.kickoffAsDisplayed)?m.kickoffAsDisplayed:null,compName(m.tournament)].filter(Boolean).join(' · ')}</small></span><span>{m.home===club?t('Home'):t('Away')}</span></li>)}</ul>
+    <ul className="hp-fixtures">{upcoming.slice(0,3).map(m=><li key={m.providerMatchId}><span>{date(m.date!,{weekday:'short',day:'numeric',month:'short'})}</span><span><strong>{teamName(m.home===club?m.away:m.home)}</strong><small>{[/^\d{2}:\d{2}$/.test(m.kickoffAsDisplayed)?m.kickoffAsDisplayed:null,compName(m.tournament)].filter(Boolean).join(' · ')}</small></span><span>{m.home===club?t('Home'):t('Away')}</span></li>)}</ul>
    </section>}
   </aside>
  </section>;
