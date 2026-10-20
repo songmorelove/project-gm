@@ -139,6 +139,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
      <small><span className="tp-position" data-position={pick.player.position}>{pick.player.position}</span> · {pick.player.shirtNumber!==null?`#${pick.player.shirtNumber} · `:''}{countryShort(pick.player.countryCode)??t(pick.player.country)}{isThai(pick.player)?'':' · '+t('Foreign')}</small></div></header>
     <dl className="psx-kv">{([['Age',pick.age],['Height',pick.height],['Apps',pick.apps],['Min',pick.minutes],['Goals',pick.goals],['Goals/90',pick.goalsPer90===null?null:pick.goalsPer90.toFixed(2)]] as const).map(([k,v])=><div key={k}><dd>{v??'—'}</dd><dt>{t(k)}</dt></div>)}</dl>
     <ul className="psx-facts">
+     {pick.age===null&&pick.player.dateOfBirth&&<li className="psx-warn"><span>{t('Birth date in official record')}</span><b>{pick.player.dateOfBirth} ⚠</b></li>}
      <li><span>{t('Starts')}</span><b>{pick.starts??'—'}</b></li>
      <li><span>{t('Share of league minutes')}</span><b>{share(pick)}</b></li>
      <li><span>{t('Yellow · red cards')}</span><b>{pick.yellows??'—'} · {pick.reds??'—'}</b></li>

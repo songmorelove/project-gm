@@ -450,4 +450,8 @@ export const th:Record<string,string>={
  '≥ {n}′':'≥ {n}′',
  '≥ {n} cm':'≥ {n} ซม.',
  'Has scored':'ยิงได้',
+ 'The official record gives this birth date, which cannot be right for a league player.':'ข้อมูลทางการระบุวันเกิดนี้ ซึ่งเป็นไปไม่ได้สำหรับนักเตะในลีก',
+ 'Age —':'อายุ —',
+ 'official birth date {d} looks wrong':'วันเกิดในข้อมูลทางการ ({d}) น่าจะผิด',
+ 'Birth date in official record':'วันเกิดในข้อมูลทางการ',
 };

@@ -295,3 +295,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   through the results and the browser Back button returning to the search. Pure logic in `application/player-search.ts`
   (tests in `tests/player-search.test.mjs`). Top navigation tightened below 1250px so all nine pages fit. Profile at
   short screens: shirt number beside the competition so "Other seasons and clubs" keeps a row and its pager.
+- 21 Oct — Data check of Player search (Film): the source's own birth dates for 4 T3 players are impossible
+  (2026-04-03, 2026-05-06, 2022-07-07, 2019-05-15 — ages 0–7; same values in the raw `players.json`, `age` field
+  too). `ageOn` now returns no age under 13, so they show "—" (not 0) and drop out of age filters/sorts; the profile
+  and search card show the official date with a "looks wrong" warning. Other checks passed: starts ≤ apps, apps ≤ club
+  matches, minutes ≤ club minutes, squad goals = official top scorers. 32 substitutes have an appearance with 0′ in the
+  source (late stoppage-time changes) — kept as published.

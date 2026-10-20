@@ -91,3 +91,4 @@
 /* Narrow laptop canvases: the league moves to the preview card, names get the room. */
 @media (max-width:1240px) and (min-width:761px){.psx-c-league,.psx th:nth-child(3),.psx td:nth-child(3){display:none}.psx-c-name{width:30%}.psx-c-club{width:25%}}
 
+.psx-facts li.psx-warn span,.psx-facts li.psx-warn b{color:#b45309}

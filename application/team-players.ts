@@ -67,10 +67,14 @@ export function availableMinutes(club:string,tournaments:number[]):number|null{
  return n?n*90:null;
 }
 /** Age in whole years on a given day (YYYY-MM-DD); null when the birth date is unknown. */
+/** Youngest age a registered league player can have; below this the official birth date is an entry error. */
+export const MIN_PLAYER_AGE=13;
+/** Age on a day. An impossible official birth date (e.g. 2026 for a senior player) gives null, not a fake age. */
 export function ageOn(dateOfBirth:string|null,day:string):number|null{
  if(!dateOfBirth)return null;
  const [y,m,d]=dateOfBirth.split('-').map(Number),[Y,M,D]=day.split('-').map(Number);
- return Y-y-((M<m||(M===m&&D<d))?1:0);
+ const age=Y-y-((M<m||(M===m&&D<d))?1:0);
+ return age<MIN_PLAYER_AGE?null:age;
 }
 export type SquadGlance={registered:number;used:number;foreign:number;minutesAge:number|null;topScorer:TeamPlayer|null;topGoals:number;topCount:number};
 /** Squad facts from official squads and season totals (unknown figures are left out, never counted as 0). */
