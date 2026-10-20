@@ -3,7 +3,8 @@
  * League & Stats (owner chose design B, 19 Oct 2026): competition picker, sub-tabs Table · Player stats · Team stats.
  * Every figure comes from the competition's official data (see application/competition-stats.ts).
  */
-import {useMemo,useState} from 'react';
+import {useMemo,useRef,useState} from 'react';
+import {useShrinkRows} from './use-shrink-rows';
 import type {PublicDataset,PublicPlayer,StandingsRow} from '@/application/public-dataset';
 import {competitionKind,standingsGroups} from '@/application/football-store';
 import {archivedMatchReports} from '@/application/match-report';
@@ -23,6 +24,7 @@ function Form({value}:{value:string}){
  return <span className="ls-form" aria-label={`${tr('Recent form')}: ${value||'—'}`}>{value?value.split('').map((v,i)=><i key={i} data-result={v}>{tr(v)}</i>):'—'}</span>;
 }
 
+const regionLabel=(g:string|null)=>g?g.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):'';
 export function LeagueStats({competition,competitions,onCompetition,clubName,season,onTeam,roundPanel}:{
  competition:PublicDataset|null;competitions:PublicDataset[];onCompetition:(id:number)=>void;clubName:string;season:string;onTeam:(name:string)=>void;
  /** Cup competitions have no table: their results by round. */ roundPanel:React.ReactNode;
@@ -36,14 +38,19 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  const zoneOf=(rank:number|null)=>rank===null?null:zoneRules?.zones?.find(z=>rank>=z.from&&rank<=z.to)??null;
  const totals=useMemo(()=>competition?competitionTotals(competition,archivedMatchReports,season):null,[competition,season]);
  // Thai League 3: the viewed club's own region first.
- const groups=useMemo(()=>competition&&!cup?[...standingsGroups(competition)].sort((a,b)=>Number(b.rows.some(r=>r[1]===clubName))-Number(a.rows.some(r=>r[1]===clubName))):[],[competition,cup,clubName]);
+ const allGroups=useMemo(()=>competition&&!cup?[...standingsGroups(competition)].sort((a,b)=>Number(b.rows.some(r=>r[1]===clubName))-Number(a.rows.some(r=>r[1]===clubName))):[],[competition,cup,clubName]);
+ // Regional leagues: one region at a time (the club's own first) so the table fits one screen.
+ const [groupPick,setGroupPick]=useState<string|null>(null);
+ const groups=allGroups.length>1?[allGroups.find(g=>g.group===groupPick)??allGroups[0]]:allGroups;
+ const tableBox=useRef<HTMLDivElement>(null);
+ useShrinkRows(tableBox,{min:13,max:28,deps:[tab,venue,groups[0]?.group,competition?.tournament]});
  const leaders=useMemo(()=>competition?playerLeaders(competition):null,[competition]);
  // Player stats tab: a longer list (top 25) in each card, scrolling inside the card.
  const longLeaders=useMemo(()=>competition?playerLeaders(competition,25):null,[competition]);
  const teams=useMemo(()=>competition?teamStats(competition,archivedMatchReports,season):[],[competition,season]);
  const label=(d:PublicDataset)=>{const th=d.competition?.nameTh;return (locale==='th'&&th?th:d.competition?.name)??String(d.tournament);};
  const choose=(t:LeagueTab)=>{setTab(t);const u=new URL(location.href);if(t==='table')u.searchParams.delete('stats');else u.searchParams.set('stats',t);history.replaceState(history.state,'',u);};
- return <section className="ls" aria-label={tr('League & Stats')}>
+ return <section className="ls" data-tab={tab} aria-label={tr('League & Stats')}>
   <header className="ls-head">
    <h1>{tr('League & Stats')}</h1>
    <div className="md-competitions ls-comps" role="group" aria-label={tr('Competition')}>{competitions.map(d=><button key={d.tournament} type="button" aria-pressed={d.tournament===competition?.tournament} onClick={()=>onCompetition(d.tournament)} title={label(d)}>{label(d).replace(/\s*\d{4}\/\d{2,4}$/,'')}</button>)}</div>
@@ -61,9 +68,9 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
     {cup?roundPanel:<>
     <article className="md-table-panel ls-card">
      <header><h2>{tr('League table')}</h2>{!cup&&<div className="ls-seg" role="group" aria-label={tr('Table view')}>{(['all','home','away'] as const).map(v=><button key={v} type="button" aria-pressed={venue===v} onClick={()=>setVenue(v)}>{tr(v==='all'?'Overall':v==='home'?'Home':'Away')}</button>)}</div>}<span>{venue==='all'?tr('Official rank · results to {date}',{date:competition.latestResultDate??'—'}):tr('Computed from official results · points, goal difference, goals')}</span></header>
-     <div className="ls-scroll" tabIndex={0} aria-label={tr('League standings table')}>{cup?<p className="md-empty-inline">{tr('Cup competition: no league table. Results by round are on the right.')}</p>:groups.map(g=>{
+     <div className="ls-scroll" ref={tableBox} tabIndex={0} aria-label={tr('League standings table')}>{cup?<p className="md-empty-inline">{tr('Cup competition: no league table. Results by round are on the right.')}</p>:groups.map(g=>{
       const rows:StandingsRow[]=venue==='all'?g.rows:venueTable(competition,venue,g.rows.map(r=>r[1])).map((r,i)=>[i+1,r.team,r.played,r.won,r.drawn,r.lost,r.goalsFor,r.goalsAgainst,r.goalsFor-r.goalsAgainst,r.points,''] as const);
-      return <section key={g.group??'table'}>{groups.length>1&&<h3>{(locale==='th'?g.groupTh:null)??g.group}</h3>}<table className="ls-table"><thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map(t=><th key={t}>{tr(t)}</th>)}{venue==='all'&&<th>{tr('Last 5')}</th>}</tr></thead>
+      return <section key={g.group??'table'}>{allGroups.length>1&&<div className="ls-groups" role="group" aria-label={tr('Region')}>{allGroups.map(x=><button key={x.group} type="button" aria-pressed={x.group===g.group} onClick={()=>setGroupPick(x.group)}>{tr(regionLabel(x.group))}</button>)}</div>}<table className="ls-table"><thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map(t=><th key={t}>{tr(t)}</th>)}{venue==='all'&&<th>{tr('Last 5')}</th>}</tr></thead>
        <tbody>{rows.map(r=>{const zone=venue==='all'&&groups.length===1?zoneOf(r[0]):null;return <tr key={r[1]} className={r[1]===clubName?'selected':''} data-zone={zone?.kind} title={zone?tr(zone.label):undefined}><td>{show(r[0])}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(r[1])}><Crest name={r[1]}/><span>{teamTr(r[1])}</span></button></td>{r.slice(2,10).map((v,i)=><td key={i} className={i===7?'ls-pts':i===6&&typeof v==='number'&&v>0?'ls-plus':undefined}>{i===6&&typeof v==='number'&&v>0?'+'+v:show(v as number|null)}</td>)}{venue==='all'&&<td><Form value={r[10]}/></td>}</tr>;})}</tbody></table></section>;})}</div>
      {zoneRules?.zones&&venue==='all'&&groups.length===1&&<p className="ls-zones">{zoneRules.zones.map(z=><span key={z.kind} data-zone={z.kind} title={tr(z.label)}><i/>{tr(ZONE_SHORT[z.kind])}</span>)}{zoneRules.status!=='confirmed'&&<small title={zoneRules.sources.map(x=>x.title).join(' · ')}>* {tr('Format of last season')}</small>}</p>}
     </article>
@@ -113,13 +120,15 @@ function TeamHighlights({teams,onMore}:{teams:TeamStats[];onMore:()=>void}){
 const COLS:[keyof TeamStats|'scoredFirstRecord',string][]=[['played','P'],['goalsForPerMatch','Scored per match'],['goalsAgainstPerMatch','Conceded per match'],['cleanSheets','Clean sheets'],['failedToScore','Failed to score'],['scoredFirstRecord','Scored first → won'],['lateGoals','Goals 76′+'],['yellow','Yellow'],['red','Red'],['homePoints','Home pts'],['awayPoints','Away pts'],['homeAttendance','Avg home crowd']];
 const LOW_FIRST=new Set<string>(['goalsAgainstPerMatch','failedToScore','yellow','red']);
 function TeamTable({reports,teams,sort,onSort,clubName,onTeam,locale}:{reports:number;teams:TeamStats[];sort:keyof TeamStats;onSort:(k:keyof TeamStats)=>void;clubName:string;onTeam:(n:string)=>void;locale:string}){
+ const teamBox=useRef<HTMLDivElement>(null);
+ useShrinkRows(teamBox,{min:13,max:28,deps:[sort,teams.length]});
  const sorted=[...teams].sort((a,b)=>{const x=a[sort],y=b[sort];if(typeof x!=='number')return 1;if(typeof y!=='number')return -1;return LOW_FIRST.has(sort)?x-y:y-x;});
  const max=(k:'goalsForPerMatch'|'goalsAgainstPerMatch')=>Math.max(0.01,...teams.map(t=>t[k]??0));
  const top=(k:keyof TeamStats,asc=false)=>[...teams].filter(t=>typeof t[k]==='number').sort((a,b)=>asc?(a[k] as number)-(b[k] as number):(b[k] as number)-(a[k] as number))[0];
  const cards:[string,keyof TeamStats,boolean,(t:TeamStats)=>string][]=[['Most goals','goalsFor',false,t=>tr('{n} goals',{n:t.goalsFor})],['Fewest conceded','goalsAgainst',true,t=>tr('{n} conceded',{n:t.goalsAgainst})],['Most clean sheets','cleanSheets',false,t=>tr('{n} matches',{n:t.cleanSheets})],['Biggest home crowd','homeAttendance',false,t=>num(t.homeAttendance,locale)]];
  return <><div className="ls-tops">{cards.map(([label,k,asc,fmt])=>{const t=top(k,asc);return t?<div key={label}><Crest name={t.team}/><span><small>{tr(label)}</small><b>{teamTr(t.team)}</b></span><strong>{fmt(t)}</strong></div>:null;})}</div>
  <article className="ls-card ls-teams"><header><h2>{tr('All teams')}</h2><span>{tr('Click a column to sort · goals, cards and first goals from official match reports')}</span></header>
-  <div className="ls-scroll" tabIndex={0} aria-label={tr('Team statistics table')}><table className="ls-team-table"><thead><tr><th>{tr('Club')}</th>{COLS.map(([k,l])=><th key={k}>{k==='scoredFirstRecord'?tr(l):<button type="button" aria-pressed={sort===k} onClick={()=>onSort(k as keyof TeamStats)}>{tr(l)}</button>}</th>)}</tr></thead>
+  <div className="ls-scroll" ref={teamBox} tabIndex={0} aria-label={tr('Team statistics table')}><table className="ls-team-table"><thead><tr><th>{tr('Club')}</th>{COLS.map(([k,l])=><th key={k}>{k==='scoredFirstRecord'?tr(l):<button type="button" aria-pressed={sort===k} onClick={()=>onSort(k as keyof TeamStats)}>{tr(l)}</button>}</th>)}</tr></thead>
    <tbody>{sorted.map(t=><tr key={t.team} className={t.team===clubName?'selected':''}><td><button className="md-club-button" type="button" onClick={()=>onTeam(t.team)}><Crest name={t.team}/><span>{teamTr(t.team)}</span></button></td>
     {COLS.map(([k])=>{if(k==='scoredFirstRecord')return <td key={k}>{t.scoredFirst===null?'—':`${t.scoredFirstWon}/${t.scoredFirst}`}</td>;
      const v=t[k];if(k==='goalsForPerMatch'||k==='goalsAgainstPerMatch')return <td key={k} className="ls-bar" data-k={k}><span style={{'--w':`${Math.round(((v as number|null)??0)/max(k)*100)}%`} as React.CSSProperties}>{v===null?'—':(v as number).toFixed(2)}</span></td>;

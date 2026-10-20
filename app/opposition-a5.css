@@ -165,3 +165,24 @@
  .or-page[data-layout=a5] .or-lineup table :is(th,td){line-height:16px;font-size:11.5px}
  .or-page[data-layout=a5] .or-lineup>.or-note{position:static!important;margin:0!important;padding:3px 12px 5px!important}
 }
+/* Players tab fits one screen (21 Oct): the opponent table pages like Squad instead of scrolling the report. */
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .or-page>.or-content:has(>.tp-panel){overflow:hidden!important;display:flex!important;flex-direction:column}
+ .gm-product-shell .or-content>.tp-panel{flex:1 1 auto!important;min-height:0;height:auto}
+ .gm-product-shell .or-content .tp-panel>.tp-scroll{flex:1 1 auto!important;min-height:0;max-height:none;overflow:hidden!important;display:flex;flex-direction:column}
+ .gm-product-shell .or-content .tp-scroll>.tp-table-layout{flex:1 1 auto;min-height:0!important;align-items:stretch}
+ .gm-product-shell .or-content .tp-side{position:static;max-height:none;overflow:hidden}
+}
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .or-page>.or-content:has(>.or-matches-card){overflow:hidden!important;display:flex!important;flex-direction:column}
+ .gm-product-shell .or-content>.or-matches-card{flex:1 1 auto!important;min-height:0;display:flex;flex-direction:column}
+ .gm-product-shell .or-matches-card>header{flex:none}
+ .gm-product-shell .or-matches-card .or-result-scroll{flex:1 1 auto;min-height:0;max-height:none}
+ .gm-product-shell .or-result-scroll[data-fit=on]{overflow:hidden}
+ .gm-product-shell .or-result-scroll[data-fit=on] tbody td{height:var(--fit-row);padding-top:0!important;padding-bottom:0!important}
+}
+@media (min-width:761px) and (min-height:480px){.gm-product-shell .or-content .tp-table-scroll table{height:auto!important}.gm-product-shell .or-content .tp-table-scroll{align-self:stretch}}
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .or-content .tp-player-link{min-height:0!important;line-height:1.25}
+ .gm-product-shell .or-content .tp-table-scroll tbody td{padding-top:5px;padding-bottom:5px}
+}

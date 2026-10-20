@@ -3,6 +3,7 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Check,ChevronRight,RefreshCw,Search,UsersRound} from 'lucide-react';
 import {buildOppositionReport} from '../application/opposition-report';
+import {useShrinkRows} from './use-shrink-rows';
 import {oppositionUrl,readOppositionRoute,type OppositionPanel} from '../application/opposition-route';
 import {getTeamPlayers} from '../application/team-players';
 import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
@@ -30,7 +31,9 @@ const panels=():Record<OppositionPanel,string>=>({briefing:tr('Briefing'),lineup
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 
 function ResultList({matches,opponent,onOpen}:{matches:TeamMatch[];opponent:string;onOpen:(match:TeamMatch)=>void}){
- return <div className="or-result-scroll" tabIndex={0} role="region" aria-label="Recent opponent results">
+ // One screen (21 Oct): rows shrink to fit the card instead of scrolling.
+ const box=useRef<HTMLDivElement>(null);useShrinkRows(box,{min:22,max:44,deps:[matches.length,opponent]});
+ return <div className="or-result-scroll" ref={box} tabIndex={0} role="region" aria-label="Recent opponent results">
   {matches.length?<table className="or-results"><thead><tr><th>{tr('Date')}</th><th>{tr('Opponent')}</th><th>{tr('H/A')}</th><th>{tr('Score')}</th><th>{tr('Form')}</th><th><span className="sr-only">{tr('Report')}</span></th></tr></thead><tbody>
    {matches.map(match=>{const score=teamScore(match,opponent)!;const other=match.home===opponent?match.away:match.home;return <tr key={match.fixtureKey??[match.date,match.home,match.away].join('|')} className="or-result-row" onClick={event=>{if(!(event.target as HTMLElement).closest('button'))onOpen(match);}}>
     <td>{dateLabel(match.date,{day:'numeric',month:'short'})}</td><td><ClubCrest name={other}/><span>{teamTr(other)}{match.tournament&&competitionKind(competitionById(match.tournament))==='cup'&&<small className="or-comp-tag">{cupLabel(match.tournament)}</small>}</span></td><td>{match.home===opponent?tr('H'):tr('A')}</td>
@@ -139,7 +142,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     </>:panel==='players'?players?<TeamPlayers key={opponent} club={opponent} players={players} backLabel={tr('Back to Players')}/>:<div className="or-empty"><h2>{tr('Player list not available yet')}</h2></div>:panel==='lineups'?<>
      {allResults.length>0&&<label className="or-lineup-picker">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {teamTr(game.home)} {tr('vs')} {teamTr(game.away)}{index===0?' · '+tr('Latest result'):''}</option>)}</select></label>}
      {lineupGame?reportFor(lineupGame,true):<div className="or-empty"><h2>{tr('No completed match lineup available')}</h2></div>}
-    </>:route.matchKey?<><button className="or-back" type="button" onClick={leaveMatch}><ArrowLeft size={16}/>{tr('Back to opponent matches')}</button>{requestedMatch?reportFor(catalog.games.find(game=>game.fixtureKey===requestedMatch.fixtureKey)!):<div className="or-empty"><h2>{tr('This match is not in this opponent’s completed matches')}</h2><p>{tr('Return to the match list to choose another report.')}</p></div>}</>:<article className="or-card"><header><h2>{tr('Completed matches')}</h2><span>{tr('{n} available',{n:allResults.length})}</span></header><ResultList matches={allResults} opponent={opponent} onOpen={openMatch}/></article>}
+    </>:route.matchKey?<><button className="or-back" type="button" onClick={leaveMatch}><ArrowLeft size={16}/>{tr('Back to opponent matches')}</button>{requestedMatch?reportFor(catalog.games.find(game=>game.fixtureKey===requestedMatch.fixtureKey)!):<div className="or-empty"><h2>{tr('This match is not in this opponent’s completed matches')}</h2><p>{tr('Return to the match list to choose another report.')}</p></div>}</>:<article className="or-card or-matches-card"><header><h2>{tr('Completed matches')}</h2><span>{tr('{n} available',{n:allResults.length})}</span></header><ResultList matches={allResults} opponent={opponent} onOpen={openMatch}/></article>}
    </div>
   </>}
  </section>;

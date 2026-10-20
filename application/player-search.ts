@@ -95,8 +95,8 @@ export function activeChips(f:SearchFilters):{id:keyof SearchFilters;label:strin
  if(f.nationality!=='all')c.push({id:'nationality',label:f.nationality==='thai'?'Thai':'Foreign'});
  if(f.minutes!=='0')c.push({id:'minutes',label:f.minutes==='regular'?'Regular':'≥ {n}′',value:f.minutes});
  if(f.height!=='all')c.push({id:'height',label:'≥ {n} cm',value:f.height});
- if(f.scored)c.push({id:'scored',label:'Has scored'});
- if(f.noYellow)c.push({id:'noYellow',label:'No yellow cards'});
+ if(f.scored)c.push({id:'scored',label:'Scored'});
+ if(f.noYellow)c.push({id:'noYellow',label:'No yellows'});
  if(f.fringe)c.push({id:'fringe',label:'Rarely used'});
  return c;
 }

@@ -30,7 +30,7 @@ export function countdownLabel(days:number|null){
 export function standingOf(club:string){
  const league=leagueOf(club),s=league?.standings.find(x=>x.team===club);
  const group=s?.group&&!/LEAGUE|\d{4}/i.test(s.group)?s.group.charAt(0)+s.group.slice(1).toLowerCase():null;
- const table=league?[tr(competitionShort(league)),group].filter(Boolean).join(' '):null;
+ const table=league?[tr(competitionShort(league)),group?tr(group):null].filter(Boolean).join(' · '):null;
  return s?{rank:s.rank,points:s.points,played:s.played,won:s.won,drawn:s.drawn,goalsFor:s.goalsFor,goalsAgainst:s.goalsAgainst,table}:null;
 }
 

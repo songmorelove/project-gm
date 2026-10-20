@@ -82,6 +82,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
   const view=viewHarness('app/opposition-report.tsx','OppositionReport',name=>{
     if(name.endsWith('application/opposition-report'))return model;
     if(name.endsWith('opposition-route'))return route;
+    if(name.endsWith('use-shrink-rows'))return {useShrinkRows:()=>{},useFitCount:()=>null};
     if(name.endsWith('team-players'))return name.startsWith('../application')?teamPlayers:{TeamPlayers:'TeamPlayers'};
     if(name.endsWith('match-report'))return name.endsWith('published-match-report')?{PublishedMatchReport:'PublishedMatchReport'}:matchReports;
     if(name.endsWith('team-overview'))return teamOverview;

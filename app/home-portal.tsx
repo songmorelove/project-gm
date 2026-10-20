@@ -134,7 +134,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
     <span className="hp-next-cta">{t('Open opposition report')}</span>
    </a>}
    {group&&window.length>0&&<section className="hp-card" aria-label={t('League table')}>
-    <header><h2>{t('League table')}</h2><a className="hp-more" href={context?.href('/#competitions')??'/#competitions'}>{t('League & Stats')}<ChevronRight size={14} aria-hidden/></a><span>{groups.length>1?((locale==='th'?group.groupTh:null)??group.group??t(competitionShort(league!))):t(competitionShort(league!))}</span></header>
+    <header><h2>{t('League table')}</h2><a className="hp-more" href={context?.href('/#competitions')??'/#competitions'}>{t('League & Stats')}<ChevronRight size={14} aria-hidden/></a><span>{groups.length>1&&group.group?`${t(competitionShort(league!))} · ${t(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:t(competitionShort(league!))}</span></header>
     <table><tbody>{window.map(r=><tr key={String(r[1])} aria-current={r[1]===club?'true':undefined}><td>{r[0]}</td><td>{teamName(String(r[1]))}</td><td>{Number(r[8])>0?`+${r[8]}`:r[8]}</td><td><strong>{r[9]}</strong></td></tr>)}</tbody></table>
     {form.length>0&&<div className="hp-form"><span>{t('Last {n} results',{n:form.length})}</span>{form.map((f,i)=><i key={i} data-result={f}>{t(f)}</i>)}</div>}
    </section>}

@@ -72,3 +72,4 @@
 .ta-depth-head{margin-top:8px}
 .ta-swings li{padding:3px 2px}
 .ta-swings{overflow:hidden}
+@media (min-width:761px) and (max-height:700px){.ta-swings li:nth-child(n+5){display:none}}

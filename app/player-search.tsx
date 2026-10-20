@@ -94,7 +94,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
   <div className="psx-grid">
    <aside className="psx-card psx-filters" aria-label={t('Filters')}>
     <section><p className="psx-lbl">{t('League')}</p><div className="psx-ck">{LEAGUES.map(k=>{const on=f.leagues.includes(k);
-     return <button type="button" key={k} aria-pressed={on} onClick={()=>{const next=on?f.leagues.filter(x=>x!==k):[...f.leagues,k].sort();set('leagues',next.length?next:[k]);if(k==='T3'&&on)set('group','all')}}>{t(leagueName(k))}</button>})}</div>
+     return <button type="button" key={k} aria-pressed={on} onClick={()=>{const next=on?f.leagues.filter(x=>x!==k):[...f.leagues,k].sort();set('leagues',next.length?next:[k]);if(k==='T3'&&on)set('group','all')}} title={t(leagueName(k))}>{t('League {n}',{n:k.slice(1)})}</button>})}</div>
      {f.leagues.includes('T3')&&groups.length>0&&<select className="psx-select" aria-label={t('Thai League 3 region')} value={f.group} onChange={e=>set('group',e.target.value)}>
       <option value="all">{t('Thai League 3')}: {t('All regions')}</option>{groups.map(g=><option key={g} value={g}>{t(titleCase(g))}</option>)}</select>}</section>
     <Seg label={t('Position')} value={f.position} onChange={v=>set('position',v)} options={[['All',t('All')],['GK','GK'],['DF','DF'],['MF','MF'],['FW','FW']]}/>
@@ -103,8 +103,8 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
     <Seg label={t('League minutes at least')} value={f.minutes} onChange={v=>set('minutes',v)} options={[['0','0′'],['180','180′'],['450','450′'],['900','900′'],['regular',t('Regular')]]}/>
     <Seg label={t('Height (cm)')} value={f.height} onChange={v=>set('height',v)} options={[['all',t('All')],['175','≥175'],['180','≥180'],['185','≥185']]}/>
     <section><p className="psx-lbl">{t('More')}</p><div className="psx-ck">
-     <button type="button" aria-pressed={f.scored} onClick={()=>set('scored',!f.scored)}>{t('Has scored')}</button>
-     <button type="button" aria-pressed={f.noYellow} onClick={()=>set('noYellow',!f.noYellow)}>{t('No yellow cards')}</button>
+     <button type="button" aria-pressed={f.scored} onClick={()=>set('scored',!f.scored)}>{t('Scored')}</button>
+     <button type="button" aria-pressed={f.noYellow} onClick={()=>set('noYellow',!f.noYellow)}>{t('No yellows')}</button>
      <button type="button" aria-pressed={f.fringe} onClick={()=>set('fringe',!f.fringe)} title={t('Played, but under 25% of the club’s league minutes')}>{t('Rarely used')}</button></div></section>
    </aside>
    <div className="psx-card psx-results">

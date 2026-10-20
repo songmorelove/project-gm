@@ -92,3 +92,6 @@
 @media (max-width:1240px) and (min-width:761px){.psx-c-league,.psx th:nth-child(3),.psx td:nth-child(3){display:none}.psx-c-name{width:30%}.psx-c-club{width:25%}}
 
 .psx-facts li.psx-warn span,.psx-facts li.psx-warn b{color:#b45309}
+@media (min-width:761px) and (max-height:640px){.psx-preview .psx-note{display:none}}
+.psx-filters section:last-of-type .psx-ck{flex-wrap:nowrap}
+.gm-product-shell .psx .psx-filters section:last-of-type .psx-ck button{padding:0 6px!important;font-size:10.5px!important;flex:1 1 auto}

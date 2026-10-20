@@ -23,7 +23,7 @@ function fixture(){
  const states=[],exports={};let ownList=false,cursor=0,data=null,workspaceId='CLB_POLICE_TERO:SEA_2026_27',context=null,catalogReads=0,mountedKey=null;
  const require=name=>{
   if(name==='react')return {useState:init=>{const i=cursor++;if(!(i in states))states[i]=typeof init==='function'?init():init;
-   return [states[i],next=>{states[i]=typeof next==='function'?next(states[i]):next}]},useEffect:()=>{},useMemo:fn=>fn(),useCallback:fn=>fn,useRef:()=>({current:null})};
+   return [states[i],next=>{states[i]=typeof next==='function'?next(states[i]):next}]},useEffect:()=>{},useLayoutEffect:()=>{},useMemo:fn=>fn(),useCallback:fn=>fn,useRef:()=>({current:null})};
   if(name.endsWith('official-snapshot.json'))return {default:snapshot};
   if(name.endsWith('matches-normalized.json'))return {default:schedule};
   if(name.endsWith('public-dataset'))return publicDatasetStub({matches:schedule.matches,table:snapshot.standings});
@@ -33,6 +33,8 @@ function fixture(){
   if(name.endsWith('reviewed-event-fixtures.json'))return {default:registry};
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};
+  if(name.endsWith('round-label'))return {roundText:r=>typeof r==='number'?'MD '+r:String(r??'')};
+  if(name.endsWith('use-shrink-rows'))return {useShrinkRows:()=>{},useFitCount:()=>null};
   if(name.endsWith('league-stats'))return {LeagueStats:'LeagueStats'};
   if(name.endsWith('published-match-report'))return {PublishedMatchReport:'PublishedMatchReport'};
   if(name.endsWith('match-report'))return {archivedMatchReports:reports,getArchivedReportByReference:reference=>reports.find(r=>catalog.reportReference(r)===reference)};

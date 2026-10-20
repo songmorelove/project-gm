@@ -301,3 +301,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   and search card show the official date with a "looks wrong" warning. Other checks passed: starts ≤ apps, apps ≤ club
   matches, minutes ≤ club minutes, squad goals = official top scorers. 32 substitutes have an appearance with 0′ in the
   source (late stoppage-time changes) — kept as published.
+- 21 Oct (05:00) — Full-site check at 1280×590 (Film, before the final push). Found and fixed places that still
+  scrolled inside a box or cut content off: Squad/opponent player tables now page with ‹ › (rows that fit);
+  opponent Matches rows fit; League table and Team stats rows shrink to fit all 18 clubs (season totals band and
+  top cards hidden on short screens); Thai League 3 shows one region at a time with region buttons; the team page
+  from League & Stats fits (results page with ‹ ›) and no longer leaves the league page scrollable underneath it;
+  a club's full Match results list pages instead of scrolling; profile match log measures real row heights;
+  all-matches calendar days show one match + "+N more". Thai labels: cup rounds (รอบ 64 ทีม, รอบคัดเลือก…),
+  T3 regions in tables, team page, Home and Opposition tape. Still scrolling by design: Line Up squad list,
+  Tactical Board bench list, Player stats (Film asked).

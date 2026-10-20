@@ -75,7 +75,7 @@ test('corrected score/date/venue update selected header and fixture list without
  const snapshot=JSON.parse(readFileSync(new URL('../data-staging/thai-league-2/2026-27/official-snapshot.json',import.meta.url),'utf8'));
  const states=[],exports={};let cursor=0;
  const require=name=>{
-  if(name==='react')return {useState:init=>{const i=cursor++;if(!(i in states))states[i]=typeof init==='function'?init():init;return [states[i],next=>{states[i]=typeof next==='function'?next(states[i]):next}]},useEffect:()=>{},useMemo:fn=>fn(),useCallback:fn=>fn,useRef:()=>({current:null})};
+  if(name==='react')return {useState:init=>{const i=cursor++;if(!(i in states))states[i]=typeof init==='function'?init():init;return [states[i],next=>{states[i]=typeof next==='function'?next(states[i]):next}]},useLayoutEffect:()=>{},useEffect:()=>{},useMemo:fn=>fn(),useCallback:fn=>fn,useRef:()=>({current:null})};
   if(name.endsWith('official-snapshot.json'))return {default:snapshot};
   if(name.endsWith('matches-normalized.json'))return {default:schedule};
   if(name.endsWith('public-dataset'))return publicDatasetStub({matches:schedule.matches,table:snapshot.standings});
@@ -84,6 +84,8 @@ test('corrected score/date/venue update selected header and fixture list without
   if(name==='./i18n')return i18nStub;
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};
+  if(name.endsWith('round-label'))return {roundText:r=>typeof r==='number'?'MD '+r:String(r??'')};
+  if(name.endsWith('use-shrink-rows'))return {useShrinkRows:()=>{},useFitCount:()=>null};
   if(name.endsWith('league-stats'))return {LeagueStats:'LeagueStats'};
   if(name.endsWith('published-match-report'))return {PublishedMatchReport:'PublishedMatchReport'};
   if(name.endsWith('match-report'))return {archivedMatchReports:[archive],getArchivedReportByReference:()=>archive};

@@ -52,8 +52,11 @@ function useFitRows(row:number,reserve:number){
  const ref=useRef<HTMLDivElement>(null),[rows,setRows]=useState<number|null>(null);
  useEffect(()=>{const el=ref.current;if(!el)return;
   const measure=()=>{if(!matchMedia('(min-width: 761px) and (min-height: 480px)').matches){setRows(null);return;}
-   setRows(Math.max(1,Math.floor((el.clientHeight-reserve)/row)));};
-  measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect();},[row,reserve]);
+   // Use the real row height once rows exist (two-line rows are taller than the estimate).
+   const tr=el.querySelector('tbody tr'),rh=tr?Math.max(row,tr.getBoundingClientRect().height):row;
+   setRows(Math.max(1,Math.floor((el.clientHeight-reserve)/rh)));};
+  // Runs after every render: the table appears only once the career has loaded.
+  measure();const ro=new ResizeObserver(measure);ro.observe(el);const tb=el.querySelector('tbody');if(tb)ro.observe(tb);return()=>ro.disconnect();});
  return [ref,rows] as const;
 }
 function Pager({page,pages,onPage,label}:{page:number;pages:number;onPage:(p:number)=>void;label:string}){
@@ -64,7 +67,7 @@ function Pager({page,pages,onPage,label}:{page:number;pages:number;onPage:(p:num
 export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;club:string;state:ReturnType<typeof usePerson>;part?:'all'|'tables'|'log'}){
  const {t,teamName}=useI18n();
  const [showAll,setShowAll]=useState(false);
- const [logRef,logRows]=useFitRows(36,34),[careerRef,careerRows]=useFitRows(40,34);
+ const [logRef,logRows]=useFitRows(36,42),[careerRef,careerRows]=useFitRows(40,34);
  const [logPage,setLogPage]=useState(0),[careerPage,setCareerPage]=useState(0);
  const {seasonLabel,lineups}=seasonData();
  const person=state.person;

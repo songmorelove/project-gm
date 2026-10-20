@@ -140,3 +140,21 @@
 /* Player stats tab: longer lists scroll inside each card (owner asked, 20 Oct). */
 .ls-grid4>.ls-card{overflow:hidden!important}
 .ls-grid4>.ls-card>ol{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding-right:4px}
+
+/* One screen (21 Oct): table rows shrink to fit instead of scrolling; regional leagues show one region. */
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .ls-scroll[data-fit=on]{overflow:hidden}
+ .gm-product-shell .ls-scroll[data-fit=on] tbody td{height:var(--fit-row);padding-top:0!important;padding-bottom:0!important;line-height:1.1}
+ .gm-product-shell .ls-scroll[data-fit=on] tbody td .md-crest{width:min(18px,calc(var(--fit-row) - 3px))!important;height:min(18px,calc(var(--fit-row) - 3px))!important}
+ .gm-product-shell .ls-scroll[data-fit=on] tbody td button{min-height:0!important;height:auto}
+}
+.ls-groups{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0 4px}
+.gm-product-shell .ls .ls-groups button{min-height:22px!important;height:22px;padding:0 8px!important;font-size:11px!important;border:1px solid var(--gm-line,#cdd7e2)!important;border-radius:7px!important;background:var(--gm-surface,#fff)!important;color:var(--gm-muted)}
+.gm-product-shell .ls .ls-groups button[aria-pressed=true]{background:var(--ls-navy)!important;border-color:var(--ls-navy)!important;color:#fff;font-weight:700}
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .ls-scroll[data-fit=on] :is(.md-form,.ls-form) i{width:min(18px,calc(var(--fit-row) - 2px));height:min(18px,calc(var(--fit-row) - 2px));font-size:min(10px,calc(var(--fit-row) * .55))}
+ .gm-product-shell .ls-scroll[data-fit=on] tbody td{font-size:min(12.5px,calc(var(--fit-row) * .72))}
+}
+/* Short laptop screens: the full 18-team table matters more than the season totals band. */
+@media (min-width:761px) and (max-height:700px){.ls:is([data-tab=table],[data-tab=teams]) .ls-kpis{display:none}}
+@media (min-width:761px) and (max-height:700px){.ls[data-tab=teams] .ls-tops{display:none}}
