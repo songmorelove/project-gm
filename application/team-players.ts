@@ -12,7 +12,7 @@ export type TeamPlayer={
  countryCode?:string|null;
 };
 
-function toTeamPlayer(p:PublicPlayer):TeamPlayer{
+export function toTeamPlayer(p:PublicPlayer):TeamPlayer{
  return {rowKey:p.providerPersonId!==null?`tl-person-${p.providerPersonId}`:`tl-lineup-${p.teamId}-${p.shirtNumber}-${p.name.replace(/\W+/g,'-')}`,providerPersonId:p.providerPersonId,shirtNumber:p.shirtNumber,name:p.name,nameTh:p.nameTh,
   position:p.position??'—',country:p.nationality??'—',dateOfBirth:p.dateOfBirth,heightCm:p.heightCm,stats:p.stats,
   personKey:p.personKey??null,seasonTotals:p.seasonTotals??null,seasonCompetitions:p.seasonCompetitions??[],photo:p.photo??null,countryCode:p.nationalityCode??null};

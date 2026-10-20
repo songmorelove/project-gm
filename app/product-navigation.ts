@@ -12,6 +12,7 @@ export const productModules = [
  {id:'schedule',label:'Match calendar',href:'/#calendar'},
  {id:'fixtures',label:'Match results',href:'/#fixtures'},
  {id:'competitions',label:'League & Stats',href:'/#competitions'},
+ {id:'players',label:'Player search',href:'/#players'},
  {id:'scouting',label:'Scouting',href:'/scouting'},
  {id:'recruitment',label:'Recruitment',href:'/scouting?view=Pipeline'},
  {id:'finances',label:'Finances',href:'/finances',dev:true},
@@ -31,6 +32,7 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Match calendar',short:'Calendar',primary:'schedule',members:['schedule']},
  {label:'Match results',short:'Results',primary:'fixtures',members:['fixtures']},
  {label:'League & Stats',short:'League',primary:'competitions',members:['competitions']},
+ {label:'Player search',short:'Players',primary:'players',members:['players']},
 ];
 const parkedNavigationGroups:readonly NavigationGroup[]=[
  {label:'Data status',primary:'data',members:['data']},
@@ -56,6 +58,7 @@ export function activeProductModule(location:string):ProductModuleId {
  if(u.hash==='#fixtures')return 'fixtures';
  if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||u.hash==='#calendar')return 'schedule';
  if(u.hash==='#competitions')return 'competitions';
+ if(u.hash==='#players')return 'players';
  if(u.hash==='#tactics')return 'tactics';
  if(u.pathname==='/tactics')return u.searchParams.get('view')==='board'?'board':'tactics';
  return productModules.find(m=>m.href===u.pathname)?.id??'squad';

@@ -53,7 +53,7 @@ function Form({name}:{name:string}){const row=formRow(name);return <span classNa
 
 // Below this the calendar and match panels become unusable boxes; shorter windows scroll the page instead.
 const MIN_MATCHDAY_HEIGHT=1000;
-function MatchdayViewport({children,minHeight=MIN_MATCHDAY_HEIGHT}:{children:ReactNode;minHeight?:number}){
+export function MatchdayViewport({children,minHeight=MIN_MATCHDAY_HEIGHT}:{children:ReactNode;minHeight?:number}){
  const host=useRef<HTMLDivElement>(null);
  const [size,setSize]=useState({width:typeof window==='undefined'?1100:Math.min(1100,window.innerWidth),height:720});
  useEffect(()=>{const el=host.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();

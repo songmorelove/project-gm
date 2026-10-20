@@ -275,3 +275,8 @@
   :is(.gm-product-shell,.adm-embed) .plan-page>.plan-phases>li{min-height:0;overflow:auto;scrollbar-width:thin;padding:10px 12px!important}
   :is(.gm-product-shell,.adm-embed) .plan-page h2{font-size:14px!important}
 }
+/* Nine top-nav pages (Player search added 21 Oct): tighter tabs below 1250px so all stay visible. */
+@media(min-width:761px) and (max-width:1250px){
+  .gm-product-shell.gm-shell .gm-topnav{padding:0 8px;gap:2px}
+  .gm-product-shell.gm-shell .gm-topnav a{padding:0 7px;font-size:13.5px;gap:6px}
+}

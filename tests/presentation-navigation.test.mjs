@@ -8,8 +8,8 @@ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNe
 const {productModules,navigationGroups,activeProductModule,navigationGroupForModule,usesMatchdayHubNavigation}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 test('presentation menu has Home and the four coach pages (Data status and the 90-day plan live in the back office), with working module targets',()=>{
- assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats']);
- assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions']);
+ assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Player search']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/#players']);
  assert.equal(new Set(navigationGroups.flatMap(g=>g.members)).size,navigationGroups.flatMap(g=>g.members).length);
 });
 
@@ -24,6 +24,11 @@ test('Match calendar, Match results and League & Stats are separate pages (owner
  for(const route of ['/#calendar','/matches/MCH_001','/schedule/match-reports'])assert.equal(navigationGroupForModule(activeProductModule(route)).primary,'schedule',route);
  for(const route of ['/#fixtures','/?matchday=reports#fixtures'])assert.equal(navigationGroupForModule(activeProductModule(route)).primary,'fixtures',route);
  for(const route of ['/#competitions','/?team=Phrae+United#competitions','/?stats=teams#competitions'])assert.equal(navigationGroupForModule(activeProductModule(route)).primary,'competitions',route);
+});
+
+test('Player search is its own page (owner, 21 Oct 2026)',()=>{
+ for(const route of ['/#players','/?dbPlayer=228%7CX%7Ctl-person-1#players'])assert.equal(navigationGroupForModule(activeProductModule(route)).primary,'players',route);
+ assert.equal(usesMatchdayHubNavigation('/#players'),false);
 });
 
 test('Home is a primary page at /home',()=>{

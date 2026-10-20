@@ -52,6 +52,7 @@ import type {
   SquadSeason,
 } from "@/application/contracts";
 import { SquadPlanner } from "./squad-planner";
+import { PlayerSearch } from "./player-search";
 import "./ux001.css";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
@@ -74,7 +75,7 @@ type SortKey =
   | "form";
 
 type SortDirection = "asc" | "desc";
-type AppView = "squad" | "tactics" | "opposition" | "calendar" | "fixtures" | "competitions";
+type AppView = "squad" | "tactics" | "opposition" | "calendar" | "fixtures" | "competitions" | "players";
 
 function getAge(dateOfBirth: string | null, cutoff: string) {
   if (!dateOfBirth) return null;
@@ -187,6 +188,7 @@ const viewLabels: Record<AppView, string> = {
   calendar: "Matchday",
   fixtures: "Fixtures",
   competitions: "Competitions",
+  players: "Player search",
 };
 
 const calendarMonthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -831,7 +833,7 @@ function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWri
             </section>
 
             </>}
-          </> : activeView === "tactics" ? <PresentationTactics squad={squad} /> : activeView === "opposition" ? <OppositionReport key={clubName+':'+seasonLabel} mainClub={clubName} season={seasonLabel}/> : <MatchdayHub key={activeView+':'+clubName+':'+seasonLabel} mode={activeView} clubName={clubName} season={seasonLabel}/>}
+          </> : activeView === "tactics" ? <PresentationTactics squad={squad} /> : activeView === "opposition" ? <OppositionReport key={clubName+':'+seasonLabel} mainClub={clubName} season={seasonLabel}/> : activeView === "players" ? <PlayerSearch key={seasonLabel} club={clubName} season={seasonLabel}/> : <MatchdayHub key={activeView+':'+clubName+':'+seasonLabel} mode={activeView} clubName={clubName} season={seasonLabel}/>}
         </div>
       </section>
 

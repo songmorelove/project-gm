@@ -52,7 +52,7 @@ function useFitRows(row:number,reserve:number){
  const ref=useRef<HTMLDivElement>(null),[rows,setRows]=useState<number|null>(null);
  useEffect(()=>{const el=ref.current;if(!el)return;
   const measure=()=>{if(!matchMedia('(min-width: 761px) and (min-height: 480px)').matches){setRows(null);return;}
-   setRows(Math.max(2,Math.floor((el.clientHeight-reserve)/row)));};
+   setRows(Math.max(1,Math.floor((el.clientHeight-reserve)/row)));};
   measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect();},[row,reserve]);
  return [ref,rows] as const;
 }
