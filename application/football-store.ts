@@ -77,14 +77,15 @@ export function clubNames(): string[] {
   return memo('clubs', () => [...teamsByName().keys()].sort((a, b) => a.localeCompare(b, 'en')));
 }
 
-/** Table rows (rank, club, P, W, D, L, GF, GA, GD, Pts, form) for one competition, by group. */
+/** Table rows (rank, club, P, W, D, L, GF, GA, GD, Pts, form) for one competition, by group.
+ *  The provider lists form newest first; we show the last five oldest → newest (latest on the right, owner 21 Oct). */
 export function standingsGroups(d: PublicDataset): { group: string | null; groupTh: string | null; rows: StandingsRow[] }[] {
   const groups = new Map<string, { group: string | null; groupTh: string | null; rows: StandingsRow[] }>();
   for (const s of d.standings) {
     if (!s.team) continue;
     const key = s.group ?? '';
     const g = groups.get(key) ?? { group: s.group ?? null, groupTh: s.groupTh ?? null, rows: [] };
-    g.rows.push([s.rank, s.team, s.played, s.won, s.drawn, s.lost, s.goalsFor, s.goalsAgainst, s.goalDifference, s.points, s.form.slice(0, 5).join('')] as const);
+    g.rows.push([s.rank, s.team, s.played, s.won, s.drawn, s.lost, s.goalsFor, s.goalsAgainst, s.goalDifference, s.points, s.form.slice(0, 5).reverse().join('')] as const);
     groups.set(key, g);
   }
   return [...groups.values()];

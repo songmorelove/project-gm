@@ -115,7 +115,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
  const group=groups.find(g=>g.rows.some(r=>r[1]===club))??null;
  const at=group?group.rows.findIndex(r=>r[1]===club):-1;
  const window=group&&at>=0?group.rows.slice(Math.max(0,Math.min(at-2,group.rows.length-5)),Math.max(0,Math.min(at-2,group.rows.length-5))+5):[];
- const form=results.slice(0,5).map(m=>outcome(m,club));
+ const form=results.slice(0,5).reverse().map(m=>outcome(m,club)); // oldest → newest, latest on the right
 
  return <section className="hp-page" aria-labelledby="hp-title">
   <div className="hp-main">

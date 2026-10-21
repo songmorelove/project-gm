@@ -63,5 +63,5 @@ export type StandingsRow = readonly [number | null, string, number | null, numbe
   number | null, number | null, number | null, number | null, string];
 export function standingsTable(dataset: PublicDataset = thaiLeague2): StandingsRow[] {
   return dataset.standings.filter(s => s.team).map(s => [s.rank, s.team!, s.played, s.won, s.drawn, s.lost,
-    s.goalsFor, s.goalsAgainst, s.goalDifference, s.points, s.form.join('')] as const);
+    s.goalsFor, s.goalsAgainst, s.goalDifference, s.points, [...s.form].reverse().join('')] as const);
 }
