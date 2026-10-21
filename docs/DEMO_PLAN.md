@@ -333,3 +333,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   the ball back ~23 m to #14 at the D; first-time low shot from ~16 m going in just off centre (not "near post").
   Viewer: real shirt colours per match (`kits`), camera auto-frames the whole move, video time per step, and the
   measured goal shows pass/shot distance and players in the shooting lane. Other 7 goals are still by-eye drafts.
+- 21 Oct (18:00) — **Goal-replay toolkit** ("sharpen the axe first", Film): `scripts/video-replay/toolkit.js` (pasted into
+  the YouTube page; seed one frame with 4–5 pitch points, auto-track the camera by line fitting, solve one camera
+  position, extend to more frames, overlay check, kit-colour player candidates, named marks, export) and
+  `build-goal.mjs` (export + small goal spec → goal entry: rotation to the scoring direction, players held when out
+  of shot, ball interpolation, pass/shot distance, players in the shooting lane). `README.md` has the steps;
+  `examples/g11.json` rebuilds the measured 11′ goal exactly (pass now computed as 22 m).
