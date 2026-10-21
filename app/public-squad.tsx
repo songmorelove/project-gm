@@ -37,6 +37,6 @@ const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeigh
  return <section ref={page} className="gm-public-squad" data-flow={height===undefined?'page':'fit'} style={height?{height}:undefined} aria-label={`${club} squad`}>
   <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p>{players&&<nav className="sq-tabs" aria-label={t('Squad sections')}><button type="button" aria-pressed={tab==='players'} onClick={()=>choose('players')}>{t('Players')}</button><button type="button" aria-pressed={tab==='analysis'} onClick={()=>choose('analysis')}>{t('Our team')}</button></nav>}</header>
   {players&&tab==='analysis'?<TeamAnalysisView club={club} season={season} players={players}/>:<>{players&&<Glance players={players}/>}
-  {players?<TeamPlayers key={club+':'+season} players={players} club={club} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}</>}
+  {players?<TeamPlayers key={club+':'+season} players={players} club={club} paged={false} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}</>}
  </section>;
 }

@@ -9,7 +9,9 @@ import './team-players.css';
 import {OpponentPlayerProfile} from './opponent-player-profile';
 import {useI18n} from './i18n';
 
-export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel='Opponent player profile',initialView='table'}:{players:TeamPlayer[];club:string;backLabel?:string;profileLabel?:string;initialView?:'cards'|'table'}){
+export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel='Opponent player profile',initialView='table',paged=true}:{players:TeamPlayer[];club:string;backLabel?:string;profileLabel?:string;initialView?:'cards'|'table';
+ /** false: the whole squad in one list that scrolls (own Squad page, owner 21 Oct); true: rows that fit + ‹ › pager. */
+ paged?:boolean}){
  const [reference,setReference]=useState<string|null>(null);
  const openedHere=useRef(false),returnFocus=useRef<HTMLButtonElement|null>(null),savedScroll=useRef(0);
  const detailTitle=useRef<HTMLHeadingElement>(null);
@@ -59,10 +61,10 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  // Laptops: the table shows the rows that fit and pages with ‹ › instead of scrolling (owner, 20–21 Oct).
  const [perPage,setPerPage]=useState<number|null>(null),[page,setPage]=useState(0);
  useLayoutEffect(()=>{const el=tableScroll.current;if(!el)return;
-  const measure=()=>{if(!matchMedia('(min-width: 761px) and (min-height: 480px)').matches){setPerPage(null);return}
+  const measure=()=>{if(!paged||!matchMedia('(min-width: 761px) and (min-height: 480px)').matches){setPerPage(null);return}
    const head=el.querySelector('thead')?.getBoundingClientRect().height??30,row=el.querySelector('tbody tr')?.getBoundingClientRect().height||30;
    setPerPage(Math.max(3,Math.floor((el.clientHeight-head-2)/row)))};
-  measure();const ro=new ResizeObserver(measure);ro.observe(el);const tb=el.querySelector('tbody');if(tb)ro.observe(tb);return()=>ro.disconnect()},[view,reference]);
+  measure();const ro=new ResizeObserver(measure);ro.observe(el);const tb=el.querySelector('tbody');if(tb)ro.observe(tb);return()=>ro.disconnect()},[view,reference,paged]);
  useEffect(()=>setPage(0),[query,position,sort,scope]);
  const pages=perPage?Math.max(1,Math.ceil(rows.length/perPage)):1,pg=Math.min(page,pages-1);
  const shown=perPage?rows.slice(pg*perPage,pg*perPage+perPage):rows;
@@ -91,7 +93,7 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
       <span className="tp-card-minutes"><span><b>{min??'—'}′</b></span><i><s style={{width:`${(share??0)*100}%`}}/></i></span>
       <span className="tp-card-stats"><span>{t('Apps')} <b>{p.stats.appearances??'—'}</b></span><span>{t('Starts')} <b>{p.stats.starts??'—'}</b></span><span>{t('Goals')} <b>{p.stats.goals??'—'}</b></span><span>{t('YC')} <b>{p.stats.yellowCards??'—'}</b></span></span>
      </button>;})}</div></section>;})}</div>:<>
-   <div className="tp-table-layout"><div className="tp-table-scroll" ref={tableScroll}><table><thead><tr>{sortHead('number','No.','Shirt number','tp-c-no')}{sortHead('name','Player','Player name','tp-c-name')}<th scope="col" className="tp-c-pos">{t('Pos')}</th><th scope="col" className="tp-c-nat">{t('Country')}</th><th scope="col" className="tp-num tp-c-age">{t('Age')}</th><th scope="col" className="tp-c-last" title={t('Involvement in the last {n} matches',{n:recent.matches.length})}>{t('Last {n}',{n:recent.matches.length})}</th>{sortHead('appearances','Apps','Appearances')}{sortHead('starts','Starts','Starts')}{sortHead('minutes','Min','Minutes played','tp-num tp-c-min')}{sortHead('goals','Goals','Goals')}{sortHead('assists','Ast','Assists')}{sortHead('yellowCards','YC','Yellow cards')}</tr></thead>
+   <div className="tp-table-layout"><div className="tp-table-scroll" data-paged={paged||undefined} ref={tableScroll}><table><thead><tr>{sortHead('number','No.','Shirt number','tp-c-no')}{sortHead('name','Player','Player name','tp-c-name')}<th scope="col" className="tp-c-pos">{t('Pos')}</th><th scope="col" className="tp-c-nat">{t('Country')}</th><th scope="col" className="tp-num tp-c-age">{t('Age')}</th><th scope="col" className="tp-c-last" title={t('Involvement in the last {n} matches',{n:recent.matches.length})}>{t('Last {n}',{n:recent.matches.length})}</th>{sortHead('appearances','Apps','Appearances')}{sortHead('starts','Starts','Starts')}{sortHead('minutes','Min','Minutes played','tp-num tp-c-min')}{sortHead('goals','Goals','Goals')}{sortHead('assists','Ast','Assists')}{sortHead('yellowCards','YC','Yellow cards')}</tr></thead>
     <tbody>{shown.map(p=>{const share=shareOf(p),age=ageOf(p),roles=recent.roles[p.rowKey]??[];return <tr key={p.rowKey} data-position={p.position} aria-selected={current?.rowKey===p.rowKey} onClick={()=>setSelected(p.rowKey)}><td>{p.shirtNumber??'—'}</td><td><button className="tp-player-link" title={personName(p.name,p.nameTh)} onClick={e=>openPlayer(p,e.currentTarget)}>{personName(p.name,p.nameTh)}</button>{p.nameTh&&/[\u0E00-\u0E7F]/.test(p.nameTh)&&<small className="tp-name-th tp-name-alt" lang={personName(p.name,p.nameTh)===p.name?'th':'en'}>{personName(p.name,p.nameTh)===p.name?p.nameTh:p.name}</small>}</td><td><span className="tp-position" data-position={p.position}>{p.position}</span></td><td className="tp-nat" title={t(p.country)}>{countryShort(p.countryCode)??t(p.country)}</td><td className="tp-num">{age??'—'}</td>
      <td><span className="tp-last" role="img" aria-label={roles.map((r,i)=>`${teamName(recent.matches[i].opponent)}: ${t(ROLE[r])}`).join(', ')}>{roles.map((r,i)=><i key={i} data-role={r} title={`${teamName(recent.matches[i].opponent)} · ${t(ROLE[r])}`}/>)}</span></td>
      {(['appearances','starts'] as const).map(k=><td key={k} className="tp-num" data-zero={p.stats[k]===0||undefined}>{p.stats[k]??'—'}</td>)}
