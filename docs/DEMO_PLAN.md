@@ -318,3 +318,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   public data by `build-public.mjs` from the provider's player list: weight, quota zone, official age group, loan
   source club, man-of-the-match count. Table adds weight; the card adds age group, loan club, MOTM and last league
   season (from the career file).
+- 21 Oct (14:30) — **Goals 3D** (Film's idea): new Opposition Report tab "Goals 3D" replays an opponent's goals for and
+  against on a simple three.js pitch (play/pause, step, scrub, drag to swing the camera). Pilot: Police Tero 5–3
+  Kasetsart (17 Oct), all 8 goals, reconstructed by eye from frames of the official Thai League highlight video
+  viewed on YouTube in the browser (no download). Data in `data/video-reconstructions/` (kept apart from official
+  data; source URL, viewed time, video seconds per goal; approximate positions, only players visible; shirt numbers
+  only where readable or the official scorer). `tests/goal-replays.test.mjs` ties each file to the official score and
+  goal events. Opponents without a reconstruction show an empty state. Next: more matches as Film picks clips.

@@ -1,0 +1,2761 @@
+{
+ "schemaVersion": 1,
+ "kind": "approximate-video-reconstruction",
+ "tournament": 226,
+ "providerMatchId": 37711,
+ "date": "2026-10-17",
+ "home": "Police Tero FC",
+ "away": "Kasetsart FC",
+ "score": "5-3",
+ "source": {
+  "title": "ไฮไลต์ โปลิศ เทโร เอฟซี พบ เกษตรศาสตร์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 17-10-2569",
+  "publisher": "Thai League Official (YouTube)",
+  "url": "https://www.youtube.com/watch?v=uGnkbfKwB8A",
+  "viewedAt": "2026-10-21T06:40:00Z",
+  "method": "Frames viewed on YouTube in the browser (no download). Player and ball positions estimated by eye from the broadcast picture; only players visible in the frames are placed."
+ },
+ "note": "Positions are approximate (a few metres) and the camera follows the ball, so not all 22 players are shown. Scorers and minutes match the official match report.",
+ "coordinates": "Metres on a 105 x 68 pitch. The scoring team always attacks towards x = 105; y = 0 is the far touchline, y = 68 the near (camera) side.",
+ "goals": [
+  {
+   "id": "g11",
+   "minute": "11",
+   "team": "away",
+   "scorer": 14,
+   "score": "0-1",
+   "videoFrom": 31,
+   "videoTo": 46,
+   "summary": "Ball worked down the left; #14 receives unmarked near the box, carries inside and shoots low to the far post.",
+   "summaryTh": "เล่นทางริมซ้าย #14 รับบอลแบบไม่มีคนประกบใกล้กรอบ ลากเข้าในแล้วยิงเรียดเสาไกล",
+   "tags": [
+    "left side",
+    "carry inside",
+    "low shot, far post"
+   ],
+   "frames": [
+    {
+     "t": 0,
+     "ball": [
+      72,
+      20
+     ],
+     "attack": [
+      {
+       "id": "a14",
+       "no": 14,
+       "x": 76,
+       "y": 18
+      },
+      {
+       "id": "a47",
+       "no": 47,
+       "x": 86,
+       "y": 6
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 90,
+       "y": 28
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 84,
+       "y": 38
+      },
+      {
+       "id": "a7",
+       "no": null,
+       "x": 74,
+       "y": 24
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 97,
+       "y": 30
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 95,
+       "y": 38
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 93,
+       "y": 22
+      },
+      {
+       "id": "d2",
+       "no": null,
+       "x": 89,
+       "y": 15
+      },
+      {
+       "id": "d8",
+       "no": null,
+       "x": 83,
+       "y": 28
+      },
+      {
+       "id": "d24",
+       "no": null,
+       "x": 81,
+       "y": 35
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "ball": [
+      81,
+      16
+     ],
+     "attack": [
+      {
+       "id": "a14",
+       "no": 14,
+       "x": 81,
+       "y": 16
+      },
+      {
+       "id": "a47",
+       "no": 47,
+       "x": 91,
+       "y": 7
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 93,
+       "y": 29
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 88,
+       "y": 38
+      },
+      {
+       "id": "a7",
+       "no": null,
+       "x": 79,
+       "y": 23
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 98,
+       "y": 31
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 96,
+       "y": 37
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 93,
+       "y": 21
+      },
+      {
+       "id": "d2",
+       "no": null,
+       "x": 90,
+       "y": 16
+      },
+      {
+       "id": "d8",
+       "no": null,
+       "x": 87,
+       "y": 26
+      },
+      {
+       "id": "d24",
+       "no": null,
+       "x": 84,
+       "y": 33
+      }
+     ]
+    },
+    {
+     "t": 2,
+     "ball": [
+      88,
+      13
+     ],
+     "attack": [
+      {
+       "id": "a14",
+       "no": 14,
+       "x": 88,
+       "y": 13
+      },
+      {
+       "id": "a47",
+       "no": 47,
+       "x": 92,
+       "y": 7
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 96,
+       "y": 28
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 90,
+       "y": 37
+      },
+      {
+       "id": "a7",
+       "no": null,
+       "x": 81,
+       "y": 24
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 98,
+       "y": 30
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 97,
+       "y": 36
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 94,
+       "y": 21
+      },
+      {
+       "id": "d2",
+       "no": null,
+       "x": 92,
+       "y": 17
+      },
+      {
+       "id": "d8",
+       "no": null,
+       "x": 89,
+       "y": 25
+      },
+      {
+       "id": "d24",
+       "no": null,
+       "x": 86,
+       "y": 32
+      }
+     ]
+    },
+    {
+     "t": 3,
+     "ball": [
+      94,
+      19
+     ],
+     "attack": [
+      {
+       "id": "a14",
+       "no": 14,
+       "x": 94,
+       "y": 19
+      },
+      {
+       "id": "a47",
+       "no": 47,
+       "x": 93,
+       "y": 8
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 98,
+       "y": 28
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 93,
+       "y": 36
+      },
+      {
+       "id": "a7",
+       "no": null,
+       "x": 85,
+       "y": 23
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 33,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 99,
+       "y": 30
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 98,
+       "y": 35
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 95,
+       "y": 22
+      },
+      {
+       "id": "d2",
+       "no": null,
+       "x": 93,
+       "y": 18
+      },
+      {
+       "id": "d8",
+       "no": null,
+       "x": 90,
+       "y": 25
+      },
+      {
+       "id": "d24",
+       "no": null,
+       "x": 89,
+       "y": 31
+      }
+     ]
+    },
+    {
+     "t": 4,
+     "ball": [
+      105,
+      37
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a14",
+       "no": 14,
+       "x": 95,
+       "y": 20
+      },
+      {
+       "id": "a47",
+       "no": 47,
+       "x": 94,
+       "y": 8
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 100,
+       "y": 29
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 95,
+       "y": 35
+      },
+      {
+       "id": "a7",
+       "no": null,
+       "x": 87,
+       "y": 23
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 102,
+       "y": 31,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 100,
+       "y": 30
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 99,
+       "y": 34
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 96,
+       "y": 22
+      },
+      {
+       "id": "d2",
+       "no": null,
+       "x": 94,
+       "y": 19
+      },
+      {
+       "id": "d8",
+       "no": null,
+       "x": 91,
+       "y": 25
+      },
+      {
+       "id": "d24",
+       "no": null,
+       "x": 90,
+       "y": 31
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g26",
+   "minute": "26",
+   "team": "home",
+   "scorer": 9,
+   "score": "1-1",
+   "videoFrom": 61,
+   "videoTo": 71,
+   "summary": "#10 runs down the right to the byline and drives a low ball across the six-yard box; #9 gets in front at the near post.",
+   "summaryTh": "#10 พาบอลริมขวาลึกถึงเส้นหลัง เปิดเรียดผ่านหน้าประตู #9 ตัดหน้ากองหลังที่เสาใกล้",
+   "tags": [
+    "right byline",
+    "low cross",
+    "near post"
+   ],
+   "frames": [
+    {
+     "t": 0,
+     "ball": [
+      80,
+      60
+     ],
+     "attack": [
+      {
+       "id": "a10",
+       "no": 10,
+       "x": 80,
+       "y": 60
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 88,
+       "y": 38
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 85,
+       "y": 28
+      },
+      {
+       "id": "a8",
+       "no": null,
+       "x": 75,
+       "y": 44
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 78,
+       "y": 57
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 96,
+       "y": 40
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 94,
+       "y": 46
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 92,
+       "y": 31
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 86,
+       "y": 50
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "ball": [
+      92,
+      63
+     ],
+     "attack": [
+      {
+       "id": "a10",
+       "no": 10,
+       "x": 92,
+       "y": 63
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 93,
+       "y": 39
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 90,
+       "y": 29
+      },
+      {
+       "id": "a8",
+       "no": null,
+       "x": 82,
+       "y": 45
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 35,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 90,
+       "y": 61
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 99,
+       "y": 41
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 97,
+       "y": 46
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 96,
+       "y": 32
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 90,
+       "y": 51
+      }
+     ]
+    },
+    {
+     "t": 2,
+     "ball": [
+      101,
+      60
+     ],
+     "attack": [
+      {
+       "id": "a10",
+       "no": 10,
+       "x": 101,
+       "y": 60
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 98,
+       "y": 40
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 95,
+       "y": 31
+      },
+      {
+       "id": "a8",
+       "no": null,
+       "x": 87,
+       "y": 46
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 37,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 98,
+       "y": 60
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 101,
+       "y": 41
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 99,
+       "y": 45
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 99,
+       "y": 33
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 93,
+       "y": 50
+      }
+     ]
+    },
+    {
+     "t": 3,
+     "ball": [
+      101,
+      40
+     ],
+     "attack": [
+      {
+       "id": "a10",
+       "no": 10,
+       "x": 101,
+       "y": 61
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 101,
+       "y": 40
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 98,
+       "y": 33
+      },
+      {
+       "id": "a8",
+       "no": null,
+       "x": 90,
+       "y": 46
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 38,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 99,
+       "y": 59
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 102,
+       "y": 41
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 100,
+       "y": 44
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 100,
+       "y": 34
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 95,
+       "y": 49
+      }
+     ]
+    },
+    {
+     "t": 4,
+     "ball": [
+      105,
+      36
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a10",
+       "no": 10,
+       "x": 100,
+       "y": 61
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 102,
+       "y": 38
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 99,
+       "y": 33
+      },
+      {
+       "id": "a8",
+       "no": null,
+       "x": 92,
+       "y": 46
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 37,
+       "gk": true
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 99,
+       "y": 58
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 103,
+       "y": 40
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 101,
+       "y": 43
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 101,
+       "y": 35
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 96,
+       "y": 48
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g45",
+   "minute": "45",
+   "team": "home",
+   "scorer": 70,
+   "score": "2-1",
+   "videoFrom": 84,
+   "videoTo": 104,
+   "summary": "Counter-attack from the halfway line. The ball is switched to #77 on the right of the box; his shot is parried and #70 follows in to score.",
+   "summaryTh": "สวนกลับจากกลางสนาม บอลถึง #77 ด้านขวาของกรอบ ยิงแล้วผู้รักษาประตูปัดออก #70 ตามเข้ามายิงซ้ำ",
+   "tags": [
+    "counter-attack",
+    "shot parried",
+    "rebound"
+   ],
+   "frames": [
+    {
+     "t": 0,
+     "ball": [
+      54,
+      30
+     ],
+     "attack": [
+      {
+       "id": "a8",
+       "no": null,
+       "x": 54,
+       "y": 30
+      },
+      {
+       "id": "a77",
+       "no": 77,
+       "x": 60,
+       "y": 50
+      },
+      {
+       "id": "a70",
+       "no": 70,
+       "x": 58,
+       "y": 20
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 62,
+       "y": 34
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 70,
+       "y": 28
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 72,
+       "y": 40
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 66,
+       "y": 46
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 74,
+       "y": 20
+      },
+      {
+       "id": "d14",
+       "no": null,
+       "x": 52,
+       "y": 36
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "ball": [
+      70,
+      44
+     ],
+     "attack": [
+      {
+       "id": "a8",
+       "no": null,
+       "x": 66,
+       "y": 32
+      },
+      {
+       "id": "a77",
+       "no": 77,
+       "x": 74,
+       "y": 48
+      },
+      {
+       "id": "a70",
+       "no": 70,
+       "x": 72,
+       "y": 22
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 76,
+       "y": 34
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 82,
+       "y": 30
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 84,
+       "y": 40
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 78,
+       "y": 46
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 84,
+       "y": 22
+      },
+      {
+       "id": "d14",
+       "no": null,
+       "x": 62,
+       "y": 36
+      }
+     ]
+    },
+    {
+     "t": 2,
+     "ball": [
+      88,
+      50
+     ],
+     "attack": [
+      {
+       "id": "a8",
+       "no": null,
+       "x": 78,
+       "y": 34
+      },
+      {
+       "id": "a77",
+       "no": 77,
+       "x": 88,
+       "y": 50
+      },
+      {
+       "id": "a70",
+       "no": 70,
+       "x": 86,
+       "y": 26
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 90,
+       "y": 36
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 36,
+       "gk": true
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 94,
+       "y": 32
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 95,
+       "y": 40
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 90,
+       "y": 47
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 94,
+       "y": 24
+      },
+      {
+       "id": "d14",
+       "no": null,
+       "x": 74,
+       "y": 36
+      }
+     ]
+    },
+    {
+     "t": 3,
+     "ball": [
+      101,
+      40
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a8",
+       "no": null,
+       "x": 84,
+       "y": 34
+      },
+      {
+       "id": "a77",
+       "no": 77,
+       "x": 92,
+       "y": 48
+      },
+      {
+       "id": "a70",
+       "no": 70,
+       "x": 94,
+       "y": 32
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 96,
+       "y": 37
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 102,
+       "y": 38,
+       "gk": true
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 97,
+       "y": 33
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 98,
+       "y": 40
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 94,
+       "y": 46
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 96,
+       "y": 26
+      },
+      {
+       "id": "d14",
+       "no": null,
+       "x": 80,
+       "y": 36
+      }
+     ]
+    },
+    {
+     "t": 4,
+     "ball": [
+      105,
+      33
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a8",
+       "no": null,
+       "x": 86,
+       "y": 34
+      },
+      {
+       "id": "a77",
+       "no": 77,
+       "x": 94,
+       "y": 47
+      },
+      {
+       "id": "a70",
+       "no": 70,
+       "x": 100,
+       "y": 35
+      },
+      {
+       "id": "a9",
+       "no": null,
+       "x": 98,
+       "y": 38
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 39,
+       "gk": true
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 99,
+       "y": 33
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 99,
+       "y": 41
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 96,
+       "y": 45
+      },
+      {
+       "id": "d47",
+       "no": null,
+       "x": 98,
+       "y": 28
+      },
+      {
+       "id": "d14",
+       "no": null,
+       "x": 84,
+       "y": 36
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g81",
+   "minute": "81",
+   "team": "home",
+   "scorer": 9,
+   "score": "3-1",
+   "videoFrom": 146,
+   "videoTo": 167,
+   "summary": "Corner from the right. #9 attacks the near post and heads in through a crowded six-yard box.",
+   "summaryTh": "เตะมุมจากทางขวา #9 ทำทางเข้าเสาใกล้ โขกเข้าท่ามกลางคนหนาแน่นหน้าประตู",
+   "tags": [
+    "corner",
+    "near-post header",
+    "set piece"
+   ],
+   "frames": [
+    {
+     "t": 0,
+     "ball": [
+      105,
+      68
+     ],
+     "attack": [
+      {
+       "id": "a11",
+       "no": null,
+       "x": 105,
+       "y": 68
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 92,
+       "y": 30
+      },
+      {
+       "id": "a3",
+       "no": 3,
+       "x": 93,
+       "y": 38
+      },
+      {
+       "id": "a31",
+       "no": null,
+       "x": 91,
+       "y": 26
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 95,
+       "y": 44
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 33,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 99,
+       "y": 36
+      },
+      {
+       "id": "d28",
+       "no": 28,
+       "x": 98,
+       "y": 30
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 97,
+       "y": 40
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 96,
+       "y": 27
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 94,
+       "y": 34
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "ball": [
+      101,
+      52
+     ],
+     "attack": [
+      {
+       "id": "a11",
+       "no": null,
+       "x": 104,
+       "y": 67
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 96,
+       "y": 34
+      },
+      {
+       "id": "a3",
+       "no": 3,
+       "x": 97,
+       "y": 39
+      },
+      {
+       "id": "a31",
+       "no": null,
+       "x": 95,
+       "y": 28
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 98,
+       "y": 44
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 99,
+       "y": 36
+      },
+      {
+       "id": "d28",
+       "no": 28,
+       "x": 99,
+       "y": 31
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 98,
+       "y": 40
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 97,
+       "y": 28
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 96,
+       "y": 34
+      }
+     ]
+    },
+    {
+     "t": 2,
+     "ball": [
+      100,
+      39
+     ],
+     "attack": [
+      {
+       "id": "a11",
+       "no": null,
+       "x": 103,
+       "y": 66
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 100,
+       "y": 39
+      },
+      {
+       "id": "a3",
+       "no": 3,
+       "x": 99,
+       "y": 41
+      },
+      {
+       "id": "a31",
+       "no": null,
+       "x": 97,
+       "y": 30
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 99,
+       "y": 45
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 35,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 100,
+       "y": 37
+      },
+      {
+       "id": "d28",
+       "no": 28,
+       "x": 100,
+       "y": 32
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 99,
+       "y": 41
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 98,
+       "y": 29
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 97,
+       "y": 35
+      }
+     ]
+    },
+    {
+     "t": 3,
+     "ball": [
+      105,
+      35
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a11",
+       "no": null,
+       "x": 103,
+       "y": 66
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 101,
+       "y": 38
+      },
+      {
+       "id": "a3",
+       "no": 3,
+       "x": 100,
+       "y": 41
+      },
+      {
+       "id": "a31",
+       "no": null,
+       "x": 98,
+       "y": 31
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 100,
+       "y": 45
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 32,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 101,
+       "y": 37
+      },
+      {
+       "id": "d28",
+       "no": 28,
+       "x": 101,
+       "y": 33
+      },
+      {
+       "id": "d18",
+       "no": null,
+       "x": 100,
+       "y": 41
+      },
+      {
+       "id": "d6",
+       "no": null,
+       "x": 99,
+       "y": 30
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 98,
+       "y": 35
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g90-2",
+   "minute": "90+2",
+   "team": "away",
+   "scorer": 4,
+   "score": "3-2",
+   "videoFrom": 168,
+   "videoTo": 188,
+   "summary": "Kasetsart push forward on the right; a ball into the box is only half-cleared and #4 scores from the scramble.",
+   "summaryTh": "เกษตรศาสตร์ดันขึ้นทางขวา บอลเข้ากรอบเคลียร์ไม่ขาด #4 ซ้ำเข้าจากจังหวะชุลมุนหน้าประตู",
+   "tags": [
+    "right side",
+    "half-clearance",
+    "scramble"
+   ],
+   "frames": [
+    {
+     "t": 0,
+     "ball": [
+      80,
+      58
+     ],
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 80,
+       "y": 58
+      },
+      {
+       "id": "a4",
+       "no": 4,
+       "x": 90,
+       "y": 34
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 92,
+       "y": 40
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 88,
+       "y": 28
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 84,
+       "y": 46
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 96,
+       "y": 36
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 97,
+       "y": 30
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 92,
+       "y": 50
+      },
+      {
+       "id": "d9",
+       "no": null,
+       "x": 86,
+       "y": 40
+      },
+      {
+       "id": "d23",
+       "no": null,
+       "x": 90,
+       "y": 26
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "ball": [
+      96,
+      54
+     ],
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 94,
+       "y": 56
+      },
+      {
+       "id": "a4",
+       "no": 4,
+       "x": 95,
+       "y": 35
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 98,
+       "y": 40
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 96,
+       "y": 28
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 90,
+       "y": 46
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 36,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 99,
+       "y": 37
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 99,
+       "y": 31
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 96,
+       "y": 52
+      },
+      {
+       "id": "d9",
+       "no": null,
+       "x": 92,
+       "y": 40
+      },
+      {
+       "id": "d23",
+       "no": null,
+       "x": 94,
+       "y": 28
+      }
+     ]
+    },
+    {
+     "t": 2,
+     "ball": [
+      97,
+      38
+     ],
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 96,
+       "y": 54
+      },
+      {
+       "id": "a4",
+       "no": 4,
+       "x": 97,
+       "y": 36
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 100,
+       "y": 41
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 99,
+       "y": 30
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 93,
+       "y": 46
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 37,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 100,
+       "y": 38
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 100,
+       "y": 32
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 98,
+       "y": 50
+      },
+      {
+       "id": "d9",
+       "no": null,
+       "x": 95,
+       "y": 40
+      },
+      {
+       "id": "d23",
+       "no": null,
+       "x": 96,
+       "y": 29
+      }
+     ]
+    },
+    {
+     "t": 3,
+     "ball": [
+      105,
+      33
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 97,
+       "y": 53
+      },
+      {
+       "id": "a4",
+       "no": 4,
+       "x": 99,
+       "y": 35
+      },
+      {
+       "id": "a28",
+       "no": null,
+       "x": 101,
+       "y": 41
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 100,
+       "y": 31
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 95,
+       "y": 45
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 39,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 101,
+       "y": 37
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 101,
+       "y": 33
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 99,
+       "y": 49
+      },
+      {
+       "id": "d9",
+       "no": null,
+       "x": 97,
+       "y": 40
+      },
+      {
+       "id": "d23",
+       "no": null,
+       "x": 98,
+       "y": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g90-3",
+   "minute": "90+3",
+   "team": "home",
+   "scorer": 9,
+   "score": "4-2",
+   "videoFrom": 194,
+   "videoTo": 215,
+   "summary": "Kasetsart are caught high. #9 runs onto a ball in behind from the centre circle, goes one-on-one and slots past the keeper.",
+   "summaryTh": "เกษตรศาสตร์ดันสูง #9 วิ่งรับบอลทะลุช่องจากแถววงกลางกลางสนาม หลุดเดี่ยวแล้วปั้นผ่านผู้รักษาประตู",
+   "tags": [
+    "ball in behind",
+    "high line",
+    "one-on-one"
+   ],
+   "frames": [
+    {
+     "t": 0,
+     "ball": [
+      50,
+      36
+     ],
+     "attack": [
+      {
+       "id": "a13",
+       "no": null,
+       "x": 50,
+       "y": 36
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 56,
+       "y": 28
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 58,
+       "y": 44
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 98,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 62,
+       "y": 30
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 60,
+       "y": 40
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 58,
+       "y": 22
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 52,
+       "y": 48
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "ball": [
+      70,
+      30
+     ],
+     "attack": [
+      {
+       "id": "a13",
+       "no": null,
+       "x": 56,
+       "y": 38
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 70,
+       "y": 30
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 66,
+       "y": 44
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 97,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 70,
+       "y": 32
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 68,
+       "y": 40
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 66,
+       "y": 24
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 60,
+       "y": 46
+      }
+     ]
+    },
+    {
+     "t": 2,
+     "ball": [
+      86,
+      32
+     ],
+     "attack": [
+      {
+       "id": "a13",
+       "no": null,
+       "x": 62,
+       "y": 38
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 86,
+       "y": 32
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 76,
+       "y": 42
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 96,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 82,
+       "y": 33
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 80,
+       "y": 38
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 76,
+       "y": 26
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 70,
+       "y": 44
+      }
+     ]
+    },
+    {
+     "t": 3,
+     "ball": [
+      96,
+      33
+     ],
+     "attack": [
+      {
+       "id": "a13",
+       "no": null,
+       "x": 66,
+       "y": 38
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 96,
+       "y": 33
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 84,
+       "y": 40
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 99,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 92,
+       "y": 34
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 90,
+       "y": 37
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 84,
+       "y": 28
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 78,
+       "y": 42
+      }
+     ]
+    },
+    {
+     "t": 4,
+     "ball": [
+      105,
+      31
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a13",
+       "no": null,
+       "x": 68,
+       "y": 38
+      },
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 99,
+       "y": 33
+      },
+      {
+       "id": "a70",
+       "no": null,
+       "x": 88,
+       "y": 39
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 101,
+       "y": 36,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": 26,
+       "x": 96,
+       "y": 34
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 94,
+       "y": 36
+      },
+      {
+       "id": "d4",
+       "no": null,
+       "x": 88,
+       "y": 29
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 82,
+       "y": 41
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g90-5h",
+   "minute": "90+5",
+   "team": "home",
+   "scorer": 9,
+   "score": "5-2",
+   "videoFrom": 229,
+   "videoTo": 243,
+   "summary": "Another ball over the top down the left. #9 wins the race, the keeper comes out and #9 finishes into the far corner.",
+   "summaryTh": "บอลยาวข้ามแนวทางซ้ายอีกครั้ง #9 วิ่งชนะ ผู้รักษาประตูออกมาตัด #9 จบเข้ามุมไกล",
+   "tags": [
+    "long ball",
+    "left channel",
+    "keeper out"
+   ],
+   "frames": [
+    {
+     "t": 0,
+     "ball": [
+      55,
+      20
+     ],
+     "attack": [
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 66,
+       "y": 18
+      },
+      {
+       "id": "a31",
+       "no": null,
+       "x": 52,
+       "y": 40
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 96,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": null,
+       "x": 70,
+       "y": 24
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 68,
+       "y": 34
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 62,
+       "y": 44
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "ball": [
+      76,
+      14
+     ],
+     "attack": [
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 76,
+       "y": 14
+      },
+      {
+       "id": "a31",
+       "no": null,
+       "x": 58,
+       "y": 40
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 95,
+       "y": 32,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": null,
+       "x": 76,
+       "y": 20
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 74,
+       "y": 30
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 68,
+       "y": 42
+      }
+     ]
+    },
+    {
+     "t": 2,
+     "ball": [
+      90,
+      20
+     ],
+     "attack": [
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 90,
+       "y": 20
+      },
+      {
+       "id": "a31",
+       "no": null,
+       "x": 66,
+       "y": 40
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 96,
+       "y": 28,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": null,
+       "x": 86,
+       "y": 22
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 82,
+       "y": 30
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 76,
+       "y": 40
+      }
+     ]
+    },
+    {
+     "t": 3,
+     "ball": [
+      105,
+      37
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 95,
+       "y": 24
+      },
+      {
+       "id": "a31",
+       "no": null,
+       "x": 70,
+       "y": 40
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 97,
+       "y": 27,
+       "gk": true
+      },
+      {
+       "id": "d26",
+       "no": null,
+       "x": 92,
+       "y": 24
+      },
+      {
+       "id": "d28",
+       "no": null,
+       "x": 88,
+       "y": 30
+      },
+      {
+       "id": "d16",
+       "no": null,
+       "x": 80,
+       "y": 38
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g90-5a",
+   "minute": "90+5",
+   "team": "away",
+   "scorer": 28,
+   "score": "5-3",
+   "videoFrom": 251,
+   "videoTo": 270,
+   "summary": "Kasetsart work it down the right; a pull-back to the edge of the six-yard box and #28 finishes at the near post.",
+   "summaryTh": "เกษตรศาสตร์เล่นทางขวา ตัดกลับมาหน้าเขตหกหลา #28 จบที่เสาใกล้",
+   "tags": [
+    "right side",
+    "cut-back",
+    "near post"
+   ],
+   "frames": [
+    {
+     "t": 0,
+     "ball": [
+      70,
+      50
+     ],
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 70,
+       "y": 50
+      },
+      {
+       "id": "a28",
+       "no": 28,
+       "x": 84,
+       "y": 36
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 80,
+       "y": 28
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 76,
+       "y": 42
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 34,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 92,
+       "y": 38
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 94,
+       "y": 30
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 80,
+       "y": 52
+      },
+      {
+       "id": "d13",
+       "no": null,
+       "x": 76,
+       "y": 34
+      }
+     ]
+    },
+    {
+     "t": 1,
+     "ball": [
+      88,
+      58
+     ],
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 88,
+       "y": 58
+      },
+      {
+       "id": "a28",
+       "no": 28,
+       "x": 92,
+       "y": 38
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 90,
+       "y": 29
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 84,
+       "y": 44
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 36,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 97,
+       "y": 38
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 98,
+       "y": 31
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 90,
+       "y": 56
+      },
+      {
+       "id": "d13",
+       "no": null,
+       "x": 86,
+       "y": 38
+      }
+     ]
+    },
+    {
+     "t": 2,
+     "ball": [
+      100,
+      54
+     ],
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 100,
+       "y": 54
+      },
+      {
+       "id": "a28",
+       "no": 28,
+       "x": 97,
+       "y": 40
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 96,
+       "y": 30
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 90,
+       "y": 45
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 39,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 100,
+       "y": 40
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 101,
+       "y": 33
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 97,
+       "y": 54
+      },
+      {
+       "id": "d13",
+       "no": null,
+       "x": 92,
+       "y": 40
+      }
+     ]
+    },
+    {
+     "t": 3,
+     "ball": [
+      99,
+      40
+     ],
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 101,
+       "y": 55
+      },
+      {
+       "id": "a28",
+       "no": 28,
+       "x": 99,
+       "y": 40
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 98,
+       "y": 31
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 93,
+       "y": 45
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 103,
+       "y": 40,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 101,
+       "y": 41
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 102,
+       "y": 34
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 98,
+       "y": 52
+      },
+      {
+       "id": "d13",
+       "no": null,
+       "x": 95,
+       "y": 41
+      }
+     ]
+    },
+    {
+     "t": 4,
+     "ball": [
+      105,
+      37
+     ],
+     "shot": true,
+     "attack": [
+      {
+       "id": "a18",
+       "no": null,
+       "x": 101,
+       "y": 55
+      },
+      {
+       "id": "a28",
+       "no": 28,
+       "x": 100,
+       "y": 39
+      },
+      {
+       "id": "a16",
+       "no": null,
+       "x": 99,
+       "y": 32
+      },
+      {
+       "id": "a10",
+       "no": null,
+       "x": 95,
+       "y": 44
+      }
+     ],
+     "defend": [
+      {
+       "id": "d1",
+       "no": null,
+       "x": 104,
+       "y": 41,
+       "gk": true
+      },
+      {
+       "id": "d3",
+       "no": null,
+       "x": 102,
+       "y": 41
+      },
+      {
+       "id": "d5",
+       "no": null,
+       "x": 103,
+       "y": 35
+      },
+      {
+       "id": "d31",
+       "no": null,
+       "x": 99,
+       "y": 51
+      },
+      {
+       "id": "d13",
+       "no": null,
+       "x": 96,
+       "y": 41
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "numbers": "Shirt numbers are shown only where they were readable in the video or the player is the official scorer; other players are unlabelled."
+}

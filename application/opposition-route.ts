@@ -1,4 +1,4 @@
-export type OppositionPanel='briefing'|'lineups'|'players'|'matches';
+export type OppositionPanel='briefing'|'lineups'|'players'|'matches'|'goals';
 export type OppositionRoute={
   selectedOpponent:string|null;
   mode:'next'|'explore';
@@ -12,7 +12,7 @@ export type OppositionRouteUpdate={
   matchKey?:string|null;
 };
 
-const panels:readonly string[]=['briefing','lineups','players','matches'];
+const panels:readonly string[]=['briefing','lineups','players','matches','goals'];
 const panelValue=(value:string|null):OppositionPanel=>panels.includes(value??'')?value as OppositionPanel:'briefing';
 
 /** An empty opponent query is an explicit, invalid Explore selection. */
