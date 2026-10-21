@@ -667,7 +667,7 @@
   "start_date": "2026-08-01",
   "end_date": "2027-08-01",
   "opta_competition_id": null,
-  "ad_card_template": null,
+  "ad_card_template": "https://competition.tl.prod.c0d1um.io/media/tournament/ad_card/20261021-113924-1af6359a-59ef-4bf1-b771-b331548fdee2.png",
   "first_half_duration": 45,
   "second_half_duration": 45,
   "yellow_rule_reset_date": null,

@@ -32,7 +32,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -86,7 +86,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -140,7 +140,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -194,7 +194,7 @@
    "id": 66,
    "name": "Play Sports 14",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
@@ -248,7 +248,7 @@
    "id": 67,
    "name": "Play Sports 15",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL15",
   "live_info": null,
@@ -302,7 +302,7 @@
    "id": 68,
    "name": "Play Sports 16",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
-   "match_day_count": 54
+   "match_day_count": 56
   },
   "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
@@ -356,7 +356,7 @@
    "id": 69,
    "name": "Play Sports 17",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143441-a035510b-f676-48fd-90fb-710e9646095b.png",
-   "match_day_count": 49
+   "match_day_count": 51
   },
   "channel_url": "https://m.ais.co.th/TLwebd",
   "live_info": null,
@@ -410,7 +410,7 @@
    "id": 70,
    "name": "Play Sports 18",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143452-46c9a156-33cb-4125-9477-09e820075572.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLwebd",
   "live_info": null,
@@ -464,7 +464,7 @@
    "id": 71,
    "name": "Play Sports 19",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLwebd",
   "live_info": null,
@@ -518,7 +518,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -572,7 +572,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -626,7 +626,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -680,7 +680,7 @@
    "id": 72,
    "name": "Play Sports 20",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
-   "match_day_count": 50
+   "match_day_count": 52
   },
   "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
@@ -734,7 +734,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -788,7 +788,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -842,7 +842,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -896,7 +896,7 @@
    "id": 79,
    "name": "Play Sports 27",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144012-720472df-69f9-4bb8-9d25-bc82721d48bf.png",
-   "match_day_count": 25
+   "match_day_count": 27
   },
   "channel_url": "https://m.ais.co.th/TLPSTL27",
   "live_info": null,
@@ -950,7 +950,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -1004,7 +1004,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -1058,7 +1058,7 @@
    "id": 65,
    "name": "Play Sports 13",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
-   "match_day_count": 55
+   "match_day_count": 57
   },
   "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
@@ -1112,7 +1112,7 @@
    "id": 66,
    "name": "Play Sports 14",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLwebd",
   "live_info": null,
@@ -1166,7 +1166,7 @@
    "id": 67,
    "name": "Play Sports 15",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLwebd",
   "live_info": null,
@@ -1220,7 +1220,7 @@
    "id": 68,
    "name": "Play Sports 16",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
-   "match_day_count": 54
+   "match_day_count": 56
   },
   "channel_url": "https://m.ais.co.th/TLwebd",
   "live_info": null,
@@ -1274,7 +1274,7 @@
    "id": 69,
    "name": "Play Sports 17",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143441-a035510b-f676-48fd-90fb-710e9646095b.png",
-   "match_day_count": 49
+   "match_day_count": 51
   },
   "channel_url": "https://m.ais.co.th/TLPSTL17",
   "live_info": null,
@@ -1328,7 +1328,7 @@
    "id": 70,
    "name": "Play Sports 18",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143452-46c9a156-33cb-4125-9477-09e820075572.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL18",
   "live_info": null,
@@ -1382,7 +1382,7 @@
    "id": 71,
    "name": "Play Sports 19",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL19",
   "live_info": null,
@@ -1436,7 +1436,7 @@
    "id": 72,
    "name": "Play Sports 20",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
-   "match_day_count": 50
+   "match_day_count": 52
   },
   "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
@@ -1490,7 +1490,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -1544,7 +1544,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -1598,7 +1598,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -1652,7 +1652,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -1706,7 +1706,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -1760,7 +1760,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -1814,7 +1814,7 @@
    "id": 79,
    "name": "Play Sports 27",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144012-720472df-69f9-4bb8-9d25-bc82721d48bf.png",
-   "match_day_count": 25
+   "match_day_count": 27
   },
   "channel_url": "https://m.ais.co.th/TLPSTL27",
   "live_info": null,
@@ -1868,7 +1868,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -1922,7 +1922,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -1976,7 +1976,7 @@
    "id": 65,
    "name": "Play Sports 13",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
-   "match_day_count": 55
+   "match_day_count": 57
   },
   "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
@@ -2030,7 +2030,7 @@
    "id": 66,
    "name": "Play Sports 14",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
@@ -2084,7 +2084,7 @@
    "id": 67,
    "name": "Play Sports 15",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL15",
   "live_info": null,
@@ -2138,7 +2138,7 @@
    "id": 68,
    "name": "Play Sports 16",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
-   "match_day_count": 54
+   "match_day_count": 56
   },
   "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
@@ -2192,7 +2192,7 @@
    "id": 69,
    "name": "Play Sports 17",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143441-a035510b-f676-48fd-90fb-710e9646095b.png",
-   "match_day_count": 49
+   "match_day_count": 51
   },
   "channel_url": "https://m.ais.co.th/TLPSTL17",
   "live_info": null,
@@ -2295,7 +2295,7 @@
    "id": 71,
    "name": "Play Sports 19",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL19",
   "live_info": null,
@@ -2349,7 +2349,7 @@
    "id": 72,
    "name": "Play Sports 20",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
-   "match_day_count": 50
+   "match_day_count": 52
   },
   "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
@@ -2403,7 +2403,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -2457,7 +2457,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -2511,7 +2511,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -2614,7 +2614,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -2668,7 +2668,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -2771,7 +2771,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -2825,7 +2825,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -2879,7 +2879,7 @@
    "id": 65,
    "name": "Play Sports 13",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
-   "match_day_count": 55
+   "match_day_count": 57
   },
   "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
@@ -2933,7 +2933,7 @@
    "id": 66,
    "name": "Play Sports 14",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
@@ -2987,7 +2987,7 @@
    "id": 67,
    "name": "Play Sports 15",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL15",
   "live_info": null,
@@ -3041,7 +3041,7 @@
    "id": 68,
    "name": "Play Sports 16",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
-   "match_day_count": 54
+   "match_day_count": 56
   },
   "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
@@ -3095,7 +3095,7 @@
    "id": 69,
    "name": "Play Sports 17",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143441-a035510b-f676-48fd-90fb-710e9646095b.png",
-   "match_day_count": 49
+   "match_day_count": 51
   },
   "channel_url": "https://m.ais.co.th/TLPSTL17",
   "live_info": null,
@@ -3296,7 +3296,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -3350,7 +3350,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -3404,7 +3404,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -3458,7 +3458,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -3512,7 +3512,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -3566,7 +3566,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -3620,7 +3620,7 @@
    "id": 79,
    "name": "Play Sports 27",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144012-720472df-69f9-4bb8-9d25-bc82721d48bf.png",
-   "match_day_count": 25
+   "match_day_count": 27
   },
   "channel_url": "https://m.ais.co.th/TLPSTL27",
   "live_info": null,
@@ -3674,7 +3674,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -3728,7 +3728,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -3782,7 +3782,7 @@
    "id": 65,
    "name": "Play Sports 13",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
-   "match_day_count": 55
+   "match_day_count": 57
   },
   "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
@@ -3934,7 +3934,7 @@
    "id": 68,
    "name": "Play Sports 16",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
-   "match_day_count": 54
+   "match_day_count": 56
   },
   "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
@@ -3988,7 +3988,7 @@
    "id": 70,
    "name": "Play Sports 18",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143452-46c9a156-33cb-4125-9477-09e820075572.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL18",
   "live_info": null,
@@ -4042,7 +4042,7 @@
    "id": 71,
    "name": "Play Sports 19",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL19",
   "live_info": null,
@@ -4096,7 +4096,7 @@
    "id": 69,
    "name": "Play Sports 17",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143441-a035510b-f676-48fd-90fb-710e9646095b.png",
-   "match_day_count": 49
+   "match_day_count": 51
   },
   "channel_url": "https://m.ais.co.th/TLPSTL17",
   "live_info": null,
@@ -4150,7 +4150,7 @@
    "id": 72,
    "name": "Play Sports 20",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
-   "match_day_count": 50
+   "match_day_count": 52
   },
   "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
@@ -4204,7 +4204,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -4258,7 +4258,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -4312,7 +4312,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -4366,7 +4366,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -4420,7 +4420,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -4474,7 +4474,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -4528,7 +4528,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -4582,7 +4582,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -4636,7 +4636,7 @@
    "id": 65,
    "name": "Play Sports 13",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
-   "match_day_count": 55
+   "match_day_count": 57
   },
   "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
@@ -4690,7 +4690,7 @@
    "id": 66,
    "name": "Play Sports 14",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
@@ -4744,7 +4744,7 @@
    "id": 67,
    "name": "Play Sports 15",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL15",
   "live_info": null,
@@ -4798,7 +4798,7 @@
    "id": 68,
    "name": "Play Sports 16",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
-   "match_day_count": 54
+   "match_day_count": 56
   },
   "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
@@ -4852,7 +4852,7 @@
    "id": 69,
    "name": "Play Sports 17",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143441-a035510b-f676-48fd-90fb-710e9646095b.png",
-   "match_day_count": 49
+   "match_day_count": 51
   },
   "channel_url": "https://m.ais.co.th/TLPSTL17",
   "live_info": null,
@@ -4955,7 +4955,7 @@
    "id": 71,
    "name": "Play Sports 19",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL19",
   "live_info": null,
@@ -5009,7 +5009,7 @@
    "id": 72,
    "name": "Play Sports 20",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
-   "match_day_count": 50
+   "match_day_count": 52
   },
   "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
@@ -5063,7 +5063,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -5117,7 +5117,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -5171,7 +5171,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -5225,7 +5225,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -5279,7 +5279,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -5333,7 +5333,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -5387,7 +5387,7 @@
    "id": 79,
    "name": "Play Sports 27",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144012-720472df-69f9-4bb8-9d25-bc82721d48bf.png",
-   "match_day_count": 25
+   "match_day_count": 27
   },
   "channel_url": "https://m.ais.co.th/TLPSTL27",
   "live_info": null,
@@ -5495,7 +5495,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -5549,7 +5549,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -5603,7 +5603,7 @@
    "id": 66,
    "name": "Play Sports 14",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
@@ -5804,7 +5804,7 @@
    "id": 70,
    "name": "Play Sports 18",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143452-46c9a156-33cb-4125-9477-09e820075572.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL18",
   "live_info": null,
@@ -5858,7 +5858,7 @@
    "id": 71,
    "name": "Play Sports 19",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL19",
   "live_info": null,
@@ -5912,7 +5912,7 @@
    "id": 72,
    "name": "Play Sports 20",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
-   "match_day_count": 50
+   "match_day_count": 52
   },
   "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
@@ -5966,7 +5966,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -6020,7 +6020,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -6074,7 +6074,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -6128,7 +6128,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -6182,7 +6182,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -6236,7 +6236,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -6290,7 +6290,7 @@
    "id": 79,
    "name": "Play Sports 27",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144012-720472df-69f9-4bb8-9d25-bc82721d48bf.png",
-   "match_day_count": 25
+   "match_day_count": 27
   },
   "channel_url": "https://m.ais.co.th/TLPSTL27",
   "live_info": null,
@@ -6398,7 +6398,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -6452,7 +6452,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -6506,7 +6506,7 @@
    "id": 65,
    "name": "Play Sports 13",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
-   "match_day_count": 55
+   "match_day_count": 57
   },
   "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
@@ -6560,7 +6560,7 @@
    "id": 66,
    "name": "Play Sports 14",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
@@ -6614,7 +6614,7 @@
    "id": 67,
    "name": "Play Sports 15",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL15",
   "live_info": null,
@@ -6668,7 +6668,7 @@
    "id": 68,
    "name": "Play Sports 16",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
-   "match_day_count": 54
+   "match_day_count": 56
   },
   "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
@@ -6869,7 +6869,7 @@
    "id": 72,
    "name": "Play Sports 20",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
-   "match_day_count": 50
+   "match_day_count": 52
   },
   "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
@@ -6923,7 +6923,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -6977,7 +6977,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -7031,7 +7031,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -7085,7 +7085,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -7139,7 +7139,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -7193,7 +7193,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -7247,7 +7247,7 @@
    "id": 65,
    "name": "Play Sports 13",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
-   "match_day_count": 55
+   "match_day_count": 57
   },
   "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
@@ -7301,7 +7301,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -7649,7 +7649,7 @@
    "id": 71,
    "name": "Play Sports 19",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL19",
   "live_info": null,
@@ -7703,7 +7703,7 @@
    "id": 72,
    "name": "Play Sports 20",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
-   "match_day_count": 50
+   "match_day_count": 52
   },
   "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
@@ -7757,7 +7757,7 @@
    "id": 73,
    "name": "Play Sports 21",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
@@ -7860,7 +7860,7 @@
    "id": 74,
    "name": "Play Sports 22",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
@@ -7963,7 +7963,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -8017,7 +8017,7 @@
    "id": 77,
    "name": "Play Sports 25",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
-   "match_day_count": 48
+   "match_day_count": 50
   },
   "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
@@ -8071,7 +8071,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -8174,7 +8174,7 @@
    "id": 63,
    "name": "Play Sports 11",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
-   "match_day_count": 75
+   "match_day_count": 77
   },
   "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
@@ -8228,7 +8228,7 @@
    "id": 64,
    "name": "Play Sports 12",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
-   "match_day_count": 61
+   "match_day_count": 63
   },
   "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
@@ -8331,7 +8331,7 @@
    "id": 66,
    "name": "Play Sports 14",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
@@ -8385,7 +8385,7 @@
    "id": 67,
    "name": "Play Sports 15",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
-   "match_day_count": 52
+   "match_day_count": 54
   },
   "channel_url": "https://m.ais.co.th/TLPSTL15",
   "live_info": null,
@@ -8439,7 +8439,7 @@
    "id": 68,
    "name": "Play Sports 16",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
-   "match_day_count": 54
+   "match_day_count": 56
   },
   "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
@@ -8787,7 +8787,7 @@
    "id": 75,
    "name": "Play Sports 23",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
-   "match_day_count": 51
+   "match_day_count": 53
   },
   "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
@@ -8841,7 +8841,7 @@
    "id": 76,
    "name": "Play Sports 24",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
-   "match_day_count": 47
+   "match_day_count": 49
   },
   "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
@@ -8944,7 +8944,7 @@
    "id": 78,
    "name": "Play Sports 26",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
-   "match_day_count": 45
+   "match_day_count": 47
   },
   "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
@@ -9043,11 +9043,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 31,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 63,
+   "name": "Play Sports 11",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
+   "match_day_count": 77
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9092,11 +9097,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 32,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 64,
+   "name": "Play Sports 12",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
+   "match_day_count": 63
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9141,11 +9151,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 31,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 65,
+   "name": "Play Sports 13",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
+   "match_day_count": 57
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9190,11 +9205,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 32,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 66,
+   "name": "Play Sports 14",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
+   "match_day_count": 54
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9239,8 +9259,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 33,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 67,
+   "name": "Play Sports 15",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
+   "match_day_count": 54
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL15",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -9288,11 +9313,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 27,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 68,
+   "name": "Play Sports 16",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
+   "match_day_count": 56
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9337,11 +9367,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 32,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 70,
+   "name": "Play Sports 18",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143452-46c9a156-33cb-4125-9477-09e820075572.png",
+   "match_day_count": 47
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL18",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9386,11 +9421,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 33,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 71,
+   "name": "Play Sports 19",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
+   "match_day_count": 50
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL19",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9435,11 +9475,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 31,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 72,
+   "name": "Play Sports 20",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
+   "match_day_count": 52
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9484,11 +9529,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 32,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 73,
+   "name": "Play Sports 21",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
+   "match_day_count": 53
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9533,8 +9583,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 28,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 74,
+   "name": "Play Sports 22",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
+   "match_day_count": 54
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -9582,8 +9637,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 31,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 69,
+   "name": "Play Sports 17",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143441-a035510b-f676-48fd-90fb-710e9646095b.png",
+   "match_day_count": 51
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL17",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -9631,11 +9691,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 26,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 76,
+   "name": "Play Sports 24",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
+   "match_day_count": 49
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9680,8 +9745,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 33,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 75,
+   "name": "Play Sports 23",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
+   "match_day_count": 53
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -9729,11 +9799,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 26,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 77,
+   "name": "Play Sports 25",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
+   "match_day_count": 50
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9778,11 +9853,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 33,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 78,
+   "name": "Play Sports 26",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
+   "match_day_count": 47
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9827,11 +9907,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 27,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 79,
+   "name": "Play Sports 27",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144012-720472df-69f9-4bb8-9d25-bc82721d48bf.png",
+   "match_day_count": 27
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL27",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9876,11 +9961,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 34,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 63,
+   "name": "Play Sports 11",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151850-908bb3f4-c4e6-49c5-893e-c0be94c20dc1.png",
+   "match_day_count": 77
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL11",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -9925,8 +10015,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 36,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 64,
+   "name": "Play Sports 12",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250820-151905-4e4a0639-457a-462a-b6e5-a08e75d69706.png",
+   "match_day_count": 63
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL12",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -9974,8 +10069,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 34,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 76,
+   "name": "Play Sports 24",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143920-24cc9be0-28c1-4e8f-a67e-9c7f2436ef0c.png",
+   "match_day_count": 49
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL24",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -10023,11 +10123,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 35,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 65,
+   "name": "Play Sports 13",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143346-5c9bbdbb-2139-466c-bef8-7de0f849fab5.png",
+   "match_day_count": 57
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL13",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10072,11 +10177,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 36,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 66,
+   "name": "Play Sports 14",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143407-3883bac9-4503-4886-9f31-56bff4ab4074.png",
+   "match_day_count": 54
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL14",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10121,11 +10231,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 28,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 67,
+   "name": "Play Sports 15",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143419-40040560-951f-4740-b414-721267417486.png",
+   "match_day_count": 54
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL15",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10170,11 +10285,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 29,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 68,
+   "name": "Play Sports 16",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143433-bcb1d65a-fdcd-4563-835a-9b92683cad67.png",
+   "match_day_count": 56
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL16",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10219,11 +10339,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 30,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 69,
+   "name": "Play Sports 17",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143441-a035510b-f676-48fd-90fb-710e9646095b.png",
+   "match_day_count": 51
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL17",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10268,8 +10393,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 34,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 70,
+   "name": "Play Sports 18",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143452-46c9a156-33cb-4125-9477-09e820075572.png",
+   "match_day_count": 47
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL18",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -10317,8 +10447,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 35,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 71,
+   "name": "Play Sports 19",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143505-90de9c5c-bbf8-40bc-b857-6adff19830e9.png",
+   "match_day_count": 50
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL19",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -10366,11 +10501,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 36,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 72,
+   "name": "Play Sports 20",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143835-cfaedd66-2032-495f-9358-9894c0f1662a.png",
+   "match_day_count": 52
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL20",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10415,11 +10555,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 34,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 73,
+   "name": "Play Sports 21",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143849-955efeed-950b-495f-b485-6db99d7028f7.png",
+   "match_day_count": 53
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL21",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10464,11 +10609,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 36,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 74,
+   "name": "Play Sports 22",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143858-482c0b46-6d3e-4043-ac15-5f69359b7819.png",
+   "match_day_count": 54
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL22",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10513,11 +10663,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 30,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 75,
+   "name": "Play Sports 23",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143909-afaf94c9-c5f8-42ed-91ac-0420bd87db25.png",
+   "match_day_count": 53
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL23",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10562,11 +10717,16 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 35,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 77,
+   "name": "Play Sports 25",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-143948-ddad9c76-a41e-4b16-87c8-ede356b1b4f2.png",
+   "match_day_count": 50
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL25",
   "live_info": null,
   "url": null,
-  "highlight_url": null,
+  "highlight_url": "",
   "show_channel_on_public_website": false,
   "attendance_number": 0,
   "total_sale_ticket": 0,
@@ -10611,8 +10771,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 35,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 78,
+   "name": "Play Sports 26",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144001-963a5322-ee97-4afb-a3da-c79fde9707af.png",
+   "match_day_count": 47
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL26",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -10660,8 +10825,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 29,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 79,
+   "name": "Play Sports 27",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20250912-144012-720472df-69f9-4bb8-9d25-bc82721d48bf.png",
+   "match_day_count": 27
+  },
+  "channel_url": "https://m.ais.co.th/TLPSTL27",
   "live_info": null,
   "url": null,
   "highlight_url": "",
