@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-21T08:33:36.995Z",
+ "generatedAt": "2026-10-21T20:24:22.700Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "e6e8bf27834d1930828afd557c7e6eb48da13d5b4cab827160335bf1fa0da046"
+     "sha256": "a87aee99f26888aada32cd9ff3310edd4088352507f5215b7aefb10e33266dfc"
     }
    ]
   },
@@ -134,7 +134,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "55f346888fe80923d08a0af68d775939df58db2857e13dd2b701f7206be3e92c"
+     "sha256": "138eef003041df6f6206d691fe0827e045aa17e20890bca387a7ebb32633e9a6"
     },
     {
      "file": "teams.json",
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "fa50803ba63166031fb9ceb29769d99fbebcbde8668a5b7a0558df35ec355d58"
+     "sha256": "e5218958a0a349fa86c088dc3474f17ddf8629b830a00092551ef82dbb80b4c4"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "1a1dc19695177057fb4009b483ebff422aa6dbe49ebfbf3b6d7953f27f89c007"
+     "sha256": "a0ad19ad7def3aa4ee2fd11c626ad8f5ec72c6e4751d8edcee31a1c30b06f4ac"
     }
    ]
   },
@@ -227,16 +227,16 @@
    "nameTh": "ช้าง เอฟเอ คัพ 2569/70",
    "file": "thaileague-230.json",
    "lineupsFile": "thaileague-230-lineups.json",
-   "latestResultDate": "2026-10-20",
+   "latestResultDate": "2026-10-21",
    "matches": 50,
-   "finished": 26,
+   "finished": 44,
    "teams": 82,
    "players": 2747,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "26 finished"
+     "detail": "44 finished"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -262,7 +262,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "a6a711f383a44ce6efa1f2fcaba4062689491b5d4683d413c5ab6021d1e1bce4"
+     "sha256": "d73bef746771fe756dcdc914cccb839a16e2827115f65e98b2a94aacf9e932d9"
     },
     {
      "file": "teams.json",
@@ -270,15 +270,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "5e9221920b01cc0e600773e51895264cd46b7ffb794051c997800e610a83f613"
+     "sha256": "3115d7204a21f74b4160ba73646e49c35dc764528b0484f5275a312320fea924"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "19b16852edaaa0bf9884c9dbbde6f36640f4f9bf312510bcdedfd3056fd1833f"
+     "sha256": "8f256ea78b0410e70bfcd30b6a5c129ebd2cb561cd99cc1613c55621ea140934"
     },
     {
      "file": "players.json",
-     "sha256": "d7633dce6c0cae5ff4a389321ed5fe7326bd73ff9b47d8f7ee9b147f5922783f"
+     "sha256": "0a002f65cbba636d97b482fc5beb15cdadddc09e9d8cc7840ea7addb4930d7b7"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "b470e49723e297109e6fa164ff686bb5df5e3f1360c4d4f77c927a6273bba7e8"
+     "sha256": "547cafa8ee9693a0fb726282144ad7064809955b6e4f6a7f7a3cd2c538f8f5aa"
     }
    ]
   },
@@ -416,7 +416,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "6b6c213f985dd28415749c6e8fc73de647cd70a5bc64aea454ed9f45baedcff6"
+     "sha256": "3efd60e2f512d7e4f657c24c6b94203cbd6139fa3bf97bc18ed77ec20361b809"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "bbaa84805c62d0cd1caa4b5b6b6e026d635ee2bc15d027254e63f48c6818fae6"
+     "sha256": "90ef37277724bd5190a3346acddb9f905d39b0c2af1c7e97ffb463b48ea107b4"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "5bf64a04645d0860d07b5a37645fc769892ba01e76fe37a56ef5c58eeede9cb6"
+     "sha256": "6b173b52580c818177e69244e9a49c79e7aba7397ef47a7db76eaa9c00900c7e"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "830851194cb127749778cd5c01330fc83ffc118dea143ab89cd262af6c505193"
+     "sha256": "296bc8e6f5dc864699749d2f31915f53b0c9db21a34fbaad29abdf721a1c361e"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "75b2bacb86e806a064cdaf87ef2321255e87575b5f5b23a843b9315b14f51810"
+     "sha256": "735149372287c78bf60a38a8199aeb776740fd7760dd7aca1ca1bad7c5ac3676"
     }
    ]
   }
