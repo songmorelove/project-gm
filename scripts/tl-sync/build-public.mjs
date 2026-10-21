@@ -82,6 +82,12 @@ export function normalizePlayer(p, team) {
     // Some provider records hold weight in the height field; outside 140-220 cm we show unknown.
     dateOfBirth: text(p.birth_date), heightCm: int(p.height) >= 140 && int(p.height) <= 220 ? int(p.height) : null,
     photo: text(p.tnm_photo) ?? text(p.photo),
+    // Registration facts used by Player search (official league quota categories, loans).
+    weightKg: int(p.weight) >= 40 && int(p.weight) <= 130 ? int(p.weight) : null,
+    quotaZone: ['S', 'A', 'F'].includes(p.nationality_zone) ? p.nationality_zone : null,
+    ageGroup: ['U21', 'U23'].includes(p.age_zone) ? p.age_zone : null,
+    loanFromClubId: int(p.loan_source_club),
+    manOfTheMatch: int(p.total_man_of_the_match),
     stats: {
       appearances: int(p.match_count), starts: int(p.total_line_up),
       subIn: int(p.total_substitute_in), subOut: int(p.total_substitute_out), unusedSub: int(p.total_subtitutes_on_bench),

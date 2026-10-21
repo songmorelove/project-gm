@@ -3,10 +3,11 @@
  * Player search (design A): every Thai League 1–3 player of the season, with filters on the left, a paged
  * results table in the middle and the selected player on the right. Official figures only; unknown is "—".
  */
-import {useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type CSSProperties} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type CSSProperties,type ReactNode} from 'react';
 import {ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Search,X} from 'lucide-react';
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
-import {activeChips,defaultFilters,filterRows,isThai,searchRows,sortRows,type LeagueKind,type SearchFilters,type SearchRow,type SearchSort} from '@/application/player-search';
+import {AGE_RANGE,HEIGHT_RANGE,QUOTA_LABEL,activeChips,defaultFilters,filterRows,searchRows,sortRows,type LeagueKind,type Quota,type SearchFilters,type SearchRow,type SearchSort} from '@/application/player-search';
+import {usePerson} from './player-career';
 import {countryShort} from '@/application/team-players';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
 import {ClubCrest} from './club-crest';
@@ -23,10 +24,28 @@ const ROW=26,PHONE_ROWS=20;
 const REGION_SHORT:Record<string,[string,string]>={NORTH:['North','เหนือ'],NORTHEAST:['Northeast','อีสาน'],EAST:['East','ตะวันออก'],WEST:['West','ตะวันตก'],CENTRAL:['Central','กลาง'],SOUTH:['South','ใต้']};
 type Col={id:SearchSort|null;label:string;className?:string};
 const COLS:Col[]=[{id:'name',label:'Player',className:'l'},{id:'club',label:'Team',className:'l'},{id:null,label:'League',className:'l'},{id:null,label:'Pos'},
- {id:'age',label:'Age'},{id:'height',label:'Height'},{id:'apps',label:'Apps'},{id:'minutes',label:'Min'},{id:'goals',label:'Goals'},{id:'goalsPer90',label:'Goals/90'},{id:'yellows',label:'YC'}];
+ {id:'age',label:'Age'},{id:'height',label:'Height'},{id:'weight',label:'Weight'},{id:'apps',label:'Apps'},{id:'minutes',label:'Min'},{id:'goals',label:'Goals'},{id:'goalsPer90',label:'Goals/90'},{id:'yellows',label:'YC'}];
 
 function Seg<T extends string>({label,value,options,onChange}:{label:string;value:T;options:[T,string][];onChange:(v:T)=>void}){
  return <section><p className="psx-lbl">{label}</p><div className="psx-seg" role="group" aria-label={label}>{options.map(([v,text])=><button type="button" key={v} aria-pressed={value===v} onClick={()=>onChange(v)}>{text}</button>)}</div></section>;
+}
+/** Two-handle range slider (owner, 21 Oct): the end values mean "no limit". */
+function Range({label,min,max,lo,hi,unit,onChange,format,extra}:{label:string;min:number;max:number;lo:number;hi:number;unit:string;onChange:(lo:number,hi:number)=>void;format:(lo:number,hi:number)=>string;extra?:ReactNode}){
+ const L=(lo-min)/(max-min)*100,H=(hi-min)/(max-min)*100,ticks=[0,1,2,3,4,5].map(i=>Math.round(min+(max-min)*i/5));
+ return <div className="psx-range"><p className="psx-lbl">{label}{extra}<b>{format(lo,hi)}</b></p>
+  <div className="psx-slider" style={{'--l':`${L}%`,'--h':`${H}%`} as CSSProperties}>
+   <input type="range" min={min} max={max} value={lo} aria-label={`${label} ${unit} min`} onChange={e=>onChange(Math.min(Number(e.target.value),hi),hi)}/>
+   <input type="range" min={min} max={max} value={hi} aria-label={`${label} ${unit} max`} onChange={e=>onChange(lo,Math.max(Number(e.target.value),lo))}/>
+  </div>
+  <div className="psx-ticks" aria-hidden>{ticks.map((v,i)=><span key={v}>{v}{i===5?'+':''}</span>)}</div></div>;
+}
+/** Last league season before this one, from the player's official career file. */
+function LastSeason({row,season}:{row:SearchRow;season:string}){
+ const {t,teamName}=useI18n();const {person,status}=usePerson(row.player.personKey);
+ if(status==='loading')return <b>…</b>;
+ const prev=(person?.entries??[]).filter(e=>e.kind&&e.kind!=='cup'&&e.seasonLabel&&e.seasonLabel<season).sort((a,b)=>String(b.seasonLabel).localeCompare(String(a.seasonLabel)));
+ const last=prev.filter(e=>e.seasonLabel===prev[0]?.seasonLabel);
+ return <b title={last.map(e=>`${e.seasonLabel} · ${teamName(e.team)}`).join(', ')}>{last.length?last.map(e=>`${e.kind} · ${e.stats?.minutes??'—'}′`).join(', '):t('Not in the data')}</b>;
 }
 function Photo({row,size}:{row:SearchRow;size:'s'|'l'}){
  const [failed,setFailed]=useState<string|null>(null);const p=row.player,src=p.photo&&failed!==p.photo?p.photo:null;
@@ -49,6 +68,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  const results=useMemo(()=>sortRows(filterRows(all,f,teamName),sort),[all,f,sort,teamName]);
  const groups=useMemo(()=>[...new Set(all.filter(r=>r.league==='T3'&&r.group).map(r=>r.group!))],[all]);
  const clubs=useMemo(()=>new Set(all.map(r=>r.club)).size,[all]);
+ const teams=useMemo(()=>{const m=new Map<string,{club:string;league:LeagueKind}>();for(const r of all)if(f.leagues.includes(r.league)&&(f.group==='all'||r.group===f.group))m.set(r.club,{club:r.club,league:r.league});return [...m.values()].sort((a,b)=>teamName(a.club).localeCompare(teamName(b.club),locale))},[all,f.leagues,f.group,teamName,locale]);
  // Rows that fit the table box exactly, so the page never needs a scroll bar (phones page by 20).
  const box=useRef<HTMLDivElement>(null),[perPage,setPerPage]=useState(12);
  useLayoutEffect(()=>{const el=box.current;if(!el)return;
@@ -68,9 +88,8 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  function stepProfile(r:SearchRow){const u=new URL(location.href);u.searchParams.set('dbPlayer',r.key);history.replaceState(null,'',u);setSelected(r.key);setOpen(r.key);setPage(Math.floor(results.indexOf(r)/perPage))}
  const title=useRef<HTMLHeadingElement>(null);
  useLayoutEffect(()=>{if(open)title.current?.focus({preventScroll:true})},[open]);
- function clearChip(id:keyof SearchFilters){set(id,defaultFilters[id]);if(id==='leagues')set('group','all')}
+
  const leagueLine=(r:SearchRow)=>t(leagueName(r.league))+(r.group?' · '+t(titleCase(r.group)):'');
- const share=(r:SearchRow)=>r.share===null?'—':`${Math.round(r.share*100)}%`;
 
  if(!ready)return <section className="psx" aria-label={t('Player search')}><header className="psx-head"><h1>{t('Player search')}</h1></header><div className="md-data-gap" role="status"><h2>{t('Loading {season}…',{season})}</h2></div></section>;
  const openRow=open?all.find(r=>r.key===open)??null:null;
@@ -94,22 +113,29 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
   <div className="psx-grid">
    <aside className="psx-card psx-filters" aria-label={t('Filters')}>
     <section><p className="psx-lbl">{t('League')}</p><div className="psx-ck">{LEAGUES.map(k=>{const on=f.leagues.includes(k);
-     return <button type="button" key={k} aria-pressed={on} onClick={()=>{const next=on?f.leagues.filter(x=>x!==k):[...f.leagues,k].sort();set('leagues',next.length?next:[k]);if(k==='T3'&&on)set('group','all')}} title={t(leagueName(k))}>{t('League {n}',{n:k.slice(1)})}</button>})}</div>
-     {f.leagues.includes('T3')&&groups.length>0&&<select className="psx-select" aria-label={t('Thai League 3 region')} value={f.group} onChange={e=>set('group',e.target.value)}>
+     return <button type="button" key={k} aria-pressed={on} onClick={()=>{const next=on?f.leagues.filter(x=>x!==k):[...f.leagues,k].sort();setF(x=>({...x,leagues:next.length?next:[k],team:'all',group:k==='T3'&&on?'all':x.group}));setPage(0)}} title={t(leagueName(k))}>{t('League {n}',{n:k.slice(1)})}</button>})}</div>
+     {f.leagues.includes('T3')&&groups.length>0&&<select className="psx-select" aria-label={t('Thai League 3 region')} value={f.group} onChange={e=>{setF(x=>({...x,group:e.target.value,team:'all'}));setPage(0)}}>
       <option value="all">{t('Thai League 3')}: {t('All regions')}</option>{groups.map(g=><option key={g} value={g}>{t(titleCase(g))}</option>)}</select>}</section>
+    <section><p className="psx-lbl">{t('Team')}</p><select className="psx-select" aria-label={t('Team')} value={f.team} onChange={e=>set('team',e.target.value)}>
+     <option value="all">{t('All teams in the chosen leagues ({n})',{n:teams.length})}</option>
+     {LEAGUES.filter(k=>f.leagues.includes(k)).map(k=><optgroup key={k} label={t(leagueName(k))}>{teams.filter(x=>x.league===k).map(x=><option key={x.club} value={x.club}>{teamName(x.club)}</option>)}</optgroup>)}</select></section>
     <Seg label={t('Position')} value={f.position} onChange={v=>set('position',v)} options={[['All',t('All')],['GK','GK'],['DF','DF'],['MF','MF'],['FW','FW']]}/>
-    <Seg label={t('Age')} value={f.age} onChange={v=>set('age',v)} options={[['all',t('All')],['u21','U21'],['u23','U23'],['24-29','24–29'],['30+','30+']]}/>
-    <Seg label={t('Nationality')} value={f.nationality} onChange={v=>set('nationality',v)} options={[['all',t('All')],['thai',t('Thai')],['foreign',t('Foreign')]]}/>
-    <Seg label={t('League minutes at least')} value={f.minutes} onChange={v=>set('minutes',v)} options={[['0','0′'],['180','180′'],['450','450′'],['900','900′'],['regular',t('Regular')]]}/>
-    <Seg label={t('Height (cm)')} value={f.height} onChange={v=>set('height',v)} options={[['all',t('All')],['175','≥175'],['180','≥180'],['185','≥185']]}/>
-    <section><p className="psx-lbl">{t('More')}</p><div className="psx-ck">
+    <section><Range label={t('Age')} min={AGE_RANGE[0]} max={AGE_RANGE[1]} lo={f.ageMin} hi={f.ageMax} unit="" onChange={(lo,hi)=>{setF(x=>({...x,ageMin:lo,ageMax:hi}));setPage(0)}}
+      format={(lo,hi)=>lo<=AGE_RANGE[0]&&hi>=AGE_RANGE[1]?t('All'):t('{a}–{b} yrs',{a:lo,b:hi>=AGE_RANGE[1]?`${hi}+`:hi})}
+      extra={<span className="psx-sub psx-sub-inline" role="group" aria-label={t('Official age group')}>{(['U21','U23'] as const).map(g=><button type="button" key={g} aria-pressed={f.ageGroups.includes(g)} title={t('Official age group (youth quota)')} onClick={()=>set('ageGroups',f.ageGroups.includes(g)?f.ageGroups.filter(x=>x!==g):[...f.ageGroups,g])}>{g}</button>)}</span>}/></section>
+    <section><Seg label={t('Nationality')} value={f.nationality} onChange={v=>{setF(x=>({...x,nationality:v,quota:v==='foreign'?x.quota:[]}));setPage(0)}} options={[['all',t('All')],['thai',t('Thai')],['foreign',t('Foreign')]]}/>
+     <div className="psx-sub" role="group" aria-label={t('Foreign player quota')}>{(['S','A','F'] as Quota[]).map(q=><button type="button" key={q} aria-pressed={f.quota.includes(q)} onClick={()=>{const next=f.quota.includes(q)?f.quota.filter(x=>x!==q):[...f.quota,q];setF(x=>({...x,quota:next,nationality:next.length?'foreign':x.nationality}));setPage(0)}}>{t(QUOTA_LABEL[q])}</button>)}</div></section>
+    <section><Range label={t('Height')} min={HEIGHT_RANGE[0]} max={HEIGHT_RANGE[1]} lo={f.heightMin} hi={f.heightMax} unit="cm" onChange={(lo,hi)=>{setF(x=>({...x,heightMin:lo,heightMax:hi}));setPage(0)}}
+      format={(lo,hi)=>lo<=HEIGHT_RANGE[0]&&hi>=HEIGHT_RANGE[1]?t('All'):t('{a}–{b} cm',{a:lo<=HEIGHT_RANGE[0]?`≤${lo}`:lo,b:hi>=HEIGHT_RANGE[1]?`${hi}+`:hi})}/></section>
+    <section><div className="psx-ck psx-more" role="group" aria-label={t('More')}>
      <button type="button" aria-pressed={f.scored} onClick={()=>set('scored',!f.scored)}>{t('Scored')}</button>
      <button type="button" aria-pressed={f.noYellow} onClick={()=>set('noYellow',!f.noYellow)}>{t('No yellows')}</button>
-     <button type="button" aria-pressed={f.fringe} onClick={()=>set('fringe',!f.fringe)} title={t('Played, but under 25% of the club’s league minutes')}>{t('Rarely used')}</button></div></section>
+     <button type="button" aria-pressed={f.loan} onClick={()=>set('loan',!f.loan)} title={t('Registered on loan from another club')}>{t('On loan')}</button></div></section>
    </aside>
    <div className="psx-card psx-results">
     <div className="psx-chips"><b>{t('{n} players',{n:results.length.toLocaleString('en')})}</b>
-     {chips.map(c=><button type="button" key={c.id} className="psx-chip" onClick={()=>clearChip(c.id)} aria-label={t('Remove filter')+': '+t(c.label,{n:c.value??''})}>{c.id==='leagues'?f.leagues.map(l=>t(leagueName(l))).join(' + '):c.id==='group'?t(titleCase(c.label)):c.id==='age'?(c.label==='u21'?'U21':c.label==='u23'?'U23':c.label==='24-29'?'24–29':'30+'):t(c.label,{n:c.value??''})}<X size={11} aria-hidden/></button>)}
+     {chips.map(c=>{const text=c.id==='leagues'?f.leagues.map(l=>t(leagueName(l))).join(' + '):c.id==='group'?t(titleCase(c.label)):c.id==='team'?teamName(c.label):c.id==='quota'?f.quota.map(q=>t(QUOTA_LABEL[q])).join(' + '):t(c.label,c.vars);
+      return <button type="button" key={c.id} className="psx-chip" onClick={()=>{setF(x=>({...x,...c.clear}));setPage(0)}} aria-label={t('Remove filter')+': '+text}>{text}<X size={11} aria-hidden/></button>})}
      {(chips.length>0||f.query)&&<button type="button" className="psx-clear" onClick={()=>{setF(defaultFilters);setPage(0)}}>{t('Clear filters')}</button>}
     </div>
     <div className="psx-table" ref={box}><table>
@@ -121,7 +147,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
       <td className="l"><span className="psx-team"><ClubCrest name={r.club}/><span className="psx-team-n">{teamName(r.club)}</span></span></td>
       <td className="l psx-muted" title={leagueLine(r)}>{r.league}{r.group?' · '+(REGION_SHORT[r.group]?.[locale==='th'?1:0]??t(titleCase(r.group))):''}</td>
       <td><span className="tp-position" data-position={p.position}>{p.position}</span></td>
-      <td>{r.age??'—'}</td><td>{r.height??'—'}</td><td>{r.apps??'—'}</td><td>{r.minutes??'—'}</td>
+      <td>{r.age??'—'}</td><td>{r.height??'—'}</td><td>{r.weight??'—'}</td><td>{r.apps??'—'}</td><td>{r.minutes??'—'}</td>
       <td className={r.goals?'':'z'}>{r.goals??'—'}</td>
       <td>{r.goalsPer90===null?<span className="z">—</span>:<span className="psx-g90" style={{'--w':`${Math.round(r.goalsPer90/maxG90*100)}%`} as CSSProperties}>{r.goalsPer90.toFixed(2)}</span>}</td>
       <td className={r.yellows?'':'z'}>{r.yellows??'—'}{r.reds?<i className="psx-red" title={t('Red cards')}>{r.reds}</i>:null}</td>
@@ -136,15 +162,16 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
     <header><Photo row={pick} size="l"/><div><h2>{personName(pick.player.name,pick.player.nameTh)}</h2>
      <small><span className="psx-team"><ClubCrest name={pick.club}/><span className="psx-team-n">{teamName(pick.club)}</span></span></small>
      <small>{leagueLine(pick)}</small>
-     <small><span className="tp-position" data-position={pick.player.position}>{pick.player.position}</span> · {pick.player.shirtNumber!==null?`#${pick.player.shirtNumber} · `:''}{countryShort(pick.player.countryCode)??t(pick.player.country)}{isThai(pick.player)?'':' · '+t('Foreign')}</small></div></header>
-    <dl className="psx-kv">{([['Age',pick.age],['Height',pick.height],['Apps',pick.apps],['Min',pick.minutes],['Goals',pick.goals],['Goals/90',pick.goalsPer90===null?null:pick.goalsPer90.toFixed(2)]] as const).map(([k,v])=><div key={k}><dd>{v??'—'}</dd><dt>{t(k)}</dt></div>)}</dl>
+     <small><span className="tp-position" data-position={pick.player.position}>{pick.player.position}</span> · {pick.player.shirtNumber!==null?`#${pick.player.shirtNumber} · `:''}{countryShort(pick.player.countryCode)??t(pick.player.country)}{pick.quota&&pick.quota!=='TH'?' · '+t(QUOTA_LABEL[pick.quota]):''}</small></div></header>
+    <dl className="psx-kv">{([['Age',pick.age],['Height',pick.height],['Weight',pick.weight],['Apps',pick.apps],['Min',pick.minutes],['Goals',pick.goals]] as const).map(([k,v])=><div key={k}><dd>{v??'—'}</dd><dt>{t(k)}</dt></div>)}</dl>
     <ul className="psx-facts">
      {pick.age===null&&pick.player.dateOfBirth&&<li className="psx-warn"><span>{t('Birth date in official record')}</span><b>{pick.player.dateOfBirth} ⚠</b></li>}
-     <li><span>{t('Starts')}</span><b>{pick.starts??'—'}</b></li>
-     <li><span>{t('Share of league minutes')}</span><b>{share(pick)}</b></li>
+     <li><span>{t('Official age group')}</span><b>{pick.ageGroup??'—'}</b></li>
+     {pick.loanFrom&&<li><span>{t('On loan from')}</span><b>{teamName(pick.loanFrom)}</b></li>}
+     <li><span>{t('Starts')} · {t('Goals/90')}</span><b>{pick.starts??'—'} · {pick.goalsPer90===null?'—':pick.goalsPer90.toFixed(2)}</b></li>
      <li><span>{t('Yellow · red cards')}</span><b>{pick.yellows??'—'} · {pick.reds??'—'}</b></li>
-     {pick.player.position==='GK'&&<li><span>{t('Clean sheets')}</span><b>{pick.cleanSheets??'—'}</b></li>}
-     <li><span>{t('All competitions')}</span><b>{pick.player.seasonTotals?`${pick.player.seasonTotals.appearances??'—'} ${t('apps')} · ${pick.player.seasonTotals.goals??'—'} ${t('goals')}`:'—'}</b></li>
+     {pick.player.position==='GK'?<li><span>{t('Clean sheets')}</span><b>{pick.cleanSheets??'—'}</b></li>:<li><span>{t('Man of the match')}</span><b>{pick.motm??'—'}</b></li>}
+     <li><span>{t('Last season')}</span><LastSeason key={pick.key} row={pick} season={season}/></li>
     </ul>
     <button type="button" className="psx-open" onClick={()=>openProfile(pick)}>{t('Open full profile')}<ArrowRight size={14} aria-hidden/></button>
     <p className="psx-note">{t('Table and card: league figures for {season}',{season})}{pick.club===club?' · '+t('Your club'):''}</p>

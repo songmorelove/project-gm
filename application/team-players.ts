@@ -6,6 +6,7 @@ export type TeamPlayer={
  rowKey:string;providerPersonId:number|null;shirtNumber:number|null;name:string;nameTh:string|null;
  position:string;country:string;dateOfBirth:string|null;heightCm:number|null;stats:PublicStats;
  personKey:string|null;seasonTotals:PublicPlayer['seasonTotals']|null;seasonCompetitions:number[];
+ weightKg:number|null;quotaZone:'S'|'A'|'F'|null;ageGroup:'U21'|'U23'|null;loanFromClubId:number|null;manOfTheMatch:number|null;
  /** Official squad photo URL, when the official site publishes one. */
  photo?:string|null;
  /** Official nationality code (ISO 3166 alpha-2), when published. */
@@ -15,7 +16,8 @@ export type TeamPlayer={
 export function toTeamPlayer(p:PublicPlayer):TeamPlayer{
  return {rowKey:p.providerPersonId!==null?`tl-person-${p.providerPersonId}`:`tl-lineup-${p.teamId}-${p.shirtNumber}-${p.name.replace(/\W+/g,'-')}`,providerPersonId:p.providerPersonId,shirtNumber:p.shirtNumber,name:p.name,nameTh:p.nameTh,
   position:p.position??'—',country:p.nationality??'—',dateOfBirth:p.dateOfBirth,heightCm:p.heightCm,stats:p.stats,
-  personKey:p.personKey??null,seasonTotals:p.seasonTotals??null,seasonCompetitions:p.seasonCompetitions??[],photo:p.photo??null,countryCode:p.nationalityCode??null};
+  personKey:p.personKey??null,seasonTotals:p.seasonTotals??null,seasonCompetitions:p.seasonCompetitions??[],photo:p.photo??null,countryCode:p.nationalityCode??null,
+  weightKg:p.weightKg??null,quotaZone:p.quotaZone??null,ageGroup:p.ageGroup??null,loanFromClubId:p.loanFromClubId??null,manOfTheMatch:p.manOfTheMatch??null};
 }
 
 // Stable within the official provider: the person id, not a canonical player identity.

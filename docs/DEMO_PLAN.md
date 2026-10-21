@@ -310,3 +310,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   all-matches calendar days show one match + "+N more". Thai labels: cup rounds (รอบ 64 ทีม, รอบคัดเลือก…),
   T3 regions in tables, team page, Home and Opposition tape. Still scrolling by design: Line Up squad list,
   Tactical Board bench list, Player stats (Film asked).
+- 21 Oct (11:30) — **Player search filters v2** (Film's mockup choice): league + new team list (teams of the chosen
+  leagues/region), position, age as a two-handle slider (15–40+) with U21/U23 official age-group shortcuts,
+  nationality with foreign-quota detail (ASEAN / Asian (AFC) / other foreign), height slider (150–200+), and
+  Scored / No yellows / On loan. Minutes filter removed (Film). New official registration fields carried into the
+  public data by `build-public.mjs` from the provider's player list: weight, quota zone, official age group, loan
+  source club, man-of-the-match count. Table adds weight; the card adds age group, loan club, MOTM and last league
+  season (from the career file).

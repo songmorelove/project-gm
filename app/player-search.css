@@ -95,3 +95,32 @@
 @media (min-width:761px) and (max-height:640px){.psx-preview .psx-note{display:none}}
 .psx-filters section:last-of-type .psx-ck{flex-wrap:nowrap}
 .gm-product-shell .psx .psx-filters section:last-of-type .psx-ck button{padding:0 6px!important;font-size:10.5px!important;flex:1 1 auto}
+/* Filters v2 (21 Oct): team list, range sliders, quota and age-group shortcuts. */
+.psx-range{display:flex;flex-direction:column;gap:1px}
+.psx-range .psx-lbl{display:flex;align-items:center}.psx-range .psx-lbl b{margin-left:auto;color:var(--gm-text,#193047);font-size:11px}
+.psx-slider{position:relative;height:18px;margin:0 7px}
+.psx-slider::before{content:"";position:absolute;left:0;right:0;top:8px;height:3px;border-radius:2px;background:var(--gm-raised,#e2e8f0)}
+.psx-slider::after{content:"";position:absolute;left:var(--l);right:calc(100% - var(--h));top:8px;height:3px;border-radius:2px;background:var(--psx-navy,#193047)}
+.psx-slider input{position:absolute;left:-7px;width:calc(100% + 14px);top:0;height:18px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;z-index:1}
+.psx-slider input::-webkit-slider-runnable-track{background:none;border:0}
+.psx-slider input::-moz-range-track{background:none;border:0}
+.psx-slider input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid var(--psx-navy,#193047);box-shadow:0 1px 2px rgb(0 0 0/.2);cursor:grab}
+.psx-slider input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--psx-navy,#193047);cursor:grab}
+.psx-slider input:focus-visible::-webkit-slider-thumb{outline:2px solid #9d1538;outline-offset:1px}
+.psx-ticks{display:flex;justify-content:space-between;font-size:9px;color:var(--gm-muted,#8a9bb0);margin:0 1px}
+.psx-sub{display:flex;align-items:center;gap:3px;margin-top:3px;white-space:nowrap;overflow:hidden}
+.gm-product-shell .psx .psx-sub button{min-height:20px!important;height:20px;padding:0 6px!important;font-size:10px!important;border:1px dashed var(--gm-border,#9fb3c8)!important;border-radius:6px!important;background:var(--gm-surface,#fff)!important;color:var(--gm-muted);white-space:nowrap}
+.gm-product-shell .psx .psx-sub button[aria-pressed=true]{border-style:solid!important;background:var(--psx-navy)!important;border-color:var(--psx-navy)!important;color:#fff}
+.psx-sub small{font-size:9.5px;color:var(--gm-muted,#8a9bb0);overflow:hidden;text-overflow:ellipsis}
+.psx-c-weight{width:46px}
+.psx-filters .psx-select{width:100%}
+.psx-filters{gap:6px!important}
+.psx-filters section{gap:2px!important}
+.psx-ticks{display:none}
+.psx-sub small{display:none}
+.psx-slider{height:16px}.psx-slider::before,.psx-slider::after{top:7px}.psx-slider input{height:16px}
+.gm-product-shell .psx .psx-slider input:focus,.gm-product-shell .psx .psx-slider input:focus-visible{outline:none!important;box-shadow:none!important}
+.psx-filters .psx-select{height:24px}
+@media (min-width:761px) and (max-height:640px){.gm-product-shell .psx .psx-seg button{height:21px;min-height:21px!important}.psx-filters{padding:6px 10px!important}}
+.psx-sub-inline{margin:0 0 0 8px;display:inline-flex}
+.psx-more{margin-top:2px}

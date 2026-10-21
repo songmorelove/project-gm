@@ -15,6 +15,8 @@ export type PublicPlayer = {
   providerPersonId: number | null; teamId: number; team: string | null; shirtNumber: number | null; name: string; nameTh: string | null;
   shirtName: string | null; position: 'GK' | 'DF' | 'MF' | 'FW' | null; nationality: string | null; nationalityCode: string | null;
   dateOfBirth: string | null; heightCm: number | null; photo: string | null; stats: PublicStats;
+  /** Official registration facts (absent in older data files). quotaZone: S = ASEAN, A = AFC (Asian), F = other foreign. */
+  weightKg?: number | null; quotaZone?: 'S' | 'A' | 'F' | null; ageGroup?: 'U21' | 'U23' | null; loanFromClubId?: number | null; manOfTheMatch?: number | null;
   /** One player across competitions and seasons (data/public/people-NN.json). */
   personKey?: string;
   /** This season for this club across every competition (league + cups); null where any competition is unknown. */

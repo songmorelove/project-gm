@@ -11,27 +11,33 @@ const code=ts.transpileModule(src,{compilerOptions:{module:ts.ModuleKind.ESNext,
 const mod=await import('data:text/javascript;base64,'+Buffer.from('const ageOn='+ageOn.toString()+';'+code).toString('base64'));
 const {filterRows,sortRows,defaultFilters,activeChips,isThai}=mod;
 const row=(o)=>({key:o.name,club:o.club??'A FC',league:o.league??'T2',tournament:226,group:o.group??null,
- player:{name:o.name,nameTh:null,position:o.pos??'FW',country:o.country??'Thailand',countryCode:o.cc??'TH',shirtNumber:o.no??9},
- age:o.age??null,height:o.h??null,apps:o.apps??0,starts:0,minutes:o.min??null,goals:o.g??0,yellows:o.yc??0,reds:0,cleanSheets:null,
+ player:{name:o.name,nameTh:null,position:o.pos??'FW',country:o.country??'Thailand',countryCode:o.cc??'TH',shirtNumber:o.no??9,loanFromClubId:o.loan??null},
+ age:o.age??null,height:o.h??null,weight:o.w??null,apps:o.apps??0,starts:0,minutes:o.min??null,goals:o.g??0,yellows:o.yc??0,reds:0,cleanSheets:null,
+ motm:0,ageGroup:o.ag??null,quota:o.q??'TH',loanFrom:o.loan?'Buriram United':null,
  goalsPer90:o.min>=90?(o.g??0)/o.min*90:null,share:o.share??null});
-const rows=[row({name:'Young Thai FW',age:20,min:400,g:3,share:0.6,h:181}),row({name:'Old Foreign DF',pos:'DF',country:'Brazil',cc:'BR',age:31,min:900,g:0,yc:2,share:1,h:190,league:'T1'}),
- row({name:'Unknown Age MF',pos:'MF',min:30,share:0.1,league:'T3',group:'NORTH'}),row({name:'Bench GK',pos:'GK',age:25,min:0,share:0})];
+const rows=[row({name:'Young Thai FW',age:20,ag:'U21',min:400,g:3,h:181,club:'B FC'}),row({name:'Old Foreign DF',pos:'DF',country:'Brazil',cc:'BR',q:'F',age:31,min:900,g:0,yc:2,h:190,league:'T1'}),
+ row({name:'Unknown Age MF',pos:'MF',min:30,league:'T3',group:'NORTH',q:'S',country:'Philippines',cc:'PH',loan:12}),row({name:'Bench GK',pos:'GK',age:25,min:0,h:null})];
 test('defaults keep every player',()=>assert.equal(filterRows(rows,defaultFilters).length,4));
-test('age bands never guess an unknown age',()=>{
- assert.deepEqual(filterRows(rows,{...defaultFilters,age:'u23'}).map(r=>r.key),['Young Thai FW']);
- assert.deepEqual(filterRows(rows,{...defaultFilters,age:'30+'}).map(r=>r.key),['Old Foreign DF']);
+test('age range never guesses an unknown age; open ends mean no limit',()=>{
+ assert.deepEqual(filterRows(rows,{...defaultFilters,ageMax:23}).map(r=>r.key),['Young Thai FW']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,ageMin:24}).map(r=>r.key),['Old Foreign DF','Bench GK']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,ageMin:24,ageMax:28}).map(r=>r.key),['Bench GK']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,ageGroups:['U21']}).map(r=>r.key),['Young Thai FW']);
 });
-test('nationality, league, region and height filters',()=>{
- assert.deepEqual(filterRows(rows,{...defaultFilters,nationality:'foreign'}).map(r=>r.key),['Old Foreign DF']);
+test('team, league, region, nationality and quota filters',()=>{
+ assert.deepEqual(filterRows(rows,{...defaultFilters,team:'B FC'}).map(r=>r.key),['Young Thai FW']);
  assert.deepEqual(filterRows(rows,{...defaultFilters,leagues:['T3'],group:'NORTH'}).map(r=>r.key),['Unknown Age MF']);
- assert.deepEqual(filterRows(rows,{...defaultFilters,height:'185'}).map(r=>r.key),['Old Foreign DF']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,nationality:'foreign'}).map(r=>r.key),['Old Foreign DF','Unknown Age MF']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,nationality:'foreign',quota:['S']}).map(r=>r.key),['Unknown Age MF']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,nationality:'thai'}).map(r=>r.key),['Young Thai FW','Bench GK']);
  assert.equal(isThai(rows[0].player),true);
 });
-test('minutes, regular and rarely-used filters use the club share of league minutes',()=>{
- assert.deepEqual(filterRows(rows,{...defaultFilters,minutes:'450'}).map(r=>r.key),['Old Foreign DF']);
- assert.deepEqual(filterRows(rows,{...defaultFilters,minutes:'regular'}).map(r=>r.key),['Old Foreign DF']);
- assert.deepEqual(filterRows(rows,{...defaultFilters,fringe:true}).map(r=>r.key),['Unknown Age MF']);
+test('height range needs a known height; loan and other toggles',()=>{
+ assert.deepEqual(filterRows(rows,{...defaultFilters,heightMin:185}).map(r=>r.key),['Old Foreign DF']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,heightMax:185}).map(r=>r.key),['Young Thai FW']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,loan:true}).map(r=>r.key),['Unknown Age MF']);
  assert.deepEqual(filterRows(rows,{...defaultFilters,noYellow:true}).map(r=>r.key),['Young Thai FW','Unknown Age MF']);
+ assert.deepEqual(filterRows(rows,{...defaultFilters,scored:true}).map(r=>r.key),['Young Thai FW']);
 });
 test('search matches name, team label and shirt number',()=>{
  assert.equal(filterRows(rows,{...defaultFilters,query:'bench'}).length,1);
@@ -41,5 +47,11 @@ test('sorting puts unknown values last; age sorts youngest first',()=>{
  assert.deepEqual(sortRows(rows,'age').map(r=>r.key),['Young Thai FW','Bench GK','Old Foreign DF','Unknown Age MF']);
  assert.equal(sortRows(rows,'goalsPer90')[0].key,'Young Thai FW');
  assert.equal(sortRows(rows,'goalsPer90').at(-1).goalsPer90,null);
+ assert.equal(sortRows(rows,'weight').length,4);
 });
-test('active filters become removable chips',()=>assert.deepEqual(activeChips({...defaultFilters,position:'FW',minutes:'180'}).map(c=>c.id),['position','minutes']));
+test('active filters become removable chips that reset only their own values',()=>{
+ const chips=activeChips({...defaultFilters,position:'FW',ageMin:19,ageMax:23,quota:['A'],nationality:'foreign'});
+ assert.deepEqual(chips.map(c=>c.id),['position','age','nationality','quota']);
+ assert.deepEqual(chips[1].clear,{ageMin:15,ageMax:40});
+ assert.equal(chips[1].label,'Age {a}–{b}');
+});
