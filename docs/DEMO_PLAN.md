@@ -325,3 +325,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   data; source URL, viewed time, video seconds per goal; approximate positions, only players visible; shirt numbers
   only where readable or the official scorer). `tests/goal-replays.test.mjs` ties each file to the official score and
   goal events. Opponents without a reconstruction show an empty state. Next: more matches as Film picks clips.
+- 21 Oct (17:30) — Goals 3D, first goal redone with measurement (Film: "only the first goal, carefully"). The
+  11′ Kasetsart goal is now measured, not drawn by eye: in each of 8 frames (video 0:31.0–0:35.3) the white pitch
+  lines are detected and fitted, one camera position is solved for the sequence (fixed broadcast camera, ~2.8 px
+  reprojection error) with pan/tilt/zoom per frame, and player feet and the ball are projected onto the pitch
+  (±1 m in the box, ±2 m further out). Correction to the first version: #54 carries down the far side and cuts
+  the ball back ~23 m to #14 at the D; first-time low shot from ~16 m going in just off centre (not "near post").
+  Viewer: real shirt colours per match (`kits`), camera auto-frames the whole move, video time per step, and the
+  measured goal shows pass/shot distance and players in the shooting lane. Other 7 goals are still by-eye drafts.

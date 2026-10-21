@@ -32,20 +32,25 @@ async function makeScene(canvas:HTMLCanvasElement):Promise<Scene>{
  const dynamic=new THREE.Group();scene.add(dynamic);
  const labels=new Map<string,import('three').SpriteMaterial>();
  const label=(text:string,color:string)=>{const key=text+color;let m=labels.get(key);if(!m){const c=document.createElement('canvas');c.width=128;c.height=64;const x=c.getContext('2d')!;x.fillStyle=color;x.beginPath();x.roundRect(10,6,108,52,14);x.fill();x.fillStyle='#fff';x.font='bold 38px sans-serif';x.textAlign='center';x.fillText(text,64,45);m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false});labels.set(key,m)}
-  const s=new THREE.Sprite(m);s.scale.set(3.6,1.8,1);return s};
+  const s=new THREE.Sprite(m);s.scale.set(5,2.5,1);return s};
  const body=new THREE.CylinderGeometry(.75,.75,1.9,18),shadow=new THREE.CircleGeometry(1.05,18),ballGeo=new THREE.SphereGeometry(.65,16,16);
  const mats={attack:new THREE.MeshLambertMaterial({color:0xdc2626}),defend:new THREE.MeshLambertMaterial({color:0x2563eb}),gk:new THREE.MeshLambertMaterial({color:0xfacc15}),
   shadow:new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.25}),ball:new THREE.MeshLambertMaterial({color:0xffffff}),
   trailA:new THREE.LineDashedMaterial({color:0xf87171,dashSize:.9,gapSize:.6}),trailB:new THREE.LineBasicMaterial({color:0xfde047})};
  let angle=0;
  // Camera: from the near touchline, a little behind the move, swung by `angle` around the attacked goal area.
- const place=()=>{const T=P(93,34),dx=-20,dz=27,c=Math.cos(angle),sn=Math.sin(angle);camera.position.set(T.x+dx*c-dz*sn,17,T.z+dx*sn+dz*c);camera.lookAt(T)};
+ // Camera frames every player and the ball of the whole move (plus the goal), swung by `angle`.
+ let fitFor:ClubReplay|null=null,frame={T:P(93,34),r:34};
+ const place=(goal:ClubReplay)=>{if(fitFor!==goal){fitFor=goal;let x0=105,x1=0,y0=68,y1=0;const add=(x:number,y:number)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)};
+   add(105,30);add(105,38);for(const f of goal.frames){add(...f.ball);for(const p of [...f.attack,...f.defend])add(p.x,p.y)}
+   const T=P((x0+x1)/2+1,(y0+y1)/2+1.5);const ext=Math.max(x1-x0,(y1-y0)*1.15,24);frame={T,r:ext*1.18};}
+  const {T,r}=frame,c=Math.cos(angle),sn=Math.sin(angle),dx=-0.62*r,dz=0.62*r;camera.position.set(T.x+dx*c-dz*sn,0.62*r,T.z+dx*sn+dz*c);camera.lookAt(T)};
  const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
  let last:{goal:ClubReplay;u:number}|null=null;
- function render(goal:ClubReplay,u:number){last={goal,u};resize();place();
+ function render(goal:ClubReplay,u:number){last={goal,u};resize();place(goal);
   dynamic.clear();const F=goal.frames;
   // Colours follow the move: the scoring side red, the defending side blue (keeper yellow).
-  const attackCol='#b91c1c',defendCol='#1d4ed8';
+  const attackCol=goal.attackColor,defendCol=goal.defendColor;mats.attack.color.set(attackCol);mats.defend.color.set(defendCol);
   for(const side of ['attack','defend'] as const)for(const p of F[0][side]){
    const pos=at(F,u,f=>{const q=f[side].find(x=>x.id===p.id);return q?[q.x,q.y]:null});if(!pos)continue;
    const m=new THREE.Mesh(body,p.gk?mats.gk:mats[side]);m.position.copy(P(pos[0],pos[1],.95));dynamic.add(m);
@@ -96,13 +101,13 @@ export function GoalReplay3D({club}:{club:string}){
     onPointerMove={e=>{if(drag.current===null)return;const dx=e.clientX-drag.current;drag.current=e.clientX;setAngle(a=>Math.max(-1.1,Math.min(1.1,a+dx/260)))}} onPointerUp={()=>{drag.current=null}}/>
    {failed&&<p className="gr-fail">{t('3D view is not available in this browser.')}</p>}
    <span className="gr-cap">{goal!.minute}′ · #{goal!.scorer} · {teamName(goal!.scoringTeam)} {goal!.score}</span>
-   <span className="gr-legend"><span><i style={{background:'#dc2626'}}/>{teamName(goal!.scoringTeam)}</span><span><i style={{background:'#2563eb'}}/>{teamName(goal!.concedingTeam)}</span><span><i style={{background:'#fff',border:'1px solid #94a3b8'}}/>{t('Ball')}</span></span>
+   <span className="gr-legend"><span><i style={{background:goal!.attackColor}}/>{teamName(goal!.scoringTeam)}</span><span><i style={{background:goal!.defendColor}}/>{teamName(goal!.concedingTeam)}</span><span><i style={{background:'#fff',border:'1px solid #94a3b8'}}/>{t('Ball')}</span></span>
    <div className="gr-ctrl">
     <button type="button" aria-label={playing?t('Pause'):t('Play')} onClick={()=>{if(u>=end){setU(0)}setPlaying(p=>!p||u>=end)}}>{playing?<Pause size={14}/>:<Play size={14}/>}</button>
     <button type="button" aria-label={t('Previous step')} onClick={()=>stepTo(Math.ceil(u)-1)}><ChevronLeft size={14}/></button>
     <input type="range" min={0} max={end} step={0.01} value={u} aria-label={t('Replay position')} onChange={e=>stepTo(Number(e.target.value))}/>
     <button type="button" aria-label={t('Next step')} onClick={()=>stepTo(Math.floor(u)+1)}><ChevronRight size={14}/></button>
-    <b>{t('Step {a} / {b}',{a:Math.min(end+1,Math.floor(u)+1),b:end+1})}</b>
+    <b>{t('Step {a} / {b}',{a:Math.min(end+1,Math.floor(u)+1),b:end+1})}{(()=>{const f=goal!.frames[Math.min(end,Math.round(u))];return f?.video!=null?` · ${videoTime(f.video)}.${String(Math.round((f.video%1)*10))}`:''})()}</b>
     <button type="button" aria-label={t('Reset view')} onClick={()=>setAngle(0)}><RotateCcw size={13}/></button>
    </div>
   </div>
@@ -111,8 +116,10 @@ export function GoalReplay3D({club}:{club:string}){
    <p>{locale==='th'?goal!.summaryTh:goal!.summary}</p>
    <dl className="gr-facts"><div><dt>{t('Match')}</dt><dd>{teamName(m.home)} {m.score.replace('-','–')} {teamName(m.away)}</dd></div>
     <div><dt>{t('Date')}</dt><dd>{new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',year:'numeric'}).format(new Date(m.date+'T12:00:00Z'))}</dd></div>
-    <div><dt>{t('Pattern')}</dt><dd>{goal!.tags.map(x=>t(x)).join(' · ')}</dd></div></dl>
-   <p className="gr-src">{t('Approximate reconstruction from the official highlight video ({from}–{to}). Positions are estimates; only players visible in the video are shown.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)})}
+    <div><dt>{t('Pattern')}</dt><dd>{goal!.tags.map(x=>t(x)).join(' · ')}</dd></div>
+    {goal!.measurements?.passDistanceM!=null&&<div><dt>{t('Final pass · shot distance')}</dt><dd>{t('{a} m · {b} m',{a:goal!.measurements.passDistanceM,b:goal!.measurements.shotDistanceM??'—'})}</dd></div>}
+    {goal!.measurements?.defendersBetweenBallAndGoalAtShot!=null&&<div><dt>{t('In the shooting lane at the shot (incl. keeper)')}</dt><dd>{goal!.measurements.defendersBetweenBallAndGoalAtShot}</dd></div>}</dl>
+   <p className="gr-src">{goal!.method==='measured'?t('Measured from the official highlight video ({from}–{to}): pitch lines fitted in every frame, positions about ±1 m in the box, ±2 m further out. Players who leave the shot keep their last measured position.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)}):t('Approximate reconstruction from the official highlight video ({from}–{to}). Positions are estimates; only players visible in the video are shown.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)})}
     {' '}<a href={`${m.source.url}&t=${goal!.videoFrom}s`} target="_blank" rel="noreferrer">{t('Watch the clip')}<ExternalLink size={11}/></a></p>
   </aside>
  </div>;
