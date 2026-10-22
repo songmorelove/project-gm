@@ -2,7 +2,7 @@
  {
   "team": 7127,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7127&page=1",
-  "retrievedAt": "2026-10-21T20:20:48.464Z",
+  "retrievedAt": "2026-10-22T08:31:32.487Z",
   "players": [
    {
     "id": 4150,
@@ -1773,7 +1773,7 @@
  {
   "team": 7126,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7126&page=1",
-  "retrievedAt": "2026-10-21T20:20:49.312Z",
+  "retrievedAt": "2026-10-22T08:31:34.694Z",
   "players": [
    {
     "id": 1032,
@@ -5245,7 +5245,7 @@
  {
   "team": 7125,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7125&page=1",
-  "retrievedAt": "2026-10-21T20:20:49.081Z",
+  "retrievedAt": "2026-10-22T08:31:34.408Z",
   "players": [
    {
     "id": 4280,
@@ -7142,7 +7142,7 @@
  {
   "team": 7124,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7124&page=1",
-  "retrievedAt": "2026-10-21T20:20:49.238Z",
+  "retrievedAt": "2026-10-22T08:31:34.590Z",
   "players": [
    {
     "id": 3602,
@@ -8913,7 +8913,7 @@
  {
   "team": 7123,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7123&page=1",
-  "retrievedAt": "2026-10-21T20:20:49.788Z",
+  "retrievedAt": "2026-10-22T08:31:34.436Z",
   "players": [
    {
     "id": 971,
@@ -10873,7 +10873,7 @@
  {
   "team": 7122,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7122&page=1",
-  "retrievedAt": "2026-10-21T20:20:50.432Z",
+  "retrievedAt": "2026-10-22T08:31:36.206Z",
   "players": [
    {
     "id": 836,
@@ -12707,7 +12707,7 @@
  {
   "team": 7121,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7121&page=1",
-  "retrievedAt": "2026-10-21T20:20:50.932Z",
+  "retrievedAt": "2026-10-22T08:31:36.709Z",
   "players": [
    {
     "id": 4841,
@@ -16116,7 +16116,7 @@
  {
   "team": 7120,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7120&page=1",
-  "retrievedAt": "2026-10-21T20:20:51.494Z",
+  "retrievedAt": "2026-10-22T08:31:37.080Z",
   "players": [
    {
     "id": 57101,
@@ -19273,7 +19273,7 @@
  {
   "team": 7119,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7119&page=1",
-  "retrievedAt": "2026-10-21T20:20:51.790Z",
+  "retrievedAt": "2026-10-22T08:31:38.347Z",
   "players": [
    {
     "id": 4544,
@@ -21170,7 +21170,7 @@
  {
   "team": 7118,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7118&page=1",
-  "retrievedAt": "2026-10-21T20:20:51.811Z",
+  "retrievedAt": "2026-10-22T08:31:38.438Z",
   "players": [
    {
     "id": 4809,
@@ -22771,8 +22771,8 @@
     "birth_date": "1999-06-16",
     "nationality_zone": "F",
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 36,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260903-124906-b4593788-41ae-4d5e-ab67-dc28a36f8094.png",
     "total_line_up": 4,
@@ -23130,7 +23130,7 @@
  {
   "team": 7117,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7117&page=1",
-  "retrievedAt": "2026-10-21T20:20:53.283Z",
+  "retrievedAt": "2026-10-22T08:31:39.783Z",
   "players": [
    {
     "id": 15487,
@@ -26602,7 +26602,7 @@
  {
   "team": 7116,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7116&page=1",
-  "retrievedAt": "2026-10-21T20:20:53.436Z",
+  "retrievedAt": "2026-10-22T08:31:40.099Z",
   "players": [
    {
     "id": 1940,
@@ -29822,7 +29822,7 @@
  {
   "team": 7115,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7115&page=1",
-  "retrievedAt": "2026-10-21T20:20:53.118Z",
+  "retrievedAt": "2026-10-22T08:31:39.931Z",
   "players": [
    {
     "id": 3638,
@@ -31719,7 +31719,7 @@
  {
   "team": 7114,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7114&page=1",
-  "retrievedAt": "2026-10-21T20:20:53.764Z",
+  "retrievedAt": "2026-10-22T08:31:40.321Z",
   "players": [
    {
     "id": 5030,
@@ -33194,8 +33194,8 @@
     "birth_date": "1993-03-11",
     "nationality_zone": "A",
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 33,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260919-033243-bb63ef9b-0c5a-431c-a449-31bd79eb53f0.png",
     "total_line_up": 4,
@@ -35065,7 +35065,7 @@
  {
   "team": 7113,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7113&page=1",
-  "retrievedAt": "2026-10-21T20:20:54.754Z",
+  "retrievedAt": "2026-10-22T08:31:41.991Z",
   "players": [
    {
     "id": 30839,
@@ -38348,7 +38348,7 @@
  {
   "team": 7112,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=7112&page=1",
-  "retrievedAt": "2026-10-21T20:20:55.835Z",
+  "retrievedAt": "2026-10-22T08:31:42.898Z",
   "players": [
    {
     "id": 5077,

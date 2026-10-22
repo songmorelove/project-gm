@@ -2,7 +2,7 @@
  {
   "team": 7145,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7145&page=1",
-  "retrievedAt": "2026-10-21T20:21:01.573Z",
+  "retrievedAt": "2026-10-22T08:31:49.532Z",
   "players": [
    {
     "id": 15225,
@@ -1899,7 +1899,7 @@
  {
   "team": 7144,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7144&page=1",
-  "retrievedAt": "2026-10-21T20:21:02.308Z",
+  "retrievedAt": "2026-10-22T08:31:49.988Z",
   "players": [
    {
     "id": 57456,
@@ -3544,7 +3544,7 @@
  {
   "team": 7143,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7143&page=1",
-  "retrievedAt": "2026-10-21T20:21:02.717Z",
+  "retrievedAt": "2026-10-22T08:31:50.519Z",
   "players": [
    {
     "id": 4161,
@@ -7016,7 +7016,7 @@
  {
   "team": 7142,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7142&page=1",
-  "retrievedAt": "2026-10-21T20:21:02.868Z",
+  "retrievedAt": "2026-10-22T08:31:50.619Z",
   "players": [
    {
     "id": 62440,
@@ -7027,7 +7027,7 @@
     "full_name": "MATHEUS GABRIEL GUEDES CAETANO",
     "full_name_en": "MATHEUS GABRIEL GUEDES CAETANO",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -7090,7 +7090,7 @@
     "full_name": "อดิศักดิ์ แหวนหล่อ",
     "full_name_en": "ADISAK WAENLOR",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -7153,7 +7153,7 @@
     "full_name": "ธีรพงษ์ พละชม",
     "full_name_en": "TEERAPONG PALACHOM",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -7216,7 +7216,7 @@
     "full_name": "ศักดา นนท์ภักดี",
     "full_name_en": "SAKDA NOPPAKDEE",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -7279,7 +7279,7 @@
     "full_name": "สหรัฐ ปั๋นมัชยา",
     "full_name_en": "SAHARAT PANMARCHYA",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -7342,7 +7342,7 @@
     "full_name": "LUCAS DE LIMA MAXIMO",
     "full_name_en": "LUCAS DE LIMA MAXIMO",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -7405,7 +7405,7 @@
     "full_name": "LUAN COSTA DE CARVALHO",
     "full_name_en": "LUAN COSTA DE CARVALHO",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -7468,7 +7468,7 @@
     "full_name": "ธนายุทธ จิตบุตร",
     "full_name_en": "THANAYUT JITTABUD",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -7531,7 +7531,7 @@
     "full_name": "ณัฐวุฒิ สุขสุ่ม",
     "full_name_en": "NATTAWUT SUKSUM",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -7594,7 +7594,7 @@
     "full_name": "ชยพล ทรัพย์มา",
     "full_name_en": "CHAYAPOL SUPMA",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -7657,7 +7657,7 @@
     "full_name": "เรืองยศ จันชัยชิต",
     "full_name_en": "REUNGYOS JANCHAICHIT",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -7720,7 +7720,7 @@
     "full_name": "จักราวุธ สงมา",
     "full_name_en": "JAKKRAWUT SONGMA",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -7783,7 +7783,7 @@
     "full_name": "จักรกฤษ สงมา",
     "full_name_en": "JAKKRIT SONGMA",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -7846,7 +7846,7 @@
     "full_name": "พงศกร  สุวรรรคาม",
     "full_name_en": "pongsakorn suwannakham",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -7909,7 +7909,7 @@
     "full_name": "กิตติศักดิ์ หมู่สวัสดิ์",
     "full_name_en": "KITTISAK MOOSAWAT",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "ผู้รักษาประตู",
     "position_name_en": "GoalKeeper",
     "position_short_name": "GK",
@@ -7972,7 +7972,7 @@
     "full_name": "อภิสิทธิ์ แสนสีคำม้วน",
     "full_name_en": "APISIT SAENSEEKHAMMUAN",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -8035,7 +8035,7 @@
     "full_name": "ภัทรธร บุรานสุข",
     "full_name_en": "PATTARATRON  BURANSUK",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -8098,7 +8098,7 @@
     "full_name": "ทรงชัย ทองฉ่ำ",
     "full_name_en": "SONGCHAI THONGCHAM",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -8161,7 +8161,7 @@
     "full_name": "กิตติพงษ์ ภูแถวเชือก",
     "full_name_en": "KITTIPONG PHOOTHAWCHUEK",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "ผู้รักษาประตู",
     "position_name_en": "GoalKeeper",
     "position_short_name": "GK",
@@ -8224,7 +8224,7 @@
     "full_name": "วุฒิชัย มารมย์",
     "full_name_en": "WUTTHICHAI MAROM",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -8287,7 +8287,7 @@
     "full_name": "ชาวิน ศรีจันทร์",
     "full_name_en": "CHAWIN SRICHAN",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -8350,7 +8350,7 @@
     "full_name": "ศุภกร พูลผล",
     "full_name_en": "SUPAKORN POONPHOL",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "ผู้รักษาประตู",
     "position_name_en": "GoalKeeper",
     "position_short_name": "GK",
@@ -8413,7 +8413,7 @@
     "full_name": "CAIO RODRIGUES DA CRUZ",
     "full_name_en": "CAIO RODRIGUES DA CRUZ",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -8476,7 +8476,7 @@
     "full_name": "เทียรชัย จันทรา",
     "full_name_en": "THIANCHAI CHANTRA",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -8539,7 +8539,7 @@
     "full_name": "ณัฐพงศ์ หามนตรี",
     "full_name_en": "NATTAPONG HAMONTREE",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -8602,7 +8602,7 @@
     "full_name": "ธนศักดิ์ กิตติธรากูล",
     "full_name_en": "THANASAK KITTITARAKUL",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "ผู้รักษาประตู",
     "position_name_en": "GoalKeeper",
     "position_short_name": "GK",
@@ -8665,7 +8665,7 @@
     "full_name": "กิตติธัช อันอาษา",
     "full_name_en": "KITTITOUCH ANASA",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "ผู้รักษาประตู",
     "position_name_en": "GoalKeeper",
     "position_short_name": "GK",
@@ -8728,7 +8728,7 @@
     "full_name": "วิลเลียม  เลมอนด์ สมิธ",
     "full_name_en": "William  Raymond Smith",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -8791,7 +8791,7 @@
     "full_name": "ธนดล  อำมาตย์",
     "full_name_en": "thanadon  ammat",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -8854,7 +8854,7 @@
     "full_name": "กฤตภัค   รวมวงศ์",
     "full_name_en": "KITTAPHAK    RUAMWONG",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -8917,7 +8917,7 @@
     "full_name": "ภากร สีแก้วนิตย์",
     "full_name_en": "PAKORN SEEKAEWNIT",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -8980,7 +8980,7 @@
     "full_name": "เนตรตะวัน  แพใหญ่",
     "full_name_en": "Nettawan  Phaeyai",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9043,7 +9043,7 @@
     "full_name": "พลายชุมพล  โพธิ์ทองอร่าม",
     "full_name_en": "Phlaichumphon  Phothongaram",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -9106,7 +9106,7 @@
     "full_name": "อเล็ก มาลา",
     "full_name_en": "Alex Mala",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9169,7 +9169,7 @@
     "full_name": "ภูบดินทร์ แสงสิงห์",
     "full_name_en": "PHUBODIN SAENGSING",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9232,7 +9232,7 @@
     "full_name": "พีรนันท์ บัวไข",
     "full_name_en": "PEERANAN BAUKHAI",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -9295,7 +9295,7 @@
     "full_name": "ณัฐกิตติ์  บุญทา",
     "full_name_en": "Natthakit  Buntha",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9358,7 +9358,7 @@
     "full_name": "ระพีพัฒนื ประสงค์สุข",
     "full_name_en": "RAPEEPAT PRASONGSOO",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9421,7 +9421,7 @@
     "full_name": "อนุชิต ข่าทิพย์พาที",
     "full_name_en": "ANUCHIT KHATHIPPHATHI",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9484,7 +9484,7 @@
     "full_name": "ภูวรัตน์ บุญยบุตร",
     "full_name_en": "PHUWARAT BOONYADOOTR",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9547,7 +9547,7 @@
     "full_name": "ปุญญพัฒน์ กิตติวิริยไพศาล",
     "full_name_en": "PUNYAPHAT KITIWIRIYAPHAISAN",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -9610,7 +9610,7 @@
     "full_name": "ก่อพงศ์  คำมะนาถ",
     "full_name_en": "korpong khummanad",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -9673,7 +9673,7 @@
     "full_name": "กลวัชร ดวงกลาง",
     "full_name_en": "KONLAWAT DWNGKIANG",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9736,7 +9736,7 @@
     "full_name": "รัฐโชคธ์   สายคำเลิศ",
     "full_name_en": "RATTHACHOT SAIKHOMLOES",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหน้า",
     "position_name_en": "Forward",
     "position_short_name": "FW",
@@ -9799,7 +9799,7 @@
     "full_name": "ปิติภัทร ตันตระกูล",
     "full_name_en": "PITIPHAT TUNTRAKUL",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "ผู้รักษาประตู",
     "position_name_en": "GoalKeeper",
     "position_short_name": "GK",
@@ -9862,7 +9862,7 @@
     "full_name": "ณฐกร   ม่วงศรี",
     "full_name_en": "Nathakon  Muangsri",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
@@ -9925,7 +9925,7 @@
     "full_name": "ภูวเดช  พิมล",
     "full_name_en": "PHUWADECH  PHIMOL",
     "club_name": "หนองบัว พิชญ เอฟซี",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20240804-192516-b3ce4a1f-ab01-41ef-84a0-716068a6ac67.png",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20261022-093902-dcffbbb3-b984-4778-aada-b2e6485946e0.png",
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
@@ -9984,7 +9984,7 @@
  {
   "team": 7141,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7141&page=1",
-  "retrievedAt": "2026-10-21T20:21:02.973Z",
+  "retrievedAt": "2026-10-22T08:31:51.261Z",
   "players": [
    {
     "id": 4969,
@@ -12070,7 +12070,7 @@
  {
   "team": 7140,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7140&page=1",
-  "retrievedAt": "2026-10-21T20:21:03.976Z",
+  "retrievedAt": "2026-10-22T08:31:51.850Z",
   "players": [
    {
     "id": 3959,
@@ -15542,7 +15542,7 @@
  {
   "team": 7139,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7139&page=1",
-  "retrievedAt": "2026-10-21T20:21:04.522Z",
+  "retrievedAt": "2026-10-22T08:31:53.546Z",
   "players": [
    {
     "id": 15375,
@@ -18699,7 +18699,7 @@
  {
   "team": 7138,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7138&page=1",
-  "retrievedAt": "2026-10-21T20:21:04.831Z",
+  "retrievedAt": "2026-10-22T08:31:53.300Z",
   "players": [
    {
     "id": 62530,
@@ -20344,7 +20344,7 @@
  {
   "team": 7137,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7137&page=1",
-  "retrievedAt": "2026-10-21T20:21:05.108Z",
+  "retrievedAt": "2026-10-22T08:31:53.381Z",
   "players": [
    {
     "id": 3136,
@@ -22241,7 +22241,7 @@
  {
   "team": 7136,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7136&page=1",
-  "retrievedAt": "2026-10-21T20:21:06.279Z",
+  "retrievedAt": "2026-10-22T08:31:55.154Z",
   "players": [
    {
     "id": 18798,
@@ -24453,7 +24453,7 @@
  {
   "team": 7135,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7135&page=1",
-  "retrievedAt": "2026-10-21T20:21:06.477Z",
+  "retrievedAt": "2026-10-22T08:31:55.270Z",
   "players": [
    {
     "id": 3950,
@@ -27862,7 +27862,7 @@
  {
   "team": 7134,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7134&page=1",
-  "retrievedAt": "2026-10-21T20:21:06.454Z",
+  "retrievedAt": "2026-10-22T08:31:55.193Z",
   "players": [
    {
     "id": 863,
@@ -29696,7 +29696,7 @@
  {
   "team": 7133,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7133&page=1",
-  "retrievedAt": "2026-10-21T20:21:06.735Z",
+  "retrievedAt": "2026-10-22T08:31:56.204Z",
   "players": [
    {
     "id": 4796,
@@ -31467,7 +31467,7 @@
  {
   "team": 7132,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7132&page=1",
-  "retrievedAt": "2026-10-21T20:21:07.699Z",
+  "retrievedAt": "2026-10-22T08:31:56.812Z",
   "players": [
    {
     "id": 30621,
@@ -33490,7 +33490,7 @@
  {
   "team": 7131,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7131&page=1",
-  "retrievedAt": "2026-10-21T20:21:08.180Z",
+  "retrievedAt": "2026-10-22T08:31:57.126Z",
   "players": [
    {
     "id": 14989,
@@ -36710,7 +36710,7 @@
  {
   "team": 7130,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7130&page=1",
-  "retrievedAt": "2026-10-21T20:21:08.142Z",
+  "retrievedAt": "2026-10-22T08:31:57.762Z",
   "players": [
    {
     "id": 4743,
@@ -38544,7 +38544,7 @@
  {
   "team": 7129,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7129&page=1",
-  "retrievedAt": "2026-10-21T20:21:08.732Z",
+  "retrievedAt": "2026-10-22T08:31:58.047Z",
   "players": [
    {
     "id": 1243,
@@ -40378,7 +40378,7 @@
  {
   "team": 7128,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7128&page=1",
-  "retrievedAt": "2026-10-21T20:21:08.882Z",
+  "retrievedAt": "2026-10-22T08:31:58.384Z",
   "players": [
    {
     "id": 4994,
