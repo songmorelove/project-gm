@@ -14,9 +14,9 @@
     "time": "15:30",
     "result": "W",
     "home_team": "สิงห์อุบล เอฟซี",
-    "home_team_en": "SING HAUBON  FC",
+    "home_team_en": "SING UBON  FC",
     "home_team_id": 7349,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260916-134738-ce0a72d9-e4f7-4a0d-90e5-99af31856de2.jpg",
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261023-074324-6e493c25-0a94-4901-b734-1c73e53afe47.png",
     "away_goal_count": 11,
     "home_goal_count": 0
    }
@@ -50,7 +50,7 @@
   "match_result": {},
   "home_matches_results": {},
   "away_matches_results": {
-   "SING HAUBON  FC": "0-11"
+   "SING UBON  FC": "0-11"
   },
   "organizer": 2,
   "tournament_team": 7316,
@@ -1998,10 +1998,10 @@
   "id": 7962,
   "tournament_team_name": "สิงห์อุบล เอฟซี",
   "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20260916-134616-1b309a4c-95bb-4681-af28-30daff25d065.png",
-  "tournament_team_name_en": "SING HAUBON  FC",
+  "tournament_team_name_en": "SING UBON  FC",
   "stage_name": "QUALIFICATION ROUND",
   "stage_name_en": "QUALIFICATION ROUND",
-  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260916-134738-ce0a72d9-e4f7-4a0d-90e5-99af31856de2.jpg",
+  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261023-074324-6e493c25-0a94-4901-b734-1c73e53afe47.png",
   "tournament_team_hide_score": false,
   "last_match_result": [
    {

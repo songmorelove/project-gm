@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-22T20:20:33.779Z",
+ "generatedAt": "2026-10-23T08:31:14.782Z",
  "source": "Official team records (logo) from the Thai League competition API",
  "usage": "Shown next to club names in Project GM. Redistribution rights not verified; do not publish outside the demo without permission.",
  "clubs": [
@@ -1093,15 +1093,6 @@
    "sha256": "d79873d873b4154f839a0ed3fce80734216c87213f2613a7bd35a12b9a0c8563"
   },
   {
-   "name": "SING HAUBON  FC",
-   "nameTh": "สิงห์อุบล เอฟซี",
-   "clubId": 189,
-   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260916-134738-ce0a72d9-e4f7-4a0d-90e5-99af31856de2.jpg",
-   "src": "/assets/clubs/tl/club-189.jpg",
-   "retrievedAt": "2026-10-16T18:42:28.382Z",
-   "sha256": "f6f9c622a1b37e6f3fb6c7e9b0bbdcff67f7c6537d2fdbf6eedfe01f9d76df39"
-  },
-  {
    "name": "SING PATHUMTHANI  FC",
    "nameTh": "สิงห์ปทุมธานี เอฟซี",
    "clubId": 189,
@@ -1109,6 +1100,15 @@
    "src": "/assets/clubs/tl/club-189.jpg",
    "retrievedAt": "2026-10-16T18:42:45.122Z",
    "sha256": "9f858cc723b8f2875c9520da7c879f33a969006b901f21383aa0fbe3db2c10d1"
+  },
+  {
+   "name": "SING UBON  FC",
+   "nameTh": "สิงห์อุบล เอฟซี",
+   "clubId": 189,
+   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261023-074324-6e493c25-0a94-4901-b734-1c73e53afe47.png",
+   "src": "/assets/clubs/tl/club-189.png",
+   "retrievedAt": "2026-10-23T08:31:14.622Z",
+   "sha256": "54477ceb89fe6bdfa22e148c274e45aa428786dc5bb8ce221f18cfe2ec5bd22e"
   },
   {
    "name": "SINGBURI WARRIORS",
