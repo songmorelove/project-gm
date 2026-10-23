@@ -460,5 +460,7 @@
   "cut-back",
   "first-time shot from the D",
   "low, centre"
- ]
+ ],
+ "confidence": "high",
+ "rmsPx": 2.8
 }

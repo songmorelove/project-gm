@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Turn a toolkit export (GK.export()) + a small description of the goal into a goal in data/video-reconstructions.
 //   node scripts/video-replay/build-goal.mjs <goal-spec.json>
-// The spec (example: scripts/video-replay/examples/g11.json):
+// The spec (examples: scripts/video-replay/examples/*.json):
 //   file          data/video-reconstructions/<file>.json (must already hold the match header)
 //   goalId        id of the goal in that file (e.g. "g11"); replaced if present, appended otherwise
 //   minute, team ('home'|'away' = scoring side), scorer, score
 //   attacksTowards  'left' if the scoring side attacks the goal on the left of the broadcast picture (x = 0), else 'right'
-//   roles         { "<name used in GK.mark>": { "side": "attack"|"defend", "no": 14 | null, "gk": true? } }
+//   roles         { "<track name>": { "side": "attack"|"defend", "no": 14 | null, "gk": true? } } — optional per track:
+//                 the side and keeper flag default to what the toolkit recorded (export.tracks), the number to null
+//   drop          track names to leave out (referee, a mis-detection), optional
 //   export        the JSON string/object from GK.export()
-//   goalLine      [x, y] where the ball crosses the line (video coordinates), optional
+//   goalLine      [x, y] where the ball crosses the line (video coordinates), optional; goalLineAt = its video time
 //   pass          { "from": t, "to": t } video times of the final pass (ball positions), optional
 //   shotAt        video time of the shot (ball position), optional
 //   videoFrom, videoTo, summary, summaryTh, tags
@@ -19,19 +21,26 @@ const spec=JSON.parse(readFileSync(process.argv[2],'utf8'));
 const exp=typeof spec.export==='string'?JSON.parse(spec.export):spec.export;
 const file=resolve('data/video-reconstructions',spec.file);
 const data=JSON.parse(readFileSync(file,'utf8'));
-const times=Object.keys(exp.records).map(Number).sort((a,b)=>a-b);
+const drop=new Set(spec.drop??[]);
+// frames that recorded nothing (camera solved, nobody on the pitch yet) carry no information
+const times=Object.keys(exp.records).map(Number).filter(t=>{const r=exp.records[t];return Object.keys(r.players).length||r.ball}).sort((a,b)=>a-b);
 if(times.length<2)throw new Error('Need at least two measured frames');
 // Scoring side always attacks x = 105 in the stored data: rotate 180° when the video goal was on the left.
 const M=spec.attacksTowards==='left'?p=>[+(105-p[0]).toFixed(1),+(68-p[1]).toFixed(1)]:p=>[+p[0].toFixed(1),+p[1].toFixed(1)];
-const names=Object.keys(spec.roles);
+// roles: toolkit tracks (side, keeper) completed by the spec (shirt numbers, corrections)
+const fromTracks={};for(const tr of exp.tracks??[]){if(tr.name==='gk'||tr.gk)fromTracks.gk={side:'defend',no:null,gk:true};else if(tr.side==='attack'||tr.side==='defend')fromTracks[tr.name]={side:tr.side,no:null}}
+const roles={};const allNames=new Set([...Object.keys(fromTracks),...Object.keys(spec.roles??{}),...times.flatMap(t=>Object.keys(exp.records[t].players))]);
+for(const n of allNames){if(drop.has(n))continue;const r={...(fromTracks[n]??{}),...((spec.roles??{})[n]??{})};if(n==='gk'){r.gk=true;r.side=r.side??'defend'}if(!r.side){console.warn(`skipping ${n}: no side (not attack/defend); add it to roles or drop`);continue}roles[n]={no:null,...r}}
+const names=Object.keys(roles);
 // A player out of shot keeps the nearest measured position (earlier first).
 const at=(name,i)=>{for(let d=0;d<times.length;d++)for(const j of [i-d,i+d]){const r=exp.records[times[j]];if(r&&r.players[name])return r.players[name]}return null};
 const id=(name,role)=>(role.side==='attack'?'a':'d')+(role.gk?'gk':role.no??name);
 const frames=times.map((t,i)=>{const r=exp.records[t];const fr={t:i,video:t,ball:r.ball?M(r.ball):null,attack:[],defend:[]};
- for(const n of names){const role=spec.roles[n],p=at(n,i);if(!p)continue;const [x,y]=M(p);fr[role.side].push({id:id(n,role),no:role.no??null,x,y,...(role.gk?{gk:true}:{})})}return fr});
+ for(const n of names){const role=roles[n],p=at(n,i);if(!p)continue;const [x,y]=M(p);fr[role.side].push({id:id(n,role),no:role.no??null,x,y,...(role.gk?{gk:true}:{})})}return fr});
 // Ball: fill missing frames by interpolation between measured ones.
 frames.forEach((f,i)=>{if(f.ball)return;const a=frames.slice(0,i).reverse().find(x=>x.ball),b=frames.slice(i+1).find(x=>x.ball);
- f.ball=a&&b?[+(a.ball[0]+(b.ball[0]-a.ball[0])*(f.video-a.video)/(b.video-a.video)).toFixed(1),+(a.ball[1]+(b.ball[1]-a.ball[1])*(f.video-a.video)/(b.video-a.video)).toFixed(1)]:(a??b).ball});
+ f.ball=a&&b?[+(a.ball[0]+(b.ball[0]-a.ball[0])*(f.video-a.video)/(b.video-a.video)).toFixed(1),+(a.ball[1]+(b.ball[1]-a.ball[1])*(f.video-a.video)/(b.video-a.video)).toFixed(1)]:(a??b)?.ball??null});
+if(frames.some(f=>!f.ball))throw new Error('No ball position in any frame: mark the ball (GK.mark) in at least one frame');
 if(spec.goalLine){const last=frames[frames.length-1];frames.push({...JSON.parse(JSON.stringify(last)),t:frames.length,video:spec.goalLineAt??+(last.video+0.3).toFixed(1),ball:M(spec.goalLine),shot:true})}
 else frames[frames.length-1].shot=true;
 // Every frame must list the same players (the viewer interpolates by id).
@@ -45,10 +54,19 @@ if(spec.shotAt){const s=ballAt(spec.shotAt);measurements.shotDistanceM=Math.roun
  const fr=frames.find(f=>f.video===spec.shotAt);let n=0;for(const p of fr.defend){if(p.x<=s[0])continue;const k=(p.x-s[0])/(105-s[0]),lo=s[1]+(30.34-s[1])*k,hi=s[1]+(37.66-s[1])*k;if(p.y>=lo-0.5&&p.y<=hi+0.5)n++}
  measurements.defendersBetweenBallAndGoalAtShot=n}
 if(spec.goalLine)measurements.goalLineY=M(spec.goalLine)[1];
-measurements.accuracy='About ±1 m for players inside the penalty area, ±2 m further out (pitch lines fitted to every frame; camera position solved once for the sequence).';
-measurements.camera={position:exp.camera.C.map(v=>+v.toFixed(2)),frames:Object.keys(exp.camera.frames).length};
-const goal={id:spec.goalId,minute:spec.minute,team:spec.team,scorer:spec.scorer,score:spec.score,videoFrom:spec.videoFrom,videoTo:spec.videoTo,method:'measured',
+// quality: the toolkit's per-frame calibration grades (A < 3 px with 4+ lines, B < 4.5 px, C worse) over the frames used
+const q=times.map(t=>exp.quality?.[t]).filter(Boolean);const med=a=>a.length?[...a].sort((x,y)=>x-y)[a.length>>1]:null;
+const grades=q.map(x=>x.grade),gradeMedian=med(grades.map(g=>g.charCodeAt(0)));
+// spec.confidence overrides (an older export without per-frame grades: the v1 kit reported one rms for the sequence)
+const confidence=spec.confidence??(q.length>=4&&gradeMedian!==null&&gradeMedian<='B'.charCodeAt(0)?'high':'low');
+measurements.quality={frames:times.length,calibrated:q.length,grades:grades.join(''),rmsMedianPx:spec.rmsPx??med(q.map(x=>x.rms)),confidence};
+measurements.accuracy=confidence==='high'
+ ?'About ±1 m for players inside the penalty area, ±2 m further out (pitch lines fitted to every frame; fixed camera positions solved for the match).'
+ :'Low confidence: few pitch lines were visible in several frames, so positions may be off by several metres. Treat as a sketch.';
+const cams=exp.camera?.cameras??(exp.camera?.C?[exp.camera.C]:[]);
+measurements.camera={positions:cams.map(C=>C.map(v=>+v.toFixed(2))),frames:Object.keys(exp.camera?.frames??{}).length};
+const goal={id:spec.goalId,minute:spec.minute,team:spec.team,scorer:spec.scorer,score:spec.score,videoFrom:spec.videoFrom,videoTo:spec.videoTo,method:'measured',confidence,
  summary:spec.summary,summaryTh:spec.summaryTh,tags:spec.tags,measurements,frames};
 const i=data.goals.findIndex(g=>g.id===spec.goalId);if(i>=0)data.goals[i]=goal;else data.goals.push(goal);
 writeFileSync(file,JSON.stringify(data,null,1)+'\n');
-console.log(`${spec.goalId}: ${frames.length} frames, ${ids.size} players`,measurements);
+console.log(`${spec.goalId}: ${frames.length} frames, ${ids.size} players, confidence ${confidence}`,measurements);
