@@ -83,7 +83,8 @@ async function globalFit(t){await img(t);const m=mask();let best=null;
   for(let x=0;x<=105;x+=3.5)for(let y=4;y<=64;y+=6)for(const f of [1100,1500,2000,2700,3600,4800,6400]){const [pan,tilt]=aim(C,[x,y]),pr=cam(C,pan,tilt,f),sc=maskScore(m,pr);if(sc>0.08)cands.push({q:[pan,tilt,f,0],sc})}
   // refine the best few from EACH half of the pitch: a left-goal view and its right-goal mirror score alike coarsely
   cands.sort((a,b)=>b.sc-a.sc);const top=[],cnt={L:0,R:0};for(const c of cands){const h=c.q[0]<0?'L':'R';if(cnt[h]>=4)continue;if(top.some(o=>Math.abs(o.q[0]-c.q[0])<0.04&&Math.abs(o.q[1]-c.q[1])<0.04&&Math.abs(o.q[2]/c.q[2]-1)<0.3))continue;top.push(c);cnt[h]++;if(top.length>=8)break}
-  for(const c of top){const r=await fitQ(t,c.q,ci,26);if(!r||r.lines.length<2)continue;const score=r.rms-r.lines.length*1.5;if(!best||score<best.score)best={...r,score,coarse:c.sc}}}
+  // coverage = share of the projected pitch lines that land on white pixels: a wrong fit on stripes scores low
+  for(const c of top){const r=await fitQ(t,c.q,ci,26);if(!r||r.lines.length<2)continue;const cov=maskScore(m,cam(C,...r.q)),score=r.rms-r.lines.length*1.5-cov*12;if(!best||score<best.score)best={...r,score,cov,coarse:c.sc}}}
  return best}
 // straight lines in the frame (Hough on the line mask), for seeding a frame without known camera parameters
 async function hough(t,top=430,n=14){await img(t);const m=mask(),Wd=W>>1,Hd=HH>>1,NT=180,R=Math.ceil(Math.hypot(Wd,Hd)),acc=new Int32Array(NT*(2*R+1)),cs=[],sn=[];
@@ -170,7 +171,7 @@ const GK={S,
  // seed a frame from named Hough lines, e.g. GK.seedLines(t,{0:'GL',3:'L18',5:'S14',7:'S54'}): intersections of the
  // named lines give pitch points; needs 4+ intersections of line pairs that also cross on the pitch
  async seedLines(t,roles){await img(t);if(!S.HL||S.T!==t)await hough(t);const named=Object.entries(roles).map(([i,k])=>({k,L:S.HL[+i]}));const pairs=[];
-  for(let a=0;a<named.length;a++)for(let b=a+1;b<named.length;b++){const P=pxsect(named[a].k,named[b].k);if(!P||P[0]<-1||P[0]>106||P[1]<-1||P[1]>69)continue;const q=xsect(named[a].L,named[b].L);if(!q||q[0]<-800||q[0]>W+800||q[1]<-800||q[1]>HH+800)continue;pairs.push([P,q])}
+  for(let a=0;a<named.length;a++)for(let b=a+1;b<named.length;b++){const P=pxsect(named[a].k,named[b].k);if(!P||P[0]<-1||P[0]>106||P[1]<-1||P[1]>69)continue;const q=xsect(named[a].L,named[b].L);if(!q||q[0]<-4000||q[0]>W+4000||q[1]<-4000||q[1]>HH+4000)continue;pairs.push([P,q])}
   if(pairs.length<4)return {error:'need 4 intersections',pairs:pairs.length};return {pairs:pairs.map(([P,q])=>`${P.map(v=>+v.toFixed(1))} <- ${q.map(Math.round)}`),...await GK.seed(t,pairs)}},
  // first calibration of a match: 4+ pitch points of one frame -> homography, refined on the lines
  async seed(t,pairs){const H=homog(pairs);await img(t);const fits=await observe(t,(X,Y)=>fw(H,X,Y),26);const r=refineH(H,fits);S.H[t]=r?r.H:H;return {lines:r?r.lines:[],rms:r&&+r.rms.toFixed(2)}},
@@ -189,9 +190,11 @@ const GK={S,
   return {camera:ci,C:S.CAMS[ci].map(x=>+x.toFixed(2)),rms:+best.rms.toFixed(2),roll:ts.map((t,i)=>+(best.p[6+4*i]*180/Math.PI).toFixed(1)),zoom:ts.map((t,i)=>Math.round(best.p[5+4*i]))}},
  // calibrate one frame with the camera position fixed: from a nearby solved frame, else a global search
  async calib(t,{force=false}={}){if(!S.CAMS.length)return 'add a camera first (GK.setCameras / GK.solveCam)';if(S.CAM.frames[t]&&S.Q[t]&&!force)return S.Q[t];const near=Object.keys(S.CAM.frames).map(Number).filter(x=>Math.abs(x-t)<=3&&x!==t&&S.Q[x]?.ok&&S.CI[x]!==undefined).sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];
-  let best=null;if(near!==undefined){for(const [dp,df] of [[0,0],[-0.03,0],[0.03,0],[-0.03,150],[0.03,150],[0,-200],[-0.06,0],[0.06,0]]){const q=S.CAM.frames[near].slice();q[0]+=dp;q[2]+=df;const r=await fitQ(t,q,S.CI[near]);if(r&&r.lines.length>=2){const score=r.rms-r.lines.length*1.5;if(!best||score<best.score)best={...r,score}}}}
-  if(!best||best.rms>5||best.lines.length<3){const g=await globalFit(t);if(g&&(!best||g.score<best.score))best={...g,global:true}}
-  if(!best){S.Q[t]={t,ok:false};return S.Q[t]}S.CAM.frames[t]=best.q;S.CI[t]=best.ci;S.Q[t]={t,ok:true,rms:+best.rms.toFixed(2),lines:best.lines.length,zoom:Math.round(best.q[2]),roll:+(best.q[3]*180/Math.PI).toFixed(1),ci:best.ci,global:!!best.global,grade:best.rms<3&&best.lines.length>=4?'A':best.rms<4.5&&best.lines.length>=3?'B':'C'};return S.Q[t]},
+  await img(t);const m=mask();let best=null;if(near!==undefined){for(const [dp,df] of [[0,0],[-0.03,0],[0.03,0],[-0.03,150],[0.03,150],[0,-200],[-0.06,0],[0.06,0]]){const q=S.CAM.frames[near].slice();q[0]+=dp;q[2]+=df;const r=await fitQ(t,q,S.CI[near]);if(r&&r.lines.length>=2){const cov=maskScore(m,cam(S.CAMS[r.ci],...r.q)),score=r.rms-r.lines.length*1.5-cov*12;if(!best||score<best.score)best={...r,score,cov}}}}
+  if(!best||best.rms>5||best.lines.length<3||best.cov<0.33){const g=await globalFit(t);if(g&&(!best||g.score<best.score))best={...g,global:true}}
+  // a solution whose lines do not sit on white pixels is rejected whatever its rms (stripes and boards can fit a few lines)
+  if(!best||best.cov<0.25){S.Q[t]={t,ok:false,cov:best?+best.cov.toFixed(2):undefined};return S.Q[t]}S.CAM.frames[t]=best.q;S.CI[t]=best.ci;
+  S.Q[t]={t,ok:true,rms:+best.rms.toFixed(2),lines:best.lines.length,cov:+best.cov.toFixed(2),zoom:Math.round(best.q[2]),roll:+(best.q[3]*180/Math.PI).toFixed(1),ci:best.ci,global:!!best.global,grade:best.rms<3&&best.lines.length>=4&&best.cov>=0.38?'A':best.rms<4.5&&best.lines.length>=3&&best.cov>=0.33?'B':'C'};return S.Q[t]},
  // the whole job for one goal, in chunks that fit the JS time limit: call until done
  async auto(opts){if(opts){const times=[];for(let t=opts.from;t<=opts.to+1e-9;t+=opts.step||0.4)times.push(+t.toFixed(2));S.AUTO={times,i:0,kits:opts.kits||{attack:'blue',defend:'red'},top:opts.top||430};S.attacks=opts.attacks||'left';S.DET={};S.REC={};for(const t of Object.keys(S.Q))if(!S.Q[t].byH)delete S.Q[t]}
   const A=S.AUTO,t0=performance.now();while(A.i<A.times.length&&performance.now()-t0<24000){const t=A.times[A.i];
@@ -202,11 +205,11 @@ const GK={S,
  // coarse pass over a clip range: which seconds are the fixed broadcast camera (calibrates) and where it looks
  async scan(opts){if(opts){const times=[];for(let t=opts.from;t<=opts.to+1e-9;t+=opts.step||1)times.push(+t.toFixed(2));S.SCAN={times,i:0,out:[]}}
   const A=S.SCAN,t0=performance.now();while(A.i<A.times.length&&performance.now()-t0<24000){const t=A.times[A.i];const q=await GK.calib(t,{force:true});
-   if(q.ok){const pr=projOf(t),c=pr.inv(960,900);A.out.push(`${t}:${q.grade}${q.rms}/${q.lines}L z${q.zoom} c${q.ci} roll${q.roll} looks@${Math.round(c[0])},${Math.round(c[1])}`)}else A.out.push(`${t}:-`);A.i++}
+   if(q.ok){const pr=projOf(t),c=pr.inv(960,900);A.out.push(`${t}:${q.grade}${q.rms}/${q.lines}L cov${q.cov} z${q.zoom} c${q.ci} roll${q.roll} looks@${Math.round(c[0])},${Math.round(c[1])}`)}else A.out.push(`${t}:-${q.cov!==undefined?' cov'+q.cov:''}`);A.i++}
   return {done:A.i>=A.times.length,next:A.times[A.i]??null,out:A.out}},
  report(){const qs=Object.values(S.Q);const ok=qs.filter(q=>q.ok);const med=a=>a.length?[...a].sort((x,y)=>x-y)[a.length>>1]:null;
   return {frames:qs.length,ok:ok.length,rmsMedian:med(ok.map(q=>q.rms)),linesMedian:med(ok.map(q=>q.lines)),grades:ok.map(q=>q.grade).join(''),ballFrames:ok.filter(q=>q.ball).length,
-   perFrame:qs.sort((a,b)=>a.t-b.t).map(q=>q.ok?`${q.t}:${q.grade}${q.rms}/${q.lines}L z${q.zoom}${q.ci!==undefined?' c'+q.ci:' H'}${q.global?'*':''} p${q.players}${q.ball?' b':''}`:`${q.t}:lost`)}},
+   perFrame:qs.sort((a,b)=>a.t-b.t).map(q=>q.ok?`${q.t}:${q.grade}${q.rms}/${q.lines}L cov${q.cov} z${q.zoom}${q.ci!==undefined?' c'+q.ci:' H'}${q.global?'*':''} p${q.players}${q.ball?' b':''}`:`${q.t}:lost${q.cov!==undefined?' cov'+q.cov:''}`)}},
  // tracks summary: name, kit, side, frames seen, path
  tracks(min=2){return (S.TR||[]).filter(tr=>Object.keys(tr.pos).length>=min).map(tr=>({name:tr.gk?'gk':tr.name,kit:tr.kit,side:tr.side,n:Object.keys(tr.pos).length,from:+Math.min(...Object.keys(tr.pos)),to:+Math.max(...Object.keys(tr.pos)),path:Object.entries(tr.pos).map(([t,p])=>`${t}:${p[0]},${p[1]}`).join(' ')}))},
  // rename / merge tracks (e.g. GK.rename({A3:'A1'}) joins A3 into A1); drop(['D7'])

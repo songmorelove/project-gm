@@ -310,6 +310,17 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   all-matches calendar days show one match + "+N more". Thai labels: cup rounds (รอบ 64 ทีม, รอบคัดเลือก…),
   T3 regions in tables, team page, Home and Opposition tape. Still scrolling by design: Line Up squad list,
   Tactical Board bench list, Player stats (Film asked).
+- 24 Oct (early) — **Goal-replay toolkit v2** (Film: make the tool automatic for the next goals; it is for the AI, not for
+  people). `scripts/video-replay/toolkit.js` now models each frame as one of a few fixed broadcast cameras (position
+  solved once per camera) with pan/tilt/zoom/roll fitted to the detected pitch lines, centre circle and D arcs; a fit
+  counts only if its lines land on white pixels (coverage), so stripes and boards cannot pass as lines. Players are
+  detected by kit colour and linked into tracks across frames; the ball where a lone white blob is found; one call
+  (`GK.auto`) runs a whole goal in chunks and `GK.report()` grades every frame. Hough lines + `seedLines` seed a camera
+  from one frame. `build-goal.mjs` takes sides from the tracks, grades the goal (confidence high/low) and the app
+  shows a low-confidence note. Result: the 26′ goal (Police Tero 1–1, #70 byline cut-back, #9 slides in; pass 16 m,
+  finish ~4 m) is measured with high confidence; the 11′ goal keeps its v1 measurement. **Not solved yet:** wide shots
+  (whole half in view) and replays from other cameras — the other 6 goals stay by-eye drafts, labelled in the app;
+  limits and the per-goal recipe are in `scripts/video-replay/README.md`.
 - 21 Oct (evening) — "Last 5" form reads oldest → newest, latest result on the right (Film): League & Stats table,
   public standings, Home form. The provider lists form newest first; Opposition form chips already did this.
 - 21 Oct (11:40) — Squad page player table scrolls again (all players in one list, Film); opponent and other-team player tables keep the ‹ › pager.

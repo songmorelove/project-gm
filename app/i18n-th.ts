@@ -538,5 +538,9 @@ export const th:Record<string,string>={
  '{a} m · {b} m':'{a} ม. · {b} ม.',
  'Defenders goal-side at the shot':'ผู้เล่นฝ่ายรับที่ขวางทางยิง (รวมผู้รักษาประตู)',
  'Measured from the official highlight video ({from}–{to}): pitch lines fitted in every frame, positions about ±1 m in the box, ±2 m further out. Players who leave the shot keep their last measured position.':'วัดจากคลิปไฮไลต์ทางการ (ช่วง {from}–{to}) โดยจับเส้นสนามทุกเฟรม ตำแหน่งคลาดเคลื่อนราว ±1 ม. ในกรอบเขตโทษ และ ±2 ม. นอกกรอบ ผู้เล่นที่หลุดเฟรมจะค้างตำแหน่งล่าสุดที่วัดได้',
+ 'Measured from the official highlight video ({from}–{to}), low confidence: few pitch lines were visible in several frames, so positions may be off by several metres.':'วัดจากคลิปไฮไลต์ทางการ (ช่วง {from}–{to}) ความมั่นใจต่ำ: หลายเฟรมเห็นเส้นสนามน้อย ตำแหน่งอาจคลาดเคลื่อนได้หลายเมตร',
+ 'byline cut-back':'ตัดบอลย้อนจากเส้นหลัง',
+ 'far-post slide':'สไลด์เข้าที่เสาไกล',
+ 'tap-in':'ส่งเข้าระยะประชิด',
  'In the shooting lane at the shot (incl. keeper)':'ผู้เล่นฝ่ายรับที่ขวางทางยิง (รวมผู้รักษาประตู)',
 };

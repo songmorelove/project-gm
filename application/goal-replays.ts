@@ -7,7 +7,7 @@ export type ReplayFrame={t:number;video?:number;label?:string;ball:[number,numbe
 export type ReplayGoal={id:string;minute:string;team:'home'|'away';scorer:number;score:string;videoFrom:number;videoTo:number;
  summary:string;summaryTh:string;tags:string[];frames:ReplayFrame[];
  /** 'measured': positions from pitch lines fitted in every frame; absent: placed by eye. */
- method?:'measured';measurements?:{passDistanceM?:number;shotDistanceM?:number;defendersBetweenBallAndGoalAtShot?:number;accuracy?:string}};
+ method?:'measured';confidence?:'high'|'low';measurements?:{passDistanceM?:number;shotDistanceM?:number;defendersBetweenBallAndGoalAtShot?:number;accuracy?:string;quality?:{frames:number;grades:string;rmsMedianPx:number|null;confidence:string}}};
 export type ReplayMatch={schemaVersion:1;kind:string;tournament:number;providerMatchId:number;date:string;home:string;away:string;score:string;
  source:{title:string;publisher:string;url:string;viewedAt:string;method:string};note:string;kits?:{home:string;away:string};numbers?:string;goals:ReplayGoal[]};
 
