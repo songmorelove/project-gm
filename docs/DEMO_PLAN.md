@@ -333,6 +333,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (day) — **v4 tracker, replay freeze, game-time viewer.** People tracks from every detected frame
+  (`trackPeople`: low-score boxes continue a track, tentative tracks kept when long enough; `stitchTracks` joins
+  pieces; `smoothPoses` steadies the camera; shirts by colour histogram so red / blue / referee separate). Found a
+  **1 s freeze-frame at 4:21.5 in the 90+5′ (away) replay**: two frames looked identical because the broadcast
+  held the picture. New `freezes` in the goal spec (`findFreezes` / `gameTime`, `GK.freezes()` finds them): frozen
+  frames are dropped and every frame gets a game `time`; speed gates use it, and the viewer now plays by that time
+  (not by step), so uneven step spacing no longer bends the speed. With the freeze out, the gates caught #28 and a
+  defender placed wrong at 4:21.3; both fixed and all 8 goals rebuilt.
 - 25 Oct (03:50) — **v4 detector running end to end.** The pane does not run a cross-site frame, so the YouTube tab and
   the detector tab talk over a direct WebRTC data channel on Film's computer (`GK.link()` → `gkAnswer(offer)` →
   `GK.link(answer)`; JPEG frames out, people back). onnxruntime-web 1.20.1 (1.19 lacked a WebGPU softmax) on WebGPU.

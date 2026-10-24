@@ -176,36 +176,41 @@ export function ballOnFlight(proj,u,w,a,b){const {o,d}=proj.ray(u,w),e=[b[0]-a[0
  *  Low-score boxes (a far player at night scores 0.05–0.2) only continue tracks, as in ByteTrack; a run of them
  *  becomes a track of its own when it holds together for tentLen frames with a median score ≥ tentScore. */
 export const PEOPLE={gate:1.6,speed:9.5,colour:60,newScore:0.45,lowScore:0.05,keepMiss:6,minLen:4,minScore:0.4,dup:0.9,tentLen:6,tentScore:0.12};
-const cdist=(a,b)=>a&&b?Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]):60;
+// shirt colours compared by chromaticity (r and g shares of r+g+b, ×300) plus a little brightness: floodlights and
+// shadow change brightness far more than hue, and red and blue shirts differ mostly in hue
+const chroma=c=>{const s=c[0]+c[1]+c[2]||1;return [300*c[0]/s,300*c[1]/s,0.25*s/3]};
+const cdist=(a,b)=>{if(!a||!b)return 60;if(a.length>3)return 100*a.reduce((s,v,i)=>s+Math.abs(v-b[i]),0);/* shirt histograms (shirtHist, sums to 1): L1 ×100 */
+ const p=chroma(a),q=chroma(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
 export function trackPeople(dets,opt={}){const o={...PEOPLE,...opt},ts=Object.keys(dets).map(Number).sort((a,b)=>a-b),tracks=[];let next=1;
  for(const t of ts){let D=[...dets[t]].filter(d=>d.P).sort((a,b)=>b.s-a.s);
-  D=D.filter((d,i)=>!D.some((e,j)=>j<i&&Math.hypot(d.P[0]-e.P[0],d.P[1]-e.P[1])<o.dup&&cdist(d.rgb,e.rgb)<o.colour));
+  D=D.map(d=>({...d,c:d.hist||d.rgb}));D=D.filter((d,i)=>!D.some((e,j)=>j<i&&Math.hypot(d.P[0]-e.P[0],d.P[1]-e.P[1])<o.dup&&cdist(d.c,e.c)<o.colour));
   const live=tracks.filter(k=>k.miss<=o.keepMiss),cand=[];
   for(const k of live){const dt=t-k.t,pred=[k.P[0]+k.v[0]*dt,k.P[1]+k.v[1]*dt],gate=o.gate+o.speed*dt*(k.miss?1:0.25)+0.3*k.miss;
-   D.forEach((d,j)=>{const e=Math.hypot(d.P[0]-pred[0],d.P[1]-pred[1]);if(e<=gate)cand.push({k,j,c:e+cdist(d.rgb,k.rgb)/o.colour})})}
+   D.forEach((d,j)=>{const e=Math.hypot(d.P[0]-pred[0],d.P[1]-pred[1]);if(e<=gate)cand.push({k,j,c:e+cdist(d.c,k.c)/o.colour})})}
   cand.sort((a,b)=>a.c-b.c);const usedK=new Set(),usedD=new Set();
   for(const {k,j} of cand){if(usedK.has(k)||usedD.has(j))continue;usedK.add(k);usedD.add(j);const d=D[j],dt=t-k.t;
    const v=[(d.P[0]-k.P[0])/dt,(d.P[1]-k.P[1])/dt];k.v=[0.6*k.v[0]+0.4*v[0],0.6*k.v[1]+0.4*v[1]];k.P=d.P;k.t=t;k.miss=0;k.pts[t]=d.P;k.ss.push(d.s);
-   if(d.rgb){k.rgbs.push(d.rgb);k.rgb=k.rgb?k.rgb.map((c,i)=>0.8*c+0.2*d.rgb[i]):d.rgb}}
+   if(d.rgb)k.rgbs.push(d.rgb);if(d.c){k.cs.push(d.c);k.c=k.c?k.c.map((c,i)=>0.8*c+0.2*d.c[i]):d.c}}
   for(const k of live)if(!usedK.has(k))k.miss++;
-  D.forEach((d,j)=>{if(usedD.has(j)||d.s<o.lowScore)return;tracks.push({id:next++,P:d.P,v:[0,0],t,miss:0,pts:{[t]:d.P},ss:[d.s],rgbs:d.rgb?[d.rgb]:[],rgb:d.rgb,tent:d.s<o.newScore})})}
+  D.forEach((d,j)=>{if(usedD.has(j)||d.s<o.lowScore)return;tracks.push({id:next++,P:d.P,v:[0,0],t,miss:0,pts:{[t]:d.P},ss:[d.s],rgbs:d.rgb?[d.rgb]:[],cs:d.c?[d.c]:[],c:d.c,tent:d.s<o.newScore})})}
  const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
  return tracks.filter(k=>k.tent?k.ss.length>=o.tentLen&&med(k.ss)>=o.tentScore:k.ss.length>=o.minLen&&(med(k.ss)>=o.minScore||Math.max(...k.ss)>=o.newScore)).map(k=>({id:k.id,pts:k.pts,n:k.ss.length,s:+med(k.ss).toFixed(2),
-  rgb:k.rgbs.length?[0,1,2].map(i=>Math.round(med(k.rgbs.map(c=>c[i])))):null}))}
+  rgb:k.rgbs.length?[0,1,2].map(i=>Math.round(med(k.rgbs.map(c=>c[i])))):null,
+  shirt:k.cs.length?k.cs[0].map((_,i)=>+med(k.cs.map(c=>c[i])).toFixed(3)):null}))}
 /** Groups tracks by shirt colour (k-means on the tracks' median colours, k groups, deterministic start from the
  *  most different colours). Returns group index per track id and the group colours, for one look by the operator. */
-export function shirtGroups(tracks,k=3){const T=tracks.filter(t=>t.rgb);if(!T.length)return {of:{},centres:[]};
- const cs=[T[0].rgb];while(cs.length<k&&cs.length<T.length){let best=null,bd=-1;for(const t of T){const d=Math.min(...cs.map(c=>cdist(c,t.rgb)));if(d>bd){bd=d;best=t.rgb}}cs.push(best)}
- let of={};for(let it=0;it<20;it++){of={};for(const t of T){let bi=0,bd=1e9;cs.forEach((c,i)=>{const d=cdist(c,t.rgb);if(d<bd){bd=d;bi=i}});of[t.id]=bi}
-  cs.forEach((c,i)=>{const m=T.filter(t=>of[t.id]===i);if(m.length)cs[i]=[0,1,2].map(j=>m.reduce((s,t)=>s+t.rgb[j]*t.n,0)/m.reduce((s,t)=>s+t.n,0))})}
- return {of,centres:cs.map(c=>c.map(Math.round))}}
+export function shirtGroups(tracks,k=3){const T=tracks.filter(t=>t.shirt||t.rgb).map(t=>({...t,col:t.shirt||t.rgb}));if(!T.length)return {of:{},centres:[]};
+ const cs=[[...T].sort((a,b)=>b.n-a.n)[0].col];while(cs.length<k&&cs.length<T.length){let best=null,bd=-1;for(const t of T){const d=Math.min(...cs.map(c=>cdist(c,t.col)));if(d>bd){bd=d;best=t.col}}cs.push(best)}
+ let of={};for(let it=0;it<20;it++){of={};for(const t of T){let bi=0,bd=1e9;cs.forEach((c,i)=>{const d=cdist(c,t.col);if(d<bd){bd=d;bi=i}});of[t.id]=bi}
+  cs.forEach((c,i)=>{const m=T.filter(t=>of[t.id]===i);if(m.length)cs[i]=c.map((_,j)=>m.reduce((s,t)=>s+t.col[j]*t.n,0)/m.reduce((s,t)=>s+t.n,0))})}
+ return {of,centres:cs.map(c=>c.map(v=>+v.toFixed(2)))}}
 
 /** Joins track pieces of one man: piece B starts after piece A ends (gap ≤ maxGap s), close enough for the gap at
  *  running speed (≤ speed·gap + 1.5 m) and with a similar shirt; nearest joins first. The tracker splits a man when the
  *  detector loses him for more than keepMiss frames (behind another player, at the picture edge). */
 export function stitchTracks(tracks,{maxGap=1.2,speed=8,colour=70}={}){const T=tracks.map(k=>{const ts=Object.keys(k.pts).map(Number).sort((a,b)=>a-b);return {...k,pts:{...k.pts},t0:ts[0],t1:ts.at(-1)}});
  for(;;){let best=null;for(const a of T)for(const b of T){if(a===b||b.t0<=a.t1)continue;const gap=b.t0-a.t1;if(gap>maxGap)continue;
-   const e=Math.hypot(b.pts[b.t0][0]-a.pts[a.t1][0],b.pts[b.t0][1]-a.pts[a.t1][1]);if(e>speed*gap+1.5)continue;const c=cdist(a.rgb,b.rgb);if(c>colour)continue;
+   const e=Math.hypot(b.pts[b.t0][0]-a.pts[a.t1][0],b.pts[b.t0][1]-a.pts[a.t1][1]);if(e>speed*gap+1.5)continue;const c=cdist(a.shirt||a.rgb,b.shirt||b.rgb);if(c>colour)continue;
    const cost=e/(speed*gap+1.5)+c/colour+gap;if(!best||cost<best.cost)best={a,b,cost}}
   if(!best)break;const {a,b}=best;Object.assign(a.pts,b.pts);a.t1=b.t1;a.n+=b.n;a.rgb=a.rgb&&b.rgb?a.rgb.map((v,i)=>Math.round((v*a.n+b.rgb[i]*b.n)/(a.n+b.n))):a.rgb||b.rgb;T.splice(T.indexOf(b),1)}
  return T.map(({t0,t1,...k})=>k)}
@@ -217,3 +222,12 @@ export function smoothPoses(frames,{half=3}={}){const ts=Object.keys(frames).map
   for(const u of nb){const w=1/Math.max(1,frames[u].rms)**2,v=j===2?Math.log(frames[u].q[2]):frames[u].q[j]??0,x=u-t;sw+=w;st+=w*x;sv+=w*v;stt+=w*x*x;stv+=w*x*v}
   const den=sw*stt-st*st,b=den>1e-12?(sw*stv-st*sv)/den:0,a=(sv-b*st)/sw;return j===2?Math.exp(a):a});out[t]=q});
  return out}
+
+/** Freeze frames in a broadcast replay: the editor stops the picture (1 s at 4:21.5 in the 90+5′ replay) and the
+ *  game clock does not run. diffs: [[t, mean frame-to-frame change]] at a fixed step; a run of changes below
+ *  `still` (with the normal change of the shot above it) is a freeze. Returns [[a,b]] video times. */
+export function findFreezes(diffs,{still=1.5,minLen=0.3}={}){const out=[];let a=null,last=null;
+ for(const [t,d] of diffs){if(d<still){if(a===null)a=last??t}else if(a!==null){if(t-a>=minLen)out.push([a,t]);a=null}last=t}
+ if(a!==null&&last-a>=minLen)out.push([a,last]);return out}
+/** Game time of a video time, the freezes taken out: gameTime(t) = t − (frozen time before t). */
+export const gameTime=(t,freezes=[])=>t-freezes.reduce((s,[a,b])=>s+Math.max(0,Math.min(t,b)-a),0);

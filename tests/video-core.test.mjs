@@ -1,7 +1,7 @@
 // Goal-replay toolkit core (scripts/video-replay/core.mjs) against synthetic cameras whose answer is known.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LINES,GOAL,camera,aim,fitFrame,solveCameraPosition,solveCameraLens,kOf,trackPeople,shirtGroups,stitchTracks,smoothPoses,trackCast,ballPath,ballOnFlight,G} from '../scripts/video-replay/core.mjs';
+import {LINES,GOAL,camera,aim,fitFrame,solveCameraPosition,solveCameraLens,kOf,trackPeople,shirtGroups,stitchTracks,smoothPoses,findFreezes,gameTime,trackCast,ballPath,ballOnFlight,G} from '../scripts/video-replay/core.mjs';
 
 // deterministic noise
 let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648-0.5};
@@ -92,3 +92,8 @@ test('stitchTracks: a man lost for half a second is one track again; a different
  const r=stitchTracks([a,b,c]);assert.equal(r.length,2);assert.equal(Object.keys(r.find(k=>k.id===1).pts).length,10)});
 test('smoothPoses: a jumpy frame is pulled back to its neighbours',()=>{const fr={};for(let i=0;i<9;i++){const t=+(i*0.1).toFixed(1);fr[t]={q:[0.5+0.01*i,0.12,2000+20*i,0],rms:3}}fr[0.4].q=[0.56,0.12,2300,0];fr[0.4].rms=8;
  const s=smoothPoses(fr);assert.ok(Math.abs(s[0.4][0]-0.54)<0.006,String(s[0.4][0]));assert.ok(Math.abs(s[0.4][2]-2080)<40,String(s[0.4][2]))});
+
+test('findFreezes and gameTime: a 1 s freeze in a replay is found and taken out of the clock',()=>{
+ const d=[];for(let i=1;i<=40;i++){const t=+(258+i*0.2).toFixed(1);d.push([t,t>261.5&&t<=262.4?0.3:12.5])}
+ const f=findFreezes(d);assert.equal(f.length,1);assert.ok(Math.abs(f[0][0]-261.4)<0.25&&Math.abs(f[0][1]-262.6)<0.25,JSON.stringify(f));
+ assert.ok(Math.abs(gameTime(264,f)-(264-(f[0][1]-f[0][0])))<1e-9);assert.equal(gameTime(260,f),260)});

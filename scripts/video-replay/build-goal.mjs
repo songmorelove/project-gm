@@ -17,10 +17,13 @@
 //   videoFrom, videoTo, summary, summaryTh, tags
 //   dropPoints    [[track, videoTime, reason]] single impossible measurements to remove, optional
 //   stillUntil    video time until which the ball may stand still (a set piece before the kick), optional
+//   freezes       [[a,b]] video times where the picture stands still (a replay's freeze frame): frames inside are
+//                 dropped and every frame gets time = video time minus the frozen time before it (the viewer plays by it)
 //   status        "draft" (+ draftReason, draftReasonTh) to publish a goal that fails the quality gates (gates.mjs)
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {gateFailures} from './gates.mjs';
+import {gameTime} from './core.mjs';
 
 const spec=JSON.parse(readFileSync(process.argv[2],'utf8'));
 const exp=typeof spec.export==='string'?JSON.parse(spec.export):spec.export;
@@ -31,7 +34,8 @@ const drop=new Set(spec.drop??[]);
 // reason stays in the spec as the record of what was removed and why
 for(const [n,t] of spec.dropPoints??[])delete exp.records[t]?.players?.[n];
 // frames that recorded nothing (camera solved, nobody on the pitch yet) carry no information
-const times=Object.keys(exp.records).map(Number).filter(t=>{const r=exp.records[t];return Object.keys(r.players).length||r.ball}).sort((a,b)=>a-b);
+const FZ=spec.freezes??[],frozen=t=>FZ.some(([a,b])=>t>a+1e-6&&t<b-1e-6);
+const times=Object.keys(exp.records).map(Number).filter(t=>{const r=exp.records[t];return (Object.keys(r.players).length||r.ball)&&!frozen(t)}).sort((a,b)=>a-b);
 if(times.length<2)throw new Error('Need at least two measured frames');
 // Scoring side always attacks x = 105 in the stored data: rotate 180° when the video goal was on the left.
 // A follow-through carries a player a metre or two past the byline (the 26′ cut-back, the slide at the post); the
@@ -52,7 +56,7 @@ const at=(name,i)=>{const r=exp.records[times[i]];if(r?.players[name])return r.p
  if(a!==null&&b!==null){const P=exp.records[times[a]].players[name],Q=exp.records[times[b]].players[name],k=(times[i]-times[a])/(times[b]-times[a]);return [P[0]+(Q[0]-P[0])*k,P[1]+(Q[1]-P[1])*k]}
  const j=a??b;return j===null?null:exp.records[times[j]].players[name]};
 const id=(name,role)=>(role.side==='attack'?'a':'d')+(role.gk?'gk':role.no??name);
-const frames=times.map((t,i)=>{const r=exp.records[t];const fr={t:i,video:t,ball:r.ball?M(r.ball):null,...(r.ballZ>0.05?{ballZ:+r.ballZ.toFixed(2)}:{}),attack:[],defend:[]};
+const frames=times.map((t,i)=>{const r=exp.records[t];const fr={t:i,video:t,...(FZ.length?{time:+gameTime(t,FZ).toFixed(2)}:{}),ball:r.ball?M(r.ball):null,...(r.ballZ>0.05?{ballZ:+r.ballZ.toFixed(2)}:{}),attack:[],defend:[]};
  for(const n of names){const role=roles[n],p=at(n,i);if(!p)continue;const [x,y]=M(p);fr[role.side].push({id:id(n,role),no:role.no??null,x,y,...(role.gk?{gk:true}:{})})}return fr});
 // Ball: fill missing frames by interpolation between measured ones.
 frames.forEach((f,i)=>{if(f.ball)return;const a=frames.slice(0,i).reverse().find(x=>x.ball),b=frames.slice(i+1).find(x=>x.ball);
@@ -62,7 +66,7 @@ if(frames.some(f=>!f.ball))throw new Error('No ball position in any frame: mark 
 // and every later frame (celebration, follow-through) is dropped, so the replay never jumps back in time.
 if(spec.goalLine){const tg=spec.goalLineAt??+(frames[frames.length-1].video+0.3).toFixed(1);
  const keep=frames.filter(f=>f.video<tg);if(!keep.length)throw new Error('goalLineAt is before the first frame');
- const prev=keep[keep.length-1];const {ballZ:_z,...prevNoZ}=JSON.parse(JSON.stringify(prev));keep.push({...prevNoZ,video:tg,ball:M(spec.goalLine),...(spec.goalLineZ>0.05?{ballZ:spec.goalLineZ}:{}),shot:true});
+ const prev=keep[keep.length-1];const {ballZ:_z,...prevNoZ}=JSON.parse(JSON.stringify(prev));keep.push({...prevNoZ,video:tg,...(FZ.length?{time:+gameTime(tg,FZ).toFixed(2)}:{}),ball:M(spec.goalLine),...(spec.goalLineZ>0.05?{ballZ:spec.goalLineZ}:{}),shot:true});
  keep.forEach((f,i)=>f.t=i);frames.length=0;frames.push(...keep)}
 else frames[frames.length-1].shot=true;
 // Every frame must list the same players (the viewer interpolates by id).

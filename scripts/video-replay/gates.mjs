@@ -22,7 +22,9 @@ export function gateFailures(goal,{pass,shotAt,stillUntil}={}){
  const n=F[0].attack.length+F[0].defend.length;
  if(n>LIMITS.players)out.push(`${n} players (max ${LIMITS.players}: keep the people in the move)`);
  if(!F.at(-1).shot)out.push('last frame is not the shot / goal-line crossing');
- for(let i=1;i<F.length;i++){const dt=v[i]-v[i-1];if(!(dt>0))continue;
+ // speeds by game time when a replay's freezes were taken out (frame.time), else by video time
+ const g=F.map((f,i)=>f.time??v[i]);
+ for(let i=1;i<F.length;i++){const dt=g[i]-g[i-1];if(!(dt>0))continue;
   const bs=d(F[i].ball,F[i-1].ball)/dt;if(bs>LIMITS.ballSpeed)out.push(`ball ${bs.toFixed(0)} m/s between ${v[i-1]} and ${v[i]}`);
   for(const side of ['attack','defend'])for(const p of F[i][side]){const q=F[i-1][side].find(x=>x.id===p.id);if(!q)continue;
    const s=d([p.x,p.y],[q.x,q.y])/dt;if(s>LIMITS.playerSpeed+2*LIMITS.noise/dt)out.push(`${p.id} ${s.toFixed(1)} m/s between ${v[i-1]} and ${v[i]}`)}}

@@ -3,7 +3,7 @@
 import kasetsart20261017 from '../data/video-reconstructions/thaileague-226-37711.json';
 
 export type ReplayPlayer={id:string;no:number|null;x:number;y:number;gk?:boolean};
-export type ReplayFrame={t:number;video?:number;label?:string;ball:[number,number];/** measured ball height (m) when it is in the air */ballZ?:number;shot?:boolean;attack:ReplayPlayer[];defend:ReplayPlayer[]};
+export type ReplayFrame={t:number;video?:number;/** game time (s): the video time with a replay's freezes taken out */time?:number;label?:string;ball:[number,number];/** measured ball height (m) when it is in the air */ballZ?:number;shot?:boolean;attack:ReplayPlayer[];defend:ReplayPlayer[]};
 export type ReplayGoal={id:string;minute:string;team:'home'|'away';scorer:number;score:string;videoFrom:number;videoTo:number;
  summary:string;summaryTh:string;tags:string[];frames:ReplayFrame[];
  /** 'measured': positions from pitch lines fitted in every frame; absent: placed by eye. */

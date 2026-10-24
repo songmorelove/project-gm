@@ -5254,8 +5254,8 @@
    "videoTo": 264.9,
    "method": "measured",
    "confidence": "medium",
-   "summary": "Measured from the broadcast's wide replay from the camera level with the right-hand penalty area (4:20.4–4:24.9); in the live picture (4:03–4:09) the same chance is seen from the main camera and its finish is hidden in the goal-mouth crowd. A Kasetsart player runs onto a ball played down the right channel (4:20.4) with a Police Tero defender chasing him, carries it towards the corner of the box and drives a low cross in (about 4:22.6). It reaches a teammate at the near corner of the six-yard box (about 4:23.6), where a defender blocks and the ball pops up between them and the keeper; it drops and runs to the far side. #28, arriving from the far side of the box, slides in at the far post (4:24.6) and turns it in (about 4:24.8). The Police Tero defender #3 is the nearest cover. All players were placed by hand on nine frames; the ball's height in the scramble is estimated, not detected.",
-   "summaryTh": "วัดจากภาพรีเพลย์มุมกว้างของกล้องที่ตั้งตรงกรอบเขตโทษด้านขวา (4:20.4–4:24.9) ในภาพสด (4:03–4:09) เป็นจังหวะเดียวกันจากกล้องหลัก แต่ช่วงจบถูกกลุ่มผู้เล่นหน้าประตูบัง ผู้เล่นเกษตรศาสตร์วิ่งรับบอลที่ส่งลงช่องขวา (4:20.4) โดยมีกองหลังโปลิศ เทโร ไล่ตาม พาบอลเข้าหามุมกรอบเขตโทษแล้วเปิดเรียดแรงเข้ามา (ราว 4:22.6) บอลถึงเพื่อนร่วมทีมที่มุมใกล้ของกรอบเขตประตูเล็ก (ราว 4:23.6) กองหลังบล็อกไว้ บอลเด้งขึ้นระหว่างพวกเขากับผู้รักษาประตู แล้วตกลงไหลไปฝั่งไกล #28 วิ่งมาจากฝั่งไกลของกรอบเขตโทษ สไลด์เข้าที่เสาไกล (4:24.6) แล้วดันบอลเข้าประตู (ราว 4:24.8) กองหลังเทโร #3 เป็นคนที่อยู่ใกล้ที่สุด ผู้เล่นทุกคนวางตำแหน่งด้วยมือใน 9 เฟรม ความสูงของบอลตอนชุลมุนเป็นค่าประมาณ ไม่ได้ตรวจจับจากภาพ",
+   "summary": "Measured from the broadcast's wide replay from the camera level with the right-hand penalty area (4:20.4–4:24.9); in the live picture (4:03–4:09) the same chance is seen from the main camera and its finish is hidden in the goal-mouth crowd. A Kasetsart player runs onto a ball played down the right channel (4:20.4) with a Police Tero defender chasing him, carries it towards the corner of the box and drives a low cross in (about 4:22.6). It reaches a teammate at the near corner of the six-yard box (about 4:23.6), where a defender blocks and the ball pops up between them and the keeper; it drops and runs to the far side. #28, arriving from the far side of the box, slides in at the far post (4:24.6) and turns it in (about 4:24.8). The Police Tero defender #3 is the nearest cover. The replay holds a freeze frame for 1 s at 4:21.5; that second is taken out of the replay clock. All players were placed by hand on nine frames; the ball's height in the scramble is estimated, not detected.",
+   "summaryTh": "วัดจากภาพรีเพลย์มุมกว้างของกล้องที่ตั้งตรงกรอบเขตโทษด้านขวา (4:20.4–4:24.9) ในภาพสด (4:03–4:09) เป็นจังหวะเดียวกันจากกล้องหลัก แต่ช่วงจบถูกกลุ่มผู้เล่นหน้าประตูบัง ผู้เล่นเกษตรศาสตร์วิ่งรับบอลที่ส่งลงช่องขวา (4:20.4) โดยมีกองหลังโปลิศ เทโร ไล่ตาม พาบอลเข้าหามุมกรอบเขตโทษแล้วเปิดเรียดแรงเข้ามา (ราว 4:22.6) บอลถึงเพื่อนร่วมทีมที่มุมใกล้ของกรอบเขตประตูเล็ก (ราว 4:23.6) กองหลังบล็อกไว้ บอลเด้งขึ้นระหว่างพวกเขากับผู้รักษาประตู แล้วตกลงไหลไปฝั่งไกล #28 วิ่งมาจากฝั่งไกลของกรอบเขตโทษ สไลด์เข้าที่เสาไกล (4:24.6) แล้วดันบอลเข้าประตู (ราว 4:24.8) กองหลังเทโร #3 เป็นคนที่อยู่ใกล้ที่สุด ภาพรีเพลย์หยุดนิ่ง 1 วินาทีที่ 4:21.5 ช่วงนั้นถูกตัดออกจากเวลาของรีเพลย์ ผู้เล่นทุกคนวางตำแหน่งด้วยมือใน 9 เฟรม ความสูงของบอลตอนชุลมุนเป็นค่าประมาณ ไม่ได้ตรวจจับจากภาพ",
    "tags": [
     "low cross",
     "scramble",
@@ -5310,6 +5310,7 @@
     {
      "t": 0,
      "video": 260.4,
+     "time": 260.4,
      "ball": [
       82.1,
       57.3
@@ -5371,6 +5372,7 @@
     {
      "t": 1,
      "video": 261.3,
+     "time": 261.3,
      "ball": [
       87.4,
       57.3
@@ -5391,8 +5393,8 @@
       {
        "id": "a28",
        "no": 28,
-       "x": 88.9,
-       "y": 17.1
+       "x": 89.1,
+       "y": 19.8
       }
      ],
      "defend": [
@@ -5418,8 +5420,8 @@
       {
        "id": "dDy",
        "no": null,
-       "x": 89.2,
-       "y": 24.8
+       "x": 89.3,
+       "y": 27.3
       },
       {
        "id": "d3",
@@ -5432,6 +5434,7 @@
     {
      "t": 2,
      "video": 262.5,
+     "time": 261.5,
      "ball": [
       88.6,
       53.3
@@ -5493,6 +5496,7 @@
     {
      "t": 3,
      "video": 263.1,
+     "time": 262.1,
      "ball": [
       97,
       39
@@ -5554,6 +5558,7 @@
     {
      "t": 4,
      "video": 263.4,
+     "time": 262.4,
      "ball": [
       100.3,
       32.7
@@ -5615,6 +5620,7 @@
     {
      "t": 5,
      "video": 263.7,
+     "time": 262.7,
      "ball": [
       100.8,
       33.6
@@ -5676,6 +5682,7 @@
     {
      "t": 6,
      "video": 264,
+     "time": 263,
      "ball": [
       102.2,
       29.6
@@ -5738,6 +5745,7 @@
     {
      "t": 7,
      "video": 264.3,
+     "time": 263.3,
      "ball": [
       103.6,
       25.5
@@ -5799,6 +5807,7 @@
     {
      "t": 8,
      "video": 264.6,
+     "time": 263.6,
      "ball": [
       103.8,
       28.4
@@ -5860,6 +5869,7 @@
     {
      "t": 9,
      "video": 264.8,
+     "time": 263.8,
      "ball": [
       105,
       31

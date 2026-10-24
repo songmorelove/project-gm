@@ -448,7 +448,7 @@ GK.det=async(t,opts)=>{const r=await _.pose(t,{conf:0.05,...opts}),pr=projAt(t);
  const on=S.pose[t].filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71);
  return {t,people:r.people.length,onPitch:on.length,teams:on.reduce((o,p)=>(o[p.team??'?']=(o[p.team??'?']||0)+1,o),{}),ms:r.ms}};
 // every camera frame of the goal through the detector; call again while done:false (each call stays under the 45 s limit)
-GK.detAll=async({every=1}={})=>{const left=budget(38000),ts=ftimes().filter((t,i)=>i%every===0),todo=ts.filter(t=>!S.pose?.[t]);let n=0;
+GK.detAll=async({every=1}={})=>{const left=budget(38000),fz=t=>(S.freezes||[]).some(([a,b])=>t>a+1e-6&&t<b-1e-6),ts=ftimes().filter((t,i)=>i%every===0&&!fz(t)),todo=ts.filter(t=>!S.pose?.[t]);let n=0;
  for(const t of todo){if(!left())break;await GK.det(t);n++}
  const rest=ts.filter(t=>!S.pose?.[t]).length;return {done:!rest,did:n,left:rest,frames:ts.length}};
 // smooth the camera of each shot over time (core smoothPoses), keep the fitted pose as q0, re-place every detection
@@ -456,8 +456,13 @@ GK.smoothCam=({half=3}={})=>{const byShot={};for(const [t,f] of Object.entries(S
  let n=0;for(const fr of Object.values(byShot)){const sm=smoothPoses(fr,{half});for(const [t,q] of Object.entries(sm)){const f=S.frames[t];f.q0=f.q0||f.q;f.q=q.map(v=>+v.toFixed(5));n++}}
  for(const [t,L] of Object.entries(S.pose||{})){const pr=projAt(+t);for(const p of L){p.P=pr?pr.inv(p.f[0],p.f[1]).map(r2):null;if(p.P){const a=pr(p.P[0],p.P[1],0),b=pr(p.P[0],p.P[1],1.8),e=Math.abs(a[1]-b[1]);p.hr=e>0?r2(Math.max(p.b[3]-p.b[1],0.8*(p.b[2]-p.b[0]))/e):null}}}
  save();return {frames:n}};
+// freeze frames of a replay (core findFreezes): mean change between frames 0.1 s apart on a 240 px picture; kept in
+// S.freezes and passed to the spec, so the frozen second is cut from the replay clock and not detected twice
+GK.freezes=async(from=S.from,to=S.to)=>{const el=vid(),sm=document.createElement('canvas');sm.width=240;sm.height=135;const x=sm.getContext('2d',{willReadFrequently:true});let prev=null;const diffs=[];
+ for(let t=from;t<=to+1e-9;t+=0.1){const u=r2(t);await seek(u);x.drawImage(el,0,0,240,135);const d=x.getImageData(0,0,240,135).data;if(prev){let s=0;for(let i=0;i<d.length;i+=4)s+=Math.abs(d[i]-prev[i]);diffs.push([u,s/(d.length/4)])}prev=d}
+ S.freezes=findFreezes(diffs);save();return S.freezes};
 // tracks from every detected frame (core trackPeople) and shirt groups for one look: GK.people() → sheet of the groups
-GK.people=async(opt={})=>{const dets={};for(const [t,L] of Object.entries(S.pose||{}))dets[t]=L.filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71&&(p.hr==null||(p.hr>0.55&&p.hr<1.6))).map(p=>({P:p.P,s:p.s,rgb:p.rgb}));
+GK.people=async(opt={})=>{const dets={};for(const [t,L] of Object.entries(S.pose||{}))dets[t]=L.filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71&&(p.hr==null||(p.hr>0.55&&p.hr<1.6))).map(p=>({P:p.P,s:p.s,rgb:p.rgb,hist:p.hist}));
  S.people=stitchTracks(trackPeople(dets,opt),opt.stitch);const g=shirtGroups(S.people,opt.k||4);S.groups=g;save();
  return {tracks:S.people.length,groups:g.centres.map((c,i)=>`${i}: rgb(${c}) ×${S.people.filter(k=>g.of[k.id]===i).length}`)}};
 // draw tracks on frames: id + group colour, to check identities by eye

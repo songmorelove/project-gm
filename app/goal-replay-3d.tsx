@@ -9,7 +9,9 @@ import {at,replaysFor,videoTime,type ClubReplay} from '@/application/goal-replay
 import {useI18n} from './i18n';
 import './goal-replay-3d.css';
 
-const SPEED=0.9;// key frames per second
+// Playback follows the game clock (frame times, freezes of a replay taken out), slowed to 60 % of real time so a
+// move can be followed; frames without times (older goals) play at one key frame per 1/0.9 s as before.
+const RATE=0.6,SPEED=0.9;
 type Scene={render:(goal:ClubReplay,u:number)=>void;setView:(angle:number)=>void;dispose:()=>void};
 
 async function makeScene(canvas:HTMLCanvasElement):Promise<Scene>{
@@ -83,7 +85,8 @@ export function GoalReplay3D({club}:{club:string}){
   return()=>{live=false;scene.current?.dispose();scene.current=null}},[goal===null]);
  useEffect(()=>{setU(0);setPlaying(true)},[goal?.id,goal?.match.providerMatchId]);
  useEffect(()=>{if(!playing||!goal)return;let raf=0,prev=performance.now();
-  const tick=(now:number)=>{const dt=(now-prev)/1000;prev=now;setU(v=>{const n=Math.min(end,v+dt*SPEED);if(n>=end)setPlaying(false);return n});raf=requestAnimationFrame(tick)};
+  const T=goal.frames.map(f=>f.time??f.video),timed=T.every(x=>x!=null);
+  const tick=(now:number)=>{const dt=(now-prev)/1000;prev=now;setU(v=>{const i=Math.min(end-1,Math.floor(v)),gap=timed?Math.max(0.04,T[i+1]!-T[i]!):1/SPEED*RATE;const n=Math.min(end,v+dt*RATE/gap);if(n>=end)setPlaying(false);return n});raf=requestAnimationFrame(tick)};
   raf=requestAnimationFrame(tick);return()=>cancelAnimationFrame(raf)},[playing,goal,end]);
  useEffect(()=>{if(ready&&goal)scene.current?.render(goal,u)},[ready,goal,u]);
  useEffect(()=>{scene.current?.setView(angle)},[angle]);
