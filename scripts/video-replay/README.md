@@ -1,86 +1,66 @@
-# Goal replays from highlight videos
+# Goal replays from highlight videos (toolkit v3)
 
-Measured goal moves for Opposition Report › Goals 3D. Nothing is downloaded: the toolkit runs inside the YouTube
-watch page and reads the frames the player shows. Results go to `data/video-reconstructions/` (kept apart from the
-official data, always with the video link and times).
+Measured goal moves for Opposition Report › Goals 3D. Nothing is downloaded: the toolkit runs in the YouTube watch
+page and reads the frames the player shows. Results go to `data/video-reconstructions/` with the video link and
+times. **The user is the AI agent driving the browser pane**: commands return a few lines of JSON; a command that
+draws a picture says so (take one screenshot then).
 
-**Who uses it:** the AI agent driving the browser pane, not a person. Every call returns compact JSON; pictures are
-drawn only on request (`GK.check`, `GK.showLines`, `GK.show`) for a spot check.
+| File | What |
+| --- | --- |
+| `core.mjs` | the maths, no browser: camera, robust frame fit, camera position, cast tracking, ball path (tests: `tests/video-core.test.mjs`) |
+| `page.js` | the page part: frames, image work, commands (`GK.*`) |
+| `bundle.mjs` | core + page → `dist/gk3.js` (not committed; run it) |
+| `synth/` | a synthetic broadcast with known answers + `run.mjs`, the end-to-end test of the bundle |
+| `gates.mjs`, `build-goal.mjs`, `review-grid.mjs` | quality gates, spec → data file, every app step in one image |
+| `toolkit.js`, `toolkit-v1.js` | v2 / v1, kept for history |
 
-## Model (v2)
+## Setup (once per toolkit version)
 
-A broadcast is shot from a few fixed camera positions (this match: one camera for the whole 26′ move, solved as
-C ≈ (88.7, 76.5, 6.7) m — a low platform 8 m behind the near touchline, level with the edge of the penalty area).
-**Ground lines alone cannot fix the camera's distance**: a far camera with a long lens and a near one with a short
-lens draw the same lines (the first solve put this camera 25 m further away and twice as high, and every
-vertical — posts, players — came out half size). The goal posts settle it: their bases pin the goal line and their
-tops (2.44 m) pin the scale, so `mergeCams` always includes them and a camera is only trusted once a frame with
-both posts in shot has been solved. Each frame is a pinhole camera at one of
-those positions with pan, tilt, zoom and a small roll. The white pitch lines, the centre circle / D arcs and the
-goal posts of the attacked goal are detected in the frame and the four frame parameters are fitted to them; player
-feet and the ball are then projected onto the ground plane. A fit is accepted only when its reprojection error is
-small **and** the projected lines really land on white pixels (`cov`); mowing stripes and hoardings can otherwise
-fit a few lines with a tiny error. A line matched to the wrong white edge (net, goal frame, a line that is not in
-shot) is dropped when it sits far from the fit while the other lines agree (`fitQ`, `mergeCams`).
+`node scripts/video-replay/bundle.mjs`, paste `dist/gk3.js` into the watch page (it stores itself), then after any
+reload `eval(localStorage.gk3)`. If the pane may be hidden: `GK.pip()` + one click on the page; keep the small video
+window open (a hidden page presents no frames; the toolkit refuses identical frames rather than measure them).
 
-## Every goal (v2.1 recipe)
+## One goal
 
-1. `await GK.init()`, then `await GK.sheet([t0, t0+2, …])` over the clip and take one screenshot: the contact sheet
-   shows where the live shot is and where the broadcast cuts to close-ups and replays (those seconds are not
-   measurable; the move is interpolated across them and the summary says so).
-2. Pick one live frame with both goal posts in shot, `S.attacks='left'|'right'`, then `await GK.solveCamPosts(t)`:
-   camera position + pan/tilt/zoom/roll from the two posts (bases and 2.44 m tops) and every line found; wrong line
-   matches are dropped. `GK.findPosts(t)` alone returns the two white uprights. One live camera per goal is normal
-   (this match: (88.7, 76.5, 6.7) for the 26′ move, (58.9, 73.4, 6.0) for the 45′ one).
-3. `S.AUTO={times, phase:'fit', i:0, kits:{attack:'red', defend:'blue'}, top:380, log:[]}` with the frame times of
-   the live shot (0.3 s apart), then `await GK.run()` until `done` — every frame is calibrated from its neighbours
-   (posts included, so the goal mouth is pinned), failed frames are walked to, players detected and linked.
-   `GK.report()` must show grade A/B with 5+ lines and `cov` ≥ 0.5 on most frames; a zoom that jumps against its
-   neighbours is a wrong fit — walk to it from a good neighbour.
-4. `await GK.ballTrack()` joins the white-blob candidates into the smoothest path with a size prior; it finds the
-   ball on open grass and loses it near players, in the air and against the net — check with `GK.check(t)` and mark
-   the ball by hand at the pass, the shot and the goal line (`GK.mark`). The goal-line crossing is usually not
-   detectable (ball in the net); place it from what the last live frames show and say so in the summary.
-5. `GK.tracks()` → rename/merge/drop (`A2:'A70'`; drop red blobs at y < 0.5: boards and benches beyond the far
-   touchline; a red blob fixed at the goal is the goal frame), `GK.redo(times)` after re-calibrating frames.
-6. `GK.export()` → spec → `node scripts/video-replay/build-goal.mjs …` → `node --test tests/goal-replays.test.mjs`
-   (scorer/minute against the official report, positions on the pitch; a follow-through past the byline is clamped).
+1. `GK.goal({id:'g81', from:146, to:153, attacks:'left'})` — new or resume (state is saved after every command).
+2. `await GK.shots()` — cuts and shot types (wide / mid / close), sheet `S1, S2 …` with times. Replays and
+   close-ups are not measured; the move is interpolated across them and the summary says so.
+3. `await GK.cam('S2')` per live wide shot, repeat while `done:false` — camera position from a known camera of this
+   video or from a frame with both posts, then every 0.3 s frame by walking 0.1 s steps (never across a cut), then
+   the position re-solved from six frames of the shot together and the shot walked again if it moved (one frame's
+   solve can be metres off: the first 26′ camera was 25 m off). Want grade A/B on most frames.
+4. `await GK.cast(t)` on a frame where the move is clear (draws blobs numbered) →
+   `GK.cast(t,{3:'A9',7:'gk',2:'D1',5:'Acr'})` — only the people in the move, 8–12. `A`/`D` = attack/defend, digits
+   = shirt number when readable.
+5. `await GK.track()` (repeat while `done:false`) → `await GK.check()` draws names + ball on the video (gate 2):
+   every label on its man; a wrong one: `GK.fix(t,name,u,w)`.
+6. Touches: `GK.touch(t,'A70')`, `GK.touch(t,'A9',{air:true})` (the kick goes up), `{head:true}`,
+   `GK.touch(t,'@',{P:[105,35.6],z:1.4})` (the goal-line crossing, nobody there). The ball is at the feet on a touch;
+   a lofted ball flies a straight line in plan with a ballistic height — never projected onto the grass.
+7. `await GK.ball()` (pages of 12: `GK.ball(null,1)`) draws crops with candidates numbered and the expected spot →
+   `GK.ball({147.3:2, 147.6:[u,w], 148:'-'})`. A ball seen in the air is placed on the flight plane between touches.
+8. `GK.spec({file, goalId, minute, team, scorer, score, pass, shotAt, videoFrom, videoTo, summary, summaryTh, tags})`
+   → save as `examples/<goal>.json` → `node scripts/video-replay/build-goal.mjs examples/<goal>.json`.
 
 ## Quality gates (before anything is published)
 
-1. **Automatic** — `gates.mjs`, run by `build-goal.mjs` and by `tests/goal-replays.test.mjs`: frames in time order and
-   ending at the goal line, at most 13 players, no player faster than 9.5 m/s (plus measurement noise), ball never
-   still for more than 0.6 s before the shot (`stillUntil` for a set piece), ball within 2.5 m of an attacker at the
-   pass and the shot, ball under 40 m/s. A goal that fails is refused, or published with `"status":"draft"` and a
-   reason (EN/TH): drafts are hidden on coach screens and listed with `?drafts=1`. One impossible measurement can be
-   removed with `dropPoints` (track, time, reason) — the reason stays in the spec.
-2. **Overlay on the video** (toolkit v3, to come) — the measured labels and ball drawn back onto the video frames.
-3. **The app** — `node scripts/video-replay/review-grid.mjs --opponent "<club>" --goal <minute>`: every step as the
-   app draws it, in one image. Look at it before publishing; numbers passing is not enough.
+1. **Automatic** — `gates.mjs`, run by `build-goal.mjs` and the tests: frames in time order ending at the goal line,
+   ≤ 13 players, players ≤ 9.5 m/s (+ noise), ball never still > 0.6 s before the shot (`stillUntil` for a set
+   piece), ball within 2.5 m of an attacker at the pass and the shot, ball < 40 m/s. A failing goal is refused, or
+   published as `"status":"draft"` with a reason (EN/TH): hidden on coach screens, listed with `?drafts=1`. One
+   impossible measurement can be removed with `dropPoints` (track, time, reason).
+2. **On the video** — `GK.check()`: every label on its man, the yellow ring on the ball.
+3. **In the app** — `node scripts/video-replay/review-grid.mjs --opponent "<club>" --goal <minute>` (app running on
+   :3200): every step in one image. Look before publishing; numbers passing is not enough.
 
-## Working in the page
+## Tests
 
-- Internals live on `GK._` and call each other through it, so one function can be replaced in the page while
-  developing (`GK._.fitQ = async function(...){...}` with `const {S,samples,lm,dist}=GK._`) instead of pasting the
-  whole file again. Paste the whole file once per page load; `Object.assign(GK.S, saved)` restores a saved state.
-- Waits use `MessageChannel` ticks, not timers: timers are throttled to one wake-up a minute once the page is hidden.
-- **Frames stop when the page is hidden** (pane minimised, screen locked): the video seeks but never presents a new
-  picture, and `img()` throws as soon as two different times return the same frame rather than measuring one frame
-  under every time stamp. Picture-in-Picture keeps the frames coming: arm a one-time click handler that calls
-  `video.requestPictureInPicture()` (it needs a user gesture) and click the page once with the browser tool; the small
-  PiP window must then stay open. Overlays (`GK.check`) are only visible in screenshots while the pane is shown.
-- YouTube resumes playback by itself when the page becomes visible again; every seek pauses first and checks where it
-  landed, and waits until two grabs 80 ms apart agree (the decoder shows an intermediate frame first).
-- One JS call must return within 45 s; `run`/`auto`/`scan` stop themselves after ~25 s and continue on the next call.
-- `GK.setK(k)` / `mergeCams(..., {solveK:true})` fit one lens-distortion constant per match (pixel radius grows by
-  k·(r/1000)²). Left at 0 for this match: the wide frames' misfits were wrong line matches, not distortion.
+`node --test tests/video-core.test.mjs` (maths, seconds). End to end (about 3 minutes, needs ffmpeg + Playwright):
+`node scripts/video-replay/bundle.mjs && node scripts/video-replay/synth/make.mjs /tmp/synth && node scripts/video-replay/synth/run.mjs /tmp/synth`
+— shots, camera position and per-frame pose, cast, tracking, ball and spec checked against the known answer
+(24 Oct: camera 0.15 m, frames ≤ 2.4 px, players 0.21 m mean, ball ≤ 0.73 m, height ≤ 0.02 m).
 
-## Limits (as of 24 Oct)
+## Limits
 
-- Works on the live main-camera footage; wide shots are solved as well once the wrong line matches are dropped,
-  but frames in the middle of a fast pan still grade C (motion blur, rolling shutter).
-- Replays from other cameras (behind the goal, close-ups) are not measurable: those seconds stay `lost` and the
-  move is interpolated across them, which the goal's summary says.
-- Accuracy for accepted frames: about ±1 m in the box, ±2 m further out. A goal whose frames are mostly grade C is
-  marked low confidence and the app says so.
-- `toolkit-v1.js` is the previous version (manual seed + homography tracking); `examples/g11.json` was made with it.
+Accuracy about ±1 m in the box, ±2 m further out on live wide frames. Shirt colours are classes (red, blue, yellow…):
+two teams in similar colours need care when naming the cast. Lens distortion is not modelled (K = 0).
