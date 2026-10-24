@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Every step of one goal replay, as the app draws it, in ONE image: the check before a goal is published
 // (gate 3 in scripts/video-replay/README.md). Needs the app running (npm run build && npx next start -p 3200).
-//   node scripts/video-replay/review-grid.mjs --opponent "Kasetsart FC" --goal 81 [--out review-81.png] [--base http://127.0.0.1:3200] [--cols 3]
+//   node scripts/video-replay/review-grid.mjs --opponent "Kasetsart FC" --goal 81 [--nth 0] [--out review-81.png] [--base http://127.0.0.1:3200] [--cols 3]
 // --goal is the minute as listed (e.g. 81, 90+2); drafts are included (?drafts=1).
 import {createRequire} from 'node:module';
 // playwright is not a project dependency: install it where you run this (npm i -g playwright); require honours NODE_PATH, import does not
@@ -17,7 +17,8 @@ const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.me
 await p.goto(`${base}/?drafts=1&opponent=${encodeURIComponent(opp)}&reportTab=goals#opposition`);
 await p.waitForSelector('.gr-list button',{timeout:20000});
 const items=await p.$$('.gr-list button');let hit=null;
-for(const c of items){const t=((await c.textContent())||'').trim();if(t.startsWith(minute+'′')){hit=c;break}}
+// two goals in the same minute (90+5′ home and away): --nth 1 takes the second in the list
+let nth=+arg('nth',0);for(const c of items){const t=((await c.textContent())||'').trim();if(t.startsWith(minute+'′')&&nth--===0){hit=c;break}}
 if(!hit){console.error(`goal ${minute} not in the list`);await b.close();process.exit(1)}
 await hit.click();await p.waitForTimeout(800);
 await p.click('button[aria-label="หยุด"], button[aria-label="Pause"]').catch(()=>{});

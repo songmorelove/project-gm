@@ -333,6 +333,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (late) — **90+5′ (Tero) re-measured with v3.2: byline cross, diving header at the far side.** This live
+  picture comes from the second camera, level with the left-hand penalty area (the same one as the 81′ replay),
+  3:51.3–3:55.4: #77 down the near touchline to the byline with #26 chasing, high cross (≈3:52.7, about 4 m up),
+  #9 dives at the far corner of the six-yard box (≈3:54.5) and heads back across the keeper. The close replay's
+  shooter is #77 (the cross), matching the official scorer #9. `review-grid.mjs --nth` picks the second goal of a
+  minute (90+5′ home and away).
 - 25 Oct (late) — **90+3′ re-measured with v3.2: #9 round the keeper.** Live wide shot 3:14.4–3:17.45: straight from
   the restart after 90+2′, #9 runs onto the ball on the far side of the box, takes it round the keeper who has come
   out, and rolls it into the empty net from about 6 m. The restart-to-box part (3:10–3:14) has too few lines for a
