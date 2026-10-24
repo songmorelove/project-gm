@@ -333,6 +333,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (night) — **Goal-replay toolkit v4 is now the main project (Film): 95 % on every part.** Plan and the gap
+  table in `scripts/video-replay/README.md` ("v4 plan"). First piece done: `score.mjs` (count, position, movement, ball,
+  start coverage against hand-checked truth frames; the weakest part is the score) with tests. Open decision for
+  Film: running a learned person/pose detector (onnxruntime-web + an open pose model) inside the YouTube page.
 - 25 Oct (night) — **Re-check of all eight goals (Film asked for a % per goal).** Every goal's stored 3D positions
   were projected back onto its own video frames (start, middle and end) with the solved cameras, and the labels
   compared with the players and ball in the picture. One error found and fixed: in 90+5′ (Tero) #9, a teammate and a

@@ -66,3 +66,26 @@ window open (a hidden page presents no frames; the toolkit refuses identical fra
 
 Accuracy about ±1 m in the box, ±2 m further out on live wide frames. Shirt colours are classes (red, blue, yellow…):
 two teams in similar colours need care when naming the cast. Lens distortion is not modelled (K = 0).
+
+## v4 plan — 95 % on every part (main project from 25 Oct)
+
+Film's target: from the first live, full-speed frame after the cut to the goal, the replay must match the video at
+95 % or better in **people count, standing positions and movement** (and ball). "95 %" is measured, not judged:
+`score.mjs` compares a published goal with hand-checked truth frames (see its header); the score of a goal is its
+weakest part, so 95 means count, position (≤ 1 m in the box, ≤ 1.5 m outside), movement (≤ 1 m per step), ball and
+start coverage are each ≥ 95. Truth is clicked on the raw frames every 0.5 s, every visible player, without the
+replay overlay, and is kept in `truth/`. Baseline: the eight Kasetsart goals scored with v3 (estimated 69–87 %).
+
+Where v3 loses points and what v4 changes:
+
+| Gap (v3) | v4 |
+|---|---|
+| Players found by shirt colour: crowds, floodlit kits, keeper in front of the white net, shadows → hand placement | A learned person/pose detector (YOLOv8-pose class, tiled at 640 px so far players are ≥ 40 px) run in the page; feet = ankle keypoints, not blob bottoms |
+| Camera only where pitch lines show: moves start late (26′ sponsor frame, 45′ centre circle, 90+3′ restart) | Camera carried frame to frame by background motion (stands, boards) between line fits; sponsor inset detected and undone |
+| Every 0.3 s, straight lines between | Every frame (25/s) tracked, then smoothed with a constant-velocity filter; joints in occlusion from both sides |
+| Identities by hand keys | Tracker with appearance + motion (ByteTrack-style); shirt numbers read on close frames; replay shots linked to live ones |
+| Ball by hand marks | Ball detector on tiles + flight model (ground roll / parabola) fitted to the detections; height from the flight |
+| Far side ±3 m | Lens distortion and camera position re-solved per match from many frames; far-side players from the pose (body height) |
+
+Order: score + truth for two goals (11′ easy, 90+5′ away hard) → detector → frame-to-frame camera → tracker →
+ball → re-run all eight → publish only goals at ≥ 95 on every part; anything below stays a draft with its score.
