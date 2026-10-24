@@ -279,7 +279,9 @@ GK.cam=async(id,{C0}={})=>{const sh=S.shots.find(s=>s.id===id);if(!sh)return `no
  const J=S.job;
  if(J.phase==='anchor'){// anchor frame: try known cameras on a few frames, else solve the position from posts
   for(const t of J.times.filter((_,i)=>i%Math.max(1,J.times.length>>2)===0)){if(!left())break;await _.img(t);
-   for(let ci=0;ci<S.cams.length;ci++){const r=_.globalFit(S.cams[ci]);if(r&&r.rms<4&&r.cov>0.33){J.anchor={t,ci,q:r.q};break}}
+   // every known camera is tried and the best fit wins: a replay camera can pass the bar on a midfield frame too
+   let best=null;for(let ci=0;ci<S.cams.length;ci++){const r=_.globalFit(S.cams[ci]);if(r&&r.rms<4&&r.cov>0.33&&(!best||r.rms/r.cov<best.s))best={s:r.rms/r.cov,t,ci,q:r.q}}
+   if(best)J.anchor={t:best.t,ci:best.ci,q:best.q};
    if(J.anchor)break;
    const p=_.solveFromPosts(t,[C0||[52,80,12],[88,77,7],[59,73,6],[35,78,8],[52,60,20]]);
    if(p&&p.rms<4){const ci=S.cams.findIndex(C=>Math.hypot(C[0]-p.C[0],C[1]-p.C[1],C[2]-p.C[2])<3);const k=ci>=0?ci:S.cams.push(p.C.map(r2))-1;saveLib(S.cams);J.anchor={t,ci:k,q:p.q};break}}
@@ -307,7 +309,7 @@ GK.cam=async(id,{C0}={})=>{const sh=S.shots.find(s=>s.id===id);if(!sh)return `no
    for(const t of pick){await _.img(t);const q=S.frames[t].q,obs=_.observeAll(camera(S.cams[ci],q),{band:20,wide:40});if(obs.length>=10)fr.push({obs,q0:q,t})}
    if(fr.length>=3){const r=solveCameraPosition(fr,S.cams[ci]),moved=Math.hypot(...r.C.map((v,i)=>v-S.cams[ci][i]));J.refined=(J.refined||0)+1;
     J.log=(J.log||[]).concat(`refine ${J.refined}: moved ${r1(moved)} m rms ${r2(r.rms)}`);
-    if(moved>0.3){S.cams[ci]=r.C.map(r2);saveLib(S.cams);
+    if(moved>0.3&&r.rms<5){/* a poor joint solve (rms ≥ 5 px) is the wrong camera, never a correction */S.cams[ci]=r.C.map(r2);saveLib(S.cams);
      // frames of OTHER shots fitted with this camera's old position are now stale: refit them in place
      for(const [t,f] of Object.entries(S.frames)){if(f.ci!==ci||f.shot===id)continue;await _.img(+t);const rr=_.fitHere(S.cams[ci],f.q,{band:20});
       if(rr){const cov=_.coverage(camera(S.cams[ci],rr.q));S.frames[t]={...f,q:rr.q.map(v=>+v.toFixed(5)),rms:r2(rr.rms),groups:rr.groups,cov:r2(cov),grade:grade(rr,cov)}}else S.frames[t]={...f,grade:'C'}}const k=fr.findIndex(f=>f.t===J.anchor.t);J.anchor.q=k>=0?r.qs[k]:r.qs[0];if(k<0)J.anchor.t=fr[0].t;

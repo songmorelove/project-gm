@@ -333,6 +333,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (late) — **45′ re-measured with v3.2: a rebound, not a cross.** Live wide shot 1:28.2–1:32.7 (clock
+  44:30–44:34): #77 carries down the right and shoots from the edge of the box (1:30.6), the keeper parries (≈1:31.3),
+  #70 hits the rebound first time from about 9 m (1:32.1), in at about 1 m high. The turnover in the centre circle
+  (1:24.5) has too few lines for a camera fit and is named in the summary only. Toolkit: `GK.cam` now takes the best
+  of the known cameras for the anchor (a replay camera had passed the bar on a midfield frame), and the refine step
+  no longer moves a library camera on a poor joint solve (rms ≥ 5 px).
 - 25 Oct (late) — **26′ re-measured with v3.2 from the live shot.** The v2 times (1:02.5–1:04) were the far-side
   replay; the live wide shot holds the whole goal at 0:52.8–0:56.4 (clock 25:37–25:41). Sequence: #70 carries down
   the right channel with #17 chasing, reaches the byline about 13 m from the near post and cuts back low (0:54.4);
