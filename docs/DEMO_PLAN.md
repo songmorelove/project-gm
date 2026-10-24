@@ -333,6 +333,17 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (morning) — **Film's decision: no 3D replay on the site; goals are shown as the video itself.** Opposition
+  Report › "Goal videos" (`app/goal-videos.tsx`, replaces "Goals 3D" in the tab bar): the opponent's goals scored and
+  conceded, each with scorer and assist (names from the official line-up), situation (open play / corner / free kick /
+  penalty / throw-in / own goal), pattern and finish; a click moves the embedded official highlight video
+  (youtube-nocookie, `postMessage` seek — checked on the hosted domain) to the start of that move, with "Goal" and
+  "Replay" jumps; counts per situation head both lists. Data: `data/goal-videos/<match>.json` (scorer, minute, score
+  order from the official report; assist, situation, pattern, finish and clip times read by eye from the video,
+  unknown left empty with the reason) and `tests/goal-videos.test.mjs` (agrees with the official goals, assists are
+  team-mates in that line-up). Kasetsart 5–3: assists #54 (11′), #70 (26′), #28 corner (90+2′), #77 (90+5′); none on
+  the 45′ rebound, the 90+5′ scramble, the 81′ corner (taker not readable) and 90+3′ (pass not seen). The 3D component,
+  the reconstructions and the toolkit stay in the repo, unused on coach screens.
 - 25 Oct (late) — **11′ at count 95.6 / position 89.7 / movement 84.4 / ball 85.7 (operator-assisted; finder alone
   57.1) / start 100.** Operator ball marks (`GK.ballAt`, `GK.ballOff`). What is left, measured: 6 of the 14 position
   misses and 8 of the 19 movement misses are one man (the white-and-red shirt, #8 in the truth) who is hidden behind

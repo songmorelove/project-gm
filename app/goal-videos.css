@@ -1,0 +1,50 @@
+/* Opposition Report › Goal videos. One screen on a laptop: goal list | video with the goal card under it. */
+.gv{display:grid;grid-template-columns:270px minmax(0,1fr);gap:10px;height:100%;min-height:0}
+.gv-list,.gv-card{background:var(--gm-surface,#fff);border:1px solid var(--gm-line,#dbe3ec);border-radius:12px}
+.gv-list{display:flex;flex-direction:column;min-height:0;overflow:auto}
+.gm-product-shell .gv-list h3{margin:0;padding:9px 12px 6px;font-size:11.5px!important;color:var(--gm-muted);font-weight:650;display:flex;flex-direction:column;gap:5px}
+.gv-list h3:not(:first-child){border-top:1px solid var(--gm-line,#dbe3ec);margin-top:4px}
+.gv-mix{display:flex;flex-wrap:wrap;gap:4px}
+.gv i[data-s]{font-style:normal;font-size:10.5px;font-weight:650;border-radius:999px;padding:1px 7px;white-space:nowrap;background:#e0f2fe;color:#075985}
+.gv i[data-s=corner],.gv i[data-s=free-kick],.gv i[data-s=throw-in]{background:#fef3c7;color:#92400e}
+.gv i[data-s=penalty]{background:#ede9fe;color:#5b21b6}
+.gv i[data-s=own-goal]{background:#f1f5f9;color:#334155}
+.gm-product-shell .gv-list button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;min-height:0!important;padding:7px 12px!important;border:0!important;border-top:1px solid var(--gm-line,#eef2f6)!important;border-radius:0!important;background:none!important;text-align:left;font-size:12.5px!important;color:var(--gm-text);cursor:pointer}
+.gm-product-shell .gv-list button:hover{background:var(--gm-raised,#f8fafc)!important}
+.gm-product-shell .gv-list button[aria-pressed=true]{background:#fdf2f4!important;box-shadow:inset 3px 0 #B5122F}
+.gv-list button b{font-variant-numeric:tabular-nums;font-size:13px}
+.gv-list button span{min-width:0;display:flex;flex-direction:column}
+.gv-list button strong{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gv-list button small{font-size:10.5px;color:var(--gm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gv-main{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.gv-player{position:relative;flex:1 1 auto;min-height:220px;background:#0b1620;border-radius:12px;overflow:hidden}
+.gv-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gv-card{padding:10px 14px;display:flex;flex-direction:column;gap:8px;flex:0 0 auto}
+.gv-head{display:flex;align-items:center;gap:12px}
+.gv-min{font-size:22px;font-weight:800;color:#B5122F;font-variant-numeric:tabular-nums;min-width:58px}
+.gv-head>div{display:flex;flex-direction:column;min-width:0;flex:1}
+.gv-head strong{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gv-head small{font-size:11.5px;color:var(--gm-muted)}
+.gv-tag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;background:#fee2e2;color:#991b1b}
+.gv-tag[data-for]{background:#dcfce7;color:#166534}
+.gv-nav{display:flex;gap:4px}
+.gm-product-shell .gv-nav button,.gm-product-shell .gv-jump button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:30px!important;border-radius:8px!important;border:1px solid var(--gm-line,#dbe3ec)!important;background:var(--gm-surface,#fff)!important;color:var(--gm-text);font-size:12px!important;cursor:pointer}
+.gm-product-shell .gv-nav button{width:30px;padding:0!important}
+.gv-nav button:disabled{opacity:.35;cursor:default}
+.gv-jump{display:flex;flex-wrap:wrap;gap:6px}
+.gm-product-shell .gv-jump button{padding:0 12px!important;font-weight:600}
+.gm-product-shell .gv-jump button:first-child{background:#193047!important;border-color:#193047!important;color:#fff}
+.gv-jump em{font-style:normal;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
+.gv-facts{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.gv-facts div{background:var(--gm-raised,#f1f5f9);border-radius:8px;padding:6px 9px;min-width:0}
+.gv-facts dt{font-size:10.5px;color:var(--gm-muted)}
+.gv-facts dd{margin:0;font-weight:650;font-size:12.5px;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.gv-facts dd small{font-weight:400;font-size:10.5px;color:var(--gm-muted);line-height:1.35}
+.gv-how{margin:0;font-size:12.5px;line-height:1.55}
+.gv-src{margin:0;font-size:10.5px;color:var(--gm-muted);border-top:1px solid var(--gm-line,#eef2f6);padding-top:6px;line-height:1.45}
+.gv-src a{display:inline-flex;align-items:center;gap:3px;font-weight:600}
+.gv-empty p{color:var(--gm-muted)}
+@media(max-width:1100px){.gv{grid-template-columns:230px minmax(0,1fr)}.gv-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.gv{display:flex;flex-direction:column-reverse;height:auto}.gv-player{flex:none;aspect-ratio:16/9;min-height:0}.gv-list{max-height:none;overflow:visible}}
+/* Fills the report area on laptops. */
+@media (min-width:761px) and (min-height:480px){.gm-product-shell .or-page>.or-content:has(>.gv){overflow:hidden!important;display:flex!important;flex-direction:column}.gm-product-shell .or-content>.gv{flex:1 1 auto}}
