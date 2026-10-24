@@ -88,6 +88,22 @@ addEventListener('message',async e=>{if(!ALLOWED.includes(e.origin))return;paren
   try{const r=await detect(m);log(`ready · ${ep} · last ${r.people.length} people in ${r.ms} ms`);post(r)}catch(err){post({type:'det',id:m.id,error:String(err.message||err)})}}});
 // tell the embedding page this frame is alive (no data, only that it loaded)
 try{if(parent!==window)parent.postMessage({type:'hello'},'*')}catch{}
+// Second route, when the browser does not run this page inside the YouTube page: a direct WebRTC data channel
+// between the two tabs on the same computer. The agent passes the two small connection descriptions (offer/answer)
+// between the tabs; frames then go as JPEG in 60 KB pieces, detections come back as JSON. Nothing leaves the machine.
+const gathered=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')r()});setTimeout(r,4000)});
+window.gkAnswer=async offer=>{const pc=new RTCPeerConnection();window.__pc=pc;
+ pc.ondatachannel=e=>{const ch=e.channel;let parts=[],head=null;
+  ch.onmessage=async ev=>{if(typeof ev.data==='string'){const m=JSON.parse(ev.data);
+    if(m.type==='ping')return ch.send(JSON.stringify({type:status==='ready'?'ready':'status',status,ep,inputType}));
+    if(m.type==='frame'){head=m;parts=[];return}
+    if(m.type==='end'&&head){const blob=new Blob(parts,{type:head.mime});parts=[];const h=head;head=null;
+     if(status!=='ready')return ch.send(JSON.stringify({type:'det',id:h.id,error:'not ready: '+status}));
+     try{const bitmap=await createImageBitmap(blob);const r=await detect({...h,bitmap});log(`ready · ${ep} · last ${r.people.length} people in ${r.ms} ms`);ch.send(JSON.stringify(r))}catch(err){ch.send(JSON.stringify({type:'det',id:h.id,error:String(err.message||err)}))}}
+    return}
+   parts.push(ev.data)}};
+ await pc.setRemoteDescription(JSON.parse(offer));await pc.setLocalDescription(await pc.createAnswer());await gathered(pc);
+ return JSON.stringify(pc.localDescription)};
 load().catch(err=>{status='error: '+err.message;log(status);post({type:'status',status})});
 })();
 </script>
