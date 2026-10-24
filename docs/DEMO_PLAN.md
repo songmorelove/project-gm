@@ -333,6 +333,17 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 24–25 Oct (night) — **Toolkit v3.2; 11′ re-measured with it (Film approved, replaces v1).** On real footage the
+  camera walk drifted 80–140 px onto the wrong lines: it now snaps to the goal posts whenever both are seen and
+  re-walks the shot from the first corrected frame. Feet were found at the knees when a runner's legs were apart
+  (players placed metres too far): fixed. Shirt histograms weigh hue (floodlights wash blue to grey); each man is
+  matched on his own look, shapes wider than one man or unreadable kits only near the prediction, the referee never.
+  New review tools: `GK.roster` (one crop per named man per frame — swaps show at once), `GK.swap/drop/uncast`,
+  cast keys (a man named on several frames), `GK.check(page,n)`, `GK.ball(null,page,n)` with candidates over the
+  pitch only. 11′ v3: 14 steps (0.3 s, v1 had 8), #7 added, pass 22.6 m / shot 15.5 m as before, every gate passed
+  (spec `scripts/video-replay/examples/g11-v3.json`). Known limits: far-side players in front of the red boards are
+  3–4 m off in depth (corrected from ball sightings where it matters); the diving keeper in front of the white net
+  is not detected. Next: 81′, then the other Kasetsart goals.
 - 24 Oct (night) — **Film rejected 26′/45′/81′ again; they are drafts now.** Compared step by step with 11′ in the
   app: the goal-line frame was appended after the celebration (replay jumped back in time; fixed), the ball was
   marked in 2–3 frames and held still in between, 16–21 "players" incl. mis-detections, players jumping between
