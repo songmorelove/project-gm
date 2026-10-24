@@ -44,7 +44,12 @@ const frames=times.map((t,i)=>{const r=exp.records[t];const fr={t:i,video:t,ball
 frames.forEach((f,i)=>{if(f.ball)return;const a=frames.slice(0,i).reverse().find(x=>x.ball),b=frames.slice(i+1).find(x=>x.ball);
  f.ball=a&&b?[+(a.ball[0]+(b.ball[0]-a.ball[0])*(f.video-a.video)/(b.video-a.video)).toFixed(1),+(a.ball[1]+(b.ball[1]-a.ball[1])*(f.video-a.video)/(b.video-a.video)).toFixed(1)]:(a??b)?.ball??null});
 if(frames.some(f=>!f.ball))throw new Error('No ball position in any frame: mark the ball (GK.mark) in at least one frame');
-if(spec.goalLine){const last=frames[frames.length-1];frames.push({...JSON.parse(JSON.stringify(last)),t:frames.length,video:spec.goalLineAt??+(last.video+0.3).toFixed(1),ball:M(spec.goalLine),shot:true})}
+// The goal-line crossing ends the move: it is inserted in time order (copying the players of the frame before it)
+// and every later frame (celebration, follow-through) is dropped, so the replay never jumps back in time.
+if(spec.goalLine){const tg=spec.goalLineAt??+(frames[frames.length-1].video+0.3).toFixed(1);
+ const keep=frames.filter(f=>f.video<tg);if(!keep.length)throw new Error('goalLineAt is before the first frame');
+ const prev=keep[keep.length-1];keep.push({...JSON.parse(JSON.stringify(prev)),video:tg,ball:M(spec.goalLine),shot:true});
+ keep.forEach((f,i)=>f.t=i);frames.length=0;frames.push(...keep)}
 else frames[frames.length-1].shot=true;
 // Every frame must list the same players (the viewer interpolates by id).
 const ids=new Set(frames.flatMap(f=>[...f.attack,...f.defend].map(p=>p.id)));
