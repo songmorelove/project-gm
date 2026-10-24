@@ -87,9 +87,9 @@ export function solveCameraPosition(frames,C0,{W=1920,H=1080,K=0}={}){const n=fr
 export const plausible=q=>q[2]>FIT.zoom[0]&&q[2]<FIT.zoom[1]&&q[1]>FIT.tilt[0]&&q[1]<FIT.tilt[1]&&Math.abs(q[3])<FIT.roll;
 
 // ---- tracking the chosen players ---------------------------------------------------------------------------------
-export const TRACK={maxSpeed:9.5,noise:0.8,missWiden:1.5,unknownKit:1,unknownGate:2,look:1.5,lookMax:1.3,lookAfterMiss:0.9};
+export const TRACK={maxSpeed:9.5,noise:0.8,missWiden:1.5,unknownKit:1,unknownGate:2,look:1.5,lookMax:1.6,lookAfterMiss:1.3};
 const histL1=(a,b)=>a.reduce((s,v,i)=>s+Math.abs(v-(b[i]||0)),0);
-// each man is also matched on his own look: his shirt histogram against the shape's, 1.5 m of cost per unit of
+// each man is also matched on his own look: his shirt histogram (the nearest of those seen at his keys) against the shape's, 1.5 m of cost per unit of
 // difference (0 same … 2 nothing in common), so a red defender beside a blue forward does not take his track;
 // a shape that looks clearly unlike him is never his, and after a miss (where the search widens) only a close look
 // a man whose shirt reads as neither team (in front of a hoarding of his own colour…) is matched only close to
@@ -113,7 +113,7 @@ export function trackCast(cast,det,times){const names=Object.keys(cast),near=(a,
    const D=(det[t]||[]).map((d,i)=>({...d,i})),pairs=[];
    for(const n of live){const s=st[n],dt=Math.abs(t-s.t),pred=[s.P[0]+s.v[0]*(t-s.t),s.P[1]+s.v[1]*(t-s.t)];
     const gate=TRACK.maxSpeed*dt+2*TRACK.noise+s.miss*TRACK.missWiden;
-    for(const d of D){if(cast[n].kit&&d.kit&&d.kit!==cast[n].kit)continue;const e=near(pred,d.P);if(e<=gate&&near(s.P,d.P)<=gate&&(d.kit||e<=TRACK.unknownGate)){const lk=cast[n].f&&d.f?histL1(cast[n].f,d.f):0;if(lk>(s.miss?TRACK.lookAfterMiss:TRACK.lookMax))continue;
+    for(const d of D){if(cast[n].kit&&d.kit&&d.kit!==cast[n].kit)continue;const e=near(pred,d.P);if(e<=gate&&near(s.P,d.P)<=gate&&(d.kit||e<=TRACK.unknownGate)){const looks=[cast[n].f,...(cast[n].keys||[]).map(k=>k.f)].filter(Boolean),lk=d.f&&looks.length?Math.min(...looks.map(f=>histL1(f,d.f))):0;if(lk>(s.miss?TRACK.lookAfterMiss:TRACK.lookMax))continue;
      pairs.push({n,d,e:e+(d.kit?0:TRACK.unknownKit)+TRACK.look*lk})}}}
    pairs.sort((a,b)=>a.e-b.e);const usedN=new Set(),usedD=new Set();
    for(const {n,d} of pairs){if(usedN.has(n)||usedD.has(d.i))continue;usedN.add(n);usedD.add(d.i);const s=st[n],dt=t-s.t;

@@ -18,7 +18,7 @@
 //   GK.spec({...})            the spec for build-goal.mjs (one copy out of the page)
 //   GK.state()                where the goal stands and what to do next
 (()=>{
-const W=1920,HH=1080,VERSION='3.1.0';
+const W=1920,HH=1080,VERSION='3.2.0';
 const _={};                      // internals, replaceable one at a time while developing: GK._.fitShot = …
 const vid=()=>document.querySelector('video'),videoId=()=>new URLSearchParams(location.search).get('v')||location.pathname;
 const tick=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0)});
@@ -182,7 +182,7 @@ function ballCands(players=[],pr=null){const m=_.mask(),step=2,Wd=W/step,Hd=HH/s
    for(const q of [p-1,p+1,p-Wd,p+Wd]){if(q<0||q>=Wd*Hd||seen[q])continue;const qx=q%Wd,qy=(q-qx)/Wd,jj=(qy*step*W+qx*step)*4;if(D[jj]>175&&D[jj+1]>175&&D[jj+2]>165){seen[q]=1;st.push(q)}}if(n>80)break}
   if(n<2||n>60)continue;const bw=x1-x0+1,bh=y1-y0+1;if(bw>18||bh>18||bw/bh>2.5||bh/bw>2.5)continue;const u=Math.round(sx/n)*step,w=Math.round(sy/n)*step;
   if(hit(m,u,w)&&n>6)continue;if(inPlayer(u,w))continue;let fit=1;
-  if(pr){const P=pr.inv(u,w+bh),[,,z]=pr(P[0],P[1],0.11);if(z>0){const r=0.11*pr.q[2]/z,exp=Math.max(1,Math.PI*r*r/4);fit=n/exp;if(fit<0.25||fit>4)continue}}
+  if(pr){const P=pr.inv(u,w+bh);/* a ball below the stand's edge but not over the pitch is a light in the stand, a sign */if(!(P[0]>-3&&P[0]<108&&P[1]>-3&&P[1]<71))continue;const [,,z]=pr(P[0],P[1],0.11);if(z>0){const r=0.11*pr.q[2]/z,exp=Math.max(1,Math.PI*r*r/4);fit=n/exp;if(fit<0.25||fit>4)continue}}
   out.push({px:[u,w+bh],n,fit:r2(fit)})}
  return out.sort((a,b)=>Math.abs(Math.log(a.fit))-Math.abs(Math.log(b.fit)))}
 // ---- drawing: one picture fills the page (screenshot it), cleared by GK.clear() ------------------------------------
@@ -329,7 +329,7 @@ GK.cast=async(t,names)=>{const d=await _.detect(t);
   return d.map(b=>`${b.n} ${b.P?b.P.join(','):'?'}`)}
  for(const [n,name] of Object.entries(names)){const b=d.find(x=>x.n===+n);if(!b)return `no blob ${n}`;const side=name==='gk'||name[0]==='D'?'defend':'attack',no=/^[AD](\d+)$/.exec(name)?.[1];
   const old=S.cast[name];if(old&&old.t!==t){/* named again on another frame: a key the tracker restarts from */
-   old.keys=(old.keys||[{t:old.t,P:old.P}]).filter(k=>k.t!==t).concat({t,P:b.P}).sort((a,c)=>a.t-c.t);continue}
+   old.keys=(old.keys||[{t:old.t,P:old.P}]).filter(k=>k.t!==t).concat({t,P:b.P,f:b.f}).sort((a,c)=>a.t-c.t);continue}
   S.cast[name]={t,P:b.P,rgb:b.rgb,f:b.f,side,no:no?+no:null,gk:name==='gk'}}
  S.tracks={};save();return Object.entries(S.cast).map(([k,c])=>`${k} ${c.side}${c.no?' #'+c.no:''} ${c.P.join(',')}${c.keys?' keys '+c.keys.map(x=>x.t).join(','):''}`)};
 GK.uncast=name=>{delete S.cast[name];delete S.tracks[name];save();return Object.keys(S.cast)};
@@ -357,12 +357,12 @@ const ballNow=()=>{const touches=S.touches.map(x=>({t:x.t,P:touchAt(x),z:x.who==
  for(const [t,f] of Object.entries(S.air||{}))if(p[t])p[t]={P:f.P,z:f.z,src:'seen-air'};return p};
 // Ball sheet: a crop around where the ball should be in each frame, candidates numbered. Answer with
 // GK.ball({t: n (a candidate), t:[u,w] (frame pixels of the ball's bottom), t:'-' (not visible / in the air)}).
-GK.ball=async(ans,page=0)=>{const ts=ftimes(),path=ballNow();
- if(!ans){const pick=ts.slice(page*12,page*12+12),tiles=[];S.bc={};
+GK.ball=async(ans,page=0,n=4)=>{const ts=ftimes(),path=ballNow();
+ if(!ans){const pick=ts.slice(page*n,page*n+n),tiles=[];S.bc=S.bc||{};
   for(const t of pick){await _.img(t);const pr=projAt(t),bp=path[t],c0=bp?pr(bp.P[0],bp.P[1],bp.z):[W/2,HH*0.7];const cr=[Math.max(0,Math.min(W-640,c0[0]-320)),Math.max(0,Math.min(HH-360,c0[1]-200)),640,360];
    const cands=_.ballCands(S.det[t]||[],pr).filter(c=>c.px[0]>=cr[0]&&c.px[0]<cr[0]+cr[2]&&c.px[1]>=cr[1]&&c.px[1]<cr[1]+cr[3]).slice(0,9);S.bc[t]=cands.map(c=>c.px);
    tiles.push({t,crop:cr,draw:(x,P)=>{cands.forEach((c,i)=>{const p=P(...c.px);ring(x,p,9,'#ff0');tag(x,[p[0],p[1]-12],String(i+1),'#ff0',20)});if(bp){const p=P(...c0);ring(x,p,16,'#0ff')}}})}
-  save();await _.sheet(tiles,`ball page ${page} (cyan = expected)`);return {frames:pick.length,more:ts.length>(page+1)*12,answer:'GK.ball({t:n | [u,w] | "-"})'}}
+  save();await _.sheet(tiles,`ball page ${page} (cyan = expected)`);return {frames:pick.length,more:ts.length>(page+1)*n,answer:'GK.ball({t:n | [u,w] | "-"})'}}
  for(const [ts2,a] of Object.entries(ans)){const t=+ts2,pr=projAt(t);if(!pr)continue;if(a==='-'){delete S.seen[t];continue}
   const px=Array.isArray(a)?a:S.bc?.[t]?.[a-1];if(!px)return `no candidate ${a} at ${t}`;
   // a ball in the air between two touches lies on the flight plane, not on the grass
