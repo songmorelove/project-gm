@@ -83,6 +83,17 @@ export function solveCameraPosition(frames,C0,{W=1920,H=1080,K=0}={}){const n=fr
  const res=p=>{const C=p.slice(0,3),out=[];for(let i=0;i<n;i++){const pr=camera(C,p.slice(3+4*i,7+4*i),{W,H,K});for(const x of residuals(frames[i].obs,pr))out.push(x)}return out};
  const r=lm(p0,res,{iters:200,step:j=>j<3?1e-4:(j-3)%4===2?1e-3:1e-6});
  return {C:r.p.slice(0,3),qs:frames.map((_,i)=>r.p.slice(3+4*i,7+4*i)),rms:r.rms}}
+/** Lens distortion that scales with the zoom: k1 is the radial term in units of the focal length (r/f)², so one value
+ *  serves every zoom of a broadcast lens; camera() takes K in (r/1000)² → K = k1·10⁶/f². */
+export const kOf=(k1,f)=>k1?k1*1e6/(f*f):0;
+/** solveCameraPosition with the lens: camera position, one k1 for the shot and every frame's pose, solved together.
+ *  A camera position that is right but a lens left at k1 = 0 bends the lines at the picture's edges by several pixels
+ *  (the v3 rms of 5–9 px on wide frames). @returns {C, k1, qs, rms} */
+export function solveCameraLens(frames,C0,{W=1920,H=1080,k1=0}={}){const n=frames.length;
+ const p0=[...C0,k1,...frames.flatMap(f=>f.q0.length===3?[...f.q0,0]:f.q0)];
+ const res=p=>{const C=p.slice(0,3),k=p[3],out=[];for(let i=0;i<n;i++){const q=p.slice(4+4*i,8+4*i),pr=camera(C,q,{W,H,K:kOf(k,q[2])});for(const x of residuals(frames[i].obs,pr))out.push(x)}return out};
+ const r=lm(p0,res,{iters:300,step:j=>j<3?1e-4:j===3?1e-5:(j-4)%4===2?1e-3:1e-6});
+ return {C:r.p.slice(0,3),k1:r.p[3],qs:frames.map((_,i)=>r.p.slice(4+4*i,8+4*i)),rms:r.rms}}
 /** a camera whose recorded pose gives a sane picture: the pitch is in front of it and below the horizon */
 export const plausible=q=>q[2]>FIT.zoom[0]&&q[2]<FIT.zoom[1]&&q[1]>FIT.tilt[0]&&q[1]<FIT.tilt[1]&&Math.abs(q[3])<FIT.roll;
 
@@ -155,3 +166,54 @@ export function ballPath(times,touches,ground={}){const out={},T=[...touches].so
 export function ballOnFlight(proj,u,w,a,b){const {o,d}=proj.ray(u,w),e=[b[0]-a[0],b[1]-a[1]],nx=-e[1],ny=e[0];
  const den=d[0]*nx+d[1]*ny;if(Math.abs(den)<1e-6)return null;const k=((a[0]-o[0])*nx+(a[1]-o[1])*ny)/den;if(k<=0)return null;
  const P=[o[0]+k*d[0],o[1]+k*d[1]],z=o[2]+k*d[2],L2=e[0]*e[0]+e[1]*e[1],s=((P[0]-a[0])*e[0]+(P[1]-a[1])*e[1])/L2;return {P,z,s}}
+
+// ---- v4: people tracker over detector output ------------------------------------------------------------------
+/** Tracks people through frames from the pose detector's feet points (pitch metres) and shirt colours.
+ *  dets: { t: [{P:[x,y], s: score 0-1, rgb:[r,g,b]}] } · returns [{id, pts:{t:[x,y]}, rgb, s, n}]
+ *  Batch, both directions not needed at 10 frames/s: each frame is matched to the tracks' predicted positions
+ *  (constant velocity) by cost = metres + colour distance/60, nearest first, within a gate that widens with each
+ *  missed frame. Same-frame duplicates (two boxes on one man, ≤ 0.9 m, similar shirt) are merged first.
+ *  Low-score boxes (a far player at night scores 0.05–0.2) only continue tracks, as in ByteTrack; a run of them
+ *  becomes a track of its own when it holds together for tentLen frames with a median score ≥ tentScore. */
+export const PEOPLE={gate:1.6,speed:9.5,colour:60,newScore:0.45,lowScore:0.05,keepMiss:6,minLen:4,minScore:0.4,dup:0.9,tentLen:6,tentScore:0.12};
+const cdist=(a,b)=>a&&b?Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]):60;
+export function trackPeople(dets,opt={}){const o={...PEOPLE,...opt},ts=Object.keys(dets).map(Number).sort((a,b)=>a-b),tracks=[];let next=1;
+ for(const t of ts){let D=[...dets[t]].filter(d=>d.P).sort((a,b)=>b.s-a.s);
+  D=D.filter((d,i)=>!D.some((e,j)=>j<i&&Math.hypot(d.P[0]-e.P[0],d.P[1]-e.P[1])<o.dup&&cdist(d.rgb,e.rgb)<o.colour));
+  const live=tracks.filter(k=>k.miss<=o.keepMiss),cand=[];
+  for(const k of live){const dt=t-k.t,pred=[k.P[0]+k.v[0]*dt,k.P[1]+k.v[1]*dt],gate=o.gate+o.speed*dt*(k.miss?1:0.25)+0.3*k.miss;
+   D.forEach((d,j)=>{const e=Math.hypot(d.P[0]-pred[0],d.P[1]-pred[1]);if(e<=gate)cand.push({k,j,c:e+cdist(d.rgb,k.rgb)/o.colour})})}
+  cand.sort((a,b)=>a.c-b.c);const usedK=new Set(),usedD=new Set();
+  for(const {k,j} of cand){if(usedK.has(k)||usedD.has(j))continue;usedK.add(k);usedD.add(j);const d=D[j],dt=t-k.t;
+   const v=[(d.P[0]-k.P[0])/dt,(d.P[1]-k.P[1])/dt];k.v=[0.6*k.v[0]+0.4*v[0],0.6*k.v[1]+0.4*v[1]];k.P=d.P;k.t=t;k.miss=0;k.pts[t]=d.P;k.ss.push(d.s);
+   if(d.rgb){k.rgbs.push(d.rgb);k.rgb=k.rgb?k.rgb.map((c,i)=>0.8*c+0.2*d.rgb[i]):d.rgb}}
+  for(const k of live)if(!usedK.has(k))k.miss++;
+  D.forEach((d,j)=>{if(usedD.has(j)||d.s<o.lowScore)return;tracks.push({id:next++,P:d.P,v:[0,0],t,miss:0,pts:{[t]:d.P},ss:[d.s],rgbs:d.rgb?[d.rgb]:[],rgb:d.rgb,tent:d.s<o.newScore})})}
+ const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+ return tracks.filter(k=>k.tent?k.ss.length>=o.tentLen&&med(k.ss)>=o.tentScore:k.ss.length>=o.minLen&&(med(k.ss)>=o.minScore||Math.max(...k.ss)>=o.newScore)).map(k=>({id:k.id,pts:k.pts,n:k.ss.length,s:+med(k.ss).toFixed(2),
+  rgb:k.rgbs.length?[0,1,2].map(i=>Math.round(med(k.rgbs.map(c=>c[i])))):null}))}
+/** Groups tracks by shirt colour (k-means on the tracks' median colours, k groups, deterministic start from the
+ *  most different colours). Returns group index per track id and the group colours, for one look by the operator. */
+export function shirtGroups(tracks,k=3){const T=tracks.filter(t=>t.rgb);if(!T.length)return {of:{},centres:[]};
+ const cs=[T[0].rgb];while(cs.length<k&&cs.length<T.length){let best=null,bd=-1;for(const t of T){const d=Math.min(...cs.map(c=>cdist(c,t.rgb)));if(d>bd){bd=d;best=t.rgb}}cs.push(best)}
+ let of={};for(let it=0;it<20;it++){of={};for(const t of T){let bi=0,bd=1e9;cs.forEach((c,i)=>{const d=cdist(c,t.rgb);if(d<bd){bd=d;bi=i}});of[t.id]=bi}
+  cs.forEach((c,i)=>{const m=T.filter(t=>of[t.id]===i);if(m.length)cs[i]=[0,1,2].map(j=>m.reduce((s,t)=>s+t.rgb[j]*t.n,0)/m.reduce((s,t)=>s+t.n,0))})}
+ return {of,centres:cs.map(c=>c.map(Math.round))}}
+
+/** Joins track pieces of one man: piece B starts after piece A ends (gap ≤ maxGap s), close enough for the gap at
+ *  running speed (≤ speed·gap + 1.5 m) and with a similar shirt; nearest joins first. The tracker splits a man when the
+ *  detector loses him for more than keepMiss frames (behind another player, at the picture edge). */
+export function stitchTracks(tracks,{maxGap=1.2,speed=8,colour=70}={}){const T=tracks.map(k=>{const ts=Object.keys(k.pts).map(Number).sort((a,b)=>a-b);return {...k,pts:{...k.pts},t0:ts[0],t1:ts.at(-1)}});
+ for(;;){let best=null;for(const a of T)for(const b of T){if(a===b||b.t0<=a.t1)continue;const gap=b.t0-a.t1;if(gap>maxGap)continue;
+   const e=Math.hypot(b.pts[b.t0][0]-a.pts[a.t1][0],b.pts[b.t0][1]-a.pts[a.t1][1]);if(e>speed*gap+1.5)continue;const c=cdist(a.rgb,b.rgb);if(c>colour)continue;
+   const cost=e/(speed*gap+1.5)+c/colour+gap;if(!best||cost<best.cost)best={a,b,cost}}
+  if(!best)break;const {a,b}=best;Object.assign(a.pts,b.pts);a.t1=b.t1;a.n+=b.n;a.rgb=a.rgb&&b.rgb?a.rgb.map((v,i)=>Math.round((v*a.n+b.rgb[i]*b.n)/(a.n+b.n))):a.rgb||b.rgb;T.splice(T.indexOf(b),1)}
+ return T.map(({t0,t1,...k})=>k)}
+/** Smooths a camera's per-frame pose over time: a broadcast camera pans and zooms smoothly, so each frame's
+ *  pan/tilt/zoom/roll is replaced by a weighted local line fit over ±half frames (weights 1/rms², a frame that jumps
+ *  against its neighbours loses). frames: {t:{q,rms}} → {t:q} */
+export function smoothPoses(frames,{half=3}={}){const ts=Object.keys(frames).map(Number).sort((a,b)=>a-b),out={};
+ ts.forEach((t,i)=>{const nb=ts.slice(Math.max(0,i-half),i+half+1);const q=[0,1,2,3].map(j=>{let sw=0,st=0,sv=0,stt=0,stv=0;
+  for(const u of nb){const w=1/Math.max(1,frames[u].rms)**2,v=j===2?Math.log(frames[u].q[2]):frames[u].q[j]??0,x=u-t;sw+=w;st+=w*x;sv+=w*v;stt+=w*x*x;stv+=w*x*v}
+  const den=sw*stt-st*st,b=den>1e-12?(sw*stv-st*sv)/den:0,a=(sv-b*st)/sw;return j===2?Math.exp(a):a});out[t]=q});
+ return out}

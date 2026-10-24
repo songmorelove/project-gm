@@ -437,12 +437,52 @@ _.torso=p=>{const k=p.k,ok=i=>k[i]&&k[i][2]>0.3;let x0,x1,y0,y1;
  if(ok(5)&&ok(6)&&(ok(11)||ok(12))){const hy=ok(11)&&ok(12)?(k[11][1]+k[12][1])/2:(ok(11)?k[11][1]:k[12][1]);x0=Math.min(k[5][0],k[6][0]);x1=Math.max(k[5][0],k[6][0]);y0=(k[5][1]+k[6][1])/2;y1=hy;const m=(x1-x0)*0.15;x0+=m;x1-=m}
  else{const w=p.b[2]-p.b[0],h=p.b[3]-p.b[1];x0=p.b[0]+w*0.3;x1=p.b[2]-w*0.3;y0=p.b[1]+h*0.2;y1=p.b[1]+h*0.45}
  const hist=new Array(10).fill(0);let c=0,R=0,G=0,B=0;for(let y=Math.round(y0);y<=y1;y++)for(let x=Math.round(x0);x<=x1;x++){if(x<0||y<0||x>=W||y>=HH)continue;const i=(y*W+x)*4;R+=D[i];G+=D[i+1];B+=D[i+2];c++;hist[shirtBin(D[i],D[i+1],D[i+2])]++}
- return c?{rgb:[R/c|0,G/c|0,B/c|0],f:shirtHist(hist,c)}:{rgb:null,f:null}};
+ return c?{rgb:[R/c|0,G/c|0,B/c|0],hist:shirtHist(hist,c)}:{rgb:null,hist:null}};
 // people on frame t: box, score, keypoints, feet pixel, pitch point (P) and shirt; kept in S.pose[t]
-GK.det=async(t,opts)=>{const r=await _.pose(t,opts),pr=projAt(t);await img(t);
- (S.pose??={})[t]=r.people.map(p=>{const f=_.feet(p),sh=_.torso(p),P=pr?pr.inv(f[0],f[1]).map(r2):null;return {...p,f,P,...sh,team:sh.f?teamOf(sh.f):null}});save();
+// hr: the box's size against a 1.8 m person standing at that pitch point (a man behind the boards, whose feet are
+// hidden, lands on the pitch far too small; a sliding player counts by his length)
+GK.det=async(t,opts)=>{const r=await _.pose(t,{conf:0.05,...opts}),pr=projAt(t);await img(t);
+ (S.pose??={})[t]=r.people.map(p=>{const f=_.feet(p),sh=_.torso(p),P=pr?pr.inv(f[0],f[1]).map(r2):null;let hr=null;
+  if(P){const a=pr(P[0],P[1],0),b=pr(P[0],P[1],1.8),e=Math.abs(a[1]-b[1]);hr=e>0?r2(Math.max(p.b[3]-p.b[1],0.8*(p.b[2]-p.b[0]))/e):null}
+  return {...p,...sh,f,P,hr,team:sh.hist?teamOf(sh.hist):null}});save();
  const on=S.pose[t].filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71);
  return {t,people:r.people.length,onPitch:on.length,teams:on.reduce((o,p)=>(o[p.team??'?']=(o[p.team??'?']||0)+1,o),{}),ms:r.ms}};
+// every camera frame of the goal through the detector; call again while done:false (each call stays under the 45 s limit)
+GK.detAll=async({every=1}={})=>{const left=budget(38000),ts=ftimes().filter((t,i)=>i%every===0),todo=ts.filter(t=>!S.pose?.[t]);let n=0;
+ for(const t of todo){if(!left())break;await GK.det(t);n++}
+ const rest=ts.filter(t=>!S.pose?.[t]).length;return {done:!rest,did:n,left:rest,frames:ts.length}};
+// smooth the camera of each shot over time (core smoothPoses), keep the fitted pose as q0, re-place every detection
+GK.smoothCam=({half=3}={})=>{const byShot={};for(const [t,f] of Object.entries(S.frames))(byShot[f.shot+'|'+f.ci]??={})[t]={q:f.q0||f.q,rms:f.rms};
+ let n=0;for(const fr of Object.values(byShot)){const sm=smoothPoses(fr,{half});for(const [t,q] of Object.entries(sm)){const f=S.frames[t];f.q0=f.q0||f.q;f.q=q.map(v=>+v.toFixed(5));n++}}
+ for(const [t,L] of Object.entries(S.pose||{})){const pr=projAt(+t);for(const p of L){p.P=pr?pr.inv(p.f[0],p.f[1]).map(r2):null;if(p.P){const a=pr(p.P[0],p.P[1],0),b=pr(p.P[0],p.P[1],1.8),e=Math.abs(a[1]-b[1]);p.hr=e>0?r2(Math.max(p.b[3]-p.b[1],0.8*(p.b[2]-p.b[0]))/e):null}}}
+ save();return {frames:n}};
+// tracks from every detected frame (core trackPeople) and shirt groups for one look: GK.people() → sheet of the groups
+GK.people=async(opt={})=>{const dets={};for(const [t,L] of Object.entries(S.pose||{}))dets[t]=L.filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71&&(p.hr==null||(p.hr>0.55&&p.hr<1.6))).map(p=>({P:p.P,s:p.s,rgb:p.rgb}));
+ S.people=stitchTracks(trackPeople(dets,opt),opt.stitch);const g=shirtGroups(S.people,opt.k||4);S.groups=g;save();
+ return {tracks:S.people.length,groups:g.centres.map((c,i)=>`${i}: rgb(${c}) ×${S.people.filter(k=>g.of[k.id]===i).length}`)}};
+// draw tracks on frames: id + group colour, to check identities by eye
+GK.peopleSheet=async(ts,crop)=>{const col=['#f44','#4af','#ff0','#0f0','#f0f','#fff'];await sheet(ts.map(t=>({t,crop,label:'people '+t,draw:(x,P)=>{const pr=projAt(t);if(!pr)return;
+ for(const k of S.people||[]){const p=k.pts[t];if(!p)continue;const [u,w]=pr(p[0],p[1]);const q=P(u,w),c=col[S.groups?.of?.[k.id]??5];ring(x,q,7,c);tag(x,[q[0],q[1]-8],String(k.id),c,18)}}})));return 'drawn'};
+// ---- truth frames for score.mjs (clicked on the raw picture, never from the replay) ---------------------------
+// GK.gtSheet(t,crop): the raw frame with the detector's boxes numbered small, so every visible player can be judged
+// GK.gt(t,{a:[box numbers], d:[...], add:{a:[[sx,sy]…], d:[…]}, ball:[sx,sy]|null}) → truth players of frame t
+// (screen points from GK.at on the last sheet); ids are linked frame to frame afterwards by GK.gtLink().
+GK.gtSheet=async(t,crop)=>{const L=S.pose?.[t]||[];await sheet([{t,crop,label:'truth '+t,draw:(x,P)=>{L.forEach((p,i)=>{const a=P(p.b[0],p.b[1]),b=P(p.b[2],p.b[3]);
+ x.strokeStyle='rgba(0,255,0,.7)';x.lineWidth=1;x.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);tag(x,[(a[0]+b[0])/2,a[1]-2],String(i),'#0f0',16)})}}]);return L.length};
+GK.gt=(t,{a=[],d=[],add={},ball}={})=>{const L=S.pose?.[t]||[],pr=projAt(t),out=[];
+ for(const [side,ids] of [['attack',a],['defend',d]])for(const i of ids){const p=L[i];if(!p)return 'no box '+i;out.push({side,x:p.P[0],y:p.P[1],src:'box'})}
+ for(const [k,side] of [['a','attack'],['d','defend']])for(const [sx,sy] of add[k]||[]){const g=GK.at(sx,sy);out.push({side,x:g.P[0],y:g.P[1],src:'click'})}
+ let B=null;if(ball){const g=GK.at(...ball);B=[g.P[0],g.P[1],0]}
+ (S.truth??={})[t]={players:out.map(o=>({...o,x:r2(o.x),y:r2(o.y)})),ball:B};save();return out.length};
+// ids across truth frames: nearest same-side player of the previous truth frame within 5 m, else a new id
+GK.gtLink=()=>{const ts=Object.keys(S.truth||{}).map(Number).sort((a,b)=>a-b);let next=1,prev=[];
+ for(const t of ts){const cur=S.truth[t].players,used=new Set();const pairs=[];for(const c of cur)for(const p of prev)if(p.side===c.side)pairs.push({c,p,e:Math.hypot(c.x-p.x,c.y-p.y)});
+  pairs.sort((x,y)=>x.e-y.e);for(const {c,p,e} of pairs){if(c.id||used.has(p.id)||e>5)continue;c.id=p.id;used.add(p.id)}for(const c of cur)if(!c.id)c.id='p'+next++;prev=cur}
+ save();return ts.map(t=>t+':'+S.truth[t].players.map(p=>p.id).join(',')).join(' ')};
+// the truth file for score.mjs (pitch stored with the scoring side attacking x = 105)
+GK.gtExport=(meta={})=>{const L=S.attacks==='left',M=(x,y)=>L?[r2(105-x),r2(68-y)]:[x,y];const frames={};
+ for(const [t,f] of Object.entries(S.truth||{}))frames[t]={players:f.players.map(p=>{const [x,y]=M(p.x,p.y);return {id:p.id,side:p.side,x,y}}),ball:f.ball?[...M(f.ball[0],f.ball[1]),f.ball[2]]:null};
+ return JSON.stringify({...meta,video:location.href,frames})};
 // connect to the detector tab: GK.link() → offer text for the detector tab's gkAnswer(offer) → GK.link(answer)
 GK.link=async answer=>{if(answer){await window.__gkrtc.pc.setRemoteDescription(JSON.parse(answer));const t0=performance.now(),st=window.__gkrtc;
   while(st.status!=='ready'&&!/^error/.test(st.status)&&performance.now()-t0<20000){await sleep(500);if(st.ch.readyState==='open')st.ch.send(JSON.stringify({type:'ping'}))}return st.status+' '+(st.ep||'')}

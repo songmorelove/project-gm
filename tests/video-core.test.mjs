@@ -1,7 +1,7 @@
 // Goal-replay toolkit core (scripts/video-replay/core.mjs) against synthetic cameras whose answer is known.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LINES,GOAL,camera,aim,fitFrame,solveCameraPosition,trackCast,ballPath,ballOnFlight,G} from '../scripts/video-replay/core.mjs';
+import {LINES,GOAL,camera,aim,fitFrame,solveCameraPosition,solveCameraLens,kOf,trackPeople,shirtGroups,stitchTracks,smoothPoses,trackCast,ballPath,ballOnFlight,G} from '../scripts/video-replay/core.mjs';
 
 // deterministic noise
 let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648-0.5};
@@ -67,3 +67,28 @@ test('trackCast: a man named on two frames is re-anchored at the second (a wrong
  const two=trackCast({a:{keys:[{t:0,P:A(0)},{t:1.5,P:A(1.5)}],kit:'red'}},det,times);
  assert.deepEqual(two.a[1.5],A(1.5));assert.deepEqual(two.a[1.2],A(1.2));
  assert.ok(Math.hypot(...two.a[1.2].map((v,i)=>v-A(1.2)[i]))<=Math.hypot(...(one.a[1.2]||[0,0]).map((v,i)=>v-A(1.2)[i])))});
+
+test('solveCameraLens: recovers barrel distortion and the camera together (4 frames, different zooms)',()=>{const k1=-0.12;
+ const qs=[[97,36,2600],[92,40,1800],[99,30,3000],[88,44,1500]].map(([x,y,f])=>[...view(C_TRUE,[x,y],f),0]);
+ const frames=qs.map(q=>({obs:observe(camera(C_TRUE,q,{K:kOf(k1,q[2])})),q0:[q[0]+0.01,q[1]+0.01,q[2]*0.95,0]}));
+ const plain=solveCameraPosition(frames,C_TRUE.map(v=>v+2));const r=solveCameraLens(frames,C_TRUE.map(v=>v+2));
+ assert.ok(Math.abs(r.k1-k1)<0.02,'k1 '+r.k1);assert.ok(Math.hypot(...r.C.map((v,i)=>v-C_TRUE[i]))<0.5,'C '+r.C);assert.ok(r.rms<plain.rms,`rms ${r.rms} vs ${plain.rms}`)});
+
+test('trackPeople: two crossing players with different shirts keep their ids; a duplicate box and a ghost are dropped',()=>{
+ const red=[200,40,40],blue=[40,60,200],dets={};
+ for(let i=0;i<20;i++){const t=+(i*0.1).toFixed(1),x=80+i*0.6;dets[t]=[{P:[x,30+i*0.3],s:0.9,rgb:red},{P:[x,36-i*0.3],s:0.85,rgb:blue}];
+  if(i===5)dets[t].push({P:[x+0.3,30+i*0.3],s:0.4,rgb:red});if(i===8)dets[t].push({P:[60,10],s:0.5,rgb:[0,200,0]});if(i===12)dets[t].shift()}
+ const tr=trackPeople(dets);assert.equal(tr.length,2,JSON.stringify(tr.map(t=>t.n)));
+ const r=tr.find(t=>t.rgb[0]>150);assert.ok(Object.entries(r.pts).every(([t,P])=>Math.abs(P[1]-(30+3*t))<0.5),'red keeps the red path through the crossing');
+ const g=shirtGroups(tr,2);assert.notEqual(g.of[tr[0].id],g.of[tr[1].id])});
+
+test('trackPeople: a far player seen only at low scores is kept when he holds together; a one-off low box is not',()=>{
+ const dets={};for(let i=0;i<15;i++){const t=+(i*0.1).toFixed(1);dets[t]=[{P:[90,20+i*0.2],s:0.1+0.05*(i%3),rgb:[40,60,200]}];if(i===4)dets[t].push({P:[70,50],s:0.09,rgb:[200,40,40]})}
+ const tr=trackPeople(dets);assert.equal(tr.length,1);assert.ok(tr[0].n>=14)});
+
+test('stitchTracks: a man lost for half a second is one track again; a different shirt is not joined',()=>{
+ const a={id:1,n:5,rgb:[200,40,40],pts:{0:[80,30],0.1:[80.5,30],0.2:[81,30],0.3:[81.5,30],0.4:[82,30]}},b={id:2,n:5,rgb:[205,45,40],pts:{0.9:[86.5,30],1:[87,30],1.1:[87.5,30],1.2:[88,30],1.3:[88.5,30]}},
+  c={id:3,n:5,rgb:[40,60,200],pts:{0.8:[86,30.5],0.9:[86.4,30.5],1:[86.8,30.5],1.1:[87.2,30.5],1.2:[87.6,30.5]}};
+ const r=stitchTracks([a,b,c]);assert.equal(r.length,2);assert.equal(Object.keys(r.find(k=>k.id===1).pts).length,10)});
+test('smoothPoses: a jumpy frame is pulled back to its neighbours',()=>{const fr={};for(let i=0;i<9;i++){const t=+(i*0.1).toFixed(1);fr[t]={q:[0.5+0.01*i,0.12,2000+20*i,0],rms:3}}fr[0.4].q=[0.56,0.12,2300,0];fr[0.4].rms=8;
+ const s=smoothPoses(fr);assert.ok(Math.abs(s[0.4][0]-0.54)<0.006,String(s[0.4][0]));assert.ok(Math.abs(s[0.4][2]-2080)<40,String(s[0.4][2]))});
