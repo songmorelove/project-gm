@@ -333,6 +333,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (after midnight) — **81′ re-measured again from the corner (Film: the move must start with the corner).**
+  The live picture cuts in at 2:26 after the delivery (2:20–2:25.5 is a 73′ attack); the corner is only in the wide
+  replay (2:35.7–2:41.6), shot by a second camera (solved here: about 16 m from the goal line, 5 m behind the near
+  touchline, 6.8 m up; posts and box lines fit every frame). Sequence: corner from the far-side flag 2:36.9, headed on
+  at the far side of the six-yard box 2:38.4, #9 controls at the near side 2:39.0 and finishes at the near post
+  2:39.6–2:40.0 (= 2:28.2 live). Players placed by hand on five frames (`GK.at`/`GK.place`); men seen on one frame only
+  are left out. Still a draft until Film reviews it.
 - 25 Oct (night) — **81′ re-measured with v3.2: a different goal from the v2 story.** Frame by frame (and the
   close-up replay at 2:46) the ball is not cut back from the byline: after a corner and a one-second scramble in the
   six-yard box it drops at the near post and #9 finishes first time from about 4 m into the roof of the net at
