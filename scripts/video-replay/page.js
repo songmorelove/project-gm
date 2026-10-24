@@ -486,7 +486,8 @@ GK.freezes=async(from=S.from,to=S.to)=>{const el=vid(),sm=document.createElement
  for(let t=from;t<=to+1e-9;t+=0.1){const u=r2(t);await seek(u);x.drawImage(el,0,0,240,135);const d=x.getImageData(0,0,240,135).data;if(prev){let s=0;for(let i=0;i<d.length;i+=4)s+=Math.abs(d[i]-prev[i]);diffs.push([u,s/(d.length/4)])}prev=d}
  S.freezes=findFreezes(diffs);save();return S.freezes};
 // tracks from every detected frame (core trackPeople) and shirt groups for one look: GK.people() → sheet of the groups
-GK.people=async(opt={})=>{const dets={},R=p=>p.kit!=null&&S.kitRole?S.kitRole[p.kit]??null:null;for(const [t,L] of Object.entries(S.pose||{}))dets[t]=dedupBoxes(L.map(p=>({...p,kit:R(p)}))).filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71&&(p.hr==null||(p.hr>0.55&&p.hr<1.6))).map(p=>({P:p.P,s:p.s,rgb:p.rgb,hist:p.hist,kit:p.kit})).filter(d=>d.kit!=='drop');
+// a man lying down (the keeper diving) is short for his place: allowed in the goal mouth
+GK.people=async(opt={})=>{const dets={},R=p=>p.kit!=null&&S.kitRole?S.kitRole[p.kit]??null:null;for(const [t,L] of Object.entries(S.pose||{}))dets[t]=dedupBoxes(L.map(p=>({...p,kit:R(p)}))).filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71&&(p.hr==null||(p.hr>0.55&&p.hr<1.6)||(p.hr>0.25&&p.hr<1.6&&Math.abs(p.P[0]-(S.attacks==='left'?0:105))<6&&Math.abs(p.P[1]-34)<12))).map(p=>({P:p.P,s:p.s,rgb:p.rgb,hist:p.hist,kit:p.kit})).filter(d=>d.kit!=='drop');
  // sure short tracklets (Hungarian per frame, small gate, short memory), doubled ones merged, then joined in one
  // cheapest set of joins across gaps and occlusions (linkTracklets); short pieces inside a track's gaps put back
  // (absorbFragments); opt.old = the first tracker (trackPeople + stitch)
@@ -565,7 +566,8 @@ GK.ball4=(o={})=>{const gk=S.tracks?.gk||{},on=c=>c[0]>-0.5&&c[0]<105.5&&c[1]>-0
 // | ('drop',a) — a, b are the numbers in the track names (At12 → 12)
 GK.review=async(ts,crop)=>{await sheet(ts.map(t=>({t,crop,label:'review '+t,draw:(x,P)=>{const pr=projAt(t);if(!pr)return;
  for(const [n,tr] of Object.entries(S.tracks||{})){const v=tr[t];if(!v)continue;const q=P(...pr(v[0],v[1])),c=S.cast[n].gk?'#fff':S.cast[n].side==='attack'?'#4af':'#f66';ring(x,q,6,c);tag(x,[q[0],q[1]-8],n.replace(/^[AD]t/,''),c,26)}}})));return 'drawn'};
-GK.edit4=(...e)=>{(S.edits4??=[]).push(e);save();return S.edits4};
+GK.edit4=(op,a,b)=>{const anchor=id=>{const k=(S.people||[]).find(q=>q.id===id);if(!k)return id;const ts=Object.keys(k.pts).map(Number).sort((x,y)=>x-y),t=ts[ts.length>>1];return {t,P:k.pts[t]}};
+ (S.edits4??=[]).push([op,anchor(a),op==='join'?anchor(b):b]);save();return S.edits4.length};
 // truth (green) and the current tracks (blue attack, red defend, yellow referee) on one frame, to see what is wrong
 GK.cmp=async(t,crop)=>{const pr=projAt(t);await sheet([{t,crop,label:'cmp '+t,draw:(x,P)=>{for(const p of S.truth?.[t]?.players||[]){const q=P(...pr(p.x,p.y));ring(x,q,9,'#0f0');tag(x,[q[0],q[1]+30],p.id,'#0f0',16)}
  for(const [n,tr] of Object.entries(S.tracks||{})){const v=tr[t];if(!v)continue;const q=P(...pr(v[0],v[1])),c=S.cast[n].side==='attack'?'#4af':'#f66';ring(x,q,5,c);tag(x,[q[0],q[1]-6],n,c,16)}

@@ -237,10 +237,13 @@ export const gameTime=(t,freezes=[])=>t-freezes.reduce((s,[a,b])=>s+Math.max(0,M
  *  missing frame is filled linearly when the gap is ≤ maxGap s, and every point is a local straight-line fit over
  *  ±half s of its own detections (feet keypoints jitter ~0.3 m; a straight line over 0.4 s keeps turns). Outside its
  *  span a track gives nothing (build-goal holds players out of shot). tracks [{id,pts:{t:[x,y]}}], names {id:name}. */
-export function tracksToRecords(tracks,times,names,{maxGap=1.0,half=0.2}={}){const out={};
+export function tracksToRecords(tracks,times,names,{maxGap=1.0,half=0.2,robust=0}={}){const out={};
  for(const k of tracks){const name=names[k.id];if(!name)continue;const ts=Object.keys(k.pts).map(Number).sort((a,b)=>a-b);if(!ts.length)continue;
-  const fit=t=>{const W=ts.filter(u=>Math.abs(u-t)<=half+1e-6);if(W.length<3)return null;const n=W.length,mt=W.reduce((s,u)=>s+u,0)/n;
+  const line=(W,t)=>{const n=W.length,mt=W.reduce((s,u)=>s+u,0)/n;
    return [0,1].map(i=>{const m=W.reduce((s,u)=>s+k.pts[u][i],0)/n,stt=W.reduce((s,u)=>s+(u-mt)**2,0),sty=W.reduce((s,u)=>s+(u-mt)*(k.pts[u][i]-m),0);return m+(stt>1e-9?sty/stt:0)*(t-mt)})};
+  // robust > 0: points further than `robust` m from the first line (a feet point off by a stride or a wrong box) are
+  // left out and the line fitted again
+  const fit=t=>{let W=ts.filter(u=>Math.abs(u-t)<=half+1e-6);if(W.length<3)return null;if(robust>0){const W2=W.filter(u=>{const p=line(W,u);return Math.hypot(p[0]-k.pts[u][0],p[1]-k.pts[u][1])<=robust});if(W2.length>=3)W=W2}return line(W,t)};
   const rec={};for(const t of times){if(t<ts[0]-1e-6||t>ts.at(-1)+1e-6)continue;let P=null;
    if(k.pts[t])P=fit(t)??k.pts[t];else{const a=[...ts].reverse().find(u=>u<t),b=ts.find(u=>u>t);if(a!=null&&b!=null&&b-a<=maxGap+1e-6){const f=(t-a)/(b-a);P=fit(t)??[k.pts[a][0]+(k.pts[b][0]-k.pts[a][0])*f,k.pts[a][1]+(k.pts[b][1]-k.pts[a][1])*f]}}
    if(P)rec[t]=P.map(v=>Math.round(v*100)/100)}
@@ -421,9 +424,11 @@ export function absorbFragments(tracks,{near=1.8,inside=0.8,clash=0.3}={}){const
 /** Operator corrections to people tracks, replayed after every rebuild (track ids are stable for the same input):
  *  ['join',a,b] b's points into a (a wins where both), ['cut',a,t] a's points from t on become a new track a*1000+1,
  *  ['role',a,r] fixes a's role (r: attack|defend|gk|ref|drop), ['drop',a]. */
-export function applyPeopleEdits(tracks,edits=[]){const T=tracks.map(k=>({...k,pts:{...k.pts}}));const by=id=>T.find(k=>k.id===id);
+export function applyPeopleEdits(tracks,edits=[]){const T=tracks.map(k=>({...k,pts:{...k.pts}}));
+ // a track is named by id or, robust to rebuilds that renumber, by an anchor {t,P}: the track with a point within 1.5 m
+ const by=id=>{if(id&&typeof id==='object'){let b=null;for(const k of T){const p=k.pts[id.t];if(!p)continue;const e=Math.hypot(p[0]-id.P[0],p[1]-id.P[1]);if(e<1.5&&(!b||e<b.e))b={k,e}}return b?.k}return T.find(k=>k.id===id)};
  for(const [op,a,b] of edits){const A=by(a);if(!A)continue;
-  if(op==='join'){const B=by(b);if(!B)continue;for(const [t,p] of Object.entries(B.pts))if(!A.pts[t])A.pts[t]=p;A.n=Object.keys(A.pts).length;T.splice(T.indexOf(B),1)}
+  if(op==='join'){const B=by(b);if(!B||B===A)continue;for(const [t,p] of Object.entries(B.pts))if(!A.pts[t])A.pts[t]=p;A.n=Object.keys(A.pts).length;T.splice(T.indexOf(B),1)}
   else if(op==='cut'){const nb={...A,id:A.id*1000+1,pts:{}};for(const t of Object.keys(A.pts))if(+t>=b-1e-6){nb.pts[t]=A.pts[t];delete A.pts[t]}A.n=Object.keys(A.pts).length;nb.n=Object.keys(nb.pts).length;if(nb.n)T.push(nb)}
   else if(op==='role')A.role=b;else if(op==='drop')T.splice(T.indexOf(A),1)}
  return T}
