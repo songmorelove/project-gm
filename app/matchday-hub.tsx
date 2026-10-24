@@ -20,6 +20,8 @@ import {isFixtureResult as played,isFixtureUpcoming,fixtureDateLabel as dateLabe
 import {useEventCatalog} from './use-event-catalog';
 import {usePublicFootballContext} from './public-football-context';
 import {tr,teamTr,personTr,useI18n} from './i18n';
+import {goalVideosForMatch} from '../application/goal-videos';
+import {SituationChip,WatchGoal,goalKey} from './goal-videos';
 
 type Game = Omit<PublicMatch,'venue'|'date'> & {date:string|null;venue:string|null;fixtureKey:string;sourceReference:string|null;reportRevision:number|null;eventAvailability?:'available'|'unavailable';eventStatus?:'SCHEDULED'|'FINISHED'|'POSTPONED'|'CANCELLED'|'ABANDONED'};
 // Tables, form and totals come from the official data of the selected competition (unknown stays "—").
@@ -216,7 +218,9 @@ function MatchDetail({game,onReport,onRetry,checking=false,compact}:{game:Game;o
 /** Goals and cards (both teams) or the two starting XIs, sized to the panel: pages instead of scrolling. */
 function CompactReport({report,game,mode}:{report:MatchReport;game:Game;mode:'calendar'|'results'}){
  const context=usePublicFootballContext();
- const [tab,setTab]=useState<'events'|'lineups'>('events');
+ const [tab,setTab]=useState<'events'|'lineups'|'videos'>('events');
+ // Goals linked to the official highlight video get their own tab: each opens the video at that goal.
+ const videoGoals=useMemo(()=>mode==='results'?goalVideosForMatch(report):[],[report,mode]);
  const [page,setPage]=useState(0);
  const box=useRef<HTMLDivElement>(null),[cap,setCap]=useState(12);
  useEffect(()=>{const el=box.current;if(!el)return;const m=()=>setCap(Math.max(3,Math.floor(el.clientHeight/20)));m();const ro=new ResizeObserver(m);ro.observe(el);return()=>ro.disconnect();},[tab]);
@@ -229,9 +233,10 @@ function CompactReport({report,game,mode}:{report:MatchReport;game:Game;mode:'ca
  const subs=report.eventsAvailable===false?null:report.events.filter(e=>e.type==='substitution').length;
  const link=context?.href(`/?match=${encodeURIComponent(game.fixtureKey)}#fixtures`)??`/?match=${encodeURIComponent(game.fixtureKey)}#fixtures`;
  return <section className="md2-compact" aria-label={tr('Match report')}>
-  {mode==='results'&&<div className="md2-ctabs" role="group"><button type="button" aria-pressed={tab==='events'} onClick={()=>setTab('events')}>{tr('Events')}</button><button type="button" aria-pressed={tab==='lineups'} onClick={()=>setTab('lineups')}>{tr('Lineups')}</button>
+  {mode==='results'&&<div className="md2-ctabs" role="group"><button type="button" aria-pressed={tab==='events'} onClick={()=>setTab('events')}>{tr('Events')}</button><button type="button" aria-pressed={tab==='lineups'} onClick={()=>setTab('lineups')}>{tr('Lineups')}</button>{videoGoals.length>0&&<button type="button" aria-pressed={tab==='videos'} onClick={()=>setTab('videos')}>{tr('Goal videos')}</button>}
    {tab==='events'&&pages>1&&<span className="md2-cpager"><button type="button" aria-label={tr('Previous')} disabled={p===0} onClick={()=>setPage(p-1)}><ChevronLeft size={13}/></button>{p+1}/{pages}<button type="button" aria-label={tr('Next')} disabled={p>=pages-1} onClick={()=>setPage(p+1)}><ChevronRight size={13}/></button></span>}</div>}
   <div className="md2-cbody" ref={box}>{tab==='events'?(report.eventsAvailable===false?<p className="md-caption">{tr('Events not read from the official report yet.')}</p>:events.length?<ol className="md2-events">{events.slice(p*cap,p*cap+cap).map((e,i)=>{const label=<>{icon(e.type)} {who(e.side as 'home'|'away',e.player)}{e.type==='own_goal'?` (${tr('OG')})`:e.type==='penalty_goal'?` (${tr('pen.')})`:''}</>;return <li key={i}><span>{e.side==='home'?label:null}</span><b>{e.minute}′</b><span>{e.side==='away'?label:null}</span></li>;})}</ol>:<p className="md-caption">{mode==='calendar'?tr('No goals'):tr('No goals or cards')}</p>)
+   :tab==='videos'?<ol className="md2-videos">{videoGoals.map(g=><li key={goalKey(g)}><b>{g.minute}′</b><span><strong>{g.scorerPerson?.name?personTr(g.scorerPerson.name,g.scorerPerson.nameTh):'#'+g.scorer}</strong><small><SituationChip situation={g.situation}/> {teamTr(g.scoringTeam)} · {g.score.replace('-','–')}</small></span><WatchGoal goal={g} goals={videoGoals} label={false}/></li>)}</ol>
    :<div className="md2-xi">{(['home','away'] as const).map(side=><ol key={side}>{report.lineups[side].filter(x=>x.starter).map(x=><li key={x.number}><b>{x.number}</b><span>{personTr(x.name,x.nameTh)}</span></li>)}</ol>)}</div>}</div>
   <p className="md2-cfoot">{subs!==null&&mode==='results'?<span>{tr('{n} substitutions',{n:subs})}</span>:null}{mode==='calendar'?<a href={link}>{tr('Full report in Match results')} <ArrowUpRight size={13}/></a>:null}</p>
  </section>;

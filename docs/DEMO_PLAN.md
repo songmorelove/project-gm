@@ -333,6 +333,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (morning, later) — **Goal videos moved into the match report (Film: they belong there; other pages link).**
+  One viewer over the page (`GoalVideoLightbox` in `app/goal-videos.tsx`): video, goal card (assist, situation,
+  pattern, finish, Build-up / Goal / Replay jumps) and the other goals of the list; on a phone the video stays at
+  the top while the card and list scroll. Where it opens from: the match report's Overview (each goal gets its
+  situation, assist and a "Watch clip" button — every place that shows `ActualMatchReport`), Match results › side
+  panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
+  the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
+  in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
 - 25 Oct (morning) — **Film's decision: no 3D replay on the site; goals are shown as the video itself.** Opposition
   Report › "Goal videos" (`app/goal-videos.tsx`, replaces "Goals 3D" in the tab bar): the opponent's goals scored and
   conceded, each with scorer and assist (names from the official line-up), situation (open play / corner / free kick /

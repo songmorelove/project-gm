@@ -18,17 +18,34 @@ const MATCHES:GoalVideoMatch[]=[kasetsart20261017 as unknown as GoalVideoMatch];
 
 export type Person={number:number;name:string;nameTh:string|null}|null;
 export type ClubGoalVideo=GoalVideoNote&{match:GoalVideoMatch;forClub:boolean;scoringTeam:string;concedingTeam:string;scorerPerson:Person;assistPerson:Person};
+type Lineups=Record<'home'|'away',ReadonlyArray<{number:number;name:string;nameTh?:string|null}>>;
+
+const matchOf=(m:{date:string;home:string;away:string})=>MATCHES.find(x=>x.date===m.date&&x.home===m.home&&x.away===m.away)??null;
+// Names from the official line-up of that match, by side and shirt number.
+function withPeople(m:GoalVideoMatch,lineups:Lineups|null,club:string|null):ClubGoalVideo[]{
+ const person=(side:'home'|'away',no:number|null):Person=>{if(no===null)return null;const p=lineups?.[side].find(x=>x.number===no);return p?{number:no,name:p.name,nameTh:p.nameTh??null}:{number:no,name:'',nameTh:null}};
+ return m.goals.map(g=>{const scoringTeam=g.team==='home'?m.home:m.away;
+  return {...g,match:m,forClub:scoringTeam===club,scoringTeam,concedingTeam:scoringTeam===m.home?m.away:m.home,scorerPerson:person(g.team,g.scorer),assistPerson:person(g.team,g.assist)}});
+}
 
 /** Goals in matches this club played (newest match first, goals in match order), scored by or against it. */
 export function goalVideosFor(club:string):ClubGoalVideo[]{
  return MATCHES.filter(m=>m.home===club||m.away===club).sort((a,b)=>b.date.localeCompare(a.date)).flatMap(m=>{
   const [hs,as]=m.score.split('-').map(Number);
-  const report=getMatchReport({date:m.date,home:m.home,away:m.away,homeScore:hs,awayScore:as});
-  // Names from the official line-up of that match, by side and shirt number.
-  const person=(side:'home'|'away',no:number|null):Person=>{if(no===null)return null;const p=report?.lineups[side].find(x=>x.number===no);return p?{number:no,name:p.name,nameTh:p.nameTh??null}:{number:no,name:'',nameTh:null}};
-  return m.goals.map(g=>{const scoringTeam=g.team==='home'?m.home:m.away;
-   return {...g,match:m,forClub:scoringTeam===club,scoringTeam,concedingTeam:scoringTeam===m.home?m.away:m.home,scorerPerson:person(g.team,g.scorer),assistPerson:person(g.team,g.assist)}});
+  return withPeople(m,getMatchReport({date:m.date,home:m.home,away:m.away,homeScore:hs,awayScore:as})?.lineups??null,club);
  });
+}
+
+/** The goals of one match report that are linked to a video (empty when the match has none). */
+export function goalVideosForMatch(report:{date:string;home:string;away:string;lineups:Lineups}):ClubGoalVideo[]{
+ const m=matchOf(report);return m?withPeople(m,report.lineups,null):[];
+}
+
+/** The video goal for each official goal event of the match, matched by side, scorer and minute (in order). */
+export function videoGoalForEvents<E extends {side:string;player:number;minute:number|string}>(events:readonly E[],goals:readonly ClubGoalVideo[]):Map<E,ClubGoalVideo>{
+ const used=new Set<ClubGoalVideo>(),out=new Map<E,ClubGoalVideo>();
+ for(const e of events){const g=goals.find(x=>!used.has(x)&&x.team===e.side&&x.scorer===e.player&&String(x.minute)===String(e.minute));if(g){used.add(g);out.set(e,g)}}
+ return out;
 }
 
 /** m:ss of a video time. */

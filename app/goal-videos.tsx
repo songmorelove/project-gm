@@ -1,17 +1,20 @@
 "use client";
 /**
- * Opposition Report › Goal videos: every goal the opponent scored and conceded, each opening the official highlight
- * video at that goal. Assist, situation and pattern are read from the video; scorer and minute are official.
+ * Goal videos. The home of a goal's video is its match report: every goal there opens the official highlight video
+ * at that goal in a viewer over the page (GoalVideoLightbox). Other pages link to the same viewer — the Opposition
+ * Report's "Goals" tab (OpponentGoals) lists how a club scores and concedes and opens the viewer or the report.
+ * Scorer and minute are official; assist, situation, pattern and finish are read from the video.
  */
-import {useMemo,useRef,useState} from 'react';
-import {ChevronLeft,ChevronRight,ExternalLink,Goal,Play,RotateCcw} from 'lucide-react';
+import {useEffect,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {ChevronLeft,ChevronRight,ExternalLink,FileText,Goal,Play,RotateCcw,X} from 'lucide-react';
 import {goalVideosFor,clipTime,situationCounts,type ClubGoalVideo,type GoalSituation,type Person} from '@/application/goal-videos';
 import {useI18n} from './i18n';
 import './goal-videos.css';
 
 const SITUATION:Record<GoalSituation,string>={'open-play':'Open play',corner:'Corner','free-kick':'Free kick',penalty:'Penalty','throw-in':'Throw-in','own-goal':'Own goal'};
 const BODY={foot:'Foot',head:'Header',other:'Other'} as const;
-const keyOf=(g:ClubGoalVideo)=>g.match.providerMatchId+':'+g.id;
+export const goalKey=(g:ClubGoalVideo)=>g.match.providerMatchId+':'+g.id;
 
 /** YouTube player in an iframe, moved with postMessage commands (no API script needed). */
 function useYouTube(){
@@ -23,64 +26,107 @@ function useYouTube(){
  return [frame,seek,onLoad,reset] as const;
 }
 
-export function GoalVideos({club}:{club:string}){
+function useNames(){
  const {t,locale,teamName,personName}=useI18n();
- const goals=useMemo(()=>goalVideosFor(club),[club]);
- const [key,setKey]=useState<string|null>(null);
- const goal=goals.find(g=>keyOf(g)===key)??goals[0]??null;
- const [frame,seek,onLoad,reset]=useYouTube();
- // One iframe per video, opened at the first goal; other goals of the same video are reached by seeking, a goal of
- // another match's video reloads it there (and plays, as it follows a click).
- const [video,setVideo]=useState(()=>goal?{id:goal.match.video.youtubeId,start:Math.floor(goal.clip.from),auto:false}:null);
- const player=useRef<HTMLDivElement>(null);
- if(!goal||!video)return <div className="or-empty gv-empty"><h2>{t('No goal videos for this opponent yet')}</h2><p>{t('Goals are linked to the official highlight video one match at a time.')}</p></div>;
- const forGoals=goals.filter(g=>g.forClub),against=goals.filter(g=>!g.forClub);
  const who=(p:Person)=>p?(p.name?`#${p.number} ${personName(p.name,p.nameTh)}`:`#${p.number}`):'—';
  const short=(p:Person)=>p?(p.name?`#${p.number} ${personName(p.name,p.nameTh).split(' ').slice(-1)[0]}`:`#${p.number}`):'—';
- const open=(g:ClubGoalVideo)=>{setKey(keyOf(g));
-  if(g.match.video.youtubeId!==video.id){reset();setVideo({id:g.match.video.youtubeId,start:Math.floor(g.clip.from),auto:true})}else seek(g.clip.from);
-  // On a phone the list sits under the video: bring the video back into view.
-  if(window.innerWidth<761)player.current?.scrollIntoView({block:'start',behavior:'smooth'})};
- const idx=goals.indexOf(goal);
- const mix=(list:ClubGoalVideo[])=><span className="gv-mix">{situationCounts(list).map(([s,n])=><i key={s} data-s={s}>{t(SITUATION[s])} {n}</i>)}</span>;
- const row=(g:ClubGoalVideo)=><button type="button" key={keyOf(g)} aria-pressed={g===goal} onClick={()=>open(g)}>
-  <b>{g.minute}′</b>
-  <span><strong>{short(g.scorerPerson)}</strong><small>{g.assistPerson?t('Assist {name}',{name:short(g.assistPerson)}):t('No assist')} · {g.forClub?t('vs {team}',{team:teamName(g.concedingTeam)}):t('by {team}',{team:teamName(g.scoringTeam)})}</small></span>
-  <i data-s={g.situation}>{t(SITUATION[g.situation])}</i></button>;
- const m=goal.match,c=goal.clip;
- return <div className="gv">
-  <aside className="gv-list" aria-label={t('Goals')}>
-   <h3>{t('{team} scored · {n}',{team:teamName(club),n:forGoals.length})}{mix(forGoals)}</h3>{forGoals.map(row)}
-   <h3>{t('{team} conceded · {n}',{team:teamName(club),n:against.length})}{mix(against)}</h3>{against.map(row)}
-  </aside>
-  <section className="gv-main">
-   <div className="gv-player" ref={player}>
-    <iframe ref={frame} onLoad={onLoad} title={m.video.title}
-     src={`https://www.youtube-nocookie.com/embed/${video.id}?start=${video.start}${video.auto?'&autoplay=1':''}&enablejsapi=1&rel=0&modestbranding=1&playsinline=1`}
-     allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
+ return {t,locale,teamName,who,short};
+}
+
+export function SituationChip({situation}:{situation:GoalSituation}){const {t}=useI18n();return <i className="gv-chip" data-s={situation}>{t(SITUATION[situation])}</i>}
+
+/** Player, the goal card and the list of goals it can move between. `club` labels goals scored / conceded. */
+function GoalVideoViewer({goals,initialKey,club,onReport}:{goals:ClubGoalVideo[];initialKey:string|null;club:string|null;onReport?:(g:ClubGoalVideo)=>void}){
+ const {t,locale,teamName,who,short}=useNames();
+ const [key,setKey]=useState(initialKey);
+ const goal=goals.find(g=>goalKey(g)===key)??goals[0];
+ const [frame,seek,onLoad,reset]=useYouTube();
+ // Opened by a click, so the first goal plays at once; other goals of the same video are reached by seeking.
+ const [video,setVideo]=useState({id:goal.match.video.youtubeId,start:Math.floor(goal.clip.from)});
+ const open=(g:ClubGoalVideo)=>{setKey(goalKey(g));if(g.match.video.youtubeId!==video.id){reset();setVideo({id:g.match.video.youtubeId,start:Math.floor(g.clip.from)})}else seek(g.clip.from)};
+ const idx=goals.indexOf(goal),m=goal.match,c=goal.clip;
+ const tag=club?<span className="gv-tag" data-for={goal.forClub||undefined}>{goal.forClub?t('Scored'):t('Conceded')}</span>:<span className="gv-tag" data-team>{teamName(goal.scoringTeam)}</span>;
+ return <div className="gv-viewer">
+  <div className="gv-player">
+   <iframe ref={frame} onLoad={onLoad} title={m.video.title}
+    src={`https://www.youtube-nocookie.com/embed/${video.id}?start=${video.start}&autoplay=1&enablejsapi=1&rel=0&modestbranding=1&playsinline=1`}
+    allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/>
+  </div>
+  <div className="gv-card">
+   <div className="gv-head">
+    <span className="gv-min">{goal.minute}′</span>
+    <div><strong>{who(goal.scorerPerson)}</strong><small>{teamName(goal.scoringTeam)} · {teamName(m.home)} {goal.score.replace('-','–')} {teamName(m.away)}</small></div>
+    {tag}
+    <span className="gv-nav"><button type="button" aria-label={t('Previous goal')} disabled={idx<=0} onClick={()=>open(goals[idx-1])}><ChevronLeft size={15}/></button><button type="button" aria-label={t('Next goal')} disabled={idx>=goals.length-1} onClick={()=>open(goals[idx+1])}><ChevronRight size={15}/></button></span>
    </div>
-   <div className="gv-card">
-    <div className="gv-head">
-     <span className="gv-min">{goal.minute}′</span>
-     <div><strong>{who(goal.scorerPerson)}</strong><small>{teamName(goal.scoringTeam)} · {teamName(m.home)} {goal.score.replace('-','–')} {teamName(m.away)}</small></div>
-     <span className="gv-tag" data-for={goal.forClub||undefined}>{goal.forClub?t('Scored'):t('Conceded')}</span>
-     <span className="gv-nav"><button type="button" aria-label={t('Previous goal')} disabled={idx<=0} onClick={()=>open(goals[idx-1])}><ChevronLeft size={15}/></button><button type="button" aria-label={t('Next goal')} disabled={idx>=goals.length-1} onClick={()=>open(goals[idx+1])}><ChevronRight size={15}/></button></span>
-    </div>
-    <div className="gv-jump">
-     <button type="button" onClick={()=>seek(c.from)}><Play size={13}/>{t('Build-up')} <em>{clipTime(c.from)}</em></button>
-     {c.goal!=null&&<button type="button" onClick={()=>seek(Math.max(0,c.goal!-3))}><Goal size={13}/>{t('Goal')} <em>{clipTime(c.goal)}</em></button>}
-     {c.replay!=null&&<button type="button" onClick={()=>seek(c.replay!)}><RotateCcw size={13}/>{t('Replay')} <em>{clipTime(c.replay)}</em></button>}
-    </div>
-    <dl className="gv-facts">
-     <div><dt>{t('Assist')}</dt><dd>{goal.assistPerson?who(goal.assistPerson):'—'}{!goal.assistPerson&&(goal.assistNote)&&<small>{locale==='th'?goal.assistNoteTh:goal.assistNote}</small>}</dd></div>
-     <div><dt>{t('Situation')}</dt><dd><i data-s={goal.situation}>{t(SITUATION[goal.situation])}</i></dd></div>
-     <div><dt>{t('Pattern')}</dt><dd>{locale==='th'?goal.patternTh:goal.pattern}</dd></div>
-     <div><dt>{t('Finish')}</dt><dd>{goal.bodyPart?t(BODY[goal.bodyPart]):'—'}</dd></div>
-    </dl>
-    <p className="gv-how">{locale==='th'?goal.howTh:goal.how}</p>
-    <p className="gv-src">{t('Scorer and minute: official match report. Assist, situation and pattern: read from the official highlight video ({publisher}).',{publisher:m.video.publisher})}
-     {' '}<a href={`${m.video.url}&t=${Math.floor(c.from)}s`} target="_blank" rel="noreferrer">{t('Open on YouTube')}<ExternalLink size={11}/></a></p>
+   <div className="gv-jump">
+    <button type="button" onClick={()=>seek(c.from)}><Play size={13}/>{t('Build-up')} <em>{clipTime(c.from)}</em></button>
+    {c.goal!=null&&<button type="button" onClick={()=>seek(Math.max(0,c.goal!-3))}><Goal size={13}/>{t('Goal')} <em>{clipTime(c.goal)}</em></button>}
+    {c.replay!=null&&<button type="button" onClick={()=>seek(c.replay!)}><RotateCcw size={13}/>{t('Replay')} <em>{clipTime(c.replay)}</em></button>}
+    {onReport&&<button type="button" className="gv-report" onClick={()=>onReport(goal)}><FileText size={13}/>{t('Match report')}</button>}
    </div>
-  </section>
+   <dl className="gv-facts">
+    <div><dt>{t('Assist')}</dt><dd>{goal.assistPerson?who(goal.assistPerson):'—'}{!goal.assistPerson&&goal.assistNote&&<small>{locale==='th'?goal.assistNoteTh:goal.assistNote}</small>}</dd></div>
+    <div><dt>{t('Situation')}</dt><dd><SituationChip situation={goal.situation}/></dd></div>
+    <div><dt>{t('Pattern')}</dt><dd>{locale==='th'?goal.patternTh:goal.pattern}</dd></div>
+    <div><dt>{t('Finish')}</dt><dd>{goal.bodyPart?t(BODY[goal.bodyPart]):'—'}</dd></div>
+   </dl>
+   <p className="gv-how">{locale==='th'?goal.howTh:goal.how}</p>
+   <p className="gv-src">{t('Scorer and minute: official match report. Assist, situation and pattern: read from the official highlight video ({publisher}).',{publisher:m.video.publisher})}
+    {' '}<a href={`${m.video.url}&t=${Math.floor(c.from)}s`} target="_blank" rel="noreferrer">{t('Open on YouTube')}<ExternalLink size={11}/></a></p>
+  </div>
+  {goals.length>1&&<ol className="gv-strip" aria-label={t('Goals')}>{goals.map(g=><li key={goalKey(g)}><button type="button" aria-pressed={g===goal} onClick={()=>open(g)}>
+   <b>{g.minute}′</b><span><strong>{short(g.scorerPerson)}</strong><small>{club?(g.forClub?t('vs {team}',{team:teamName(g.concedingTeam)}):t('by {team}',{team:teamName(g.scoringTeam)})):teamName(g.scoringTeam)} · {g.score.replace('-','–')}</small></span><SituationChip situation={g.situation}/></button></li>)}</ol>}
+ </div>;
+}
+
+/** The viewer over the page (Esc, the close button or a click outside returns). */
+export function GoalVideoLightbox({goals,initialKey,club=null,onClose,onReport}:{goals:ClubGoalVideo[];initialKey:string|null;club?:string|null;onClose:()=>void;onReport?:(g:ClubGoalVideo)=>void}){
+ const {t}=useI18n();
+ const close=useRef<HTMLButtonElement>(null),closing=useRef(onClose);
+ useEffect(()=>{closing.current=onClose});
+ useEffect(()=>{const back=document.activeElement as HTMLElement|null;close.current?.focus();
+  const key=(e:KeyboardEvent)=>{if(e.key==='Escape')closing.current()};window.addEventListener('keydown',key);
+  const overflow=document.body.style.overflow;document.body.style.overflow='hidden';
+  return()=>{window.removeEventListener('keydown',key);document.body.style.overflow=overflow;back?.focus?.()}},[]);
+ if(!goals.length)return null;
+ return createPortal(<div className="gv-lightbox" role="dialog" aria-modal="true" aria-label={t('Goal video')} onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
+  <div className="gv-box">
+   <button ref={close} type="button" className="gv-close" aria-label={t('Close')} onClick={onClose}><X size={18}/></button>
+   <GoalVideoViewer goals={goals} initialKey={initialKey} club={club} onReport={onReport?g=>{onClose();onReport(g)}:undefined}/>
+  </div>
+ </div>,document.body);
+}
+
+/** A small "watch" button for a goal row anywhere; opens the viewer on that goal with the others of the list. */
+export function WatchGoal({goal,goals,club=null,onReport,label=true}:{goal:ClubGoalVideo;goals:ClubGoalVideo[];club?:string|null;onReport?:(g:ClubGoalVideo)=>void;label?:boolean}){
+ const {t}=useI18n();const [open,setOpen]=useState(false);
+ return <><button type="button" className="gv-watch" aria-label={t('Watch the goal')} title={t('Watch the goal')} onClick={()=>setOpen(true)}><Play size={12}/>{label&&<span>{t('Watch clip')}</span>}</button>
+  {open&&<GoalVideoLightbox goals={goals} initialKey={goalKey(goal)} club={club} onClose={()=>setOpen(false)} onReport={onReport}/>}</>;
+}
+
+/** Opposition Report › Goals: how a club scores and concedes, each goal linked to the video and its match report. */
+export function OpponentGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}){
+ const {t,teamName,short}=useNames();
+ const goals=goalVideosFor(club);
+ const [watch,setWatch]=useState<string|null>(null);
+ if(!goals.length)return <div className="or-empty gv-empty"><h2>{t('No goal videos for this opponent yet')}</h2><p>{t('Goals are linked to the official highlight video one match at a time.')}</p></div>;
+ const side=(forClub:boolean)=>{const list=goals.filter(g=>g.forClub===forClub),counts=situationCounts(list);
+  return <article className="gv-col">
+   <header><h2>{forClub?t('{team} scored · {n}',{team:teamName(club),n:list.length}):t('{team} conceded · {n}',{team:teamName(club),n:list.length})}</h2>
+    {list.length>0&&<div className="gv-bar" aria-hidden="true">{counts.map(([s,n])=><i key={s} data-s={s} style={{flexGrow:n}}/>)}</div>}
+    <span className="gv-mix">{counts.map(([s,n])=><span key={s}><SituationChip situation={s}/> {n}</span>)}</span></header>
+   {list.length?<ol>{list.map(g=><li key={goalKey(g)}>
+    <b>{g.minute}′</b>
+    <span><strong>{short(g.scorerPerson)}</strong><small>{g.assistPerson?t('Assist {name}',{name:short(g.assistPerson)}):t('No assist')} · {forClub?t('vs {team}',{team:teamName(g.concedingTeam)}):t('by {team}',{team:teamName(g.scoringTeam)})}</small></span>
+    <SituationChip situation={g.situation}/>
+    <button type="button" className="gv-watch" onClick={()=>setWatch(goalKey(g))}><Play size={12}/><span>{t('Watch clip')}</span></button>
+    <button type="button" className="gv-link" onClick={()=>onReport(g)}><FileText size={13}/><span>{t('Match report')}</span></button>
+   </li>)}</ol>:<p className="gv-none">{t('None in matches with video yet.')}</p>}
+  </article>};
+ return <div className="gv-goals">
+  {side(true)}{side(false)}
+  <p className="gv-note">{t('Matches with video: {list}',{list:[...new Map(goals.map(g=>[g.match.providerMatchId,`${teamName(g.match.home)} ${g.match.score.replace('-','–')} ${teamName(g.match.away)}`])).values()].join(' · ')})}</p>
+  {watch&&<GoalVideoLightbox goals={goals} initialKey={watch} club={club} onClose={()=>setWatch(null)} onReport={onReport}/>}
  </div>;
 }

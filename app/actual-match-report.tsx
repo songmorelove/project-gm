@@ -1,14 +1,19 @@
 "use client";
-import {useState} from 'react';
+import {useMemo,useState} from 'react';
 import {isScoringEvent, matchEventLabel, scoringSide, type MatchReport} from '../application/match-report';
 import {ClubCrest} from './club-crest';
 import {displayLocale} from '../application/display-locale.mjs';
 import {tr,teamTr,personTr} from './i18n';
+import {goalVideosForMatch,videoGoalForEvents} from '../application/goal-videos';
+import {SituationChip,WatchGoal} from './goal-videos';
 
 export function ActualMatchReport({report:r,refreshing=false,onRefresh}:{report:MatchReport;refreshing?:boolean;onRefresh?:()=>void}) {
  const [panel,setPanel]=useState('Overview');
  const name=(side:string,number:number)=>{const p=r.lineups[side as 'home'|'away'].find(p=>p.number===number);return p?personTr(p.name,p.nameTh):String(number);};
  const goals=r.events.filter(isScoringEvent);
+ // Goals linked to the official highlight video: assist, situation and a button that opens the video at the goal.
+ const videoGoals=useMemo(()=>goalVideosForMatch(r),[r]);
+ const video=useMemo(()=>videoGoalForEvents(r.events.filter(isScoringEvent),videoGoals),[r,videoGoals]);
  return <section className="md-report actual-report" aria-label={tr('Match report')} aria-busy={refreshing}>
   <header className="actual-score"><span><ClubCrest name={r.home}/>{teamTr(r.home)}</span><strong>{r.homeScore} – {r.awayScore}</strong><span><ClubCrest name={r.away}/>{teamTr(r.away)}</span></header>
   <p className="md-caption">{new Intl.DateTimeFormat(displayLocale(),{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(r.date+'T12:00:00Z'))} · {r.kickoff??'—'} · {r.venue??'—'}</p>
@@ -21,7 +26,9 @@ export function ActualMatchReport({report:r,refreshing=false,onRefresh}:{report:
      <b>{`${e.minute}′`}</b><div>
       <small>{teamTr(r[scoringSide(e)!])} · {tr(matchEventLabel(e.type))}</small>
       <span>{name(e.side,e.player)}{e.type==='own_goal'?' (OG)':e.type==='penalty_goal'?' (P)':''}</span>
+      {video.get(e)&&<span className="gv-goal-extra"><SituationChip situation={video.get(e)!.situation}/>{video.get(e)!.assist!==null?tr('Assist {name}',{name:name(e.side,video.get(e)!.assist!)}):tr('No assist')}</span>}
      </div>
+     {video.get(e)&&<WatchGoal goal={video.get(e)!} goals={videoGoals}/>}
     </li>)}</ol>
     <dl><div><dt>{tr('Attendance')}</dt><dd>{r.attendance?.toLocaleString(displayLocale())??'—'}</dd></div><div><dt>{tr('Referee')}</dt><dd>{r.referee??'—'}</dd></div></dl>
    </>:panel==='Lineups'?<div className="actual-lineups">{(['home','away'] as const).map(side=><article key={side}>

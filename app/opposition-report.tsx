@@ -4,7 +4,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Check,ChevronRight,RefreshCw,Search,UsersRound} from 'lucide-react';
 import {buildOppositionReport} from '../application/opposition-report';
 import {useShrinkRows} from './use-shrink-rows';
-import {GoalVideos} from './goal-videos';
+import {OpponentGoals} from './goal-videos';
 import {oppositionUrl,readOppositionRoute,type OppositionPanel} from '../application/opposition-route';
 import {getTeamPlayers} from '../application/team-players';
 import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
@@ -28,7 +28,7 @@ import './opposition-report.css';
 import './opposition-a5.css';
 import {tr,teamTr,personTr,useI18n,currentLocale} from './i18n';
 
-const panels=():Record<OppositionPanel,string>=>({briefing:tr('Briefing'),lineups:tr('Lineups'),players:tr('Players'),matches:tr('Matches'),goals:tr('Goal videos')});
+const panels=():Record<OppositionPanel,string>=>({briefing:tr('Briefing'),lineups:tr('Lineups'),players:tr('Players'),matches:tr('Matches'),goals:tr('Goals')});
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 
 function ResultList({matches,opponent,onOpen}:{matches:TeamMatch[];opponent:string;onOpen:(match:TeamMatch)=>void}){
@@ -99,6 +99,8 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  const lineupMatch=lineupSelection?.opponent===opponent?allResults.find(game=>game.fixtureKey===lineupSelection.key)??latest:latest;
  const lineupGame=lineupMatch?catalog.games.find(game=>game.fixtureKey===lineupMatch.fixtureKey):null;
  const openMatch=(match:TeamMatch)=>{change({panel:'matches',matchKey:match.fixtureKey??null});};
+ // A goal's video lives in its match report: Goals › report opens that match among the opponent's results.
+ const openGoalReport=(g:{match:{date:string;home:string;away:string}})=>{const match=allResults.find(x=>x.date===g.match.date&&x.home===g.match.home&&x.away===g.match.away);if(match)openMatch(match);};
  const leaveMatch=()=>{returnFocus.current=opponent&&route?.matchKey?{opponent,key:route.matchKey}:null;change({panel:'matches',matchKey:null});};
  useEffect(()=>{region.current?.scrollTo({top:0});},[opponent,panel,route?.matchKey]);
  useEffect(()=>{
@@ -140,7 +142,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
       <div className="or-side-links"><button className="or-link" type="button" onClick={()=>{setLineupSelection(null);change({panel:'lineups'});}}>{tr('View latest lineup')} <ArrowRight size={14}/></button><button className="or-link" type="button" onClick={()=>change({panel:'players'})}>{tr('Explore their players')}{players&&<small> · {players.length}</small>} <ArrowRight size={14}/></button></div>
      </article>
     </div>
-    </>:panel==='goals'?<GoalVideos key={opponent} club={opponent}/>:panel==='players'?players?<TeamPlayers key={opponent} club={opponent} players={players} backLabel={tr('Back to Players')}/>:<div className="or-empty"><h2>{tr('Player list not available yet')}</h2></div>:panel==='lineups'?<>
+    </>:panel==='goals'?<OpponentGoals key={opponent} club={opponent} onReport={openGoalReport}/>:panel==='players'?players?<TeamPlayers key={opponent} club={opponent} players={players} backLabel={tr('Back to Players')}/>:<div className="or-empty"><h2>{tr('Player list not available yet')}</h2></div>:panel==='lineups'?<>
      {allResults.length>0&&<label className="or-lineup-picker">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {teamTr(game.home)} {tr('vs')} {teamTr(game.away)}{index===0?' · '+tr('Latest result'):''}</option>)}</select></label>}
      {lineupGame?reportFor(lineupGame,true):<div className="or-empty"><h2>{tr('No completed match lineup available')}</h2></div>}
     </>:route.matchKey?<><button className="or-back" type="button" onClick={leaveMatch}><ArrowLeft size={16}/>{tr('Back to opponent matches')}</button>{requestedMatch?reportFor(catalog.games.find(game=>game.fixtureKey===requestedMatch.fixtureKey)!):<div className="or-empty"><h2>{tr('This match is not in this opponent’s completed matches')}</h2><p>{tr('Return to the match list to choose another report.')}</p></div>}</>:<article className="or-card or-matches-card"><header><h2>{tr('Completed matches')}</h2><span>{tr('{n} available',{n:allResults.length})}</span></header><ResultList matches={allResults} opponent={opponent} onOpen={openMatch}/></article>}
