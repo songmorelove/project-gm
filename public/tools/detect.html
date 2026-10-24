@@ -43,15 +43,18 @@ async function load(){
  log('loading runtime…');
  const files={};for(const [f,h] of Object.entries(PIN))files[f]=await pinned(ORT+f,h,f.endsWith('.wasm'));
  await new Promise((res,rej)=>{const s=document.createElement('script');s.src=URL.createObjectURL(new Blob([files['ort.all.min.js']],{type:'text/javascript'}));s.onload=res;s.onerror=rej;document.head.appendChild(s)});
- ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
+ ort.env.wasm.numThreads=1;ort.env.wasm.simd=true;ort.env.wasm.proxy=false;
  ort.env.wasm.wasmPaths={mjs:URL.createObjectURL(new Blob([files['ort-wasm-simd-threaded.jsep.mjs']],{type:'text/javascript'})),
   wasm:URL.createObjectURL(new Blob([files['ort-wasm-simd-threaded.jsep.wasm']],{type:'application/wasm'}))};
  log('loading model (53 MB, cached after the first time)…');
  const model=await pinned(MODEL.url,MODEL.sha256,true);
- for(const e of ['webgpu','wasm']){try{session=await ort.InferenceSession.create(model,{executionProviders:[e],graphOptimizationLevel:'all'});ep=e;break}catch(err){log('backend '+e+' failed: '+err.message)}}
- if(!session)throw new Error('no backend');
- // fp16 export: find the input element type by a 1-pixel trial
- for(const t of ['float32','float16']){try{await run(new Float32Array(3*S*S),t);inputType=t;break}catch{}}
+ // a backend counts only if a whole trial run works (WebGPU in 1.19 lacks the softmax this model uses); the trial
+ // also finds the input element type of the fp16 export
+ const notes=[];
+ for(const e of ['webgpu','wasm']){try{session=await ort.InferenceSession.create(model,{executionProviders:[e],graphOptimizationLevel:'all'})}catch(err){notes.push(e+': '+err.message.slice(0,80));continue}
+  for(const t of ['float32','float16']){try{await run(new Float32Array(3*S*S),t);inputType=t;ep=e;break}catch(err){notes.push(e+'/'+t+': '+err.message.slice(0,80))}}
+  if(ep)break;session=null}
+ if(!session)throw new Error('no backend: '+notes.join(' | '));
  status='ready';log(`ready · ${ep} · input ${inputType}`);post({type:'ready',ep,inputType})}
 function f32to16(a){const o=new Uint16Array(a.length),f=new Float32Array(1),u=new Uint32Array(f.buffer);
  for(let i=0;i<a.length;i++){f[0]=a[i];const x=u[0],s=(x>>>16)&0x8000;let e=((x>>>23)&0xff)-127+15,m=(x>>>13)&0x3ff;o[i]=e<=0?s:e>=31?s|0x7c00:s|(e<<10)|m}return o}
