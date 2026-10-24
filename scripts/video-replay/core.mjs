@@ -87,7 +87,9 @@ export function solveCameraPosition(frames,C0,{W=1920,H=1080,K=0}={}){const n=fr
 export const plausible=q=>q[2]>FIT.zoom[0]&&q[2]<FIT.zoom[1]&&q[1]>FIT.tilt[0]&&q[1]<FIT.tilt[1]&&Math.abs(q[3])<FIT.roll;
 
 // ---- tracking the chosen players ---------------------------------------------------------------------------------
-export const TRACK={maxSpeed:9.5,noise:0.8,missWiden:1.5};
+export const TRACK={maxSpeed:9.5,noise:0.8,missWiden:1.5,unknownKit:1,unknownGate:2};
+// a man whose shirt reads as neither team (in front of a hoarding of his own colour…) is matched only close to
+// where his track is heading, at a 1 m cost against one that reads as his team
 /** Follow the chosen players (the cast) through the frames, in pitch metres — so a cut between two cameras does not
  *  matter: the man standing in the same place is the same man. Each cast member is seeded in one frame; from there
  *  the track runs forward and backward, each step taking the nearest detection of the same kit inside the distance he
@@ -104,7 +106,7 @@ export function trackCast(cast,det,times){const out={},misses={};for(const n of 
    if(!live.length)continue;const D=(det[t]||[]).map((d,i)=>({...d,i})),pairs=[];
    for(const n of live){const s=st[n],dt=Math.abs(t-s.t),pred=[s.P[0]+s.v[0]*(t-s.t),s.P[1]+s.v[1]*(t-s.t)];
     const gate=TRACK.maxSpeed*dt+2*TRACK.noise+s.miss*TRACK.missWiden;
-    for(const d of D){if(cast[n].kit&&d.kit&&d.kit!==cast[n].kit)continue;const e=near(pred,d.P);if(e<=gate&&near(s.P,d.P)<=gate)pairs.push({n,d,e})}}
+    for(const d of D){if(cast[n].kit&&d.kit&&d.kit!==cast[n].kit)continue;const e=near(pred,d.P);if(e<=gate&&near(s.P,d.P)<=gate&&(d.kit||e<=TRACK.unknownGate))pairs.push({n,d,e:e+(d.kit?0:TRACK.unknownKit)})}}
    pairs.sort((a,b)=>a.e-b.e);const usedN=new Set(),usedD=new Set();
    for(const {n,d} of pairs){if(usedN.has(n)||usedD.has(d.i))continue;usedN.add(n);usedD.add(d.i);const s=st[n],dt=t-s.t;
     const v=[(d.P[0]-s.P[0])/dt,(d.P[1]-s.P[1])/dt],sp=Math.hypot(...v),k=sp>TRACK.maxSpeed?TRACK.maxSpeed/sp:1;

@@ -12,7 +12,7 @@
 //   await GK.track()          follows the named people through the shot(s); call again while done:false
 //   await GK.ball()           draws the ball sheet (candidates numbered per frame) -> GK.ball({147.3:2, 147.6:[u,v], 148:'-'})
 //   GK.touch(t,'A9',{air,head}) who touched the ball when (the ball is at his feet then; air = the kick goes up)
-//   await GK.check()          draws names + ball back onto the video frames (gate 2: every label on its man)
+//   await GK.check(page,n)    draws names + ball back onto the video frames, n per sheet (2 to read them; gate 2)
 //   GK.spec({...})            the spec for build-goal.mjs (one copy out of the page)
 //   GK.state()                where the goal stands and what to do next
 (()=>{
@@ -120,11 +120,13 @@ function blobs(pr=null,top=150){const step=2,Wd=W/step,Hd=HH/step,lab=new Int32A
  const lm=_.mask(),ng=new Uint8Array(Wd*Hd);for(let x=0;x<Wd;x++)for(let y=lim[x];y<Hd;y++){const X=x*step,Y=y*step;if(!grass(X,Y)&&!goalWhite(X,Y))ng[y*Wd+x]=1}
  for(let x=0;x<Wd;x++){let y=0;while(y<Hd){if(!ng[y*Wd+x]){y++;continue}let e=y;while(e<Hd&&ng[e*Wd+x])e++;for(let k=y;k<e;k++){const i=k*Wd+x;if(e-y>=6||!(lm[i]||lm[i-1]||lm[i+1]))fg[i]=1}y=e}}
  // players are upright: keep a cell only inside a vertical run of 3+ cells and a horizontal run of 2+ — faint pitch
- // lines the mask missed are 1–2 px thin and would otherwise bridge neighbouring players into one shape
+ // lines the mask missed are 1–2 px thin and would otherwise bridge neighbouring players into one shape. A far
+ // player's shin is one cell wide: a one-cell gap in a column is closed first, and a vertical run of 4+ stays
+ for(let x=0;x<Wd;x++)for(let y=1;y<Hd-1;y++){const i=y*Wd+x;if(!fg[i]&&fg[i-Wd]&&fg[i+Wd])fg[i]=1}
  {const vr=new Uint8Array(fg.length),hr=new Uint8Array(fg.length);
   for(let x=0;x<Wd;x++){let y=0;while(y<Hd){if(!fg[y*Wd+x]){y++;continue}let e=y;while(e<Hd&&fg[e*Wd+x])e++;for(let k=y;k<e;k++)vr[k*Wd+x]=Math.min(255,e-y);y=e}}
   for(let y=0;y<Hd;y++){let x=0;while(x<Wd){if(!fg[y*Wd+x]){x++;continue}let e=x;while(e<Wd&&fg[y*Wd+e])e++;for(let k=x;k<e;k++)hr[y*Wd+k]=Math.min(255,e-x);x=e}}
-  for(let i=0;i<fg.length;i++)if(fg[i]&&(vr[i]<3||hr[i]<2))fg[i]=0}
+  for(let i=0;i<fg.length;i++)if(fg[i]&&(vr[i]<3||hr[i]<2&&vr[i]<4))fg[i]=0}
  const eAt=(x,y)=>{if(!pr)return 40/step;const P=pr.inv(x*step,(y+1)*step);return Math.abs((y+1)*step-pr(P[0],P[1],1.8)[1])/step};
  const out=[];let id=0;
  for(let s0=0;s0<fg.length;s0++){if(!fg[s0]||lab[s0]>=0)continue;const st=[s0],px=[];lab[s0]=id;
@@ -134,7 +136,10 @@ function blobs(pr=null,top=150){const step=2,Wd=W/step,Hd=HH/step,lab=new Int32A
   const cols=new Map();for(const p of px){const x=p%Wd,y=(p-x)/Wd;(cols.get(x)||cols.set(x,[]).get(x)).push(y)}
   const col=new Map();for(const [x,ys] of cols){ys.sort((a,b)=>b-a);let bot=ys[0],topy=bot;for(const y of ys){if(topy-y<=2)topy=y;else break}col.set(x,{bot,top:topy})}
   const xs=[...col.keys()].sort((a,b)=>a-b),parts=[];let cur=null;
-  for(const x of xs){const c=col.get(x),e=eAt(x,c.bot);
+  // a running man's legs are apart: the columns between them end at the shorts. The lowest bottom within a fifth of a
+  // man either side is the feet, so the gap between the legs neither splits him nor lifts his feet to his knees
+  const sb=new Map();for(const x of xs){const c=col.get(x),r=Math.max(1,Math.round(0.2*eAt(x,c.bot)));let b=c.bot;for(let k=x-r;k<=x+r;k++){const o=col.get(k);if(o&&o.bot>b)b=o.bot}sb.set(x,b)}
+  for(const x of xs){const c={...col.get(x),bot:sb.get(x)},e=eAt(x,c.bot);
    if(cur&&x-cur.x1<=1&&Math.abs(c.bot-cur.bot)<0.25*e){cur.x1=x;cur.bot=Math.max(cur.bot,c.bot);cur.top=Math.min(cur.top,c.top)}else{cur={x0:x,x1:x,bot:c.bot,top:c.top};parts.push(cur)}}
   // a part wider than 2.5 men at one depth is not people (the stand behind a goal line, a hoarding): skipped
   const pieces=[];for(const pt of parts){const e=eAt((pt.x0+pt.x1)/2,pt.bot),w=pt.x1-pt.x0+1;if(pr&&w>2.5*e)continue;const k=pr&&w>0.6*e?Math.max(1,Math.round(w/(0.35*e))):1;
@@ -145,21 +150,26 @@ function blobs(pr=null,top=150){const step=2,Wd=W/step,Hd=HH/step,lab=new Int32A
     if(hm<0.45||hm>1.7||wd/(e*step)>1.5||wd/(e*step)<0.12){_.rej?.push({feet,h,wd,e:r1(e*step)});continue}}// a goal post is person-tall but a sixth as wide
    else if(h<16||wd>h*1.5)continue;
    // the shirt is 1.0–1.7 m above the feet (by the camera, not by the shape's top)
-   const s0=Math.max(pc.top,Math.round(pc.bot-0.94*e)),s1=Math.max(s0,Math.round(pc.bot-0.55*e));let R=0,G2=0,B=0,c=0;const hist=new Array(11).fill(0);
+   const s0=Math.max(pc.top,Math.round(pc.bot-0.94*e)),s1=Math.max(s0,Math.round(pc.bot-0.55*e));let R=0,G2=0,B=0,c=0;const hist=new Array(10).fill(0);
    for(let y=s0;y<=s1;y++)for(let x=pc.x0;x<=pc.x1;x++){if(!fg[y*Wd+x])continue;const i=(y*step*W+x*step)*4;R+=D[i];G2+=D[i+1];B+=D[i+2];c++;hist[shirtBin(D[i],D[i+1],D[i+2])]++}
-   if(!c)continue;out.push({px:feet,h,wd,size:px.length,rgb:[R/c|0,G2/c|0,B/c|0],f:hist.map(v=>r2(v/c)),hm:hm&&r2(hm)})}}
+   if(!c)continue;out.push({px:feet,h,wd,size:px.length,rgb:[R/c|0,G2/c|0,B/c|0],f:shirtHist(hist,c),hm:hm&&r2(hm),wr:pr?r2(wd/(e*step)):null})}}
  return out.sort((a,b)=>a.px[0]-b.px[0])}
 const rgbDist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
-/** shirt colour as an 11-bin histogram: 8 hues (45° each) for coloured pixels, then white, grey, dark — a striped red
- *  and white shirt is half bin 0, half white; shade and blur move a mean colour a lot but a histogram little */
-const shirtBin=(r,g,b)=>{const mx=Math.max(r,g,b),mn=Math.min(r,g,b),v=mx/255,s=mx?(mx-mn)/mx:0;if(v<0.22)return 10;if(s<0.22)return v>0.62?8:9;
+/** shirt colour as a 10-bin histogram: 8 hues (45° each) of the coloured pixels, then light and dark without colour. Floodlights wash a
+ *  blue shirt to grey-white and darken a red one, but the hue of what colour is left stays: so the hues share the
+ *  histogram in proportion (in full once 30% of the shirt is coloured) and the rest is split light / dark — a white kit
+ *  lands in the light bin, a referee's black in the dark one, a red-and-white striped one in bin 0 */
+const shirtBin=(r,g,b)=>{const mx=Math.max(r,g,b),mn=Math.min(r,g,b);if(mx<40||(mx-mn)/mx<0.2)return mx<110?9:8;
  let h=mx===r?((g-b)/(mx-mn))%6:mx===g?(b-r)/(mx-mn)+2:(r-g)/(mx-mn)+4;h=(h*60+360)%360;return Math.floor(((h+22.5)%360)/45)};
+const shirtHist=(bins,c)=>{const hues=bins.slice(0,8),n=hues.reduce((s,v)=>s+v,0),k=n?Math.min(1,n/c/0.3)/n:0,f=hues.map(v=>v*k),rest=1-f.reduce((s,v)=>s+v,0),l=bins[8]+bins[9];
+ return [...f,l?rest*bins[8]/l:rest,l?rest*bins[9]/l:0].map(r2)};
 const histDist=(a,b)=>a.reduce((s,v,i)=>s+Math.abs(v-b[i]),0);
 /** team of a detection: the group (attack / defend / gk) whose average shirt histogram (of the named people) is
- *  clearly nearest; null when none is near or two are about as near (referee, ball boy, a merged shape) */
+ *  clearly nearest; null when it is unclear (two about as near, a shirt against a hoarding); 'other' when it is
+ *  far from every group (the referee in black, a ball boy) — never matched to anyone */
 let teamOf=f=>{if(!f)return null;const groups={};for(const c of Object.values(S.cast)){if(!c.f)continue;const g=c.gk?'gk':c.side;(groups[g]=groups[g]||[]).push(c.f)}
  const d=Object.entries(groups).map(([g,fs])=>[g,histDist(f,fs[0].map((_,i)=>fs.reduce((s,x)=>s+x[i],0)/fs.length))]).sort((a,b)=>a[1]-b[1]);
- if(!d.length||d[0][1]>0.9)return null;return d.length===1||d[1][1]-d[0][1]>0.15?d[0][0]:null};
+ if(!d.length)return null;if(d[0][1]>1.6)return 'other';if(d[0][1]>0.9)return null;return d.length===1||d[1][1]-d[0][1]>0.15?d[0][0]:null};
 /** small bright round blobs, not on a pitch line, not inside a player: ball candidates [{px:[u,w] bottom, n}]. With
  *  the frame's camera the blob must also have about the size a 22 cm ball has at that spot (specks on thin far
  *  lines and big white patches drop out); best match first. */
@@ -178,7 +188,7 @@ async function put(c){document.querySelectorAll('#__ov').forEach(e=>e.remove());
  o.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:contain;object-position:top;z-index:2147483647;background:#000';
  o.src=await new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',0.88));document.body.appendChild(o);await Promise.race([o.decode().catch(()=>{}),sleep(3000)]);scrollBy(0,1);scrollBy(0,-1);await sleep(200)}
 /** tiles: [{t, crop:[x,y,w,h], draw(ctx, P) — P maps frame pixels to tile pixels, k = scale}], up to 12 */
-async function sheet(tiles,title=''){const n=Math.min(12,tiles.length),cols=n<=2?n:n<=4?2:3,rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d');
+async function sheet(tiles,title=''){const n=Math.min(12,tiles.length),cols=n<=3?1:n<=4?2:3,/* up to 3 stacked: wide crops stay readable */rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d');
  x.fillStyle='#000';x.fillRect(0,0,W,HH);const cw=W/cols,ch=(HH-40)/rows;x.fillStyle='#fff';x.font='bold 28px sans-serif';x.fillText(title,8,30);
  for(let i=0;i<n;i++){const tl=tiles[i];await _.img(tl.t);const [sx,sy,sw,sh]=tl.crop||[0,0,W,HH],k=Math.min(cw/sw,ch/sh),ox=(i%cols)*cw,oy=40+Math.floor(i/cols)*ch;
   x.save();x.beginPath();x.rect(ox,oy,cw-4,ch-4);x.clip();x.drawImage(cv,sx,sy,sw,sh,ox,oy,sw*k,sh*k);const P=(u,w)=>[ox+(u-sx)*k,oy+(w-sy)*k];tl.draw?.(x,P,k);x.restore();
@@ -214,15 +224,17 @@ function fitHere(C,q0,{band=24,wide=0}={}){let q=q0,r=null;for(let k=0;k<3;k++){
 /** both posts of the attacked goal as found in the current frame, checked against frame pose q: null when they are
  *  not both seen or the pose already puts them within 12 px; else the refit {q,rms,groups,moved} */
 function postRefit(C,q){const pr=camera(C,q),gx=S.attacks==='right'?105:0,model=GOAL.postY.map(y=>[pr(gx,y,0),pr(gx,y,GOAL.height)]);
- if(model.some(([a,b])=>a[2]<=0||a[0]<0||a[0]>=W||b[1]<0||a[1]>=HH))return null;const posts=_.findPosts();if(!posts)return null;
+ if(model.some(([a,b])=>a[2]<=0||a[0]<-400||a[0]>=W+400||b[1]<0||a[1]>=HH))return null;const posts=_.findPosts();if(!posts)return null;
  // findPosts gives far post first (higher in the picture); match to the model's posts by height order
  const mp=[...model].sort((m,n)=>m[0][1]-n[0][1]),ys=[...GOAL.postY].sort((a,b)=>pr(gx,a,0)[1]-pr(gx,b,0)[1]);
- /* the posts found must look like the model's posts shifted: same spacing and heights within 20–30% */const mdx=Math.abs(mp[0][0][0]-mp[1][0][0]),ddx=Math.abs(posts[0].x-posts[1].x);if(Math.abs(ddx-mdx)>.2*mdx)return null;if(posts.some((p,i)=>{const L=mp[i][0][1]-mp[i][1][1];return p.len<.7*L||p.len>1.35*L}))return null;
+ /* the posts found must look like the model's posts: spacing within 40% (a drifted frame is off in zoom too), heights within 30%; the refit must then put both on them */const mdx=Math.abs(mp[0][0][0]-mp[1][0][0]),ddx=Math.abs(posts[0].x-posts[1].x);if(Math.abs(ddx-mdx)>.4*mdx)return null;if(posts.some((p,i)=>{const L=mp[i][0][1]-mp[i][1][1];return p.len<.7*L||p.len>1.35*L}))return null;
  const moved=Math.round(Math.max(...posts.map((p,i)=>Math.hypot(p.x-mp[i][0][0],p.bottom-mp[i][0][1]))));if(moved<=12||moved>400)return null;
  const pts=posts.flatMap((p,i)=>[[ys[i],0,[p.x,p.bottom]],[ys[i],GOAL.height,[p.x,p.bottom-p.len]]]).flatMap(([y,Z,c])=>[{g:'POST',X:gx,Y:y,Z,c,dir:[1,0]},{g:'POST',X:gx,Y:y,Z,c,dir:[0,1]}]);
- let f=fitFrame([...pts,..._.observeAll(pr,{band:16,posts:false})],C,q);if(!f)return null;
+ /* pose from the posts alone first: lines searched around the drifted pose would match the wrong edges again */
+ const q1=lm(q.length===3?[...q,0]:q.slice(),p=>residuals(pts,camera(C,p)),{step:j=>j===2?1e-3:1e-6}).p;
+ let f=fitFrame([...pts,..._.observeAll(camera(C,q1),{band:16,posts:false})],C,q1);if(!f)return null;
  for(let k=0;k<2;k++){const obs=[...pts,..._.observeAll(camera(C,f.q),{band:20,posts:false})];const g=fitFrame(obs,C,f.q);if(!g)break;f=g}
- const pr2=camera(C,f.q),post=Math.max(...posts.map((p,i)=>{const a=pr2(gx,ys[i],0);return Math.hypot(p.x-a[0],p.bottom-a[1])}));if(post>8||f.rms>6)return null;
+ const pr2=camera(C,f.q),post=Math.max(...posts.map((p,i)=>{const a=pr2(gx,ys[i],0);return Math.hypot(p.x-a[0],p.bottom-a[1])}));/* 5% of the goal's width: a few px left by an imperfect camera position, against 80+ px of drift */if(post>Math.max(8,.05*ddx)||f.rms>6)return null;
  return {...f,moved}}
 /** coarse search when nothing is known about a frame: aim at a grid of pitch points × zooms × rolls, keep the poses
  *  whose lines land on white pixels, refine the best few; the attacked goal must be in the fit when anyGoal is false */
@@ -274,17 +286,19 @@ GK.cam=async(id,{C0}={})=>{const sh=S.shots.find(s=>s.id===id);if(!sh)return `no
   if(J.dir>0&&J.at===J.anchor.t&&!S.frames[J.anchor.t]&&want.has(J.anchor.t)){await _.img(J.anchor.t);const r=_.fitHere(C,J.anchor.q,{band:22});
    if(r){J.anchor.q=r.q;J.q=r.q;const cov=_.coverage(camera(C,r.q));S.frames[J.anchor.t]={ci:J.anchor.ci,q:r.q.map(v=>+v.toFixed(5)),rms:r2(r.rms),groups:r.groups,cov:r2(cov),grade:grade(r,cov),shot:id}}}
   while(left()){const nt=r2(J.at+J.dir*0.1);if(J.dir>0?nt>sh.b+1e-9:nt<sh.a-1e-9){if(J.dir>0){J.dir=-1;J.at=J.anchor.t;J.q=J.anchor.q;continue}J.phase='done';break}
-   await _.img(nt);const r=_.fitHere(C,J.q,{band:22});J.at=nt;if(!r){J.miss=(J.miss||0)+1;if(J.miss>5){if(J.dir>0){J.dir=-1;J.at=J.anchor.t;J.q=J.anchor.q;J.miss=0;continue}J.phase='done';break}continue}
+   await _.img(nt);let r=_.fitHere(C,J.q,{band:22});J.at=nt;/* both posts in view pin the pan: a walk that locked onto the wrong lines snaps back here */if(r){const pf=_.postRefit(C,r.q);if(pf){r=pf;J.snaps=(J.snaps||0)+1;if(!J.reanchored)(J.snapAt=J.snapAt||[]).push(nt)}}if(!r){J.miss=(J.miss||0)+1;if(J.miss>5){if(J.dir>0){J.dir=-1;J.at=J.anchor.t;J.q=J.anchor.q;J.miss=0;continue}J.phase='done';break}continue}
    J.miss=0;J.q=r.q;if(want.has(nt)){const cov=_.coverage(camera(C,r.q));S.frames[nt]={ci:J.anchor.ci,q:r.q.map(v=>+v.toFixed(5)),rms:r2(r.rms),groups:r.groups,cov:r2(cov),grade:grade(r,cov),shot:id}}}}
  // Posts check: a walk can lock onto the wrong lines and drift sideways (11′: 120 px off with five "good" line groups).
  // Wherever both posts of the attacked goal are found in the picture, the frame must put them there; if it is more
  // than 12 px off it is refitted with the posts as fixed points, then the lines are observed again around that fit.
  if(J.phase==='done'&&!J.postsChecked){J.postsChecked=true;const ci=J.anchor.ci,C=S.cams[ci];J.postFix=J.postFix||[];
-  for(const t of J.times){if(J.postDone?.includes(t))continue;if(!left()){J.postsChecked=false;save();return {done:false,phase:'posts'}}(J.postDone=J.postDone||[]).push(t);const f=S.frames[t];if(!f||f.ci!==ci)continue;await _.img(t);const r=_.postRefit(C,f.q);if(r){const cov=_.coverage(camera(C,r.q));S.frames[t]={...f,q:r.q.map(v=>+v.toFixed(5)),rms:r2(r.rms),groups:r.groups,cov:r2(cov),grade:grade(r,cov),postFixed:r.moved};J.postFix.push(`${t}:${r.moved}px`)}}}
+  for(const t of J.times){if(J.postDone?.includes(t))continue;if(!left()){J.postsChecked=false;save();return {done:false,phase:'posts'}}(J.postDone=J.postDone||[]).push(t);const f=S.frames[t];if(!f||f.ci!==ci)continue;await _.img(t);const r=_.postRefit(C,f.q);if(r){const cov=_.coverage(camera(C,r.q));S.frames[t]={...f,q:r.q.map(v=>+v.toFixed(5)),rms:r2(r.rms),groups:r.groups,cov:r2(cov),grade:grade(r,cov),postFixed:r.moved};J.postFix.push(`${t}:${r.moved}px`)}}
+  // a frame the posts corrected means the walk had drifted: walk the whole shot again from the best corrected frame
+  const fixedAt=[...J.postFix.map(x=>+x.split(':')[0]),...(J.snapAt||[]).filter(t=>S.frames[t])];if(fixedAt.length&&!J.reanchored){/* the earliest corrected frame: walking back from it repairs the frames before it */const best=Math.min(...fixedAt);J.reanchored=best;J.anchor={t:best,ci,q:S.frames[best].q};const keep=S.frames[best];for(const t of J.times)delete S.frames[t];S.frames[best]=keep;J.phase='walk';J.dir=1;J.at=best;J.q=keep.q;J.miss=0;J.postsChecked=false;J.postDone=[];J.postFix=[];J.refined=0;save();return {done:false,phase:'walk',reanchored:best}}}
  // Refine: one frame's position solve can be metres off (the first 26′ camera was 25 m off; a test clip's 10 m) and
  // every frame then fits "well" with the wrong lens. Several frames of the shot, each with its own pan and zoom,
  // solved together pin the position; if it moves, walk the shot again with the corrected camera (twice at most).
- if(J.phase==='done'&&(J.refined||0)<2){const ci=J.anchor.ci,ts=J.times.filter(t=>S.frames[t]&&S.frames[t].ci===ci);
+ if(J.phase==='done'&&(J.refined||0)<2){const ci=J.anchor.ci,all=J.times.filter(t=>S.frames[t]&&S.frames[t].ci===ci),good=all.filter(t=>S.frames[t].grade!=='C'),ts=good.length>=6?good:all;/* grade C frames would pull the position */
   if(ts.length>=3){const pick=[...new Set([0,1,2,3,4,5].map(k=>ts[Math.round(k*(ts.length-1)/5)]))],fr=[];
    for(const t of pick){await _.img(t);const q=S.frames[t].q,obs=_.observeAll(camera(S.cams[ci],q),{band:20,wide:40});if(obs.length>=10)fr.push({obs,q0:q,t})}
    if(fr.length>=3){const r=solveCameraPosition(fr,S.cams[ci]),moved=Math.hypot(...r.C.map((v,i)=>v-S.cams[ci][i]));J.refined=(J.refined||0)+1;
@@ -298,11 +312,11 @@ GK.cam=async(id,{C0}={})=>{const sh=S.shots.find(s=>s.id===id);if(!sh)return `no
  // a zoom that jumps against both neighbours is a wrong fit however small its error
  const ts=J.times.filter(t=>S.frames[t]);for(let i=1;i<ts.length-1;i++){const z=S.frames[ts[i]].q[2],a=S.frames[ts[i-1]].q[2],b=S.frames[ts[i+1]].q[2];if(Math.abs(z/a-1)>0.2&&Math.abs(z/b-1)>0.2)S.frames[ts[i]].grade='C'}
  S.job=null;save();const fr=J.times.map(t=>S.frames[t]);
- return {done:true,shot:id,camera:S.cams[sh.cam].map(r1),refined:J.log,postFix:J.postFix,frames:`${fr.filter(Boolean).length}/${J.times.length}`,grades:fr.map(f=>f?f.grade:'-').join(''),missing:J.times.filter(t=>!S.frames[t])}};
+ return {done:true,shot:id,camera:S.cams[sh.cam].map(r1),refined:J.log,postFix:J.postFix,reanchored:J.reanchored,snaps:J.snaps,frames:`${fr.filter(Boolean).length}/${J.times.length}`,grades:fr.map(f=>f?f.grade:'-').join(''),missing:J.times.filter(t=>!S.frames[t])}};
 const projAt=t=>{const f=S.frames[t];return f?camera(S.cams[f.ci],f.q):null};
 const ftimes=()=>Object.keys(S.frames).map(Number).sort((a,b)=>a-b);
 /** detections of frame t, cached: [{n, kit, px, h, P}] */
-async function detect(t){if(S.det[t])return S.det[t];await _.img(t);const pr=projAt(t);const d=_.blobs(pr).map((b,i)=>({n:i+1,rgb:b.rgb,f:b.f,px:b.px,h:b.h,P:pr?pr.inv(...b.px).map(r2):null}))
+async function detect(t){if(S.det[t])return S.det[t];await _.img(t);const pr=projAt(t);const d=_.blobs(pr).map((b,i)=>({n:i+1,rgb:b.rgb,f:b.f,px:b.px,h:b.h,wr:b.wr,P:pr?pr.inv(...b.px).map(r2):null}))
  .filter(b=>!b.P||(b.P[0]>-3&&b.P[0]<108&&b.P[1]>-3&&b.P[1]<71));d.forEach((b,i)=>b.n=i+1);S.det[t]=d;return d}
 // The people in the move. First call draws frame t with every blob numbered; second call names them:
 // GK.cast(t,{3:'A9',7:'gk',2:'Da'}) — A* attack, D* defend, gk the keeper; digits after A/D ARE the shirt number
@@ -315,7 +329,7 @@ GK.cast=async(t,names)=>{const d=await _.detect(t);
  S.tracks={};save();return Object.entries(S.cast).map(([k,c])=>`${k} ${c.side}${c.no?' #'+c.no:''} ${c.P.join(',')}`)};
 // follow the cast through every calibrated frame (detections cached; resumable)
 GK.track=async()=>{const left=budget();for(const t of ftimes()){if(!left()){save();return {done:false,detected:Object.keys(S.det).length}}await _.detect(t)}
- const det={};for(const t of ftimes())det[t]=S.det[t].filter(b=>b.P).map(b=>({P:b.P,kit:_.teamOf(b.f),px:b.px})).filter(b=>b.kit);
+ const det={};for(const t of ftimes())det[t]=S.det[t].filter(b=>b.P).map(b=>({P:b.P,kit:b.wr>0.4?null:_.teamOf(b.f),px:b.px})).filter(b=>b.kit!=='other');/* a shirt in front of a red hoarding reads as neither team, and a shape wider than one man may be two (its feet are one man's): kept, matched only near the prediction at a 1 m cost */
  const cast=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{t:c.t,P:c.P,kit:c.gk?'gk':c.side}]));const tr=trackCast(cast,det,ftimes());const misses=tr.misses;delete tr.misses;
  for(const [k,m] of Object.entries(S.fix||{}))for(const [t,P] of Object.entries(m))tr[k][t]=P;S.tracks=tr;save();
  return {frames:ftimes().length,misses:Object.fromEntries(Object.entries(misses).filter(([,v])=>v)),next:'await GK.check() — a wrong man: GK.fix(t,name,u,w)'}};
@@ -343,7 +357,7 @@ GK.ball=async(ans,page=0)=>{const ts=ftimes(),path=ballNow();
   S.seen[t]=pr.inv(...px).map(r2)}
  save();return {seen:Object.keys(S.seen).length,frames:ts.length}};
 // Gate 2: names and ball drawn back onto the video, 12 frames per page, cropped around the cast
-GK.check=async(page=0)=>{const ts=ftimes(),path=ballNow(),pick=ts.slice(page*12,page*12+12),tiles=[];
+GK.check=async(page=0,n=12)=>{const ts=ftimes(),path=ballNow(),pick=ts.slice(page*n,page*n+n),tiles=[];
  for(const t of pick){const pr=projAt(t);if(!pr)continue;const pts=Object.entries(S.tracks).map(([k,m])=>m[t]?[k,pr(...m[t])]:null).filter(Boolean);
   const us=pts.map(p=>p[1][0]),ws=pts.map(p=>p[1][1]),cr=us.length?[Math.max(0,Math.min(...us)-160),Math.max(0,Math.min(...ws)-220),0,0]:[0,0,W,HH];
   if(us.length){cr[2]=Math.min(W-cr[0],Math.max(...us)-cr[0]+160);cr[3]=Math.min(HH-cr[1],Math.max(...ws)-cr[1]+60)}
