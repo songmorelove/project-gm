@@ -26,7 +26,10 @@ const drop=new Set(spec.drop??[]);
 const times=Object.keys(exp.records).map(Number).filter(t=>{const r=exp.records[t];return Object.keys(r.players).length||r.ball}).sort((a,b)=>a-b);
 if(times.length<2)throw new Error('Need at least two measured frames');
 // Scoring side always attacks x = 105 in the stored data: rotate 180° when the video goal was on the left.
-const M=spec.attacksTowards==='left'?p=>[+(105-p[0]).toFixed(1),+(68-p[1]).toFixed(1)]:p=>[+p[0].toFixed(1),+p[1].toFixed(1)];
+// A follow-through carries a player a metre or two past the byline (the 26′ cut-back, the slide at the post); the
+// stored positions stay on the 105 x 68 pitch, so those are clamped to the line.
+const clamp=([x,y])=>[+Math.min(105,Math.max(0,x)).toFixed(1),+Math.min(68,Math.max(0,y)).toFixed(1)];
+const M=spec.attacksTowards==='left'?p=>clamp([105-p[0],68-p[1]]):p=>clamp(p);
 // roles: toolkit tracks (side, keeper) completed by the spec (shirt numbers, corrections)
 const fromTracks={};for(const tr of exp.tracks??[]){if(tr.name==='gk'||tr.gk)fromTracks.gk={side:'defend',no:null,gk:true};else if(tr.side==='attack'||tr.side==='defend')fromTracks[tr.name]={side:tr.side,no:null}}
 const roles={};const allNames=new Set([...Object.keys(fromTracks),...Object.keys(spec.roles??{}),...times.flatMap(t=>Object.keys(exp.records[t].players))]);

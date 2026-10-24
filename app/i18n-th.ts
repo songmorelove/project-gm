@@ -541,6 +541,8 @@ export const th:Record<string,string>={
  'Measured from the official highlight video ({from}–{to}), low confidence: few pitch lines were visible in several frames, so positions may be off by several metres.':'วัดจากคลิปไฮไลต์ทางการ (ช่วง {from}–{to}) ความมั่นใจต่ำ: หลายเฟรมเห็นเส้นสนามน้อย ตำแหน่งอาจคลาดเคลื่อนได้หลายเมตร',
  'byline cut-back':'ตัดบอลย้อนจากเส้นหลัง',
  'far-post slide':'สไลด์เข้าที่เสาไกล',
+ 'near-post slide':'สไลด์เข้าที่เสาใกล้',
+ 'keeper beaten at near post':'ผู้รักษาประตูเสียเสาใกล้',
  'tap-in':'ส่งเข้าระยะประชิด',
  'In the shooting lane at the shot (incl. keeper)':'ผู้เล่นฝ่ายรับที่ขวางทางยิง (รวมผู้รักษาประตู)',
 };

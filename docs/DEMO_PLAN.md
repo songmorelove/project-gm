@@ -310,6 +310,22 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   all-matches calendar days show one match + "+N more". Thai labels: cup rounds (รอบ 64 ทีม, รอบคัดเลือก…),
   T3 regions in tables, team page, Home and Opposition tape. Still scrolling by design: Line Up squad list,
   Tactical Board bench list, Player stats (Film asked).
+- 24 Oct (afternoon) — **26′ goal re-measured; toolkit v2.1.** Film rejected the first 26′ reconstruction (it looked
+  like a throw-in from the byline; the move is continuous from 0:49). Watched again from 0:49: Tero keeper's long
+  ball (behind-the-goal camera) → Kasetsart keeper collects (0:57) → close-up while he gets up (0:58–1:01) → his
+  throw-out is intercepted by #70 at the corner of the box (1:01.3, first measurable frame) → #70 runs to the byline
+  and cuts back with the ball on the line (1:02.5, not a throw-in) → #9 slides it in (1:03.7). Toolkit fixes found on
+  the way: wrong line matches (net, goal frame, lines not in shot) bent wide frames — observations are now grouped and
+  a group far from the fit is dropped; goal posts of the attacked goal are observations; waits run on MessageChannel
+  ticks and `img()` refuses stale frames because a hidden browser pane (minimised / screen locked) freezes timers and
+  stops presenting video frames (an hour of measurements on one frozen frame was thrown away); internals are
+  hot-patchable in the page; Picture-in-Picture keeps the frames coming while the pane is hidden. Biggest finding:
+  ground lines alone cannot fix a camera's distance — the first camera solve (67, 82, 12.6 m) was 25 m too far
+  and twice too high, and every upright came out half size; with the goal posts (bases + 2.44 m tops) as
+  observations the move's camera is (88.7, 76.5, 6.7) m, 5–6 lines fit in every frame and the finish is at the
+  **near** post (keeper and two defenders standing there, #9 slides in from just outside the post), not the far post
+  as first measured. 26′ rebuilt from 12 frames (all grade B), goal-line crossing from the ball found in the goal
+  mouth at 1:04. Remaining 6 goals still to do with the corrected method.
 - 24 Oct (early) — **Goal-replay toolkit v2** (Film: make the tool automatic for the next goals; it is for the AI, not for
   people). `scripts/video-replay/toolkit.js` now models each frame as one of a few fixed broadcast cameras (position
   solved once per camera) with pan/tilt/zoom/roll fitted to the detected pitch lines, centre circle and D arcs; a fit

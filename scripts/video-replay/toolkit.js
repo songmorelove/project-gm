@@ -20,8 +20,9 @@ const v=()=>document.querySelector('video');
 // a MessageChannel tick is not, so every wait here spins on ticks instead of setTimeout
 const tick=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0)});
 const sleep=async ms=>{const t0=performance.now();while(performance.now()-t0<ms)await tick()};
-// a paused video presents the sought frame right after 'seeked' (requestVideoFrameCallback only fires while playing)
-const seek=async t=>{const el=v();if(Math.abs(el.currentTime-t)<0.005){await _.sleep(60);return}let done=false;el.addEventListener('seeked',()=>{done=true},{once:true});el.currentTime=t;const t0=performance.now();while(!done&&performance.now()-t0<4000)await tick();await _.sleep(el.paused?120:400)};
+// a paused video presents the sought frame right after 'seeked'; YouTube resumes playback by itself when the page
+// becomes visible again, so every seek pauses first and checks where it landed
+const seek=async t=>{const el=v();if(!el.paused){el.pause();try{document.getElementById('movie_player').pauseVideo()}catch{}await _.sleep(300)}if(Math.abs(el.currentTime-t)<0.005){await _.sleep(60);return}let done=false;el.addEventListener('seeked',()=>{done=true},{once:true});el.currentTime=t;const t0=performance.now();while(!done&&performance.now()-t0<4000)await _.tick();await _.sleep(120);if(Math.abs(el.currentTime-t)>0.02)throw new Error(`seek to ${t} landed at ${el.currentTime.toFixed(2)}: is the video playing?`)};
 // A hidden page (pane minimised, screen locked) still seeks but never presents a new frame: drawImage keeps
 // returning the last decoded picture. That would silently measure one frame under every time stamp, so a frame
 // identical to the previous one at a different time is an error, not data.
@@ -72,8 +73,21 @@ function observeCurves(proj,band=24,top=440){const out=[];for(const [k,pts] of O
   const [X2,Y2]=pts[(i+1)%pts.length],[u2,w2]=proj(X2,Y2),[X0,Y0]=pts[(i+pts.length-1)%pts.length],[u0,w0]=proj(X0,Y0);const tx=u2-u0,ty=w2-w0,L=Math.hypot(tx,ty)||1,dir=[tx/L,ty/L];const pk=_.peak(u,w,-dir[1],dir[0],band);if(pk)found.push([X,Y,{c:pk,dir}])}
   if(found.length>=6)out.push(...found)}return out}
 // goal posts of the attacked goal (white uprights, 2.44 m high): strong anchors exactly where the finish happens
-function observePosts(proj,band=20){if(!S.attacks)return [];const gx=S.attacks==='right'?105:0,out=[];for(const y of [30.34,37.66]){const [u0,w0,z0]=proj(gx,y,0),[u1,w1,z1]=proj(gx,y,2.44);if(z0<=0||z1<=0||u0<10||u0>=W-10||w0<200||w0>=HH-10)continue;
- const f=_.fitLine([u0,w0],[u1,w1],band,4);if(!f||f.n<6||f.rms>2.5)continue;const n=Math.hypot(u1-u0,w1-w0);if(Math.abs(Math.abs(f.dir[1])-Math.abs((w1-w0)/n))>0.25)continue;for(let k=0;k<=6;k++)out.push([gx,y,f,2.44*k/6])}return out}
+// goal posts of the attacked goal (white uprights, 2.44 m high): the strongest anchors exactly where the finish
+// happens. Searched sideways up to `wide` px from where the projection puts them (a wrong fit can be 200 px off at
+// the goal): the best white column with the expected slope wins. Each post found gives a line observation (its
+// direction) plus a point observation of its base (where the upright meets the ground = the goal line), so the fit is
+// pinned at the goal mouth. Observations: [X,Y,fit,Z]; a point fit carries dir [1,0] (vertical offset) or [0,1].
+function observePosts(proj,band=20,wide=0){if(!S.attacks)return [];const gx=S.attacks==='right'?105:0,out=[];
+ for(const y of [30.34,37.66]){const [u0,w0,z0]=proj(gx,y,0),[u1,w1,z1]=proj(gx,y,2.44);if(z0<=0||z1<=0||w0<200||w0>=HH-10)continue;const n=Math.hypot(u1-u0,w1-w0),slope=Math.abs((w1-w0)/n);
+  let best=null;for(let o=-wide;o<=wide;o+=wide?3:1){const a=[u0+o,w0],b=[u0+o+2.2*(u1-u0),w0+2.2*(w1-w0)];if(a[0]<10||a[0]>=W-10)continue;const f=_.fitLine(a,b,band,4);if(!f||f.n<6||f.rms>2.5||Math.abs(Math.abs(f.dir[1])-slope)>0.25)continue;const score=f.n-f.rms*2-Math.abs(o)/60;if(!best||score>best.score)best={f,o,score}}
+  if(!best)continue;const f=best.f;for(let k=0;k<=6;k++)out.push([gx,y,f,2.44*k/6]);
+  // base of the upright: its lowest detected point, pinned as a point (both axes)
+  // base and top of the upright (its lowest / highest detected points): the base pins the goal line, the top
+  // (2.44 m up) pins the scale — ground lines alone cannot tell a far camera with a long lens from a near one
+  const low=f.pts.reduce((m,p)=>p[1]>m[1]?p:m,f.pts[0]),top=f.pts.reduce((m,p)=>p[1]<m[1]?p:m,f.pts[0]);out.push([gx,y,{c:low,dir:[1,0],pt:true},0],[gx,y,{c:low,dir:[0,1],pt:true},0]);
+  if(low[1]-top[1]>40)out.push([gx,y,{c:top,dir:[1,0],pt:true},2.44])}
+ return out}
 const tls=pts=>{const mx=pts.reduce((s,p)=>s+p[0],0)/pts.length,my=pts.reduce((s,p)=>s+p[1],0)/pts.length;let a=0,b=0,c=0;for(const [x,y] of pts){a+=(x-mx)**2;b+=(y-my)**2;c+=(x-mx)*(y-my)}
  const ang=0.5*Math.atan2(2*c,a-b),dir=[Math.cos(ang),Math.sin(ang)];return {c:[mx,my],dir,res:pts.map(([x,y])=>Math.abs((x-mx)*-dir[1]+(y-my)*dir[0]))}};
 function fitLine(p1,p2,band=20,step=6){const dx=p2[0]-p1[0],dy=p2[1]-p1[1],Ln=Math.hypot(dx,dy),ux=dx/Ln,uy=dy/Ln,nx=-uy,ny=ux;let pts=[];
@@ -88,7 +102,7 @@ const dist=(f,u,w)=>(u-f.c[0])*-f.dir[1]+(w-f.c[1])*f.dir[0];
 function refineH(H0,fits){const sm=_.samples(fits,(X,Y)=>fw(H0,X,Y));if(sm.length<8)return null;const r=lm(H0.slice(0,8),h=>{const H=[...h,1];return sm.map(([X,Y,f])=>{const [u,w]=fw(H,X,Y);return dist(f,u,w)})});return {H:[...r.p,1],rms:r.rms,lines:Object.keys(fits)}}
 // fit pan/tilt/zoom of one frame with the camera position fixed, starting from q0
 async function fitQ(t,q0,ci,band=24){const C=S.CAMS[ci];let q=q0.length===3?[...q0,0]:q0.slice();const opt={step:j=>j===2?1e-3:1e-6};let fits,sm,r,groups;
- for(let k=0;k<3;k++){const pr=_.cam(C,...q);fits=await _.observe(t,pr,band);const cs=_.observeCurves(pr,band),ps=_.observePosts(pr,band);
+ for(let k=0;k<3;k++){const pr=_.cam(C,...q);fits=await _.observe(t,pr,band);const cs=_.observeCurves(pr,band),ps=_.observePosts(pr,band,k===0?200:40);
   // every observation belongs to a group: a named line, CURVE (circle / D arcs) or POST
   const g=[];sm=[];for(const x of samples(fits,pr)){sm.push(x);g.push(Object.keys(fits).find(n=>fits[n]===x[2]))}for(const x of cs){sm.push(x);g.push('CURVE')}for(const x of ps){sm.push(x);g.push('POST')}
   if(sm.length<8)return null;const resid=p=>{const P=_.cam(C,...p);return sm.map(([X,Y,f,Z])=>{const [u,w]=P(X,Y,Z||0);return dist(f,u,w)})};r=lm(q,resid,opt);
@@ -97,7 +111,7 @@ async function fitQ(t,q0,ci,band=24){const C=S.CAMS[ci];let q=q0.length===3?[...
   // group bend the whole frame
   // (reference = the three best groups, dropping the worst one per pass: half the groups can be wrong at once)
   for(let pass=0;pass<5;pass++){const res=resid(r.p),abs={};res.forEach((x,i)=>(abs[g[i]]=abs[g[i]]||[]).push(Math.abs(x)));const mean=Object.fromEntries(Object.entries(abs).map(([n,a])=>[n,a.reduce((s,x)=>s+x,0)/a.length]));
-   const vals=Object.values(mean).sort((a,b)=>a-b),ref=vals.slice(0,3).reduce((s,x)=>s+x,0)/Math.min(3,vals.length),worst=Object.keys(mean).sort((a,b)=>mean[b]-mean[a])[0],bad=new Set(mean[worst]>8&&mean[worst]>3*ref?[worst]:[]);if(!bad.size)break;
+   const vals=Object.values(mean).sort((a,b)=>a-b),ref=vals.slice(0,3).reduce((s,x)=>s+x,0)/Math.min(3,vals.length),worst=Object.keys(mean).filter(n=>n!=='POST').sort((a,b)=>mean[b]-mean[a])[0],bad=new Set(worst&&mean[worst]>8&&mean[worst]>3*ref?[worst]:[]);if(!bad.size)break;
    const keep=Object.keys(mean).filter(n=>!bad.has(n)),named=keep.filter(n=>n!=='CURVE'&&n!=='POST');if(named.length+(keep.includes('POST')?1:0)<3)break;
    sm=sm.filter((x,i)=>!bad.has(g[i]));const g2=g.filter(n=>!bad.has(n));g.length=0;g.push(...g2);for(const n of bad)if(fits[n])delete fits[n];r=lm(q,resid,opt)}
   groups=[...new Set(g)];q=r.p;if(q[2]<800||q[2]>9000||q[1]<0.02||q[1]>0.6||Math.abs(q[3])>0.15)return null}
@@ -150,7 +164,7 @@ async function ballFind(t,prev,debug=false,det=[]){await _.img(t);const pr=_.pro
   const st=[i];seen[i]=1;let n=0,sx=0,sy=0,x0=x,x1=x,y0=y,y1=y;while(st.length){const p=st.pop();n++;const px=p%Wd,py=(p-px)/Wd;sx+=px;sy+=py;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);
    for(const q of [p-1,p+1,p-Wd,p+Wd]){if(q<0||q>=Wd*Hd||seen[q])continue;const qx=q%Wd,qy=(q-qx)/Wd,jj=(qy*step*W+qx*step)*4;if(d[jj]>175&&d[jj+1]>175&&d[jj+2]>165){seen[q]=1;st.push(q)}}
    if(n>80)break}
-  if(n<2||n>60)continue;const bw=x1-x0+1,bh=y1-y0+1;if(bw>12||bh>12||bw/bh>2.5||bh/bw>2.5)continue;const cx=Math.round(sx/n)*step,cy=Math.round(sy/n)*step;
+  if(n<2||n>60)continue;const bw=x1-x0+1,bh=y1-y0+1;if(bw>18||bh>18||bw/bh>2.5||bh/bw>2.5)continue;const cx=Math.round(sx/n)*step,cy=Math.round(sy/n)*step;
   if(hit(m,cx,cy)&&n>6)continue;// on a line
   let g=0;for(const [dx,dy] of [[-9,0],[9,0],[0,-9],[0,9],[-7,-7],[7,7],[-7,7],[7,-7]])if(grass(cx+dx,cy+dy))g++;if(g<5)continue;
   if(inPlayer(cx,cy))continue;const P=pr.inv(cx,cy+bh);if(P[0]<-1||P[0]>106||P[1]<-1||P[1]>69)continue;cands.push({px:[cx,cy+bh],P,n,g,round:Math.min(bw,bh)/Math.max(bw,bh)})}
@@ -171,7 +185,7 @@ function link(kits){const times=Object.keys(S.DET).map(Number).sort((a,b)=>a-b),
  let kept=tracks.filter(tr=>!tr.dead&&Object.keys(tr.pos).length>=3).filter(tr=>{const x=medX(tr);return x>0.3&&x<104.7&&spread(tr)>0.8});
  // the keeper of the attacked goal: a track that stays inside that penalty area, a third kit colour first
  const gx=S.attacks==='right'?p=>p[0]>92:p=>p[0]<13;const gks=kept.filter(tr=>Object.values(tr.pos).every(p=>gx(p)&&p[1]>18&&p[1]<50)).sort((a,b)=>(b.side==='other')-(a.side==='other')||Object.keys(b.pos).length-Object.keys(a.pos).length);
- if(gks[0]){gks[0].gk=true;gks[0].side='defend'}
+ if(gks[0]){gks[0].gk=true;gks[0].side='defend';gks[0].name='gk'}
  // renumber per side in order of first appearance
  const n={};for(const tr of kept.sort((a,b)=>Math.min(...Object.keys(a.pos))-Math.min(...Object.keys(b.pos)))){if(tr.gk)continue;const pre=tr.side==='attack'?'A':tr.side==='defend'?'D':tr.kit[0].toUpperCase();n[pre]=(n[pre]||0)+1;tr.name=pre+n[pre]}
  S.TR=kept;return kept}
@@ -269,13 +283,13 @@ const GK={S,
  // Use it to check whether frames that got different camera positions are really one camera (apply=true rewrites them).
  // With solveK the lens distortion constant is solved too (needs a few WIDE frames with 5+ lines; narrow frames
  // cannot see it): wide shots that fit no better than 6-10 px with a fixed camera position are the symptom.
- async mergeCams(times,C0,apply=false,{solveK=false,band=14}={}){const sm={},q0={},nl={};for(const t of times){const pr=_.projOf(t);if(!pr||!S.Q[t]?.ok)continue;const fits=await _.observe(t,pr,band);const g=[],o=[];for(const x of samples(fits,pr)){o.push(x);g.push(Object.keys(fits).find(n=>fits[n]===x[2]))}for(const x of observeCurves(pr,band)){o.push(x);g.push('CURVE')}for(const x of observePosts(pr,band)){o.push(x);g.push('POST')}sm[t]={o,g};nl[t]=Object.keys(fits).length;q0[t]=S.CAM.frames[t].slice()}
+ async mergeCams(times,C0,apply=false,{solveK=false,band=14}={}){const sm={},q0={},nl={};for(const t of times){const pr=_.projOf(t);if(!pr||!S.Q[t]?.ok)continue;const fits=await _.observe(t,pr,band);const g=[],o=[];for(const x of samples(fits,pr)){o.push(x);g.push(Object.keys(fits).find(n=>fits[n]===x[2]))}for(const x of _.observeCurves(pr,band)){o.push(x);g.push('CURVE')}for(const x of _.observePosts(pr,20,40)){o.push(x);g.push('POST')}sm[t]={o,g};nl[t]=Object.keys(fits).length;q0[t]=S.CAM.frames[t].slice()}
   const ts=Object.keys(sm).map(Number);const K0=S.K||0;let p0=[...C0,K0];for(const t of ts)p0.push(...q0[t]);const withK=p=>{S.K=solveK?p[3]:K0};
   const resid=p=>{withK(p);const C=p.slice(0,3),out=[];ts.forEach((t,i)=>{const pr=_.cam(C,p[4+4*i],p[5+4*i],p[6+4*i],p[7+4*i]);for(const [X,Y,f,Z] of sm[t].o){const [u,w,z]=pr(X,Y,Z||0);out.push(z<=0?500:dist(f,u,w))}});return out};
   const opt={iters:300,step:j=>j<3?1e-3:j===3?1e-3:(j-4)%4===2?1e-3:1e-6};let r=lm(p0,resid,opt),dropped=[];
   // same rule as fitQ, per frame: a group far from the joint fit while that frame's other groups agree is a wrong match
   for(let pass=0;pass<6;pass++){const res=resid(r.p);let i=0,worst=null;for(const t of ts){const abs={};for(const gname of sm[t].g){(abs[gname]=abs[gname]||[]).push(Math.abs(res[i++]))}const mean=Object.fromEntries(Object.entries(abs).map(([n,a])=>[n,a.reduce((s,x)=>s+x,0)/a.length]));
-    const vals=Object.values(mean).sort((a,b)=>a-b),ref=vals.slice(0,3).reduce((s,x)=>s+x,0)/Math.min(3,vals.length);for(const [n,m] of Object.entries(mean))if(m>8&&m>3*ref&&vals.length>3&&(!worst||m>worst.m))worst={t,n,m}}
+    const vals=Object.values(mean).sort((a,b)=>a-b),ref=vals.slice(0,3).reduce((s,x)=>s+x,0)/Math.min(3,vals.length);for(const [n,m] of Object.entries(mean))if(n!=='POST'&&m>8&&m>3*ref&&vals.length>3&&(!worst||m>worst.m))worst={t,n,m}}
    if(!worst)break;const f=sm[worst.t];const keep=f.g.map(n=>n!==worst.n);f.o=f.o.filter((x,k)=>keep[k]);f.g=f.g.filter((x,k)=>keep[k]);if(f.g[0]!=='CURVE'&&f.g[0]!=='POST'&&!f.g.includes(worst.n))nl[worst.t]--;dropped.push(`${worst.t}:${worst.n}(${worst.m.toFixed(0)}px)`);r=lm(r.p,resid,opt)}
   withK(r.p);const C=r.p.slice(0,3),K=S.K,per={},qs={};ts.forEach((t,i)=>{const q=r.p.slice(4+4*i,8+4*i);qs[t]=q;const pr=_.cam(C,...q);const res=sm[t].o.map(([X,Y,f,Z])=>{const [u,w]=pr(X,Y,Z||0);return dist(f,u,w)});per[t]=+Math.sqrt(res.reduce((s,x)=>s+x*x,0)/res.length).toFixed(2)});
   if(apply){S.CAMS=[C];for(const t of ts){S.CI[t]=0;S.CAM.frames[t]=qs[t];await _.img(t);const cov=_.maskScore(_.mask(),_.cam(C,...qs[t]));S.Q[t]={...S.Q[t],ci:0,rms:per[t],lines:nl[t],cov:+cov.toFixed(2),zoom:Math.round(qs[t][2]),roll:+(qs[t][3]*180/Math.PI).toFixed(1),grade:per[t]<3&&nl[t]>=4&&cov>=0.38?'A':per[t]<4.5&&nl[t]>=3&&cov>=0.33?'B':'C'}}}else S.K=K0;

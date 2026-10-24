@@ -9,8 +9,13 @@ drawn only on request (`GK.check`, `GK.showLines`, `GK.show`) for a spot check.
 
 ## Model (v2)
 
-A broadcast is shot from a few fixed camera positions (this match: one main camera, solved as
-C ≈ (67.4, 81.7, 12.6) m — behind the near touchline, right of halfway). Each frame is a pinhole camera at one of
+A broadcast is shot from a few fixed camera positions (this match: one camera for the whole 26′ move, solved as
+C ≈ (88.7, 76.5, 6.7) m — a low platform 8 m behind the near touchline, level with the edge of the penalty area).
+**Ground lines alone cannot fix the camera's distance**: a far camera with a long lens and a near one with a short
+lens draw the same lines (the first solve put this camera 25 m further away and twice as high, and every
+vertical — posts, players — came out half size). The goal posts settle it: their bases pin the goal line and their
+tops (2.44 m) pin the scale, so `mergeCams` always includes them and a camera is only trusted once a frame with
+both posts in shot has been solved. Each frame is a pinhole camera at one of
 those positions with pan, tilt, zoom and a small roll. The white pitch lines, the centre circle / D arcs and the
 goal posts of the attacked goal are detected in the frame and the four frame parameters are fitted to them; player
 feet and the ball are then projected onto the ground plane. A fit is accepted only when its reprojection error is
@@ -26,8 +31,8 @@ shot) is dropped when it sits far from the fit while the other lines agree (`fit
    goal), `await GK.seedLines(t,{i:'GLr',…})`, check the overlay with `GK.check(t)`, then `await GK.solveCam([t])`.
    `GK.cameras()` lists the positions; keep them in the match's spec files.
 3. Once a few frames of the same camera are solved, `await GK.mergeCams(times, C0, true)` re-solves one position
-   jointly with every frame's pan/tilt/zoom/roll (`apply=true` rewrites them). Include a couple of wide frames: zoomed
-   frames cannot tell the camera's distance from its zoom.
+   jointly with every frame's pan/tilt/zoom/roll (`apply=true` rewrites them). Include frames that show both goal
+   posts (see Model): without them the distance is a guess.
 
 ## Every goal
 
@@ -56,9 +61,13 @@ shot) is dropped when it sits far from the fit while the other lines agree (`fit
   developing (`GK._.fitQ = async function(...){...}` with `const {S,samples,lm,dist}=GK._`) instead of pasting the
   whole file again. Paste the whole file once per page load; `Object.assign(GK.S, saved)` restores a saved state.
 - Waits use `MessageChannel` ticks, not timers: timers are throttled to one wake-up a minute once the page is hidden.
-- **The browser pane must stay visible.** A hidden page (pane minimised, screen locked) seeks but never presents a
-  new frame; `img()` throws as soon as two different times return the same picture rather than measuring one frame
-  under every time stamp. Screenshots of the pane are also unreliable then.
+- **Frames stop when the page is hidden** (pane minimised, screen locked): the video seeks but never presents a new
+  picture, and `img()` throws as soon as two different times return the same frame rather than measuring one frame
+  under every time stamp. Picture-in-Picture keeps the frames coming: arm a one-time click handler that calls
+  `video.requestPictureInPicture()` (it needs a user gesture) and click the page once with the browser tool; the small
+  PiP window must then stay open. Overlays (`GK.check`) are only visible in screenshots while the pane is shown.
+- YouTube resumes playback by itself when the page becomes visible again; every seek pauses first and checks where it
+  landed, and waits until two grabs 80 ms apart agree (the decoder shows an intermediate frame first).
 - One JS call must return within 45 s; `run`/`auto`/`scan` stop themselves after ~25 s and continue on the next call.
 - `GK.setK(k)` / `mergeCams(..., {solveK:true})` fit one lens-distortion constant per match (pixel radius grows by
   k·(r/1000)²). Left at 0 for this match: the wide frames' misfits were wrong line matches, not distortion.
