@@ -344,6 +344,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   far-side men without visible ankles; smoothing does not move them, and in the one case tried (the white-and-red
   shirt at 32.1/32.5) fresh operator clicks missed the truth click by 1.9 m too — close to the measuring limit of one
   broadcast angle. Needs a check of the truth clicks themselves (re-click blind) before calling it.
+  Blind re-click of three missed far-side feet (truth not drawn): 32.3 #8 1.46 m from its truth click (track 1.14 m
+  from the re-click), 32.3 #5 1.53 m (track 0.70 m), 34.8 #8 0.54 m (track 1.35 m); 32.8 #3 could not be re-clicked
+  (feet hidden behind a team-mate, so the truth there is an estimate). The truth on these men is as uncertain as
+  the tracks. Options for Film: a second blind truth pass averaged with the first, or score far-side/hidden feet
+  separately.
 - 25 Oct (night) — **v4 at count 90 / position 88 / movement 75 / ball 57 / start 100 on 11′** (v3: 49 / 21 / 40 / 29 /
   62). New since the first numbers: Hungarian tracklets joined in one cheapest set (`linkTracklets`), short pieces put
   back into gaps (`absorbFragments`), the ball found as a white blob (two bugs: the line mask threw the ball away as a
