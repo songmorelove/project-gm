@@ -333,6 +333,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (03:50) — **v4 detector running end to end.** The pane does not run a cross-site frame, so the YouTube tab and
+  the detector tab talk over a direct WebRTC data channel on Film's computer (`GK.link()` → `gkAnswer(offer)` →
+  `GK.link(answer)`; JPEG frames out, people back). onnxruntime-web 1.20.1 (1.19 lacked a WebGPU softmax) on WebGPU.
+  Tiles follow the perspective (a 1.8 m player ≈ 100 px in the model input). First test, 90+5′ (away) at 4:23.4: all
+  10 players on the pitch found in 5.7 s, including the keeper in front of the white net that v3 never saw.
 - 25 Oct (night) — **v4 detector route chosen by Film (own page, fed frame by frame).** `public/tools/detect.html`
   loads the pinned onnxruntime-web 1.19.2 and YOLOv8m-pose (SHA-256 checked, cached in the browser), answers only
   youtube.com, stores nothing. Film approved opening this one page without the demo password (the demo cookie is
