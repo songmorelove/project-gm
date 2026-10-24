@@ -127,3 +127,10 @@ test('dedupBoxes drops a second box on one man but keeps a man standing behind; 
  const p=(x)=>({0:[x,10],0.1:[x+0.5,10],0.2:[x+1,10],0.3:[x+1.5,10]});
  const M=mergeTwins([{id:1,n:4,kit:'attack',pts:p(0)},{id:2,n:3,kit:'attack',pts:{0.1:[0.7,10.3],0.2:[1.2,10.2],0.3:[1.6,10.1]}},{id:3,n:4,kit:'defend',pts:p(0.2)}]);
  assert.equal(M.length,2)});
+
+test('linkTracklets joins the pieces of two men who part and meet again, each to his own', async () => {
+ const {linkTracklets}=await import('../scripts/video-replay/core.mjs');
+ const seg=(id,x0,y,vx,t0,t1,kit)=>{const pts={};for(let t=t0;t<=t1+1e-9;t+=0.1){const u=+t.toFixed(1);pts[u]=[x0+vx*(u-t0),y]}return {id,pts,n:Object.keys(pts).length,kit}};
+ // A runs right along y=10, B runs left along y=12; both lose detection for 0.5 s around the crossing
+ const L=[seg(1,0,10,6,0,1,'d'),seg(2,12,12,-6,0,1,'d'),seg(3,9,10,6,1.5,2.5,'d'),seg(4,3,12,-6,1.5,2.5,'d')];
+ const T=linkTracklets(L);assert.equal(T.length,2);const a=T.find(k=>k.parts.includes(1));assert.deepEqual(a.parts,[1,3])});

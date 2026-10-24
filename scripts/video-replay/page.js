@@ -479,7 +479,10 @@ GK.freezes=async(from=S.from,to=S.to)=>{const el=vid(),sm=document.createElement
  S.freezes=findFreezes(diffs);save();return S.freezes};
 // tracks from every detected frame (core trackPeople) and shirt groups for one look: GK.people() → sheet of the groups
 GK.people=async(opt={})=>{const dets={};for(const [t,L] of Object.entries(S.pose||{}))dets[t]=dedupBoxes(L).filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71&&(p.hr==null||(p.hr>0.55&&p.hr<1.6))).map(p=>({P:p.P,s:p.s,rgb:p.rgb,hist:p.hist,kit:p.kit!=null&&S.kitRole?S.kitRole[p.kit]??null:null})).filter(d=>d.kit!=='drop');
- S.people=mergeTwins(stitchTracks(trackPeople(dets,opt),opt.stitch),opt.twins);const g=shirtGroups(S.people,opt.k||4);S.groups=g;save();
+ // sure short tracklets (Hungarian per frame, small gate, short memory), doubled ones merged, then joined in one
+ // cheapest set of joins across gaps and occlusions (linkTracklets); opt.old = the first tracker (trackPeople + stitch)
+ S.people=opt.old?mergeTwins(stitchTracks(trackPeople(dets,opt),opt.stitch),opt.twins)
+  :mergeTwins(linkTracklets(mergeTwins(trackPeople2(dets,{gate:1.6,keepMiss:2,minLen:2,tentLen:3,...opt.tl}),opt.twins),{reach:2,...opt.link}),opt.twins2);const g=shirtGroups(S.people,opt.k||4);S.groups=g;save();
  return {tracks:S.people.length,groups:g.centres.map((c,i)=>`${i}: rgb(${c}) ×${S.people.filter(k=>g.of[k.id]===i).length}`)}};
 // draw tracks on frames: id + group colour, to check identities by eye
 GK.peopleSheet=async(ts,crop)=>{const col=['#f44','#4af','#ff0','#0f0','#f0f','#fff'];await sheet(ts.map(t=>({t,crop,label:'people '+t,draw:(x,P)=>{const pr=projAt(t);if(!pr)return;

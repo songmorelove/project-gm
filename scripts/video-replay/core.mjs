@@ -344,3 +344,51 @@ export function mergeTwins(tracks,{near=1.2,share=0.8,min=3}={}){const T=tracks.
    const com=Object.keys(a.pts).filter(t=>b.pts[t]);if(com.length<min)continue;const ok=com.filter(t=>Math.hypot(a.pts[t][0]-b.pts[t][0],a.pts[t][1]-b.pts[t][1])<=near).length;
    if(ok<share*com.length)continue;const [L,S]=a.n>=b.n?[a,b]:[b,a];for(const [t,p] of Object.entries(S.pts))if(!L.pts[t])L.pts[t]=p;L.n=Object.keys(L.pts).length;if(L.kit==null)L.kit=S.kit;T.splice(T.indexOf(S),1);changed=true;break outer}}
  return T}
+
+/** People tracks, second version: per frame the cheapest assignment (Hungarian) instead of nearest-first, in two
+ *  stages (sure detections first, then faint ones for tracks still open), constant-velocity prediction, kits as a hard
+ *  wall when both are known, a small price for an unknown kit. Same input and output as trackPeople. */
+export const PEOPLE2={gate:2.2,speed:7,vGain:0.3,vMax:9,newScore:0.45,lowScore:0.05,keepMiss:10,minLen:4,minScore:0.4,tentLen:6,tentScore:0.12,unknownKit:0.3,dup:0.9};
+export function trackPeople2(dets,opt={}){const o={...PEOPLE2,...opt},ts=Object.keys(dets).map(Number).sort((a,b)=>a-b),tracks=[];let next=1;
+ for(const t of ts){let D=[...dets[t]].filter(d=>d.P).sort((a,b)=>b.s-a.s);
+  D=D.filter((d,i)=>!D.some((e,j)=>j<i&&Math.hypot(d.P[0]-e.P[0],d.P[1]-e.P[1])<o.dup&&(d.kit==null||e.kit==null||d.kit===e.kit)));
+  const live=tracks.filter(k=>k.miss<=o.keepMiss),usedD=new Set(),usedK=new Set();
+  const stage=(dIdx)=>{const K=live.filter(k=>!usedK.has(k));if(!K.length||!dIdx.length)return;const n=Math.max(K.length,dIdx.length);
+   const C=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>{if(i>=K.length||j>=dIdx.length)return 1e3;const k=K[i],d=D[dIdx[j]];
+    if(d.kit!=null&&k.kit!=null&&d.kit!==k.kit)return 1e6;const dt=t-k.t,pred=[k.P[0]+k.v[0]*dt,k.P[1]+k.v[1]*dt],gate=o.gate+o.speed*Math.max(0,dt-0.1);
+    const e=Math.hypot(d.P[0]-pred[0],d.P[1]-pred[1]);if(e>gate)return 1e6;return e/gate+(d.kit==null?o.unknownKit:0)}));
+   hungarian(C).forEach((j,i)=>{if(i>=K.length||j>=dIdx.length||C[i][j]>=1e3)return;const k=K[i],d=D[dIdx[j]],dt=t-k.t;usedK.add(k);usedD.add(dIdx[j]);
+    const v=[(d.P[0]-k.P[0])/dt,(d.P[1]-k.P[1])/dt],g=o.vGain;k.v=[(1-g)*k.v[0]+g*v[0],(1-g)*k.v[1]+g*v[1]];const sp=Math.hypot(...k.v);if(sp>o.vMax)k.v=k.v.map(c=>c*o.vMax/sp);
+    k.P=d.P;k.t=t;k.miss=0;k.pts[t]=d.P;k.ss.push(d.s);if(d.kit!=null){k.kits.push(d.kit);if(k.kit==null)k.kit=d.kit}})};
+  stage(D.map((d,i)=>i).filter(i=>D[i].s>=o.newScore));stage(D.map((d,i)=>i).filter(i=>!usedD.has(i)&&D[i].s>=o.lowScore));
+  for(const k of live)if(!usedK.has(k))k.miss++;
+  D.forEach((d,j)=>{if(usedD.has(j)||d.s<o.lowScore)return;tracks.push({id:next++,P:d.P,v:[0,0],t,miss:0,pts:{[t]:d.P},ss:[d.s],kit:d.kit??null,kits:d.kit!=null?[d.kit]:[],tent:d.s<o.newScore})})}
+ const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
+ return tracks.filter(k=>k.tent?k.ss.length>=o.tentLen&&med(k.ss)>=o.tentScore:k.ss.length>=o.minLen&&(med(k.ss)>=o.minScore||Math.max(...k.ss)>=o.newScore)).map(k=>({id:k.id,pts:k.pts,n:k.ss.length,s:+med(k.ss).toFixed(2),rgb:null,shirt:null,
+  kit:k.kits.length?[...k.kits.reduce((m,v)=>m.set(v,(m.get(v)||0)+1),new Map())].sort((a,b)=>b[1]-a[1])[0][0]:null}))}
+
+/** Joins short sure tracklets into tracks in one go: each tracklet end may continue into one later tracklet start
+ *  (gap ≤ maxGap s, start within reach of the end carried on at its last speed, kits not different); the cheapest
+ *  one-to-one set of joins is taken (Hungarian), so chains form without a greedy first choice stealing a man.
+ *  Tracklets [{id,pts,n,kit}] → tracks (same shape, the first tracklet's id). */
+export function linkTracklets(tracklets,{maxGap=1.5,reach=1.2,speed=8,vWin=0.35,noLink=1,overlap=0.4}={}){
+ const T=tracklets.map(k=>{const ts=Object.keys(k.pts).map(Number).sort((a,b)=>a-b);const fitV=(sel)=>{if(sel.length<2)return [0,0];const a=sel[0],b=sel[sel.length-1];return [(k.pts[b][0]-k.pts[a][0])/(b-a),(k.pts[b][1]-k.pts[a][1])/(b-a)]};
+  return {...k,ts,t0:ts[0],t1:ts.at(-1),fitV,v1:fitV(ts.filter(t=>t>=ts.at(-1)-vWin)),v0:fitV(ts.filter(t=>t<=ts[0]+vWin))}});
+ // a may overlap b's start by up to `overlap` s: a's tail from b's start on is taken as doubtful (often the other man's
+ // box after an occlusion) and cut if the join is made
+ const endOf=(a,t0)=>{if(a.t1<t0)return {t1:a.t1,v1:a.v1};const keep=a.ts.filter(t=>t<t0-1e-6);if(!keep.length||a.t1-t0>overlap+1e-6)return null;const t1=keep.at(-1);return {t1,v1:a.fitV(keep.filter(t=>t>=t1-vWin))}};
+ const n=T.length;if(!n)return [];
+ const cost=(a,b)=>{if(a===b||b.t0<=a.t0)return null;const E=endOf(a,b.t0);if(!E)return null;const g=b.t0-E.t1;if(g<=0||g>maxGap)return null;if(a.kit!=null&&b.kit!=null&&a.kit!==b.kit)return null;
+  const cap=v=>{const s=Math.hypot(...v);return s>speed?v.map(c=>c*speed/s):v};const va=cap(E.v1),vb=cap(b.v0);
+  // meet in the middle: a carried forward half the gap, b carried back half the gap
+  const pa=[a.pts[E.t1][0]+va[0]*g/2,a.pts[E.t1][1]+va[1]*g/2],pb=[b.pts[b.t0][0]-vb[0]*g/2,b.pts[b.t0][1]-vb[1]*g/2];
+  const e=Math.hypot(pa[0]-pb[0],pa[1]-pb[1]),lim=reach+0.5*speed*g*0.5;if(e>lim)return null;return e/lim+0.2*g};
+ const C=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>{const c=cost(T[i],T[j]);return c==null?1e6:c}));
+ // square matrix with "no join" columns/rows: rows = ends, columns = starts; a row taking its own dummy = ends here
+ const N=2*n,M=[...Array(N)].map((_,i)=>[...Array(N)].map((_,j)=>i<n&&j<n?C[i][j]:(i<n&&j>=n?(j-n===i?noLink:1e6):(i>=n&&j<n?(i-n===j?noLink:1e6):0))));
+ const as=hungarian(M),nextOf={},hasPrev=new Set();as.forEach((j,i)=>{if(i<n&&j<n&&C[i][j]<1e6){nextOf[i]=j;hasPrev.add(j)}});
+ const out=[];for(let i=0;i<n;i++){if(hasPrev.has(i))continue;const chain=[];for(let c=i;c!=null;c=nextOf[c])chain.push(T[c]);
+  const pts={},kits=[];let nn=0;chain.forEach((k,ci)=>{const cut=chain[ci+1]?.t0??Infinity;for(const t of k.ts)if(t<cut-1e-6)pts[t]=k.pts[t];nn+=k.n;if(k.kit!=null)kits.push([k.kit,k.n])});
+  const kit=kits.length?[...kits.reduce((m,[v,w])=>m.set(v,(m.get(v)||0)+w),new Map())].sort((a,b)=>b[1]-a[1])[0][0]:null;
+  out.push({id:chain[0].id,pts,n:nn,s:chain[0].s,kit,parts:chain.map(k=>k.id)})}
+ return out}
