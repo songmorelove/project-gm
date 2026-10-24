@@ -294,6 +294,27 @@ const GK={S,
   withK(r.p);const C=r.p.slice(0,3),K=S.K,per={},qs={};ts.forEach((t,i)=>{const q=r.p.slice(4+4*i,8+4*i);qs[t]=q;const pr=_.cam(C,...q);const res=sm[t].o.map(([X,Y,f,Z])=>{const [u,w]=pr(X,Y,Z||0);return dist(f,u,w)});per[t]=+Math.sqrt(res.reduce((s,x)=>s+x*x,0)/res.length).toFixed(2)});
   if(apply){S.CAMS=[C];for(const t of ts){S.CI[t]=0;S.CAM.frames[t]=qs[t];await _.img(t);const cov=_.maskScore(_.mask(),_.cam(C,...qs[t]));S.Q[t]={...S.Q[t],ci:0,rms:per[t],lines:nl[t],cov:+cov.toFixed(2),zoom:Math.round(qs[t][2]),roll:+(qs[t][3]*180/Math.PI).toFixed(1),grade:per[t]<3&&nl[t]>=4&&cov>=0.38?'A':per[t]<4.5&&nl[t]>=3&&cov>=0.33?'B':'C'}}}else S.K=K0;
   return {C:C.map(x=>+x.toFixed(2)),K:+K.toFixed(4),rms:+r.rms.toFixed(2),per,n:ts.length,dropped}},
+ // the two goal posts in a frame without any calibration: white upright columns (bright, unsaturated, 60+ px tall),
+ // the pair whose heights and spacing look like a goal. Returns [{x,len,bottom},{x,len,bottom}] far post first
+ // (higher base) or null.
+ async findPosts(t){await _.img(t);const d=S.D;const cols=[];for(let x=20;x<W-20;x+=2){let best=0,run=0,end=0;for(let y=250;y<900;y++){const i=(y*W+x)*4;const br=d[i]>175&&d[i+1]>175&&d[i+2]>170&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<45;if(br){run++;if(run>best){best=run;end=y}}else run=0}if(best>=60)cols.push({x,len:best,bottom:end})}
+  const groups=[];for(const c of cols){const g=groups[groups.length-1];if(g&&c.x-g.x1<=6){g.x1=c.x;g.len=Math.max(g.len,c.len);g.bottom=Math.max(g.bottom,c.bottom)}else groups.push({x0:c.x,x1:c.x,len:c.len,bottom:c.bottom})}
+  const posts=groups.filter(g=>g.x1-g.x0>=4&&g.x1-g.x0<=40).map(g=>({x:(g.x0+g.x1)/2,len:g.len,bottom:g.bottom}));let best=null;
+  for(let i=0;i<posts.length;i++)for(let j=i+1;j<posts.length;j++){const a=posts[i],b=posts[j],dx=Math.abs(a.x-b.x),r=a.len/b.len;if(dx<60||dx>600||r<0.6||r>1.7)continue;const score=a.len+b.len-Math.abs(a.bottom-b.bottom)*0.5;if(!best||score>best.score)best={pair:[a,b].sort((p,q)=>p.bottom-q.bottom),score}}
+  return best?best.pair:null},
+ // camera position from ONE frame that shows both posts: C and pan/tilt/zoom/roll solved together from the post
+ // bases, the post tops (2.44 m) and every pitch line found near the fit. Ground lines alone cannot tell a far
+ // camera with a long lens from a near one with a short lens; the posts can. Adds the camera and calibrates the frame.
+ async solveCamPosts(t,C0=[52,80,12],posts){posts=posts||await GK.findPosts(t);if(!posts)return 'no goal posts found in this frame';const gx=S.attacks==='right'?105:0,[far,near]=posts;
+  const pts=[[gx,30.34,0,[far.x,far.bottom]],[gx,37.66,0,[near.x,near.bottom]],[gx,30.34,2.44,[far.x,far.bottom-far.len]],[gx,37.66,2.44,[near.x,near.bottom-near.len]]];
+  let best=null;for(const C of [C0,[88,77,7],[52,80,12],[70,85,10],[35,78,8]]){const [pan,tilt]=aim(C,[gx===105?103:2,34]);let p=[...C,pan,tilt,2500,0.05],fits={},r=null;
+   for(let k=0;k<5;k++){const pr=_.cam(p.slice(0,3),...p.slice(3));fits=k?await _.observe(t,pr,k>1?20:30):{};const sm=samples(fits,pr);
+    const res=q=>{const P=_.cam(q.slice(0,3),...q.slice(3));const o=[];for(const [X,Y,Z,px] of pts){const [u,w]=P(X,Y,Z);o.push((u-px[0])*2,(w-px[1])*2)}for(const [X,Y,f] of sm){const [u,w]=P(X,Y);o.push(dist(f,u,w))}return o};
+    r=lm(p,res,{iters:300,step:j=>j<3?1e-3:j===5?1e-3:1e-6});p=r.p}
+   const n=Object.keys(fits).length;if(n<2)continue;const score=r.rms-n*1.5;if(!best||score<best.score)best={p,rms:r.rms,lines:Object.keys(fits),score}}
+  if(!best)return 'no solution: fewer than two lines next to the posts';const C=best.p.slice(0,3),q=best.p.slice(3);const ci=S.CAMS.push(C)-1;S.CAM.frames[t]=q;S.CI[t]=ci;await _.img(t);const cov=_.maskScore(_.mask(),_.cam(C,...q));
+  S.Q[t]={t,ok:true,rms:+best.rms.toFixed(2),lines:best.lines.length,cov:+cov.toFixed(2),zoom:Math.round(q[2]),roll:+(q[3]*180/Math.PI).toFixed(1),ci,grade:best.rms<3&&best.lines.length>=4&&cov>=0.38?'A':best.rms<4.5&&best.lines.length>=3&&cov>=0.33?'B':'C'};
+  return {camera:ci,C:C.map(x=>+x.toFixed(2)),rms:+best.rms.toFixed(2),lines:best.lines,posts,q:q.map(x=>+x.toFixed(4))}},
  setK(k){S.K=k;return S.K},
  // coarse pass over a clip range: which seconds are the fixed broadcast camera (calibrates) and where it looks
  async scan(opts){if(opts){S.attacks=opts.attacks;const times=[];for(let t=opts.from;t<=opts.to+1e-9;t+=opts.step||1)times.push(+t.toFixed(2));S.SCAN={times,i:0,out:[]}}

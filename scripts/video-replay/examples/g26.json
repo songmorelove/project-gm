@@ -23,8 +23,8 @@
  "shotAt": 63.7,
  "videoFrom": 49,
  "videoTo": 71,
- "summary": "Police Tero's keeper sends a long ball forward and the Kasetsart keeper collects it (0:57); the broadcast cuts to a close-up as he releases it, and when the wide shot returns (1:01) the ball is running out to #70 near the corner of the penalty area. #70 takes it to the byline and cuts it back from the goal line about 11 m outside the near post (1:02.5). The keeper and two defenders are standing at the near post; #9 slides in on the byline just outside that post and pokes the ball past the keeper's near side into the goal (1:03.7, over the line at 1:04). The keeper's release is off camera, so the ball's path from him to #70 is interpolated.",
- "summaryTh": "ผู้รักษาประตูโปลิศ เทโร เปิดบอลยาวขึ้นหน้า ผู้รักษาประตูเกษตรศาสตร์เก็บบอลได้ (0:57) ภาพตัดไปโคลสอัพตอนเขาส่งบอลออก พอกลับมาภาพกว้าง (1:01) บอลกำลังไหลออกไปหา #70 ใกล้มุมกรอบเขตโทษ #70 พาบอลลงไปถึงเส้นหลังแล้วตัดบอลย้อนกลับจากบนเส้นประตู ห่างเสาใกล้ออกไปราว 11 ม. (1:02.5) ผู้รักษาประตูกับกองหลัง 2 คนยืนอยู่ที่เสาใกล้ #9 สไลด์เข้ามาบนเส้นหลังตรงนอกเสาใกล้พอดี แล้วจิ้มบอลผ่านด้านเสาใกล้ของผู้รักษาประตูเข้าไป (1:03.7 บอลข้ามเส้น 1:04) จังหวะส่งบอลออกของผู้รักษาประตูอยู่นอกภาพ เส้นทางบอลจากเขาถึง #70 จึงเป็นการประมาณเชิงเส้น",
+ "summary": "Police Tero's keeper sends a long ball forward and the Kasetsart keeper collects it (0:57); the broadcast cuts to a close-up as he releases it, and when the wide shot returns (1:01) the ball is running out to #70 near the corner of the penalty area. #70 takes it to the byline and cuts it back from the goal line about 11 m outside the near post (1:02.5). The keeper and two defenders are standing at the near post; #9 slides in on the byline just outside that post (1:03.7) and the ball goes in at the near post past the keeper, who ends up on his knees inside the goal (1:04). The keeper's release is off camera, so the ball's path from him to #70 is interpolated; the crossing point is placed at the near post from the end of the live shot, not from a ball detection.",
+ "summaryTh": "ผู้รักษาประตูโปลิศ เทโร เปิดบอลยาวขึ้นหน้า ผู้รักษาประตูเกษตรศาสตร์เก็บบอลได้ (0:57) ภาพตัดไปโคลสอัพตอนเขาส่งบอลออก พอกลับมาภาพกว้าง (1:01) บอลกำลังไหลออกไปหา #70 ใกล้มุมกรอบเขตโทษ #70 พาบอลลงไปถึงเส้นหลังแล้วตัดบอลย้อนกลับจากบนเส้นประตู ห่างเสาใกล้ออกไปราว 11 ม. (1:02.5) ผู้รักษาประตูกับกองหลัง 2 คนยืนอยู่ที่เสาใกล้ #9 สไลด์เข้ามาบนเส้นหลังตรงนอกเสาใกล้พอดี (1:03.7) บอลเข้าที่เสาใกล้ผ่านตัวผู้รักษาประตูซึ่งจบลงด้วยการคุกเข่าอยู่ในประตู (1:04) จังหวะส่งบอลออกของผู้รักษาประตูอยู่นอกภาพ เส้นทางบอลจากเขาถึง #70 จึงเป็นการประมาณเชิงเส้น ส่วนจุดที่บอลข้ามเส้นวางไว้ที่เสาใกล้จากภาพท้ายช็อตสด ไม่ได้มาจากการตรวจจับลูกบอล",
  "tags": [
   "byline cut-back",
   "near-post slide",
@@ -180,10 +180,7 @@
       41.09
      ]
     },
-    "ball": [
-     104.71,
-     34.26
-    ]
+    "ball": null
    },
    "61.3": {
     "players": {
@@ -615,8 +612,8 @@
   "video": "https://www.youtube.com/watch?v=uGnkbfKwB8A"
  },
  "goalLine": [
-  104.7,
-  34.3
+  105,
+  36.8
  ],
  "goalLineAt": 64.0
 }
