@@ -488,7 +488,8 @@ GK.people=async(opt={})=>{const dets={};for(const [t,L] of Object.entries(S.pose
  // cheapest set of joins across gaps and occlusions (linkTracklets); short pieces inside a track's gaps put back
  // (absorbFragments); opt.old = the first tracker (trackPeople + stitch)
  S.people=opt.old?mergeTwins(stitchTracks(trackPeople(dets,opt),opt.stitch),opt.twins)
-  :absorbFragments(mergeTwins(linkTracklets(mergeTwins(trackPeople2(dets,{gate:1.6,keepMiss:2,minLen:2,tentLen:3,...opt.tl}),opt.twins),{reach:2,...opt.link}),opt.twins2),{near:2.5,...opt.absorb});const g=shirtGroups(S.people,opt.k||4);S.groups=g;save();
+  :absorbFragments(mergeTwins(linkTracklets(mergeTwins(trackPeople2(dets,{gate:1.6,keepMiss:2,minLen:2,tentLen:3,...opt.tl}),opt.twins),{reach:2,...opt.link}),opt.twins2),{near:2.5,...opt.absorb});
+ S.people=applyPeopleEdits(S.people,S.edits4);const g=shirtGroups(S.people,opt.k||4);S.groups=g;save();
  return {tracks:S.people.length,groups:g.centres.map((c,i)=>`${i}: rgb(${c}) ×${S.people.filter(k=>g.of[k.id]===i).length}`)}};
 // draw tracks on frames: id + group colour, to check identities by eye
 GK.peopleSheet=async(ts,crop)=>{const col=['#f44','#4af','#ff0','#0f0','#f0f','#fff'];await sheet(ts.map(t=>({t,crop,label:'people '+t,draw:(x,P)=>{const pr=projAt(t);if(!pr)return;
@@ -519,7 +520,7 @@ GK.gtExport=(meta={})=>{const L=S.attacks==='left',M=(x,y)=>L?[r2(105-x),r2(68-y
 GK.spec4=({groups={},ids={},names={},maxGap=1.0,half=0.2}={},meta={})=>{const role={},nm={};let gks=0;const gx=S.attacks==='left'?0:105;
  // the keeper: a track that stays in his goal mouth (median within 5 m of the goal line, 10 m of the centre) — his kit
  // is often close to one of the teams, so the place decides
- for(const k of S.people||[]){if(ids[k.id])continue;const ts=Object.keys(k.pts),med=i=>ts.map(t=>k.pts[t][i]).sort((a,b)=>a-b)[ts.length>>1];if(Math.abs(med(0)-gx)<5&&Math.abs(med(1)-34)<10)ids={...ids,[k.id]:'gk'}}
+ for(const k of S.people||[]){if(k.role)ids={...ids,[k.id]:k.role};if(ids[k.id])continue;const ts=Object.keys(k.pts),med=i=>ts.map(t=>k.pts[t][i]).sort((a,b)=>a-b)[ts.length>>1];if(Math.abs(med(0)-gx)<5&&Math.abs(med(1)-34)<10)ids={...ids,[k.id]:'gk'}}
  for(const k of S.people||[]){const r=ids[k.id]??(k.kit??groups[S.groups?.of?.[k.id]]);if(!r||r==='drop'||r==='ref')continue;role[k.id]=r;
   nm[k.id]=names[k.id]??(r==='gk'?(gks++?'gk'+gks:'gk'):(r==='attack'?'At':'Dt')+k.id)}
  const rec=tracksToRecords((S.people||[]).filter(k=>role[k.id]),ftimes(),nm,{maxGap,half});
@@ -556,6 +557,12 @@ GK.ball4=(o={})=>{const gk=S.tracks?.gk||{},on=c=>c[0]>-0.5&&c[0]<105.5&&c[1]>-0
  for(const [k,dir] of [[ks[0],-1],[ks.at(-1),1]]){if(k==null)continue;const m=near(k,path[k]);if(!m)continue;const tr=S.tracks[m.n],off=[path[k][0]-tr[k][0],path[k][1]-tr[k][1]];
   for(const t of ftimes())if((t-k)*dir>0&&Math.abs(t-k)<=1+1e-6&&!S.ball4[t]&&tr[t])S.ball4[t]=[r2(tr[t][0]+off[0]),r2(tr[t][1]+off[1]),0]}
  save();return {seen:ks.length,filled:Object.keys(S.ball4).length}};
+// operator review of v4 tracks (no truth drawn): GK.review([t…],crop) labels every published track on the frames;
+// fixes by eye are kept and replayed after each GK.people(): GK.edit4('join',a,b) | ('cut',a,t) | ('role',a,'defend')
+// | ('drop',a) — a, b are the numbers in the track names (At12 → 12)
+GK.review=async(ts,crop)=>{await sheet(ts.map(t=>({t,crop,label:'review '+t,draw:(x,P)=>{const pr=projAt(t);if(!pr)return;
+ for(const [n,tr] of Object.entries(S.tracks||{})){const v=tr[t];if(!v)continue;const q=P(...pr(v[0],v[1])),c=S.cast[n].gk?'#fff':S.cast[n].side==='attack'?'#4af':'#f66';ring(x,q,6,c);tag(x,[q[0],q[1]-8],n.replace(/^[AD]t/,''),c,26)}}})));return 'drawn'};
+GK.edit4=(...e)=>{(S.edits4??=[]).push(e);save();return S.edits4};
 // truth (green) and the current tracks (blue attack, red defend, yellow referee) on one frame, to see what is wrong
 GK.cmp=async(t,crop)=>{const pr=projAt(t);await sheet([{t,crop,label:'cmp '+t,draw:(x,P)=>{for(const p of S.truth?.[t]?.players||[]){const q=P(...pr(p.x,p.y));ring(x,q,9,'#0f0');tag(x,[q[0],q[1]+30],p.id,'#0f0',16)}
  for(const [n,tr] of Object.entries(S.tracks||{})){const v=tr[t];if(!v)continue;const q=P(...pr(v[0],v[1])),c=S.cast[n].side==='attack'?'#4af':'#f66';ring(x,q,5,c);tag(x,[q[0],q[1]-6],n,c,16)}

@@ -371,18 +371,18 @@ export function trackPeople2(dets,opt={}){const o={...PEOPLE2,...opt},ts=Object.
  *  (gap ≤ maxGap s, start within reach of the end carried on at its last speed, kits not different); the cheapest
  *  one-to-one set of joins is taken (Hungarian), so chains form without a greedy first choice stealing a man.
  *  Tracklets [{id,pts,n,kit}] → tracks (same shape, the first tracklet's id). */
-export function linkTracklets(tracklets,{maxGap=1.5,reach=1.2,speed=8,vWin=0.35,noLink=1,overlap=0.4}={}){
+export function linkTracklets(tracklets,{maxGap=1.5,reach=1.2,speed=8,vWin=0.35,noLink=1,overlap=0.4,kitCost=null}={}){
  const T=tracklets.map(k=>{const ts=Object.keys(k.pts).map(Number).sort((a,b)=>a-b);const fitV=(sel)=>{if(sel.length<2)return [0,0];const a=sel[0],b=sel[sel.length-1];return [(k.pts[b][0]-k.pts[a][0])/(b-a),(k.pts[b][1]-k.pts[a][1])/(b-a)]};
   return {...k,ts,t0:ts[0],t1:ts.at(-1),fitV,v1:fitV(ts.filter(t=>t>=ts.at(-1)-vWin)),v0:fitV(ts.filter(t=>t<=ts[0]+vWin))}});
  // a may overlap b's start by up to `overlap` s: a's tail from b's start on is taken as doubtful (often the other man's
  // box after an occlusion) and cut if the join is made
  const endOf=(a,t0)=>{if(a.t1<t0)return {t1:a.t1,v1:a.v1};const keep=a.ts.filter(t=>t<t0-1e-6);if(!keep.length||a.t1-t0>overlap+1e-6)return null;const t1=keep.at(-1);return {t1,v1:a.fitV(keep.filter(t=>t>=t1-vWin))}};
  const n=T.length;if(!n)return [];
- const cost=(a,b)=>{if(a===b||b.t0<=a.t0)return null;const E=endOf(a,b.t0);if(!E)return null;const g=b.t0-E.t1;if(g<=0||g>maxGap)return null;if(a.kit!=null&&b.kit!=null&&a.kit!==b.kit)return null;
+ const cost=(a,b)=>{if(a===b||b.t0<=a.t0)return null;const E=endOf(a,b.t0);if(!E)return null;const g=b.t0-E.t1;if(g<=0||g>maxGap)return null;const kitClash=a.kit!=null&&b.kit!=null&&a.kit!==b.kit;if(kitClash&&kitCost==null)return null;
   const cap=v=>{const s=Math.hypot(...v);return s>speed?v.map(c=>c*speed/s):v};const va=cap(E.v1),vb=cap(b.v0);
   // meet in the middle: a carried forward half the gap, b carried back half the gap
   const pa=[a.pts[E.t1][0]+va[0]*g/2,a.pts[E.t1][1]+va[1]*g/2],pb=[b.pts[b.t0][0]-vb[0]*g/2,b.pts[b.t0][1]-vb[1]*g/2];
-  const e=Math.hypot(pa[0]-pb[0],pa[1]-pb[1]),lim=reach+0.5*speed*g*0.5;if(e>lim)return null;return e/lim+0.2*g};
+  const e=Math.hypot(pa[0]-pb[0],pa[1]-pb[1]),lim=reach+0.5*speed*g*0.5;if(e>lim)return null;return e/lim+0.2*g+(kitClash?kitCost:0)};
  const C=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>{const c=cost(T[i],T[j]);return c==null?1e6:c}));
  // square matrix with "no join" columns/rows: rows = ends, columns = starts; a row taking its own dummy = ends here
  const N=2*n,M=[...Array(N)].map((_,i)=>[...Array(N)].map((_,j)=>i<n&&j<n?C[i][j]:(i<n&&j>=n?(j-n===i?noLink:1e6):(i>=n&&j<n?(i-n===j?noLink:1e6):0))));
@@ -415,4 +415,14 @@ export function absorbFragments(tracks,{near=1.8,inside=0.8,clash=0.3}={}){const
    const bt=Object.keys(B.pts).map(Number);let inn=0,cl=0;const d=[];for(const t of bt){const p=at(A,t);if(!p)continue;inn++;if(A.pts[t])cl++;d.push(Math.hypot(p[0]-B.pts[t][0],p[1]-B.pts[t][1]))}
    if(inn<inside*bt.length||cl>clash*bt.length||!d.length)continue;d.sort((a,b)=>a-b);if(d[d.length>>1]>near)continue;
    for(const t of bt)if(!A.pts[t])A.pts[t]=B.pts[t];A.n=Object.keys(A.pts).length;if(A.kit==null)A.kit=B.kit;T.splice(T.indexOf(B),1);changed=true;break outer}}
+ return T}
+
+/** Operator corrections to people tracks, replayed after every rebuild (track ids are stable for the same input):
+ *  ['join',a,b] b's points into a (a wins where both), ['cut',a,t] a's points from t on become a new track a*1000+1,
+ *  ['role',a,r] fixes a's role (r: attack|defend|gk|ref|drop), ['drop',a]. */
+export function applyPeopleEdits(tracks,edits=[]){const T=tracks.map(k=>({...k,pts:{...k.pts}}));const by=id=>T.find(k=>k.id===id);
+ for(const [op,a,b] of edits){const A=by(a);if(!A)continue;
+  if(op==='join'){const B=by(b);if(!B)continue;for(const [t,p] of Object.entries(B.pts))if(!A.pts[t])A.pts[t]=p;A.n=Object.keys(A.pts).length;T.splice(T.indexOf(B),1)}
+  else if(op==='cut'){const nb={...A,id:A.id*1000+1,pts:{}};for(const t of Object.keys(A.pts))if(+t>=b-1e-6){nb.pts[t]=A.pts[t];delete A.pts[t]}A.n=Object.keys(A.pts).length;nb.n=Object.keys(nb.pts).length;if(nb.n)T.push(nb)}
+  else if(op==='role')A.role=b;else if(op==='drop')T.splice(T.indexOf(A),1)}
  return T}

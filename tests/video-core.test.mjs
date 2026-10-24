@@ -144,3 +144,9 @@ test('absorbFragments puts a short piece back into the gap of the track it belon
  const {absorbFragments}=await import('../scripts/video-replay/core.mjs');
  const A={id:1,kit:'d',n:6,pts:{0:[0,0],0.1:[1,0],0.2:[2,0],0.8:[8,0],0.9:[9,0],1:[10,0]}},B={id:2,kit:null,n:3,pts:{0.4:[4.3,0.5],0.5:[5.2,0.4],0.6:[6,0.6]}},C={id:3,kit:'d',n:3,pts:{0.4:[4,9],0.5:[5,9],0.6:[6,9]}};
  const T=absorbFragments([A,B,C]);assert.equal(T.length,2);assert.ok(T.find(k=>k.id===1).pts[0.5])});
+
+test('applyPeopleEdits joins, cuts, names and drops tracks', async () => {
+ const {applyPeopleEdits}=await import('../scripts/video-replay/core.mjs');
+ const T=[{id:1,pts:{0:[0,0],1:[1,0]},n:2},{id:2,pts:{2:[2,0]},n:1},{id:3,pts:{0:[5,5],1:[6,6],2:[7,7]},n:3}];
+ const R=applyPeopleEdits(T,[['join',1,2],['cut',3,1],['role',1,'defend'],['drop',3]]);
+ assert.deepEqual(R.map(k=>k.id).sort((a,b)=>a-b),[1,3001]);assert.equal(R.find(k=>k.id===1).role,'defend');assert.equal(Object.keys(R.find(k=>k.id===1).pts).length,3)});

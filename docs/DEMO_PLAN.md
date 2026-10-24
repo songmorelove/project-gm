@@ -333,6 +333,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (night) — **v4 at count 90 / position 88 / movement 75 / ball 57 / start 100 on 11′** (v3: 49 / 21 / 40 / 29 /
+  62). New since the first numbers: Hungarian tracklets joined in one cheapest set (`linkTracklets`), short pieces put
+  back into gaps (`absorbFragments`), the ball found as a white blob (two bugs: the line mask threw the ball away as a
+  line, and its grass-tinted edge failed the colour test) and followed as the cheapest moving path; offline bench
+  (`bench.mjs`, detections exported to `truth/…-dets.txt`); operator review (`GK.review`, `GK.edit4`).
 - 25 Oct (evening) — **First real score numbers (11′, Kasetsart).** Truth clicked by eye on the raw frames every 0.5 s
   from the first live frame after the cut (29.8 s, 1.7 s earlier than v3 started): `truth/kasetsart-g11.json`.
   Published v3 scores count 49, position 21, movement 40, ball 38, start 62 — far below the earlier by-eye estimate of
