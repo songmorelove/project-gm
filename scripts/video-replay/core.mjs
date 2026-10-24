@@ -1,0 +1,141 @@
+// Goal-replay toolkit v3 — core: the maths, with no browser in it. Runs in Node (tests/video-core.test.mjs) and is
+// bundled into the page toolkit (bundle.mjs strips the `export` keywords), so what the tests check is what runs.
+// Pitch: metres on 105 x 68, x = 0 / 105 goal lines, y = 0 far touchline, 68 near touchline, z up.
+// Image: pixels, origin top-left, W x H of the video (1920 x 1080 unless the video says otherwise).
+
+// ---- pitch model ----------------------------------------------------------------------------------------------
+const HALF={GL:[[0,0],[0,68]],L18:[[16.5,13.85],[16.5,54.15]],S54:[[0,54.15],[16.5,54.15]],S14:[[0,13.85],[16.5,13.85]],
+ L6:[[5.5,24.85],[5.5,43.15]],S43:[[0,43.15],[5.5,43.15]],S25:[[0,24.85],[5.5,24.85]],TF:[[0,0],[52.5,0]],TN:[[0,68],[52.5,68]]};
+/** straight pitch lines; names ending in r are the right half (x mirrored) */
+export const LINES={HW:[[52.5,0],[52.5,68]]};
+for(const [k,[a,b]] of Object.entries(HALF)){LINES[k]=[a,b];LINES[k+'r']=[[105-a[0],a[1]],[105-b[0],b[1]]]}
+const arc=(cx,cy,a0,a1,n)=>[...Array(n)].map((_,i)=>{const a=(a0+(a1-a0)*i/(n-1))*Math.PI/180;return [cx+9.15*Math.cos(a),cy+9.15*Math.sin(a)]});
+/** curves as point lists: centre circle, the two D arcs */
+export const CURVES={CC:arc(52.5,34,0,350,36),DL:arc(11,34,-53,53,13),DR:arc(94,34,127,233,13)};
+export const GOAL={postY:[30.34,37.66],height:2.44};
+
+// ---- small linear algebra and Levenberg–Marquardt --------------------------------------------------------------
+export function solve(A,b){const n=b.length,M=A.map((r,i)=>[...r,b[i]]);
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];
+  for(let r=0;r<n;r++){if(r===c)continue;const f=M[r][c]/M[c][c];if(!isFinite(f))continue;for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k]}}
+ return M.map((r,i)=>r[n]/r[i])}
+/** minimise sum(res(p)^2); step(j) = finite-difference step of parameter j */
+export function lm(p,res,{iters=100,step=j=>1e-6*(Math.abs(p[j])+1)}={}){const n=p.length;let cur=res(p),E=cur.reduce((s,x)=>s+x*x,0),lam=1e-2;
+ for(let it=0;it<iters;it++){const J=[];for(let j=0;j<n;j++){const d=step(j),q=p.slice();q[j]+=d;const r=res(q);J.push(r.map((x,i)=>(x-cur[i])/d))}
+  const A=[...Array(n)].map((_,a)=>[...Array(n)].map((_,b)=>J[a].reduce((s,x,i)=>s+x*J[b][i],0))),g=J.map(c=>c.reduce((s,x,i)=>s+x*cur[i],0));let ok=false;
+  for(let tr=0;tr<12;tr++){const B=A.map((r,i)=>r.map((x,j)=>x+(i===j?lam*(A[i][i]+1e-12):0)));const dl=solve(B,g.map(x=>-x)),q=p.map((x,i)=>x+dl[i]),r=res(q),En=r.reduce((s,x)=>s+x*x,0);
+   if(En<E&&isFinite(En)){const gain=E-En;p=q;cur=r;E=En;lam/=3;ok=true;if(gain<1e-10*E)it=iters;break}lam*=4}
+  if(!ok)break}
+ return {p,rms:Math.sqrt(E/Math.max(1,cur.length)),n:cur.length}}
+
+// ---- camera -----------------------------------------------------------------------------------------------------
+/** Pinhole camera at C=[x,y,z] with q=[pan,tilt,focal px,roll]; K = radial distortion (pixel radius × (1+K(r/1000)²)).
+ *  Returns proj(X,Y,Z=0) -> [u,w,depth] with proj.inv(u,w,Z=0) -> [X,Y] (the ground point, or the point at height Z). */
+export function camera(C,q,{W=1920,H=1080,K=0}={}){const [pan,tilt,f,roll=0]=q,cx=W/2,cy=H/2;
+ const F=[Math.sin(pan)*Math.cos(tilt),-Math.cos(pan)*Math.cos(tilt),-Math.sin(tilt)],R0=[Math.cos(pan),Math.sin(pan),0];
+ const U0=[F[1]*R0[2]-F[2]*R0[1],F[2]*R0[0]-F[0]*R0[2],F[0]*R0[1]-F[1]*R0[0]];
+ const cr=Math.cos(roll),sr=Math.sin(roll),R=[0,1,2].map(i=>cr*R0[i]+sr*U0[i]),U=[0,1,2].map(i=>-sr*R0[i]+cr*U0[i]);
+ const dis=(x,y)=>{if(!K)return [x,y];const g=1+K*(x*x+y*y)/1e6;return [x*g,y*g]};
+ const und=(x,y)=>{if(!K)return [x,y];let a=x,b=y;for(let i=0;i<8;i++){const g=1+K*(a*a+b*b)/1e6;a=x/g;b=y/g}return [a,b]};
+ const proj=(X,Y,Z=0)=>{const d=[X-C[0],Y-C[1],Z-C[2]],z=d[0]*F[0]+d[1]*F[1]+d[2]*F[2];
+  const [x,y]=dis(f*(d[0]*R[0]+d[1]*R[1]+d[2]*R[2])/z,-f*(d[0]*U[0]+d[1]*U[1]+d[2]*U[2])/z);return [cx+x,cy+y,z]};
+ proj.inv=(u,w,Z=0)=>{const [x,y]=und(u-cx,w-cy),a=x/f,b=-y/f,ray=[0,1,2].map(i=>F[i]+a*R[i]+b*U[i]),s=(Z-C[2])/ray[2];return [C[0]+s*ray[0],C[1]+s*ray[1]]};
+ /** the camera ray through pixel (u,w): origin C, unit direction */
+ proj.ray=(u,w)=>{const [x,y]=und(u-cx,w-cy),a=x/f,b=-y/f,d=[0,1,2].map(i=>F[i]+a*R[i]+b*U[i]),n=Math.hypot(...d);return {o:C,d:d.map(v=>v/n)}};
+ proj.C=C;proj.q=[pan,tilt,f,roll];proj.W=W;proj.H=H;return proj}
+/** pan/tilt that look from C at pitch point P (on the ground) */
+export const aim=(C,P)=>[Math.atan2(P[0]-C[0],-(P[1]-C[1])),Math.atan2(C[2],Math.hypot(P[0]-C[0],P[1]-C[1]))];
+
+// ---- fitting a frame to what was seen ----------------------------------------------------------------------------
+// An observation says: pitch point (X,Y,Z) lies on the image line through c with direction dir.
+//   {g:'L18r', X, Y, Z:0, c:[u,w], dir:[dx,dy]}       g = its group (a line name, 'CURVE', 'POST')
+// A point observation (a post base or top) is two of these with dir [1,0] (vertical offset) and [0,1] (horizontal).
+/** signed perpendicular pixel distance of (u,w) from the observed line */
+export const dist=(o,u,w)=>(u-o.c[0])*-o.dir[1]+(w-o.c[1])*o.dir[0];
+const residuals=(obs,proj)=>obs.map(o=>{const [u,w]=proj(o.X,o.Y,o.Z||0);return dist(o,u,w)});
+const groupMeans=(obs,res)=>{const m={};res.forEach((x,i)=>{(m[obs[i].g]=m[obs[i].g]||[]).push(Math.abs(x))});
+ return Object.fromEntries(Object.entries(m).map(([k,a])=>[k,a.reduce((s,x)=>s+x,0)/a.length]))};
+export const FIT={maxGroupPx:8,groupRatio:3,minGroups:3,zoom:[600,12000],tilt:[0.01,0.8],roll:0.15};
+/** Fit pan/tilt/zoom/roll of one frame, camera position C fixed. A group matched to the wrong white edge (net, goal
+ *  frame, a line not in shot) sits far from the fit while the rest agree: the worst group is dropped while its mean
+ *  error is over 8 px and 3x the mean of the best three (posts are never dropped — they are the anchors).
+ *  @returns {q,rms,groups,dropped,n} or null when fewer than 3 groups are left / the result is not a broadcast camera */
+export function fitFrame(obs,C,q0,{W=1920,H=1080,K=0,fixRoll=false}={}){let o=obs.slice(),q=q0.length===3?[...q0,0]:q0.slice();const dropped=[];
+ const step=j=>j===2?1e-3:1e-6;
+ const run=()=>{const r=lm(fixRoll?q.slice(0,3):q,p=>residuals(o,camera(C,fixRoll?[...p,q[3]]:p,{W,H,K})),{step});return {p:fixRoll?[...r.p,q[3]]:r.p,rms:r.rms}};
+ let r=run();
+ for(let pass=0;pass<6;pass++){const mean=groupMeans(o,residuals(o,camera(C,r.p,{W,H,K})));const vals=Object.values(mean).sort((a,b)=>a-b);
+  const ref=vals.slice(0,3).reduce((s,x)=>s+x,0)/Math.min(3,vals.length);
+  const worst=Object.keys(mean).filter(g=>g!=='POST').sort((a,b)=>mean[b]-mean[a])[0];
+  if(!worst||!(mean[worst]>FIT.maxGroupPx&&mean[worst]>FIT.groupRatio*ref))break;
+  const left=Object.keys(mean).filter(g=>g!==worst);if(left.length<FIT.minGroups)break;
+  dropped.push(worst);o=o.filter(x=>x.g!==worst);r=run()}
+ const groups=[...new Set(o.map(x=>x.g))];q=r.p;
+ if(groups.length<FIT.minGroups||q[2]<FIT.zoom[0]||q[2]>FIT.zoom[1]||q[1]<FIT.tilt[0]||q[1]>FIT.tilt[1]||Math.abs(q[3])>FIT.roll)return null;
+ return {q,rms:r.rms,groups,dropped,n:o.length}}
+/** Solve the camera POSITION from several frames of the same camera at once (each with its own pan/tilt/zoom/roll).
+ *  With clean matches, lines alone pin it (synthetic tests: 0.1–0.3 m from one frame with five lines and 1–2 px
+ *  noise). It goes wrong when a line is matched to the wrong white edge or few lines are seen (the first 26′ solve
+ *  was 25 m off): the goal posts (bases + 2.44 m tops) are then the anchor, so give it frames with both posts.
+ *  frames: [{obs, q0}] · @returns {C, qs, rms} */
+export function solveCameraPosition(frames,C0,{W=1920,H=1080,K=0}={}){const n=frames.length;
+ const p0=[...C0,...frames.flatMap(f=>f.q0.length===3?[...f.q0,0]:f.q0)];
+ const res=p=>{const C=p.slice(0,3),out=[];for(let i=0;i<n;i++){const pr=camera(C,p.slice(3+4*i,7+4*i),{W,H,K});for(const x of residuals(frames[i].obs,pr))out.push(x)}return out};
+ const r=lm(p0,res,{iters:200,step:j=>j<3?1e-4:(j-3)%4===2?1e-3:1e-6});
+ return {C:r.p.slice(0,3),qs:frames.map((_,i)=>r.p.slice(3+4*i,7+4*i)),rms:r.rms}}
+/** a camera whose recorded pose gives a sane picture: the pitch is in front of it and below the horizon */
+export const plausible=q=>q[2]>FIT.zoom[0]&&q[2]<FIT.zoom[1]&&q[1]>FIT.tilt[0]&&q[1]<FIT.tilt[1]&&Math.abs(q[3])<FIT.roll;
+
+// ---- tracking the chosen players ---------------------------------------------------------------------------------
+export const TRACK={maxSpeed:9.5,noise:0.8,missWiden:1.5};
+/** Follow the chosen players (the cast) through the frames, in pitch metres — so a cut between two cameras does not
+ *  matter: the man standing in the same place is the same man. Each cast member is seeded in one frame; from there
+ *  the track runs forward and backward, each step taking the nearest detection of the same kit inside the distance he
+ *  can have covered (top speed × time + noise, wider after missed frames). Assignment is global per frame (the
+ *  closest pair first), so two players crossing do not both take the same detection.
+ *  cast: {name:{t, P:[x,y], kit}}  det: {t:[{P:[x,y], kit, px?}]}  times: sorted
+ *  @returns {name:{t:[x,y]|null}} plus .misses {name:count} */
+export function trackCast(cast,det,times){const out={},misses={};for(const n of Object.keys(cast)){out[n]={};misses[n]=0}
+ const near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ const sweep=dir=>{const st={};for(const [n,c] of Object.entries(cast)){st[n]={P:c.P,t:c.t,v:[0,0],miss:0}}
+  const order=dir>0?times:[...times].reverse();
+  for(const t of order){const live=Object.keys(cast).filter(n=>(dir>0?t>cast[n].t:t<cast[n].t));
+   for(const n of Object.keys(cast))if(t===cast[n].t)out[n][t]=cast[n].P;
+   if(!live.length)continue;const D=(det[t]||[]).map((d,i)=>({...d,i})),pairs=[];
+   for(const n of live){const s=st[n],dt=Math.abs(t-s.t),pred=[s.P[0]+s.v[0]*(t-s.t),s.P[1]+s.v[1]*(t-s.t)];
+    const gate=TRACK.maxSpeed*dt+2*TRACK.noise+s.miss*TRACK.missWiden;
+    for(const d of D){if(cast[n].kit&&d.kit&&d.kit!==cast[n].kit)continue;const e=near(pred,d.P);if(e<=gate&&near(s.P,d.P)<=gate)pairs.push({n,d,e})}}
+   pairs.sort((a,b)=>a.e-b.e);const usedN=new Set(),usedD=new Set();
+   for(const {n,d} of pairs){if(usedN.has(n)||usedD.has(d.i))continue;usedN.add(n);usedD.add(d.i);const s=st[n],dt=t-s.t;
+    const v=[(d.P[0]-s.P[0])/dt,(d.P[1]-s.P[1])/dt],sp=Math.hypot(...v),k=sp>TRACK.maxSpeed?TRACK.maxSpeed/sp:1;
+    s.v=[0.5*s.v[0]+0.5*v[0]*k,0.5*s.v[1]+0.5*v[1]*k];s.P=d.P;s.t=t;s.miss=0;out[n][t]=d.P}
+   for(const n of live)if(!usedN.has(n)){st[n].miss++;misses[n]++;out[n][t]??=null}}};
+ sweep(1);sweep(-1);out.misses=misses;return out}
+
+// ---- the ball ----------------------------------------------------------------------------------------------------
+export const G=9.81;
+/** Ball path from what is known for sure: who touched it where and when (the ball is at his feet — or head — then),
+ *  and the ball seen on the ground in between. A pass in the air is NOT projected to the ground (a ball 3 m up seen
+ *  from a 6 m camera lands metres away on the grass): between the kick and the next touch it flies a straight line
+ *  in plan view with a ballistic height, apex g·T²/8 for a flight of T seconds.
+ *  touches: [{t, P:[x,y], z?:0|1.8 (head), air?:true (the kick goes up)}] sorted; ground: {t:[x,y]} ball seen rolling
+ *  @returns {t:{P:[x,y], z, src:'touch'|'ground'|'air'|'line'}} for every t in times */
+export function ballPath(times,touches,ground={}){const out={},T=[...touches].sort((a,b)=>a.t-b.t);
+ const gt=Object.keys(ground).map(Number).sort((a,b)=>a-b);
+ for(const t of times){const tc=T.find(x=>Math.abs(x.t-t)<1e-6);if(tc){out[t]={P:tc.P,z:tc.z||0,src:'touch'};continue}
+  const a=[...T].reverse().find(x=>x.t<t),b=T.find(x=>x.t>t);
+  if(a&&b&&a.air){const s=(t-a.t)/(b.t-a.t),Tf=b.t-a.t,za=a.z||0,zb=b.z||0;
+   out[t]={P:[a.P[0]+(b.P[0]-a.P[0])*s,a.P[1]+(b.P[1]-a.P[1])*s],z:za+(zb-za)*s+4*(G*Tf*Tf/8)*s*(1-s),src:'air'};continue}
+  if(ground[t]){out[t]={P:ground[t],z:0,src:'ground'};continue}
+  // between known ground positions (touches and ground sightings) of a ball on the ground: a straight roll
+  const keys=[...T.map(x=>({t:x.t,P:x.P})),...gt.map(x=>({t:x,P:ground[x]}))].sort((x,y)=>x.t-y.t);
+  const k0=[...keys].reverse().find(x=>x.t<t),k1=keys.find(x=>x.t>t);
+  if(k0&&k1){const s=(t-k0.t)/(k1.t-k0.t);out[t]={P:[k0.P[0]+(k1.P[0]-k0.P[0])*s,k0.P[1]+(k1.P[1]-k0.P[1])*s],z:0,src:'line'}}
+  else if(k0||k1)out[t]={P:(k0||k1).P,z:0,src:'line'};else out[t]=null}
+ return out}
+/** A ball seen in the air between two touches: the camera ray through it meets the vertical plane of the flight
+ *  (straight in plan view from a to b) — that gives where along the flight it is and how high.
+ *  @returns {P:[x,y], z, s} (s = 0..1 along a→b) or null when the ray runs along the plane */
+export function ballOnFlight(proj,u,w,a,b){const {o,d}=proj.ray(u,w),e=[b[0]-a[0],b[1]-a[1]],nx=-e[1],ny=e[0];
+ const den=d[0]*nx+d[1]*ny;if(Math.abs(den)<1e-6)return null;const k=((a[0]-o[0])*nx+(a[1]-o[1])*ny)/den;if(k<=0)return null;
+ const P=[o[0]+k*d[0],o[1]+k*d[1]],z=o[2]+k*d[2],L2=e[0]*e[0]+e[1]*e[1],s=((P[0]-a[0])*e[0]+(P[1]-a[1])*e[1])/L2;return {P,z,s}}
