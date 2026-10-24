@@ -333,6 +333,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (late) — **26′ re-measured with v3.2 from the live shot.** The v2 times (1:02.5–1:04) were the far-side
+  replay; the live wide shot holds the whole goal at 0:52.8–0:56.4 (clock 25:37–25:41). Sequence: #70 carries down
+  the right channel with #17 chasing, reaches the byline about 13 m from the near post and cuts back low (0:54.4);
+  #17 drops to the near post; #9 slides in at the near post (0:55.5), in at about 0:55.7. 0:50.8–0:52.5 sit inside
+  a sponsor frame that shrinks the picture, so the camera cannot be solved there and the move is measured from 0:52.8.
+  Goal-mouth players placed by hand; two impossible points removed (`dropPoints`). `GK.cast` now refuses a frame
+  outside the camera walk and a blob with no pitch point instead of crashing.
 - 25 Oct (after midnight) — **81′ re-measured again from the corner (Film: the move must start with the corner).**
   The live picture cuts in at 2:26 after the delivery (2:20–2:25.5 is a 73′ attack); the corner is only in the wide
   replay (2:35.7–2:41.6), shot by a second camera (solved here: about 16 m from the goal line, 5 m behind the near

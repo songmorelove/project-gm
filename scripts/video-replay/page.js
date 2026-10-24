@@ -326,12 +326,14 @@ async function detect(t){if(S.det[t])return S.det[t];await _.img(t);const pr=pro
 // GK.cast(t,{3:'A9',7:'gk',2:'Da'}) — A* attack, D* defend, gk the keeper; digits after A/D ARE the shirt number
 // (A9 = #9: only when readable or the official scorer), otherwise letters (Acr, Da, Db). Unnamed blobs are ignored from then on (referees, the bench…).
 // A name given again on another frame adds a key (the roster showed him lost there); GK.uncast(name) removes a name.
-GK.cast=async(t,names)=>{const d=await _.detect(t);
+GK.cast=async(t,names)=>{if(!S.frames[t]){const ks=Object.keys(S.frames).map(Number);return `no camera at ${t}: use a frame of the walk, nearest ${ks.sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0]}`}
+ const d=await _.detect(t);
  if(!names){await _.sheet([{t,label:'cast '+t,draw:(x,P)=>{for(const b of d){const [a,c]=P(...b.px);ring(x,[a,c],10,'#ff0');tag(x,[a,c-b.h-4],String(b.n),'#ff0',26)}}}]);
   return d.map(b=>`${b.n} ${b.P?b.P.join(','):'?'}`)}
  for(const [n,name] of Object.entries(names)){const b=d.find(x=>x.n===+n);if(!b)return `no blob ${n}`;const side=name==='gk'||name[0]==='D'?'defend':'attack',no=/^[AD](\d+)$/.exec(name)?.[1];
   const old=S.cast[name];if(old&&old.t!==t){/* named again on another frame: a key the tracker restarts from */
    old.keys=(old.keys||[{t:old.t,P:old.P}]).filter(k=>k.t!==t).concat({t,P:b.P,f:b.f}).sort((a,c)=>a.t-c.t);continue}
+  if(!b.P)return `blob ${n} has no pitch point (off the pitch?) — GK.place(${t},'${name}',u,w) instead`;
   S.cast[name]={t,P:b.P,rgb:b.rgb,f:b.f,side,no:no?+no:null,gk:name==='gk'}}
  S.tracks={};save();return Object.entries(S.cast).map(([k,c])=>`${k} ${c.side}${c.no?' #'+c.no:''} ${c.P.join(',')}${c.keys?' keys '+c.keys.map(x=>x.t).join(','):''}`)};
 GK.uncast=name=>{delete S.cast[name];delete S.tracks[name];save();return Object.keys(S.cast)};
