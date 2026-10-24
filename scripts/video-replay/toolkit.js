@@ -267,9 +267,11 @@ const GK={S,
   const A=S.AUTO,t0=performance.now(),left=()=>performance.now()-t0<24000;
   if(A.phase==='fit'){while(A.i<A.times.length&&left()){const t=A.times[A.i++];const q=await GK.calib(t,{force:true});A.log.push(`${t}: ${q.ok?q.grade+q.rms+'/'+q.lines+'L cov'+q.cov+' z'+q.zoom:'lost'}`)}
    if(A.i>=A.times.length){A.phase='fill';A.i=0}if(!left())return {done:false,phase:A.phase,log:A.log.slice(-4)}}
+  // a walked fit replaces the old one when the old one was a zoom jump or covers fewer white pixels: a wrong fit
+  // of a few lines can have a smaller rms than the right fit of many
   if(A.phase==='fill'){GK.zoomCheck(A.times);const good=t=>S.Q[t]?.ok&&S.Q[t].grade!=='C';while(A.i<A.times.length&&left()){const t=A.times[A.i++];if(good(t))continue;
     const near=A.times.filter(good).sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];if(near===undefined||Math.abs(near-t)>2)continue;const before=S.Q[t];
-    const log=await GK.walk(near,t,0.1,new Set([t]));if(S.Q[t]?.ok&&S.Q[t].walked&&(!before?.ok||S.Q[t].rms<before.rms))A.log.push(`filled ${t} from ${near}: ${log[log.length-1]}`);else if(before)S.Q[t]=before}
+    const log=await GK.walk(near,t,0.1,new Set([t]));const w=S.Q[t];if(w?.ok&&w.walked&&(!before?.ok||before.zoomJump||w.cov>before.cov||w.rms<before.rms))A.log.push(`filled ${t} from ${near}: ${log[log.length-1]}`);else if(before)S.Q[t]=before}
    if(A.i>=A.times.length){A.phase='detect';A.i=0}if(!left())return {done:false,phase:A.phase,log:A.log.slice(-4)}}
   if(A.phase==='detect'){while(A.i<A.times.length&&left()){const t=A.times[A.i];const q=S.Q[t];if(q?.ok){S.DET[t]=await _.detectRaw(t,A.top);const prevT=A.times.slice(0,A.i).reverse().find(x=>S.Q[x]?.ball);const b=await _.ballFind(t,prevT!==undefined?S.Q[prevT].ball:null,false,S.DET[t]);q.ball=b?b.P:null;q.players=S.DET[t].length}A.i++}
    if(A.i>=A.times.length)A.phase='link';if(!left()&&A.phase!=='link')return {done:false,phase:A.phase,frames:A.i}}
