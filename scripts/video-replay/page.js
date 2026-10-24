@@ -19,7 +19,7 @@
 //   GK.spec({...})            the spec for build-goal.mjs (one copy out of the page)
 //   GK.state()                where the goal stands and what to do next
 (()=>{
-const W=1920,HH=1080,VERSION='3.2.0';
+const W=1920,HH=1080,VERSION='4.0.0-a';
 const _={};                      // internals, replaceable one at a time while developing: GK._.fitShot = …
 const vid=()=>document.querySelector('video'),videoId=()=>new URLSearchParams(location.search).get('v')||location.pathname;
 const tick=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0)});
@@ -411,6 +411,32 @@ GK.spec=(meta={})=>{const ts=ftimes(),path=ballNow(),records={},quality={},frame
   records[t]={players,ball:b?b.P.map(r2):null,...(b&&b.z>0.05?{ballZ:r2(b.z)}:{})};const f=S.frames[t];quality[t]={rms:f.rms,lines:f.groups.length,grade:f.grade};frames[t]={ci:f.ci,q:f.q}}
  const roles=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{side:c.side,no:c.no,...(c.gk?{gk:true}:{})}]));
  return JSON.stringify({...meta,attacksTowards:S.attacks,roles,export:{camera:{cameras:S.cams,K:0,frames},records,quality,tracks:Object.entries(S.cast).map(([k,c])=>({name:k,kit:'#'+(c.rgb||[136,136,136]).map(v=>v.toString(16).padStart(2,'0')).join(''),side:c.side,gk:!!c.gk})),video:S.video,toolkit:VERSION,touches:S.touches}})};
+// ---- v4: pose detector ----------------------------------------------------------------------------------------
+// The detector runs in its own page on the demo site (public/tools/detect.html, pinned runtime + YOLOv8m-pose), embedded
+// here as a small frame; YouTube's page rules do not let the model run in this page. Frames go over by postMessage
+// (an ImageBitmap of the current frame), people come back: box, score, 17 keypoints in frame pixels. Nothing is stored.
+const DET_URL='https://project-gm-songmorelove.vercel.app/tools/detect.html',DET_ORIGIN=new URL(DET_URL).origin;
+let DET=null,DETQ={},DETN=0;
+addEventListener('message',e=>{if(e.origin!==DET_ORIGIN||!DET)return;const m=e.data||{};
+ if(m.type==='ready'||m.type==='status'){DET.status=m.type==='ready'?'ready':m.status;DET.ep=m.ep}
+ if(m.type==='det'&&DETQ[m.id]){DETQ[m.id](m);delete DETQ[m.id]}});
+_.detector=async(url=DET_URL)=>{if(!DET){const f=document.createElement('iframe');f.src=url;f.id='__gkdet';
+  f.style.cssText='position:fixed;right:8px;bottom:8px;width:260px;height:44px;border:1px solid #444;z-index:2147483647;background:#0e1116';
+  document.body.appendChild(f);DET={f,status:'loading'};f.onload=()=>f.contentWindow.postMessage({type:'ping'},DET_ORIGIN)}
+ const t0=performance.now();while(DET.status!=='ready'&&!/^error/.test(DET.status)&&performance.now()-t0<30000){await sleep(500);DET.f.contentWindow?.postMessage({type:'ping'},DET_ORIGIN)}
+ return DET.status};
+// tiles over the 1920x1080 frame: 720 px squares, overlapping, so a far player is about as tall as in the training data
+const TILES=(()=>{const o=[];for(const y of [0,360])for(const x of [0,600,1200])o.push([x,y,720,720]);return o})();
+_.pose=async(t,{tiles=TILES,conf=0.25}={})=>{if(await _.detector()!=='ready')throw new Error('detector: '+DET.status);await img(t);
+ const bm=await createImageBitmap(cv),id=++DETN;const r=await new Promise((res,rej)=>{DETQ[id]=res;DET.f.contentWindow.postMessage({type:'detect',id,bitmap:bm,tiles,conf},DET_ORIGIN,[bm]);setTimeout(()=>rej(new Error('detector timeout')),40000)});
+ if(r.error)throw new Error(r.error);return r};
+// feet: the mid point of the two ankles when both are seen, else the seen ankle, else the box bottom centre
+_.feet=p=>{const a=p.k[15],b=p.k[16];if(a&&b&&a[2]>0.3&&b[2]>0.3)return [(a[0]+b[0])/2,(a[1]+b[1])/2+4];const c=[a,b].find(q=>q&&q[2]>0.3);return c?[c[0],c[1]+4]:[(p.b[0]+p.b[2])/2,p.b[3]]};
+GK.det=async(t,opts)=>{const r=await _.pose(t,opts),pr=projAt(t);
+ (S.pose??={})[t]=r.people.map(p=>{const f=_.feet(p);return {...p,f,P:pr?pr.inv(f[0],f[1]).map(r2):null}});save();
+ return {t,people:r.people.length,ms:r.ms,onPitch:S.pose[t].filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71).length}};
+// draw the detections of frame t (boxes, ankles, feet) to check them by eye
+GK.detSheet=async(ts,crop)=>{await sheet(ts.map(t=>({t,crop,label:'pose '+t,draw:(x,P)=>{for(const p of (S.pose?.[t]||[])){const a=P(p.b[0],p.b[1]),b=P(p.b[2],p.b[3]);x.strokeStyle='#0f0';x.lineWidth=2;x.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);ring(x,P(...p.f),5,'#ff0')}}})));return 'drawn'};
 GK.clear=()=>{document.querySelectorAll('#__ov').forEach(e=>e.remove());return 'cleared'};
 GK.goals=()=>Object.keys(localStorage).filter(k=>k.startsWith('gk3:goal:'+videoId()+':')).map(k=>k.split(':').pop());
 // GK._.eval(code) runs code INSIDE this module (closure names in scope): a fix to one function is pasted as

@@ -22,6 +22,11 @@ test('the right cookie passes; a wrong cookie and API calls without it do not',a
  assert.equal((await proxy(req('/api/public-data'))).status,401);
  assert.equal((await proxy(req('/demo-access'))).status,200);assert.equal((await proxy(req('/api/demo-access'))).status,200);
 });
+test('only the pose detector page is open without the cookie (owner approved 25 Oct 2026), still noindex',async()=>{
+ const proxy=load({DEMO_PASSWORD:'s3cret'});const r=await proxy(req('/tools/detect.html'));
+ assert.equal(r.status,200);assert.match(r.headers.get('X-Robots-Tag'),/noindex/);
+ for(const p of ['/tools/other.html','/tools/detect.html/x','/tools/','/data/public/x.json'])assert.equal((await proxy(req(p))).status,307);
+});
 test('on the host a missing DEMO_PASSWORD closes the site; local development stays open',async()=>{
  assert.equal((await load({VERCEL:'1'})(req('/home'))).status,503);
  assert.equal((await load({})(req('/home'))).status,200);

@@ -333,6 +333,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (night) — **v4 detector route chosen by Film (own page, fed frame by frame).** `public/tools/detect.html`
+  loads the pinned onnxruntime-web 1.19.2 and YOLOv8m-pose (SHA-256 checked, cached in the browser), answers only
+  youtube.com, stores nothing. Film approved opening this one page without the demo password (the demo cookie is
+  not sent inside a frame on another site); every other path stays locked, test added. Toolkit 4.0.0-a: `GK.det(t)`
+  (6 overlapping 720 px tiles, feet from the ankle keypoints) and `GK.detSheet`.
 - 25 Oct (night) — **Goal-replay toolkit v4 is now the main project (Film): 95 % on every part.** Plan and the gap
   table in `scripts/video-replay/README.md` ("v4 plan"). First piece done: `score.mjs` (count, position, movement, ball,
   start coverage against hand-checked truth frames; the weakest part is the score) with tests. Open decision for

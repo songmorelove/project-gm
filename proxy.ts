@@ -12,6 +12,7 @@ import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminGateMode, adminToken, isAdminPath
  * so demo visitors never see it. Hosted without ADMIN_PASSWORD, the back office stays locked.
  */
 const NO_INDEX = "noindex, nofollow, noarchive";
+const DETECTOR_PATH = "/tools/detect.html";
 
 function withNoIndex(response: NextResponse) {
   response.headers.set("X-Robots-Tag", NO_INDEX);
@@ -47,6 +48,9 @@ export async function proxy(request: NextRequest) {
   }
   const path = request.nextUrl.pathname;
   if (path === DEMO_ACCESS_PATH || path === "/api/demo-access") return withNoIndex(NextResponse.next());
+  // The goal-replay pose detector (owner approved 25 Oct 2026): a static page with detector code only, no club or
+  // player data, embedded as a frame in the YouTube watch page, where the demo cookie is not sent.
+  if (path === DETECTOR_PATH) return withNoIndex(NextResponse.next());
   const cookie = request.cookies.get(DEMO_COOKIE)?.value ?? "";
   if (cookie && sameText(cookie, await demoToken(password))) return adminGate(request);
   if (path.startsWith("/api/")) return new NextResponse("Sign in required.", { status: 401, headers: { "X-Robots-Tag": NO_INDEX } });
