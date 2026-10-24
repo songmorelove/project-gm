@@ -36,10 +36,6 @@
    "side": "attack",
    "no": 3
   },
-  "Ah": {
-   "side": "attack",
-   "no": null
-  },
   "D28": {
    "side": "defend",
    "no": 28
@@ -47,6 +43,10 @@
   "D26": {
    "side": "defend",
    "no": 26
+  },
+  "Dc": {
+   "side": "defend",
+   "no": null
   }
  },
  "export": {
@@ -185,160 +185,6 @@
    }
   },
   "records": {
-   "156.6": {
-    "players": {
-     "A17": [
-      2.75,
-      24.41
-     ],
-     "A9": [
-      10.36,
-      38.4
-     ],
-     "gk": [
-      2.7,
-      34.88
-     ],
-     "Dn": [
-      1.08,
-      30.47
-     ],
-     "D4": [
-      4.5,
-      38.03
-     ],
-     "A3": [
-      10.83,
-      44.3
-     ],
-     "Atk": [
-      0.5,
-      0.5
-     ]
-    },
-    "ball": [
-     0.5,
-     0.5
-    ]
-   },
-   "156.9": {
-    "players": {
-     "Atk": [
-      0.5,
-      0.5
-     ]
-    },
-    "ball": [
-     0.5,
-     0.5
-    ]
-   },
-   "157.2": {
-    "players": {},
-    "ball": [
-     1.63,
-     5.19
-    ],
-    "ballZ": 2.13
-   },
-   "157.5": {
-    "players": {},
-    "ball": [
-     2.77,
-     9.88
-    ],
-    "ballZ": 3.37
-   },
-   "157.8": {
-    "players": {
-     "A17": [
-      6.39,
-      28.87
-     ],
-     "gk": [
-      2.13,
-      33.71
-     ],
-     "Dn": [
-      2.46,
-      30.34
-     ],
-     "A3": [
-      10.23,
-      39.61
-     ],
-     "D28": [
-      8.87,
-      40.43
-     ]
-    },
-    "ball": [
-     3.9,
-     14.57
-    ],
-    "ballZ": 3.73
-   },
-   "158.1": {
-    "players": {},
-    "ball": [
-     5.04,
-     19.26
-    ],
-    "ballZ": 3.21
-   },
-   "158.4": {
-    "players": {
-     "A17": [
-      6.23,
-      31.7
-     ],
-     "A9": [
-      6.7,
-      36.3
-     ],
-     "gk": [
-      1,
-      32.62
-     ],
-     "Dn": [
-      2.85,
-      30.86
-     ],
-     "D4": [
-      6.25,
-      36.32
-     ],
-     "A3": [
-      11.13,
-      39.12
-     ],
-     "Ah": [
-      6.17,
-      23.95
-     ],
-     "D28": [
-      9.05,
-      38.87
-     ],
-     "D26": [
-      9.14,
-      34.51
-     ]
-    },
-    "ball": [
-     6.17,
-     23.95
-    ],
-    "ballZ": 1.8
-   },
-   "158.7": {
-    "players": {},
-    "ball": [
-     5.53,
-     30.28
-    ],
-    "ballZ": 1.34
-   },
    "159": {
     "players": {
      "A17": [
@@ -378,6 +224,156 @@
      4.89,
      36.62
     ]
+   },
+   "156.6": {
+    "players": {
+     "A17": [
+      2.75,
+      24.41
+     ],
+     "A9": [
+      10.36,
+      38.4
+     ],
+     "gk": [
+      2.7,
+      34.88
+     ],
+     "Dn": [
+      1.08,
+      30.47
+     ],
+     "D4": [
+      4.5,
+      38.03
+     ],
+     "A3": [
+      10.83,
+      44.3
+     ]
+    },
+    "ball": [
+     0.5,
+     0.5
+    ]
+   },
+   "156.9": {
+    "players": {
+     "Atk": [
+      0.5,
+      0.5
+     ]
+    },
+    "ball": [
+     0.5,
+     0.5
+    ]
+   },
+   "157.2": {
+    "players": {},
+    "ball": [
+     1.21,
+     3.73
+    ],
+    "ballZ": 1.43
+   },
+   "157.5": {
+    "players": {},
+    "ball": [
+     2.27,
+     8.57
+    ],
+    "ballZ": 2.85
+   },
+   "157.8": {
+    "players": {
+     "A17": [
+      6.39,
+      28.87
+     ],
+     "gk": [
+      2.13,
+      33.71
+     ],
+     "Dn": [
+      2.46,
+      30.34
+     ],
+     "A3": [
+      10.23,
+      39.61
+     ],
+     "D28": [
+      8.87,
+      40.43
+     ]
+    },
+    "ball": [
+     3.33,
+     13.41
+    ],
+    "ballZ": 3.38
+   },
+   "158.1": {
+    "players": {},
+    "ball": [
+     4.4,
+     18.26
+    ],
+    "ballZ": 3.03
+   },
+   "158.4": {
+    "players": {
+     "A17": [
+      6.23,
+      31.7
+     ],
+     "A9": [
+      6.7,
+      36.3
+     ],
+     "gk": [
+      1,
+      32.62
+     ],
+     "Dn": [
+      2.85,
+      30.86
+     ],
+     "D4": [
+      6.25,
+      36.32
+     ],
+     "A3": [
+      11.13,
+      39.12
+     ],
+     "D28": [
+      9.05,
+      38.87
+     ],
+     "D26": [
+      9.14,
+      34.51
+     ],
+     "Dc": [
+      5.46,
+      23.1
+     ]
+    },
+    "ball": [
+     5.46,
+     23.1
+    ],
+    "ballZ": 1.8
+   },
+   "158.7": {
+    "players": {},
+    "ball": [
+     5.18,
+     29.86
+    ],
+    "ballZ": 1.34
    },
    "159.3": {
     "players": {},
@@ -562,12 +558,6 @@
     "gk": false
    },
    {
-    "name": "Ah",
-    "kit": "#888888",
-    "side": "attack",
-    "gk": false
-   },
-   {
     "name": "D28",
     "kit": "#888888",
     "side": "defend",
@@ -578,20 +568,26 @@
     "kit": "#888888",
     "side": "defend",
     "gk": false
+   },
+   {
+    "name": "Dc",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": false
    }
   ],
   "video": "https://www.youtube.com/watch?v=uGnkbfKwB8A",
   "toolkit": "3.2.0",
   "touches": [
    {
-    "t": 156.9,
+    "t": 157,
     "who": "Atk",
     "air": true,
     "head": false
    },
    {
     "t": 158.4,
-    "who": "Ah",
+    "who": "Dc",
     "air": true,
     "head": true
    },
@@ -626,22 +622,23 @@
  ],
  "goalLineAt": 159.95,
  "pass": {
-  "from": 158.4,
+  "from": 156.9,
   "to": 159.0
  },
  "shotAt": 159.6,
  "stillUntil": 156.9,
  "videoFrom": 156.6,
  "videoTo": 160.2,
- "summary": "Measured from the broadcast's wide replay (2:35.7–2:41.6; the live picture only cuts in at 2:26, after the delivery). Police Tero take a corner from the far-side flag (2:36.9). The ball is headed on at the far side of the six-yard box (2:38.4) and drops at the near side of the six-yard box, where #9 controls it (2:39.0) with #4 the nearest defender. #9 works it to the near post and finishes from about 3 m into the roof of the net (2:39.6–2:40.0). In the live picture the same finish is at 2:28.2. Players were placed by hand on five frames because the goal-mouth crowd hides most feet; between those frames they move in straight lines, and men seen on one frame only are left out.",
- "summaryTh": "วัดจากภาพรีเพลย์มุมกว้างของการถ่ายทอด (2:35.7–2:41.6 ภาพสดตัดเข้ามาที่ 2:26 หลังบอลถูกส่งเข้ามาแล้ว) โปลิศ เทโร เตะมุมจากธงมุมฝั่งไกล (2:36.9) บอลถูกโหม่งต่อที่ฝั่งไกลของกรอบเขตประตูเล็ก (2:38.4) แล้วตกลงฝั่งใกล้ของกรอบเขตประตูเล็ก #9 รับบอลไว้ได้ (2:39.0) โดยมี #4 เป็นกองหลังที่อยู่ใกล้ที่สุด จากนั้นพาบอลไปที่เสาใกล้แล้วยิงจากราว 3 ม. ขึ้นหลังคาตาข่าย (2:39.6–2:40.0) ในภาพสดจังหวะยิงเดียวกันอยู่ที่ 2:28.2 ผู้เล่นถูกวางตำแหน่งด้วยมือใน 5 เฟรม เพราะกลุ่มผู้เล่นหน้าประตูบังเท้าเกือบทั้งหมด ระหว่างเฟรมเหล่านั้นเคลื่อนเป็นเส้นตรง และไม่ใส่ผู้เล่นที่เห็นเพียงเฟรมเดียว",
+ "summary": "Measured from the broadcast's wide replay (2:35.7–2:41.6; the live picture only cuts in at 2:26, after the delivery). Police Tero take a corner from the far-side flag (2:37.0) and loft it into the six-yard box; at about 3.4 m at its highest it is in the air for 1.4 s. A Kasetsart defender jumps for it at the far side of the six-yard box (2:38.4) and the ball drops at the near side, where #9 controls it (2:39.0) with #4 the nearest defender. #9 works it to the near post and finishes from about 3 m into the roof of the net (2:39.6–2:40.0). In the live picture the same finish is at 2:28.2. Players were placed by hand on five frames because the goal-mouth crowd hides most feet; between those frames they move in straight lines, and men seen on one frame only are left out, except the defender who jumps for the ball.",
+ "summaryTh": "วัดจากภาพรีเพลย์มุมกว้างของการถ่ายทอด (2:35.7–2:41.6 ภาพสดตัดเข้ามาที่ 2:26 หลังบอลถูกส่งเข้ามาแล้ว) โปลิศ เทโร เตะมุมจากธงมุมฝั่งไกล (2:37.0) เปิดบอลโด่งเข้ากรอบเขตประตูเล็ก จุดสูงสุดราว 3.4 ม. บอลลอยอยู่ 1.4 วินาที กองหลังเกษตรศาสตร์กระโดดแย่งที่ฝั่งไกลของกรอบเขตประตูเล็ก (2:38.4) แล้วบอลตกลงฝั่งใกล้ #9 รับบอลไว้ได้ (2:39.0) โดยมี #4 เป็นกองหลังที่อยู่ใกล้ที่สุด จากนั้นพาบอลไปที่เสาใกล้แล้วยิงจากราว 3 ม. ขึ้นหลังคาตาข่าย (2:39.6–2:40.0) ในภาพสดจังหวะยิงเดียวกันอยู่ที่ 2:28.2 ผู้เล่นถูกวางตำแหน่งด้วยมือใน 5 เฟรม เพราะกลุ่มผู้เล่นหน้าประตูบังเท้าเกือบทั้งหมด ระหว่างเฟรมเหล่านั้นเคลื่อนเป็นเส้นตรง และไม่ใส่ผู้เล่นที่เห็นเพียงเฟรมเดียว ยกเว้นกองหลังที่กระโดดแย่งบอล",
  "tags": [
   "corner",
-  "flick-on",
+  "lofted delivery",
   "near-post finish"
  ],
  "confidence": "medium",
  "status": "draft",
  "draftReason": "Re-measured from the corner (toolkit v3.2, 25 Oct 2026); waiting for Film's review before it is shown to coaches.",
- "draftReasonTh": "วัดใหม่ตั้งแต่จังหวะเตะมุม (เครื่องมือ v3.2, 25 ต.ค. 2569) รอ Film ตรวจก่อนแสดงให้โค้ชเห็น"
+ "draftReasonTh": "วัดใหม่ตั้งแต่จังหวะเตะมุม (เครื่องมือ v3.2, 25 ต.ค. 2569) รอ Film ตรวจก่อนแสดงให้โค้ชเห็น",
+ "goalLineZ": 2.0
 }

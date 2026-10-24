@@ -10,7 +10,8 @@
 //                 the side and keeper flag default to what the toolkit recorded (export.tracks), the number to null
 //   drop          track names to leave out (referee, a mis-detection), optional
 //   export        the JSON string/object from GK.export()
-//   goalLine      [x, y] where the ball crosses the line (video coordinates), optional; goalLineAt = its video time
+//   goalLine      [x, y] where the ball crosses the line (video coordinates), optional; goalLineAt = its video time,
+//                 goalLineZ = its height in metres (a shot into the roof of the net)
 //   pass          { "from": t, "to": t } video times of the final pass (ball positions), optional
 //   shotAt        video time of the shot (ball position), optional
 //   videoFrom, videoTo, summary, summaryTh, tags
@@ -51,7 +52,7 @@ const at=(name,i)=>{const r=exp.records[times[i]];if(r?.players[name])return r.p
  if(a!==null&&b!==null){const P=exp.records[times[a]].players[name],Q=exp.records[times[b]].players[name],k=(times[i]-times[a])/(times[b]-times[a]);return [P[0]+(Q[0]-P[0])*k,P[1]+(Q[1]-P[1])*k]}
  const j=a??b;return j===null?null:exp.records[times[j]].players[name]};
 const id=(name,role)=>(role.side==='attack'?'a':'d')+(role.gk?'gk':role.no??name);
-const frames=times.map((t,i)=>{const r=exp.records[t];const fr={t:i,video:t,ball:r.ball?M(r.ball):null,attack:[],defend:[]};
+const frames=times.map((t,i)=>{const r=exp.records[t];const fr={t:i,video:t,ball:r.ball?M(r.ball):null,...(r.ballZ>0.05?{ballZ:+r.ballZ.toFixed(2)}:{}),attack:[],defend:[]};
  for(const n of names){const role=roles[n],p=at(n,i);if(!p)continue;const [x,y]=M(p);fr[role.side].push({id:id(n,role),no:role.no??null,x,y,...(role.gk?{gk:true}:{})})}return fr});
 // Ball: fill missing frames by interpolation between measured ones.
 frames.forEach((f,i)=>{if(f.ball)return;const a=frames.slice(0,i).reverse().find(x=>x.ball),b=frames.slice(i+1).find(x=>x.ball);
@@ -61,7 +62,7 @@ if(frames.some(f=>!f.ball))throw new Error('No ball position in any frame: mark 
 // and every later frame (celebration, follow-through) is dropped, so the replay never jumps back in time.
 if(spec.goalLine){const tg=spec.goalLineAt??+(frames[frames.length-1].video+0.3).toFixed(1);
  const keep=frames.filter(f=>f.video<tg);if(!keep.length)throw new Error('goalLineAt is before the first frame');
- const prev=keep[keep.length-1];keep.push({...JSON.parse(JSON.stringify(prev)),video:tg,ball:M(spec.goalLine),shot:true});
+ const prev=keep[keep.length-1];const {ballZ:_z,...prevNoZ}=JSON.parse(JSON.stringify(prev));keep.push({...prevNoZ,video:tg,ball:M(spec.goalLine),...(spec.goalLineZ>0.05?{ballZ:spec.goalLineZ}:{}),shot:true});
  keep.forEach((f,i)=>f.t=i);frames.length=0;frames.push(...keep)}
 else frames[frames.length-1].shot=true;
 // Every frame must list the same players (the viewer interpolates by id).

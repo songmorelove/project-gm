@@ -3071,23 +3071,23 @@
    "status": "draft",
    "draftReason": "Re-measured from the corner (toolkit v3.2, 25 Oct 2026); waiting for Film's review before it is shown to coaches.",
    "draftReasonTh": "วัดใหม่ตั้งแต่จังหวะเตะมุม (เครื่องมือ v3.2, 25 ต.ค. 2569) รอ Film ตรวจก่อนแสดงให้โค้ชเห็น",
-   "summary": "Measured from the broadcast's wide replay (2:35.7–2:41.6; the live picture only cuts in at 2:26, after the delivery). Police Tero take a corner from the far-side flag (2:36.9). The ball is headed on at the far side of the six-yard box (2:38.4) and drops at the near side of the six-yard box, where #9 controls it (2:39.0) with #4 the nearest defender. #9 works it to the near post and finishes from about 3 m into the roof of the net (2:39.6–2:40.0). In the live picture the same finish is at 2:28.2. Players were placed by hand on five frames because the goal-mouth crowd hides most feet; between those frames they move in straight lines, and men seen on one frame only are left out.",
-   "summaryTh": "วัดจากภาพรีเพลย์มุมกว้างของการถ่ายทอด (2:35.7–2:41.6 ภาพสดตัดเข้ามาที่ 2:26 หลังบอลถูกส่งเข้ามาแล้ว) โปลิศ เทโร เตะมุมจากธงมุมฝั่งไกล (2:36.9) บอลถูกโหม่งต่อที่ฝั่งไกลของกรอบเขตประตูเล็ก (2:38.4) แล้วตกลงฝั่งใกล้ของกรอบเขตประตูเล็ก #9 รับบอลไว้ได้ (2:39.0) โดยมี #4 เป็นกองหลังที่อยู่ใกล้ที่สุด จากนั้นพาบอลไปที่เสาใกล้แล้วยิงจากราว 3 ม. ขึ้นหลังคาตาข่าย (2:39.6–2:40.0) ในภาพสดจังหวะยิงเดียวกันอยู่ที่ 2:28.2 ผู้เล่นถูกวางตำแหน่งด้วยมือใน 5 เฟรม เพราะกลุ่มผู้เล่นหน้าประตูบังเท้าเกือบทั้งหมด ระหว่างเฟรมเหล่านั้นเคลื่อนเป็นเส้นตรง และไม่ใส่ผู้เล่นที่เห็นเพียงเฟรมเดียว",
+   "summary": "Measured from the broadcast's wide replay (2:35.7–2:41.6; the live picture only cuts in at 2:26, after the delivery). Police Tero take a corner from the far-side flag (2:37.0) and loft it into the six-yard box; at about 3.4 m at its highest it is in the air for 1.4 s. A Kasetsart defender jumps for it at the far side of the six-yard box (2:38.4) and the ball drops at the near side, where #9 controls it (2:39.0) with #4 the nearest defender. #9 works it to the near post and finishes from about 3 m into the roof of the net (2:39.6–2:40.0). In the live picture the same finish is at 2:28.2. Players were placed by hand on five frames because the goal-mouth crowd hides most feet; between those frames they move in straight lines, and men seen on one frame only are left out, except the defender who jumps for the ball.",
+   "summaryTh": "วัดจากภาพรีเพลย์มุมกว้างของการถ่ายทอด (2:35.7–2:41.6 ภาพสดตัดเข้ามาที่ 2:26 หลังบอลถูกส่งเข้ามาแล้ว) โปลิศ เทโร เตะมุมจากธงมุมฝั่งไกล (2:37.0) เปิดบอลโด่งเข้ากรอบเขตประตูเล็ก จุดสูงสุดราว 3.4 ม. บอลลอยอยู่ 1.4 วินาที กองหลังเกษตรศาสตร์กระโดดแย่งที่ฝั่งไกลของกรอบเขตประตูเล็ก (2:38.4) แล้วบอลตกลงฝั่งใกล้ #9 รับบอลไว้ได้ (2:39.0) โดยมี #4 เป็นกองหลังที่อยู่ใกล้ที่สุด จากนั้นพาบอลไปที่เสาใกล้แล้วยิงจากราว 3 ม. ขึ้นหลังคาตาข่าย (2:39.6–2:40.0) ในภาพสดจังหวะยิงเดียวกันอยู่ที่ 2:28.2 ผู้เล่นถูกวางตำแหน่งด้วยมือใน 5 เฟรม เพราะกลุ่มผู้เล่นหน้าประตูบังเท้าเกือบทั้งหมด ระหว่างเฟรมเหล่านั้นเคลื่อนเป็นเส้นตรง และไม่ใส่ผู้เล่นที่เห็นเพียงเฟรมเดียว ยกเว้นกองหลังที่กระโดดแย่งบอล",
    "tags": [
     "corner",
-    "flick-on",
+    "lofted delivery",
     "near-post finish"
    ],
    "keys": {
     "pass": {
-     "from": 158.4,
+     "from": 156.9,
      "to": 159
     },
     "shotAt": 159.6,
     "stillUntil": 156.9
    },
    "measurements": {
-    "passDistanceM": 13,
+    "passDistanceM": 36,
     "shotDistanceM": 4,
     "shotFrom": [
      101.6,
@@ -3151,12 +3151,6 @@
        "no": 3,
        "x": 94.2,
        "y": 23.7
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3190,6 +3184,12 @@
        "no": 26,
        "x": 95.9,
        "y": 33.5
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3224,12 +3224,6 @@
        "no": 3,
        "x": 94.3,
        "y": 24.9
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3263,6 +3257,12 @@
        "no": 26,
        "x": 95.9,
        "y": 33.5
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3270,9 +3270,10 @@
      "t": 2,
      "video": 157.2,
      "ball": [
-      103.4,
-      62.8
+      103.8,
+      64.3
      ],
+     "ballZ": 1.43,
      "attack": [
       {
        "id": "a17",
@@ -3297,12 +3298,6 @@
        "no": 3,
        "x": 94.5,
        "y": 26
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3336,6 +3331,12 @@
        "no": 26,
        "x": 95.9,
        "y": 33.5
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3343,9 +3344,10 @@
      "t": 3,
      "video": 157.5,
      "ball": [
-      102.2,
-      58.1
+      102.7,
+      59.4
      ],
+     "ballZ": 2.85,
      "attack": [
       {
        "id": "a17",
@@ -3370,12 +3372,6 @@
        "no": 3,
        "x": 94.6,
        "y": 27.2
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3409,6 +3405,12 @@
        "no": 26,
        "x": 95.9,
        "y": 33.5
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3416,9 +3418,10 @@
      "t": 4,
      "video": 157.8,
      "ball": [
-      101.1,
-      53.4
+      101.7,
+      54.6
      ],
+     "ballZ": 3.38,
      "attack": [
       {
        "id": "a17",
@@ -3443,12 +3446,6 @@
        "no": 3,
        "x": 94.8,
        "y": 28.4
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3482,6 +3479,12 @@
        "no": 26,
        "x": 95.9,
        "y": 33.5
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3489,9 +3492,10 @@
      "t": 5,
      "video": 158.1,
      "ball": [
-      100,
-      48.7
+      100.6,
+      49.7
      ],
+     "ballZ": 3.03,
      "attack": [
       {
        "id": "a17",
@@ -3516,12 +3520,6 @@
        "no": 3,
        "x": 94.3,
        "y": 28.6
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3555,6 +3553,12 @@
        "no": 26,
        "x": 95.9,
        "y": 33.5
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3562,9 +3566,10 @@
      "t": 6,
      "video": 158.4,
      "ball": [
-      98.8,
-      44
+      99.5,
+      44.9
      ],
+     "ballZ": 1.8,
      "attack": [
       {
        "id": "a17",
@@ -3589,12 +3594,6 @@
        "no": 3,
        "x": 93.9,
        "y": 28.9
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3628,6 +3627,12 @@
        "no": 26,
        "x": 95.9,
        "y": 33.5
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3635,9 +3640,10 @@
      "t": 7,
      "video": 158.7,
      "ball": [
-      99.5,
-      37.7
+      99.8,
+      38.1
      ],
+     "ballZ": 1.34,
      "attack": [
       {
        "id": "a17",
@@ -3662,12 +3668,6 @@
        "no": 3,
        "x": 93.5,
        "y": 29.4
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3701,6 +3701,12 @@
        "no": 26,
        "x": 95.8,
        "y": 34
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3735,12 +3741,6 @@
        "no": 3,
        "x": 93,
        "y": 29.9
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3774,6 +3774,12 @@
        "no": 26,
        "x": 95.7,
        "y": 34.4
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3808,12 +3814,6 @@
        "no": 3,
        "x": 93,
        "y": 29.9
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3847,6 +3847,12 @@
        "no": 26,
        "x": 95.7,
        "y": 34.4
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3881,12 +3887,6 @@
        "no": 3,
        "x": 93,
        "y": 29.9
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3920,6 +3920,12 @@
        "no": 26,
        "x": 95.7,
        "y": 34.4
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -3930,6 +3936,7 @@
       104.5,
       31.1
      ],
+     "ballZ": 1.79,
      "attack": [
       {
        "id": "a17",
@@ -3954,12 +3961,6 @@
        "no": 3,
        "x": 93,
        "y": 29.9
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -3993,6 +3994,12 @@
        "no": 26,
        "x": 95.7,
        "y": 34.4
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ]
     },
@@ -4027,12 +4034,6 @@
        "no": 3,
        "x": 93,
        "y": 29.9
-      },
-      {
-       "id": "aAh",
-       "no": null,
-       "x": 98.8,
-       "y": 44
       }
      ],
      "defend": [
@@ -4066,8 +4067,15 @@
        "no": 26,
        "x": 95.7,
        "y": 34.4
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 99.5,
+       "y": 44.9
       }
      ],
+     "ballZ": 2,
      "shot": true
     }
    ]

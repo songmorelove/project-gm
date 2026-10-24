@@ -58,7 +58,10 @@ async function makeScene(canvas:HTMLCanvasElement):Promise<Scene>{
    if(p.no!==null){const l=label('#'+p.no,side==='attack'?attackCol:defendCol);l.position.copy(P(pos[0],pos[1],3.2));dynamic.add(l)}
    const trail:import('three').Vector3[]=[];for(let v=0;v<=u+1e-6;v+=0.1){const q=at(F,Math.min(v,u),f=>{const z=f[side].find(x=>x.id===p.id);return z?[z.x,z.y]:null});if(q)trail.push(P(q[0],q[1],.06))}
    if(side==='attack'&&trail.length>1){const t=new THREE.Line(new THREE.BufferGeometry().setFromPoints(trail),mats.trailA);t.computeLineDistances();dynamic.add(t)}}
-  const ball:import('three').Vector3[]=[];for(let v=0;v<=u+1e-6;v+=0.05){const k=Math.min(v,u),q=at(F,k,f=>f.ball)!;const i=Math.floor(Math.min(k,F.length-1.001)),loft=F[i+1]?.shot?0.6:Math.sin((k-i)*Math.PI)*0.9;ball.push(P(q[0],q[1],.4+loft))}
+  // Ball height: measured (ballZ, a corner or a cross in the air) when the goal has it, else a small hop per step
+  const measuredZ=F.some(f=>f.ballZ!==undefined);
+  const ball:import('three').Vector3[]=[];for(let v=0;v<=u+1e-6;v+=0.05){const k=Math.min(v,u),q=at(F,k,f=>f.ball)!;const i=Math.floor(Math.min(k,F.length-1.001));
+   const z=measuredZ?at(F,k,f=>[f.ballZ??0,0])![0]:F[i+1]?.shot?0.6:Math.sin((k-i)*Math.PI)*0.9;ball.push(P(q[0],q[1],.4+z))}
   if(ball.length>1)dynamic.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ball),mats.trailB));
   const b=new THREE.Mesh(ballGeo,mats.ball);b.position.copy(ball[ball.length-1]??P(F[0].ball[0],F[0].ball[1],.4));dynamic.add(b);
   renderer.render(scene,camera)}
