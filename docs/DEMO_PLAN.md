@@ -337,6 +337,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   table in `scripts/video-replay/README.md` ("v4 plan"). First piece done: `score.mjs` (count, position, movement, ball,
   start coverage against hand-checked truth frames; the weakest part is the score) with tests. Open decision for
   Film: running a learned person/pose detector (onnxruntime-web + an open pose model) inside the YouTube page.
+  Film approved (pinned files + SHA-256, `scripts/video-replay/vendor.json`). Tried the same night: files download and
+  verify, but the YouTube page will not run them — its security rules (CSP / Trusted Types) block the WebAssembly
+  module the runtime needs, and pop-up tabs are blocked in the pane. Not worked around; next step needs Film's choice
+  of where the detector runs (own page on the demo site fed frame by frame, or another route).
 - 25 Oct (night) — **Re-check of all eight goals (Film asked for a % per goal).** Every goal's stored 3D positions
   were projected back onto its own video frames (start, middle and end) with the solved cameras, and the labels
   compared with the players and ball in the picture. One error found and fixed: in 90+5′ (Tero) #9, a teammate and a
