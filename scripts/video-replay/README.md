@@ -16,8 +16,10 @@ draws a picture says so (take one screenshot then).
 
 ## Setup (once per toolkit version)
 
-`node scripts/video-replay/bundle.mjs`, paste `dist/gk3.js` into the watch page (it stores itself), then after any
-reload `eval(localStorage.gk3)`. If the pane may be hidden: `GK.pip()` + one click on the page; keep the small video
+`node scripts/video-replay/bundle.mjs` (terser installed: `npm i -g terser`), paste `dist/gk3.min.js` into the watch
+page (it stores itself), then after any reload `eval(localStorage.gk3)`. A fix to a few functions:
+`node scripts/video-replay/bundle.mjs --patch blobs detect` → paste `dist/patch.js` (a few KB, runs inside the module
+via `GK._.eval`; internals call each other through `GK._`). Repaste the whole bundle when the version changes. If the pane may be hidden: `GK.pip()` + one click on the page; keep the small video
 window open (a hidden page presents no frames; the toolkit refuses identical frames rather than measure them).
 
 ## One goal

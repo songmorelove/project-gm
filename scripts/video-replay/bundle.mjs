@@ -2,6 +2,8 @@
 // Builds the page toolkit: core.mjs (maths, exports stripped) + page.js -> scripts/video-replay/dist/gk3.js.
 // The bundle stores itself in the watch page's localStorage when pasted, so after a reload: eval(localStorage.gk3)
 //   node scripts/video-replay/bundle.mjs            -> prints size and the version
+//   node scripts/video-replay/bundle.mjs --patch blobs [more names]  -> dist/patch.js: just those functions, to paste
+//      into a page that already runs this version (GK._.eval puts them inside the module)
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 const here=new URL('.',import.meta.url);
 const core=readFileSync(new URL('core.mjs',here),'utf8').replace(/^export /gm,'');
@@ -20,5 +22,19 @@ GK3();'gk3 ${version} '+(localStorage.getItem('gk3:version')==='${version}'?'sto
 mkdirSync(new URL('dist/',here),{recursive:true});writeFileSync(new URL('dist/gk3.js',here),out);
 // dist/gk3.min.js: the same, minified (terser, when installed: npm i -g terser) — this is the one to paste
 let min=null;try{const {createRequire}=await import('node:module');const {minify}=createRequire(import.meta.url)('terser');
- const m=await minify(out,{compress:{passes:2},mangle:{reserved:['GK3','GK']},format:{comments:false,preamble:'// gk3 '+version}});min=m.code;writeFileSync(new URL('dist/gk3.min.js',here),min)}catch(e){min=null}
+ const m=await minify(out,{compress:{passes:2},mangle:false,format:{comments:false,preamble:'// gk3 '+version}});min=m.code;writeFileSync(new URL('dist/gk3.min.js',here),min)}catch(e){min=null}
 console.log(JSON.stringify({version,bytes:out.length,min:min?min.length:'terser not installed'}));
+
+// --patch: the named functions of page.js (function NAME / async function NAME / GK.NAME=), minified, wrapped so they
+// replace the running ones inside the module
+const pi=process.argv.indexOf('--patch');
+if(pi>0){const names=process.argv.slice(pi+1),parts=[];
+ for(const n of names){let i=page.search(new RegExp(`(^|\\n)(async )?function ${n}\\(`));let head;
+  if(i>=0){i=page.indexOf(page.includes(`async function ${n}(`)?`async function ${n}(`:`function ${n}(`,i);head=`_.${n}=`}
+  else{i=page.indexOf(`GK.${n}=`);head='';if(i<0)throw new Error('no function '+n)}
+  let j=page.indexOf('{',page.indexOf(')',i)),d=0;for(;j<page.length;j++){if(page[j]==='{')d++;else if(page[j]==='}'&&--d===0)break}
+  parts.push(head+strip(page.slice(i,j+1)))}
+ const {createRequire}=await import('node:module');const {minify}=createRequire(import.meta.url)('terser');
+ const m=await minify(parts.join(';\n'),{compress:false,mangle:false,format:{comments:false}});
+ const patch=`GK._.eval(${JSON.stringify(m.code)});'patched ${names.join(',')}'`;writeFileSync(new URL('dist/patch.js',here),patch);
+ console.log(JSON.stringify({patch:names,bytes:patch.length}))}

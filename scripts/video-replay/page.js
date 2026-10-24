@@ -16,7 +16,7 @@
 //   GK.spec({...})            the spec for build-goal.mjs (one copy out of the page)
 //   GK.state()                where the goal stands and what to do next
 (()=>{
-const W=1920,HH=1080,VERSION='3.0.0';
+const W=1920,HH=1080,VERSION='3.1.0';
 const _={};                      // internals, replaceable one at a time while developing: GK._.fitShot = …
 const vid=()=>document.querySelector('video'),videoId=()=>new URLSearchParams(location.search).get('v')||location.pathname;
 const tick=()=>new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0)});
@@ -82,7 +82,7 @@ function observePosts(proj,band=20,wide=0){const gx=S.attacks==='right'?105:0,ou
   const pred=Math.abs(w1-w0);if(len>40&&len>0.5*pred&&len<1.6*pred)out.push({g:'POST',X:gx,Y:y,Z:GOAL.height,c:[low[0]-k*len,low[1]-len],dir:[1,0]})}
  return out}
 /** share of the visible pitch lines that land on white pixels: a fit on mowing stripes scores low */
-function coverage(proj){const m=mask();let vis=0,on=0;
+function coverage(proj){const m=_.mask();let vis=0,on=0;
  for(const [a,b] of Object.values(LINES))for(let j=0;j<=24;j++){const X=a[0]+(b[0]-a[0])*j/24,Y=a[1]+(b[1]-a[1])*j/24,[u,w,z]=proj(X,Y);if(z<=0||u<4||u>=W-4||w<320||w>=HH-4)continue;vis++;on+=hit(m,u,w)}
  for(const pts of Object.values(CURVES))for(const [X,Y] of pts){const [u,w,z]=proj(X,Y);if(z<=0||u<4||u>=W-4||w<320||w>=HH-4)continue;vis++;on+=hit(m,u,w)}
  return vis<40?0:on/vis}
@@ -115,7 +115,7 @@ function blobs(pr=null,top=150){const step=2,Wd=W/step,Hd=HH/step,lab=new Int32A
   goalWhite=(u,w)=>{if(!boxes.some(b=>u>=b[0]&&u<=b[1]&&w>=b[2]&&w<=b[3]))return false;const i=(Math.round(w)*W+Math.round(u))*4;return D[i]>140&&D[i+1]>140&&D[i+2]>140&&Math.max(D[i],D[i+1],D[i+2])-Math.min(D[i],D[i+1],D[i+2])<45}}
  // pitch-line pixels (the line mask, same half-resolution grid) are not players: a man standing on a line would
  // otherwise join it into one long shape
- const lm=mask();for(let x=0;x<Wd;x++)for(let y=lim[x];y<Hd;y++){const X=x*step,Y=y*step,i=y*Wd+x;if(!grass(X,Y)&&!lm[i]&&!lm[i-1]&&!lm[i+1]&&!goalWhite(X,Y))fg[i]=1}
+ const lm=_.mask();for(let x=0;x<Wd;x++)for(let y=lim[x];y<Hd;y++){const X=x*step,Y=y*step,i=y*Wd+x;if(!grass(X,Y)&&!lm[i]&&!lm[i-1]&&!lm[i+1]&&!goalWhite(X,Y))fg[i]=1}
  // players are upright: keep a cell only inside a vertical run of 3+ cells and a horizontal run of 2+ — faint pitch
  // lines the mask missed are 1–2 px thin and would otherwise bridge neighbouring players into one shape
  {const vr=new Uint8Array(fg.length),hr=new Uint8Array(fg.length);
@@ -153,7 +153,7 @@ const teamOf=rgb=>{let best=null;for(const c of Object.values(S.cast)){const d=r
 /** small bright round blobs, not on a pitch line, not inside a player: ball candidates [{px:[u,w] bottom, n}]. With
  *  the frame's camera the blob must also have about the size a 22 cm ball has at that spot (specks on thin far
  *  lines and big white patches drop out); best match first. */
-function ballCands(players=[],pr=null){const m=mask(),step=2,Wd=W/step,Hd=HH/step,seen=new Uint8Array(Wd*Hd),out=[];
+function ballCands(players=[],pr=null){const m=_.mask(),step=2,Wd=W/step,Hd=HH/step,seen=new Uint8Array(Wd*Hd),out=[];
  const inPlayer=(u,w)=>players.some(o=>Math.abs(u-o.px[0])<22&&w<=o.px[1]-8&&w>=o.px[1]-o.h-10);
  for(let y=150;y<Hd;y++)for(let x=2;x<Wd-2;x++){const i=y*Wd+x;if(seen[i])continue;const j=(y*step*W+x*step)*4;if(!(D[j]>175&&D[j+1]>175&&D[j+2]>165))continue;
   const st=[i];seen[i]=1;let n=0,sx=0,sy=0,x0=x,x1=x,y0=y,y1=y;while(st.length){const p=st.pop();n++;const px=p%Wd,py=(p-px)/Wd;sx+=px;sy+=py;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);
@@ -170,7 +170,7 @@ async function put(c){document.querySelectorAll('#__ov').forEach(e=>e.remove());
 /** tiles: [{t, crop:[x,y,w,h], draw(ctx, P) — P maps frame pixels to tile pixels, k = scale}], up to 12 */
 async function sheet(tiles,title=''){const n=Math.min(12,tiles.length),cols=n<=2?n:n<=4?2:3,rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d');
  x.fillStyle='#000';x.fillRect(0,0,W,HH);const cw=W/cols,ch=(HH-40)/rows;x.fillStyle='#fff';x.font='bold 28px sans-serif';x.fillText(title,8,30);
- for(let i=0;i<n;i++){const tl=tiles[i];await img(tl.t);const [sx,sy,sw,sh]=tl.crop||[0,0,W,HH],k=Math.min(cw/sw,ch/sh),ox=(i%cols)*cw,oy=40+Math.floor(i/cols)*ch;
+ for(let i=0;i<n;i++){const tl=tiles[i];await _.img(tl.t);const [sx,sy,sw,sh]=tl.crop||[0,0,W,HH],k=Math.min(cw/sw,ch/sh),ox=(i%cols)*cw,oy=40+Math.floor(i/cols)*ch;
   x.save();x.beginPath();x.rect(ox,oy,cw-4,ch-4);x.clip();x.drawImage(cv,sx,sy,sw,sh,ox,oy,sw*k,sh*k);const P=(u,w)=>[ox+(u-sx)*k,oy+(w-sy)*k];tl.draw?.(x,P,k);x.restore();
   x.fillStyle='rgba(0,0,0,.75)';x.fillRect(ox,oy,150,34);x.fillStyle='#ff0';x.font='bold 24px sans-serif';x.fillText(tl.label??('t='+tl.t),ox+6,oy+26)}
  await put(c)}
@@ -199,21 +199,21 @@ const BOX=['GL','L18','S14','S54','L6','S43','S25'];
 const atGoal=groups=>{const want=S.attacks==='right'?g=>g==='POST'||(BOX.includes(g.slice(0,-1))&&g.endsWith('r')):g=>g==='POST'||BOX.includes(g);return groups.filter(want).length>=2};
 const grade=(r,cov)=>r.rms<3&&r.groups.length>=4&&cov>=0.38?'A':r.rms<4.5&&r.groups.length>=3&&cov>=0.33?'B':'C';
 /** fit the current frame from a start pose (3 rounds: observe near the projection, fit, observe again closer) */
-function fitHere(C,q0,{band=24,wide=0}={}){let q=q0,r=null;for(let k=0;k<3;k++){const obs=observeAll(camera(C,q),{band:k?Math.min(band,20):band,wide:k?Math.min(wide,40):wide});if(obs.length<10)return null;
+function fitHere(C,q0,{band=24,wide=0}={}){let q=q0,r=null;for(let k=0;k<3;k++){const obs=_.observeAll(camera(C,q),{band:k?Math.min(band,20):band,wide:k?Math.min(wide,40):wide});if(obs.length<10)return null;
   const f=fitFrame(obs,C,q);if(!f)return null;r=f;q=f.q}return r}
 /** coarse search when nothing is known about a frame: aim at a grid of pitch points × zooms × rolls, keep the poses
  *  whose lines land on white pixels, refine the best few; the attacked goal must be in the fit when anyGoal is false */
-function globalFit(C,{anyGoal=false}={}){mask();const cands=[];
- for(let x=0;x<=105;x+=3.5)for(let y=2;y<=66;y+=6)for(const f of [1100,1500,2000,2700,3600,4800,6400])for(const ro of [-0.06,0,0.06]){const q=[...aim(C,[x,y]),f,ro],sc=coverage(camera(C,q));if(sc>0.1)cands.push({q,sc})}
+function globalFit(C,{anyGoal=false}={}){_.mask();const cands=[];
+ for(let x=0;x<=105;x+=3.5)for(let y=2;y<=66;y+=6)for(const f of [1100,1500,2000,2700,3600,4800,6400])for(const ro of [-0.06,0,0.06]){const q=[...aim(C,[x,y]),f,ro],sc=_.coverage(camera(C,q));if(sc>0.1)cands.push({q,sc})}
  cands.sort((a,b)=>b.sc-a.sc);const top=[];for(const c of cands){if(top.some(o=>Math.abs(o.q[0]-c.q[0])<0.04&&Math.abs(o.q[1]-c.q[1])<0.04&&Math.abs(o.q[2]/c.q[2]-1)<0.3))continue;top.push(c);if(top.length>=8)break}
- let best=null;for(const c of top){const r=fitHere(C,c.q,{band:26,wide:200});if(!r||(!anyGoal&&!atGoal(r.groups)))continue;const cov=coverage(camera(C,r.q)),score=r.rms-r.groups.length*1.5-cov*12;if(!best||score<best.score)best={...r,cov,score}}
+ let best=null;for(const c of top){const r=_.fitHere(C,c.q,{band:26,wide:200});if(!r||(!anyGoal&&!atGoal(r.groups)))continue;const cov=_.coverage(camera(C,r.q)),score=r.rms-r.groups.length*1.5-cov*12;if(!best||score<best.score)best={...r,cov,score}}
  return best}
 /** camera position from frames showing both posts: posts (bases + tops) as point observations + every line found */
-function solveFromPosts(t,C0s){const posts=findPosts();if(!posts)return null;const gx=S.attacks==='right'?105:0,[far,near]=posts;
+function solveFromPosts(t,C0s){const posts=_.findPosts();if(!posts)return null;const gx=S.attacks==='right'?105:0,[far,near]=posts;
  const pp=[[GOAL.postY[0],0,[far.x,far.bottom]],[GOAL.postY[1],0,[near.x,near.bottom]],[GOAL.postY[0],GOAL.height,[far.x,far.bottom-far.len]],[GOAL.postY[1],GOAL.height,[near.x,near.bottom-near.len]]]
   .flatMap(([y,Z,c])=>[{g:'POST',X:gx,Y:y,Z,c,dir:[1,0]},{g:'POST',X:gx,Y:y,Z,c,dir:[0,1]}]);
  let best=null;for(const C0 of C0s){let C=C0,q=[...aim(C0,[gx===105?103:2,34]),2500,0];
-  for(let k=0;k<5;k++){const lines=k?observeAll(camera(C,q),{band:k>1?20:30,posts:false}):[];const r=solveCameraPosition([{obs:[...pp,...lines],q0:q}],C);C=r.C;q=r.qs[0];
+  for(let k=0;k<5;k++){const lines=k?_.observeAll(camera(C,q),{band:k>1?20:30,posts:false}):[];const r=solveCameraPosition([{obs:[...pp,...lines],q0:q}],C);C=r.C;q=r.qs[0];
    if(k===4){const f=fitFrame([...pp,...lines],C,q);if(!f)break;const groups=new Set(lines.map(o=>o.g)).size;const score=f.rms-groups*1.5;if(groups>=2&&(!best||score<best.score))best={C,q:f.q,rms:f.rms,groups,score}}}}
  return best}
 // ---- commands ------------------------------------------------------------------------------------------------------
@@ -229,9 +229,9 @@ GK.state=()=>{if(!S)return 'no goal: GK.goal({id,from,to,attacks})';const fr=Obj
   !S.touches.length?"GK.touch(t,name,{air})":Object.keys(S.seen).length<fr.length/2?'await GK.ball()':'await GK.check()';
  return {goal:S.id,version:VERSION,shots:S.shots.map(s=>`${s.id} ${s.a}-${s.b} ${s.type}${s.cam!=null?' cam'+s.cam:''}`),cams:S.cams.map(C=>C.map(r1)),frames:fr.length,grades:g,
   cast:Object.keys(S.cast),touches:S.touches.map(x=>`${x.t} ${x.who}${x.air?' air':''}${x.head?' head':''}`),ballSeen:Object.keys(S.seen).length,job:S.job?.kind||null,next,...(S.warn?{warn:S.warn}:{})}};
-GK.shots=async(from=S.from,to=S.to)=>{S.shots=await scanShots(from,to);save();
+GK.shots=async(from=S.from,to=S.to)=>{S.shots=await _.scanShots(from,to);save();
  const tiles=S.shots.slice(0,12).map(s=>({t:r2((s.a+s.b)/2),label:`${s.id} ${s.a}-${s.b}`,draw:(x,P,k)=>tag(x,[W*k/2,(HH-60)*k],`${s.type} grass ${s.grass}`,'#fff',30)}));
- await sheet(tiles,`shots ${from}-${to}`);return S.shots.map(s=>`${s.id} ${s.a}-${s.b} ${s.type}`)};
+ await _.sheet(tiles,`shots ${from}-${to}`);return S.shots.map(s=>`${s.id} ${s.a}-${s.b} ${s.type}`)};
 // Camera for one live shot. Position: a camera of this video already solved and fitting this shot, else solved here
 // from a frame with both posts. Then every frame at the goal's step inside the shot, walking from the best frame in
 // 0.1 s steps (never across the shot's ends — a cut changes everything). Resumable: call again while done:false.
@@ -239,32 +239,32 @@ GK.cam=async(id,{C0}={})=>{const sh=S.shots.find(s=>s.id===id);if(!sh)return `no
  if(!S.job||S.job.kind!=='cam'||S.job.shot!==id){const times=[];for(let t=Math.ceil(sh.a/S.step)*S.step;t<=sh.b+1e-9;t+=S.step)times.push(r2(t));S.job={kind:'cam',shot:id,times,phase:'anchor'}}
  const J=S.job;
  if(J.phase==='anchor'){// anchor frame: try known cameras on a few frames, else solve the position from posts
-  for(const t of J.times.filter((_,i)=>i%Math.max(1,J.times.length>>2)===0)){if(!left())break;await img(t);
-   for(let ci=0;ci<S.cams.length;ci++){const r=globalFit(S.cams[ci]);if(r&&r.rms<4&&r.cov>0.33){J.anchor={t,ci,q:r.q};break}}
+  for(const t of J.times.filter((_,i)=>i%Math.max(1,J.times.length>>2)===0)){if(!left())break;await _.img(t);
+   for(let ci=0;ci<S.cams.length;ci++){const r=_.globalFit(S.cams[ci]);if(r&&r.rms<4&&r.cov>0.33){J.anchor={t,ci,q:r.q};break}}
    if(J.anchor)break;
-   const p=solveFromPosts(t,[C0||[52,80,12],[88,77,7],[59,73,6],[35,78,8],[52,60,20]]);
+   const p=_.solveFromPosts(t,[C0||[52,80,12],[88,77,7],[59,73,6],[35,78,8],[52,60,20]]);
    if(p&&p.rms<4){const ci=S.cams.findIndex(C=>Math.hypot(C[0]-p.C[0],C[1]-p.C[1],C[2]-p.C[2])<3);const k=ci>=0?ci:S.cams.push(p.C.map(r2))-1;saveLib(S.cams);J.anchor={t,ci:k,q:p.q};break}}
   if(!J.anchor){save();return left()?{done:true,shot:id,error:'no camera: no known camera fits and no frame with both posts — give C0 or skip this shot'}:{done:false,phase:'anchor'}}
   sh.cam=J.anchor.ci;J.phase='walk';J.dir=1;J.at=J.anchor.t;J.q=J.anchor.q;J.want=new Set();}
  if(J.phase==='walk'){const C=S.cams[J.anchor.ci],want=new Set(J.times);
   // the anchor frame itself is recorded too (the walk starts one step away from it)
-  if(J.dir>0&&J.at===J.anchor.t&&!S.frames[J.anchor.t]&&want.has(J.anchor.t)){await img(J.anchor.t);const r=fitHere(C,J.anchor.q,{band:22});
-   if(r){J.anchor.q=r.q;J.q=r.q;const cov=coverage(camera(C,r.q));S.frames[J.anchor.t]={ci:J.anchor.ci,q:r.q.map(v=>+v.toFixed(5)),rms:r2(r.rms),groups:r.groups,cov:r2(cov),grade:grade(r,cov),shot:id}}}
+  if(J.dir>0&&J.at===J.anchor.t&&!S.frames[J.anchor.t]&&want.has(J.anchor.t)){await _.img(J.anchor.t);const r=_.fitHere(C,J.anchor.q,{band:22});
+   if(r){J.anchor.q=r.q;J.q=r.q;const cov=_.coverage(camera(C,r.q));S.frames[J.anchor.t]={ci:J.anchor.ci,q:r.q.map(v=>+v.toFixed(5)),rms:r2(r.rms),groups:r.groups,cov:r2(cov),grade:grade(r,cov),shot:id}}}
   while(left()){const nt=r2(J.at+J.dir*0.1);if(J.dir>0?nt>sh.b+1e-9:nt<sh.a-1e-9){if(J.dir>0){J.dir=-1;J.at=J.anchor.t;J.q=J.anchor.q;continue}J.phase='done';break}
-   await img(nt);const r=fitHere(C,J.q,{band:22});J.at=nt;if(!r){J.miss=(J.miss||0)+1;if(J.miss>5){if(J.dir>0){J.dir=-1;J.at=J.anchor.t;J.q=J.anchor.q;J.miss=0;continue}J.phase='done';break}continue}
-   J.miss=0;J.q=r.q;if(want.has(nt)){const cov=coverage(camera(C,r.q));S.frames[nt]={ci:J.anchor.ci,q:r.q.map(v=>+v.toFixed(5)),rms:r2(r.rms),groups:r.groups,cov:r2(cov),grade:grade(r,cov),shot:id}}}}
+   await _.img(nt);const r=_.fitHere(C,J.q,{band:22});J.at=nt;if(!r){J.miss=(J.miss||0)+1;if(J.miss>5){if(J.dir>0){J.dir=-1;J.at=J.anchor.t;J.q=J.anchor.q;J.miss=0;continue}J.phase='done';break}continue}
+   J.miss=0;J.q=r.q;if(want.has(nt)){const cov=_.coverage(camera(C,r.q));S.frames[nt]={ci:J.anchor.ci,q:r.q.map(v=>+v.toFixed(5)),rms:r2(r.rms),groups:r.groups,cov:r2(cov),grade:grade(r,cov),shot:id}}}}
  // Refine: one frame's position solve can be metres off (the first 26′ camera was 25 m off; a test clip's 10 m) and
  // every frame then fits "well" with the wrong lens. Several frames of the shot, each with its own pan and zoom,
  // solved together pin the position; if it moves, walk the shot again with the corrected camera (twice at most).
  if(J.phase==='done'&&(J.refined||0)<2){const ci=J.anchor.ci,ts=J.times.filter(t=>S.frames[t]&&S.frames[t].ci===ci);
   if(ts.length>=3){const pick=[...new Set([0,1,2,3,4,5].map(k=>ts[Math.round(k*(ts.length-1)/5)]))],fr=[];
-   for(const t of pick){await img(t);const q=S.frames[t].q,obs=observeAll(camera(S.cams[ci],q),{band:20,wide:40});if(obs.length>=10)fr.push({obs,q0:q,t})}
+   for(const t of pick){await _.img(t);const q=S.frames[t].q,obs=_.observeAll(camera(S.cams[ci],q),{band:20,wide:40});if(obs.length>=10)fr.push({obs,q0:q,t})}
    if(fr.length>=3){const r=solveCameraPosition(fr,S.cams[ci]),moved=Math.hypot(...r.C.map((v,i)=>v-S.cams[ci][i]));J.refined=(J.refined||0)+1;
     J.log=(J.log||[]).concat(`refine ${J.refined}: moved ${r1(moved)} m rms ${r2(r.rms)}`);
     if(moved>0.3){S.cams[ci]=r.C.map(r2);saveLib(S.cams);
      // frames of OTHER shots fitted with this camera's old position are now stale: refit them in place
-     for(const [t,f] of Object.entries(S.frames)){if(f.ci!==ci||f.shot===id)continue;await img(+t);const rr=fitHere(S.cams[ci],f.q,{band:20});
-      if(rr){const cov=coverage(camera(S.cams[ci],rr.q));S.frames[t]={...f,q:rr.q.map(v=>+v.toFixed(5)),rms:r2(rr.rms),groups:rr.groups,cov:r2(cov),grade:grade(rr,cov)}}else S.frames[t]={...f,grade:'C'}}const k=fr.findIndex(f=>f.t===J.anchor.t);J.anchor.q=k>=0?r.qs[k]:r.qs[0];if(k<0)J.anchor.t=fr[0].t;
+     for(const [t,f] of Object.entries(S.frames)){if(f.ci!==ci||f.shot===id)continue;await _.img(+t);const rr=_.fitHere(S.cams[ci],f.q,{band:20});
+      if(rr){const cov=_.coverage(camera(S.cams[ci],rr.q));S.frames[t]={...f,q:rr.q.map(v=>+v.toFixed(5)),rms:r2(rr.rms),groups:rr.groups,cov:r2(cov),grade:grade(rr,cov)}}else S.frames[t]={...f,grade:'C'}}const k=fr.findIndex(f=>f.t===J.anchor.t);J.anchor.q=k>=0?r.qs[k]:r.qs[0];if(k<0)J.anchor.t=fr[0].t;
      for(const t of J.times)delete S.frames[t];J.phase='walk';J.dir=1;J.at=J.anchor.t;J.q=J.anchor.q;J.miss=0;save();return {done:false,phase:'walk',refined:J.log}}}}}
  if(J.phase!=='done'){save();return {done:false,phase:J.phase,at:J.at}}
  // a zoom that jumps against both neighbours is a wrong fit however small its error
@@ -274,19 +274,19 @@ GK.cam=async(id,{C0}={})=>{const sh=S.shots.find(s=>s.id===id);if(!sh)return `no
 const projAt=t=>{const f=S.frames[t];return f?camera(S.cams[f.ci],f.q):null};
 const ftimes=()=>Object.keys(S.frames).map(Number).sort((a,b)=>a-b);
 /** detections of frame t, cached: [{n, kit, px, h, P}] */
-async function detect(t){if(S.det[t])return S.det[t];await img(t);const pr=projAt(t);const d=blobs(pr).map((b,i)=>({n:i+1,rgb:b.rgb,px:b.px,h:b.h,P:pr?pr.inv(...b.px).map(r2):null}))
+async function detect(t){if(S.det[t])return S.det[t];await _.img(t);const pr=projAt(t);const d=_.blobs(pr).map((b,i)=>({n:i+1,rgb:b.rgb,px:b.px,h:b.h,P:pr?pr.inv(...b.px).map(r2):null}))
  .filter(b=>!b.P||(b.P[0]>-3&&b.P[0]<108&&b.P[1]>-3&&b.P[1]<71));d.forEach((b,i)=>b.n=i+1);S.det[t]=d;return d}
 // The people in the move. First call draws frame t with every blob numbered; second call names them:
 // GK.cast(t,{3:'A9',7:'gk',2:'D1'}) — A* attack, D* defend, gk the keeper; a number after A/D is the shirt number when
 // it is readable (A9 = #9), else any letter (Acr). Unnamed blobs are ignored from then on (referees, the bench…).
-GK.cast=async(t,names)=>{const d=await detect(t);
- if(!names){await sheet([{t,label:'cast '+t,draw:(x,P)=>{for(const b of d){const [a,c]=P(...b.px);ring(x,[a,c],10,'#ff0');tag(x,[a,c-b.h-4],String(b.n),'#ff0',26)}}}]);
+GK.cast=async(t,names)=>{const d=await _.detect(t);
+ if(!names){await _.sheet([{t,label:'cast '+t,draw:(x,P)=>{for(const b of d){const [a,c]=P(...b.px);ring(x,[a,c],10,'#ff0');tag(x,[a,c-b.h-4],String(b.n),'#ff0',26)}}}]);
   return d.map(b=>`${b.n} ${b.P?b.P.join(','):'?'}`)}
  for(const [n,name] of Object.entries(names)){const b=d.find(x=>x.n===+n);if(!b)return `no blob ${n}`;const side=name==='gk'||name[0]==='D'?'defend':'attack',no=/^[AD](\d+)$/.exec(name)?.[1];
   S.cast[name]={t,P:b.P,rgb:b.rgb,side,no:no?+no:null,gk:name==='gk'}}
  S.tracks={};save();return Object.entries(S.cast).map(([k,c])=>`${k} ${c.side}${c.no?' #'+c.no:''} ${c.P.join(',')}`)};
 // follow the cast through every calibrated frame (detections cached; resumable)
-GK.track=async()=>{const left=budget();for(const t of ftimes()){if(!left()){save();return {done:false,detected:Object.keys(S.det).length}}await detect(t)}
+GK.track=async()=>{const left=budget();for(const t of ftimes()){if(!left()){save();return {done:false,detected:Object.keys(S.det).length}}await _.detect(t)}
  const det={};for(const t of ftimes())det[t]=S.det[t].filter(b=>b.P).map(b=>({P:b.P,kit:teamOf(b.rgb),px:b.px})).filter(b=>b.kit);
  const cast=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{t:c.t,P:c.P,kit:c.gk?'gk':c.side}]));const tr=trackCast(cast,det,ftimes());const misses=tr.misses;delete tr.misses;
  for(const [k,m] of Object.entries(S.fix||{}))for(const [t,P] of Object.entries(m))tr[k][t]=P;S.tracks=tr;save();
@@ -303,10 +303,10 @@ const ballNow=()=>{const touches=S.touches.map(x=>({t:x.t,P:touchAt(x),z:x.who==
 // GK.ball({t: n (a candidate), t:[u,w] (frame pixels of the ball's bottom), t:'-' (not visible / in the air)}).
 GK.ball=async(ans,page=0)=>{const ts=ftimes(),path=ballNow();
  if(!ans){const pick=ts.slice(page*12,page*12+12),tiles=[];S.bc={};
-  for(const t of pick){await img(t);const pr=projAt(t),bp=path[t],c0=bp?pr(bp.P[0],bp.P[1],bp.z):[W/2,HH*0.7];const cr=[Math.max(0,Math.min(W-640,c0[0]-320)),Math.max(0,Math.min(HH-360,c0[1]-200)),640,360];
-   const cands=ballCands(S.det[t]||[],pr).filter(c=>c.px[0]>=cr[0]&&c.px[0]<cr[0]+cr[2]&&c.px[1]>=cr[1]&&c.px[1]<cr[1]+cr[3]).slice(0,9);S.bc[t]=cands.map(c=>c.px);
+  for(const t of pick){await _.img(t);const pr=projAt(t),bp=path[t],c0=bp?pr(bp.P[0],bp.P[1],bp.z):[W/2,HH*0.7];const cr=[Math.max(0,Math.min(W-640,c0[0]-320)),Math.max(0,Math.min(HH-360,c0[1]-200)),640,360];
+   const cands=_.ballCands(S.det[t]||[],pr).filter(c=>c.px[0]>=cr[0]&&c.px[0]<cr[0]+cr[2]&&c.px[1]>=cr[1]&&c.px[1]<cr[1]+cr[3]).slice(0,9);S.bc[t]=cands.map(c=>c.px);
    tiles.push({t,crop:cr,draw:(x,P)=>{cands.forEach((c,i)=>{const p=P(...c.px);ring(x,p,9,'#ff0');tag(x,[p[0],p[1]-12],String(i+1),'#ff0',20)});if(bp){const p=P(...c0);ring(x,p,16,'#0ff')}}})}
-  save();await sheet(tiles,`ball page ${page} (cyan = expected)`);return {frames:pick.length,more:ts.length>(page+1)*12,answer:'GK.ball({t:n | [u,w] | "-"})'}}
+  save();await _.sheet(tiles,`ball page ${page} (cyan = expected)`);return {frames:pick.length,more:ts.length>(page+1)*12,answer:'GK.ball({t:n | [u,w] | "-"})'}}
  for(const [ts2,a] of Object.entries(ans)){const t=+ts2,pr=projAt(t);if(!pr)continue;if(a==='-'){delete S.seen[t];continue}
   const px=Array.isArray(a)?a:S.bc?.[t]?.[a-1];if(!px)return `no candidate ${a} at ${t}`;
   // a ball in the air between two touches lies on the flight plane, not on the grass
@@ -321,7 +321,7 @@ GK.check=async(page=0)=>{const ts=ftimes(),path=ballNow(),pick=ts.slice(page*12,
   if(us.length){cr[2]=Math.min(W-cr[0],Math.max(...us)-cr[0]+160);cr[3]=Math.min(HH-cr[1],Math.max(...ws)-cr[1]+60)}
   tiles.push({t,crop:cr,label:`${t} ${S.frames[t].grade}`,draw:(x,P)=>{drawPitch(x,P,pr);for(const [k,p] of pts){const q=P(p[0],p[1]);ring(x,q,7,S.cast[k].side==='attack'?'#f55':'#59f');tag(x,[q[0],q[1]-8],k,'#fff',18)}
    const b=path[t];if(b){const q=P(...pr(b.P[0],b.P[1],b.z));ring(x,q,11,'#ff0')}}})}
- await sheet(tiles,`check page ${page}: every label on its man, yellow ring on the ball`);return {frames:tiles.length,more:ts.length>(page+1)*12}};
+ await _.sheet(tiles,`check page ${page}: every label on its man, yellow ring on the ball`);return {frames:tiles.length,more:ts.length>(page+1)*12}};
 // The spec for build-goal.mjs: meta = {file, goalId, minute, team, scorer, score, pass, shotAt, goalLine, goalLineAt,
 // videoFrom, videoTo, summary, summaryTh, tags, status?, draftReason?, draftReasonTh?}
 GK.spec=(meta={})=>{const ts=ftimes(),path=ballNow(),records={},quality={},frames={};
@@ -331,6 +331,9 @@ GK.spec=(meta={})=>{const ts=ftimes(),path=ballNow(),records={},quality={},frame
  return JSON.stringify({...meta,attacksTowards:S.attacks,roles,export:{camera:{cameras:S.cams,K:0,frames},records,quality,tracks:Object.entries(S.cast).map(([k,c])=>({name:k,kit:'#'+c.rgb.map(v=>v.toString(16).padStart(2,'0')).join(''),side:c.side,gk:!!c.gk})),video:S.video,toolkit:VERSION,touches:S.touches}})};
 GK.clear=()=>{document.querySelectorAll('#__ov').forEach(e=>e.remove());return 'cleared'};
 GK.goals=()=>Object.keys(localStorage).filter(k=>k.startsWith('gk3:goal:'+videoId()+':')).map(k=>k.split(':').pop());
+// GK._.eval(code) runs code INSIDE this module (closure names in scope): a fix to one function is pasted as
+// GK._.eval("_.blobs=function(pr,top){…}") instead of the whole bundle (the bundle keeps its names: no mangling)
+_.eval=code=>eval(code);
 Object.assign(_,{camera,aim,fitFrame,solveCameraPosition,trackCast,ballPath,ballOnFlight,seek,img,mask,observeAll,observePosts,findPosts,coverage,fitHere,globalFit,solveFromPosts,blobs,ballCands,detect,sheet,scanShots,state:()=>S});
 window.GK=GK;const last=localStorage.getItem('gk3:last');if(last&&localStorage.getItem('gk3:goal:'+videoId()+':'+last))S=JSON.parse(localStorage.getItem('gk3:goal:'+videoId()+':'+last));
 })();
