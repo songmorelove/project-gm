@@ -177,13 +177,18 @@ let teamOf=f=>{if(!f)return null;const groups={};for(const c of Object.values(S.
  *  the frame's camera the blob must also have about the size a 22 cm ball has at that spot (specks on thin far
  *  lines and big white patches drop out); best match first. */
 function ballCands(players=[],pr=null){const m=_.mask(),step=2,Wd=W/step,Hd=HH/step,seen=new Uint8Array(Wd*Hd),out=[];
+ // white: bright, any tint (under floodlights the ball's edge pixels mix with the grass: green-yellow, B well below G)
+ const white=j=>D[j]+D[j+1]+D[j+2]>510&&Math.min(D[j],D[j+1],D[j+2])>120;
+ // a pitch line runs on past the blob on both sides; a ball (which the line mask also marks: bright with grass left
+ // and right) does not
+ const lineThrough=(m,u,w)=>[[1,0],[0,1],[1,1],[1,-1]].some(([a,b])=>hit(m,u+a*14,w+b*14)&&hit(m,u-a*14,w-b*14));
  const inPlayer=(u,w)=>players.some(o=>Math.abs(u-o.px[0])<22&&w<=o.px[1]-8&&w>=o.px[1]-o.h-10);
- for(let y=150;y<Hd;y++)for(let x=2;x<Wd-2;x++){const i=y*Wd+x;if(seen[i])continue;const j=(y*step*W+x*step)*4;if(!(D[j]>175&&D[j+1]>175&&D[j+2]>165))continue;
+ for(let y=150;y<Hd;y++)for(let x=2;x<Wd-2;x++){const i=y*Wd+x;if(seen[i])continue;const j=(y*step*W+x*step)*4;if(!white(j))continue;
   const st=[i];seen[i]=1;let n=0,sx=0,sy=0,x0=x,x1=x,y0=y,y1=y;while(st.length){const p=st.pop();n++;const px=p%Wd,py=(p-px)/Wd;sx+=px;sy+=py;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py);
-   for(const q of [p-1,p+1,p-Wd,p+Wd]){if(q<0||q>=Wd*Hd||seen[q])continue;const qx=q%Wd,qy=(q-qx)/Wd,jj=(qy*step*W+qx*step)*4;if(D[jj]>175&&D[jj+1]>175&&D[jj+2]>165){seen[q]=1;st.push(q)}}if(n>80)break}
+   for(const q of [p-1,p+1,p-Wd,p+Wd]){if(q<0||q>=Wd*Hd||seen[q])continue;const qx=q%Wd,qy=(q-qx)/Wd,jj=(qy*step*W+qx*step)*4;if(white(jj)){seen[q]=1;st.push(q)}}if(n>80)break}
   if(n<2||n>60)continue;const bw=x1-x0+1,bh=y1-y0+1;if(bw>18||bh>18||bw/bh>2.5||bh/bw>2.5)continue;const u=Math.round(sx/n)*step,w=Math.round(sy/n)*step;
-  if(hit(m,u,w)&&n>6)continue;if(inPlayer(u,w))continue;let fit=1;
-  if(pr){const P=pr.inv(u,w+bh);/* a ball below the stand's edge but not over the pitch is a light in the stand, a sign */if(!(P[0]>-3&&P[0]<108&&P[1]>-3&&P[1]<71))continue;const [,,z]=pr(P[0],P[1],0.11);if(z>0){const r=0.11*pr.q[2]/z,exp=Math.max(1,Math.PI*r*r/4);fit=n/exp;if(fit<0.25||fit>4)continue}}
+  if(n>6&&lineThrough(m,u,w))continue;if(inPlayer(u,w))continue;let fit=1;
+  if(pr){const P=pr.inv(u,w+bh);/* a ball below the stand's edge but not over the pitch is a light in the stand, a sign */if(!(P[0]>-3&&P[0]<108&&P[1]>-3&&P[1]<71))continue;const [,,z]=pr(P[0],P[1],0.11);if(z>0){const r=0.11*pr.q[2]/z,exp=Math.max(1,Math.PI*r*r/4);fit=n/exp;if(fit<0.1||fit>4)continue}}
   out.push({px:[u,w+bh],n,fit:r2(fit)})}
  return out.sort((a,b)=>Math.abs(Math.log(a.fit))-Math.abs(Math.log(b.fit)))}
 // ---- drawing: one picture fills the page (screenshot it), cleared by GK.clear() ------------------------------------
@@ -519,13 +524,37 @@ GK.spec4=({groups={},ids={},names={},maxGap=1.0,half=0.2}={},meta={})=>{const ro
  const rec=tracksToRecords((S.people||[]).filter(k=>role[k.id]),ftimes(),nm,{maxGap,half});
  S.cast={};S.tracks={};for(const k of S.people||[]){const n=nm[k.id];if(!n||!rec[n]||!Object.keys(rec[n]).length)continue;const t0=Math.min(...Object.keys(rec[n]).map(Number));
   S.cast[n]={t:t0,P:rec[n][t0],rgb:k.rgb,f:null,side:role[k.id]==='gk'?'defend':role[k.id],no:/^[AD](\d+)$/.exec(n)?+/^[AD](\d+)$/.exec(n)[1]:null,gk:role[k.id]==='gk'};S.tracks[n]=rec[n]}
- save();return GK.spec({toolkit:VERSION,...meta})};
+ save();const spec=JSON.parse(GK.spec({toolkit:VERSION,...meta}));
+ // v4 ball (GK.ball4) replaces the touch-based one where it exists
+ if(S.ball4)for(const [t,r] of Object.entries(spec.export.records)){const b=S.ball4[t];if(b){r.ball=b.slice(0,2);if(b[2]>0.05)r.ballZ=b[2];else delete r.ballZ}}
+ return JSON.stringify(spec)};
 // score of the page's current tracks (GK.spec4's S.tracks) against the clicked truth (S.truth), both in actual
 // coordinates, before anything is published: GK.score4() → {count, position, movement, ball, start, overall}
 GK.score4=({frames:withFrames=false}={})=>{const ts=ftimes(),goal={id:S.id,frames:ts.map(t=>{const f={video:t,ball:[-99,-99],attack:[],defend:[]};
   for(const [n,tr] of Object.entries(S.tracks||{}))if(tr[t])f[S.cast[n].side].push({id:n,x:tr[t][0],y:tr[t][1]});const b=S.ball4?.[t];if(b){f.ball=b.slice(0,2);f.ballZ=b[2]||0}return f})};
  const truth={frames:Object.fromEntries(Object.entries(S.truth||{}).map(([t,f])=>{const F=S.frames[t];return [t,{players:f.players,ball:f.ball,...F?{cam:{C:S.cams[F.ci],q:F.q}}:{}}]}))};
  const c=scoreGoal(goal,truth);if(!withFrames)delete c.perFrame;return c};
+// ball v4: white blobs of a ball's size on every frame (players' boxes masked), then the cheapest moving path through
+// them (core ballTrack); gaps filled in a straight line. GK.ballScan() until done, then GK.ball4() → S.ball4
+GK.ballScan=async()=>{const left=budget(38000),ts=ftimes().filter(t=>!S.bcand?.[t]);let n=0;
+ for(const t of ts){if(!left())break;await img(t);const pr=projAt(t);const pl=(S.pose?.[t]||[]).map(p=>({px:p.f,h:p.b[3]-p.b[1]}));
+  (S.bcand??={})[t]=_.ballCands(pl,pr).slice(0,20).map(c=>{const P=pr.inv(...c.px);return [r2(P[0]),r2(P[1]),r2(Math.abs(Math.log(c.fit)))]});n++}
+ save();return {did:n,left:ts.length-n}};
+GK.ball4=(o={})=>{const gk=S.tracks?.gk||{},on=c=>c[0]>-0.5&&c[0]<105.5&&c[1]>-0.5&&c[1]<68.5;
+ // candidates off the pitch (boards, the net) or on the keeper (gloves, socks) are not the ball
+ const C=Object.fromEntries(Object.entries(S.bcand||{}).map(([t,L])=>[t,L.filter(c=>on(c)&&!(gk[t]&&Math.hypot(c[0]-gk[t][0],c[1]-gk[t][1])<1))]));
+ const path=ballTrack(C,o),ks=Object.keys(path).map(Number).sort((a,b)=>a-b);S.ball4={};
+ // between two sightings: if one man is within 2 m of the ball at both ends he carries it (ball keeps its offset to
+ // him, blended across the gap), else a straight line; gaps over 1.5 s stay empty
+ const near=(t,P)=>{let b=null;for(const [n,tr] of Object.entries(S.tracks||{})){const v=tr[t];if(!v)continue;const e=Math.hypot(v[0]-P[0],v[1]-P[1]);if(e<2&&(!b||e<b.e))b={n,e}}return b};
+ for(const t of ftimes()){if(path[t]){S.ball4[t]=[...path[t],0];continue}const a=ks.filter(u=>u<t).at(-1),b=ks.find(u=>u>t);if(a==null||b==null||b-a>1.5)continue;const f=(t-a)/(b-a);
+  const na=near(a,path[a]),nb=near(b,path[b]);if(na&&nb&&na.n===nb.n&&S.tracks[na.n][t]){const tr=S.tracks[na.n],oa=[path[a][0]-tr[a][0],path[a][1]-tr[a][1]],ob=[path[b][0]-tr[b][0],path[b][1]-tr[b][1]];
+   S.ball4[t]=[r2(tr[t][0]+oa[0]+(ob[0]-oa[0])*f),r2(tr[t][1]+oa[1]+(ob[1]-oa[1])*f),0];continue}
+  S.ball4[t]=[r2(path[a][0]+(path[b][0]-path[a][0])*f),r2(path[a][1]+(path[b][1]-path[a][1])*f),0]}
+ // before the first and after the last sighting (up to 1 s): with the man nearest to it, keeping its offset
+ for(const [k,dir] of [[ks[0],-1],[ks.at(-1),1]]){if(k==null)continue;const m=near(k,path[k]);if(!m)continue;const tr=S.tracks[m.n],off=[path[k][0]-tr[k][0],path[k][1]-tr[k][1]];
+  for(const t of ftimes())if((t-k)*dir>0&&Math.abs(t-k)<=1+1e-6&&!S.ball4[t]&&tr[t])S.ball4[t]=[r2(tr[t][0]+off[0]),r2(tr[t][1]+off[1]),0]}
+ save();return {seen:ks.length,filled:Object.keys(S.ball4).length}};
 // truth (green) and the current tracks (blue attack, red defend, yellow referee) on one frame, to see what is wrong
 GK.cmp=async(t,crop)=>{const pr=projAt(t);await sheet([{t,crop,label:'cmp '+t,draw:(x,P)=>{for(const p of S.truth?.[t]?.players||[]){const q=P(...pr(p.x,p.y));ring(x,q,9,'#0f0');tag(x,[q[0],q[1]+30],p.id,'#0f0',16)}
  for(const [n,tr] of Object.entries(S.tracks||{})){const v=tr[t];if(!v)continue;const q=P(...pr(v[0],v[1])),c=S.cast[n].side==='attack'?'#4af':'#f66';ring(x,q,5,c);tag(x,[q[0],q[1]-6],n,c,16)}

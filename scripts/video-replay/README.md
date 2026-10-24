@@ -96,7 +96,8 @@ ball → re-run all eight → publish only goals at ≥ 95 on every part; anythi
    `await GK.link(answer)`. `GK.smoothCam()`, then `await GK.detAll()` until `done` (about 6 s a frame).
 2. `await GK.kits({k:5})` shows two people per shirt kit; name them once: `GK.kitRoles({0:'attack',1:'ref',2:'defend',
    3:null,4:'attack'})` (`null` = unsure, `'drop'` = leave out).
-3. `await GK.people()` → tracks (boxes of one man deduplicated, kits never mixed, broken pieces stitched, doubled
+3. `await GK.ballScan()` until done, then `GK.ball4()` (white ball-sized blobs → cheapest moving path; carried with
+   the nearest man across short gaps). `await GK.people()` → tracks (boxes of one man deduplicated, kits never mixed, broken pieces stitched, doubled
    tracks merged). `GK.spec4({ids:{<track>:'defend'}})` names tracks (keeper found by his goal mouth) and fills
    `S.tracks`; `GK.cmp(t,crop)` draws truth and tracks on a frame.
 4. Truth (once per goal, by eye on the raw frames, every 0.5 s from the first live frame): `GK._.sheet` with a crop,
@@ -107,8 +108,8 @@ First measurement, 11′ (Kasetsart), 13 truth frames 29.8–35.8 s:
 
 | | count | position | movement | ball | start |
 |---|---|---|---|---|---|
-| v3 (published) | 49.1 | 20.6 | 39.7 | 37.5 | 61.5 |
-| v4 tracks so far (players only, no ball yet) | ~83 | ~88 | ~70 | — | 100 |
+| v3 (published) | 49.1 | 20.6 | 39.7 | 28.6 | 61.5 |
+| v4, 25 Oct evening (tracklets + one-shot joining, ball path) | 88.5 | 89.0 | 72.1 | 57.1 | 100 |
 
 What still costs points: same-team men swapping tracks when they pass close (association), a white-and-red shirt that
 sits between the two kits, the ball (not yet detected by v4), and noise of about 1 m per 0.5 s step in both the truth

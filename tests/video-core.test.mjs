@@ -134,3 +134,8 @@ test('linkTracklets joins the pieces of two men who part and meet again, each to
  // A runs right along y=10, B runs left along y=12; both lose detection for 0.5 s around the crossing
  const L=[seg(1,0,10,6,0,1,'d'),seg(2,12,12,-6,0,1,'d'),seg(3,9,10,6,1.5,2.5,'d'),seg(4,3,12,-6,1.5,2.5,'d')];
  const T=linkTracklets(L);assert.equal(T.length,2);const a=T.find(k=>k.parts.includes(1));assert.deepEqual(a.parts,[1,3])});
+
+test('ballTrack follows the moving ball through clutter and missed frames', async () => {
+ const {ballTrack}=await import('../scripts/video-replay/core.mjs');
+ const C={};for(let i=0;i<20;i++){const t=+(i*0.1).toFixed(1);C[t]=[[30+(i%7)*9,5],[40-i*1.0,20]];if(i%5===3)C[t]=[[30+(i%7)*9,5]]}
+ const P=ballTrack(C);const ts=Object.keys(P).map(Number);assert.ok(ts.length>=15);for(const t of ts)assert.equal(P[t][1],20)});
