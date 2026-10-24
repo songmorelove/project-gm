@@ -333,6 +333,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (late) — **90+2′ re-measured with v3.2: a corner and a diving header.** Live wide shot 2:47.7–2:49.5:
+  Kasetsart's corner from the near-side flag (≈2:47.85), whipped to the near side of the six-yard box, #4 dives to head
+  it in from about 6 m (2:48.85) with the Tero keeper coming out. The far corner is where the camera fit is weakest
+  (taker measured metres behind the byline), so the taker is put at the corner arc; the ball's height is the flight
+  between kick and header. `solveFromPosts` results on the pitch or below 2 m are now refused (a false camera at
+  (88, 42, −0.2) had been added to the library).
 - 25 Oct (late) — **45′ re-measured with v3.2: a rebound, not a cross.** Live wide shot 1:28.2–1:32.7 (clock
   44:30–44:34): #77 carries down the right and shoots from the edge of the box (1:30.6), the keeper parries (≈1:31.3),
   #70 hits the rebound first time from about 9 m (1:32.1), in at about 1 m high. The turnover in the centre circle

@@ -284,7 +284,9 @@ GK.cam=async(id,{C0}={})=>{const sh=S.shots.find(s=>s.id===id);if(!sh)return `no
    if(best)J.anchor={t:best.t,ci:best.ci,q:best.q};
    if(J.anchor)break;
    const p=_.solveFromPosts(t,[C0||[52,80,12],[88,77,7],[59,73,6],[35,78,8],[52,60,20]]);
-   if(p&&p.rms<4){const ci=S.cams.findIndex(C=>Math.hypot(C[0]-p.C[0],C[1]-p.C[1],C[2]-p.C[2])<3);const k=ci>=0?ci:S.cams.push(p.C.map(r2))-1;saveLib(S.cams);J.anchor={t,ci:k,q:p.q};break}}
+   /* a broadcast camera stands off the pitch and above it: a solve on the pitch or below 2 m is a false fit */
+   const offPitch=p&&p.C[2]>2&&(p.C[0]<-1||p.C[0]>106||p.C[1]<-1||p.C[1]>69);
+   if(p&&p.rms<4&&offPitch){const ci=S.cams.findIndex(C=>Math.hypot(C[0]-p.C[0],C[1]-p.C[1],C[2]-p.C[2])<3);const k=ci>=0?ci:S.cams.push(p.C.map(r2))-1;saveLib(S.cams);J.anchor={t,ci:k,q:p.q};break}}
   if(!J.anchor){save();return left()?{done:true,shot:id,error:'no camera: no known camera fits and no frame with both posts — give C0 or skip this shot'}:{done:false,phase:'anchor'}}
   sh.cam=J.anchor.ci;J.phase='walk';J.dir=1;J.at=J.anchor.t;J.q=J.anchor.q;J.want=new Set();}
  if(J.phase==='walk'){const C=S.cams[J.anchor.ci],want=new Set(J.times);
