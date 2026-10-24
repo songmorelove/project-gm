@@ -457,7 +457,10 @@ GK.kits=async({k=4,show=true}={})=>{const L=[];for(const [t,P] of Object.entries
  if(show){const items=[];for(let j=0;j<r.centres.length;j++){const m=L.filter((o,i)=>r.label[i]===j).sort((a,b)=>b.p.s-a.p.s);for(let q=0;q<2&&q<m.length;q++){const o=m[Math.floor(q*m.length/2)];const b=o.p.b,h=b[3]-b[1],w=Math.max(b[2]-b[0],h*0.6);items.push({t:o.t,label:'kit '+j,crop:[Math.max(0,(b[0]+b[2])/2-w),Math.max(0,b[1]-h*0.2),w*2,h*1.4]})}}await sheet(items,'kits: 2 people each')}
  return r.centres.map((c,j)=>`${j}: ${L.filter((o,i)=>r.label[i]===j).length} dets, main bins ${c.map((v,i)=>[i,v]).filter(a=>a[1]>0.08).map(a=>a[0]+':'+a[1].toFixed(2)).join(' ')}`)};
 // a mostly dark or washed-out shirt (shadow, far side at night) gives no kit rather than a wrong one
-const nearestKit=v=>{if(v[18]+v[19]>=0.7)return null;const C=S.kits?.centres||[];let b=null,bd=Infinity;C.forEach((c,j)=>{const d=c.reduce((s,x,i)=>s+Math.abs(x-v[i]),0);if(d<bd){bd=d;b=j}});return bd<1.2?b:null};
+// …and a shirt about as close to two kits of different roles (a white-and-red shirt between red and light blue) gives none
+const nearestKit=v=>{if(v[18]+v[19]>=0.7)return null;const C=S.kits?.centres||[];const d=C.map((c,j)=>[j,c.reduce((s,x,i)=>s+Math.abs(x-v[i]),0)]).sort((a,b)=>a[1]-b[1]);if(!d.length||d[0][1]>=1.2)return null;
+ const role=j=>S.kitRole?.[j]??j,other=d.find(e=>role(e[0])!==role(d[0][0]));return other&&other[1]-d[0][1]<(S.kitMargin??0)?null:d[0][0]};
+GK.rekit=()=>{for(const P of Object.values(S.pose||{}))for(const p of P)p.kit=p.kv?nearestKit(p.kv):null;save();return 'ok'};
 GK.kitRoles=m=>{S.kitRole=m;save();return m};
 // people on frame t: box, score, keypoints, feet pixel, pitch point (P) and shirt; kept in S.pose[t]
 // hr: the box's size against a 1.8 m person standing at that pitch point (a man behind the boards, whose feet are
@@ -483,7 +486,7 @@ GK.freezes=async(from=S.from,to=S.to)=>{const el=vid(),sm=document.createElement
  for(let t=from;t<=to+1e-9;t+=0.1){const u=r2(t);await seek(u);x.drawImage(el,0,0,240,135);const d=x.getImageData(0,0,240,135).data;if(prev){let s=0;for(let i=0;i<d.length;i+=4)s+=Math.abs(d[i]-prev[i]);diffs.push([u,s/(d.length/4)])}prev=d}
  S.freezes=findFreezes(diffs);save();return S.freezes};
 // tracks from every detected frame (core trackPeople) and shirt groups for one look: GK.people() → sheet of the groups
-GK.people=async(opt={})=>{const dets={};for(const [t,L] of Object.entries(S.pose||{}))dets[t]=dedupBoxes(L).filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71&&(p.hr==null||(p.hr>0.55&&p.hr<1.6))).map(p=>({P:p.P,s:p.s,rgb:p.rgb,hist:p.hist,kit:p.kit!=null&&S.kitRole?S.kitRole[p.kit]??null:null})).filter(d=>d.kit!=='drop');
+GK.people=async(opt={})=>{const dets={},R=p=>p.kit!=null&&S.kitRole?S.kitRole[p.kit]??null:null;for(const [t,L] of Object.entries(S.pose||{}))dets[t]=dedupBoxes(L.map(p=>({...p,kit:R(p)}))).filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71&&(p.hr==null||(p.hr>0.55&&p.hr<1.6))).map(p=>({P:p.P,s:p.s,rgb:p.rgb,hist:p.hist,kit:p.kit})).filter(d=>d.kit!=='drop');
  // sure short tracklets (Hungarian per frame, small gate, short memory), doubled ones merged, then joined in one
  // cheapest set of joins across gaps and occlusions (linkTracklets); short pieces inside a track's gaps put back
  // (absorbFragments); opt.old = the first tracker (trackPeople + stitch)

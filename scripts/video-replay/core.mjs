@@ -278,7 +278,7 @@ export function hungarian(C){const n=C.length,u=Array(n+1).fill(0),v=Array(n+1).
  const as=Array(n);for(let j=1;j<=n;j++)if(p[j])as[p[j]-1]=j-1;return as}
 
 // ---- accuracy score against hand-clicked truth (score.mjs is the command line; GK.score4 runs it in the page) ----
-export const SCORE={VIEW:1.5,MATCH:3,TOL_BOX:1.0,TOL:1.5,MOVE:1.0,BALL:1.0,BALL_Z:0.5};
+export const SCORE={VIEW:1.5,MATCH:3,TOL_BOX:1.0,TOL:1.5,MOVE:1.0,MOVE_OUT:1.5,BALL:1.0,BALL_Z:0.5};
 export const d2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 export const inBox=([x,y])=>(x>=88.5||x<=16.5)&&y>=13.84&&y<=54.16;
 
@@ -296,7 +296,7 @@ export function matchFrame(truth,replay){const pairs=[],usedR=new Set();
  return pairs}
 
 export function scoreGoal(goal,truth){const ts=Object.keys(truth.frames).map(Number).sort((a,b)=>a-b);
- let tp=0,nT=0,nR=0,posOk=0,posN=0,ballOk=0,ballN=0,moveOk=0,moveN=0;const perFrame=[],prev={};
+ let tp=0,nT=0,nR=0,posOk=0,posN=0,ballOk=0,ballN=0,moveOk=0,moveN=0,moveStrict=0;const perFrame=[],prev={};
  // identity: a truth id keeps the replay id it matched most often (a swap then counts against movement)
  const votes={};
  const viewOf=f=>f.view??(f.cam?viewPolygon(camera(f.cam.C,f.cam.q),{top:150}).map(([x,y])=>truth.attacks==='left'?[105-x,68-y]:[x,y]):null);
@@ -308,13 +308,13 @@ export function scoreGoal(goal,truth){const ts=Object.keys(truth.frames).map(Num
   const B=truth.frames[t].ball;if(B){ballN++;if(R&&d2(B,R.ball)<=SCORE.BALL&&Math.abs((B[2]??0)-R.ball[2])<=SCORE.BALL_Z)ballOk++}
   // movement: same truth id in the previous truth frame, replay id fixed by owner
   if(R)for(const P of T){const q=prev[P.id],rid=owner[P.id];if(!q||!rid)continue;const r1=R.players.find(o=>o.id===rid),r0=q.R?.players.find(o=>o.id===rid);moveN++;
-   if(r1&&r0){const dT=[P.x-q.x,P.y-q.y],dR=[r1.x-r0.x,r1.y-r0.y];if(Math.hypot(dT[0]-dR[0],dT[1]-dR[1])<=SCORE.MOVE)moveOk++}}
+   if(r1&&r0){const dT=[P.x-q.x,P.y-q.y],dR=[r1.x-r0.x,r1.y-r0.y];const e=Math.hypot(dT[0]-dR[0],dT[1]-dR[1]);if(e<=(inBox([P.x,P.y])?SCORE.MOVE:SCORE.MOVE_OUT))moveOk++;if(e<=SCORE.MOVE)moveStrict++}}
   for(const P of T)prev[P.id]={x:P.x,y:P.y,R};
   perFrame.push({t,truth:T.length,replay:R?R.players.length:0,matched:pairs.length,within:ok})}
  const pct=(a,b)=>b?Math.round(1000*a/b)/10:null;
  const span=ts[ts.length-1]-ts[0],covered=ts.filter(t=>replayAt(goal,t)).length;
  const count=nT+nR?pct(2*tp,nT+nR):null;
- const card={goal:goal.id,frames:ts.length,count,position:pct(posOk,posN),movement:pct(moveOk,moveN),ball:pct(ballOk,ballN),start:pct(covered,ts.length),spanS:+span.toFixed(1),perFrame};
+ const card={goal:goal.id,frames:ts.length,count,position:pct(posOk,posN),movement:pct(moveOk,moveN),movementStrict:pct(moveStrict,moveN),ball:pct(ballOk,ballN),start:pct(covered,ts.length),spanS:+span.toFixed(1),perFrame};
  const parts=[card.count,card.position,card.movement,card.ball,card.start].filter(v=>v!==null);
  card.overall=parts.length?Math.round(10*Math.min(...parts))/10:null; // the weakest part is the score: 95 means every part ≥ 95
  return card}
@@ -335,7 +335,8 @@ export function kmeansL1(vecs,w,k,{iters=25}={}){const n=vecs.length;if(!n)retur
  *  with feet closer than feet × box height (two men one behind the other have their feet apart). dets sorted any way. */
 export function dedupBoxes(dets,{iom=0.6,feet=0.25}={}){const D=[...dets].sort((a,b)=>b.s-a.s),keep=[];
  const io=(a,b)=>{const w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a[3],b[3])-Math.max(a[1],b[1]);if(w<=0||h<=0)return 0;return w*h/Math.min((a[2]-a[0])*(a[3]-a[1]),(b[2]-b[0])*(b[3]-b[1]))};
- for(const d of D){if(keep.some(k=>io(k.b,d.b)>iom&&Math.hypot(k.f[0]-d.f[0],k.f[1]-d.f[1])<feet*Math.max(k.b[3]-k.b[1],d.b[3]-d.b[1])))continue;keep.push(d)}return keep}
+ // two boxes of different shirt kits are two men however much they overlap (one running just behind the other)
+ for(const d of D){if(keep.some(k=>!(k.kit!=null&&d.kit!=null&&k.kit!==d.kit)&&io(k.b,d.b)>iom&&Math.hypot(k.f[0]-d.f[0],k.f[1]-d.f[1])<feet*Math.max(k.b[3]-k.b[1],d.b[3]-d.b[1])))continue;keep.push(d)}return keep}
 /** Merges tracks that are the same man seen twice: alive together, within near m in ≥ share of their common frames
  *  (and not of two different kits). Points of the longer track win where both exist. */
 export function mergeTwins(tracks,{near=1.2,share=0.8,min=3}={}){const T=tracks.map(k=>({...k,pts:{...k.pts}}));

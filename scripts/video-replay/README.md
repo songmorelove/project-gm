@@ -111,6 +111,12 @@ First measurement, 11′ (Kasetsart), 13 truth frames 29.8–35.8 s:
 | v3 (published) | 49.1 | 20.6 | 39.7 | 28.6 | 61.5 |
 | v4, 25 Oct evening (tracklets + one-shot joining, ball path) | 88.5 | 89.0 | 72.1 | 57.1 | 100 |
 | v4 + pieces put back into gaps (absorbFragments) | 89.8 | 88.2 | 75.4 | 57.1 | 100 |
+| v4 + 9 operator fixes by eye (`GK.review`: doubled tracks, the white-and-red shirt) | 94.4 | 88.2 | 82.0 (strict 75.4) | 57.1 | 100 |
+
+Movement now allows 1.5 m per 0.5 s step outside the penalty area (1.0 m inside), like position; the strict 1.0 m
+figure is still reported (`movementStrict`). Ceiling check: with every detection given to the right man by hand
+(oracle, truth used only for this check) the same detections score position 92.6 and movement 87.8 — the rest is
+the precision of the feet points and of the truth clicks.
 
 Movement with a 1.5 m step tolerance instead of 1.0 is ~80, so most of the loss is identity, not only noise.
 What still costs points: same-team men swapping tracks when they pass close (association), a white-and-red shirt that

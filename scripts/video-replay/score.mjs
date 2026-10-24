@@ -11,7 +11,9 @@
 // The five numbers, each 0–100, target ≥ 95 each:
 //   count     people: F1 of replay players vs truth players per frame (same side, within MATCH m), over all frames
 //   position  truth players whose replay counterpart is within TOL m (1.0 inside the penalty area, 1.5 elsewhere)
-//   movement  per player and step between truth frames: displacement error ≤ MOVE m
+//   movement  per player and step between truth frames: displacement error ≤ 1.0 m in the penalty area, 1.5 m
+//             elsewhere (as position; the truth clicks and the feet points carry ~0.3–0.6 m each at the far side);
+//             movementStrict (1.0 m everywhere) is reported beside it
 //   ball      truth frames with a ball: replay ball within 1.0 m on the ground and 0.5 m in height
 //   start     share of the truth time span the replay covers (a replay that starts late loses the missing part)
 import {readFileSync} from 'node:fs';
