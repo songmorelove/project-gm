@@ -3537,6 +3537,100 @@
   "stage": 1207
  },
  {
+  "id": 7795,
+  "tournament_team_name": "ปลวกแดง ยูไนเต็ด",
+  "tournament_team_social_logo": null,
+  "tournament_team_name_en": "PLUAKDAENG UNITED",
+  "stage_name": "EAST",
+  "stage_name_en": "EAST",
+  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-98d1056f-34df-4782-ba3f-b7a52f142308.jpg",
+  "tournament_team_hide_score": false,
+  "last_match_result": [
+   {
+    "date": "2026-10-18",
+    "time": "15:30",
+    "result": "L",
+    "away_team": "แปดริ้ว ซิตี้",
+    "away_team_en": "PADRIEW CITY",
+    "away_team_id": 7183,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-c2371191-9328-4394-91ed-48cfc1264623.jpg",
+    "away_goal_count": 3,
+    "home_goal_count": 1
+   },
+   {
+    "date": "2026-10-11",
+    "time": "15:30",
+    "result": "L",
+    "home_team": "สโมสรฟุตบอลราชนาวี",
+    "home_team_en": "NAVY FC",
+    "home_team_id": 7191,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-6156ffc6-c9c6-47d3-8058-1f85095ffaf2.jpg",
+    "away_goal_count": 2,
+    "home_goal_count": 3
+   },
+   {
+    "date": "2026-10-04",
+    "time": "15:30",
+    "result": "W",
+    "away_team": "นาวิกโยธิน เอฟซี",
+    "away_team_en": "MARINES FC",
+    "away_team_id": 7188,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-5ee99edf-24b1-432e-ac31-f05ab971db0f.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 2
+   }
+  ],
+  "next_match": {
+   "id": 38252,
+   "home_team": 7182,
+   "home_team_name": "บ้านบึง เอฟซี",
+   "home_team_name_en": "BANBUENG FOOTBALL CLUB",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104703-9b5e1c3a-4867-4112-8bd4-a5e5fd2635f6.jpg",
+   "away_team": 7187,
+   "away_team_name": "ปลวกแดง ยูไนเต็ด",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-98d1056f-34df-4782-ba3f-b7a52f142308.jpg",
+   "away_team_name_en": "PLUAKDAENG UNITED",
+   "start_date": "2026-10-25",
+   "start_time": "15:30:00"
+  },
+  "detail": {
+   "id": 7264,
+   "rank": 9,
+   "is_checked_qualification": false,
+   "is_checked_delegate": false,
+   "is_checked_playoff": false,
+   "organizer": 2,
+   "stage": 1207
+  },
+  "sequence": 0,
+  "current_rank": 9,
+  "previous_rank": null,
+  "match_play": 3,
+  "win": 1,
+  "draw": 0,
+  "lose": 2,
+  "goal_for": 5,
+  "goal_against": 7,
+  "goal_difference": -2,
+  "point": 3,
+  "is_checked": false,
+  "is_checked_delegate": false,
+  "is_checked_playoff": false,
+  "yellow_card": 12,
+  "red_card": 0,
+  "match_result": {},
+  "home_matches_results": {
+   "MARINES FC": "2-1",
+   "PADRIEW CITY": "1-3"
+  },
+  "away_matches_results": {
+   "NAVY FC": "3-2"
+  },
+  "organizer": 2,
+  "tournament_team": 7187,
+  "stage": 1207
+ },
+ {
   "id": 7794,
   "tournament_team_name": "นาวิกโยธิน เอฟซี",
   "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20211029-142149-a4454ea8-0952-45bd-93bc-4a82adddf837.png",
@@ -3640,100 +3734,6 @@
   },
   "organizer": 2,
   "tournament_team": 7188,
-  "stage": 1207
- },
- {
-  "id": 7795,
-  "tournament_team_name": "ปลวกแดง ยูไนเต็ด",
-  "tournament_team_social_logo": null,
-  "tournament_team_name_en": "PLUAKDAENG UNITED",
-  "stage_name": "EAST",
-  "stage_name_en": "EAST",
-  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-98d1056f-34df-4782-ba3f-b7a52f142308.jpg",
-  "tournament_team_hide_score": false,
-  "last_match_result": [
-   {
-    "date": "2026-10-18",
-    "time": "15:30",
-    "result": "L",
-    "away_team": "แปดริ้ว ซิตี้",
-    "away_team_en": "PADRIEW CITY",
-    "away_team_id": 7183,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-c2371191-9328-4394-91ed-48cfc1264623.jpg",
-    "away_goal_count": 3,
-    "home_goal_count": 1
-   },
-   {
-    "date": "2026-10-11",
-    "time": "15:30",
-    "result": "L",
-    "home_team": "สโมสรฟุตบอลราชนาวี",
-    "home_team_en": "NAVY FC",
-    "home_team_id": 7191,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-6156ffc6-c9c6-47d3-8058-1f85095ffaf2.jpg",
-    "away_goal_count": 2,
-    "home_goal_count": 3
-   },
-   {
-    "date": "2026-10-04",
-    "time": "15:30",
-    "result": "W",
-    "away_team": "นาวิกโยธิน เอฟซี",
-    "away_team_en": "MARINES FC",
-    "away_team_id": 7188,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-5ee99edf-24b1-432e-ac31-f05ab971db0f.jpg",
-    "away_goal_count": 1,
-    "home_goal_count": 2
-   }
-  ],
-  "next_match": {
-   "id": 38252,
-   "home_team": 7182,
-   "home_team_name": "บ้านบึง เอฟซี",
-   "home_team_name_en": "BANBUENG FOOTBALL CLUB",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104703-9b5e1c3a-4867-4112-8bd4-a5e5fd2635f6.jpg",
-   "away_team": 7187,
-   "away_team_name": "ปลวกแดง ยูไนเต็ด",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-98d1056f-34df-4782-ba3f-b7a52f142308.jpg",
-   "away_team_name_en": "PLUAKDAENG UNITED",
-   "start_date": "2026-10-25",
-   "start_time": "15:30:00"
-  },
-  "detail": {
-   "id": 7264,
-   "rank": 9,
-   "is_checked_qualification": false,
-   "is_checked_delegate": false,
-   "is_checked_playoff": false,
-   "organizer": 2,
-   "stage": 1207
-  },
-  "sequence": 0,
-  "current_rank": 9,
-  "previous_rank": null,
-  "match_play": 3,
-  "win": 1,
-  "draw": 0,
-  "lose": 2,
-  "goal_for": 5,
-  "goal_against": 7,
-  "goal_difference": -2,
-  "point": 3,
-  "is_checked": false,
-  "is_checked_delegate": false,
-  "is_checked_playoff": false,
-  "yellow_card": 12,
-  "red_card": 0,
-  "match_result": {},
-  "home_matches_results": {
-   "MARINES FC": "2-1",
-   "PADRIEW CITY": "1-3"
-  },
-  "away_matches_results": {
-   "NAVY FC": "3-2"
-  },
-  "organizer": 2,
-  "tournament_team": 7187,
   "stage": 1207
  },
  {
