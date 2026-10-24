@@ -23,37 +23,28 @@ small **and** the projected lines really land on white pixels (`cov`); mowing st
 fit a few lines with a tiny error. A line matched to the wrong white edge (net, goal frame, a line that is not in
 shot) is dropped when it sits far from the fit while the other lines agree (`fitQ`, `mergeCams`).
 
-## One match, first time
+## Every goal (v2.1 recipe)
 
-1. Paste `toolkit.js` into the watch page, `await GK.init()`.
-2. For each camera position seen in the goals (usually 1–3): pick one clear frame of it, `await GK.lines(t)` +
-   `await GK.showLines(t)`, name 4+ lines by their index (`GLr`, `L18r`, `S14r`, `S54r`, `L6r`, … — `r` = right
-   goal), `await GK.seedLines(t,{i:'GLr',…})`, check the overlay with `GK.check(t)`, then `await GK.solveCam([t])`.
-   `GK.cameras()` lists the positions; keep them in the match's spec files.
-3. Once a few frames of the same camera are solved, `await GK.mergeCams(times, C0, true)` re-solves one position
-   jointly with every frame's pan/tilt/zoom/roll (`apply=true` rewrites them). Include frames that show both goal
-   posts (see Model): without them the distance is a guess.
-
-## Every goal
-
-1. `GK.setCameras([...])`, then `let r = await GK.run({from, to, step:0.3, attacks:'left'|'right',
-   kits:{attack:'red', defend:'blue'}})` and keep calling `GK.run()` while `r.done` is false (each call stays under
-   the JS tool's time limit). Phases: every frame gets its own fit (global search with roll, attacked-goal check) →
-   frames that failed are reached by walking in 0.1 s steps from the nearest good frame → players and ball per
-   frame → tracks. `GK.scan({from,to,step:1})` is the coarse version to find the live sequence first (highlights
-   cut between cameras: a close-up or a behind-the-goal shot calibrates as `lost`).
-2. `GK.report()` → per frame: grade (A < 3 px with 4+ lines, B < 4.5 px, C worse), `cov`, zoom, camera, players found.
-   `GK.tracks()` → players linked across frames (`A1…` attack, `D1…` defend, `gk`), with their paths.
-3. Fix what the automation got wrong: `GK.rename({A3:'A1'})` joins tracks, `GK.drop(['Y2'])` removes the referee,
-   `GK.mark(t,[['ball',u,v],['A70',u,v]])` adds the ball or a player from pixel coordinates (ball detection is
-   unreliable near players and nets: mark it at the pass, the shot and the goal line). After re-calibrating a few
-   frames, `GK.redo(times)` detects them again and hands the detections to the existing tracks (names and marks
-   survive).
-4. `GK.export()` → paste into a spec (`examples/g26.json`), then
-   `node scripts/video-replay/build-goal.mjs scripts/video-replay/examples/<goal>.json`. The builder takes sides
-   from the toolkit's tracks (shirt numbers from the spec), grades the goal (`confidence` high/low from the frame
-   grades) and writes it into the match file. `node --test tests/goal-replays.test.mjs` checks scorer and minute
-   against the official report.
+1. `await GK.init()`, then `await GK.sheet([t0, t0+2, …])` over the clip and take one screenshot: the contact sheet
+   shows where the live shot is and where the broadcast cuts to close-ups and replays (those seconds are not
+   measurable; the move is interpolated across them and the summary says so).
+2. Pick one live frame with both goal posts in shot, `S.attacks='left'|'right'`, then `await GK.solveCamPosts(t)`:
+   camera position + pan/tilt/zoom/roll from the two posts (bases and 2.44 m tops) and every line found; wrong line
+   matches are dropped. `GK.findPosts(t)` alone returns the two white uprights. One live camera per goal is normal
+   (this match: (88.7, 76.5, 6.7) for the 26′ move, (58.9, 73.4, 6.0) for the 45′ one).
+3. `S.AUTO={times, phase:'fit', i:0, kits:{attack:'red', defend:'blue'}, top:380, log:[]}` with the frame times of
+   the live shot (0.3 s apart), then `await GK.run()` until `done` — every frame is calibrated from its neighbours
+   (posts included, so the goal mouth is pinned), failed frames are walked to, players detected and linked.
+   `GK.report()` must show grade A/B with 5+ lines and `cov` ≥ 0.5 on most frames; a zoom that jumps against its
+   neighbours is a wrong fit — walk to it from a good neighbour.
+4. `await GK.ballTrack()` joins the white-blob candidates into the smoothest path with a size prior; it finds the
+   ball on open grass and loses it near players, in the air and against the net — check with `GK.check(t)` and mark
+   the ball by hand at the pass, the shot and the goal line (`GK.mark`). The goal-line crossing is usually not
+   detectable (ball in the net); place it from what the last live frames show and say so in the summary.
+5. `GK.tracks()` → rename/merge/drop (`A2:'A70'`; drop red blobs at y < 0.5: boards and benches beyond the far
+   touchline; a red blob fixed at the goal is the goal frame), `GK.redo(times)` after re-calibrating frames.
+6. `GK.export()` → spec → `node scripts/video-replay/build-goal.mjs …` → `node --test tests/goal-replays.test.mjs`
+   (scorer/minute against the official report, positions on the pitch; a follow-through past the byline is clamped).
 
 ## Working in the page
 

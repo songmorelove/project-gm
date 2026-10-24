@@ -85,8 +85,12 @@ function observePosts(proj,band=20,wide=0){if(!S.attacks)return [];const gx=S.at
   // base of the upright: its lowest detected point, pinned as a point (both axes)
   // base and top of the upright (its lowest / highest detected points): the base pins the goal line, the top
   // (2.44 m up) pins the scale — ground lines alone cannot tell a far camera with a long lens from a near one
-  const low=f.pts.reduce((m,p)=>p[1]>m[1]?p:m,f.pts[0]),top=f.pts.reduce((m,p)=>p[1]<m[1]?p:m,f.pts[0]);out.push([gx,y,{c:low,dir:[1,0],pt:true},0],[gx,y,{c:low,dir:[0,1],pt:true},0]);
-  if(low[1]-top[1]>40)out.push([gx,y,{c:top,dir:[1,0],pt:true},2.44])}
+  const low=f.pts.reduce((m,p)=>p[1]>m[1]?p:m,f.pts[0]);out.push([gx,y,{c:low,dir:[1,0],pt:true},0],[gx,y,{c:low,dir:[0,1],pt:true},0]);
+  // the top: walk up the upright from its base while the pixels stay white; the run must end somewhere between half
+  // and 1.6x the predicted height (a white net stanchion in line with the post would otherwise pass as a taller post)
+  const k=(u1-u0)/(w1-w0),white=(X,Y)=>{const i=(Math.round(Y)*W+Math.round(X))*4,d=S.D;return d[i]>150&&d[i+1]>150&&d[i+2]>140&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<50};
+  let len=0;for(let s2=0;s2<n*1.8;s2++){const Y=low[1]-s2,X=low[0]-k*s2;if(white(X,Y)||white(X+2,Y)||white(X-2,Y))len=s2;else if(s2-len>4)break}
+  const pred=Math.abs(w1-w0);if(len>40&&len>0.5*pred&&len<1.6*pred)out.push([gx,y,{c:[low[0]-k*len,low[1]-len],dir:[1,0],pt:true},2.44])}
  return out}
 const tls=pts=>{const mx=pts.reduce((s,p)=>s+p[0],0)/pts.length,my=pts.reduce((s,p)=>s+p[1],0)/pts.length;let a=0,b=0,c=0;for(const [x,y] of pts){a+=(x-mx)**2;b+=(y-my)**2;c+=(x-mx)*(y-my)}
  const ang=0.5*Math.atan2(2*c,a-b),dir=[Math.cos(ang),Math.sin(ang)];return {c:[mx,my],dir,res:pts.map(([x,y])=>Math.abs((x-mx)*-dir[1]+(y-my)*dir[0]))}};
@@ -212,6 +216,11 @@ const GK={S,
  cameras(){return S.CAMS.map((C,i)=>({i,C:C.map(x=>+x.toFixed(2)),frames:Object.keys(S.CI).filter(t=>S.CI[t]===i).length}))},
  side(s){S.side=s;return s},
  async show(t,crop,step=50){await _.frame(t,crop,step);return 'shown'},
+ // contact sheet: up to 12 frames in a 3 x 4 grid (one screenshot shows a whole clip: where the live shot is, where the
+ // broadcast cuts to replays and close-ups). crop = [x,y,w,h] of each frame, default the full picture
+ async sheet(times,crop=[0,0,W,HH]){const c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,HH);const n=Math.min(12,times.length),cols=n<=4?2:3,rows=Math.ceil(n/cols),cw=W/cols,ch=HH/rows;
+  for(let i=0;i<n;i++){await _.img(times[i]);const [sx,sy,sw,sh]=crop;const k=Math.min(cw/sw,ch/sh);x.drawImage(v(),sx,sy,sw,sh,(i%cols)*cw,Math.floor(i/cols)*ch,sw*k,sh*k);x.fillStyle='#000';x.fillRect((i%cols)*cw,Math.floor(i/cols)*ch,110,34);x.fillStyle='#ff0';x.font='bold 26px sans-serif';x.fillText('t='+times[i],(i%cols)*cw+6,Math.floor(i/cols)*ch+27)}
+  await _.put(c);return 'shown'},
  // straight lines found in a frame: [{i, from, to, angle, support, len}] (image pixels); name them, then seedLines
  async lines(t){return _.hough(t)},
  // the Hough lines drawn on the frame with their numbers (to name them for seedLines)
@@ -277,6 +286,21 @@ const GK={S,
    for(const d of det){if(used.has(d))continue;const kits=S.AUTO?.kits||{};const side=d.kit===kits.attack?'attack':d.kit===kits.defend?'defend':'other',pre=side==='attack'?'A':side==='defend'?'D':d.kit[0].toUpperCase();let n=1;while((S.TR||[]).some(tr=>tr.name===pre+n))n++;(S.TR=S.TR||[]).push({name:pre+n,kit:d.kit,side,pos:{[t]:d.P},px:{[t]:d.px},last:t});names.add(pre+n)}
    const prevT=Object.keys(S.Q).map(Number).filter(x=>x<t&&S.Q[x]?.ball).sort((a,b)=>b-a)[0];const b=await _.ballFind(t,prevT!==undefined?S.Q[prevT].ball:null,false,S.DET[t]);if(S.Q[t]){S.Q[t].ball=b?b.P:null;S.Q[t].players=det.length}_.recordFrom(S.TR,t)}
   return [...names]},
+ // ball track across the calibrated frames: every frame's white-blob candidates (ballFind debug list) joined into the
+ // smoothest path (Viterbi: cost = ground distance per second, a miss costs 12 m/s, speeds over 38 m/s are not
+ // allowed). Static blobs (the same ground point in 4+ frames: socks, bags, penalty spot) are ignored. Sets Q[t].ball.
+ async ballTrack(times=S.AUTO?.times||[],{maxSpeed=38,missCost=12}={}){const ts=times.filter(t=>S.Q[t]?.ok&&_.projOf(t));const cand={};for(const t of ts){await _.img(t);const c=await _.ballFind(t,null,true,S.DET[t]||[]);cand[t]=c.filter(x=>x.n>=3&&x.round>0.35&&x.P[0]>0&&x.P[0]<105.5&&x.P[1]>0&&x.P[1]<68)}
+  // drop candidates that sit still across frames (a ball in play moves)
+  const still=new Set();for(const t of ts)for(const c of cand[t]){let n=0;for(const u of ts)if(u!==t&&cand[u].some(d=>Math.hypot(d.P[0]-c.P[0],d.P[1]-c.P[1])<0.6))n++;if(n>=3)still.add(c)}
+  for(const t of ts)cand[t]=cand[t].filter(c=>!still.has(c));
+  // a ball has a known size: 0.22 m at the candidate's distance from the camera, in half-resolution pixels
+  for(const t of ts){const pr=_.projOf(t),C=pr.C,f=pr.q[2];for(const c of cand[t]){const D=Math.hypot(c.P[0]-C[0],c.P[1]-C[1],C[2]),dia=0.22*f/D/2,nExp=Math.PI/4*dia*dia;c.sizeCost=3*Math.abs(Math.log(Math.max(1,c.n)/Math.max(1,nExp)))}}
+  const states=ts.map(t=>[...cand[t],null]);const cost=states.map(st=>st.map(()=>Infinity)),from=states.map(st=>st.map(()=>-1));
+  states[0].forEach((c,i)=>cost[0][i]=c?c.sizeCost:missCost);
+  for(let i=1;i<ts.length;i++){const dt=ts[i]-ts[i-1];states[i].forEach((c,j)=>{states[i-1].forEach((p,k)=>{let step;if(!c)step=missCost*dt;else if(!p){step=missCost*dt*0.5}else{const v=Math.hypot(c.P[0]-p.P[0],c.P[1]-p.P[1])/dt;if(v>maxSpeed)return;step=v*dt*0.3}if(c)step+=c.sizeCost;
+    const total=cost[i-1][k]+step;if(total<cost[i][j]){cost[i][j]=total;from[i][j]=k}})})}
+  let j=cost[ts.length-1].indexOf(Math.min(...cost[ts.length-1]));const path=[];for(let i=ts.length-1;i>=0;i--){path.unshift(states[i][j]);j=from[i][j]}
+  const out=[];ts.forEach((t,i)=>{const c=path[i];S.Q[t].ball=c?c.P:null;if(c)out.push(`${t}:${c.P} px${c.px}`)});if(S.TR)for(const t of ts)_.recordFrom(S.TR,t);return out},
  // re-link tracks after a kit/role change without re-detecting
  relink(){const tr=_.link(S.AUTO.kits);for(const t of S.AUTO.times)if(S.Q[t]?.ok)_.recordFrom(tr,t);return GK.tracks(3).map(t=>`${t.name} ${t.kit} | ${t.path}`)},
  // joint solve: one camera position C + per-frame (pan,tilt,zoom,roll) over several solved frames.
@@ -297,22 +321,24 @@ const GK={S,
  // the two goal posts in a frame without any calibration: white upright columns (bright, unsaturated, 60+ px tall),
  // the pair whose heights and spacing look like a goal. Returns [{x,len,bottom},{x,len,bottom}] far post first
  // (higher base) or null.
- async findPosts(t){await _.img(t);const d=S.D;const cols=[];for(let x=20;x<W-20;x+=2){let best=0,run=0,end=0;for(let y=250;y<900;y++){const i=(y*W+x)*4;const br=d[i]>175&&d[i+1]>175&&d[i+2]>170&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<45;if(br){run++;if(run>best){best=run;end=y}}else run=0}if(best>=60)cols.push({x,len:best,bottom:end})}
-  const groups=[];for(const c of cols){const g=groups[groups.length-1];if(g&&c.x-g.x1<=6){g.x1=c.x;g.len=Math.max(g.len,c.len);g.bottom=Math.max(g.bottom,c.bottom)}else groups.push({x0:c.x,x1:c.x,len:c.len,bottom:c.bottom})}
-  const posts=groups.filter(g=>g.x1-g.x0>=4&&g.x1-g.x0<=40).map(g=>({x:(g.x0+g.x1)/2,len:g.len,bottom:g.bottom}));let best=null;
+ async findPosts(t){await _.img(t);const d=S.D;const cols=[];for(let x=20;x<W-20;x+=1){let best=0,run=0,end=0;for(let y=250;y<900;y++){const i=(y*W+x)*4;const br=d[i]>150&&d[i+1]>150&&d[i+2]>140&&Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])<50;if(br){run++;if(run>best){best=run;end=y}}else run=0}if(best>=40)cols.push({x,len:best,bottom:end})}
+  const groups=[];for(const c of cols){const g=groups[groups.length-1];if(g&&c.x-g.x1<=3){g.x1=c.x;g.len=Math.max(g.len,c.len);g.bottom=Math.max(g.bottom,c.bottom)}else groups.push({x0:c.x,x1:c.x,len:c.len,bottom:c.bottom})}
+  const posts=groups.filter(g=>g.x1-g.x0>=3&&g.x1-g.x0<=40).map(g=>({x:(g.x0+g.x1)/2,len:g.len,bottom:g.bottom}));let best=null;
   for(let i=0;i<posts.length;i++)for(let j=i+1;j<posts.length;j++){const a=posts[i],b=posts[j],dx=Math.abs(a.x-b.x),r=a.len/b.len;if(dx<60||dx>600||r<0.6||r>1.7)continue;const score=a.len+b.len-Math.abs(a.bottom-b.bottom)*0.5;if(!best||score>best.score)best={pair:[a,b].sort((p,q)=>p.bottom-q.bottom),score}}
   return best?best.pair:null},
  // camera position from ONE frame that shows both posts: C and pan/tilt/zoom/roll solved together from the post
  // bases, the post tops (2.44 m) and every pitch line found near the fit. Ground lines alone cannot tell a far
  // camera with a long lens from a near one with a short lens; the posts can. Adds the camera and calibrates the frame.
  async solveCamPosts(t,C0=[52,80,12],posts){posts=posts||await GK.findPosts(t);if(!posts)return 'no goal posts found in this frame';const gx=S.attacks==='right'?105:0,[far,near]=posts;
-  const pts=[[gx,30.34,0,[far.x,far.bottom]],[gx,37.66,0,[near.x,near.bottom]],[gx,30.34,2.44,[far.x,far.bottom-far.len]],[gx,37.66,2.44,[near.x,near.bottom-near.len]]];
-  let best=null;for(const C of [C0,[88,77,7],[52,80,12],[70,85,10],[35,78,8]]){const [pan,tilt]=aim(C,[gx===105?103:2,34]);let p=[...C,pan,tilt,2500,0.05],fits={},r=null;
-   for(let k=0;k<5;k++){const pr=_.cam(p.slice(0,3),...p.slice(3));fits=k?await _.observe(t,pr,k>1?20:30):{};const sm=samples(fits,pr);
-    const res=q=>{const P=_.cam(q.slice(0,3),...q.slice(3));const o=[];for(const [X,Y,Z,px] of pts){const [u,w]=P(X,Y,Z);o.push((u-px[0])*2,(w-px[1])*2)}for(const [X,Y,f] of sm){const [u,w]=P(X,Y);o.push(dist(f,u,w))}return o};
-    r=lm(p,res,{iters:300,step:j=>j<3?1e-3:j===5?1e-3:1e-6});p=r.p}
+  const pts=[[gx,30.34,0,[far.x,far.bottom]],[gx,37.66,0,[near.x,near.bottom]],[gx,30.34,2.44,[far.x,far.bottom-far.len]],[gx,37.66,2.44,[near.x,near.bottom-near.len]]];await _.img(t);
+  let best=null;for(const C of [C0,[88,77,7],[59,73,6],[52,80,12],[35,78,8]]){const [pan,tilt]=aim(C,[gx===105?103:2,34]);let p=[...C,pan,tilt,2500,0.05],fits={},r=null,per={};
+   for(let k=0;k<6;k++){const pr=_.cam(p.slice(0,3),...p.slice(3));if(k>0)fits=await _.observe(t,pr,k>1?20:30);
+    // lines matched to the wrong edge are dropped as in fitQ (mean residual > 8 px and > 3x the median line)
+    const run=()=>{const sm=samples(fits,pr),g=sm.map(x=>Object.keys(fits).find(n=>fits[n]===x[2]));const res=q=>{const P=_.cam(q.slice(0,3),...q.slice(3));const o=[];for(const [X,Y,Z,px] of pts){const [u,w]=P(X,Y,Z);o.push((u-px[0])*2,(w-px[1])*2)}for(const [X,Y,f] of sm){const [u,w]=P(X,Y);o.push(dist(f,u,w))}return o};r=lm(p,res,{iters:300,step:j=>j<3?1e-3:j===5?1e-3:1e-6});
+     const rr=res(r.p).slice(8);per={};rr.forEach((x,i)=>(per[g[i]]=per[g[i]]||[]).push(Math.abs(x)));for(const n in per)per[n]=per[n].reduce((s,x)=>s+x,0)/per[n].length};
+    run();for(let pass=0;pass<3;pass++){const vals=Object.values(per).sort((a,b)=>a-b);if(vals.length<3)break;const med=vals[vals.length>>1],bad=Object.keys(per).filter(n=>per[n]>8&&per[n]>3*med);if(!bad.length)break;for(const n of bad)delete fits[n];run()}p=r.p}
    const n=Object.keys(fits).length;if(n<2)continue;const score=r.rms-n*1.5;if(!best||score<best.score)best={p,rms:r.rms,lines:Object.keys(fits),score}}
-  if(!best)return 'no solution: fewer than two lines next to the posts';const C=best.p.slice(0,3),q=best.p.slice(3);const ci=S.CAMS.push(C)-1;S.CAM.frames[t]=q;S.CI[t]=ci;await _.img(t);const cov=_.maskScore(_.mask(),_.cam(C,...q));
+  if(!best)return 'no solution: fewer than two lines next to the posts';const C=best.p.slice(0,3),q=best.p.slice(3);const ci=S.CAMS.push(C)-1;S.CAM.frames[t]=q;S.CI[t]=ci;const cov=_.maskScore(_.mask(),_.cam(C,...q));
   S.Q[t]={t,ok:true,rms:+best.rms.toFixed(2),lines:best.lines.length,cov:+cov.toFixed(2),zoom:Math.round(q[2]),roll:+(q[3]*180/Math.PI).toFixed(1),ci,grade:best.rms<3&&best.lines.length>=4&&cov>=0.38?'A':best.rms<4.5&&best.lines.length>=3&&cov>=0.33?'B':'C'};
   return {camera:ci,C:C.map(x=>+x.toFixed(2)),rms:+best.rms.toFixed(2),lines:best.lines,posts,q:q.map(x=>+x.toFixed(4))}},
  setK(k){S.K=k;return S.K},
