@@ -405,3 +405,14 @@ export function ballTrack(cands,{vmax=35,skip=0.3,maxSkip=8,node=-1,qw=0.5,still
  for(let a=0;a<N.length;a++)for(let b=0;b<a;b++){const A=N[a],B=N[b];const di=A.i-B.i;if(di<=0||di>maxSkip+1)continue;const dt=A.t-B.t,v=Math.hypot(A.x-B.x,A.y-B.y)/dt;if(v>vmax)continue;
   const c=best[b].c+v/vmax+skip*(di-1)+node+qw*A.q;if(c<best[a].c){best[a].c=c;best[a].prev=b}}
  let end=-1;best.forEach((b,i)=>{if(end<0||b.c<best[end].c)end=i});const out={};for(let i=end;i>=0;i=best[i].prev)out[N[i].t]=[N[i].x,N[i].y];return out}
+
+/** A short track living inside a longer one's gaps, close to where the longer one would be, is the same man (the
+ *  longer track lost him, the short one picked him up): its points fill the longer track's gaps. Kits must not differ. */
+export function absorbFragments(tracks,{near=1.8,inside=0.8,clash=0.3}={}){const T=tracks.map(k=>({...k,pts:{...k.pts}}));
+ const at=(k,t)=>{if(k.pts[t])return k.pts[t];const ts=Object.keys(k.pts).map(Number).sort((a,b)=>a-b),a=ts.filter(u=>u<t).at(-1),b=ts.find(u=>u>t);if(a==null||b==null)return null;const f=(t-a)/(b-a);return [k.pts[a][0]+(k.pts[b][0]-k.pts[a][0])*f,k.pts[a][1]+(k.pts[b][1]-k.pts[a][1])*f]};
+ for(let changed=true;changed;){changed=false;const order=[...T].sort((a,b)=>Object.keys(b.pts).length-Object.keys(a.pts).length);
+  outer:for(const A of order)for(const B of order){if(A===B||Object.keys(B.pts).length>Object.keys(A.pts).length)continue;if(A.kit!=null&&B.kit!=null&&A.kit!==B.kit)continue;
+   const bt=Object.keys(B.pts).map(Number);let inn=0,cl=0;const d=[];for(const t of bt){const p=at(A,t);if(!p)continue;inn++;if(A.pts[t])cl++;d.push(Math.hypot(p[0]-B.pts[t][0],p[1]-B.pts[t][1]))}
+   if(inn<inside*bt.length||cl>clash*bt.length||!d.length)continue;d.sort((a,b)=>a-b);if(d[d.length>>1]>near)continue;
+   for(const t of bt)if(!A.pts[t])A.pts[t]=B.pts[t];A.n=Object.keys(A.pts).length;if(A.kit==null)A.kit=B.kit;T.splice(T.indexOf(B),1);changed=true;break outer}}
+ return T}

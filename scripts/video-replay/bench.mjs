@@ -3,13 +3,13 @@
 // coordinates, "t:x y score kit,…;…" with x, y in decimetres and kit a|d|r|g|u) + the truth file → score card.
 //   node scripts/video-replay/bench.mjs truth/kasetsart-g11.json [--opt '{"gate":2.2}'] [--diag]
 import {readFileSync} from 'node:fs';
-import {trackPeople,trackPeople2,stitchTracks,mergeTwins,linkTracklets,tracksToRecords,scoreGoal} from './core.mjs';
+import {trackPeople,trackPeople2,stitchTracks,mergeTwins,linkTracklets,absorbFragments,tracksToRecords,scoreGoal} from './core.mjs';
 
 export function loadDets(file){const dets={};for(const part of readFileSync(file,'utf8').trim().split(';')){const [t,list]=part.split(':');
  dets[+t]=(list?list.split(','):[]).filter(Boolean).map(s=>{const [x,y,sc,k]=s.split(' ');return {P:[x/10,y/10],s:sc/100,kit:{a:'attack',d:'defend',r:'ref',g:'gk',u:null}[k]}})}return dets}
 
 export function pipeline(dets,{attacks='right',opt={},ids={}}={}){
- const tracks=opt.link?mergeTwins(linkTracklets(mergeTwins(trackPeople2(dets,{gate:1.6,keepMiss:2,minLen:2,tentLen:3,...opt.tl}),opt.twins),opt.link),opt.twins2)
+ const tracks=opt.link?(opt.absorb?t=>absorbFragments(t,opt.absorb):t=>t)(mergeTwins(linkTracklets(mergeTwins(trackPeople2(dets,{gate:1.6,keepMiss:2,minLen:2,tentLen:3,...opt.tl}),opt.twins),opt.link),opt.twins2))
   :mergeTwins(stitchTracks((opt.v2?trackPeople2:trackPeople)(dets,opt),opt.stitch),opt.twins);const times=Object.keys(dets).map(Number).sort((a,b)=>a-b);
  const gx=attacks==='left'?0:105,role={},names={};let gks=0;
  for(const k of tracks){const ts=Object.keys(k.pts),med=i=>ts.map(t=>k.pts[t][i]).sort((a,b)=>a-b)[ts.length>>1];

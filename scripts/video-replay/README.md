@@ -110,7 +110,9 @@ First measurement, 11′ (Kasetsart), 13 truth frames 29.8–35.8 s:
 |---|---|---|---|---|---|
 | v3 (published) | 49.1 | 20.6 | 39.7 | 28.6 | 61.5 |
 | v4, 25 Oct evening (tracklets + one-shot joining, ball path) | 88.5 | 89.0 | 72.1 | 57.1 | 100 |
+| v4 + pieces put back into gaps (absorbFragments) | 89.8 | 88.2 | 75.4 | 57.1 | 100 |
 
+Movement with a 1.5 m step tolerance instead of 1.0 is ~80, so most of the loss is identity, not only noise.
 What still costs points: same-team men swapping tracks when they pass close (association), a white-and-red shirt that
 sits between the two kits, the ball (not yet detected by v4), and noise of about 1 m per 0.5 s step in both the truth
 clicks and the feet points at the far side.

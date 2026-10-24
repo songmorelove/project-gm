@@ -139,3 +139,8 @@ test('ballTrack follows the moving ball through clutter and missed frames', asyn
  const {ballTrack}=await import('../scripts/video-replay/core.mjs');
  const C={};for(let i=0;i<20;i++){const t=+(i*0.1).toFixed(1);C[t]=[[30+(i%7)*9,5],[40-i*1.0,20]];if(i%5===3)C[t]=[[30+(i%7)*9,5]]}
  const P=ballTrack(C);const ts=Object.keys(P).map(Number);assert.ok(ts.length>=15);for(const t of ts)assert.equal(P[t][1],20)});
+
+test('absorbFragments puts a short piece back into the gap of the track it belongs to', async () => {
+ const {absorbFragments}=await import('../scripts/video-replay/core.mjs');
+ const A={id:1,kit:'d',n:6,pts:{0:[0,0],0.1:[1,0],0.2:[2,0],0.8:[8,0],0.9:[9,0],1:[10,0]}},B={id:2,kit:null,n:3,pts:{0.4:[4.3,0.5],0.5:[5.2,0.4],0.6:[6,0.6]}},C={id:3,kit:'d',n:3,pts:{0.4:[4,9],0.5:[5,9],0.6:[6,9]}};
+ const T=absorbFragments([A,B,C]);assert.equal(T.length,2);assert.ok(T.find(k=>k.id===1).pts[0.5])});
