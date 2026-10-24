@@ -439,3 +439,27 @@ export function applyPeopleEdits(tracks,edits=[]){const T=tracks.map(k=>({...k,p
   else if(op==='cut'){const nb={...A,id:A.id*1000+1,pts:{}};for(const t of Object.keys(A.pts))if(+t>=b-1e-6){nb.pts[t]=A.pts[t];delete A.pts[t]}A.n=Object.keys(A.pts).length;nb.n=Object.keys(nb.pts).length;if(nb.n)T.push(nb)}
   else if(op==='role')A.role=b;else if(op==='drop')T.splice(T.indexOf(A),1)}
  return T}
+
+/** Operator feet clicks on published tracks ({name:{t:[x,y]}}, times on the frame grid). places [{t,P,who}]: who is a
+ *  track name, or an anchor {t,P} (the track with a point within 1.5 m there, robust to renaming), or a new name.
+ *  A click moves its track there; the shift fades along the track (straight between two clicks up to `link` s apart,
+ *  else to nothing over `fade` s). Frames with no track point between clicks / track points (gap ≤ maxGap) are filled
+ *  in a straight line, and up to `hold` s before the first / after the last point at its speed. Returns new tracks. */
+export function placeTracks(tracks,places=[],times=[],{fade=0.5,link=2,maxGap=1,hold=0.2}={}){
+ const T=Object.fromEntries(Object.entries(tracks).map(([n,tr])=>[n,{...tr}])),eps=1e-6;
+ const by=w=>{if(w&&typeof w==='object'){let b=null;for(const [n,tr] of Object.entries(T)){const p=tr[w.t];if(!p)continue;const e=Math.hypot(p[0]-w.P[0],p[1]-w.P[1]);if(e<1.5&&(!b||e<b.e))b={n,e}}return b?.n}return w};
+ const groups={};for(const p of places){const n=by(p.who);if(n==null)continue;(groups[n]??=[]).push(p)}
+ for(const [n,G] of Object.entries(groups)){const tr=T[n]??{},ps=[...G].sort((a,b)=>a.t-b.t);
+  const O=ps.filter(p=>tr[p.t]).map(p=>[p.t,[p.P[0]-tr[p.t][0],p.P[1]-tr[p.t][1]]]);
+  const off=u=>{if(!O.length)return [0,0];const a=O.filter(o=>o[0]<=u+eps).at(-1),b=O.find(o=>o[0]>=u-eps);
+   if(a&&b&&a!==b&&b[0]-a[0]<=link){const f=(u-a[0])/(b[0]-a[0]);return [a[1][0]+(b[1][0]-a[1][0])*f,a[1][1]+(b[1][1]-a[1][1])*f]}
+   const c=[a,b].filter(Boolean).sort((x,y)=>Math.abs(x[0]-u)-Math.abs(y[0]-u))[0];const w=Math.max(0,1-Math.abs(c[0]-u)/fade);return [c[1][0]*w,c[1][1]*w]};
+  const out={};for(const [t,p] of Object.entries(tr)){const o=off(+t);out[t]=[+(p[0]+o[0]).toFixed(2),+(p[1]+o[1]).toFixed(2)]}
+  for(const p of ps)out[p.t]=[+p.P[0].toFixed(2),+p.P[1].toFixed(2)];
+  const ks=()=>Object.keys(out).map(Number).sort((a,b)=>a-b);const K=ks();
+  for(const u of times){if(out[u])continue;const a=K.filter(k=>k<u).at(-1),b=K.find(k=>k>u);
+   if(a!=null&&b!=null&&b-a<=maxGap+eps){const f=(u-a)/(b-a);out[u]=[+(out[a][0]+(out[b][0]-out[a][0])*f).toFixed(2),+(out[a][1]+(out[b][1]-out[a][1])*f).toFixed(2)];continue}
+   for(const [e,i] of [[a,-1],[b,1]]){if(e==null||Math.abs(u-e)>hold+eps||(i<0?b!=null:a!=null))continue;const j=K.indexOf(e),q=K[j+i];if(q==null)continue;
+    const v=[(out[e][0]-out[q][0])/(e-q),(out[e][1]-out[q][1])/(e-q)];out[u]=[+(out[e][0]+v[0]*(u-e)).toFixed(2),+(out[e][1]+v[1]*(u-e)).toFixed(2)]}}
+  T[n]=Object.fromEntries(Object.keys(out).map(Number).sort((a,b)=>a-b).map(t=>[t,out[t]]))}
+ return T}

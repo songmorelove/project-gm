@@ -339,6 +339,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   #54 and the referee for the first second and far from the camera after; the rest are far-side depth (a few pixels
   of feet = 1–2.5 m) — wider smoothing does not help (tried 0.3–0.5 s), so the errors are offsets, not jitter. Next:
   an operator "place" tool (feet clicked on frames between the truth frames), then the second goal's truth.
+  Later the same night: `GK.place4` built (core `placeTracks`, tested); 3 clicks on non-truth frames bring the hidden
+  man in from the first frame → count 96.0 / position 91.2. The 12 position misses left are 7–11 px of feet error on
+  far-side men without visible ankles; smoothing does not move them, and in the one case tried (the white-and-red
+  shirt at 32.1/32.5) fresh operator clicks missed the truth click by 1.9 m too — close to the measuring limit of one
+  broadcast angle. Needs a check of the truth clicks themselves (re-click blind) before calling it.
 - 25 Oct (night) — **v4 at count 90 / position 88 / movement 75 / ball 57 / start 100 on 11′** (v3: 49 / 21 / 40 / 29 /
   62). New since the first numbers: Hungarian tracklets joined in one cheapest set (`linkTracklets`), short pieces put
   back into gaps (`absorbFragments`), the ball found as a white blob (two bugs: the line mask threw the ball away as a

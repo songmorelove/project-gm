@@ -521,15 +521,18 @@ GK.gtExport=(meta={})=>{const L=S.attacks==='left',M=(x,y)=>L?[r2(105-x),r2(68-y
 // v4 goal spec from the people tracks: roles per shirt group (GK.people's groups) → cast + tracks, then GK.spec.
 // GK.spec4({groups:{0:'attack',1:'defend',2:'gk',3:'drop'}, ids:{12:'drop', 7:'gk'}, names:{12:'A14'}}, meta)
 // Names default to side letter + 't' + track id (At12, Dt3); the keeper is gk. Touches use these names.
-GK.spec4=({groups={},ids={},names={},maxGap=1.0,half=0.2}={},meta={})=>{const role={},nm={};let gks=0;const gx=S.attacks==='left'?0:105;
+GK.spec4=({groups={},ids={},names={},maxGap=1.0,half=0.2,robust=0}={},meta={})=>{const role={},nm={};let gks=0;const gx=S.attacks==='left'?0:105;
  // the keeper: a track that stays in his goal mouth (median within 5 m of the goal line, 10 m of the centre) — his kit
  // is often close to one of the teams, so the place decides
  for(const k of S.people||[]){if(k.role)ids={...ids,[k.id]:k.role};if(ids[k.id])continue;const ts=Object.keys(k.pts),med=i=>ts.map(t=>k.pts[t][i]).sort((a,b)=>a-b)[ts.length>>1];if(Math.abs(med(0)-gx)<5&&Math.abs(med(1)-34)<10)ids={...ids,[k.id]:'gk'}}
  for(const k of S.people||[]){const r=ids[k.id]??(k.kit??groups[S.groups?.of?.[k.id]]);if(!r||r==='drop'||r==='ref')continue;role[k.id]=r;
   nm[k.id]=names[k.id]??(r==='gk'?(gks++?'gk'+gks:'gk'):(r==='attack'?'At':'Dt')+k.id)}
- const rec=tracksToRecords((S.people||[]).filter(k=>role[k.id]),ftimes(),nm,{maxGap,half});
+ const rec=tracksToRecords((S.people||[]).filter(k=>role[k.id]),ftimes(),nm,{maxGap,half,robust});
  S.cast={};S.tracks={};for(const k of S.people||[]){const n=nm[k.id];if(!n||!rec[n]||!Object.keys(rec[n]).length)continue;const t0=Math.min(...Object.keys(rec[n]).map(Number));
   S.cast[n]={t:t0,P:rec[n][t0],rgb:k.rgb,f:null,side:role[k.id]==='gk'?'defend':role[k.id],no:/^[AD](\d+)$/.exec(n)?+/^[AD](\d+)$/.exec(n)[1]:null,gk:role[k.id]==='gk'};S.tracks[n]=rec[n]}
+ // the operator's feet clicks (GK.place4) move tracks, fill their gaps and start men the detector never held
+ S.tracksRaw=S.tracks;if(S.place4?.length){S.tracks=placeTracks(S.tracks,S.place4,ftimes());for(const [n,tr] of Object.entries(S.tracks)){const t0=Math.min(...Object.keys(tr).map(Number));
+  S.cast[n]={...(S.cast[n]??{rgb:null,f:null,side:/^A/.test(n)?'attack':'defend',no:null,gk:false}),t:t0,P:tr[t0]}}}
  save();const spec=JSON.parse(GK.spec({toolkit:VERSION,...meta}));
  // v4 ball (GK.ball4) replaces the touch-based one where it exists
  if(S.ball4)for(const [t,r] of Object.entries(spec.export.records)){const b=S.ball4[t];if(b){r.ball=b.slice(0,2);if(b[2]>0.05)r.ballZ=b[2];else delete r.ballZ}}
@@ -578,6 +581,11 @@ GK.edit4=(op,a,b)=>{const anchor=id=>{const k=(S.people||[]).find(q=>q.id===id);
  (S.edits4??=[]).push([op,anchor(a),op==='join'?anchor(b):b]);save();return S.edits4.length};
 // the operator marks the ball where the finder misses it (on a sheet: screen point of the ball's foot): GK.ballAt(sx,sy)
 GK.ballAt=(sx,sy)=>{const g=GK.at(sx,sy);if(!g.P)return 'not on a tile';(S.bseen4??={})[g.t]=g.P;save();return g};
+// the operator clicks a man's feet on a sheet frame: GK.place4(sx,sy,'Dt37') (an existing track, kept by place so a
+// rebuild that renames it still finds him) or a new name ('Dop1', 'Aop1': A attack, D defend); then GK.spec4() again
+GK.place4=(sx,sy,who)=>{const g=GK.at(sx,sy);if(!g.P)return 'not on a tile';const tr=(S.tracksRaw??S.tracks)?.[who];let w=who;
+ if(tr){const ts=Object.keys(tr).map(Number),t=ts.sort((a,b)=>Math.abs(a-g.t)-Math.abs(b-g.t))[0];if(Math.abs(t-g.t)<=0.3)w={t,P:tr[t]}}
+ (S.place4??=[]).push({t:g.t,P:g.P,who:w});save();return {...g,who:w}};
 GK.ballOff=(...ts)=>{for(const t of ts)if(!(S.boff4??=[]).includes(t))S.boff4.push(t);save();return S.boff4};
 // truth (green) and the current tracks (blue attack, red defend, yellow referee) on one frame, to see what is wrong
 GK.cmp=async(t,crop)=>{const pr=projAt(t);await sheet([{t,crop,label:'cmp '+t,draw:(x,P)=>{for(const p of S.truth?.[t]?.players||[]){const q=P(...pr(p.x,p.y));ring(x,q,9,'#0f0');tag(x,[q[0],q[1]+30],p.id,'#0f0',16)}

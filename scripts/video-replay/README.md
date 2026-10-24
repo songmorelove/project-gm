@@ -114,6 +114,14 @@ First measurement, 11′ (Kasetsart), 13 truth frames 29.8–35.8 s:
 | v4 + 9 operator fixes by eye (`GK.review`: doubled tracks, the white-and-red shirt) | 94.4 | 88.2 | 82.0 (strict 75.4) | 57.1 | 100 |
 | + feet/referee ball filter, anchored fixes | 95.6 | 89.7 | 84.4 (strict 77.0) | 57.1 | 100 |
 | + operator ball marks (4 frames seen, 6 frames "off the ground / in the net") | 95.6 | 89.7 | 84.4 (strict 77.0) | 85.7 | 100 |
+| + 3 operator feet clicks for the man hidden at the start (`GK.place4`, frames 29.9/30.5/30.6, none a truth frame) | 96.0 | 91.2 | 84.4 (strict 77.0) | 85.7 | 100 |
+
+`GK.place4(sx,sy,'Dt37')` on a sheet: the track is moved to the click (the shift fades over 0.5 s, or runs straight to
+the next click), gaps between clicks and track points are filled, and a new name ('Dop1') starts a man the detector
+never held. Then `GK.spec4()` again. Where it stops: the 12 position misses left are 7–11 px off in the frame
+(0.13–0.33 m a pixel on this camera), mostly far-side men whose ankles the detector does not see, so the box bottom
+is used; wider or outlier-proof smoothing (`spec4({half, robust})`) changes nothing, and an operator's own clicks
+on far-side feet missed the truth click by 1.9 m in the one case tried (32.1/32.5, taken out again).
 
 Ball marks by the operator, on a sheet of raw frames: `GK.ballAt(sx,sy)` at the foot of the ball where the finder
 picked the wrong blob, `GK.ballOff(t,…)` where the ball is in the air, hidden, or in the net (its ground point is

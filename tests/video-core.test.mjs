@@ -150,3 +150,20 @@ test('applyPeopleEdits joins, cuts, names and drops tracks', async () => {
  const T=[{id:1,pts:{0:[0,0],1:[1,0]},n:2},{id:2,pts:{2:[2,0]},n:1},{id:3,pts:{0:[5,5],1:[6,6],2:[7,7]},n:3}];
  const R=applyPeopleEdits(T,[['join',1,2],['cut',3,1],['role',1,'defend'],['drop',3]]);
  assert.deepEqual(R.map(k=>k.id).sort((a,b)=>a-b),[1,3001]);assert.equal(R.find(k=>k.id===1).role,'defend');assert.equal(Object.keys(R.find(k=>k.id===1).pts).length,3)});
+
+test('placeTracks moves a track to operator clicks, fades the shift and fills a missing start', async () => {
+ const {placeTracks}=await import('../scripts/video-replay/core.mjs');
+ const times=[0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2];
+ const tr={};for(const t of times)if(t>=0.5)tr[t]=[10+t,20];
+ const out=placeTracks({Dt1:tr,At2:{0:[50,50],0.1:[50,50]}},[
+  {t:0.2,P:[9,21],who:'Dt1'},{t:0.4,P:[9.2,21],who:'Dt1'}, // the man before his track starts
+  {t:1,P:[11,21],who:{t:1,P:[11,20.2]}}],times);                 // the same man by anchor: 1 m off at 1.0 s
+ assert.deepEqual(out.Dt1[0.2],[9,21]);assert.deepEqual(out.Dt1[0.3],[9.1,21]);   // filled between clicks
+ assert.deepEqual(out.Dt1[0],[8.8,21]);                                            // held 0.2 s at his speed
+ assert.equal(out.Dt1[0.5][1],20);                                                  // no shift 0.5 s from a click
+ assert.deepEqual(out.Dt1[1],[11,21]);assert.equal(out.Dt1[1.25]??null,null);
+ assert.ok(Math.abs(out.Dt1[1.2][1]-20.6)<1e-6);assert.equal(out.Dt1[1.5][1],20);    // shift fades over 0.5 s
+ assert.deepEqual(out.At2,{0:[50,50],0.1:[50,50]});
+ const nw=placeTracks({},[{t:0,P:[1,1],who:'Dop1'},{t:0.5,P:[2,1],who:'Dop1'}],times);
+ assert.equal(Object.keys(nw.Dop1).length,8);assert.deepEqual(nw.Dop1[0.3],[1.6,1]);
+});
