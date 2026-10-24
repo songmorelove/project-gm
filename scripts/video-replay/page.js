@@ -15,6 +15,7 @@
 //   await GK.check(page,n)    draws names + ball back onto the video frames, n per sheet (gate 2)
 //   await GK.roster(page,rows) one crop per named man per frame, columns = names: a swapped man shows at once
 //   GK.swap(a,b,from,to) · GK.drop(name,from,to)   fix what the roster shows (kept across GK.track)
+//   GK.at(x,y) → frame + pixel of a screenshot point on the last sheet · GK.place(t,name,u,w) a man nobody detected
 //   GK.spec({...})            the spec for build-goal.mjs (one copy out of the page)
 //   GK.state()                where the goal stands and what to do next
 (()=>{
@@ -190,10 +191,11 @@ async function put(c){document.querySelectorAll('#__ov').forEach(e=>e.remove());
  o.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:contain;object-position:top;z-index:2147483647;background:#000';
  o.src=await new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',0.88));document.body.appendChild(o);await Promise.race([o.decode().catch(()=>{}),sleep(3000)]);scrollBy(0,1);scrollBy(0,-1);await sleep(200)}
 /** tiles: [{t, crop:[x,y,w,h], draw(ctx, P) — P maps frame pixels to tile pixels, k = scale}], up to 12 */
-async function sheet(tiles,title=''){const n=Math.min(12,tiles.length),cols=n<=3?1:n<=4?2:3,/* up to 3 stacked: wide crops stay readable */rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d');
+let LAST=[];/* the tiles of the last sheet drawn, for GK.at */
+async function sheet(tiles,title=''){LAST=[];const n=Math.min(12,tiles.length),cols=n<=3?1:n<=4?2:3,/* up to 3 stacked: wide crops stay readable */rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d');
  x.fillStyle='#000';x.fillRect(0,0,W,HH);const cw=W/cols,ch=(HH-40)/rows;x.fillStyle='#fff';x.font='bold 28px sans-serif';x.fillText(title,8,30);
  for(let i=0;i<n;i++){const tl=tiles[i];await _.img(tl.t);const [sx,sy,sw,sh]=tl.crop||[0,0,W,HH],k=Math.min(cw/sw,ch/sh),ox=(i%cols)*cw,oy=40+Math.floor(i/cols)*ch;
-  x.save();x.beginPath();x.rect(ox,oy,cw-4,ch-4);x.clip();x.drawImage(cv,sx,sy,sw,sh,ox,oy,sw*k,sh*k);const P=(u,w)=>[ox+(u-sx)*k,oy+(w-sy)*k];tl.draw?.(x,P,k);x.restore();
+  LAST.push({t:tl.t,ox,oy,k,sx,sy,w:cw-4,h:ch-4});x.save();x.beginPath();x.rect(ox,oy,cw-4,ch-4);x.clip();x.drawImage(cv,sx,sy,sw,sh,ox,oy,sw*k,sh*k);const P=(u,w)=>[ox+(u-sx)*k,oy+(w-sy)*k];tl.draw?.(x,P,k);x.restore();
   x.fillStyle='rgba(0,0,0,.75)';x.fillRect(ox,oy,150,34);x.fillStyle='#ff0';x.font='bold 24px sans-serif';x.fillText(tl.label??('t='+tl.t),ox+6,oy+26)}
  await put(c)}
 const tag=(x,[a,b],text,col='#ff0',size=22)=>{x.font=`bold ${size}px sans-serif`;const w=x.measureText(text).width;x.fillStyle='rgba(0,0,0,.8)';x.fillRect(a-w/2-4,b-size-6,w+8,size+6);x.fillStyle=col;x.fillText(text,a-w/2,b-8)};
@@ -348,6 +350,15 @@ GK.swap=(a,b,from,to=from)=>{if(!S.cast[a]||!S.cast[b])return 'unknown name';(S.
  const keep=S.edits;S.edits=[keep.at(-1)];applyEdits(S.tracks);S.edits=keep;save();return `swapped ${a}/${b} ${from}–${to}`};
 GK.drop=(name,from,to=from)=>{if(!S.cast[name])return 'unknown name';(S.edits=S.edits||[]).push({op:'drop',name,from,to});
  const keep=S.edits;S.edits=[keep.at(-1)];applyEdits(S.tracks);S.edits=keep;save();return `dropped ${name} ${from}–${to}`};
+// A point on the last sheet, read off a screenshot (screenshot px = CSS px × devicePixelRatio): which frame, which video
+// pixel, which pitch point. So a man the detector cannot see (in front of the net or a hoarding) can be placed.
+GK.at=(x,y)=>{const sc=Math.min(innerWidth/W,innerHeight/HH)*devicePixelRatio,cx=x/sc,cy=y/sc,tl=LAST.find(o=>cx>=o.ox&&cx<o.ox+o.w&&cy>=o.oy&&cy<o.oy+o.h);
+ if(!tl)return 'not on a tile';const u=Math.round(tl.sx+(cx-tl.ox)/tl.k),w=Math.round(tl.sy+(cy-tl.oy)/tl.k),pr=projAt(tl.t);return {t:tl.t,u,w,P:pr?pr.inv(u,w).map(r2):null}};
+// Name a man at his feet on frame t without a detected shape (GK.at gives u,w): a new name, or another key for one
+GK.place=(t,name,u,w)=>{const pr=projAt(t);if(!pr)return 'frame not calibrated';const P=pr.inv(u,w).map(r2),c=S.cast[name];
+ if(c){if(c.t!==t)c.keys=(c.keys||[{t:c.t,P:c.P}]).filter(k=>k.t!==t).concat({t,P}).sort((a,b)=>a.t-b.t);else c.P=P}
+ else{const no=/^[AD](\d+)$/.exec(name)?.[1];S.cast[name]={t,P,rgb:null,f:null,side:name==='gk'||name[0]==='D'?'defend':'attack',no:no?+no:null,gk:name==='gk'}}
+ save();return `${name} ${t} ${P}`};
 GK.fix=(t,name,u,w)=>{const pr=projAt(t);if(!pr)return 'frame not calibrated';const P=pr.inv(u,w).map(r2);((S.fix||(S.fix={}))[name]||(S.fix[name]={}))[t]=P;if(S.tracks[name])S.tracks[name][t]=P;save();return `${name} ${t} ${P}`};
 // who '@' = a known point with nobody there (the goal-line crossing seen in the net): GK.touch(t,'@',{P:[105,35.5],z:1.2})
 GK.touch=(t,who,{air=false,head=false,P=null,z=0}={})=>{if(who==='@'&&!P)return "'@' needs P";if(who!=='@'&&!S.cast[who])return `no cast member ${who}`;S.touches=S.touches.filter(x=>x.t!==t);S.touches.push({t,who,air,head,...(who==='@'?{P,z}:{})});S.touches.sort((a,b)=>a.t-b.t);save();return GK.state().touches};
@@ -393,7 +404,7 @@ GK.spec=(meta={})=>{const ts=ftimes(),path=ballNow(),records={},quality={},frame
  for(const t of ts){const players={};for(const [k,m] of Object.entries(S.tracks))if(m[t])players[k]=m[t].map(r2);const b=path[t];
   records[t]={players,ball:b?b.P.map(r2):null,...(b&&b.z>0.05?{ballZ:r2(b.z)}:{})};const f=S.frames[t];quality[t]={rms:f.rms,lines:f.groups.length,grade:f.grade};frames[t]={ci:f.ci,q:f.q}}
  const roles=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{side:c.side,no:c.no,...(c.gk?{gk:true}:{})}]));
- return JSON.stringify({...meta,attacksTowards:S.attacks,roles,export:{camera:{cameras:S.cams,K:0,frames},records,quality,tracks:Object.entries(S.cast).map(([k,c])=>({name:k,kit:'#'+c.rgb.map(v=>v.toString(16).padStart(2,'0')).join(''),side:c.side,gk:!!c.gk})),video:S.video,toolkit:VERSION,touches:S.touches}})};
+ return JSON.stringify({...meta,attacksTowards:S.attacks,roles,export:{camera:{cameras:S.cams,K:0,frames},records,quality,tracks:Object.entries(S.cast).map(([k,c])=>({name:k,kit:'#'+(c.rgb||[136,136,136]).map(v=>v.toString(16).padStart(2,'0')).join(''),side:c.side,gk:!!c.gk})),video:S.video,toolkit:VERSION,touches:S.touches}})};
 GK.clear=()=>{document.querySelectorAll('#__ov').forEach(e=>e.remove());return 'cleared'};
 GK.goals=()=>Object.keys(localStorage).filter(k=>k.startsWith('gk3:goal:'+videoId()+':')).map(k=>k.split(':').pop());
 // GK._.eval(code) runs code INSIDE this module (closure names in scope): a fix to one function is pasted as

@@ -1,0 +1,359 @@
+{
+ "file": "thaileague-226-37711.json",
+ "goalId": "g81",
+ "minute": "81",
+ "team": "home",
+ "scorer": 9,
+ "score": "3-1",
+ "goalLine": [
+  0,
+  37
+ ],
+ "goalLineAt": 148.4,
+ "shotAt": 148.2,
+ "videoFrom": 147.3,
+ "videoTo": 167,
+ "attacksTowards": "left",
+ "roles": {
+  "A9": {
+   "side": "attack",
+   "no": 9
+  },
+  "gk": {
+   "side": "defend",
+   "no": null,
+   "gk": true
+  },
+  "D4": {
+   "side": "defend",
+   "no": 4
+  },
+  "D28": {
+   "side": "defend",
+   "no": 28
+  },
+  "Db": {
+   "side": "defend",
+   "no": null
+  },
+  "A3": {
+   "side": "attack",
+   "no": 3
+  },
+  "D26": {
+   "side": "defend",
+   "no": 26
+  },
+  "Ah": {
+   "side": "attack",
+   "no": null
+  }
+ },
+ "export": {
+  "camera": {
+   "cameras": [
+    [
+     44.84,
+     72.55,
+     5.65
+    ]
+   ],
+   "K": 0,
+   "frames": {
+    "147.3": {
+     "ci": 0,
+     "q": [
+      -0.69811,
+      0.09239,
+      3775.55197,
+      -0.00375
+     ]
+    },
+    "147.6": {
+     "ci": 0,
+     "q": [
+      -0.69635,
+      0.09334,
+      3816.97921,
+      -0.00256
+     ]
+    },
+    "147.9": {
+     "ci": 0,
+     "q": [
+      -0.70706,
+      0.09311,
+      3792.95823,
+      -0.00354
+     ]
+    },
+    "148.2": {
+     "ci": 0,
+     "q": [
+      -0.72404,
+      0.09285,
+      3774.68276,
+      -0.00436
+     ]
+    },
+    "148.5": {
+     "ci": 0,
+     "q": [
+      -0.73986,
+      0.09329,
+      3768.70495,
+      -0.00535
+     ]
+    }
+   }
+  },
+  "records": {
+   "147.3": {
+    "players": {
+     "A9": [
+      7,
+      37.01
+     ],
+     "gk": [
+      1,
+      32.63
+     ],
+     "D4": [
+      5.79,
+      33.53
+     ],
+     "D28": [
+      8.69,
+      39.29
+     ],
+     "Db": [
+      6.72,
+      33.71
+     ],
+     "A3": [
+      10.89,
+      39.5
+     ],
+     "D26": [
+      8.77,
+      34.81
+     ],
+     "Ah": [
+      5.33,
+      32.23
+     ]
+    },
+    "ball": [
+     5.96,
+     32.03
+    ]
+   },
+   "147.6": {
+    "players": {
+     "A3": [
+      11.57,
+      39.2
+     ],
+     "Ah": [
+      5.96,
+      32.03
+     ]
+    },
+    "ball": [
+     5.96,
+     32.03
+    ],
+    "ballZ": 1.8
+   },
+   "147.9": {
+    "players": {
+     "A3": [
+      11.73,
+      38.53
+     ]
+    },
+    "ball": [
+     4.87,
+     34.38
+    ],
+    "ballZ": 1.34
+   },
+   "148.2": {
+    "players": {
+     "A9": [
+      3.79,
+      36.73
+     ],
+     "gk": [
+      0.17,
+      32.66
+     ],
+     "D4": [
+      5.44,
+      35.39
+     ],
+     "D28": [
+      9.77,
+      37.4
+     ],
+     "Db": [
+      5.98,
+      32.4
+     ],
+     "A3": [
+      11.94,
+      38.09
+     ],
+     "D26": [
+      9.13,
+      34.12
+     ]
+    },
+    "ball": [
+     3.79,
+     36.73
+    ]
+   },
+   "148.5": {
+    "players": {
+     "A9": [
+      3.06,
+      37.03
+     ],
+     "gk": [
+      0.3,
+      33.66
+     ],
+     "D28": [
+      10.7,
+      38.29
+     ],
+     "A3": [
+      12.4,
+      38.83
+     ]
+    },
+    "ball": [
+     0,
+     37
+    ]
+   }
+  },
+  "quality": {
+   "147.3": {
+    "rms": 3.99,
+    "lines": 8,
+    "grade": "B"
+   },
+   "147.6": {
+    "rms": 4.56,
+    "lines": 7,
+    "grade": "C"
+   },
+   "147.9": {
+    "rms": 2.22,
+    "lines": 5,
+    "grade": "A"
+   },
+   "148.2": {
+    "rms": 3.34,
+    "lines": 6,
+    "grade": "B"
+   },
+   "148.5": {
+    "rms": 2.46,
+    "lines": 6,
+    "grade": "A"
+   }
+  },
+  "tracks": [
+   {
+    "name": "A9",
+    "kit": "#888888",
+    "side": "attack",
+    "gk": false
+   },
+   {
+    "name": "gk",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": true
+   },
+   {
+    "name": "D4",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": false
+   },
+   {
+    "name": "D28",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": false
+   },
+   {
+    "name": "Db",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": false
+   },
+   {
+    "name": "A3",
+    "kit": "#888888",
+    "side": "attack",
+    "gk": false
+   },
+   {
+    "name": "D26",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": false
+   },
+   {
+    "name": "Ah",
+    "kit": "#888888",
+    "side": "attack",
+    "gk": false
+   }
+  ],
+  "video": "https://www.youtube.com/watch?v=uGnkbfKwB8A",
+  "toolkit": "3.2.0",
+  "touches": [
+   {
+    "t": 147.6,
+    "who": "Ah",
+    "air": true,
+    "head": true
+   },
+   {
+    "t": 148.2,
+    "who": "A9",
+    "air": true,
+    "head": false
+   },
+   {
+    "t": 148.4,
+    "who": "@",
+    "air": false,
+    "head": false,
+    "P": [
+     0,
+     37
+    ],
+    "z": 2
+   }
+  ]
+ },
+ "summary": "A corner (its kick is shown only in the replay) drops into a crowded six-yard box and is fought over for about a second. At 2:27.6 the ball is still in the air at the edge of the six-yard box; it drops at the near post to #9, about 4 m out with #4 the nearest defender. #9 hits it first time (2:28.2) up into the roof of the net at the near post, over the keeper (2:28.4). Measured from 2:27.3 on the live wide shot; the scramble before is not measured. Players in front of the net were placed by hand on three frames (the detector cannot separate them from the white net) and move in straight lines between those frames.",
+ "summaryTh": "ลูกเตะมุม (จังหวะเตะเห็นเฉพาะในภาพรีเพลย์) ตกลงในกรอบเขตประตูเล็กที่มีผู้เล่นอยู่แน่น และแย่งกันอยู่ราวหนึ่งวินาที ที่ 2:27.6 บอลยังลอยอยู่ที่ขอบกรอบเขตประตูเล็ก แล้วตกลงที่เสาใกล้ให้ #9 ซึ่งอยู่ห่างประตูราว 4 ม. โดยมี #4 เป็นกองหลังที่อยู่ใกล้ที่สุด #9 ยิงจังหวะแรก (2:28.2) บอลพุ่งขึ้นหลังคาตาข่ายที่เสาใกล้ ข้ามผู้รักษาประตู (2:28.4) วัดจาก 2:27.3 ในภาพกว้างช็อตสด ช่วงแย่งบอลก่อนหน้านั้นไม่ได้วัด ผู้เล่นที่ยืนหน้าตาข่ายถูกวางตำแหน่งด้วยมือใน 3 เฟรม (ตัวตรวจจับแยกพวกเขาออกจากตาข่ายสีขาวไม่ได้) และเคลื่อนเป็นเส้นตรงระหว่างเฟรมเหล่านั้น",
+ "tags": [
+  "corner",
+  "six-yard scramble",
+  "near-post finish",
+  "first time"
+ ],
+ "confidence": "medium",
+ "status": "draft",
+ "draftReason": "Re-measured with toolkit v3.2 (25 Oct 2026); waiting for Film's review before it is shown to coaches.",
+ "draftReasonTh": "วัดใหม่ด้วยเครื่องมือ v3.2 (25 ต.ค. 2569) รอ Film ตรวจก่อนแสดงให้โค้ชเห็น"
+}

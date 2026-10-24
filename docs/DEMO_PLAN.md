@@ -333,6 +333,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (night) — **81′ re-measured with v3.2: a different goal from the v2 story.** Frame by frame (and the
+  close-up replay at 2:46) the ball is not cut back from the byline: after a corner and a one-second scramble in the
+  six-yard box it drops at the near post and #9 finishes first time from about 4 m into the roof of the net at
+  2:28.2–2:28.4 (v2 had a cut-back and a 12 m shot at 2:30.0). Measured from 2:27.3 only; the goal-mouth players are
+  in front of the white net, which the detector cannot separate, so they were placed by hand on three frames with the
+  new `GK.at` (screenshot point → video pixel → pitch) and `GK.place`. One camera frame (2:28.2) had a zoom jump and
+  was refitted. Published as a draft until Film reviews it. Tool notes: `GK.shots` returns nothing when the hidden
+  pane presents no frames (run `GK.pip()` first).
 - 24–25 Oct (night) — **Toolkit v3.2; 11′ re-measured with it (Film approved, replaces v1).** On real footage the
   camera walk drifted 80–140 px onto the wrong lines: it now snaps to the goal posts whenever both are seen and
   re-walks the shot from the first corrected frame. Feet were found at the knees when a runner's legs were apart
