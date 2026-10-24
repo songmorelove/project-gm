@@ -333,6 +333,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (night) — **90+5′ (Kasetsart) re-measured with v3.2 — all eight Kasetsart goals now v3.** The live finish
+  (4:07–4:09) is hidden in the goal-mouth crowd, so it is measured from the wide replay of the camera level with the
+  right-hand box (4:20.4–4:24.9, the commentator's "ดูอีกครั้ง"): run down the right channel, low driven cross
+  (≈4:22.6), blocked at the near corner of the six-yard box and the ball pops up, runs to the far side, #28 slides it
+  in at the far post (≈4:24.8); Tero #3 the nearest cover. Nine hand-placed frames. The commentary track (YouTube
+  auto-captions read from the player) helped confirm the sequence ("เติมมาทางขวา … ชาร์จที่เสา 2").
 - 25 Oct (late) — **90+5′ (Tero) re-measured with v3.2: byline cross, diving header at the far side.** This live
   picture comes from the second camera, level with the left-hand penalty area (the same one as the 81′ replay),
   3:51.3–3:55.4: #77 down the near touchline to the byline with #26 chasing, high cross (≈3:52.7, about 4 m up),
