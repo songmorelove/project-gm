@@ -125,6 +125,15 @@
       2497.75822,
       -0.01774
      ]
+    },
+    "232.2": {
+     "ci": 1,
+     "q": [
+      -0.13733,
+      0.22647,
+      1964.12268,
+      -0.01845
+     ]
     }
    }
   },
@@ -144,12 +153,16 @@
       27.16
      ],
      "Ap": [
-      26.16,
-      31.41
+      25.2,
+      35.56
      ],
      "Dm": [
-      21.46,
-      25.92
+      21.19,
+      32.02
+     ],
+     "A9": [
+      21.93,
+      22.83
      ]
     },
     "ball": [
@@ -326,6 +339,34 @@
      24.8
     ],
     "ballZ": 0.5
+   },
+   "232.2": {
+    "players": {
+     "A9": [
+      16.16,
+      21.16
+     ],
+     "Ap": [
+      15.88,
+      34.06
+     ],
+     "Dm": [
+      13.53,
+      31.86
+     ],
+     "A77": [
+      5.33,
+      55.24
+     ],
+     "D26": [
+      8.48,
+      52.27
+     ]
+    },
+    "ball": [
+     5.0,
+     54.6
+    ]
    }
   },
   "quality": {
@@ -367,6 +408,11 @@
    "234.6": {
     "rms": 3.55,
     "lines": 8,
+    "grade": "B"
+   },
+   "232.2": {
+    "rms": 3.97,
+    "lines": 9,
     "grade": "B"
    }
   },
@@ -433,8 +479,8 @@
  "goalLineZ": 0.4,
  "videoFrom": 231.3,
  "videoTo": 235.4,
- "summary": "Measured from the live picture of the camera level with the left-hand penalty area (3:51.3–3:55.4); the close replay (3:56.3–4:01.2) shows the same move. #77 carries the ball down the near touchline into the box with #26 chasing him, reaches the byline and lifts a high cross to the far side (3:52.7); it is in the air for about 1.8 s and about 4 m up at its highest. A teammate and a defender go to the near post with the keeper; #9 arrives at the far corner of the six-yard box and dives to head it (about 3:54.5) back across the keeper into the net (about 3:55.3). The heights of the cross are the flight between the two touches, not a detection; players were placed by hand on six frames. Before 3:51 the shot shows midfield with too few lines to fit the camera.",
- "summaryTh": "วัดจากภาพสดของกล้องที่ตั้งตรงกรอบเขตโทษด้านซ้าย (3:51.3–3:55.4) ภาพรีเพลย์ระยะใกล้ (3:56.3–4:01.2) เป็นจังหวะเดียวกัน #77 พาบอลเลียบเส้นข้างฝั่งใกล้เข้าเขตโทษ โดยมี #26 ไล่ตาม ไปถึงเส้นหลังแล้วเปิดโด่งไปเสาไกล (3:52.7) บอลลอยราว 1.8 วินาที สูงสุดราว 4 ม. เพื่อนร่วมทีมกับกองหลังหนึ่งคนเข้าไปเสาใกล้พร้อมผู้รักษาประตู #9 มาถึงมุมไกลของกรอบเขตประตูเล็กแล้วพุ่งโหม่ง (ราว 3:54.5) ย้อนกลับข้ามผู้รักษาประตูเข้าประตู (ราว 3:55.3) ความสูงของลูกเปิดคำนวณจากวิถีระหว่างสองจังหวะ ไม่ได้ตรวจจับจากภาพ ผู้เล่นวางตำแหน่งด้วยมือใน 6 เฟรม ก่อน 3:51 ภาพเป็นกลางสนามที่มีเส้นน้อยเกินไปจะคำนวณกล้อง",
+ "summary": "Measured from the live picture of the camera level with the left-hand penalty area (3:51.3–3:55.4); the close replay (3:56.3–4:01.2) shows the same move. #77 carries the ball down the near touchline into the box with #26 chasing him, reaches the byline and lifts a high cross to the far side (3:52.7); it is in the air for about 1.8 s and about 4 m up at its highest. A teammate and a defender go to the near post with the keeper; #9 arrives at the far corner of the six-yard box and dives to head it (about 3:54.5) back across the keeper into the net (about 3:55.3). The heights of the cross are the flight between the two touches, not a detection; players were placed by hand on seven frames. Before 3:51 the shot shows midfield with too few lines to fit the camera.",
+ "summaryTh": "วัดจากภาพสดของกล้องที่ตั้งตรงกรอบเขตโทษด้านซ้าย (3:51.3–3:55.4) ภาพรีเพลย์ระยะใกล้ (3:56.3–4:01.2) เป็นจังหวะเดียวกัน #77 พาบอลเลียบเส้นข้างฝั่งใกล้เข้าเขตโทษ โดยมี #26 ไล่ตาม ไปถึงเส้นหลังแล้วเปิดโด่งไปเสาไกล (3:52.7) บอลลอยราว 1.8 วินาที สูงสุดราว 4 ม. เพื่อนร่วมทีมกับกองหลังหนึ่งคนเข้าไปเสาใกล้พร้อมผู้รักษาประตู #9 มาถึงมุมไกลของกรอบเขตประตูเล็กแล้วพุ่งโหม่ง (ราว 3:54.5) ย้อนกลับข้ามผู้รักษาประตูเข้าประตู (ราว 3:55.3) ความสูงของลูกเปิดคำนวณจากวิถีระหว่างสองจังหวะ ไม่ได้ตรวจจับจากภาพ ผู้เล่นวางตำแหน่งด้วยมือใน 7 เฟรม ก่อน 3:51 ภาพเป็นกลางสนามที่มีเส้นน้อยเกินไปจะคำนวณกล้อง",
  "tags": [
   "cross from the byline",
   "diving header",
@@ -446,11 +492,6 @@
    "A77",
    231.6,
    "tracker point 10.5 m/s off his run"
-  ],
-  [
-   "Ap",
-   231.3,
-   "far-side red at the frame edge, 11 m/s to the next placement"
   ],
   [
    "Ap",

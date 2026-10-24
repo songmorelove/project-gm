@@ -333,6 +333,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (night) — **Re-check of all eight goals (Film asked for a % per goal).** Every goal's stored 3D positions
+  were projected back onto its own video frames (start, middle and end) with the solved cameras, and the labels
+  compared with the players and ball in the picture. One error found and fixed: in 90+5′ (Tero) #9, a teammate and a
+  defender were held at their later goal-mouth positions before they were first measured, so at 3:51 they stood in
+  the box while the video shows them near the centre circle; now placed on 3:51.3 and 3:52.2.
 - 25 Oct (night) — **90+5′ (Kasetsart) re-measured with v3.2 — all eight Kasetsart goals now v3.** The live finish
   (4:07–4:09) is hidden in the goal-mouth crowd, so it is measured from the wide replay of the camera level with the
   right-hand box (4:20.4–4:24.9, the commentator's "ดูอีกครั้ง"): run down the right channel, low driven cross
