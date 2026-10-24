@@ -333,6 +333,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (late) — **11′ at count 95.6 / position 89.7 / movement 84.4 / ball 85.7 (operator-assisted; finder alone
+  57.1) / start 100.** Operator ball marks (`GK.ballAt`, `GK.ballOff`). What is left, measured: 6 of the 14 position
+  misses and 8 of the 19 movement misses are one man (the white-and-red shirt, #8 in the truth) who is hidden behind
+  #54 and the referee for the first second and far from the camera after; the rest are far-side depth (a few pixels
+  of feet = 1–2.5 m) — wider smoothing does not help (tried 0.3–0.5 s), so the errors are offsets, not jitter. Next:
+  an operator "place" tool (feet clicked on frames between the truth frames), then the second goal's truth.
 - 25 Oct (night) — **v4 at count 90 / position 88 / movement 75 / ball 57 / start 100 on 11′** (v3: 49 / 21 / 40 / 29 /
   62). New since the first numbers: Hungarian tracklets joined in one cheapest set (`linkTracklets`), short pieces put
   back into gaps (`absorbFragments`), the ball found as a white blob (two bugs: the line mask threw the ball away as a

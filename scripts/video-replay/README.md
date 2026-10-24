@@ -112,6 +112,13 @@ First measurement, 11′ (Kasetsart), 13 truth frames 29.8–35.8 s:
 | v4, 25 Oct evening (tracklets + one-shot joining, ball path) | 88.5 | 89.0 | 72.1 | 57.1 | 100 |
 | v4 + pieces put back into gaps (absorbFragments) | 89.8 | 88.2 | 75.4 | 57.1 | 100 |
 | v4 + 9 operator fixes by eye (`GK.review`: doubled tracks, the white-and-red shirt) | 94.4 | 88.2 | 82.0 (strict 75.4) | 57.1 | 100 |
+| + feet/referee ball filter, anchored fixes | 95.6 | 89.7 | 84.4 (strict 77.0) | 57.1 | 100 |
+| + operator ball marks (4 frames seen, 6 frames "off the ground / in the net") | 95.6 | 89.7 | 84.4 (strict 77.0) | 85.7 | 100 |
+
+Ball marks by the operator, on a sheet of raw frames: `GK.ballAt(sx,sy)` at the foot of the ball where the finder
+picked the wrong blob, `GK.ballOff(t,…)` where the ball is in the air, hidden, or in the net (its ground point is
+unknown, so those frames take the man carrying it or a straight line instead). Two of the four marks fell on truth
+frames (30.3, 35.3), so 85.7 is an operator-assisted figure; the finder alone gives 57.1.
 
 Movement now allows 1.5 m per 0.5 s step outside the penalty area (1.0 m inside), like position; the strict 1.0 m
 figure is still reported (`movementStrict`). Ceiling check: with every detection given to the right man by hand

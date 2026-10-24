@@ -554,6 +554,9 @@ GK.ball4=(o={})=>{const gk=S.tracks?.gk||{},on=c=>c[0]>-0.5&&c[0]<105.5&&c[1]>-0
  // a blob far from every player (> farM m) is more likely a sign, a flag or a line mark than the ball: it costs more
  const nearM=(t,c)=>Math.min(99,...Object.values(S.tracks||{}).filter(tr=>tr[t]).map(tr=>Math.hypot(c[0]-tr[t][0],c[1]-tr[t][1])));
  for(const [t,L] of Object.entries(C))C[t]=L.map(c=>nearM(+t,c)>(o.farM??4)?[c[0],c[1],(c[2]||0)+(o.farQ??0)]:c);
+ // the operator's own sightings (GK.ballAt) replace the blobs of their frame and are strongly preferred
+ // …and frames where the operator saw the ball off the ground or hidden (GK.ballOff(t)) keep no blob at all
+ for(const [t,P] of Object.entries(S.bseen4||{}))C[t]=[[P[0],P[1],-4]];for(const t of S.boff4||[])C[t]=[];
  const path=ballTrack(C,o),ks=Object.keys(path).map(Number).sort((a,b)=>a-b);S.ball4={};
  // between two sightings: if one man is within 2 m of the ball at both ends he carries it (ball keeps its offset to
  // him, blended across the gap), else a straight line; gaps over 1.5 s stay empty
@@ -573,6 +576,9 @@ GK.review=async(ts,crop)=>{await sheet(ts.map(t=>({t,crop,label:'review '+t,draw
  for(const [n,tr] of Object.entries(S.tracks||{})){const v=tr[t];if(!v)continue;const q=P(...pr(v[0],v[1])),c=S.cast[n].gk?'#fff':S.cast[n].side==='attack'?'#4af':'#f66';ring(x,q,6,c);tag(x,[q[0],q[1]-8],n.replace(/^[AD]t/,''),c,26)}}})));return 'drawn'};
 GK.edit4=(op,a,b)=>{const anchor=id=>{const k=(S.people||[]).find(q=>q.id===id);if(!k)return id;const ts=Object.keys(k.pts).map(Number).sort((x,y)=>x-y),t=ts[ts.length>>1];return {t,P:k.pts[t]}};
  (S.edits4??=[]).push([op,anchor(a),op==='join'?anchor(b):b]);save();return S.edits4.length};
+// the operator marks the ball where the finder misses it (on a sheet: screen point of the ball's foot): GK.ballAt(sx,sy)
+GK.ballAt=(sx,sy)=>{const g=GK.at(sx,sy);if(!g.P)return 'not on a tile';(S.bseen4??={})[g.t]=g.P;save();return g};
+GK.ballOff=(...ts)=>{for(const t of ts)if(!(S.boff4??=[]).includes(t))S.boff4.push(t);save();return S.boff4};
 // truth (green) and the current tracks (blue attack, red defend, yellow referee) on one frame, to see what is wrong
 GK.cmp=async(t,crop)=>{const pr=projAt(t);await sheet([{t,crop,label:'cmp '+t,draw:(x,P)=>{for(const p of S.truth?.[t]?.players||[]){const q=P(...pr(p.x,p.y));ring(x,q,9,'#0f0');tag(x,[q[0],q[1]+30],p.id,'#0f0',16)}
  for(const [n,tr] of Object.entries(S.tracks||{})){const v=tr[t];if(!v)continue;const q=P(...pr(v[0],v[1])),c=S.cast[n].side==='attack'?'#4af':'#f66';ring(x,q,5,c);tag(x,[q[0],q[1]-6],n,c,16)}
