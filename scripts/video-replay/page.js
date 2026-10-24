@@ -412,29 +412,45 @@ GK.spec=(meta={})=>{const ts=ftimes(),path=ballNow(),records={},quality={},frame
  const roles=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{side:c.side,no:c.no,...(c.gk?{gk:true}:{})}]));
  return JSON.stringify({...meta,attacksTowards:S.attacks,roles,export:{camera:{cameras:S.cams,K:0,frames},records,quality,tracks:Object.entries(S.cast).map(([k,c])=>({name:k,kit:'#'+(c.rgb||[136,136,136]).map(v=>v.toString(16).padStart(2,'0')).join(''),side:c.side,gk:!!c.gk})),video:S.video,toolkit:VERSION,touches:S.touches}})};
 // ---- v4: pose detector ----------------------------------------------------------------------------------------
-// The detector runs in its own page on the demo site (public/tools/detect.html, pinned runtime + YOLOv8m-pose), embedded
-// here as a small frame; YouTube's page rules do not let the model run in this page. Frames go over by postMessage
-// (an ImageBitmap of the current frame), people come back: box, score, 17 keypoints in frame pixels. Nothing is stored.
-const DET_URL='https://project-gm-songmorelove.vercel.app/tools/detect.html',DET_ORIGIN=new URL(DET_URL).origin;
-let DET=null,DETQ={},DETN=0;
-addEventListener('message',e=>{if(e.origin!==DET_ORIGIN||!DET)return;const m=e.data||{};
- if(m.type==='ready'||m.type==='status'){DET.status=m.type==='ready'?'ready':m.status;DET.ep=m.ep}
- if(m.type==='det'&&DETQ[m.id]){DETQ[m.id](m);delete DETQ[m.id]}});
-_.detector=async(url=DET_URL)=>{if(!DET){const f=document.createElement('iframe');f.src=url;f.id='__gkdet';
-  f.style.cssText='position:fixed;right:8px;bottom:8px;width:260px;height:44px;border:1px solid #444;z-index:2147483647;background:#0e1116';
-  document.body.appendChild(f);DET={f,status:'loading'};f.onload=()=>f.contentWindow.postMessage({type:'ping'},DET_ORIGIN)}
- const t0=performance.now();while(DET.status!=='ready'&&!/^error/.test(DET.status)&&performance.now()-t0<30000){await sleep(500);DET.f.contentWindow?.postMessage({type:'ping'},DET_ORIGIN)}
- return DET.status};
-// tiles over the 1920x1080 frame: 720 px squares, overlapping, so a far player is about as tall as in the training data
-const TILES=(()=>{const o=[];for(const y of [0,360])for(const x of [0,600,1200])o.push([x,y,720,720]);return o})();
-_.pose=async(t,{tiles=TILES,conf=0.25}={})=>{if(await _.detector()!=='ready')throw new Error('detector: '+DET.status);await img(t);
- const bm=await createImageBitmap(cv),id=++DETN;const r=await new Promise((res,rej)=>{DETQ[id]=res;DET.f.contentWindow.postMessage({type:'detect',id,bitmap:bm,tiles,conf},DET_ORIGIN,[bm]);setTimeout(()=>rej(new Error('detector timeout')),40000)});
- if(r.error)throw new Error(r.error);return r};
+// The detector runs in its own tab on the demo site (public/tools/detect.html: pinned runtime + YOLOv8m-pose, WebGPU);
+// YouTube's page rules do not let the model run here and the pane does not run it in a frame. The two tabs talk over
+// a direct WebRTC data channel on this computer (GK.link): frames go as JPEG, people come back with box, score and
+// 17 keypoints in frame pixels. Nothing is stored or leaves the machine.
+// Tiles follow the perspective: each band of the picture is cut so that a 1.8 m player there is about 100 px tall
+// in the 640 px model input (far players are blown up, near ones are not cut); bands and tiles overlap by a quarter.
+_.tiles=(t,{target=100,min=224,max=1080}={})=>{const pr=projAt(t);if(!pr)return [[0,0,W,HH]];
+ const hAt=y=>{const P=pr.inv(W/2,y);if(!P||!isFinite(P[0]))return null;const a=pr(P[0],P[1],0),b=pr(P[0],P[1],1.8);return a[2]>0?Math.abs(a[1]-b[1]):null};
+ let y0=0;for(let y=0;y<HH;y+=10){const P=pr.inv(W/2,y);if(P&&isFinite(P[0])&&P[1]>-15&&P[1]<83&&hAt(y)){y0=Math.max(0,y-60);break}}
+ const out=[];let y=y0;while(y<HH){const h=hAt(Math.min(HH-1,y+40))||60,sz=Math.round(Math.min(max,Math.max(min,640*h/target)));
+  const ty=Math.min(y,HH-sz);for(let x=0;;x+=Math.round(sz*0.75)){const tx=Math.min(x,W-sz);out.push([tx,Math.max(0,ty),sz,Math.min(sz,HH)]);if(tx>=W-sz)break}
+  if(ty+sz>=HH)break;y+=Math.round(sz*0.75)}
+ return out};
+_.pose=async(t,{tiles,conf=0.2}={})=>{const st=window.__gkrtc;if(!st||st.status!=='ready')throw new Error('detector not connected: GK.link()');await img(t);
+ const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.95)),buf=await blob.arrayBuffer(),id=++st.N;
+ const p=new Promise((res,rej)=>{st.Q[id]=res;setTimeout(()=>rej(new Error('detector timeout')),120000)});
+ st.ch.send(JSON.stringify({type:'frame',id,mime:'image/jpeg',tiles:tiles||_.tiles(t),conf}));for(let i=0;i<buf.byteLength;i+=60000)st.ch.send(buf.slice(i,i+60000));st.ch.send(JSON.stringify({type:'end'}));
+ const r=await p;if(r.error)throw new Error(r.error);return r};
 // feet: the mid point of the two ankles when both are seen, else the seen ankle, else the box bottom centre
 _.feet=p=>{const a=p.k[15],b=p.k[16];if(a&&b&&a[2]>0.3&&b[2]>0.3)return [(a[0]+b[0])/2,(a[1]+b[1])/2+4];const c=[a,b].find(q=>q&&q[2]>0.3);return c?[c[0],c[1]+4]:[(p.b[0]+p.b[2])/2,p.b[3]]};
-GK.det=async(t,opts)=>{const r=await _.pose(t,opts),pr=projAt(t);
- (S.pose??={})[t]=r.people.map(p=>{const f=_.feet(p);return {...p,f,P:pr?pr.inv(f[0],f[1]).map(r2):null}});save();
- return {t,people:r.people.length,ms:r.ms,onPitch:S.pose[t].filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71).length}};
+// shirt: colours inside the torso (shoulders to hips from the keypoints, else the box's upper middle), same classes as v3
+_.torso=p=>{const k=p.k,ok=i=>k[i]&&k[i][2]>0.3;let x0,x1,y0,y1;
+ if(ok(5)&&ok(6)&&(ok(11)||ok(12))){const hy=ok(11)&&ok(12)?(k[11][1]+k[12][1])/2:(ok(11)?k[11][1]:k[12][1]);x0=Math.min(k[5][0],k[6][0]);x1=Math.max(k[5][0],k[6][0]);y0=(k[5][1]+k[6][1])/2;y1=hy;const m=(x1-x0)*0.15;x0+=m;x1-=m}
+ else{const w=p.b[2]-p.b[0],h=p.b[3]-p.b[1];x0=p.b[0]+w*0.3;x1=p.b[2]-w*0.3;y0=p.b[1]+h*0.2;y1=p.b[1]+h*0.45}
+ const hist=new Array(10).fill(0);let c=0,R=0,G=0,B=0;for(let y=Math.round(y0);y<=y1;y++)for(let x=Math.round(x0);x<=x1;x++){if(x<0||y<0||x>=W||y>=HH)continue;const i=(y*W+x)*4;R+=D[i];G+=D[i+1];B+=D[i+2];c++;hist[shirtBin(D[i],D[i+1],D[i+2])]++}
+ return c?{rgb:[R/c|0,G/c|0,B/c|0],f:shirtHist(hist,c)}:{rgb:null,f:null}};
+// people on frame t: box, score, keypoints, feet pixel, pitch point (P) and shirt; kept in S.pose[t]
+GK.det=async(t,opts)=>{const r=await _.pose(t,opts),pr=projAt(t);await img(t);
+ (S.pose??={})[t]=r.people.map(p=>{const f=_.feet(p),sh=_.torso(p),P=pr?pr.inv(f[0],f[1]).map(r2):null;return {...p,f,P,...sh,team:sh.f?teamOf(sh.f):null}});save();
+ const on=S.pose[t].filter(p=>p.P&&p.P[0]>-3&&p.P[0]<108&&p.P[1]>-3&&p.P[1]<71);
+ return {t,people:r.people.length,onPitch:on.length,teams:on.reduce((o,p)=>(o[p.team??'?']=(o[p.team??'?']||0)+1,o),{}),ms:r.ms}};
+// connect to the detector tab: GK.link() → offer text for the detector tab's gkAnswer(offer) → GK.link(answer)
+GK.link=async answer=>{if(answer){await window.__gkrtc.pc.setRemoteDescription(JSON.parse(answer));const t0=performance.now(),st=window.__gkrtc;
+  while(st.status!=='ready'&&!/^error/.test(st.status)&&performance.now()-t0<20000){await sleep(500);if(st.ch.readyState==='open')st.ch.send(JSON.stringify({type:'ping'}))}return st.status+' '+(st.ep||'')}
+ try{window.__gkrtc?.pc.close()}catch{}const st=window.__gkrtc={Q:{},N:0,status:'connecting'},pc=new RTCPeerConnection(),ch=pc.createDataChannel('det',{ordered:true});st.pc=pc;st.ch=ch;
+ ch.onopen=()=>{st.status='open';ch.send(JSON.stringify({type:'ping'}))};
+ ch.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='ready'||m.type==='status'){st.status=m.type==='ready'?'ready':m.status;st.ep=m.ep}if(m.type==='det'&&st.Q[m.id]){st.Q[m.id](m);delete st.Q[m.id]}};
+ await pc.setLocalDescription(await pc.createOffer());await new Promise(r=>{if(pc.iceGatheringState==='complete')return r();pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete')r()});setTimeout(r,4000)});
+ return JSON.stringify(pc.localDescription)};
 // draw the detections of frame t (boxes, ankles, feet) to check them by eye
 GK.detSheet=async(ts,crop)=>{await sheet(ts.map(t=>({t,crop,label:'pose '+t,draw:(x,P)=>{for(const p of (S.pose?.[t]||[])){const a=P(p.b[0],p.b[1]),b=P(p.b[2],p.b[3]);x.strokeStyle='#0f0';x.lineWidth=2;x.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);ring(x,P(...p.f),5,'#ff0')}}})));return 'drawn'};
 GK.clear=()=>{document.querySelectorAll('#__ov').forEach(e=>e.remove());return 'cleared'};
