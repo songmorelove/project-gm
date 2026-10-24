@@ -544,5 +544,7 @@ export const th:Record<string,string>={
  'near-post slide':'สไลด์เข้าที่เสาใกล้',
  'keeper beaten at near post':'ผู้รักษาประตูเสียเสาใกล้',
  'tap-in':'ส่งเข้าระยะประชิด',
+ 'cross':'เปิดบอล',
+ 'first-time finish':'จบจังหวะแรก',
  'In the shooting lane at the shot (incl. keeper)':'ผู้เล่นฝ่ายรับที่ขวางทางยิง (รวมผู้รักษาประตู)',
 };
