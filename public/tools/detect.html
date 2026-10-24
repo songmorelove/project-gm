@@ -18,13 +18,13 @@
 // (GK.det in scripts/video-replay/page.js embeds this page as a small frame). Nothing is stored or uploaded: frames
 // arrive by postMessage, detections go back the same way. Only messages from youtube.com are answered.
 // Third-party files are pinned and checked by SHA-256 before use (scripts/video-replay/vendor.json; Film approved
-// 25 Oct 2026): onnxruntime-web 1.19.2 from jsDelivr (npm mirror) and the YOLOv8m-pose model from Hugging Face.
+// 25 Oct 2026): onnxruntime-web 1.20.1 from jsDelivr (npm mirror) and the YOLOv8m-pose model from Hugging Face.
 (()=>{
-const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/';
+const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
 const PIN={
- 'ort.all.min.js':'10e11a1f99c7bbad8f1d7cadc59384b7e4be5522908bc095e30a48574f77dafe',
- 'ort-wasm-simd-threaded.jsep.mjs':'77696cb006548c3c18ef4372a27a3624f8a63aa3c4eee060f2700ff2a2687cc3',
- 'ort-wasm-simd-threaded.jsep.wasm':'3864394a1135425a4c9cf7ee844300de3c182a7a04bf64b7ea7691151fea714c'};
+ 'ort.all.min.js':'4542378938c8925e82018831fcc075c719f3263bb462f51f90cd1d68df82cbfd',
+ 'ort-wasm-simd-threaded.jsep.mjs':'2fb14505d39926e4c544de8c57fe59a2f2bc74caba6f71890be9afecc5046758',
+ 'ort-wasm-simd-threaded.jsep.wasm':'185b0861a6cd6cbdfb057289338090436483cc59e10a7bc83bd167b15531a51b'};
 const MODEL={url:'https://huggingface.co/Xenova/yolov8m-pose/resolve/5092513a7d783e6f070bdcd460b0ddb1968343e2/onnx/model_fp16.onnx',
  sha256:'2f701e36c3af3c1d6d54969176dd5318944c51f9327802e09cec8880c2765a02'};
 const ALLOWED=['https://www.youtube.com','https://youtube.com','https://m.youtube.com'];

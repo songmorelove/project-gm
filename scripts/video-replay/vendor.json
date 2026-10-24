@@ -1,10 +1,9 @@
 {
  "note": "Pinned third-party files for the v4 detector (Film approved 25 Oct 2026: kept in the project, checked by SHA-256 before use).",
- "onnxruntime-web": {"version": "1.19.2", "base": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/",
-  "sha256": {"ort.all.min.js": "10e11a1f99c7bbad8f1d7cadc59384b7e4be5522908bc095e30a48574f77dafe",
-   "ort.all.bundle.min.mjs": "709d2c2476c437e7e2dfcf15da2f9fc979d1b9c34538ee58e5975e4c58785873",
-   "ort-wasm-simd-threaded.jsep.mjs": "77696cb006548c3c18ef4372a27a3624f8a63aa3c4eee060f2700ff2a2687cc3",
-   "ort-wasm-simd-threaded.jsep.wasm": "3864394a1135425a4c9cf7ee844300de3c182a7a04bf64b7ea7691151fea714c"}},
+ "onnxruntime-web": {"version": "1.20.1", "base": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/",
+  "sha256": {"ort.all.min.js": "4542378938c8925e82018831fcc075c719f3263bb462f51f90cd1d68df82cbfd",
+   "ort-wasm-simd-threaded.jsep.mjs": "2fb14505d39926e4c544de8c57fe59a2f2bc74caba6f71890be9afecc5046758",
+   "ort-wasm-simd-threaded.jsep.wasm": "185b0861a6cd6cbdfb057289338090436483cc59e10a7bc83bd167b15531a51b"}},
  "pose-model": {"repo": "Xenova/yolov8m-pose", "revision": "5092513a7d783e6f070bdcd460b0ddb1968343e2", "file": "onnx/model_fp16.onnx",
   "sha256": "2f701e36c3af3c1d6d54969176dd5318944c51f9327802e09cec8880c2765a02", "bytes": 53122534}
 }
