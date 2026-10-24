@@ -175,7 +175,7 @@ export function ballOnFlight(proj,u,w,a,b){const {o,d}=proj.ray(u,w),e=[b[0]-a[0
  *  missed frame. Same-frame duplicates (two boxes on one man, ≤ 0.9 m, similar shirt) are merged first.
  *  Low-score boxes (a far player at night scores 0.05–0.2) only continue tracks, as in ByteTrack; a run of them
  *  becomes a track of its own when it holds together for tentLen frames with a median score ≥ tentScore. */
-export const PEOPLE={gate:1.6,speed:9.5,colour:60,newScore:0.45,lowScore:0.05,keepMiss:6,minLen:4,minScore:0.4,dup:0.9,tentLen:6,tentScore:0.12};
+export const PEOPLE={gate:2.2,speed:9.5,vGain:0.2,vMax:9,colour:60,newScore:0.45,lowScore:0.05,keepMiss:10,minLen:4,minScore:0.4,dup:0.9,tentLen:6,tentScore:0.12};
 // shirt colours compared by chromaticity (r and g shares of r+g+b, ×300) plus a little brightness: floodlights and
 // shadow change brightness far more than hue, and red and blue shirts differ mostly in hue
 const chroma=c=>{const s=c[0]+c[1]+c[2]||1;return [300*c[0]/s,300*c[1]/s,0.25*s/3]};
@@ -183,20 +183,21 @@ const cdist=(a,b)=>{if(!a||!b)return 60;if(a.length>3)return 100*a.reduce((s,v,i
  const p=chroma(a),q=chroma(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};
 export function trackPeople(dets,opt={}){const o={...PEOPLE,...opt},ts=Object.keys(dets).map(Number).sort((a,b)=>a-b),tracks=[];let next=1;
  for(const t of ts){let D=[...dets[t]].filter(d=>d.P).sort((a,b)=>b.s-a.s);
-  D=D.map(d=>({...d,c:d.hist||d.rgb}));D=D.filter((d,i)=>!D.some((e,j)=>j<i&&Math.hypot(d.P[0]-e.P[0],d.P[1]-e.P[1])<o.dup&&cdist(d.c,e.c)<o.colour));
+  D=D.map(d=>({...d,c:d.hist||d.rgb}));D=D.filter((d,i)=>!D.some((e,j)=>j<i&&Math.hypot(d.P[0]-e.P[0],d.P[1]-e.P[1])<o.dup&&(d.kit!=null&&e.kit!=null?d.kit===e.kit:cdist(d.c,e.c)<o.colour)));
   const live=tracks.filter(k=>k.miss<=o.keepMiss),cand=[];
   for(const k of live){const dt=t-k.t,pred=[k.P[0]+k.v[0]*dt,k.P[1]+k.v[1]*dt],gate=o.gate+o.speed*dt*(k.miss?1:0.25)+0.3*k.miss;
-   D.forEach((d,j)=>{const e=Math.hypot(d.P[0]-pred[0],d.P[1]-pred[1]);if(e<=gate)cand.push({k,j,c:e+cdist(d.c,k.c)/o.colour})})}
+   D.forEach((d,j)=>{if(d.kit!=null&&k.kit!=null&&d.kit!==k.kit)return;const e=Math.hypot(d.P[0]-pred[0],d.P[1]-pred[1]);if(e<=gate)cand.push({k,j,c:e+cdist(d.c,k.c)/o.colour})})}
   cand.sort((a,b)=>a.c-b.c);const usedK=new Set(),usedD=new Set();
   for(const {k,j} of cand){if(usedK.has(k)||usedD.has(j))continue;usedK.add(k);usedD.add(j);const d=D[j],dt=t-k.t;
-   const v=[(d.P[0]-k.P[0])/dt,(d.P[1]-k.P[1])/dt];k.v=[0.6*k.v[0]+0.4*v[0],0.6*k.v[1]+0.4*v[1]];k.P=d.P;k.t=t;k.miss=0;k.pts[t]=d.P;k.ss.push(d.s);
-   if(d.rgb)k.rgbs.push(d.rgb);if(d.c){k.cs.push(d.c);k.c=k.c?k.c.map((c,i)=>0.8*c+0.2*d.c[i]):d.c}}
+   const v=[(d.P[0]-k.P[0])/dt,(d.P[1]-k.P[1])/dt],g=o.vGain;k.v=[(1-g)*k.v[0]+g*v[0],(1-g)*k.v[1]+g*v[1]];const sp=Math.hypot(...k.v);if(sp>o.vMax)k.v=k.v.map(c=>c*o.vMax/sp);k.P=d.P;k.t=t;k.miss=0;k.pts[t]=d.P;k.ss.push(d.s);
+   if(d.kit!=null){k.kits.push(d.kit);if(k.kit==null)k.kit=d.kit}if(d.rgb)k.rgbs.push(d.rgb);if(d.c){k.cs.push(d.c);k.c=k.c?k.c.map((c,i)=>0.8*c+0.2*d.c[i]):d.c}}
   for(const k of live)if(!usedK.has(k))k.miss++;
-  D.forEach((d,j)=>{if(usedD.has(j)||d.s<o.lowScore)return;tracks.push({id:next++,P:d.P,v:[0,0],t,miss:0,pts:{[t]:d.P},ss:[d.s],rgbs:d.rgb?[d.rgb]:[],cs:d.c?[d.c]:[],c:d.c,tent:d.s<o.newScore})})}
+  D.forEach((d,j)=>{if(usedD.has(j)||d.s<o.lowScore)return;tracks.push({id:next++,P:d.P,v:[0,0],t,miss:0,pts:{[t]:d.P},ss:[d.s],rgbs:d.rgb?[d.rgb]:[],cs:d.c?[d.c]:[],c:d.c,kit:d.kit??null,kits:d.kit!=null?[d.kit]:[],tent:d.s<o.newScore})})}
  const med=a=>{const s=[...a].sort((x,y)=>x-y);return s[s.length>>1]};
  return tracks.filter(k=>k.tent?k.ss.length>=o.tentLen&&med(k.ss)>=o.tentScore:k.ss.length>=o.minLen&&(med(k.ss)>=o.minScore||Math.max(...k.ss)>=o.newScore)).map(k=>({id:k.id,pts:k.pts,n:k.ss.length,s:+med(k.ss).toFixed(2),
   rgb:k.rgbs.length?[0,1,2].map(i=>Math.round(med(k.rgbs.map(c=>c[i])))):null,
-  shirt:k.cs.length?k.cs[0].map((_,i)=>+med(k.cs.map(c=>c[i])).toFixed(3)):null}))}
+  shirt:k.cs.length?k.cs[0].map((_,i)=>+med(k.cs.map(c=>c[i])).toFixed(3)):null,
+  kit:k.kits.length?[...k.kits.reduce((m,v)=>m.set(v,(m.get(v)||0)+1),new Map())].sort((a,b)=>b[1]-a[1])[0][0]:null}))}
 /** Groups tracks by shirt colour (k-means on the tracks' median colours, k groups, deterministic start from the
  *  most different colours). Returns group index per track id and the group colours, for one look by the operator. */
 export function shirtGroups(tracks,k=3){const T=tracks.filter(t=>t.shirt||t.rgb).map(t=>({...t,col:t.shirt||t.rgb}));if(!T.length)return {of:{},centres:[]};
@@ -210,7 +211,7 @@ export function shirtGroups(tracks,k=3){const T=tracks.filter(t=>t.shirt||t.rgb)
  *  detector loses him for more than keepMiss frames (behind another player, at the picture edge). */
 export function stitchTracks(tracks,{maxGap=1.2,speed=8,colour=70}={}){const T=tracks.map(k=>{const ts=Object.keys(k.pts).map(Number).sort((a,b)=>a-b);return {...k,pts:{...k.pts},t0:ts[0],t1:ts.at(-1)}});
  for(;;){let best=null;for(const a of T)for(const b of T){if(a===b||b.t0<=a.t1)continue;const gap=b.t0-a.t1;if(gap>maxGap)continue;
-   const e=Math.hypot(b.pts[b.t0][0]-a.pts[a.t1][0],b.pts[b.t0][1]-a.pts[a.t1][1]);if(e>speed*gap+1.5)continue;const c=cdist(a.shirt||a.rgb,b.shirt||b.rgb);if(c>colour)continue;
+   const e=Math.hypot(b.pts[b.t0][0]-a.pts[a.t1][0],b.pts[b.t0][1]-a.pts[a.t1][1]);if(e>speed*gap+1.5)continue;if(a.kit!=null&&b.kit!=null&&a.kit!==b.kit)continue;const c=a.kit!=null&&b.kit!=null?0:cdist(a.shirt||a.rgb,b.shirt||b.rgb);if(c>colour)continue;
    const cost=e/(speed*gap+1.5)+c/colour+gap;if(!best||cost<best.cost)best={a,b,cost}}
   if(!best)break;const {a,b}=best;Object.assign(a.pts,b.pts);a.t1=b.t1;a.n+=b.n;a.rgb=a.rgb&&b.rgb?a.rgb.map((v,i)=>Math.round((v*a.n+b.rgb[i]*b.n)/(a.n+b.n))):a.rgb||b.rgb;T.splice(T.indexOf(b),1)}
  return T.map(({t0,t1,...k})=>k)}
@@ -231,3 +232,115 @@ export function findFreezes(diffs,{still=1.5,minLen=0.3}={}){const out=[];let a=
  if(a!==null&&last-a>=minLen)out.push([a,last]);return out}
 /** Game time of a video time, the freezes taken out: gameTime(t) = t − (frozen time before t). */
 export const gameTime=(t,freezes=[])=>t-freezes.reduce((s,[a,b])=>s+Math.max(0,Math.min(t,b)-a),0);
+
+/** People tracks → named positions per frame for the goal spec (v4). Each track keeps its own span: inside it a
+ *  missing frame is filled linearly when the gap is ≤ maxGap s, and every point is a local straight-line fit over
+ *  ±half s of its own detections (feet keypoints jitter ~0.3 m; a straight line over 0.4 s keeps turns). Outside its
+ *  span a track gives nothing (build-goal holds players out of shot). tracks [{id,pts:{t:[x,y]}}], names {id:name}. */
+export function tracksToRecords(tracks,times,names,{maxGap=1.0,half=0.2}={}){const out={};
+ for(const k of tracks){const name=names[k.id];if(!name)continue;const ts=Object.keys(k.pts).map(Number).sort((a,b)=>a-b);if(!ts.length)continue;
+  const fit=t=>{const W=ts.filter(u=>Math.abs(u-t)<=half+1e-6);if(W.length<3)return null;const n=W.length,mt=W.reduce((s,u)=>s+u,0)/n;
+   return [0,1].map(i=>{const m=W.reduce((s,u)=>s+k.pts[u][i],0)/n,stt=W.reduce((s,u)=>s+(u-mt)**2,0),sty=W.reduce((s,u)=>s+(u-mt)*(k.pts[u][i]-m),0);return m+(stt>1e-9?sty/stt:0)*(t-mt)})};
+  const rec={};for(const t of times){if(t<ts[0]-1e-6||t>ts.at(-1)+1e-6)continue;let P=null;
+   if(k.pts[t])P=fit(t)??k.pts[t];else{const a=[...ts].reverse().find(u=>u<t),b=ts.find(u=>u>t);if(a!=null&&b!=null&&b-a<=maxGap+1e-6){const f=(t-a)/(b-a);P=fit(t)??[k.pts[a][0]+(k.pts[b][0]-k.pts[a][0])*f,k.pts[a][1]+(k.pts[b][1]-k.pts[a][1])*f]}}
+   if(P)rec[t]=P.map(v=>Math.round(v*100)/100)}
+  out[name]=rec}
+ return out}
+
+/** Ground area seen by a camera: the picture's border projected to the pitch (points above the horizon cut at
+ *  maxDist m from the camera), as a polygon [[x,y]…] for "is this player in shot". */
+export function viewPolygon(proj,{W=1920,H=1080,top=0,step=60,maxDist=150}={}){const pts=[],edge=[];
+ for(let u=0;u<=W;u+=step)edge.push([u,H]);for(let w=H;w>=top;w-=step)edge.push([W,w]);for(let u=W;u>=0;u-=step)edge.push([u,top]);for(let w=top;w<=H;w+=step)edge.push([0,w]);
+ for(const [u,w] of edge){const r=proj.ray(u,w);if(r.d[2]>=-1e-6){const h=Math.hypot(r.d[0],r.d[1])||1;pts.push([r.o[0]+r.d[0]/h*maxDist,r.o[1]+r.d[1]/h*maxDist]);continue}
+  const s=-r.o[2]/r.d[2],P=[r.o[0]+s*r.d[0],r.o[1]+s*r.d[1]],dd=Math.hypot(P[0]-r.o[0],P[1]-r.o[1]);pts.push(dd>maxDist?[r.o[0]+(P[0]-r.o[0])*maxDist/dd,r.o[1]+(P[1]-r.o[1])*maxDist/dd]:P)}
+ return pts.map(p=>p.map(v=>Math.round(v*10)/10))}
+export function inPoly([x,y],poly,margin=0){let inside=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside}
+ if(inside||!margin)return inside;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [ax,ay]=poly[j],[bx,by]=poly[i],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy,f=L?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)):0;if(Math.hypot(x-ax-f*dx,y-ay-f*dy)<=margin)return true}return false}
+
+/** Links truth players frame to frame (same side) by the cheapest assignment, not nearest-first: a pair costs its
+ *  distance, leaving a player unlinked costs the step's reach (speed·dt + slack). Two men crossing paths then keep
+ *  their own ids. frames {t:{players:[{side,x,y}]}} → ids written in place ('p1'…), returns the frames. */
+export function linkIds(frames,{speed=9,slack=1}={}){const ts=Object.keys(frames).map(Number).sort((a,b)=>a-b);let next=1,prev=[],tPrev=null;
+ for(const t of ts){const cur=frames[t].players;for(const c of cur)delete c.id;const reach=tPrev==null?0:speed*(t-tPrev)+slack;
+  for(const side of ['attack','defend']){const A=prev.filter(p=>p.side===side),B=cur.filter(p=>p.side===side);
+   const n=Math.max(A.length,B.length);if(!A.length||!B.length)continue;
+   // square cost matrix with dummy rows/columns at cost reach (a dummy pairing = unlinked)
+   const C=[...Array(n)].map((_,i)=>[...Array(n)].map((_,j)=>{if(i>=A.length||j>=B.length)return reach;const d=Math.hypot(A[i].x-B[j].x,A[i].y-B[j].y);return d<=reach?d:1e6}));
+   const as=hungarian(C);as.forEach((j,i)=>{if(i<A.length&&j<B.length&&C[i][j]<1e6)B[j].id=A[i].id})}
+  for(const c of cur)if(!c.id)c.id='p'+next++;prev=cur;tPrev=t}
+ return frames}
+/** Minimum-cost assignment for a square matrix (Hungarian / Kuhn–Munkres, O(n³)); returns column per row. */
+export function hungarian(C){const n=C.length,u=Array(n+1).fill(0),v=Array(n+1).fill(0),p=Array(n+1).fill(0),way=Array(n+1).fill(0);
+ for(let i=1;i<=n;i++){p[0]=i;let j0=0;const minv=Array(n+1).fill(Infinity),used=Array(n+1).fill(false);
+  do{used[j0]=true;const i0=p[j0];let d=Infinity,j1=0;for(let j=1;j<=n;j++)if(!used[j]){const cur=C[i0-1][j-1]-u[i0]-v[j];if(cur<minv[j]){minv[j]=cur;way[j]=j0}if(minv[j]<d){d=minv[j];j1=j}}
+   for(let j=0;j<=n;j++)if(used[j]){u[p[j]]+=d;v[j]-=d}else minv[j]-=d;j0=j1}while(p[j0]!==0);
+  do{const j1=way[j0];p[j0]=p[j1];j0=j1}while(j0)}
+ const as=Array(n);for(let j=1;j<=n;j++)if(p[j])as[p[j]-1]=j-1;return as}
+
+// ---- accuracy score against hand-clicked truth (score.mjs is the command line; GK.score4 runs it in the page) ----
+export const SCORE={VIEW:1.5,MATCH:3,TOL_BOX:1.0,TOL:1.5,MOVE:1.0,BALL:1.0,BALL_Z:0.5};
+export const d2=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+export const inBox=([x,y])=>(x>=88.5||x<=16.5)&&y>=13.84&&y<=54.16;
+
+// replay players at video time t: linear between the stored frames (as the viewer shows them); null outside the replay
+export function replayAt(goal,t){const F=goal.frames;if(!F.length||t<F[0].video-0.05||t>F[F.length-1].video+0.05)return null;
+ let i=F.findIndex(f=>f.video>=t);if(i<0)i=F.length-1;const b=F[i],a=F[Math.max(0,i-1)],k=b.video===a.video?1:(t-a.video)/(b.video-a.video);
+ const lerp=(p,q)=>[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k];
+ const players=[];for(const side of ['attack','defend'])for(const q of b[side]){const p=a[side].find(o=>o.id===q.id)??q;players.push({id:q.id,side,x:lerp([p.x,p.y],[q.x,q.y])[0],y:lerp([p.x,p.y],[q.x,q.y])[1]})}
+ const ball=lerp(a.ball,b.ball),z=(a.ballZ??0)+((b.ballZ??0)-(a.ballZ??0))*k;return {players,ball:[...ball,z]}}
+
+// greedy nearest matching per side within MATCH m
+export function matchFrame(truth,replay){const pairs=[],usedR=new Set();
+ const cand=[];for(const T of truth)for(const R of replay)if(T.side===R.side){const e=d2([T.x,T.y],[R.x,R.y]);if(e<=SCORE.MATCH)cand.push({T,R,e})}
+ cand.sort((a,b)=>a.e-b.e);const usedT=new Set();for(const c of cand){if(usedT.has(c.T.id)||usedR.has(c.R.id))continue;usedT.add(c.T.id);usedR.add(c.R.id);pairs.push(c)}
+ return pairs}
+
+export function scoreGoal(goal,truth){const ts=Object.keys(truth.frames).map(Number).sort((a,b)=>a-b);
+ let tp=0,nT=0,nR=0,posOk=0,posN=0,ballOk=0,ballN=0,moveOk=0,moveN=0;const perFrame=[],prev={};
+ // identity: a truth id keeps the replay id it matched most often (a swap then counts against movement)
+ const votes={};
+ const viewOf=f=>f.view??(f.cam?viewPolygon(camera(f.cam.C,f.cam.q),{top:150}).map(([x,y])=>truth.attacks==='left'?[105-x,68-y]:[x,y]):null);
+ const rows=ts.map(t=>{const T=truth.frames[t].players,v=viewOf(truth.frames[t]),R0=replayAt(goal,t),R=R0&&v?{...R0,players:R0.players.filter(p=>inPoly([p.x,p.y],v,SCORE.VIEW))}:R0;return {t,T,R,pairs:R?matchFrame(T,R.players):[]}});
+ for(const r of rows)for(const p of r.pairs){(votes[p.T.id]??={})[p.R.id]=(votes[p.T.id]?.[p.R.id]??0)+1}
+ const owner=Object.fromEntries(Object.entries(votes).map(([k,v])=>[k,Object.entries(v).sort((a,b)=>b[1]-a[1])[0][0]]));
+ for(const {t,T,R,pairs} of rows){nT+=T.length;nR+=R?R.players.length:0;tp+=pairs.length;
+  let ok=0;for(const P of T){posN++;const m=pairs.find(p=>p.T.id===P.id);const tol=inBox([P.x,P.y])?SCORE.TOL_BOX:SCORE.TOL;if(m&&m.e<=tol){posOk++;ok++}}
+  const B=truth.frames[t].ball;if(B){ballN++;if(R&&d2(B,R.ball)<=SCORE.BALL&&Math.abs((B[2]??0)-R.ball[2])<=SCORE.BALL_Z)ballOk++}
+  // movement: same truth id in the previous truth frame, replay id fixed by owner
+  if(R)for(const P of T){const q=prev[P.id],rid=owner[P.id];if(!q||!rid)continue;const r1=R.players.find(o=>o.id===rid),r0=q.R?.players.find(o=>o.id===rid);moveN++;
+   if(r1&&r0){const dT=[P.x-q.x,P.y-q.y],dR=[r1.x-r0.x,r1.y-r0.y];if(Math.hypot(dT[0]-dR[0],dT[1]-dR[1])<=SCORE.MOVE)moveOk++}}
+  for(const P of T)prev[P.id]={x:P.x,y:P.y,R};
+  perFrame.push({t,truth:T.length,replay:R?R.players.length:0,matched:pairs.length,within:ok})}
+ const pct=(a,b)=>b?Math.round(1000*a/b)/10:null;
+ const span=ts[ts.length-1]-ts[0],covered=ts.filter(t=>replayAt(goal,t)).length;
+ const count=nT+nR?pct(2*tp,nT+nR):null;
+ const card={goal:goal.id,frames:ts.length,count,position:pct(posOk,posN),movement:pct(moveOk,moveN),ball:pct(ballOk,ballN),start:pct(covered,ts.length),spanS:+span.toFixed(1),perFrame};
+ const parts=[card.count,card.position,card.movement,card.ball,card.start].filter(v=>v!==null);
+ card.overall=parts.length?Math.round(10*Math.min(...parts))/10:null; // the weakest part is the score: 95 means every part ≥ 95
+ return card}
+
+
+/** k-means with L1 distance on short vectors (shirt colour descriptors), deterministic: first centre = heaviest
+ *  point's vector, then farthest-first. vecs [[…]], w [weight]. Returns {centres, label[]}. */
+export function kmeansL1(vecs,w,k,{iters=25}={}){const n=vecs.length;if(!n)return {centres:[],label:[]};const L1=(a,b)=>a.reduce((s,v,i)=>s+Math.abs(v-b[i]),0);
+ let i0=0;for(let i=1;i<n;i++)if(w[i]>w[i0])i0=i;const C=[vecs[i0].slice()];
+ while(C.length<k&&C.length<n){let bi=-1,bd=-1;for(let i=0;i<n;i++){const d=Math.min(...C.map(c=>L1(c,vecs[i])))*Math.sqrt(w[i]);if(d>bd){bd=d;bi=i}}C.push(vecs[bi].slice())}
+ let label=Array(n).fill(0);for(let it=0;it<iters;it++){let moved=false;for(let i=0;i<n;i++){let b=0,bd=Infinity;C.forEach((c,j)=>{const d=L1(c,vecs[i]);if(d<bd){bd=d;b=j}});if(label[i]!==b){label[i]=b;moved=true}}
+  // L1 centre = weighted median per component
+  C.forEach((c,j)=>{const idx=[...Array(n).keys()].filter(i=>label[i]===j);if(!idx.length)return;for(let d=0;d<c.length;d++){const s=idx.map(i=>[vecs[i][d],w[i]]).sort((a,b)=>a[0]-b[0]),half=s.reduce((a,b)=>a+b[1],0)/2;let acc=0;for(const [v,ww] of s){acc+=ww;if(acc>=half){c[d]=v;break}}}});
+  if(!moved&&it)break}
+ return {centres:C,label}}
+
+/** Drops second detections of one person: boxes [x0,y0,x1,y1] that overlap a better one by > iom of the smaller box
+ *  with feet closer than feet × box height (two men one behind the other have their feet apart). dets sorted any way. */
+export function dedupBoxes(dets,{iom=0.6,feet=0.25}={}){const D=[...dets].sort((a,b)=>b.s-a.s),keep=[];
+ const io=(a,b)=>{const w=Math.min(a[2],b[2])-Math.max(a[0],b[0]),h=Math.min(a[3],b[3])-Math.max(a[1],b[1]);if(w<=0||h<=0)return 0;return w*h/Math.min((a[2]-a[0])*(a[3]-a[1]),(b[2]-b[0])*(b[3]-b[1]))};
+ for(const d of D){if(keep.some(k=>io(k.b,d.b)>iom&&Math.hypot(k.f[0]-d.f[0],k.f[1]-d.f[1])<feet*Math.max(k.b[3]-k.b[1],d.b[3]-d.b[1])))continue;keep.push(d)}return keep}
+/** Merges tracks that are the same man seen twice: alive together, within near m in ≥ share of their common frames
+ *  (and not of two different kits). Points of the longer track win where both exist. */
+export function mergeTwins(tracks,{near=1.2,share=0.8,min=3}={}){const T=tracks.map(k=>({...k,pts:{...k.pts}}));
+ for(let changed=true;changed;){changed=false;
+  outer:for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j];if(a.kit!=null&&b.kit!=null&&a.kit!==b.kit)continue;
+   const com=Object.keys(a.pts).filter(t=>b.pts[t]);if(com.length<min)continue;const ok=com.filter(t=>Math.hypot(a.pts[t][0]-b.pts[t][0],a.pts[t][1]-b.pts[t][1])<=near).length;
+   if(ok<share*com.length)continue;const [L,S]=a.n>=b.n?[a,b]:[b,a];for(const [t,p] of Object.entries(S.pts))if(!L.pts[t])L.pts[t]=p;L.n=Object.keys(L.pts).length;if(L.kit==null)L.kit=S.kit;T.splice(T.indexOf(S),1);changed=true;break outer}}
+ return T}

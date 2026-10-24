@@ -89,3 +89,27 @@ Where v3 loses points and what v4 changes:
 
 Order: score + truth for two goals (11′ easy, 90+5′ away hard) → detector → frame-to-frame camera → tracker →
 ball → re-run all eight → publish only goals at ≥ 95 on every part; anything below stays a draft with its score.
+
+### v4 steps (page, after the camera walk of the live shot)
+
+1. Detector tab open (`/tools/detect.html`), then `o=await GK.link()` → `await gkAnswer(o)` in the detector tab →
+   `await GK.link(answer)`. `GK.smoothCam()`, then `await GK.detAll()` until `done` (about 6 s a frame).
+2. `await GK.kits({k:5})` shows two people per shirt kit; name them once: `GK.kitRoles({0:'attack',1:'ref',2:'defend',
+   3:null,4:'attack'})` (`null` = unsure, `'drop'` = leave out).
+3. `await GK.people()` → tracks (boxes of one man deduplicated, kits never mixed, broken pieces stitched, doubled
+   tracks merged). `GK.spec4({ids:{<track>:'defend'}})` names tracks (keeper found by his goal mouth) and fills
+   `S.tracks`; `GK.cmp(t,crop)` draws truth and tracks on a frame.
+4. Truth (once per goal, by eye on the raw frames, every 0.5 s from the first live frame): `GK._.sheet` with a crop,
+   `GK.tadd(t,[['a'|'d',sx,sy],…])`, `GK.tball(t,sx,sy)` only for a ball clearly on the ground, `GK.gtLink()`;
+   saved as `truth/<match>-<goal>.json` (players, ball, frame camera). `GK.score4()` scores the page's tracks against it.
+
+First measurement, 11′ (Kasetsart), 13 truth frames 29.8–35.8 s:
+
+| | count | position | movement | ball | start |
+|---|---|---|---|---|---|
+| v3 (published) | 49.1 | 20.6 | 39.7 | 37.5 | 61.5 |
+| v4 tracks so far (players only, no ball yet) | ~83 | ~88 | ~70 | — | 100 |
+
+What still costs points: same-team men swapping tracks when they pass close (association), a white-and-red shirt that
+sits between the two kits, the ball (not yet detected by v4), and noise of about 1 m per 0.5 s step in both the truth
+clicks and the feet points at the far side.

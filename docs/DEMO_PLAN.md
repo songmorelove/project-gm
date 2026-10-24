@@ -333,6 +333,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (evening) — **First real score numbers (11′, Kasetsart).** Truth clicked by eye on the raw frames every 0.5 s
+  from the first live frame after the cut (29.8 s, 1.7 s earlier than v3 started): `truth/kasetsart-g11.json`.
+  Published v3 scores count 49, position 21, movement 40, ball 38, start 62 — far below the earlier by-eye estimate of
+  ~85 %. v4 (detector + kits + tracker, players only) reaches count ~83, position ~88, movement ~70, start 100; ball
+  not yet. New: `score.mjs` counts only replay players inside the picture (frame camera in the truth file), truth ids
+  linked by cheapest assignment, kit k-means on 18 hue bins without grass, box dedup, doubled-track merge, `GK.cmp`.
 - 25 Oct (day) — **v4 tracker, replay freeze, game-time viewer.** People tracks from every detected frame
   (`trackPeople`: low-score boxes continue a track, tentative tracks kept when long enough; `stitchTracks` joins
   pieces; `smoothPoses` steadies the camera; shirts by colour histogram so red / blue / referee separate). Found a

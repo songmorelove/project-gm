@@ -97,3 +97,33 @@ test('findFreezes and gameTime: a 1 s freeze in a replay is found and taken out 
  const d=[];for(let i=1;i<=40;i++){const t=+(258+i*0.2).toFixed(1);d.push([t,t>261.5&&t<=262.4?0.3:12.5])}
  const f=findFreezes(d);assert.equal(f.length,1);assert.ok(Math.abs(f[0][0]-261.4)<0.25&&Math.abs(f[0][1]-262.6)<0.25,JSON.stringify(f));
  assert.ok(Math.abs(gameTime(264,f)-(264-(f[0][1]-f[0][0])))<1e-9);assert.equal(gameTime(260,f),260)});
+
+test('tracksToRecords smooths, fills short gaps, stays inside the track span', async () => {
+ const {tracksToRecords}=await import('../scripts/video-replay/core.mjs');
+ const r=tracksToRecords([{id:1,pts:{0:[0,0],0.1:[1,0.1],0.2:[2,-0.1],0.5:[5,0],2:[20,0]}}],[0,0.1,0.2,0.3,0.4,0.5,1,2,2.1],{1:'Aa'});
+ assert.deepEqual(Object.keys(r.Aa).map(Number).sort((a,b)=>a-b),[0,0.1,0.2,0.3,0.4,0.5,2]);assert.ok(Math.abs(r.Aa[0.3][0]-3)<0.01)});
+
+test('viewPolygon/inPoly: the aimed-at point is in view, a far corner is not; margin widens', async () => {
+ const {camera,aim,viewPolygon,inPoly}=await import('../scripts/video-replay/core.mjs');
+ const C=[52.5,-30,15],v=viewPolygon(camera(C,[...aim(C,[52.5,34]),1500,0]));
+ assert.ok(inPoly([52.5,34],v));assert.ok(!inPoly([0,0],v));assert.ok(inPoly([0,0],v,200))});
+
+test('linkIds keeps two crossing men apart (cheapest assignment, not nearest first)', async () => {
+ const {linkIds}=await import('../scripts/video-replay/core.mjs');
+ const F={0:{players:[{side:'defend',x:15.8,y:25.3},{side:'defend',x:20,y:25.5}]},0.5:{players:[{side:'defend',x:13.8,y:24.4},{side:'defend',x:16.3,y:24.8}]}};
+ linkIds(F);const a=F[0].players,b=F[0.5].players;assert.equal(b[0].id,a[0].id);assert.equal(b[1].id,a[1].id)});
+
+test('kmeansL1 separates three colour groups; trackPeople never joins two kits', async () => {
+ const {kmeansL1,trackPeople}=await import('../scripts/video-replay/core.mjs');
+ const V=[[1,0,0],[0.9,0.1,0],[0,1,0],[0.1,0.9,0],[0,0,1],[0,0.1,0.9]],r=kmeansL1(V,V.map(()=>1),3);
+ assert.equal(r.label[0],r.label[1]);assert.equal(r.label[2],r.label[3]);assert.equal(r.label[4],r.label[5]);assert.notEqual(r.label[0],r.label[2]);
+ const dets={};for(let i=0;i<8;i++){const t=+(i*0.1).toFixed(1);dets[t]=[{P:[10+i*0.5,10],s:0.9,kit:0},{P:[14-i*0.5,10.3],s:0.9,kit:1}]}
+ const T=trackPeople(dets);assert.equal(T.length,2);for(const k of T)assert.ok(Object.values(k.pts).every(p=>k.kit===0?p[0]<=13.6:p[0]>=10.4))});
+
+test('dedupBoxes drops a second box on one man but keeps a man standing behind; mergeTwins joins a doubled track', async () => {
+ const {dedupBoxes,mergeTwins}=await import('../scripts/video-replay/core.mjs');
+ const a={b:[100,100,140,200],f:[120,200],s:0.9},dup={b:[102,104,141,201],f:[121,201],s:0.5},behind={b:[105,90,140,170],f:[122,170],s:0.6};
+ const k=dedupBoxes([dup,a,behind]);assert.equal(k.length,2);assert.ok(k.includes(a)&&k.includes(behind));
+ const p=(x)=>({0:[x,10],0.1:[x+0.5,10],0.2:[x+1,10],0.3:[x+1.5,10]});
+ const M=mergeTwins([{id:1,n:4,kit:'attack',pts:p(0)},{id:2,n:3,kit:'attack',pts:{0.1:[0.7,10.3],0.2:[1.2,10.2],0.3:[1.6,10.1]}},{id:3,n:4,kit:'defend',pts:p(0.2)}]);
+ assert.equal(M.length,2)});
