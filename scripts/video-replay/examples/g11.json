@@ -462,5 +462,12 @@
   "low, centre"
  ],
  "confidence": "high",
- "rmsPx": 2.8
+ "rmsPx": 2.8,
+ "dropPoints": [
+  [
+   "r5",
+   35,
+   "24 Oct 2026: 11 m from its 34.6 position in 0.4 s (28 m/s) - a mislabelled defender; removed, r5 keeps its 34.6 position"
+  ]
+ ]
 }

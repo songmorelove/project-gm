@@ -35,6 +35,13 @@
     "first-time shot from the D",
     "low, centre"
    ],
+   "keys": {
+    "pass": {
+     "from": 33.3,
+     "to": 34.6
+    },
+    "shotAt": 34.6
+   },
    "measurements": {
     "passDistanceM": 22,
     "shotDistanceM": 16,
@@ -612,8 +619,8 @@
       {
        "id": "dr5",
        "no": null,
-       "x": 94.9,
-       "y": 43.6
+       "x": 85.3,
+       "y": 37.7
       }
      ]
     },
@@ -691,8 +698,8 @@
       {
        "id": "dr5",
        "no": null,
-       "x": 94.9,
-       "y": 43.6
+       "x": 85.3,
+       "y": 37.7
       }
      ],
      "shot": true
@@ -709,6 +716,9 @@
    "videoTo": 71,
    "method": "measured",
    "confidence": "high",
+   "status": "draft",
+   "draftReason": "Measured with toolkit v2: the ball was marked in only some frames and #9 moves faster than a player can (16 m/s) between 62.2 and 62.5. Being re-measured with toolkit v3.",
+   "draftReasonTh": "วัดด้วยเครื่องมือ v2: ตำแหน่งบอลวัดได้เพียงบางเฟรม และ #9 เคลื่อนที่เร็วเกินจริง (16 ม./วินาที) ช่วง 1:02.2–1:02.5 กำลังวัดใหม่ด้วยเครื่องมือ v3",
    "summary": "Police Tero's keeper sends a long ball forward and the Kasetsart keeper collects it (0:57); the broadcast cuts to a close-up as he releases it, and when the wide shot returns (1:01) the ball is running out to #70 near the corner of the penalty area. #70 takes it to the byline and cuts it back from the goal line about 11 m outside the near post (1:02.5). The keeper and two defenders are standing at the near post; #9 slides in on the byline just outside that post (1:03.7) and the ball goes in at the near post past the keeper, who ends up on his knees inside the goal (1:04). The keeper's release is off camera, so the ball's path from him to #70 is interpolated; the crossing point is placed at the near post from the end of the live shot, not from a ball detection.",
    "summaryTh": "ผู้รักษาประตูโปลิศ เทโร เปิดบอลยาวขึ้นหน้า ผู้รักษาประตูเกษตรศาสตร์เก็บบอลได้ (0:57) ภาพตัดไปโคลสอัพตอนเขาส่งบอลออก พอกลับมาภาพกว้าง (1:01) บอลกำลังไหลออกไปหา #70 ใกล้มุมกรอบเขตโทษ #70 พาบอลลงไปถึงเส้นหลังแล้วตัดบอลย้อนกลับจากบนเส้นประตู ห่างเสาใกล้ออกไปราว 11 ม. (1:02.5) ผู้รักษาประตูกับกองหลัง 2 คนยืนอยู่ที่เสาใกล้ #9 สไลด์เข้ามาบนเส้นหลังตรงนอกเสาใกล้พอดี (1:03.7) บอลเข้าที่เสาใกล้ผ่านตัวผู้รักษาประตูซึ่งจบลงด้วยการคุกเข่าอยู่ในประตู (1:04) จังหวะส่งบอลออกของผู้รักษาประตูอยู่นอกภาพ เส้นทางบอลจากเขาถึง #70 จึงเป็นการประมาณเชิงเส้น ส่วนจุดที่บอลข้ามเส้นวางไว้ที่เสาใกล้จากภาพท้ายช็อตสด ไม่ได้มาจากการตรวจจับลูกบอล",
    "tags": [
@@ -716,6 +726,13 @@
     "near-post slide",
     "keeper beaten at near post"
    ],
+   "keys": {
+    "pass": {
+     "from": 62.5,
+     "to": 63.7
+    },
+    "shotAt": 63.7
+   },
    "measurements": {
     "passDistanceM": 8,
     "shotDistanceM": 7,
@@ -843,8 +860,8 @@
       {
        "id": "dD2",
        "no": null,
-       "x": 90.7,
-       "y": 36.2
+       "x": 92.9,
+       "y": 37
       },
       {
        "id": "dD3",
@@ -916,8 +933,8 @@
       {
        "id": "dD3",
        "no": null,
-       "x": 94,
-       "y": 45.4
+       "x": 94.5,
+       "y": 45.7
       },
       {
        "id": "dD4",
@@ -977,14 +994,14 @@
       {
        "id": "dD2",
        "no": null,
-       "x": 95,
+       "x": 96.8,
        "y": 37.9
       },
       {
        "id": "dD3",
        "no": null,
-       "x": 95.5,
-       "y": 46.1
+       "x": 95,
+       "y": 45.9
       },
       {
        "id": "dD4",
@@ -1044,7 +1061,7 @@
       {
        "id": "dD2",
        "no": null,
-       "x": 100.2,
+       "x": 98.5,
        "y": 38
       },
       {
@@ -1069,8 +1086,8 @@
       {
        "id": "dD5",
        "no": null,
-       "x": 96.2,
-       "y": 42.3
+       "x": 96.3,
+       "y": 42.7
       },
       {
        "id": "dD6",
@@ -1136,8 +1153,8 @@
       {
        "id": "dD5",
        "no": null,
-       "x": 96.4,
-       "y": 43.5
+       "x": 96.3,
+       "y": 43.1
       },
       {
        "id": "dD6",
@@ -1158,8 +1175,8 @@
       {
        "id": "a9",
        "no": 9,
-       "x": 100.7,
-       "y": 37.9
+       "x": 102,
+       "y": 38.8
       },
       {
        "id": "a70",
@@ -1225,8 +1242,8 @@
       {
        "id": "a9",
        "no": 9,
-       "x": 104.7,
-       "y": 40.6
+       "x": 103.4,
+       "y": 39.7
       },
       {
        "id": "a70",
@@ -1263,7 +1280,7 @@
       {
        "id": "dgk",
        "no": null,
-       "x": 102.9,
+       "x": 103.1,
        "y": 38.3,
        "gk": true
       },
@@ -1428,6 +1445,9 @@
    "videoTo": 104,
    "method": "measured",
    "confidence": "high",
+   "status": "draft",
+   "draftReason": "Measured with toolkit v2: 16 players including people outside the move, the ball held still at the start and placed by estimate in the goal. Being re-measured with toolkit v3.",
+   "draftReasonTh": "วัดด้วยเครื่องมือ v2: มีผู้เล่น 16 คนรวมคนที่ไม่เกี่ยวกับจังหวะ บอลค้างนิ่งช่วงต้น และจุดบอลเข้าประตูเป็นการประมาณ กำลังวัดใหม่ด้วยเครื่องมือ v3",
    "summary": "From the far side of the penalty area a Police Tero player crosses towards the near post (1:33). #70 arrives from the near-post side, about 12 m out and just outside the line of the post, and meets the cross first time with the ball above waist height (1:34.5; the wide shot does not show whether it is a header or a volley). The ball beats the keeper, who had come to the six-yard line, and crosses just inside the near post (1:34.8). Measured from the live wide shot; positions between frames are interpolated.",
    "summaryTh": "จากฝั่งไกลของกรอบเขตโทษ นักเตะโปลิศ เทโร เปิดบอลมาทางเสาใกล้ (1:33) #70 วิ่งเข้ามาจากฝั่งเสาใกล้ ห่างประตูราว 12 ม. อยู่นอกแนวเสาเล็กน้อย แล้วจบจังหวะแรกขณะบอลอยู่สูงกว่าเอว (1:34.5 ภาพกว้างแยกไม่ออกว่าโหม่งหรือวอลเลย์) บอลผ่านผู้รักษาประตูที่ออกมาถึงเส้นกรอบเขตประตูเล็ก เข้าไปชิดเสาใกล้ (1:34.8) วัดจากภาพกว้างช็อตสด ตำแหน่งระหว่างเฟรมเป็นการประมาณเชิงเส้น",
    "tags": [
@@ -1435,6 +1455,13 @@
     "first-time finish",
     "near post"
    ],
+   "keys": {
+    "pass": {
+     "from": 93.3,
+     "to": 94.5
+    },
+    "shotAt": 94.5
+   },
    "measurements": {
     "passDistanceM": 18,
     "shotDistanceM": 13,
@@ -1591,7 +1618,7 @@
        "id": "aA3",
        "no": null,
        "x": 101.4,
-       "y": 38.2
+       "y": 38.3
       },
       {
        "id": "aA4",
@@ -1634,14 +1661,14 @@
       {
        "id": "dD4",
        "no": null,
-       "x": 92.8,
-       "y": 35.3
+       "x": 93.1,
+       "y": 36.2
       },
       {
        "id": "dD6",
        "no": null,
-       "x": 93.3,
-       "y": 40.3
+       "x": 93.2,
+       "y": 40
       },
       {
        "id": "dD7",
@@ -1659,14 +1686,14 @@
       {
        "id": "dD8",
        "no": null,
-       "x": 78.2,
-       "y": 35.7
+       "x": 79,
+       "y": 35.9
       },
       {
        "id": "dD9",
        "no": null,
-       "x": 97.7,
-       "y": 44.2
+       "x": 97.9,
+       "y": 43.8
       },
       {
        "id": "dD10",
@@ -1693,8 +1720,8 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 97,
-       "y": 30.1
+       "x": 97.8,
+       "y": 30.6
       },
       {
        "id": "aA3",
@@ -1749,8 +1776,8 @@
       {
        "id": "dD6",
        "no": null,
-       "x": 93.3,
-       "y": 40.3
+       "x": 93.2,
+       "y": 39.8
       },
       {
        "id": "dD7",
@@ -1802,8 +1829,8 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 99.4,
-       "y": 31.5
+       "x": 98.6,
+       "y": 31.1
       },
       {
        "id": "aA3",
@@ -1858,8 +1885,8 @@
       {
        "id": "dD6",
        "no": null,
-       "x": 93,
-       "y": 39.4
+       "x": 93.1,
+       "y": 39.6
       },
       {
        "id": "dD7",
@@ -1962,7 +1989,7 @@
        "id": "dD4",
        "no": null,
        "x": 95.7,
-       "y": 35.7
+       "y": 36.6
       },
       {
        "id": "dD6",
@@ -2020,14 +2047,14 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 99.4,
-       "y": 31.5
+       "x": 97.8,
+       "y": 32
       },
       {
        "id": "aA3",
        "no": null,
-       "x": 101.4,
-       "y": 38
+       "x": 101.3,
+       "y": 37.3
       },
       {
        "id": "aA4",
@@ -2088,15 +2115,15 @@
       {
        "id": "dgk",
        "no": null,
-       "x": 99.3,
-       "y": 37.5,
+       "x": 99.4,
+       "y": 35.6,
        "gk": true
       },
       {
        "id": "dD8",
        "no": null,
-       "x": 81.6,
-       "y": 36.6
+       "x": 82.5,
+       "y": 35.9
       },
       {
        "id": "dD9",
@@ -2107,8 +2134,8 @@
       {
        "id": "dD10",
        "no": null,
-       "x": 98.7,
-       "y": 37.5
+       "x": 99.1,
+       "y": 37.8
       },
       {
        "id": "dD11",
@@ -2129,8 +2156,8 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 94.5,
-       "y": 33.1
+       "x": 96.2,
+       "y": 32.6
       },
       {
        "id": "aA3",
@@ -2197,8 +2224,8 @@
       {
        "id": "dgk",
        "no": null,
-       "x": 99.3,
-       "y": 37.5,
+       "x": 99.5,
+       "y": 33.7,
        "gk": true
       },
       {
@@ -2244,14 +2271,14 @@
       {
        "id": "aA3",
        "no": null,
-       "x": 101.1,
-       "y": 36.6
+       "x": 100,
+       "y": 35
       },
       {
        "id": "aA4",
        "no": null,
-       "x": 93.5,
-       "y": 46.9
+       "x": 93.3,
+       "y": 46.6
       },
       {
        "id": "a70",
@@ -2289,7 +2316,7 @@
        "id": "dD4",
        "no": null,
        "x": 96.3,
-       "y": 37.4
+       "y": 38
       },
       {
        "id": "dD6",
@@ -2307,14 +2334,14 @@
        "id": "dgk",
        "no": null,
        "x": 99.6,
-       "y": 29.9,
+       "y": 31.8,
        "gk": true
       },
       {
        "id": "dD8",
        "no": null,
-       "x": 83.4,
-       "y": 35.1
+       "x": 82.9,
+       "y": 32.8
       },
       {
        "id": "dD9",
@@ -2325,8 +2352,8 @@
       {
        "id": "dD10",
        "no": null,
-       "x": 99.5,
-       "y": 38.1
+       "x": 99.3,
+       "y": 35.9
       },
       {
        "id": "dD11",
@@ -2347,8 +2374,8 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 94.5,
-       "y": 33.1
+       "x": 93,
+       "y": 31.1
       },
       {
        "id": "aA3",
@@ -2359,8 +2386,8 @@
       {
        "id": "aA4",
        "no": null,
-       "x": 92.8,
-       "y": 45.9
+       "x": 93,
+       "y": 46.2
       },
       {
        "id": "a70",
@@ -2391,14 +2418,14 @@
       {
        "id": "dD2",
        "no": null,
-       "x": 82.3,
-       "y": 25
+       "x": 85.2,
+       "y": 24.8
       },
       {
        "id": "dD4",
        "no": null,
-       "x": 96.1,
-       "y": 39.3
+       "x": 96.2,
+       "y": 38.7
       },
       {
        "id": "dD6",
@@ -2456,8 +2483,8 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 94.5,
-       "y": 33.1
+       "x": 93,
+       "y": 31.1
       },
       {
        "id": "aA3",
@@ -2468,8 +2495,8 @@
       {
        "id": "aA4",
        "no": null,
-       "x": 92.8,
-       "y": 45.9
+       "x": 93,
+       "y": 46.2
       },
       {
        "id": "a70",
@@ -2500,14 +2527,14 @@
       {
        "id": "dD2",
        "no": null,
-       "x": 82.3,
-       "y": 25
+       "x": 85.2,
+       "y": 24.8
       },
       {
        "id": "dD4",
        "no": null,
-       "x": 96.1,
-       "y": 39.3
+       "x": 96.2,
+       "y": 38.7
       },
       {
        "id": "dD6",
@@ -2567,6 +2594,9 @@
    "videoTo": 167,
    "method": "measured",
    "confidence": "high",
+   "status": "draft",
+   "draftReason": "Measured with toolkit v2: 21 players including mis-detections, the ball held still for the first second and some players jump between frames. Being re-measured with toolkit v3.",
+   "draftReasonTh": "วัดด้วยเครื่องมือ v2: มีผู้เล่น 21 คนรวมที่ตรวจจับผิด บอลค้างนิ่งช่วงวินาทีแรก และผู้เล่นบางคนกระโดดระหว่างเฟรม กำลังวัดใหม่ด้วยเครื่องมือ v3",
    "summary": "The clip opens with a delivery into a crowded six-yard box (2:26, match clock 80:32; the kick itself is not in the clip). The ball is worked out to the byline just outside the near post, where a Police Tero player cuts it back (2:29.4). #9 is waiting about 12 m out, a little to the near-post side of the penalty spot, and shoots first time (2:30.0). The ball goes in high at the near post past a keeper who had stayed on his line (2:30.2); the broadcast cuts to the celebration at 2:32.5. Measured from the live wide shot; the goal-line crossing is placed from the shot direction, not a ball detection, and positions between frames are interpolated.",
    "summaryTh": "คลิปเริ่มที่บอลถูกส่งเข้ากรอบเขตประตูเล็กที่แน่นไปด้วยผู้เล่น (2:26 นาทีการแข่งขัน 80:32 ไม่เห็นจังหวะเตะในคลิป) บอลถูกเล่นออกไปถึงเส้นหลังนอกเสาใกล้เล็กน้อย นักเตะโปลิศ เทโร ตัดบอลคืน (2:29.4) #9 รออยู่ห่างประตูราว 12 ม. เยื้องมาทางเสาใกล้จากจุดโทษ แล้วยิงจังหวะแรก (2:30.0) บอลเข้าสูงที่เสาใกล้ ผ่านผู้รักษาประตูที่ยืนอยู่บนเส้น (2:30.2) ภาพตัดไปที่การฉลองเมื่อ 2:32.5 วัดจากภาพกว้างช็อตสด จุดที่บอลข้ามเส้นประตูวางจากทิศทางการยิง ไม่ใช่การตรวจจับลูกบอล ตำแหน่งระหว่างเฟรมเป็นการประมาณเชิงเส้น",
    "tags": [
@@ -2575,6 +2605,13 @@
     "first-time finish",
     "near post"
    ],
+   "keys": {
+    "pass": {
+     "from": 149.4,
+     "to": 150
+    },
+    "shotAt": 150
+   },
    "measurements": {
     "passDistanceM": 12,
     "shotDistanceM": 15,
@@ -2760,8 +2797,8 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 96.8,
-       "y": 34.5
+       "x": 96.7,
+       "y": 34.2
       },
       {
        "id": "aA3",
@@ -2829,8 +2866,8 @@
       {
        "id": "dD3",
        "no": null,
-       "x": 98.7,
-       "y": 33.9
+       "x": 99.2,
+       "y": 35.6
       },
       {
        "id": "dD4",
@@ -2847,14 +2884,14 @@
       {
        "id": "dD6",
        "no": null,
-       "x": 101.2,
-       "y": 45.1
+       "x": 101,
+       "y": 44
       },
       {
        "id": "dD7",
        "no": null,
-       "x": 90.5,
-       "y": 38.8
+       "x": 90.3,
+       "y": 39
       },
       {
        "id": "dD8",
@@ -2899,8 +2936,8 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 96.8,
-       "y": 34.5
+       "x": 96.6,
+       "y": 33.9
       },
       {
        "id": "aA3",
@@ -2956,7 +2993,7 @@
        "id": "dgk",
        "no": null,
        "x": 101.3,
-       "y": 32.3,
+       "y": 32.2,
        "gk": true
       },
       {
@@ -2974,14 +3011,14 @@
       {
        "id": "dD4",
        "no": null,
-       "x": 96.5,
-       "y": 33.1
+       "x": 97.8,
+       "y": 33
       },
       {
        "id": "dD5",
        "no": null,
-       "x": 104.4,
-       "y": 45.6
+       "x": 102.7,
+       "y": 46.1
       },
       {
        "id": "dD6",
@@ -2998,8 +3035,8 @@
       {
        "id": "dD8",
        "no": null,
-       "x": 88.1,
-       "y": 35.5
+       "x": 87.8,
+       "y": 35.7
       },
       {
        "id": "dD9",
@@ -3032,14 +3069,14 @@
       {
        "id": "aAcr",
        "no": null,
-       "x": 100.9,
-       "y": 32.1
+       "x": 101.4,
+       "y": 31.3
       },
       {
        "id": "aA2",
        "no": null,
-       "x": 96.4,
-       "y": 33.3
+       "x": 96.5,
+       "y": 33.6
       },
       {
        "id": "aA3",
@@ -3088,8 +3125,8 @@
       {
        "id": "dD1",
        "no": null,
-       "x": 95,
-       "y": 30.5
+       "x": 96,
+       "y": 31.8
       },
       {
        "id": "dgk",
@@ -3131,8 +3168,8 @@
       {
        "id": "dD7",
        "no": null,
-       "x": 90.1,
-       "y": 39.2
+       "x": 90.4,
+       "y": 38.8
       },
       {
        "id": "dD8",
@@ -3171,8 +3208,8 @@
       {
        "id": "aAcr",
        "no": null,
-       "x": 100.9,
-       "y": 32.1
+       "x": 101.9,
+       "y": 30.4
       },
       {
        "id": "aA2",
@@ -3189,14 +3226,14 @@
       {
        "id": "aA5",
        "no": null,
-       "x": 99.9,
-       "y": 39.9
+       "x": 99.8,
+       "y": 39.8
       },
       {
        "id": "aA6",
        "no": null,
        "x": 97.2,
-       "y": 41.5
+       "y": 41.9
       },
       {
        "id": "aA7",
@@ -3259,7 +3296,7 @@
        "id": "dD5",
        "no": null,
        "x": 101,
-       "y": 46.6
+       "y": 46.7
       },
       {
        "id": "dD6",
@@ -3270,8 +3307,8 @@
       {
        "id": "dD7",
        "no": null,
-       "x": 90.1,
-       "y": 39.2
+       "x": 90.7,
+       "y": 38.4
       },
       {
        "id": "dD8",
@@ -3310,14 +3347,14 @@
       {
        "id": "aAcr",
        "no": null,
-       "x": 100.9,
-       "y": 32.1
+       "x": 102.3,
+       "y": 29.6
       },
       {
        "id": "aA2",
        "no": null,
-       "x": 96.4,
-       "y": 33.3
+       "x": 95.9,
+       "y": 32.6
       },
       {
        "id": "aA3",
@@ -3334,8 +3371,8 @@
       {
        "id": "aA6",
        "no": null,
-       "x": 97.1,
-       "y": 42.7
+       "x": 97.2,
+       "y": 42.3
       },
       {
        "id": "aA7",
@@ -3366,8 +3403,8 @@
       {
        "id": "dD1",
        "no": null,
-       "x": 97,
-       "y": 33
+       "x": 97.3,
+       "y": 32.9
       },
       {
        "id": "dgk",
@@ -3385,8 +3422,8 @@
       {
        "id": "dD3",
        "no": null,
-       "x": 97.6,
-       "y": 35
+       "x": 98.6,
+       "y": 35.1
       },
       {
        "id": "dD4",
@@ -3397,8 +3434,8 @@
       {
        "id": "dD5",
        "no": null,
-       "x": 101,
-       "y": 46.6
+       "x": 101.1,
+       "y": 46.8
       },
       {
        "id": "dD6",
@@ -3409,8 +3446,8 @@
       {
        "id": "dD7",
        "no": null,
-       "x": 91.2,
-       "y": 37.7
+       "x": 90.9,
+       "y": 38.1
       },
       {
        "id": "dD8",
@@ -3449,20 +3486,20 @@
       {
        "id": "aAcr",
        "no": null,
-       "x": 103.8,
-       "y": 27.2
+       "x": 102.8,
+       "y": 28.8
       },
       {
        "id": "aA2",
        "no": null,
-       "x": 96.4,
-       "y": 33.3
+       "x": 95.4,
+       "y": 31.8
       },
       {
        "id": "aA3",
        "no": null,
-       "x": 86.3,
-       "y": 37.4
+       "x": 87.1,
+       "y": 38.4
       },
       {
        "id": "aA5",
@@ -3505,8 +3542,8 @@
       {
        "id": "dD1",
        "no": null,
-       "x": 97.8,
-       "y": 32.8
+       "x": 97.5,
+       "y": 32.9
       },
       {
        "id": "dgk",
@@ -3536,8 +3573,8 @@
       {
        "id": "dD5",
        "no": null,
-       "x": 101.3,
-       "y": 46.9
+       "x": 101.2,
+       "y": 46.8
       },
       {
        "id": "dD6",
@@ -3554,8 +3591,8 @@
       {
        "id": "dD8",
        "no": null,
-       "x": 87.4,
-       "y": 36.1
+       "x": 87.1,
+       "y": 35.7
       },
       {
        "id": "dD9",
@@ -3588,14 +3625,14 @@
       {
        "id": "aAcr",
        "no": null,
-       "x": 103.8,
-       "y": 27.2
+       "x": 103.3,
+       "y": 28
       },
       {
        "id": "aA2",
        "no": null,
-       "x": 94.3,
-       "y": 30.4
+       "x": 94.8,
+       "y": 31.1
       },
       {
        "id": "aA3",
@@ -3663,14 +3700,14 @@
       {
        "id": "dD3",
        "no": null,
-       "x": 99.7,
-       "y": 35.1
+       "x": 99.3,
+       "y": 34.9
       },
       {
        "id": "dD4",
        "no": null,
-       "x": 98.5,
-       "y": 33.4
+       "x": 96.4,
+       "y": 31.8
       },
       {
        "id": "dD5",
@@ -3757,8 +3794,8 @@
       {
        "id": "aA7",
        "no": null,
-       "x": 94.7,
-       "y": 43.9
+       "x": 93.4,
+       "y": 43
       },
       {
        "id": "aA8",
@@ -3802,8 +3839,8 @@
       {
        "id": "dD3",
        "no": null,
-       "x": 99.7,
-       "y": 35.1
+       "x": 99,
+       "y": 34.7
       },
       {
        "id": "dD4",
@@ -3872,14 +3909,14 @@
       {
        "id": "aA2",
        "no": null,
-       "x": 94.3,
-       "y": 30.4
+       "x": 94.4,
+       "y": 30.1
       },
       {
        "id": "aA3",
        "no": null,
-       "x": 89.2,
-       "y": 40.9
+       "x": 89,
+       "y": 38.9
       },
       {
        "id": "aA5",
@@ -3941,8 +3978,8 @@
       {
        "id": "dD3",
        "no": null,
-       "x": 98.3,
-       "y": 34.3
+       "x": 98.7,
+       "y": 34.5
       },
       {
        "id": "dD4",

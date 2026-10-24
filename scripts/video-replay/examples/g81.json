@@ -1288,5 +1288,8 @@
    }
   ],
   "video": "https://www.youtube.com/watch?v=uGnkbfKwB8A"
- }
+ },
+ "status": "draft",
+ "draftReason": "Measured with toolkit v2: 21 players including mis-detections, the ball held still for the first second and some players jump between frames. Being re-measured with toolkit v3.",
+ "draftReasonTh": "วัดด้วยเครื่องมือ v2: มีผู้เล่น 21 คนรวมที่ตรวจจับผิด บอลค้างนิ่งช่วงวินาทีแรก และผู้เล่นบางคนกระโดดระหว่างเฟรม กำลังวัดใหม่ด้วยเครื่องมือ v3"
 }

@@ -14,14 +14,21 @@
 //   pass          { "from": t, "to": t } video times of the final pass (ball positions), optional
 //   shotAt        video time of the shot (ball position), optional
 //   videoFrom, videoTo, summary, summaryTh, tags
+//   dropPoints    [[track, videoTime, reason]] single impossible measurements to remove, optional
+//   stillUntil    video time until which the ball may stand still (a set piece before the kick), optional
+//   status        "draft" (+ draftReason, draftReasonTh) to publish a goal that fails the quality gates (gates.mjs)
 import {readFileSync,writeFileSync} from 'node:fs';
 import {resolve} from 'node:path';
+import {gateFailures} from './gates.mjs';
 
 const spec=JSON.parse(readFileSync(process.argv[2],'utf8'));
 const exp=typeof spec.export==='string'?JSON.parse(spec.export):spec.export;
 const file=resolve('data/video-reconstructions',spec.file);
 const data=JSON.parse(readFileSync(file,'utf8'));
 const drop=new Set(spec.drop??[]);
+// dropPoints: [[track, videoTime, reason], …] single measurements removed as impossible (a mislabelled player); the
+// reason stays in the spec as the record of what was removed and why
+for(const [n,t] of spec.dropPoints??[])delete exp.records[t]?.players?.[n];
 // frames that recorded nothing (camera solved, nobody on the pitch yet) carry no information
 const times=Object.keys(exp.records).map(Number).filter(t=>{const r=exp.records[t];return Object.keys(r.players).length||r.ball}).sort((a,b)=>a-b);
 if(times.length<2)throw new Error('Need at least two measured frames');
@@ -35,8 +42,14 @@ const fromTracks={};for(const tr of exp.tracks??[]){if(tr.name==='gk'||tr.gk)fro
 const roles={};const allNames=new Set([...Object.keys(fromTracks),...Object.keys(spec.roles??{}),...times.flatMap(t=>Object.keys(exp.records[t].players))]);
 for(const n of allNames){if(drop.has(n))continue;const r={...(fromTracks[n]??{}),...((spec.roles??{})[n]??{})};if(n==='gk'){r.gk=true;r.side=r.side??'defend'}if(!r.side){console.warn(`skipping ${n}: no side (not attack/defend); add it to roles or drop`);continue}roles[n]={no:null,...r}}
 const names=Object.keys(roles);
-// A player out of shot keeps the nearest measured position (earlier first).
-const at=(name,i)=>{for(let d=0;d<times.length;d++)for(const j of [i-d,i+d]){const r=exp.records[times[j]];if(r&&r.players[name])return r.players[name]}return null};
+// A frame where a player was not measured: straight line between the measured frames either side (by video time);
+// before the first / after the last measurement the nearest measured position is kept. (Holding the nearest position
+// made a player jump 11 m in one step when he was measured again.)
+const at=(name,i)=>{const r=exp.records[times[i]];if(r?.players[name])return r.players[name];
+ let a=null,b=null;for(let j=i-1;j>=0;j--)if(exp.records[times[j]].players[name]){a=j;break}
+ for(let j=i+1;j<times.length;j++)if(exp.records[times[j]].players[name]){b=j;break}
+ if(a!==null&&b!==null){const P=exp.records[times[a]].players[name],Q=exp.records[times[b]].players[name],k=(times[i]-times[a])/(times[b]-times[a]);return [P[0]+(Q[0]-P[0])*k,P[1]+(Q[1]-P[1])*k]}
+ const j=a??b;return j===null?null:exp.records[times[j]].players[name]};
 const id=(name,role)=>(role.side==='attack'?'a':'d')+(role.gk?'gk':role.no??name);
 const frames=times.map((t,i)=>{const r=exp.records[t];const fr={t:i,video:t,ball:r.ball?M(r.ball):null,attack:[],defend:[]};
  for(const n of names){const role=roles[n],p=at(n,i);if(!p)continue;const [x,y]=M(p);fr[role.side].push({id:id(n,role),no:role.no??null,x,y,...(role.gk?{gk:true}:{})})}return fr});
@@ -73,8 +86,15 @@ measurements.accuracy=confidence==='high'
  :'Low confidence: few pitch lines were visible in several frames, so positions may be off by several metres. Treat as a sketch.';
 const cams=exp.camera?.cameras??(exp.camera?.C?[exp.camera.C]:[]);
 measurements.camera={positions:cams.map(C=>C.map(v=>+v.toFixed(2))),frames:Object.keys(exp.camera?.frames??{}).length};
+// key moments (video times) kept on the goal so the gates can be re-run by the tests
+const keys={...(spec.pass?{pass:spec.pass}:{}),...(spec.shotAt!=null?{shotAt:spec.shotAt}:{}),...(spec.stillUntil!=null?{stillUntil:spec.stillUntil}:{})};
 const goal={id:spec.goalId,minute:spec.minute,team:spec.team,scorer:spec.scorer,score:spec.score,videoFrom:spec.videoFrom,videoTo:spec.videoTo,method:'measured',confidence,
- summary:spec.summary,summaryTh:spec.summaryTh,tags:spec.tags,measurements,frames};
+ ...(spec.status==='draft'?{status:'draft',draftReason:spec.draftReason,draftReasonTh:spec.draftReasonTh}:{}),
+ summary:spec.summary,summaryTh:spec.summaryTh,tags:spec.tags,keys,measurements,frames};
+const fails=gateFailures(goal,keys);
+if(fails.length){console.error(`${spec.goalId}: ${fails.length} quality gate(s) failed:\n - `+fails.join('\n - '));
+ if(goal.status!=='draft'){console.error('Not written. Fix the measurement, or set "status":"draft" with draftReason/draftReasonTh in the spec.');process.exit(1)}
+ if(!goal.draftReason||!goal.draftReasonTh){console.error('A draft needs draftReason and draftReasonTh.');process.exit(1)}}
 const i=data.goals.findIndex(g=>g.id===spec.goalId);if(i>=0)data.goals[i]=goal;else data.goals.push(goal);
 writeFileSync(file,JSON.stringify(data,null,1)+'\n');
-console.log(`${spec.goalId}: ${frames.length} frames, ${ids.size} players, confidence ${confidence}`,measurements);
+console.log(`${spec.goalId}: ${frames.length} frames, ${ids.size} players, confidence ${confidence}${goal.status?', DRAFT':''}, gates ${fails.length?fails.length+' failed':'passed'}`);

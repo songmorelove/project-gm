@@ -46,6 +46,18 @@ shot) is dropped when it sits far from the fit while the other lines agree (`fit
 6. `GK.export()` → spec → `node scripts/video-replay/build-goal.mjs …` → `node --test tests/goal-replays.test.mjs`
    (scorer/minute against the official report, positions on the pitch; a follow-through past the byline is clamped).
 
+## Quality gates (before anything is published)
+
+1. **Automatic** — `gates.mjs`, run by `build-goal.mjs` and by `tests/goal-replays.test.mjs`: frames in time order and
+   ending at the goal line, at most 13 players, no player faster than 9.5 m/s (plus measurement noise), ball never
+   still for more than 0.6 s before the shot (`stillUntil` for a set piece), ball within 2.5 m of an attacker at the
+   pass and the shot, ball under 40 m/s. A goal that fails is refused, or published with `"status":"draft"` and a
+   reason (EN/TH): drafts are hidden on coach screens and listed with `?drafts=1`. One impossible measurement can be
+   removed with `dropPoints` (track, time, reason) — the reason stays in the spec.
+2. **Overlay on the video** (toolkit v3, to come) — the measured labels and ball drawn back onto the video frames.
+3. **The app** — `node scripts/video-replay/review-grid.mjs --opponent "<club>" --goal <minute>`: every step as the
+   app draws it, in one image. Look at it before publishing; numbers passing is not enough.
+
 ## Working in the page
 
 - Internals live on `GK._` and call each other through it, so one function can be replaced in the page while

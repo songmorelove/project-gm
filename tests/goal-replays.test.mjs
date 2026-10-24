@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
+import {gateFailures} from '../scripts/video-replay/gates.mjs';
 const dir=new URL('../data/video-reconstructions/',import.meta.url);
 for(const f of readdirSync(dir).filter(f=>f.endsWith('.json'))){
  const r=JSON.parse(readFileSync(new URL(f,dir)));
@@ -16,6 +17,9 @@ for(const f of readdirSync(dir).filter(f=>f.endsWith('.json'))){
   for(const g of r.goals){assert.ok(g.frames.length>=2);
    for(const fr of g.frames)for(const p of [...fr.attack,...fr.defend,{x:fr.ball[0],y:fr.ball[1]}]){assert.ok(p.x>=0&&p.x<=105&&p.y>=0&&p.y<=68,`${g.id} position on the pitch`)}
    const ids=JSON.stringify(g.frames[0].attack.map(p=>p.id));for(const fr of g.frames)assert.equal(JSON.stringify(fr.attack.map(p=>p.id)),ids,'same players in every frame');
-   assert.ok(g.frames[0].attack.some(p=>p.no===g.scorer)||g.frames.at(-1).attack.some(p=>p.no===g.scorer),'scorer is placed');}
+   assert.ok(g.frames[0].attack.some(p=>p.no===g.scorer)||g.frames.at(-1).attack.some(p=>p.no===g.scorer),'scorer is placed');
+   // a measured goal shown to coaches passes every quality gate; one that does not is a draft with its reason
+   if(g.method==='measured'&&g.status!=='draft')assert.deepEqual(gateFailures(g,g.keys??{}),[],`${g.id} quality gates`);
+   if(g.status==='draft')assert.ok(g.draftReason&&g.draftReasonTh,`${g.id} draft needs a reason`);}
  });
 }

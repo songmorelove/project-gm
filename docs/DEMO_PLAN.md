@@ -333,6 +333,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 24 Oct (night) — **Film rejected 26′/45′/81′ again; they are drafts now.** Compared step by step with 11′ in the
+  app: the goal-line frame was appended after the celebration (replay jumped back in time; fixed), the ball was
+  marked in 2–3 frames and held still in between, 16–21 "players" incl. mis-detections, players jumping between
+  frames. Plan for a whole-season tool agreed with Film (Claude doc "แผนเครื่องมือ 3D Goal Report ทั้งฤดูกาล"):
+  automatic shot/camera work, Claude picks the cast and the ball by number on contact sheets, three quality gates.
+  Step 1 done: `gates.mjs` (build refuses a failing goal unless it is a draft with a reason; tests check every
+  published one), drafts hidden on coach screens (`?drafts=1` lists them), `review-grid.mjs` (every app step in one
+  image), unmeasured gaps interpolated instead of held (held positions made players jump), one mislabelled defender
+  point removed from 11′ (`dropPoints`, 28 m/s). 11′ passes every gate; 26′/45′/81′ are drafts until re-measured.
 - 24 Oct (early) — **Goal-replay toolkit v2** (Film: make the tool automatic for the next goals; it is for the AI, not for
   people). `scripts/video-replay/toolkit.js` now models each frame as one of a few fixed broadcast cameras (position
   solved once per camera) with pan/tilt/zoom/roll fitted to the detected pitch lines, centre circle and D arcs; a fit

@@ -615,5 +615,8 @@
   105,
   36.8
  ],
- "goalLineAt": 64.0
+ "goalLineAt": 64.0,
+ "status": "draft",
+ "draftReason": "Measured with toolkit v2: the ball was marked in only some frames and #9 moves faster than a player can (16 m/s) between 62.2 and 62.5. Being re-measured with toolkit v3.",
+ "draftReasonTh": "วัดด้วยเครื่องมือ v2: ตำแหน่งบอลวัดได้เพียงบางเฟรม และ #9 เคลื่อนที่เร็วเกินจริง (16 ม./วินาที) ช่วง 1:02.2–1:02.5 กำลังวัดใหม่ด้วยเครื่องมือ v3"
 }

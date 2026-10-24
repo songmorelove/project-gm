@@ -67,7 +67,9 @@ async function makeScene(canvas:HTMLCanvasElement):Promise<Scene>{
 
 export function GoalReplay3D({club}:{club:string}){
  const {t,locale,teamName}=useI18n();
- const goals=useMemo(()=>replaysFor(club),[club]);
+ // ?drafts=1 also lists goals that failed the quality gates, for review (never linked from the app)
+ const [drafts,setDrafts]=useState(false);useEffect(()=>{setDrafts(new URLSearchParams(window.location.search).get('drafts')==='1')},[]);
+ const goals=useMemo(()=>replaysFor(club,{drafts}),[club,drafts]);
  const [id,setId]=useState<string|null>(null);
  const goal=goals.find(g=>g.match.providerMatchId+g.id===id)??goals[0]??null;
  const [u,setU]=useState(0),[playing,setPlaying]=useState(true),[angle,setAngle]=useState(0);
@@ -88,7 +90,7 @@ export function GoalReplay3D({club}:{club:string}){
  if(!goals.length)return <div className="or-empty gr-empty"><h2>{t('No goal replays for this opponent yet')}</h2><p>{t('Goal replays are drawn by hand from official highlight videos, one match at a time.')}</p></div>;
  const forGoals=goals.filter(g=>g.forClub),against=goals.filter(g=>!g.forClub);
  const item=(g:ClubReplay)=><button type="button" key={g.match.providerMatchId+g.id} aria-pressed={g===goal} onClick={()=>setId(g.match.providerMatchId+g.id)}>
-  <b>{g.minute}′</b><span><strong>#{g.scorer} · {g.score}</strong><small>{g.forClub?t('vs {team}',{team:teamName(g.concedingTeam)}):t('by {team}',{team:teamName(g.scoringTeam)})}</small></span><i data-for={g.forClub||undefined}>{g.forClub?t('Scored'):t('Conceded')}</i></button>;
+  <b>{g.minute}′</b><span><strong>#{g.scorer} · {g.score}</strong><small>{g.forClub?t('vs {team}',{team:teamName(g.concedingTeam)}):t('by {team}',{team:teamName(g.scoringTeam)})}</small></span><i data-for={g.forClub||undefined}>{g.status==='draft'?t('Draft'):g.forClub?t('Scored'):t('Conceded')}</i></button>;
  const stepTo=(v:number)=>{setPlaying(false);setU(Math.max(0,Math.min(end,v)))};
  const m=goal!.match;
  return <div className="gr">
@@ -119,7 +121,7 @@ export function GoalReplay3D({club}:{club:string}){
     <div><dt>{t('Pattern')}</dt><dd>{goal!.tags.map(x=>t(x)).join(' · ')}</dd></div>
     {goal!.measurements?.passDistanceM!=null&&<div><dt>{t('Final pass · shot distance')}</dt><dd>{t('{a} m · {b} m',{a:goal!.measurements.passDistanceM,b:goal!.measurements.shotDistanceM??'—'})}</dd></div>}
     {goal!.measurements?.defendersBetweenBallAndGoalAtShot!=null&&<div><dt>{t('In the shooting lane at the shot (incl. keeper)')}</dt><dd>{goal!.measurements.defendersBetweenBallAndGoalAtShot}</dd></div>}</dl>
-   <p className="gr-src">{goal!.method==='measured'&&goal!.confidence==='low'?t('Measured from the official highlight video ({from}–{to}), low confidence: few pitch lines were visible in several frames, so positions may be off by several metres.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)}):goal!.method==='measured'?t('Measured from the official highlight video ({from}–{to}): pitch lines fitted in every frame, positions about ±1 m in the box, ±2 m further out. Players who leave the shot keep their last measured position.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)}):t('Approximate reconstruction from the official highlight video ({from}–{to}). Positions are estimates; only players visible in the video are shown.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)})}
+   <p className="gr-src">{goal!.status==='draft'?<><b>{t('Draft')}:</b> {locale==='th'?goal!.draftReasonTh:goal!.draftReason} </>:null}{goal!.method==='measured'&&goal!.confidence==='low'?t('Measured from the official highlight video ({from}–{to}), low confidence: few pitch lines were visible in several frames, so positions may be off by several metres.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)}):goal!.method==='measured'?t('Measured from the official highlight video ({from}–{to}): pitch lines fitted in every frame, positions about ±1 m in the box, ±2 m further out. Between two measurements a player out of shot moves in a straight line.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)}):t('Approximate reconstruction from the official highlight video ({from}–{to}). Positions are estimates; only players visible in the video are shown.',{from:videoTime(goal!.videoFrom),to:videoTime(goal!.videoTo)})}
     {' '}<a href={`${m.source.url}&t=${goal!.videoFrom}s`} target="_blank" rel="noreferrer">{t('Watch the clip')}<ExternalLink size={11}/></a></p>
   </aside>
  </div>;

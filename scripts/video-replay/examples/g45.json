@@ -860,5 +860,8 @@
    }
   ],
   "video": "https://www.youtube.com/watch?v=uGnkbfKwB8A"
- }
+ },
+ "status": "draft",
+ "draftReason": "Measured with toolkit v2: 16 players including people outside the move, the ball held still at the start and placed by estimate in the goal. Being re-measured with toolkit v3.",
+ "draftReasonTh": "วัดด้วยเครื่องมือ v2: มีผู้เล่น 16 คนรวมคนที่ไม่เกี่ยวกับจังหวะ บอลค้างนิ่งช่วงต้น และจุดบอลเข้าประตูเป็นการประมาณ กำลังวัดใหม่ด้วยเครื่องมือ v3"
 }
