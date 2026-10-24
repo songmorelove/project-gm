@@ -21,8 +21,13 @@ GK3();'gk3 ${version} '+(localStorage.getItem('gk3:version')==='${version}'?'sto
 `;
 mkdirSync(new URL('dist/',here),{recursive:true});writeFileSync(new URL('dist/gk3.js',here),out);
 // dist/gk3.min.js: the same, minified (terser, when installed: npm i -g terser) — this is the one to paste
-let min=null;try{const {createRequire}=await import('node:module');const {minify}=createRequire(import.meta.url)('terser');
- const m=await minify(out,{compress:{passes:2},mangle:false,format:{comments:false,preamble:'// gk3 '+version}});min=m.code;writeFileSync(new URL('dist/gk3.min.js',here),min)}catch(e){min=null}
+// names declared at the top of the module stay unmangled (a patch refers to them by name); everything inside a
+// function is mangled as usual
+let min=null;try{const {createRequire}=await import('node:module');const req=createRequire(import.meta.url),{minify}=req('terser'),acorn=req('acorn');
+ const ast=acorn.parse(out,{ecmaVersion:'latest',allowAwaitOutsideFunction:true}),keep=new Set(['GK3','GK','_']);
+ const fn=ast.body.find(n=>n.type==='FunctionDeclaration'&&n.id.name==='GK3'),iife=fn.body.body[0].expression.callee.body.body;
+ for(const st of iife){if(st.type==='FunctionDeclaration')keep.add(st.id.name);if(st.type==='VariableDeclaration')for(const d of st.declarations)if(d.id.type==='Identifier')keep.add(d.id.name)}
+ const m=await minify(out,{compress:{passes:2},mangle:{reserved:[...keep]},format:{comments:false,preamble:'// gk3 '+version}});min=m.code;writeFileSync(new URL('dist/gk3.min.js',here),min)}catch(e){min=null}
 console.log(JSON.stringify({version,bytes:out.length,min:min?min.length:'terser not installed'}));
 
 // --patch: the named functions of page.js (function NAME / async function NAME / GK.NAME=), minified, wrapped so they
