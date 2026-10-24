@@ -1,0 +1,330 @@
+{
+ "file": "thaileague-226-37711.json",
+ "goalId": "g90-3",
+ "minute": "90+3",
+ "team": "home",
+ "scorer": 9,
+ "score": "4-2",
+ "attacksTowards": "left",
+ "roles": {
+  "A9": {
+   "side": "attack",
+   "no": 9
+  },
+  "gk": {
+   "side": "defend",
+   "no": null,
+   "gk": true
+  },
+  "Ag": {
+   "side": "attack",
+   "no": null
+  },
+  "Db": {
+   "side": "defend",
+   "no": null
+  },
+  "Dc": {
+   "side": "defend",
+   "no": null
+  }
+ },
+ "export": {
+  "camera": {
+   "cameras": [
+    [
+     45.39,
+     73.28,
+     5.7
+    ],
+    [
+     16.06,
+     77.01,
+     6.76
+    ],
+    [
+     52.82,
+     78,
+     7.15
+    ]
+   ],
+   "K": 0,
+   "frames": {
+    "194.4": {
+     "ci": 0,
+     "q": [
+      -0.45358,
+      0.11352,
+      2240.21671,
+      0.00154
+     ]
+    },
+    "195.3": {
+     "ci": 0,
+     "q": [
+      -0.52486,
+      0.11247,
+      2471.04633,
+      -0.00513
+     ]
+    },
+    "196.5": {
+     "ci": 0,
+     "q": [
+      -0.58251,
+      0.11157,
+      2934.29168,
+      -0.00726
+     ]
+    },
+    "196.8": {
+     "ci": 0,
+     "q": [
+      -0.5998,
+      0.11076,
+      3035.13156,
+      -0.00082
+     ]
+    },
+    "197.1": {
+     "ci": 0,
+     "q": [
+      -0.62518,
+      0.11049,
+      3097.06251,
+      -0.00257
+     ]
+    }
+   }
+  },
+  "records": {
+   "194.4": {
+    "players": {
+     "A9": [
+      16.5,
+      25.99
+     ],
+     "gk": [
+      1.45,
+      25.03
+     ],
+     "Ag": [
+      12.31,
+      29.17
+     ],
+     "Db": [
+      16.96,
+      34.97
+     ],
+     "Dc": [
+      20.1,
+      24.17
+     ]
+    },
+    "ball": [
+     16.28,
+     28.94
+    ]
+   },
+   "195.3": {
+    "players": {
+     "A9": [
+      8.48,
+      25.09
+     ],
+     "gk": [
+      2.22,
+      25.25
+     ],
+     "Ag": [
+      8.3,
+      33.13
+     ],
+     "Db": [
+      11.15,
+      32.77
+     ],
+     "Dc": [
+      14.18,
+      22.19
+     ]
+    },
+    "ball": [
+     6.19,
+     25.38
+    ]
+   },
+   "196.5": {
+    "players": {
+     "A9": [
+      9.82,
+      34.74
+     ],
+     "gk": [
+      10.29,
+      34.1
+     ],
+     "Ag": [
+      7.82,
+      40.18
+     ],
+     "Db": [
+      11.88,
+      40.14
+     ],
+     "Dc": [
+      14.58,
+      29.57
+     ]
+    },
+    "ball": [
+     9.3,
+     35.0
+    ]
+   },
+   "196.8": {
+    "players": {
+     "A9": [
+      8.31,
+      35.13
+     ],
+     "gk": [
+      9.95,
+      34.03
+     ],
+     "Ag": [
+      7.81,
+      41.44
+     ],
+     "Db": [
+      11.31,
+      40.93
+     ],
+     "Dc": [
+      16.05,
+      32.52
+     ]
+    },
+    "ball": [
+     7.9,
+     35.4
+    ]
+   },
+   "197.1": {
+    "players": {
+     "A9": [
+      7.82,
+      36.03
+     ],
+     "gk": [
+      9.78,
+      33.72
+     ],
+     "Ag": [
+      5.73,
+      40.18
+     ],
+     "Db": [
+      9.75,
+      40.22
+     ]
+    },
+    "ball": [
+     7.3,
+     35.9
+    ]
+   }
+  },
+  "quality": {
+   "194.4": {
+    "rms": 4.35,
+    "lines": 6,
+    "grade": "B"
+   },
+   "195.3": {
+    "rms": 2.95,
+    "lines": 7,
+    "grade": "A"
+   },
+   "196.5": {
+    "rms": 3.98,
+    "lines": 8,
+    "grade": "B"
+   },
+   "196.8": {
+    "rms": 3.5,
+    "lines": 7,
+    "grade": "B"
+   },
+   "197.1": {
+    "rms": 4.44,
+    "lines": 7,
+    "grade": "B"
+   }
+  },
+  "tracks": [
+   {
+    "name": "A9",
+    "kit": "#888888",
+    "side": "attack",
+    "gk": false
+   },
+   {
+    "name": "gk",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": true
+   },
+   {
+    "name": "Ag",
+    "kit": "#888888",
+    "side": "attack",
+    "gk": false
+   },
+   {
+    "name": "Db",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": false
+   },
+   {
+    "name": "Dc",
+    "kit": "#888888",
+    "side": "defend",
+    "gk": false
+   }
+  ],
+  "video": "https://www.youtube.com/watch?v=uGnkbfKwB8A",
+  "toolkit": "3.2.0",
+  "touches": [
+   {
+    "t": 194.6,
+    "who": "A9",
+    "air": false,
+    "head": false
+   },
+   {
+    "t": 197.25,
+    "who": "A9",
+    "air": false,
+    "head": false
+   }
+  ]
+ },
+ "goalLine": [
+  0,
+  34.0
+ ],
+ "goalLineAt": 197.45,
+ "shotAt": 197.1,
+ "videoFrom": 194.4,
+ "videoTo": 197.5,
+ "summary": "Measured from the live wide shot (3:14.4–3:17.5). The attack starts straight from the restart after Kasetsart's 90+2′ goal (3:10), but until 3:14 the picture shows too few pitch lines to fit the camera, so that part is not measured. #9 runs onto the ball on the far side of the penalty area about 16 m out (3:14.6) and carries it towards goal; the Kasetsart keeper comes out to meet him. #9 takes the ball across and round the keeper (3:16.5–3:17.1), with a teammate level with him on the near side, and rolls it into the empty net from about 6 m (3:17.25, in at about 3:17.45). The broadcast replays it from 3:24. This end is far from the camera and seen at a shallow angle, so positions here are good to about ±3 m; players were placed by hand on four frames.",
+ "summaryTh": "วัดจากภาพสดมุมกว้าง (3:14.4–3:17.5) จังหวะเริ่มทันทีหลังเขี่ยเริ่มเกมต่อจากประตู 90+2′ ของเกษตรศาสตร์ (3:10) แต่ก่อน 3:14 ภาพมีเส้นสนามน้อยเกินไปจะคำนวณกล้องได้ จึงไม่ได้วัดช่วงนั้น #9 วิ่งรับบอลที่ฝั่งไกลของกรอบเขตโทษห่างประตูราว 16 ม. (3:14.6) แล้วพาบอลเข้าหาประตู ผู้รักษาประตูเกษตรศาสตร์ออกมาสกัด #9 พาบอลตัดข้ามผ่านผู้รักษาประตูไป (3:16.5–3:17.1) โดยมีเพื่อนร่วมทีมวิ่งคู่มาทางฝั่งใกล้ แล้วแตะเข้าประตูที่ว่างจากราว 6 ม. (3:17.25 บอลเข้าราว 3:17.45) การถ่ายทอดฉายซ้ำตั้งแต่ 3:24 ฝั่งนี้อยู่ไกลกล้องและมองเป็นมุมแบน ตำแหน่งจึงคลาดได้ราว ±3 ม. ผู้เล่นวางตำแหน่งด้วยมือใน 4 เฟรม",
+ "tags": [
+  "through run",
+  "round the keeper",
+  "empty net"
+ ],
+ "confidence": "medium"
+}

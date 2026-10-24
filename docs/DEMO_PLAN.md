@@ -333,6 +333,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (late) — **90+3′ re-measured with v3.2: #9 round the keeper.** Live wide shot 3:14.4–3:17.45: straight from
+  the restart after 90+2′, #9 runs onto the ball on the far side of the box, takes it round the keeper who has come
+  out, and rolls it into the empty net from about 6 m. The restart-to-box part (3:10–3:14) has too few lines for a
+  camera fit. This end is far from the camera at a shallow angle (±3 m), so four hand-placed frames only. Lesson: the
+  check sheet's "close-ups" were crops around a single named man, not cuts; a pixel or two here moves a man metres.
 - 25 Oct (late) — **90+2′ re-measured with v3.2: a corner and a diving header.** Live wide shot 2:47.7–2:49.5:
   Kasetsart's corner from the near-side flag (≈2:47.85), whipped to the near side of the six-yard box, #4 dives to head
   it in from about 6 m (2:48.85) with the Tero keeper coming out. The far corner is where the camera fit is weakest

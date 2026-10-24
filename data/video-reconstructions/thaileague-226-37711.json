@@ -4381,316 +4381,316 @@
    "team": "home",
    "scorer": 9,
    "score": "4-2",
-   "videoFrom": 194,
-   "videoTo": 215,
-   "summary": "Kasetsart are caught high. #9 runs onto a ball in behind from the centre circle, goes one-on-one and slots past the keeper.",
-   "summaryTh": "เกษตรศาสตร์ดันสูง #9 วิ่งรับบอลทะลุช่องจากแถววงกลางกลางสนาม หลุดเดี่ยวแล้วปั้นผ่านผู้รักษาประตู",
+   "videoFrom": 194.4,
+   "videoTo": 197.5,
+   "method": "measured",
+   "confidence": "medium",
+   "summary": "Measured from the live wide shot (3:14.4–3:17.5). The attack starts straight from the restart after Kasetsart's 90+2′ goal (3:10), but until 3:14 the picture shows too few pitch lines to fit the camera, so that part is not measured. #9 runs onto the ball on the far side of the penalty area about 16 m out (3:14.6) and carries it towards goal; the Kasetsart keeper comes out to meet him. #9 takes the ball across and round the keeper (3:16.5–3:17.1), with a teammate level with him on the near side, and rolls it into the empty net from about 6 m (3:17.25, in at about 3:17.45). The broadcast replays it from 3:24. This end is far from the camera and seen at a shallow angle, so positions here are good to about ±3 m; players were placed by hand on four frames.",
+   "summaryTh": "วัดจากภาพสดมุมกว้าง (3:14.4–3:17.5) จังหวะเริ่มทันทีหลังเขี่ยเริ่มเกมต่อจากประตู 90+2′ ของเกษตรศาสตร์ (3:10) แต่ก่อน 3:14 ภาพมีเส้นสนามน้อยเกินไปจะคำนวณกล้องได้ จึงไม่ได้วัดช่วงนั้น #9 วิ่งรับบอลที่ฝั่งไกลของกรอบเขตโทษห่างประตูราว 16 ม. (3:14.6) แล้วพาบอลเข้าหาประตู ผู้รักษาประตูเกษตรศาสตร์ออกมาสกัด #9 พาบอลตัดข้ามผ่านผู้รักษาประตูไป (3:16.5–3:17.1) โดยมีเพื่อนร่วมทีมวิ่งคู่มาทางฝั่งใกล้ แล้วแตะเข้าประตูที่ว่างจากราว 6 ม. (3:17.25 บอลเข้าราว 3:17.45) การถ่ายทอดฉายซ้ำตั้งแต่ 3:24 ฝั่งนี้อยู่ไกลกล้องและมองเป็นมุมแบน ตำแหน่งจึงคลาดได้ราว ±3 ม. ผู้เล่นวางตำแหน่งด้วยมือใน 4 เฟรม",
    "tags": [
-    "ball in behind",
-    "high line",
-    "one-on-one"
+    "through run",
+    "round the keeper",
+    "empty net"
    ],
+   "keys": {
+    "shotAt": 197.1
+   },
+   "measurements": {
+    "shotDistanceM": 8,
+    "shotFrom": [
+     97.7,
+     32.1
+    ],
+    "defendersBetweenBallAndGoalAtShot": 0,
+    "goalLineY": 34,
+    "quality": {
+     "frames": 5,
+     "calibrated": 5,
+     "grades": "BABBB",
+     "rmsMedianPx": 3.98,
+     "confidence": "medium"
+    },
+    "accuracy": "Low confidence: few pitch lines were visible in several frames, so positions may be off by several metres. Treat as a sketch.",
+    "camera": {
+     "positions": [
+      [
+       45.39,
+       73.28,
+       5.7
+      ],
+      [
+       16.06,
+       77.01,
+       6.76
+      ],
+      [
+       52.82,
+       78,
+       7.15
+      ]
+     ],
+     "frames": 5
+    }
+   },
    "frames": [
     {
      "t": 0,
+     "video": 194.4,
      "ball": [
-      50,
-      36
+      88.7,
+      39.1
      ],
      "attack": [
       {
-       "id": "a13",
-       "no": null,
-       "x": 50,
-       "y": 36
-      },
-      {
        "id": "a9",
        "no": 9,
-       "x": 56,
-       "y": 28
+       "x": 88.5,
+       "y": 42
       },
       {
-       "id": "a70",
+       "id": "aAg",
        "no": null,
-       "x": 58,
-       "y": 44
+       "x": 92.7,
+       "y": 38.8
       }
      ],
      "defend": [
       {
-       "id": "d1",
+       "id": "dgk",
        "no": null,
-       "x": 98,
-       "y": 34,
+       "x": 103.5,
+       "y": 43,
        "gk": true
       },
       {
-       "id": "d26",
-       "no": 26,
-       "x": 62,
-       "y": 30
+       "id": "dDb",
+       "no": null,
+       "x": 88,
+       "y": 33
       },
       {
-       "id": "d28",
+       "id": "dDc",
        "no": null,
-       "x": 60,
-       "y": 40
-      },
-      {
-       "id": "d4",
-       "no": null,
-       "x": 58,
-       "y": 22
-      },
-      {
-       "id": "d16",
-       "no": null,
-       "x": 52,
-       "y": 48
+       "x": 84.9,
+       "y": 43.8
       }
      ]
     },
     {
      "t": 1,
+     "video": 195.3,
      "ball": [
-      70,
-      30
+      98.8,
+      42.6
      ],
      "attack": [
       {
-       "id": "a13",
-       "no": null,
-       "x": 56,
-       "y": 38
-      },
-      {
        "id": "a9",
        "no": 9,
-       "x": 70,
-       "y": 30
+       "x": 96.5,
+       "y": 42.9
       },
       {
-       "id": "a70",
+       "id": "aAg",
        "no": null,
-       "x": 66,
-       "y": 44
+       "x": 96.7,
+       "y": 34.9
       }
      ],
      "defend": [
       {
-       "id": "d1",
+       "id": "dgk",
        "no": null,
-       "x": 97,
-       "y": 34,
+       "x": 102.8,
+       "y": 42.8,
        "gk": true
       },
       {
-       "id": "d26",
-       "no": 26,
-       "x": 70,
-       "y": 32
+       "id": "dDb",
+       "no": null,
+       "x": 93.8,
+       "y": 35.2
       },
       {
-       "id": "d28",
+       "id": "dDc",
        "no": null,
-       "x": 68,
-       "y": 40
-      },
-      {
-       "id": "d4",
-       "no": null,
-       "x": 66,
-       "y": 24
-      },
-      {
-       "id": "d16",
-       "no": null,
-       "x": 60,
-       "y": 46
+       "x": 90.8,
+       "y": 45.8
       }
      ]
     },
     {
      "t": 2,
+     "video": 196.5,
      "ball": [
-      86,
-      32
+      95.7,
+      33
      ],
      "attack": [
       {
-       "id": "a13",
-       "no": null,
-       "x": 62,
-       "y": 38
-      },
-      {
        "id": "a9",
        "no": 9,
-       "x": 86,
-       "y": 32
+       "x": 95.2,
+       "y": 33.3
       },
       {
-       "id": "a70",
+       "id": "aAg",
        "no": null,
-       "x": 76,
-       "y": 42
+       "x": 97.2,
+       "y": 27.8
       }
      ],
      "defend": [
       {
-       "id": "d1",
+       "id": "dgk",
        "no": null,
-       "x": 96,
-       "y": 34,
+       "x": 94.7,
+       "y": 33.9,
        "gk": true
       },
       {
-       "id": "d26",
-       "no": 26,
-       "x": 82,
-       "y": 33
+       "id": "dDb",
+       "no": null,
+       "x": 93.1,
+       "y": 27.9
       },
       {
-       "id": "d28",
+       "id": "dDc",
        "no": null,
-       "x": 80,
-       "y": 38
-      },
-      {
-       "id": "d4",
-       "no": null,
-       "x": 76,
-       "y": 26
-      },
-      {
-       "id": "d16",
-       "no": null,
-       "x": 70,
-       "y": 44
+       "x": 90.4,
+       "y": 38.4
       }
      ]
     },
     {
      "t": 3,
+     "video": 196.8,
      "ball": [
-      96,
-      33
+      97.1,
+      32.6
      ],
      "attack": [
       {
-       "id": "a13",
-       "no": null,
-       "x": 66,
-       "y": 38
-      },
-      {
        "id": "a9",
        "no": 9,
-       "x": 96,
-       "y": 33
+       "x": 96.7,
+       "y": 32.9
       },
       {
-       "id": "a70",
+       "id": "aAg",
        "no": null,
-       "x": 84,
-       "y": 40
+       "x": 97.2,
+       "y": 26.6
       }
      ],
      "defend": [
       {
-       "id": "d1",
+       "id": "dgk",
        "no": null,
-       "x": 99,
+       "x": 95,
        "y": 34,
        "gk": true
       },
       {
-       "id": "d26",
-       "no": 26,
-       "x": 92,
-       "y": 34
+       "id": "dDb",
+       "no": null,
+       "x": 93.7,
+       "y": 27.1
       },
       {
-       "id": "d28",
+       "id": "dDc",
        "no": null,
-       "x": 90,
-       "y": 37
-      },
-      {
-       "id": "d4",
-       "no": null,
-       "x": 84,
-       "y": 28
-      },
-      {
-       "id": "d16",
-       "no": null,
-       "x": 78,
-       "y": 42
+       "x": 89,
+       "y": 35.5
       }
      ]
     },
     {
      "t": 4,
+     "video": 197.1,
      "ball": [
-      105,
-      31
+      97.7,
+      32.1
      ],
-     "shot": true,
      "attack": [
-      {
-       "id": "a13",
-       "no": null,
-       "x": 68,
-       "y": 38
-      },
       {
        "id": "a9",
        "no": 9,
-       "x": 99,
-       "y": 33
+       "x": 97.2,
+       "y": 32
       },
       {
-       "id": "a70",
+       "id": "aAg",
        "no": null,
-       "x": 88,
-       "y": 39
+       "x": 99.3,
+       "y": 27.8
       }
      ],
      "defend": [
       {
-       "id": "d1",
+       "id": "dgk",
        "no": null,
-       "x": 101,
-       "y": 36,
+       "x": 95.2,
+       "y": 34.3,
        "gk": true
       },
       {
-       "id": "d26",
-       "no": 26,
-       "x": 96,
-       "y": 34
+       "id": "dDb",
+       "no": null,
+       "x": 95.3,
+       "y": 27.8
       },
       {
-       "id": "d28",
+       "id": "dDc",
        "no": null,
-       "x": 94,
-       "y": 36
-      },
-      {
-       "id": "d4",
-       "no": null,
-       "x": 88,
-       "y": 29
-      },
-      {
-       "id": "d16",
-       "no": null,
-       "x": 82,
-       "y": 41
+       "x": 89,
+       "y": 35.5
       }
      ]
+    },
+    {
+     "t": 5,
+     "video": 197.45,
+     "ball": [
+      105,
+      34
+     ],
+     "attack": [
+      {
+       "id": "a9",
+       "no": 9,
+       "x": 97.2,
+       "y": 32
+      },
+      {
+       "id": "aAg",
+       "no": null,
+       "x": 99.3,
+       "y": 27.8
+      }
+     ],
+     "defend": [
+      {
+       "id": "dgk",
+       "no": null,
+       "x": 95.2,
+       "y": 34.3,
+       "gk": true
+      },
+      {
+       "id": "dDb",
+       "no": null,
+       "x": 95.3,
+       "y": 27.8
+      },
+      {
+       "id": "dDc",
+       "no": null,
+       "x": 89,
+       "y": 35.5
+      }
+     ],
+     "shot": true
     }
    ]
   },
