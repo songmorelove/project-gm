@@ -86,6 +86,8 @@ addEventListener('message',async e=>{if(!ALLOWED.includes(e.origin))return;paren
  if(m.type==='ping')return post({type:status==='ready'?'ready':'status',status,ep,inputType});
  if(m.type==='detect'){if(status!=='ready')return post({type:'det',id:m.id,error:'not ready: '+status});
   try{const r=await detect(m);log(`ready · ${ep} · last ${r.people.length} people in ${r.ms} ms`);post(r)}catch(err){post({type:'det',id:m.id,error:String(err.message||err)})}}});
+// tell the embedding page this frame is alive (no data, only that it loaded)
+try{if(parent!==window)parent.postMessage({type:'hello'},'*')}catch{}
 load().catch(err=>{status='error: '+err.message;log(status);post({type:'status',status})});
 })();
 </script>
