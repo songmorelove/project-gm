@@ -401,14 +401,21 @@ export function linkTracklets(tracklets,{maxGap=1.5,reach=1.2,speed=8,vWin=0.35,
  *  every candidate taken earns `node` (negative cost), a jump costs its speed / vmax, and frames without a candidate on
  *  the path cost `skip` each (up to maxSkip in a row). cands {t:[[x,y,q]]} (q ≥ 0 a quality penalty, 0 = best).
  *  Returns {t:[x,y]} for the frames the path uses. */
-export function ballTrack(cands,{vmax=35,skip=0.3,maxSkip=8,node=-1,qw=0.5,still=0.6,stillShare=0.4}={}){const ts=Object.keys(cands).map(Number).sort((a,b)=>a-b),N=[];
+export function ballTrack(cands,{vmax=35,skip=0.3,maxSkip=8,node=-1,qw=0.5,still=0.6,stillShare=0.4,segments=0,minGain=2,score=false}={}){const ts=Object.keys(cands).map(Number).sort((a,b)=>a-b),N=[];
  // something white that stays put through much of the clip (a spare ball, a sign, a line mark) is not the match ball
  const isStill=(c)=>ts.filter(t=>(cands[t]||[]).some(o=>Math.hypot(o[0]-c[0],o[1]-c[1])<still)).length>=stillShare*ts.length;
  ts.forEach((t,i)=>(cands[t]||[]).forEach(c=>{if(!isStill(c))N.push({t,i,x:c[0],y:c[1],q:c[2]||0})}));
  const best=N.map(n=>({c:node+qw*n.q,prev:-1}));
  for(let a=0;a<N.length;a++)for(let b=0;b<a;b++){const A=N[a],B=N[b];const di=A.i-B.i;if(di<=0||di>maxSkip+1)continue;const dt=A.t-B.t,v=Math.hypot(A.x-B.x,A.y-B.y)/dt;if(v>vmax)continue;
   const c=best[b].c+v/vmax+skip*(di-1)+node+qw*A.q;if(c<best[a].c){best[a].c=c;best[a].prev=b}}
- let end=-1;best.forEach((b,i)=>{if(end<0||b.c<best[end].c)end=i});const out={};for(let i=end;i>=0;i=best[i].prev)out[N[i].t]=[N[i].x,N[i].y];return out}
+ let end=-1;best.forEach((b,i)=>{if(end<0||b.c<best[end].c)end=i});const out={};for(let i=end;i>=0;i=best[i].prev)out[N[i].t]=[N[i].x,N[i].y];
+ // more pieces: the times the path leaves out (before or after it, or a long gap inside) get their own cheapest path
+ // when it is worth at least minGain (about three sure sightings)
+ if(segments>0){const got=Object.keys(out).map(Number).sort((a,b)=>a-b);if(!got.length)return out;const rest={};
+  for(const t of ts){const near=got.some(u=>Math.abs(u-t)<0.55);if(!near)rest[t]=cands[t]}
+  if(Object.keys(rest).length>=3){const more=ballTrack(rest,{vmax,skip,maxSkip,node,qw,still,stillShare:stillShare*ts.length/Object.keys(rest).length,segments:segments-1,minGain,score:true});
+   if(more.__cost<=-minGain){delete more.__cost;Object.assign(out,more)}}}
+ if(score)out.__cost=end>=0?best[end].c:0;return out}
 
 /** A short track living inside a longer one's gaps, close to where the longer one would be, is the same man (the
  *  longer track lost him, the short one picked him up): its points fill the longer track's gaps. Kits must not differ. */

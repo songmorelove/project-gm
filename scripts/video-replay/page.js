@@ -548,7 +548,12 @@ GK.ballScan=async()=>{const left=budget(38000),ts=ftimes().filter(t=>!S.bcand?.[
  save();return {did:n,left:ts.length-n}};
 GK.ball4=(o={})=>{const gk=S.tracks?.gk||{},on=c=>c[0]>-0.5&&c[0]<105.5&&c[1]>-0.5&&c[1]<68.5;
  // candidates off the pitch (boards, the net) or on the keeper (gloves, socks) are not the ball
- const C=Object.fromEntries(Object.entries(S.bcand||{}).map(([t,L])=>[t,L.filter(c=>on(c)&&!(gk[t]&&Math.hypot(c[0]-gk[t][0],c[1]-gk[t][1])<1))]));
+ // …nor on a man's own feet (white boots and socks: within 0.35 m of his point), nor on a referee (flag, socks)
+ const refs=(S.people||[]).filter(k=>k.kit==='ref'),feet=(t,c)=>Object.values(S.tracks||{}).some(tr=>tr[t]&&Math.hypot(c[0]-tr[t][0],c[1]-tr[t][1])<0.35)||refs.some(k=>k.pts[t]&&Math.hypot(c[0]-k.pts[t][0],c[1]-k.pts[t][1])<1);
+ const C=Object.fromEntries(Object.entries(S.bcand||{}).map(([t,L])=>[t,L.filter(c=>on(c)&&!(gk[t]&&Math.hypot(c[0]-gk[t][0],c[1]-gk[t][1])<1)&&!feet(+t,c))]));
+ // a blob far from every player (> farM m) is more likely a sign, a flag or a line mark than the ball: it costs more
+ const nearM=(t,c)=>Math.min(99,...Object.values(S.tracks||{}).filter(tr=>tr[t]).map(tr=>Math.hypot(c[0]-tr[t][0],c[1]-tr[t][1])));
+ for(const [t,L] of Object.entries(C))C[t]=L.map(c=>nearM(+t,c)>(o.farM??4)?[c[0],c[1],(c[2]||0)+(o.farQ??0)]:c);
  const path=ballTrack(C,o),ks=Object.keys(path).map(Number).sort((a,b)=>a-b);S.ball4={};
  // between two sightings: if one man is within 2 m of the ball at both ends he carries it (ball keeps its offset to
  // him, blended across the gap), else a straight line; gaps over 1.5 s stay empty
