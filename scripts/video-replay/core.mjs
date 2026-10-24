@@ -87,7 +87,11 @@ export function solveCameraPosition(frames,C0,{W=1920,H=1080,K=0}={}){const n=fr
 export const plausible=q=>q[2]>FIT.zoom[0]&&q[2]<FIT.zoom[1]&&q[1]>FIT.tilt[0]&&q[1]<FIT.tilt[1]&&Math.abs(q[3])<FIT.roll;
 
 // ---- tracking the chosen players ---------------------------------------------------------------------------------
-export const TRACK={maxSpeed:9.5,noise:0.8,missWiden:1.5,unknownKit:1,unknownGate:2};
+export const TRACK={maxSpeed:9.5,noise:0.8,missWiden:1.5,unknownKit:1,unknownGate:2,look:1.5,lookMax:1.3,lookAfterMiss:0.9};
+const histL1=(a,b)=>a.reduce((s,v,i)=>s+Math.abs(v-(b[i]||0)),0);
+// each man is also matched on his own look: his shirt histogram against the shape's, 1.5 m of cost per unit of
+// difference (0 same … 2 nothing in common), so a red defender beside a blue forward does not take his track;
+// a shape that looks clearly unlike him is never his, and after a miss (where the search widens) only a close look
 // a man whose shirt reads as neither team (in front of a hoarding of his own colour…) is matched only close to
 // where his track is heading, at a 1 m cost against one that reads as his team
 /** Follow the chosen players (the cast) through the frames, in pitch metres — so a cut between two cameras does not
@@ -97,22 +101,32 @@ export const TRACK={maxSpeed:9.5,noise:0.8,missWiden:1.5,unknownKit:1,unknownGat
  *  closest pair first), so two players crossing do not both take the same detection.
  *  cast: {name:{t, P:[x,y], kit}}  det: {t:[{P:[x,y], kit, px?}]}  times: sorted
  *  @returns {name:{t:[x,y]|null}} plus .misses {name:count} */
-export function trackCast(cast,det,times){const out={},misses={};for(const n of Object.keys(cast)){out[n]={};misses[n]=0}
- const near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
- const sweep=dir=>{const st={};for(const [n,c] of Object.entries(cast)){st[n]={P:c.P,t:c.t,v:[0,0],miss:0}}
-  const order=dir>0?times:[...times].reverse();
-  for(const t of order){const live=Object.keys(cast).filter(n=>(dir>0?t>cast[n].t:t<cast[n].t));
-   for(const n of Object.keys(cast))if(t===cast[n].t)out[n][t]=cast[n].P;
-   if(!live.length)continue;const D=(det[t]||[]).map((d,i)=>({...d,i})),pairs=[];
+export function trackCast(cast,det,times){const names=Object.keys(cast),near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+ // a man may be named on several frames (keys): each sweep restarts from every key it passes, and between two keys
+ // the sweep that left the nearer key wins
+ const keys=Object.fromEntries(names.map(n=>[n,(cast[n].keys||[{t:cast[n].t,P:cast[n].P}]).slice().sort((a,b)=>a.t-b.t)]));
+ const keyAt=(n,t)=>keys[n].find(k=>Math.abs(k.t-t)<1e-6);
+ const sweep=dir=>{const res={},st={};for(const n of names)res[n]={};
+  for(const t of dir>0?times:[...times].reverse()){
+   for(const n of names){const k=keyAt(n,t);if(k){st[n]={P:k.P,t,v:[0,0],miss:0};res[n][t]=k.P}}
+   const live=names.filter(n=>st[n]&&st[n].t!==t&&!keyAt(n,t));if(!live.length)continue;
+   const D=(det[t]||[]).map((d,i)=>({...d,i})),pairs=[];
    for(const n of live){const s=st[n],dt=Math.abs(t-s.t),pred=[s.P[0]+s.v[0]*(t-s.t),s.P[1]+s.v[1]*(t-s.t)];
     const gate=TRACK.maxSpeed*dt+2*TRACK.noise+s.miss*TRACK.missWiden;
-    for(const d of D){if(cast[n].kit&&d.kit&&d.kit!==cast[n].kit)continue;const e=near(pred,d.P);if(e<=gate&&near(s.P,d.P)<=gate&&(d.kit||e<=TRACK.unknownGate))pairs.push({n,d,e:e+(d.kit?0:TRACK.unknownKit)})}}
+    for(const d of D){if(cast[n].kit&&d.kit&&d.kit!==cast[n].kit)continue;const e=near(pred,d.P);if(e<=gate&&near(s.P,d.P)<=gate&&(d.kit||e<=TRACK.unknownGate)){const lk=cast[n].f&&d.f?histL1(cast[n].f,d.f):0;if(lk>(s.miss?TRACK.lookAfterMiss:TRACK.lookMax))continue;
+     pairs.push({n,d,e:e+(d.kit?0:TRACK.unknownKit)+TRACK.look*lk})}}}
    pairs.sort((a,b)=>a.e-b.e);const usedN=new Set(),usedD=new Set();
    for(const {n,d} of pairs){if(usedN.has(n)||usedD.has(d.i))continue;usedN.add(n);usedD.add(d.i);const s=st[n],dt=t-s.t;
     const v=[(d.P[0]-s.P[0])/dt,(d.P[1]-s.P[1])/dt],sp=Math.hypot(...v),k=sp>TRACK.maxSpeed?TRACK.maxSpeed/sp:1;
-    s.v=[0.5*s.v[0]+0.5*v[0]*k,0.5*s.v[1]+0.5*v[1]*k];s.P=d.P;s.t=t;s.miss=0;out[n][t]=d.P}
-   for(const n of live)if(!usedN.has(n)){st[n].miss++;misses[n]++;out[n][t]??=null}}};
- sweep(1);sweep(-1);out.misses=misses;return out}
+    s.v=[0.5*s.v[0]+0.5*v[0]*k,0.5*s.v[1]+0.5*v[1]*k];s.P=d.P;s.t=t;s.miss=0;res[n][t]=d.P}
+   for(const n of live)if(!usedN.has(n)){st[n].miss++;res[n][t]=null}}
+  return res};
+ const F=sweep(1),B=sweep(-1),out={},misses={};
+ for(const n of names){out[n]={};misses[n]=0;for(const t of times){const k=keyAt(n,t);if(k){out[n][t]=k.P;continue}
+  const before=keys[n].filter(k=>k.t<t).at(-1),after=keys[n].find(k=>k.t>t);const f=F[n][t],b=B[n][t];
+  const [p,q]=before&&(!after||t-before.t<=after.t-t)?[f,b]:[b,f],v=p||q||(p===null||q===null?null:undefined);
+  if(v===undefined)continue;out[n][t]=v;if(v===null)misses[n]++}}
+ out.misses=misses;return out}
 
 // ---- the ball ----------------------------------------------------------------------------------------------------
 export const G=9.81;

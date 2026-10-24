@@ -58,3 +58,12 @@ test('ballPath: a rolling ball goes through its ground sightings',()=>{const p=b
 test('ballOnFlight: the ray through the ball meets the flight plane at the right height',()=>{
  const pr=camera(C_TRUE,view(C_TRUE,[90,30],2400)),a=[80,10],b=[95,34],s=0.4,P=[a[0]+(b[0]-a[0])*s,a[1]+(b[1]-a[1])*s],z=3.1;
  const [u,w]=pr(P[0],P[1],z),r=ballOnFlight(pr,u,w,a,b);assert.ok(Math.abs(r.z-z)<1e-6&&Math.abs(r.s-s)<1e-9)});
+
+test('trackCast: a man named on two frames is re-anchored at the second (a wrong pick before it is not carried on)',()=>{
+ // a runs right; around 0.6–0.9 he is hidden and a team-mate c stands where a's straight-line prediction goes
+ const times=[0,0.3,0.6,0.9,1.2,1.5],A=t=>[60+6*t,30+3*t],det={};
+ for(const t of times){det[t]=[{P:[66,31],kit:'red'}];if(t<0.5||t>1)det[t].push({P:A(t),kit:'red'})}
+ const one=trackCast({a:{t:0,P:A(0),kit:'red'}},det,times);
+ const two=trackCast({a:{keys:[{t:0,P:A(0)},{t:1.5,P:A(1.5)}],kit:'red'}},det,times);
+ assert.deepEqual(two.a[1.5],A(1.5));assert.deepEqual(two.a[1.2],A(1.2));
+ assert.ok(Math.hypot(...two.a[1.2].map((v,i)=>v-A(1.2)[i]))<=Math.hypot(...(one.a[1.2]||[0,0]).map((v,i)=>v-A(1.2)[i])))});

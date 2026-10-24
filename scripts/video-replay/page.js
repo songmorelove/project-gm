@@ -12,7 +12,9 @@
 //   await GK.track()          follows the named people through the shot(s); call again while done:false
 //   await GK.ball()           draws the ball sheet (candidates numbered per frame) -> GK.ball({147.3:2, 147.6:[u,v], 148:'-'})
 //   GK.touch(t,'A9',{air,head}) who touched the ball when (the ball is at his feet then; air = the kick goes up)
-//   await GK.check(page,n)    draws names + ball back onto the video frames, n per sheet (2 to read them; gate 2)
+//   await GK.check(page,n)    draws names + ball back onto the video frames, n per sheet (gate 2)
+//   await GK.roster(page,rows) one crop per named man per frame, columns = names: a swapped man shows at once
+//   GK.swap(a,b,from,to) · GK.drop(name,from,to)   fix what the roster shows (kept across GK.track)
 //   GK.spec({...})            the spec for build-goal.mjs (one copy out of the page)
 //   GK.state()                where the goal stands and what to do next
 (()=>{
@@ -321,19 +323,31 @@ async function detect(t){if(S.det[t])return S.det[t];await _.img(t);const pr=pro
 // The people in the move. First call draws frame t with every blob numbered; second call names them:
 // GK.cast(t,{3:'A9',7:'gk',2:'Da'}) — A* attack, D* defend, gk the keeper; digits after A/D ARE the shirt number
 // (A9 = #9: only when readable or the official scorer), otherwise letters (Acr, Da, Db). Unnamed blobs are ignored from then on (referees, the bench…).
+// A name given again on another frame adds a key (the roster showed him lost there); GK.uncast(name) removes a name.
 GK.cast=async(t,names)=>{const d=await _.detect(t);
  if(!names){await _.sheet([{t,label:'cast '+t,draw:(x,P)=>{for(const b of d){const [a,c]=P(...b.px);ring(x,[a,c],10,'#ff0');tag(x,[a,c-b.h-4],String(b.n),'#ff0',26)}}}]);
   return d.map(b=>`${b.n} ${b.P?b.P.join(','):'?'}`)}
  for(const [n,name] of Object.entries(names)){const b=d.find(x=>x.n===+n);if(!b)return `no blob ${n}`;const side=name==='gk'||name[0]==='D'?'defend':'attack',no=/^[AD](\d+)$/.exec(name)?.[1];
+  const old=S.cast[name];if(old&&old.t!==t){/* named again on another frame: a key the tracker restarts from */
+   old.keys=(old.keys||[{t:old.t,P:old.P}]).filter(k=>k.t!==t).concat({t,P:b.P}).sort((a,c)=>a.t-c.t);continue}
   S.cast[name]={t,P:b.P,rgb:b.rgb,f:b.f,side,no:no?+no:null,gk:name==='gk'}}
- S.tracks={};save();return Object.entries(S.cast).map(([k,c])=>`${k} ${c.side}${c.no?' #'+c.no:''} ${c.P.join(',')}`)};
+ S.tracks={};save();return Object.entries(S.cast).map(([k,c])=>`${k} ${c.side}${c.no?' #'+c.no:''} ${c.P.join(',')}${c.keys?' keys '+c.keys.map(x=>x.t).join(','):''}`)};
+GK.uncast=name=>{delete S.cast[name];delete S.tracks[name];save();return Object.keys(S.cast)};
 // follow the cast through every calibrated frame (detections cached; resumable)
 GK.track=async()=>{const left=budget();for(const t of ftimes()){if(!left()){save();return {done:false,detected:Object.keys(S.det).length}}await _.detect(t)}
- const det={};for(const t of ftimes())det[t]=S.det[t].filter(b=>b.P).map(b=>({P:b.P,kit:b.wr>0.4?null:_.teamOf(b.f),px:b.px})).filter(b=>b.kit!=='other');/* a shirt in front of a red hoarding reads as neither team, and a shape wider than one man may be two (its feet are one man's): kept, matched only near the prediction at a 1 m cost */
- const cast=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{t:c.t,P:c.P,kit:c.gk?'gk':c.side}]));const tr=trackCast(cast,det,ftimes());const misses=tr.misses;delete tr.misses;
- for(const [k,m] of Object.entries(S.fix||{}))for(const [t,P] of Object.entries(m))tr[k][t]=P;S.tracks=tr;save();
+ const det={};for(const t of ftimes())det[t]=S.det[t].filter(b=>b.P).map(b=>({P:b.P,kit:b.wr>0.4?null:_.teamOf(b.f),f:b.f,px:b.px})).filter(b=>b.kit!=='other');/* a shirt in front of a red hoarding reads as neither team, and a shape wider than one man may be two (its feet are one man's): kept, matched only near the prediction at a 1 m cost */
+ const cast=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{t:c.t,P:c.P,kit:c.gk?'gk':c.side,f:c.f,keys:c.keys}]));const tr=trackCast(cast,det,ftimes());const misses=tr.misses;delete tr.misses;
+ applyEdits(tr);for(const [k,m] of Object.entries(S.fix||{}))for(const [t,P] of Object.entries(m))tr[k][t]=P;S.tracks=tr;save();
  return {frames:ftimes().length,misses:Object.fromEntries(Object.entries(misses).filter(([,v])=>v)),next:'await GK.check() — a wrong man: GK.fix(t,name,u,w)'}};
 /** correct one man in one frame by his feet pixel (from a GK.check picture) */
+// Edits read off GK.roster, kept and re-applied after every GK.track: two men swapped between two frames, or a
+// wrong position dropped (the gap is then interpolated like any unmeasured stretch)
+const applyEdits=tr=>{for(const e of S.edits||[]){if(e.op==='swap'?!tr[e.a]||!tr[e.b]:!tr[e.name])continue;const ts=Object.keys(tr[e.a]||tr[e.name]).map(Number).filter(t=>t>=e.from-1e-6&&t<=e.to+1e-6);
+ for(const t of ts){if(e.op==='swap'){const x=tr[e.a][t];tr[e.a][t]=tr[e.b][t]??null;tr[e.b][t]=x}else tr[e.name][t]=null}}};
+GK.swap=(a,b,from,to=from)=>{if(!S.cast[a]||!S.cast[b])return 'unknown name';(S.edits=S.edits||[]).push({op:'swap',a,b,from,to});
+ const keep=S.edits;S.edits=[keep.at(-1)];applyEdits(S.tracks);S.edits=keep;save();return `swapped ${a}/${b} ${from}–${to}`};
+GK.drop=(name,from,to=from)=>{if(!S.cast[name])return 'unknown name';(S.edits=S.edits||[]).push({op:'drop',name,from,to});
+ const keep=S.edits;S.edits=[keep.at(-1)];applyEdits(S.tracks);S.edits=keep;save();return `dropped ${name} ${from}–${to}`};
 GK.fix=(t,name,u,w)=>{const pr=projAt(t);if(!pr)return 'frame not calibrated';const P=pr.inv(u,w).map(r2);((S.fix||(S.fix={}))[name]||(S.fix[name]={}))[t]=P;if(S.tracks[name])S.tracks[name][t]=P;save();return `${name} ${t} ${P}`};
 // who '@' = a known point with nobody there (the goal-line crossing seen in the net): GK.touch(t,'@',{P:[105,35.5],z:1.2})
 GK.touch=(t,who,{air=false,head=false,P=null,z=0}={})=>{if(who==='@'&&!P)return "'@' needs P";if(who!=='@'&&!S.cast[who])return `no cast member ${who}`;S.touches=S.touches.filter(x=>x.t!==t);S.touches.push({t,who,air,head,...(who==='@'?{P,z}:{})});S.touches.sort((a,b)=>a.t-b.t);save();return GK.state().touches};
@@ -363,7 +377,16 @@ GK.check=async(page=0,n=12)=>{const ts=ftimes(),path=ballNow(),pick=ts.slice(pag
   if(us.length){cr[2]=Math.min(W-cr[0],Math.max(...us)-cr[0]+160);cr[3]=Math.min(HH-cr[1],Math.max(...ws)-cr[1]+60)}
   tiles.push({t,crop:cr,label:`${t} ${S.frames[t].grade}`,draw:(x,P)=>{drawPitch(x,P,pr);for(const [k,p] of pts){const q=P(p[0],p[1]);ring(x,q,7,S.cast[k].side==='attack'?'#f55':'#59f');tag(x,[q[0],q[1]-8],k,'#fff',18)}
    const b=path[t];if(b){const q=P(...pr(b.P[0],b.P[1],b.z));ring(x,q,11,'#ff0')}}})}
- await _.sheet(tiles,`check page ${page}: every label on its man, yellow ring on the ball`);return {frames:tiles.length,more:ts.length>(page+1)*12}};
+ await _.sheet(tiles,`check page ${page}: every label on its man, yellow ring on the ball`);return {frames:tiles.length,more:ts.length>(page+1)*n}};
+// Gate 2 at a readable size: one row per frame, one column per named man, each cell his crop around the tracked
+// feet (1.4 men tall). Every cell in a column must show the same man; an empty cell = no position that frame.
+GK.roster=async(page=0,rows=4)=>{const ts=ftimes().filter(t=>Object.values(S.tracks).some(m=>m[t])),pick=ts.slice(page*rows,page*rows+rows),names=Object.keys(S.cast);
+ const cw=Math.floor(W/names.length),chh=Math.floor((HH-40)/rows),c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,HH);
+ x.font='bold 30px sans-serif';names.forEach((n,i)=>{x.fillStyle=S.cast[n].side==='attack'?'#f88':'#8bf';x.fillText(n,i*cw+6,32)});
+ for(let r=0;r<pick.length;r++){const t=pick[r],pr=projAt(t);if(!pr)continue;await _.img(t);x.fillStyle='#ff0';x.font='bold 22px sans-serif';
+  names.forEach((n,i)=>{const P=S.tracks[n]?.[t];if(!P)return;const [u,w]=pr(P[0],P[1],0),e=Math.abs(w-pr(P[0],P[1],1.8)[1]),bw=0.9*e,bh=1.4*e,k=Math.min((cw-4)/bw,(chh-4)/bh);
+   x.drawImage(cv,u-bw/2,w-1.25*e,bw,bh,i*cw,40+r*chh,bw*k,bh*k)});x.fillText(String(t),4,40+r*chh+24)}
+ await put(c);return {rows:pick.length,more:ts.length>(page+1)*rows,names}};
 // The spec for build-goal.mjs: meta = {file, goalId, minute, team, scorer, score, pass, shotAt, goalLine, goalLineAt,
 // videoFrom, videoTo, summary, summaryTh, tags, status?, draftReason?, draftReasonTh?}
 GK.spec=(meta={})=>{const ts=ftimes(),path=ballNow(),records={},quality={},frames={};
