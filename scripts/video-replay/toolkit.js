@@ -267,7 +267,7 @@ const GK={S,
   const A=S.AUTO,t0=performance.now(),left=()=>performance.now()-t0<24000;
   if(A.phase==='fit'){while(A.i<A.times.length&&left()){const t=A.times[A.i++];const q=await GK.calib(t,{force:true});A.log.push(`${t}: ${q.ok?q.grade+q.rms+'/'+q.lines+'L cov'+q.cov+' z'+q.zoom:'lost'}`)}
    if(A.i>=A.times.length){A.phase='fill';A.i=0}if(!left())return {done:false,phase:A.phase,log:A.log.slice(-4)}}
-  if(A.phase==='fill'){const good=t=>S.Q[t]?.ok&&S.Q[t].grade!=='C';while(A.i<A.times.length&&left()){const t=A.times[A.i++];if(good(t))continue;
+  if(A.phase==='fill'){GK.zoomCheck(A.times);const good=t=>S.Q[t]?.ok&&S.Q[t].grade!=='C';while(A.i<A.times.length&&left()){const t=A.times[A.i++];if(good(t))continue;
     const near=A.times.filter(good).sort((a,b)=>Math.abs(a-t)-Math.abs(b-t))[0];if(near===undefined||Math.abs(near-t)>2)continue;const before=S.Q[t];
     const log=await GK.walk(near,t,0.1,new Set([t]));if(S.Q[t]?.ok&&S.Q[t].walked&&(!before?.ok||S.Q[t].rms<before.rms))A.log.push(`filled ${t} from ${near}: ${log[log.length-1]}`);else if(before)S.Q[t]=before}
    if(A.i>=A.times.length){A.phase='detect';A.i=0}if(!left())return {done:false,phase:A.phase,log:A.log.slice(-4)}}
@@ -276,6 +276,9 @@ const GK={S,
   if(A.phase==='link'){const tr=_.link(A.kits);for(const t of A.times)if(S.Q[t]?.ok)_.recordFrom(tr,t);A.phase='done'}
   return {done:true,report:GK.report()}},
  // auto() looped as long as one JS call allows (~28 s); call again while done is false
+ // a zoom that jumps against both neighbours (> 25 % off their median) is a wrong fit however well its few lines
+ // matched: the frame is downgraded to C so the fill phase walks to it from a good neighbour
+ zoomCheck(times){const ok=times.filter(t=>S.Q[t]?.ok);const out=[];for(let i=0;i<ok.length;i++){const t=ok[i],z=S.Q[t].zoom;const nb=[ok[i-2],ok[i-1],ok[i+1],ok[i+2]].filter(x=>x!==undefined&&S.Q[x]?.zoom).map(x=>S.Q[x].zoom).sort((a,b)=>a-b);if(nb.length<2)continue;const med=nb[nb.length>>1];if(Math.abs(z/med-1)>0.25){S.Q[t].grade='C';S.Q[t].zoomJump=true;out.push(`${t}: z${z} vs ${med}`)}}return out},
  async run(opts){const t0=performance.now();let r=await GK.auto(opts);while(!r.done&&performance.now()-t0<28000)r=await GK.auto();return r.done?r:{done:false,phase:S.AUTO.phase,i:S.AUTO.i}},
  // after re-calibrating a few frames: detect them again and hand the detections to the EXISTING tracks (names,
  // merges and marks survive); a detection no track claims becomes a new track

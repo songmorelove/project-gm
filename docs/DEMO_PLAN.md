@@ -326,6 +326,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   **near** post (keeper and two defenders standing there, #9 slides in from just outside the post), not the far post
   as first measured. 26′ rebuilt from 12 frames (all grade B), goal-line crossing from the ball found in the goal
   mouth at 1:04. Remaining 6 goals still to do with the corrected method.
+- 24 Oct (evening) — **45′ and 81′ measured** with the v2.1 recipe (`GK.sheet` → `solveCamPosts` → `S.AUTO`/`run` →
+  marks → export). 45′: far-side cross, #70 first-time finish 12 m out, in just inside the near post; camera
+  (58.9, 73.4, 6.0). 81′: delivery into a crowded six-yard box (the kick is not in the clip), worked to the byline,
+  cut back, #9 first time from 12 m, in high at the near post; camera (46.4, 74.8, 5.9), 16 live frames, 12 of them
+  grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
+  better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
+  and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
 - 24 Oct (early) — **Goal-replay toolkit v2** (Film: make the tool automatic for the next goals; it is for the AI, not for
   people). `scripts/video-replay/toolkit.js` now models each frame as one of a few fixed broadcast cameras (position
   solved once per camera) with pan/tilt/zoom/roll fitted to the detected pitch lines, centre circle and D arcs; a fit
