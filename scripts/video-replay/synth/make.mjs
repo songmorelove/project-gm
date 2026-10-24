@@ -23,8 +23,11 @@ for(let i=0;i<SC.FPS*SC.DUR;i++){const t=i/SC.FPS;const people=Object.fromEntrie
   x.fillStyle='#2c3138';x.fillRect(0,0,1920,1080);
   // grass with mowing stripes (5.25 m bands across the pitch), boards behind the far touchline
   const quad=(pts,col)=>{const P=pts.map(([X,Y,Z])=>pr(X,Y,Z||0));if(P.some(p=>p[2]<=0))return;x.fillStyle=col;x.beginPath();P.forEach(([u,w],i)=>i?x.lineTo(u,w):x.moveTo(u,w));x.closePath();x.fill()};
-  quad([[-6,-6],[111,-6],[111,74],[-6,74]],'#2f7d32');for(let k=0;k<20;k++)quad([[k*5.25,-6],[k*5.25+5.25,-6],[k*5.25+5.25,74],[k*5.25,74]],k%2?'#2f7d32':'#38883a');
-  for(let k=0;k<12;k++)quad([[k*9,-7,0],[k*9+8,-7,0],[k*9+8,-7,1],[k*9,-7,1]],k%2?'#d0021b':'#1747a6');
+  // grass in 3 m tiles (a polygon with a corner behind the camera is not drawn, so no big quads): 5 m of run-off
+  // behind both goals and the far touchline, then hoardings on all three sides, like a real ground
+  for(let X=-6;X<111;X+=3)for(let Y=-6;Y<74;Y+=3){const band=Math.floor(Math.max(0,Math.min(104.9,X))/5.25);quad([[X,Y],[X+3,Y],[X+3,Y+3],[X,Y+3]],X>=0&&X<105&&band%2===0?'#38883a':'#2f7d32')}
+  for(let k=0;k<13;k++)quad([[k*9-6,-7,0],[k*9+2,-7,0],[k*9+2,-7,1],[k*9-6,-7,1]],k%2?'#d0021b':'#1747a6');
+  for(let k=0;k<9;k++)quad([[111,k*9-6,0],[111,k*9+2,0],[111,k*9+2,1],[111,k*9-6,1]],k%2?'#d0021b':'#1747a6');
   // white lines 0.12 m wide, as ground polygons
   const seg=(a,b,wd=0.12)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),nx=-dy/L*wd/2,ny=dx/L*wd/2;quad([[a[0]+nx,a[1]+ny],[b[0]+nx,b[1]+ny],[b[0]-nx,b[1]-ny],[a[0]-nx,a[1]-ny]],'#f2f2f2')};
   for(const [a,b] of Object.values(LINES))for(let k=0;k<20;k++)seg([a[0]+(b[0]-a[0])*k/20,a[1]+(b[1]-a[1])*k/20],[a[0]+(b[0]-a[0])*(k+1)/20,a[1]+(b[1]-a[1])*(k+1)/20]);
