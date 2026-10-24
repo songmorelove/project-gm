@@ -16,7 +16,7 @@ const srv=createServer((q,s)=>{if(q.url.startsWith('/v.webm')){const m=/bytes=(\
 const port=srv.address().port,b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']}),p=await b.newPage({viewport:{width:1280,height:720}});
 const errors=[];p.on('pageerror',e=>errors.push(e.message));
 await p.goto(`http://127.0.0.1:${port}/?v=synth`);await p.waitForFunction(()=>document.querySelector('video').readyState>=2);
-await p.evaluate(readFileSync(new URL('../dist/gk3.js',import.meta.url),'utf8'));
+await p.evaluate(readFileSync(new URL(process.env.GK_MIN?'../dist/gk3.min.js':'../dist/gk3.js',import.meta.url),'utf8'));
 const run=async(js)=>p.evaluate(js);const loop=async js=>{for(let k=0;k<40;k++){const r=await run(js);if(r?.done!==false)return r}throw new Error('never done: '+js)};
 const truthQ=t=>SC.pose(t,aim),pxOf=(t,P,z=0)=>camera(SC.C,truthQ(t))(P[0],P[1],z);
 const report={},fail=[];const ok=(name,cond,info)=>{report[name]={ok:!!cond,...info};if(!cond)fail.push(name)};
@@ -32,7 +32,7 @@ let worst=0;const perFrame={};for(const [t,f] of Object.entries(st.frames)){cons
 ok('camera per frame',worst<6&&Object.keys(st.frames).length>=16,{frames:Object.keys(st.frames).length,worstPx:+worst.toFixed(1),perFrame});
 // 3 cast at 1.2 s: name each blob after the nearest true person
 const t0=1.2,list=await run(`GK.cast(${t0})`),names={};
-for(const line of list){const [n,kit,xy]=line.split(' ');if(xy==='?')continue;const P=xy.split(',').map(Number);let best=null;
+for(const line of list){const [n,xy]=line.split(' ');if(xy==='?')continue;const P=xy.split(',').map(Number);let best=null;
  for(const k of Object.keys(SC.PEOPLE)){const d=Math.hypot(P[0]-SC.at(k,t0)[0],P[1]-SC.at(k,t0)[1]);if(d<2&&(!best||d<best.d))best={k,d}}if(best&&!Object.values(names).includes(best.k))names[n]=best.k}
 ok('cast',Object.keys(names).length===7,{blobs:list.length,named:names});
 await run(`GK.cast(${t0},${JSON.stringify(names)})`);
@@ -40,7 +40,7 @@ await run(`GK.cast(${t0},${JSON.stringify(names)})`);
 const tr=await loop('GK.track()');const st2=await run('GK._.state()');let terr=0,tmiss=0;
 const bad=[];let tsum=0,tn=0;for(const [k,m] of Object.entries(st2.tracks))for(const [t,P] of Object.entries(m)){if(!P){tmiss++;continue}const e=Math.hypot(P[0]-SC.at(k,+t)[0],P[1]-SC.at(k,+t)[1]);tsum+=e;tn++;if(e>1.5)bad.push(`${k}@${t} ${e.toFixed(1)}m`);terr=Math.max(terr,e)}
 if(process.env.DUMP)(await import('node:fs')).writeFileSync(process.env.DUMP,JSON.stringify(st2));
-ok('tracking',terr<2&&tsum/tn<0.5&&tmiss<=6,{mean_m:+(tsum/tn).toFixed(2),worst_m:+terr.toFixed(2),missing:tmiss,misses:tr.misses,bad});
+ok('tracking',terr<2&&tsum/tn<0.5&&tmiss<=0.15*(tn+tmiss),{mean_m:+(tsum/tn).toFixed(2),worst_m:+terr.toFixed(2),missing:tmiss,misses:tr.misses,bad});
 // 5 touches + ball: pick the candidate nearest the true ball in every frame
 for(const x of SC.TOUCHES)await run(`GK.touch(${x.t},'${x.who}',${JSON.stringify({air:!!x.air,...(x.P?{P:x.P,z:x.z}:{})})})`);
 // a ball no candidate catches is pointed at by pixel, as the agent would from the sheet

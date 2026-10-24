@@ -11,8 +11,8 @@ const core=readFileSync(new URL('../core.mjs',import.meta.url),'utf8').replace(/
 const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
 await p.setContent('<body style="margin:0"><canvas id=c width=1920 height=1080></canvas></body>');
 await p.addScriptTag({content:core+'\nwindow.CORE={camera,aim,LINES,CURVES,GOAL};'});
-const scene={C:SC.C,people:SC.PEOPLE,dur:SC.DUR,shots:SC.SHOTS};
-for(let i=0;i<SC.FPS*SC.DUR;i++){const t=i/SC.FPS;const people=Object.fromEntries(Object.keys(SC.PEOPLE).map(n=>[n,SC.at(n,t)]));
+const scene={C:SC.C,people:{...SC.PEOPLE,ref:{kit:'ref'}},dur:SC.DUR,shots:SC.SHOTS};
+for(let i=0;i<SC.FPS*SC.DUR;i++){const t=i/SC.FPS;const people=Object.fromEntries([...Object.keys(SC.PEOPLE),'ref'].map(n=>[n,SC.at(n,t)]));
  const q=SC.pose(t,(C,P)=>[Math.atan2(P[0]-C[0],-(P[1]-C[1])),Math.atan2(C[2],Math.hypot(P[0]-C[0],P[1]-C[1]))]);
  const close=t>=3&&t<4;
  await p.evaluate(({scene,t,q,people,ball,close})=>{const {camera,LINES,CURVES,GOAL}=window.CORE,c=document.getElementById('c'),x=c.getContext('2d');
@@ -38,7 +38,9 @@ for(let i=0;i<SC.FPS*SC.DUR;i++){const t=i/SC.FPS;const people=Object.fromEntrie
   // players far to near: legs, shorts, shirt (0.5 m wide)
   const order=Object.entries(people).sort((a,b)=>pr(...b[1])[2]-pr(...a[1])[2]);const col={red:'#c81e1e',blue:'#1e46c8',yellow:'#e6dc28'};
   const body=(P,z0,z1,c)=>{const [u0,w0,d]=pr(P[0],P[1],z0),[,w1]=pr(P[0],P[1],z1),hw=0.25*q[2]/d;x.fillStyle=c;x.fillRect(u0-hw,w1,2*hw,w0-w1)};
-  const draw=([n,P])=>{body(P,0,0.5,'#d9a77c');body(P,0.5,0.9,'#111');body(P,0.9,1.8,col[scene.people[n].kit])};
+  // red = striped red/white shirts (like the home side's), the referee in black
+  col.ref='#151515';const stripes=(P,z0,z1)=>{const [u0,w0,d]=pr(P[0],P[1],z0),[,w1]=pr(P[0],P[1],z1),hw=0.25*q[2]/d;for(let k=0;k<4;k++){x.fillStyle=k%2?'#f2f2f2':'#c81e1e';x.fillRect(u0-hw+k*hw/2,w1,hw/2,w0-w1)}};
+  const draw=([n,P])=>{body(P,0,0.5,'#d9a77c');body(P,0.5,0.9,'#111');const k=scene.people[n].kit;if(k==='red')stripes(P,0.9,1.8);else body(P,0.9,1.8,col[k])};
   const bz=pr(...ball)[2];let ballDrawn=false;
   for(const e of order){if(!ballDrawn&&pr(...e[1])[2]<bz){const [u,w]=pr(ball[0],ball[1],ball[2]+0.11);x.fillStyle='#fdfdfd';x.beginPath();x.arc(u,w,Math.max(3,0.11*q[2]/bz),0,7);x.fill();ballDrawn=true}draw(e)}
   if(!ballDrawn){const [u,w]=pr(ball[0],ball[1],ball[2]+0.11);x.fillStyle='#fdfdfd';x.beginPath();x.arc(u,w,Math.max(3,0.11*q[2]/bz),0,7);x.fill()}

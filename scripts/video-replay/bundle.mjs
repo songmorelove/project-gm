@@ -18,4 +18,7 @@ try{localStorage.setItem('gk3','('+GK3+')()');localStorage.setItem('gk3:version'
 GK3();'gk3 ${version} '+(localStorage.getItem('gk3:version')==='${version}'?'stored':'NOT stored');
 `;
 mkdirSync(new URL('dist/',here),{recursive:true});writeFileSync(new URL('dist/gk3.js',here),out);
-console.log(JSON.stringify({version,bytes:out.length}));
+// dist/gk3.min.js: the same, minified (terser, when installed: npm i -g terser) — this is the one to paste
+let min=null;try{const {createRequire}=await import('node:module');const {minify}=createRequire(import.meta.url)('terser');
+ const m=await minify(out,{compress:{passes:2},mangle:{reserved:['GK3','GK']},format:{comments:false,preamble:'// gk3 '+version}});min=m.code;writeFileSync(new URL('dist/gk3.min.js',here),min)}catch(e){min=null}
+console.log(JSON.stringify({version,bytes:out.length,min:min?min.length:'terser not installed'}));

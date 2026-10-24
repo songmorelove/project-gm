@@ -41,7 +41,7 @@ async function seek(t){const el=vid();if(!el.paused){el.pause();try{document.get
  if(Math.abs(el.currentTime-t)>0.03)throw new Error(`seek to ${t} landed at ${el.currentTime.toFixed(2)}`);
  let a=sig(grab());for(let k=0;k<10;k++){await sleep(80);const b=sig(grab());if(b===a)break;a=b}}
 async function img(t){if(T===t&&D)return;await seek(t);const d=grab(),g=sig(d);
- if(D&&T!==null&&Math.abs(T-t)>=0.04&&g===SIG){if(++STALE>=2)throw new Error(`frame at ${t} is identical to ${T}: the video is not presenting frames (pane hidden? run GK.pip())`)}else STALE=0;
+ if(D&&T!==null&&Math.abs(T-t)>=0.04&&g===SIG){if(++STALE>=(Math.abs(T-t)>=0.1?1:2))throw new Error(`frame at ${t} is identical to ${T}: the video is not presenting frames (pane hidden? run GK.pip())`)}else STALE=0;
  D=d;SIG=g;T=t;MASK=null}
 const lum=(X,Y)=>{X=Math.round(X);Y=Math.round(Y);if(X<0||Y<0||X>=W||Y>=HH)return 0;const i=(Y*W+X)*4;return D[i]*.3+D[i+1]*.59+D[i+2]*.11};
 const grass=(X,Y)=>{X=Math.round(X);Y=Math.round(Y);if(X<0||Y<0||X>=W||Y>=HH)return false;const i=(Y*W+X)*4;return D[i+1]>D[i]+8&&D[i+1]>D[i+2]+4&&!(D[i]>160&&D[i+2]>160)};
@@ -95,20 +95,56 @@ function findPosts(){const cols=[];for(let x=20;x<W-20;x++){let best=0,run=0,end
   const score=a.len+b.len-Math.abs(a.bottom-b.bottom)*0.5;if(!best||score>best.score)best={pair:[a,b].sort((p,q)=>p.bottom-q.bottom),score}}
  return best?best.pair:null}
 // ---- players and ball candidates ---------------------------------------------------------------------------------
-// shirt colours; red needs a strong ratio (r ≥ 1.8 g): skin (217,167,124) passed a plain r>g+40 test and every
-// player's legs became a second, "red" blob
-const cls=(r,g,b)=>b>r+40&&b>g+12?'blue':r>90&&r>1.8*g&&r>1.6*b?'red':(r>150&&g>150&&b<95&&r-b>80)?'yellow':(r>190&&g>190&&b>190)?'white':(r<45&&g<45&&b<55)?'black':(g>r+30&&g>b+60&&g>120&&!(g>r+8&&b<r))?'green':(r>150&&g<110&&b>120)?'pink':(r>200&&g>110&&g<170&&b<80)?'orange':null;
-/** shirt-coloured blobs on the grass with their feet: [{kit, px:[u,w] feet, h, size, rgb}] */
-function blobs(top=300){const step=2,Wd=W/step,Hd=HH/step,lab=new Int32Array(Wd*Hd).fill(-1),c=new Array(Wd*Hd);
- for(let y=top/step|0;y<Hd;y++)for(let x=0;x<Wd;x++){const i=((y*step)*W+x*step)*4;c[y*Wd+x]=grass(x*step,y*step)?null:cls(D[i],D[i+1],D[i+2])}
- const out=[];let id=0;for(let s=0;s<c.length;s++){if(!c[s]||lab[s]>=0||c[s]==='white')continue;const k=c[s],st=[s];lab[s]=id;let n=0,x0=1e9,x1=0,y0=1e9,y1=0,sx=0,R=0,G2=0,B=0;
-  while(st.length){const p=st.pop();n++;const x=p%Wd,y=(p-x)/Wd,i=((y*step)*W+x*step)*4;R+=D[i];G2+=D[i+1];B+=D[i+2];x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);sx+=x;
-   for(const q of [p-1,p+1,p-Wd,p+Wd,p-2*Wd,p+2*Wd])if(q>=0&&q<c.length&&lab[q]<0&&c[q]===k){lab[q]=id;st.push(q)}}id++;
-  if(n<10)continue;const cxp=Math.round(sx/n)*step;let fy=y1*step;for(let y=y1*step;y<Math.min(HH,y1*step+90);y++){let any=false;for(let x=cxp-8;x<=cxp+8;x++)if(x>=0&&x<W&&!grass(x,y)){any=true;break}if(any)fy=y;else if(y-fy>6)break}
-  out.push({kit:k,px:[cxp,fy],size:n,h:fy-y0*step,rgb:[R/n|0,G2/n|0,B/n|0]})}
- const on=out.filter(o=>o.size>=20&&o.size<2500&&(o.kit!=='black'||o.size>=60)).sort((a,b)=>b.size-a.size),kept=[];
- for(const o of on){if(kept.some(k=>k.kit===o.kit&&Math.abs(k.px[0]-o.px[0])<22&&Math.abs(k.px[1]-o.px[1])<40))continue;kept.push(o)}
- return kept.sort((a,b)=>a.px[0]-b.px[0])}
+// A player is anything that is not grass, stands inside the pitch (boards, benches and the stand are outside it) and
+// is about as tall as a person at that spot (white lines are flat, goal posts are too tall and thin). No shirt-colour
+// classes: striped, white or dark kits all count; the team of a blob is decided later from the colours of the people
+// named in GK.cast (teamOf). Without a camera the old size rules apply.
+const cls=(r,g,b)=>b>r+40&&b>g+12?'blue':r>90&&r>1.8*g&&r>1.6*b?'red':(r>150&&g>150&&b<95&&r-b>80)?'yellow':(r>190&&g>190&&b>190)?'white':(r<45&&g<45&&b<55)?'black':null;
+/** [{px:[u,w] feet, h, wd, size, rgb (shirt: top 45 % of the blob), hm (height in person heights)}] */
+function blobs(pr=null,top=150){const step=2,Wd=W/step,Hd=HH/step,lab=new Int32Array(Wd*Hd).fill(-1),fg=new Uint8Array(Wd*Hd);
+ // a pixel counts when its camera ray meets the ground inside the pitch (+1.5 m); white pixels inside the picture
+ // of either goal (posts, bar, net) never count — they would join the keeper and the men around him into one shape
+ let inside=()=>true,goalWhite=()=>false;if(pr){inside=(u,w)=>{const {o,d}=pr.ray(u,w);if(!(d[2]<0))return false;const k=-o[2]/d[2],X=o[0]+k*d[0],Y=o[1]+k*d[1];return X>-1.5&&X<106.5&&Y>-1&&Y<69.5};
+  const boxes=[0,105].map(gx=>{const P=[];for(const X of [gx,gx+(gx?2:-2)])for(const Y of GOAL.postY)for(const Z of [0,GOAL.height+0.2])P.push(pr(X,Y,Z));return P.every(p=>p[2]>0)?[Math.min(...P.map(p=>p[0]))-6,Math.max(...P.map(p=>p[0]))+6,Math.min(...P.map(p=>p[1]))-6,Math.max(...P.map(p=>p[1]))+6]:null}).filter(Boolean);
+  goalWhite=(u,w)=>{if(!boxes.some(b=>u>=b[0]&&u<=b[1]&&w>=b[2]&&w<=b[3]))return false;const i=(Math.round(w)*W+Math.round(u))*4;return D[i]>140&&D[i+1]>140&&D[i+2]>140&&Math.max(D[i],D[i+1],D[i+2])-Math.min(D[i],D[i+1],D[i+2])<45}}
+ // pitch-line pixels (the line mask, same half-resolution grid) are not players: a man standing on a line would
+ // otherwise join it into one long shape and be thrown out
+ const lm=mask(),any=new Uint8Array(Wd*Hd);for(let y=top/step|0;y<Hd;y++)for(let x=0;x<Wd;x++){const X=x*step,Y=y*step,i=y*Wd+x;if(!grass(X,Y)&&!lm[i]&&!lm[i-1]&&!lm[i+1]&&!goalWhite(X,Y)){any[i]=1;if(inside(X,Y))fg[i]=1}}
+ // feet are found inside the pitch; the body above them may stand against ground outside it (a keeper in front of
+ // the goal, a man on the far touchline): it is grown up from the feet through any non-grass pixel (below)
+ // players are upright: keep a cell only inside a vertical run of 3+ cells and a horizontal run of 2+ — faint pitch
+ // lines the mask missed are 1–2 px thin and would otherwise bridge neighbouring players into one shape
+ {const vr=new Uint8Array(fg.length),hr=new Uint8Array(fg.length);
+  for(let x=0;x<Wd;x++){let y=0;while(y<Hd){if(!fg[y*Wd+x]){y++;continue}let e=y;while(e<Hd&&fg[e*Wd+x])e++;for(let k=y;k<e;k++)vr[k*Wd+x]=Math.min(255,e-y);y=e}}
+  for(let y=0;y<Hd;y++){let x=0;while(x<Wd){if(!fg[y*Wd+x]){x++;continue}let e=x;while(e<Wd&&fg[y*Wd+e])e++;for(let k=x;k<e;k++)hr[y*Wd+k]=Math.min(255,e-x);x=e}}
+  for(let i=0;i<fg.length;i++)if(fg[i]&&(vr[i]<3||hr[i]<2))fg[i]=0}
+ const out=[];let id=0;
+ for(let s0=0;s0<fg.length;s0++){if(!fg[s0]||lab[s0]>=0)continue;const st=[s0],px=[];lab[s0]=id;
+  while(st.length){const p=st.pop();px.push(p);const x=p%Wd;for(const q of [p-1,p+1,p-Wd,p+Wd,p-Wd-1,p-Wd+1,p+Wd-1,p+Wd+1]){if(q<0||q>=fg.length||!fg[q]||lab[q]>=0)continue;const qx=q%Wd;if(Math.abs(qx-x)>1)continue;lab[q]=id;st.push(q)}if(px.length>6000)break}id++;
+  if(px.length<12)continue;
+  // one shape can be several men (one in front of another, two side by side): split its columns where the lowest
+  // pixel (the feet) jumps by a quarter of a man's height or the columns break off; a part wider than a man is cut
+  // into equal widths
+  const col=new Map();for(const p of px){const x=p%Wd,y=(p-x)/Wd,c=col.get(x);if(!c)col.set(x,{top:y,bot:y});else{c.top=Math.min(c.top,y);c.bot=Math.max(c.bot,y)}}
+  const xs=[...col.keys()].sort((a,b)=>a-b),eAt=(x,y)=>{if(!pr)return 40;const P=pr.inv(x*step,(y+1)*step);return Math.abs((y+1)*step-pr(P[0],P[1],1.8)[1])};
+  const parts=[];let cur=null;for(const x of xs){const c=col.get(x),e=eAt(x,c.bot)/step;
+   if(cur&&x-cur.x1<=1&&Math.abs(c.bot-cur.bot)<0.25*e){cur.x1=x;cur.bot=Math.max(cur.bot,c.bot);cur.top=Math.min(cur.top,c.top)}else{cur={x0:x,x1:x,bot:c.bot,top:c.top};parts.push(cur)}}
+  const pieces=[];for(const pt of parts){const e=eAt((pt.x0+pt.x1)/2,pt.bot)/step,w=pt.x1-pt.x0+1,k=pr&&w>0.6*e?Math.max(1,Math.round(w/(0.35*e))):1;
+   for(let j=0;j<k;j++){const a=pt.x0+Math.floor(j*w/k),b=pt.x0+Math.floor((j+1)*w/k)-1;let top=1e9,bot=0;for(let x=a;x<=b;x++){const c=col.get(x);if(c){top=Math.min(top,c.top);bot=Math.max(bot,c.bot)}}pieces.push({x0:a,x1:b,top,bot})}}
+  for(const pc of pieces){if(pr){const e=eAt((pc.x0+pc.x1)/2,pc.bot)/step,lim=pc.bot-1.25*e;let y=pc.top-1,gap=0;if(pc.bot-pc.top+1<0.2*e)continue;// a line fragment, not legs
+    while(y>lim&&y>0){let hitc=false;for(let x=pc.x0;x<=pc.x1;x++)if(any[y*Wd+x]){hitc=true;break}if(hitc){pc.top=y;gap=0}else if(++gap>1)break;y--}}
+   const h=(pc.bot-pc.top+1)*step,wd=(pc.x1-pc.x0+1)*step,feet=[Math.round((pc.x0+pc.x1)/2)*step,(pc.bot+1)*step];let hm=null;
+   if(pr){const P=pr.inv(...feet),e=Math.abs(feet[1]-pr(P[0],P[1],1.8)[1]);if(!(e>4))continue;hm=h/e;if(hm<0.45||hm>1.7||wd/e>1.5||wd/e<0.12){_.rej?.push({feet,h,wd,e:r1(e),n:px.length});continue}}// a goal post is person-tall but a sixth as wide
+   else if(h<16||wd>h*1.5)continue;
+   // the shirt is 1.0–1.7 m above the feet (by the camera, not by the shape's top, which can overshoot into the stand)
+   const eh=pr?eAt((pc.x0+pc.x1)/2,pc.bot)/step:(pc.bot-pc.top),s0=Math.max(pc.top,Math.round(pc.bot-0.94*eh)),s1=Math.max(s0,Math.round(pc.bot-0.55*eh));
+   let R=0,G2=0,B=0,c=0;for(let y=s0;y<=s1;y++)for(let x=pc.x0;x<=pc.x1;x++){if(!any[y*Wd+x])continue;const i=(y*step*W+x*step)*4;R+=D[i];G2+=D[i+1];B+=D[i+2];c++}
+   if(!c)continue;out.push({px:feet,h,wd,size:px.length,rgb:[R/c|0,G2/c|0,B/c|0],hm:hm&&r2(hm),kit:cls(R/c,G2/c,B/c)})}}
+ return out.sort((a,b)=>a.px[0]-b.px[0])}
+const rgbDist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+/** team of a detection: the group (attack / defend / gk) of the named person whose shirt colour is nearest, or null
+ *  when no named shirt is near (referee, ball boy) */
+const teamOf=rgb=>{let best=null;for(const c of Object.values(S.cast)){const d=rgbDist(rgb,c.rgb);if(!best||d<best.d)best={d,g:c.gk?'gk':c.side}}return best&&best.d<70?best.g:null};
 /** small bright round blobs, not on a pitch line, not inside a player: ball candidates [{px:[u,w] bottom, n}]. With
  *  the frame's camera the blob must also have about the size a 22 cm ball has at that spot (specks on thin far
  *  lines and big white patches drop out); best match first. */
@@ -125,7 +161,7 @@ function ballCands(players=[],pr=null){const m=mask(),step=2,Wd=W/step,Hd=HH/ste
 // ---- drawing: one picture fills the page (screenshot it), cleared by GK.clear() ------------------------------------
 async function put(c){document.querySelectorAll('#__ov').forEach(e=>e.remove());const o=document.createElement('img');o.id='__ov';
  o.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;object-fit:contain;object-position:top;z-index:2147483647;background:#000';
- o.src=await new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',0.88));document.body.appendChild(o);await Promise.race([o.decode().catch(()=>{}),sleep(3000)]);await sleep(200)}
+ o.src=await new Promise(r=>c.toBlob(b=>r(URL.createObjectURL(b)),'image/jpeg',0.88));document.body.appendChild(o);await Promise.race([o.decode().catch(()=>{}),sleep(3000)]);scrollBy(0,1);scrollBy(0,-1);await sleep(200)}
 /** tiles: [{t, crop:[x,y,w,h], draw(ctx, P) — P maps frame pixels to tile pixels, k = scale}], up to 12 */
 async function sheet(tiles,title=''){const n=Math.min(12,tiles.length),cols=n<=2?n:n<=4?2:3,rows=Math.ceil(n/cols),c=document.createElement('canvas');c.width=W;c.height=HH;const x=c.getContext('2d');
  x.fillStyle='#000';x.fillRect(0,0,W,HH);const cw=W/cols,ch=(HH-40)/rows;x.fillStyle='#fff';x.font='bold 28px sans-serif';x.fillText(title,8,30);
@@ -233,21 +269,21 @@ GK.cam=async(id,{C0}={})=>{const sh=S.shots.find(s=>s.id===id);if(!sh)return `no
 const projAt=t=>{const f=S.frames[t];return f?camera(S.cams[f.ci],f.q):null};
 const ftimes=()=>Object.keys(S.frames).map(Number).sort((a,b)=>a-b);
 /** detections of frame t, cached: [{n, kit, px, h, P}] */
-async function detect(t){if(S.det[t])return S.det[t];await img(t);const pr=projAt(t);const d=blobs().map((b,i)=>({n:i+1,kit:b.kit,px:b.px,h:b.h,P:pr?pr.inv(...b.px).map(r2):null}))
+async function detect(t){if(S.det[t])return S.det[t];await img(t);const pr=projAt(t);const d=blobs(pr).map((b,i)=>({n:i+1,rgb:b.rgb,px:b.px,h:b.h,P:pr?pr.inv(...b.px).map(r2):null}))
  .filter(b=>!b.P||(b.P[0]>-3&&b.P[0]<108&&b.P[1]>-3&&b.P[1]<71));d.forEach((b,i)=>b.n=i+1);S.det[t]=d;return d}
 // The people in the move. First call draws frame t with every blob numbered; second call names them:
 // GK.cast(t,{3:'A9',7:'gk',2:'D1'}) — A* attack, D* defend, gk the keeper; a number after A/D is the shirt number when
 // it is readable (A9 = #9), else any letter (Acr). Unnamed blobs are ignored from then on (referees, the bench…).
 GK.cast=async(t,names)=>{const d=await detect(t);
- if(!names){await sheet([{t,label:'cast '+t,draw:(x,P)=>{for(const b of d){const [a,c]=P(...b.px);ring(x,[a,c],10,'#ff0');tag(x,[a,c-b.h*0.6],String(b.n),b.kit==='red'?'#f66':b.kit==='blue'?'#8af':'#ff0',26)}}}]);
-  return d.map(b=>`${b.n} ${b.kit} ${b.P?b.P.join(','):'?'}`)}
+ if(!names){await sheet([{t,label:'cast '+t,draw:(x,P)=>{for(const b of d){const [a,c]=P(...b.px);ring(x,[a,c],10,'#ff0');tag(x,[a,c-b.h-4],String(b.n),'#ff0',26)}}}]);
+  return d.map(b=>`${b.n} ${b.P?b.P.join(','):'?'}`)}
  for(const [n,name] of Object.entries(names)){const b=d.find(x=>x.n===+n);if(!b)return `no blob ${n}`;const side=name==='gk'||name[0]==='D'?'defend':'attack',no=/^[AD](\d+)$/.exec(name)?.[1];
-  S.cast[name]={t,P:b.P,kit:b.kit,side,no:no?+no:null,gk:name==='gk'}}
- S.tracks={};save();return Object.entries(S.cast).map(([k,c])=>`${k} ${c.kit} ${c.side}${c.no?' #'+c.no:''} ${c.P.join(',')}`)};
+  S.cast[name]={t,P:b.P,rgb:b.rgb,side,no:no?+no:null,gk:name==='gk'}}
+ S.tracks={};save();return Object.entries(S.cast).map(([k,c])=>`${k} ${c.side}${c.no?' #'+c.no:''} ${c.P.join(',')}`)};
 // follow the cast through every calibrated frame (detections cached; resumable)
 GK.track=async()=>{const left=budget();for(const t of ftimes()){if(!left()){save();return {done:false,detected:Object.keys(S.det).length}}await detect(t)}
- const det={};for(const t of ftimes())det[t]=S.det[t].filter(b=>b.P).map(b=>({P:b.P,kit:b.kit,px:b.px}));
- const cast=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{t:c.t,P:c.P,kit:c.kit}]));const tr=trackCast(cast,det,ftimes());const misses=tr.misses;delete tr.misses;
+ const det={};for(const t of ftimes())det[t]=S.det[t].filter(b=>b.P).map(b=>({P:b.P,kit:teamOf(b.rgb),px:b.px})).filter(b=>b.kit);
+ const cast=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{t:c.t,P:c.P,kit:c.gk?'gk':c.side}]));const tr=trackCast(cast,det,ftimes());const misses=tr.misses;delete tr.misses;
  for(const [k,m] of Object.entries(S.fix||{}))for(const [t,P] of Object.entries(m))tr[k][t]=P;S.tracks=tr;save();
  return {frames:ftimes().length,misses:Object.fromEntries(Object.entries(misses).filter(([,v])=>v)),next:'await GK.check() — a wrong man: GK.fix(t,name,u,w)'}};
 /** correct one man in one frame by his feet pixel (from a GK.check picture) */
@@ -287,7 +323,7 @@ GK.spec=(meta={})=>{const ts=ftimes(),path=ballNow(),records={},quality={},frame
  for(const t of ts){const players={};for(const [k,m] of Object.entries(S.tracks))if(m[t])players[k]=m[t].map(r2);const b=path[t];
   records[t]={players,ball:b?b.P.map(r2):null,...(b&&b.z>0.05?{ballZ:r2(b.z)}:{})};const f=S.frames[t];quality[t]={rms:f.rms,lines:f.groups.length,grade:f.grade};frames[t]={ci:f.ci,q:f.q}}
  const roles=Object.fromEntries(Object.entries(S.cast).map(([k,c])=>[k,{side:c.side,no:c.no,...(c.gk?{gk:true}:{})}]));
- return JSON.stringify({...meta,attacksTowards:S.attacks,roles,export:{camera:{cameras:S.cams,K:0,frames},records,quality,tracks:Object.entries(S.cast).map(([k,c])=>({name:k,kit:c.kit,side:c.side,gk:!!c.gk})),video:S.video,toolkit:VERSION,touches:S.touches}})};
+ return JSON.stringify({...meta,attacksTowards:S.attacks,roles,export:{camera:{cameras:S.cams,K:0,frames},records,quality,tracks:Object.entries(S.cast).map(([k,c])=>({name:k,kit:'#'+c.rgb.map(v=>v.toString(16).padStart(2,'0')).join(''),side:c.side,gk:!!c.gk})),video:S.video,toolkit:VERSION,touches:S.touches}})};
 GK.clear=()=>{document.querySelectorAll('#__ov').forEach(e=>e.remove());return 'cleared'};
 GK.goals=()=>Object.keys(localStorage).filter(k=>k.startsWith('gk3:goal:'+videoId()+':')).map(k=>k.split(':').pop());
 Object.assign(_,{camera,aim,fitFrame,solveCameraPosition,trackCast,ballPath,ballOnFlight,seek,img,mask,observeAll,observePosts,findPosts,coverage,fitHere,globalFit,solveFromPosts,blobs,ballCands,detect,sheet,scanShots,state:()=>S});
