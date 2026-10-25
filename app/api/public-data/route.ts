@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 // Hosted functions cap a response near 4.5 MB; a full season of line-ups is larger, so files are sent
 // gzip-compressed (about 10x smaller) when the browser accepts it. Compressed copies are kept per file version.
 const gzipCache = new Map<string, { mtime: number; body: Buffer }>();
-const ALLOWED = /^(index|thaileague-\d{1,6}(-lineups)?|people-\d{2})\.json$/;
+const ALLOWED = /^(index|transfers|thaileague-\d{1,6}(-lineups)?|people-\d{2})\.json$/;
 
 export async function GET(request: NextRequest) {
   const file = request.nextUrl.searchParams.get("file") ?? "";

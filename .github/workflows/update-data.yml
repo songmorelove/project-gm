@@ -55,6 +55,8 @@ jobs:
         run: node scripts/tl-sync/crests.mjs || echo "Crests step failed - keeping the previous crests."
       - name: Club index
         run: node scripts/tl-sync/clubs.mjs
+      - name: Transfers
+        run: node scripts/tl-sync/transfers.mjs || echo "Transfers step failed - keeping the previous list."
 
       - name: Save downloaded match PDFs
         if: always()
