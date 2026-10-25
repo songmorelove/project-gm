@@ -9,6 +9,15 @@
   "goal_for": 9
  },
  {
+  "person_id": 5279,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-112841-f9ebfe9e-a7f5-4cdc-9358-57e6038d3bf8.png",
+  "first_name": "สมศักดิ์",
+  "last_name": "มุสิกะพันธ์",
+  "first_name_en": "SOMSAK",
+  "last_name_en": "MUSIKAPHAN",
+  "goal_for": 6
+ },
+ {
   "person_id": 74892,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260829-115822-8f9de319-534a-49df-9998-2b9a0ea6343c.png",
   "first_name": "CHINONSO KINGSLEY",
@@ -18,39 +27,39 @@
   "goal_for": 6
  },
  {
-  "person_id": 6172,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-151605-19b56483-f653-45e2-9048-ebbefadb1dbd.png",
-  "first_name": "อดิศักดิ์",
-  "last_name": "ไกรษร",
-  "first_name_en": "ADISAK",
-  "last_name_en": "KRAISORN",
+  "person_id": 13837,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-150017-382af3c7-bbba-4c53-a81e-5b6b01d3acb3.png",
+  "first_name": "ภานุพงศ์",
+  "last_name": "พวกพระลับ",
+  "first_name_en": "PANUPONG",
+  "last_name_en": "PHUAKPHRALAP",
   "goal_for": 5
  },
  {
-  "person_id": 1330,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260916-163439-4ed5027e-b167-4b09-b507-5176dec57ec0",
-  "first_name": "DIEGO",
-  "last_name": "OLIVEIRA SILVA",
-  "first_name_en": "DIEGO",
-  "last_name_en": "OLIVEIRA SILVA",
+  "person_id": 94936,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-154150-403b3a9e-be39-4e3a-b47c-1f2ac513947c.png",
+  "first_name": "TAYLON NICOLAS",
+  "last_name": "CORREA MARCOLINO",
+  "first_name_en": "TAYLON NICOLAS",
+  "last_name_en": "CORREA MARCOLINO",
   "goal_for": 5
  },
  {
-  "person_id": 21707,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260911-120528-fb4f0a9e-ae37-4212-9354-76a43ceaa5eb.png",
-  "first_name": "YOO",
-  "last_name": "BYUNGSOO",
-  "first_name_en": "YOO",
-  "last_name_en": "BYUNGSOO",
+  "person_id": 95039,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260904-170535-ec45b21f-6b1f-4c9e-9747-5f4282d60b86.png",
+  "first_name": "YUTA",
+  "last_name": "YAMAGUCHI",
+  "first_name_en": "YUTA",
+  "last_name_en": "YAMAGUCHI",
   "goal_for": 5
  },
  {
-  "person_id": 94982,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-143442-5ab053d5-a15f-41f6-ad48-1b7ceda9e68f.png",
-  "first_name": "LUCAS",
-  "last_name": "DE AZEVEDO MACEDO",
-  "first_name_en": "LUCAS",
-  "last_name_en": "DE AZEVEDO MACEDO",
+  "person_id": 94867,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-153116-4ebcd362-100f-4e44-a857-18f2d4306f9a.png",
+  "first_name": "CRISTHYAN",
+  "last_name": "NOTO SOUZA",
+  "first_name_en": "CRISTHYAN",
+  "last_name_en": "NOTO SOUZA",
   "goal_for": 5
  },
  {
@@ -63,30 +72,21 @@
   "goal_for": 5
  },
  {
-  "person_id": 13837,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-150017-382af3c7-bbba-4c53-a81e-5b6b01d3acb3.png",
-  "first_name": "ภานุพงศ์",
-  "last_name": "พวกพระลับ",
-  "first_name_en": "PANUPONG",
-  "last_name_en": "PHUAKPHRALAP",
+  "person_id": 21707,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260911-120528-fb4f0a9e-ae37-4212-9354-76a43ceaa5eb.png",
+  "first_name": "YOO",
+  "last_name": "BYUNGSOO",
+  "first_name_en": "YOO",
+  "last_name_en": "BYUNGSOO",
   "goal_for": 5
  },
  {
-  "person_id": 88037,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
-  "first_name": "MARCELO",
-  "last_name": "DE SOUSA SILVA",
-  "first_name_en": "MARCELO",
-  "last_name_en": "DE SOUSA SILVA",
+  "person_id": 1330,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260916-163439-4ed5027e-b167-4b09-b507-5176dec57ec0",
+  "first_name": "DIEGO",
+  "last_name": "OLIVEIRA SILVA",
+  "first_name_en": "DIEGO",
+  "last_name_en": "OLIVEIRA SILVA",
   "goal_for": 5
- },
- {
-  "person_id": 5279,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-112841-f9ebfe9e-a7f5-4cdc-9358-57e6038d3bf8.png",
-  "first_name": "สมศักดิ์",
-  "last_name": "มุสิกะพันธ์",
-  "first_name_en": "SOMSAK",
-  "last_name_en": "MUSIKAPHAN",
-  "goal_for": 4
  }
 ]
