@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37681,
+  "date": "2026-09-20",
+  "home": "SONGKHLA FC",
+  "away": "MUANG LOEI UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ สงขลา เอฟซี พบ เมืองเลย ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 20-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WLHY9pWxeEM",
+    "youtubeId": "WLHY9pWxeEM",
+    "viewedAt": "2026-10-25T08:51+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The move is shown only from a distance; the last pass is not clear",
+      "assistNoteTh": "คลิปมีแต่ภาพมุมไกล ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Finish in the box",
+      "patternTh": "จบในกรอบ",
+      "bodyPart": null,
+      "clip": {
+        "from": 106.0,
+        "goal": 116.5
+      },
+      "how": "Songkhla work the ball into the Muang Loei box and #9 scores; the highlight shows it only from a distance with no replay.",
+      "howTh": "สงขลาพาบอลเข้ากรอบเมืองเลยแล้ว #9 ทำประตู คลิปมีแต่ภาพมุมไกลและไม่มีรีเพลย์"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "away",
+      "scorer": 28,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Late equaliser from inside the box",
+      "patternTh": "ตีเสมอช่วงท้าย ยิงในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 240.0,
+        "goal": 245.0,
+        "replay": 258.0
+      },
+      "how": "Late on Muang Loei attack the Songkhla box and #28 shoots past the keeper for the equaliser.",
+      "howTh": "ช่วงท้ายเกมเมืองเลยบุกเข้ากรอบสงขลา #28 ยิงผ่านผู้รักษาประตู ตีเสมอได้"
+    }
+  ]
+}
