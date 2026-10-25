@@ -4,7 +4,7 @@
  * takeaways, goals by period, late goals that changed results, depth by position and availability signals.
  */
 import {useMemo} from 'react';
-import {TriangleAlert,TrendingDown,TrendingUp,Repeat2,UserX} from 'lucide-react';
+import {TrendingDown,TrendingUp,Repeat2,UserX} from 'lucide-react';
 import {archivedMatchReports} from '../application/match-report';
 import {teamAnalysis} from '../application/team-analysis';
 import {absentRegulars} from '../application/team-analysis';
@@ -37,6 +37,10 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
  const flagged=new Set([...(next?.suspended??[]),...(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[])].map(p=>p.number));
  const absentText=(n:number)=>n===1?tr('not in the last matchday squad'):tr('not in the last {n} matchday squads',{n});
  const alsoAbsent=(n:number)=>{const x=absent.find(y=>y.player.shirtNumber===n);return x?` · ${absentText(x.outLast)}`:''};
+ // Players missing from recent squads, one row per run length (e.g. all who missed only the last match), with that match.
+ const involvement=recentInvolvement(club,players,seasonData().lineups??[]);
+ const lastMatch=involvement.matches[involvement.matches.length-1]??null,lastComp=lastMatch?competitionById(lastMatch.tournament):null;
+ const absentGroups=[...absent.filter(x=>!flagged.has(x.player.shirtNumber??-1)).reduce((m,x)=>m.set(x.outLast,[...(m.get(x.outLast)??[]),x]),new Map<number,typeof absent>()).entries()].sort((a,b)=>b[0]-a[0]);
  const record=(r:typeof a.home)=>`${r.won}-${r.drawn}-${r.lost}`;
  const nextComp=next?competitionById(next.tournament):null;
  const takeaways=[
@@ -53,7 +57,7 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
    <div><dt>{tr('Home')}</dt><dd>{record(a.home)}<small> · {tr('{n} pts',{n:a.home.points})}</small></dd></div>
    <div><dt>{tr('Away')}</dt><dd>{record(a.away)}<small> · {tr('{n} pts',{n:a.away.points})}</small></dd></div>
    <div><dt>{tr('League goals')}</dt><dd>{a.home.goalsFor+a.away.goalsFor}–{a.home.goalsAgainst+a.away.goalsAgainst}</dd></div>
-   <div data-alert={a.lateConceded*2>a.totalConceded||undefined}><dt>{tr('Conceded after 75′')}</dt><dd>{a.lateConceded}<small> / {a.totalConceded}</small></dd></div>
+   <div data-alert={a.lateConceded*2>a.totalConceded||undefined}><dt>{tr('Conceded after 75′')}</dt><dd>{a.lateConceded}<small> / {a.totalConceded} · {tr('all competitions')}</small></dd></div>
   </dl>
   <div className="ta-tks">{takeaways.map(k=><article key={k.kind} data-kind={k.kind}><span className="ta-ic"><k.icon size={15}/></span><div><em>{k.label}</em><b>{k.title}</b><span>{k.body}</span></div></article>)}</div>
   <div className="ta-grid">
@@ -63,7 +67,7 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
      {a.patterns.periods.map((p,i)=><li key={p.label} data-hot={i===worstConcede&&p.conceded>0||undefined}><div>{([['for',p.scored],['against',p.conceded]] as const).map(([side,n])=><span key={side} data-side={side} data-zero={n===0||undefined} style={{height:`${n?Math.round(n/max*100):0}%`}}><b>{n}</b></span>)}</div><small>{p.label}′</small></li>)}
     </ol>
    </article>
-   <article className="ta-card"><header><h2>{tr('Late goals that changed results')}</h2><span>{tr('Score at 75′ → full time')}</span></header>
+   <article className="ta-card"><header><h2>{tr('Goals after 75′, match by match')}</h2><span>{tr('Score at 75′ → full time')}</span></header>
     {a.lateSwings.length?<ol className="ta-swings">{a.lateSwings.map(s=><li key={s.date+s.opponent} data-change={s.pointsChange<0?'lost':s.pointsChange>0?'won':'same'}>
      <span className="ta-date">{dateLabel(s.date,{day:'numeric',month:'short'})}</span><ClubCrest name={s.opponent}/><span className="ta-opp">{teamTr(s.opponent)}<small>{s.home?tr('Home'):tr('Away')}</small></span>
      <span className="ta-score">{s.at75[0]}–{s.at75[1]} → <b>{s.final[0]}–{s.final[1]}</b></span><strong>{s.pointsChange>0?`+${s.pointsChange}`:s.pointsChange<0?String(s.pointsChange):'±0'}</strong></li>)}</ol>:<p className="ta-empty">{tr('No goals after the 75th minute yet.')}</p>}
@@ -74,11 +78,11 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
     <ul className="ta-avail">
      {next?.suspended.map(p=><li key={'s'+p.number} data-k="out"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {p.reason==='red'?tr('suspended · red card'):tr('suspended · {n} yellows',{n:p.yellows})}{alsoAbsent(p.number)}</li>)}
      {(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).map(p=><li key={'r'+p.number} data-k="risk"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {tr('{n} yellows · one more = ban',{n:p.yellows})}{next&&!next.yellowRule?` (${tr('league')})`:''}{alsoAbsent(p.number)}</li>)}
-     {absent.filter(x=>!flagged.has(x.player.shirtNumber??-1)).map(x=><li key={x.player.rowKey} data-k="absent"><b>#{x.player.shirtNumber} {personTr(x.player.name,x.player.nameTh)}</b> {absentText(x.outLast)} · {tr('reason not in the data')}</li>)}
+     {absentGroups.map(([n,list])=><li key={'a'+n} data-k="absent"><b>{absentText(n)}</b>{lastMatch&&n===1?<small> ({dateLabel(lastMatch.date,{day:'numeric',month:'short'})} · {tr('vs {team}',{team:teamTr(lastMatch.opponent)})}{lastComp?` · ${tr(competitionShort(lastComp))}`:''})</small>:null}
+      <span className="ta-names">{list.map(x=><i key={x.player.rowKey}>#{x.player.shirtNumber} {personTr(x.player.name,x.player.nameTh).split(/\s+/)[0]}</i>)}</span><small className="ta-why">{tr('reason not in the data')}</small></li>)}
      {!next?.suspended.length&&!(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).length&&!absent.length&&<li>{tr('No availability flags from the official data.')}</li>}
     </ul>
    </article>
   </div>
-  <p className="ta-coverage"><TriangleAlert size={12}/>{tr('Not in the official data: complete assists, shots, possession, formations and detailed positions (only GK/DF/MF/FW). Injuries are not published.')}</p>
  </section>;
 }

@@ -391,6 +391,7 @@ export const th:Record<string,string>={
  'suspended · {n} yellows':'ติดโทษแบน · ใบเหลือง {n} ใบ',
  '{n} yellows · one more = ban':'ใบเหลือง {n} ใบ · อีกใบโดนแบน',
  'league':'ลีก',
+ 'Goals after 75′, match by match':'ประตูหลังนาที 75 รายนัด',
  'Season {s}':'ฤดูกาล {s}',
  'Next up':'คู่นัดหน้า',
  'No match left in the official fixtures for this season.':'ฤดูกาลนี้ไม่มีนัดเหลือในโปรแกรมทางการแล้ว',
