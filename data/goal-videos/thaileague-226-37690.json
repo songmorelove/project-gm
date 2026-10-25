@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37690,
+  "date": "2026-10-11",
+  "home": "PT SATUN FC",
+  "away": "Khon Kaen United",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ พีที สตูล เอฟซี พบ ขอนแก่น ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 11-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=fto6kLGz8Mg",
+    "youtubeId": "fto6kLGz8Mg",
+    "viewedAt": "2026-10-25T09:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Scrambled in after a ball into a crowded box",
+      "assistNoteTh": "ชุลมุนหลังบอลเข้ากรอบที่มีผู้เล่นหนาแน่น",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Scramble in the six-yard box",
+      "patternTh": "ชุลมุนในเขต 6 หลา",
+      "bodyPart": null,
+      "clip": {
+        "from": 56.0,
+        "goal": 63.5,
+        "replay": 70.0
+      },
+      "how": "Satun send the ball into a packed Khon Kaen box; it bounces among players on the ground near the post and #9 forces it in.",
+      "howTh": "สตูลส่งบอลเข้ากรอบขอนแก่นที่มีผู้เล่นหนาแน่น บอลกระดอนท่ามกลางผู้เล่นที่ล้มอยู่ข้างเสา #9 ดันเข้าไป"
+    }
+  ]
+}
