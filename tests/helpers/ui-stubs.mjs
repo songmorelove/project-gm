@@ -2,7 +2,7 @@
 import {readFileSync} from 'node:fs';
 const fill=(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t;
 /** English pass-through for app/i18n.tsx. */
-export const i18nStub={currentLocale:()=>'en',tr:fill,teamTr:n=>n,personTr:n=>n,displayLocale:()=>'en-GB',
+export const i18nStub={currentLocale:()=>'en',tr:fill,teamTr:n=>n,personTr:n=>n,callName:n=>String(n).split(' ')[0],displayLocale:()=>'en-GB',
   useI18n:()=>({locale:'en',t:fill,teamName:n=>n,personName:n=>n}),LanguageSwitch:()=>null,LocaleProvider:({children})=>children};
 /** application/public-dataset with the published T2 file; matches and table may be replaced by a test fixture. */
 export function publicDatasetStub({matches,table}={}){

@@ -45,16 +45,64 @@ function ResultList({matches,opponent,onOpen}:{matches:TeamMatch[];opponent:stri
  </div>;
 }
 
+const ROWS=['FW','MF','DF','GK'] as const;
+/** One match's line-up for the opponent (redesign 26 Oct): the XI on a pitch by listed position with what each player
+ *  did (goals, cards, substituted), the changes made in the match, the change from their previous line-up, and who
+ *  starts most often this season. Positions are the official GK/DF/MF/FW only — the shape is not a formation. */
 function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchReport;opponent:string;refreshing:boolean;onRefresh?:()=>void}){
  const side=report.home===opponent?'home':report.away===opponent?'away':null;
  if(!side)return <p>{tr('Lineup unavailable for this opponent.')}</p>;
- const players=report.lineups[side],starters=players.filter(player=>player.starter);
- return <article className="or-lineup" aria-label="Opponent match lineup" aria-busy={refreshing}>
-  <header><div><p className="or-eyebrow">{tr('ACTUAL MATCH LINEUP')}</p><h2>{teamTr(opponent)}</h2><p>{dateLabel(report.date)} · {teamTr(report.home)} {report.homeScore} – {report.awayScore} {teamTr(report.away)}</p></div>{onRefresh&&<button type="button" disabled={refreshing} onClick={onRefresh}><RefreshCw size={15}/>{refreshing?tr('Checking…'):tr('Refresh')}</button>}</header>
-  <div className="or-lineup-columns">{[true,false].map(starter=><section key={String(starter)}><h3>{starter?tr('Starting XI'):tr('Substitutes')} <span>{players.filter(player=>player.starter===starter).length}</span></h3>
-   <div className="or-lineup-scroll" tabIndex={0} role="region" aria-label={starter?'Starting XI players':'Substitute players'}><table><thead><tr><th>{tr('No.')}</th><th>{tr('Player')}</th><th>{tr('Position')}</th></tr></thead><tbody>{players.filter(player=>player.starter===starter).map(player=><tr key={player.number}><td>{player.number}</td><td>{personTr(player.name,player.nameTh)}{player.captain&&<b className="or-captain" title={tr('Captain')} aria-label={tr('Captain')}>C</b>}</td><td>{player.position??'—'}</td></tr>)}</tbody></table></div>
-  </section>)}</div>
-  <p className="or-note"><Check size={14}/> {tr('{n} recorded starters · Actual lineup, not a predicted formation.',{n:starters.length})}</p>
+ const players=report.lineups[side],starters=players.filter(player=>player.starter),bench=players.filter(player=>!player.starter);
+ const ev=report.eventsAvailable===false?[]:report.events.filter(e=>e.side===side);
+ const subs=ev.filter(e=>e.type==='substitution');
+ const of=(n:number)=>players.find(p=>p.number===n);
+ const nm=(n:number)=>{const p=of(n);return p?callName(personTr(p.name,p.nameTh)):`#${n}`};
+ const goals=(n:number)=>ev.filter(e=>(e.type==='goal'||e.type==='penalty_goal')&&e.player===n).length;
+ const card=(n:number)=>ev.some(e=>(e.type==='red_card'||e.type==='second_yellow')&&e.player===n)?'red':ev.some(e=>e.type==='yellow'&&e.player===n)?'yellow':null;
+ const offAt=(n:number)=>subs.find(e=>e.out===n)?.minute??null;
+ const onAt=(n:number)=>subs.find(e=>e.player===n)?.minute??null;
+ const us=side==='home'?report.homeScore:report.awayScore,them=side==='home'?report.awayScore:report.homeScore,res=us>them?'W':us<them?'L':'D';
+ // This season's line-ups of the opponent (any competition), oldest → newest.
+ const season=report.season;
+ const sheets=archivedMatchReports.filter(r=>r.season===season&&(r.home===opponent||r.away===opponent)).sort((a,b)=>a.date.localeCompare(b.date));
+ const xiOf=(r:MatchReport)=>r.lineups[r.home===opponent?'home':'away'].filter(p=>p.starter);
+ const idx=sheets.findIndex(r=>r.date===report.date&&r.home===report.home&&r.away===report.away);
+ const prev=idx>0?sheets[idx-1]:null;
+ const prevXi=prev?xiOf(prev):[];
+ const key=(p:{number:number;name:string})=>p.name.toUpperCase().replace(/\s+/g,' ');
+ const cameIn=prev?starters.filter(p=>!prevXi.some(q=>key(q)===key(p))):[],wentOut=prev?prevXi.filter(q=>!starters.some(p=>key(p)===key(q))):[];
+ const starts=new Map<string,{p:typeof players[number];n:number}>();
+ // Keep the entry that carries a Thai name (older sheets may lack it); latest number otherwise.
+ for(const r of sheets)for(const p of xiOf(r)){const k=key(p),was=starts.get(k);starts.set(k,{p:p.nameTh||!was?.p.nameTh?p:was.p,n:(was?.n??0)+1})}
+ const regular=[...starts.values()].sort((a,b)=>b.n-a.n||ROWS.indexOf((b.p.position??'') as never)-ROWS.indexOf((a.p.position??'') as never)).slice(0,14);
+ const inXi=(p:{number:number;name:string})=>starters.some(q=>key(q)===key(p));
+ const comp=competitionById(report.tournament);
+ return <article className="or-lineup or-lu" aria-label="Opponent match lineup" aria-busy={refreshing}>
+  <header className="or-lu-head"><div><p className="or-eyebrow">{tr('ACTUAL MATCH LINEUP')}</p>
+   <h2><ClubCrest name={opponent}/>{teamTr(opponent)}</h2>
+   <p>{dateLabel(report.date)}{comp?` · ${tr(competitionShort(comp))}`:''} · {side==='home'?tr('Home'):tr('Away')} · {tr('vs {team}',{team:teamTr(side==='home'?report.away:report.home)})} <b className="or-lu-score" data-result={res}><i>{tr(res)}</i>{us}–{them}</b></p></div>
+   {onRefresh&&<button type="button" disabled={refreshing} onClick={onRefresh}><RefreshCw size={15}/>{refreshing?tr('Checking…'):tr('Refresh')}</button>}</header>
+  <div className="or-lu-grid">
+   <section className="or-lu-pitch" aria-label={tr('Starting XI')}>
+    <div className="or-lu-turf">{ROWS.map(pos=>{const row=starters.filter(p=>(p.position??'MF')===pos);return row.length?<div key={pos} className="or-lu-row" data-pos={pos}>{row.map(p=>{const g=goals(p.number),c=card(p.number),off=offAt(p.number);
+     return <span key={p.number} className="or-lu-man" title={personTr(p.name,p.nameTh)}><b>{p.number}{p.captain&&<em aria-label={tr('Captain')}>C</em>}</b><strong>{nm(p.number)}</strong>
+      <small>{g>0&&<i className="or-lu-goal">⚽{g>1?`×${g}`:''}</i>}{c&&<i className="or-lu-card" data-card={c} aria-label={c==='red'?tr('Sent off'):tr('Yellow card')}/>}{off!=null&&<i className="or-lu-off">↓{off}′</i>}</small></span>})}</div>:null})}</div>
+    <p className="or-note"><Check size={14}/> {tr('Placed by listed position (GK/DF/MF/FW) — not their actual shape.')}</p>
+   </section>
+   <aside className="or-lu-side">
+    <section><h3>{tr('Substitutions')}<span>{subs.length}</span></h3>
+     {report.eventsAvailable===false?<p className="or-lu-muted">{tr('Match events will appear when the official match report is processed.')}</p>:subs.length?<ul className="or-lu-subs">{subs.map((e,i)=><li key={i}><b>{e.minute}′</b><span><i className="in">↑</i>#{e.player} {nm(e.player)}</span>{e.out!=null&&<span className="or-lu-muted"><i className="out">↓</i>#{e.out} {nm(e.out)}</span>}</li>)}</ul>:<p className="or-lu-muted">{tr('No substitutions recorded.')}</p>}
+     {bench.filter(p=>onAt(p.number)==null).length>0&&<p className="or-lu-unused"><span>{tr('Unused')}:</span> {bench.filter(p=>onAt(p.number)==null).map(p=>`#${p.number} ${nm(p.number)}${p.position==='GK'?' (GK)':''}`).join(' · ')}</p>}
+    </section>
+    {prev&&<section><h3>{tr('Changes from their previous match')}<span>{cameIn.length}</span></h3>
+     <p className="or-lu-muted">{dateLabel(prev.date,{day:'numeric',month:'short'})} · {tr('vs {team}',{team:teamTr(prev.home===opponent?prev.away:prev.home)})}</p>
+     {cameIn.length?<div className="or-lu-diff"><div><em className="in">{tr('In')}</em>{cameIn.map(p=><span key={key(p)}>#{p.number} {nm(p.number)}</span>)}</div><div><em className="out">{tr('Out')}</em>{wentOut.map(q=><span key={key(q)}>#{q.number} {callName(personTr(q.name,q.nameTh??null))}</span>)}</div></div>:<p>{tr('Same starting XI.')}</p>}
+    </section>}
+   </aside>
+  </div>
+  {sheets.length>1&&<section className="or-lu-regular"><h3>{tr('Who starts most often')}<span>{tr('{n} line-ups this season · all competitions',{n:sheets.length})}</span></h3>
+   <ol>{regular.map(({p,n})=><li key={key(p)} data-in={inXi(p)||undefined}><b>{p.number}</b><span>{callName(personTr(p.name,p.nameTh??null))}</span><small>{p.position??'—'}</small><i><s style={{width:`${n/sheets.length*100}%`}}/></i><em>{n}/{sheets.length}</em></li>)}</ol>
+   <p className="or-lu-muted">{tr('Highlighted: in the XI above.')}</p></section>}
  </article>;
 }
 

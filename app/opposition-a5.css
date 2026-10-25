@@ -186,3 +186,9 @@
  .gm-product-shell .or-content .tp-player-link{min-height:0!important;line-height:1.25}
  .gm-product-shell .or-content .tp-table-scroll tbody td{padding-top:5px;padding-bottom:5px}
 }
+/* The redesigned line-up panel is taller than one screen: it scrolls inside the report. */
+.gm-product-shell .or-page[data-layout=a5]>.or-content:has(.or-lu){overflow-y:auto!important;scrollbar-width:thin}
+.or-page[data-layout=a5] .or-lineup.or-lu{height:auto;min-height:0}
+.or-page[data-layout=a5] .or-lu>header.or-lu-head{padding:0!important}
+.gm-product-shell .or-content>.or-lineup.or-lu{flex:none!important;height:auto!important;min-height:0!important;overflow:visible!important}
+.gm-product-shell .or-lu>*{flex:none!important}

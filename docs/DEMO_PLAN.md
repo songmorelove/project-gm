@@ -347,6 +347,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (01:45, Film: "could be better") — **Opposition › Line-ups redesigned.** The chosen match's XI on a pitch by
+  listed position (FW / MF / DF / GK rows — said plainly that it is not their shape) with what each did: goals, yellow
+  or red card, minute substituted, captain. Beside it the substitutions (in ↑ / out ↓ with minute) and the unused
+  bench, and the change from their previous line-up (who came in, who went out, against whom). Below, "Who starts most
+  often": every regular's starts out of the season's line-ups (all competitions), highlighting those in this XI — a
+  factual base for guessing their next XI. All from official team sheets and match events.
 - 26 Oct (01:20, Film: "try it and hunt bugs") — **Opposition Report bug hunt** at 1280×590 in Thai: every tab, each
   line-up match, a match from Matches, a player profile and back, Explore with Kasetsart, refresh, bad / own-club deep
   links, another main club, 2025/26 — no page errors. Fixed: briefing cards called one period "most" when periods
