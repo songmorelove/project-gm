@@ -347,6 +347,16 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 25 Oct (afternoon) — **Every TL2 2026/27 goal on video: 59 matches, 177 goals.** Index of the official highlight
+  of each match with goals (`data/goal-videos/sources/highlights-226.json`: Thai League Official, four from AIS PLAY;
+  0–0 matches have none) and one notes file per match, listed for the app by `node scripts/goal-videos-index.mjs`.
+  Standard detail per goal (Film's choice): assist, situation, start of the move, flank, final ball, shot zone,
+  finish, plus clip times (build-up / goal / replay). Read by eye, frame by frame; the test checks every file
+  against the official scoring events (own goals and penalties included). What the clips allow, known / 177:
+  situation 140, shot zone 150, body part 134, final ball 112, flank 66, origin 32, assist 14. Assists are low on
+  purpose: only a pass straight to the scorer whose shirt number can be read; many highlights show the finish only
+  from the wide camera or have no replay, and those fields stay "—" with the reason written. Police Tero (7 matches)
+  and Muangthong (5) were read first and most closely. Next: the season-level "how they score / concede" views.
 - 25 Oct (morning) — **Film's decision: no 3D replay on the site; goals are shown as the video itself.** Opposition
   Report › "Goal videos" (`app/goal-videos.tsx`, replaces "Goals 3D" in the tab bar): the opponent's goals scored and
   conceded, each with scorer and assist (names from the official line-up), situation (open play / corner / free kick /
