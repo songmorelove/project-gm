@@ -15,7 +15,10 @@ import './football-data.css';
 // Film's Line Up once showed only the bundled league data: no cup XI, no last-5 marks, no data time).
 const get=async<T,>(file:string):Promise<T>=>{
  for(let attempt=0;;attempt++){
-  try{const res=await fetch(`/api/public-data?file=${encodeURIComponent(file)}`);if(!res.ok)throw new Error(file);return await res.json() as T;}
+  // Static copy first (CDN, public/data), then the data route (local servers, or a build without the copy).
+  try{let res=await fetch(`/data/${encodeURIComponent(file)}`).catch(()=>null);
+   if(!res?.ok||!(res.headers.get('content-type')??'').includes('json'))res=await fetch(`/api/public-data?file=${encodeURIComponent(file)}`);
+   if(!res.ok)throw new Error(file);return await res.json() as T;}
   catch(error){if(attempt>=2)throw error;await new Promise(r=>setTimeout(r,700*(attempt+1)));}
  }
 };
@@ -24,8 +27,10 @@ export async function loadSeason(seasonLabel:string){
  const index=await get<{generatedAt?:string;datasets:IndexEntry[]}>('index.json');
  const entries=index.datasets.filter(d=>d.seasonLabel===seasonLabel||(!d.seasonLabel&&seasonLabel==='2026/27'));
  const competitions=await Promise.all(entries.map(d=>get<PublicDataset>(d.file)));
- const lineups=await Promise.all(entries.filter(d=>d.lineupsFile).map(d=>get<Record<string,unknown>>(d.lineupsFile!)));
- return {competitions,lineups,generatedAt:index.generatedAt??null};
+ // A line-up file that still fails leaves the rest usable; the notice says some data is missing.
+ const settled=await Promise.allSettled(entries.filter(d=>d.lineupsFile).map(d=>get<Record<string,unknown>>(d.lineupsFile!)));
+ const lineups=settled.map(r=>r.status==='fulfilled'?r.value:{});
+ return {competitions,lineups,generatedAt:index.generatedAt??null,partial:settled.some(r=>r.status==='rejected')};
 }
 
 export function FootballDataProvider({children}:{children:ReactNode}){
@@ -37,13 +42,13 @@ export function FootballDataProvider({children}:{children:ReactNode}){
  useEffect(()=>{
   let live=true;
   setFailed(false);
-  loadSeason(season).then(({competitions,lineups,generatedAt})=>{
+  loadSeason(season).then(({competitions,lineups,generatedAt,partial})=>{
    if(!live)return;
    if(!competitions.length){markSeasonLoadFailed();setFailed(true);setVersion(dataVersion());return;}
    const squads:SquadEntry[]=competitions.flatMap(d=>Object.values(d.squads).flat());
    setArchive(buildArchive(lineups,squads));
    setSeasonData({seasonLabel:season,competitions,lineups,generatedAt});
-   setVersion(dataVersion());
+   setVersion(dataVersion());if(partial)setFailed(true);
   }).catch(()=>{/* keep the bundled Thai League 2 data */if(live){markSeasonLoadFailed();setFailed(true);setVersion(dataVersion());}});
   return()=>{live=false;};
  },[season,retry]);

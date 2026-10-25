@@ -17,7 +17,7 @@ const shards=new Map<string,Promise<Record<string,Person>>>();
 /** Loads the person file that holds this key (one small file per profile). */
 export function loadPerson(key:string):Promise<Person|null>{
  const file=personShard(key);
- if(!shards.has(file))shards.set(file,fetch(`/api/public-data?file=${file}`).then(r=>r.ok?r.json():{}).catch(()=>{shards.delete(file);return {}}));
+ if(!shards.has(file))shards.set(file,fetch(`/data/${file}`).then(r=>r.ok&&(r.headers.get('content-type')??'').includes('json')?r:fetch(`/api/public-data?file=${file}`)).then(r=>r.ok?r.json():{}).catch(()=>{shards.delete(file);return {}}));
  return shards.get(file)!.then(all=>all[key]?honestAssists(all[key]):null);
 }
 /** Assist counts only where the competition's official data records assists for most goals (see withHonestAssists);

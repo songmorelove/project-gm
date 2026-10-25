@@ -347,6 +347,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (02:40, Film: "make them look the same") — **Squad › Players and Opposition › Players aligned.** Both show the
+  whole squad in one scrolling table (Opposition paged 1/5); same competition filter and red "Open full profile"
+  button; the side panel lists recent matches before goals on video; the table header never reads "Last 0". Film's
+  screenshot showed the Squad page without last-5 marks or the data time again, so **official data is now served as
+  static files** (`scripts/copy-public-data.mjs` copies data/public to public/data in the Vercel build; `/public/data/`
+  is git-ignored) — pages read `/data/<file>` from the CDN and fall back to `/api/public-data`; a line-up file that
+  still fails leaves the rest loaded and shows the notice.
 - 26 Oct (02:15, Film: "no formation — we don't know where they stood") — **Line-ups, second pass: no pitch.** Matches
   as chips (date, opponent, result) instead of a dropdown (the dropdown stays on phones). The XI as a table by listed
   position: number, name, captain, "New in XI" (not in their previous XI), minutes (to the substitution or red card),

@@ -273,3 +273,7 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
  .gm-product-shell .tp-side-facts{padding:4px 0!important}
  .gm-product-shell .tp-side>.tp-side-body{overflow-y:auto!important;scrollbar-width:thin}
 }
+/* Same look on Squad › Players and Opposition › Players (owner, 26 Oct): competition filter, open-profile button. */
+.gm-product-shell .tp-controls select[aria-label="Stats scope"]{height:36px;min-height:36px!important;padding:0 30px 0 12px!important;border:1px solid var(--gm-line,#dbe3ec)!important;border-radius:10px!important;background-color:var(--gm-surface,#fff)!important;color:var(--gm-text)!important;font:inherit;font-size:13px!important;font-weight:600;cursor:pointer}
+.gm-product-shell .tp-side>.tp-side-open,.gm-product-shell .or-page .tp-side>.tp-side-open{background:var(--gm-accent,#B5122F)!important;color:#fff!important;border:0!important;font-weight:700!important}
+.gm-product-shell .tp-side>.tp-side-open:hover{filter:brightness(1.06)}
