@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37695,
+  "date": "2026-10-10",
+  "home": "Nakhonpathom United",
+  "away": "Muangthong United",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ นครปฐม ยูไนเต็ด พบ เมืองทอง ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 9-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=dVLXHVckJvo",
+    "youtubeId": "dVLXHVckJvo",
+    "viewedAt": "2026-10-25T07:49+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 22,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Shot from distance",
+      "patternTh": "ยิงไกลนอกกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 121.0,
+        "goal": 131.6,
+        "replay": 136.0
+      },
+      "how": "#22 picks the ball up about 25 metres out, takes a touch to set himself and shoots; the ball goes over the keeper and in.",
+      "howTh": "#22 ได้บอลห่างประตูราว 25 เมตร ตั้งบอลแล้วยิง บอลข้ามผู้รักษาประตูเข้าไป"
+    }
+  ]
+}

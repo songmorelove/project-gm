@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37685,
+  "date": "2026-09-19",
+  "home": "Muangthong United",
+  "away": "Chiangmai United",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ เมืองทอง ยูไนเต็ด พบ เชียงใหม่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=TncxgH23VIc",
+    "youtubeId": "TncxgH23VIc",
+    "viewedAt": "2026-10-25T07:48+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "home",
+      "scorer": 45,
+      "score": "1-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball, run into the box",
+      "patternTh": "บอลทะลุช่อง วิ่งเข้ากรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 84.0,
+        "goal": 94.5,
+        "replay": 106.0
+      },
+      "how": "#11 slides the ball into space for #45, who runs onto it, carries it into the box on the left and finishes low past the keeper.",
+      "howTh": "#11 ส่งบอลทะลุช่องให้ #45 วิ่งรับ พาบอลเข้ากรอบทางซ้ายแล้วยิงเรียดผ่านผู้รักษาประตู"
+    }
+  ]
+}

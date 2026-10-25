@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37676,
+  "date": "2026-09-15",
+  "home": "PT SATUN FC",
+  "away": "Muangthong United",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ พีที สตูล เอฟซี พบ เมืองทอง ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 15-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=LMR7Oq4wBC4",
+    "youtubeId": "LMR7Oq4wBC4",
+    "viewedAt": "2026-10-25T07:47+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g21",
+      "minute": "21",
+      "team": "home",
+      "scorer": 77,
+      "score": "1-0",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Pass, run and shot from distance",
+      "patternTh": "รับบอลแล้วเลี้ยงต่อ ยิงไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 108.0,
+        "goal": 111.0,
+        "replay": 131.0
+      },
+      "how": "#18 plays the ball forward down the right; #77 runs onto it, cuts inside and shoots from outside the box past the diving keeper.",
+      "howTh": "#18 ส่งบอลไปข้างหน้าทางขวา #77 วิ่งรับแล้วตัดเข้าใน ยิงจากนอกกรอบผ่านผู้รักษาประตูที่พุ่งไป"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "home",
+      "scorer": 11,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Beat his man and went in alone",
+      "assistNoteTh": "เลี้ยงผ่านผู้ประกบแล้วเข้าไปคนเดียว",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble past a defender, low finish",
+      "patternTh": "เลี้ยงผ่านกองหลัง ยิงเรียด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 218.0,
+        "goal": 229.6,
+        "replay": 238.0
+      },
+      "how": "Substitute #11 takes on Muangthong #19, gets past him, carries it into the box and drills it low past the keeper.",
+      "howTh": "ตัวสำรอง #11 เลี้ยงเข้าหา #19 ของเมืองทองจนผ่านไปได้ พาบอลเข้ากรอบแล้วยิงเรียดผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g90-5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The ball that sent him clear is not seen",
+      "assistNoteTh": "ไม่เห็นบอลที่ส่งให้เขาหลุดไป",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Breakaway, round the keeper",
+      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 253.0,
+        "goal": 262.0,
+        "replay": 270.0
+      },
+      "how": "With Muangthong pushing forward in stoppage time, #9 breaks clear from halfway, gets past the last defender, takes it round the keeper and rolls it into the empty net.",
+      "howTh": "ช่วงทดเวลาที่เมืองทองดันขึ้นมา #9 หลุดจากกลางสนาม ผ่านกองหลังคนสุดท้าย เลี้ยงผ่านผู้รักษาประตูแล้วแตะเข้าประตูที่ว่าง"
+    }
+  ]
+}

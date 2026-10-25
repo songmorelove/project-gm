@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37665,
+  "date": "2026-09-12",
+  "home": "Muangthong United",
+  "away": "Nongbua Pitchaya FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ เมืองทอง ยูไนเต็ด พบ หนองบัว พิชญ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 12-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=XEbi2TXV_L0",
+    "youtubeId": "XEbi2TXV_L0",
+    "viewedAt": "2026-10-25T07:43+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "away",
+      "scorer": 33,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Carried it from midfield himself; the pass before is not clear",
+      "assistNoteTh": "พาบอลจากกลางสนามเอง ไม่เห็นชัดว่าใครส่งก่อนหน้า",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run through, round the keeper",
+      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 92.0,
+        "goal": 101.3,
+        "replay": 112.0
+      },
+      "how": "Just before half-time #33 picks the ball up in midfield, runs past Muangthong #27, goes round the keeper who came out and rolls it into the empty net.",
+      "howTh": "ก่อนหมดครึ่งแรก #33 ได้บอลกลางสนาม เลี้ยงผ่าน #27 ของเมืองทอง แล้วผ่านผู้รักษาประตูที่ออกมาสกัด แตะเข้าประตูที่ว่าง"
+    },
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "home",
+      "scorer": 6,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball broke loose in the box after #18's ball in",
+      "assistNoteTh": "บอลหลุดในกรอบหลังจังหวะเปิดของ #18",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Loose ball in the box",
+      "patternTh": "บอลหลุดในกรอบ ชุลมุนแล้วจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 158.0,
+        "goal": 166.0,
+        "replay": 176.0
+      },
+      "how": "#18 plays the ball into the Nongbua box, it bounces among defenders and defender #6 reacts first to drive it in.",
+      "howTh": "#18 ส่งบอลเข้ากรอบหนองบัว บอลเด้งไปมาระหว่างกองหลัง กองหลัง #6 เข้าถึงก่อนแล้วยิงเข้าไป"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Ran with the ball from midfield himself",
+      "assistNoteTh": "พาบอลจากกลางสนามเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run from midfield, finish past the keeper",
+      "patternTh": "เลี้ยงเดี่ยวจากกลางสนาม จบผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 204.0,
+        "goal": 213.0,
+        "replay": 229.0
+      },
+      "how": "Substitute #17 carries the ball through the middle, gets away from his marker into the box and beats the keeper.",
+      "howTh": "ตัวสำรอง #17 พาบอลผ่านกลางสนาม หลุดผู้ประกบเข้ากรอบแล้วยิงผ่านผู้รักษาประตูเข้าไป"
+    }
+  ]
+}
