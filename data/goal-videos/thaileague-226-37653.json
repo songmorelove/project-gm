@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37653,
+  "date": "2026-09-06",
+  "home": "Nongbua Pitchaya FC",
+  "away": "Kasetsart FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ หนองบัว พิชญ เอฟซี พบ เกษตรศาสตร์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 6-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ztJm1cNqfDE",
+    "youtubeId": "ztJm1cNqfDE",
+    "viewedAt": "2026-10-25T08:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "home",
+      "scorer": 77,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Dribbled past two defenders himself",
+      "assistNoteTh": "เลี้ยงผ่านกองหลังสองคนเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble into the box, finish",
+      "patternTh": "เลี้ยงเข้ากรอบ แล้วจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 70.0,
+        "goal": 76.0,
+        "replay": 82.0
+      },
+      "how": "#77 takes on two Kasetsart defenders at the edge of the box, gets past them and beats the keeper at the near post.",
+      "howTh": "#77 เลี้ยงเข้าหากองหลังเกษตรศาสตร์สองคนหน้ากรอบ ผ่านไปได้แล้วยิงผ่านผู้รักษาประตูที่เสาใกล้"
+    },
+    {
+      "id": "g22",
+      "minute": "22",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Scrambled in after a ball into a crowded box",
+      "assistNoteTh": "บอลเข้ากรอบที่มีผู้เล่นอัดกัน แล้วชุลมุนเข้าไป",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Scramble in the six-yard box",
+      "patternTh": "ชุลมุนในเขต 6 หลา",
+      "bodyPart": null,
+      "clip": {
+        "from": 109.0,
+        "goal": 115.5,
+        "replay": 122.0
+      },
+      "how": "With players packed in the Kasetsart box, the ball is knocked around in the six-yard area and #10 bundles it over the line.",
+      "howTh": "ผู้เล่นอัดกันในกรอบเกษตรศาสตร์ บอลกระดอนไปมาในเขต 6 หลา #10 ดันเข้าเส้นไป"
+    }
+  ]
+}
