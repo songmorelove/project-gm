@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37714,
+  "date": "2026-10-17",
+  "home": "Chiangmai United",
+  "away": "SONGKHLA FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ เชียงใหม่ ยูไนเต็ด พบ สงขลา เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ZLXOc7SndVs",
+    "youtubeId": "ZLXOc7SndVs",
+    "viewedAt": "2026-10-25T09:24+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g4",
+      "minute": "4",
+      "team": "home",
+      "scorer": 88,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Ran at the defence and shot himself",
+      "assistNoteTh": "เลี้ยงเข้าหากองหลังแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run at the defence, shot",
+      "patternTh": "เลี้ยงเข้าหากองหลัง แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 34.0,
+        "goal": 41.5,
+        "replay": 47.0
+      },
+      "how": "In the opening minutes #88 runs at the Songkhla defence, gets past his marker into the box and beats the keeper.",
+      "howTh": "นาทีต้นเกม #88 เลี้ยงเข้าหากองหลังสงขลา ผ่านผู้ประกบเข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g45-3",
+      "minute": "45+3",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "ลูกจุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": "centre",
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 182.0,
+        "goal": 187.0
+      },
+      "how": "In first-half stoppage time #11 scores from the penalty spot for the equaliser.",
+      "howTh": "ทดเวลาครึ่งแรก #11 ยิงจุดโทษเข้า ตีเสมอได้"
+    }
+  ]
+}
