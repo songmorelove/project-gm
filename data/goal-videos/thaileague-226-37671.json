@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37671,
+  "date": "2026-09-17",
+  "home": "CHANTHABURI FC",
+  "away": "Kasetsart FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ จันทบุรี เอฟซี พบ เกษตรศาสตร์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 17-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=vluGPk1xKOQ",
+    "youtubeId": "vluGPk1xKOQ",
+    "viewedAt": "2026-10-25T08:36+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Ran at the defence and shot himself",
+      "assistNoteTh": "เลี้ยงเข้าหากองหลังแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run at the defence, shot",
+      "patternTh": "เลี้ยงเข้าหากองหลัง แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 40.0,
+        "goal": 50.0,
+        "replay": 57.0
+      },
+      "how": "#9 carries the ball at the Kasetsart defence, goes past his marker into the box and beats the keeper.",
+      "howTh": "#9 พาบอลเข้าหากองหลังเกษตรศาสตร์ ผ่านผู้ประกบเข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 81,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Beat two defenders and shot himself",
+      "assistNoteTh": "เลี้ยงผ่านกองหลังสองคนแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble past two, finish at the near post",
+      "patternTh": "เลี้ยงผ่านสองคน จบเสาใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.0,
+        "goal": 195.0,
+        "replay": 206.0
+      },
+      "how": "#81 holds off one Kasetsart defender, cuts past another into the box and finishes at the near post.",
+      "howTh": "#81 ฝ่ากองหลังเกษตรศาสตร์คนแรก ตัดผ่านอีกคนเข้ากรอบแล้วจบที่เสาใกล้"
+    }
+  ]
+}

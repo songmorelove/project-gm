@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37670,
+  "date": "2026-09-17",
+  "home": "MUANG LOEI UNITED",
+  "away": "Phrae United",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ แพร่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 17-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8lHstarBzBA",
+    "youtubeId": "8lHstarBzBA",
+    "viewedAt": "2026-10-25T08:34+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Won the ball among defenders in the box; the pass in is not clear",
+      "assistNoteTh": "ได้บอลท่ามกลางกองหลังในกรอบ ไม่เห็นชัดว่าใครส่งเข้ามา",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Turn and shot in a crowded box",
+      "patternTh": "หลบกองหลังในกรอบ แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 170.0,
+        "goal": 177.0,
+        "replay": 190.0
+      },
+      "how": "#7 gets the ball among three Phrae defenders inside the box, works a yard of space and shoots low past the keeper.",
+      "howTh": "#7 ได้บอลท่ามกลางกองหลังแพร่สามคนในกรอบ หาช่องได้แล้วยิงเรียดผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "home",
+      "scorer": 48,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Ran with the ball and shot from distance himself",
+      "assistNoteTh": "พาบอลแล้วยิงไกลเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Run and long-range shot",
+      "patternTh": "เลี้ยงแล้วยิงไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 226.0,
+        "goal": 234.0,
+        "replay": 244.0
+      },
+      "how": "#48 carries the ball past a Phrae player and shoots from long range; it flies over the keeper and in.",
+      "howTh": "#48 พาบอลผ่านผู้เล่นแพร่แล้วยิงไกล บอลข้ามผู้รักษาประตูเข้าไป"
+    }
+  ]
+}
