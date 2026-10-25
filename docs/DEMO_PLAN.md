@@ -347,6 +347,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (02:15, Film: "no formation — we don't know where they stood") — **Line-ups, second pass: no pitch.** Matches
+  as chips (date, opponent, result) instead of a dropdown (the dropdown stays on phones). The XI as a table by listed
+  position: number, name, captain, "New in XI" (not in their previous XI), minutes (to the substitution or red card),
+  what he did (goal minute, card minute, off minute) and starts this season out of the season's line-ups. Beside it the
+  substitutions and unused bench, and "Regulars not in this XI" (started at least half their line-ups) with where they
+  were: on the bench, came on, or not in the squad. Replaces the pitch and the long "who starts most often" list.
 - 26 Oct (01:45, Film: "could be better") — **Opposition › Line-ups redesigned.** The chosen match's XI on a pitch by
   listed position (FW / MF / DF / GK rows — said plainly that it is not their shape) with what each did: goals, yellow
   or red card, minute substituted, captain. Beside it the substitutions (in ↑ / out ↓ with minute) and the unused
