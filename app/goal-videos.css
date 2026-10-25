@@ -2,7 +2,7 @@
 .gv-chip{font-style:normal;font-size:10.5px;font-weight:650;border-radius:999px;padding:1px 7px;white-space:nowrap;background:#e0f2fe;color:#075985;line-height:1.5}
 .gv-chip[data-s=corner],.gv-chip[data-s=free-kick],.gv-chip[data-s=throw-in]{background:#fef3c7;color:#92400e}
 .gv-chip[data-s=penalty]{background:#ede9fe;color:#5b21b6}
-.gv-chip[data-s=own-goal]{background:#f1f5f9;color:#334155}
+.gv-chip[data-s=own-goal],.gv-chip[data-s=unknown]{background:#f1f5f9;color:#334155}
 .gv-watch,.gm-product-shell .gv-watch{display:inline-flex!important;align-items:center;gap:5px;min-height:28px!important;border:1px solid #B5122F!important;background:#fff!important;color:#B5122F!important;border-radius:999px!important;padding:0 12px 0 9px!important;font-size:12px!important;font-weight:650;cursor:pointer;line-height:1.2;white-space:nowrap;box-shadow:none!important}
 .gv-watch:hover,.gm-product-shell .gv-watch:hover{background:#B5122F!important;color:#fff!important}
 .gv-watch svg{fill:currentColor;flex:none}

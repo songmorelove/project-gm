@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37655,
+  "date": "2026-09-06",
+  "home": "Police Tero FC",
+  "away": "MUANG LOEI UNITED",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ โปลิศ เทโร เอฟซี พบ เมืองเลย ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 6-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Cu1IQn9Mwr8",
+    "youtubeId": "Cu1IQn9Mwr8",
+    "viewedAt": "2026-10-25T07:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "From a corner: the keeper went up for it and the ball was scrambled in",
+      "assistNoteTh": "มาจากลูกเตะมุม ผู้รักษาประตูออกมาปัดแล้วบอลชุลมุนก่อนเข้าประตู",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Corner, scramble in the six-yard box",
+      "patternTh": "เตะมุม ชุลมุนในเขต 6 หลา",
+      "bodyPart": null,
+      "clip": {
+        "from": 169.3,
+        "goal": 178.0,
+        "replay": 187.4
+      },
+      "how": "A corner from the left is met by the keeper coming out, the ball drops in the six-yard box and in the scramble #19 forces it in from close range.",
+      "howTh": "เตะมุมจากฝั่งซ้าย ผู้รักษาประตูออกมาปัด บอลตกในเขต 6 หลา แล้วในจังหวะชุลมุน #19 ดันเข้าไปในระยะประชิด"
+    }
+  ]
+}

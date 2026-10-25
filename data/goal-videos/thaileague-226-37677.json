@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37677,
+  "date": "2026-09-15",
+  "home": "Police Tero FC",
+  "away": "SONGKHLA FC",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ โปลิศ เทโร เอฟซี พบ สงขลา เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 15-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=UX9sdhTVuf0",
+    "youtubeId": "UX9sdhTVuf0",
+    "viewedAt": "2026-10-25T07:28+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "away",
+      "scorer": 39,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The clip joins with the ball already in the box; it was scrambled in",
+      "assistNoteTh": "คลิปเริ่มตอนบอลอยู่ในกรอบแล้ว บอลชุลมุนก่อนเข้าประตู",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Scramble in the six-yard box",
+      "patternTh": "ชุลมุนในเขต 6 หลา",
+      "bodyPart": null,
+      "clip": {
+        "from": 128.0,
+        "goal": 132.0,
+        "replay": 140.5
+      },
+      "how": "With bodies packed in the Police Tero six-yard box, the ball drops loose by the post and defender #39 forces it in from close range with the keeper down.",
+      "howTh": "ผู้เล่นอัดกันในเขต 6 หลาของโปลิศ เทโร บอลตกข้างเสา กองหลัง #39 ดันเข้าในระยะประชิดขณะผู้รักษาประตูล้มอยู่"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "away",
+      "scorer": 18,
+      "score": "0-2",
+      "assist": 24,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": "outside",
+      "pattern": "Run down the right, lay-off, first-time shot",
+      "patternTh": "เลี้ยงทางขวา ส่งคืนให้ยิงทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 182.0,
+        "goal": 192.0,
+        "replay": 200.0
+      },
+      "how": "Substitute #24 runs at the Police Tero defence down the right and squares it to #18 at the edge of the box, who hits it first time past the keeper.",
+      "howTh": "ตัวสำรอง #24 เลี้ยงเข้าหากองหลังโปลิศ เทโร ทางขวาแล้วปาดให้ #18 ที่หน้ากรอบ #18 ยิงทันทีผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 31,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "Won the ball and went through alone",
+      "assistNoteTh": "แย่งบอลได้แล้วเลี้ยงหลุดไปคนเดียว",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Breakaway, keeper beaten",
+      "patternTh": "หลุดเดี่ยว ผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 224.0,
+        "goal": 237.6,
+        "replay": 242.0
+      },
+      "how": "Songkhla win the ball around halfway and #31 runs clear through the middle; the keeper comes out and goes down, and he finishes into the empty goal.",
+      "howTh": "สงขลาแย่งบอลได้แถวกลางสนาม #31 เลี้ยงหลุดตรงกลาง ผู้รักษาประตูออกมาแล้วล้ม เขาจบเข้าประตูที่ว่าง"
+    }
+  ]
+}

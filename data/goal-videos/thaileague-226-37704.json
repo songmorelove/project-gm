@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37704,
+  "date": "2026-10-13",
+  "home": "KANCHANABURI POWER FC",
+  "away": "Police Tero FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ พลังกาญจน์ เอฟซี พบ โปลิศ เทโร เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 13-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=0rl9jvb2j5Q",
+    "youtubeId": "0rl9jvb2j5Q",
+    "viewedAt": "2026-10-25T07:37+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "A team-mate laid it back from the byline; his number cannot be read",
+      "assistNoteTh": "เพื่อนร่วมทีมตัดบอลคืนจากเส้นหลัง อ่านเบอร์ไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Cut-back, shot into the roof of the net",
+      "patternTh": "ตัดบอลย้อนหลัง ยิงเข้าหลังคาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 201.0,
+        "goal": 213.0,
+        "replay": 224.0
+      },
+      "how": "In the last minute of stoppage time a Kanchanaburi player takes the ball at the keeper by the near post and lays it back; #10 shoots first time from inside the box, high into the net.",
+      "howTh": "นาทีสุดท้ายของทดเวลา ผู้เล่นกาญจนบุรีพาบอลเข้าหาผู้รักษาประตูที่เสาใกล้แล้วตัดบอลคืน #10 ยิงทันทีจากในกรอบ บอลเสียบเข้าหลังคาประตู"
+    }
+  ]
+}

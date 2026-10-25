@@ -1,7 +1,7 @@
 // Goal videos: each goal of a match linked to its moment in the official highlight video, with what can be read
 // from the video (assist, situation, pattern, body part). Scorers and minutes come from the official match report.
 // Kept apart from the official data (data/goal-videos/) and always shown with the video as the source.
-import kasetsart20261017 from '../data/goal-videos/thaileague-226-37711.json';
+import {GOAL_VIDEO_FILES} from './goal-video-files';
 import {getMatchReport} from './match-report';
 
 export type GoalSituation='open-play'|'corner'|'free-kick'|'penalty'|'throw-in'|'own-goal';
@@ -16,7 +16,8 @@ export type GoalVideoNote={id:string;minute:string;team:'home'|'away';scorer:num
  /** Own goals: the side of the player who put it in (team is the side the goal counts for). */
  playerSide?:'home'|'away';
  assist:number|null;assistNote:string|null;assistNoteTh:string|null;
- situation:GoalSituation;
+ /** null: the clip starts after the restart, so how the move began is not seen. */
+ situation:GoalSituation|null;
  /** null: the clip starts after the move began. Flank is the attacking team's own left / centre / right. */
  origin:GoalOrigin|null;flank:'left'|'centre'|'right'|null;finalAction:GoalFinalAction|null;shotZone:'six-yard'|'box'|'outside'|null;
  pattern:string;patternTh:string;bodyPart:'foot'|'head'|'other'|null;
@@ -25,8 +26,8 @@ export type GoalVideoNote={id:string;minute:string;team:'home'|'away';scorer:num
 export type GoalVideoMatch={schemaVersion:1;kind:'goal-video-notes';tournament:number;providerMatchId:number;date:string;home:string;away:string;score:string;
  video:{title:string;publisher:string;url:string;youtubeId:string;viewedAt:string};method:string;goals:GoalVideoNote[]};
 
-/** Every goal-video file in data/goal-videos (add new files here). */
-const MATCHES:GoalVideoMatch[]=[kasetsart20261017 as unknown as GoalVideoMatch];
+/** Every goal-video file in data/goal-videos (listed by scripts/goal-videos-index.mjs). */
+const MATCHES:GoalVideoMatch[]=GOAL_VIDEO_FILES as GoalVideoMatch[];
 
 export type Person={number:number;name:string;nameTh:string|null;providerPersonId?:number|null}|null;
 export type ClubGoalVideo=GoalVideoNote&{match:GoalVideoMatch;forClub:boolean;scoringTeam:string;concedingTeam:string;scorerPerson:Person;assistPerson:Person};
@@ -72,6 +73,6 @@ export const clipTime=(s:number)=>`${Math.floor(s/60)}:${String(Math.floor(s%60)
 
 /** How many goals of each situation in a list (for the "how they score / concede" summary). */
 export function situationCounts(goals:readonly GoalVideoNote[]):Array<[GoalSituation,number]>{
- const c=new Map<GoalSituation,number>();for(const g of goals)c.set(g.situation,(c.get(g.situation)??0)+1);
+ const c=new Map<GoalSituation,number>();for(const g of goals)if(g.situation)c.set(g.situation,(c.get(g.situation)??0)+1);
  return [...c].sort((a,b)=>b[1]-a[1]);
 }

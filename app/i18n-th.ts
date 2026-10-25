@@ -495,6 +495,7 @@ export const th:Record<string,string>={
  'Goal videos':'คลิปประตู',
  'Goal video':'คลิปประตู',
  'Close':'ปิด',
+ 'Not seen in the clip':'คลิปไม่เห็นจังหวะนี้',
  'Won high':'ชิงบอลได้แดนบน',
  'Counter-attack':'สวนกลับ',
  'Build-up from the back':'เล่นจากแดนหลัง',

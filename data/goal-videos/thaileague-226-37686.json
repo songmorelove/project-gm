@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37686,
+  "date": "2026-09-19",
+  "home": "Khon Kaen United",
+  "away": "Police Tero FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่น ยูไนเต็ด พบ โปลิศ เทโร เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=oMA_8D-CAEg",
+    "youtubeId": "oMA_8D-CAEg",
+    "viewedAt": "2026-10-25T07:33+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball dropped loose after a header on the edge of the box",
+      "assistNoteTh": "บอลหลุดออกมาหลังจังหวะโหม่งแย่งที่หน้ากรอบ",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Volley from a loose ball",
+      "patternTh": "ซัดบอลหลุดทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 101.0,
+        "goal": 107.2,
+        "replay": 114.0
+      },
+      "how": "Khon Kaen carry the ball through midfield past Police Tero #19; a header is contested at the edge of the box, the ball bounces loose and #10 volleys it past the diving keeper.",
+      "howTh": "ขอนแก่นพาบอลผ่านกลางสนามผ่าน #19 ของโปลิศ เทโร มีจังหวะโหม่งแย่งที่หน้ากรอบ บอลเด้งหลุดออกมา #10 วอลเลย์ผ่านผู้รักษาประตูที่พุ่งไป"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "home",
+      "scorer": 7,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "#70's cross was headed out and #7 hit the loose ball; who won the header cannot be read",
+      "assistNoteTh": "ลูกเปิดของ #70 โดนโหม่งออกมา #7 ซัดบอลที่หลุดมา อ่านไม่ได้ว่าใครโหม่ง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Second ball from a cross, first-time shot",
+      "patternTh": "บอลจังหวะสองจากลูกเปิด ยิงทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 182.0,
+        "goal": 195.8,
+        "replay": 203.0
+      },
+      "how": "A Khon Kaen shot is saved; #70 keeps it alive on the right and crosses, the ball is headed out towards the edge of the box and substitute #7 hits it first time into the net.",
+      "howTh": "ลูกยิงของขอนแก่นโดนเซฟ #70 ตามเก็บทางขวาแล้วเปิดเข้ามา บอลโดนโหม่งออกไปทางหน้ากรอบ ตัวสำรอง #7 ซัดทันทีเข้าประตู"
+    }
+  ]
+}

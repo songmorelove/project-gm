@@ -6,7 +6,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 
 const dir=new URL('../data/goal-videos/',import.meta.url);
 const lineups=JSON.parse(readFileSync(new URL('../data/public/thaileague-226-lineups.json',import.meta.url),'utf8'));
-const SITUATIONS=new Set(['open-play','corner','free-kick','penalty','throw-in','own-goal']);
+const SITUATIONS=new Set(['open-play','corner','free-kick','penalty','throw-in','own-goal',null]);
 const ORIGINS=new Set(['high-regain','counter','build-up','long-ball','set-piece','kick-off',null]);
 const FINALS=new Set(['cross','cut-back','through-ball','short-pass','solo','long-shot','rebound','scramble','set-piece-delivery','direct-free-kick','penalty','own-goal',null]);
 const FLANKS=new Set(['left','centre','right',null]),ZONES=new Set(['six-yard','box','outside',null]),BODY=new Set(['foot','head','other',null]);
@@ -22,7 +22,7 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
   let h=0,a=0,last=-1;
   for(const g of m.goals){
    g.team==='home'?h++:a++;assert.equal(g.score,`${h}-${a}`,`${g.id} score after the goal`);
-   assert.ok(SITUATIONS.has(g.situation),g.id+' situation');
+   assert.ok('situation' in g&&SITUATIONS.has(g.situation),g.id+' situation');
    for(const [k,set] of [['origin',ORIGINS],['flank',FLANKS],['finalAction',FINALS],['shotZone',ZONES],['bodyPart',BODY]])assert.ok(k in g&&set.has(g[k]),`${g.id} ${k}: ${g[k]}`);
    if(g.situation==='penalty')assert.equal(g.finalAction,'penalty');
    if(['corner','free-kick','throw-in'].includes(g.situation))assert.equal(g.origin,'set-piece',g.id+' a set-piece goal starts from the set piece');
@@ -35,3 +35,8 @@ for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
   assert.match(m.video.url,/^https:\/\/www\.youtube\.com\/watch\?v=/);assert.ok(m.video.url.endsWith(m.video.youtubeId));assert.ok(m.video.viewedAt);
  });
 }
+
+test('every goal-video file is listed for the app (node scripts/goal-videos-index.mjs)',()=>{
+ const listed=readFileSync(new URL('../application/goal-video-files.ts',import.meta.url),'utf8');
+ for(const f of readdirSync(dir).filter(f=>/^thaileague-\d+-\d+\.json$/.test(f)))assert.ok(listed.includes(`/${f}'`),f+' missing from application/goal-video-files.ts');
+});

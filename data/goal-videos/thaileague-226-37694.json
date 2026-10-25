@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37694,
+  "date": "2026-10-10",
+  "home": "Police Tero FC",
+  "away": "Nakhonratchasima Mazda FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ โปลิศ เทโร เอฟซี พบ นครราชสีมา มาสด้า เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 9-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=T77Pn3LaTww",
+    "youtubeId": "T77Pn3LaTww",
+    "viewedAt": "2026-10-25T07:36+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "home",
+      "scorer": 70,
+      "score": "1-0",
+      "assist": 31,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Run to the byline, low ball to the near post",
+      "patternTh": "เลี้ยงถึงเส้นหลัง ปาดเรียดเสาใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 57.0,
+        "goal": 63.3,
+        "replay": 72.0
+      },
+      "how": "#31 beats two Korat players on the left, carries it along the byline and pulls it back low; #70 slides in at the near post past the keeper.",
+      "howTh": "#31 เลี้ยงผ่านผู้เล่นโคราชสองคนทางซ้าย พาบอลเลียบเส้นหลังแล้วปาดเรียดย้อนเข้ามา #70 สไลด์เข้าเสาใกล้ผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 77,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball bounced around the six-yard box before the finish",
+      "assistNoteTh": "บอลเด้งไปมาในเขต 6 หลาก่อนจบ",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Scramble in the six-yard box",
+      "patternTh": "ชุลมุนในเขต 6 หลา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 226.5,
+        "goal": 237.0,
+        "replay": 244.0
+      },
+      "how": "In stoppage time, with players packed in the Police Tero box, the ball bounces loose twice; Police Tero cannot clear it and substitute #77 pokes it in from close range.",
+      "howTh": "ช่วงทดเวลา ผู้เล่นอัดกันในกรอบโปลิศ เทโร บอลเด้งหลุดสองจังหวะ โปลิศ เทโร เคลียร์ไม่ออก ตัวสำรอง #77 แตะเข้าในระยะประชิด"
+    }
+  ]
+}

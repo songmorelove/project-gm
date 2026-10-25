@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37669,
+  "date": "2026-09-11",
+  "home": "PATTAYA UNITED",
+  "away": "Police Tero FC",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ พัทยา ยูไนเต็ด พบ โปลิศ เทโร เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 11-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=HIrC_jTnT_A",
+    "youtubeId": "HIrC_jTnT_A",
+    "viewedAt": "2026-10-25T07:24+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "From a free kick by #6; the touches before the finish are not clear in the clip",
+      "assistNoteTh": "มาจากฟรีคิกของ #6 ในคลิปไม่เห็นชัดว่าบอลผ่านใครก่อนจบ",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Free kick into the box, finished at the far post",
+      "patternTh": "ฟรีคิกเปิดเข้ากรอบ จบที่เสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 40.5,
+        "goal": 47.3,
+        "replay": 64.0
+      },
+      "how": "#6 swings a free kick into the box and #7 finishes from close range at the far post with the keeper beaten.",
+      "howTh": "#6 เปิดฟรีคิกเข้ากรอบเขตโทษ #7 จบในระยะประชิดที่เสาไกล ผู้รักษาประตูป้องกันไม่ทัน"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The clip starts with #11 already running with the ball",
+      "assistNoteTh": "คลิปเริ่มตอนที่ #11 เลี้ยงบอลอยู่แล้ว",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run through the middle, chip over the keeper",
+      "patternTh": "เลี้ยงทะลุตรงกลาง ช้อนข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 167.0,
+        "goal": 174.5,
+        "replay": 175.0
+      },
+      "how": "#11 carries the ball from the halfway line through the middle, gets clear of the last defender and chips it over the keeper as he comes out.",
+      "howTh": "#11 เลี้ยงบอลจากเส้นกึ่งกลางสนามทะลุตรงกลาง หลุดกองหลังคนสุดท้ายแล้วช้อนข้ามผู้รักษาประตูที่ออกมาสกัด"
+    },
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "The pass to #8 is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งบอลให้ #8",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Shot from outside the box",
+      "patternTh": "ยิงไกลนอกกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.0,
+        "goal": 191.3,
+        "replay": 206.0
+      },
+      "how": "Police Tero work it through midfield and #8 shoots low from outside the box; it beats the diving keeper and goes in.",
+      "howTh": "โปลิศ เทโร ต่อบอลผ่านกลางสนาม #8 ยิงเรียดจากนอกกรอบเขตโทษ ผ่านผู้รักษาประตูที่พุ่งไปเข้าประตู"
+    }
+  ]
+}

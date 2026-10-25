@@ -37,7 +37,7 @@ function useNames(){
  return {t,locale,teamName,who,short};
 }
 
-export function SituationChip({situation}:{situation:GoalSituation}){const {t}=useI18n();return <i className="gv-chip" data-s={situation}>{t(SITUATION[situation])}</i>}
+export function SituationChip({situation}:{situation:GoalSituation|null}){const {t}=useI18n();return situation?<i className="gv-chip" data-s={situation}>{t(SITUATION[situation])}</i>:<i className="gv-chip" data-s="unknown" title={t('Not seen in the clip')}>—</i>}
 
 /** Player, the goal card and the list of goals it can move between. `club` labels goals scored / conceded. */
 function GoalVideoViewer({goals,initialKey,club,onReport}:{goals:ClubGoalVideo[];initialKey:string|null;club:string|null;onReport?:(g:ClubGoalVideo)=>void}){
