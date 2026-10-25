@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37710,
+  "date": "2026-10-17",
+  "home": "Phrae United",
+  "away": "Nakhonratchasima Mazda FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ แพร่ ยูไนเต็ด พบ นครราชสีมา มาสด้า เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=IHboyDTL_lM",
+    "youtubeId": "IHboyDTL_lM",
+    "viewedAt": "2026-10-25T09:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Late winner from inside the box",
+      "patternTh": "ประตูชัยช่วงท้าย ยิงในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 206.0,
+        "goal": 216.0,
+        "replay": 234.0
+      },
+      "how": "In stoppage time Korat attack the Phrae box and #9 shoots past the keeper for the only goal of the game.",
+      "howTh": "ช่วงทดเวลา โคราชบุกเข้ากรอบแพร่ #9 ยิงผ่านผู้รักษาประตู เป็นประตูเดียวของเกม"
+    }
+  ]
+}
