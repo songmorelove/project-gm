@@ -347,6 +347,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 25 Oct (21:00) — **Home checked on other clubs and last season.** Fixed: a finished season (2025/26) showed
+  card-ban warnings and a broken-looking empty banner — now a summary card (final position, points, W-D-L) and no
+  warnings; the goal-video card showed a 2026/27 clip in 2025/26 — now only clips from the season being viewed;
+  the latest result takes the full width when the club has no goal video; the next opponent in the table is tagged
+  "Next up" instead of an unexplained dot. Checked: Police Tero, Muang Loei, Buriram, Pattani (T1), FC Yala (T3),
+  Police Tero 2025/26 — no page errors.
 - 25 Oct (evening review, Film) — **Home redesigned.** The next match leads as a navy banner (both crests, kick-off,
   date, league rank of each side, home/away and venue, the opponent's last five, one button to the opposition
   report). Below it "Before you pick the team": one row per thing to act on, coloured by level (red = can't play,

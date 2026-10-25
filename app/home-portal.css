@@ -88,7 +88,7 @@
 .hm-table td:nth-child(2) .md-crest img{width:18px!important;height:20px!important;object-fit:contain}
 .hm-table tr[aria-current=true] td{background:var(--gm-selected,#f6e6eb);font-weight:700}
 .hm-table tr[aria-current=true] td:first-child{border-radius:8px 0 0 8px}.hm-table tr[aria-current=true] td:last-child{border-radius:0 8px 8px 0}
-.hm-table tr[data-opp] td:nth-child(2)::after{content:"";width:6px;height:6px;border-radius:50%;background:#193047;flex:none}
+.hm-opp-tag{font-style:normal;font-size:10px;font-weight:700;color:#fff;background:#193047;border-radius:5px;padding:1px 6px;flex:none}
 .hm-table-form{display:flex;align-items:center;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--gm-line,#eef2f6);font-size:12px;color:var(--gm-muted)}
 
 /* Fixtures after the next match */
@@ -123,3 +123,10 @@
 .hm-note-icon{width:26px;height:26px;border-radius:7px}
 .hm-note-text{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:8px}
 @media (max-width:1180px){.hm-table>header>span{display:none}}
+/* Latest result alone (no goal video for this club/season): full width. */
+.hm-pair:has(>:only-child){grid-template-columns:1fr}
+/* Season with no match left: a plain summary card instead of the banner. */
+.gm-product-shell.gm-shell .hm-next-none{background:var(--gm-surface,#fff);border:1px solid var(--gm-line);box-shadow:inset 4px 0 0 #193047;color:var(--gm-text)}
+.gm-product-shell.gm-shell .hm-next-none :is(strong,span){color:var(--gm-text)}
+.gm-product-shell.gm-shell .hm-next-none .hm-next-top span{color:var(--gm-muted)}
+.hm-next-none strong{font-size:16px}

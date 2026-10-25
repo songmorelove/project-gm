@@ -20,6 +20,7 @@ import {teamAnalysis} from '@/application/team-analysis';
 import {clubDiscipline,nextMatchDiscipline} from '@/application/discipline';
 import {competitions} from '@/application/football-store';
 import {ClubLatestGoals} from './goal-videos';
+import {goalVideosFor} from '@/application/goal-videos';
 import {ClubCrest} from './club-crest';
 import {seasonGames} from './use-fixture-catalog';
 import './home-portal.css';
@@ -76,12 +77,13 @@ export function HomePortal({summary:_summary}:{summary:PipelineSummary}){
  // What to act on before picking the team (all counted from official data).
  const notes:Note[]=[];
  const league=ours.league,players=getTeamPlayers(club);
+ // A season with no match left (e.g. 2025/26 viewed now): no card warnings, they no longer apply.
  if(league&&players){
   const a=teamAnalysis(club,league,archivedMatchReports,seasonData().seasonLabel??'',players);
   const nd=nextMatchDiscipline(club,competitions(),competitionKind,archivedMatchReports,seasonData().seasonLabel??'',today);
   const lw=clubDiscipline(club,league,competitionKind(league),archivedMatchReports,seasonData().seasonLabel??'');
-  for(const p of nd?.suspended??[])notes.push({key:'s'+p.number,level:'out',icon:UserX,title:t('#{n} {name} suspended for the next match',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis#squad',link:t('Our team')});
-  for(const p of (nd?.yellowRule?nd.atRisk:lw?.atRisk)??[])notes.push({key:'r'+p.number,level:'risk',icon:ShieldAlert,title:t('#{n} {name}: one more yellow = ban',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis#squad',link:t('Our team')});
+  if(next)for(const p of nd?.suspended??[])notes.push({key:'s'+p.number,level:'out',icon:UserX,title:t('#{n} {name} suspended for the next match',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis#squad',link:t('Our team')});
+  if(next)for(const p of (nd?.yellowRule?nd.atRisk:lw?.atRisk)??[])notes.push({key:'r'+p.number,level:'risk',icon:ShieldAlert,title:t('#{n} {name}: one more yellow = ban',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis#squad',link:t('Our team')});
   const lost=-a.lateSwings.reduce((s,x)=>s+Math.min(0,x.pointsChange),0);
   if(a.totalConceded&&a.lateConceded*2>a.totalConceded)notes.push({key:'late',level:'risk',icon:TriangleAlert,title:t('{c} of {t} goals conceded after the 75th minute',{c:a.lateConceded,t:a.totalConceded}),detail:lost?t('{n} points lost late',{n:lost}):undefined,href:'/?squadTab=analysis#squad',link:t('Our team')});
   const gk=a.depth.find(g=>g.position==='GK');
@@ -101,6 +103,8 @@ export function HomePortal({summary:_summary}:{summary:PipelineSummary}){
  }
 
  const last=results[0]??null,lastReport=last?reportOf(last):null;
+ // Goal videos only when the clip's match belongs to the season being viewed.
+ const videoInSeason=goalVideosFor(club).slice(0,1).some(gv=>matches.some(m=>m.date===gv.match.date&&m.home===gv.match.home&&m.away===gv.match.away));
  const g=ours.group,at=g&&ours.row?g.rows.indexOf(ours.row):-1;
  const start=g&&at>=0?Math.max(0,Math.min(at-2,g.rows.length-5)):0;
  const tableRows=g&&at>=0?g.rows.slice(start,start+5):[];
@@ -123,16 +127,18 @@ export function HomePortal({summary:_summary}:{summary:PipelineSummary}){
       <span className="hm-next-form">{t('{team} form',{team:teamName(opponent)})}<Form list={formOf(opponent)}/></span>
       <span className="hm-next-cta">{t('Open opposition report')}<ChevronRight size={15} aria-hidden/></span>
      </div>
-    </a>:<div className="hm-next hm-next-none">{t('No upcoming match in the official fixtures.')}</div>}
+    </a>:<div className="hm-next hm-next-none"><div className="hm-next-top"><span>{t('Season {s}',{s:season})}</span></div>
+     <strong>{t('No match left in the official fixtures for this season.')}</strong>
+     {ours.row&&<span>{t('Final position')}: {t('Rank {n}',{n:ours.row[0]??'—'})} · {ours.row[9]} {t('Pts')} · {ours.row[3]}-{ours.row[4]}-{ours.row[5]} {t('W-D-L')}</span>}</div>}
 
-    <section className="hm-card hm-notes" aria-label={t('Before you pick the team')}>
+    {(next||notes.length>0)&&<section className="hm-card hm-notes" aria-label={t('Before you pick the team')}>
      <header><h2>{t('Before you pick the team')}</h2></header>
      {notes.length?<ul>{notes.map(n=>{const Icon=n.icon;return <li key={n.key} data-level={n.level}><a href={href(n.href)}>
       <span className="hm-note-icon"><Icon size={16} aria-hidden/></span>
       <span className="hm-note-text"><strong>{n.title}</strong>{n.detail&&<small>{n.detail}</small>}</span>
       <span className="hm-note-link">{n.link}<ChevronRight size={14} aria-hidden/></span></a></li>})}</ul>
      :<p className="hm-empty"><CircleAlert size={14} aria-hidden/>{t('No availability flags from the official data.')}</p>}
-    </section>
+    </section>}
 
     <div className="hm-pair">
      {last&&<section className="hm-card hm-result" aria-label={t('Latest result')}>
@@ -146,7 +152,7 @@ export function HomePortal({summary:_summary}:{summary:PipelineSummary}){
       {lastReport?.eventsAvailable?<div className="hm-scorers">{(['home','away'] as const).map(side=><ul key={side}>{scorers(lastReport,last[side]).map(s=><li key={s.name}>{s.name} <small>{s.mins.join(', ')}</small></li>)}</ul>)}</div>
        :<p className="hm-empty">{lastReport?t('Line-up read from the official starting list'):t('Waiting for the official match report')}</p>}
      </section>}
-     <ClubLatestGoals club={club} reportHref={gv=>{const m=seasonGames().find(x=>x.date===gv.match.date&&x.home===gv.match.home&&x.away===gv.match.away);return m?href(`/?match=${encodeURIComponent(m.fixtureKey)}#fixtures`):null}}/>
+     {videoInSeason&&<ClubLatestGoals club={club} reportHref={gv=>{const m=seasonGames().find(x=>x.date===gv.match.date&&x.home===gv.match.home&&x.away===gv.match.away);return m?href(`/?match=${encodeURIComponent(m.fixtureKey)}#fixtures`):null}}/>}
     </div>
    </div>
 
@@ -154,7 +160,7 @@ export function HomePortal({summary:_summary}:{summary:PipelineSummary}){
     {g&&tableRows.length>0&&<section className="hm-card hm-table" aria-label={t('League table')}>
      <header><h2>{t('League table')}</h2><span>{ours.groups.length>1&&g.group?`${t(competitionShort(league!))} · ${t(g.group.charAt(0)+g.group.slice(1).toLowerCase())}`:t(competitionShort(league!))}</span><a className="hm-more" href={href('/#competitions')}>{t('League & Stats')}<ChevronRight size={14} aria-hidden/></a></header>
      <table><thead><tr><th>#</th><th>{t('Club')}</th><th>{t('P')}</th><th>{t('GD')}</th><th>{t('Pts')}</th></tr></thead>
-      <tbody>{tableRows.map(r=><tr key={String(r[1])} aria-current={r[1]===club?'true':undefined} data-opp={r[1]===opponent||undefined}><td>{r[0]}</td><td><ClubCrest name={String(r[1])}/>{teamName(String(r[1]))}</td><td>{r[2]}</td><td>{Number(r[8])>0?`+${r[8]}`:r[8]}</td><td><strong>{r[9]}</strong></td></tr>)}</tbody></table>
+      <tbody>{tableRows.map(r=><tr key={String(r[1])} aria-current={r[1]===club?'true':undefined} data-opp={r[1]===opponent||undefined}><td>{r[0]}</td><td><ClubCrest name={String(r[1])}/>{teamName(String(r[1]))}{r[1]===opponent&&<em className="hm-opp-tag">{t('Next up')}</em>}</td><td>{r[2]}</td><td>{Number(r[8])>0?`+${r[8]}`:r[8]}</td><td><strong>{r[9]}</strong></td></tr>)}</tbody></table>
      {results.length>0&&<div className="hm-table-form"><span>{t('Last {n} results',{n:Math.min(5,results.length)})}</span><Form list={formOf(club)}/></div>}
     </section>}
     {upcoming.length>1&&<section className="hm-card hm-fixtures" aria-label={t('After the next match')}>
