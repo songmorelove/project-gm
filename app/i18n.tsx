@@ -38,6 +38,8 @@ export function clubCase(name:string){
 export const teamTr=(name:string)=>current==='th'?teamThai(name)??clubCase(name):clubCase(name);
 /** Some official line-ups write player names in capitals ("STRELI MAMBA"); shown in normal case. Display only. */
 export const personCase=(name:string)=>name&&/[A-Z]{3,}/.test(name)?name.replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase()):name;
+/** The name a player is called by: first name (Thai usage); a short particle keeps the next word ("De Araujo", not "De"). */
+export const callName=(full:string)=>{const w=full.trim().split(/\s+/);return w.length>1&&w[0].length<=3&&!/^[\u0E00-\u0E7F]/.test(w[0])?`${w[0]} ${w[1]}`:w[0]??''};
 export const personTr=(name:string,nameTh?:string|null)=>current==='th'&&thai(nameTh)?nameTh!:personCase(name);
 const fallback:I18n={locale:'en',setLocale:()=>{},t:fill,teamName:n=>clubCase(n),personName:n=>personCase(n)};
 const Context=createContext<I18n>(fallback);

@@ -11,7 +11,7 @@ import {FileText,Play,X} from 'lucide-react';
 import {goalVideosFor,type ClubGoalVideo,type GoalSituation} from '@/application/goal-videos';
 import {allMatches} from '@/application/football-store';
 import {GoalVideoLightbox,goalKey,SITUATION,FINAL,FLANK,ZONE,BODY} from './goal-videos';
-import {useI18n} from './i18n';
+import {useI18n,callName} from './i18n';
 import './goal-analysis.css';
 
 type Dim='situation'|'finalAction'|'flank'|'shotZone'|'bodyPart';
@@ -40,7 +40,7 @@ export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVi
  const shown=filter?list.filter(g=>String(g[filter.dim])===filter.value):list;
  const toggle=(dim:Dim,value:string)=>setFilter(f=>f&&f.dim===dim&&f.value===value?null:{dim,value});
  const on=(dim:Dim,value:string)=>filter?.dim===dim&&filter.value===value;
- const first=(p:ClubGoalVideo['scorerPerson'])=>p?(p.name?`#${p.number} ${personName(p.name,p.nameTh).split(/\s+/)[0]}`:`#${p.number}`):'—';
+ const first=(p:ClubGoalVideo['scorerPerson'])=>p?(p.name?`#${p.number} ${callName(personName(p.name,p.nameTh))}`:`#${p.number}`):'—';
  const date=(d:string)=>new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
 
  const sit=count(list,g=>g.situation),fin=count(list,g=>g.finalAction),flank=count(list,g=>g.flank),zone=count(list,g=>g.shotZone),body=count(list,g=>g.bodyPart);

@@ -170,3 +170,6 @@
  .gm-product-shell .pp-left>.pc-careerblock{flex:none!important;min-height:0}
  .gm-product-shell .pp-left>.pc-careerblock>.pc-scroll{overflow:visible!important}
 }
+/* Log that doesn't page scrolls; pager buttons keep their size inside the opposition report. */
+.gm-product-shell .pp-right>.pc-logblock>.pc-scroll[data-scroll]{overflow-y:auto!important;scrollbar-width:thin}
+.gm-product-shell .pc-pager button{min-height:0!important;height:22px!important;width:22px!important;padding:0!important;display:grid!important;place-items:center}

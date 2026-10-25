@@ -347,6 +347,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (01:20, Film: "try it and hunt bugs") — **Opposition Report bug hunt** at 1280×590 in Thai: every tab, each
+  line-up match, a match from Matches, a player profile and back, Explore with Kasetsart, refresh, bad / own-club deep
+  links, another main club, 2025/26 — no page errors. Fixed: briefing cards called one period "most" when periods
+  were tied (Muangthong conceded 2 in each of three periods; scored 3 in two) — ties are now named together, and joint
+  top scorers too; the goals-by-period chart says it counts all competitions; a player called "De" (first word of
+  "De Araujo …") — short names keep a short particle with the next word (`callName`); the opponent player profile
+  showed one match per page with blank pager buttons on a short screen — the log now scrolls when fewer than four rows
+  fit, and pager buttons keep their size.
 - 26 Oct (01:00) — **Tactical Board: the opponent's XI as a list.** The right panel (empty under "Load opponent XI") now lists the next opponent's starting XI from their latest match — number, name, position — each draggable onto the pitch (or click, then click the pitch) like our bench; players already on the board drop off the list; the match the XI comes from is named under it.
 - 26 Oct (00:45) — **Season data load made robust** (`app/football-data.tsx`). Film's Line Up showed the 17 Oct XI, no last-5 marks and no data time: the hosted load of the cup and line-up files had failed silently and the page fell back to the bundled Thai League 2 file (reproduced locally by blocking those requests). Each file is now tried three times; if it still fails a notice says so with "Try again". Line-up files no longer fail silently. The language switch stays right-aligned when the data time is absent; Line Up says which match its XI comes from ("XI from 21 Oct …").
 - 26 Oct (00:30) — **Player profile.** New "Team results with him": the club's matches this season (all competitions) split into him in the starting XI vs not — matches, W-D-L, points, scored and conceded per match, from official results and team sheets (facts, no claim of cause). His goals and assists on video sit under it when he has any. "Other seasons and clubs" lists every row (it had paged into an empty table on Film's short screen) and the left column scrolls.

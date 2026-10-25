@@ -14,7 +14,7 @@ import {leagueOf,competitions,competitionKind,competitionById,competitionShort,s
 import type {TeamPlayer} from '../application/team-players';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
 import {ClubCrest} from './club-crest';
-import {tr,teamTr,personTr} from './i18n';
+import {tr,teamTr,personTr,callName} from './i18n';
 import './team-analysis.css';
 
 const POS:Record<string,string>={GK:'Goalkeepers',DF:'Defenders',MF:'Midfielders',FW:'Forwards'};
@@ -79,7 +79,7 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
      {next?.suspended.map(p=><li key={'s'+p.number} data-k="out"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {p.reason==='red'?tr('suspended · red card'):tr('suspended · {n} yellows',{n:p.yellows})}{alsoAbsent(p.number)}</li>)}
      {(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).map(p=><li key={'r'+p.number} data-k="risk"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {tr('{n} yellows · one more = ban',{n:p.yellows})}{next&&!next.yellowRule?` (${tr('league')})`:''}{alsoAbsent(p.number)}</li>)}
      {absentGroups.map(([n,list])=><li key={'a'+n} data-k="absent"><b>{absentText(n)}</b>{lastMatch&&n===1?<small> ({dateLabel(lastMatch.date,{day:'numeric',month:'short'})} · {tr('vs {team}',{team:teamTr(lastMatch.opponent)})}{lastComp?` · ${tr(competitionShort(lastComp))}`:''})</small>:null}
-      <span className="ta-names">{list.map(x=><i key={x.player.rowKey}>#{x.player.shirtNumber} {personTr(x.player.name,x.player.nameTh).split(/\s+/)[0]}</i>)}</span><small className="ta-why">{tr('reason not in the data')}</small></li>)}
+      <span className="ta-names">{list.map(x=><i key={x.player.rowKey}>#{x.player.shirtNumber} {callName(personTr(x.player.name,x.player.nameTh))}</i>)}</span><small className="ta-why">{tr('reason not in the data')}</small></li>)}
      {!next?.suspended.length&&!(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).length&&!absent.length&&<li>{tr('No availability flags from the official data.')}</li>}
     </ul>
    </article>

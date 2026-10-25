@@ -11,7 +11,7 @@ import {opponentPatterns,median} from '../application/opponent-patterns';
 import {leagueOf,seasonData,competitionShort} from '../application/football-store';
 import type {TeamMatch} from '../application/team-overview';
 import {withScope,type TeamPlayer} from '../application/team-players';
-import {tr,teamTr,personTr} from './i18n';
+import {tr,teamTr,personTr,callName} from './i18n';
 
 const bangkokToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export function daysUntil(date:string|null,today=bangkokToday()):number|null{
@@ -37,6 +37,8 @@ export function standingOf(club:string){
 const POSITION:Record<string,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
 export type Takeaway={kind:'weakness'|'danger'|'watch';title:string;body:string};
 const plural=(n:number,one:string,many:string)=>tr(n===1?one:many,{n});
+/** Indexes of the highest value (several when tied). */
+const peaks=(v:number[])=>{const m=Math.max(...v);return v.map((x,i)=>x===m?i:-1).filter(i=>i>=0)};
 
 /** Up to three observations; each needs at least 3 matches with read events (or a scorer with goals). */
 export function takeaways(club:string,season:string,players:TeamPlayer[]|null):Takeaway[]{
@@ -47,14 +49,24 @@ export function takeaways(club:string,season:string,players:TeamPlayer[]|null):T
  if(p.eventMatches>=3){
   const early=scored[0]+scored[1],earlyAgainst=conceded[0]+conceded[1];
   if(early===0&&earlyAgainst>0)out.push({kind:'weakness',title:tr('No goal in the first 30 minutes yet'),body:tr('But {c} conceded in that time, from {m} matches this season.',{c:earlyAgainst,m:p.eventMatches})});
-  else if(totalConceded>0){const i=conceded.indexOf(Math.max(...conceded));out.push({kind:'weakness',title:tr('Most goals conceded: {p}′',{p:p.periods[i].label}),body:tr('{c} of {t} goals conceded, from {m} matches this season.',{c:conceded[i],t:totalConceded,m:p.eventMatches})});}
+  else if(totalConceded>0){const top=peaks(conceded),i=top[0];
+   // A tie is said as a tie (26 Oct: three periods with 2 each read as "most in 31–45+").
+   out.push({kind:'weakness',title:top.length===1?tr('Most goals conceded: {p}′',{p:p.periods[i].label}):tr('Most conceded: {n} each in {p}',{n:conceded[i],p:top.map(k=>p.periods[k].label+'′').join(', ')}),
+    body:top.length===1?tr('{c} of {t} goals conceded, from {m} matches this season.',{c:conceded[i],t:totalConceded,m:p.eventMatches}):tr('{t} conceded in {m} matches this season.',{t:totalConceded,m:p.eventMatches})});}
   const late=scored[4]+scored[5],first=median(p.firstSubMinutes);
   const sub=first!==null?' '+tr('Their first change usually comes around {m}′.',{m:first}):'';
   if(totalScored>0&&late*2>totalScored)out.push({kind:'danger',title:tr('{l} of {t} goals came after the 60th minute',{l:late,t:totalScored}),body:tr('The end of the match is when they score most.')+sub});
-  else if(totalScored>0){const i=scored.indexOf(Math.max(...scored));out.push({kind:'danger',title:tr('Most goals scored: {p}′',{p:p.periods[i].label}),body:tr('{s} of {t} goals scored.',{s:scored[i],t:totalScored})+sub});}
+  else if(totalScored>0){const top=peaks(scored),i=top[0];
+   out.push({kind:'danger',title:top.length===1?tr('Most goals scored: {p}′',{p:p.periods[i].label}):tr('Most scored: {n} each in {p}',{n:scored[i],p:top.map(k=>p.periods[k].label+'′').join(', ')}),
+    body:(top.length===1?tr('{s} of {t} goals scored.',{s:scored[i],t:totalScored}):tr('{t} scored in {m} matches this season.',{t:totalScored,m:p.eventMatches}))+sub});}
  }
- const top=players?withScope(players,'all').filter(x=>(x.stats.goals??0)>0).sort((a,b)=>(b.stats.goals??0)-(a.stats.goals??0)||(b.stats.minutes??0)-(a.stats.minutes??0))[0]:null;
- if(top){
+ const ranked=players?withScope(players,'all').filter(x=>(x.stats.goals??0)>0).sort((a,b)=>(b.stats.goals??0)-(a.stats.goals??0)||(b.stats.minutes??0)-(a.stats.minutes??0)):[];
+ const top=ranked[0]??null,joint=top?ranked.filter(x=>x.stats.goals===top.stats.goals):[];
+ // Joint top scorers are named together, not one picked by minutes.
+ if(top&&joint.length>1&&joint.length<=3){
+  out.push({kind:'watch',title:`${joint.map(x=>`#${x.shirtNumber??'—'} ${callName(personTr(x.name,x.nameTh))}`).join(' · ')} · ${tr('{n} goals each',{n:top.stats.goals!})}`,
+   body:tr('Joint top scorers · all competitions')});
+ }else if(top){
   const goals=top.stats.goals!;
   // "of the team's goals" only when every match of the season was read, so the team total is complete.
   const ofTeam=p.eventMatches===p.lineupMatches&&totalScored>=goals?tr('{g} of the team’s {t} goals',{g:goals,t:totalScored}):plural(goals,'{n} goal','{n} goals');
@@ -105,7 +117,7 @@ export function GoalsByPeriod({club,season}:{club:string;season:string}){
  const scored=p.periods.reduce((t,x)=>t+x.scored,0),conceded=p.periods.reduce((t,x)=>t+x.conceded,0);
  const max=Math.max(1,...p.periods.flatMap(x=>[x.scored,x.conceded]));
  return <article className="or-card or-goals" aria-label={tr('Goals by period')}>
-  <header><h2>{tr('Goals by period')}</h2><span>{p.eventMatches?tr('From {n} official match reports this season',{n:p.eventMatches}):tr('No match reports yet')}</span></header>
+  <header><h2>{tr('Goals by period')}</h2><span>{p.eventMatches?tr('All competitions · {n} official match reports',{n:p.eventMatches}):tr('No match reports yet')}</span></header>
   {p.eventMatches?<>
    <p className="or-goals-legend"><span data-side="for">{tr('Scored')} {scored}</span><span data-side="against">{tr('Conceded')} {conceded}</span></p>
    <ol className="or-goals-chart" role="img" aria-label={p.periods.map(x=>`${x.label}′: ${tr('Scored')} ${x.scored}, ${tr('Conceded')} ${x.conceded}`).join('; ')}>

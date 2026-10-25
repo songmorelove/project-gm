@@ -26,7 +26,7 @@ import './matchday-hub.css';
 import './team-overview.css';
 import './opposition-report.css';
 import './opposition-a5.css';
-import {tr,teamTr,personTr,useI18n,currentLocale} from './i18n';
+import {tr,teamTr,personTr,useI18n,currentLocale,callName} from './i18n';
 
 const panels=():Record<OppositionPanel,string>=>({briefing:tr('Briefing'),lineups:tr('Lineups'),players:tr('Players'),matches:tr('Matches'),goals:tr('Goals')});
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -64,7 +64,7 @@ function CardWatch({club,season,tournament}:{club:string;season:string;tournamen
  const comp=(tournament?competitionById(tournament):null)??leagueOf(club);
  const w=useMemo(()=>comp?clubDiscipline(club,comp,kindOfLeague(comp),archivedMatchReports,season):null,[club,comp,season]);
  if(!w)return null;
- const name=(p:{number:number;name:string;nameTh:string|null})=>`#${p.number} ${personTr(p.name,p.nameTh).split(' ')[0]}`;
+ const name=(p:{number:number;name:string;nameTh:string|null})=>`#${p.number} ${callName(personTr(p.name,p.nameTh))}`;
  return <div className="or-cardwatch" title={tr('This match’s competition · counted from official match reports · card rules not yet confirmed for 2026/27')}>
   <p><b>{tr('Suspended')}</b> {w.suspended.length?w.suspended.map(p=>`${name(p)} (${p.reason==='red'?tr('red card'):tr('{n} yellows',{n:p.yellows})})`).join(', '):tr('None')}</p>
   {w.yellowRule?<p><b>{tr('One card from a ban')}</b> {w.atRisk.length?w.atRisk.map(name).join(', '):tr('None')}</p>:<p>{tr('Sending-offs only · this competition’s yellow-card rule is not recorded')}</p>}

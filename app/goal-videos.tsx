@@ -9,7 +9,7 @@ import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ChevronLeft,ChevronRight,ExternalLink,FileText,Goal,Play,RotateCcw,X} from 'lucide-react';
 import {goalVideosFor,playerGoalVideos,clipTime,situationCounts,assistState,type ClubGoalVideo,type GoalSituation,type Person} from '@/application/goal-videos';
-import {useI18n} from './i18n';
+import {useI18n,callName} from './i18n';
 import {allMatches} from '@/application/football-store';
 import './goal-videos.css';
 
@@ -37,7 +37,7 @@ function useNames(){
  const cased=(n:string)=>n.replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
  const who=(p:Person)=>p?(p.name?`#${p.number} ${cased(personName(p.name,p.nameTh))}`:`#${p.number}`):'—';
  // Short form uses the first name, as Thai football calls players (owner, 25 Oct): "#14 ภัทรพล", "#9 Pedro".
- const short=(p:Person)=>p?(p.name?`#${p.number} ${cased(personName(p.name,p.nameTh).split(/\s+/)[0])}`:`#${p.number}`):'—';
+ const short=(p:Person)=>p?(p.name?`#${p.number} ${cased(callName(personName(p.name,p.nameTh)))}`:`#${p.number}`):'—';
  return {t,locale,teamName,who,short};
 }
 
