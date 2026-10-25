@@ -35,7 +35,8 @@ function useNames(){
  // Some official line-ups write surnames in capitals ("Streli MAMBA"); shown in normal case like the rest.
  const cased=(n:string)=>n.replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
  const who=(p:Person)=>p?(p.name?`#${p.number} ${cased(personName(p.name,p.nameTh))}`:`#${p.number}`):'—';
- const short=(p:Person)=>p?(p.name?`#${p.number} ${cased(personName(p.name,p.nameTh).split(' ').slice(-1)[0])}`:`#${p.number}`):'—';
+ // Short form uses the first name, as Thai football calls players (owner, 25 Oct): "#14 ภัทรพล", "#9 Pedro".
+ const short=(p:Person)=>p?(p.name?`#${p.number} ${cased(personName(p.name,p.nameTh).split(/\s+/)[0])}`:`#${p.number}`):'—';
  return {t,locale,teamName,who,short};
 }
 

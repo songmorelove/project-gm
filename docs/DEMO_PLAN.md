@@ -347,6 +347,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 25 Oct (21:15, Film) — **Goal lists use the first name** ("#14 พชร", "#9 Pedro"), as Thai football calls players; was the surname. Applies to Home, Opposition › Goals and the clip viewer.
 - 25 Oct (21:00) — **Home checked on other clubs and last season.** Fixed: a finished season (2025/26) showed
   card-ban warnings and a broken-looking empty banner — now a summary card (final position, points, W-D-L) and no
   warnings; the goal-video card showed a 2026/27 clip in 2025/26 — now only clips from the season being viewed;
