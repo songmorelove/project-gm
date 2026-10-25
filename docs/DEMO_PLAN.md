@@ -347,6 +347,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (03:20, Film: "could be better") — **Opposition › Matches redesigned.** A season strip (played, W-D-L, goals, home and away records, clean sheets, failed to score — all competitions), filter chips (All / League / Cups / Home / Away with counts) that also recount the strip, and one row per match: date with competition (cups in red), home/away, opponent, result chip and score, their scorers with minutes, who scored against them, red cards — from the official events; the whole row opens the match report.
 - 26 Oct (02:40, Film: "make them look the same") — **Squad › Players and Opposition › Players aligned.** Both show the
   whole squad in one scrolling table (Opposition paged 1/5); same competition filter and red "Open full profile"
   button; the side panel lists recent matches before goals on video; the table header never reads "Last 0". Film's

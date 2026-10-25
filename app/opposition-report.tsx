@@ -7,7 +7,7 @@ import {useShrinkRows} from './use-shrink-rows';
 import {GoalAnalysis} from './goal-analysis';
 import {oppositionUrl,readOppositionRoute,type OppositionPanel} from '../application/opposition-route';
 import {getTeamPlayers} from '../application/team-players';
-import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
+import {getArchivedReportByReference,getMatchReport,type MatchReport} from '../application/match-report';
 import {teamScore,type TeamMatch} from '../application/team-overview';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
 import {clubNames,seasonData,seasonLoadState,competitionById,competitionShort,competitionKind as kindOfDataset} from '@/application/football-store';
@@ -31,17 +31,49 @@ import {tr,teamTr,personTr,useI18n,currentLocale,callName} from './i18n';
 const panels=():Record<OppositionPanel,string>=>({briefing:tr('Briefing'),lineups:tr('Lineups'),players:tr('Players'),matches:tr('Matches'),goals:tr('Goals')});
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 
+type MatchFilter='all'|'league'|'cup'|'home'|'away';
+/** Opponent's completed matches (redesign 26 Oct): season summary, filter chips, and one row per match with the
+ *  result, who scored for them and against them (official events), cards and a link to the match report. */
 function ResultList({matches,opponent,onOpen}:{matches:TeamMatch[];opponent:string;onOpen:(match:TeamMatch)=>void}){
- // One screen (21 Oct): rows shrink to fit the card instead of scrolling.
- const box=useRef<HTMLDivElement>(null);useShrinkRows(box,{min:22,max:44,deps:[matches.length,opponent]});
- return <div className="or-result-scroll" ref={box} tabIndex={0} role="region" aria-label="Recent opponent results">
-  {matches.length?<table className="or-results"><thead><tr><th>{tr('Date')}</th><th>{tr('Opponent')}</th><th>{tr('H/A')}</th><th>{tr('Score')}</th><th>{tr('Form')}</th><th><span className="sr-only">{tr('Report')}</span></th></tr></thead><tbody>
-   {matches.map(match=>{const score=teamScore(match,opponent)!;const other=match.home===opponent?match.away:match.home;return <tr key={match.fixtureKey??[match.date,match.home,match.away].join('|')} className="or-result-row" onClick={event=>{if(!(event.target as HTMLElement).closest('button'))onOpen(match);}}>
-    <td>{dateLabel(match.date,{day:'numeric',month:'short'})}</td><td><ClubCrest name={other}/><span>{teamTr(other)}{match.tournament&&competitionKind(competitionById(match.tournament))==='cup'&&<small className="or-comp-tag">{cupLabel(match.tournament)}</small>}</span></td><td>{match.home===opponent?tr('H'):tr('A')}</td>
-    <td><strong>{score.scored} – {score.conceded}</strong></td><td><span className="or-result" data-result={score.result} aria-label={score.result==='W'?tr('Win'):score.result==='D'?tr('Draw'):tr('Loss')}>{tr(score.result)}</span></td>
-    <td><button type="button" data-report-key={match.fixtureKey} aria-label={`${tr('Match report')}: ${teamTr(match.home)} ${tr('vs')} ${teamTr(match.away)}, ${match.date}`} onClick={()=>onOpen(match)}><ChevronRight size={18}/></button></td>
-   </tr>;})}
-  </tbody></table>:<div className="or-empty"><p>{tr('No completed matches available for this opponent.')}</p></div>}
+ const [filter,setFilter]=useState<MatchFilter>('all');
+ const isCup=(m:TeamMatch)=>!!m.tournament&&competitionKind(competitionById(m.tournament))==='cup';
+ const test:Record<MatchFilter,(m:TeamMatch)=>boolean>={all:()=>true,league:m=>!isCup(m),cup:isCup,home:m=>m.home===opponent,away:m=>m.away===opponent};
+ const shown=matches.filter(test[filter]);
+ const sum=(list:TeamMatch[])=>{const sc=list.map(m=>teamScore(m,opponent)!);return {n:list.length,w:sc.filter(x=>x.result==='W').length,d:sc.filter(x=>x.result==='D').length,l:sc.filter(x=>x.result==='L').length,
+  gf:sc.reduce((t,x)=>t+x.scored,0),ga:sc.reduce((t,x)=>t+x.conceded,0),cs:sc.filter(x=>x.conceded===0).length,fts:sc.filter(x=>x.scored===0).length}};
+ const all=sum(shown),home=sum(shown.filter(m=>m.home===opponent)),away=sum(shown.filter(m=>m.away===opponent));
+ const rec=(x:{w:number;d:number;l:number})=>`${x.w}-${x.d}-${x.l}`;
+ const chips:[MatchFilter,string][]=[['all','All'],['league','League'],['cup','Cups'],['home','Home'],['away','Away']];
+ // Scorers of one side from the official report ("Rivaldo 45′, 78′"); own goals listed for the side they count for.
+ const scorers=(m:TeamMatch,forUs:boolean)=>{const r=m.date?getMatchReport({date:m.date,home:m.home,away:m.away,homeScore:m.homeScore,awayScore:m.awayScore},seasonData().seasonLabel):null;
+  if(!r||r.eventsAvailable===false)return null;const ours=m.home===opponent?'home':'away',theirs=ours==='home'?'away':'home';const side=forUs?ours:theirs,other=forUs?theirs:ours;
+  const by=new Map<string,string[]>();for(const e of r.events){const own=e.type==='own_goal'&&e.side===other,normal=(e.type==='goal'||e.type==='penalty_goal')&&e.side===side;if(!own&&!normal)continue;
+   const p=r.lineups[e.side as 'home'|'away'].find(x=>x.number===e.player);const n=(p?callName(personTr(p.name,p.nameTh??null)):`#${e.player}`)+(own?` (${tr('OG')})`:e.type==='penalty_goal'?` (${tr('pen.')})`:'');by.set(n,[...(by.get(n)??[]),`${e.minute}′`]);}
+  const reds=r.events.filter(e=>(e.type==='red_card'||e.type==='second_yellow')&&e.side===side).length;
+  return {list:[...by.entries()].map(([n,ms])=>`${n} ${ms.join(', ')}`),reds};};
+ return <div className="or-mx">
+  <div className="or-mx-sum">
+   <div><dt>{tr('Played')}</dt><dd>{all.n}</dd></div>
+   <div><dt>{tr('W-D-L')}</dt><dd>{rec(all)}</dd></div>
+   <div><dt>{tr('Goals')}</dt><dd>{all.gf}–{all.ga}</dd></div>
+   <div><dt>{tr('Home')}</dt><dd>{home.n?rec(home):'—'}</dd></div>
+   <div><dt>{tr('Away')}</dt><dd>{away.n?rec(away):'—'}</dd></div>
+   <div><dt>{tr('Clean sheets')}</dt><dd>{all.cs}</dd></div>
+   <div><dt>{tr('Failed to score')}</dt><dd>{all.fts}</dd></div>
+  </div>
+  <div className="or-mx-chips" role="group" aria-label={tr('Filter matches')}>{chips.map(([k,l])=>{const n=matches.filter(test[k]).length;return n||k==='all'?<button type="button" key={k} aria-pressed={filter===k} onClick={()=>setFilter(k)}>{tr(l)} <small>{n}</small></button>:null})}</div>
+  <div className="or-result-scroll or-mx-list" tabIndex={0} role="region" aria-label="Recent opponent results">
+   {shown.length?<ol>{shown.map(match=>{const score=teamScore(match,opponent)!;const other=match.home===opponent?match.away:match.home;const us=scorers(match,true),them=scorers(match,false);
+    return <li key={match.fixtureKey??[match.date,match.home,match.away].join('|')}>
+     <button type="button" data-report-key={match.fixtureKey} aria-label={`${tr('Match report')}: ${teamTr(match.home)} ${tr('vs')} ${teamTr(match.away)}, ${match.date}`} onClick={()=>onOpen(match)}>
+      <span className="or-mx-date"><b>{dateLabel(match.date,{day:'numeric',month:'short'})}</b><small data-cup={isCup(match)||undefined}>{match.tournament?tr(competitionShort(competitionById(match.tournament))):''}</small></span>
+      <span className="or-mx-ha" data-home={match.home===opponent||undefined}>{match.home===opponent?tr('Home'):tr('Away')}</span>
+      <span className="or-mx-opp"><ClubCrest name={other}/><strong>{teamTr(other)}</strong></span>
+      <span className="or-mx-score" data-result={score.result}><i>{tr(score.result)}</i><b>{score.scored}–{score.conceded}</b></span>
+      <span className="or-mx-goals">{us?<>{us.list.length?<span className="for">⚽ {us.list.join(' · ')}</span>:null}{them&&them.list.length?<span className="against">{tr('Conceded')}: {them.list.join(' · ')}</span>:null}{us.reds>0&&<span className="red"><i/>{tr('{n} sent off',{n:us.reds})}</span>}{!us.list.length&&!(them?.list.length)&&<span className="none">{tr('No goals')}</span>}</>:<span className="none">{tr('Events not read from the official report yet.')}</span>}</span>
+      <ChevronRight size={18} className="or-mx-go" aria-hidden/>
+     </button></li>;})}</ol>:<div className="or-empty"><p>{tr('No completed matches available for this opponent.')}</p></div>}
+  </div>
  </div>;
 }
 
@@ -202,7 +234,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
      {allResults.length>0&&<div className="or-lu-chips" role="group" aria-label={tr('Lineup match')}>{allResults.map(game=>{const sc=teamScore(game,opponent)!,other=game.home===opponent?game.away:game.home;return <button type="button" key={game.fixtureKey} aria-pressed={lineupGame?.fixtureKey===game.fixtureKey} onClick={()=>game.fixtureKey&&setLineupSelection({opponent,key:game.fixtureKey})}><small>{dateLabel(game.date,{day:'numeric',month:'short'})}</small><span><ClubCrest name={other}/>{teamTr(other)}</span><b data-result={sc.result}>{sc.scored}–{sc.conceded}</b></button>})}</div>}
      {allResults.length>0&&<label className="or-lineup-picker or-lu-select">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {teamTr(game.home)} {tr('vs')} {teamTr(game.away)}{index===0?' · '+tr('Latest result'):''}</option>)}</select></label>}
      {lineupGame?reportFor(lineupGame,true):<div className="or-empty"><h2>{tr('No completed match lineup available')}</h2></div>}
-    </>:route.matchKey?<><button className="or-back" type="button" onClick={leaveMatch}><ArrowLeft size={16}/>{backToGoals?tr('Back to goals'):tr('Back to opponent matches')}</button>{requestedMatch?reportFor(catalog.games.find(game=>game.fixtureKey===requestedMatch.fixtureKey)!):<div className="or-empty"><h2>{tr('This match is not in this opponent’s completed matches')}</h2><p>{tr('Return to the match list to choose another report.')}</p></div>}</>:<article className="or-card or-matches-card"><header><h2>{tr('Completed matches')}</h2><span>{tr('{n} available',{n:allResults.length})}</span></header><ResultList matches={allResults} opponent={opponent} onOpen={openMatch}/></article>}
+    </>:route.matchKey?<><button className="or-back" type="button" onClick={leaveMatch}><ArrowLeft size={16}/>{backToGoals?tr('Back to goals'):tr('Back to opponent matches')}</button>{requestedMatch?reportFor(catalog.games.find(game=>game.fixtureKey===requestedMatch.fixtureKey)!):<div className="or-empty"><h2>{tr('This match is not in this opponent’s completed matches')}</h2><p>{tr('Return to the match list to choose another report.')}</p></div>}</>:<article className="or-card or-matches-card"><header><h2>{tr('Completed matches')}</h2><span>{tr('{n} available',{n:allResults.length})} · {tr('all competitions')}</span></header><ResultList matches={allResults} opponent={opponent} onOpen={openMatch}/></article>}
    </div>
   </>}
  </section>;
