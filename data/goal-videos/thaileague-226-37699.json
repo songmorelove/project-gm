@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37699,
+  "date": "2026-10-14",
+  "home": "Kasetsart FC",
+  "away": "MAHASARAKHAM CC FC",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ เกษตรศาสตร์ เอฟซี พบ มหาสารคาม ซีซี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 14-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=KREFRGF1lxg",
+    "youtubeId": "KREFRGF1lxg",
+    "viewedAt": "2026-10-25T09:09+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Dribbled past defenders himself",
+      "assistNoteTh": "เลี้ยงผ่านกองหลังเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble past defenders, shot",
+      "patternTh": "เลี้ยงผ่านกองหลัง แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 80.0,
+        "goal": 86.5,
+        "replay": 104.0
+      },
+      "how": "#7 runs at the Mahasarakham defence, gets past two players into the box and beats the keeper.",
+      "howTh": "#7 เลี้ยงเข้าหากองหลังมหาสารคาม ผ่านสองคนเข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g46",
+      "minute": "46",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "A lofted ball into the box; the passer cannot be read",
+      "assistNoteTh": "บอลโด่งเข้ากรอบ อ่านเบอร์คนส่งไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Lofted ball into the box, finish",
+      "patternTh": "บอลโด่งเข้ากรอบ แล้วจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 140.0,
+        "goal": 145.5,
+        "replay": 174.0
+      },
+      "how": "Straight after half-time a ball is lifted into the Kasetsart box and #10 finishes past the keeper.",
+      "howTh": "ต้นครึ่งหลัง บอลถูกโยนเข้ากรอบเกษตรศาสตร์ #10 จบผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 11,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Ran down the right and finished himself",
+      "assistNoteTh": "เลี้ยงลงทางขวาแล้วจบเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run down the right, shot",
+      "patternTh": "เลี้ยงทางขวา แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 192.0,
+        "goal": 205.0,
+        "replay": 210.0
+      },
+      "how": "#11 carries the ball down the right into the box and shoots past the diving keeper.",
+      "howTh": "#11 พาบอลลงทางขวาเข้ากรอบแล้วยิงผ่านผู้รักษาประตูที่พุ่งไป"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 7,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "Ran clear and went in alone",
+      "assistNoteTh": "หลุดแล้วเข้าไปคนเดียว",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Breakaway, one-on-one",
+      "patternTh": "หลุดเดี่ยว ดวลผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 240.0,
+        "goal": 249.5,
+        "replay": 260.0
+      },
+      "how": "Late on #7 breaks clear through the middle, runs in on goal and beats the keeper one-on-one for his second.",
+      "howTh": "ช่วงท้ายเกม #7 หลุดตรงกลาง เลี้ยงเข้าหาประตูแล้วดวลชนะผู้รักษาประตู เป็นประตูที่สองของเขา"
+    }
+  ]
+}
