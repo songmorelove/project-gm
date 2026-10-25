@@ -93,7 +93,7 @@ export function TemporaryTacticsEditor({seed,onReset,opponentXI=null}:{seed:Seed
  const edit=(action:PracticeAction)=>{setTactic(current=>editPracticeLineup(current,action,squad.map(player=>player.id),seed.benchLimit));setSelected(null);if(action.type==='formation')setPositions({});};
  const show=(next:'lineup'|'board')=>{if(next==='board')setBoardOpened(true);setTab(next);
   if(typeof history!=='undefined'&&typeof location!=='undefined'){const url=new URL(location.href);if(next==='board')url.searchParams.set('view','board');else url.searchParams.delete('view');history.pushState(null,'',url.pathname+url.search+url.hash);dispatchEvent(new Event('gm-navigation'));}};
- const context=<div className="practice-context"><p>{seed.matchLabel}</p><span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>;
+ const context=<div className="practice-context"><p><small>{tr('XI from')}</small> {seed.matchLabel}</p><span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>;
  return <>
   <header className="practice-heading"><h1 className="practice-title">{tr(tab==='board'?'Tactical Board':'Line Up')}</h1>
    {tab==='lineup'&&<label className="practice-formation"><span>{tr('Formation')}</span><select aria-label={tr('Formation')} value={tactic.phaseFormations[phase]} onChange={e=>edit({type:'formation',formation:e.target.value as FormationName,phase})}>{formationNames.map(f=><option key={f}>{f}</option>)}</select></label>}

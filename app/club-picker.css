@@ -45,3 +45,6 @@
 .cp-empty{margin:18px 4px;color:var(--gm-muted,#64748b);font-size:13px}
 .cp-hint{margin:0;padding:7px 12px;border-top:1px solid var(--gm-line,#eef2f6);font-size:11px;color:var(--gm-muted,#64748b)}
 @media (max-width:1100px){.cp-list ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-site-name small{display:none}}
+/* Language switch stays on the right even when the data time is not shown. */
+.gm-clubbar>:is(.cp,.gm-clubbar-id)+.gm-clubbar-tools{margin-left:auto}
+.practice-context p small{font-weight:400;color:var(--gm-muted);margin-right:4px}

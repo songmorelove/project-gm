@@ -406,6 +406,8 @@ export const th:Record<string,string>={
  '{n} matches · all competitions':'{n} นัด · ทุกรายการ',
  'Pts per match':'แต้ม/นัด',
  'Season {s}':'ฤดูกาล {s}',
+ 'Some official data did not load (cups, line-ups). Pages show Thai League 2 only.':'โหลดข้อมูลทางการบางส่วนไม่สำเร็จ (บอลถ้วย รายชื่อตัวจริง) ตอนนี้แสดงเฉพาะไทยลีก 2',
+ 'XI from':'ตัวจริงจากนัด',
  'Next up':'คู่นัดหน้า',
  'No match left in the official fixtures for this season.':'ฤดูกาลนี้ไม่มีนัดเหลือในโปรแกรมทางการแล้ว',
  'Final position':'อันดับสุดท้าย',
