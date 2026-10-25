@@ -347,6 +347,19 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 25 Oct (evening) — **1280-wide walkthrough (Film's usual screen), findings only, nothing changed yet.** Checked
+  every page and sub-tab at 1280×800 (and 1280×720, 1440×900 for comparison). Wrong or blocked: Home's right column
+  is cut off with no scroll at 1280×800 (Upcoming fixtures shows 49 of 170 px; at 720 high the goal-video card too);
+  an unread assist is shown as "No assist" instead of "—" (`goal-videos.tsx`, `actual-match-report.tsx`; 163 of 177
+  goals); the Ast columns show 0 although the official data records only 20 assists, while the profile's other
+  seasons show "—"; "/" opens Squad, not Home; the goal viewer's description falls below the 800 px screen.
+  Crowding: ellipsis-cut names at 1280 vs 1440 — Player search 29 vs 5, League player stats 19 vs 4, League
+  table 7 vs 2, Calendar 6 vs 4; the match side panel (~300 px) cuts event names. Smaller: two names for the league
+  ("Thai League 2" / "BYD SEAL 5 LEAGUE II"), mixed-case club names from the source, W/L colours differ between the
+  league table and other pages, Opposition › Goals not in date order and doesn't yet show the flank / shot-zone /
+  final-ball readings, "Explore opponent" looks the same as "Next opponent" for the same club, Squad › Our team
+  mixes league (10–10) and all-competition (14–11) totals side by side. Next: Film reviews page by page, then the
+  small-fix round.
 - 25 Oct (afternoon) — **Every TL2 2026/27 goal on video: 59 matches, 177 goals.** Index of the official highlight
   of each match with goals (`data/goal-videos/sources/highlights-226.json`: Thai League Official, four from AIS PLAY;
   0–0 matches have none) and one notes file per match, listed for the app by `node scripts/goal-videos-index.mjs`.
