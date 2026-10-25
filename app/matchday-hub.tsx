@@ -11,7 +11,7 @@ import {ClubCrest as Crest} from './club-crest';
 import {roundText} from './round-label';
 import {TeamOverview,useTeamRoute} from './team-overview';
 import {LeagueStats} from './league-stats';
-import {getArchivedReportByReference,type MatchReport} from '../application/match-report';
+import {getArchivedReportByReference,getMatchReport,type MatchReport} from '../application/match-report';
 import {applyPublishedFixture} from '../application/matchday-catalog.mjs';
 import {PublishedMatchReport} from './published-match-report';
 import {reconcileReviewedEvents as projectReviewedEvents} from '../application/reviewed-event-projection.mjs';
@@ -19,7 +19,7 @@ import reviewedFixtures from '../application/reviewed-event-fixtures.json';
 import {isFixtureResult as played,isFixtureUpcoming,fixtureDateLabel as dateLabel,fixtureStatusLabel,fixtureScoreLabel,compareFixtureDates,bangkokToday} from '../application/matchday-fixture-state.mjs';
 import {useEventCatalog} from './use-event-catalog';
 import {usePublicFootballContext} from './public-football-context';
-import {tr,teamTr,personTr,useI18n} from './i18n';
+import {tr,teamTr,personTr,useI18n,callName} from './i18n';
 import {goalVideosForMatch} from '../application/goal-videos';
 import {SituationChip,WatchGoal,goalKey} from './goal-videos';
 
@@ -49,6 +49,7 @@ function formRow(name:string):StandingsRow|null{
 /** League matchday number, or the cup round name. */
 const roundLabel=(round:number|string)=>roundText(round);
 const keyOf = (m:Game)=>m.fixtureKey;
+const SC_EXTRA=15; // extra height of a result row that carries a scorers line
 /** W/D/L for the chosen club in a finished match (undefined when no club is chosen or no result). */
 const resultFor=(m:Game,club:string)=>!played(m)||club==='All clubs'||(m.home!==club&&m.away!==club)?undefined:(()=>{const f=(m.home===club?m.homeScore:m.awayScore)!,a=(m.home===club?m.awayScore:m.homeScore)!;return f>a?'W':f<a?'L':'D'})();
 function Score({game}:{game:Pick<Game,'homeScore'|'awayScore'|'kickoffAsDisplayed'|'eventStatus'>}){return <strong className={'md-score '+(played(game)?'completed':isFixtureUpcoming(game)?'':'status')}>{played(game)||isFixtureUpcoming(game)?fixtureScoreLabel(game):tr(fixtureScoreLabel(game))}</strong>;}
@@ -149,24 +150,36 @@ function MatchdayContent({mode,clubName='Police Tero FC'}:{mode:'calendar'|'fixt
   const byDate=useMemo(()=>{const out:{date:string|null;games:Game[]}[]=[];for(const m of listed){const last=out[out.length-1];if(last&&last.date===m.date)last.games.push(m);else out.push({date:m.date,games:[m]});}return out;},[listed]);
   // One screen (21 Oct): a long list (one club's season, a status filter) pages with ‹ › instead of scrolling.
   const listBox=useRef<HTMLDivElement>(null);
+  const rowScorers=(m:Game)=>{if(!m.date)return null;const r=getMatchReport({date:m.date,home:m.home,away:m.away,homeScore:m.homeScore,awayScore:m.awayScore},seasonData().seasonLabel);
+   if(!r||r.eventsAvailable===false)return null;
+   const out:{home:Map<string,string[]>;away:Map<string,string[]>}={home:new Map(),away:new Map()};
+   for(const e of r.events){const goal=e.type==='goal'||e.type==='penalty_goal',own=e.type==='own_goal',red=e.type==='red_card'||e.type==='second_yellow';if(!goal&&!own&&!red)continue;
+    const side=(own?(e.side==='home'?'away':'home'):e.side) as 'home'|'away';const p=r.lineups[e.side as 'home'|'away'].find(x=>x.number===e.player);
+    const n=(red?'\u0000':'')+(p?callName(personTr(p.name,p.nameTh??null)):`#${e.player}`)+(own?` (${tr('o.g.')})`:e.type==='penalty_goal'?` (${tr('pen.')})`:'');
+    const map=red?out[e.side as 'home'|'away']:out[side];map.set(n,[...(map.get(n)??[]),`${e.minute}′`]);}
+   const fmt=(mp:Map<string,string[]>)=>[...mp.entries()].map(([n,ms])=>({red:n.startsWith('\u0000'),text:`${n.replace('\u0000','')} ${ms.join(', ')}`}));
+   return {home:fmt(out.home),away:fmt(out.away)};};
+  const scMap=useMemo(()=>{const mp=new Map<string,NonNullable<ReturnType<typeof rowScorers>>>();for(const m of listed){if(!played(m))continue;const sc=rowScorers(m);if(sc&&(sc.home.length||sc.away.length))mp.set(keyOf(m),sc)}return mp},[listed]);
   const [fit,setFit]=useState<{box:number;h3:number;btn:number}|null>(null);
   const [listPage,setListPage]=useState<number|null>(null);
-  useEffect(()=>setListPage(null),[club,status,competition,roundMode]);
+  useEffect(()=>setListPage(null),[club,status,competition,roundMode,round]);
   useLayoutEffect(()=>{const el=listBox.current;if(!el)return;
    const measure=()=>{if(!matchMedia('(min-width: 761px) and (min-height: 480px)').matches){setFit(null);return}
     const h3=el.querySelector('h3'),b=el.querySelector('.md2-fixtures button');if(!h3||!b)return;
     const hs=getComputedStyle(h3);
-    setFit(f=>{const n={box:el.clientHeight,h3:h3.getBoundingClientRect().height+parseFloat(hs.marginTop)+parseFloat(hs.marginBottom),btn:b.getBoundingClientRect().height};return f&&f.box===n.box&&f.h3===n.h3&&f.btn===n.btn?f:n})};
+    setFit(f=>{const n={box:el.clientHeight,h3:h3.getBoundingClientRect().height+parseFloat(hs.marginTop)+parseFloat(hs.marginBottom),btn:b.getBoundingClientRect().height-(b.hasAttribute('data-sc')?SC_EXTRA:0)};return f&&f.box===n.box&&f.h3===n.h3&&f.btn===n.btn?f:n})};
    measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect()},[mode,listed.length]);
-  const listPages=useMemo(()=>{if(roundMode||!fit||fit.btn<=0)return [byDate];
+  const listPages=useMemo(()=>{if(!fit||fit.btn<=0)return [byDate];
    const pages:{date:string|null;games:Game[]}[][]=[];let cur:{date:string|null;games:Game[]}[]=[],used=0;
-   for(const g of byDate)for(const m of g.games){const last=cur[cur.length-1];const need=fit.btn+(last&&last.date===g.date?0:fit.h3);
+   for(const g of byDate)for(const m of g.games){const last=cur[cur.length-1];const rowH=fit.btn+(scMap.has(keyOf(m))?SC_EXTRA:0),need=rowH+(last&&last.date===g.date?0:fit.h3);
     if(used+need>fit.box-2&&cur.length){pages.push(cur);cur=[];used=0}
-    const tail=cur[cur.length-1];if(tail&&tail.date===g.date)tail.games.push(m);else cur.push({date:g.date,games:[m]});used+=fit.btn+(tail&&tail.date===g.date?0:fit.h3)}
-   if(cur.length)pages.push(cur);return pages.length?pages:[[]]},[byDate,fit,roundMode]);
+    const tail=cur[cur.length-1];if(tail&&tail.date===g.date)tail.games.push(m);else cur.push({date:g.date,games:[m]});used+=rowH+(tail&&tail.date===g.date?0:fit.h3)}
+   if(cur.length)pages.push(cur);return pages.length?pages:[[]]},[byDate,fit,scMap]);
   const selectedPage=Math.max(0,listPages.findIndex(p=>p.some(g=>g.games.some(m=>keyOf(m)===keyOf(selected)))));
   const lp=Math.min(listPage??selectedPage,listPages.length-1),shownDates=listPages[lp]??byDate;
   const roundGoals=listed.filter(played).reduce((t,m)=>t+m.homeScore!+m.awayScore!,0),roundCrowd=listed.reduce((t,m)=>t+(m.attendance??0),0);
+  const roundPlayed=listed.filter(played),homeWins=roundPlayed.filter(m=>m.homeScore!>m.awayScore!).length,roundDraws=roundPlayed.filter(m=>m.homeScore===m.awayScore).length,awayWins=roundPlayed.length-homeWins-roundDraws;
+  // Results list (26 Oct): who scored under each result (official events), red cards, and a mark when the goals are on video.
   const upcomingMine=games.filter(m=>(m.home===clubName||m.away===clubName)&&isFixtureUpcoming(m)&&m.date!==null&&m.date>=bangkokToday()).sort(compareFixtureDates).slice(0,3);
   const ownView=club!=='All clubs';
   // Calendar (26 Oct): days of rest before each of the club's matches (any competition), and a month summary.
@@ -206,8 +219,8 @@ function MatchdayContent({mode,clubName='Police Tero FC'}:{mode:'calendar'|'fixt
   return <section className="md-hub md2" data-mode="fixtures" aria-label={tr('Match results')}>
     {heading(<><div className="md-controls md2-controls"><label className="md2-select">{competitionSelect}</label><label className="md2-select"><select aria-label={tr('Filter club')} value={club} onChange={e=>setClub(e.target.value)}><option value="All clubs">{tr('All clubs')}</option>{clubs.map(c=><option key={c} value={c}>{teamTr(c)}</option>)}</select></label><label className="md2-select"><select aria-label={tr('Filter match status')} value={status} onChange={e=>setStatus(e.target.value)}>{['All matches','Results','Upcoming','Other statuses'].map(s=><option key={s} value={s}>{tr(s)}</option>)}</select></label>{(club!=='All clubs'||status!=='All matches'||competition!==(leagueOf(clubName)?.tournament??'all'))&&<button className="md-reset" type="button" onClick={()=>{setClub('All clubs');setCompetition(leagueOf(clubName)?.tournament??'all');setStatus('All matches');setRound(null);}}>{tr('Reset filters')}</button>}</div>
 </>)}
-    <div className="md2-layout"><article className="md-schedule-panel md2-list-panel"><header>{roundMode?<nav className="md2-rounds" aria-label={tr('Matchweek')}><button type="button" aria-label={tr('Previous matchweek')} disabled={roundIndex<=0} onClick={()=>setRound(rounds[roundIndex-1])}><ChevronLeft size={15}/></button>{rounds.slice(Math.max(0,Math.min(roundIndex-5,rounds.length-9)),Math.max(0,Math.min(roundIndex-5,rounds.length-9))+9).map(r=><button type="button" key={String(r)} aria-pressed={r===round} data-future={!(tableComp?.matches??[]).some(m=>m.round===r&&m.eventStatus==='FINISHED')||undefined} onClick={()=>setRound(r)}>{roundLabel(r)}</button>)}<button type="button" aria-label={tr('Next matchweek')} disabled={roundIndex<0||roundIndex>=rounds.length-1} onClick={()=>setRound(rounds[roundIndex+1])}><ChevronRight size={15}/></button></nav>:<h2>{roundMode?(typeof round==='number'?tr('Matchweek {n}',{n:round}):String(round)):club!=='All clubs'?teamTr(club):tr('Fixtures & results')}</h2>}<span>{tr('{n} matches',{n:listed.length})}{listed.some(played)?` · ${tr('{n} goals',{n:roundGoals})}`:''}{roundCrowd>0?` · ${tr('Attendance')} ${roundCrowd.toLocaleString()}`:''}</span>{listPages.length>1&&<span className="md2-pager"><button type="button" aria-label={tr('Previous page')} disabled={lp===0} onClick={()=>setListPage(lp-1)}><ChevronLeft size={14}/></button><b>{lp+1} / {listPages.length}</b><button type="button" aria-label={tr('Next page')} disabled={lp>=listPages.length-1} onClick={()=>setListPage(lp+1)}><ChevronRight size={14}/></button></span>}</header>
-     <div className="md-scroll" ref={listBox} tabIndex={0} aria-label={tr('Fixture list')}><div className="md-fixture-list md2-fixtures">{listed.length===0?<p>{tr('No matches match your filters.')}</p>:shownDates.map(g=><section key={g.date??'tbc'}><h3>{g.date?dateLabel(g.date,{weekday:'long',day:'numeric',month:'short'}):tr('Date to be confirmed')}{g.games.some(m=>typeof m.attendance==='number'&&m.attendance>0)&&<span className="md2-crowd-h">{tr('Attendance')}</span>}</h3>{g.games.map(m=><button className={(keyOf(m)===keyOf(selected)?'selected':'')+(m.home===clubName||m.away===clubName?' own':'')} data-result={resultFor(m,club)} key={keyOf(m)} onClick={()=>choose(m)}><time>{roundMode?(played(m)?m.kickoffAsDisplayed:''):<><b>{roundLabel(m.round)}</b><small>{competition==='all'&&comps.length>1?tr(competitionShort(competitionById(m.tournament))):m.kickoffAsDisplayed}</small></>}</time><span className="md-match-team" data-won={played(m)&&m.homeScore!>m.awayScore!||undefined}><span>{teamTr(m.home)}</span><Crest name={m.home}/></span><Score game={m}/><span className="md-match-team away" data-won={played(m)&&m.awayScore!>m.homeScore!||undefined}><Crest name={m.away}/><span>{teamTr(m.away)}</span></span><small className="md2-crowd">{typeof m.attendance==='number'&&m.attendance>0?m.attendance.toLocaleString():''}</small></button>)}</section>)}</div></div>
+    <div className="md2-layout"><article className="md-schedule-panel md2-list-panel"><header>{roundMode?<nav className="md2-rounds" aria-label={tr('Matchweek')}><button type="button" aria-label={tr('Previous matchweek')} disabled={roundIndex<=0} onClick={()=>setRound(rounds[roundIndex-1])}><ChevronLeft size={15}/></button>{rounds.slice(Math.max(0,Math.min(roundIndex-5,rounds.length-9)),Math.max(0,Math.min(roundIndex-5,rounds.length-9))+9).map(r=><button type="button" key={String(r)} aria-pressed={r===round} data-future={!(tableComp?.matches??[]).some(m=>m.round===r&&m.eventStatus==='FINISHED')||undefined} onClick={()=>setRound(r)}>{roundLabel(r)}</button>)}<button type="button" aria-label={tr('Next matchweek')} disabled={roundIndex<0||roundIndex>=rounds.length-1} onClick={()=>setRound(rounds[roundIndex+1])}><ChevronRight size={15}/></button></nav>:<h2>{roundMode?(typeof round==='number'?tr('Matchweek {n}',{n:round}):String(round)):club!=='All clubs'?teamTr(club):tr('Fixtures & results')}</h2>}<span>{tr('{n} matches',{n:listed.length})}{listed.some(played)?` · ${tr('{n} goals',{n:roundGoals})}`:''}{roundCrowd>0?` · ${tr('Attendance')} ${roundCrowd.toLocaleString()}`:''}{roundMode&&roundPlayed.length>0?` · ${tr('Home wins {h} · draws {d} · away wins {a}',{h:homeWins,d:roundDraws,a:awayWins})}`:''}</span>{listPages.length>1&&<span className="md2-pager"><button type="button" aria-label={tr('Previous page')} disabled={lp===0} onClick={()=>setListPage(lp-1)}><ChevronLeft size={14}/></button><b>{lp+1} / {listPages.length}</b><button type="button" aria-label={tr('Next page')} disabled={lp>=listPages.length-1} onClick={()=>setListPage(lp+1)}><ChevronRight size={14}/></button></span>}</header>
+     <div className="md-scroll" ref={listBox} tabIndex={0} aria-label={tr('Fixture list')}><div className="md-fixture-list md2-fixtures">{listed.length===0?<p>{tr('No matches match your filters.')}</p>:shownDates.map(g=><section key={g.date??'tbc'}><h3>{g.date?dateLabel(g.date,{weekday:'long',day:'numeric',month:'short'}):tr('Date to be confirmed')}{g.games.some(m=>typeof m.attendance==='number'&&m.attendance>0)&&<span className="md2-crowd-h">{tr('Attendance')}</span>}</h3>{g.games.map(m=><button className={(keyOf(m)===keyOf(selected)?'selected':'')+(m.home===clubName||m.away===clubName?' own':'')} data-result={resultFor(m,club)} data-sc={scMap.has(keyOf(m))||undefined} key={keyOf(m)} onClick={()=>choose(m)}><time>{roundMode?(played(m)?m.kickoffAsDisplayed:''):<><b>{roundLabel(m.round)}</b><small>{competition==='all'&&comps.length>1?tr(competitionShort(competitionById(m.tournament))):m.kickoffAsDisplayed}</small></>}</time><span className="md-match-team" data-won={played(m)&&m.homeScore!>m.awayScore!||undefined}><span>{teamTr(m.home)}</span><Crest name={m.home}/></span><Score game={m}/><span className="md-match-team away" data-won={played(m)&&m.awayScore!>m.homeScore!||undefined}><Crest name={m.away}/><span>{teamTr(m.away)}</span></span><small className="md2-crowd">{typeof m.attendance==='number'&&m.attendance>0?m.attendance.toLocaleString():''}</small>{(()=>{const sc=scMap.get(keyOf(m));return sc?<span className="md2-scorers"><span>{sc.home.map((x,i)=><em key={i} data-red={x.red||undefined}>{x.red&&<b aria-label={tr('Red card')}/>}{x.text}</em>)}</span><span/><span>{sc.away.map((x,i)=><em key={i} data-red={x.red||undefined}>{x.red&&<b aria-label={tr('Red card')}/>}{x.text}</em>)}</span></span>:null})()}</button>)}</section>)}</div></div>
     </article>{detailPanel}</div>
   </section>;
 }

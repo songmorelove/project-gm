@@ -39,7 +39,7 @@ function fixture(){
   if(name.endsWith('published-match-report'))return {PublishedMatchReport:'PublishedMatchReport'};
   if(name.endsWith('application/goal-videos'))return {goalVideosForMatch:()=>[]};
   if(name==='./goal-videos')return {SituationChip:'SituationChip',WatchGoal:'WatchGoal',goalKey:()=>''};
-  if(name.endsWith('match-report'))return {archivedMatchReports:reports,getArchivedReportByReference:reference=>reports.find(r=>catalog.reportReference(r)===reference)};
+  if(name.endsWith('match-report'))return {archivedMatchReports:reports,getMatchReport:()=>null,getArchivedReportByReference:reference=>reports.find(r=>catalog.reportReference(r)===reference)};
   if(name.endsWith('matchday-catalog.mjs'))return catalog;
   if(name.endsWith('reviewed-event-projection.mjs'))return projection;
   if(name.endsWith('matchday-fixture-state.mjs'))return presentation;
