@@ -161,3 +161,8 @@
 /* Long names wrap instead of being cut with "…" (1280 walkthrough, 25 Oct). */
 .ls-who b,.ls-highlights li span,.ls-tops b{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
 .ls-who small{white-space:normal;text-overflow:clip;line-height:1.3}
+/* Table (26 Oct): places moved since the previous matchday, next opponent, whole row opens the team. */
+.ls-table tbody tr{cursor:pointer}
+.ls-move{font-style:normal;font-size:8.5px;font-weight:700;margin-left:3px;color:#C2410C;vertical-align:1px}.ls-move[data-up]{color:#1F7A4D}
+.ls-next span{display:inline-flex;align-items:center;gap:3px}.ls-next [class*=crest]{width:16px!important;height:18px!important}.ls-next small{font-size:9.5px;color:var(--gm-muted,#64748b)}
+.ls-next-h{white-space:nowrap}
