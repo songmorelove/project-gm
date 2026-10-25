@@ -5,9 +5,21 @@ import kasetsart20261017 from '../data/goal-videos/thaileague-226-37711.json';
 import {getMatchReport} from './match-report';
 
 export type GoalSituation='open-play'|'corner'|'free-kick'|'penalty'|'throw-in'|'own-goal';
+/** How the move began: won the ball in the opponent's half, won it deeper and broke fast, kept it from the back,
+ *  a long ball, a set piece, the kick-off. */
+export type GoalOrigin='high-regain'|'counter'|'build-up'|'long-ball'|'set-piece'|'kick-off';
+/** The last action before the finish. */
+export type GoalFinalAction='cross'|'cut-back'|'through-ball'|'short-pass'|'solo'|'long-shot'|'rebound'|'scramble'|'set-piece-delivery'|'direct-free-kick'|'penalty'|'own-goal';
+export const ORIGINS:readonly GoalOrigin[]=['high-regain','counter','build-up','long-ball','set-piece','kick-off'];
+export const FINAL_ACTIONS:readonly GoalFinalAction[]=['cross','cut-back','through-ball','short-pass','solo','long-shot','rebound','scramble','set-piece-delivery','direct-free-kick','penalty','own-goal'];
 export type GoalVideoNote={id:string;minute:string;team:'home'|'away';scorer:number;score:string;
+ /** Own goals: the side of the player who put it in (team is the side the goal counts for). */
+ playerSide?:'home'|'away';
  assist:number|null;assistNote:string|null;assistNoteTh:string|null;
- situation:GoalSituation;pattern:string;patternTh:string;bodyPart:'foot'|'head'|'other'|null;
+ situation:GoalSituation;
+ /** null: the clip starts after the move began. Flank is the attacking team's own left / centre / right. */
+ origin:GoalOrigin|null;flank:'left'|'centre'|'right'|null;finalAction:GoalFinalAction|null;shotZone:'six-yard'|'box'|'outside'|null;
+ pattern:string;patternTh:string;bodyPart:'foot'|'head'|'other'|null;
  /** Seconds into the video: the live move starts, the ball goes in (clearest view), the broadcast replay starts. */
  clip:{from:number;goal?:number|null;replay?:number|null};how:string;howTh:string};
 export type GoalVideoMatch={schemaVersion:1;kind:'goal-video-notes';tournament:number;providerMatchId:number;date:string;home:string;away:string;score:string;
@@ -25,7 +37,7 @@ const matchOf=(m:{date:string;home:string;away:string})=>MATCHES.find(x=>x.date=
 function withPeople(m:GoalVideoMatch,lineups:Lineups|null,club:string|null):ClubGoalVideo[]{
  const person=(side:'home'|'away',no:number|null):Person=>{if(no===null)return null;const p=lineups?.[side].find(x=>x.number===no);return p?{number:no,name:p.name,nameTh:p.nameTh??null,providerPersonId:p.providerPersonId??null}:{number:no,name:'',nameTh:null}};
  return m.goals.map(g=>{const scoringTeam=g.team==='home'?m.home:m.away;
-  return {...g,match:m,forClub:scoringTeam===club,scoringTeam,concedingTeam:scoringTeam===m.home?m.away:m.home,scorerPerson:person(g.team,g.scorer),assistPerson:person(g.team,g.assist)}});
+  return {...g,match:m,forClub:scoringTeam===club,scoringTeam,concedingTeam:scoringTeam===m.home?m.away:m.home,scorerPerson:person(g.playerSide??g.team,g.scorer),assistPerson:person(g.team,g.assist)}});
 }
 
 /** Goals in matches this club played (newest match first, goals in match order), scored by or against it. */
@@ -44,7 +56,7 @@ export function goalVideosForMatch(report:{date:string;home:string;away:string;l
 /** The video goal for each official goal event of the match, matched by side, scorer and minute (in order). */
 export function videoGoalForEvents<E extends {side:string;player:number;minute:number|string}>(events:readonly E[],goals:readonly ClubGoalVideo[]):Map<E,ClubGoalVideo>{
  const used=new Set<ClubGoalVideo>(),out=new Map<E,ClubGoalVideo>();
- for(const e of events){const g=goals.find(x=>!used.has(x)&&x.team===e.side&&x.scorer===e.player&&String(x.minute)===String(e.minute));if(g){used.add(g);out.set(e,g)}}
+ for(const e of events){const g=goals.find(x=>!used.has(x)&&(x.playerSide??x.team)===e.side&&x.scorer===e.player&&String(x.minute)===String(e.minute));if(g){used.add(g);out.set(e,g)}}
  return out;
 }
 

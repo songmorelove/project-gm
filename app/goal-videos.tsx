@@ -14,6 +14,10 @@ import './goal-videos.css';
 
 const SITUATION:Record<GoalSituation,string>={'open-play':'Open play',corner:'Corner','free-kick':'Free kick',penalty:'Penalty','throw-in':'Throw-in','own-goal':'Own goal'};
 const BODY={foot:'Foot',head:'Header',other:'Other'} as const;
+const ORIGIN={'high-regain':'Won high','counter':'Counter-attack','build-up':'Build-up from the back','long-ball':'Long ball','set-piece':'Set piece','kick-off':'From the kick-off'} as const;
+const FLANK={left:'Left',centre:'Centre',right:'Right'} as const;
+const FINAL={'cross':'Cross','cut-back':'Cut-back','through-ball':'Through ball','short-pass':'Short pass','solo':'Solo run','long-shot':'Long shot','rebound':'Rebound','scramble':'Scramble','set-piece-delivery':'Set-piece delivery','direct-free-kick':'Direct free kick','penalty':'Penalty','own-goal':'Own goal'} as const;
+const ZONE={'six-yard':'Six-yard box','box':'In the box','outside':'Outside the box'} as const;
 export const goalKey=(g:ClubGoalVideo)=>g.match.providerMatchId+':'+g.id;
 
 /** YouTube player in an iframe, moved with postMessage commands (no API script needed). */
@@ -68,8 +72,12 @@ function GoalVideoViewer({goals,initialKey,club,onReport}:{goals:ClubGoalVideo[]
    <dl className="gv-facts">
     <div><dt>{t('Assist')}</dt><dd>{goal.assistPerson?who(goal.assistPerson):'—'}{!goal.assistPerson&&goal.assistNote&&<small>{locale==='th'?goal.assistNoteTh:goal.assistNote}</small>}</dd></div>
     <div><dt>{t('Situation')}</dt><dd><SituationChip situation={goal.situation}/></dd></div>
-    <div><dt>{t('Pattern')}</dt><dd>{locale==='th'?goal.patternTh:goal.pattern}</dd></div>
+    <div><dt>{t('Start of move')}</dt><dd>{goal.origin?t(ORIGIN[goal.origin]):'—'}</dd></div>
+    <div><dt>{t('Flank')}</dt><dd>{goal.flank?t(FLANK[goal.flank]):'—'}</dd></div>
+    <div><dt>{t('Final ball')}</dt><dd>{goal.finalAction?t(FINAL[goal.finalAction]):'—'}</dd></div>
+    <div><dt>{t('Shot from')}</dt><dd>{goal.shotZone?t(ZONE[goal.shotZone]):'—'}</dd></div>
     <div><dt>{t('Finish')}</dt><dd>{goal.bodyPart?t(BODY[goal.bodyPart]):'—'}</dd></div>
+    <div><dt>{t('Pattern')}</dt><dd>{locale==='th'?goal.patternTh:goal.pattern}</dd></div>
    </dl>
    <p className="gv-how">{locale==='th'?goal.howTh:goal.how}</p>
    <p className="gv-src" title={t('Scorer and minute: official match report. Assist, situation and pattern: read from the official highlight video ({publisher}).',{publisher:m.video.publisher})}>{t('Official highlights · {publisher}',{publisher:m.video.publisher})}
