@@ -16,14 +16,14 @@ export type GoalVideoMatch={schemaVersion:1;kind:'goal-video-notes';tournament:n
 /** Every goal-video file in data/goal-videos (add new files here). */
 const MATCHES:GoalVideoMatch[]=[kasetsart20261017 as unknown as GoalVideoMatch];
 
-export type Person={number:number;name:string;nameTh:string|null}|null;
+export type Person={number:number;name:string;nameTh:string|null;providerPersonId?:number|null}|null;
 export type ClubGoalVideo=GoalVideoNote&{match:GoalVideoMatch;forClub:boolean;scoringTeam:string;concedingTeam:string;scorerPerson:Person;assistPerson:Person};
-type Lineups=Record<'home'|'away',ReadonlyArray<{number:number;name:string;nameTh?:string|null}>>;
+type Lineups=Record<'home'|'away',ReadonlyArray<{number:number;name:string;nameTh?:string|null;providerPersonId?:number}>>;
 
 const matchOf=(m:{date:string;home:string;away:string})=>MATCHES.find(x=>x.date===m.date&&x.home===m.home&&x.away===m.away)??null;
 // Names from the official line-up of that match, by side and shirt number.
 function withPeople(m:GoalVideoMatch,lineups:Lineups|null,club:string|null):ClubGoalVideo[]{
- const person=(side:'home'|'away',no:number|null):Person=>{if(no===null)return null;const p=lineups?.[side].find(x=>x.number===no);return p?{number:no,name:p.name,nameTh:p.nameTh??null}:{number:no,name:'',nameTh:null}};
+ const person=(side:'home'|'away',no:number|null):Person=>{if(no===null)return null;const p=lineups?.[side].find(x=>x.number===no);return p?{number:no,name:p.name,nameTh:p.nameTh??null,providerPersonId:p.providerPersonId??null}:{number:no,name:'',nameTh:null}};
  return m.goals.map(g=>{const scoringTeam=g.team==='home'?m.home:m.away;
   return {...g,match:m,forClub:scoringTeam===club,scoringTeam,concedingTeam:scoringTeam===m.home?m.away:m.home,scorerPerson:person(g.team,g.scorer),assistPerson:person(g.team,g.assist)}});
 }
@@ -46,6 +46,13 @@ export function videoGoalForEvents<E extends {side:string;player:number;minute:n
  const used=new Set<ClubGoalVideo>(),out=new Map<E,ClubGoalVideo>();
  for(const e of events){const g=goals.find(x=>!used.has(x)&&x.team===e.side&&x.scorer===e.player&&String(x.minute)===String(e.minute));if(g){used.add(g);out.set(e,g)}}
  return out;
+}
+
+/** A player's goals and assists for his club in matches with video, newest first. Same person: the official id when
+ *  both sides have it, else the same display name in that match's line-up. */
+export function playerGoalVideos(club:string,player:{providerPersonId:number|null;name:string}):Array<{goal:ClubGoalVideo;role:'goal'|'assist'}>{
+ const same=(p:Person)=>!!p&&(p.providerPersonId!=null&&player.providerPersonId!=null?p.providerPersonId===player.providerPersonId:p.name.toLowerCase()===player.name.toLowerCase());
+ return goalVideosFor(club).filter(g=>g.forClub).flatMap((g):Array<{goal:ClubGoalVideo;role:'goal'|'assist'}>=>same(g.scorerPerson)?[{goal:g,role:'goal' as const}]:same(g.assistPerson)?[{goal:g,role:'assist' as const}]:[]);
 }
 
 /** m:ss of a video time. */

@@ -333,6 +333,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   grade A/B. `zoomCheck` added to `run`: a frame whose zoom jumps against both neighbours is re-walked from the
   better one. Goal-line crossings for 45′/81′ are placed from the shot direction (ball in the net is not detectable)
   and both summaries say so. Left: 90+2′, 90+3′, 90+5′ ×2.
+- 25 Oct (morning, review) — **Goal videos UX checked and linked from Squad and Home.** Fixes from the review: back
+  from a report opened in Opposition › Goals returns to Goals ("Back to goals"); the viewer keeps keyboard focus
+  inside and closes on Esc; one short source line (full provenance on hover) instead of a sentence on a coach
+  screen; no duplicate team tag in a match's viewer; Match results' tab carries a play icon. New links: Squad ›
+  player panel "Goals on video" (his goals and assists, matched by official person id, else line-up name) and Home
+  "Goal videos" card (latest match with video, its date, first 4 goals, the rest one click on; Match report link).
 - 25 Oct (morning, later) — **Goal videos moved into the match report (Film: they belong there; other pages link).**
   One viewer over the page (`GoalVideoLightbox` in `app/goal-videos.tsx`): video, goal card (assist, situation,
   pattern, finish, Build-up / Goal / Replay jumps) and the other goals of the list; on a phone the video stays at

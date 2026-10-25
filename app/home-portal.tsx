@@ -16,6 +16,8 @@ import {archivedMatchReports} from '@/application/match-report';
 import {teamAnalysis} from '@/application/team-analysis';
 import {clubDiscipline,nextMatchDiscipline} from '@/application/discipline';
 import {competitions} from '@/application/football-store';
+import {ClubLatestGoals} from './goal-videos';
+import {seasonGames} from './use-fixture-catalog';
 import './home-portal.css';
 
 type LineupReport={tournament:number;date:string;home:string;away:string;homeScore:number;awayScore:number;
@@ -133,6 +135,7 @@ export function HomePortal({summary}:{summary:PipelineSummary}){
     <span>{date(next.date!,{weekday:'short',day:'numeric',month:'short'})}{/^\d{2}:\d{2}$/.test(next.kickoffAsDisplayed)?` · ${next.kickoffAsDisplayed}`:''} · {next.home===club?t('Home'):t('Away')}</span>
     <span className="hp-next-cta">{t('Open opposition report')}</span>
    </a>}
+   {club&&<ClubLatestGoals club={club} reportHref={g=>{const m=seasonGames().find(x=>x.date===g.match.date&&x.home===g.match.home&&x.away===g.match.away);const h=m?`/?match=${encodeURIComponent(m.fixtureKey)}#fixtures`:null;return h?context?.href(h)??h:null}}/>}
    {group&&window.length>0&&<section className="hp-card" aria-label={t('League table')}>
     <header><h2>{t('League table')}</h2><a className="hp-more" href={context?.href('/#competitions')??'/#competitions'}>{t('League & Stats')}<ChevronRight size={14} aria-hidden/></a><span>{groups.length>1&&group.group?`${t(competitionShort(league!))} · ${t(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:t(competitionShort(league!))}</span></header>
     <table><tbody>{window.map(r=><tr key={String(r[1])} aria-current={r[1]===club?'true':undefined}><td>{r[0]}</td><td>{teamName(String(r[1]))}</td><td>{Number(r[8])>0?`+${r[8]}`:r[8]}</td><td><strong>{r[9]}</strong></td></tr>)}</tbody></table>

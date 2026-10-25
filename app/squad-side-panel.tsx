@@ -11,6 +11,7 @@ import {careerSections} from '@/application/player-career';
 import {seasonData} from '@/application/football-store';
 import {usePerson} from './player-career';
 import {useI18n} from './i18n';
+import {PlayerGoalVideos} from './goal-videos';
 
 const STATS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
 
@@ -32,6 +33,7 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
   <section className="tp-side-season"><h4>{t('This season')}</h4>
    <dl className="tp-side-stats">{STATS.map(([k,label])=><div key={k}><dt>{t(label)}</dt><dd>{player.stats[k]??'—'}</dd></div>)}</dl>
   </section>
+  <PlayerGoalVideos club={club} player={{providerPersonId:player.providerPersonId,name:player.name}}/>
   {recent.length>0&&<section><h4>{t('Last {n} matches',{n:recent.length})}</h4>
    <ol className="tp-side-recent">{[...recent].reverse().map((m,i)=>{const r=roles[recent.length-1-i];const res=m.goalsFor>m.goalsAgainst?'W':m.goalsFor<m.goalsAgainst?'L':'D';
     return <li key={m.id}><i data-role={r} aria-hidden/><span><strong>{teamName(m.opponent)}</strong><small>{t(m.venue==='home'?'Home':'Away')} · {t(roleLabels[r])}</small></span><b data-result={res}>{m.goalsFor}–{m.goalsAgainst}</b></li>;})}</ol>

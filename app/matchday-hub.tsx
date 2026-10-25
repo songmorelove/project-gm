@@ -1,7 +1,7 @@
 "use client";
 
 import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
-import {ArrowUpRight, ChevronLeft, ChevronRight, MapPin, ShieldCheck} from 'lucide-react';
+import {ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Play, ShieldCheck} from 'lucide-react';
 import type {PublicMatch,PublicDataset,StandingsRow} from '@/application/public-dataset';
 import {competitions,competitionById,competitionKind,competitionShort,leagueOf,standingsGroups,seasonData} from '@/application/football-store';
 import {seasonGames} from './use-fixture-catalog';
@@ -233,7 +233,7 @@ function CompactReport({report,game,mode}:{report:MatchReport;game:Game;mode:'ca
  const subs=report.eventsAvailable===false?null:report.events.filter(e=>e.type==='substitution').length;
  const link=context?.href(`/?match=${encodeURIComponent(game.fixtureKey)}#fixtures`)??`/?match=${encodeURIComponent(game.fixtureKey)}#fixtures`;
  return <section className="md2-compact" aria-label={tr('Match report')}>
-  {mode==='results'&&<div className="md2-ctabs" role="group"><button type="button" aria-pressed={tab==='events'} onClick={()=>setTab('events')}>{tr('Events')}</button><button type="button" aria-pressed={tab==='lineups'} onClick={()=>setTab('lineups')}>{tr('Lineups')}</button>{videoGoals.length>0&&<button type="button" aria-pressed={tab==='videos'} onClick={()=>setTab('videos')}>{tr('Goal videos')}</button>}
+  {mode==='results'&&<div className="md2-ctabs" role="group"><button type="button" aria-pressed={tab==='events'} onClick={()=>setTab('events')}>{tr('Events')}</button><button type="button" aria-pressed={tab==='lineups'} onClick={()=>setTab('lineups')}>{tr('Lineups')}</button>{videoGoals.length>0&&<button type="button" className="md2-vtab" aria-pressed={tab==='videos'} onClick={()=>setTab('videos')}><Play size={11}/>{tr('Goal videos')}</button>}
    {tab==='events'&&pages>1&&<span className="md2-cpager"><button type="button" aria-label={tr('Previous')} disabled={p===0} onClick={()=>setPage(p-1)}><ChevronLeft size={13}/></button>{p+1}/{pages}<button type="button" aria-label={tr('Next')} disabled={p>=pages-1} onClick={()=>setPage(p+1)}><ChevronRight size={13}/></button></span>}</div>}
   <div className="md2-cbody" ref={box}>{tab==='events'?(report.eventsAvailable===false?<p className="md-caption">{tr('Events not read from the official report yet.')}</p>:events.length?<ol className="md2-events">{events.slice(p*cap,p*cap+cap).map((e,i)=>{const label=<>{icon(e.type)} {who(e.side as 'home'|'away',e.player)}{e.type==='own_goal'?` (${tr('OG')})`:e.type==='penalty_goal'?` (${tr('pen.')})`:''}</>;return <li key={i}><span>{e.side==='home'?label:null}</span><b>{e.minute}′</b><span>{e.side==='away'?label:null}</span></li>;})}</ol>:<p className="md-caption">{mode==='calendar'?tr('No goals'):tr('No goals or cards')}</p>)
    :tab==='videos'?<ol className="md2-videos">{videoGoals.map(g=><li key={goalKey(g)}><b>{g.minute}′</b><span><strong>{g.scorerPerson?.name?personTr(g.scorerPerson.name,g.scorerPerson.nameTh):'#'+g.scorer}</strong><small><SituationChip situation={g.situation}/> {teamTr(g.scoringTeam)} · {g.score.replace('-','–')}</small></span><WatchGoal goal={g} goals={videoGoals} label={false}/></li>)}</ol>
