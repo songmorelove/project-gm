@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37692,
+  "date": "2026-10-10",
+  "home": "Chiangmai United",
+  "away": "Kasetsart FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ เชียงใหม่ ยูไนเต็ด พบ เกษตรศาสตร์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 9-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ffhGObMMMp0",
+    "youtubeId": "ffhGObMMMp0",
+    "viewedAt": "2026-10-25T08:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Beat his marker and shot himself",
+      "assistNoteTh": "เลี้ยงผ่านผู้ประกบแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Beat his man in the box, shot",
+      "patternTh": "เลี้ยงผ่านผู้ประกบในกรอบ แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 208.0,
+        "goal": 216.5,
+        "replay": 221.0
+      },
+      "how": "#7 takes on Kasetsart #18 in the box, gets past him and beats the keeper.",
+      "howTh": "#7 เลี้ยงเข้าหา #18 ของเกษตรศาสตร์ในกรอบ ผ่านไปได้แล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Ran clear from halfway; the ball that sent him through is not seen",
+      "assistNoteTh": "หลุดจากกลางสนาม ไม่เห็นบอลที่ส่งให้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Breakaway, round the keeper",
+      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 263.0,
+        "goal": 269.5
+      },
+      "how": "In stoppage time #10 runs clear from halfway, goes round the keeper at the edge of the box and rolls it into the empty net.",
+      "howTh": "ช่วงทดเวลา #10 หลุดจากกลางสนาม เลี้ยงผ่านผู้รักษาประตูที่ออกมาหน้ากรอบ แล้วแตะเข้าประตูที่ว่าง"
+    }
+  ]
+}

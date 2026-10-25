@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37696,
+  "date": "2026-10-09",
+  "home": "Phrae United",
+  "away": "KANCHANABURI POWER FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ แพร่ ยูไนเต็ด พบ พลังกาญจน์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 9-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=V0rvrHNabjA",
+    "youtubeId": "V0rvrHNabjA",
+    "viewedAt": "2026-10-25T08:53+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g16",
+      "minute": "16",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "A high ball into the box; the last touch before the finish is not clear",
+      "assistNoteTh": "บอลโด่งเข้ากรอบ ไม่เห็นชัดว่าใครแตะก่อนจบ",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Finish after a high ball into the box",
+      "patternTh": "จบหลังบอลโด่งเข้ากรอบ",
+      "bodyPart": null,
+      "clip": {
+        "from": 60.0,
+        "goal": 65.5,
+        "replay": 82.0
+      },
+      "how": "A high ball is played into the Phrae box and #10 gets to it among the defenders to score.",
+      "howTh": "บอลโด่งถูกส่งเข้ากรอบแพร่ #10 เข้าถึงบอลท่ามกลางกองหลังแล้วทำประตู"
+    },
+    {
+      "id": "g23",
+      "minute": "23",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "ลูกจุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": "centre",
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 118.0,
+        "goal": 130.5,
+        "replay": 137.0
+      },
+      "how": "A Phrae player goes down in the Kanchanaburi box, the penalty is given and #9 scores it.",
+      "howTh": "ผู้เล่นแพร่ล้มในกรอบกาญจนบุรี กรรมการให้จุดโทษ #9 ยิงเข้าไป"
+    },
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The last pass is not clear in a crowded box",
+      "assistNoteTh": "ผู้เล่นหนาแน่นในกรอบ ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Finish in a crowded box",
+      "patternTh": "จบในกรอบที่มีผู้เล่นหนาแน่น",
+      "bodyPart": null,
+      "clip": {
+        "from": 240.0,
+        "goal": 246.5,
+        "replay": 248.0
+      },
+      "how": "Phrae get the ball into a crowded Kanchanaburi box and #10 puts them ahead.",
+      "howTh": "แพร่พาบอลเข้ากรอบกาญจนบุรีที่มีผู้เล่นหนาแน่น #10 ยิงขึ้นนำ"
+    }
+  ]
+}
