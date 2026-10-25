@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37700,
+  "date": "2026-10-14",
+  "home": "CHANTHABURI FC",
+  "away": "Nakhonpathom United",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ จันทบุรี เอฟซี พบ นครปฐม ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 14-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=m7IgB3RbS14",
+    "youtubeId": "m7IgB3RbS14",
+    "viewedAt": "2026-10-25T09:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g23",
+      "minute": "23",
+      "team": "home",
+      "scorer": 81,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Dribbled past defenders himself",
+      "assistNoteTh": "เลี้ยงผ่านกองหลังเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble past defenders, low finish",
+      "patternTh": "เลี้ยงผ่านกองหลัง ยิงเรียด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 104.0,
+        "goal": 111.5,
+        "replay": 122.0
+      },
+      "how": "#81 takes on the Nakhon Pathom defence in the box, gets past two players and slides it low past the keeper.",
+      "howTh": "#81 เลี้ยงเข้าหากองหลังนครปฐมในกรอบ ผ่านสองคนแล้วยิงเรียดผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "home",
+      "scorer": 7,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "From a corner; the ball was scrambled in at the near post",
+      "assistNoteTh": "มาจากลูกเตะมุม บอลชุลมุนที่เสาใกล้",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Corner, scramble at the near post",
+      "patternTh": "เตะมุม ชุลมุนที่เสาใกล้",
+      "bodyPart": null,
+      "clip": {
+        "from": 206.0,
+        "goal": 213.0,
+        "replay": 228.0
+      },
+      "how": "Chanthaburi swing in a corner, the ball drops among players at the near post and #7 forces it in.",
+      "howTh": "จันทบุรีเปิดเตะมุม บอลตกกลางกลุ่มผู้เล่นที่เสาใกล้ #7 ดันเข้าไป"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "home",
+      "scorer": 33,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "Ran with the ball and finished himself",
+      "assistNoteTh": "พาบอลแล้วจบเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run into the box, finish",
+      "patternTh": "เลี้ยงเข้ากรอบ แล้วจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 244.0,
+        "goal": 256.0,
+        "replay": 258.0
+      },
+      "how": "In stoppage time #33 runs at the Nakhon Pathom defence into the box and finishes to make it 3-0.",
+      "howTh": "ช่วงทดเวลา #33 เลี้ยงเข้าหากองหลังนครปฐมเข้ากรอบแล้วจบ เป็น 3-0"
+    }
+  ]
+}
