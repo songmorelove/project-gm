@@ -7,7 +7,8 @@ import './player-profile-review.css';
 import {useI18n} from './i18n';
 import {displayLocale} from '../application/display-locale.mjs';
 import {seasonData} from '../application/football-store';
-import {PlayerCareer,usePerson} from './player-career';
+import {PlayerCareer,PlayerTeamSplit,usePerson} from './player-career';
+import {PlayerGoalVideos} from './goal-videos';
 
 const KPIS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
 
@@ -42,7 +43,7 @@ export function OpponentPlayerProfile({player,club,titleRef}:{player:TeamPlayer;
     <p>{season} · {player.seasonTotals?t('All competitions'):t('This competition')}</p></div>
   </header>
   <div className="pp-body">
-   <div className="pp-col pp-left"><PlayerCareer player={player} club={club} state={career} part="tables"/></div>
+   <div className="pp-col pp-left"><PlayerCareer player={player} club={club} state={career} part="tables"/><PlayerTeamSplit club={club} state={career}/><PlayerGoalVideos club={club} player={{providerPersonId:player.providerPersonId,name:player.name}}/></div>
    <div className="pp-col pp-right"><PlayerCareer player={player} club={club} state={career} part="log"/>
     {playerId&&<PlayerMatchHistory playerId={playerId}/>}</div>
   </div>

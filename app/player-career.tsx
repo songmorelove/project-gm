@@ -6,7 +6,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight} from 'lucide-react';
 import {careerSections,loadPerson,matchLog,type CareerEntry,type CareerStats,type Person} from '@/application/player-career';
-import {seasonData} from '@/application/football-store';
+import {seasonData,allMatches} from '@/application/football-store';
 import type {TeamPlayer} from '@/application/team-players';
 import {displayLocale} from '../application/display-locale.mjs';
 import {useI18n} from './i18n';
@@ -90,7 +90,7 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
      {now.length>1&&<StatsRow label={t('All competitions')} stats={total} strong/>}</tbody></table></div>
   </section>}
   {part!=='log'&&<section className="pc-block pc-careerblock"><h2>{t('Other seasons and clubs')}<Pager page={cp} pages={careerPages} onPage={setCareerPage} label={t('Other seasons and clubs')}/></h2>
-   {career.length?<div className="pc-scroll" ref={careerRef}><table className="pc-table"><thead><tr><th scope="col">{t('Season')} · {t('Club')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>
+   {career.length?<div className="pc-scroll"><table className="pc-table"><thead><tr><th scope="col">{t('Season')} · {t('Club')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>
     <tbody>{careerShown.map(c=><StatsRow key={`${c.seasonLabel}|${c.team}`} label={`${c.seasonLabel} · ${teamName(c.team)}`} sub={c.entries.map(e=>t(competitionLabel(e))).join(' · ')} stats={c.stats}/>)}</tbody></table></div>
    :<p className="pc-note">{t('No other season or club in the official data.')}</p>}
   </section>}
@@ -104,4 +104,29 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
    :<p className="pc-note">{t('No official team sheet lists this player for {club} this season.',{club:teamName(club)})}</p>}
   </section>}
  </>;
+}
+
+/**
+ * The club's results with this player in the starting XI and without (bench, came on, not in the squad), from the
+ * official results and team sheets of this season, all competitions. Facts only — no claim of cause.
+ */
+export function PlayerTeamSplit({club,state}:{club:string;state:ReturnType<typeof usePerson>}){
+ const {t}=useI18n();
+ const {seasonLabel,lineups}=seasonData();
+ const person=state.person;
+ if(!person)return null;
+ const log=matchLog(person,seasonLabel,club,lineups);
+ const games=allMatches().filter(m=>m.eventStatus==='FINISHED'&&m.date&&(m.home===club||m.away===club)&&m.homeScore!=null&&m.awayScore!=null);
+ if(games.length<3)return null;
+ const started=new Set(log.filter(r=>r.role==='started').map(r=>`${r.date}|${r.opponent}`));
+ const split=(on:boolean)=>{const list=games.filter(m=>started.has(`${m.date}|${m.home===club?m.away:m.home}`)===on);
+  const f=list.map(m=>m.home===club?m.homeScore!:m.awayScore!),a=list.map(m=>m.home===club?m.awayScore!:m.homeScore!);
+  const w=f.filter((x,i)=>x>a[i]).length,d=f.filter((x,i)=>x===a[i]).length,l=list.length-w-d;
+  return {n:list.length,w,d,l,pts:list.length?((3*w+d)/list.length):null,gf:list.length?f.reduce((s,x)=>s+x,0)/list.length:null,ga:list.length?a.reduce((s,x)=>s+x,0)/list.length:null}};
+ const rows=[[t('In the starting XI'),split(true)],[t('Not in the starting XI'),split(false)]] as const;
+ const fmt=(v:number|null)=>v==null?'—':v.toFixed(1);
+ return <section className="pc-block pc-split"><h2>{t('Team results with him')}<small>{t('{n} matches · all competitions',{n:games.length})}</small></h2>
+  <table className="pc-table"><thead><tr><th scope="col"></th><th scope="col">{t('Matches played')}</th><th scope="col">{t('W-D-L')}</th><th scope="col">{t('Pts per match')}</th><th scope="col">{t('Scored per match')}</th><th scope="col">{t('Conceded per match')}</th></tr></thead>
+   <tbody>{rows.map(([label,s])=><tr key={label}><th scope="row">{label}</th><td>{s.n}</td><td>{s.n?`${s.w}-${s.d}-${s.l}`:'—'}</td><td>{fmt(s.pts)}</td><td>{fmt(s.gf)}</td><td>{fmt(s.ga)}</td></tr>)}</tbody></table>
+ </section>;
 }

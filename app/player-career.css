@@ -26,3 +26,8 @@
  .opponent-dossier .profile-canvas .dossier-season dd{font-size:26px}
  .opponent-dossier .profile-canvas .dossier-header h1{font-size:22px}
 }
+/* Team results with him in the XI (26 Oct). */
+.pc-split h2{display:flex;align-items:baseline;gap:8px}.pc-split h2 small{font-size:11.5px;font-weight:400;color:var(--gm-muted)}
+.pc-split th[scope=row]{text-align:left;font-weight:600;white-space:nowrap}
+.pc-split td{text-align:right;font-variant-numeric:tabular-nums}
+.pp-left .gv-player-goals{margin-top:14px;padding:10px 12px;border:1px solid var(--gm-line);border-radius:12px;background:var(--gm-surface)}

@@ -163,3 +163,10 @@
  .gm-product-shell .pp-left>.pc-block:not(.pc-careerblock) .pc-table th[scope=row] small{display:inline;margin-left:6px}
  .gm-product-shell .pp-left>.pc-block:not(.pc-careerblock) .pc-table :is(th,td){padding-top:2px!important;padding-bottom:2px!important}
 }
+/* 26 Oct: the left column also holds "team results with him" and his goals on video, so it scrolls (slim bar)
+   and earlier seasons list every row instead of paging into an empty table. */
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .pp-left{overflow-y:auto!important;scrollbar-width:thin}
+ .gm-product-shell .pp-left>.pc-careerblock{flex:none!important;min-height:0}
+ .gm-product-shell .pp-left>.pc-careerblock>.pc-scroll{overflow:visible!important}
+}

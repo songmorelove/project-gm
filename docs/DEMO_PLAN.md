@@ -347,6 +347,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (00:30) — **Player profile.** New "Team results with him": the club's matches this season (all competitions) split into him in the starting XI vs not — matches, W-D-L, points, scored and conceded per match, from official results and team sheets (facts, no claim of cause). His goals and assists on video sit under it when he has any. "Other seasons and clubs" lists every row (it had paged into an empty table on Film's short screen) and the left column scrolls.
 - 26 Oct (00:15, Film: "design it better") — **Goals redesigned as an analysis view** (`app/goal-analysis.tsx`, used by
   Squad › Goals and Opposition › Goals; the old two-column list `OpponentGoals` is no longer used). Scored / Conceded
   switch; three pictures from the clip readings — a half pitch (which flank the attack came down; six-yard box / box /
