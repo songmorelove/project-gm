@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37712,
+  "date": "2026-10-17",
+  "home": "MUANG LOEI UNITED",
+  "away": "KANCHANABURI POWER FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ พลังกาญจน์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=BVHhnUwDVAk",
+    "youtubeId": "BVHhnUwDVAk",
+    "viewedAt": "2026-10-25T09:21+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "away",
+      "scorer": 94,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The move is shown only from a distance",
+      "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Goal shown from a distance",
+      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
+      "bodyPart": null,
+      "clip": {
+        "from": 178.0,
+        "goal": 184.5,
+        "replay": 198.0
+      },
+      "how": "Kanchanaburi go ahead through defender #94; the highlight shows the move only from a wide angle, so the details are left empty.",
+      "howTh": "กาญจนบุรีขึ้นนำจากกองหลัง #94 คลิปเห็นแต่ภาพมุมกว้าง จึงเว้นรายละเอียดไว้"
+    },
+    {
+      "id": "g90-5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 41,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Scrambled in from a crowd in the box",
+      "assistNoteTh": "ชุลมุนในกรอบแล้วดันเข้า",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Late scramble in the six-yard box",
+      "patternTh": "ชุลมุนในเขต 6 หลาช่วงท้าย",
+      "bodyPart": null,
+      "clip": {
+        "from": 223.0,
+        "goal": 229.0,
+        "replay": 240.0
+      },
+      "how": "In the last minute of stoppage time the ball drops among a crowd in the Kanchanaburi six-yard box and #41 forces it in for the equaliser.",
+      "howTh": "นาทีสุดท้ายของทดเวลา บอลตกกลางกลุ่มผู้เล่นในเขต 6 หลาของกาญจนบุรี #41 ดันเข้าไป ตีเสมอได้"
+    }
+  ]
+}
