@@ -108,7 +108,7 @@ export function HomePortal({summary:_summary}:{summary:PipelineSummary}){
  const g=ours.group,at=g&&ours.row?g.rows.indexOf(ours.row):-1;
  const start=g&&at>=0?Math.max(0,Math.min(at-2,g.rows.length-5)):0;
  const tableRows=g&&at>=0?g.rows.slice(start,start+5):[];
- const reportLink=(m:PublicMatch)=>{const x=seasonGames().find(s=>s.date===m.date&&s.home===m.home&&s.away===m.away);return x?href(`/?match=${encodeURIComponent(x.fixtureKey)}#fixtures`):href('/#fixtures')};
+ const reportLink=(m:PublicMatch)=>{const x=seasonGames().find(s=>s.date===m.date&&s.home===m.home&&s.away===m.away);return x?href(`/?match=${encodeURIComponent(x.fixtureKey)}&summary=1#fixtures`):href('/#fixtures')};
  const rankText=(x:ReturnType<typeof tableOf>|null)=>x?.row&&x.row[0]!=null?t('Rank {n}',{n:x.row[0]})+(x.league&&x.league!==ours.league?` · ${t(competitionShort(x.league))}`:''):null;
 
  return <section className="hm" aria-labelledby="hm-title">

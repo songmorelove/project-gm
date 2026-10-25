@@ -1,7 +1,7 @@
 "use client";
 
 import {useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode} from 'react';
-import {ArrowUpRight, ChevronLeft, ChevronRight, MapPin, Play, ShieldCheck} from 'lucide-react';
+import {ArrowUpRight, ChevronLeft, ChevronRight, FileText, MapPin, Play, ShieldCheck} from 'lucide-react';
 import type {PublicMatch,PublicDataset,StandingsRow} from '@/application/public-dataset';
 import {competitions,competitionById,competitionKind,competitionShort,leagueOf,standingsGroups,seasonData} from '@/application/football-store';
 import {seasonGames} from './use-fixture-catalog';
@@ -22,6 +22,7 @@ import {usePublicFootballContext} from './public-football-context';
 import {tr,teamTr,personTr,useI18n,callName} from './i18n';
 import {goalVideosForMatch} from '../application/goal-videos';
 import {SituationChip,WatchGoal,goalKey} from './goal-videos';
+import {MatchSummary} from './match-summary';
 
 type Game = Omit<PublicMatch,'venue'|'date'> & {date:string|null;venue:string|null;fixtureKey:string;sourceReference:string|null;reportRevision:number|null;eventAvailability?:'available'|'unavailable';eventStatus?:'SCHEDULED'|'FINISHED'|'POSTPONED'|'CANCELLED'|'ABANDONED'};
 // Tables, form and totals come from the official data of the selected competition (unknown stays "—").
@@ -196,7 +197,7 @@ function MatchdayContent({mode,clubName='Police Tero FC'}:{mode:'calendar'|'fixt
   const detailPanel=<aside className="md-detail"><div className="md-detail-kicker"><span>{competitionLabel(displayed.tournament,locale)} · {typeof displayed.round==='number'?tr('MATCHWEEK {n}',{n:displayed.round}):roundText(displayed.round)}</span><span>{tr(fixtureStatusLabel(displayed)).toUpperCase()}</span></div><div className="md-scoreboard"><div><Crest name={displayed.home}/><strong>{teamTr(displayed.home)}</strong><small>{tr('HOME')}</small></div><div><Score game={displayed}/><small>{dateLabel(displayed.date,{day:'numeric',month:'short',year:'numeric'})}</small></div><div><Crest name={displayed.away}/><strong>{teamTr(displayed.away)}</strong><small>{tr('AWAY')}</small></div></div><p className="md-venue"><MapPin size={14}/>{displayed.venue??tr('Venue to be confirmed')}{typeof displayed.attendance==='number'&&displayed.attendance>0?` · ${tr('Attendance')} ${displayed.attendance.toLocaleString()}`:''}</p>
    {!played(displayed)&&<div className="md-versus-form"><div><span>{tr('Home form')} · {tr('league')}</span><Form name={displayed.home}/></div><div><span>{tr('Away form')} · {tr('league')}</span><Form name={displayed.away}/></div></div>}
    {mode==='calendar'&&upcomingMine.length>0&&<section className="md2-next" aria-label={tr('Next matches')}><h3>{tr('Next matches')}</h3>{upcomingMine.map(m=>{const home=m.home===clubName;return <button type="button" key={keyOf(m)} aria-pressed={keyOf(m)===keyOf(selected)} onClick={()=>choose(m)}><time>{dateLabel(m.date,{day:'numeric',month:'short'})}<small>{m.kickoffAsDisplayed}</small></time><Crest name={home?m.away:m.home}/><b>{teamTr(home?m.away:m.home)}</b><small>{home?tr('Home'):tr('Away')}{m.tournament!==leagueOf(clubName)?.tournament?' · '+tr(competitionShort(competitionById(m.tournament))):''}{(()=>{const r=restBefore(m);return r!==null?` · ${tr('{n}d rest',{n:r})}`:''})()}</small></button>;})}</section>}
-   <div className="md-scroll md2-detail-body"><MatchDetail game={displayed} onReport={acceptReport} onRetry={catalog.retry} checking={catalog.status==='loading'} compact={mode==='calendar'?'calendar':'results'}/></div>
+   <div className="md-scroll md2-detail-body"><MatchDetail game={displayed} onReport={acceptReport} onRetry={catalog.retry} checking={catalog.status==='loading'} compact={mode==='calendar'?'calendar':'results'} own={clubName}/></div>
 
   </aside>;
   if(isLeague)return <>{teamRoute.name!==null&&<TeamOverview key={teamRoute.name} name={teamRoute.name} matches={games} onBack={()=>teamRoute.open(null)} onTeam={teamRoute.open} renderMatch={m=><MatchDetail game={m as Game} onReport={acceptReport} onRetry={catalog.retry} checking={catalog.status==='loading'}/>}/>}<section hidden={teamRoute.name!==null} className="md-hub md2" data-mode="competitions" aria-label={tr('League & Stats')} data-catalog-state={projection.error?'error':catalog.status}>
@@ -225,19 +226,23 @@ function MatchdayContent({mode,clubName='Police Tero FC'}:{mode:'calendar'|'fixt
   </section>;
 }
 
-function MatchDetail({game,onReport,onRetry,checking=false,compact}:{game:Game;onReport?:(report:MatchReport,revision:number)=>void;onRetry?:()=>void;checking?:boolean;compact?:'calendar'|'results'}){
+function MatchDetail({game,onReport,onRetry,checking=false,compact,own}:{game:Game;onReport?:(report:MatchReport,revision:number)=>void;onRetry?:()=>void;checking?:boolean;compact?:'calendar'|'results';own?:string}){
  const context=usePublicFootballContext();
  const {locale}=useI18n();
  const [panel,setPanel]=useState('Summary');
  if(game.eventAvailability==='unavailable')return <section className="md-report" aria-label={tr('Match report')}><div className="md-data-gap" role="status"><h4>{tr('Current match details unavailable.')}</h4><p>{tr('The fixture shows the last available details.')}</p>{onRetry&&<button type="button" disabled={checking} onClick={onRetry}>{checking?tr('Checking…'):tr('Check again')}</button>}</div></section>;
  const reference=game.sourceReference;
- if(reference&&(!game.eventStatus||game.eventStatus==='FINISHED'))return <PublishedMatchReport key={reference} target={{reference,home:game.home,away:game.away,minimumRevision:game.reportRevision}} archive={getArchivedReportByReference(reference)} onReport={onReport} renderReport={compact?(report=><CompactReport report={report} game={game} mode={compact}/>):undefined}/>;
+ if(reference&&(!game.eventStatus||game.eventStatus==='FINISHED'))return <PublishedMatchReport key={reference} target={{reference,home:game.home,away:game.away,minimumRevision:game.reportRevision}} archive={getArchivedReportByReference(reference)} onReport={onReport} renderReport={compact?(report=><CompactReport report={report} game={game} mode={compact} own={own}/>):undefined}/>;
  if(compact&&isFixtureUpcoming(game))return <div className="md2-prep"><a className="md-primary" href={context?.href('/#opposition')??'/#opposition'}>{tr('Open opposition report')} <ArrowUpRight size={15}/></a><a href={context?.href('/tactics')??'/tactics'}>{tr('Open Line Up & Tactical Board')} <ArrowUpRight size={15}/></a></div>;
  return <section className="md-report" aria-label={tr('Match report')}><h3>{played(game)?tr('Match report'):isFixtureUpcoming(game)?tr('Match preparation'):tr('Match details')}</h3><p>{teamTr(game.home)} {tr('vs')} {teamTr(game.away)}</p><div className="md-report-nav">{(['Summary','Lineups','Events','Statistics'] as const).map(t=><button key={t} aria-pressed={panel===t} onClick={()=>setPanel(t)}>{tr(t)}</button>)}</div>{panel==='Summary'?<><dl><div><dt>{tr('Competition')}</dt><dd>{competitionLabel(game.tournament,locale)}</dd></div><div><dt>{tr('Matchweek')}</dt><dd>{typeof game.round==='number'?game.round:roundText(game.round)}</dd></div><div><dt>{tr('Date')}</dt><dd>{dateLabel(game.date,{day:'numeric',month:'long',year:'numeric'})}</dd></div><div><dt>{tr('Kick-off')}</dt><dd>{game.kickoffAsDisplayed} </dd></div><div><dt>{tr('Venue')}</dt><dd>{game.venue??tr('To be confirmed')}</dd></div><div><dt>{tr('Result')}</dt><dd>{played(game)?`${game.homeScore} – ${game.awayScore}`:tr(fixtureStatusLabel(game))}</dd></div></dl>{isFixtureUpcoming(game)&&<a className="md-primary" href={context?.href('/tactics')??'/tactics'}>{tr('Open Line Up & Tactical Board')} <ArrowUpRight size={16}/></a>}{isFixtureUpcoming(game)&&<p className="md-caption">{tr('Club tactics · not linked to this match')}</p>}</>:<div className="md-data-gap"><ShieldCheck size={23}/><h4>{tr('{panel} unavailable',{panel:tr(panel)})}</h4><p>{tr('Match details will appear here when available.')}</p></div>}</section>;
 }
 
 /** Goals and cards (both teams) or the two starting XIs, sized to the panel: pages instead of scrolling. */
-function CompactReport({report,game,mode}:{report:MatchReport;game:Game;mode:'calendar'|'results'}){
+function CompactReport({report,game,mode,own}:{report:MatchReport;game:Game;mode:'calendar'|'results';own?:string}){
+ const [summary,setSummary]=useState(()=>mode==='results'&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('summary')==='1'&&new URLSearchParams(window.location.search).get('match')===game.fixtureKey);
+ const summaryUrl=()=>{const u=new URL(window.location.href);u.searchParams.set('match',game.fixtureKey);u.searchParams.set('summary','1');u.hash='fixtures';return u.toString()};
+ const closeSummary=()=>{setSummary(false);const u=new URL(window.location.href);if(u.searchParams.has('summary')){u.searchParams.delete('summary');history.replaceState(history.state,'',u.toString())}};
+ const rankOf=(name:string)=>{const r=formRow(name);return r?{rank:r[0],points:r[9],form:r[10]}:undefined};
  const context=usePublicFootballContext();
  const [tab,setTab]=useState<'events'|'lineups'|'videos'>('events');
  // Goals linked to the official highlight video get their own tab: each opens the video at that goal.
@@ -260,6 +265,7 @@ function CompactReport({report,game,mode}:{report:MatchReport;game:Game;mode:'ca
   <div className="md2-cbody" ref={box}>{tab==='events'?(report.eventsAvailable===false?<p className="md-caption">{tr('Events not read from the official report yet.')}</p>:events.length?<ol className="md2-events">{events.slice(p*cap,p*cap+cap).map((e,i)=>{const label=<>{icon(e.type)} {who(e.side as 'home'|'away',e.player)}{e.type==='own_goal'?` (${tr('OG')})`:e.type==='penalty_goal'?` (${tr('pen.')})`:''}</>;return <li key={i}><span>{e.side==='home'?label:null}</span><b>{e.minute}′</b><span>{e.side==='away'?label:null}</span></li>;})}</ol>:<p className="md-caption">{mode==='calendar'?tr('No goals'):tr('No goals or cards')}</p>)
    :tab==='videos'?<ol className="md2-videos">{videoGoals.map(g=><li key={goalKey(g)}><b>{g.minute}′</b><span><strong>{g.scorerPerson?.name?personTr(g.scorerPerson.name,g.scorerPerson.nameTh):'#'+g.scorer}</strong><small><SituationChip situation={g.situation}/> {teamTr(g.scoringTeam)} · {g.score.replace('-','–')}</small></span><WatchGoal goal={g} goals={videoGoals} label={false}/></li>)}</ol>
    :<div className="md2-xi">{(['home','away'] as const).map(side=><ol key={side}>{report.lineups[side].filter(x=>x.starter).map(x=><li key={x.number}><b>{x.number}</b><span>{personTr(x.name,x.nameTh)}</span></li>)}</ol>)}</div>}</div>
-  <p className="md2-cfoot">{subs!==null&&mode==='results'?<span>{tr('{n} substitutions',{n:subs})}</span>:null}{mode==='calendar'?<a href={link}>{tr('Full report in Match results')} <ArrowUpRight size={13}/></a>:null}</p>
+  <p className="md2-cfoot">{subs!==null&&mode==='results'?<span>{tr('{n} substitutions',{n:subs})}</span>:null}{mode==='calendar'?<a href={link.replace('#fixtures','&summary=1#fixtures')}>{tr('Match summary')} <ArrowUpRight size={13}/></a>:<button type="button" className="md2-sumbtn" onClick={()=>{history.replaceState(history.state,'',summaryUrl());setSummary(true)}}><FileText size={13}/>{tr('Match summary')}</button>}</p>
+  {summary&&<MatchSummary report={report} onClose={closeSummary} shareUrl={summaryUrl()} context={{competition:competitionLabel(game.tournament),round:typeof game.round==='number'?tr('Matchweek {n}',{n:game.round}):roundText(game.round),date:game.date?dateLabel(game.date,{day:'numeric',month:'long',year:'numeric'}):'',own,rank:{home:rankOf(game.home),away:rankOf(game.away)}}}/>}
  </section>;
 }
