@@ -23,12 +23,14 @@ import m226_37676 from '../data/goal-videos/thaileague-226-37676.json';
 import m226_37677 from '../data/goal-videos/thaileague-226-37677.json';
 import m226_37678 from '../data/goal-videos/thaileague-226-37678.json';
 import m226_37683 from '../data/goal-videos/thaileague-226-37683.json';
+import m226_37684 from '../data/goal-videos/thaileague-226-37684.json';
 import m226_37685 from '../data/goal-videos/thaileague-226-37685.json';
 import m226_37686 from '../data/goal-videos/thaileague-226-37686.json';
+import m226_37687 from '../data/goal-videos/thaileague-226-37687.json';
 import m226_37694 from '../data/goal-videos/thaileague-226-37694.json';
 import m226_37695 from '../data/goal-videos/thaileague-226-37695.json';
 import m226_37704 from '../data/goal-videos/thaileague-226-37704.json';
 import m226_37705 from '../data/goal-videos/thaileague-226-37705.json';
 import m226_37711 from '../data/goal-videos/thaileague-226-37711.json';
 
-export const GOAL_VIDEO_FILES:unknown[]=[m226_37652,m226_37653,m226_37654,m226_37655,m226_37656,m226_37657,m226_37658,m226_37659,m226_37662,m226_37663,m226_37665,m226_37666,m226_37667,m226_37668,m226_37669,m226_37670,m226_37671,m226_37672,m226_37673,m226_37675,m226_37676,m226_37677,m226_37678,m226_37683,m226_37685,m226_37686,m226_37694,m226_37695,m226_37704,m226_37705,m226_37711];
+export const GOAL_VIDEO_FILES:unknown[]=[m226_37652,m226_37653,m226_37654,m226_37655,m226_37656,m226_37657,m226_37658,m226_37659,m226_37662,m226_37663,m226_37665,m226_37666,m226_37667,m226_37668,m226_37669,m226_37670,m226_37671,m226_37672,m226_37673,m226_37675,m226_37676,m226_37677,m226_37678,m226_37683,m226_37684,m226_37685,m226_37686,m226_37687,m226_37694,m226_37695,m226_37704,m226_37705,m226_37711];

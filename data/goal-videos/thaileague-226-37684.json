@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37684,
+  "date": "2026-09-19",
+  "home": "Nakhonratchasima Mazda FC",
+  "away": "Chainat Hornbill",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ นครราชสีมา มาสด้า เอฟซี พบ ชัยนาท ฮอร์นบิล | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=pPJypy7m778",
+    "youtubeId": "pPJypy7m778",
+    "viewedAt": "2026-10-25T08:42+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Beat a defender and shot himself",
+      "assistNoteTh": "เลี้ยงผ่านกองหลังแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble past a defender, shot",
+      "patternTh": "เลี้ยงผ่านกองหลัง แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 92.0,
+        "goal": 96.0,
+        "replay": 108.0
+      },
+      "how": "In first-half stoppage time #19 takes on Korat #8 at the edge of the box, gets past him and beats the keeper.",
+      "howTh": "ทดเวลาครึ่งแรก #19 เลี้ยงเข้าหา #8 ของโคราชที่หน้ากรอบ ผ่านไปได้แล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 99,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Ran through alone; the ball that sent him clear is not seen",
+      "assistNoteTh": "หลุดเดี่ยวเข้าไป ไม่เห็นบอลที่ส่งให้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Through on goal, round the keeper",
+      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 158.0,
+        "goal": 165.5,
+        "replay": 174.0
+      },
+      "how": "#99 runs clear at the Korat goal, hurdles the keeper's dive and rolls the ball into the empty net.",
+      "howTh": "#99 หลุดเข้าหาประตูโคราช กระโดดข้ามผู้รักษาประตูที่พุ่งเข้ามา แล้วแตะเข้าประตูที่ว่าง"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "home",
+      "scorer": 4,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "From a corner; the taker's number cannot be read",
+      "assistNoteTh": "มาจากลูกเตะมุม อ่านเบอร์คนเตะไม่ได้",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Header from a corner",
+      "patternTh": "โหม่งจากลูกเตะมุม",
+      "bodyPart": "head",
+      "clip": {
+        "from": 199.0,
+        "goal": 205.0,
+        "replay": 223.0
+      },
+      "how": "Korat take a corner from the left and defender #4 rises in a crowded box to head it in.",
+      "howTh": "โคราชเตะมุมจากทางซ้าย กองหลัง #4 ขึ้นโหม่งในกรอบที่มีผู้เล่นหนาแน่นเข้าไป"
+    }
+  ]
+}

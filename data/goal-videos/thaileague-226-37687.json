@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37687,
+  "date": "2026-09-19",
+  "home": "KANCHANABURI POWER FC",
+  "away": "MAHASARAKHAM CC FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ พลังกาญจน์ เอฟซี พบ มหาสารคาม ซีซี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=oBeNyd8uWB4",
+    "youtubeId": "oBeNyd8uWB4",
+    "viewedAt": "2026-10-25T08:44+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "home",
+      "scorer": 70,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Took the ball off a defender and finished himself",
+      "assistNoteTh": "แย่งบอลจากกองหลังแล้วจบเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Ball won from a defender, low finish",
+      "patternTh": "แย่งบอลจากกองหลัง ยิงเรียด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 60.0,
+        "goal": 65.0,
+        "replay": 78.0
+      },
+      "how": "#70 gets past a Mahasarakham defender who has the ball, carries it into the box and finishes low past the diving keeper.",
+      "howTh": "#70 แย่งจังหวะกองหลังมหาสารคามที่คุมบอลอยู่ พาบอลเข้ากรอบแล้วยิงเรียดผ่านผู้รักษาประตูที่พุ่งไป"
+    },
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The crosser's number cannot be read",
+      "assistNoteTh": "อ่านเบอร์คนเปิดบอลไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, header over the keeper",
+      "patternTh": "เปิดบอล โหม่งข้ามผู้รักษาประตู",
+      "bodyPart": "head",
+      "clip": {
+        "from": 228.0,
+        "goal": 234.5,
+        "replay": 247.0
+      },
+      "how": "A Mahasarakham player crosses from deep and #7 heads it in the box, looping over the keeper into the net.",
+      "howTh": "ผู้เล่นมหาสารคามเปิดบอลจากแดนลึก #7 โหม่งในกรอบ บอลลอยข้ามผู้รักษาประตูเข้าประตู"
+    }
+  ]
+}
