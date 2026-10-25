@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=_wiImH_gT6w",
     "youtubeId": "_wiImH_gT6w",
-    "viewedAt": "2026-10-25T08:32+07:00"
+    "viewedAt": "2026-10-26T07:30+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
   "goals": [
@@ -25,21 +25,21 @@
       "assist": null,
       "assistNote": "The delivery is not clear; it was won in a crowd at the near post",
       "assistNoteTh": "ไม่เห็นชัดว่าใครส่ง บอลถูกแย่งกันที่เสาใกล้",
-      "situation": null,
-      "origin": null,
-      "flank": null,
-      "finalAction": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "set-piece-delivery",
       "shotZone": "six-yard",
-      "pattern": "Header in a crowded six-yard box",
-      "patternTh": "โหม่งในเขต 6 หลาที่มีผู้เล่นหนาแน่น",
+      "pattern": "Corner from the left, header in the six-yard box",
+      "patternTh": "เตะมุมจากทางซ้าย โหม่งในเขตหกหลา",
       "bodyPart": "head",
       "clip": {
         "from": 79.0,
         "goal": 95.0,
         "replay": 96.0
       },
-      "how": "With bodies packed in the Uttaradit box, the ball comes in to the near post and defender #4 heads it in past the keeper.",
-      "howTh": "ผู้เล่นอัดกันในกรอบอุตรดิตถ์ บอลเข้ามาที่เสาใกล้ กองหลัง #4 โหม่งผ่านผู้รักษาประตูเข้าไป"
+      "how": "A Nongbua corner from their left is swung into a packed Uttaradit box and #4 heads it in at close range.",
+      "howTh": "เตะมุมทางซ้ายของหนองบัวเปิดเข้ากรอบอุตรดิตถ์ที่มีคนแน่น #4 โหม่งในระยะประชิด"
     },
     {
       "id": "g22",
@@ -52,7 +52,7 @@
       "assistNoteTh": "พาบอลแล้วยิงเอง",
       "situation": "open-play",
       "origin": null,
-      "flank": null,
+      "flank": "centre",
       "finalAction": "long-shot",
       "shotZone": "outside",
       "pattern": "Shot from distance",
@@ -77,7 +77,7 @@
       "assistNoteTh": "เลี้ยงผ่านผู้ประกบแล้วยิงเอง",
       "situation": "open-play",
       "origin": null,
-      "flank": null,
+      "flank": "centre",
       "finalAction": "solo",
       "shotZone": "box",
       "pattern": "Dribble into the box, shot",
@@ -102,7 +102,7 @@
       "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
-      "flank": null,
+      "flank": "centre",
       "finalAction": "short-pass",
       "shotZone": "box",
       "pattern": "Lay-off, shot from the edge of the box",

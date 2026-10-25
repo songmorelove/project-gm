@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=BRgLXHnqJtM",
     "youtubeId": "BRgLXHnqJtM",
-    "viewedAt": "2026-10-25T08:40+07:00"
+    "viewedAt": "2026-10-26T07:30+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
   "goals": [
@@ -27,18 +27,18 @@
       "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครแตะก่อนจบ",
       "situation": "throw-in",
       "origin": "set-piece",
-      "flank": null,
+      "flank": "right",
       "finalAction": null,
-      "shotZone": null,
-      "pattern": "Goal soon after a throw-in",
-      "patternTh": "ประตูต่อเนื่องจากลูกทุ่ม",
+      "shotZone": "box",
+      "pattern": "Throw-in on the right, finish from the right of the box",
+      "patternTh": "ทุ่มทางขวา จบจากด้านขวาของกรอบ",
       "bodyPart": null,
       "clip": {
         "from": 44.0,
         "goal": 52.0
       },
-      "how": "Nongbua take a throw-in in the Satun half; about eight seconds later the ball goes in amid a crowd of players in the box.",
-      "howTh": "หนองบัวได้ทุ่มในแดนสตูล ราวแปดวินาทีต่อมาบอลเข้าประตูท่ามกลางผู้เล่นที่อัดกันในกรอบ"
+      "how": "Nongbua take a throw-in on their right in the Satun half; the ball is worked to the right side of the box and #33 finishes about eight seconds later.",
+      "howTh": "หนองบัวได้ทุ่มทางขวาในแดนสตูล ต่อบอลเข้าด้านขวาของกรอบ แล้ว #33 จบในอีกราวแปดวินาที"
     },
     {
       "id": "g32",
@@ -49,19 +49,19 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
+      "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Second goal three minutes later",
-      "patternTh": "ประตูที่สองในสามนาทีต่อมา",
-      "bodyPart": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Scramble in the box",
+      "patternTh": "ชุลมุนในกรอบ",
+      "bodyPart": "foot",
       "clip": {
         "from": 59.0
       },
-      "how": "Three minutes later Nongbua score again through defender #4; the highlight does not show the move clearly, so the details are left empty.",
-      "howTh": "สามนาทีต่อมาหนองบัวได้อีกประตูจากกองหลัง #4 คลิปไฮไลต์ไม่เห็นจังหวะชัด จึงเว้นรายละเอียดไว้"
+      "how": "Three minutes later Nongbua get bodies into the Satun box; in the scramble #4 gets a foot to it (the replay shows an acrobatic finish).",
+      "howTh": "สามนาทีต่อมาหนองบัวบุกเข้ากรอบสตูลหลายคน บอลชุลมุนแล้ว #4 ยื่นเท้าจบ (รีเพลย์เห็นเป็นการจบแบบเหินตัว)"
     },
     {
       "id": "g60",
@@ -74,7 +74,7 @@
       "assistNoteTh": "มาจากลูกเตะมุม อ่านเบอร์คนเตะไม่ได้",
       "situation": "corner",
       "origin": "set-piece",
-      "flank": null,
+      "flank": "right",
       "finalAction": "set-piece-delivery",
       "shotZone": "box",
       "pattern": "Header from a corner",
@@ -124,7 +124,7 @@
       "assistNoteTh": "เลี้ยงผ่านกองหลังแล้วยิงเอง",
       "situation": "open-play",
       "origin": null,
-      "flank": null,
+      "flank": "right",
       "finalAction": "solo",
       "shotZone": "box",
       "pattern": "Dribble past a defender, shot",
@@ -149,9 +149,9 @@
       "assistNoteTh": "มาจากลูกเตะมุม จังหวะจบในกลุ่มผู้เล่นไม่ชัด",
       "situation": "corner",
       "origin": "set-piece",
-      "flank": null,
-      "finalAction": null,
-      "shotZone": null,
+      "flank": "right",
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
       "pattern": "Goal from a corner",
       "patternTh": "ประตูจากลูกเตะมุม",
       "bodyPart": null,
@@ -173,7 +173,7 @@
       "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
       "situation": "open-play",
       "origin": null,
-      "flank": null,
+      "flank": "right",
       "finalAction": null,
       "shotZone": "box",
       "pattern": "Late winner from inside the box",

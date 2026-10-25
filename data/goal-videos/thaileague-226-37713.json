@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=KbYy7QnjD5g",
     "youtubeId": "KbYy7QnjD5g",
-    "viewedAt": "2026-10-25T09:23+07:00"
+    "viewedAt": "2026-10-26T07:30+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
   "goals": [
@@ -25,21 +25,21 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
-      "origin": null,
+      "situation": "corner",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
-      "shotZone": "box",
-      "pattern": "Goal in the box",
-      "patternTh": "ประตูในกรอบ",
-      "bodyPart": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Corner, header at the near post",
+      "patternTh": "เตะมุม โหม่งเสาใกล้",
+      "bodyPart": "head",
       "clip": {
         "from": 42.0,
         "goal": 48.0,
         "replay": 58.0
       },
-      "how": "Nakhon Pathom get the ball into the Nongbua box and #38 scores at the near post.",
-      "howTh": "นครปฐมพาบอลเข้ากรอบหนองบัว #38 ทำประตูที่เสาใกล้"
+      "how": "From a Nakhon Pathom corner the ball comes into a packed Nongbua six-yard box and #38 heads it in at the near post.",
+      "howTh": "นครปฐมได้เตะมุม บอลเข้ามาในเขตหกหลาที่มีคนแน่น #38 โหม่งเข้าเสาใกล้"
     },
     {
       "id": "g14",
@@ -50,20 +50,20 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
+      "situation": "open-play",
       "origin": null,
-      "flank": null,
-      "finalAction": null,
+      "flank": "left",
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Goal in the box",
-      "patternTh": "ประตูในกรอบ",
+      "pattern": "Ball worked to the left of the box, near-post finish",
+      "patternTh": "ต่อบอลเข้าด้านซ้ายของกรอบ จบเสาใกล้",
       "bodyPart": null,
       "clip": {
         "from": 70.0,
         "goal": 76.0
       },
-      "how": "#9 gets a shot away from the right of the Nongbua box and it goes in.",
-      "howTh": "#9 ได้จังหวะยิงจากด้านขวาของกรอบหนองบัว บอลเข้าประตู"
+      "how": "Nakhon Pathom work the ball to their left side of the Nongbua box and #9 shoots in at the near post.",
+      "howTh": "นครปฐมต่อบอลเข้าด้านซ้ายของกรอบ (ฝั่งซ้ายของนครปฐม) #9 ยิงเข้าเสาใกล้"
     },
     {
       "id": "g17",
@@ -74,20 +74,20 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
+      "situation": "open-play",
       "origin": null,
-      "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Goal shown from a distance",
-      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
-      "bodyPart": null,
+      "flank": "centre",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Shot from distance",
+      "patternTh": "ยิงไกล",
+      "bodyPart": "foot",
       "clip": {
         "from": 100.0,
         "goal": 106.0
       },
-      "how": "Three minutes later #8 makes it 3-0; the highlight shows the move only from a distance.",
-      "howTh": "สามนาทีต่อมา #8 ยิงเป็น 3-0 คลิปเห็นแต่ภาพมุมไกล"
+      "how": "#8 hits it from outside the box through the middle and beats the Nongbua keeper for 3-0.",
+      "howTh": "#8 ยิงไกลนอกกรอบตรงกลาง ผ่านผู้รักษาประตูหนองบัวเป็น 3-0"
     },
     {
       "id": "g22",
@@ -98,20 +98,20 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
+      "situation": "open-play",
       "origin": null,
-      "flank": null,
-      "finalAction": null,
+      "flank": "right",
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Goal in the box",
-      "patternTh": "ประตูในกรอบ",
+      "pattern": "Attack down the right, finish in the box",
+      "patternTh": "บุกทางขวา จบในกรอบ",
       "bodyPart": null,
       "clip": {
         "from": 128.0,
         "goal": 132.0
       },
-      "how": "Nongbua pull one back through #11 after an attack into the Nakhon Pathom box.",
-      "howTh": "หนองบัวไล่มาหนึ่งลูกจาก #11 หลังบุกเข้ากรอบนครปฐม"
+      "how": "Nongbua attack down their right, the ball is played across inside the box and #11 finishes to pull one back.",
+      "howTh": "หนองบัวบุกทางขวา ส่งบอลในกรอบแล้ว #11 จบไล่ตีเป็น 3-1"
     },
     {
       "id": "g37",
@@ -122,21 +122,21 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
-      "origin": null,
-      "flank": null,
-      "finalAction": null,
-      "shotZone": "box",
-      "pattern": "Goal in the box",
-      "patternTh": "ประตูในกรอบ",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "right",
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Free kick from the right, scramble",
+      "patternTh": "ฟรีคิกจากทางขวา ชุลมุน",
       "bodyPart": null,
       "clip": {
         "from": 165.0,
         "goal": 171.0,
         "replay": 180.0
       },
-      "how": "#10 scores from a crowded Nakhon Pathom box to make it 3-2.",
-      "howTh": "#10 ยิงในกรอบนครปฐมที่มีผู้เล่นหนาแน่น เป็น 3-2"
+      "how": "A free kick from wide on Nongbua's right goes into a crowded Nakhon Pathom box and #10 scores from close range in the scramble.",
+      "howTh": "ฟรีคิกริมเส้นทางขวาของหนองบัวเข้ากรอบนครปฐมที่มีคนแน่น #10 จบในจังหวะชุลมุนระยะประชิด"
     },
     {
       "id": "g48",
@@ -147,20 +147,20 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
+      "situation": "open-play",
       "origin": null,
-      "flank": null,
-      "finalAction": null,
+      "flank": "centre",
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Goal in the box",
-      "patternTh": "ประตูในกรอบ",
+      "pattern": "Through the middle, shot in the box",
+      "patternTh": "ต่อบอลทางกลาง ยิงในกรอบ",
       "bodyPart": null,
       "clip": {
         "from": 208.0,
         "goal": 216.0
       },
-      "how": "Early in the second half #33 completes the comeback from 3-0 down.",
-      "howTh": "ต้นครึ่งหลัง #33 ยิงตีเสมอ หลังตามหลัง 0-3"
+      "how": "Early in the second half Nongbua work it through the middle into the box and #33 shoots in to complete the comeback from 3-0 down.",
+      "howTh": "ต้นครึ่งหลังหนองบัวต่อบอลผ่านกลางเข้ากรอบ #33 ยิงตีเสมอ 3-3 หลังตามหลัง 3-0"
     },
     {
       "id": "g85",
@@ -171,20 +171,20 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
-      "origin": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "scramble",
       "shotZone": "box",
-      "pattern": "Goal in the box",
-      "patternTh": "ประตูในกรอบ",
+      "pattern": "Wide free kick, scramble",
+      "patternTh": "ฟรีคิกริมเส้น ชุลมุน",
       "bodyPart": null,
       "clip": {
         "from": 252.0,
         "goal": 262.0
       },
-      "how": "Late on #97 wins it for Nakhon Pathom from a crowded Nongbua box.",
-      "howTh": "ช่วงท้าย #97 ยิงประตูชัยให้นครปฐมในกรอบหนองบัวที่มีผู้เล่นหนาแน่น"
+      "how": "Late on a Nakhon Pathom free kick from wide is sent into the Nongbua box and #97 wins it in the scramble.",
+      "howTh": "ช่วงท้ายเกมนครปฐมได้ฟรีคิกริมเส้นเปิดเข้ากรอบหนองบัว #97 จบในจังหวะชุลมุนเป็นประตูชัย"
     }
   ]
 }

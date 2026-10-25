@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=Nnza67_pRcU",
     "youtubeId": "Nnza67_pRcU",
-    "viewedAt": "2026-10-25T09:14+07:00"
+    "viewedAt": "2026-10-26T07:30+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
   "goals": [
@@ -25,21 +25,21 @@
       "assist": null,
       "assistNote": "A ball into a crowded box; the deliverer cannot be read",
       "assistNoteTh": "บอลเข้ากรอบที่มีผู้เล่นหนาแน่น อ่านเบอร์คนส่งไม่ได้",
-      "situation": null,
-      "origin": null,
-      "flank": null,
-      "finalAction": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "set-piece-delivery",
       "shotZone": "box",
-      "pattern": "Header in a crowded box",
-      "patternTh": "โหม่งในกรอบที่มีผู้เล่นหนาแน่น",
+      "pattern": "Free kick from the left, header",
+      "patternTh": "ฟรีคิกจากทางซ้าย โหม่ง",
       "bodyPart": "head",
       "clip": {
         "from": 144.0,
         "goal": 148.0,
         "replay": 162.0
       },
-      "how": "A ball is sent into a crowded Chiang Mai box and defender #4 wins it in the air to head Nongbua in front.",
-      "howTh": "บอลถูกส่งเข้ากรอบเชียงใหม่ที่มีผู้เล่นหนาแน่น กองหลัง #4 ขึ้นโหม่งได้ ทำให้หนองบัวขึ้นนำ"
+      "how": "A free kick from wide on Nongbua's left is sent into a crowded Chiang Mai box and defender #4 heads it in.",
+      "howTh": "ฟรีคิกจากริมเส้นทางซ้ายของหนองบัวเปิดเข้ากรอบเชียงใหม่ที่มีคนแน่น กองหลัง #4 โหม่งเข้า"
     },
     {
       "id": "g62",
@@ -52,19 +52,19 @@
       "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
       "situation": "open-play",
       "origin": null,
-      "flank": null,
-      "finalAction": null,
+      "flank": "left",
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Shot from inside the box",
-      "patternTh": "ยิงในกรอบ",
+      "pattern": "Pass into the left of the box, shot",
+      "patternTh": "ส่งเข้าด้านซ้ายของกรอบ ยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 184.0,
         "goal": 192.0,
         "replay": 203.0
       },
-      "how": "Chiang Mai attack the Nongbua box and #9 shoots in to equalise.",
-      "howTh": "เชียงใหม่บุกเข้ากรอบหนองบัว #9 ยิงเข้าไป ตีเสมอได้"
+      "how": "Chiang Mai work it through midfield and the ball is played to #9 on their left side of the box; he shoots in to equalise.",
+      "howTh": "เชียงใหม่ต่อบอลผ่านกลางสนาม ส่งให้ #9 ทางซ้ายของกรอบ (ฝั่งซ้ายของเชียงใหม่) ยิงตีเสมอ"
     },
     {
       "id": "g67",
@@ -75,20 +75,20 @@
       "assist": null,
       "assistNote": "The finish in a crowded box is not clear",
       "assistNoteTh": "จังหวะจบในกรอบที่มีผู้เล่นหนาแน่นไม่ชัด",
-      "situation": null,
-      "origin": null,
-      "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Goal in a crowded box",
-      "patternTh": "ประตูในกรอบที่มีผู้เล่นหนาแน่น",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Free kick from the left, scramble at the near post",
+      "patternTh": "ฟรีคิกจากทางซ้าย ชุลมุนหน้าประตู",
       "bodyPart": null,
       "clip": {
         "from": 222.0,
         "goal": 228.0
       },
-      "how": "Five minutes later Nongbua go ahead again through #10 after pressure in the Chiang Mai box.",
-      "howTh": "ห้านาทีต่อมาหนองบัวขึ้นนำอีกครั้งจาก #10 หลังกดดันในกรอบเชียงใหม่"
+      "how": "Another wide free kick from Nongbua's left; the keeper cannot hold it in the crowd and #10 scores from close range.",
+      "howTh": "ฟรีคิกริมเส้นทางซ้ายของหนองบัวอีกครั้ง ผู้รักษาประตูเก็บบอลไม่อยู่ในจังหวะชุลมุน #10 ยิงในระยะประชิด"
     },
     {
       "id": "g90-5",
@@ -101,19 +101,19 @@
       "assistNoteTh": "ไม่เห็นชัดว่าใครส่งให้หลุดเข้าไป",
       "situation": "open-play",
       "origin": "counter",
-      "flank": null,
-      "finalAction": null,
+      "flank": "centre",
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Late counter, finish",
-      "patternTh": "สวนกลับช่วงท้าย แล้วจบ",
+      "pattern": "Counter through the middle, through ball",
+      "patternTh": "สวนกลับทางกลาง บอลทะลุช่อง",
       "bodyPart": "foot",
       "clip": {
         "from": 250.0,
         "goal": 258.0,
         "replay": 262.0
       },
-      "how": "In stoppage time Nongbua break against a stretched Chiang Mai side and #14 finishes to seal it.",
-      "howTh": "ช่วงทดเวลา หนองบัวสวนกลับขณะเชียงใหม่ดันขึ้นมา #14 จบปิดเกม"
+      "how": "In stoppage time Nongbua break through the middle against a stretched Chiang Mai side; #14 is sent through and finishes past the keeper.",
+      "howTh": "ทดเวลาหนองบัวสวนกลับผ่านกลางสนามขณะเชียงใหม่ขึ้นมาเกม #14 ได้บอลทะลุช่องแล้วจบผ่านผู้รักษาประตู"
     }
   ]
 }

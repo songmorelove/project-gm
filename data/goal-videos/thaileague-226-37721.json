@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=MeiDOOZi4ZU",
     "youtubeId": "MeiDOOZi4ZU",
-    "viewedAt": "2026-10-25T09:31+07:00"
+    "viewedAt": "2026-10-26T07:30+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
   "goals": [
@@ -25,20 +25,20 @@
       "assist": null,
       "assistNote": "The move is shown only from a distance",
       "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
-      "situation": null,
-      "origin": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Goal shown from a distance",
-      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick into the box",
+      "patternTh": "ฟรีคิกเข้ากรอบ",
       "bodyPart": null,
       "clip": {
         "from": 38.0,
         "goal": 46.0
       },
-      "how": "Nongbua go ahead through defender #19; the highlight shows the move only from a wide angle.",
-      "howTh": "หนองบัวขึ้นนำจากกองหลัง #19 คลิปเห็นแต่ภาพมุมกว้าง"
+      "how": "Nongbua swing a free kick into the Mahasarakham box and defender #19 gets on the end of it to open the scoring.",
+      "howTh": "หนองบัวเปิดฟรีคิกเข้ากรอบมหาสารคาม กองหลัง #19 เข้าไปจบเปิดสกอร์"
     },
     {
       "id": "g45-2",
@@ -73,20 +73,20 @@
       "assist": null,
       "assistNote": "The move is shown only from a distance",
       "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
-      "situation": null,
-      "origin": null,
-      "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Goal shown from a distance",
-      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
-      "bodyPart": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Counter down the right, square pass",
+      "patternTh": "สวนกลับทางขวา ส่งตัดหน้า",
+      "bodyPart": "foot",
       "clip": {
         "from": 222.0,
         "goal": 230.0
       },
-      "how": "#16 adds a third late on; the highlight shows the move only from a wide angle.",
-      "howTh": "#16 ยิงประตูที่สามช่วงท้าย คลิปเห็นแต่ภาพมุมกว้าง"
+      "how": "Nongbua break from their own half down the right; two attackers against the keeper, the ball is squared and #16 rolls it in.",
+      "howTh": "หนองบัวสวนกลับจากแดนตัวเองทางขวา สองต่อหนึ่งกับผู้รักษาประตู ส่งให้ #16 แตะเข้าประตูว่าง"
     }
   ]
 }

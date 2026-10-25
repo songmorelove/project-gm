@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=ztJm1cNqfDE",
     "youtubeId": "ztJm1cNqfDE",
-    "viewedAt": "2026-10-25T08:05+07:00"
+    "viewedAt": "2026-10-26T07:30+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
   "goals": [
@@ -27,19 +27,19 @@
       "assistNoteTh": "เลี้ยงผ่านกองหลังสองคนเอง",
       "situation": "open-play",
       "origin": null,
-      "flank": null,
+      "flank": "right",
       "finalAction": "solo",
       "shotZone": "box",
-      "pattern": "Dribble into the box, finish",
-      "patternTh": "เลี้ยงเข้ากรอบ แล้วจบ",
+      "pattern": "Dribble down the right into the box, finish",
+      "patternTh": "ลากบอลทางขวาเข้ากรอบ จบเอง",
       "bodyPart": "foot",
       "clip": {
         "from": 70.0,
         "goal": 76.0,
         "replay": 82.0
       },
-      "how": "#77 takes on two Kasetsart defenders at the edge of the box, gets past them and beats the keeper at the near post.",
-      "howTh": "#77 เลี้ยงเข้าหากองหลังเกษตรศาสตร์สองคนหน้ากรอบ ผ่านไปได้แล้วยิงผ่านผู้รักษาประตูที่เสาใกล้"
+      "how": "#77 carries it down the right, takes on two Kasetsart defenders at the edge of the box, gets past them and beats the keeper.",
+      "howTh": "#77 พาบอลมาทางขวา ลากผ่านกองหลังเกษตรศาสตร์สองคนที่ขอบกรอบ แล้วยิงผ่านผู้รักษาประตู"
     },
     {
       "id": "g22",
@@ -50,21 +50,21 @@
       "assist": null,
       "assistNote": "Scrambled in after a ball into a crowded box",
       "assistNoteTh": "บอลเข้ากรอบที่มีผู้เล่นอัดกัน แล้วชุลมุนเข้าไป",
-      "situation": null,
-      "origin": null,
-      "flank": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "left",
       "finalAction": "scramble",
       "shotZone": "six-yard",
-      "pattern": "Scramble in the six-yard box",
-      "patternTh": "ชุลมุนในเขต 6 หลา",
+      "pattern": "Free kick from the left, scramble in the six-yard box",
+      "patternTh": "ฟรีคิกจากทางซ้าย ชุลมุนในเขตหกหลา",
       "bodyPart": null,
       "clip": {
         "from": 109.0,
         "goal": 115.5,
         "replay": 122.0
       },
-      "how": "With players packed in the Kasetsart box, the ball is knocked around in the six-yard area and #10 bundles it over the line.",
-      "howTh": "ผู้เล่นอัดกันในกรอบเกษตรศาสตร์ บอลกระดอนไปมาในเขต 6 หลา #10 ดันเข้าเส้นไป"
+      "how": "A free kick from Nongbua's left is sent into a packed Kasetsart box; the ball is knocked about in the six-yard area and #10 forces it in.",
+      "howTh": "ฟรีคิกจากทางซ้ายของหนองบัวเปิดเข้ากรอบที่มีคนแน่น บอลชุลมุนในเขตหกหลา #10 ดันเข้าไป"
     }
   ]
 }
