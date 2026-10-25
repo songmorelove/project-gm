@@ -117,6 +117,9 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   const id=crypto.randomUUID();
   const squadPlayer=player?squad.find(s=>s.id===player):undefined;
   if(squadPlayer){const n=squadPlayer.shirtNumber;return {id:squadPlayer.id,kind:'player',...p,label:squadPlayer.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})};}
+  // A named opponent from their latest XI (right panel): number and short name, like ours.
+  const opp=player?.startsWith('opp:')?opponentXI?.players.find(x=>`opp:${x.number}`===player):undefined;
+  if(kind==='opponent'&&opp)return {id,kind:'opponent',...p,label:personTr(opp.name,opp.nameTh).slice(0,80),...(opp.number>=0&&opp.number<=99?{number:opp.number}:{})};
   if(kind==='opponent')return {id,kind:'opponent',...p,label:String(firstFree(items.filter(i=>i.kind==='opponent').map(i=>i.number??Number(i.label)).filter(Number.isFinite)))};
   if(kind==='home')return {id,kind:'player',...p,label:'',number:firstFree(items.filter(i=>i.kind==='player'&&typeof i.number==='number').map(i=>i.number!))};
   return {id,kind,...p,label:''};
@@ -199,6 +202,8 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  const chip=(kind:Place,size=34)=>kind==='ball'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><Football cx={20} cy={20} r={14}/></svg>:kind==='cone'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8l11 22H9z" fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></svg>:<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill={kind==='home'?HOME:AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{kind==='home'?nextHome:nextOpponent}</text></svg>;
  const onBoard=new Set(items.filter(i=>i.kind==='player').map(i=>i.id));
  const bench=squad.filter(p=>!onBoard.has(p.id));
+ // Their latest XI minus those already on the board (matched by shirt number).
+ const oppBench=(opponentXI?.players??[]).filter(p=>!board.items.some(i=>i.kind==='opponent'&&i.number===p.number));
  const playerChip=(p:SquadPlayer,size=30)=><svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill={HOME} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{p.shirtNumber??''}</text></svg>;
  const loadXI=async()=>{if(board.items.length&&!await confirmation.confirm(tr('Replace the board with the current Line Up XI? You can undo this.')))return;commit(seed());setHalf(false);setSelected(null);setFrame(0);};
  const fullScreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.current?.requestFullscreen();}catch{setMessage(tr('Full screen is not supported in this browser.'));}};
@@ -271,7 +276,9 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
    <section className="tb-team">
     <h3><i style={{background:AWAY}}/>{opponentXI?teamTr(opponentXI.opponent):tr('Opponent')}</h3>
     {opponentXI&&<button className="tb-load" disabled={disabled} onClick={loadOpponent} title={tr('{team}: starting XI from their latest match ({date})',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})})}><Users size={14}/><span>{tr('Load opponent XI')}</span></button>}
-   </section>
+       {oppBench.length>0&&<div className="tb-bench tb-bench-opp" role="list" aria-label={tr('Opponent XI not on the board')}>{oppBench.map(p=><button key={p.number} role="listitem" className="tb-bench-player" disabled={disabled} title={`${personTr(p.name,p.nameTh)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('opponent',e,`opp:${p.number}`)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('opponent',{x:700,y:320},`opp:${p.number}`)))setTool('select');}}><svg width={24} height={24} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill={AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{p.number}</text></svg><span>{shortName(personTr(p.name,p.nameTh))}</span><small>{p.position??''}</small></button>)}</div>}
+    {opponentXI&&<p className="tb-opp-note">{tr('Starting XI from {date} · {score}',{date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'}),score:`${teamTr(opponentXI.home)} ${opponentXI.homeScore}–${opponentXI.awayScore} ${teamTr(opponentXI.away)}`})}</p>}
+</section>
   </aside>
   {!library?.loading&&!board.items.some(i=>i.kind==='player')&&<div className="tb-empty">{disabled?tr('No XI on this board.'):tr('Drag players from the panel on the right, or use “Load current XI”.')}</div>}
   {current&&tool==='select'&&<div className="tb-inspector"><strong>{current.kind==='player'?(current.label||`#${current.number??''}`):tr(current.kind==='arrow'?'Run':current.kind==='pass'?'Pass':current.kind==='dribble'?'Dribble':current.kind==='zone'?'Zone':current.kind==='text'?'Text':current.kind==='opponent'?'Opponent':current.kind==='cone'?'Cone':'Ball')}</strong>

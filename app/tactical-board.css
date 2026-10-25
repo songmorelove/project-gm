@@ -174,3 +174,7 @@
  .tb-empty,.tb-inspector{left:50%!important}
  .tb-inspector{max-width:var(--pw,60%)!important}
 }
+/* Opponent's latest XI, draggable one by one (26 Oct). */
+.tb-tray>.tb-team:last-child{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.tb-bench-opp{flex:1 1 0;min-height:60px}
+.tb-opp-note{margin:2px 0 0;font-size:10.5px;color:var(--tb-dim,#cbd5e1);line-height:1.35}
