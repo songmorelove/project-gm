@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37709,
+  "date": "2026-10-18",
+  "home": "PATTAYA UNITED",
+  "away": "Khon Kaen United",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ พัทยา ยูไนเต็ด พบ ขอนแก่น ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=_fNadQBoWlA",
+    "youtubeId": "_fNadQBoWlA",
+    "viewedAt": "2026-10-25T09:27+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Finish at the near post",
+      "patternTh": "จบที่เสาใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 226.0,
+        "goal": 234.0,
+        "replay": 240.0
+      },
+      "how": "Khon Kaen break into the Pattaya box and defender #19 beats the keeper at the near post.",
+      "howTh": "ขอนแก่นบุกเข้ากรอบพัทยา กองหลัง #19 ยิงผ่านผู้รักษาประตูที่เสาใกล้"
+    },
+    {
+      "id": "g90-5",
+      "minute": "90+5",
+      "team": "away",
+      "scorer": 54,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Ran in on goal; the ball that sent him through is not clear",
+      "assistNoteTh": "เลี้ยงเข้าหาประตู ไม่เห็นชัดว่าใครส่งให้",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Late counter, finish past the keeper",
+      "patternTh": "สวนกลับช่วงท้าย จบผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 266.0,
+        "goal": 273.0,
+        "replay": 276.0
+      },
+      "how": "In stoppage time Khon Kaen break against a Pattaya side pushing forward and #54 beats the keeper to seal it.",
+      "howTh": "ช่วงทดเวลา ขอนแก่นสวนกลับขณะพัทยาดันขึ้นมา #54 ยิงผ่านผู้รักษาประตูปิดเกม"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37720,
+  "date": "2026-10-24",
+  "home": "UTTARADIT FC",
+  "away": "Nakhonpathom United",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] อุตรดิตถ์ เอฟซี พบ นครปฐม ยูไนเต็ด | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WSy-6VQDOU8",
+    "youtubeId": "WSy-6VQDOU8",
+    "viewedAt": "2026-10-25T09:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "home",
+      "scorer": 13,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Shot past the diving keeper",
+      "patternTh": "ยิงผ่านผู้รักษาประตูที่พุ่งไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 42.0,
+        "goal": 50.0,
+        "replay": 57.0
+      },
+      "how": "#13 runs onto the ball and shoots past the diving Nakhon Pathom keeper.",
+      "howTh": "#13 วิ่งรับบอลแล้วยิงผ่านผู้รักษาประตูนครปฐมที่พุ่งไป"
+    },
+    {
+      "id": "g83",
+      "minute": "83",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Shot from inside the box",
+      "patternTh": "ยิงในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 228.0,
+        "goal": 234.5,
+        "replay": 238.0
+      },
+      "how": "Late on #10 gets into the Nakhon Pathom box and shoots past the keeper to make it 2-0.",
+      "howTh": "ช่วงท้ายเกม #10 เข้ากรอบนครปฐมแล้วยิงผ่านผู้รักษาประตู เป็น 2-0"
+    }
+  ]
+}
