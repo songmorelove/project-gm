@@ -1,16 +1,20 @@
 "use client";
-// Post-match summary on one page (26 Oct, Film: "a one-page summary when I open a match report"): score with
-// half-time and both coaches, the match on a 0–90′ strip, what decided it, both line-ups with the minutes each
-// player was on, and the goals read from the official clip. Opens over the page; prints to one A4 page.
-import {useEffect,useMemo,useRef} from 'react';
-import {createPortal} from 'react-dom';
-import {Link2,Printer,X} from 'lucide-react';
-import {type MatchReport} from '../application/match-report';
-import {goalVideosForMatch,videoGoalForEvents,assistState} from '../application/goal-videos';
+// Match report page (26 Oct, Film: a page of its own, not a pop-up): score with half-time and both coaches, the
+// match on a 0–90′ strip, the full official highlight video with a button per goal that jumps to it, what decided
+// it, both line-ups with the minutes each player was on, and the goals in order. Prints to A4.
+import {useEffect,useMemo,useRef,useState} from 'react';
+import {ArrowLeft,Link2,Play,Printer} from 'lucide-react';
+import {getArchivedReportByReference,getMatchReport,type MatchReport} from '../application/match-report';
+import {competitionById,competitionShort,leagueOf,seasonData,seasonLoadState,standingsGroups} from '../application/football-store';
+import {fixtureDateLabel} from '../application/matchday-fixture-state.mjs';
+import {seasonGames} from './use-fixture-catalog';
+import {roundText} from './round-label';
+import {usePublicFootballContext} from './public-football-context';
+import {goalVideosForMatch,videoGoalForEvents,assistState,type ClubGoalVideo} from '../application/goal-videos';
 import {ClubCrest} from './club-crest';
-import {SituationChip,WatchGoal,FINAL,FLANK,BODY} from './goal-videos';
+import {SituationChip,FINAL,FLANK,BODY,goalKey,useYouTube} from './goal-videos';
 import {tr,teamTr,personTr,callName} from './i18n';
-import './match-summary.css';
+import './match-report-page.css';
 
 type Side='home'|'away';
 type Ev=MatchReport['events'][number];
@@ -49,16 +53,17 @@ function analyse(r:MatchReport){
  return {known,events,goals,steps,ht,trail,lead,mins,played,winner,decisive,key};
 }
 
-export function MatchSummary({report:r,context,onClose,shareUrl}:{report:MatchReport;context:SummaryContext;onClose:()=>void;shareUrl:string}){
+export function MatchReportView({report:r,context,shareUrl,backHref}:{report:MatchReport;context:SummaryContext;shareUrl:string;backHref:string}){
  const A=useMemo(()=>analyse(r),[r]);
  const videos=useMemo(()=>goalVideosForMatch(r),[r]);
  const video=useMemo(()=>videoGoalForEvents(A.goals,videos),[A.goals,videos]);
- const close=useRef<HTMLButtonElement>(null);
- const closing=useRef(onClose);closing.current=onClose;
- useEffect(()=>{const back=document.activeElement as HTMLElement|null;close.current?.focus();
-  const key=(e:KeyboardEvent)=>{if(e.key==='Escape')closing.current()};window.addEventListener('keydown',key);
-  const overflow=document.body.style.overflow;document.body.style.overflow='hidden';document.body.classList.add('ms-printing');
-  return()=>{window.removeEventListener('keydown',key);document.body.style.overflow=overflow;document.body.classList.remove('ms-printing');back?.focus?.()}},[]);
+ // The full official highlight; a goal button jumps the player to where that goal's move starts.
+ const highlight=videos[0]?.match.video??null;
+ const [frame,seek,onLoad]=useYouTube();
+ const [playing,setPlaying]=useState<string|null>(null);
+ const [copied,setCopied]=useState(false);
+ const playerBox=useRef<HTMLElement>(null);
+ const play=(g:ClubGoalVideo)=>{setPlaying(goalKey(g));seek(Math.max(0,Math.floor(g.clip.from)));playerBox.current?.scrollIntoView({behavior:'smooth',block:'nearest'})};
  const person=(s:Side,n:number)=>{const p=r.lineups[s].find(x=>x.number===n);return p?personTr(p.name,p.nameTh??null):`#${n}`};
  const coaches=(r as MatchReport&{headCoaches?:Partial<Record<Side,string|null>>}).headCoaches;
  const ownSide:Side|null=context.own===r.home?'home':context.own===r.away?'away':null;
@@ -84,7 +89,7 @@ export function MatchSummary({report:r,context,onClose,shareUrl}:{report:MatchRe
   [tr('Substitutions'),String(count('home',['substitution'])),String(count('away',['substitution']))],
   [tr('Average age of the XI'),avgAge('home'),avgAge('away')],
  ];
- const copy=()=>{navigator.clipboard?.writeText(shareUrl).catch(()=>{})};
+ const copy=()=>{navigator.clipboard?.writeText(shareUrl).then(()=>{setCopied(true);setTimeout(()=>setCopied(false),1800)}).catch(()=>{})};
  const pos=(m:number|string)=>{const b=Math.min(base(m),90),extra=String(m).includes('+')?Math.min(Number(String(m).split('+')[1]),8):0;return b+extra*0.9};
  const pct=(m:number|string)=>`${(pos(m)/98)*100}%`;
  const level=(list:Ev[],e:Ev)=>{const i=list.indexOf(e),near=(x?:Ev)=>x!==undefined&&Math.abs(pos(x.minute)-pos(e.minute))<4.5;return near(list[i+1])?'l':near(list[i-1])?'r':undefined};
@@ -111,12 +116,13 @@ export function MatchSummary({report:r,context,onClose,shareUrl}:{report:MatchRe
     {used.length>0&&<tbody className="ms-used"><tr><th colSpan={5}>{tr('Came on')}</th></tr>{used.map(p=>row(p,true))}</tbody>}</table>
    {unused.length>0&&<p className="ms-unused"><b>{tr('Unused')}</b> {unused.map(p=>`${p.number} ${callName(personTr(p.name,p.nameTh??null))}`).join(' · ')}</p>}
   </section>};
- return createPortal(<div className="ms-overlay" role="dialog" aria-modal="true" aria-label={tr('Match summary')} onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
-  <article className="ms-page">
+ return <article className="ms-page mr-page" aria-label={tr('Match report')}>
    <header className="ms-top">
-    <span><b>{tr('Match summary')}</b> · {context.competition} · {context.round} · {context.date}{r.kickoff?` · ${r.kickoff}`:''}{r.venue?` · ${r.venue}`:''}{r.attendance?` · ${tr('Attendance')} ${r.attendance.toLocaleString()}`:''}</span>
-    <nav className="ms-actions"><button type="button" onClick={copy} title={tr('Copy link')}><Link2 size={14}/>{tr('Copy link')}</button><button type="button" onClick={()=>window.print()}><Printer size={14}/>{tr('Print / PDF')}</button><button ref={close} type="button" className="ms-x" aria-label={tr('Close')} onClick={onClose}><X size={17}/></button></nav>
+    <a className="mr-back" href={backHref}><ArrowLeft size={14}/>{tr('Match results')}</a>
+    <span>{context.competition} · {context.round} · {context.date}{r.kickoff?` · ${r.kickoff}`:''}{r.venue?` · ${r.venue}`:''}{r.attendance?` · ${tr('Attendance')} ${r.attendance.toLocaleString()}`:''}</span>
+    <nav className="ms-actions"><button type="button" onClick={copy}><Link2 size={14}/>{copied?tr('Link copied'):tr('Copy link')}</button><button type="button" onClick={()=>window.print()}><Printer size={14}/>{tr('Print / PDF')}</button></nav>
    </header>
+   <div className="mr-hero"><div className="mr-left">
    <section className="ms-score" data-result={ownResult??undefined}>
     {(['home','away'] as const).map(s=><div key={s} className={'ms-team '+s} data-won={A.winner===s||undefined}>
      <ClubCrest name={r[s]}/><div><h2>{teamTr(r[s])}</h2>
@@ -131,6 +137,15 @@ export function MatchSummary({report:r,context,onClose,shareUrl}:{report:MatchRe
     <div className="ms-half" style={{left:pct(45)}}><small>{tr('HT')}</small></div><div className="ms-half ft" style={{left:pct(90)}}><small>90′</small></div>
     {(['home','away'] as const).map(s=>{const goalsHere=A.goals.filter(e=>forSide(e)===s);return <div key={s} className={'ms-lane '+s}>{A.events.filter(e=>(GOALS.has(e.type)?forSide(e):e.side)===s).map((e,i)=>{const k=mark(e);return k?<i key={i} className={'ms-m '+k} style={{left:pct(e.minute)}} title={evText(e)}>{k==='goal'?<b data-lv={level(goalsHere,e)}>{e.minute}′</b>:null}</i>:null})}</div>})}
    </section>:<p className="ms-note">{tr('Events not read from the official report yet.')}</p>}
+   </div>
+   <section className="mr-video" ref={playerBox} aria-label={tr('Highlights')}>
+    {highlight?<>
+     <div className="mr-player"><iframe ref={frame} onLoad={onLoad} title={highlight.title} src={`https://www.youtube-nocookie.com/embed/${highlight.youtubeId}?enablejsapi=1&rel=0&modestbranding=1&playsinline=1`} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen/></div>
+     <div className="mr-jump"><span>{tr('Jump to a goal')}</span>{A.steps.map(({e,home,away},i)=>{const v=video.get(e);if(!v)return null;const s=forSide(e);return <button key={i} type="button" data-side={s} aria-pressed={playing===goalKey(v)} onClick={()=>play(v)}><Play size={10}/><b>{e.minute}′</b>{callName(person(e.side as Side,e.player))}<small>{home}–{away}</small></button>})}</div>
+     <p className="mr-src">{tr('Official highlights')} · {highlight.publisher}</p>
+    </>:<div className="mr-novideo"><Play size={22}/><p>{tr('No highlight video for this match yet.')}</p></div>}
+   </section>
+   </div>
    <div className="ms-body">
     {lineup('home')}
     <section className="ms-mid">
@@ -140,11 +155,30 @@ export function MatchSummary({report:r,context,onClose,shareUrl}:{report:MatchRe
       <b>{e.minute}′</b><span className="ms-run">{home}–{away}</span>
       <div><strong>{shortName(person(e.side as Side,e.player))}{e.type==='own_goal'?` (${tr('og')})`:e.type==='penalty_goal'?` (${tr('pen')})`:''}</strong>
        <small>{teamTr(r[s])}{v?<> · <SituationChip situation={v.situation}/>{v.finalAction?` ${tr(FINAL[v.finalAction])}`:''}{v.flank?` · ${tr('from the {side}',{side:tr(FLANK[v.flank])})}`:''}{v.bodyPart&&v.bodyPart!=='foot'?` · ${tr(BODY[v.bodyPart])}`:''}{v.assist!==null?` · ${tr('Assist {name}',{name:callName(person(e.side as Side,v.assist))})}`:assistState(v)==='none'?'':` · ${tr('Assist —')}`}</>:null}</small></div>
-      {v&&<WatchGoal goal={v} goals={videos} label={false}/>}</li>})}</ol></>}
+      {v&&<button type="button" className="gv-watch" aria-label={tr('Watch the goal')} title={tr('Watch the goal')} onClick={()=>play(v)}><Play size={12}/></button>}</li>})}</ol></>}
     </section>
     {lineup('away')}
    </div>
    <footer className="ms-foot">{tr('From the official Thai League match report and starting lists; goal details from the official highlight clip where read. Minutes played do not count stoppage time.')}</footer>
-  </article>
- </div>,document.body);
+  </article>;
+}
+
+/** /match-report?match=<fixture key>: finds the fixture in the loaded season and its official report. */
+export function MatchReportRoute(){
+ const context=usePublicFootballContext();
+ const [key,setKey]=useState<string|null|undefined>(undefined);
+ useEffect(()=>setKey(new URLSearchParams(window.location.search).get('match')),[]);
+ const season=context?.selection.season??seasonData().seasonLabel;
+ const own=context?.ready?context.selection.club?.name??null:null;
+ const back=context?.href('/#fixtures')??'/#fixtures';
+ const loading=<div className="mr-state" role="status" aria-busy="true">{tr('Loading match report…')}</div>;
+ if(key===undefined||(context&&!context.ready))return loading;
+ if(seasonData().seasonLabel!==season||seasonLoadState()==='pending')return loading;
+ const game=key?seasonGames().find(m=>m.fixtureKey===key):undefined;
+ const report=game?(game.sourceReference?getArchivedReportByReference(game.sourceReference):null)??(game.date?getMatchReport({date:game.date,home:game.home,away:game.away,homeScore:game.homeScore,awayScore:game.awayScore},seasonData().seasonLabel):null):null;
+ if(!game||!report)return <div className="mr-state" role="status"><h1>{tr('Match report not available')}</h1><p>{tr('The match was not found in this season, or its official report has not been read yet.')}</p><a href={back}><ArrowLeft size={14}/>{tr('Match results')}</a></div>;
+ const rankOf=(name:string)=>{const d=leagueOf(name);const row=d?standingsGroups(d).flatMap(g=>g.rows).find(r=>r[1]===name):null;return row?{rank:row[0],points:row[9],form:row[10]}:undefined};
+ const comp=game.tournament!=null?competitionById(game.tournament):null;
+ const shareUrl=typeof window==='undefined'?'':window.location.href;
+ return <MatchReportView report={report} backHref={back} shareUrl={shareUrl} context={{competition:comp?tr(competitionShort(comp)):'',round:typeof game.round==='number'?tr('Matchweek {n}',{n:game.round}):roundText(game.round),date:game.date?fixtureDateLabel(game.date,{day:'numeric',month:'long',year:'numeric'}):'',own,rank:{home:rankOf(game.home),away:rankOf(game.away)}}}/>;
 }

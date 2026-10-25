@@ -22,7 +22,7 @@ export const ZONE={'six-yard':'Six-yard box','box':'In the box','outside':'Outsi
 export const goalKey=(g:ClubGoalVideo)=>g.match.providerMatchId+':'+g.id;
 
 /** YouTube player in an iframe, moved with postMessage commands (no API script needed). */
-function useYouTube(){
+export function useYouTube(){
  const frame=useRef<HTMLIFrameElement>(null),loaded=useRef(false),pending=useRef<number|null>(null);
  const send=(func:string,args:unknown[]=[])=>frame.current?.contentWindow?.postMessage(JSON.stringify({event:'command',func,args}),'*');
  const seek=(t:number)=>{if(!loaded.current){pending.current=t;return}send('seekTo',[t,true]);send('playVideo')};

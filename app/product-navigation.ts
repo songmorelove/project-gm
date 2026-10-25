@@ -55,7 +55,7 @@ export function activeProductModule(location:string):ProductModuleId {
  if(u.pathname==='/squad-planner'||u.hash==='#squad-planner'||u.hash==='#squad-depth')return 'planner';
  if(u.pathname==='/scouting')return u.searchParams.get('view')==='Pipeline'||u.searchParams.get('view')==='Recruitment'?'recruitment':'scouting';
  if(u.pathname==='/opponents'||u.hash==='#opposition')return 'opposition';
- if(u.hash==='#fixtures')return 'fixtures';
+ if(u.hash==='#fixtures'||u.pathname==='/match-report')return 'fixtures';
  if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||u.hash==='#calendar')return 'schedule';
  if(u.hash==='#competitions')return 'competitions';
  if(u.hash==='#players')return 'players';

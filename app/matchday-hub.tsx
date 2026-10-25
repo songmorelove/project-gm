@@ -22,7 +22,6 @@ import {usePublicFootballContext} from './public-football-context';
 import {tr,teamTr,personTr,useI18n,callName} from './i18n';
 import {goalVideosForMatch} from '../application/goal-videos';
 import {SituationChip,WatchGoal,goalKey} from './goal-videos';
-import {MatchSummary} from './match-summary';
 
 type Game = Omit<PublicMatch,'venue'|'date'> & {date:string|null;venue:string|null;fixtureKey:string;sourceReference:string|null;reportRevision:number|null;eventAvailability?:'available'|'unavailable';eventStatus?:'SCHEDULED'|'FINISHED'|'POSTPONED'|'CANCELLED'|'ABANDONED'};
 // Tables, form and totals come from the official data of the selected competition (unknown stays "—").
@@ -239,11 +238,8 @@ function MatchDetail({game,onReport,onRetry,checking=false,compact,own}:{game:Ga
 
 /** Goals and cards (both teams) or the two starting XIs, sized to the panel: pages instead of scrolling. */
 function CompactReport({report,game,mode,own}:{report:MatchReport;game:Game;mode:'calendar'|'results';own?:string}){
- const [summary,setSummary]=useState(()=>mode==='results'&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('summary')==='1'&&new URLSearchParams(window.location.search).get('match')===game.fixtureKey);
- const summaryUrl=()=>{const u=new URL(window.location.href);u.searchParams.set('match',game.fixtureKey);u.searchParams.set('summary','1');u.hash='fixtures';return u.toString()};
- const closeSummary=()=>{setSummary(false);const u=new URL(window.location.href);if(u.searchParams.has('summary')){u.searchParams.delete('summary');history.replaceState(history.state,'',u.toString())}};
- const rankOf=(name:string)=>{const r=formRow(name);return r?{rank:r[0],points:r[9],form:r[10]}:undefined};
  const context=usePublicFootballContext();
+ const reportHref=context?.href(`/match-report?match=${encodeURIComponent(game.fixtureKey)}`)??`/match-report?match=${encodeURIComponent(game.fixtureKey)}`;
  const [tab,setTab]=useState<'events'|'lineups'|'videos'>('events');
  // Goals linked to the official highlight video get their own tab: each opens the video at that goal.
  const videoGoals=useMemo(()=>mode==='results'?goalVideosForMatch(report):[],[report,mode]);
@@ -265,7 +261,6 @@ function CompactReport({report,game,mode,own}:{report:MatchReport;game:Game;mode
   <div className="md2-cbody" ref={box}>{tab==='events'?(report.eventsAvailable===false?<p className="md-caption">{tr('Events not read from the official report yet.')}</p>:events.length?<ol className="md2-events">{events.slice(p*cap,p*cap+cap).map((e,i)=>{const label=<>{icon(e.type)} {who(e.side as 'home'|'away',e.player)}{e.type==='own_goal'?` (${tr('OG')})`:e.type==='penalty_goal'?` (${tr('pen.')})`:''}</>;return <li key={i}><span>{e.side==='home'?label:null}</span><b>{e.minute}′</b><span>{e.side==='away'?label:null}</span></li>;})}</ol>:<p className="md-caption">{mode==='calendar'?tr('No goals'):tr('No goals or cards')}</p>)
    :tab==='videos'?<ol className="md2-videos">{videoGoals.map(g=><li key={goalKey(g)}><b>{g.minute}′</b><span><strong>{g.scorerPerson?.name?personTr(g.scorerPerson.name,g.scorerPerson.nameTh):'#'+g.scorer}</strong><small><SituationChip situation={g.situation}/> {teamTr(g.scoringTeam)} · {g.score.replace('-','–')}</small></span><WatchGoal goal={g} goals={videoGoals} label={false}/></li>)}</ol>
    :<div className="md2-xi">{(['home','away'] as const).map(side=><ol key={side}>{report.lineups[side].filter(x=>x.starter).map(x=><li key={x.number}><b>{x.number}</b><span>{personTr(x.name,x.nameTh)}</span></li>)}</ol>)}</div>}</div>
-  <p className="md2-cfoot">{subs!==null&&mode==='results'?<span>{tr('{n} substitutions',{n:subs})}</span>:null}{mode==='calendar'?<a href={link.replace('#fixtures','&summary=1#fixtures')}>{tr('Match summary')} <ArrowUpRight size={13}/></a>:<button type="button" className="md2-sumbtn" onClick={()=>{history.replaceState(history.state,'',summaryUrl());setSummary(true)}}><FileText size={13}/>{tr('Match summary')}</button>}</p>
-  {summary&&<MatchSummary report={report} onClose={closeSummary} shareUrl={summaryUrl()} context={{competition:competitionLabel(game.tournament),round:typeof game.round==='number'?tr('Matchweek {n}',{n:game.round}):roundText(game.round),date:game.date?dateLabel(game.date,{day:'numeric',month:'long',year:'numeric'}):'',own,rank:{home:rankOf(game.home),away:rankOf(game.away)}}}/>}
+  <p className="md2-cfoot">{subs!==null&&mode==='results'?<span>{tr('{n} substitutions',{n:subs})}</span>:null}{mode==='calendar'?<a href={reportHref}>{tr('Match report')} <ArrowUpRight size={13}/></a>:<a className="md2-sumbtn" href={reportHref}><FileText size={13}/>{tr('Match report')}</a>}</p>
  </section>;
 }

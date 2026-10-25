@@ -1,7 +1,6 @@
-/* Post-match summary (26 Oct). One page over the app; prints to A4. */
-.ms-overlay{position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.55);overflow:auto;padding:14px 16px;overscroll-behavior:contain}
+/* Match report page (26 Oct). Its own page in the app; prints to A4. */
 .ms-page{--ms-ink:#0f172a;--ms-muted:#64748b;--ms-line:#e2e8f0;--ms-navy:#16233a;--ms-red:#B5122F;--ms-win:#15803d;--ms-draw:#64748b;--ms-loss:#b91c1c;
- max-width:1220px;margin:0 auto;background:#fff;color:var(--ms-ink);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.35);font-size:12.5px}
+ max-width:1280px;margin:0 auto 24px;background:#fff;color:var(--ms-ink);border-radius:14px;overflow:hidden;border:1px solid var(--ms-line);font-size:12.5px}
 .ms-top{display:flex;align-items:center;gap:12px;padding:7px 10px 7px 16px;background:var(--ms-navy);color:#cbd5e1;font-size:11.5px}
 .ms-top>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ms-top b{color:#fff;font-weight:700}
 .ms-actions{display:flex;gap:6px;flex:none}
@@ -80,15 +79,38 @@
  .ms-team h2{font-size:14px}.ms-board strong{font-size:26px;padding:5px 12px}.ms-scorers{font-size:11px}
  .ms-top>span{white-space:normal}.ms-actions button:not(.ms-x){width:30px;padding:0;justify-content:center;font-size:0}.ms-strip{margin:0 12px}
 }
+.mr-back{display:inline-flex;align-items:center;gap:5px;flex:none;height:28px;padding:0 10px 0 7px;border-radius:7px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600}
+.mr-back:hover{background:rgba(255,255,255,.18)}
+.mr-hero{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--ms-line)}
+.mr-left{min-width:0;display:flex;flex-direction:column}.mr-left .ms-score{flex:1;border-bottom:1px solid var(--ms-line)}.mr-left .ms-strip{border-bottom:0}
+.mr-left .ms-score{gap:14px;padding:16px 16px 12px}.mr-left .ms-team h2{font-size:17px}.mr-left .ms-team>.md-crest{width:46px!important;height:50px!important}
+.mr-video{min-width:0;padding:12px 14px;background:#0f172a;color:#cbd5e1;display:flex;flex-direction:column;gap:8px}
+.mr-player{position:relative;width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#000}
+.mr-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mr-jump{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.mr-jump>span{font-size:10.5px;color:#94a3b8;margin-right:2px}
+.mr-jump button{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 7px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
+.mr-jump button:hover{background:rgba(255,255,255,.14)}
+.mr-jump button[aria-pressed=true]{background:#B5122F;border-color:#B5122F}
+.mr-jump button svg{fill:currentColor}.mr-jump button b{font-weight:700}.mr-jump button small{color:#94a3b8;font-size:10.5px}
+.mr-jump button[aria-pressed=true] small{color:#fecdd3}
+.mr-src{margin:0;font-size:10px;color:#64748b}
+.mr-novideo{flex:1;display:grid;place-items:center;align-content:center;gap:6px;min-height:200px;color:#64748b;text-align:center}.mr-novideo p{margin:0;font-size:12px}
+.mr-state{max-width:520px;margin:60px auto;text-align:center;color:#64748b}.mr-state h1{font-size:18px;color:#0f172a}.mr-state a{display:inline-flex;gap:5px;align-items:center}
+@media (max-width:1000px){.mr-hero{grid-template-columns:1fr}}
 @media print{
- body.ms-printing>*:not(.ms-overlay){display:none!important}
- .ms-overlay{position:static;background:none;padding:0;overflow:visible}
- html:root:has(body.ms-printing),html:root:has(body.ms-printing) body.ms-printing{height:auto!important;overflow:visible!important;background:#fff!important}
- .ms-page{box-shadow:none;border-radius:0;max-width:none;font-size:11px;overflow:visible;zoom:.8}
+ header:not(.ms-top),nav:not(.ms-actions),aside,.mr-video,.mr-page .mr-back,.mr-page .ms-actions,.mr-page .gv-watch{display:none!important}
+ html:root:has(.mr-page),html:root:has(.mr-page) body{height:auto!important;overflow:visible!important;background:#fff!important}
+ .mr-page{border:0;border-radius:0;max-width:none;font-size:11px;zoom:.8}
+ .mr-hero{grid-template-columns:1fr}
+ .ms-top{background:#fff;color:#334155;border-bottom:2px solid var(--ms-navy)}
  .ms-goals li{padding:2px 0}.ms-goals small{line-height:1.3}
- .ms-page .ms-actions,.ms-page .gv-watch{display:none!important}
- .ms-top{background:#fff;color:#334155;border-bottom:2px solid var(--ms-navy)}.ms-top b{color:var(--ms-navy)}
- .ms-board strong{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .ms-board em,.ms-m,.ms-card,.ms-story li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ms-board strong,.ms-board em,.ms-m,.ms-card,.ms-story li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  @page{size:A4 landscape;margin:8mm}
 }
+/* In the app shell the content area scrolls; the page itself must not clip (26 Oct). */
+.gm-product-shell .mr-page{overflow:visible;height:auto!important;flex:none}
+.mr-page>.ms-top{border-radius:13px 13px 0 0}
+.gm-product-shell .mr-page a.mr-back{color:#fff!important;text-decoration:none!important}
+@media (min-width:1001px){.mr-hero{grid-template-columns:minmax(0,1fr) minmax(340px,440px)}}
+.mr-left .ms-score{align-items:center}

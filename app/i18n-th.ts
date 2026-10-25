@@ -725,4 +725,11 @@ export const th:Record<string,string>={
  'Substitutes scored {n}: {names}':'ตัวสำรองยิง {n} ลูก: {names}',
  'from the {side}':'มาทาง{side}',
  'From the official Thai League match report and starting lists; goal details from the official highlight clip where read. Minutes played do not count stoppage time.':'ข้อมูลจากรายงานการแข่งขันและใบรายชื่อทางการของไทยลีก รายละเอียดประตูอ่านจากคลิปไฮไลต์ทางการ (เฉพาะประตูที่อ่านแล้ว) นาทีที่ลงเล่นไม่นับทดเวลา',
+ 'Jump to a goal':'ไปที่ประตู',
+ 'Official highlights':'ไฮไลต์ทางการ',
+ 'No highlight video for this match yet.':'นัดนี้ยังไม่มีคลิปไฮไลต์',
+ 'Link copied':'คัดลอกลิงก์แล้ว',
+ 'Match report not available':'ยังไม่มีรายงานการแข่งขัน',
+ 'The match was not found in this season, or its official report has not been read yet.':'ไม่พบนัดนี้ในฤดูกาลที่เลือก หรือยังไม่ได้อ่านรายงานทางการของนัดนี้',
+ 'Highlights':'ไฮไลต์',
 };
