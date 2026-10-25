@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37680,
+  "date": "2026-09-20",
+  "home": "PATTAYA UNITED",
+  "away": "Phrae United",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ พัทยา ยูไนเต็ด พบ แพร่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 20-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Ydy-cNKdrg8",
+    "youtubeId": "Ydy-cNKdrg8",
+    "viewedAt": "2026-10-25T08:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "away",
+      "scorer": 29,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Dribbled between two defenders himself",
+      "assistNoteTh": "เลี้ยงผ่านกองหลังสองคนเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble between two defenders, shot",
+      "patternTh": "เลี้ยงแทรกกองหลังสองคน แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 80.0,
+        "goal": 84.5,
+        "replay": 98.0
+      },
+      "how": "#29 squeezes between two Pattaya defenders in the box and shoots past the diving keeper.",
+      "howTh": "#29 เลี้ยงแทรกกองหลังพัทยาสองคนในกรอบแล้วยิงผ่านผู้รักษาประตูที่พุ่งไป"
+    },
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Direct free kick",
+      "assistNoteTh": "ฟรีคิกยิงตรง",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "centre",
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick over the wall",
+      "patternTh": "ฟรีคิกยิงตรงข้ามกำแพง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 155.0,
+        "goal": 159.0,
+        "replay": 169.0
+      },
+      "how": "#10 strikes a free kick from outside the box over the Pattaya wall and past the diving keeper.",
+      "howTh": "#10 ยิงฟรีคิกจากนอกกรอบข้ามกำแพงพัทยา ผ่านผู้รักษาประตูที่พุ่งไป"
+    },
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "away",
+      "scorer": 29,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "Ran with the ball from midfield himself",
+      "assistNoteTh": "พาบอลจากกลางสนามเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run down the right, low finish",
+      "patternTh": "เลี้ยงทางขวา ยิงเรียด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.0,
+        "goal": 194.5,
+        "replay": 201.0
+      },
+      "how": "Two minutes later #29 carries the ball down the right, cuts into the box past a defender and drills it low past the keeper.",
+      "howTh": "สองนาทีต่อมา #29 พาบอลลงทางขวา ตัดเข้ากรอบผ่านกองหลังแล้วยิงเรียดผ่านผู้รักษาประตู"
+    }
+  ]
+}
