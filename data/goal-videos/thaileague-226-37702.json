@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37702,
+  "date": "2026-10-14",
+  "home": "Nongbua Pitchaya FC",
+  "away": "Chiangmai United",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ หนองบัว พิชญ เอฟซี พบ เชียงใหม่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 14-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Nnza67_pRcU",
+    "youtubeId": "Nnza67_pRcU",
+    "viewedAt": "2026-10-25T09:14+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 4,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "A ball into a crowded box; the deliverer cannot be read",
+      "assistNoteTh": "บอลเข้ากรอบที่มีผู้เล่นหนาแน่น อ่านเบอร์คนส่งไม่ได้",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Header in a crowded box",
+      "patternTh": "โหม่งในกรอบที่มีผู้เล่นหนาแน่น",
+      "bodyPart": "head",
+      "clip": {
+        "from": 144.0,
+        "goal": 148.0,
+        "replay": 162.0
+      },
+      "how": "A ball is sent into a crowded Chiang Mai box and defender #4 wins it in the air to head Nongbua in front.",
+      "howTh": "บอลถูกส่งเข้ากรอบเชียงใหม่ที่มีผู้เล่นหนาแน่น กองหลัง #4 ขึ้นโหม่งได้ ทำให้หนองบัวขึ้นนำ"
+    },
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Shot from inside the box",
+      "patternTh": "ยิงในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 184.0,
+        "goal": 192.0,
+        "replay": 203.0
+      },
+      "how": "Chiang Mai attack the Nongbua box and #9 shoots in to equalise.",
+      "howTh": "เชียงใหม่บุกเข้ากรอบหนองบัว #9 ยิงเข้าไป ตีเสมอได้"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The finish in a crowded box is not clear",
+      "assistNoteTh": "จังหวะจบในกรอบที่มีผู้เล่นหนาแน่นไม่ชัด",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Goal in a crowded box",
+      "patternTh": "ประตูในกรอบที่มีผู้เล่นหนาแน่น",
+      "bodyPart": null,
+      "clip": {
+        "from": 222.0,
+        "goal": 228.0
+      },
+      "how": "Five minutes later Nongbua go ahead again through #10 after pressure in the Chiang Mai box.",
+      "howTh": "ห้านาทีต่อมาหนองบัวขึ้นนำอีกครั้งจาก #10 หลังกดดันในกรอบเชียงใหม่"
+    },
+    {
+      "id": "g90-5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 14,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "The pass that sent him through is not clear",
+      "assistNoteTh": "ไม่เห็นชัดว่าใครส่งให้หลุดเข้าไป",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Late counter, finish",
+      "patternTh": "สวนกลับช่วงท้าย แล้วจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 250.0,
+        "goal": 258.0,
+        "replay": 262.0
+      },
+      "how": "In stoppage time Nongbua break against a stretched Chiang Mai side and #14 finishes to seal it.",
+      "howTh": "ช่วงทดเวลา หนองบัวสวนกลับขณะเชียงใหม่ดันขึ้นมา #14 จบปิดเกม"
+    }
+  ]
+}

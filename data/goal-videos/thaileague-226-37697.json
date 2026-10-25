@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37697,
+  "date": "2026-10-15",
+  "home": "Khon Kaen United",
+  "away": "Chainat Hornbill",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] ขอนแก่น ยูไนเต็ด พบ ชัยนาท ฮอร์นบิล | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Q2yYrdkQy98",
+    "youtubeId": "Q2yYrdkQy98",
+    "viewedAt": "2026-10-25T09:17+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g19",
+      "minute": "19",
+      "team": "home",
+      "scorer": 99,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Dribbled past defenders himself",
+      "assistNoteTh": "เลี้ยงผ่านกองหลังเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble past defenders in the box, shot",
+      "patternTh": "เลี้ยงผ่านกองหลังในกรอบ แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 82.0,
+        "goal": 86.5,
+        "replay": 102.0
+      },
+      "how": "#99 takes on the Chainat defence in the box, gets past two players and beats the keeper.",
+      "howTh": "#99 เลี้ยงเข้าหากองหลังชัยนาทในกรอบ ผ่านสองคนแล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "A high ball into the box; the crosser's number cannot be read",
+      "assistNoteTh": "บอลโด่งเข้ากรอบ อ่านเบอร์คนเปิดไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Cross, finish at the near post",
+      "patternTh": "เปิดบอล จบที่เสาใกล้",
+      "bodyPart": null,
+      "clip": {
+        "from": 150.0,
+        "goal": 157.5,
+        "replay": 170.0
+      },
+      "how": "A ball is lifted into the Chainat box and #10 gets in front of his marker at the near post to put it in.",
+      "howTh": "บอลถูกเปิดโด่งเข้ากรอบชัยนาท #10 ตัดหน้าผู้ประกบที่เสาใกล้แล้วทำประตู"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "away",
+      "scorer": 11,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The crosser's number cannot be read",
+      "assistNoteTh": "อ่านเบอร์คนเปิดบอลไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, header",
+      "patternTh": "เปิดบอล โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 206.0,
+        "goal": 220.0,
+        "replay": 222.0
+      },
+      "how": "Chainat cross into the Khon Kaen box and #11 rises to head it past the diving keeper.",
+      "howTh": "ชัยนาทเปิดบอลเข้ากรอบขอนแก่น #11 ขึ้นโหม่งผ่านผู้รักษาประตูที่พุ่งไป"
+    }
+  ]
+}
