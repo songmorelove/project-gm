@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37672,
+  "date": "2026-09-16",
+  "home": "MAHASARAKHAM CC FC",
+  "away": "Nakhonratchasima Mazda FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ มหาสารคาม ซีซี เอฟซี พบ นครราชสีมา มาสด้า เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 16-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=bp7ktt8yRLQ",
+    "youtubeId": "bp7ktt8yRLQ",
+    "viewedAt": "2026-10-25T08:26+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "home",
+      "scorer": 23,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Ran onto a ball played in behind; the passer is not seen",
+      "assistNoteTh": "วิ่งรับบอลที่ส่งทะลุแนวรับ ไม่เห็นคนส่ง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through on goal, round the keeper",
+      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 60.0,
+        "goal": 68.0,
+        "replay": 86.0
+      },
+      "how": "#23 runs onto a ball in behind the Korat defence, takes it past the keeper who came out and finishes.",
+      "howTh": "#23 วิ่งรับบอลด้านหลังแนวรับโคราช เลี้ยงผ่านผู้รักษาประตูที่ออกมาแล้วจบ"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The last pass is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Late equaliser from inside the box",
+      "patternTh": "ตีเสมอช่วงท้าย ยิงในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 209.0,
+        "goal": 215.8,
+        "replay": 236.0
+      },
+      "how": "In stoppage time Korat get the ball into the Mahasarakham box and #10 finishes past the keeper for the equaliser.",
+      "howTh": "ช่วงทดเวลา โคราชพาบอลเข้ากรอบมหาสารคาม #10 จบผ่านผู้รักษาประตู ตีเสมอได้"
+    }
+  ]
+}

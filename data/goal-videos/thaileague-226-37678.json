@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37678,
+  "date": "2026-09-15",
+  "home": "Chiangmai United",
+  "away": "Khon Kaen United",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ เชียงใหม่ ยูไนเต็ด พบ ขอนแก่น ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 15-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=as2QftpILO0",
+    "youtubeId": "as2QftpILO0",
+    "viewedAt": "2026-10-25T08:24+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Dribble, lay-off, long shot into the top corner",
+      "patternTh": "เลี้ยงแล้วจ่าย ยิงไกลเสียบมุมบน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 74.0,
+        "goal": 77.8,
+        "replay": 95.0
+      },
+      "how": "#7 rides two tackles and lays the ball off; #8 hits it first time from outside the box into the top corner.",
+      "howTh": "#7 เลี้ยงหนีการเข้าสกัดสองจังหวะแล้วจ่ายให้ #8 ยิงทันทีจากนอกกรอบเสียบมุมบน"
+    },
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 88,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The crosser's number cannot be read",
+      "assistNoteTh": "อ่านเบอร์คนเปิดบอลไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, volley",
+      "patternTh": "เปิดบอล วอลเลย์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 120.0,
+        "goal": 128.0,
+        "replay": 142.0
+      },
+      "how": "A cross drops into the Khon Kaen box and #88 volleys it in past the keeper.",
+      "howTh": "ลูกเปิดตกเข้ากรอบขอนแก่น #88 วอลเลย์ผ่านผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 93,
+      "score": "3-0",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Low cross, near-post finish",
+      "patternTh": "เปิดเรียด จบเสาใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 184.0,
+        "goal": 190.0,
+        "replay": 196.0
+      },
+      "how": "#8 drives a low cross into the six-yard box and #93 gets in front of the defenders to turn it in at the near post.",
+      "howTh": "#8 เปิดเรียดเข้าเขต 6 หลา #93 ตัดหน้ากองหลังแล้วดันเข้าที่เสาใกล้"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "away",
+      "scorer": 19,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Shot from inside the box",
+      "patternTh": "ยิงในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 228.0,
+        "goal": 236.0,
+        "replay": 250.0
+      },
+      "how": "#19 gets a shot away inside the Chiang Mai box and it goes in by the post.",
+      "howTh": "#19 ได้จังหวะยิงในกรอบเชียงใหม่ บอลเข้าข้างเสา"
+    }
+  ]
+}

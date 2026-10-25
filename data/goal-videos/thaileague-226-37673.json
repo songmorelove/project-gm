@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37673,
+  "date": "2026-09-16",
+  "home": "Nakhonpathom United",
+  "away": "KANCHANABURI POWER FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] นครปฐม ยูไนเต็ด พบ พลังกาญจน์ เอฟซี | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ti4HZ17LCqA",
+    "youtubeId": "ti4HZ17LCqA",
+    "viewedAt": "2026-10-25T08:29+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Ran onto a ball played in behind; the passer is not seen",
+      "assistNoteTh": "วิ่งรับบอลที่ส่งทะลุแนวรับ ไม่เห็นคนส่ง",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, run in behind, sliding finish",
+      "patternTh": "สวนกลับ วิ่งทะลุแนวรับ สไลด์จบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 142.0,
+        "goal": 150.0,
+        "replay": 157.0
+      },
+      "how": "Kanchanaburi break forward, the ball is played in behind and #14 gets there first to slide it past the keeper.",
+      "howTh": "กาญจนบุรีสวนกลับ บอลถูกส่งทะลุแนวรับ #14 เข้าถึงก่อนแล้วสไลด์ผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "home",
+      "scorer": 4,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The last pass is not clear in a crowded box",
+      "assistNoteTh": "ผู้เล่นหนาแน่นในกรอบ ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Shot in a crowded box",
+      "patternTh": "ยิงในกรอบที่มีผู้เล่นหนาแน่น",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.0,
+        "goal": 196.0,
+        "replay": 209.0
+      },
+      "how": "With bodies in the Kanchanaburi box, defender #4 gets a shot away from inside the area and equalises.",
+      "howTh": "ผู้เล่นอัดกันในกรอบกาญจนบุรี กองหลัง #4 ได้จังหวะยิงในกรอบ ตีเสมอได้"
+    }
+  ]
+}

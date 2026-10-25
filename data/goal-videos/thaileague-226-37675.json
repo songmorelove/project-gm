@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37675,
+  "date": "2026-09-16",
+  "home": "UTTARADIT FC",
+  "away": "Nongbua Pitchaya FC",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ อุตรดิตถ์ เอฟซี พบ หนองบัว พิชญ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 16-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=_wiImH_gT6w",
+    "youtubeId": "_wiImH_gT6w",
+    "viewedAt": "2026-10-25T08:32+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "away",
+      "scorer": 4,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The delivery is not clear; it was won in a crowd at the near post",
+      "assistNoteTh": "ไม่เห็นชัดว่าใครส่ง บอลถูกแย่งกันที่เสาใกล้",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Header in a crowded six-yard box",
+      "patternTh": "โหม่งในเขต 6 หลาที่มีผู้เล่นหนาแน่น",
+      "bodyPart": "head",
+      "clip": {
+        "from": 79.0,
+        "goal": 95.0,
+        "replay": 96.0
+      },
+      "how": "With bodies packed in the Uttaradit box, the ball comes in to the near post and defender #4 heads it in past the keeper.",
+      "howTh": "ผู้เล่นอัดกันในกรอบอุตรดิตถ์ บอลเข้ามาที่เสาใกล้ กองหลัง #4 โหม่งผ่านผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g22",
+      "minute": "22",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Took the ball on and shot himself",
+      "assistNoteTh": "พาบอลแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Shot from distance",
+      "patternTh": "ยิงไกลนอกกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 113.0,
+        "goal": 118.0,
+        "replay": 119.5
+      },
+      "how": "#19 shoots from outside the box and beats the diving keeper.",
+      "howTh": "#19 ยิงจากนอกกรอบผ่านผู้รักษาประตูที่พุ่งไป"
+    },
+    {
+      "id": "g52",
+      "minute": "52",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Beat his man and shot himself",
+      "assistNoteTh": "เลี้ยงผ่านผู้ประกบแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble into the box, shot",
+      "patternTh": "เลี้ยงเข้ากรอบ แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 193.0,
+        "goal": 200.0,
+        "replay": 215.0
+      },
+      "how": "#10 takes on a Nongbua defender, gets into the box and beats the keeper.",
+      "howTh": "#10 เลี้ยงเข้าหากองหลังหนองบัว เข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Lay-off, shot from the edge of the box",
+      "patternTh": "จ่ายสั้น ยิงจากหน้ากรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 229.0,
+        "goal": 237.0,
+        "replay": 250.0
+      },
+      "how": "A minute after the first, #10 plays the ball to #17, who shoots past the keeper to level the match.",
+      "howTh": "หนึ่งนาทีหลังประตูแรก #10 จ่ายให้ #17 ยิงผ่านผู้รักษาประตู ตีเสมอได้"
+    }
+  ]
+}
