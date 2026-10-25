@@ -23,7 +23,7 @@ function Glance({players}:{players:NonNullable<ReturnType<typeof getTeamPlayers>
   <div><span>{t('Players used')}</span><strong>{g.used}<small> / {g.registered}</small></strong><p>{t('played at least one minute this season')}</p></div>
   <div><span>{t('Age by minutes played')}</span><strong>{g.minutesAge??'—'}</strong><p>{t('average age, weighted by minutes')}</p></div>
   <div><span>{t('Foreign players')}</span><strong>{g.foreign}</strong><p>{t('in the registered squad')}</p></div>
-  <div><span>{t('Top scorer')}</span><strong className="sq-name" title={top&&g.topCount<=1?personName(top.name,top.nameTh):undefined}>{!top?'—':g.topCount>1?t('{n} players',{n:g.topCount}):shortName(top,personName(top.name,top.nameTh))}</strong><p>{!top?t('No goals recorded yet.'):g.topCount>1?t('{n} goal each · all competitions',{n:g.topGoals}):t(g.topGoals===1?'{n} goal · all competitions':'{n} goals · all competitions',{n:g.topGoals})}</p></div>
+  <div><span>{t('Top scorer')}</span><strong className="sq-name" title={top&&g.topCount<=1?personName(top.name,top.nameTh):undefined}>{!top?'—':g.topCount>1?t('{n} players',{n:g.topCount}):<>{shortName(top,personName(top.name,top.nameTh))}<small> · {t('{n} goals',{n:g.topGoals})}</small></>}</strong><p>{!top?t('No goals recorded yet.'):g.topCount>1?t('{n} goal each · all competitions',{n:g.topGoals}):t(g.topGoals===1?'{n} goal · all competitions':'{n} goals · all competitions',{n:g.topGoals})}</p></div>
  </section>;
 }
 

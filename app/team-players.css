@@ -258,3 +258,18 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 /* Short laptop screens: the side panel lists the last three matches so nothing is cut off. */
 @media (min-width:761px) and (max-height:700px){.tp-side-recent li:nth-child(n+4){display:none}}
 @media (min-width:761px) and (max-height:640px){.tp-side-recent li:nth-child(n+3){display:none}}
+/* Side panel on short laptop screens (Film's 1280 screen, 25 Oct): all five recent matches, one line each
+   (opponent, home/away · role, score) instead of hiding the older ones; the club name never breaks mid-word. */
+@media (min-width:761px){
+ .tp-side-club{white-space:nowrap}
+ .gm-product-shell .tp-side-recent li{display:grid!important;grid-template-columns:13px minmax(0,1fr) auto;gap:8px!important;padding:4px 0!important}
+ .tp-side-recent li>span{display:flex;align-items:baseline;gap:6px;min-width:0}
+ .gm-product-shell .tp-side-recent li strong{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .gm-product-shell .tp-side-recent li small{flex:0 3 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (min-width:761px) and (max-height:700px){
+ .gm-product-shell .tp-side{gap:8px!important;padding-top:10px!important;padding-bottom:10px!important}
+ .gm-product-shell .tp-side-recent li{padding:2px 0!important}
+ .gm-product-shell .tp-side-facts{padding:4px 0!important}
+ .gm-product-shell .tp-side>.tp-side-body{overflow-y:auto!important;scrollbar-width:thin}
+}

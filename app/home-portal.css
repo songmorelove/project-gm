@@ -130,3 +130,5 @@
 .gm-product-shell.gm-shell .hm-next-none :is(strong,span){color:var(--gm-text)}
 .gm-product-shell.gm-shell .hm-next-none .hm-next-top span{color:var(--gm-muted)}
 .hm-next-none strong{font-size:16px}
+.gm-product-shell.gm-shell a.hm-next:hover .hm-next-cta{background:#fff;color:#B5122F}
+.gm-product-shell.gm-shell a.hm-next:hover .hm-next-cta svg{color:#B5122F}
