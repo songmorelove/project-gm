@@ -78,3 +78,7 @@
 .ta-avail .ta-names{display:flex;flex-wrap:wrap;gap:2px 10px}.ta-avail .ta-names i{font-style:normal;white-space:nowrap}
 /* More rows than fit: the list scrolls, with a fade so it's clear there is more. */
 .ta-swings{-webkit-mask-image:linear-gradient(#000 calc(100% - 16px),transparent);mask-image:linear-gradient(#000 calc(100% - 16px),transparent);padding-bottom:10px}
+.sq-goals{grid-column:1/-1;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.gm-product-shell .gm-public-squad>.sq-goals{grid-column:1/-1;grid-row:2;align-self:stretch;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain}
+/* Squad › Goals: long lists; the two columns scroll together inside the tab, the headers with the breakdown stay on top. */
+.sq-goals .gv-goals{align-items:start}

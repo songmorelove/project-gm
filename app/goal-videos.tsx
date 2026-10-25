@@ -10,6 +10,7 @@ import {createPortal} from 'react-dom';
 import {ChevronLeft,ChevronRight,ExternalLink,FileText,Goal,Play,RotateCcw,X} from 'lucide-react';
 import {goalVideosFor,playerGoalVideos,clipTime,situationCounts,assistState,type ClubGoalVideo,type GoalSituation,type Person} from '@/application/goal-videos';
 import {useI18n} from './i18n';
+import {allMatches} from '@/application/football-store';
 import './goal-videos.css';
 
 const SITUATION:Record<GoalSituation,string>={'open-play':'Open play',corner:'Corner','free-kick':'Free kick',penalty:'Penalty','throw-in':'Throw-in','own-goal':'Own goal'};
@@ -138,10 +139,12 @@ function GoalBreakdown({list}:{list:ClubGoalVideo[]}){
 /** Opposition Report › Goals: how a club scores and concedes, each goal linked to the video and its match report. */
 export function OpponentGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}){
  const {t,locale,teamName,short}=useNames();
- const goals=goalVideosFor(club);
+ // Only clips from the season being viewed (the clip files are per match; 2025/26 has none).
+ const inSeason=new Set(allMatches().map(m=>`${m.date}|${m.home}|${m.away}`));
+ const goals=goalVideosFor(club).filter(g=>inSeason.has(`${g.match.date}|${g.match.home}|${g.match.away}`));
  const dateShort=(d:string)=>new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
  const [watch,setWatch]=useState<string|null>(null);
- if(!goals.length)return <div className="or-empty gv-empty"><h2>{t('No goal videos for this opponent yet')}</h2><p>{t('Goals are linked to the official highlight video one match at a time.')}</p></div>;
+ if(!goals.length)return <div className="or-empty gv-empty"><h2>{t('No goal videos for this club in this season yet')}</h2><p>{t('Goals are linked to the official highlight video one match at a time.')}</p></div>;
  const side=(forClub:boolean)=>{const list=goals.filter(g=>g.forClub===forClub),counts=situationCounts(list);
   return <article className="gv-col">
    <header><h2>{forClub?t('{team} scored · {n}',{team:teamName(club),n:list.length}):t('{team} conceded · {n}',{team:teamName(club),n:list.length})}</h2>

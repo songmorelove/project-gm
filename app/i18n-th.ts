@@ -556,6 +556,7 @@ export const th:Record<string,string>={
  'None in matches with video yet.':'ยังไม่มีในนัดที่มีคลิป',
  'Matches with video: {list}':'นัดที่มีคลิป: {list}',
  'No goal videos for this opponent yet':'ยังไม่มีคลิปประตูของคู่แข่งทีมนี้',
+ 'No goal videos for this club in this season yet':'ยังไม่มีคลิปประตูของทีมนี้ในฤดูกาลนี้',
  'Goals are linked to the official highlight video one match at a time.':'ประตูจะผูกกับคลิปไฮไลต์ทางการทีละนัด',
  'Open play':'จังหวะเล่นปกติ',
  'Corner':'เตะมุม',
