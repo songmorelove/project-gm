@@ -23,9 +23,23 @@ const thai=(s:string|null|undefined)=>Boolean(s&&/[฀-๿]/.test(s));
 let current:Locale='en';
 export const currentLocale=()=>current;
 export const tr=(text:string,vars?:Record<string,string|number>)=>fill(current==='th'?th[text]??text:text,vars);
-export const teamTr=(name:string)=>current==='th'?teamThai(name)??name:name;
-export const personTr=(name:string,nameTh?:string|null)=>current==='th'&&thai(nameTh)?nameTh!:name;
-const fallback:I18n={locale:'en',setLocale:()=>{},t:fill,teamName:n=>n,personName:n=>n};
+/** Club names written in capitals in the official data ("SURIN CITY", "PT SATUN FC") are shown in the same case as
+ *  the rest ("Surin City", "PT Satun FC"); short initialisms stay in capitals. Display only — never a lookup key. */
+const WORDS=new Set(['THE','OF','AND','ET','HI']),INITIALISMS=new Set(['PBRU','RBAC']);
+export function clubCase(name:string){
+ if(!name||/[a-z]/.test(name)||!/[A-Z]{3,}/.test(name))return name;
+ return name.replace(/\s+/g,' ').split(/( |-)/).map((w,i)=>{
+  if(!/^[A-Z]+$/.test(w))return w;
+  if(INITIALISMS.has(w)||(w.length<=3&&!WORDS.has(w)))return w; // FC, PT, CC, PJ, PSU, TSC…
+  if(i>0&&(w==='OF'||w==='AND'))return w.toLowerCase();
+  return w[0]+w.slice(1).toLowerCase();
+ }).join('');
+}
+export const teamTr=(name:string)=>current==='th'?teamThai(name)??clubCase(name):clubCase(name);
+/** Some official line-ups write player names in capitals ("STRELI MAMBA"); shown in normal case. Display only. */
+export const personCase=(name:string)=>name&&/[A-Z]{3,}/.test(name)?name.replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase()):name;
+export const personTr=(name:string,nameTh?:string|null)=>current==='th'&&thai(nameTh)?nameTh!:personCase(name);
+const fallback:I18n={locale:'en',setLocale:()=>{},t:fill,teamName:n=>clubCase(n),personName:n=>personCase(n)};
 const Context=createContext<I18n>(fallback);
 
 export function LocaleProvider({children}:{children:ReactNode}){
@@ -36,8 +50,8 @@ export function LocaleProvider({children}:{children:ReactNode}){
  const value=useMemo<I18n>(()=>({
   locale,setLocale,
   t:(text,vars)=>fill(locale==='th'?th[text]??text:text,vars),
-  teamName:name=>locale==='th'?teamThai(name)??name:name,
-  personName:(name,nameTh)=>locale==='th'&&thai(nameTh)?nameTh!:name,
+  teamName:name=>locale==='th'?teamThai(name)??clubCase(name):clubCase(name),
+  personName:(name,nameTh)=>locale==='th'&&thai(nameTh)?nameTh!:personCase(name),
  }),[locale,setLocale]);
  current=locale;setDisplayLocale(locale);
  return <Context.Provider value={value}><Fragment key={locale}>{children}</Fragment></Context.Provider>;

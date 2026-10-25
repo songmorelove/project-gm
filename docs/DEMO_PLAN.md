@@ -347,6 +347,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 25 Oct (late) — **Ready for Film's page-by-page review.** Club and player names written in capitals in the
+  official data are shown in normal case (`clubCase` / `personCase` in `app/i18n.tsx`, display only; initialisms such
+  as FC, PT, CC, PJ stay in capitals). The match panel shortens very long player names to first + last name. A
+  1280×800 sweep of all 16 pages and sub-tabs in English and Thai: no page errors, no clipped cards, no "undefined" /
+  "NaN", at most 2 "…"-cut names per page.
 - 25 Oct (night) — **1280 small-fix round done (Film: "แก้ไขได้เลย").** An assist not seen in the clip now reads
   "Assist —"; "No assist" only where the goal had none by nature (penalty, own goal, direct free kick, solo run —
   `assistState` in `application/goal-videos.ts`). Official assist counts are hidden as "—" when the competition records

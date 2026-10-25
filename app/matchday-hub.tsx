@@ -225,7 +225,8 @@ function CompactReport({report,game,mode}:{report:MatchReport;game:Game;mode:'ca
  const box=useRef<HTMLDivElement>(null),[cap,setCap]=useState(12);
  useEffect(()=>{const el=box.current;if(!el)return;const m=()=>setCap(Math.max(3,Math.floor(el.clientHeight/20)));m();const ro=new ResizeObserver(m);ro.observe(el);return()=>ro.disconnect();},[tab]);
  const order=(x:number|string)=>{const [a,b]=String(x).split('+');return Number(a)+Number(b??0)/100;};
- const who=(side:'home'|'away',n:number)=>{const p=report.lineups[side].find(x=>x.number===n);return p?personTr(p.name,p.nameTh):`#${n}`;};
+ // The side panel is narrow: very long names show first and last name ("Pedro Henrique Cortes Oliveira Gois" → "Pedro Gois").
+ const who=(side:'home'|'away',n:number)=>{const p=report.lineups[side].find(x=>x.number===n);if(!p)return `#${n}`;const full=personTr(p.name,p.nameTh),w=full.split(/\s+/);return full.length>22&&w.length>2?`${w[0]} ${w[w.length-1]}`:full;};
  const kinds=mode==='calendar'?['goal','penalty_goal','own_goal']:['goal','penalty_goal','own_goal','yellow','second_yellow','red_card'];
  const events=report.eventsAvailable===false?[]:report.events.filter(e=>kinds.includes(e.type)).sort((a,b)=>order(a.minute)-order(b.minute));
  const icon=(t:string)=>t==='yellow'?<i className="md2-yc"/>:t==='second_yellow'?<><i className="md2-yc"/><i className="md2-rc"/></>:t==='red_card'?<i className="md2-rc"/>:'⚽';
