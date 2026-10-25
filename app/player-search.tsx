@@ -115,9 +115,9 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
     <section><p className="psx-lbl">{t('League')}</p><div className="psx-ck">{LEAGUES.map(k=>{const on=f.leagues.includes(k);
      return <button type="button" key={k} aria-pressed={on} onClick={()=>{const next=on?f.leagues.filter(x=>x!==k):[...f.leagues,k].sort();setF(x=>({...x,leagues:next.length?next:[k],team:'all',group:k==='T3'&&on?'all':x.group}));setPage(0)}} title={t(leagueName(k))}>{t('League {n}',{n:k.slice(1)})}</button>})}</div>
      {f.leagues.includes('T3')&&groups.length>0&&<select className="psx-select" aria-label={t('Thai League 3 region')} value={f.group} onChange={e=>{setF(x=>({...x,group:e.target.value,team:'all'}));setPage(0)}}>
-      <option value="all">{t('Thai League 3')}: {t('All regions')}</option>{groups.map(g=><option key={g} value={g}>{t(titleCase(g))}</option>)}</select>}</section>
+      <option value="all">{t('League 3: every region')}</option>{groups.map(g=><option key={g} value={g}>{t(titleCase(g))}</option>)}</select>}</section>
     <section><p className="psx-lbl">{t('Team')}</p><select className="psx-select" aria-label={t('Team')} value={f.team} onChange={e=>set('team',e.target.value)}>
-     <option value="all">{t('All teams in the chosen leagues ({n})',{n:teams.length})}</option>
+     <option value="all">{t('All teams ({n})',{n:teams.length})}</option>
      {LEAGUES.filter(k=>f.leagues.includes(k)).map(k=><optgroup key={k} label={t(leagueName(k))}>{teams.filter(x=>x.league===k).map(x=><option key={x.club} value={x.club}>{teamName(x.club)}</option>)}</optgroup>)}</select></section>
     <Seg label={t('Position')} value={f.position} onChange={v=>set('position',v)} options={[['All',t('All')],['GK','GK'],['DF','DF'],['MF','MF'],['FW','FW']]}/>
     <section><Range label={t('Age')} min={AGE_RANGE[0]} max={AGE_RANGE[1]} lo={f.ageMin} hi={f.ageMax} unit="" onChange={(lo,hi)=>{setF(x=>({...x,ageMin:lo,ageMax:hi}));setPage(0)}}

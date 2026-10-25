@@ -6,7 +6,7 @@
  * store holds Thai League 2 2026/27 (bundled), so server render and tests keep working.
  */
 import t2 from '../data/public/thaileague-226.json';
-import type { PublicDataset, PublicMatch, PublicPlayer, PublicTeam, StandingsRow } from './public-dataset';
+import { withHonestAssists, type PublicDataset, type PublicMatch, type PublicPlayer, type PublicTeam, type StandingsRow } from './public-dataset';
 
 export type CompetitionKind = 'T1' | 'T2' | 'T3' | 'cup';
 export type IndexEntry = {
@@ -15,12 +15,12 @@ export type IndexEntry = {
 };
 export type SeasonData = { seasonLabel: string; competitions: PublicDataset[]; lineups: Record<string, unknown>[]; /** When the published data was built (index.json). */ generatedAt?: string | null };
 
-const bundled = t2 as unknown as PublicDataset;
+const bundled = withHonestAssists(t2 as unknown as PublicDataset);
 let state: SeasonData = { seasonLabel: '2026/27', competitions: [bundled], lineups: [] };
 let version = 0;
 const listeners = new Set<() => void>();
 
-export function setSeasonData(next: SeasonData) { state = next; version++; loadState = 'loaded'; cache.clear(); listeners.forEach(fn => fn()); }
+export function setSeasonData(next: SeasonData) { state = { ...next, competitions: next.competitions.map(withHonestAssists) }; version++; loadState = 'loaded'; cache.clear(); listeners.forEach(fn => fn()); }
 /** 'pending' while only the bundled Thai League 2 file is present (no cups yet): pages that pick the
  *  next match wait, so they never show a league fixture ahead of an earlier cup tie. */
 let loadState: 'pending' | 'loaded' | 'failed' = 'pending';

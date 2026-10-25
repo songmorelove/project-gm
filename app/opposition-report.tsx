@@ -95,7 +95,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  const allResults=useMemo(()=>buildOppositionReport({mainClub,selectedOpponent:opponent??'',matches:availableSeason?catalog.games:[],asOf,recentLimit:catalog.games.length}).recentResults,[mainClub,opponent,availableSeason,catalog.games,asOf]);
  const requestedMatch=route?.matchKey?allResults.find(match=>match.fixtureKey===route.matchKey):null;
  const latest=model.latestResult;
- const competitionName=fixture?(locale==='th'?competitionById(fixture.tournament??0)?.competition?.nameTh:null)??competitionById(fixture.tournament??0)?.competition?.name??season:null;
+ const competitionName=fixture?(competitionById(fixture.tournament??0)?tr(competitionShort(competitionById(fixture.tournament??0)))+' '+season:season):null;
  const lineupMatch=lineupSelection?.opponent===opponent?allResults.find(game=>game.fixtureKey===lineupSelection.key)??latest:latest;
  const lineupGame=lineupMatch?catalog.games.find(game=>game.fixtureKey===lineupMatch.fixtureKey):null;
  const openMatch=(match:TeamMatch)=>{change({panel:'matches',matchKey:match.fixtureKey??null});};

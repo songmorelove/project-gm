@@ -5,6 +5,7 @@
  */
 import {personShard} from './person-shard.mjs';
 import type {PublicStats} from './public-dataset';
+import {competitionById} from './football-store';
 
 export type CareerStats=Pick<PublicStats,'appearances'|'starts'|'minutes'|'goals'|'assists'|'yellowCards'|'redCards'>;
 export type CareerEntry={seasonLabel:string|null;tournament:number;kind:'T1'|'T2'|'T3'|'cup'|null;competition:string|null;competitionTh:string|null;
@@ -17,7 +18,12 @@ const shards=new Map<string,Promise<Record<string,Person>>>();
 export function loadPerson(key:string):Promise<Person|null>{
  const file=personShard(key);
  if(!shards.has(file))shards.set(file,fetch(`/api/public-data?file=${file}`).then(r=>r.ok?r.json():{}).catch(()=>{shards.delete(file);return {}}));
- return shards.get(file)!.then(all=>all[key]??null);
+ return shards.get(file)!.then(all=>all[key]?honestAssists(all[key]):null);
+}
+/** Assist counts only where the competition's official data records assists for most goals (see withHonestAssists);
+ *  elsewhere, including seasons not loaded, they are unknown — a 0 there would mean "not recorded". */
+function honestAssists(p:Person):Person{
+ return {...p,entries:p.entries.map(e=>e.stats&&e.stats.assists!==null&&!competitionById(e.tournament)?.assistCoverage?.complete?{...e,stats:{...e.stats,assists:null}}:e)};
 }
 
 const club=(name:string|null|undefined)=>String(name??'').toUpperCase().replace(/\s+/g,' ').trim();

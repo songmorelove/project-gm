@@ -4,7 +4,7 @@ import {isScoringEvent, matchEventLabel, scoringSide, type MatchReport} from '..
 import {ClubCrest} from './club-crest';
 import {displayLocale} from '../application/display-locale.mjs';
 import {tr,teamTr,personTr} from './i18n';
-import {goalVideosForMatch,videoGoalForEvents} from '../application/goal-videos';
+import {goalVideosForMatch,videoGoalForEvents,assistState} from '../application/goal-videos';
 import {SituationChip,WatchGoal} from './goal-videos';
 
 export function ActualMatchReport({report:r,refreshing=false,onRefresh}:{report:MatchReport;refreshing?:boolean;onRefresh?:()=>void}) {
@@ -26,7 +26,7 @@ export function ActualMatchReport({report:r,refreshing=false,onRefresh}:{report:
      <b>{`${e.minute}′`}</b><div>
       <small>{teamTr(r[scoringSide(e)!])} · {tr(matchEventLabel(e.type))}</small>
       <span>{name(e.side,e.player)}{e.type==='own_goal'?' (OG)':e.type==='penalty_goal'?' (P)':''}</span>
-      {video.get(e)&&<span className="gv-goal-extra"><SituationChip situation={video.get(e)!.situation}/>{video.get(e)!.assist!==null?tr('Assist {name}',{name:name(e.side,video.get(e)!.assist!)}):tr('No assist')}</span>}
+      {video.get(e)&&<span className="gv-goal-extra"><SituationChip situation={video.get(e)!.situation}/>{video.get(e)!.assist!==null?tr('Assist {name}',{name:name(e.side,video.get(e)!.assist!)}):assistState(video.get(e)!)==='none'?tr('No assist'):tr('Assist —')}</span>}
      </div>
      {video.get(e)&&<WatchGoal goal={video.get(e)!} goals={videoGoals}/>}
     </li>)}</ol>

@@ -8,7 +8,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {ChevronLeft,ChevronRight,ExternalLink,FileText,Goal,Play,RotateCcw,X} from 'lucide-react';
-import {goalVideosFor,playerGoalVideos,clipTime,situationCounts,type ClubGoalVideo,type GoalSituation,type Person} from '@/application/goal-videos';
+import {goalVideosFor,playerGoalVideos,clipTime,situationCounts,assistState,type ClubGoalVideo,type GoalSituation,type Person} from '@/application/goal-videos';
 import {useI18n} from './i18n';
 import './goal-videos.css';
 
@@ -118,20 +118,36 @@ export function WatchGoal({goal,goals,club=null,onReport,label=true}:{goal:ClubG
   {open&&<GoalVideoLightbox goals={goals} initialKey={goalKey(goal)} club={club} onClose={()=>setOpen(false)} onReport={onReport}/>}</>;
 }
 
+/** How a set of goals came about, from the readings of the clips: final ball, flank, where the shot was taken, finish.
+ *  Only readings that were seen are counted; "not seen" says how many clips didn't show it. */
+function GoalBreakdown({list}:{list:ClubGoalVideo[]}){
+ const {t}=useI18n();
+ const rows:Array<[string,Array<[string,number]>,number]>=([
+  ['Final ball',(g:ClubGoalVideo)=>g.finalAction?FINAL[g.finalAction]:null],
+  ['Flank',(g:ClubGoalVideo)=>g.flank?FLANK[g.flank]:null],
+  ['Shot from',(g:ClubGoalVideo)=>g.shotZone?ZONE[g.shotZone]:null],
+  ['Finish',(g:ClubGoalVideo)=>g.bodyPart?BODY[g.bodyPart]:null],
+ ] as const).map(([label,read])=>{const m=new Map<string,number>();let unseen=0;for(const g of list){const v=read(g);if(v)m.set(v,(m.get(v)??0)+1);else unseen++}
+  return [label,[...m.entries()].sort((a,b)=>b[1]-a[1]),unseen]});
+ return <dl className="gv-breakdown">{rows.map(([label,counts,unseen])=><div key={label}><dt>{t(label)}</dt><dd>{counts.map(([k,n])=><span key={k}>{t(k)} <b>{n}</b></span>)}{unseen>0&&<span className="gv-unseen" title={t('Not seen in the clip')}>— <b>{unseen}</b></span>}</dd></div>)}</dl>;
+}
+
 /** Opposition Report › Goals: how a club scores and concedes, each goal linked to the video and its match report. */
 export function OpponentGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}){
- const {t,teamName,short}=useNames();
+ const {t,locale,teamName,short}=useNames();
  const goals=goalVideosFor(club);
+ const dateShort=(d:string)=>new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T12:00:00Z'));
  const [watch,setWatch]=useState<string|null>(null);
  if(!goals.length)return <div className="or-empty gv-empty"><h2>{t('No goal videos for this opponent yet')}</h2><p>{t('Goals are linked to the official highlight video one match at a time.')}</p></div>;
  const side=(forClub:boolean)=>{const list=goals.filter(g=>g.forClub===forClub),counts=situationCounts(list);
   return <article className="gv-col">
    <header><h2>{forClub?t('{team} scored · {n}',{team:teamName(club),n:list.length}):t('{team} conceded · {n}',{team:teamName(club),n:list.length})}</h2>
     {list.length>0&&<div className="gv-bar" aria-hidden="true">{counts.map(([s,n])=><i key={s} data-s={s} style={{flexGrow:n}}/>)}</div>}
-    <span className="gv-mix">{counts.map(([s,n])=><span key={s}><SituationChip situation={s}/> {n}</span>)}</span></header>
+    <span className="gv-mix">{counts.map(([s,n])=><span key={s}><SituationChip situation={s}/> {n}</span>)}</span>
+    {list.length>0&&<GoalBreakdown list={list}/>}</header>
    {list.length?<ol>{list.map(g=><li key={goalKey(g)}>
     <b>{g.minute}′</b>
-    <span><strong>{short(g.scorerPerson)}</strong><small>{g.assistPerson?t('Assist {name}',{name:short(g.assistPerson)}):t('No assist')} · {forClub?t('vs {team}',{team:teamName(g.concedingTeam)}):t('by {team}',{team:teamName(g.scoringTeam)})}</small></span>
+    <span><strong>{short(g.scorerPerson)}</strong><small>{g.assistPerson?t('Assist {name}',{name:short(g.assistPerson)}):assistState(g)==='none'?t('No assist'):t('Assist —')} · {dateShort(g.match.date)} · {forClub?t('vs {team}',{team:teamName(g.concedingTeam)}):t('by {team}',{team:teamName(g.scoringTeam)})}</small></span>
     <SituationChip situation={g.situation}/>
     <button type="button" className="gv-watch" onClick={()=>setWatch(goalKey(g))}><Play size={12}/><span>{t('Watch clip')}</span></button>
     <button type="button" className="gv-link" onClick={()=>onReport(g)}><FileText size={13}/><span>{t('Match report')}</span></button>

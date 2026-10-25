@@ -49,7 +49,7 @@ export function playerLeaders(d:PublicDataset,limit=5):PlayerLeaders{
  const all=Object.values(d.squads).flat();
  const n=(v:number|null|undefined)=>v??0;
  const rank=(list:PlayerLeader[],asc=false)=>list.sort((a,b)=>(asc?a.value-b.value:b.value-a.value)||n(a.player.stats.minutes)-n(b.player.stats.minutes)).slice(0,limit);
- const goalsRecorded=all.reduce((t,p)=>t+n(p.stats.goals),0),assistsRecorded=all.reduce((t,p)=>t+n(p.stats.assists),0);
+ const goalsRecorded=d.assistCoverage?.goals??all.reduce((t,p)=>t+n(p.stats.goals),0),assistsRecorded=d.assistCoverage?.recorded??all.reduce((t,p)=>t+n(p.stats.assists),0);
  return {
   goals:rank(all.filter(p=>n(p.stats.goals)>0).map(p=>({player:p,team:names.get(p.teamId)??p.team??'',value:p.stats.goals!,detail:{goals:p.stats.goals!,minutes:p.stats.minutes,apps:p.stats.appearances}}))),
   cleanSheets:rank(all.filter(p=>p.position==='GK'&&n(p.stats.cleanSheets)>0).map(p=>({player:p,team:names.get(p.teamId)??p.team??'',value:p.stats.cleanSheets!,detail:{apps:p.stats.appearances,minutes:p.stats.minutes}}))),

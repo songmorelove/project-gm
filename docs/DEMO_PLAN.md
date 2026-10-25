@@ -347,6 +347,19 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 25 Oct (night) — **1280 small-fix round done (Film: "แก้ไขได้เลย").** An assist not seen in the clip now reads
+  "Assist —"; "No assist" only where the goal had none by nature (penalty, own goal, direct free kick, solo run —
+  `assistState` in `application/goal-videos.ts`). Official assist counts are hidden as "—" when the competition records
+  them for under half its goals (`withHonestAssists` in `public-dataset.ts`, applied by the store; all ten
+  competitions today), and the Squad table drops the Ast column while that's so. "/" opens Home. Home's side column fits
+  1280×800 and 1280×720 (goal list scrolls inside its card). The clip viewer sizes the video so the facts fit under it.
+  One competition name everywhere ("Thai League 2", "FA Cup", "League Cup") instead of the sponsor titles. Shared
+  W/D/L colours. Wider match panel; names wrap in the calendar and League & Stats; Player search hides League,
+  Height and Weight columns up to 1365 px (they stay on the player card). Opposition › Goals shows each goal's date
+  and counts of final ball / flank / shot zone / finish from the clip readings. Squad › Our team: one line per
+  player in Availability, "League goals" vs "All competitions" labelled. Ellipsis-cut names at 1280: Player search
+  29 → ~20 (long Brazilian names), League 7 → 0, Calendar 6 → 1. Left for the redesign: Opposition briefing chart
+  height, "Explore opponent" mode, opponent line-ups as a pitch, mixed-case club names from the source.
 - 25 Oct (evening) — **1280-wide walkthrough (Film's usual screen), findings only, nothing changed yet.** Checked
   every page and sub-tab at 1280×800 (and 1280×720, 1440×900 for comparison). Wrong or blocked: Home's right column
   is cut off with no scroll at 1280×800 (Upcoming fixtures shows 49 of 170 px; at 720 high the goal-video card too);

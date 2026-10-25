@@ -6,7 +6,7 @@
 import {useMemo,useRef,useState} from 'react';
 import {useShrinkRows} from './use-shrink-rows';
 import type {PublicDataset,PublicPlayer,StandingsRow} from '@/application/public-dataset';
-import {competitionKind,standingsGroups} from '@/application/football-store';
+import {competitionKind,competitionShort,standingsGroups} from '@/application/football-store';
 import {archivedMatchReports} from '@/application/match-report';
 import {leagueRules} from '@/application/discipline';
 import {competitionTotals,playerLeaders,teamStats,venueTable,type PlayerLeader,type TeamStats} from '@/application/competition-stats';
@@ -48,7 +48,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  // Player stats tab: a longer list (top 25) in each card, scrolling inside the card.
  const longLeaders=useMemo(()=>competition?playerLeaders(competition,25):null,[competition]);
  const teams=useMemo(()=>competition?teamStats(competition,archivedMatchReports,season):[],[competition,season]);
- const label=(d:PublicDataset)=>{const th=d.competition?.nameTh;return (locale==='th'&&th?th:d.competition?.name)??String(d.tournament);};
+ const label=(d:PublicDataset)=>tr(competitionShort(d));
  const choose=(t:LeagueTab)=>{setTab(t);const u=new URL(location.href);if(t==='table')u.searchParams.delete('stats');else u.searchParams.set('stats',t);history.replaceState(history.state,'',u);};
  return <section className="ls" data-tab={tab} aria-label={tr('League & Stats')}>
   <header className="ls-head">
@@ -105,7 +105,7 @@ function PlayerStats({leaders}:{leaders:ReturnType<typeof playerLeaders>|null}){
   <LeaderCard title={tr('Minutes per goal')} unit={tr('min')} list={leaders.minutesPerGoal} note={tr('At least 2 goals')} line={l=>`${teamTr(l.team)} · ${tr('{g} goals in {m} min',{g:l.detail.goals??0,m:l.detail.minutes??0})}`}/>
   <LeaderCard title={tr('Yellow · red cards')} unit="" list={leaders.cards} value={cards} note={tr('Red first')} line={l=>[teamTr(l.team),l.player.position,l.detail.apps!==null&&l.detail.apps!==undefined?tr('{n} apps',{n:l.detail.apps}):null].filter(Boolean).join(' · ')}/>
  </div>
- {leaders.assists===null?<p className="ls-note"><b>{tr('Assists')}</b> {tr('The official data records {a} assists for {g} goals, so assists are not ranked to avoid a wrong order.',{a:leaders.assistsRecorded,g:leaders.goalsRecorded})}</p>:null}</>;
+ {leaders.assists===null?<p className="ls-note"><b>{tr('Assists')}</b> {tr('The official data records {a} assists for the {g} goals credited to players (own goals aside), so assists are not ranked to avoid a wrong order.',{a:leaders.assistsRecorded,g:leaders.goalsRecorded})}</p>:null}</>;
 }
 
 function TeamHighlights({teams,onMore}:{teams:TeamStats[];onMore:()=>void}){

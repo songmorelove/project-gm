@@ -20,7 +20,7 @@ const model=load('application/opposition-report.ts',name=>{
 });
 const teamOverview=load('application/team-overview.ts',()=>fixtureState);
 const publicDataset=load('application/public-dataset.ts',name=>({default:json(name.replace(/^(\.\.\/)+/,''))}));
-const footballStore=load('application/football-store.ts',name=>({default:json(name.replace(/^(\.\.\/)+/,''))}));
+const footballStore=load('application/football-store.ts',name=>name.endsWith('public-dataset')?publicDataset:({default:json(name.replace(/^(\.\.\/)+/,''))}));
 const teamPlayers=load('application/team-players.ts',name=>name.endsWith('football-store')?footballStore:name.endsWith('public-dataset')?publicDataset:name.endsWith('team-player-observation.mjs')?observations:{default:json(name.replace('../',''))});
 // This suite replays the 25 Sep fixture snapshot, so only the reviewed archive applies.
 const matchReports=load('application/match-report.ts',name=>name.endsWith('-lineups.json')?{default:{}}:({default:json(name.replace('../',''))}));

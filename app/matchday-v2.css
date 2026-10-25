@@ -1,6 +1,6 @@
 /* Match calendar · Match results (owner approved the split and mockups, 19 Oct 2026). Scoped to .md-hub.md2. */
 .gm-product-shell .md-hub.md2,.gm-product-shell .md-canvas .md-hub.md2{display:flex!important;flex-direction:column;gap:8px!important;height:100%;min-height:0;padding:0!important;width:100%;max-width:none!important;margin:0!important;min-width:0!important;align-items:stretch!important}
-.md-hub.md2{--md2-navy:#193047;--md2-win:#16a34a;--md2-draw:#94a3b8;--md2-loss:#dc2626}
+.md-hub.md2{--md2-navy:#193047;--md2-win:var(--gm-success,#1F7A4D);--md2-draw:var(--gm-draw,#6B7785);--md2-loss:var(--gm-loss,#C2410C)}
 .gm-product-shell .md-hub.md2>.md2-head{display:flex!important;flex-wrap:wrap;align-items:center!important;gap:8px 10px!important;padding:0!important;flex:none}
 .gm-product-shell .md-hub.md2>.md2-head h1{font-size:21px!important;margin:0 4px 0 0;white-space:nowrap}
 .md-hub.md2 .md2-head>.md-reset{order:9;margin-left:auto}
@@ -200,3 +200,9 @@
  .gm-product-shell .md-hub.md2 .md2-fixtures>section>button{grid-template-columns:92px minmax(0,1fr) 64px minmax(0,1fr) 56px!important}
  .gm-product-shell .md-hub.md2 .md2-fixtures time{flex-direction:row!important;align-items:baseline;gap:5px;white-space:nowrap;line-height:1.2}
 }
+/* 1280 walkthrough (25 Oct): a wider match panel so names in events and the kicker are not cut, and club names in
+   calendar days and the next-matches list wrap to a second line instead of "…". */
+@media (min-width:1101px){.gm-product-shell .md-hub.md2 .md2-layout{grid-template-columns:minmax(0,1fr) clamp(300px,28vw,380px)}}
+.gm-product-shell .md-hub.md2 .md-day button strong,.gm-product-shell .md-hub.md2 .md2-next b{white-space:normal;text-overflow:clip;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
+.gm-product-shell .md-hub.md2 .md2-fixtures h3:has(.md2-crowd-h){display:flex;justify-content:space-between;align-items:baseline}
+.md2-crowd-h{font-weight:500;font-size:10px;color:var(--md-muted);padding-right:6px}

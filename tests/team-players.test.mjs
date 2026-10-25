@@ -10,7 +10,7 @@ const json=path=>({default:JSON.parse(readFileSync(new URL(path.replace(/^(\.\.\
 const transpile=path=>ts.transpileModule(readFileSync(new URL(path,base),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const dataset={};new Function('require','exports',transpile('application/public-dataset.ts'))(json,dataset);
 const mod={};
-const store={};new Function('require','exports',transpile('application/football-store.ts'))(json,store);
+const store={};new Function('require','exports',transpile('application/football-store.ts'))(path=>path==='./public-dataset'?dataset:json(path),store);
 new Function('require','exports',code)(path=>path==='./public-dataset'?dataset:path==='./football-store'?store:json(path),mod);
 const {getTeamPlayers,filterTeamPlayers}=mod;
 const players=getTeamPlayers('Khon Kaen United');

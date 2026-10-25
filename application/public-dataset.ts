@@ -45,9 +45,30 @@ export type PublicDataset = {
   teams: PublicTeam[]; matches: PublicMatch[]; standings: PublicStanding[];
   topScorers: { providerPersonId: number; name: string | null; nameTh: string | null; goals: number | null }[];
   squads: Record<string, PublicPlayer[]>; checks: { name: string; ok: boolean; detail: string }[];
+  /** Assists the official data records against goals scored, counted before assists are hidden (withHonestAssists). */
+  assistCoverage?: { recorded: number; goals: number; complete: boolean };
 };
 
-export const thaiLeague2 = t2 as unknown as PublicDataset;
+/** Share of goals that must carry an official assist before assist counts are shown. */
+export const ASSIST_COVERAGE_MIN = 0.5;
+/**
+ * The official data records assists for only a small share of goals (T2 2026/27: 20 for 172), so a player's 0 would
+ * read as "no assists" when it means "not recorded". Below ASSIST_COVERAGE_MIN every player's assist count becomes
+ * null (shown as "—"); the recorded and goal totals stay on `assistCoverage` for the note that explains why.
+ */
+export function withHonestAssists(d: PublicDataset): PublicDataset {
+  if (d.assistCoverage) return d;
+  const all = Object.values(d.squads ?? {}).flat();
+  const goals = all.reduce((t, p) => t + (p.stats?.goals ?? 0), 0), recorded = all.reduce((t, p) => t + (p.stats?.assists ?? 0), 0);
+  const complete = goals > 0 && recorded >= goals * ASSIST_COVERAGE_MIN;
+  if (complete) return { ...d, assistCoverage: { recorded, goals, complete } };
+  const squads = Object.fromEntries(Object.entries(d.squads ?? {}).map(([k, list]) => [k, list.map(p => ({
+    ...p, stats: { ...p.stats, assists: null }, ...(p.seasonTotals ? { seasonTotals: { ...p.seasonTotals, assists: null } } : {}),
+  }))]));
+  return { ...d, squads, assistCoverage: { recorded, goals, complete } };
+}
+
+export const thaiLeague2 = withHonestAssists(t2 as unknown as PublicDataset);
 
 export function publicTeamByName(name: string, dataset: PublicDataset = thaiLeague2): PublicTeam | null {
   return dataset.teams.find(t => t.name === name) ?? null;

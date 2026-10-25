@@ -26,6 +26,15 @@ export type GoalVideoNote={id:string;minute:string;team:'home'|'away';scorer:num
 export type GoalVideoMatch={schemaVersion:1;kind:'goal-video-notes';tournament:number;providerMatchId:number;date:string;home:string;away:string;score:string;
  video:{title:string;publisher:string;url:string;youtubeId:string;viewedAt:string};method:string;goals:GoalVideoNote[]};
 
+/** Assist as read from the clip: a shirt number; 'none' when the goal had no assist by its nature (penalty, own goal,
+ *  direct free kick, a solo run); 'unknown' when the pass before the goal can't be seen — shown as "—", never as "no assist". */
+export function assistState(g:Pick<GoalVideoNote,'assist'|'situation'|'finalAction'>):number|'none'|'unknown'{
+ if(g.assist!==null)return g.assist;
+ if(g.situation==='penalty'||g.situation==='own-goal')return 'none';
+ if(g.finalAction==='solo'||g.finalAction==='penalty'||g.finalAction==='direct-free-kick'||g.finalAction==='own-goal')return 'none';
+ return 'unknown';
+}
+
 /** Every goal-video file in data/goal-videos (listed by scripts/goal-videos-index.mjs). */
 const MATCHES:GoalVideoMatch[]=GOAL_VIDEO_FILES as GoalVideoMatch[];
 
