@@ -75,6 +75,7 @@ function fixture(exportName='TemporaryTacticsWorkspace'){
     }};
     if(name==='./coaching-library')return {useUnsavedChanges:dirty=>{state.dirty=dirty;}};
     if(name.endsWith('.css'))return {};
+    if(name==='@/application/football-store')return {competitionById:()=>null,competitionKind:()=>'T2',competitionShort:()=>'Thai League 2'};
     throw Error('Unexpected import: '+name);
   };
   const h=(tag,props,...children)=>({tag:typeof tag==='function'?tag.name:tag,props:props??{},children});

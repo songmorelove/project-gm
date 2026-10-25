@@ -161,7 +161,7 @@ test('late confirmation after provider unmount cannot write history or dispatch 
 function confirmationFixture(options){
   const runtime=hookRuntime(),exports={},focus={count:0,focus(){this.count++;}};
   const ui=Object.fromEntries(['AlertDialog','AlertDialogContent','AlertDialogTitle','AlertDialogDescription','AlertDialogFooter','AlertDialogCancel','AlertDialogAction'].map(name=>[name,name]));
-  const imports=name=>name==='react'?runtime.react:name.endsWith('/alert-dialog')?ui:{};
+  const imports=name=>name==='react'?runtime.react:name.endsWith('/alert-dialog')?ui:name==='./i18n'?{tr:t=>t}:{};
   new Function('require','exports','h','document',compile('app/coaching-confirm.tsx'))(imports,exports,h,{activeElement:focus,fullscreenElement:null});
   return {render:()=>runtime.render(()=>exports.useCoachingConfirm(options)),unmount:()=>runtime.unmount(),focus};
 }

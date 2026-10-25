@@ -126,4 +126,4 @@
 .psx-more{margin-top:2px}
 /* Laptops up to 1365 wide (1280 walkthrough, 25 Oct): height and weight move to the player card so names and teams
    have room; the table keeps the columns that are compared most. */
-@media (max-width:1365px) and (min-width:761px){.psx-c-height,.psx-c-weight,.psx th:nth-child(6),.psx td:nth-child(6),.psx th:nth-child(7),.psx td:nth-child(7){display:none}.psx-c-name{width:34%}.psx-c-club{width:27%}.psx-c-pos{width:44px}}
+@media (max-width:1365px) and (min-width:761px){.psx-c-height,.psx-c-weight,.psx th:nth-child(6),.psx td:nth-child(6),.psx th:nth-child(7),.psx td:nth-child(7){display:none}.psx-c-name{width:34%}.psx-c-club{width:27%}.psx-c-pos{width:56px}}

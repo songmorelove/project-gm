@@ -17,6 +17,7 @@ import {useCoachingConfirm} from './coaching-confirm';
 import {useUnsavedChanges} from './coaching-library';
 import './temporary-tactics.css';
 import {tr,teamTr,personTr} from './i18n';
+import {competitionById,competitionKind,competitionShort} from '@/application/football-store';
 
 type Seed=Extract<ReturnType<typeof buildTemporaryTacticsSeed>,{status:'available'}>;
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -59,6 +60,10 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
   setLoaded({seed,generation});setChoosing(false);
  },[requestScope,choosing,expired,club,season,generation,game?.sourceReference,game?.eventAvailability,catalog.status]);
  const reset=async()=>{if(!await confirmation.confirm(tr('Start again from the latest available match XI? This replaces the experimental Line Up and Board once the XI is ready.')))return;invalidate();setSelection(null);setChoosing(true);catalog.retry();};
+ const kindOf=(id?:number)=>{const d=id?competitionById(id):null;return d?competitionKind(d):null};
+ const latestLeague=results.find(m=>kindOf(m.tournament)!=='cup');
+ const xiChoices=results.slice(0,8).map((m,i)=>({key:m.fixtureKey??'',label:`${fixtureDateLabel(m.date,{day:'numeric',month:'short'})} · ${tr('vs {team}',{team:teamTr(m.home===club?m.away:m.home)})} · ${tr(competitionShort(m.tournament?competitionById(m.tournament):null))} ${m.home===club?m.homeScore:m.awayScore}–${m.home===club?m.awayScore:m.homeScore}${i===0?' · '+tr('latest'):m===latestLeague&&kindOf(results[0]?.tournament)==='cup'?' · '+tr('latest league'):''}`})).filter(c=>c.key);
+ const pick=async(key:string)=>{if(key===game?.fixtureKey)return;if(!await confirmation.confirm(tr('Start again from the XI of this match? This replaces the experimental Line Up and Board once the XI is ready.')))return;invalidate();setSelection(key);setChoosing(true);};
  const renderSeed=useCallback((report:MatchReport,options:{refreshing:boolean})=><PracticeSeedCandidate report={report} club={club} season={season} refreshing={options.refreshing} onReady={ready}/>,[club,season,ready]);
  return <section className="practice-page" aria-label="Temporary Tactics">
   {confirmation.dialog}
@@ -70,14 +75,15 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
      {game?.eventAvailability==='unavailable'?<div role="status"><p>{tr('Match details are temporarily unavailable.')}</p><button onClick={catalog.retry}>{tr('Check again')}</button></div>:game?.sourceReference?<PublishedMatchReport key={generation+':'+game.sourceReference} target={{reference:game.sourceReference,home:game.home,away:game.away,minimumRevision:game.reportRevision}} archive={getArchivedReportByReference(game.sourceReference)} onReport={catalog.acceptReport} renderReport={renderSeed}/>:game?<p role="status">{tr('The XI for this match is not available yet. Choose another dated match above.')}</p>:null}
     </>}
    </section>}
-   {loaded&&<div hidden={choosing}><TemporaryTacticsEditor key={loaded.generation} seed={loaded.seed} opponentXI={opponentXI} onReset={()=>void reset()}/></div>}
+   {loaded&&<div hidden={choosing}><TemporaryTacticsEditor key={loaded.generation} seed={loaded.seed} opponentXI={opponentXI} onReset={()=>void reset()} choices={xiChoices} current={game?.fixtureKey??null} onPick={key=>void pick(key)}/></div>}
   </>}
  </section>;
 }
 
 // Line Up and Tactical Board are separate menu items on the same page (/tactics, /tactics?view=board).
 const viewFromUrl=():'lineup'|'board'=>typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='board'?'board':'lineup';
-export function TemporaryTacticsEditor({seed,onReset,opponentXI=null}:{seed:Seed;onReset:()=>void;opponentXI?:OpponentXI|null}){
+type XiChoice={key:string;label:string};
+export function TemporaryTacticsEditor({seed,onReset,opponentXI=null,choices=[],current=null,onPick}:{seed:Seed;onReset:()=>void;opponentXI?:OpponentXI|null;choices?:XiChoice[];current?:string|null;onPick?:(key:string)=>void}){
  const [tactic,setTactic]=useState<Tactic>(()=>structuredClone(seed.tactic));
  const [phase]=useState<TacticPhase>('formation');
  const [selected,setSelected]=useState<string|null>(null),[tab,setTab]=useState<'lineup'|'board'>(viewFromUrl),[boardOpened,setBoardOpened]=useState(()=>viewFromUrl()==='board'),[boardDirty,setBoardDirty]=useState(false);
@@ -93,7 +99,9 @@ export function TemporaryTacticsEditor({seed,onReset,opponentXI=null}:{seed:Seed
  const edit=(action:PracticeAction)=>{setTactic(current=>editPracticeLineup(current,action,squad.map(player=>player.id),seed.benchLimit));setSelected(null);if(action.type==='formation')setPositions({});};
  const show=(next:'lineup'|'board')=>{if(next==='board')setBoardOpened(true);setTab(next);
   if(typeof history!=='undefined'&&typeof location!=='undefined'){const url=new URL(location.href);if(next==='board')url.searchParams.set('view','board');else url.searchParams.delete('view');history.pushState(null,'',url.pathname+url.search+url.hash);dispatchEvent(new Event('gm-navigation'));}};
- const context=<div className="practice-context"><p><small>{tr('XI from')}</small> {seed.matchLabel}</p><span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>;
+ // Which match the XI comes from (26 Oct): the coach can start from another recent match, e.g. the latest league match
+ // when the latest result was a rotated cup side.
+ const context=<div className="practice-context">{choices.length>1&&onPick?<label className="practice-xi-from"><small>{tr('XI from')}</small><select aria-label={tr('XI from')} value={current??''} onChange={e=>onPick(e.target.value)}>{choices.map(c=><option key={c.key} value={c.key}>{c.label}</option>)}</select></label>:<p><small>{tr('XI from')}</small> {seed.matchLabel}</p>}<span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>;
  return <>
   <header className="practice-heading"><h1 className="practice-title">{tr(tab==='board'?'Tactical Board':'Line Up')}</h1>
    {tab==='lineup'&&<label className="practice-formation"><span>{tr('Formation')}</span><select aria-label={tr('Formation')} value={tactic.phaseFormations[phase]} onChange={e=>edit({type:'formation',formation:e.target.value as FormationName,phase})}>{formationNames.map(f=><option key={f}>{f}</option>)}</select></label>}
