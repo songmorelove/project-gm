@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37722,
+  "date": "2026-10-24",
+  "home": "SONGKHLA FC",
+  "away": "Phrae United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ สงขลา เอฟซี พบ แพร่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=XG6Gm_5plrA",
+    "youtubeId": "XG6Gm_5plrA",
+    "viewedAt": "2026-10-25T09:33+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 5,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Own goal",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Own goal",
+      "patternTh": "ทำเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 128.0,
+        "goal": 138.0,
+        "replay": 144.0
+      },
+      "how": "Just before half-time Songkhla defender #5 turns the ball into his own net to put Phrae ahead.",
+      "howTh": "ก่อนหมดครึ่งแรก กองหลัง #5 ของสงขลาทำบอลเข้าประตูตัวเอง แพร่ขึ้นนำ"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "home",
+      "scorer": 32,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "From a corner; the taker's number cannot be read",
+      "assistNoteTh": "มาจากลูกเตะมุม อ่านเบอร์คนเตะไม่ได้",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Corner, finish in the six-yard box",
+      "patternTh": "เตะมุม จบในเขต 6 หลา",
+      "bodyPart": null,
+      "clip": {
+        "from": 248.0,
+        "goal": 252.0,
+        "replay": 258.0
+      },
+      "how": "Songkhla swing in a corner and #32 gets to it in the six-yard box to equalise.",
+      "howTh": "สงขลาเปิดเตะมุม #32 เข้าถึงบอลในเขต 6 หลา ตีเสมอได้"
+    }
+  ]
+}

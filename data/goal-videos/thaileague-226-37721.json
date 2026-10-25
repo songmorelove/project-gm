@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37721,
+  "date": "2026-10-24",
+  "home": "Nongbua Pitchaya FC",
+  "away": "MAHASARAKHAM CC FC",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ หนองบัว พิชญ เอฟซี พบ มหาสารคาม ซีซี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=MeiDOOZi4ZU",
+    "youtubeId": "MeiDOOZi4ZU",
+    "viewedAt": "2026-10-25T09:31+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The move is shown only from a distance",
+      "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Goal shown from a distance",
+      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
+      "bodyPart": null,
+      "clip": {
+        "from": 38.0,
+        "goal": 46.0
+      },
+      "how": "Nongbua go ahead through defender #19; the highlight shows the move only from a wide angle.",
+      "howTh": "หนองบัวขึ้นนำจากกองหลัง #19 คลิปเห็นแต่ภาพมุมกว้าง"
+    },
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "ลูกจุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": "centre",
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 146.0,
+        "goal": 156.0
+      },
+      "how": "In first-half stoppage time #9 converts a penalty to make it 2-0.",
+      "howTh": "ทดเวลาครึ่งแรก #9 ยิงจุดโทษเข้า เป็น 2-0"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "home",
+      "scorer": 16,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The move is shown only from a distance",
+      "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Goal shown from a distance",
+      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
+      "bodyPart": null,
+      "clip": {
+        "from": 222.0,
+        "goal": 230.0
+      },
+      "how": "#16 adds a third late on; the highlight shows the move only from a wide angle.",
+      "howTh": "#16 ยิงประตูที่สามช่วงท้าย คลิปเห็นแต่ภาพมุมกว้าง"
+    }
+  ]
+}
