@@ -347,6 +347,16 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 25 Oct (evening review, Film) — **Home redesigned.** The next match leads as a navy banner (both crests, kick-off,
+  date, league rank of each side, home/away and venue, the opponent's last five, one button to the opposition
+  report). Below it "Before you pick the team": one row per thing to act on, coloured by level (red = can't play,
+  amber = watch, blue = context): suspensions, one yellow from a ban, late goals conceded, goalkeeper depth, the
+  opponent's latest result with scorers, fixture congestion — each links to its page. Then the latest result
+  (scoreboard, both sides' scorers with minutes, W/D/L) beside the latest goals on video; on the side the league
+  table (five rows around the club, crests, P/GD/Pts, form) and the fixtures after the next match. The "data
+  update" item left Home (the header already shows the official data time; check counts belong to the back office).
+  The page now scrolls on short screens instead of squeezing every card into one screen (Film's 1280 screen cut the
+  side cards off). `app/home-portal.tsx` / `.css`, classes `hm-*`.
 - 25 Oct (evening review, Film) — **Header: site name first, club second; a club picker that's easy to search.**
   The red bar now leads with the "GM" mark and "Project GM · Football department"; the viewed club is a chip beside it
   (crest, name, league · season). The chip opens `app/club-picker.tsx`: one search box for English or Thai names
