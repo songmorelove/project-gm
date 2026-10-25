@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37656,
+  "date": "2026-09-05",
+  "home": "Nakhonpathom United",
+  "away": "Nakhonratchasima Mazda FC",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ นครปฐม ยูไนเต็ด พบ นครราชสีมา มาสด้า เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 5-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=dTUwz1r-l_w",
+    "youtubeId": "dTUwz1r-l_w",
+    "viewedAt": "2026-10-25T07:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 18,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Dribbled into the box himself",
+      "assistNoteTh": "เลี้ยงเข้ากรอบเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble into the box, close-range finish",
+      "patternTh": "เลี้ยงเข้ากรอบ จบระยะใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 49.5,
+        "goal": 54.8,
+        "replay": 63.0
+      },
+      "how": "#18 takes the ball into the Korat box from the right, gets past his man and finishes from close range by the near post.",
+      "howTh": "#18 พาบอลเข้ากรอบโคราชจากทางขวา ผ่านผู้ประกบแล้วจบระยะใกล้ข้างเสาใกล้"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass into his run is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งให้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Run into the box, finish past the keeper",
+      "patternTh": "วิ่งเข้ากรอบ จบผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 124.0,
+        "goal": 131.5,
+        "replay": 139.0
+      },
+      "how": "#10 gets into the Nakhon Pathom box and shoots past the keeper as he slides out.",
+      "howTh": "#10 เข้ากรอบนครปฐมแล้วยิงผ่านผู้รักษาประตูที่สไลด์ออกมา"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 3,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Own goal from a corner",
+      "assistNoteTh": "ทำเข้าประตูตัวเองจากลูกเตะมุม",
+      "situation": "own-goal",
+      "origin": "set-piece",
+      "flank": "right",
+      "finalAction": "own-goal",
+      "shotZone": "six-yard",
+      "pattern": "Own goal from a corner",
+      "patternTh": "ทำเข้าประตูตัวเองจากลูกเตะมุม",
+      "bodyPart": null,
+      "clip": {
+        "from": 158.0,
+        "goal": 164.0,
+        "replay": 173.0
+      },
+      "how": "Korat swing a corner in from the right; in the crowd at the near post Nakhon Pathom #3 turns it into his own net.",
+      "howTh": "โคราชเปิดเตะมุมจากทางขวา ในจังหวะชุลมุนที่เสาใกล้ #3 ของนครปฐมทำบอลเข้าประตูตัวเอง"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "home",
+      "scorer": 22,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Shot from distance",
+      "patternTh": "ยิงไกลนอกกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 240.0,
+        "goal": 245.0,
+        "replay": 255.0
+      },
+      "how": "In stoppage time #22 shoots from outside the box and beats the diving keeper for the equaliser.",
+      "howTh": "ช่วงทดเวลา #22 ยิงจากนอกกรอบผ่านผู้รักษาประตูที่พุ่งไป ตีเสมอได้"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37658,
+  "date": "2026-09-05",
+  "home": "Chiangmai United",
+  "away": "PATTAYA UNITED",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ เชียงใหม่ ยูไนเต็ด พบ พัทยา ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 5-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=PTMMprjWP6s",
+    "youtubeId": "PTMMprjWP6s",
+    "viewedAt": "2026-10-25T07:57+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "away",
+      "scorer": 70,
+      "score": "0-1",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Cross, diving header",
+      "patternTh": "เปิดบอล พุ่งโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 142.0,
+        "goal": 150.0,
+        "replay": 156.0
+      },
+      "how": "#77 crosses from the right and #70 throws himself at it with a diving header at the near post, past the keeper.",
+      "howTh": "#77 เปิดบอลจากทางขวา #70 พุ่งโหม่งที่เสาใกล้ผ่านผู้รักษาประตูเข้าไป"
+    }
+  ]
+}

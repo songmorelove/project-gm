@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37657,
+  "date": "2026-09-05",
+  "home": "CHANTHABURI FC",
+  "away": "Khon Kaen United",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ จันทบุรี เอฟซี พบ ขอนแก่น ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 5-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=fv40Mcoky7E",
+    "youtubeId": "fv40Mcoky7E",
+    "viewedAt": "2026-10-25T07:56+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g45-1",
+      "minute": "45+1",
+      "team": "away",
+      "scorer": 92,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Won the ball himself and ran through",
+      "assistNoteTh": "แย่งบอลได้เองแล้วเลี้ยงเข้าไป",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Ball won, run through, finish past the keeper",
+      "patternTh": "แย่งบอลได้ เลี้ยงหลุด จบผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 126.0,
+        "goal": 133.2,
+        "replay": 146.0
+      },
+      "how": "In first-half stoppage time #92 nicks the ball off a Chanthaburi player around halfway, runs clear at the defence and slots it past the keeper.",
+      "howTh": "ทดเวลาครึ่งแรก #92 แย่งบอลจากผู้เล่นจันทบุรีแถวกลางสนาม เลี้ยงหลุดเข้าไปแล้วสอดผ่านผู้รักษาประตู"
+    }
+  ]
+}

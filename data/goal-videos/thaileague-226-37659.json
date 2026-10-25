@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37659,
+  "date": "2026-09-05",
+  "home": "MAHASARAKHAM CC FC",
+  "away": "SONGKHLA FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ มหาสารคาม ซีซี เอฟซี พบ สงขลา เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 5-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=-WT6L66yrs4",
+    "youtubeId": "-WT6L66yrs4",
+    "viewedAt": "2026-10-25T07:59+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g11",
+      "minute": "11",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Picked up the loose ball after a blocked shot",
+      "assistNoteTh": "ได้บอลที่หลุดออกมาหลังลูกยิงโดนบล็อก",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Loose ball after a block, shot",
+      "patternTh": "บอลหลุดหลังโดนบล็อก ยิงต่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 68.0,
+        "goal": 78.6,
+        "replay": 92.0
+      },
+      "how": "A Mahasarakham shot is blocked in a crowd at the edge of the box; #9 collects the loose ball, holds off a challenge and beats the keeper.",
+      "howTh": "ลูกยิงของมหาสารคามโดนบล็อกหน้ากรอบ #9 เก็บบอลที่หลุดออกมา ฝ่าการเข้าสกัดแล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Scrambled in from a crowd in the six-yard box",
+      "assistNoteTh": "ชุลมุนในเขต 6 หลาแล้วดันเข้า",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Scramble in the six-yard box",
+      "patternTh": "ชุลมุนในเขต 6 หลา",
+      "bodyPart": null,
+      "clip": {
+        "from": 186.0,
+        "goal": 193.5,
+        "replay": 206.0
+      },
+      "how": "Early in the second half the ball drops among a crowd of players in the Mahasarakham six-yard box and #11 forces it in from close range.",
+      "howTh": "ต้นครึ่งหลัง บอลตกกลางกลุ่มผู้เล่นในเขต 6 หลาของมหาสารคาม #11 ดันเข้าในระยะประชิด"
+    }
+  ]
+}
