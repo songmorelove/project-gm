@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37663,
+  "date": "2026-09-13",
+  "home": "MUANG LOEI UNITED",
+  "away": "Chainat Hornbill",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ ชัยนาท ฮอร์นบิล | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 13-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=UuXEiRQ6nI0",
+    "youtubeId": "UuXEiRQ6nI0",
+    "viewedAt": "2026-10-25T08:19+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "home",
+      "scorer": 27,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Carried the ball into the box himself",
+      "assistNoteTh": "พาบอลเข้ากรอบเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Cut in from the right, shot",
+      "patternTh": "ตัดเข้าในจากทางขวา แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 80.0,
+        "goal": 83.8,
+        "replay": 91.0
+      },
+      "how": "#27 carries the ball in from the right, gets into the Chainat box and shoots past the keeper.",
+      "howTh": "#27 พาบอลจากทางขวาเข้ากรอบชัยนาท แล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 25,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Ran at the defence and finished himself",
+      "assistNoteTh": "เลี้ยงเข้าหากองหลังแล้วจบเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run through the middle, finish",
+      "patternTh": "เลี้ยงผ่านกลาง แล้วจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 139.0,
+        "goal": 147.0,
+        "replay": 161.0
+      },
+      "how": "#25 runs at the Chainat defence through the middle, gets into the box and beats the keeper.",
+      "howTh": "#25 เลี้ยงเข้าหากองหลังชัยนาทตรงกลาง เข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "home",
+      "scorer": 41,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "ลูกจุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": "centre",
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 229.0,
+        "goal": 236.0,
+        "replay": 242.0
+      },
+      "how": "#41 scores the stoppage-time penalty, sending the keeper the wrong way.",
+      "howTh": "#41 ยิงจุดโทษช่วงทดเวลาเข้าไป ผู้รักษาประตูพุ่งผิดทาง"
+    }
+  ]
+}

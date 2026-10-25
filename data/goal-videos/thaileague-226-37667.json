@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37667,
+  "date": "2026-09-12",
+  "home": "Khon Kaen United",
+  "away": "MAHASARAKHAM CC FC",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่น ยูไนเต็ด พบ มหาสารคาม ซีซี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 12-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=lvW3j5-4OW4",
+    "youtubeId": "lvW3j5-4OW4",
+    "viewedAt": "2026-10-25T08:14+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g12",
+      "minute": "12",
+      "team": "home",
+      "playerSide": "away",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Own goal from #92's cross",
+      "assistNoteTh": "ทำเข้าประตูตัวเองจากลูกเปิดของ #92",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": "six-yard",
+      "pattern": "Own goal from a cross",
+      "patternTh": "ทำเข้าประตูตัวเองจากลูกเปิด",
+      "bodyPart": null,
+      "clip": {
+        "from": 40.0,
+        "goal": 46.0,
+        "replay": 60.0
+      },
+      "how": "Khon Kaen #92 runs down the wing and crosses low into the six-yard box; Mahasarakham #7, sliding in to stop it, turns it into his own net.",
+      "howTh": "#92 ของขอนแก่นเลี้ยงลงทางริมเส้นแล้วเปิดเรียดเข้าเขต 6 หลา #7 ของมหาสารคามสไลด์เข้าสกัดแต่ทำบอลเข้าประตูตัวเอง"
+    },
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "home",
+      "scorer": 7,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Laid off by a team-mate whose number cannot be read",
+      "assistNoteTh": "เพื่อนร่วมทีมจ่ายให้ แต่อ่านเบอร์ไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Lay-off in the box, shot",
+      "patternTh": "จ่ายสั้นในกรอบ แล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 86.0,
+        "goal": 99.0,
+        "replay": 113.0
+      },
+      "how": "A Khon Kaen forward holds the ball up in the Mahasarakham box and lays it off; #7 shoots past the keeper.",
+      "howTh": "กองหน้าขอนแก่นยืนรับบอลในกรอบมหาสารคามแล้วจ่ายให้ #7 ยิงผ่านผู้รักษาประตู"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 10,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The crosser cannot be seen in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นคนเปิดบอล",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Header from a cross",
+      "patternTh": "โหม่งจากลูกเปิด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 164.0,
+        "goal": 170.0,
+        "replay": 190.0
+      },
+      "how": "A ball is crossed into the Mahasarakham box and #10 rises above his marker to head it into the top corner.",
+      "howTh": "บอลถูกเปิดเข้ากรอบมหาสารคาม #10 ขึ้นโหม่งเหนือผู้ประกบเข้ามุมบนของประตู"
+    }
+  ]
+}

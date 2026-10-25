@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37668,
+  "date": "2026-09-12",
+  "home": "Nakhonratchasima Mazda FC",
+  "away": "Chiangmai United",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ นครราชสีมา มาสด้า เอฟซี พบ เชียงใหม่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 12-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=7vro8yx5_CU",
+    "youtubeId": "7vro8yx5_CU",
+    "viewedAt": "2026-10-25T08:16+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass into his run is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งให้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Run into the box, near-post finish",
+      "patternTh": "วิ่งเข้ากรอบ จบเสาใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 33.0,
+        "goal": 40.0,
+        "replay": 46.0
+      },
+      "how": "#19 runs onto the ball in the middle, carries it into the Korat box and beats the keeper at the near post.",
+      "howTh": "#19 วิ่งรับบอลตรงกลาง พาเข้ากรอบโคราชแล้วยิงผ่านผู้รักษาประตูที่เสาใกล้"
+    },
+    {
+      "id": "g34",
+      "minute": "34",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball was loose in the box; the last pass is not clear",
+      "assistNoteTh": "บอลหลุดในกรอบ ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Finish in a crowded box",
+      "patternTh": "จบในกรอบที่มีผู้เล่นหนาแน่น",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 90.0,
+        "goal": 98.0,
+        "replay": 103.0
+      },
+      "how": "Korat work the ball into a crowded Chiang Mai box and #10 finishes past the keeper from close in.",
+      "howTh": "โคราชพาบอลเข้ากรอบเชียงใหม่ที่มีผู้เล่นหนาแน่น #10 จบผ่านผู้รักษาประตูในระยะใกล้"
+    },
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Shot from the edge of the box",
+      "patternTh": "ยิงจากหน้ากรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 117.0,
+        "goal": 126.0,
+        "replay": 133.0
+      },
+      "how": "#7 shoots from the edge of the box through a crowd of players and it goes in at the near post.",
+      "howTh": "#7 ยิงจากหน้ากรอบผ่านกลุ่มผู้เล่น บอลเข้าเสาใกล้"
+    }
+  ]
+}

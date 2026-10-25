@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37662,
+  "date": "2026-09-13",
+  "home": "Kasetsart FC",
+  "away": "UTTARADIT FC",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ เกษตรศาสตร์ เอฟซี พบ อุตรดิตถ์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 13-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=D9b6qnxfRG8",
+    "youtubeId": "D9b6qnxfRG8",
+    "viewedAt": "2026-10-25T08:17+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 47,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Own goal after a ball into a crowded box",
+      "assistNoteTh": "ทำเข้าประตูตัวเองหลังบอลเข้ามาในกรอบที่มีผู้เล่นหนาแน่น",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": "six-yard",
+      "pattern": "Own goal in a crowded six-yard box",
+      "patternTh": "ทำเข้าประตูตัวเองในเขต 6 หลา",
+      "bodyPart": null,
+      "clip": {
+        "from": 121.0,
+        "goal": 128.8,
+        "replay": 140.0
+      },
+      "how": "With players packed in the Kasetsart box, the ball comes in and Kasetsart #47 turns it into his own net in the six-yard area.",
+      "howTh": "ผู้เล่นอัดกันในกรอบเกษตรศาสตร์ บอลถูกส่งเข้ามา #47 ของเกษตรศาสตร์ทำบอลเข้าประตูตัวเองในเขต 6 หลา"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "away",
+      "scorer": 17,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The final pass is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Run down the left, close-range finish",
+      "patternTh": "บุกทางซ้าย จบระยะใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 206.0,
+        "goal": 216.0,
+        "replay": 229.0
+      },
+      "how": "Uttaradit break down the left touchline and get the ball into the six-yard box, where #17 finishes at the near post.",
+      "howTh": "อุตรดิตถ์บุกเลียบเส้นข้างทางซ้ายแล้วส่งบอลเข้าเขต 6 หลา #17 จบที่เสาใกล้"
+    }
+  ]
+}
