@@ -5,7 +5,7 @@ import {seasonData,leagueOf,competitionShort} from '../application/football-stor
 import {TeamPlayers} from './team-players';
 import {TeamAnalysisView} from './team-analysis-view';
 import {PublicContextUnavailable,usePublicFootballContext} from './public-football-context';
-import {OpponentGoals} from './goal-videos';
+import {GoalAnalysis} from './goal-analysis';
 import type {ClubGoalVideo} from '@/application/goal-videos';
 import {seasonGames} from './use-fixture-catalog';
 import './team-overview.css';
@@ -50,7 +50,7 @@ const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeigh
  const leagueName=league?t(competitionShort(league)):null;
  return <section ref={page} className="gm-public-squad" data-flow={height===undefined?'page':'fit'} style={height?{height}:undefined} aria-label={`${club} squad`}>
   <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p>{players&&<nav className="sq-tabs" aria-label={t('Squad sections')}><button type="button" aria-pressed={tab==='players'} onClick={()=>choose('players')}>{t('Players')}</button><button type="button" aria-pressed={tab==='analysis'} onClick={()=>choose('analysis')}>{t('Our team')}</button><button type="button" aria-pressed={tab==='goals'} onClick={()=>choose('goals')}>{t('Goals')}</button></nav>}</header>
-  {players&&tab==='goals'?<div className="sq-goals"><OpponentGoals key={club} club={club} onReport={openReport}/></div>:players&&tab==='analysis'?<TeamAnalysisView club={club} season={season} players={players}/>:<>{players&&<Glance players={players}/>}
+  {players&&tab==='goals'?<div className="sq-goals"><GoalAnalysis key={club+':'+season} club={club} onReport={openReport}/></div>:players&&tab==='analysis'?<TeamAnalysisView club={club} season={season} players={players}/>:<>{players&&<Glance players={players}/>}
   {players?<TeamPlayers key={club+':'+season} players={players} club={club} paged={false} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}</>}
  </section>;
 }

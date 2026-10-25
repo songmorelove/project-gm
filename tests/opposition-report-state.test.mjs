@@ -84,6 +84,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('opposition-route'))return route;
     if(name.endsWith('use-shrink-rows'))return {useShrinkRows:()=>{},useFitCount:()=>null};
     if(name.endsWith('goal-videos'))return {OpponentGoals:'OpponentGoals'};
+    if(name.endsWith('goal-analysis'))return {GoalAnalysis:'GoalAnalysis'};
     if(name.endsWith('team-players'))return name.startsWith('../application')?teamPlayers:{TeamPlayers:'TeamPlayers'};
     if(name.endsWith('match-report'))return name.endsWith('published-match-report')?{PublishedMatchReport:'PublishedMatchReport'}:matchReports;
     if(name.endsWith('team-overview'))return teamOverview;

@@ -13,12 +13,12 @@ import {useI18n} from './i18n';
 import {allMatches} from '@/application/football-store';
 import './goal-videos.css';
 
-const SITUATION:Record<GoalSituation,string>={'open-play':'Open play',corner:'Corner','free-kick':'Free kick',penalty:'Penalty','throw-in':'Throw-in','own-goal':'Own goal'};
-const BODY={foot:'Foot',head:'Header',other:'Other'} as const;
-const ORIGIN={'high-regain':'Won high','counter':'Counter-attack','build-up':'Build-up from the back','long-ball':'Long ball','set-piece':'Set piece','kick-off':'From the kick-off'} as const;
-const FLANK={left:'Left',centre:'Centre',right:'Right'} as const;
-const FINAL={'cross':'Cross','cut-back':'Cut-back','through-ball':'Through ball','short-pass':'Short pass','solo':'Solo run','long-shot':'Long shot','rebound':'Rebound','scramble':'Scramble','set-piece-delivery':'Set-piece delivery','direct-free-kick':'Direct free kick','penalty':'Penalty','own-goal':'Own goal'} as const;
-const ZONE={'six-yard':'Six-yard box','box':'In the box','outside':'Outside the box'} as const;
+export const SITUATION:Record<GoalSituation,string>={'open-play':'Open play',corner:'Corner','free-kick':'Free kick',penalty:'Penalty','throw-in':'Throw-in','own-goal':'Own goal'};
+export const BODY={foot:'Foot',head:'Header',other:'Other'} as const;
+export const ORIGIN={'high-regain':'Won high','counter':'Counter-attack','build-up':'Build-up from the back','long-ball':'Long ball','set-piece':'Set piece','kick-off':'From the kick-off'} as const;
+export const FLANK={left:'Left',centre:'Centre',right:'Right'} as const;
+export const FINAL={'cross':'Cross','cut-back':'Cut-back','through-ball':'Through ball','short-pass':'Short pass','solo':'Solo run','long-shot':'Long shot','rebound':'Rebound','scramble':'Scramble','set-piece-delivery':'Set-piece delivery','direct-free-kick':'Direct free kick','penalty':'Penalty','own-goal':'Own goal'} as const;
+export const ZONE={'six-yard':'Six-yard box','box':'In the box','outside':'Outside the box'} as const;
 export const goalKey=(g:ClubGoalVideo)=>g.match.providerMatchId+':'+g.id;
 
 /** YouTube player in an iframe, moved with postMessage commands (no API script needed). */

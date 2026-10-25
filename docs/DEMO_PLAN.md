@@ -347,6 +347,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (00:15, Film: "design it better") — **Goals redesigned as an analysis view** (`app/goal-analysis.tsx`, used by
+  Squad › Goals and Opposition › Goals; the old two-column list `OpponentGoals` is no longer used). Scored / Conceded
+  switch; three pictures from the clip readings — a half pitch (which flank the attack came down; six-yard box / box /
+  outside where the shot was taken), how the goals came (situation bar, final-ball bars, finish) and when (each goal a
+  dot on a 0–90′ line, plus 15-minute bars). Clicking a lane, zone or bar filters the goal list; a dot or row opens the
+  clip. Goals are grouped by match (date, opponent, home/away, result). "Not seen in the clip" is counted, never
+  guessed. For conceded goals the pitch is seen from the attacking side (their left = our right).
 - 25 Oct (23:45, Film) — **Squad › Goals tab** (`?squadTab=goals`): our goals scored and conceded in matches with video, with the same clip readings as Opposition › Goals (situation, final ball, flank, shot zone, finish), each goal opening its clip or its match report. Goal lists now keep to the season being viewed (2025/26 shows "no clips this season" instead of 2026/27 clips), here and in Opposition › Goals.
 - 25 Oct (23:30) — **Squad › Our team on Film's screen.** Players missing from the last matchday squad are one row (the match named: date, opponent, competition) instead of six near-identical rows; "Conceded after 75′" says it counts all competitions; the late-goals card is "Goals after 75′, match by match" (it lists every match with a late goal, not only changed results) and scrolls with a fade instead of hiding rows; the "not in the official data" banner left this coach screen.
 - 25 Oct (21:30) — **Squad on Film's real screen (≈1280×590 visible).** The side panel shows all five recent matches on one line each (it hid the older ones on short screens); the club name no longer breaks mid-word; the header's top scorer shows his goals. Home: the banner button stays readable on hover (was white on white).
