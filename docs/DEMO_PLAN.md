@@ -347,6 +347,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (05:00, Film: "could be better") — **Match calendar.** A month line for the club (matches, W-D-L, goals, still to play, matches with two days of rest or less). Club match cells: crest with the result chip and score ours-first (or kick-off time), the opponent on up to two lines without breaking words, home/away, cup tag in red, and days of rest before the match (amber at two days or less). The next-matches list in the side panel also shows rest days. Other clubs' league matches stay as a faint count.
 - 26 Oct (04:30, Film: flank and final-ball readings looked wrong for Muangthong) — **All 9 Muangthong goals on video
   re-watched.** Flank now means the side the attack came down (where the final ball came from), as the attacking team's
   own left/right — written into `application/goal-videos.ts`. Fixed: 19 Sep #45 Streli — the attack came down the right
