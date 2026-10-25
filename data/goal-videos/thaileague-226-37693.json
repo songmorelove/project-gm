@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37693,
+  "date": "2026-10-10",
+  "home": "MUANG LOEI UNITED",
+  "away": "PATTAYA UNITED",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ พัทยา ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 9-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=oeU_thF0DCA",
+    "youtubeId": "oeU_thF0DCA",
+    "viewedAt": "2026-10-25T08:57+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the shot is not clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Shot from inside the box",
+      "patternTh": "ยิงในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 76.0,
+        "goal": 80.8,
+        "replay": 98.0
+      },
+      "how": "Pattaya attack the Muang Loei box and #14 shoots past the keeper from inside the area.",
+      "howTh": "พัทยาบุกเข้ากรอบเมืองเลย #14 ยิงผ่านผู้รักษาประตูจากในกรอบ"
+    },
+    {
+      "id": "g58",
+      "minute": "58",
+      "team": "home",
+      "scorer": 4,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "A team-mate headed the ball down to him; that player's number cannot be read",
+      "assistNoteTh": "เพื่อนร่วมทีมโหม่งบอลลงมาให้ อ่านเบอร์ไม่ได้",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Header down, acrobatic volley",
+      "patternTh": "โหม่งลงมา แล้ววอลเลย์กลับหลัง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 126.0,
+        "goal": 134.5,
+        "replay": 146.0
+      },
+      "how": "A high ball is headed down in the Pattaya box and defender #4 hooks an acrobatic volley over the keeper.",
+      "howTh": "บอลโด่งถูกโหม่งลงมาในกรอบพัทยา กองหลัง #4 วอลเลย์กลับหลังข้ามผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "away",
+      "scorer": 70,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Direct free kick",
+      "assistNoteTh": "ฟรีคิกยิงตรง",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick",
+      "patternTh": "ฟรีคิกยิงตรง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 196.0,
+        "goal": 200.5,
+        "replay": 212.0
+      },
+      "how": "#70 scores directly from a free kick outside the box, past the Muang Loei wall and the diving keeper.",
+      "howTh": "#70 ยิงฟรีคิกนอกกรอบเข้าประตูตรง ผ่านกำแพงเมืองเลยและผู้รักษาประตูที่พุ่งไป"
+    },
+    {
+      "id": "g90-7",
+      "minute": "90+7",
+      "team": "home",
+      "scorer": 97,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "#7's cross was headed on in the box before the finish",
+      "assistNoteTh": "ลูกเปิดของ #7 ถูกโหม่งต่อในกรอบก่อนจบ",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Cross, knock-on, acrobatic finish",
+      "patternTh": "เปิดบอล โหม่งต่อ จบด้วยลูกกลับหลัง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 228.0,
+        "goal": 234.5,
+        "replay": 250.0
+      },
+      "how": "In the last minute of stoppage time #7 crosses into a crowded Pattaya box, the ball is headed on and #97 finishes with an acrobatic kick for the equaliser.",
+      "howTh": "นาทีสุดท้ายของทดเวลา #7 เปิดเข้ากรอบพัทยาที่มีผู้เล่นหนาแน่น บอลถูกโหม่งต่อ #97 จบด้วยลูกกลับหลัง ตีเสมอได้"
+    }
+  ]
+}
