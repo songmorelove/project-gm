@@ -99,3 +99,13 @@
 @media (max-width:1366px){.ga-tags small{display:none}}
 @media (max-width:760px){.ga-match>header{flex-wrap:wrap;row-gap:4px}.ga-report span,.gm-product-shell .ga-report{font-size:0;gap:0;padding:0 7px}.gm-product-shell .ga-report svg{width:15px;height:15px}.ga-match>header strong{flex:1 1 auto;min-width:0}}
 .ga-l{fill:#334155}
+/* Side of attack (26 Oct). */
+.ga-headline{margin:-2px 0 0;font-size:13px;color:var(--gm-text)}.ga-headline b{font-size:15px;color:#B5122F;margin-right:4px}.ga-headline span{color:var(--gm-muted)}
+.ga-headline.ga-muted{color:var(--gm-muted)}
+.ga-pitch svg{max-height:230px}
+.ga-n[data-light],.ga-l[data-light]{fill:#fff}
+.ga-sub{font-size:9px!important;opacity:.85}
+.ga-arrow{fill:none;stroke:#B5122F;stroke-width:1.6;opacity:.55}
+.ga-arrow[data-dim]{opacity:.1}
+.ga-tags .ga-flank{background:#fdecef!important;color:#9f1239!important;font-weight:700}
+.ga-tags .ga-flank[data-none]{background:#f1f5f9!important;color:#94a3b8!important;font-weight:500}

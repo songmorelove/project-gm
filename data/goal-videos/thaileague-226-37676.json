@@ -52,7 +52,7 @@
       "assistNoteTh": "เลี้ยงผ่านผู้ประกบแล้วเข้าไปคนเดียว",
       "situation": "open-play",
       "origin": null,
-      "flank": "centre",
+      "flank": "left",
       "finalAction": "solo",
       "shotZone": "box",
       "pattern": "Dribble past a defender, low finish",
@@ -63,8 +63,8 @@
         "goal": 229.6,
         "replay": 238.0
       },
-      "how": "Substitute #11 takes on Muangthong #19, gets past him, carries it into the box and drills it low past the keeper.",
-      "howTh": "ตัวสำรอง #11 เลี้ยงเข้าหา #19 ของเมืองทองจนผ่านไปได้ พาบอลเข้ากรอบแล้วยิงเรียดผ่านผู้รักษาประตู"
+      "how": "Substitute #11 picks the ball up in midfield, carries it down the left side, gets past Muangthong #19 and drills it low past the keeper from the left of the box.",
+      "howTh": "ตัวสำรอง #11 รับบอลกลางสนาม พาบอลมาทางซ้าย ผ่าน #19 ของเมืองทอง แล้วยิงต่ำผ่านผู้รักษาประตูจากทางซ้ายของกรอบ"
     },
     {
       "id": "g90-5",

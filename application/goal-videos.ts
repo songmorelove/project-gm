@@ -18,7 +18,7 @@ export type GoalVideoNote={id:string;minute:string;team:'home'|'away';scorer:num
  assist:number|null;assistNote:string|null;assistNoteTh:string|null;
  /** null: the clip starts after the restart, so how the move began is not seen. */
  situation:GoalSituation|null;
- /** null: the clip starts after the move began. Flank is the attacking team's own left / centre / right. */
+ /** null: the clip starts after the move began. Flank is the side the attack came down (where the final ball came from), as the attacking team's own left / centre / right — for goals against a club that is the defending side's opposite side. */
  origin:GoalOrigin|null;flank:'left'|'centre'|'right'|null;finalAction:GoalFinalAction|null;shotZone:'six-yard'|'box'|'outside'|null;
  pattern:string;patternTh:string;bodyPart:'foot'|'head'|'other'|null;
  /** Seconds into the video: the live move starts, the ball goes in (clearest view), the broadcast replay starts. */

@@ -52,7 +52,7 @@
       "assistNoteTh": "บอลหลุดในกรอบหลังจังหวะเปิดของ #18",
       "situation": "open-play",
       "origin": null,
-      "flank": null,
+      "flank": "centre",
       "finalAction": "scramble",
       "shotZone": "box",
       "pattern": "Loose ball in the box",

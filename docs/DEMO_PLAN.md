@@ -347,6 +347,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 26 Oct (04:30, Film: flank and final-ball readings looked wrong for Muangthong) — **All 9 Muangthong goals on video
+  re-watched.** Flank now means the side the attack came down (where the final ball came from), as the attacking team's
+  own left/right — written into `application/goal-videos.ts`. Fixed: 19 Sep #45 Streli — the attack came down the right
+  and the ball was sent in from the right (was "left", "through ball"; now right, cross); 15 Sep Satun #11 — carried down
+  the left (was centre); 12 Sep #6 — centre (was not set). Checked and kept: the other six, including Phrae's 45+1′
+  throw-in, which is Phrae's left = Muangthong's right. **Goals view shows the side clearly:** "Which side they attack"
+  with the top side in words ("Centre 2 of 3"), lanes with up-arrows and one arrow per goal from the side it came down to
+  where it was finished; for goals conceded the lanes read "our right (their left)". Each goal row starts with its side.
+  Other clubs' flank readings were made before this definition and should get the same re-check.
 - 26 Oct (03:45, Film: "go ahead") — **Remaining pages checked at 1280×590 (Calendar, Match results, League & Stats, Player search).** Fixed: "Result pending" showed in English and broke over two lines in the results list; the home/away form in the match panel now says it is league form; Player search's position pills were cut ("DF ."). Line Up: the header picks which match the XI comes from (latest, or "latest league" when the latest was a cup tie — useful when the cup side was rotated), scores shown ours–theirs; the replace-practice dialog is translated.
 - 26 Oct (03:20, Film: "could be better") — **Opposition › Matches redesigned.** A season strip (played, W-D-L, goals, home and away records, clean sheets, failed to score — all competitions), filter chips (All / League / Cups / Home / Away with counts) that also recount the strip, and one row per match: date with competition (cups in red), home/away, opponent, result chip and score, their scorers with minutes, who scored against them, red cards — from the official events; the whole row opens the match report.
 - 26 Oct (02:40, Film: "make them look the same") — **Squad › Players and Opposition › Players aligned.** Both show the

@@ -27,19 +27,19 @@
       "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
-      "flank": "left",
-      "finalAction": "through-ball",
+      "flank": "right",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Through ball, run into the box",
-      "patternTh": "บอลทะลุช่อง วิ่งเข้ากรอบ",
+      "pattern": "Ball in from the right, finished on the left of the box",
+      "patternTh": "บอลจากทางขวาเข้ากรอบ จบทางซ้ายของกรอบ",
       "bodyPart": "foot",
       "clip": {
         "from": 84.0,
         "goal": 94.5,
         "replay": 106.0
       },
-      "how": "#11 slides the ball into space for #45, who runs onto it, carries it into the box on the left and finishes low past the keeper.",
-      "howTh": "#11 ส่งบอลทะลุช่องให้ #45 วิ่งรับ พาบอลเข้ากรอบทางซ้ายแล้วยิงเรียดผ่านผู้รักษาประตู"
+      "how": "The attack comes down the right: #11 carries it along the far touchline and sends the ball in from the right; #45 runs onto it on the left of the box and finishes low past the keeper.",
+      "howTh": "บุกมาทางขวา: #11 พาบอลเลียบเส้นข้างฝั่งไกลแล้วเปิดบอลจากทางขวาเข้ากรอบ #45 วิ่งเข้ารับทางซ้ายของกรอบ ยิงต่ำผ่านผู้รักษาประตู"
     }
   ]
 }

@@ -58,12 +58,24 @@ export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVi
  // Goals grouped by match, newest first.
  const byMatch=[...shown.reduce((m,g)=>m.set(g.match.providerMatchId,[...(m.get(g.match.providerMatchId)??[]),g]),new Map<number,ClubGoalVideo[]>()).values()];
 
- const Lane=({k,x,w}:{k:'left'|'centre'|'right';x:number;w:number})=><g className="ga-hit" data-on={on('flank',k)||undefined} onClick={()=>toggle('flank',k)} role="button" aria-label={`${t(FLANK[k])}: ${flank.get(k)}`}>
-  <rect x={x} y={128} width={w} height={68} rx={4} fill="#B5122F" fillOpacity={shade(flank.get(k),maxLane)}/>
-  <text x={x+w/2} y={160} className="ga-n">{flank.get(k)}</text><text x={x+w/2} y={180} className="ga-l">{t(FLANK[k])}</text></g>;
- const Zone=({k,x,y,w,h,ly}:{k:'six-yard'|'box'|'outside';x:number;y:number;w:number;h:number;ly:number})=><g className="ga-hit" data-on={on('shotZone',k)||undefined} onClick={()=>toggle('shotZone',k)} role="button" aria-label={`${t(ZONE[k])}: ${zone.get(k)}`}>
-  <rect x={x} y={y} width={w} height={h} fill="#193047" fillOpacity={shade(zone.get(k),maxZone)}/>
-  <circle cx={x+w-14} cy={ly-4} r={10} className="ga-badge"/><text x={x+w-14} y={ly} className="ga-badge-n">{zone.get(k)}</text></g>;
+ // Side of attack (26 Oct, Film: "show which side a team likes to attack"): the pitch is drawn with the goal at the
+ // top and the attack going up, so the attacking team's left is on the left. For goals conceded the lanes are also
+ // named from our side (their left = our right), the way a coach reads his own defence.
+ const sideName=(k:'left'|'centre'|'right')=>side==='for'?t(FLANK[k]):k==='centre'?t('Centre'):t(k==='left'?'Our right':'Our left');
+ const sideSub=(k:'left'|'centre'|'right')=>side==='for'||k==='centre'?null:t(k==='left'?'their left':'their right');
+ const seenFlank=flank.items.reduce((n,[,v])=>n+v,0),topFlank=flank.items[0];
+ const LANE_X={left:6,centre:90,right:174} as const,LANE_C={left:46,centre:130,right:214} as const,ZONE_Y={'six-yard':18,'box':56,'outside':104} as const;
+ const Lane=({k}:{k:'left'|'centre'|'right'})=>{const n=flank.get(k),x=LANE_X[k];return <g className="ga-hit" data-on={on('flank',k)||undefined} onClick={()=>toggle('flank',k)} role="button" aria-label={`${sideName(k)}: ${n}`}>
+  <rect x={x} y={140} width={80} height={86} rx={6} fill="#B5122F" fillOpacity={shade(n,maxLane)}/>
+  <path d={`M${x+40} 172 l-7 9 h4.5 v12 h5 v-12 h4.5 z`} fill={n?'#fff':'#94a3b8'} opacity={n?0.9:0.5}/>
+  <text x={x+40} y={165} className="ga-n" data-light={n>0&&shade(n,maxLane)>0.5||undefined}>{n}</text>
+  <text x={x+40} y={207} className="ga-l" data-light={n>0&&shade(n,maxLane)>0.5||undefined}>{sideName(k)}</text>
+  {sideSub(k)&&<text x={x+40} y={219} className="ga-l ga-sub" data-light={n>0&&shade(n,maxLane)>0.5||undefined}>{sideSub(k)}</text>}</g>};
+ const Zone=({k,x,y,w,h,bx,by}:{k:'six-yard'|'box'|'outside';x:number;y:number;w:number;h:number;bx:number;by:number})=><g className="ga-hit" data-on={on('shotZone',k)||undefined} onClick={()=>toggle('shotZone',k)} role="button" aria-label={`${t(ZONE[k])}: ${zone.get(k)}`}>
+  <rect x={x} y={y} width={w} height={h} fill="#193047" fillOpacity={shade(zone.get(k),maxZone)*0.75}/>
+  <circle cx={bx} cy={by} r={10} className="ga-badge"/><text x={bx} y={by+4} className="ga-badge-n">{zone.get(k)}</text></g>;
+ // One faint arrow per goal: from the side it came down to where it was finished.
+ const arrows=list.filter(g=>g.flank&&g.shotZone).map((g,i)=>{const x0=LANE_C[g.flank!],x1=130+((i%5)-2)*9+(g.flank==='left'?-14:g.flank==='right'?14:0),y1=ZONE_Y[g.shotZone!];return {k:goalKey(g),d:`M${x0} 168 Q${(x0+x1)/2} ${(168+y1)/2+18} ${x1} ${y1}`,dim:!!filter&&String(g[filter.dim])!==filter.value}});
 
  return <section className="ga" aria-label={t('Goals')}>
   <header className="ga-bar">
@@ -77,18 +89,19 @@ export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVi
 
   <div className="ga-viz">
    <article className="ga-card ga-pitch">
-    <h3>{t('Where the attack came from')}</h3>
-    <svg viewBox="0 0 260 200" role="img" aria-label={t('Where the attack came from')}>
-     <rect x="2" y="2" width="256" height="196" rx="6" className="ga-turf"/>
-     <Zone k="outside" x={4} y={4} w={252} h={120} ly={110}/>
-     <Zone k="box" x={44} y={4} w={172} h={78} ly={70}/>
-     <Zone k="six-yard" x={92} y={4} w={76} h={28} ly={24}/>
-     <path d="M44 4V82H216V4M92 4V32H168V4M106 82a26 18 0 0 0 48 0" className="ga-line"/><rect x="112" y="0" width="36" height="4" className="ga-goal"/>
-     <line x1="4" y1="124" x2="256" y2="124" className="ga-line ga-dash"/>
-     <Lane k="left" x={6} w={80}/><Lane k="centre" x={90} w={80}/><Lane k="right" x={174} w={80}/>
+    <h3>{side==='for'?t('Which side they attack'):t('Which side they were attacked')}</h3>
+    {seenFlank>0&&topFlank?<p className="ga-headline"><b>{sideName(topFlank[0])}</b> {t('{n} of {t} goals',{n:topFlank[1],t:seenFlank})}{flank.items.length>1&&flank.items[1][1]===topFlank[1]?<span> · {t('tied with')} {sideName(flank.items[1][0])}</span>:null}</p>:<p className="ga-headline ga-muted">{t('Not seen in the clip')}</p>}
+    <svg viewBox="0 0 260 232" role="img" aria-label={t('Which side they attack')}>
+     <rect x="2" y="2" width="256" height="228" rx="6" className="ga-turf"/>
+     <Zone k="outside" x={4} y={4} w={252} h={128} bx={236} by={112}/>
+     <Zone k="box" x={44} y={4} w={172} h={80} bx={200} by={70}/>
+     <Zone k="six-yard" x={92} y={4} w={76} h={30} bx={156} by={20}/>
+     <path d="M44 4V84H216V4M92 4V34H168V4M106 84a26 18 0 0 0 48 0" className="ga-line"/><rect x="112" y="0" width="36" height="4" className="ga-goal"/>
+     {arrows.map(a=><path key={a.k} d={a.d} className="ga-arrow" data-dim={a.dim||undefined} markerEnd="url(#ga-head)"/>)}
+     <defs><marker id="ga-head" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L6 3L0 6z" fill="#B5122F"/></marker></defs>
+     <Lane k="left"/><Lane k="centre"/><Lane k="right"/>
     </svg>
-    <p className="ga-key"><i className="ga-k-zone"/>{t('Shot from')} <i className="ga-k-lane"/>{t('Flank')}{(flank.unseen||zone.unseen)?<span> · {t('Not seen in the clip')}: {t('Flank')} {flank.unseen} · {t('Shot from')} {zone.unseen}</span>:null}</p>
-    {side==='against'&&<p className="ga-note">{t('Seen from the attacking side: their left is our right.')}</p>}
+    <p className="ga-key"><i className="ga-k-lane"/>{t('Side the attack came down')} <i className="ga-k-zone"/>{t('Shot from')}{(flank.unseen||zone.unseen)?<span> · {t('Not seen in the clip')}: {t('Flank')} {flank.unseen}, {t('Shot from')} {zone.unseen}</span>:null}</p>
    </article>
 
    <article className="ga-card ga-how">
@@ -119,7 +132,7 @@ export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVi
      <ol>{goals.map(g=><li key={goalKey(g)}><button type="button" onClick={()=>setWatch(goalKey(g))}>
       <b className="ga-min">{g.minute}′</b>
       <span className="ga-who"><strong>{first(g.scorerPerson)}</strong><small>{g.assistPerson?t('Assist {name}',{name:first(g.assistPerson)}):t('Assist —')} · {g.score.replace('-','–')}</small></span>
-      <span className="ga-tags"><i data-s={g.situation??'unknown'}>{g.situation?t(SITUATION[g.situation]):'—'}</i>{g.finalAction&&<i>{t(FINAL[g.finalAction])}</i>}<small>{[g.flank?t(FLANK[g.flank]):null,g.shotZone?t(ZONE[g.shotZone]):null].filter(Boolean).join(' · ')}</small></span>
+      <span className="ga-tags"><i className="ga-flank" data-none={!g.flank||undefined}>↑ {g.flank?sideName(g.flank):'—'}</i><i data-s={g.situation??'unknown'}>{g.situation?t(SITUATION[g.situation]):'—'}</i>{g.finalAction&&<i>{t(FINAL[g.finalAction])}</i>}</span>
       <span className="ga-play"><Play size={13}/>{t('Watch clip')}</span></button></li>)}</ol>
     </section>})}
    {!byMatch.length&&<p className="ga-none">{t('No goal matches this filter.')}</p>}
