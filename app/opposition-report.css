@@ -237,3 +237,8 @@
 @media (max-width:1100px){.or-mx-sum{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px}}
 @media (max-width:760px){.gm-product-shell .or-mx-list li>button{grid-template-columns:52px minmax(0,1fr) auto;row-gap:4px}.or-mx-ha,.or-mx-go{display:none}.or-mx-goals{grid-column:1/-1}}
 .or-mx-date small[data-cup]{color:#B5122F;font-weight:600}
+
+/* Briefing: one line on the coach's substitutions, opens the Substitutions tab (26 Oct). */
+.gm-product-shell .or-page .or-subs-line{display:block;width:100%;margin:2px 0 4px;padding:5px 8px!important;min-height:0!important;border:0!important;border-radius:7px!important;background:#f1f5f9!important;color:#334155!important;font-size:11.5px;text-align:left;line-height:1.35;cursor:pointer}
+.gm-product-shell .or-page .or-subs-line:hover{background:#e2e8f0!important}
+.or-subs-line svg{vertical-align:-2px}
