@@ -96,3 +96,36 @@ export function TeamOverviewMain({name,model,table,league,players,onOpen,onTeam}
   </div>
  </div>;
 }
+
+/** Team › Fixtures & results (26 Oct): results on the left (each opens the match report page) and the matches still
+ *  to play on the right, both grouped by month — instead of one long paged list. */
+export function TeamFixturesView({name,model,table,onOpen,onTeam}:{name:string;model:Model;table:readonly StandingsRow[];onOpen:(m:TeamMatch)=>void;onTeam:(n:string)=>void}){
+ const context=usePublicFootballContext();
+ const reportHref=(m:TeamMatch)=>{const u=`/match-report?match=${encodeURIComponent(m.fixtureKey??'')}`;return context?.href(u)??u};
+ const cupTag=(m:TeamMatch)=>{const d=m.tournament?competitionById(m.tournament):null;return d&&competitionKind(d)==='cup'?tr(competitionShort(d)):null};
+ const rowOf=(club:string)=>table.find(r=>r[1]===club)??null;
+ const month=(m:TeamMatch)=>m.date?date(m.date,{month:'long',year:'numeric'}):tr('Date to be confirmed');
+ const byMonth=(list:TeamMatch[])=>{const out:{label:string;items:TeamMatch[]}[]=[];for(const m of list){const l=month(m);const last=out[out.length-1];if(last&&last.label===l)last.items.push(m);else out.push({label:l,items:[m]})}return out};
+ const results=model.results,rest=model.fixtures.filter(m=>!teamScore(m,name)).sort((a,b)=>(a.date??'9999').localeCompare(b.date??'9999'));
+ const sc=results.map(m=>teamScore(m,name)!);
+ const w=sc.filter(s=>s.result==='W').length,d=sc.filter(s=>s.result==='D').length,l=sc.filter(s=>s.result==='L').length,gf=sc.reduce((t,s)=>t+s.scored,0),ga=sc.reduce((t,s)=>t+s.conceded,0);
+ const tough=rest.map(m=>rowOf(m.home===name?m.away:m.home)?.[0]).filter((x):x is number=>typeof x==='number');
+ const avgRank=tough.length?(tough.reduce((t,x)=>t+x,0)/tough.length).toFixed(1):null;
+ return <div className="tof">
+  <article className="to-panel tom-card"><header><h2>{tr('Results')}</h2><small>{tr('{n} played',{n:results.length})} · {w}-{d}-{l} · {tr('Goals')} {gf}:{ga}</small></header>
+   <div className="tof-list to-scroll" tabIndex={0} aria-label={tr('Recent team results')}>{byMonth(results).map(g=><section key={g.label}><h3>{g.label}</h3><ol className="tom-results">{g.items.map(m=>{const opp=m.home===name?m.away:m.home,s=teamScore(m,name)!,cup=cupTag(m);
+    return <li key={matchKey(m)}><a href={m.fixtureKey?reportHref(m):undefined} onClick={m.fixtureKey?undefined:e=>{e.preventDefault();onOpen(m)}}>
+     <time>{date(m.date,{weekday:'short',day:'numeric'})}</time><ClubCrest name={opp}/><span className="tom-opp"><b>{teamTr(opp)}</b><small>{m.home===name?tr('Home'):tr('Away')}{cup?` · ${cup}`:` · ${roundText(m.round)}`}</small></span>
+     <strong>{s.scored}–{s.conceded}</strong><i data-result={s.result}>{tr(s.result)}</i><ChevronRight size={13}/></a></li>})}</ol></section>)}
+    {!results.length&&<p className="to-empty">{tr('No matches available.')}</p>}</div>
+  </article>
+  <article className="to-panel tom-card"><header><h2>{tr('Still to play')}</h2><small>{tr('{n} matches',{n:rest.length})}{avgRank?` · ${tr('opponents average #{n}',{n:avgRank})}`:''}</small></header>
+   <div className="tof-list to-scroll" tabIndex={0} aria-label={tr('Team fixtures')}>{byMonth(rest).map(g=><section key={g.label}><h3>{g.label}</h3><ol className="tof-upcoming">{g.items.map(m=>{const opp=m.home===name?m.away:m.home,r=rowOf(opp),cup=cupTag(m);
+    return <li key={matchKey(m)}><button type="button" onClick={()=>onOpen(m)}>
+     <time>{date(m.date,{weekday:'short',day:'numeric'})}</time><ClubCrest name={opp}/><span className="tom-opp"><b>{teamTr(opp)}</b><small>{m.home===name?tr('Home'):tr('Away')}{cup?` · ${cup}`:` · ${roundText(m.round)}`}</small></span>
+     <span className="tof-rank">{r?`#${r[0]}`:''}</span><strong>{isFixtureUpcoming(m)?m.kickoffAsDisplayed:tr(fixtureStatusLabel(m))}</strong><ChevronRight size={13}/></button>
+</li>})}</ol></section>)}
+    {!rest.length&&<p className="to-empty">{tr('No upcoming fixture available.')}</p>}</div>
+  </article>
+ </div>;
+}

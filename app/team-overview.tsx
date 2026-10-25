@@ -8,7 +8,8 @@ import {ClubCrest} from './club-crest';
 import './team-overview.css';
 import {getTeamPlayers} from '@/application/team-players';
 import {TeamPlayers} from './team-players';
-import {TeamOverviewMain} from './team-overview-main';
+import {TeamOverviewMain,TeamFixturesView} from './team-overview-main';
+import {Glance} from './public-squad';
 import {useFitCount} from './use-shrink-rows';
 import {roundText} from './round-label';
 import {fixtureDateLabel as date,fixtureStatusLabel,isFixtureUpcoming,bangkokToday} from '../application/matchday-fixture-state.mjs';
@@ -78,8 +79,8 @@ export function TeamOverview({name,onBack,onTeam,renderMatch,matches=allMatches(
   <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?((locale==='th'?league.competition?.nameTh:null)??league.competition?.name):'—'}{group?.group&&standingsGroups(league!).length>1?` · ${tr(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:''} · {seasonData().seasonLabel}</p></div>
    <select aria-label={tr('Select team')} value={name} onChange={e=>onTeam(e.target.value)}>{table.map(r=><option key={r[1]} value={r[1]}>{teamTr(r[1])}</option>)}</select>
   </header>
-  <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}</nav>
+  <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}{tab==='Squad'&&players&&!match&&<Glance players={players}/>}</nav>
   {match?<article className="to-panel to-match-detail"><button className="to-back" onClick={()=>setMatch(null)}><ArrowLeft size={16}/>{tr('Back to {view}',{view:tr(tab)})}</button><div className="to-scroll" tabIndex={0}>{renderMatch(model.fixtures.find(m=>matchKey(m)===matchKey(match))??match)}</div></article>:
-  tab==='Squad'&&players?<TeamPlayers players={players} club={name}/>:tab==='Overview'?<TeamOverviewMain name={name} model={model} table={table} league={league} players={players} onOpen={openMatch} onTeam={onTeam}/>:<article className="to-panel to-fixtures"><header><h2>{tr('Fixtures & results')} <small>{tr('{n} matches',{n:list.length})}</small></h2>{(()=>{const r=pageOf(list,fixPer,fixPage);return pager(r.pages,r.pg,setFixPage)})()}<select aria-label={tr('Team match filter')} value={filter} onChange={e=>setFilter(e.target.value)}>{['All','Results','Upcoming','Other statuses'].map(f=><option key={f} value={f}>{tr(f)}</option>)}</select></header><div className="to-scroll" ref={fixturesBox} tabIndex={0} aria-label={tr('Team fixtures')}>{rows(pageOf(list,fixPer,fixPage).items)}</div></article>}
+  tab==='Squad'&&players?<div className="to-squad"><TeamPlayers players={players} club={name} paged={false} backLabel={tr('Back to {view}',{view:tr('Squad')})}/></div>:tab==='Overview'?<TeamOverviewMain name={name} model={model} table={table} league={league} players={players} onOpen={openMatch} onTeam={onTeam}/>:<TeamFixturesView name={name} model={model} table={table} onOpen={openMatch} onTeam={onTeam}/>}
  </section>;
 }

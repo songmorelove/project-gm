@@ -18,7 +18,7 @@ function shortName(p:{shirtName?:string|null;shirtNumber?:number|null},full:stri
  const shirt=p.shirtName?p.shirtName.toLowerCase().replace(/(^|[\s-])\p{L}/gu,m=>m.toUpperCase()):`${words[0]} ${words[words.length-1]}`;
  return p.shirtNumber!=null?`#${p.shirtNumber} ${shirt}`:shirt;
 }
-function Glance({players}:{players:NonNullable<ReturnType<typeof getTeamPlayers>>}){
+export function Glance({players}:{players:NonNullable<ReturnType<typeof getTeamPlayers>>}){
  const {t,personName}=useI18n();
  const g=squadGlance(players,new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()));
  const top=g.topScorer;

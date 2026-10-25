@@ -9,6 +9,7 @@ import type {PublicDataset,PublicPlayer,StandingsRow} from '@/application/public
 import {allMatches,competitionKind,competitionShort,standingsGroups} from '@/application/football-store';
 import {positionHistory,movement} from '@/application/position-history';
 import {archivedMatchReports} from '@/application/match-report';
+import {toTeamPlayer} from '@/application/team-players';
 import {leagueRules} from '@/application/discipline';
 import {competitionTotals,playerLeaders,teamStats,venueTable,type PlayerLeader,type TeamStats} from '@/application/competition-stats';
 import {ClubCrest as Crest} from './club-crest';
@@ -36,6 +37,8 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  const [teamSort,setTeamSort]=useState<keyof TeamStats>('goalsForPerMatch');
  const cup=competition?competitionKind(competition)==='cup':false;
  const zoneRules=competition&&!cup?leagueRules(competitionKind(competition)):null;
+ // A leader opens that player's profile on his team's page (team page › Squad › profile), with Back returning here.
+ const openPlayer=(l:PlayerLeader)=>{const ref=toTeamPlayer(l.player).rowKey;const u=new URL(location.href);u.searchParams.set('team',l.team);u.searchParams.set('opponentPlayer',ref);history.pushState(null,'',u);dispatchEvent(new PopStateEvent('popstate'));};
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
  const upcoming=useMemo(()=>allMatches().filter(m=>m.date&&m.date>=today&&String(m.eventStatus??'SCHEDULED')==='SCHEDULED').sort((a,b)=>(a.date!+a.kickoffAsDisplayed).localeCompare(b.date!+b.kickoffAsDisplayed)),[today,competition]);
  const nextOf=(club:string)=>{const m=upcoming.find(x=>x.home===club||x.away===club);return m?{opp:m.home===club?m.away:m.home,home:m.home===club,date:m.date!}:null};
@@ -48,7 +51,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  const groups=allGroups.length>1?[allGroups.find(g=>g.group===groupPick)??allGroups[0]]:allGroups;
  const tableBox=useRef<HTMLDivElement>(null);
  useShrinkRows(tableBox,{min:13,max:28,deps:[tab,venue,groups[0]?.group,competition?.tournament]});
- const leaders=useMemo(()=>competition?playerLeaders(competition):null,[competition]);
+ const leaders=useMemo(()=>competition?playerLeaders(competition,20):null,[competition]);
  // Player stats tab: a longer list (top 25) in each card, scrolling inside the card.
  const longLeaders=useMemo(()=>competition?playerLeaders(competition,25):null,[competition]);
  const teams=useMemo(()=>competition?teamStats(competition,archivedMatchReports,season):[],[competition,season]);
@@ -81,34 +84,39 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
     </article>
     </>}
     <aside className="ls-side">
-     {cup?<LeaderCard title={tr('Top scorers')} unit={tr('goals')} list={leaders?.goals.slice(0,5)??[]} line={l=>teamTr(l.team)} onMore={()=>choose('players')}/>:<>
-      <LeaderCard title={tr('Top scorers')} unit={tr('goals')} list={leaders?.goals.slice(0,5)??[]} line={l=>`${teamTr(l.team)} · ${l.detail.minutes&&l.detail.goals?tr('{n} min per goal',{n:Math.round(l.detail.minutes/l.detail.goals)}):''}`} onMore={()=>choose('players')}/>
+     {cup?<LeaderCard compact onPlayer={openPlayer} title={tr('Top scorers')} unit={tr('goals')} list={leaders?.goals.slice(0,20)??[]} line={l=>teamTr(l.team)} onMore={()=>choose('players')}/>:<>
+      <LeaderCard compact onPlayer={openPlayer} title={tr('Top scorers')} unit={tr('goals')} list={leaders?.goals.slice(0,20)??[]} line={l=>[teamTr(l.team),l.detail.minutes&&l.detail.goals?tr('{n} min per goal',{n:Math.round(l.detail.minutes/l.detail.goals)}):null].filter(Boolean).join(' · ')} onMore={()=>choose('players')}/>
       <TeamHighlights teams={teams} onMore={()=>choose('teams')}/>
      </>}
     </aside>
    </div>
-  </>:tab==='players'?<PlayerStats leaders={longLeaders}/>:<TeamTable reports={totals?.eventMatches??0} teams={teams} sort={teamSort} onSort={setTeamSort} clubName={clubName} onTeam={onTeam} locale={locale}/>}
+  </>:tab==='players'?<PlayerStats leaders={longLeaders} onPlayer={openPlayer}/>:<TeamTable reports={totals?.eventMatches??0} teams={teams} sort={teamSort} onSort={setTeamSort} clubName={clubName} onTeam={onTeam} locale={locale}/>}
  </section>;
 }
 
 const playerName=(p:PublicPlayer)=>personTr(p.name,p.nameTh);
-function LeaderCard({title,unit,list,line,value=l=>String(l.value),note,onMore}:{title:string;unit:string;list:PlayerLeader[];line:(l:PlayerLeader)=>string;value?:(l:PlayerLeader)=>React.ReactNode;note?:string;onMore?:()=>void}){
+/** Long official names shortened to first and last ("Pedro Henrique Cortes Oliveira Gois" → "Pedro Gois") in compact lists. */
+const shortName=(full:string)=>{const w=full.split(/\s+/);return full.length>20&&w.length>2?`${w[0]} ${w[w.length-1]}`:full};
+function LeaderCard({title,unit,list,line,value=l=>String(l.value),note,onMore,compact=false,asc=false,onPlayer}:{title:string;unit:string;list:PlayerLeader[];line:(l:PlayerLeader)=>string;value?:(l:PlayerLeader)=>React.ReactNode;note?:string;onMore?:()=>void;compact?:boolean;asc?:boolean;onPlayer?:(l:PlayerLeader)=>void}){
  const [top,...rest]=list;
- return <article className="ls-card ls-leaders" aria-label={title}><header><h2>{title}</h2>{note&&<span>{note}</span>}</header>
-  {top?<><div className="ls-hero"><span className="ls-no">{top.player.shirtNumber===null?'—':'#'+top.player.shirtNumber}</span><div><b>{playerName(top.player)}</b><small>{teamTr(top.team)}</small></div><strong>{value(top)}<small>{unit}</small></strong></div>
-   <ol start={2}>{rest.map((l,i)=><li key={l.player.providerPersonId??i}><span className="ls-rank">{i+2}</span><Crest name={l.team}/><span className="ls-who"><b>{playerName(l.player)}</b><small>{line(l)}</small></span><strong>{value(l)}</strong></li>)}</ol></>:<p className="md-empty-inline">{tr('Not recorded yet')}</p>}
+ // Equal values share a rank (two players on 6 goals are both 1st), as a scorers' table reads.
+ const rank=(l:PlayerLeader,i:number)=>compact&&typeof l.value==='number'?1+list.filter(x=>typeof x.value==='number'&&(asc?x.value<(l.value as number):x.value>(l.value as number))).length:i+2;
+ const nm=(p:PublicPlayer)=>compact?shortName(playerName(p)):playerName(p);
+ return <article className={'ls-card ls-leaders'+(compact?' ls-compact':'')} aria-label={title}><header><h2>{title}</h2>{note&&<span>{note}</span>}</header>
+  {top?<><div className="ls-hero" role={onPlayer?'button':undefined} tabIndex={onPlayer?0:undefined} data-link={onPlayer?'':undefined} onClick={onPlayer?()=>onPlayer(top):undefined} onKeyDown={onPlayer?e=>{if(e.key==='Enter')onPlayer(top)}:undefined}><span className="ls-no">{top.player.shirtNumber===null?'—':'#'+top.player.shirtNumber}</span><div><b>{nm(top.player)}</b><small>{teamTr(top.team)}</small></div><strong>{value(top)}<small>{unit}</small></strong></div>
+   <ol start={2}>{rest.map((l,i)=><li key={l.player.providerPersonId??i} role={onPlayer?'button':undefined} tabIndex={onPlayer?0:undefined} data-link={onPlayer?'':undefined} onClick={onPlayer?()=>onPlayer(l):undefined} onKeyDown={onPlayer?e=>{if(e.key==='Enter')onPlayer(l)}:undefined}><span className="ls-rank">{rank(l,i)}</span><Crest name={l.team}/><span className="ls-who"><b>{nm(l.player)}</b><small>{line(l)}</small></span><strong>{value(l)}</strong></li>)}</ol></>:<p className="md-empty-inline">{tr('Not recorded yet')}</p>}
   {onMore&&<button type="button" className="ls-more" onClick={onMore}>{tr('All player stats')} →</button>}
  </article>;
 }
 
-function PlayerStats({leaders}:{leaders:ReturnType<typeof playerLeaders>|null}){
+function PlayerStats({leaders,onPlayer}:{leaders:ReturnType<typeof playerLeaders>|null;onPlayer:(l:PlayerLeader)=>void}){
  if(!leaders)return null;
  const cards=(l:PlayerLeader)=><>{l.detail.yellow}<i className="ls-yc" aria-label={tr('Yellow cards')}/>{l.detail.red?<> {l.detail.red}<i className="ls-rc" aria-label={tr('Red cards')}/></>:null}</>;
  return <><div className="ls-grid4">
-  <LeaderCard title={tr('Top scorers')} unit={tr('goals')} list={leaders.goals} note={tr('Goals')} line={l=>[teamTr(l.team),l.detail.minutes&&l.detail.goals?tr('{n} min per goal',{n:Math.round(l.detail.minutes/l.detail.goals)}):null].filter(Boolean).join(' · ')}/>
-  <LeaderCard title={tr('Clean sheets')} unit={tr('matches')} list={leaders.cleanSheets} note={tr('Goalkeepers')} line={l=>[teamTr(l.team),l.detail.apps!==null&&l.detail.apps!==undefined?tr('{n} apps',{n:l.detail.apps}):null].filter(Boolean).join(' · ')}/>
-  <LeaderCard title={tr('Minutes per goal')} unit={tr('min')} list={leaders.minutesPerGoal} note={tr('At least 2 goals')} line={l=>`${teamTr(l.team)} · ${tr('{g} goals in {m} min',{g:l.detail.goals??0,m:l.detail.minutes??0})}`}/>
-  <LeaderCard title={tr('Yellow · red cards')} unit="" list={leaders.cards} value={cards} note={tr('Red first')} line={l=>[teamTr(l.team),l.player.position,l.detail.apps!==null&&l.detail.apps!==undefined?tr('{n} apps',{n:l.detail.apps}):null].filter(Boolean).join(' · ')}/>
+  <LeaderCard compact onPlayer={onPlayer} title={tr('Top scorers')} unit={tr('goals')} list={leaders.goals} note={tr('Goals')} line={l=>[teamTr(l.team),l.detail.minutes&&l.detail.goals?tr('{n} min per goal',{n:Math.round(l.detail.minutes/l.detail.goals)}):null].filter(Boolean).join(' · ')}/>
+  <LeaderCard compact onPlayer={onPlayer} title={tr('Clean sheets')} unit={tr('matches')} list={leaders.cleanSheets} note={tr('Goalkeepers')} line={l=>[teamTr(l.team),l.detail.apps!==null&&l.detail.apps!==undefined?tr('{n} apps',{n:l.detail.apps}):null].filter(Boolean).join(' · ')}/>
+  <LeaderCard compact onPlayer={onPlayer} asc title={tr('Minutes per goal')} unit={tr('min')} list={leaders.minutesPerGoal} note={tr('At least 2 goals')} line={l=>`${teamTr(l.team)} · ${tr('{g} goals in {m} min',{g:l.detail.goals??0,m:l.detail.minutes??0})}`}/>
+  <LeaderCard compact onPlayer={onPlayer} title={tr('Yellow · red cards')} unit="" list={leaders.cards} value={cards} note={tr('Red first')} line={l=>[teamTr(l.team),l.player.position,l.detail.apps!==null&&l.detail.apps!==undefined?tr('{n} apps',{n:l.detail.apps}):null].filter(Boolean).join(' · ')}/>
  </div>
  {leaders.assists===null?<p className="ls-note"><b>{tr('Assists')}</b> {tr('The official data records {a} assists for the {g} goals credited to players (own goals aside), so assists are not ranked to avoid a wrong order.',{a:leaders.assistsRecorded,g:leaders.goalsRecorded})}</p>:null}</>;
 }
@@ -122,7 +130,13 @@ function TeamHighlights({teams,onMore}:{teams:TeamStats[];onMore:()=>void}){
  </article>;
 }
 
-const COLS:[keyof TeamStats|'scoredFirstRecord',string][]=[['played','P'],['goalsForPerMatch','Scored per match'],['goalsAgainstPerMatch','Conceded per match'],['cleanSheets','Clean sheets'],['failedToScore','Failed to score'],['scoredFirstRecord','Scored first → won'],['lateGoals','Goals 76′+'],['yellow','Yellow'],['red','Red'],['homePoints','Home pts'],['awayPoints','Away pts'],['homeAttendance','Avg home crowd']];
+// Grouped (26 Oct, Film: "make it look good"): attack, defence, discipline, home and away.
+const GROUPS:[string,[keyof TeamStats|'scoredFirstRecord',string][]][]=[
+ ['Attack',[['goalsForPerMatch','Scored per match'],['failedToScore','Failed to score'],['scoredFirstRecord','Scored first → won'],['lateGoals','Goals 76′+']]],
+ ['Defence',[['goalsAgainstPerMatch','Conceded per match'],['cleanSheets','Clean sheets']]],
+ ['Discipline',[['yellow','Yellow'],['red','Red']]],
+ ['Home & away',[['homePoints','Home pts'],['awayPoints','Away pts'],['homeAttendance','Avg home crowd']]]];
+const COLS:[keyof TeamStats|'scoredFirstRecord',string][]=[['played','P'],...GROUPS.flatMap(g=>g[1])];
 const LOW_FIRST=new Set<string>(['goalsAgainstPerMatch','failedToScore','yellow','red']);
 function TeamTable({reports,teams,sort,onSort,clubName,onTeam,locale}:{reports:number;teams:TeamStats[];sort:keyof TeamStats;onSort:(k:keyof TeamStats)=>void;clubName:string;onTeam:(n:string)=>void;locale:string}){
  const teamBox=useRef<HTMLDivElement>(null);
@@ -133,12 +147,16 @@ function TeamTable({reports,teams,sort,onSort,clubName,onTeam,locale}:{reports:n
  const cards:[string,keyof TeamStats,boolean,(t:TeamStats)=>string][]=[['Most goals','goalsFor',false,t=>tr('{n} goals',{n:t.goalsFor})],['Fewest conceded','goalsAgainst',true,t=>tr('{n} conceded',{n:t.goalsAgainst})],['Most clean sheets','cleanSheets',false,t=>tr('{n} matches',{n:t.cleanSheets})],['Biggest home crowd','homeAttendance',false,t=>num(t.homeAttendance,locale)]];
  return <><div className="ls-tops">{cards.map(([label,k,asc,fmt])=>{const t=top(k,asc);return t?<div key={label}><Crest name={t.team}/><span><small>{tr(label)}</small><b>{teamTr(t.team)}</b></span><strong>{fmt(t)}</strong></div>:null;})}</div>
  <article className="ls-card ls-teams"><header><h2>{tr('All teams')}</h2><span>{tr('Click a column to sort · goals, cards and first goals from official match reports')}</span></header>
-  <div className="ls-scroll" ref={teamBox} tabIndex={0} aria-label={tr('Team statistics table')}><table className="ls-team-table"><thead><tr><th>{tr('Club')}</th>{COLS.map(([k,l])=><th key={k}>{k==='scoredFirstRecord'?tr(l):<button type="button" aria-pressed={sort===k} onClick={()=>onSort(k as keyof TeamStats)}>{tr(l)}</button>}</th>)}</tr></thead>
-   <tbody>{sorted.map(t=><tr key={t.team} className={t.team===clubName?'selected':''}><td><button className="md-club-button" type="button" onClick={()=>onTeam(t.team)}><Crest name={t.team}/><span>{teamTr(t.team)}</span></button></td>
-    {COLS.map(([k])=>{if(k==='scoredFirstRecord')return <td key={k}>{t.scoredFirst===null?'—':`${t.scoredFirstWon}/${t.scoredFirst}`}</td>;
-     const v=t[k];if(k==='goalsForPerMatch'||k==='goalsAgainstPerMatch')return <td key={k} className="ls-bar" data-k={k}><span style={{'--w':`${Math.round(((v as number|null)??0)/max(k)*100)}%`} as React.CSSProperties}>{v===null?'—':(v as number).toFixed(2)}</span></td>;
-     if(k==='homeAttendance')return <td key={k}>{num(v as number|null,locale)}</td>;
-     return <td key={k} data-zero={v===0||undefined}>{show(v as number|null)}</td>;})}</tr>)}</tbody></table></div>
+  <div className="ls-scroll" ref={teamBox} tabIndex={0} aria-label={tr('Team statistics table')}><table className="ls-team-table ls-tt">
+   <colgroup><col className="ls-tt-rank"/><col className="ls-tt-club"/>{COLS.map(([k])=><col key={k} data-sorted={sort===k||undefined}/>)}</colgroup>
+   <thead><tr className="ls-tt-groups"><th colSpan={3}/>{GROUPS.map(([g,cols])=><th key={g} colSpan={cols.length} data-g={g}><span>{tr(g)}</span></th>)}</tr>
+    <tr><th>#</th><th>{tr('Club')}</th>{COLS.map(([k,l])=><th key={k} data-sorted={sort===k||undefined}>{k==='scoredFirstRecord'?<span className="ls-tt-static">{tr(l)}</span>:<button type="button" aria-pressed={sort===k} onClick={()=>onSort(k as keyof TeamStats)}>{tr(l)}{sort===k?<i aria-hidden>{LOW_FIRST.has(k)?'▲':'▼'}</i>:null}</button>}</th>)}</tr></thead>
+   <tbody>{sorted.map((t,i)=><tr key={t.team} className={t.team===clubName?'selected':''} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))onTeam(t.team)}}><td className="ls-tt-n">{typeof t[sort]==='number'?i+1:'—'}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(t.team)}><Crest name={t.team}/><span>{teamTr(t.team)}</span></button></td>
+    {COLS.map(([k])=>{const on=sort===k||undefined;if(k==='scoredFirstRecord')return <td key={k} data-sorted={on}>{t.scoredFirst===null?'—':<span className="ls-tt-frac">{t.scoredFirstWon}<small>/{t.scoredFirst}</small></span>}</td>;
+     const v=t[k];if(k==='goalsForPerMatch'||k==='goalsAgainstPerMatch')return <td key={k} className="ls-bar" data-k={k} data-sorted={on}><span style={{'--w':`${Math.round(((v as number|null)??0)/max(k)*100)}%`} as React.CSSProperties}>{v===null?'—':(v as number).toFixed(2)}</span></td>;
+     if(k==='homeAttendance')return <td key={k} data-sorted={on}>{num(v as number|null,locale)}</td>;
+     if(k==='yellow'||k==='red')return <td key={k} data-sorted={on} data-zero={v===0||undefined}>{v===null||v===undefined?'—':<span className="ls-tt-card"><i className={k==='yellow'?'ls-yc':'ls-rc'}/>{v as number}</span>}</td>;
+     return <td key={k} data-sorted={on} data-zero={v===0||undefined}>{show(v as number|null)}</td>;})}</tr>)}</tbody></table></div>
   <p className="ls-foot">{tr('{n} official match reports with events read for this competition.',{n:reports})}</p>
  </article></>;
 }

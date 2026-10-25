@@ -775,4 +775,10 @@ export const th:Record<string,string>={
  'No goals yet.':'ยังไม่มีประตู',
  'League position after each matchday':'อันดับในลีกหลังแต่ละนัด',
  '{n} places since the previous matchday':'{n} อันดับจากนัดก่อน',
+ 'Attack':'เกมรุก',
+ 'Defence':'เกมรับ',
+ 'Discipline':'วินัย',
+ 'Home & away':'เหย้า & เยือน',
+ 'Still to play':'โปรแกรมที่เหลือ',
+ 'opponents average #{n}':'คู่แข่งอันดับเฉลี่ย #{n}',
 };

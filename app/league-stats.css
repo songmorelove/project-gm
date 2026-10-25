@@ -83,7 +83,7 @@
 .ls-teams{flex:1}
 .ls-team-table th button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
 .ls-team-table th button[aria-pressed=true]{color:var(--gm-text);font-weight:700}
-.ls-team-table th button[aria-pressed=true]::after{content:" ▼";font-size:8px}
+.ls-team-table:not(.ls-tt) th button[aria-pressed=true]::after{content:" ▼";font-size:8px}
 .ls-team-table td[data-zero]{color:var(--gm-muted);opacity:.6}
 .ls-bar span{display:inline-block;min-width:52px;text-align:right;padding:0 4px;border-radius:4px;background:linear-gradient(90deg,#dbeafe var(--w),transparent var(--w))}
 .ls-bar[data-k=goalsAgainstPerMatch] span{background:linear-gradient(90deg,#ffedd5 var(--w),transparent var(--w))}
@@ -166,3 +166,45 @@
 .ls-move{font-style:normal;font-size:8.5px;font-weight:700;margin-left:3px;color:#C2410C;vertical-align:1px}.ls-move[data-up]{color:#1F7A4D}
 .ls-next span{display:inline-flex;align-items:center;gap:3px}.ls-next [class*=crest]{width:16px!important;height:18px!important}.ls-next small{font-size:9.5px;color:var(--gm-muted,#64748b)}
 .ls-next-h{white-space:nowrap}
+/* Table page scorers (26 Oct, Film: "can it show more?"): one-line names, short rows, the list fills the card and scrolls. */
+.ls-compact{display:flex;flex-direction:column;min-height:0}
+.ls-compact .ls-hero{padding:6px 10px}.ls-compact .ls-no{width:32px;height:32px;font-size:12px}.ls-compact .ls-hero strong{font-size:22px}
+.ls-compact .ls-hero b{display:block;white-space:nowrap;-webkit-line-clamp:unset}
+.ls-compact ol{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;margin-right:-6px;padding-right:6px}
+.ls-compact li{padding:3px 0;gap:7px}
+.ls-compact .ls-who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset;line-height:1.3;font-size:12.5px}
+.ls-compact .ls-who small{line-height:1.25}
+.ls-compact .ls-rank{width:16px}
+.ls-compact .ls-more{flex:none}
+.ls-compact .ls-who small{display:block;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
+.ls-compact li{min-height:34px}
+.ls-grid4 .ls-compact{min-height:0}
+/* Team stats table v2 (26 Oct): grouped columns, rank, the sorted column shaded, whole row opens the team. */
+.ls-tt{table-layout:auto}
+.ls-tt .ls-tt-groups th{position:static;padding:2px 3px 0;border:0;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:#334155}
+.ls-tt .ls-tt-groups th span{display:block;padding-bottom:3px;border-bottom:2px solid #cbd5e1;margin:0 4px}
+.ls-tt .ls-tt-groups th[data-g=Attack] span{border-color:#2563eb}.ls-tt .ls-tt-groups th[data-g=Defence] span{border-color:#ea580c}
+.ls-tt .ls-tt-groups th[data-g=Discipline] span{border-color:#eab308}.ls-tt .ls-tt-groups th[data-g="Home & away"] span{border-color:#16233a}
+.ls-tt th:nth-child(2){text-align:left}.ls-tt thead tr:last-child th:first-child{text-align:center}
+.ls-tt :is(th,td):is(:nth-child(4),:nth-child(8),:nth-child(10),:nth-child(12)){border-left:1px solid var(--gm-line,#e2e8f0)}
+.ls-tt .ls-tt-groups th{border-left:0!important}
+.ls-tt th button{display:inline-flex;align-items:center;gap:3px;font-weight:500}
+.ls-tt th button i{font-style:normal;font-size:8px;color:#B5122F}
+.ls-tt .ls-tt-static{font-weight:500}
+.ls-tt [data-sorted]{background:color-mix(in srgb,#B5122F 5%,transparent)}
+.ls-tt th[data-sorted]{background:color-mix(in srgb,#B5122F 8%,var(--gm-surface,#fff))}.ls-tt th[data-sorted] button{color:#B5122F;font-weight:700}
+.ls-tt tbody tr{cursor:pointer}.ls-tt tbody tr:hover td{background:#f8fafc}
+.ls-tt tbody tr.selected td{background:color-mix(in srgb,#B5122F 7%,#fff)}
+.ls-tt .ls-tt-n{width:26px;color:var(--gm-muted);font-size:11px}
+.ls-tt tbody tr:nth-child(-n+3) .ls-tt-n{color:#B5122F;font-weight:800}
+.ls-tt td:nth-child(2){text-align:left}
+.ls-tt-frac small{color:var(--gm-muted);font-size:10.5px}
+.ls-tt-card{display:inline-flex;align-items:center;gap:4px}.ls-tt-card i{margin:0}
+.ls-tt .ls-bar span{min-width:58px}
+.ls-compact{overflow:hidden}
+.ls-card.ls-compact>ol{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important}.ls-card.ls-compact{overflow:hidden!important}
+/* Leaders open the player's profile (26 Oct). */
+.ls-leaders [data-link]{cursor:pointer}
+.ls-leaders li[data-link]:hover{background:#f8fafc}.ls-leaders li[data-link]:hover .ls-who b{color:#B5122F}
+.ls-hero[data-link]:hover{filter:brightness(1.12)}
+.ls-leaders [data-link]:focus-visible{outline:2px solid #B5122F;outline-offset:2px}
