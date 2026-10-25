@@ -48,3 +48,12 @@
 /* Language switch stays on the right even when the data time is not shown. */
 .gm-clubbar>:is(.cp,.gm-clubbar-id)+.gm-clubbar-tools{margin-left:auto}
 .practice-context p small{font-weight:400;color:var(--gm-muted);margin-right:4px}
+/* Opposition opponent picker (26 Oct). */
+.op-picker{flex:0 1 300px}
+.gm-product-shell .op-trigger{display:flex;align-items:center;gap:8px;width:100%;height:38px;min-height:38px!important;padding:0 12px!important;border:1px solid var(--gm-line,#dbe3ec)!important;border-radius:10px!important;background:var(--gm-surface,#fff)!important;color:var(--gm-text,#193047);font:inherit;font-size:13px;cursor:pointer;text-align:left}
+.op-trigger:hover{border-color:#B5122F!important}.op-trigger[aria-expanded=true]{border-color:#B5122F!important;box-shadow:0 0 0 3px color-mix(in srgb,#B5122F 15%,transparent)}
+.op-trigger>svg:first-child{color:var(--gm-muted,#64748b);flex:none}.op-trigger .cp-crest{width:20px;height:20px}
+.op-trigger>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.op-panel{width:min(620px,calc(100vw - 40px))}
+.op-picker .cp-club span{display:flex;flex-direction:column}
+.op-extra{font-size:10.5px;color:var(--gm-muted,#64748b);font-weight:400}

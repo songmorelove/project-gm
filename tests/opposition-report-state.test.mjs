@@ -37,7 +37,8 @@ const byTag=(tree,tag)=>find(tree,node=>node.tag===tag);
 const byClass=(tree,name)=>find(tree,node=>(node.props?.className??'').split(' ').includes(name));
 const visibleText=tree=>tree===null||tree===undefined||typeof tree==='boolean'?'':typeof tree!=='object'?String(tree):(tree.children??[]).flat(Infinity).map(visibleText).join(' ');
 const button=(tree,label)=>find(tree,node=>node.tag==='button'&&visibleText(node).trim()===label);
-const select=(tree,label)=>find(tree,node=>node.tag==='select'&&node.props?.['aria-label']===label);
+// The opponent chooser is a searchable picker (26 Oct); it is driven here through its onChoose like the old select.
+const select=(tree,label)=>{if(label==='Choose opponent'){const picker=find(tree,node=>node.tag==='OpponentPicker');if(picker)return {props:{...picker.props,onChange:e=>picker.props.onChoose(e.target.value)}};}return find(tree,node=>node.tag==='select'&&node.props?.['aria-label']===label);};
 
 function browserFixture(href=baseUrl){
   const entries=[new URL(href)],listeners=new Map(),notifications=[];let position=0;
@@ -85,6 +86,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('use-shrink-rows'))return {useShrinkRows:()=>{},useFitCount:()=>null};
     if(name.endsWith('goal-videos'))return {OpponentGoals:'OpponentGoals'};
     if(name.endsWith('goal-analysis'))return {GoalAnalysis:'GoalAnalysis'};
+    if(name.endsWith('opponent-picker'))return {OpponentPicker:'OpponentPicker'};
     if(name.endsWith('substitution-habits'))return {SubstitutionHabitsView:'SubstitutionHabitsView',substitutionLine:()=>null,useSubstitutionHabits:()=>null};
     if(name.endsWith('team-players'))return name.startsWith('../application')?teamPlayers:{TeamPlayers:'TeamPlayers'};
     if(name.endsWith('match-report'))return name.endsWith('published-match-report')?{PublishedMatchReport:'PublishedMatchReport'}:matchReports;

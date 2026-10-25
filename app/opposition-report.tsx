@@ -5,6 +5,7 @@ import {ArrowLeft,ArrowRight,Check,ChevronRight,RefreshCw,Search,UsersRound} fro
 import {buildOppositionReport} from '../application/opposition-report';
 import {useShrinkRows} from './use-shrink-rows';
 import {GoalAnalysis} from './goal-analysis';
+import {OpponentPicker} from './opponent-picker';
 import {SubstitutionHabitsView,substitutionLine,useSubstitutionHabits} from './substitution-habits';
 import {oppositionUrl,readOppositionRoute,type OppositionPanel} from '../application/opposition-route';
 import {getTeamPlayers} from '../application/team-players';
@@ -178,6 +179,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  const opponent=model.opponentName,fixture=model.mode==='next'?model.nextFixture:null;
  const panel=route?.panel??'briefing';
  const players=opponent?getTeamPlayers(opponent):null;
+ const nextOpponents=useMemo(()=>availableSeason?catalog.games.filter(g=>(g.home===mainClub||g.away===mainClub)&&g.date&&g.date>=asOf&&g.homeScore===null).sort((a,b)=>(a.date??'').localeCompare(b.date??'')).slice(0,6).map(g=>({name:g.home===mainClub?g.away:g.home,date:dateLabel(g.date,{day:'numeric',month:'short'})})):[],[availableSeason,catalog.games,mainClub,asOf]);
  const subsLine=substitutionLine(useSubstitutionHabits(availableSeason?opponent:null));
  const allResults=useMemo(()=>buildOppositionReport({mainClub,selectedOpponent:opponent??'',matches:availableSeason?catalog.games:[],asOf,recentLimit:catalog.games.length}).recentResults,[mainClub,opponent,availableSeason,catalog.games,asOf]);
  const requestedMatch=route?.matchKey?allResults.find(match=>match.fixtureKey===route.matchKey):null;
@@ -206,7 +208,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  return <section className="or-page" data-layout="a5" aria-labelledby="opposition-title" ref={page} style={availableHeight?{height:availableHeight}:undefined}>
   <header className="or-heading"><div><p className="or-eyebrow">{tr('PREPARE FOR THE OPPOSITION')}</p><h1 id="opposition-title">{tr('Opposition Report')}</h1><p className="or-profile-context"><span>{tr('Your club')}: {teamTr(mainClub)}</span><span>{model.mode==='next'?tr('Next opponent'):tr('Exploring')}: {opponent?teamTr(opponent):'—'}</span></p></div><button className="or-refresh" type="button" aria-label="Refresh opposition report" title={tr('Refresh')} disabled={catalog.status==='loading'} onClick={()=>{setAsOf(today());catalog.retry();}}><RefreshCw size={15}/><span>{catalog.status==='loading'?tr('Checking…'):tr('Refresh')}</span></button></header>
   <div className="or-controls"><div className="or-mode" role="group" aria-label="Opponent selection mode"><button type="button" aria-pressed={model.mode==='next'} onClick={()=>change({selectedOpponent:null})}>{tr('Next opponent')}</button><button type="button" aria-pressed={model.mode==='explore'} onClick={()=>change({selectedOpponent:opponent??''})}>{tr('Explore opponent')}</button></div>
-   <label className="or-select"><Search size={16}/><span className="sr-only">{tr('Choose opponent')}</span><select aria-label={tr('Choose opponent')} value={opponent??''} onChange={event=>change({selectedOpponent:event.target.value})}><option value="" disabled>{tr('Choose an opponent')}</option>{model.opponentOptions.map(name=><option key={name} value={name}>{teamTr(name)}</option>)}</select></label>
+   <OpponentPicker value={opponent} options={model.opponentOptions} mainClub={mainClub} upcoming={nextOpponents} onChoose={name=>change({selectedOpponent:name})}/>
   </div>
   {catalog.status==='error'&&<p className="or-load-note" role="status">{tr('Could not check for updates. Showing the last available match list.')} <button type="button" onClick={catalog.retry}>{tr('Try again')}</button></p>}
   {!route?<div className="or-empty" role="status">{tr('Opening opposition report…')}</div>:!availableSeason?<div className="or-empty"><h2>{tr('Loading {season}…',{season})}</h2><p>{tr('If this does not finish, no official data has been downloaded for this season yet.')}</p></div>:!opponent?<div className="or-empty" role="status"><UsersRound size={28}/><h2>{model.mode==='explore'?tr('Choose an opponent'):catalog.status==='loading'?tr('Checking the next match…'):catalog.status==='error'?tr('Next match could not be confirmed'):tr('No upcoming fixture available')}</h2><p>{model.selectionError==='own-club'?tr('Choose a different club to prepare against.'):model.mode==='explore'?tr('Select a team above to explore a possible matchup.'):tr('You can still explore another opponent using the selector above.')}</p></div>:<>

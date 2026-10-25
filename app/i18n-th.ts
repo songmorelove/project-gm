@@ -781,4 +781,7 @@ export const th:Record<string,string>={
  'Home & away':'เหย้า & เยือน',
  'Still to play':'โปรแกรมที่เหลือ',
  'opponents average #{n}':'คู่แข่งอันดับเฉลี่ย #{n}',
+ 'Cups only':'เฉพาะถ้วย',
+ 'Next opponents':'คู่แข่งนัดถัดไป',
+ 'our league':'ลีกเรา',
 };

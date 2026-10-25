@@ -192,3 +192,7 @@
 .or-page[data-layout=a5] .or-lu>header.or-lu-head{padding:0!important}
 .gm-product-shell .or-content>.or-lineup.or-lu{flex:none!important;height:auto!important;min-height:0!important;overflow:visible!important}
 .gm-product-shell .or-lu>*{flex:none!important}
+/* Opponent picker sits where the select was, same size (26 Oct). */
+@media (min-width:761px){.gm-product-shell .or-page[data-layout=a5] .or-controls .op-picker{flex:1 1 150px;max-width:230px;min-width:150px}
+ .gm-product-shell .or-page .or-controls .op-trigger{height:32px;min-height:32px!important}
+ .gm-product-shell .or-page .or-controls .op-panel{left:auto;right:auto}}
