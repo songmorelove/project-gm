@@ -347,6 +347,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   panel (new "Goal videos" tab next to Events / Lineups), and Opposition Report › "Goals" (was "Goal videos": how
   the club scores and concedes by situation, each goal with "Watch clip" and "Match report", which opens that match
   in the Matches tab). Next link candidates: player profile (a player's goals), Home (latest goals of the club).
+- 25 Oct (evening review, Film) — **Header: site name first, club second; a club picker that's easy to search.**
+  The red bar now leads with the "GM" mark and "Project GM · Football department"; the viewed club is a chip beside it
+  (crest, name, league · season). The chip opens `app/club-picker.tsx`: one search box for English or Thai names
+  (Enter picks the first match, Esc closes), league filters with counts, recently viewed clubs first (this browser
+  only), clubs as crest tiles grouped by league and Thai League 3 region, and the season switch in the same panel.
+  Desktop only; the phone menu keeps the plain list for now.
 - 25 Oct (late) — **Ready for Film's page-by-page review.** Club and player names written in capitals in the
   official data are shown in normal case (`clubCase` / `personCase` in `app/i18n.tsx`, display only; initialisms such
   as FC, PT, CC, PJ stay in capitals). The match panel shortens very long player names to first + last name. A

@@ -51,9 +51,9 @@ export function PublicFootballProvider({children}:{children:ReactNode}){
 }
 
 const LEAGUE_ORDER=['T1','T2','T3'];
-const LEAGUE_LABEL:Record<string,string>={T1:'Thai League 1',T2:'Thai League 2',T3:'Thai League 3'};
+export const LEAGUE_LABEL:Record<string,string>={T1:'Thai League 1',T2:'Thai League 2',T3:'Thai League 3'};
 /** Clubs grouped by their league (and Thai League 3 region) in the chosen season; others last. */
-function clubGroups(season:string){
+export function clubGroups(season:string){
  const groups=new Map<string,{key:string;label:string;region:string|null;order:string;clubs:typeof publicClubs[number][]}>();
  for(const club of publicClubs){
   const s=club.seasons?.[season];
@@ -63,7 +63,7 @@ function clubGroups(season:string){
  }
  return [...groups.values()].sort((a,b)=>a.order.localeCompare(b.order)).map(g=>({...g,clubs:[...g.clubs].sort((a,b)=>a.name.localeCompare(b.name,'en'))}));
 }
-const regionName=(r:string)=>r.charAt(0)+r.slice(1).toLowerCase();
+export const regionName=(r:string)=>r.charAt(0)+r.slice(1).toLowerCase();
 
 export function PublicClubSwitcher(){
  const context=usePublicFootballContext();

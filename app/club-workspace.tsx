@@ -18,6 +18,7 @@ import {ThemeProvider} from 'next-themes';
 import {WorkspaceSkipLink} from './workspace-skip-link';
 import {observeWorkspaceLocation} from '@/application/workspace-location';
 import {PublicFootballProvider,PublicClubSwitcher,usePublicFootballContext} from './public-football-context';
+import {ClubPicker} from './club-picker';
 import {seasonData,leagueOf,competitionShort} from '@/application/football-store';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {Check as CheckIcon} from 'lucide-react';
@@ -93,8 +94,11 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const built=seasonData().generatedAt;
  const builtAt=built?new Date(built):null;
  const fresh=builtAt&&!Number.isNaN(builtAt.getTime())?{day:new Intl.DateTimeFormat(displayLocale(),{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}).format(builtAt),time:new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(builtAt)}:null;
- const clubBar=<header className="gm-clubbar">{crest}<div className="gm-clubbar-id"><strong>{teamName(displayedClub)}</strong><small>{[viewedLeague?t(competitionShort(viewedLeague)):null,displayedSeason].filter(Boolean).join(' · ')}</small></div>
-  {publicPage&&<details className="gm-clubbar-context"><summary>{t('Change club or season')}</summary><div><PublicClubSwitcher/></div></details>}
+ // Site name first (owner, 25 Oct); the club being viewed is a secondary chip that opens the club picker.
+ const clubLine=[viewedLeague?t(competitionShort(viewedLeague)):null,displayedSeason].filter(Boolean).join(' · ');
+ const clubBar=<header className="gm-clubbar"><a className="gm-site" href={viewing?.href('/home')??'/home'} aria-label="Project GM — Home"><span className="gm-site-mark" aria-hidden>GM</span><span className="gm-site-name"><strong>Project GM</strong><small>{t('Football department')}</small></span></a>
+  <span className="gm-site-sep" aria-hidden/>
+  {publicPage?<ClubPicker subtitle={clubLine}/>:<div className="gm-clubbar-id">{crest}<span><strong>{teamName(displayedClub)}</strong><small>{clubLine}</small></span></div>}
   {fresh&&<span className="gm-clubbar-fresh" title={t('Source: official Thai League data')}><CheckIcon size={18} aria-hidden/><span><small>{fresh.day}</small><strong>{t('Official data {time}',{time:fresh.time})}</strong></span></span>}
   <div className="gm-clubbar-tools"><LanguageSwitch/></div></header>;
  const topNav=<nav className="gm-topnav" aria-label="Main sections">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} onClick={switchTacticsView} aria-current={active?'page':undefined}><Icon size={18} aria-hidden/><span>{t(g.label)}</span></a>;})}</nav>;
