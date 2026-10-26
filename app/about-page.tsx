@@ -5,7 +5,7 @@
  */
 import {useState} from 'react';
 import {ArrowUpRight,CalendarDays,Check,Copy,FileSearch,ListOrdered,MessageCircle,Phone,Shirt,Trophy,UserSearch} from 'lucide-react';
-import {clubNames,seasonData} from '@/application/football-store';
+import {clubNames,seasonData,seasonLoadState} from '@/application/football-store';
 import {usePublicFootballContext} from './public-football-context';
 import {displayLocale,useI18n} from './i18n';
 import './about-page.css';
@@ -29,6 +29,8 @@ export function AboutPage(){
  const ctx=usePublicFootballContext();
  const href=(h:string)=>ctx?.href(h)??h;
  const data=seasonData();
+ // Until the whole season has arrived only the bundled Thai League 2 file is present: no partial counts.
+ const ready=seasonLoadState()==='loaded';
  const finished=data.competitions.reduce((n,c)=>n+c.matches.filter(m=>m.eventStatus==='FINISHED').length,0);
  const players=new Set(data.competitions.flatMap(c=>Object.values(c.squads??{}).flat().map(p=>p.providerPersonId??`${p.teamId}:${p.name}`))).size;
  const built=data.generatedAt?new Date(data.generatedAt):null;
@@ -96,9 +98,9 @@ export function AboutPage(){
   <section className="ab-source" aria-labelledby="ab-source">
    <div className="ab-source-text">
     <h2 id="ab-source">{t('Where the data comes from')}</h2>
-    <p>{t('Official Thai League data from thaileague.co.th — fixtures, results, line-ups, match events and registrations — refreshed automatically twice a day. Goal locations are read from the official highlight clips.')}{updated&&<> <b>{t('Latest update {time}',{time:updated})}</b></>}</p>
+    <p>{t('Official Thai League data from thaileague.co.th — fixtures, results, line-ups, match events and registrations — refreshed automatically twice a day. Goal locations are read from the official highlight clips.')}{ready&&updated&&<> <b>{t('Latest update {time}',{time:updated})}</b></>}</p>
    </div>
-   <dl className="ab-counts">{counts.map(c=><div key={c.label}><dt>{t(c.label)}</dt><dd>{c.n.toLocaleString('en-US')}</dd></div>)}</dl>
+   <dl className="ab-counts">{counts.map(c=><div key={c.label}><dt>{t(c.label)}</dt><dd>{ready?c.n.toLocaleString('en-US'):'–'}</dd></div>)}</dl>
   </section>
  </div>;
 }
