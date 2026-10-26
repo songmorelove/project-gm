@@ -20,6 +20,7 @@ export const productModules = [
  {id:'development',label:'Development Center',href:'/development',dev:true},
  {id:'data',label:'Data status',href:'/data-status'},
  {id:'plan',label:'90-day plan',href:'/plan'},
+ {id:'about',label:'About',href:'/about'},
 ] as const;
 export type ProductModuleId=typeof productModules[number]['id'];
 type NavigationGroup={label:string;/** Short label for the phone tab bar. */short?:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
@@ -39,6 +40,7 @@ export const navigationGroups:readonly NavigationGroup[]=[
 const parkedNavigationGroups:readonly NavigationGroup[]=[
  {label:'Data status',primary:'data',members:['data']},
  {label:'90-day plan',primary:'plan',members:['plan']},
+ {label:'About',primary:'about',members:['about']},
  {label:'Recruitment',primary:'recruitment',members:['planner','scouting','recruitment']},
  {label:'Performance',primary:'training',members:['training','medical','development']},
  {label:'Club',primary:'staff',members:['staff','finances']},
