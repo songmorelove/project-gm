@@ -23,6 +23,8 @@ export default async function DemoAccess({ searchParams }: { searchParams: Promi
         </label>
         {query.error && <p role="alert" style={{ margin: 0, fontSize: 14, color: "#B42318" }}>รหัสผ่านไม่ถูกต้อง · Incorrect password</p>}
         <button type="submit" style={{ minHeight: 44, border: 0, borderRadius: 10, background: "#B5122F", color: "#fff", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>เข้าสู่เดโม · Open demo</button>
+        {/* Usage tracking (27 Oct): said plainly before anyone opens the demo. */}
+        <p style={{ margin: 0, fontSize: 12, color: "#7A8899", lineHeight: 1.5 }}>เว็บนี้บันทึกการใช้งานแบบไม่ระบุชื่อ (หน้าที่เปิดและปุ่มที่กด) เพื่อนำไปปรับปรุงเดโม<br />This demo records anonymous usage (pages opened, buttons pressed) to improve it.</p>
       </div>
     </form>
   </main>;

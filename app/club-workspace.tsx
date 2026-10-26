@@ -25,6 +25,7 @@ import {ClubPicker} from './club-picker';
 import {seasonData,leagueOf,competitionShort} from '@/application/football-store';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {Check as CheckIcon} from 'lucide-react';
+import {UsageTracker} from './usage-tracker';
 import {crestSrc} from '@/application/club-crests';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
 import './product-theme.css';
@@ -72,7 +73,7 @@ function switchTacticsView(event:React.MouseEvent<HTMLAnchorElement>){
 }
 export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  // Theme sits outside the language provider: switching language remounts the page, not the theme script.
- return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><UsageTracker/><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
 }
 let shellHydrated=false;
 // Next keeps the address a page was last seen at (with its #section) and adds the new #section to it on a client
