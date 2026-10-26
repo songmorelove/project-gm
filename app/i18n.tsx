@@ -37,7 +37,15 @@ export function clubCase(name:string){
 }
 export const teamTr=(name:string)=>current==='th'?teamThai(name)??clubCase(name):clubCase(name);
 /** Some official line-ups write player names in capitals ("STRELI MAMBA"); shown in normal case. Display only. */
-export const personCase=(name:string)=>name&&/[A-Z]{3,}/.test(name)?name.replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase()):name;
+const casePerson=(name:string)=>name&&/[A-Z]{3,}/.test(name)?name.replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase()):name;
+// Foreign (Latin-script) names of three or more words are shown as the first two names (27 Oct, owner): 'Samuel Gomes Da
+// Mata' → 'Samuel Gomes'. A particle in second place keeps the name after it ('Joao da Silva …' → 'Joao da Silva').
+const PARTICLE=/^(da|de|do|dos|das|del|della|di|du|van|von|der|den|le|la|el|al|bin|e|y)$/i;
+export const shortPersonName=(name:string)=>{const w=name.trim().split(/\s+/);if(w.length<3||/[\u0E00-\u0E7F]/.test(name))return name;
+ return PARTICLE.test(w[1])?w.slice(0,3).join(' '):w.slice(0,2).join(' ');};
+export const personCase=(name:string)=>shortPersonName(casePerson(name));
+/** The full official name, for profile headings and search. */
+export const personFull=(name:string)=>casePerson(name);
 /** The name a player is called by: first name (Thai usage); a short particle keeps the next word ("De Araujo", not "De"). */
 export const callName=(full:string)=>{const w=full.trim().split(/\s+/);return w.length>1&&w[0].length<=3&&!/^[\u0E00-\u0E7F]/.test(w[0])?`${w[0]} ${w[1]}`:w[0]??''};
 export const personTr=(name:string,nameTh?:string|null)=>current==='th'&&thai(nameTh)?nameTh!:personCase(name);

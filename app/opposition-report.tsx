@@ -105,7 +105,6 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
  const starts=new Map<string,{p:MatchReport['lineups']['home'][number];n:number}>();
  for(const r of sheets)for(const p of xiOf(r)){const k=key(p),was=starts.get(k);starts.set(k,{p:p.nameTh||!was?.p.nameTh?p:was.p,n:(was?.n??0)+1})}
  const N=sheets.length,startsOf=(p:{name:string})=>starts.get(key(p))?.n??0;
- const isNew=(p:{name:string})=>!!prev&&!prevXi.some(q=>key(q)===key(p));
  const dropped=prev?prevXi.filter(q=>!starters.some(p=>key(p)===key(q))):[];
  // Regulars (started at least half of the season's line-ups) who are not in this XI.
  const missing=[...starts.values()].filter(x=>N>=4&&x.n*2>=N&&!starters.some(p=>key(p)===key(x.p))).sort((a,b)=>b.n-a.n);
@@ -124,13 +123,12 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
      <tbody>{sorted.map((p,i)=>{const g=goalsAt(p.number),c=cardOf(p.number),off=offAt(p.number),m=mins(p.number),n=startsOf(p),posChange=i>0&&sorted[i-1].position!==p.position;
       return <tr key={p.number} data-pos={p.position??'MF'} data-break={posChange||undefined}>
        <td><b className="or-lu-no">{p.number}</b></td>
-       <td><span className="or-lu-name">{personTr(p.name,p.nameTh)}</span>{p.captain&&<em className="or-lu-c" title={tr('Captain')}>C</em>}{isNew(p)&&<em className="or-lu-new" title={tr('Not in the XI of their previous match')}>{tr('New in XI')}</em>}</td>
+       <td><span className="or-lu-name">{personTr(p.name,p.nameTh)}</span>{p.captain&&<em className="or-lu-c" title={tr('Captain')}>C</em>}</td>
        <td><span className="or-lu-pos" data-pos={p.position??'MF'}>{p.position??'—'}</span></td>
        <td className="or-lu-min">{m!=null?<>{m}′{off!=null&&<small> ↓</small>}</>:'—'}</td>
        <td><div className="or-lu-ev">{g.map(x=><span key={x} className="or-lu-goal">⚽ {x}</span>)}{c&&<span className="or-lu-card" data-card={c.c}><i/>{c.m}′</span>}{off!=null&&<span className="or-lu-off">{tr('Off {m}′',{m:off})}</span>}</div></td>
        {N>1&&<td><div className="or-lu-starts" data-regular={n*2>=N||undefined}><i><s style={{width:`${n/N*100}%`}}/></i><b>{n}/{N}</b></div></td>}
       </tr>})}</tbody></table>
-    <p className="or-lu-key"><em className="or-lu-new">{tr('New in XI')}</em> {prev?tr('not in the XI of {date} vs {team}',{date:dateLabel(prev.date,{day:'numeric',month:'short'}),team:teamTr(prev.home===opponent?prev.away:prev.home)}):tr('first line-up of the season')}</p>
    </section>
    <aside className="or-lu-side">
     <section><h3>{tr('Substitutions')}<span>{subs.length}</span></h3>
