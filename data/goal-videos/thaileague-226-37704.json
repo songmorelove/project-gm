@@ -14,7 +14,7 @@
     "youtubeId": "0rl9jvb2j5Q",
     "viewedAt": "2026-10-25T07:37+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g90-4",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 10,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "A team-mate laid it back from the byline; his number cannot be read",
-      "assistNoteTh": "เพื่อนร่วมทีมตัดบอลคืนจากเส้นหลัง อ่านเบอร์ไม่ได้",
+      "assist": 91,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "left",
-      "finalAction": "cut-back",
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Cut-back, shot into the roof of the net",
-      "patternTh": "ตัดบอลย้อนหลัง ยิงเข้าหลังคาประตู",
+      "pattern": "Cross from the left, hooked down, right-foot shot in off the bar",
+      "patternTh": "เปิดจากซ้าย เกี่ยวบอล ซัดขวาเช็ดคาน",
       "bodyPart": "foot",
       "clip": {
         "from": 201.0,
         "goal": 213.0,
         "replay": 224.0
       },
-      "how": "In the last minute of stoppage time a Kanchanaburi player takes the ball at the keeper by the near post and lays it back; #10 shoots first time from inside the box, high into the net.",
-      "howTh": "นาทีสุดท้ายของทดเวลา ผู้เล่นกาญจนบุรีพาบอลเข้าหาผู้รักษาประตูที่เสาใกล้แล้วตัดบอลคืน #10 ยิงทันทีจากในกรอบ บอลเสียบเข้าหลังคาประตู"
+      "how": "#42 Santipap goes out to the left, #70 Robson crosses, substitute #91 Aphichat hooks it down with his back to goal and #10 John Baggio cuts onto his right and fires it in off the bar past #18 Anipong in stoppage time.",
+      "howTh": "#42 สันติภาพ ออกซ้ายสุด #70 ร็อบสัน เปิด #91 อภิชาติ ตัวสำรอง เกี่ยวบอลไว้ทั้งที่หันหลัง #10 จอห์น บาจโจ้ เข้าขวาซัดเช็ดคานผ่าน #18 อณิพงษ์ ช่วงทดเจ็บ"
     }
   ]
 }

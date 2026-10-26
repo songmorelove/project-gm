@@ -14,7 +14,7 @@
     "youtubeId": "oBeNyd8uWB4",
     "viewedAt": "2026-10-25T08:44+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g8",
@@ -47,24 +47,24 @@
       "team": "away",
       "scorer": 7,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The crosser's number cannot be read",
-      "assistNoteTh": "อ่านเบอร์คนเปิดบอลไม่ได้",
+      "assist": 28,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
       "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Cross, header over the keeper",
-      "patternTh": "เปิดบอล โหม่งข้ามผู้รักษาประตู",
+      "pattern": "Ball chipped back in, header past the keeper",
+      "patternTh": "หยอดกลับเข้ามา โหม่งผ่านผู้รักษาประตู",
       "bodyPart": "head",
       "clip": {
         "from": 228.0,
         "goal": 234.5,
         "replay": 247.0
       },
-      "how": "A Mahasarakham player crosses from deep and #7 heads it in the box, looping over the keeper into the net.",
-      "howTh": "ผู้เล่นมหาสารคามเปิดบอลจากแดนลึก #7 โหม่งในกรอบ บอลลอยข้ามผู้รักษาประตูเข้าประตู"
+      "how": "#28 Parinya picks out #7 Satsanapong, who isn't tall but wins the header and puts it past the keeper for 1–1.",
+      "howTh": "#28 ปริญญา หยอดหา #7 ศาสนพงษ์ ที่ตัวไม่สูงแต่เอาชนะการโหม่ง ผ่านมือผู้รักษาประตูเข้าไปตีเสมอ 1–1"
     }
   ]
 }

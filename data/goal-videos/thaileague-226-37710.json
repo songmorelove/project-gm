@@ -14,7 +14,7 @@
     "youtubeId": "IHboyDTL_lM",
     "viewedAt": "2026-10-25T09:20+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g90-3",
@@ -22,24 +22,24 @@
       "team": "away",
       "scorer": 9,
       "score": "0-1",
-      "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": null,
+      "origin": "counter",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Late winner from inside the box",
-      "patternTh": "ประตูชัยช่วงท้าย ยิงในกรอบ",
+      "pattern": "Clearance, counter, through on goal, composed finish",
+      "patternTh": "เคลียร์ทิ้ง สวนกลับ หลุดเดี่ยว เงยหน้าเล็งยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 206.0,
         "goal": 216.0,
         "replay": 234.0
       },
-      "how": "In stoppage time Korat attack the Phrae box and #9 shoots past the keeper for the only goal of the game.",
-      "howTh": "ช่วงทดเวลา โคราชบุกเข้ากรอบแพร่ #9 ยิงผ่านผู้รักษาประตู เป็นประตูเดียวของเกม"
+      "how": "From a clearance Korat break, #19 Rattasat gives substitute #9 Carlos space to run, he gets away from his marker, takes a touch onto his right, looks up and scores the 90th-minute winner.",
+      "howTh": "จากการเคลียร์ทิ้ง โคราชสวนกลับ #19 รัฐศาสตร์ ส่งให้ #9 คาร์ลอส ตัวสำรองมีพื้นที่ หนีตัวประกบได้ แตะเข้าขวา เงยหน้าเล็งแล้วยิง ประตูชัยนาที 90"
     }
   ]
 }

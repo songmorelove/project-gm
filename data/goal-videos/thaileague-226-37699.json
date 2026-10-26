@@ -14,7 +14,7 @@
     "youtubeId": "KREFRGF1lxg",
     "viewedAt": "2026-10-25T09:09+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g39",
@@ -47,24 +47,24 @@
       "team": "away",
       "scorer": 10,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "A lofted ball into the box; the passer cannot be read",
-      "assistNoteTh": "บอลโด่งเข้ากรอบ อ่านเบอร์คนส่งไม่ได้",
+      "assist": 91,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Lofted ball into the box, finish",
-      "patternTh": "บอลโด่งเข้ากรอบ แล้วจบ",
-      "bodyPart": "foot",
+      "pattern": "Cross from the left, header into the far corner",
+      "patternTh": "เปิดจากซ้าย โหม่งสะบัดเสาสอง",
+      "bodyPart": "head",
       "clip": {
         "from": 140.0,
         "goal": 145.5,
         "replay": 174.0
       },
-      "how": "Straight after half-time a ball is lifted into the Kasetsart box and #10 finishes past the keeper.",
-      "howTh": "ต้นครึ่งหลัง บอลถูกโยนเข้ากรอบเกษตรศาสตร์ #10 จบผ่านผู้รักษาประตู"
+      "how": "Less than a minute into the second half #91 Abib-Ali's accurate cross finds #10 Chenrop, who flicks a header into the far corner for 1–1.",
+      "howTh": "ครึ่งหลังเริ่มไม่ถึงนาที #91 อาบีบ อาลี เปิดแม่นเข้าศีรษะ #10 เจนรบ โหม่งสะบัดเสียบเสาสอง 1–1"
     },
     {
       "id": "g65",
@@ -72,24 +72,24 @@
       "team": "home",
       "scorer": 11,
       "score": "2-1",
-      "assist": null,
-      "assistNote": "Ran down the right and finished himself",
-      "assistNoteTh": "เลี้ยงลงทางขวาแล้วจบเอง",
+      "assist": 28,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": "solo",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Run down the right, shot",
-      "patternTh": "เลี้ยงทางขวา แล้วยิง",
+      "pattern": "Ball in from the right, near-post shot",
+      "patternTh": "บอลจากขวา ซัดเสาแรก",
       "bodyPart": "foot",
       "clip": {
         "from": 192.0,
         "goal": 205.0,
         "replay": 210.0
       },
-      "how": "#11 carries the ball down the right into the box and shoots past the diving keeper.",
-      "howTh": "#11 พาบอลลงทางขวาเข้ากรอบแล้วยิงผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "#28 Worachai puts the ball in from the right and #11 Rungrat, onside, ignores the man in the middle and drills it in at the near post for 2–1.",
+      "howTh": "#28 วรชัย เปิดเข้ามาจากขวา #11 รุ่งรัฐ ไม่ล้ำหน้า เลือกซัดเสาแรกแทนการจ่ายให้เพื่อนตรงกลาง 2–1"
     },
     {
       "id": "g87",
@@ -97,24 +97,24 @@
       "team": "home",
       "scorer": 7,
       "score": "3-1",
-      "assist": null,
-      "assistNote": "Ran clear and went in alone",
-      "assistNoteTh": "หลุดแล้วเข้าไปคนเดียว",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": null,
+      "origin": "counter",
       "flank": "centre",
-      "finalAction": "solo",
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Breakaway, one-on-one",
-      "patternTh": "หลุดเดี่ยว ดวลผู้รักษาประตู",
+      "pattern": "Long ball on the counter, pass into space, beat the defender, finish",
+      "patternTh": "บอลยาวสวนกลับ จ่ายเข้าช่อง หลบกองหลัง จิ้ม",
       "bodyPart": "foot",
       "clip": {
         "from": 240.0,
         "goal": 249.5,
         "replay": 260.0
       },
-      "how": "Late on #7 breaks clear through the middle, runs in on goal and beats the keeper one-on-one for his second.",
-      "howTh": "ช่วงท้ายเกม #7 หลุดตรงกลาง เลี้ยงเข้าหาประตูแล้วดวลชนะผู้รักษาประตู เป็นประตูที่สองของเขา"
+      "how": "A long ball starts the counter, #17 Kantaphat slips it into the space and #7 Ata drives into the box, shifts past #22 Nathan James and finishes for 3–1.",
+      "howTh": "บอลยาวสวนกลับ #17 กันตพัฒน์ จ่ายเข้าช่อง #7 อาตา พาบอลเข้ากรอบ โยกหนี #22 นาธาน เจมส์ แล้วจิ้มเข้า 3–1"
     }
   ]
 }

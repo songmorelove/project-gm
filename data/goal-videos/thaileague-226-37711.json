@@ -14,7 +14,7 @@
     "youtubeId": "uGnkbfKwB8A",
     "viewedAt": "2026-10-26T12:00+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json, match 37711). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. What cannot be seen is left empty. Flank is from the attacking team's view (its left / centre / right). Origin is left empty when the clip starts after the move began.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json, match 37711). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. What cannot be seen is left empty. Flank is from the attacking team's view (its left / centre / right). Origin is left empty when the clip starts after the move began. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g11",
@@ -73,8 +73,8 @@
       "scorer": 70,
       "score": "2-1",
       "assist": null,
-      "assistNote": "Rebound: #77's shot was parried by the keeper",
-      "assistNoteTh": "บอลกระดอน: ผู้รักษาประตูปัดลูกยิงของ #77",
+      "assistNote": "#77 Pavarit's shot was blocked and he followed in",
+      "assistNoteTh": "ลูกยิงของ #77 ปวริศ ติดบล็อก เขาตามซ้ำ",
       "situation": "open-play",
       "origin": "counter",
       "flank": "right",
@@ -88,8 +88,8 @@
         "goal": 92.4,
         "replay": 98.8
       },
-      "how": "#77 drives into the box on the right and shoots; the keeper parries it out to the penalty spot, where #70 hits it first time into the far side.",
-      "howTh": "#77 เลี้ยงเข้าเขตโทษทางขวาแล้วยิง ผู้รักษาประตูปัดออกมาแถวจุดโทษ #70 ซัดทันทีเข้าฝั่งเสาไกล"
+      "how": "#77 Pavarit drives forward, waits for support and then shoots himself; it is blocked and #70 Wongsakorn follows in to sweep home 2–1.",
+      "howTh": "#77 ปวริศ ลุยขึ้นมาเหมือนจะรอเพื่อนแล้วยิงเอง ติดบล็อก #70 วงศกร ตามซ้ำแปเข้าไป 2–1"
     },
     {
       "id": "g81",
@@ -97,24 +97,24 @@
       "team": "home",
       "scorer": 9,
       "score": "3-1",
-      "assist": null,
-      "assistNote": "From a corner; a defender went up for it and the taker's number cannot be read",
-      "assistNoteTh": "มาจากลูกเตะมุม กองหลังกระโดดแย่ง และอ่านเบอร์คนเตะไม่ได้",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "corner",
       "origin": "set-piece",
       "flank": "right",
-      "finalAction": "scramble",
+      "finalAction": "short-pass",
       "shotZone": "six-yard",
-      "pattern": "Corner, finished in the six-yard box",
-      "patternTh": "เตะมุม จบในเขตประตู",
+      "pattern": "Corner, near-post flick, close-range finish",
+      "patternTh": "เตะมุม โฉบโหม่งเสาแรก ยิงจ่อ",
       "bodyPart": "foot",
       "clip": {
         "from": 146.0,
         "goal": 148.2,
         "replay": 155.7
       },
-      "how": "A corner from the far side is lofted into the six-yard box; it drops at the near side after a Kasetsart defender goes up for it, and #9 controls it and finishes high at the near post. The live picture joins after the delivery; the replay shows the corner.",
-      "howTh": "เปิดเตะมุมจากฝั่งไกลโด่งเข้าเขตประตู กองหลังเกษตรศาสตร์กระโดดแย่งแล้วบอลตกฝั่งใกล้ #9 คุมแล้วยิงเสาใกล้เข้าหลังคาประตู ภาพสดเข้ามาหลังเปิดบอลแล้ว ภาพรีเพลย์เห็นจังหวะเตะมุม"
+      "how": "#6 Sattawas swings in a corner, #17 Thanakorn darts in to flick it on at the near post and #9 Pedro Henrique fires in from close range for 3–1 — his second.",
+      "howTh": "#6 ศตวรรษ เปิดลูกเตะมุม #17 ธนกร โฉบโหม่งเสยที่เสาแรก #9 เปโดร เอนริเก้ ยิงจ่อเข้าไป 3–1 ประตูที่สองของเขา"
     },
     {
       "id": "g90-2",
@@ -151,20 +151,20 @@
       "assistNote": "The ball to #9 is not seen clearly in the clip",
       "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งบอลให้ #9",
       "situation": "open-play",
-      "origin": "kick-off",
+      "origin": "high-regain",
       "flank": "right",
       "finalAction": "solo",
       "shotZone": "box",
-      "pattern": "Run through, round the keeper",
-      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
+      "pattern": "Wins the ball off the defender, one-on-one, near-post finish",
+      "patternTh": "เบียดฉกบอล หลุดเดี่ยว แปโคนเสา",
       "bodyPart": "foot",
       "clip": {
         "from": 189.8,
         "goal": 197.4,
         "replay": 204.0
       },
-      "how": "Straight from the restart after Kasetsart's goal, #9 runs onto the ball on the far side of the box, takes it round the keeper who came out, and rolls it into the empty net.",
-      "howTh": "ต่อเนื่องจากเขี่ยเริ่มเกมหลังเกษตรศาสตร์ยิงได้ #9 ได้บอลด้านไกลของเขตโทษ เลี้ยงผ่านผู้รักษาประตูที่ออกมาสกัด แล้วแตะเข้าประตูที่ว่าง"
+      "how": "Just after Kasetsart pull one back, #9 Pedro muscles #4 Caio off the ball, goes clear and picks the near post for 4–2 and his hat-trick.",
+      "howTh": "หลังเกษตรศาสตร์ไล่มา #9 เปโดร เบียดฉกบอลจาก #4 ไคโอ หลุดเดี่ยวแล้วเลือกแปเข้าโคนเสา 4–2 ครบแฮตทริก"
     },
     {
       "id": "g90-5h",
@@ -176,7 +176,7 @@
       "assistNote": null,
       "assistNoteTh": null,
       "situation": "open-play",
-      "origin": null,
+      "origin": "high-regain",
       "flank": "left",
       "finalAction": "cross",
       "shotZone": "six-yard",
@@ -188,8 +188,8 @@
         "goal": 235.3,
         "replay": 236.3
       },
-      "how": "#77 goes down the near touchline to the byline and lifts a high cross to the far side; #9 dives to head it back across the keeper at the far corner of the six-yard box.",
-      "howTh": "#77 เลี้ยงเลียบเส้นข้างฝั่งใกล้ถึงเส้นหลังแล้วเปิดโด่งไปเสาไกล #9 พุ่งโหม่งที่มุมเขตประตูฝั่งไกล สวนทางผู้รักษาประตูเข้าไป"
+      "how": "Kasetsart lose the ball pushing forward, it goes long to #77 Pavarit and he lofts it to #9 Pedro, alone in the middle, who throws himself at it for a diving header — his fourth, 5–2.",
+      "howTh": "เกษตรศาสตร์เสียบอลตอนขึ้นเกม บอลยาวถึง #77 ปวริศ หยอดให้ #9 เปโดร ที่ยืนคนเดียว โถมโหม่งเข้าไป ประตูที่สี่ของเขา 5–2"
     },
     {
       "id": "g90-5a",
@@ -197,24 +197,24 @@
       "team": "away",
       "scorer": 28,
       "score": "5-3",
-      "assist": null,
-      "assistNote": "A low cross was blocked and the ball ran loose before the finish",
-      "assistNoteTh": "ลูกเปิดเรียดโดนบล็อกแล้วบอลหลุดก่อนจบ",
+      "assist": 16,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": "scramble",
+      "finalAction": "cross",
       "shotZone": "six-yard",
-      "pattern": "Low cross, scramble",
-      "patternTh": "เปิดเรียด บอลชุลมุนหน้าประตู",
+      "pattern": "Overlap on the right, cross, far-post finish",
+      "patternTh": "เติมทางขวา เปิด ชาร์จเสาสอง",
       "bodyPart": "foot",
       "clip": {
         "from": 243.0,
         "goal": 264.8,
         "replay": 257.5
       },
-      "how": "A Kasetsart player runs onto a ball down the right and drives a low cross in; it is blocked at the near post, pops up and runs across, and #28 slides in at the far post. The finish is hidden in the live picture, so the goal button opens the replay.",
-      "howTh": "ผู้เล่นเกษตรศาสตร์ได้บอลทางขวาแล้วเปิดเรียดเข้ามา โดนบล็อกที่เสาใกล้ บอลเด้งแล้ววิ่งข้ามไป #28 สไลด์เข้าเสาไกล ภาพสดมองไม่เห็นจังหวะจบ ปุ่ม 'ประตู' จึงพาไปที่ภาพรีเพลย์"
+      "how": "Kasetsart push up the right, #16 Siwakorn crosses and #28 Worachai slides it in at the far post for 3–5 with the last kick.",
+      "howTh": "เกษตรศาสตร์เติมขึ้นมาทางขวา #16 ศิวกร เปิด #28 วรชัย ชาร์จจ่อเสาสองเป็น 3–5 จังหวะสุดท้ายของเกม"
     }
   ]
 }

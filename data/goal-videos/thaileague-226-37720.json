@@ -14,7 +14,7 @@
     "youtubeId": "WSy-6VQDOU8",
     "viewedAt": "2026-10-25T09:30+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g17",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 13,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assist": 91,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": null,
+      "origin": "long-ball",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "short-pass",
       "shotZone": null,
-      "pattern": "Shot past the diving keeper",
-      "patternTh": "ยิงผ่านผู้รักษาประตูที่พุ่งไป",
+      "pattern": "Long ball, defender misjudges, pass back, left-foot finish",
+      "patternTh": "บอลยาว กองหลังพลาด จ่ายย้อนกลับ กดซ้าย",
       "bodyPart": "foot",
       "clip": {
         "from": 42.0,
         "goal": 50.0,
         "replay": 57.0
       },
-      "how": "#13 runs onto the ball and shoots past the diving Nakhon Pathom keeper.",
-      "howTh": "#13 วิ่งรับบอลแล้วยิงผ่านผู้รักษาประตูนครปฐมที่พุ่งไป"
+      "how": "#26 Surachett hits it long, #4 Banjong misjudges the bounce, #91 Luan Santos picks it up, sees his own angle is tight and passes back to #13 Chanayut, who takes one touch onto his left and drills it in for 1–0 against his old club's rivals.",
+      "howTh": "#26 สุรเชษฐ์ วางยาว #4 บรรจง ดักบอลตกพื้นพลาด #91 ลวน ซานโตส ได้บอล เห็นมุมตัวเองน้อยจึงจ่ายย้อนให้ #13 ชนายุทธ แตะเข้าข้างถนัดแล้วกดซ้ายเข้าไป 1–0"
     },
     {
       "id": "g83",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 10,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assist": 26,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
-      "shotZone": "box",
-      "pattern": "Shot from inside the box",
-      "patternTh": "ยิงในกรอบ",
+      "finalAction": "short-pass",
+      "shotZone": "outside",
+      "pattern": "Ball won, pass inside, 35-yard shot",
+      "patternTh": "ได้บอล จ่ายเข้าใน ยิงไกล 35 หลา",
       "bodyPart": "foot",
       "clip": {
         "from": 228.0,
         "goal": 234.5,
         "replay": 238.0
       },
-      "how": "Late on #10 gets into the Nakhon Pathom box and shoots past the keeper to make it 2-0.",
-      "howTh": "ช่วงท้ายเกม #10 เข้ากรอบนครปฐมแล้วยิงผ่านผู้รักษาประตู เป็น 2-0"
+      "how": "A loose header falls to #26 Surachett, who gives it inside to substitute #10 Werick; with time to look up he drills a shot from around 35 yards in at the near post for 2–0.",
+      "howTh": "บอลโหม่งหลุดมาเข้าทาง #26 สุรเชษฐ์ ส่งเข้าในให้ #10 เวริค ตัวสำรอง มีเวลาเงยหน้า ยิงไกลราว 35 หลายัดเสาแรก 2–0"
     }
   ]
 }

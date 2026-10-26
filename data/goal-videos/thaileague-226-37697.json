@@ -14,7 +14,7 @@
     "youtubeId": "Q2yYrdkQy98",
     "viewedAt": "2026-10-25T09:17+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g19",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 10,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "A high ball into the box; the crosser's number cannot be read",
-      "assistNoteTh": "บอลโด่งเข้ากรอบ อ่านเบอร์คนเปิดไม่ได้",
-      "situation": "open-play",
-      "origin": null,
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
       "flank": null,
       "finalAction": "cross",
       "shotZone": "six-yard",
-      "pattern": "Cross, finish at the near post",
-      "patternTh": "เปิดบอล จบที่เสาใกล้",
-      "bodyPart": null,
+      "pattern": "Short free kick, curled cross from the left, header",
+      "patternTh": "ฟรีคิกเล่นสั้น เปิดโค้งจากซ้าย โหม่ง",
+      "bodyPart": "head",
       "clip": {
         "from": 150.0,
         "goal": 157.5,
         "replay": 170.0
       },
-      "how": "A ball is lifted into the Chainat box and #10 gets in front of his marker at the near post to put it in.",
-      "howTh": "บอลถูกเปิดโด่งเข้ากรอบชัยนาท #10 ตัดหน้าผู้ประกบที่เสาใกล้แล้วทำประตู"
+      "how": "A free kick is played short out to the left, #22 Jiradet curls it in and #10 Rosalvo darts in to head it for 2–0. The commentators thought it may have gone in off #95 Siraset's back; the official record gives it to Rosalvo.",
+      "howTh": "ฟรีคิกเล่นสั้นออกซ้าย #22 จิระเดช เปิดโค้ง #10 โรซัลโว่ โฉบโหม่ง 2–0 ผู้บรรยายมองว่าอาจไปโดนหลัง #95 สิรเศรษฐ แต่บันทึกทางการให้เป็นประตูของโรซัลโว่"
     },
     {
       "id": "g80",
@@ -72,24 +72,24 @@
       "team": "away",
       "scorer": 11,
       "score": "2-1",
-      "assist": null,
-      "assistNote": "The crosser's number cannot be read",
-      "assistNoteTh": "อ่านเบอร์คนเปิดบอลไม่ได้",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
-      "flank": null,
-      "finalAction": "cross",
-      "shotZone": "box",
-      "pattern": "Cross, header",
-      "patternTh": "เปิดบอล โหม่ง",
-      "bodyPart": "head",
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball won, pass to the right, cross deflects and loops in",
+      "patternTh": "แย่งบอลได้ จ่ายขวา เปิดแฉลบข้ามเข้าประตู",
+      "bodyPart": "foot",
       "clip": {
         "from": 206.0,
         "goal": 220.0,
         "replay": 222.0
       },
-      "how": "Chainat cross into the Khon Kaen box and #11 rises to head it past the diving keeper.",
-      "howTh": "ชัยนาทเปิดบอลเข้ากรอบขอนแก่น #11 ขึ้นโหม่งผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "#19 Mubarak wins the ball and sends it right to #11 Thanchot, whose cross takes a deflection and loops over everyone into the net for 2–1.",
+      "howTh": "#19 มูบารัก แย่งบอลได้แล้วจ่ายไปขวาให้ #11 ธนโชติ ตั้งใจเปิดแต่บอลแฉลบ ทิศทางข้ามทุกคนเข้าประตูไป 2–1"
     }
   ]
 }

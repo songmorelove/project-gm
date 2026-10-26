@@ -14,7 +14,7 @@
     "youtubeId": "WLHY9pWxeEM",
     "viewedAt": "2026-10-25T08:51+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g40",
@@ -22,23 +22,23 @@
       "team": "home",
       "scorer": 9,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "The move is shown only from a distance; the last pass is not clear",
-      "assistNoteTh": "คลิปมีแต่ภาพมุมไกล ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Finish in the box",
-      "patternTh": "จบในกรอบ",
+      "pattern": "Flick with the outside of the foot, shot",
+      "patternTh": "ดีดด้วยข้างเท้าด้านนอก ยิง",
       "bodyPart": null,
       "clip": {
         "from": 106.0,
         "goal": 116.5
       },
-      "how": "Songkhla work the ball into the Muang Loei box and #9 scores; the highlight shows it only from a distance with no replay.",
-      "howTh": "สงขลาพาบอลเข้ากรอบเมืองเลยแล้ว #9 ทำประตู คลิปมีแต่ภาพมุมไกลและไม่มีรีเพลย์"
+      "how": "After a scrappy move #11 Thiago flicks it on with the outside of his foot to #9 Amarildo, who hits it hard inside the box for 1–0.",
+      "howTh": "หลังจังหวะติดขัด #11 ธิอาโก้ ดีดด้วยข้างเท้าด้านนอกให้ #9 อมาริลโด้ ยิงเต็มข้อในกรอบเขตโทษ 1–0"
     },
     {
       "id": "g86",
@@ -47,23 +47,23 @@
       "scorer": 28,
       "score": "1-1",
       "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assistNote": "#48 Ratthaphum's shot hit the post; he followed in",
+      "assistNoteTh": "ลูกยิงของ #48 รัฐภูมิ ชนเสา เขาตามซ้ำ",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "rebound",
       "shotZone": "box",
-      "pattern": "Late equaliser from inside the box",
-      "patternTh": "ตีเสมอช่วงท้าย ยิงในกรอบ",
+      "pattern": "Shot off the post, rebound",
+      "patternTh": "ยิงชนเสา ซ้ำ",
       "bodyPart": "foot",
       "clip": {
         "from": 240.0,
         "goal": 245.0,
         "replay": 258.0
       },
-      "how": "Late on Muang Loei attack the Songkhla box and #28 shoots past the keeper for the equaliser.",
-      "howTh": "ช่วงท้ายเกมเมืองเลยบุกเข้ากรอบสงขลา #28 ยิงผ่านผู้รักษาประตู ตีเสมอได้"
+      "how": "#7 Seungwon finds #48 Ratthaphum, whose shot hits the post; Songkhla's defence had all gone to him and #28 Ruan knocks in the rebound for 1–1.",
+      "howTh": "#7 ซึงวอน ส่งให้ #48 รัฐภูมิ หาช่องยิงชนเสา แนวรับสงขลาไปรุมเขาหมด #28 รวน ซ้ำเข้าตีเสมอ 1–1"
     }
   ]
 }

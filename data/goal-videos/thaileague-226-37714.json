@@ -14,7 +14,7 @@
     "youtubeId": "ZLXOc7SndVs",
     "viewedAt": "2026-10-25T09:24+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g4",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 88,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "Ran at the defence and shot himself",
-      "assistNoteTh": "เลี้ยงเข้าหากองหลังแล้วยิงเอง",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": null,
+      "origin": "high-regain",
       "flank": null,
-      "finalAction": "solo",
+      "finalAction": "cut-back",
       "shotZone": "box",
-      "pattern": "Run at the defence, shot",
-      "patternTh": "เลี้ยงเข้าหากองหลัง แล้วยิง",
+      "pattern": "Pass intercepted, to the left, ball rolled across, right-foot finish",
+      "patternTh": "ตัดบอล เข้าซ้าย ไหลมา ซัดขวา",
       "bodyPart": "foot",
       "clip": {
         "from": 34.0,
         "goal": 41.5,
         "replay": 47.0
       },
-      "how": "In the opening minutes #88 runs at the Songkhla defence, gets past his marker into the box and beats the keeper.",
-      "howTh": "นาทีต้นเกม #88 เลี้ยงเข้าหากองหลังสงขลา ผ่านผู้ประกบเข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
+      "how": "#18 Tachanon's short pass is cut out by #9 Worawut, who goes left and, instead of shooting, rolls it across to #88 Welington, unmarked and onside, who finishes with his right for 1–0.",
+      "howTh": "#18 ธัชนนท์ แปะสั้น #9 วรวุฒิ ตัดกลับมาได้ เข้าซ้ายแล้วไม่ยิง ไหลมาให้ #88 เวลลิงตัน ที่ว่างคนเดียวและไม่ล้ำหน้า จับขวาซัด 1–0"
     },
     {
       "id": "g45-3",

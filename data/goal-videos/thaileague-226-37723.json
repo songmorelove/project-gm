@@ -14,7 +14,7 @@
     "youtubeId": "K2KeEUHDDyQ",
     "viewedAt": "2026-10-25T09:36+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g11",
@@ -50,21 +50,21 @@
       "assist": null,
       "assistNote": "The move is not shown clearly in the highlight",
       "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
+      "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Goal shown from a distance",
-      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
-      "bodyPart": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Long-range shot that skids in",
+      "patternTh": "ยิงไกล บอลเลียดพื้นเสียบเสา",
+      "bodyPart": "foot",
       "clip": {
         "from": 98.0,
         "goal": 108.0,
         "replay": 114.0
       },
-      "how": "#9 doubles Satun's lead; the highlight does not show the move clearly.",
-      "howTh": "#9 ยิงให้สตูลนำห่างเป็นสองลูก คลิปไฮไลต์ไม่เห็นจังหวะชัด"
+      "how": "#9 Caio shifts onto his left and drills a low shot from long range; it skids off the surface and goes in by the post past the keeper.",
+      "howTh": "#9 ไคโอ เข้าซ้ายแล้วก้มหน้ากดยิงไกล บอลเลียดพื้นวิ่งเข้าหาเสาเข้าไป"
     },
     {
       "id": "g58",
@@ -72,23 +72,23 @@
       "team": "home",
       "scorer": 7,
       "score": "1-2",
-      "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
-      "origin": null,
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "through-ball",
       "shotZone": null,
-      "pattern": "Goal shown from a distance",
-      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
+      "pattern": "Ball won in midfield, pass through, one-on-one, curled finish",
+      "patternTh": "แย่งบอลกลางสนาม จ่ายทะลุ ตัวต่อตัว ปั่นเข้า",
       "bodyPart": null,
       "clip": {
         "from": 164.0,
         "goal": 176.0
       },
-      "how": "#7 makes amends for his own goal by pulling one back for Kasetsart.",
-      "howTh": "#7 แก้ตัวจากที่ทำเข้าประตูตัวเอง ด้วยการยิงไล่มาหนึ่งลูกให้เกษตรศาสตร์"
+      "how": "Satun lose the ball in midfield, #11 Rungrat plays #7 Ata through onside and, one-on-one, he slips slightly but cuts onto his right and curls it past #25 Amran.",
+      "howTh": "สตูลเสียบอลกลางสนาม #11 รุ่งรัฐ จ่ายให้ #7 อาตา ไม่ล้ำหน้า ตัวต่อตัว ลื่นนิดหน่อยแต่แต่งเข้าขวาแล้วปั่นผ่าน #25 อัมรัน"
     },
     {
       "id": "g87",
@@ -97,22 +97,22 @@
       "scorer": 77,
       "score": "1-3",
       "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
-      "origin": null,
+      "assistNote": "A long ball forward; the passer is not named",
+      "assistNoteTh": "บอลยาวขึ้นมา ไม่ได้ระบุคนจ่าย",
+      "situation": "open-play",
+      "origin": "long-ball",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "through-ball",
       "shotZone": null,
-      "pattern": "Late goal",
-      "patternTh": "ประตูช่วงท้าย",
+      "pattern": "Long ball, defender lets it bounce, run clear, near-post shot",
+      "patternTh": "วางยาว กองหลังปล่อยบอลตก สปีดหนี ยัดเสาแรก",
       "bodyPart": null,
       "clip": {
         "from": 224.0,
         "goal": 232.0
       },
-      "how": "Late on #77 makes it 3-1 to Satun.",
-      "howTh": "ช่วงท้ายเกม #77 ยิงให้สตูลนำ 3-1"
+      "how": "A long ball forward, #26 Chanakorn lets it bounce and substitute #77 Akrom, much quicker off the mark, runs on and drills it in at the near post for 1–3.",
+      "howTh": "บอลยาวขึ้นมา #26 ชนากรณ์ ปล่อยบอลตก #77 อัครอม ตัวสำรองที่สปีดต้นดีกว่า เลี้ยงมาแล้วยัดเสาแรก 1–3"
     }
   ]
 }

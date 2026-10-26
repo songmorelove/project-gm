@@ -14,7 +14,7 @@
     "youtubeId": "lvW3j5-4OW4",
     "viewedAt": "2026-10-25T08:14+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g12",
@@ -48,24 +48,24 @@
       "team": "home",
       "scorer": 7,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "Laid off by a team-mate whose number cannot be read",
-      "assistNoteTh": "เพื่อนร่วมทีมจ่ายให้ แต่อ่านเบอร์ไม่ได้",
+      "assist": 99,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "centre",
       "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Lay-off in the box, shot",
-      "patternTh": "จ่ายสั้นในกรอบ แล้วยิง",
+      "pattern": "Ball worked in the box, pass across, first-time finish",
+      "patternTh": "ทำบอลในกรอบ จ่าย แปรทีเดียว",
       "bodyPart": "foot",
       "clip": {
         "from": 86.0,
         "goal": 99.0,
         "replay": 113.0
       },
-      "how": "A Khon Kaen forward holds the ball up in the Mahasarakham box and lays it off; #7 shoots past the keeper.",
-      "howTh": "กองหน้าขอนแก่นยืนรับบอลในกรอบมหาสารคามแล้วจ่ายให้ #7 ยิงผ่านผู้รักษาประตู"
+      "how": "#99 Jetsada holds the ball up in the box and finds #7 Veeraphong, who sweeps it in first time — the same pair again.",
+      "howTh": "#99 เจษฎา ครองบอลในกรอบแล้วจ่ายให้ #7 วีรพงศ์ แปรทีเดียวเข้าไป คู่เดิมอีกแล้ว"
     },
     {
       "id": "g50",
@@ -74,23 +74,23 @@
       "scorer": 10,
       "score": "3-0",
       "assist": null,
-      "assistNote": "The crosser cannot be seen in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นคนเปิดบอล",
+      "assistNote": "#22's shot was not held; he scored the follow-up",
+      "assistNoteTh": "ลูกยิงของ #22 ตกกระฉอก เขาซ้ำเข้า",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": "cross",
+      "finalAction": "rebound",
       "shotZone": "box",
-      "pattern": "Header from a cross",
-      "patternTh": "โหม่งจากลูกเปิด",
+      "pattern": "Shot spilled, follow-up",
+      "patternTh": "ยิงกระฉอก ซ้ำ",
       "bodyPart": "head",
       "clip": {
         "from": 164.0,
         "goal": 170.0,
         "replay": 190.0
       },
-      "how": "A ball is crossed into the Mahasarakham box and #10 rises above his marker to head it into the top corner.",
-      "howTh": "บอลถูกเปิดเข้ากรอบมหาสารคาม #10 ขึ้นโหม่งเหนือผู้ประกบเข้ามุมบนของประตู"
+      "how": "#22 Jiradet shoots himself, the ball bounces up off the keeper and #10 Rosalvo follows up to make it 3–0.",
+      "howTh": "#22 จิระเดช ซัดเอง บอลตกพื้นกระฉอก #10 โรซัลโว ซ้ำเข้าไปเป็น 3–0"
     }
   ]
 }

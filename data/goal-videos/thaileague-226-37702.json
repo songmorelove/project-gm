@@ -14,7 +14,7 @@
     "youtubeId": "Nnza67_pRcU",
     "viewedAt": "2026-10-26T07:30+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g55",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 4,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "A ball into a crowded box; the deliverer cannot be read",
-      "assistNoteTh": "บอลเข้ากรอบที่มีผู้เล่นหนาแน่น อ่านเบอร์คนส่งไม่ได้",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "free-kick",
       "origin": "set-piece",
       "flank": "left",
       "finalAction": "set-piece-delivery",
       "shotZone": "box",
-      "pattern": "Free kick from the left, header",
-      "patternTh": "ฟรีคิกจากทางซ้าย โหม่ง",
+      "pattern": "Free kick, dummy, header",
+      "patternTh": "ฟรีคิก ข้ามหลอก โหม่ง",
       "bodyPart": "head",
       "clip": {
         "from": 144.0,
         "goal": 148.0,
         "replay": 162.0
       },
-      "how": "A free kick from wide on Nongbua's left is sent into a crowded Chiang Mai box and defender #4 heads it in.",
-      "howTh": "ฟรีคิกจากริมเส้นทางซ้ายของหนองบัวเปิดเข้ากรอบเชียงใหม่ที่มีคนแน่น กองหลัง #4 โหม่งเข้า"
+      "how": "#37 Nattapong steps over and #19 Apisit delivers; centre-back #4 Matheus shakes off his marker and heads it down and in — his third goal from a set piece.",
+      "howTh": "#37 ณัฐพงศ์ ข้ามหลอก #19 อภิสิทธิ์ วางเข้ามา กองหลัง #4 มาเธอุส สลัดตัวประกบหลุดโหม่งกดพื้นเข้าไป ประตูที่ 3 จากลูกตั้งเตะของเขา"
     },
     {
       "id": "g62",
@@ -47,24 +47,24 @@
       "team": "away",
       "scorer": 9,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assist": 20,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "left",
-      "finalAction": "short-pass",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Pass into the left of the box, shot",
-      "patternTh": "ส่งเข้าด้านซ้ายของกรอบ ยิง",
+      "pattern": "Pass, cut onto the right, ball to the far post",
+      "patternTh": "จ่าย เข้าขวา ปาดเสาสอง",
       "bodyPart": "foot",
       "clip": {
         "from": 184.0,
         "goal": 192.0,
         "replay": 203.0
       },
-      "how": "Chiang Mai work it through midfield and the ball is played to #9 on their left side of the box; he shoots in to equalise.",
-      "howTh": "เชียงใหม่ต่อบอลผ่านกลางสนาม ส่งให้ #9 ทางซ้ายของกรอบ (ฝั่งซ้ายของเชียงใหม่) ยิงตีเสมอ"
+      "how": "#10 Minguk feeds #20 Kiadtisak, who has a shooting angle but cuts it across to the far post where #9 Worawut slides in for 1–1.",
+      "howTh": "#10 มินกุก ส่งให้ #20 เกียรติศักดิ์ ที่มีมุมยิงแต่เลือกปาดไปเสาสอง #9 วรวุฒิ ชาร์จเข้าไปตีเสมอ 1–1"
     },
     {
       "id": "g67",
@@ -72,23 +72,23 @@
       "team": "home",
       "scorer": 10,
       "score": "2-1",
-      "assist": null,
-      "assistNote": "The finish in a crowded box is not clear",
-      "assistNoteTh": "จังหวะจบในกรอบที่มีผู้เล่นหนาแน่นไม่ชัด",
-      "situation": "free-kick",
+      "assist": 4,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
       "origin": "set-piece",
       "flank": "left",
-      "finalAction": "scramble",
+      "finalAction": "short-pass",
       "shotZone": "six-yard",
-      "pattern": "Free kick from the left, scramble at the near post",
-      "patternTh": "ฟรีคิกจากทางซ้าย ชุลมุนหน้าประตู",
+      "pattern": "Corner cleared, ball kept alive, right-foot shot",
+      "patternTh": "เตะมุมถูกสกัด เก็บตก ซัดขวา",
       "bodyPart": null,
       "clip": {
         "from": 222.0,
         "goal": 228.0
       },
-      "how": "Another wide free kick from Nongbua's left; the keeper cannot hold it in the crowd and #10 scores from close range.",
-      "howTh": "ฟรีคิกริมเส้นทางซ้ายของหนองบัวอีกครั้ง ผู้รักษาประตูเก็บบอลไม่อยู่ในจังหวะชุลมุน #10 ยิงในระยะประชิด"
+      "how": "#19 Apisit's corner is half-cleared, centre-back #4 Matheus keeps it alive and gives it to #10 Luan Costa, who smashes it in with his right for 2–1.",
+      "howTh": "ลูกเตะมุมของ #19 อภิสิทธิ์ ถูกสกัดไม่ขาด กองหลัง #4 มาเธอุส เก็บตกแล้วส่งให้ #10 ลวน คอสต้า ซัดขวาไม่เหลือ 2–1"
     },
     {
       "id": "g90-5",
@@ -97,23 +97,23 @@
       "scorer": 14,
       "score": "3-1",
       "assist": null,
-      "assistNote": "The pass that sent him through is not clear",
-      "assistNoteTh": "ไม่เห็นชัดว่าใครส่งให้หลุดเข้าไป",
+      "assistNote": "He followed up a saved shot",
+      "assistNoteTh": "ตามซ้ำลูกที่ผู้รักษาประตูเซฟ",
       "situation": "open-play",
       "origin": "counter",
       "flank": "centre",
-      "finalAction": "through-ball",
+      "finalAction": "rebound",
       "shotZone": "box",
-      "pattern": "Counter through the middle, through ball",
-      "patternTh": "สวนกลับทางกลาง บอลทะลุช่อง",
+      "pattern": "Counter, shot, rebound",
+      "patternTh": "สวนกลับ ยิง ซ้ำ",
       "bodyPart": "foot",
       "clip": {
         "from": 250.0,
         "goal": 258.0,
         "replay": 262.0
       },
-      "how": "In stoppage time Nongbua break through the middle against a stretched Chiang Mai side; #14 is sent through and finishes past the keeper.",
-      "howTh": "ทดเวลาหนองบัวสวนกลับผ่านกลางสนามขณะเชียงใหม่ขึ้นมาเกม #14 ได้บอลทะลุช่องแล้วจบผ่านผู้รักษาประตู"
+      "how": "On the counter the first shot is parried and #14 Nattawut, quickest to react with no Chiangmai player tracking him, knocks in the rebound for 3–1.",
+      "howTh": "จังหวะสวนกลับ ลูกยิงแรกติดเซฟ #14 ณัฐวุฒิ จมูกไว ไม่มีผู้เล่นเชียงใหม่ตาม ซ้ำเข้าไป 3–1"
     }
   ]
 }

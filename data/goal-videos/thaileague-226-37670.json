@@ -14,7 +14,7 @@
     "youtubeId": "8lHstarBzBA",
     "viewedAt": "2026-10-25T08:34+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g53",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 7,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "Won the ball among defenders in the box; the pass in is not clear",
-      "assistNoteTh": "ได้บอลท่ามกลางกองหลังในกรอบ ไม่เห็นชัดว่าใครส่งเข้ามา",
-      "situation": "open-play",
-      "origin": null,
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "throw-in",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Turn and shot in a crowded box",
-      "patternTh": "หลบกองหลังในกรอบ แล้วยิง",
+      "pattern": "Throw-in, give-and-go, turn and shot",
+      "patternTh": "ทุ่มบอล คืนกลับ จ่ายเข้าใน กลับตัวยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 170.0,
         "goal": 177.0,
         "replay": 190.0
       },
-      "how": "#7 gets the ball among three Phrae defenders inside the box, works a yard of space and shoots low past the keeper.",
-      "howTh": "#7 ได้บอลท่ามกลางกองหลังแพร่สามคนในกรอบ หาช่องได้แล้วยิงเรียดผ่านผู้รักษาประตู"
+      "how": "#23 Aphiwat's throw goes to #9 Tara, who returns it; #17 Jansada plays it inside and #7 Seungwon turns and shoots past the stretching keeper.",
+      "howTh": "#23 อภิวัฒน์ ทุ่มให้ #9 ทารา คืนกลับมา #17 เจษฎา แปะเข้าข้างใน #7 อีซึงวอน กลับตัวยิงผ่านผู้รักษาประตูที่พุ่งสุดตัว"
     },
     {
       "id": "g85",
@@ -51,20 +51,20 @@
       "assistNote": "Ran with the ball and shot from distance himself",
       "assistNoteTh": "พาบอลแล้วยิงไกลเอง",
       "situation": "open-play",
-      "origin": null,
+      "origin": "high-regain",
       "flank": "centre",
       "finalAction": "long-shot",
       "shotZone": "outside",
-      "pattern": "Run and long-range shot",
-      "patternTh": "เลี้ยงแล้วยิงไกล",
+      "pattern": "Ball won, run from his own half, long-range shot",
+      "patternTh": "แย่งบอล ลากจากแดนตัวเอง ยิงไกล",
       "bodyPart": "foot",
       "clip": {
         "from": 226.0,
         "goal": 234.0,
         "replay": 244.0
       },
-      "how": "#48 carries the ball past a Phrae player and shoots from long range; it flies over the keeper and in.",
-      "howTh": "#48 พาบอลผ่านผู้เล่นแพร่แล้วยิงไกล บอลข้ามผู้รักษาประตูเข้าไป"
+      "how": "Phrae lose the ball in midfield; #48 Ratthaphum skips past one man and, before reaching Phrae's half, hits a long shot into the net.",
+      "howTh": "แพร่เสียบอลกลางสนาม #48 รัฐภูมิ พริ้วหลบ 1 คน แล้วยิงไกลจากแดนตัวเองเข้าประตู"
     }
   ]
 }

@@ -14,7 +14,7 @@
     "youtubeId": "7vro8yx5_CU",
     "viewedAt": "2026-10-25T08:16+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g6",
@@ -27,19 +27,19 @@
       "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งให้",
       "situation": "open-play",
       "origin": null,
-      "flank": "centre",
-      "finalAction": null,
+      "flank": "left",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Run into the box, near-post finish",
-      "patternTh": "วิ่งเข้ากรอบ จบเสาใกล้",
-      "bodyPart": "foot",
+      "pattern": "Cross from the left, free header",
+      "patternTh": "ครอสจากทางซ้าย โขกคนเดียว",
+      "bodyPart": "head",
       "clip": {
         "from": 33.0,
         "goal": 40.0,
         "replay": 46.0
       },
-      "how": "#19 runs onto the ball in the middle, carries it into the Korat box and beats the keeper at the near post.",
-      "howTh": "#19 วิ่งรับบอลตรงกลาง พาเข้ากรอบโคราชแล้วยิงผ่านผู้รักษาประตูที่เสาใกล้"
+      "how": "Chiangmai push forward on the left, the ball is crossed in and #19 Yotsak, alone after #44 Alef loses him, heads in after five minutes.",
+      "howTh": "เชียงใหม่เติมทางซ้าย ครอสเข้ามา #19 ยศศักดิ์ หลุดจาก #44 อเลฟ โขกเข้าคนเดียวตั้งแต่นาทีที่ห้า"
     },
     {
       "id": "g34",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 10,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The ball was loose in the box; the last pass is not clear",
-      "assistNoteTh": "บอลหลุดในกรอบ ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Finish in a crowded box",
-      "patternTh": "จบในกรอบที่มีผู้เล่นหนาแน่น",
-      "bodyPart": "foot",
+      "pattern": "Cross to the far post, header",
+      "patternTh": "ครอสเสาสอง โขก",
+      "bodyPart": "head",
       "clip": {
         "from": 90.0,
         "goal": 98.0,
         "replay": 103.0
       },
-      "how": "Korat work the ball into a crowded Chiang Mai box and #10 finishes past the keeper from close in.",
-      "howTh": "โคราชพาบอลเข้ากรอบเชียงใหม่ที่มีผู้เล่นหนาแน่น #10 จบผ่านผู้รักษาประตูในระยะใกล้"
+      "how": "Play goes on after a foul; #8 Kanokpon crosses to the far post and #10 Samuel Gomes arrives to head the equaliser.",
+      "howTh": "ผู้ตัดสินปล่อยเล่นต่อ #8 กนกพล ครอสไปเสาสอง #10 ซามูเอล โกเมส โผล่มาโขกตีเสมอ"
     },
     {
       "id": "g38",

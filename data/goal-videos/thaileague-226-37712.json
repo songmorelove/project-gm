@@ -14,7 +14,7 @@
     "youtubeId": "BVHhnUwDVAk",
     "viewedAt": "2026-10-25T09:21+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g75",
@@ -23,23 +23,23 @@
       "scorer": 94,
       "score": "0-1",
       "assist": null,
-      "assistNote": "The move is shown only from a distance",
-      "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
-      "situation": null,
-      "origin": null,
+      "assistNote": "#10 John Baggio's free kick, a header in the box, then the loose ball fell to him",
+      "assistNoteTh": "ฟรีคิกของ #10 จอห์น บาจโจ้ มีคนโหม่งในกรอบ บอลมาเข้าทางเขา",
+      "situation": "free-kick",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "scramble",
       "shotZone": null,
-      "pattern": "Goal shown from a distance",
-      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
+      "pattern": "Free kick, header, loose ball, shot",
+      "patternTh": "ฟรีคิก โหม่ง บอลเข้าทาง ยิง",
       "bodyPart": null,
       "clip": {
         "from": 178.0,
         "goal": 184.5,
         "replay": 198.0
       },
-      "how": "Kanchanaburi go ahead through defender #94; the highlight shows the move only from a wide angle, so the details are left empty.",
-      "howTh": "กาญจนบุรีขึ้นนำจากกองหลัง #94 คลิปเห็นแต่ภาพมุมกว้าง จึงเว้นรายละเอียดไว้"
+      "how": "#10 John Baggio's free kick is headed in the box and drops for #94 Patrick, who adjusts and shoots in for 0–1.",
+      "howTh": "ฟรีคิกของ #10 จอห์น บาจโจ้ มีคนโหม่งในกรอบ บอลตกเข้าทาง #94 แพทริก ยิงเปลี่ยนจังหวะเข้าไป 0–1"
     },
     {
       "id": "g90-5",
@@ -48,8 +48,8 @@
       "scorer": 41,
       "score": "1-1",
       "assist": null,
-      "assistNote": "Scrambled in from a crowd in the box",
-      "assistNoteTh": "ชุลมุนในกรอบแล้วดันเข้า",
+      "assistNote": "#28 Ruan Santos's cross was headed against the bar, then a scramble",
+      "assistNoteTh": "ลูกเปิดของ #28 รวน ซานโตส ถูกโหม่งชนคาน แล้วบอลขลุกขลิก",
       "situation": null,
       "origin": null,
       "flank": null,
@@ -63,8 +63,8 @@
         "goal": 229.0,
         "replay": 240.0
       },
-      "how": "In the last minute of stoppage time the ball drops among a crowd in the Kanchanaburi six-yard box and #41 forces it in for the equaliser.",
-      "howTh": "นาทีสุดท้ายของทดเวลา บอลตกกลางกลุ่มผู้เล่นในเขต 6 หลาของกาญจนบุรี #41 ดันเข้าไป ตีเสมอได้"
+      "how": "Deep in stoppage time #28 Ruan Santos crosses, the header hits the bar, the follow-ups are blocked and the ball is bundled over the line for 1–1. Kanchanaburi claimed the ball went out; the goal stood.",
+      "howTh": "ช่วงสุดท้ายของการทดเวลา #28 รวน ซานโตส เปิด โหม่งชนคาน ซ้ำติด บอลเด้งไปมาแล้วถูกไถเข้าประตู 1–1 พลังกาญจน์ขอบอลออกแต่ประตูได้"
     }
   ]
 }

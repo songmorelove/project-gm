@@ -14,7 +14,7 @@
     "youtubeId": "V0rvrHNabjA",
     "viewedAt": "2026-10-25T08:53+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g16",
@@ -23,23 +23,23 @@
       "scorer": 10,
       "score": "0-1",
       "assist": null,
-      "assistNote": "A high ball into the box; the last touch before the finish is not clear",
-      "assistNoteTh": "บอลโด่งเข้ากรอบ ไม่เห็นชัดว่าใครแตะก่อนจบ",
-      "situation": null,
-      "origin": null,
+      "assistNote": "#70 Robson's left-foot delivery was headed back across at the near post",
+      "assistNoteTh": "ลูกเปิดซ้ายของ #70 ร็อบสัน ถูกโหม่งตั้งกลับที่เสาแรก",
+      "situation": "free-kick",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "set-piece-delivery",
       "shotZone": "box",
-      "pattern": "Finish after a high ball into the box",
-      "patternTh": "จบหลังบอลโด่งเข้ากรอบ",
-      "bodyPart": null,
+      "pattern": "Set-piece routine, near-post header across, slide-in",
+      "patternTh": "ลูกสูตร โหม่งตั้งเสาแรก สไลด์เข้า",
+      "bodyPart": "foot",
       "clip": {
         "from": 60.0,
         "goal": 65.5,
         "replay": 82.0
       },
-      "how": "A high ball is played into the Phrae box and #10 gets to it among the defenders to score.",
-      "howTh": "บอลโด่งถูกส่งเข้ากรอบแพร่ #10 เข้าถึงบอลท่ามกลางกองหลังแล้วทำประตู"
+      "how": "A rehearsed set piece: #70 Robson floats it in with his left, it is headed back across at the near post and #10 John Baggio slides it in for 1–0.",
+      "howTh": "ลูกสูตร #70 ร็อบสัน เปิดซ้ายโรยๆ เข้ามา มีคนโหม่งตั้งที่เสาแรก #10 จอห์น บาจโจ้ สไลด์เข้าไป 1–0"
     },
     {
       "id": "g23",
@@ -73,23 +73,23 @@
       "scorer": 10,
       "score": "2-1",
       "assist": null,
-      "assistNote": "The last pass is not clear in a crowded box",
-      "assistNoteTh": "ผู้เล่นหนาแน่นในกรอบ ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "assistNote": "#14 Decha's shots were blocked twice before it fell to him",
+      "assistNoteTh": "#14 เดชา ยิงติดบล็อกสองครั้งก่อนบอลมาถึงเขา",
       "situation": null,
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "rebound",
       "shotZone": "box",
-      "pattern": "Finish in a crowded box",
-      "patternTh": "จบในกรอบที่มีผู้เล่นหนาแน่น",
+      "pattern": "Shots blocked, left-foot finish",
+      "patternTh": "ยิงติดบล็อก ซ้ายจิ้มเข้า",
       "bodyPart": null,
       "clip": {
         "from": 240.0,
         "goal": 246.5,
         "replay": 248.0
       },
-      "how": "Phrae get the ball into a crowded Kanchanaburi box and #10 puts them ahead.",
-      "howTh": "แพร่พาบอลเข้ากรอบกาญจนบุรีที่มีผู้เล่นหนาแน่น #10 ยิงขึ้นนำ"
+      "how": "#14 Decha shoots and is blocked, tries again and is blocked again, and #10 Taku pokes the loose ball in with his left for 2–1.",
+      "howTh": "#14 เดชา ยิงติดบล็อก ซ้ำอีกทีก็ติดอีก #10 ทาคุ ซ้ายจิ้มบอลที่หลุดมาเข้าไป 2–1"
     }
   ]
 }

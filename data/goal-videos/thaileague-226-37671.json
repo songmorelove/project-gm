@@ -14,7 +14,7 @@
     "youtubeId": "vluGPk1xKOQ",
     "viewedAt": "2026-10-25T08:36+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g5",
@@ -23,15 +23,15 @@
       "scorer": 9,
       "score": "1-0",
       "assist": null,
-      "assistNote": "Ran at the defence and shot himself",
-      "assistNoteTh": "เลี้ยงเข้าหากองหลังแล้วยิงเอง",
+      "assistNote": "Played in at speed; the passer is not named",
+      "assistNoteTh": "ได้บอลขณะวิ่งเต็มสปีด ไม่ได้ระบุคนจ่าย",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": "solo",
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Run at the defence, shot",
-      "patternTh": "เลี้ยงเข้าหากองหลัง แล้วยิง",
+      "pattern": "Pass into his stride, run round the defender, finish at the far post",
+      "patternTh": "จ่ายเข้าทางวิ่ง อ้อมกองหลัง แปรเสาไกล",
       "bodyPart": "foot",
       "clip": {
         "from": 40.0,
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 81,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "Beat two defenders and shot himself",
-      "assistNoteTh": "เลี้ยงผ่านกองหลังสองคนแล้วยิงเอง",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": "solo",
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Dribble past two, finish at the near post",
-      "patternTh": "เลี้ยงผ่านสองคน จบเสาใกล้",
+      "pattern": "Change of pace, slipped pass, shot in at the post",
+      "patternTh": "เปลี่ยนสปีด ไหลต่อ ยิงเบียดเสา",
       "bodyPart": "foot",
       "clip": {
         "from": 186.0,
         "goal": 195.0,
         "replay": 206.0
       },
-      "how": "#81 holds off one Kasetsart defender, cuts past another into the box and finishes at the near post.",
-      "howTh": "#81 ฝ่ากองหลังเกษตรศาสตร์คนแรก ตัดผ่านอีกคนเข้ากรอบแล้วจบที่เสาใกล้"
+      "how": "#81 Amadou changes pace, #7 Nopphakao slips the ball on and Amadou shoots in off the post — #9 Bruno drew the marker away.",
+      "howTh": "#81 อามาดู เปลี่ยนสปีด #7 นพเก้า ไหลต่อให้ อามาดูยิงเบียดเสาเข้าไป #9 บรูโน่ ดึงตัวประกบไปได้ดี"
     }
   ]
 }

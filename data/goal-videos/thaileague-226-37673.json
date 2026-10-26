@@ -14,7 +14,7 @@
     "youtubeId": "ti4HZ17LCqA",
     "viewedAt": "2026-10-25T08:29+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g67",
@@ -22,24 +22,24 @@
       "team": "away",
       "scorer": 14,
       "score": "0-1",
-      "assist": null,
-      "assistNote": "Ran onto a ball played in behind; the passer is not seen",
-      "assistNoteTh": "วิ่งรับบอลที่ส่งทะลุแนวรับ ไม่เห็นคนส่ง",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": "counter",
+      "origin": "long-ball",
       "flank": null,
-      "finalAction": "through-ball",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Counter, run in behind, sliding finish",
-      "patternTh": "สวนกลับ วิ่งทะลุแนวรับ สไลด์จบ",
+      "pattern": "Long ball flicked on, chipped cross, volley",
+      "patternTh": "บอลยาว โหม่งเช็ด หยอด วอลเลย์",
       "bodyPart": "foot",
       "clip": {
         "from": 142.0,
         "goal": 150.0,
         "replay": 157.0
       },
-      "how": "Kanchanaburi break forward, the ball is played in behind and #14 gets there first to slide it past the keeper.",
-      "howTh": "กาญจนบุรีสวนกลับ บอลถูกส่งทะลุแนวรับ #14 เข้าถึงก่อนแล้วสไลด์ผ่านผู้รักษาประตู"
+      "how": "A long ball from #89 Kridsada is flicked on to #10 John Baggio, who waits and chips it in; #14 Payanat runs on to volley it in without letting it bounce.",
+      "howTh": "บอลยาวของ #89 กฤษดา ถูกโหม่งเช็ดไปถึง #10 จอห์น บาจโจ้ ที่กะจังหวะแล้วหยอดเข้าไป #14 ปิยณัฐ วิ่งเข้ามาวอลเลย์โดยบอลไม่ต้องตกพื้น"
     },
     {
       "id": "g84",
@@ -48,12 +48,12 @@
       "scorer": 4,
       "score": "1-1",
       "assist": null,
-      "assistNote": "The last pass is not clear in a crowded box",
-      "assistNoteTh": "ผู้เล่นหนาแน่นในกรอบ ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "assistNote": "#23's header back was not cleared; the loose ball fell to him",
+      "assistNoteTh": "#23 โหม่งตั้งกลับ แนวรับเคลียร์ไม่ขาด บอลตกมาถึงเขา",
       "situation": null,
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "scramble",
       "shotZone": "box",
       "pattern": "Shot in a crowded box",
       "patternTh": "ยิงในกรอบที่มีผู้เล่นหนาแน่น",
@@ -63,8 +63,8 @@
         "goal": 196.0,
         "replay": 209.0
       },
-      "how": "With bodies in the Kanchanaburi box, defender #4 gets a shot away from inside the area and equalises.",
-      "howTh": "ผู้เล่นอัดกันในกรอบกาญจนบุรี กองหลัง #4 ได้จังหวะยิงในกรอบ ตีเสมอได้"
+      "how": "#23 Raungchai heads the ball back across, Kanchanaburi fail to clear and centre-back #4 Banjong smashes the loose ball in for 1–1.",
+      "howTh": "#23 เรืองชัย โหม่งตั้งกลับ พลังกาญจน์เคลียร์ไม่ขาด กองหลัง #4 บรรจง อัดบอลที่หลุดมาเข้าไปตีเสมอ 1–1"
     }
   ]
 }

@@ -14,7 +14,7 @@
     "youtubeId": "dTUwz1r-l_w",
     "viewedAt": "2026-10-25T07:55+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g5",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 18,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "Dribbled into the box himself",
-      "assistNoteTh": "เลี้ยงเข้ากรอบเอง",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": "solo",
+      "finalAction": "cut-back",
       "shotZone": "box",
-      "pattern": "Dribble into the box, close-range finish",
-      "patternTh": "เลี้ยงเข้ากรอบ จบระยะใกล้",
+      "pattern": "Break, run to the byline, pulled back, finish",
+      "patternTh": "สวนกลับ สุดเส้น ตั้งบอลกลับ ยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 49.5,
         "goal": 54.8,
         "replay": 63.0
       },
-      "how": "#18 takes the ball into the Korat box from the right, gets past his man and finishes from close range by the near post.",
-      "howTh": "#18 พาบอลเข้ากรอบโคราชจากทางขวา ผ่านผู้ประกบแล้วจบระยะใกล้ข้างเสาใกล้"
+      "how": "On the break #8 Pitipol gets to the byline and pulls it back to the near post for #18 Nutthapong to finish.",
+      "howTh": "จังหวะสวนกลับ #8 ปิติพล ทะลุสุดเส้นแล้วตั้งบอลกลับเสาใกล้ให้ #18 ณัฐพงษ์ ยิงเข้า"
     },
     {
       "id": "g59",
@@ -47,24 +47,24 @@
       "team": "away",
       "scorer": 10,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The pass into his run is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งให้",
+      "assist": 89,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "centre",
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Run into the box, finish past the keeper",
-      "patternTh": "วิ่งเข้ากรอบ จบผ่านผู้รักษาประตู",
+      "pattern": "Cut back inside, cross, volley",
+      "patternTh": "ดึงกลับ เปิด วอลเลย์",
       "bodyPart": "foot",
       "clip": {
         "from": 124.0,
         "goal": 131.5,
         "replay": 139.0
       },
-      "how": "#10 gets into the Nakhon Pathom box and shoots past the keeper as he slides out.",
-      "howTh": "#10 เข้ากรอบนครปฐมแล้วยิงผ่านผู้รักษาประตูที่สไลด์ออกมา"
+      "how": "#11 Anurak slips it to #89 Thammakai, who is closed down, cuts back and crosses for an unmarked #10 Samuel to volley in.",
+      "howTh": "#11 อนุรักษ์ ไหลให้ #89 ธรรมกาย ที่โดนปิดมุม ดึงกลับแล้วเปิดให้ #10 ซามูเอล ที่ยืนว่างวอลเลย์เข้าไป"
     },
     {
       "id": "g74",
@@ -99,8 +99,8 @@
       "scorer": 22,
       "score": "2-2",
       "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assistNote": "A defender's clearance went astray in midfield",
+      "assistNoteTh": "กองหลังสกัดพลาดเสียบอลกลางสนาม",
       "situation": "open-play",
       "origin": null,
       "flank": "centre",

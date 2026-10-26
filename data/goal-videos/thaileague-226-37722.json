@@ -14,7 +14,7 @@
     "youtubeId": "XG6Gm_5plrA",
     "viewedAt": "2026-10-25T09:33+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g41",
@@ -56,16 +56,16 @@
       "flank": null,
       "finalAction": "set-piece-delivery",
       "shotZone": "six-yard",
-      "pattern": "Corner, finish in the six-yard box",
-      "patternTh": "เตะมุม จบในเขต 6 หลา",
-      "bodyPart": null,
+      "pattern": "Corner, header",
+      "patternTh": "เตะมุม โหม่ง",
+      "bodyPart": "head",
       "clip": {
         "from": 248.0,
         "goal": 252.0,
         "replay": 258.0
       },
-      "how": "Songkhla swing in a corner and #32 gets to it in the six-yard box to equalise.",
-      "howTh": "สงขลาเปิดเตะมุม #32 เข้าถึงบอลในเขต 6 หลา ตีเสมอได้"
+      "how": "From a corner the delivery is accurate and #32 Phuchakhen, unmarked, heads it in for a late 1–1.",
+      "howTh": "จากลูกเตะมุม ลูกเปิดแม่น #32 ภุชเคนทร์ ประกบไม่อยู่ โหม่งเสียบเข้าไปตีเสมอ 1–1 ช่วงท้ายเกม"
     }
   ]
 }

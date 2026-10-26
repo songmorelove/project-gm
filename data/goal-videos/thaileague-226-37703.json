@@ -14,7 +14,7 @@
     "youtubeId": "Sgz6xlD3fPI",
     "viewedAt": "2026-10-25T09:06+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g8",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 88,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "Finished from close range after a run into the box; the last pass is not clear",
-      "assistNoteTh": "จบระยะใกล้หลังพาบอลเข้ากรอบ ไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "short-pass",
       "shotZone": "six-yard",
-      "pattern": "Close-range finish at the near post",
-      "patternTh": "จบระยะใกล้ที่เสาใกล้",
+      "pattern": "Switch to the left, cross, header down, shot",
+      "patternTh": "เปลี่ยนไปซ้าย เปิด โหม่งชง ซัด",
       "bodyPart": "foot",
       "clip": {
         "from": 38.0,
         "goal": 46.5,
         "replay": 58.0
       },
-      "how": "Korat work the ball into the Muang Loei box and #88 gets in at the near post to score from close range.",
-      "howTh": "โคราชพาบอลเข้ากรอบเมืองเลย #88 เข้าถึงบอลที่เสาใกล้แล้วจบในระยะประชิด"
+      "how": "Korat work it out to #89 Thammakai on the left; he crosses, #10 Samuel Gomes heads it down and #88 Patipan smashes it in at close range for 1–0.",
+      "howTh": "โคราชทิ้งบอลออกซ้ายให้ #89 ธรรมกาย เลี้ยงจี้แล้วเปิด #10 ซามูเอล โกเมส โหม่งตั้ง #88 ปฏิภาณ ซัดระยะใกล้ 1–0"
     },
     {
       "id": "g15",
@@ -51,20 +51,20 @@
       "assistNote": "The pass into the box is not clear in the clip",
       "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเข้ากรอบ",
       "situation": "open-play",
-      "origin": null,
+      "origin": "high-regain",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "solo",
       "shotZone": "box",
-      "pattern": "Run into the box, finish past the keeper",
-      "patternTh": "วิ่งเข้ากรอบ จบผ่านผู้รักษาประตู",
+      "pattern": "Interception, skip past a defender, one-on-one",
+      "patternTh": "ตัดบอล แตะหลบกองหลัง หลุดเดี่ยว",
       "bodyPart": "foot",
       "clip": {
         "from": 80.0,
         "goal": 90.0,
         "replay": 96.0
       },
-      "how": "#10 gets into the Muang Loei box and finishes past the diving keeper.",
-      "howTh": "#10 เข้ากรอบเมืองเลยแล้วจบผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "#10 Samuel Gomes intercepts #87 Phanthawat, skips past #8 Nopphon, goes clear and slots it past keeper #35 Pirot for 2–0.",
+      "howTh": "#10 ซามูเอล โกเมส ตัดบอลจาก #87 พรรธวัตร แตะหลบ #8 นพพล หลุดเดี่ยวแล้ววางผ่าน #35 ไพโรจน์ 2–0"
     },
     {
       "id": "g21",
@@ -76,20 +76,20 @@
       "assistNote": "The move is shown only from a distance",
       "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
       "situation": null,
-      "origin": null,
+      "origin": "high-regain",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "solo",
       "shotZone": null,
-      "pattern": "Goal shown from a distance",
-      "patternTh": "ประตูที่เห็นแต่ภาพมุมไกล",
+      "pattern": "Ball stolen, solo run, shot",
+      "patternTh": "ฉกบอล ลากคนเดียว ซัด",
       "bodyPart": null,
       "clip": {
         "from": 112.0,
         "goal": 122.0,
         "replay": 131.0
       },
-      "how": "Muang Loei pull one back through #48; the highlight shows the move only from a wide angle, so the details are left empty.",
-      "howTh": "เมืองเลยไล่มาหนึ่งลูกจาก #48 คลิปเห็นแต่ภาพมุมกว้าง จึงเว้นรายละเอียดไว้"
+      "how": "#48 Ratthaphum steals the ball off a slow #77 Pannathat, carries it on his own and hits it from the edge of the box; poor defending lets it in for 2–1.",
+      "howTh": "#48 รัฐภูมิ ฉกบอลจาก #77 ปัณณทัต ที่ช้า ลากมาคนเดียวแล้วซัดหน้ากรอบเขตโทษ แนวรับสกัดไม่ดี 2–1"
     },
     {
       "id": "g60",
@@ -97,24 +97,24 @@
       "team": "home",
       "scorer": 11,
       "score": "3-1",
-      "assist": null,
-      "assistNote": "The pass into the box is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเข้ากรอบ",
+      "assist": 89,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Finish at the near post",
-      "patternTh": "จบที่เสาใกล้",
+      "pattern": "Dribble, beat the defender, cross, unmarked finish",
+      "patternTh": "เลี้ยงจี้ โยกหนี เปิด แปเข้า",
       "bodyPart": "foot",
       "clip": {
         "from": 194.0,
         "goal": 200.0,
         "replay": 209.0
       },
-      "how": "Korat get into the Muang Loei box again and #11 beats the keeper at the near post.",
-      "howTh": "โคราชบุกเข้ากรอบเมืองเลยอีกครั้ง #11 ยิงผ่านผู้รักษาประตูที่เสาใกล้"
+      "how": "#89 Thammakai takes on the full-back, shifts left and right to get past him and crosses for substitute #11 Anurak, unmarked, to sweep in for 3–1.",
+      "howTh": "#89 ธรรมกาย เลี้ยงจี้ โยกซ้ายโยกขวาผ่านกองหลังแล้วเปิด #11 อนุรักษ์ ตัวสำรอง ไม่มีใครประกบ แปเข้าไป 3–1"
     },
     {
       "id": "g70",
@@ -122,23 +122,23 @@
       "team": "away",
       "scorer": 28,
       "score": "3-2",
-      "assist": null,
-      "assistNote": "The finish in the crowded box is not clear",
-      "assistNoteTh": "จังหวะจบในกรอบที่มีผู้เล่นหนาแน่นไม่ชัด",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": null,
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "short-pass",
       "shotZone": null,
-      "pattern": "Goal in a crowded box",
-      "patternTh": "ประตูในกรอบที่มีผู้เล่นหนาแน่น",
+      "pattern": "Through the gap, out to the left, shot",
+      "patternTh": "ทะลุช่อง ออกซ้าย เติมยิง",
       "bodyPart": null,
       "clip": {
         "from": 227.0,
         "goal": 233.0
       },
-      "how": "Muang Loei score through #28 from a crowded goalmouth and he runs into the net to fetch the ball.",
-      "howTh": "เมืองเลยได้ประตูจาก #28 ท่ามกลางผู้เล่นหน้าประตู แล้วเขาวิ่งเข้าไปหยิบบอลจากตาข่าย"
+      "how": "#7 Seungwon hooks it through a gap and breaks out on the left, and #28 Ruan Santos arrives to shoot it in for 2–3.",
+      "howTh": "#7 ซึงวอน เกี่ยวทะลุช่องออกมาทางซ้าย #28 รวน ซานโตส เติมขึ้นมายิงเข้าไป 2–3"
     }
   ]
 }

@@ -14,7 +14,7 @@
     "youtubeId": "LMR7Oq4wBC4",
     "viewedAt": "2026-10-25T07:47+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g21",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 77,
       "score": "1-0",
-      "assist": 18,
+      "assist": 34,
       "assistNote": null,
       "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": "long-shot",
+      "finalAction": "cross",
       "shotZone": "outside",
-      "pattern": "Pass, run and shot from distance",
-      "patternTh": "รับบอลแล้วเลี้ยงต่อ ยิงไกล",
+      "pattern": "Pass down the line, cross, half-volley",
+      "patternTh": "จ่ายเลียบเส้น เปิด ฮาล์ฟวอลเลย์",
       "bodyPart": "foot",
       "clip": {
         "from": 108.0,
         "goal": 111.0,
         "replay": 131.0
       },
-      "how": "#18 plays the ball forward down the right; #77 runs onto it, cuts inside and shoots from outside the box past the diving keeper.",
-      "howTh": "#18 ส่งบอลไปข้างหน้าทางขวา #77 วิ่งรับแล้วตัดเข้าใน ยิงจากนอกกรอบผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "#18 Sakunchai plays it down the touchline to #34 Kittikon, whose cross is perfectly weighted for #77 Akrom to half-volley in — Satun's first attack.",
+      "howTh": "#18 สกุลชัย จ่ายเลียบเส้นให้ #34 กิตติกร เปิดได้พอดี #77 อัครอม ตั้งป้อมฮาล์ฟวอลเลย์เข้าไป จังหวะบุกครั้งแรกของสตูล"
     },
     {
       "id": "g89",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 11,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "Beat his man and went in alone",
-      "assistNoteTh": "เลี้ยงผ่านผู้ประกบแล้วเข้าไปคนเดียว",
+      "assist": 55,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "left",
-      "finalAction": "solo",
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Dribble past a defender, low finish",
-      "patternTh": "เลี้ยงผ่านกองหลัง ยิงเรียด",
+      "pattern": "Pass, dribble past the defender, low left-foot finish",
+      "patternTh": "จ่าย เลี้ยงผ่านกองหลัง กดซ้าย",
       "bodyPart": "foot",
       "clip": {
         "from": 218.0,
         "goal": 229.6,
         "replay": 238.0
       },
-      "how": "Substitute #11 picks the ball up in midfield, carries it down the left side, gets past Muangthong #19 and drills it low past the keeper from the left of the box.",
-      "howTh": "ตัวสำรอง #11 รับบอลกลางสนาม พาบอลมาทางซ้าย ผ่าน #19 ของเมืองทอง แล้วยิงต่ำผ่านผู้รักษาประตูจากทางซ้ายของกรอบ"
+      "how": "#55 Soffan plays the ball to #11 Mauricio Cortes, who takes on #19 James, gets past him and drills a left-footer past the keeper.",
+      "howTh": "#55 ศ็อฟฟาน จ่ายให้ #11 เมาริซิโอ คอร์เตส เลี้ยงจี้ผ่าน #19 เจมส์ แล้วกดซ้ายผ่านผู้รักษาประตู"
     },
     {
       "id": "g90-5",
@@ -72,24 +72,24 @@
       "team": "home",
       "scorer": 9,
       "score": "3-0",
-      "assist": null,
-      "assistNote": "The ball that sent him clear is not seen",
-      "assistNoteTh": "ไม่เห็นบอลที่ส่งให้เขาหลุดไป",
+      "assist": 15,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": "counter",
+      "origin": "long-ball",
       "flank": "centre",
-      "finalAction": "solo",
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Breakaway, round the keeper",
-      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
+      "pattern": "Long ball, let it drop, sprint clear, lob the keeper",
+      "patternTh": "วางยาว ปล่อยบอลตก สปีดหนี กระดกข้ามผู้รักษาประตู",
       "bodyPart": "foot",
       "clip": {
         "from": 253.0,
         "goal": 262.0,
         "replay": 270.0
       },
-      "how": "With Muangthong pushing forward in stoppage time, #9 breaks clear from halfway, gets past the last defender, takes it round the keeper and rolls it into the empty net.",
-      "howTh": "ช่วงทดเวลาที่เมืองทองดันขึ้นมา #9 หลุดจากกลางสนาม ผ่านกองหลังคนสุดท้าย เลี้ยงผ่านผู้รักษาประตูแล้วแตะเข้าประตูที่ว่าง"
+      "how": "#15 Phattharaphon hits it long, #9 Caio lets it drop once, sprints away and flicks it over the keeper for 3–0.",
+      "howTh": "#15 ภัทรพล วางยาว #9 ไคโอ ปล่อยบอลตกหนึ่งจังหวะ สปีดหนีแล้วกระดกข้ามผู้รักษาประตูเป็น 3–0"
     }
   ]
 }

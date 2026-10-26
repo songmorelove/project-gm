@@ -14,7 +14,7 @@
     "youtubeId": "MeiDOOZi4ZU",
     "viewedAt": "2026-10-26T07:30+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g37",
@@ -23,22 +23,22 @@
       "scorer": 19,
       "score": "1-0",
       "assist": null,
-      "assistNote": "The move is shown only from a distance",
-      "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
+      "assistNote": "Direct free kick: no assist",
+      "assistNoteTh": "ฟรีคิกยิงตรง ไม่มีผู้จ่าย",
       "situation": "free-kick",
       "origin": "set-piece",
       "flank": null,
-      "finalAction": "set-piece-delivery",
-      "shotZone": "box",
-      "pattern": "Free kick into the box",
-      "patternTh": "ฟรีคิกเข้ากรอบ",
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick, deflected into the top corner",
+      "patternTh": "ฟรีคิกยิงตรง แฉลบเสียบสามเหลี่ยม",
       "bodyPart": null,
       "clip": {
         "from": 38.0,
         "goal": 46.0
       },
-      "how": "Nongbua swing a free kick into the Mahasarakham box and defender #19 gets on the end of it to open the scoring.",
-      "howTh": "หนองบัวเปิดฟรีคิกเข้ากรอบมหาสารคาม กองหลัง #19 เข้าไปจบเปิดสกอร์"
+      "how": "Having found no way through in open play, Nongbua score from a set piece: #19 Apisit curls a free kick that takes a deflection and bends into the top corner for 1–0.",
+      "howTh": "เปิดเกมหาช่องไม่ได้ หนองบัวได้ประตูจากลูกตั้งเตะ #19 อภิสิทธิ์ ปั่นฟรีคิก บอลแฉลบแล้วโค้งเสียบสามเหลี่ยม 1–0"
     },
     {
       "id": "g45-2",
@@ -71,22 +71,22 @@
       "scorer": 16,
       "score": "3-0",
       "assist": null,
-      "assistNote": "The move is shown only from a distance",
-      "assistNoteTh": "คลิปเห็นแต่ภาพมุมไกล",
+      "assistNote": "Played through onside; the passer is not named",
+      "assistNoteTh": "หลุดเข้าไปโดยไม่ล้ำหน้า ไม่ได้ระบุคนจ่าย",
       "situation": "open-play",
       "origin": "counter",
       "flank": "right",
-      "finalAction": "short-pass",
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Counter down the right, square pass",
-      "patternTh": "สวนกลับทางขวา ส่งตัดหน้า",
+      "pattern": "Counter, through on goal, finish",
+      "patternTh": "สวนกลับ หลุดเดี่ยว จบ",
       "bodyPart": "foot",
       "clip": {
         "from": 222.0,
         "goal": 230.0
       },
-      "how": "Nongbua break from their own half down the right; two attackers against the keeper, the ball is squared and #16 rolls it in.",
-      "howTh": "หนองบัวสวนกลับจากแดนตัวเองทางขวา สองต่อหนึ่งกับผู้รักษาประตู ส่งให้ #16 แตะเข้าประตูว่าง"
+      "how": "#16 Jakkrawut is level with #28 Parinya, who steps up too late, so he is onside; he goes through alone and beats keeper #15 Kittikoon for 3–0 — he scored against Mahasarakham last season too.",
+      "howTh": "#16 จักราวุธ ยืนเท่ากับ #28 ปริญญา ที่ดันขึ้นช้า จึงไม่ล้ำหน้า หลุดเดี่ยวแล้วเอาชนะ #15 กิตติคุณ 3–0 ฤดูกาลที่แล้วเขาก็ยิงใส่มหาสารคาม"
     }
   ]
 }

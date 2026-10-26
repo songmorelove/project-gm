@@ -14,7 +14,7 @@
     "youtubeId": "T77Pn3LaTww",
     "viewedAt": "2026-10-25T07:36+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g37",
@@ -22,7 +22,7 @@
       "team": "home",
       "scorer": 70,
       "score": "1-0",
-      "assist": 31,
+      "assist": 77,
       "assistNote": null,
       "assistNoteTh": null,
       "situation": "open-play",
@@ -38,8 +38,8 @@
         "goal": 63.3,
         "replay": 72.0
       },
-      "how": "#31 beats two Korat players on the left, carries it along the byline and pulls it back low; #70 slides in at the near post past the keeper.",
-      "howTh": "#31 เลี้ยงผ่านผู้เล่นโคราชสองคนทางซ้าย พาบอลเลียบเส้นหลังแล้วปาดเรียดย้อนเข้ามา #70 สไลด์เข้าเสาใกล้ผ่านผู้รักษาประตู"
+      "how": "On the left #77 Pavarit shifts the ball and bursts past his man, then drives a low ball across; #44 Alef can't reach it and #70 Wongsakorn finishes at the near post for 1–0.",
+      "howTh": "ทางซ้าย #77 ปวริศ โยกกระชากหนีแล้วเปิดเรียดเข้ามา #44 อเลฟ ไม่ถึงบอล #70 วงศกร จบที่เสาแรก 1–0"
     },
     {
       "id": "g90-2",
@@ -48,8 +48,8 @@
       "scorer": 77,
       "score": "1-1",
       "assist": null,
-      "assistNote": "The ball bounced around the six-yard box before the finish",
-      "assistNoteTh": "บอลเด้งไปมาในเขต 6 หลาก่อนจบ",
+      "assistNote": "Cut back from near the by-line, then a scramble",
+      "assistNoteTh": "ดีดกลับจากเกือบสุดเส้น บอลขลุกขลิกหน้าประตู",
       "situation": null,
       "origin": null,
       "flank": null,
@@ -63,8 +63,8 @@
         "goal": 237.0,
         "replay": 244.0
       },
-      "how": "In stoppage time, with players packed in the Police Tero box, the ball bounces loose twice; Police Tero cannot clear it and substitute #77 pokes it in from close range.",
-      "howTh": "ช่วงทดเวลา ผู้เล่นอัดกันในกรอบโปลิศ เทโร บอลเด้งหลุดสองจังหวะ โปลิศ เทโร เคลียร์ไม่ออก ตัวสำรอง #77 แตะเข้าในระยะประชิด"
+      "how": "Korat drive forward, a ball is cut back from almost on the by-line and after a scramble #77 Pannathat, waiting in front of goal, pokes in a stoppage-time equaliser.",
+      "howTh": "โคราชกระชากขึ้นมา ดีดกลับจากเกือบสุดเส้น บอลขลุกขลิก #77 ปัณณทัต ที่รออยู่หน้าประตูเจาะเข้าไปตีเสมอช่วงทดเจ็บ"
     }
   ]
 }

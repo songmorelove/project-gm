@@ -14,7 +14,7 @@
     "youtubeId": "m7IgB3RbS14",
     "viewedAt": "2026-10-25T09:10+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g23",
@@ -48,8 +48,8 @@
       "scorer": 7,
       "score": "2-0",
       "assist": null,
-      "assistNote": "From a corner; the ball was scrambled in at the near post",
-      "assistNoteTh": "มาจากลูกเตะมุม บอลชุลมุนที่เสาใกล้",
+      "assistNote": "Keeper #42 Kiadtisak punched the corner out weakly",
+      "assistNoteTh": "ผู้รักษาประตู #42 เกียรติศักดิ์ ชกลูกเตะมุมออกมาไม่ดี",
       "situation": "corner",
       "origin": "set-piece",
       "flank": null,
@@ -63,8 +63,8 @@
         "goal": 213.0,
         "replay": 228.0
       },
-      "how": "Chanthaburi swing in a corner, the ball drops among players at the near post and #7 forces it in.",
-      "howTh": "จันทบุรีเปิดเตะมุม บอลตกกลางกลุ่มผู้เล่นที่เสาใกล้ #7 ดันเข้าไป"
+      "how": "From a corner keeper #42 Kiadtisak punches weakly, the ball drops in front of #7 Nopphakao and he scores against his old club for 2–0.",
+      "howTh": "จากลูกเตะมุม #42 เกียรติศักดิ์ ชกออกมาไม่ดี บอลตกเข้าทาง #7 นพเก้า ยิงประตูใส่ทีมเก่า 2–0"
     },
     {
       "id": "g90-2",
@@ -72,24 +72,24 @@
       "team": "home",
       "scorer": 33,
       "score": "3-0",
-      "assist": null,
-      "assistNote": "Ran with the ball and finished himself",
-      "assistNoteTh": "พาบอลแล้วจบเอง",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": "solo",
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Run into the box, finish",
-      "patternTh": "เลี้ยงเข้ากรอบ แล้วจบ",
+      "pattern": "Run from midfield, pass through, one-on-one",
+      "patternTh": "พาบอลขึ้นมา จ่ายทะลุ หลุดเดี่ยว",
       "bodyPart": "foot",
       "clip": {
         "from": 244.0,
         "goal": 256.0,
         "replay": 258.0
       },
-      "how": "In stoppage time #33 runs at the Nakhon Pathom defence into the box and finishes to make it 3-0.",
-      "howTh": "ช่วงทดเวลา #33 เลี้ยงเข้าหากองหลังนครปฐมเข้ากรอบแล้วจบ เป็น 3-0"
+      "how": "#8 Sirawut carries it forward and slides #33 Thanin through one-on-one; he slots it past the keeper for 3–0.",
+      "howTh": "#8 ศิรวุฒิ พาบอลขึ้นมาเองแล้วจ่ายให้ #33 ธนิน หลุดเดี่ยว วางขาผ่านผู้รักษาประตูเป็น 3–0"
     }
   ]
 }

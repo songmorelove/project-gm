@@ -14,7 +14,7 @@
     "youtubeId": "oeU_thF0DCA",
     "viewedAt": "2026-10-25T08:57+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g51",
@@ -23,23 +23,23 @@
       "scorer": 14,
       "score": "0-1",
       "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assistNote": "A pass through the defence; the passer is not named",
+      "assistNoteTh": "จ่ายทะลุแนวรับ ไม่ได้ระบุคนจ่าย",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Shot from inside the box",
-      "patternTh": "ยิงในกรอบ",
+      "pattern": "Through ball, shot half-saved, goes in",
+      "patternTh": "จ่ายทะลุ ยิง ผู้รักษาประตูเซฟไม่อยู่",
       "bodyPart": "foot",
       "clip": {
         "from": 76.0,
         "goal": 80.8,
         "replay": 98.0
       },
-      "how": "Pattaya attack the Muang Loei box and #14 shoots past the keeper from inside the area.",
-      "howTh": "พัทยาบุกเข้ากรอบเมืองเลย #14 ยิงผ่านผู้รักษาประตูจากในกรอบ"
+      "how": "A pass slips #14 Krithawu through; he touches it on and shoots, and keeper #35 Pirot gets a hand to it but it still creeps in. Muang Loei asked for offside but the goal stood.",
+      "howTh": "บอลจ่ายทะลุให้ #14 กรีฑาวุธ แตะแล้วกระชากขึ้นไปยิง #35 ไพโรจน์ ปัดได้แต่บอลยังเข้าประตู เมืองเลยขอล้ำหน้าแต่ประตูได้"
     },
     {
       "id": "g58",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 4,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "A team-mate headed the ball down to him; that player's number cannot be read",
-      "assistNoteTh": "เพื่อนร่วมทีมโหม่งบอลลงมาให้ อ่านเบอร์ไม่ได้",
+      "assist": 87,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": null,
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Header down, acrobatic volley",
-      "patternTh": "โหม่งลงมา แล้ววอลเลย์กลับหลัง",
-      "bodyPart": "foot",
+      "pattern": "Unmarked, lofted ball in, glancing header",
+      "patternTh": "ไม่มีคนประกบ หยอดเข้ามา โหม่งเช็ด",
+      "bodyPart": "head",
       "clip": {
         "from": 126.0,
         "goal": 134.5,
         "replay": 146.0
       },
-      "how": "A high ball is headed down in the Pattaya box and defender #4 hooks an acrobatic volley over the keeper.",
-      "howTh": "บอลโด่งถูกโหม่งลงมาในกรอบพัทยา กองหลัง #4 วอลเลย์กลับหลังข้ามผู้รักษาประตูเข้าไป"
+      "how": "Nobody closes #87 Phanthawat, who lofts it in for #4 Worawut; the header is soft and comes off his head and shoulder, but it is enough for 1–1.",
+      "howTh": "ไม่มีใครเข้าประกบ #87 พรรธวัตร ค่อยๆ หยอดเข้ามาให้ #4 วรวุฒิ โหม่งไม่แรง ภาพช้าเห็นว่าโดนหัวกับไหล่ แต่พอตีเสมอ 1–1"
     },
     {
       "id": "g72",
@@ -98,23 +98,23 @@
       "scorer": 97,
       "score": "2-2",
       "assist": null,
-      "assistNote": "#7's cross was headed on in the box before the finish",
-      "assistNoteTh": "ลูกเปิดของ #7 ถูกโหม่งต่อในกรอบก่อนจบ",
-      "situation": "open-play",
-      "origin": null,
+      "assistNote": "Corner; #7 Seungwon's shot was blocked at the near post and fell to him",
+      "assistNoteTh": "เตะมุม ลูกยิงของ #7 ซึงวอน ติดบล็อกที่เสาแรก บอลมาเข้าทางเขา",
+      "situation": "corner",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": "scramble",
+      "finalAction": "rebound",
       "shotZone": "box",
-      "pattern": "Cross, knock-on, acrobatic finish",
-      "patternTh": "เปิดบอล โหม่งต่อ จบด้วยลูกกลับหลัง",
+      "pattern": "Corner, shot blocked, falling volley",
+      "patternTh": "เตะมุม ยิงติดบล็อก ทิ้งตัววอลเลย์",
       "bodyPart": "foot",
       "clip": {
         "from": 228.0,
         "goal": 234.5,
         "replay": 250.0
       },
-      "how": "In the last minute of stoppage time #7 crosses into a crowded Pattaya box, the ball is headed on and #97 finishes with an acrobatic kick for the equaliser.",
-      "howTh": "นาทีสุดท้ายของทดเวลา #7 เปิดเข้ากรอบพัทยาที่มีผู้เล่นหนาแน่น บอลถูกโหม่งต่อ #97 จบด้วยลูกกลับหลัง ตีเสมอได้"
+      "how": "From a corner #7 Seungwon's first shot is blocked by the man on the near post and substitute #97 Puntakid throws himself at the loose ball to volley in a stoppage-time 2–2.",
+      "howTh": "จากลูกเตะมุม #7 ซึงวอน ยิงจังหวะแรกติดบล็อกตัวคุมเสาแรก บอลมาเข้าทาง #97 พันธกิจ ตัวสำรอง ทิ้งตัววอลเลย์ตีเสมอ 2–2 ช่วงทดเจ็บ"
     }
   ]
 }

@@ -14,7 +14,7 @@
     "youtubeId": "oMA_8D-CAEg",
     "viewedAt": "2026-10-25T07:33+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g32",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 10,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "The ball dropped loose after a header on the edge of the box",
-      "assistNoteTh": "บอลหลุดออกมาหลังจังหวะโหม่งแย่งที่หน้ากรอบ",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": null,
+      "origin": "long-ball",
       "flank": "centre",
-      "finalAction": "rebound",
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Volley from a loose ball",
-      "patternTh": "ซัดบอลหลุดทันที",
+      "pattern": "Long ball, headed down, volley",
+      "patternTh": "บอลยาว โหม่งชง วอลเลย์",
       "bodyPart": "foot",
       "clip": {
         "from": 101.0,
         "goal": 107.2,
         "replay": 114.0
       },
-      "how": "Khon Kaen carry the ball through midfield past Police Tero #19; a header is contested at the edge of the box, the ball bounces loose and #10 volleys it past the diving keeper.",
-      "howTh": "ขอนแก่นพาบอลผ่านกลางสนามผ่าน #19 ของโปลิศ เทโร มีจังหวะโหม่งแย่งที่หน้ากรอบ บอลเด้งหลุดออกมา #10 วอลเลย์ผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "Khon Kaen play on while a Tero player is down; #99 Jetsada's long ball is headed down by #19 Daehee and #10 Rosalvo volleys it in for 1–0.",
+      "howTh": "ขอนแก่นเล่นต่อขณะผู้เล่นเทโรล้มอยู่ บอลยาวของ #99 เจษฎา ถูก #19 แดฮี โหม่งชง #10 โรซัลโว่ วอลเลย์เข้าไป 1–0"
     },
     {
       "id": "g76",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 7,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "#70's cross was headed out and #7 hit the loose ball; who won the header cannot be read",
-      "assistNoteTh": "ลูกเปิดของ #70 โดนโหม่งออกมา #7 ซัดบอลที่หลุดมา อ่านไม่ได้ว่าใครโหม่ง",
+      "assist": 70,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": "rebound",
+      "finalAction": "cross",
       "shotZone": null,
-      "pattern": "Second ball from a cross, first-time shot",
-      "patternTh": "บอลจังหวะสองจากลูกเปิด ยิงทันที",
+      "pattern": "Cut inside, lofted ball to the far man, first-time right-foot finish",
+      "patternTh": "แตะหลบ หยอดหาตัวไกล กดขวาทีเดียว",
       "bodyPart": "foot",
       "clip": {
         "from": 182.0,
         "goal": 195.8,
         "replay": 203.0
       },
-      "how": "A Khon Kaen shot is saved; #70 keeps it alive on the right and crosses, the ball is headed out towards the edge of the box and substitute #7 hits it first time into the net.",
-      "howTh": "ลูกยิงของขอนแก่นโดนเซฟ #70 ตามเก็บทางขวาแล้วเปิดเข้ามา บอลโดนโหม่งออกไปทางหน้ากรอบ ตัวสำรอง #7 ซัดทันทีเข้าประตู"
+      "how": "#70 Allan cuts inside and lifts it past two team-mates to the farthest man, ex-Tero #7 Veeraphong, who hits it first time with his right into the far top corner for 2–0.",
+      "howTh": "#70 อลัน แตะหลบแล้วหยอดข้ามเพื่อนสองคนไปหาตัวไกลสุด #7 วีรพงศ์ อดีตผู้เล่นเทโร กดขวาทีเดียวเสียบสามเหลี่ยม 2–0"
     }
   ]
 }

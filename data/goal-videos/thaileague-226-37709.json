@@ -14,7 +14,7 @@
     "youtubeId": "_fNadQBoWlA",
     "viewedAt": "2026-10-25T09:27+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g78",
@@ -23,23 +23,23 @@
       "scorer": 19,
       "score": "0-1",
       "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
-      "situation": "open-play",
-      "origin": null,
-      "flank": null,
-      "finalAction": null,
+      "assistNote": "Penalty: no assist. The broadcast replay shows the kick from the spot; the official report lists it as an ordinary goal",
+      "assistNoteTh": "จุดโทษ ไม่มีผู้จ่าย ภาพรีเพลย์เห็นการยิงจากจุดโทษ แต่รายงานทางการบันทึกเป็นประตูปกติ",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": "centre",
+      "finalAction": "penalty",
       "shotZone": "box",
-      "pattern": "Finish at the near post",
-      "patternTh": "จบที่เสาใกล้",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
       "bodyPart": "foot",
       "clip": {
         "from": 226.0,
         "goal": 234.0,
         "replay": 240.0
       },
-      "how": "Khon Kaen break into the Pattaya box and defender #19 beats the keeper at the near post.",
-      "howTh": "ขอนแก่นบุกเข้ากรอบพัทยา กองหลัง #19 ยิงผ่านผู้รักษาประตูที่เสาใกล้"
+      "how": "After a Khon Kaen free kick from the left, centre-back #19 Daehee scores from the penalty spot, sending #1 Varuth the wrong way almost down the middle for 1–0. The official report records it as an ordinary goal, so it is not counted as a penalty here.",
+      "howTh": "หลังฟรีคิกจากทางซ้ายของขอนแก่น กองหลัง #19 แดฮี ยิงจุดโทษหลอก #1 วรุฒ ไปคนละทาง บอลเกือบกลางประตู 1–0 รายงานทางการบันทึกเป็นประตูปกติ จึงไม่นับเป็นจุดโทษในหน้านี้"
     },
     {
       "id": "g90-5",

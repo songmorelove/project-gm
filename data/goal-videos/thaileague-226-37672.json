@@ -14,7 +14,7 @@
     "youtubeId": "bp7ktt8yRLQ",
     "viewedAt": "2026-10-25T08:26+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g32",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 23,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "Ran onto a ball played in behind; the passer is not seen",
-      "assistNoteTh": "วิ่งรับบอลที่ส่งทะลุแนวรับ ไม่เห็นคนส่ง",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "centre",
       "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Through on goal, round the keeper",
-      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
+      "pattern": "Pass through the channel from the right, shot in off the post",
+      "patternTh": "แทงทะลุช่องจากขวา แปรเช็ดเสา",
       "bodyPart": "foot",
       "clip": {
         "from": 60.0,
         "goal": 68.0,
         "replay": 86.0
       },
-      "how": "#23 runs onto a ball in behind the Korat defence, takes it past the keeper who came out and finishes.",
-      "howTh": "#23 วิ่งรับบอลด้านหลังแนวรับโคราช เลี้ยงผ่านผู้รักษาประตูที่ออกมาแล้วจบ"
+      "how": "#10 Chenrop, out on the right, threads the ball through and the quick #23 Chitchanok reaches it first and sweeps it in off the post.",
+      "howTh": "#10 เจนรบ ที่ออกขวาสุดแทงทะลุช่อง #23 ชิดชนก ใช้ความเร็วถึงบอลก่อนแล้วแปรเช็ดเสาเข้าไป"
     },
     {
       "id": "g90-3",
@@ -47,24 +47,24 @@
       "team": "away",
       "scorer": 10,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The last pass is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Late equaliser from inside the box",
-      "patternTh": "ตีเสมอช่วงท้าย ยิงในกรอบ",
+      "pattern": "Curled cross, flicked in at close range",
+      "patternTh": "เปิดโค้ง แฉลบเข้าระยะประชิด",
       "bodyPart": "foot",
       "clip": {
         "from": 209.0,
         "goal": 215.8,
         "replay": 236.0
       },
-      "how": "In stoppage time Korat get the ball into the Mahasarakham box and #10 finishes past the keeper for the equaliser.",
-      "howTh": "ช่วงทดเวลา โคราชพาบอลเข้ากรอบมหาสารคาม #10 จบผ่านผู้รักษาประตู ตีเสมอได้"
+      "how": "Deep in stoppage time #77 Pannathat curls a left-footed cross in and it goes in off #10 Samuel Gomes at close range for 1–1.",
+      "howTh": "ทดเวลาเจ็บ #77 ปัณณทัต เปิดโค้งด้วยซ้ายเข้ามา บอลโดน #10 ซามูเอล โกเมส ระยะประชิดเข้าไปตีเสมอ 1–1"
     }
   ]
 }

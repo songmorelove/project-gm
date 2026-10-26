@@ -14,7 +14,7 @@
     "youtubeId": "fv40Mcoky7E",
     "viewedAt": "2026-10-25T07:56+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g45-1",
@@ -23,23 +23,23 @@
       "scorer": 92,
       "score": "0-1",
       "assist": null,
-      "assistNote": "Won the ball himself and ran through",
-      "assistNoteTh": "แย่งบอลได้เองแล้วเลี้ยงเข้าไป",
+      "assistNote": "#99 won the clearance back and it bounced to him; no pass",
+      "assistNoteTh": "#99 แย่งบอลที่เคลียร์ไม่พ้นกลับมา บอลกระดอนมาถึงเขา ไม่ใช่การจ่าย",
       "situation": "open-play",
       "origin": "counter",
       "flank": "centre",
       "finalAction": "solo",
       "shotZone": "box",
-      "pattern": "Ball won, run through, finish past the keeper",
-      "patternTh": "แย่งบอลได้ เลี้ยงหลุด จบผ่านผู้รักษาประตู",
+      "pattern": "Poor clearance won back, feint, low left-foot shot at the near post",
+      "patternTh": "เคลียร์ไม่พ้น แย่งกลับมา หลอกหนึ่งจังหวะ กดซ้ายเสาแรก",
       "bodyPart": "foot",
       "clip": {
         "from": 126.0,
         "goal": 133.2,
         "replay": 146.0
       },
-      "how": "In first-half stoppage time #92 nicks the ball off a Chanthaburi player around halfway, runs clear at the defence and slots it past the keeper.",
-      "howTh": "ทดเวลาครึ่งแรก #92 แย่งบอลจากผู้เล่นจันทบุรีแถวกลางสนาม เลี้ยงหลุดเข้าไปแล้วสอดผ่านผู้รักษาประตู"
+      "how": "A half-clearance is won back by #99 Jetsada and falls to #92 Chitsanuphong, who shapes to shoot, waits a beat and slots it low at the near post with his left.",
+      "howTh": "บอลที่เคลียร์ไม่พ้น #99 เจษฎา แย่งกลับมาได้ กระดอนมาถึง #92 ชิษณุพงษ์ ที่หลอกหนึ่งจังหวะแล้วกดซ้ายเสาแรก"
     }
   ]
 }

@@ -14,7 +14,7 @@
     "youtubeId": "KbYy7QnjD5g",
     "viewedAt": "2026-10-26T07:30+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g8",
@@ -23,23 +23,23 @@
       "scorer": 38,
       "score": "1-0",
       "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assistNote": "Corner headed out badly by #10 Luan Costa",
+      "assistNoteTh": "เตะมุม #10 ลวน คอสต้า โหม่งสกัดออกมาไม่ดี",
       "situation": "corner",
       "origin": "set-piece",
       "flank": null,
-      "finalAction": "set-piece-delivery",
+      "finalAction": "scramble",
       "shotZone": "six-yard",
-      "pattern": "Corner, header at the near post",
-      "patternTh": "เตะมุม โหม่งเสาใกล้",
-      "bodyPart": "head",
+      "pattern": "Corner, poor headed clearance, close-range shot",
+      "patternTh": "เตะมุม สกัดไม่ดี ยิงจ่อ",
+      "bodyPart": "foot",
       "clip": {
         "from": 42.0,
         "goal": 48.0,
         "replay": 58.0
       },
-      "how": "From a Nakhon Pathom corner the ball comes into a packed Nongbua six-yard box and #38 heads it in at the near post.",
-      "howTh": "นครปฐมได้เตะมุม บอลเข้ามาในเขตหกหลาที่มีคนแน่น #38 โหม่งเข้าเสาใกล้"
+      "how": "An in-swinging corner is headed on, #10 Luan Costa's clearance only sets it up and #38 Poomipat smashes it in for 1–0 after eight minutes.",
+      "howTh": "ลูกเตะมุมโค้งเข้าหาประตู มีโหม่งชง #10 ลวน คอสต้า สกัดไม่ดีกลายเป็นตั้งบอลให้ #38 ภูมิพัฒน์ ยิงจ่อ 1–0 นาทีที่ 8"
     },
     {
       "id": "g14",
@@ -47,23 +47,23 @@
       "team": "home",
       "scorer": 9,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "left",
-      "finalAction": "short-pass",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Ball worked to the left of the box, near-post finish",
-      "patternTh": "ต่อบอลเข้าด้านซ้ายของกรอบ จบเสาใกล้",
+      "pattern": "Ball pulled across, run off the marker, finish",
+      "patternTh": "ปาดเข้ามา หนีตัวประกบ จบ",
       "bodyPart": null,
       "clip": {
         "from": 70.0,
         "goal": 76.0
       },
-      "how": "Nakhon Pathom work the ball to their left side of the Nongbua box and #9 shoots in at the near post.",
-      "howTh": "นครปฐมต่อบอลเข้าด้านซ้ายของกรอบ (ฝั่งซ้ายของนครปฐม) #9 ยิงเข้าเสาใกล้"
+      "how": "#22 Pheemphapob looks inside and pulls it across; #9 Elias runs off #27 Wutthichai and finishes simply for 2–0.",
+      "howTh": "#22 ภีมปภพ มองด้านในแล้วปาดเข้ามา #9 เอเลียส วิ่งหนี #27 วุฒิชัย แล้วจบง่ายๆ 2–0"
     },
     {
       "id": "g17",
@@ -72,8 +72,8 @@
       "scorer": 8,
       "score": "3-0",
       "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assistNote": "#14 Kongphop's cross was blocked and cleared to him",
+      "assistNoteTh": "ลูกเปิดของ #14 ก้องภพ ติดบล็อก ถูกเคลียร์มาเข้าทางเขา",
       "situation": "open-play",
       "origin": null,
       "flank": "centre",
@@ -86,8 +86,8 @@
         "from": 100.0,
         "goal": 106.0
       },
-      "how": "#8 hits it from outside the box through the middle and beats the Nongbua keeper for 3-0.",
-      "howTh": "#8 ยิงไกลนอกกรอบตรงกลาง ผ่านผู้รักษาประตูหนองบัวเป็น 3-0"
+      "how": "#14 Kongphop's cross is blocked, the clearance falls to #8 Pitipol in the middle and he steps back and hits it first time for 3–0.",
+      "howTh": "ลูกเปิดของ #14 ก้องภพ ติดบล็อก บอลถูกเคลียร์ออกมาเข้าทาง #8 ปิติพล ถอยหนึ่งจังหวะแล้วซัดเลย 3–0"
     },
     {
       "id": "g22",
@@ -95,23 +95,23 @@
       "team": "away",
       "scorer": 11,
       "score": "3-1",
-      "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
       "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Attack down the right, finish in the box",
-      "patternTh": "บุกทางขวา จบในกรอบ",
+      "pattern": "Cross, set up first time, finish",
+      "patternTh": "เปิด ตั้งให้ทีเดียว จบ",
       "bodyPart": null,
       "clip": {
         "from": 128.0,
         "goal": 132.0
       },
-      "how": "Nongbua attack down their right, the ball is played across inside the box and #11 finishes to pull one back.",
-      "howTh": "หนองบัวบุกทางขวา ส่งบอลในกรอบแล้ว #11 จบไล่ตีเป็น 3-1"
+      "how": "#19 Apisit gets forward and crosses, #9 Lucas sets it up first time without controlling it and #11 Thanayut finishes for 1–3.",
+      "howTh": "#19 อภิสิทธิ์ ขึ้นมาเปิด #9 ลูคัส ตั้งให้แบบไม่ต้องจับ #11 ธนายุทธ จบเป็น 1–3"
     },
     {
       "id": "g37",
@@ -120,8 +120,8 @@
       "scorer": 10,
       "score": "3-2",
       "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assistNote": "#19 Apisit's cross was palmed into the goalmouth by the keeper",
+      "assistNoteTh": "ลูกเปิดของ #19 อภิสิทธิ์ ผู้รักษาประตูปัดมาอยู่หน้าปากประตู",
       "situation": "free-kick",
       "origin": "set-piece",
       "flank": "right",
@@ -135,8 +135,8 @@
         "goal": 171.0,
         "replay": 180.0
       },
-      "how": "A free kick from wide on Nongbua's right goes into a crowded Nakhon Pathom box and #10 scores from close range in the scramble.",
-      "howTh": "ฟรีคิกริมเส้นทางขวาของหนองบัวเข้ากรอบนครปฐมที่มีคนแน่น #10 จบในจังหวะชุลมุนระยะประชิด"
+      "how": "A poor clearance comes back to #19 Apisit, his dipping cross is palmed straight into the goalmouth by the keeper and #10 Luan Costa pounces for 2–3.",
+      "howTh": "แนวรับเคลียร์ไม่ดี บอลย้อนมาที่ #19 อภิสิทธิ์ เปิดบอลย้อย ผู้รักษาประตูปัดมาอยู่หน้าปากประตู #10 ลวน คอสต้า ซ้ำเข้า 2–3"
     },
     {
       "id": "g48",
@@ -144,23 +144,23 @@
       "team": "away",
       "scorer": 33,
       "score": "3-3",
-      "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "centre",
       "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Through the middle, shot in the box",
-      "patternTh": "ต่อบอลทางกลาง ยิงในกรอบ",
+      "pattern": "Pass in behind, chest control, cut inside, left-foot shot",
+      "patternTh": "จ่ายเข้าทาง พักอก ตัดเข้าใน ซัดซ้าย",
       "bodyPart": null,
       "clip": {
         "from": 208.0,
         "goal": 216.0
       },
-      "how": "Early in the second half Nongbua work it through the middle into the box and #33 shoots in to complete the comeback from 3-0 down.",
-      "howTh": "ต้นครึ่งหลังหนองบัวต่อบอลผ่านกลางเข้ากรอบ #33 ยิงตีเสมอ 3-3 หลังตามหลัง 3-0"
+      "how": "#11 Thanayut picks out #33 Caio Rodrigues onside with plenty of room; he chests it down, cuts inside and drills a left-footer into the top corner for 3–3, three minutes into the second half.",
+      "howTh": "#11 ธนายุทธ มองแล้วจ่ายให้ #33 ไคโอ โรดริเกส ไม่ล้ำหน้าและมีพื้นที่เยอะ พักอก ตัดเข้าในแล้วซัดซ้ายเสียบสามเหลี่ยม 3–3 ครึ่งหลังผ่านไป 3 นาที"
     },
     {
       "id": "g85",
@@ -168,23 +168,23 @@
       "team": "home",
       "scorer": 97,
       "score": "4-3",
-      "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": "free-kick",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
       "origin": "set-piece",
       "flank": null,
-      "finalAction": "scramble",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Wide free kick, scramble",
-      "patternTh": "ฟรีคิกริมเส้น ชุลมุน",
-      "bodyPart": null,
+      "pattern": "Corner cleared, worked back, cross, flicked header",
+      "patternTh": "เตะมุมถูกสกัด เล่นต่อ เปิด โหม่งสะบัด",
+      "bodyPart": "head",
       "clip": {
         "from": 252.0,
         "goal": 262.0
       },
-      "how": "Late on a Nakhon Pathom free kick from wide is sent into the Nongbua box and #97 wins it in the scramble.",
-      "howTh": "ช่วงท้ายเกมนครปฐมได้ฟรีคิกริมเส้นเปิดเข้ากรอบหนองบัว #97 จบในจังหวะชุลมุนเป็นประตูชัย"
+      "how": "A corner is cleared, the ball is worked back to #22 Pheemphapob and he crosses again; #97 Mahan, with his back to goal, flicks a header in for the 4–3 winner.",
+      "howTh": "ลูกเตะมุมถูกสกัดออกมา บอลถูกแตะคืนให้ #22 ภีมปภพ เปิดซ้ำ #97 มาฮาน หันหลังให้ประตูแต่โหม่งสะบัดเปลี่ยนทางเข้าไป 4–3"
     }
   ]
 }

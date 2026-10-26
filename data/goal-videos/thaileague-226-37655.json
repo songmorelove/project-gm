@@ -14,7 +14,7 @@
     "youtubeId": "Cu1IQn9Mwr8",
     "viewedAt": "2026-10-26T12:00+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g59",
@@ -23,8 +23,8 @@
       "scorer": 19,
       "score": "1-0",
       "assist": null,
-      "assistNote": "From a corner: the keeper went up for it and the ball was scrambled in",
-      "assistNoteTh": "มาจากลูกเตะมุม ผู้รักษาประตูออกมาปัดแล้วบอลชุลมุนก่อนเข้าประตู",
+      "assistNote": "#6's header hit the bar; scramble before the finish",
+      "assistNoteTh": "ลูกโหม่งของ #6 ชนคาน ชุลมุนก่อนยิง",
       "situation": "corner",
       "origin": "set-piece",
       "flank": "right",
@@ -38,8 +38,8 @@
         "goal": 178.0,
         "replay": 187.4
       },
-      "how": "A corner from Police Tero's right (the far side, in front of the club wall) is met by the keeper coming out; the ball drops in the six-yard box and in the scramble #19 forces it in from close range.",
-      "howTh": "เตะมุมจากทางขวาของโปลิศ (ฝั่งไกล หน้ากำแพงสโมสร) ผู้รักษาประตูออกมาปัด บอลตกในเขต 6 หลา แล้วในจังหวะชุลมุน #19 ดันเข้าไปในระยะประชิด"
+      "how": "From a corner #6 Sattawas heads against the bar; the first follow-up is blocked and #19 Sirawat smashes it in with his left foot.",
+      "howTh": "จากลูกเตะมุม #6 ศตวรรษ โหม่งชนคาน จังหวะซ้ำแรกติด #19 ศิรวัฒน์ ยิงซ้ายเต็มๆ เข้าไป"
     }
   ]
 }

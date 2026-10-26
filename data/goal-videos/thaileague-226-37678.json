@@ -14,7 +14,7 @@
     "youtubeId": "as2QftpILO0",
     "viewedAt": "2026-10-25T08:24+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g45",
@@ -48,23 +48,23 @@
       "scorer": 88,
       "score": "2-0",
       "assist": null,
-      "assistNote": "The crosser's number cannot be read",
-      "assistNoteTh": "อ่านเบอร์คนเปิดบอลไม่ได้",
+      "assistNote": "#19's header hit the bar; he scored the rebound",
+      "assistNoteTh": "ลูกโหม่งของ #19 ชนคาน เขาซ้ำเข้า",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": "cross",
+      "finalAction": "rebound",
       "shotZone": "box",
-      "pattern": "Cross, volley",
-      "patternTh": "เปิดบอล วอลเลย์",
+      "pattern": "Cross to the near post, header off the bar, rebound",
+      "patternTh": "เปิดเสาแรก โหม่งชนคาน ซ้ำ",
       "bodyPart": "foot",
       "clip": {
         "from": 120.0,
         "goal": 128.0,
         "replay": 142.0
       },
-      "how": "A cross drops into the Khon Kaen box and #88 volleys it in past the keeper.",
-      "howTh": "ลูกเปิดตกเข้ากรอบขอนแก่น #88 วอลเลย์ผ่านผู้รักษาประตูเข้าไป"
+      "how": "#10 Minguk crosses to the near post, #19 Yotsak's glancing header hits the bar and #88 Welington scores the rebound.",
+      "howTh": "#10 มินกุก เปิดเสาแรก #19 ยศศักดิ์ โหม่งเช็ดชนคาน #88 เวลลิงตัน ซ้ำเข้าไป"
     },
     {
       "id": "g50",

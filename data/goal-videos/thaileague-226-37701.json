@@ -14,7 +14,7 @@
     "youtubeId": "0IC7AsLwvw4",
     "viewedAt": "2026-10-25T09:12+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g40",
@@ -23,23 +23,23 @@
       "scorer": 36,
       "score": "1-0",
       "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assistNote": "Ball pulled back from the by-line; the passer is not named",
+      "assistNoteTh": "พลิกถึงเส้นหลังแล้วเปิดกลับ ไม่ได้ระบุคนเปิด",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": null,
-      "pattern": "Shot past the diving keeper",
-      "patternTh": "ยิงผ่านผู้รักษาประตูที่พุ่งไป",
+      "pattern": "Turn at the by-line, ball back, outside-of-the-foot flick",
+      "patternTh": "พลิกถึงเส้นหลัง เปิดกลับ ดีดข้างเท้าด้านนอก",
       "bodyPart": "foot",
       "clip": {
         "from": 70.0,
         "goal": 73.0,
         "replay": 74.5
       },
-      "how": "#36 strikes it from around the edge of the box and beats the diving Songkhla keeper.",
-      "howTh": "#36 ยิงจากแถวหน้ากรอบ ผ่านผู้รักษาประตูสงขลาที่พุ่งไป"
+      "how": "A Pattaya player turns at the by-line and pulls it back; #36 Taned flicks it in with the outside of his foot, wrong-footing the keeper for 1–0.",
+      "howTh": "ผู้เล่นพัทยาพลิกถึงเส้นหลังแล้วเปิดกลับ #36 ธเนศ ดีดด้วยข้างเท้าด้านนอก ผู้รักษาประตูหลงทาง 1–0"
     },
     {
       "id": "g45",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 4,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "The ball broke in the box with the keeper down; the last touch is not clear",
-      "assistNoteTh": "บอลหลุดในกรอบขณะผู้รักษาประตูล้ม ไม่เห็นชัดว่าใครแตะเป็นคนสุดท้าย",
+      "assist": 36,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": null,
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Finish with the keeper down",
-      "patternTh": "จบขณะผู้รักษาประตูล้มอยู่",
+      "pattern": "Ball driven across, far post",
+      "patternTh": "ยัดเข้ากลาง เสาสอง",
       "bodyPart": null,
       "clip": {
         "from": 98.0,
         "goal": 107.0,
         "replay": 108.5
       },
-      "how": "Just before half-time defender #4 scores in the Songkhla box with the keeper on the ground.",
-      "howTh": "ก่อนหมดครึ่งแรก กองหลัง #4 ทำประตูในกรอบสงขลาขณะผู้รักษาประตูล้มอยู่"
+      "how": "#36 Taned drives it across — it looked like a shot — and it reaches #4 Pharanyu waiting at the far post, who sweeps it in for 2–0 just before half-time.",
+      "howTh": "#36 ธเนศ ยัดเข้ากลาง ดูเหมือนตั้งใจยิง บอลไปถึงเสาสองที่ #4 ภรัณยู รออยู่ ตวัดเข้าไป 2–0 ก่อนหมดครึ่งแรก"
     },
     {
       "id": "g61",
@@ -72,24 +72,24 @@
       "team": "away",
       "scorer": 31,
       "score": "2-1",
-      "assist": null,
-      "assistNote": "The finish in a crowded box is not clear",
-      "assistNoteTh": "จังหวะจบในกรอบที่มีผู้เล่นหนาแน่นไม่ชัด",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": null,
-      "origin": null,
+      "origin": "high-regain",
       "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Goal in a crowded box",
-      "patternTh": "ประตูในกรอบที่มีผู้เล่นหนาแน่น",
+      "finalAction": "short-pass",
+      "shotZone": "outside",
+      "pattern": "Ball won high, left-foot shot from the edge of the box",
+      "patternTh": "แย่งบอลได้สูง ซ้ายวางจากหน้ากรอบ",
       "bodyPart": null,
       "clip": {
         "from": 136.0,
         "goal": 144.5,
         "replay": 150.0
       },
-      "how": "Songkhla pull one back through #31 after pressure in the Pattaya box.",
-      "howTh": "สงขลาไล่มาหนึ่งลูกจาก #31 หลังกดดันในกรอบพัทยา"
+      "how": "Pattaya give the ball away cheaply, #9 Amarildo muscles in to win it and #31 Sampan places a precise left-footer from the edge of the box for 1–2.",
+      "howTh": "พัทยาเสียบอลง่าย #9 อมาริลโด้ เบียดแย่งมาได้ #31 สัมพันธ์ ซ้ายวางคมจากหน้ากรอบเขตโทษ 1–2"
     },
     {
       "id": "g65",
@@ -122,23 +122,23 @@
       "scorer": 11,
       "score": "3-2",
       "assist": null,
-      "assistNote": "The finish in a crowded box is not clear",
-      "assistNoteTh": "จังหวะจบในกรอบที่มีผู้เล่นหนาแน่นไม่ชัด",
-      "situation": null,
-      "origin": null,
+      "assistNote": "Near-post corner whipped across; the taker is not named",
+      "assistNoteTh": "เตะมุมเสาแรกยัดเข้ากลาง ไม่ได้ระบุคนเตะ",
+      "situation": "corner",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Late goal in a crowded box",
-      "patternTh": "ประตูช่วงท้ายในกรอบที่มีผู้เล่นหนาแน่น",
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Corner across the near post, unmarked finish",
+      "patternTh": "เตะมุมเสาแรกยัดเข้ากลาง ไม่มีคนประกบ",
       "bodyPart": null,
       "clip": {
         "from": 252.0,
         "goal": 256.5,
         "replay": 262.0
       },
-      "how": "In stoppage time Songkhla score through #11 from a crowded Pattaya box and rush the ball back to the centre.",
-      "howTh": "ช่วงทดเวลา สงขลาได้ประตูจาก #11 ในกรอบพัทยาที่มีผู้เล่นหนาแน่น แล้วรีบนำบอลกลับไปเริ่มเกม"
+      "how": "A corner is driven across the near post into the middle and #11 Thiago, completely unmarked, sweeps it in for 2–3 in the 93rd minute.",
+      "howTh": "ลูกเตะมุมเสาแรกยัดเข้ากลาง #11 ธิอาโก้ ไม่มีตัวประกบ วางเท้าแปเข้าไป 2–3 นาที 90+3"
     }
   ]
 }

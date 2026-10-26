@@ -14,7 +14,7 @@
     "youtubeId": "4rA-eDdIAqY",
     "viewedAt": "2026-10-25T07:51+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g45-1",
@@ -23,23 +23,23 @@
       "scorer": 9,
       "score": "0-1",
       "assist": null,
-      "assistNote": "#49's throw-in was headed on in the box before #9's header; who touched it cannot be read",
-      "assistNoteTh": "#49 ทุ่มบอลเข้ามา มีคนโหม่งต่อในกรอบก่อน #9 โหม่ง อ่านไม่ได้ว่าใครแตะ",
+      "assistNote": "#49 Chaiyasit's long throw; #6 Songwut's clearance popped it up to him",
+      "assistNoteTh": "ทุ่มไกลของ #49 ชัยสิทธิ์ การสกัดของ #6 ทรงวุฒิ กระดกบอลมาให้เขา",
       "situation": "throw-in",
       "origin": "set-piece",
       "flank": "left",
-      "finalAction": "set-piece-delivery",
+      "finalAction": "scramble",
       "shotZone": "box",
-      "pattern": "Throw-in into the box, header",
-      "patternTh": "ทุ่มเข้ากรอบ โหม่ง",
-      "bodyPart": "head",
+      "pattern": "Long throw, poor clearance, hooked volley to the far post",
+      "patternTh": "ทุ่มไกล สกัดไม่ดี ตวัดยิงเสาไกล",
+      "bodyPart": "foot",
       "clip": {
         "from": 104.0,
         "goal": 109.8,
         "replay": 113.0
       },
-      "how": "In first-half stoppage time #49 throws it in from the left towards the Muangthong box; it is headed on and #9 heads it past the keeper.",
-      "howTh": "ทดเวลาครึ่งแรก #49 ทุ่มบอลจากทางซ้ายเข้าหากรอบเมืองทอง บอลโดนโหม่งต่อ แล้ว #9 โหม่งผ่านผู้รักษาประตู"
+      "how": "On the last attack of the half #49 Chaiyasit hurls a long throw in, #6 Songwut's clearance flicks it up for #9 Kaina Nunes and he hooks it into the far corner for 1–0.",
+      "howTh": "บุกครั้งท้ายของครึ่งแรก #49 ชัยสิทธิ์ ทุ่มไกลเข้ามา การสกัดของ #6 ทรงวุฒิ กลายเป็นกระดกให้ #9 ไคนา นูเนส ตวัดยิงเข้าเสาไกล 1–0"
     }
   ]
 }

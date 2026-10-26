@@ -14,7 +14,7 @@
     "youtubeId": "dVLXHVckJvo",
     "viewedAt": "2026-10-25T07:49+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g50",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 22,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": null,
+      "origin": "high-regain",
       "flank": "centre",
-      "finalAction": "long-shot",
+      "finalAction": "short-pass",
       "shotZone": "outside",
-      "pattern": "Shot from distance",
-      "patternTh": "ยิงไกลนอกกรอบ",
+      "pattern": "Ball stolen, pass, cut onto the left, curled into the top corner",
+      "patternTh": "ขโมยบอล จ่าย แต่งเข้าซ้าย ปั่นเสียบใต้คาน",
       "bodyPart": "foot",
       "clip": {
         "from": 121.0,
         "goal": 131.6,
         "replay": 136.0
       },
-      "how": "#22 picks the ball up about 25 metres out, takes a touch to set himself and shoots; the ball goes over the keeper and in.",
-      "howTh": "#22 ได้บอลห่างประตูราว 25 เมตร ตั้งบอลแล้วยิง บอลข้ามผู้รักษาประตูเข้าไป"
+      "how": "#9 Elias steals the ball from a careless #6 Songwut and gives it to #22 Pheemphapob, who shifts onto his left and curls it in under the bar for 1–0.",
+      "howTh": "#9 เอเลียส ขโมยบอลจาก #6 ทรงวุฒิ ที่ประมาท แล้วส่งให้ #22 ภีมปภพ แต่งเข้าซ้ายปั่นมุดใต้คานสามเหลี่ยม 1–0"
     }
   ]
 }

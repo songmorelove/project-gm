@@ -14,7 +14,7 @@
     "youtubeId": "gf2YwaQFKh4",
     "viewedAt": "2026-10-25T09:26+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g8",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 67,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "The pass into the box is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเข้ากรอบ",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Finish past the diving keeper",
-      "patternTh": "จบผ่านผู้รักษาประตูที่พุ่งไป",
+      "pattern": "Ball hooked down, run on, low ball to the near post",
+      "patternTh": "เกี่ยวบอลลง สอดรับ เปิดเรียดเสาแรก",
       "bodyPart": "foot",
       "clip": {
         "from": 48.0,
         "goal": 55.0,
         "replay": 58.0
       },
-      "how": "Chainat get into the Uttaradit box early on and #67 beats the diving keeper.",
-      "howTh": "ชัยนาทบุกเข้ากรอบอุตรดิตถ์ช่วงต้นเกม #67 ยิงผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "#89 Aryan hooks the ball down, #21 Tanasorn runs on to it and drives it low to the near post, where #67 Warawut, unmarked, sweeps it into the narrow gap for 1–0.",
+      "howTh": "#89 อายัน เกี่ยวบอลลง #21 ธนศร สอดมารับต่อแล้วเปิดเรียดเสาแรก #67 วราวุฒิ ไม่มีใครประกบ แปเข้าช่องแคบ 1–0"
     },
     {
       "id": "g51",
@@ -48,23 +48,23 @@
       "scorer": 95,
       "score": "1-1",
       "assist": null,
-      "assistNote": "Ran in behind; the ball that sent him through is not clear",
-      "assistNoteTh": "วิ่งทะลุแนวรับ ไม่เห็นชัดว่าใครส่งให้",
+      "assistNote": "Long ball from their own half; the passer is not named",
+      "assistNoteTh": "บอลยาวจากแดนตัวเอง ไม่ได้ระบุคนจ่าย",
       "situation": "open-play",
-      "origin": null,
+      "origin": "long-ball",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "In behind, one-on-one",
-      "patternTh": "ทะลุแนวรับ ดวลผู้รักษาประตู",
+      "pattern": "Long ball, beats the offside line, one-on-one",
+      "patternTh": "บอลยาว ไม่ล้ำหน้า หลุดเดี่ยว",
       "bodyPart": "foot",
       "clip": {
         "from": 150.0,
         "goal": 158.0,
         "replay": 168.0
       },
-      "how": "#95 gets in behind the Chainat defence and beats the keeper one-on-one to equalise.",
-      "howTh": "#95 หลุดเข้าไปหลังแนวรับชัยนาทแล้วดวลชนะผู้รักษาประตู ตีเสมอได้"
+      "how": "A long ball from deep in Uttaradit's half finds #95 Judivan onside; he gets away from young #52 Paphontee and finishes one-on-one for 1–1 — his fourth chance of the game.",
+      "howTh": "บอลยาวจากแดนอุตรดิตถ์ #95 จูดิวาน ไม่ล้ำหน้า หลุดจาก #52 ปพนธีร์ ดาวรุ่ง แล้วจบแบบตัวต่อตัว 1–1 จากโอกาสครั้งที่ 4 ของเขา"
     },
     {
       "id": "g61",
@@ -73,23 +73,23 @@
       "scorer": 11,
       "score": "2-1",
       "assist": null,
-      "assistNote": "The pass before the finish is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนจบ",
+      "assistNote": "#19 Mubarak flicked #67 Warawut through; Warawut's shot and the first rebound were saved",
+      "assistNoteTh": "#19 มูบารัก กระดกให้ #67 วราวุฒิ หลุดเดี่ยว ยิงติดเซฟ ซ้ำครั้งแรกก็ติดเซฟ",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "rebound",
       "shotZone": "six-yard",
-      "pattern": "Close-range finish with the keeper down",
-      "patternTh": "จบระยะใกล้ขณะผู้รักษาประตูล้ม",
+      "pattern": "Through on goal, saved, saved again, finish",
+      "patternTh": "หลุดเดี่ยว ติดเซฟ ซ้ำติดเซฟ แต่งแล้วยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 186.0,
         "goal": 193.0,
         "replay": 222.0
       },
-      "how": "Chainat go back ahead as #11 finishes from close range with the Uttaradit keeper on the ground.",
-      "howTh": "ชัยนาทกลับมานำอีกครั้ง #11 จบระยะใกล้ขณะผู้รักษาประตูอุตรดิตถ์ล้มอยู่"
+      "how": "#19 Mubarak flicks #67 Warawut through, his shot is saved into the path of #11 Thanchot, whose first follow-up is also saved; he takes a touch and finishes at the third attempt for 2–1.",
+      "howTh": "#19 มูบารัก กระดกให้ #67 วราวุฒิ หลุดเดี่ยวยิงติดเซฟ บอลมาเข้าทาง #11 ธนโชติ ซ้ำครั้งแรกยังติดเซฟ แต่งหนึ่งทีแล้วยิงเข้าในจังหวะที่สาม 2–1"
     },
     {
       "id": "g71",
@@ -97,24 +97,24 @@
       "team": "home",
       "scorer": 19,
       "score": "3-1",
-      "assist": null,
-      "assistNote": "Ran in behind and rounded the keeper; the pass is not clear",
-      "assistNoteTh": "วิ่งทะลุแนวรับแล้วเลี้ยงผ่านผู้รักษาประตู ไม่เห็นชัดว่าใครส่ง",
+      "assist": 89,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": "solo",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Round the keeper, empty net",
-      "patternTh": "เลี้ยงผ่านผู้รักษาประตู ยิงประตูว่าง",
+      "pattern": "Interception, breakaway, ball across, bundled in",
+      "patternTh": "ตัดบอล กระชากหนี เปิดหน้าประตู กระแทกเข้า",
       "bodyPart": "foot",
       "clip": {
         "from": 230.0,
         "goal": 236.0,
         "replay": 243.0
       },
-      "how": "#19 gets in behind the Uttaradit defence, takes the ball round the keeper and rolls it into the empty net.",
-      "howTh": "#19 หลุดหลังแนวรับอุตรดิตถ์ เลี้ยงผ่านผู้รักษาประตูแล้วแตะเข้าประตูที่ว่าง"
+      "how": "Uttaradit's pass is cut out, #89 Aryan bursts clear and pulls it across the face of goal, and #19 Mubarak Ahmed bundles it in off his shin for 3–1.",
+      "howTh": "บอลของอุตรดิตถ์ถูกดักไว้ #89 อายัน แตะหนีกระชากออกมาเปิดหน้าประตู #19 มูบารัก อาเหม็ด กระแทกเข้าด้วยท่อนขา 3–1"
     },
     {
       "id": "g90-5",
@@ -123,22 +123,22 @@
       "scorer": 43,
       "score": "3-2",
       "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
-      "situation": null,
-      "origin": null,
+      "assistNote": "#10 Werick's free kick from midfield was headed on",
+      "assistNoteTh": "ฟรีคิกกลางสนามของ #10 เวริค ถูกโหม่งชง",
+      "situation": "free-kick",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Late consolation goal",
-      "patternTh": "ประตูไล่ตีช่วงท้าย",
-      "bodyPart": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick from midfield, headed on, header",
+      "patternTh": "ฟรีคิกกลางสนาม โหม่งชง โหม่งเข้า",
+      "bodyPart": "head",
       "clip": {
         "from": 272.0,
         "goal": 279.0
       },
-      "how": "In the last minute of stoppage time Uttaradit pull one back through #43.",
-      "howTh": "นาทีสุดท้ายของทดเวลา อุตรดิตถ์ไล่มาหนึ่งลูกจาก #43"
+      "how": "#10 Werick floats a free kick from midfield into the box, it is headed on and #43 Brendon heads in a stoppage-time consolation for 3–2.",
+      "howTh": "#10 เวริค หยอดฟรีคิกจากกลางสนามเข้ากรอบ มีคนโหม่งชง #43 แบรนดอน โหม่งจังหวะสุดท้ายเข้าไป 3–2 ช่วงทดเจ็บ"
     }
   ]
 }

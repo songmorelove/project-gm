@@ -14,7 +14,7 @@
     "youtubeId": "UuXEiRQ6nI0",
     "viewedAt": "2026-10-25T08:19+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g35",
@@ -25,8 +25,8 @@
       "assist": null,
       "assistNote": "Carried the ball into the box himself",
       "assistNoteTh": "พาบอลเข้ากรอบเอง",
-      "situation": "open-play",
-      "origin": null,
+      "situation": "throw-in",
+      "origin": "set-piece",
       "flank": "right",
       "finalAction": "solo",
       "shotZone": "box",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 25,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "Ran at the defence and finished himself",
-      "assistNoteTh": "เลี้ยงเข้าหากองหลังแล้วจบเอง",
+      "assist": 28,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "centre",
-      "finalAction": "solo",
+      "finalAction": "short-pass",
       "shotZone": "box",
-      "pattern": "Run through the middle, finish",
-      "patternTh": "เลี้ยงผ่านกลาง แล้วจบ",
+      "pattern": "Switch of play, laid off first time, shot",
+      "patternTh": "เปลี่ยนเกม ต่อบอลทีเดียว ยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 139.0,
         "goal": 147.0,
         "replay": 161.0
       },
-      "how": "#25 runs at the Chainat defence through the middle, gets into the box and beats the keeper.",
-      "howTh": "#25 เลี้ยงเข้าหากองหลังชัยนาทตรงกลาง เข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
+      "how": "A long switch from the right reaches #28 Ruan, who lays it on first time to substitute #25 Apisit, unmarked, to sweep it past the keeper.",
+      "howTh": "บอลเปลี่ยนเกมจากทางขวามาถึง #28 รวน ต่อทีเดียวให้ #25 อภิสิทธิ์ ตัวสำรองที่ยืนว่าง แปรผ่านผู้รักษาประตู"
     },
     {
       "id": "g90-4",

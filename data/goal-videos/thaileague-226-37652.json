@@ -14,7 +14,7 @@
     "youtubeId": "YehO_Uw7piI",
     "viewedAt": "2026-10-25T08:03+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g30",
@@ -22,24 +22,24 @@
       "team": "away",
       "scorer": 14,
       "score": "0-1",
-      "assist": null,
-      "assistNote": "The crosser's number cannot be read",
-      "assistNoteTh": "อ่านเบอร์คนเปิดบอลไม่ได้",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": "cross",
+      "finalAction": "short-pass",
       "shotZone": "six-yard",
-      "pattern": "Cross, finish at the near post",
-      "patternTh": "เปิดบอล จบที่เสาใกล้",
+      "pattern": "Cross to the far post, headed back across, finish",
+      "patternTh": "เปิดเสาไกล โหม่งตั้งกลับ ยิงหน้าประตู",
       "bodyPart": "foot",
       "clip": {
         "from": 44.0,
         "goal": 52.5,
         "replay": 62.0
       },
-      "how": "A Kanchanaburi cross reaches the near post and #14 gets there before the keeper to put it in.",
-      "howTh": "ลูกเปิดของกาญจนบุรีมาถึงเสาใกล้ #14 เข้าถึงบอลก่อนผู้รักษาประตูแล้วดันเข้าไป"
+      "how": "#10 John Baggio beats his man and crosses with his left foot to the far post; #7 Jean heads it back across and #14 Payanat finishes.",
+      "howTh": "#10 จอห์น บาจโจ้ หลอกผ่านคู่แข่งแล้วเปิดซ้ายไปเสาไกล #7 ฌอง โหม่งตั้งกลับมา #14 ปิยณัฐ ยิงเข้าไป"
     },
     {
       "id": "g45-1",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 15,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assist": 39,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
-      "flank": "centre",
-      "finalAction": "long-shot",
-      "shotZone": "outside",
-      "pattern": "Shot from the edge of the box",
-      "patternTh": "ยิงจากหน้ากรอบ",
-      "bodyPart": "foot",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cleared ball won back, cross, header",
+      "patternTh": "เก็บบอลที่เคลียร์ออกมา เปิด โหม่ง",
+      "bodyPart": "head",
       "clip": {
         "from": 90.0,
         "goal": 95.3,
         "replay": 101.0
       },
-      "how": "In first-half stoppage time #15 shoots from around the edge of the box into the corner past the diving keeper.",
-      "howTh": "ทดเวลาครึ่งแรก #15 ยิงจากแถวหน้ากรอบเข้ามุมประตู ผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "A clearance is picked up by #39 Akarawit, who crosses with his left foot; #15 Phattharaphon runs in and heads the equaliser.",
+      "howTh": "#39 อัครวิชญ์ เก็บบอลที่ถูกเคลียร์ออกมาแล้วเปิดด้วยซ้าย #15 ภัทรพล วิ่งเข้ามาโหม่งตีเสมอ"
     },
     {
       "id": "g45-2",
@@ -73,10 +73,10 @@
       "scorer": 9,
       "score": "2-1",
       "assist": null,
-      "assistNote": "Went through alone after the ball was won at halfway",
-      "assistNoteTh": "แย่งบอลได้แถวกลางสนามแล้วหลุดเดี่ยวเข้าไป",
+      "assistNote": "A long ball forward; the passer is not named",
+      "assistNoteTh": "บอลยาวขึ้นมา ไม่ได้ระบุคนจ่าย",
       "situation": "open-play",
-      "origin": "counter",
+      "origin": "long-ball",
       "flank": "centre",
       "finalAction": "solo",
       "shotZone": "box",
@@ -122,24 +122,24 @@
       "team": "away",
       "scorer": 19,
       "score": "2-3",
-      "assist": null,
-      "assistNote": "Carried the ball from midfield himself",
-      "assistNoteTh": "พาบอลจากกลางสนามเอง",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": "solo",
+      "finalAction": "cut-back",
       "shotZone": "box",
-      "pattern": "Run into the box from the right, finish",
-      "patternTh": "เลี้ยงเข้ากรอบทางขวา แล้วจบ",
+      "pattern": "Run to the byline on the right, pulled back, shot",
+      "patternTh": "บุกทางขวา ดึงกลับ ยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 202.0,
         "goal": 210.0,
         "replay": 222.0
       },
-      "how": "#19 runs at the Satun defence down the right, gets into the box past a defender and beats the keeper.",
-      "howTh": "#19 เลี้ยงเข้าหากองหลังสตูลทางขวา ผ่านกองหลังเข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
+      "how": "#10 John Baggio waits on the right with #7 Jean in the middle, then pulls it back for substitute #19 Pardsakorn to smash in.",
+      "howTh": "#10 จอห์น บาจโจ้ รอจังหวะทางขวา มี #7 ฌอง อยู่ตรงกลาง แล้วคืนกลับให้ตัวสำรอง #19 ภาสกร ซัดเต็มๆ"
     },
     {
       "id": "g86",
@@ -147,24 +147,24 @@
       "team": "away",
       "scorer": 10,
       "score": "2-4",
-      "assist": null,
-      "assistNote": "Ran clear from halfway; the ball that sent him through is not clear",
-      "assistNoteTh": "หลุดจากกลางสนาม ไม่เห็นชัดว่าใครส่งให้",
+      "assist": 70,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
-      "origin": "counter",
+      "origin": "long-ball",
       "flank": "centre",
-      "finalAction": "solo",
+      "finalAction": "through-ball",
       "shotZone": "box",
-      "pattern": "Breakaway, one-on-one",
-      "patternTh": "หลุดเดี่ยว ดวลผู้รักษาประตู",
+      "pattern": "Long ball over the top, run into the box, finish",
+      "patternTh": "บอลยาวข้ามหัว เลี้ยงเข้ากรอบ ยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 236.0,
         "goal": 241.8,
         "replay": 252.0
       },
-      "how": "With Satun chasing the game, #10 breaks clear from halfway and beats the keeper one-on-one.",
-      "howTh": "ขณะสตูลดันขึ้นไลน์หาประตูตีเสมอ #10 หลุดจากกลางสนามแล้วดวลชนะผู้รักษาประตู"
+      "how": "#70 Robson lofts the ball forward, #10 John Baggio lets it drop, runs into the box at speed and beats the keeper at his near post.",
+      "howTh": "#70 ร็อบสัน โยนบอลขึ้นมา #10 จอห์น บาจโจ้ ปล่อยบอลตก ใช้ความเร็วลุยเข้ากรอบแล้วยิงผ่านผู้รักษาประตู"
     }
   ]
 }

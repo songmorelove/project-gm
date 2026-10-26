@@ -14,7 +14,7 @@
     "youtubeId": "7cerJl4--cI",
     "viewedAt": "2026-10-25T09:19+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g45-1",
@@ -22,24 +22,24 @@
       "team": "away",
       "scorer": 19,
       "score": "0-1",
-      "assist": null,
-      "assistNote": "Shot from distance; the pass before is not clear",
-      "assistNoteTh": "ยิงไกล ไม่เห็นชัดว่าใครส่งก่อนหน้า",
-      "situation": "open-play",
-      "origin": null,
+      "assist": 55,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": "long-shot",
+      "finalAction": "short-pass",
       "shotZone": "outside",
-      "pattern": "Shot from outside the box",
-      "patternTh": "ยิงจากนอกกรอบ",
+      "pattern": "Short free-kick routine, curled shot in off the bar",
+      "patternTh": "ฟรีคิกลูกสูตรเล่นสั้น ปั่นโค้งเช็ดคานลง",
       "bodyPart": "foot",
       "clip": {
         "from": 156.0,
         "goal": 164.0,
         "replay": 176.0
       },
-      "how": "In first-half stoppage time #19 strikes it from outside the box and beats the diving Uttaradit keeper.",
-      "howTh": "ทดเวลาครึ่งแรก #19 ยิงจากนอกกรอบผ่านผู้รักษาประตูอุตรดิตถ์ที่พุ่งไป"
+      "how": "A rehearsed free kick: #55 Soffan plays it short and #19 Panyawat curls it over everyone; it dips in off the underside of the bar past the diving #99 Itthipon.",
+      "howTh": "ฟรีคิกลูกสูตร #55 ศ็อฟฟาน เล่นสั้นให้ #19 ปัญญวัฒน์ ปั่นโค้ง บอลย้อยเช็ดคานลง #99 อิทธิพล บินสุดตัวไม่ถึง"
     },
     {
       "id": "g51",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 10,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The pass into the box is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเข้ากรอบ",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cut-back",
       "shotZone": "box",
-      "pattern": "Finish in the box",
-      "patternTh": "จบในกรอบ",
+      "pattern": "Ball down the line, by-line, cut-back, left-foot finish",
+      "patternTh": "หยอดเลียบเส้น สุดเส้นหลัง หักกลับ ซัดซ้าย",
       "bodyPart": "foot",
       "clip": {
         "from": 216.0,
         "goal": 224.0,
         "replay": 234.0
       },
-      "how": "Early in the second half Uttaradit get into the Satun box and #10 beats the keeper to equalise.",
-      "howTh": "ต้นครึ่งหลัง อุตรดิตถ์บุกเข้ากรอบสตูล #10 ยิงผ่านผู้รักษาประตู ตีเสมอได้"
+      "how": "#7 Chonlawit chips it down the line to #18 Promdan, who reaches the by-line and cuts it back; #10 Werick calmly holds his shot and finishes with his left for 1–1.",
+      "howTh": "#7 ชลวิทย์ หยอดให้ #18 พรหมแดน ถึงสุดเส้นหลังแล้วหักกลับ #10 เวริค นิ่งดึงจังหวะแล้วซัดซ้ายตีเสมอ 1–1"
     }
   ]
 }

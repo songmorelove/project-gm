@@ -14,7 +14,7 @@
     "youtubeId": "D9b6qnxfRG8",
     "viewedAt": "2026-10-25T08:17+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g35",
@@ -48,24 +48,24 @@
       "team": "away",
       "scorer": 17,
       "score": "0-2",
-      "assist": null,
-      "assistNote": "The final pass is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเป็นคนสุดท้าย",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "left",
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "six-yard",
-      "pattern": "Run down the left, close-range finish",
-      "patternTh": "บุกทางซ้าย จบระยะใกล้",
+      "pattern": "Fast break, cross to the far post, close-range finish",
+      "patternTh": "สวนกลับเร็ว เปิดเสาไกล ยิงระยะประชิด",
       "bodyPart": "foot",
       "clip": {
         "from": 206.0,
         "goal": 216.0,
         "replay": 229.0
       },
-      "how": "Uttaradit break down the left touchline and get the ball into the six-yard box, where #17 finishes at the near post.",
-      "howTh": "อุตรดิตถ์บุกเลียบเส้นข้างทางซ้ายแล้วส่งบอลเข้าเขต 6 หลา #17 จบที่เสาใกล้"
+      "how": "#91 Luan feeds the quick #10 Werick on the left; he picks out substitute #17 Kritsada unmarked at the far post, and his close-range shot squirms past the keeper.",
+      "howTh": "#91 ลวน จ่ายให้ #10 เวริค ที่มีความเร็วทางซ้าย เปิดหา #17 กฤษดา ตัวสำรองที่ว่างอยู่เสาไกล ยิงระยะประชิดผ่านมือผู้รักษาประตูเข้าไป"
     }
   ]
 }

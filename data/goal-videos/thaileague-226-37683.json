@@ -14,7 +14,7 @@
     "youtubeId": "BRgLXHnqJtM",
     "viewedAt": "2026-10-26T07:30+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g29",
@@ -22,23 +22,23 @@
       "team": "home",
       "scorer": 33,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "The last touch before the finish is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครแตะก่อนจบ",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "throw-in",
       "origin": "set-piece",
       "flank": "right",
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Throw-in on the right, finish from the right of the box",
-      "patternTh": "ทุ่มทางขวา จบจากด้านขวาของกรอบ",
-      "bodyPart": null,
+      "pattern": "Throw-in, laid back, cross to the far post, brave header",
+      "patternTh": "ทุ่ม พักกลับ หยอดเสาสอง โหม่งแทรก",
+      "bodyPart": "head",
       "clip": {
         "from": 44.0,
         "goal": 52.0
       },
-      "how": "Nongbua take a throw-in on their right in the Satun half; the ball is worked to the right side of the box and #33 finishes about eight seconds later.",
-      "howTh": "หนองบัวได้ทุ่มทางขวาในแดนสตูล ต่อบอลเข้าด้านขวาของกรอบ แล้ว #33 จบในอีกราวแปดวินาที"
+      "how": "From a throw-in the ball is laid back to #77 Peeranan, who chips it to the far post where #33 Caio Rodrigues throws himself in to head the opener.",
+      "howTh": "จากลูกทุ่ม บอลถูกพักกลับให้ #77 พีรนันท์ หยอดไปเสาสอง #33 ไคโอ โรดริเกส แทรกตัวโหม่งแบบยอมเจ็บ 1–0"
     },
     {
       "id": "g32",
@@ -95,23 +95,23 @@
       "scorer": 16,
       "score": "3-1",
       "assist": null,
-      "assistNote": "Shot from distance over the keeper; the pass before is not clear",
-      "assistNoteTh": "ยิงไกลข้ามผู้รักษาประตู ไม่เห็นชัดว่าใครส่งก่อนหน้า",
+      "assistNote": "A long ball was misjudged by the defence",
+      "assistNoteTh": "บอลยาว แนวรับสกัดพลาด",
       "situation": "open-play",
-      "origin": null,
+      "origin": "long-ball",
       "flank": "centre",
       "finalAction": "long-shot",
       "shotZone": "outside",
-      "pattern": "Long-range shot over a keeper off his line",
-      "patternTh": "ยิงไกลข้ามผู้รักษาประตูที่ยืนหน้าประตู",
+      "pattern": "Long ball, defensive error, chip over the keeper",
+      "patternTh": "บอลยาว แนวรับพลาด ชิปข้ามผู้รักษาประตู",
       "bodyPart": "foot",
       "clip": {
         "from": 162.0,
         "goal": 169.0,
         "replay": 176.0
       },
-      "how": "With the Satun keeper off his line, #16 shoots from long range and the ball drops over him into the net.",
-      "howTh": "ผู้รักษาประตูสตูลยืนห่างจากประตู #16 ยิงไกล บอลข้ามหัวผู้รักษาประตูลงประตู"
+      "how": "A long Nongbua ball bounces, the defence miscontrol and clear badly, and #16 Jakkrawut chips it over the keeper's head for 3–1.",
+      "howTh": "บอลยาวของหนองบัวตกพื้น แนวรับสกัดพลาด #16 จักราวุธ ชิปข้ามศีรษะผู้รักษาประตูเป็น 3–1"
     },
     {
       "id": "g74",
@@ -120,23 +120,23 @@
       "scorer": 32,
       "score": "3-2",
       "assist": null,
-      "assistNote": "Beat a defender and shot himself",
-      "assistNoteTh": "เลี้ยงผ่านกองหลังแล้วยิงเอง",
+      "assistNote": "#55 Soffan's left-foot shot was parried into his path",
+      "assistNoteTh": "ลูกยิงซ้ายของ #55 ศ็อฟฟาน ถูกปัดมาเข้าทางเขา",
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": "solo",
+      "finalAction": "rebound",
       "shotZone": "box",
-      "pattern": "Dribble past a defender, shot",
-      "patternTh": "เลี้ยงผ่านกองหลัง แล้วยิง",
+      "pattern": "Shot parried, rebound",
+      "patternTh": "ยิงติดเซฟ ซ้ำ",
       "bodyPart": "foot",
       "clip": {
         "from": 194.0,
         "goal": 199.5,
         "replay": 204.0
       },
-      "how": "#32 gets past a Nongbua defender in the box and shoots past the keeper; a Satun player grabs the ball from the net to restart quickly.",
-      "howTh": "#32 เลี้ยงผ่านกองหลังหนองบัวในกรอบแล้วยิงผ่านผู้รักษาประตู ผู้เล่นสตูลรีบหยิบบอลจากตาข่ายไปเริ่มเกม"
+      "how": "#55 Soffan hits a left-footer that is parried straight into the path of #32 Danuson, who follows in for 3–2.",
+      "howTh": "#55 ศ็อฟฟาน ซัดซ้าย ผู้รักษาประตูปัดมาเข้าทาง #32 ดนุสรณ์ ตามซ้ำเป็น 3–2"
     },
     {
       "id": "g76",
@@ -144,23 +144,23 @@
       "team": "away",
       "scorer": 9,
       "score": "3-3",
-      "assist": null,
-      "assistNote": "From a corner; the finish in the crowd is not clear",
-      "assistNoteTh": "มาจากลูกเตะมุม จังหวะจบในกลุ่มผู้เล่นไม่ชัด",
+      "assist": 55,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "corner",
       "origin": "set-piece",
       "flank": "right",
       "finalAction": "set-piece-delivery",
       "shotZone": "box",
-      "pattern": "Goal from a corner",
-      "patternTh": "ประตูจากลูกเตะมุม",
-      "bodyPart": null,
+      "pattern": "Corner, header to the far post despite two markers",
+      "patternTh": "เตะมุม เอี้ยวโหม่งเสาไกล แม้โดนประกบสองคน",
+      "bodyPart": "head",
       "clip": {
         "from": 220.0,
         "goal": 226.0
       },
-      "how": "Two minutes later Satun win a corner, deliver it into the crowded box and #9 scores again to level the match.",
-      "howTh": "สองนาทีต่อมาสตูลได้เตะมุม เปิดเข้ากรอบที่มีผู้เล่นหนาแน่น #9 ยิงได้อีกลูก ตีเสมอ"
+      "how": "#55 Soffan's delivery is excellent; #9 Caio Conceição, marked by two, twists to head it into the far corner for 3–3.",
+      "howTh": "#55 ศ็อฟฟาน เปิดได้สวย #9 ไคโอ คอนเซเซา โดนประกบสองคนแต่เอี้ยวโหม่งเข้าเสาไกล 3–3"
     },
     {
       "id": "g87",
@@ -168,24 +168,24 @@
       "team": "home",
       "scorer": 10,
       "score": "4-3",
-      "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Late winner from inside the box",
-      "patternTh": "ประตูชัยช่วงท้าย ยิงในกรอบ",
+      "pattern": "Ball won back, cross, miskick then finish",
+      "patternTh": "ตัดบอลกลับ เปิด เกี่ยวไม่ติดแล้วยิง",
       "bodyPart": "foot",
       "clip": {
         "from": 248.0,
         "goal": 254.8,
         "replay": 262.0
       },
-      "how": "Late on, #10 gets the ball in the Satun box and shoots past the keeper for the winner.",
-      "howTh": "ช่วงท้ายเกม #10 ได้บอลในกรอบสตูลแล้วยิงผ่านผู้รักษาประตู เป็นประตูชัย"
+      "how": "Satun lose the ball playing out, #33 Caio Rodrigues crosses, #10 Luan's first hook misses but he gets it under control and shoots past a keeper caught off his line for the 4–3 winner.",
+      "howTh": "สตูลเสียบอลตอนออกบอล #33 ไคโอ โรดริเกส เปิด #10 ลวน เกี่ยวจังหวะแรกไม่ติด แต่ได้ยิงผ่านผู้รักษาประตูที่ออกมาผิดจังหวะ 4–3"
     }
   ]
 }

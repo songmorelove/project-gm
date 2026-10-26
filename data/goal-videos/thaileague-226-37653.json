@@ -14,7 +14,7 @@
     "youtubeId": "ztJm1cNqfDE",
     "viewedAt": "2026-10-26T07:30+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g18",
@@ -48,23 +48,23 @@
       "scorer": 10,
       "score": "2-0",
       "assist": null,
-      "assistNote": "Scrambled in after a ball into a crowded box",
-      "assistNoteTh": "บอลเข้ากรอบที่มีผู้เล่นอัดกัน แล้วชุลมุนเข้าไป",
-      "situation": "free-kick",
+      "assistNote": "#9's header hit the post; #10 scored from the ground",
+      "assistNoteTh": "ลูกโหม่งของ #9 ชนเสา #10 นอนยิงเข้า",
+      "situation": "corner",
       "origin": "set-piece",
       "flank": "left",
-      "finalAction": "scramble",
+      "finalAction": "rebound",
       "shotZone": "six-yard",
-      "pattern": "Free kick from the left, scramble in the six-yard box",
-      "patternTh": "ฟรีคิกจากทางซ้าย ชุลมุนในเขตหกหลา",
+      "pattern": "Corner, header off the post, finish on the ground",
+      "patternTh": "เตะมุม โหม่งชนเสา นอนยิงเข้า",
       "bodyPart": null,
       "clip": {
         "from": 109.0,
         "goal": 115.5,
         "replay": 122.0
       },
-      "how": "A free kick from Nongbua's left is sent into a packed Kasetsart box; the ball is knocked about in the six-yard area and #10 forces it in.",
-      "howTh": "ฟรีคิกจากทางซ้ายของหนองบัวเปิดเข้ากรอบที่มีคนแน่น บอลชุลมุนในเขตหกหลา #10 ดันเข้าไป"
+      "how": "#19 Apisit's corner is headed against the post by #9 Lucas and #10 Luan, on the ground, pokes the rebound in.",
+      "howTh": "ลูกเตะมุมของ #19 อภิสิทธิ์ #9 ลูคัส โหม่งชนเสา #10 ลวน นอนอยู่แล้วยิงซ้ำเข้าไป"
     }
   ]
 }

@@ -14,7 +14,7 @@
     "youtubeId": "XEbi2TXV_L0",
     "viewedAt": "2026-10-25T07:43+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g45",
@@ -22,24 +22,24 @@
       "team": "away",
       "scorer": 33,
       "score": "0-1",
-      "assist": null,
-      "assistNote": "Carried it from midfield himself; the pass before is not clear",
-      "assistNoteTh": "พาบอลจากกลางสนามเอง ไม่เห็นชัดว่าใครส่งก่อนหน้า",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "centre",
-      "finalAction": "solo",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Run through, round the keeper",
-      "patternTh": "หลุดเดี่ยว เลี้ยงผ่านผู้รักษาประตู",
-      "bodyPart": "foot",
+      "pattern": "Long ball flicked on, chipped cross, header",
+      "patternTh": "บอลยาว โหม่งเช็ด หยอดกลับ โหม่ง",
+      "bodyPart": "head",
       "clip": {
         "from": 92.0,
         "goal": 101.3,
         "replay": 112.0
       },
-      "how": "Just before half-time #33 picks the ball up in midfield, runs past Muangthong #27, goes round the keeper who came out and rolls it into the empty net.",
-      "howTh": "ก่อนหมดครึ่งแรก #33 ได้บอลกลางสนาม เลี้ยงผ่าน #27 ของเมืองทอง แล้วผ่านผู้รักษาประตูที่ออกมาสกัด แตะเข้าประตูที่ว่าง"
+      "how": "#18 Kittisak's long ball is flicked on to #10 Luan, who waits and chips it back in for #33 Caio to head in on the stroke of half-time.",
+      "howTh": "บอลยาวของ #18 กิตติศักดิ์ ถูกโหม่งเช็ดไปถึง #10 ลวน ที่ดึงจังหวะแล้วหยอดกลับให้ #33 ไคโอ โหม่งเข้าในนาทีสุดท้ายของครึ่งแรก"
     },
     {
       "id": "g54",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 6,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The ball broke loose in the box after #18's ball in",
-      "assistNoteTh": "บอลหลุดในกรอบหลังจังหวะเปิดของ #18",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "centre",
-      "finalAction": "scramble",
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Loose ball in the box",
-      "patternTh": "บอลหลุดในกรอบ ชุลมุนแล้วจบ",
+      "pattern": "Cross dropping in the box, cut onto the left, curled shot",
+      "patternTh": "บอลเปิดตกในกรอบ ล็อคเข้าซ้าย ปั่น",
       "bodyPart": "foot",
       "clip": {
         "from": 158.0,
         "goal": 166.0,
         "replay": 176.0
       },
-      "how": "#18 plays the ball into the Nongbua box, it bounces among defenders and defender #6 reacts first to drive it in.",
-      "howTh": "#18 ส่งบอลเข้ากรอบหนองบัว บอลเด้งไปมาระหว่างกองหลัง กองหลัง #6 เข้าถึงก่อนแล้วยิงเข้าไป"
+      "how": "#19 James crosses, the ball drops to #6 Songwut, who cuts onto his left and curls in the equaliser.",
+      "howTh": "#19 เจมส์ เปิดเข้ามา บอลตกถึง #6 ทรงวุฒิ ล็อคเข้าซ้ายแล้วปั่นตีเสมอ"
     },
     {
       "id": "g87",

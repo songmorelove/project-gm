@@ -14,7 +14,7 @@
     "youtubeId": "U9qbeDzdV_U",
     "viewedAt": "2026-10-25T08:48+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g17",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 17,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "The pass into the box is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งเข้ากรอบ",
+      "assist": 28,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cut-back",
       "shotZone": "box",
-      "pattern": "Low finish in the box",
-      "patternTh": "ยิงเรียดในกรอบ",
+      "pattern": "Ball in behind, run to the by-line, cut-back, first-time finish",
+      "patternTh": "ยัดหลังแนว วิ่งสุดเส้น ดีดกลับ แปทีเดียว",
       "bodyPart": "foot",
       "clip": {
         "from": 38.0,
         "goal": 44.5,
         "replay": 56.0
       },
-      "how": "#17 gets into the Chanthaburi box and slides a low shot past the keeper.",
-      "howTh": "#17 เข้ากรอบจันทบุรีแล้วยิงเรียดผ่านผู้รักษาประตู"
+      "how": "#26 Surachett slips #28 Tochiao in behind; he reaches the by-line and pulls it back for #17 Kritsada to sweep in at the post with his right.",
+      "howTh": "#26 สุรเชษฐ์ ยัดให้ #28 โตชิโอะ หลุดเข้าไป วิ่งสุดเส้นแล้วดีดกลับ #17 กฤษฎา วิ่งมาแปด้วยขวาเสียบเสา"
     },
     {
       "id": "g25",
@@ -48,12 +48,12 @@
       "scorer": 10,
       "score": "1-1",
       "assist": null,
-      "assistNote": "The pass before the shot is not clear in the clip",
-      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครส่งก่อนยิง",
+      "assistNote": "He made it himself: ran onto the dropping ball and finished quickly",
+      "assistNoteTh": "ทำเองทั้งจังหวะ วิ่งสอดรับบอลที่ตกลงมาแล้วจบไว",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "solo",
       "shotZone": "box",
       "pattern": "Shot across the keeper in the box",
       "patternTh": "ยิงตัดหน้าผู้รักษาประตูในกรอบ",
@@ -63,8 +63,8 @@
         "goal": 82.5,
         "replay": 84.5
       },
-      "how": "#10 receives in the Uttaradit box and shoots across the keeper into the net.",
-      "howTh": "#10 ได้บอลในกรอบอุตรดิตถ์แล้วยิงตัดหน้าผู้รักษาประตูเข้าไป"
+      "how": "#10 Suwit reacts first, runs onto the dropping ball and sets himself up with a quick touch before finishing.",
+      "howTh": "#10 สุวิทย์ ปฏิกิริยาไวกว่า วิ่งสอดรับบอลที่ตกลงมา แตะจัดบอลให้ตัวเองแล้วจบ"
     },
     {
       "id": "g32",
@@ -73,23 +73,23 @@
       "scorer": 91,
       "score": "2-1",
       "assist": null,
-      "assistNote": "A low ball in was half-cleared and #91 finished the loose ball",
-      "assistNoteTh": "บอลเรียดเข้ามาถูกสกัดไม่พ้น #91 ซ้ำบอลที่หลุด",
+      "assistNote": "#26 Surachett's cross took a deflection and the keeper spilled it",
+      "assistNoteTh": "ลูกเปิดของ #26 สุรเชษฐ์ แฉลบ ผู้รักษาประตูรับหลุดมือ",
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": "scramble",
+      "finalAction": "rebound",
       "shotZone": "six-yard",
-      "pattern": "Loose ball in the six-yard box",
-      "patternTh": "บอลหลุดในเขต 6 หลา",
+      "pattern": "Deflected cross spilled by the keeper, rebound",
+      "patternTh": "เปิดแฉลบ ผู้รักษาประตูหลุดมือ ยิงซ้ำ",
       "bodyPart": "foot",
       "clip": {
         "from": 93.0,
         "goal": 97.5,
         "replay": 109.0
       },
-      "how": "A low ball into the six-yard box is blocked by a sliding defender and the keeper, and #91 turns the loose ball in.",
-      "howTh": "บอลเรียดเข้าเขต 6 หลาโดนกองหลังที่สไลด์และผู้รักษาประตูสกัด #91 ซ้ำบอลที่หลุดเข้าไป"
+      "how": "#26 Surachett's cross is deflected, keeper #21 Prin spills it and #91 Luan knocks in the rebound for 2–1.",
+      "howTh": "ลูกเปิดของ #26 สุรเชษฐ์ แฉลบ ผู้รักษาประตู #21 ปริญญ์ รับหลุดมือ #91 ลวน ยิงซ้ำเป็น 2–1"
     },
     {
       "id": "g46",
@@ -97,24 +97,24 @@
       "team": "away",
       "scorer": 9,
       "score": "2-2",
-      "assist": null,
-      "assistNote": "A lofted ball dropped to him; the passer cannot be read",
-      "assistNoteTh": "บอลโด่งตกมาที่เขา อ่านเบอร์คนส่งไม่ได้",
+      "assist": 81,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "box",
-      "pattern": "Controls a high ball, shot",
-      "patternTh": "คุมบอลโด่ง แล้วยิง",
-      "bodyPart": "foot",
+      "pattern": "Cross, header bounced into the corner",
+      "patternTh": "เปิด โหม่งกดพื้นเสียบเสา",
+      "bodyPart": "head",
       "clip": {
         "from": 177.0,
         "goal": 183.0,
         "replay": 193.0
       },
-      "how": "Straight after half-time a high ball drops into the Uttaradit box and #9 shoots past the diving keeper.",
-      "howTh": "ต้นครึ่งหลัง บอลโด่งตกเข้ากรอบอุตรดิตถ์ #9 ยิงผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "19 seconds into the second half #81 Amadou crosses and #9 Bruno rises to head it down; it bounces in by the post.",
+      "howTh": "ครึ่งหลังผ่านไป 19 วินาที #81 อามาดู เปิด #9 บรูโน่ ขึ้นโหม่งกดพื้น บอลเด้งเสียบเสาเข้าไป"
     },
     {
       "id": "g59",
@@ -122,23 +122,23 @@
       "team": "home",
       "scorer": 43,
       "score": "3-2",
-      "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assist": 91,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": null,
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "short-pass",
       "shotZone": null,
-      "pattern": "Goal in a crowded box",
-      "patternTh": "ประตูในกรอบที่มีผู้เล่นหนาแน่น",
+      "pattern": "Chipped ball, lay-off, right-foot finish",
+      "patternTh": "หยอด แปะให้ จบด้วยขวา",
       "bodyPart": null,
       "clip": {
         "from": 218.0,
         "goal": 226.5
       },
-      "how": "Uttaradit score from a crowded goalmouth through #43; the highlight shows no replay, so the details are left empty.",
-      "howTh": "อุตรดิตถ์ได้ประตูจาก #43 ท่ามกลางผู้เล่นหน้าประตู คลิปไม่มีภาพรีเพลย์ จึงเว้นรายละเอียดไว้"
+      "how": "#26 Surachett chips it in, #91 Luan lays it off and #43 Brendon finishes with his right.",
+      "howTh": "#26 สุรเชษฐ์ หยอดเข้าไป #91 ลวน แปะให้ #43 แบรนดอน จบด้วยขวา"
     },
     {
       "id": "g66",
@@ -146,23 +146,23 @@
       "team": "home",
       "scorer": 91,
       "score": "4-2",
-      "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": null,
       "origin": null,
       "flank": null,
-      "finalAction": null,
-      "shotZone": null,
-      "pattern": "Second goal for #91",
-      "patternTh": "ประตูที่สองของ #91",
-      "bodyPart": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Patient build-up, curled cross, header in off the bar",
+      "patternTh": "รอจังหวะ เปิดโค้ง โหม่งเช็ดคาน",
+      "bodyPart": "head",
       "clip": {
         "from": 230.0,
         "goal": 233.0
       },
-      "how": "#91 scores his second; the highlight shows it only from a distance with no replay, so the details are left empty.",
-      "howTh": "#91 ยิงประตูที่สองของเขา คลิปมีแต่ภาพมุมไกลและไม่มีรีเพลย์ จึงเว้นรายละเอียดไว้"
+      "how": "#10 Werick waits for an angle instead of crossing first time, then curls it in and #91 Luan flicks a header in off the bar for 4–2.",
+      "howTh": "#10 เวริค ไม่เปิดจังหวะแรก รอจนมีมุมแล้วเปิดโค้ง #91 ลวน สะบัดหัวเช็ดคานเข้าไปเป็น 4–2"
     },
     {
       "id": "g82",
@@ -170,23 +170,23 @@
       "team": "away",
       "scorer": 10,
       "score": "4-3",
-      "assist": null,
-      "assistNote": "The move is not shown clearly in the highlight",
-      "assistNoteTh": "คลิปไฮไลต์ไม่เห็นจังหวะชัดเจน",
+      "assist": 44,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": null,
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "short-pass",
       "shotZone": null,
-      "pattern": "Late goal near the post",
-      "patternTh": "ประตูช่วงท้ายใกล้เสา",
+      "pattern": "Hold-up play, turn, pass to the edge, shot",
+      "patternTh": "บังบอล พลิก ดีดหน้ากรอบ ยิง",
       "bodyPart": null,
       "clip": {
         "from": 266.0,
         "goal": 274.0
       },
-      "how": "Chanthaburi pull one back late through #10, finishing close to the post; there is no replay, so the details are left empty.",
-      "howTh": "จันทบุรีไล่มาหนึ่งลูกช่วงท้ายจาก #10 จบใกล้เสา ไม่มีภาพรีเพลย์ จึงเว้นรายละเอียดไว้"
+      "how": "#44 Amirhossein shields the ball, turns and pushes it to #10 Suwit at the edge of the box, who scores the late third.",
+      "howTh": "#44 อามีร์ฮอสเซน บังบอลแล้วพลิกตัว ดีดให้ #10 สุวิทย์ หน้ากรอบ ยิงเป็นประตูที่สามช่วงท้ายเกม"
     }
   ]
 }

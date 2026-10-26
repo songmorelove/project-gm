@@ -14,7 +14,7 @@
     "youtubeId": "NbdoE8WwQKE",
     "viewedAt": "2026-10-25T08:59+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g45-3",
@@ -23,23 +23,23 @@
       "scorer": 8,
       "score": "1-0",
       "assist": null,
-      "assistNote": "From a free kick; the touch before the shot is not clear",
-      "assistNoteTh": "มาจากลูกฟรีคิก ไม่เห็นชัดว่าใครแตะก่อนยิง",
+      "assistNote": "#24 Piyarot's free kick was headed out poorly",
+      "assistNoteTh": "ฟรีคิกของ #24 ปิยโรจน์ ถูกโหม่งสกัดออกมาไม่ดี",
       "situation": "free-kick",
       "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "scramble",
       "shotZone": "box",
-      "pattern": "Free kick into the box, shot",
-      "patternTh": "ฟรีคิกเปิดเข้ากรอบ แล้วยิง",
+      "pattern": "Free kick headed out, close-range shot",
+      "patternTh": "ฟรีคิกถูกสกัดออกมา ยิงระยะใกล้",
       "bodyPart": "foot",
       "clip": {
         "from": 128.0,
         "goal": 135.5,
         "replay": 147.0
       },
-      "how": "In first-half stoppage time Chainat play a free kick into the Songkhla box and #8 shoots in from inside the area.",
-      "howTh": "ทดเวลาครึ่งแรก ชัยนาทเปิดฟรีคิกเข้ากรอบสงขลา #8 ยิงเข้าไปจากในกรอบ"
+      "how": "#24 Piyarot's free kick is headed out badly and #8 Anuwat strikes it first time with his right, curling it past the keeper on the stroke of half-time.",
+      "howTh": "ฟรีคิกของ #24 ปิยโรจน์ ถูกโหม่งสกัดออกมาไม่ดี #8 อนุวัฒน์ ใส่ขวาทีเดียว บอลโค้งหนีมือผู้รักษาประตู นาทีสุดท้ายของครึ่งแรก"
     },
     {
       "id": "g90-5",
@@ -47,24 +47,24 @@
       "team": "home",
       "scorer": 8,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "Ran clear from halfway himself",
-      "assistNoteTh": "เลี้ยงหลุดจากกลางสนามเอง",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": "counter",
       "flank": "centre",
-      "finalAction": "solo",
+      "finalAction": "through-ball",
       "shotZone": null,
-      "pattern": "Breakaway into an empty net",
-      "patternTh": "หลุดเดี่ยว ยิงเข้าประตูที่ว่าง",
+      "pattern": "Pass forward, run clear, empty net",
+      "patternTh": "จ่ายขึ้นมา วิ่งหนี ยิงประตูว่าง",
       "bodyPart": "foot",
       "clip": {
         "from": 245.0,
         "goal": 251.0,
         "replay": 259.0
       },
-      "how": "With Songkhla pushing for an equaliser, #8 breaks from halfway, gets past a defender and rolls the ball into an unguarded net.",
-      "howTh": "ขณะสงขลาดันขึ้นหาประตูตีเสมอ #8 หลุดจากกลางสนาม ผ่านกองหลังแล้วแตะเข้าประตูที่ไม่มีคนเฝ้า"
+      "how": "Songkhla's keeper #1 Jirunpong had gone forward and can't get back; #77 Pongsaphak plays the ball forward and #8 Anuwat sprints clear to roll it into the empty net for 2–0.",
+      "howTh": "ผู้รักษาประตู #1 จิรัญญ์พงษ์ ขึ้นไปแล้วกลับลงมาไม่ทัน #77 พงศภัค จ่ายขึ้นมา #8 อนุวัฒน์ วิ่งหนีไปยิงประตูว่าง 2–0"
     }
   ]
 }

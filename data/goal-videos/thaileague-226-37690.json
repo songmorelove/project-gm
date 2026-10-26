@@ -14,7 +14,7 @@
     "youtubeId": "fto6kLGz8Mg",
     "viewedAt": "2026-10-25T09:00+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g8",
@@ -22,24 +22,24 @@
       "team": "home",
       "scorer": 9,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "Scrambled in after a ball into a crowded box",
-      "assistNoteTh": "ชุลมุนหลังบอลเข้ากรอบที่มีผู้เล่นหนาแน่น",
-      "situation": null,
-      "origin": null,
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": "scramble",
+      "finalAction": "set-piece-delivery",
       "shotZone": "six-yard",
-      "pattern": "Scramble in the six-yard box",
-      "patternTh": "ชุลมุนในเขต 6 หลา",
-      "bodyPart": null,
+      "pattern": "Corner, header missed, falls to his left foot",
+      "patternTh": "เตะมุม โหม่งไม่โดน บอลตกเท้าซ้าย",
+      "bodyPart": "foot",
       "clip": {
         "from": 56.0,
         "goal": 63.5,
         "replay": 70.0
       },
-      "how": "Satun send the ball into a packed Khon Kaen box; it bounces among players on the ground near the post and #9 forces it in.",
-      "howTh": "สตูลส่งบอลเข้ากรอบขอนแก่นที่มีผู้เล่นหนาแน่น บอลกระดอนท่ามกลางผู้เล่นที่ล้มอยู่ข้างเสา #9 ดันเข้าไป"
+      "how": "#11 Mauricio Cortes swings in a corner; #9 Caio goes for the header and misses it, but it drops onto his left foot and he shoots past the keeper.",
+      "howTh": "#11 เมาริซิโอ คอร์เตส เตะมุมเข้ามา #9 ไคโอ ขึ้นโหม่งไม่โดน แต่บอลตกใส่เท้าซ้ายพอดี ยิงผ่านมือผู้รักษาประตู"
     }
   ]
 }

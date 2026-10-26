@@ -14,7 +14,7 @@
     "youtubeId": "c24aXzQgW7k",
     "viewedAt": "2026-10-25T08:09+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g45-1",
@@ -51,7 +51,7 @@
       "assistNote": null,
       "assistNoteTh": null,
       "situation": "open-play",
-      "origin": null,
+      "origin": "high-regain",
       "flank": "left",
       "finalAction": "cross",
       "shotZone": "six-yard",
@@ -97,24 +97,24 @@
       "team": "away",
       "scorer": 29,
       "score": "3-1",
-      "assist": null,
-      "assistNote": "The ball came back into the box after a save; who played it cannot be read",
-      "assistNoteTh": "บอลกลับเข้ากรอบหลังผู้รักษาประตูเซฟ อ่านไม่ได้ว่าใครส่ง",
-      "situation": "open-play",
-      "origin": null,
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "throw-in",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": null,
+      "finalAction": "cross",
       "shotZone": "six-yard",
-      "pattern": "Header after a save",
-      "patternTh": "โหม่งหลังผู้รักษาประตูเซฟ",
+      "pattern": "Throw-in, curled cross, header",
+      "patternTh": "ทุ่มบอล เปิดโค้ง โหม่ง",
       "bodyPart": "head",
       "clip": {
         "from": 216.0,
         "goal": 221.5,
         "replay": 228.0
       },
-      "how": "In stoppage time the Chainat keeper makes a save but the ball comes back into the six-yard box and #29 heads it in.",
-      "howTh": "ช่วงทดเวลา ผู้รักษาประตูชัยนาทเซฟได้ แต่บอลกลับเข้ามาในเขต 6 หลา #29 โหม่งเข้าไป"
+      "how": "After a throw-in #8 Waruth curls a cross in and #29 Niphitpon heads it in, getting away from his marker.",
+      "howTh": "หลังลูกทุ่ม #8 วรุฒน์ เปิดโค้งเข้ามา #29 นิพิฐพนธ์ หลุดตัวประกบโหม่งเข้าไป"
     }
   ]
 }

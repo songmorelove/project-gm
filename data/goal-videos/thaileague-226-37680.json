@@ -14,7 +14,7 @@
     "youtubeId": "Ydy-cNKdrg8",
     "viewedAt": "2026-10-25T08:50+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
   "goals": [
     {
       "id": "g26",
@@ -23,23 +23,23 @@
       "scorer": 29,
       "score": "0-1",
       "assist": null,
-      "assistNote": "Dribbled between two defenders himself",
-      "assistNoteTh": "เลี้ยงผ่านกองหลังสองคนเอง",
-      "situation": "open-play",
-      "origin": null,
+      "assistNote": "Long throw from #23 Pongsakorn; #10 Taku's shot was saved and he followed in",
+      "assistNoteTh": "ทุ่มไกลของ #23 พงศกร ทาคุยิงติดเซฟ เขาตามซ้ำ",
+      "situation": "throw-in",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": "solo",
+      "finalAction": "rebound",
       "shotZone": "box",
-      "pattern": "Dribble between two defenders, shot",
-      "patternTh": "เลี้ยงแทรกกองหลังสองคน แล้วยิง",
+      "pattern": "Long throw, flick, shot saved, rebound",
+      "patternTh": "ทุ่มไกล เสย ยิงติดเซฟ ซ้ำ",
       "bodyPart": "foot",
       "clip": {
         "from": 80.0,
         "goal": 84.5,
         "replay": 98.0
       },
-      "how": "#29 squeezes between two Pattaya defenders in the box and shoots past the diving keeper.",
-      "howTh": "#29 เลี้ยงแทรกกองหลังพัทยาสองคนในกรอบแล้วยิงผ่านผู้รักษาประตูที่พุ่งไป"
+      "how": "From #23 Pongsakorn's long throw the ball is flicked on, #10 Taku's shot is saved with the legs and #29 Niphitpon is first to the rebound, turning to finish with his left.",
+      "howTh": "จากลูกทุ่มไกลของ #23 พงศกร บอลถูกเสยต่อ #10 ทาคุ ยิงติดเซฟด้วยขา #29 นิพิฐพนธ์ ถึงบอลก่อน พลิกยิงซ้ายเข้าไป"
     },
     {
       "id": "g49",
@@ -72,24 +72,24 @@
       "team": "away",
       "scorer": 29,
       "score": "0-3",
-      "assist": null,
-      "assistNote": "Ran with the ball from midfield himself",
-      "assistNoteTh": "พาบอลจากกลางสนามเอง",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": "right",
-      "finalAction": "solo",
+      "finalAction": "cut-back",
       "shotZone": "box",
-      "pattern": "Run down the right, low finish",
-      "patternTh": "เลี้ยงทางขวา ยิงเรียด",
+      "pattern": "Run past two defenders, cut-back, finish",
+      "patternTh": "เลี้ยงผ่านสองคน ปาดกลับ จบ",
       "bodyPart": "foot",
       "clip": {
         "from": 186.0,
         "goal": 194.5,
         "replay": 201.0
       },
-      "how": "Two minutes later #29 carries the ball down the right, cuts into the box past a defender and drills it low past the keeper.",
-      "howTh": "สองนาทีต่อมา #29 พาบอลลงทางขวา ตัดเข้ากรอบผ่านกองหลังแล้วยิงเรียดผ่านผู้รักษาประตู"
+      "how": "#14 Decha beats #39 Supravee and then #4 Pharanyu down the right, gets almost to the by-line and cuts it back for #29 Niphitpon to finish — his second, 3–0.",
+      "howTh": "#14 เดชา เลี้ยงผ่าน #39 สุประวีณ์ และ #4 ภรัณยู ทางขวา ไปเกือบสุดเส้นแล้วปาดกลับ #29 นิพิฐพนธ์ วิ่งเข้าจบเป็นลูกที่สองของเขา 3–0"
     }
   ]
 }
