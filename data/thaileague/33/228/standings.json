@@ -5875,17 +5875,17 @@
    }
   ],
   "next_match": {
-   "id": 38499,
-   "home_team": 7198,
-   "home_team_name": "สุพรรณบุรี เอฟซี",
-   "home_team_name_en": "Suphanburi FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-25447e95-6b98-4256-b6b0-766a7cfb4bb9.jpg",
-   "away_team": 7197,
-   "away_team_name": "สมุทรสาคร ซิตี้",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-4f7a0b0d-66f2-4a2d-8687-a1e9e46fcfc1.jpg",
-   "away_team_name_en": "SAMUTSAKHON CITY",
-   "start_date": "2026-10-25",
-   "start_time": "18:00:00"
+   "id": 38508,
+   "home_team": 7197,
+   "home_team_name": "สมุทรสาคร ซิตี้",
+   "home_team_name_en": "SAMUTSAKHON CITY",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-4f7a0b0d-66f2-4a2d-8687-a1e9e46fcfc1.jpg",
+   "away_team": 7205,
+   "away_team_name": "วีอาร์เอ็น เมืองนนท์ เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-b2bf57ab-abbb-466f-8208-1cb2f48dfa4f.jpg",
+   "away_team_name_en": "VRN MUANGNONT  FC",
+   "start_date": "2026-10-31",
+   "start_time": "15:30:00"
   },
   "detail": {
    "id": 7280,
@@ -6003,7 +6003,7 @@
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-eb7cecc5-4d6b-4f45-9868-f2c9added63a.jpg",
    "away_team_name_en": "THAPLUANG UNITED",
    "start_date": "2026-10-31",
-   "start_time": "15:30:00"
+   "start_time": "19:00:00"
   },
   "detail": {
    "id": 7281,
@@ -6100,17 +6100,17 @@
    }
   ],
   "next_match": {
-   "id": 38499,
-   "home_team": 7198,
-   "home_team_name": "สุพรรณบุรี เอฟซี",
-   "home_team_name_en": "Suphanburi FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-25447e95-6b98-4256-b6b0-766a7cfb4bb9.jpg",
-   "away_team": 7197,
-   "away_team_name": "สมุทรสาคร ซิตี้",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-4f7a0b0d-66f2-4a2d-8687-a1e9e46fcfc1.jpg",
-   "away_team_name_en": "SAMUTSAKHON CITY",
-   "start_date": "2026-10-25",
-   "start_time": "18:00:00"
+   "id": 38506,
+   "home_team": 7194,
+   "home_team_name": "ธนบุรี ยูไนเต็ด",
+   "home_team_name_en": "THONBURI UNITED",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-650f21f2-90a2-473d-8327-af761e084fc1.jpg",
+   "away_team": 7198,
+   "away_team_name": "สุพรรณบุรี เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-25447e95-6b98-4256-b6b0-766a7cfb4bb9.jpg",
+   "away_team_name_en": "Suphanburi FC",
+   "start_date": "2026-11-01",
+   "start_time": "15:30:00"
   },
   "detail": {
    "id": 7282,
@@ -6818,7 +6818,7 @@
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-eb7cecc5-4d6b-4f45-9868-f2c9added63a.jpg",
    "away_team_name_en": "THAPLUANG UNITED",
    "start_date": "2026-10-31",
-   "start_time": "15:30:00"
+   "start_time": "19:00:00"
   },
   "detail": {
    "id": 7288,
