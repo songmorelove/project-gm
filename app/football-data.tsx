@@ -4,7 +4,7 @@
  * hands it to the pages. Children remount once the season is loaded so module-level readers see it.
  */
 import {Fragment,useEffect,useState,type ReactNode} from 'react';
-import {setSeasonData,dataVersion,markSeasonLoadFailed,type IndexEntry} from '../application/football-store';
+import {setSeasonData,dataVersion,markSeasonLoadFailed,seasonData,seasonLoadState,type IndexEntry} from '../application/football-store';
 import {buildArchive,setArchive,type SquadEntry} from '../application/match-report';
 import type {PublicDataset} from '../application/public-dataset';
 import {usePublicFootballContext} from './public-football-context';
@@ -23,7 +23,15 @@ const get=async<T,>(file:string):Promise<T>=>{
  }
 };
 
-export async function loadSeason(seasonLabel:string){
+// One download per season per browser tab: moving between pages reuses it instead of fetching ~15 MB again.
+const seasonCache=new Map<string,ReturnType<typeof fetchSeason>>();
+export function loadSeason(seasonLabel:string,fresh=false){
+ if(fresh)seasonCache.delete(seasonLabel);
+ let p=seasonCache.get(seasonLabel);
+ if(!p){p=fetchSeason(seasonLabel);seasonCache.set(seasonLabel,p);p.then(r=>{if(r.partial||!r.competitions.length)seasonCache.delete(seasonLabel)},()=>seasonCache.delete(seasonLabel));}
+ return p;
+}
+async function fetchSeason(seasonLabel:string){
  const index=await get<{generatedAt?:string;datasets:IndexEntry[]}>('index.json');
  const entries=index.datasets.filter(d=>d.seasonLabel===seasonLabel||(!d.seasonLabel&&seasonLabel==='2026/27'));
  const competitions=await Promise.all(entries.map(d=>get<PublicDataset>(d.file)));
@@ -42,7 +50,9 @@ export function FootballDataProvider({children}:{children:ReactNode}){
  useEffect(()=>{
   let live=true;
   setFailed(false);
-  loadSeason(season).then(({competitions,lineups,generatedAt,partial})=>{
+  // Already loaded on an earlier page of this tab: nothing to fetch, nothing to remount.
+  if(retry===0&&seasonData().seasonLabel===season&&seasonLoadState()==='loaded')return;
+  loadSeason(season,retry>0).then(({competitions,lineups,generatedAt,partial})=>{
    if(!live)return;
    if(!competitions.length){markSeasonLoadFailed();setFailed(true);setVersion(dataVersion());return;}
    const squads:SquadEntry[]=competitions.flatMap(d=>Object.values(d.squads).flat());

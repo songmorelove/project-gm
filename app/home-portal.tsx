@@ -36,7 +36,7 @@ const titleCase=(n:string)=>n.toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase
 const kickoff=(m:PublicMatch)=>/^\d{2}:\d{2}$/.test(m.kickoffAsDisplayed)?m.kickoffAsDisplayed:null;
 
 // The PipelineSummary prop is kept for the page contract; the data time is shown in the header bar, not on Home.
-export function HomePortal({summary:_summary}:{summary:PipelineSummary}){
+export function HomePortal(_props:{summary?:PipelineSummary}={}){
  const context=usePublicFootballContext();
  const {t,teamName,personName,locale}=useI18n();
  const club=context?.ready?context.selection.club?.name??null:null;

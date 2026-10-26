@@ -20,7 +20,12 @@ type TransfersFile={generatedAt:string;season:number;previousSeason:string|null;
 
 const titleCase=(s:string)=>s===s.toUpperCase()?s.toLowerCase().replace(/(^|[\s-])\p{L}/gu,c=>c.toUpperCase()).replace(/\bFc\b/g,'FC'):s;
 const norm=(s:string)=>s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s.\-']/g,'');
-async function loadTransfers():Promise<TransfersFile>{
+let transfersCache:Promise<TransfersFile>|null=null,transfersData:TransfersFile|null=null;
+function loadTransfers():Promise<TransfersFile>{
+ if(!transfersCache){transfersCache=fetchTransfers().then(d=>(transfersData=d),e=>{transfersCache=null;throw e});}
+ return transfersCache;
+}
+async function fetchTransfers():Promise<TransfersFile>{
  for(const url of ['/data/transfers.json','/api/public-data?file=transfers.json']){try{const r=await fetch(url,{cache:'no-cache'});if(r.ok)return await r.json()}catch{/* next */}}
  throw new Error('unavailable');
 }
@@ -34,8 +39,8 @@ export function TransfersPage(){
  const context=usePublicFootballContext();
  const {locale}=useI18n();
  const own=context?.ready?context.selection.club?.name??null:null;
- const [data,setData]=useState<TransfersFile|null>(null),[failed,setFailed]=useState(false);
- useEffect(()=>{loadTransfers().then(setData,()=>setFailed(true))},[]);
+ const [data,setData]=useState<TransfersFile|null>(()=>transfersData),[failed,setFailed]=useState(false);
+ useEffect(()=>{if(transfersData)return;loadTransfers().then(setData,()=>setFailed(true))},[]);
  const [league,setLeague]=useState<number|null>(null),[region,setRegion]=useState<string>('all');
  const [club,setClub]=useState<number|'all'|null>(null),[query,setQuery]=useState(''),[showStayed,setShowStayed]=useState(false);
  // Last season's club names come in the official spelling of that season (often capitals): match them to the clubs we know.

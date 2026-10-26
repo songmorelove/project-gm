@@ -44,11 +44,15 @@ export const personTr=(name:string,nameTh?:string|null)=>current==='th'&&thai(na
 const fallback:I18n={locale:'en',setLocale:()=>{},t:fill,teamName:n=>clubCase(n),personName:n=>personCase(n)};
 const Context=createContext<I18n>(fallback);
 
+// The chosen language survives client navigations: a page opened from the menu starts in it instead of rendering
+// English first and remounting in Thai (that flash was part of the stutter, 26 Oct). A full page load still starts
+// in English to match the server render, then switches once.
+let knownLocale:Locale|null=null;
 export function LocaleProvider({children}:{children:ReactNode}){
- const [locale,setState]=useState<Locale>('en');
- useEffect(()=>{try{const saved=localStorage.getItem(STORAGE_KEY);if(saved==='th'||saved==='en')setState(saved);}catch{}},[]);
+ const [locale,setState]=useState<Locale>(()=>knownLocale??'en');
+ useEffect(()=>{try{const saved=localStorage.getItem(STORAGE_KEY);if(saved==='th'||saved==='en'){knownLocale=saved;setState(saved);}else knownLocale='en';}catch{knownLocale='en'}},[]);
  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
- const setLocale=useCallback((l:Locale)=>{setState(l);try{localStorage.setItem(STORAGE_KEY,l);}catch{}},[]);
+ const setLocale=useCallback((l:Locale)=>{knownLocale=l;setState(l);try{localStorage.setItem(STORAGE_KEY,l);}catch{}},[]);
  const value=useMemo<I18n>(()=>({
   locale,setLocale,
   t:(text,vars)=>fill(locale==='th'?th[text]??text:text,vars),

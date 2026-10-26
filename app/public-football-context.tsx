@@ -18,12 +18,16 @@ export const usePublicFootballContext=()=>useContext(Context);
 
 // Public football context is URL-only. It never changes membership cookies,
 // workspace headers, credentials, or the authorization context for API readers.
+// After the first page of a tab has hydrated, later pages (client navigations) read the address at once instead of
+// rendering a 'loading' frame first.
+let hydrated=false;
+const here=()=>window.location.pathname+window.location.search+window.location.hash;
 export function PublicFootballProvider({children}:{children:ReactNode}){
- const [location,setLocation]=useState<string|null>(null);
+ const [location,setLocation]=useState<string|null>(()=>hydrated?here():null);
  const {confirm,cancel,dialog}=useCoachingConfirm({temporary:true,title:'Switch team or season?',confirmLabel:'Switch and start again',cancelLabel:'Keep this practice'});
  const changeRequest=useRef(0),mounted=useRef(false);
  useEffect(()=>{
-  mounted.current=true;
+  mounted.current=true;hydrated=true;
   let previous:string|null=null;
   const stop=observeWorkspaceLocation(next=>{
    if(next!==previous){previous=next;changeRequest.current++;cancel();}

@@ -1,7 +1,10 @@
 "use client";
-/* Full-document navigation intentionally revalidates workspace/session and preserves the legacy hash router. */
+/* Links stay plain anchors (they work without JS); the shell turns same-site clicks into client navigations so the
+   loaded season and the page chrome stay in place (26 Oct, Film: "clicking still stutters"). Hash-only links keep the
+   legacy hash router. The server still renders every page, so workspace/session checks are unchanged. */
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Image from 'next/image';
+import {useRouter,usePathname} from 'next/navigation';
 import {TabletOrientationHint} from './tablet-orientation-hint';
 import './squad-review.css';
 import {boundedFetch as fetch} from '@/application/request';
@@ -71,13 +74,30 @@ export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:Cl
  // Theme sits outside the language provider: switching language remounts the page, not the theme script.
  return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
 }
+let shellHydrated=false;
 function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  const viewing=usePublicFootballContext();
  const {t:tr,teamName,locale}=useI18n();
  // 'Home' already means the home side (เหย้า) in the dictionary; the section name gets its own key.
  const t=((k:string,v?:Record<string,string|number>)=>k==='Home'&&locale!=='en'?tr('Home (section)'):tr(k,v)) as typeof tr;
- const [location,setLocation]=useState(''),[open,setOpen]=useState(false),[signingOut,setSigningOut]=useState(false),[accountError,setAccountError]=useState('');
+ const [location,setLocation]=useState(()=>shellHydrated?window.location.pathname+window.location.search+window.location.hash:''),[open,setOpen]=useState(false),[signingOut,setSigningOut]=useState(false),[accountError,setAccountError]=useState('');
  useEffect(()=>observeWorkspaceLocation(value=>{setLocation(value);setOpen(false);}),[]);
+ useEffect(()=>{shellHydrated=true;},[]);
+ const router=useRouter(),pathname=usePathname();
+ // A client navigation does not fire popstate: re-read the address when the route changes.
+ useEffect(()=>{window.dispatchEvent(new Event('gm-navigation'));},[pathname]);
+ useEffect(()=>{
+  const internal=(e:Event)=>{const a=(e.target as Element|null)?.closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target||a.hasAttribute('download'))return null;
+   const to=new URL(a.href,window.location.href);if(to.origin!==window.location.origin||/^\/(api|data|assets)\//.test(to.pathname))return null;return to};
+  const onClick=(e:MouseEvent)=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const to=internal(e);if(!to)return;
+   // Same page, only the #section changes: the browser's hash navigation is already instant.
+   if(to.pathname===window.location.pathname&&to.search===window.location.search)return;
+   e.preventDefault();router.push(to.pathname+to.search+to.hash);};
+  const warm=new Set<string>();
+  const onHover=(e:Event)=>{const to=internal(e);if(!to||to.pathname===window.location.pathname)return;const k=to.pathname+to.search;if(warm.has(k))return;warm.add(k);router.prefetch(k);};
+  document.addEventListener('click',onClick);document.addEventListener('pointerover',onHover,{passive:true});document.addEventListener('focusin',onHover);
+  return()=>{document.removeEventListener('click',onClick);document.removeEventListener('pointerover',onHover);document.removeEventListener('focusin',onHover);};
+ },[router]);
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
  const publicPage=['home','squad','tactics','board','opposition','schedule','fixtures','competitions','players','transfers','data','plan'].includes(current);
