@@ -8,7 +8,7 @@ import {useRouter,usePathname} from 'next/navigation';
 import {TabletOrientationHint} from './tablet-orientation-hint';
 import './squad-review.css';
 import {boundedFetch as fetch} from '@/application/request';
-import {createContext,useContext,useState,useMemo,useEffect,useRef} from 'react';
+import {createContext,useContext,useState,useMemo,useEffect,useLayoutEffect,useRef} from 'react';
 import {ArrowLeftRight,Shirt,UsersRound,CalendarDays,ListOrdered,Trophy,Presentation,Dumbbell,ClipboardList,Search,UserSearch,Home,BriefcaseBusiness,HeartPulse,Wallet,GraduationCap,UserRound,Target,FileSearch,DatabaseZap,Milestone,Menu as MenuIcon} from 'lucide-react';
 import {workspaceKey,type ClubWorkspace} from '@/application/club-context';
 import {isDemoWorkspace} from '@/application/demo-mode';
@@ -75,6 +75,9 @@ export function ClubWorkspaceShell({workspace,workspaces,children}:{workspace:Cl
  return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><ClubWorkspaceContent workspace={workspace} workspaces={workspaces}>{children}</ClubWorkspaceContent></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
 }
 let shellHydrated=false;
+// Next keeps the address a page was last seen at (with its #section) and adds the new #section to it on a client
+// navigation ('/#opposition#squad'). The intended address is remembered here and put back before the page reads it.
+let pendingAddress:{path:string;hash:string}|null=null;
 function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWorkspace;workspaces:ClubWorkspace[];children:React.ReactNode}){
  const viewing=usePublicFootballContext();
  const {t:tr,teamName,locale}=useI18n();
@@ -85,14 +88,19 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  useEffect(()=>{shellHydrated=true;},[]);
  const router=useRouter(),pathname=usePathname();
  // A client navigation does not fire popstate: re-read the address when the route changes.
- useEffect(()=>{window.dispatchEvent(new Event('gm-navigation'));},[pathname]);
+ useLayoutEffect(()=>{
+  const want=pendingAddress;
+  if(want&&window.location.pathname+window.location.search===want.path){pendingAddress=null;
+   if(window.location.hash!==want.hash){window.history.replaceState(null,'',want.path+want.hash);window.dispatchEvent(new HashChangeEvent('hashchange'));}}
+  window.dispatchEvent(new Event('gm-navigation'));
+ },[pathname]);
  useEffect(()=>{
   const internal=(e:Event)=>{const a=(e.target as Element|null)?.closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target||a.hasAttribute('download'))return null;
    const to=new URL(a.href,window.location.href);if(to.origin!==window.location.origin||/^\/(api|data|assets)\//.test(to.pathname))return null;return to};
   const onClick=(e:MouseEvent)=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const to=internal(e);if(!to)return;
    // Same page, only the #section changes: the browser's hash navigation is already instant.
    if(to.pathname===window.location.pathname&&to.search===window.location.search)return;
-   e.preventDefault();router.push(to.pathname+to.search+to.hash);};
+   e.preventDefault();pendingAddress={path:to.pathname+to.search,hash:to.hash};router.push(to.pathname+to.search+to.hash);};
   const warm=new Set<string>();
   const onHover=(e:Event)=>{const to=internal(e);if(!to||to.pathname===window.location.pathname)return;const k=to.pathname+to.search;if(warm.has(k))return;warm.add(k);router.prefetch(k);};
   document.addEventListener('click',onClick);document.addEventListener('pointerover',onHover,{passive:true});document.addEventListener('focusin',onHover);
