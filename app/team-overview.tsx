@@ -1,7 +1,7 @@
 "use client";
 import {useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {ArrowLeft,ArrowUpRight,ChevronLeft,ChevronRight} from 'lucide-react';
-import {allMatches,leagueOf,standingsGroups,seasonData} from '@/application/football-store';
+import {allMatches,competitionShort,leagueOf,standingsGroups,seasonData} from '@/application/football-store';
 import {tr,teamTr,useI18n} from './i18n';
 import {isResult,matchKey,teamOverview,teamScore,type TeamMatch} from '@/application/team-overview';
 import {ClubCrest} from './club-crest';
@@ -76,7 +76,7 @@ export function TeamOverview({name,onBack,onTeam,renderMatch,matches=allMatches(
  }):<p className="to-empty">{tr('No matches available.')}</p>}
  const list=filter==='Results'?model.results:filter==='Upcoming'?model.fixtures.filter(isFixtureUpcoming):filter==='Other statuses'?model.fixtures.filter(m=>!isResult(m)&&!isFixtureUpcoming(m)):model.fixtures;
  return <section className="to-page" ref={page} aria-label={tr('Team overview')}>
-  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?((locale==='th'?league.competition?.nameTh:null)??league.competition?.name):'—'}{group?.group&&standingsGroups(league!).length>1?` · ${tr(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:''} · {seasonData().seasonLabel}</p></div>
+  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?tr(competitionShort(league)):'—'}{group?.group&&standingsGroups(league!).length>1?` · ${tr(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:''} · {seasonData().seasonLabel}</p></div>
    <select aria-label={tr('Select team')} value={name} onChange={e=>onTeam(e.target.value)}>{table.map(r=><option key={r[1]} value={r[1]}>{teamTr(r[1])}</option>)}</select>
   </header>
   <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}{tab==='Squad'&&players&&!match&&<Glance players={players}/>}</nav>

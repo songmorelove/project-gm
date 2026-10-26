@@ -241,4 +241,4 @@
 /* Briefing: one line on the coach's substitutions, opens the Substitutions tab (26 Oct). */
 .gm-product-shell .or-page .or-subs-line{display:block;width:100%;margin:2px 0 4px;padding:5px 8px!important;min-height:0!important;border:0!important;border-radius:7px!important;background:#f1f5f9!important;color:#334155!important;font-size:11.5px;text-align:left;line-height:1.35;cursor:pointer}
 .gm-product-shell .or-page .or-subs-line:hover{background:#e2e8f0!important}
-.or-subs-line svg{vertical-align:-2px}
+.or-subs-line svg{vertical-align:-2px;display:inline-block!important;margin-left:2px}

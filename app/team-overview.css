@@ -153,3 +153,6 @@
 .gm-product-shell .to-tabs>.sq-glance span{font-size:11px;white-space:nowrap;color:#697d90}.gm-product-shell .to-tabs>.sq-glance strong{font-size:14px!important;white-space:nowrap}
 .gm-product-shell .to-tabs>.sq-glance p{display:none}
 .to-page:has(.tp-profile-shell) .to-tabs>.sq-glance{display:none!important}
+
+.to-heading h1:focus,.to-heading h1:focus-visible{outline:none!important;box-shadow:none!important}
+@media (max-width:760px){.to-heading{flex-wrap:wrap}.to-heading select{margin-left:0;max-width:none;width:100%}.to-heading h1{font-size:22px}}

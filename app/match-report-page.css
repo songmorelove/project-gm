@@ -114,3 +114,9 @@
 .gm-product-shell .mr-page a.mr-back{color:#fff!important;text-decoration:none!important}
 @media (min-width:1001px){.mr-hero{grid-template-columns:minmax(0,1fr) minmax(340px,440px)}}
 .mr-left .ms-score{align-items:center}
+/* QA 26 Oct: empty state as a plain card; score block sits at the top; coach and place on their own lines. */
+.mr-wrap{flex:1;display:flex;justify-content:center;align-items:flex-start;padding-top:40px}
+.gm-product-shell .mr-wrap .mr-state{border:1px solid #e2e8f0!important;border-radius:14px;background:#fff;padding:24px 28px;margin:0;height:auto}
+.mr-left .ms-score{align-items:center;align-content:center}
+.ms-team small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-team .ms-rank{color:#475569;font-weight:600}

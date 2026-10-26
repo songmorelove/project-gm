@@ -68,7 +68,7 @@ export function TransfersPage(){
   return <span className="tr-muted" title={tr('The official list gives no club and the player is not in last season’s Thai League records (youth, amateur or another country)')}>{tr('Not in Thai League records')}</span>};
  const row=(m:Move,i:number,team?:Team)=><tr key={i} data-stayed={m.origin?.kind==='stayed'||undefined}>
   <td className="tr-no">{m.shirt??''}</td>
-  <td className="tr-name"><b>{personTr(m.name,m.nameTh)}</b>{m.nat&&m.nat!=='TH'&&<small>{m.nat}</small>}</td>
+  <td className="tr-name"><b>{personTr(m.name,m.nameTh).replace(/\b[A-Z]{2,}\b/g,w=>w[0]+w.slice(1).toLowerCase())}</b>{m.nat&&m.nat!=='TH'&&<small>{m.nat}</small>}</td>
   <td><span className="tr-pos" data-pos={m.pos??undefined}>{m.pos??'—'}</span></td>
   <td className="tr-num">{m.age??'—'}</td>
   {team?<td className="tr-cell"><span className="tr-club"><Crest name={team.name} logo={team.logo}/>{teamName(team)}</span></td>:null}

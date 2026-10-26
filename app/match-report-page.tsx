@@ -2,7 +2,8 @@
 // Match report page (26 Oct, Film: a page of its own, not a pop-up): score with half-time and both coaches, the
 // match on a 0–90′ strip, the full official highlight video with a button per goal that jumps to it, what decided
 // it, both line-ups with the minutes each player was on, and the goals in order. Prints to A4.
-import {useEffect,useMemo,useRef,useState} from 'react';
+import {useMemo,useRef,useState,useSyncExternalStore} from 'react';
+const noSubscribe=()=>()=>{};
 import {ArrowLeft,Link2,Play,Printer} from 'lucide-react';
 import {getArchivedReportByReference,getMatchReport,type MatchReport} from '../application/match-report';
 import {competitionById,competitionShort,leagueOf,seasonData,seasonLoadState,standingsGroups} from '../application/football-store';
@@ -126,7 +127,7 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
    <section className="ms-score" data-result={ownResult??undefined}>
     {(['home','away'] as const).map(s=><div key={s} className={'ms-team '+s} data-won={A.winner===s||undefined}>
      <ClubCrest name={r[s]}/><div><h2>{teamTr(r[s])}</h2>
-      <small>{coaches?.[s]?`${tr('Head coach')} ${titleCase(coaches[s]!)}`:''}{context.rank?.[s]?.rank?`${coaches?.[s]?' · ':''}${tr('Now #{n} · {p} pts',{n:context.rank[s]!.rank!,p:context.rank[s]!.points??'—'})}`:''}</small>
+      <small>{coaches?.[s]?`${tr('Head coach')} ${titleCase(coaches[s]!)}`:''}</small>{context.rank?.[s]?.rank?<small className="ms-rank">{tr('Now #{n} · {p} pts',{n:context.rank[s]!.rank!,p:context.rank[s]!.points??'—'})}</small>:null}
       <ul className="ms-scorers">{scorers(s).map(x=><li key={x}>{x}</li>)}</ul></div></div>)}
     <div className="ms-board"><strong>{r.homeScore}<i>–</i>{r.awayScore}</strong>
      {A.known&&<small>{tr('Half-time')} {A.ht.home}–{A.ht.away}</small>}
@@ -166,17 +167,16 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
 /** /match-report?match=<fixture key>: finds the fixture in the loaded season and its official report. */
 export function MatchReportRoute(){
  const context=usePublicFootballContext();
- const [key,setKey]=useState<string|null|undefined>(undefined);
- useEffect(()=>setKey(new URLSearchParams(window.location.search).get('match')),[]);
+ const key=useSyncExternalStore<string|null|undefined>(noSubscribe,()=>new URLSearchParams(window.location.search).get('match'),()=>undefined);
  const season=context?.selection.season??seasonData().seasonLabel;
  const own=context?.ready?context.selection.club?.name??null:null;
  const back=context?.href('/#fixtures')??'/#fixtures';
- const loading=<div className="mr-state" role="status" aria-busy="true">{tr('Loading match report…')}</div>;
+ const loading=<section className="mr-wrap"><div className="mr-state" role="status" aria-busy="true">{tr('Loading match report…')}</div></section>;
  if(key===undefined||(context&&!context.ready))return loading;
  if(seasonData().seasonLabel!==season||seasonLoadState()==='pending')return loading;
  const game=key?seasonGames().find(m=>m.fixtureKey===key):undefined;
  const report=game?(game.sourceReference?getArchivedReportByReference(game.sourceReference):null)??(game.date?getMatchReport({date:game.date,home:game.home,away:game.away,homeScore:game.homeScore,awayScore:game.awayScore},seasonData().seasonLabel):null):null;
- if(!game||!report)return <div className="mr-state" role="status"><h1>{tr('Match report not available')}</h1><p>{tr('The match was not found in this season, or its official report has not been read yet.')}</p><a href={back}><ArrowLeft size={14}/>{tr('Match results')}</a></div>;
+ if(!game||!report)return <section className="mr-wrap"><div className="mr-state" role="status"><h1>{tr('Match report not available')}</h1><p>{tr('The match was not found in this season, or its official report has not been read yet.')}</p><a href={back}><ArrowLeft size={14}/>{tr('Match results')}</a></div></section>;
  const rankOf=(name:string)=>{const d=leagueOf(name);const row=d?standingsGroups(d).flatMap(g=>g.rows).find(r=>r[1]===name):null;return row?{rank:row[0],points:row[9],form:row[10]}:undefined};
  const comp=game.tournament!=null?competitionById(game.tournament):null;
  const shareUrl=typeof window==='undefined'?'':window.location.href;
