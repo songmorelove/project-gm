@@ -214,3 +214,17 @@
 .ls-leaders li[data-link]:hover{background:#f8fafc}.ls-leaders li[data-link]:hover .ls-who b{color:#B5122F}
 .ls-hero[data-link]:hover{filter:brightness(1.12)}
 .ls-leaders [data-link]:focus-visible{outline:2px solid #B5122F;outline-offset:2px}
+
+/* Team stats, calmer (27 Oct, Film: "looks odd"): plain numbers (no in-cell bars or colour blocks), one neutral rule under
+   each group, the sorted column a light grey with its numbers in bold, card colours only as small marks in the header. */
+.ls-tt .ls-tt-groups th span{border-bottom:2px solid #d5dde7!important;color:#475569}
+.ls-tt [data-sorted]{background:#f3f5f8!important}
+.ls-tt th[data-sorted]{background:#e9edf2!important}.ls-tt th[data-sorted] button{color:var(--gm-text,#16233a)!important}
+.ls-tt th button i:not(.ls-yc):not(.ls-rc){color:var(--gm-text,#16233a)!important}
+.ls-tt td[data-sorted]{font-weight:700;color:var(--gm-text,#16233a)}
+.ls-tt tbody tr.selected td,.ls-tt tbody tr.selected td[data-sorted]{background:#e9f0fa!important}
+.ls-tt tbody tr:nth-child(-n+3) .ls-tt-n{color:var(--gm-muted);font-weight:400}
+.ls-tt td{font-variant-numeric:tabular-nums}
+.ls-tt th button .ls-yc,.ls-tt th button .ls-rc{width:7px;height:10px;margin:0 2px 0 0}
+.ls-tt th{white-space:normal;line-height:1.2;vertical-align:bottom}
+.ls-tt th button{text-align:center;justify-content:center}

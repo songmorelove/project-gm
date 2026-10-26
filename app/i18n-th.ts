@@ -869,4 +869,9 @@ export const th:Record<string,string>={
  '≤2 days rest':'พักไม่เกิน 2 วัน',
  // Line Up names (27 Oct)
  'Open profile':'เปิดโปรไฟล์',
+ // Team stats, plain labels (27 Oct)
+ 'Matches without a goal':'นัดที่ยิงไม่ได้',
+ 'Won after scoring first':'ยิงก่อนแล้วชนะ',
+ 'Late goals (76′+)':'ประตูท้ายเกม (76′+)',
+ 'Matches without conceding':'นัดที่ไม่เสียประตู',
 };

@@ -132,9 +132,9 @@ function TeamHighlights({teams,onMore}:{teams:TeamStats[];onMore:()=>void}){
 
 // Grouped (26 Oct, Film: "make it look good"): attack, defence, discipline, home and away.
 const GROUPS:[string,[keyof TeamStats|'scoredFirstRecord',string][]][]=[
- ['Attack',[['goalsForPerMatch','Scored per match'],['failedToScore','Failed to score'],['scoredFirstRecord','Scored first → won'],['lateGoals','Goals 76′+']]],
- ['Defence',[['goalsAgainstPerMatch','Conceded per match'],['cleanSheets','Clean sheets']]],
- ['Discipline',[['yellow','Yellow'],['red','Red']]],
+ ['Attack',[['goalsForPerMatch','Scored per match'],['failedToScore','Matches without a goal'],['scoredFirstRecord','Won after scoring first'],['lateGoals','Late goals (76′+)']]],
+ ['Defence',[['goalsAgainstPerMatch','Conceded per match'],['cleanSheets','Matches without conceding']]],
+ ['Discipline',[['yellow','Yellow cards'],['red','Red cards']]],
  ['Home & away',[['homePoints','Home pts'],['awayPoints','Away pts'],['homeAttendance','Avg home crowd']]]];
 const COLS:[keyof TeamStats|'scoredFirstRecord',string][]=[['played','P'],...GROUPS.flatMap(g=>g[1])];
 const LOW_FIRST=new Set<string>(['goalsAgainstPerMatch','failedToScore','yellow','red']);
@@ -142,7 +142,6 @@ function TeamTable({reports,teams,sort,onSort,clubName,onTeam,locale}:{reports:n
  const teamBox=useRef<HTMLDivElement>(null);
  useShrinkRows(teamBox,{min:13,max:28,deps:[sort,teams.length]});
  const sorted=[...teams].sort((a,b)=>{const x=a[sort],y=b[sort];if(typeof x!=='number')return 1;if(typeof y!=='number')return -1;return LOW_FIRST.has(sort)?x-y:y-x;});
- const max=(k:'goalsForPerMatch'|'goalsAgainstPerMatch')=>Math.max(0.01,...teams.map(t=>t[k]??0));
  const top=(k:keyof TeamStats,asc=false)=>[...teams].filter(t=>typeof t[k]==='number').sort((a,b)=>asc?(a[k] as number)-(b[k] as number):(b[k] as number)-(a[k] as number))[0];
  const cards:[string,keyof TeamStats,boolean,(t:TeamStats)=>string][]=[['Most goals','goalsFor',false,t=>tr('{n} goals',{n:t.goalsFor})],['Fewest conceded','goalsAgainst',true,t=>tr('{n} conceded',{n:t.goalsAgainst})],['Most clean sheets','cleanSheets',false,t=>tr('{n} matches',{n:t.cleanSheets})],['Biggest home crowd','homeAttendance',false,t=>num(t.homeAttendance,locale)]];
  return <><div className="ls-tops">{cards.map(([label,k,asc,fmt])=>{const t=top(k,asc);return t?<div key={label}><Crest name={t.team}/><span><small>{tr(label)}</small><b>{teamTr(t.team)}</b></span><strong>{fmt(t)}</strong></div>:null;})}</div>
@@ -150,12 +149,12 @@ function TeamTable({reports,teams,sort,onSort,clubName,onTeam,locale}:{reports:n
   <div className="ls-scroll" ref={teamBox} tabIndex={0} aria-label={tr('Team statistics table')}><table className="ls-team-table ls-tt">
    <colgroup><col className="ls-tt-rank"/><col className="ls-tt-club"/>{COLS.map(([k])=><col key={k} data-sorted={sort===k||undefined}/>)}</colgroup>
    <thead><tr className="ls-tt-groups"><th colSpan={3}/>{GROUPS.map(([g,cols])=><th key={g} colSpan={cols.length} data-g={g}><span>{tr(g)}</span></th>)}</tr>
-    <tr><th>#</th><th>{tr('Club')}</th>{COLS.map(([k,l])=><th key={k} data-sorted={sort===k||undefined}>{k==='scoredFirstRecord'?<span className="ls-tt-static">{tr(l)}</span>:<button type="button" aria-pressed={sort===k} onClick={()=>onSort(k as keyof TeamStats)}>{tr(l)}{sort===k?<i aria-hidden>{LOW_FIRST.has(k)?'▲':'▼'}</i>:null}</button>}</th>)}</tr></thead>
+    <tr><th>#</th><th>{tr('Club')}</th>{COLS.map(([k,l])=><th key={k} data-sorted={sort===k||undefined}>{k==='scoredFirstRecord'?<span className="ls-tt-static">{tr(l)}</span>:<button type="button" aria-pressed={sort===k} onClick={()=>onSort(k as keyof TeamStats)}>{k==='yellow'||k==='red'?<i className={k==='yellow'?'ls-yc':'ls-rc'} aria-hidden/>:null}{tr(l)}{sort===k?<i aria-hidden>{LOW_FIRST.has(k)?'▲':'▼'}</i>:null}</button>}</th>)}</tr></thead>
    <tbody>{sorted.map((t,i)=><tr key={t.team} className={t.team===clubName?'selected':''} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))onTeam(t.team)}}><td className="ls-tt-n">{typeof t[sort]==='number'?i+1:'—'}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(t.team)}><Crest name={t.team}/><span>{teamTr(t.team)}</span></button></td>
     {COLS.map(([k])=>{const on=sort===k||undefined;if(k==='scoredFirstRecord')return <td key={k} data-sorted={on}>{t.scoredFirst===null?'—':<span className="ls-tt-frac">{t.scoredFirstWon}<small>/{t.scoredFirst}</small></span>}</td>;
-     const v=t[k];if(k==='goalsForPerMatch'||k==='goalsAgainstPerMatch')return <td key={k} className="ls-bar" data-k={k} data-sorted={on}><span style={{'--w':`${Math.round(((v as number|null)??0)/max(k)*100)}%`} as React.CSSProperties}>{v===null?'—':(v as number).toFixed(2)}</span></td>;
+     const v=t[k];if(k==='goalsForPerMatch'||k==='goalsAgainstPerMatch')return <td key={k} data-sorted={on}>{v===null?'—':(v as number).toFixed(1)}</td>;
      if(k==='homeAttendance')return <td key={k} data-sorted={on}>{num(v as number|null,locale)}</td>;
-     if(k==='yellow'||k==='red')return <td key={k} data-sorted={on} data-zero={v===0||undefined}>{v===null||v===undefined?'—':<span className="ls-tt-card"><i className={k==='yellow'?'ls-yc':'ls-rc'}/>{v as number}</span>}</td>;
+     if(k==='yellow'||k==='red')return <td key={k} data-sorted={on} data-zero={v===0||undefined}>{v===null||v===undefined?'—':v as number}</td>;
      return <td key={k} data-sorted={on} data-zero={v===0||undefined}>{show(v as number|null)}</td>;})}</tr>)}</tbody></table></div>
   <p className="ls-foot">{tr('{n} official match reports with events read for this competition.',{n:reports})}</p>
  </article></>;
