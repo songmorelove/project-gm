@@ -109,3 +109,40 @@
 .ga-arrow[data-dim]{opacity:.1}
 .ga-tags .ga-flank{background:#fdecef!important;color:#9f1239!important;font-weight:700}
 .ga-tags .ga-flank[data-none]{background:#f1f5f9!important;color:#94a3b8!important;font-weight:500}
+
+/* Plain version (27 Oct): four statements, three simple pictures, then the goals. */
+.ga2-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ga2-facts>div{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 13px;border:1px solid #e2e8f0;border-radius:12px;background:#fff}
+.ga2-facts small{font-size:11.5px;color:#64748b}
+.ga2-facts b{font-size:17px;font-weight:800;line-height:1.25;color:#16233a}
+.ga2-facts span{font-size:11.5px;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ga2-viz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.ga2-viz>.ga-card{display:flex;flex-direction:column;gap:8px}
+.ga2-viz h3{margin:0;font-size:14px}
+.ga2-note{margin:0;font-size:11px;color:#64748b;line-height:1.4}
+.ga2-lane-row{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:150px}
+.gm-product-shell .ga2-lane-row button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;overflow:hidden;min-height:0!important;padding:10px 4px!important;border:1px solid #e2e8f0!important;border-radius:10px!important;background:#f8fafc!important;color:#16233a;font:inherit;cursor:pointer}
+.ga2-fill{position:absolute;left:0;right:0;bottom:0;height:var(--f);background:color-mix(in srgb,#B5122F 16%,#fff);transition:height .2s}
+.ga2-lane-row button[data-top] .ga2-fill{background:color-mix(in srgb,#B5122F 30%,#fff)}
+.ga2-lane-row button>:not(.ga2-fill){position:relative}
+.ga2-lane-row b{font-size:26px;font-weight:800;line-height:1}
+.ga2-lane-row button[data-top] b{color:#B5122F}
+.ga2-arrow{font-size:16px;color:#94a3b8;line-height:1}
+.ga2-lane-row small{font-size:12px;font-weight:700}
+.gm-product-shell .ga2-lane-row button[data-on]{border-color:#16233a!important;box-shadow:0 0 0 1px #16233a}
+.ga2-how ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;flex:1}
+.gm-product-shell .ga2-how button{display:grid;grid-template-columns:110px minmax(0,1fr) 26px;align-items:center;gap:8px;width:100%;min-height:0!important;padding:3px 4px!important;border:0!important;border-radius:6px!important;background:none!important;color:inherit;font:inherit;font-size:12.5px;text-align:left;cursor:pointer}
+.ga2-how button:hover,.ga2-how button[data-on]{background:#f1f5f9!important}
+.ga2-how i{height:14px;border-radius:4px;background:#f1f5f9;overflow:hidden}
+.ga2-how s{display:block;height:100%;border-radius:4px;background:#16233a}
+.ga2-how s[data-s=open-play]{background:#0ea5e9}.ga2-how s[data-s=corner]{background:#f59e0b}.ga2-how s[data-s=free-kick]{background:#f97316}.ga2-how s[data-s=throw-in]{background:#eab308}.ga2-how s[data-s=penalty]{background:#a855f7}.ga2-how s[data-s=own-goal]{background:#94a3b8}
+.ga2-how b{text-align:right;font-weight:800}
+.ga2-unseen{display:grid;grid-template-columns:110px 1fr 26px;gap:8px;padding:0 4px;font-size:11.5px;color:#94a3b8}.ga2-unseen b{grid-column:3;text-align:right}
+.ga2-when ol{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;min-height:150px}
+.ga2-when li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;min-width:0}
+.ga2-when li i{flex:1;width:100%;max-width:38px;display:flex;align-items:flex-end}
+.ga2-when li s{display:block;width:100%;border-radius:5px 5px 2px 2px;background:#cbd5e1}
+.ga2-when li[data-top] s{background:#B5122F}
+.ga2-when li b{font-size:14px;font-weight:800}.ga2-when li[data-top] b{color:#B5122F}
+.ga2-when li small{font-size:10.5px;color:#64748b;white-space:nowrap}
+@media (max-width:1100px){.ga2-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ga2-viz{grid-template-columns:1fr}}
