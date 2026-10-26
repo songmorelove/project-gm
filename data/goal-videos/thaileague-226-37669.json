@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=HIrC_jTnT_A",
     "youtubeId": "HIrC_jTnT_A",
-    "viewedAt": "2026-10-25T07:24+07:00"
+    "viewedAt": "2026-10-26T12:00+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
   "goals": [
@@ -27,7 +27,7 @@
       "assistNoteTh": "มาจากฟรีคิกของ #6 ในคลิปไม่เห็นชัดว่าบอลผ่านใครก่อนจบ",
       "situation": "free-kick",
       "origin": "set-piece",
-      "flank": null,
+      "flank": "left",
       "finalAction": "set-piece-delivery",
       "shotZone": "six-yard",
       "pattern": "Free kick into the box, finished at the far post",
@@ -38,8 +38,8 @@
         "goal": 47.3,
         "replay": 64.0
       },
-      "how": "#6 swings a free kick into the box and #7 finishes from close range at the far post with the keeper beaten.",
-      "howTh": "#6 เปิดฟรีคิกเข้ากรอบเขตโทษ #7 จบในระยะประชิดที่เสาไกล ผู้รักษาประตูป้องกันไม่ทัน"
+      "how": "#6 swings a free kick in from Police Tero's left, deep on the near side, and #7 finishes from close range at the far post with the keeper beaten.",
+      "howTh": "#6 เปิดฟรีคิกจากทางซ้ายของโปลิศ (ฝั่งใกล้กล้อง ลึกจากกรอบ) #7 จบในระยะประชิดที่เสาไกล ผู้รักษาประตูป้องกันไม่ทัน"
     },
     {
       "id": "g47",

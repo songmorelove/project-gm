@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=uGnkbfKwB8A",
     "youtubeId": "uGnkbfKwB8A",
-    "viewedAt": "2026-10-25T06:25:00+07:00"
+    "viewedAt": "2026-10-26T12:00+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json, match 37711). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. What cannot be seen is left empty. Flank is from the attacking team's view (its left / centre / right). Origin is left empty when the clip starts after the move began.",
   "goals": [
@@ -52,7 +52,7 @@
       "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
-      "flank": "right",
+      "flank": "left",
       "finalAction": "cut-back",
       "shotZone": "six-yard",
       "pattern": "Cut-back from the byline",
@@ -63,8 +63,8 @@
         "goal": 55.7,
         "replay": 61.6
       },
-      "how": "#70 runs down the right into the box, reaches the byline and pulls it back low across the six-yard area; #9 slides in at the near post.",
-      "howTh": "#70 เลี้ยงทางขวาเข้าเขตโทษจนถึงเส้นหลัง แล้วปาดเรียดย้อนกลับผ่านหน้าประตู #9 สไลด์ทำประตูที่เสาใกล้"
+      "how": "#70 gets down Police Tero's left (the far touchline) to the byline and pulls it back low across the six-yard area; #9 slides in at the near post.",
+      "howTh": "#70 บุกทางซ้ายของโปลิศ (เส้นข้างฝั่งไกล) จนถึงเส้นหลัง แล้วปาดเรียดย้อนกลับผ่านหน้าประตู #9 สไลด์ทำประตูที่เสาใกล้"
     },
     {
       "id": "g45",

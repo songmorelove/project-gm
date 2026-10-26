@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=Cu1IQn9Mwr8",
     "youtubeId": "Cu1IQn9Mwr8",
-    "viewedAt": "2026-10-25T07:20+07:00"
+    "viewedAt": "2026-10-26T12:00+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
   "goals": [
@@ -27,7 +27,7 @@
       "assistNoteTh": "มาจากลูกเตะมุม ผู้รักษาประตูออกมาปัดแล้วบอลชุลมุนก่อนเข้าประตู",
       "situation": "corner",
       "origin": "set-piece",
-      "flank": "left",
+      "flank": "right",
       "finalAction": "scramble",
       "shotZone": "six-yard",
       "pattern": "Corner, scramble in the six-yard box",
@@ -38,8 +38,8 @@
         "goal": 178.0,
         "replay": 187.4
       },
-      "how": "A corner from the left is met by the keeper coming out, the ball drops in the six-yard box and in the scramble #19 forces it in from close range.",
-      "howTh": "เตะมุมจากฝั่งซ้าย ผู้รักษาประตูออกมาปัด บอลตกในเขต 6 หลา แล้วในจังหวะชุลมุน #19 ดันเข้าไปในระยะประชิด"
+      "how": "A corner from Police Tero's right (the far side, in front of the club wall) is met by the keeper coming out; the ball drops in the six-yard box and in the scramble #19 forces it in from close range.",
+      "howTh": "เตะมุมจากทางขวาของโปลิศ (ฝั่งไกล หน้ากำแพงสโมสร) ผู้รักษาประตูออกมาปัด บอลตกในเขต 6 หลา แล้วในจังหวะชุลมุน #19 ดันเข้าไปในระยะประชิด"
     }
   ]
 }
