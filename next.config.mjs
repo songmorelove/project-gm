@@ -6,6 +6,9 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/admin/**": ["./data/public/**", "./data/thaileague/runs.jsonl", "./data/thaileague/*/manifest.json", "./.github/workflows/update-data.yml"],
   },
+  // Pages render their football from the browser's cached season; the server part (shell, session check) is reused
+  // for a few minutes on revisits so moving between menu items does not wait on the server again (26 Oct).
+  experimental: { staleTimes: { dynamic: 180, static: 300 } },
   typescript: {
     tsconfigPath: "tsconfig.conventional.json",
   },

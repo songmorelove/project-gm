@@ -98,3 +98,9 @@ body{background:var(--gm-canvas);color:var(--gm-text)}
 .gm-language button[aria-pressed=true]{background:#a01039;color:#fff}
 
 @media(max-width:760px){.gm-crest-trigger{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--gm-line);border-radius:10px;padding:6px 10px}}
+
+/* Menu click feedback while the next page is on its way (26 Oct): a thin bar under the header, no layout shift. */
+html[data-navigating] body::after{content:"";position:fixed;left:0;top:0;z-index:9999;height:3px;width:100%;background:linear-gradient(90deg,transparent,#fff 40%,#fecdd3 60%,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:gm-nav-bar .9s ease-in-out infinite;pointer-events:none}
+html[data-navigating] .gm-content{cursor:progress}
+@keyframes gm-nav-bar{from{background-position:-40% 0}to{background-position:140% 0}}
+@media (prefers-reduced-motion:reduce){html[data-navigating] body::after{animation:none;background:#fecdd3}}

@@ -92,6 +92,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
   const want=pendingAddress;
   if(want&&window.location.pathname+window.location.search===want.path){pendingAddress=null;
    if(window.location.hash!==want.hash){window.history.replaceState(null,'',want.path+want.hash);window.dispatchEvent(new HashChangeEvent('hashchange'));}}
+  delete document.documentElement.dataset.navigating;
   window.dispatchEvent(new Event('gm-navigation'));
  },[pathname]);
  useEffect(()=>{
@@ -100,7 +101,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
   const onClick=(e:MouseEvent)=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const to=internal(e);if(!to)return;
    // Same page, only the #section changes: the browser's hash navigation is already instant.
    if(to.pathname===window.location.pathname&&to.search===window.location.search)return;
-   e.preventDefault();pendingAddress={path:to.pathname+to.search,hash:to.hash};router.push(to.pathname+to.search+to.hash);};
+   e.preventDefault();pendingAddress={path:to.pathname+to.search,hash:to.hash};document.documentElement.dataset.navigating='1';setTimeout(()=>{delete document.documentElement.dataset.navigating},4000);router.push(to.pathname+to.search+to.hash);};
   const warm=new Set<string>();
   const onHover=(e:Event)=>{const to=internal(e);if(!to||to.pathname===window.location.pathname)return;const k=to.pathname+to.search;if(warm.has(k))return;warm.add(k);router.prefetch(k);};
   document.addEventListener('click',onClick);document.addEventListener('pointerover',onHover,{passive:true});document.addEventListener('focusin',onHover);
