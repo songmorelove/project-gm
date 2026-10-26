@@ -97,7 +97,7 @@
 .gm-product-shell .to-page .tom-card>header{padding:10px 14px 6px;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .tom-card h2{font-size:13.5px!important}
 .tom-chart-box{flex:1;min-height:150px;position:relative;margin:0 8px 6px}.tom-chart{position:absolute;inset:0;display:block}
-.tom-chart rect{opacity:.12}.tom-chart rect[data-zone=champion]{fill:#ca8a04}.tom-chart rect[data-zone=promotion]{fill:#16a34a}.tom-chart rect[data-zone=playoff]{fill:#2563eb}.tom-chart rect[data-zone=relegation]{fill:#dc2626}
+.tom-chart rect{opacity:.12}.tom-chart rect[data-zone=champion]{fill:#ca8a04}.tom-chart rect[data-zone=promotion]{fill:#16a34a}.tom-chart rect[data-zone=playoff]{fill:#2563eb}.tom-chart rect[data-zone=asia]{fill:#2563eb}.tom-chart rect[data-zone=asia2]{fill:#7c3aed}.tom-chart rect[data-zone=qualify]{fill:#16a34a}.tom-chart rect[data-zone=relegation]{fill:#dc2626}
 .tom-chart .tom-grid{stroke:#e2e8f0;stroke-width:1}.tom-chart text{font-size:10px;fill:#94a3b8}
 .tom-chart .tom-round{font-size:9.5px}
 .tom-line{fill:none;stroke:#a01039;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}

@@ -10,13 +10,13 @@ import {allMatches,competitionKind,competitionShort,standingsGroups} from '@/app
 import {positionHistory,movement} from '@/application/position-history';
 import {archivedMatchReports} from '@/application/match-report';
 import {toTeamPlayer} from '@/application/team-players';
-import {leagueRules} from '@/application/discipline';
+import {leagueRules,tableZones} from '@/application/discipline';
 import {competitionTotals,playerLeaders,teamStats,venueTable,type PlayerLeader,type TeamStats} from '@/application/competition-stats';
 import {ClubCrest as Crest} from './club-crest';
 import {tr,teamTr,personTr,useI18n} from './i18n';
 import './league-stats.css';
 
-const ZONE_SHORT:Record<string,string>={champion:'Champion',promotion:'Promoted',playoff:'Play-off',relegation:'Relegated'};
+const ZONE_SHORT:Record<string,string>={champion:'Champion',asia:'ACL Elite',asia2:'ACL Two',promotion:'Promoted',playoff:'Play-off',qualify:'National stage',relegation:'Relegated'};
 export type LeagueTab='table'|'players'|'teams';
 const show=(v:number|string|null|undefined)=>v===null||v===undefined?'—':v;
 const pct=(a:number,b:number)=>b?`${Math.round(a/b*100)}%`:'—';
@@ -36,13 +36,13 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  const [venue,setVenue]=useState<'all'|'home'|'away'>('all');
  const [teamSort,setTeamSort]=useState<keyof TeamStats>('goalsForPerMatch');
  const cup=competition?competitionKind(competition)==='cup':false;
- const zoneRules=competition&&!cup?leagueRules(competitionKind(competition)):null;
+ const zoneKind=competition&&!cup?competitionKind(competition):null,zoneRules=leagueRules(zoneKind);
  // A leader opens that player's profile on his team's page (team page › Squad › profile), with Back returning here.
  const openPlayer=(l:PlayerLeader)=>{const ref=toTeamPlayer(l.player).rowKey;const u=new URL(location.href);u.searchParams.set('team',l.team);u.searchParams.set('opponentPlayer',ref);history.pushState(null,'',u);dispatchEvent(new PopStateEvent('popstate'));};
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
  const upcoming=useMemo(()=>allMatches().filter(m=>m.date&&m.date>=today&&String(m.eventStatus??'SCHEDULED')==='SCHEDULED').sort((a,b)=>(a.date!+a.kickoffAsDisplayed).localeCompare(b.date!+b.kickoffAsDisplayed)),[today,competition]);
  const nextOf=(club:string)=>{const m=upcoming.find(x=>x.home===club||x.away===club);return m?{opp:m.home===club?m.away:m.home,home:m.home===club,date:m.date!}:null};
- const zoneOf=(rank:number|null)=>rank===null?null:zoneRules?.zones?.find(z=>rank>=z.from&&rank<=z.to)??null;
+ const zoneOf=(rank:number|null,teams:number)=>rank===null?null:tableZones(zoneKind,teams).find(z=>rank>=z.from&&rank<=z.to)??null;
  const totals=useMemo(()=>competition?competitionTotals(competition,archivedMatchReports,season):null,[competition,season]);
  // Thai League 3: the viewed club's own region first.
  const allGroups=useMemo(()=>competition&&!cup?[...standingsGroups(competition)].sort((a,b)=>Number(b.rows.some(r=>r[1]===clubName))-Number(a.rows.some(r=>r[1]===clubName))):[],[competition,cup,clubName]);
@@ -79,7 +79,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
       const rows:StandingsRow[]=venue==='all'?g.rows:venueTable(competition,venue,g.rows.map(r=>r[1])).map((r,i)=>[i+1,r.team,r.played,r.won,r.drawn,r.lost,r.goalsFor,r.goalsAgainst,r.goalsFor-r.goalsAgainst,r.points,''] as const);
       const hist=venue==='all'?positionHistory(competition.matches,g.rows.map(r=>r[1]),new Map(g.rows.map(r=>[r[1],r[0]]))):null;
       return <section key={g.group??'table'}>{allGroups.length>1&&<div className="ls-groups" role="group" aria-label={tr('Region')}>{allGroups.map(x=><button key={x.group} type="button" aria-pressed={x.group===g.group} onClick={()=>setGroupPick(x.group)}>{tr(regionLabel(x.group))}</button>)}</div>}<table className="ls-table"><thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map(t=><th key={t}>{tr(t)}</th>)}{venue==='all'&&<th>{tr('Last 5')}</th>}{venue==='all'&&<th className="ls-next-h">{tr('Next')}</th>}</tr></thead>
-       <tbody>{rows.map(r=>{const zone=venue==='all'&&groups.length===1?zoneOf(r[0]):null;const mv=hist?movement(hist.get(r[1])):null,nx=venue==='all'?nextOf(r[1]):null;return <tr key={r[1]} className={r[1]===clubName?'selected':''} data-zone={zone?.kind} title={zone?tr(zone.label):undefined} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))onTeam(r[1])}}><td>{show(r[0])}{mv?<i className="ls-move" data-up={mv>0||undefined} title={tr('{n} places since the previous matchday',{n:(mv>0?'+':'')+mv})}>{mv>0?'▲':'▼'}{Math.abs(mv)}</i>:null}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(r[1])}><Crest name={r[1]}/><span>{teamTr(r[1])}</span></button></td>{r.slice(2,10).map((v,i)=><td key={i} className={i===7?'ls-pts':i===6&&typeof v==='number'&&v>0?'ls-plus':undefined}>{i===6&&typeof v==='number'&&v>0?'+'+v:show(v as number|null)}</td>)}{venue==='all'&&<td><Form value={r[10]}/></td>}{venue==='all'&&<td className="ls-next">{nx?<span title={`${nx.date} · ${teamTr(nx.opp)} · ${nx.home?tr('Home'):tr('Away')}`}><Crest name={nx.opp}/><small>{nx.home?tr('H'):tr('A')}</small></span>:null}</td>}</tr>;})}</tbody></table></section>;})}</div>
+       <tbody>{rows.map(r=>{const zone=venue==='all'&&groups.length===1?zoneOf(r[0],g.rows.length):null;const mv=hist?movement(hist.get(r[1])):null,nx=venue==='all'?nextOf(r[1]):null;return <tr key={r[1]} className={r[1]===clubName?'selected':''} data-zone={zone?.kind} title={zone?tr(zone.label):undefined} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))onTeam(r[1])}}><td>{show(r[0])}{mv?<i className="ls-move" data-up={mv>0||undefined} title={tr('{n} places since the previous matchday',{n:(mv>0?'+':'')+mv})}>{mv>0?'▲':'▼'}{Math.abs(mv)}</i>:null}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(r[1])}><Crest name={r[1]}/><span>{teamTr(r[1])}</span></button></td>{r.slice(2,10).map((v,i)=><td key={i} className={i===7?'ls-pts':i===6&&typeof v==='number'&&v>0?'ls-plus':undefined}>{i===6&&typeof v==='number'&&v>0?'+'+v:show(v as number|null)}</td>)}{venue==='all'&&<td><Form value={r[10]}/></td>}{venue==='all'&&<td className="ls-next">{nx?<span title={`${nx.date} · ${teamTr(nx.opp)} · ${nx.home?tr('Home'):tr('Away')}`}><Crest name={nx.opp}/><small>{nx.home?tr('H'):tr('A')}</small></span>:null}</td>}</tr>;})}</tbody></table></section>;})}</div>
      {zoneRules?.zones&&venue==='all'&&groups.length===1&&<p className="ls-zones">{zoneRules.zones.map(z=><span key={z.kind} data-zone={z.kind} title={tr(z.label)}><i/>{tr(ZONE_SHORT[z.kind])}</span>)}{zoneRules.status!=='confirmed'&&<small title={zoneRules.sources.map(x=>x.title).join(' · ')}>* {tr('Format of last season')}</small>}</p>}
     </article>
     </>}

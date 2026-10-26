@@ -16,7 +16,10 @@ import type {MatchReport} from './match-report';
 import type {PublicDataset} from './public-dataset';
 
 export type CardRules={yellowBans:{at:number;matches:number}[];redCardMinimumBan:number;status:string;sources:{title:string;url:string;retrievedAt:string}[]};
-export type ZoneRule={from:number;to:number;kind:'champion'|'promotion'|'playoff'|'relegation';label:string};
+/** Table zone. Negative positions count from the bottom of the table or region (-1 = last), so one rule fits regions of
+ *  different sizes (Thai League 3). */
+export type ZoneKind='champion'|'asia'|'asia2'|'promotion'|'playoff'|'qualify'|'relegation';
+export type ZoneRule={from:number;to:number;kind:ZoneKind;label:string};
 type RulesFile={leagues:Record<string,{zones?:ZoneRule[];cards?:CardRules;status:string;sources:{title:string;url:string;retrievedAt:string}[]}>};
 const rules=rulesFile as unknown as RulesFile;
 
@@ -31,6 +34,11 @@ export type ClubDiscipline={club:string;nextMatch:{date:string|null;opponent:str
 const SENDING_OFF_ONLY:CardRules={yellowBans:[],redCardMinimumBan:1,status:'general',sources:[]};
 
 export function leagueRules(kind:string|null|undefined){return kind?rules.leagues[kind]??null:null;}
+/** The league's zones as positions 1..teams for a table (or region) of this size. */
+export function tableZones(kind:string|null|undefined,teams:number):ZoneRule[]{
+ const at=(n:number)=>n<0?teams+1+n:n;
+ return (leagueRules(kind)?.zones??[]).map(z=>({...z,from:at(z.from),to:at(z.to)})).filter(z=>z.from>=1&&z.to<=teams&&z.from<=z.to);
+}
 
 const key=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
 const order=(m:number|string)=>{const [a,b]=String(m).split('+');return Number(a)+Number(b??0)/100;};

@@ -5,7 +5,7 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,ChevronRight} from 'lucide-react';
 import type {PublicDataset,StandingsRow} from '@/application/public-dataset';
-import {leagueRules} from '@/application/discipline';
+import {tableZones} from '@/application/discipline';
 import {competitionById,competitionKind,competitionShort} from '@/application/football-store';
 import {positionHistory,type PositionPoint} from '@/application/position-history';
 import {teamScore,matchKey,type TeamMatch} from '@/application/team-overview';
@@ -21,7 +21,7 @@ const sign=(n:number)=>n>0?`+${n}`:String(n);
 
 /** League position after each matchday, with the table's zones behind the line. */
 function PositionChart({points,teams,kind}:{points:PositionPoint[];teams:number;kind:string|null}){
- const zones=leagueRules(kind)?.zones??[];
+ const zones=tableZones(kind,teams);
  // Drawn at the box's own pixel size so the line uses the whole card and the text keeps its size.
  const box=useRef<HTMLDivElement>(null),[size,setSize]=useState({w:420,h:200});
  useEffect(()=>{const el=box.current;if(!el)return;const m=()=>setSize({w:Math.max(240,el.clientWidth),h:Math.max(150,el.clientHeight)});m();const ro=new ResizeObserver(m);ro.observe(el);return()=>ro.disconnect()},[]);

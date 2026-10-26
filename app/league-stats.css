@@ -32,8 +32,10 @@
 .ls-table td:first-child{color:var(--gm-muted);width:22px}
 .gm-product-shell .ls .md-club-button{display:flex;align-items:center;gap:7px;border:0!important;background:none!important;padding:0!important;min-height:26px!important;text-align:left;font-size:12.5px;color:inherit;white-space:nowrap}
 .gm-product-shell .ls .md-club-button .md-crest{width:18px!important;height:20px!important;flex:none}
-.ls tr.selected td{background:color-mix(in srgb,var(--gm-accent,#a10e35) 6%,var(--gm-surface,#fff))}
-.ls tr.selected td:first-child{box-shadow:inset 3px 0 var(--gm-accent,#a10e35)}
+/* The viewed club: navy, so it never reads as the red relegation zone (26 Oct, Film). */
+.ls tr.selected td{background:#e9f0fa}
+.ls tr.selected td:nth-child(2) span{font-weight:700}
+.ls tr.selected td:first-child{box-shadow:inset 3px 0 #1d3150}
 .ls-pts{font-weight:700}
 .ls-form{display:inline-flex;gap:2px}
 .ls-form i{font-style:normal;width:17px;height:17px;border-radius:4px;display:inline-grid;place-items:center;font-size:10px;font-weight:700;color:#fff;background:#94a3b8}
@@ -123,15 +125,19 @@
 .ls-table tr[data-zone=champion]{--zone:#ca8a04}
 .ls-table tr[data-zone=promotion]{--zone:#16a34a}
 .ls-table tr[data-zone=playoff]{--zone:#2563eb}
+.ls-table tr[data-zone=asia]{--zone:#2563eb}
+.ls-table tr[data-zone=asia2]{--zone:#7c3aed}
+.ls-table tr[data-zone=qualify]{--zone:#16a34a}
 .ls-table tr[data-zone=relegation]{--zone:#dc2626}
 .ls-table tr[data-zone] td:first-child{font-weight:700;color:var(--zone)}
 .ls-table tr[data-zone=relegation] td{background:color-mix(in srgb,#dc2626 4%,transparent)}
 .ls-table tr[data-zone=champion] td{background:color-mix(in srgb,#ca8a04 6%,transparent)}
-.ls-table tr.selected[data-zone] td:first-child{box-shadow:inset 3px 0 var(--zone),inset 6px 0 var(--gm-accent,#a10e35)}
+.ls-table tr.selected[data-zone] td{background:#e9f0fa}
+.ls-table tr.selected[data-zone] td:first-child{box-shadow:inset 3px 0 var(--zone),inset 6px 0 #1d3150}
 .ls-zones{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:6px 0 0;font-size:11px;color:var(--gm-muted);flex:none}
 .ls-zones span{display:inline-flex;align-items:center;gap:4px}
 .ls-zones i{width:9px;height:9px;border-radius:2px;background:var(--zone)}
-.ls-zones [data-zone=champion]{--zone:#ca8a04}.ls-zones [data-zone=promotion]{--zone:#16a34a}.ls-zones [data-zone=playoff]{--zone:#2563eb}.ls-zones [data-zone=relegation]{--zone:#dc2626}
+.ls-zones [data-zone=champion]{--zone:#ca8a04}.ls-zones [data-zone=promotion]{--zone:#16a34a}.ls-zones [data-zone=playoff]{--zone:#2563eb}.ls-zones [data-zone=asia]{--zone:#2563eb}.ls-zones [data-zone=asia2]{--zone:#7c3aed}.ls-zones [data-zone=qualify]{--zone:#16a34a}.ls-zones [data-zone=relegation]{--zone:#dc2626}
 .ls-zones small{margin-left:auto;font-size:10.5px;font-style:italic}
 /* Cups: results by round take the table's place */
 .ls-table-layout[data-cup] .ls-side{grid-template-columns:1fr}
@@ -194,7 +200,7 @@
 .ls-tt [data-sorted]{background:color-mix(in srgb,#B5122F 5%,transparent)}
 .ls-tt th[data-sorted]{background:color-mix(in srgb,#B5122F 8%,var(--gm-surface,#fff))}.ls-tt th[data-sorted] button{color:#B5122F;font-weight:700}
 .ls-tt tbody tr{cursor:pointer}.ls-tt tbody tr:hover td{background:#f8fafc}
-.ls-tt tbody tr.selected td{background:color-mix(in srgb,#B5122F 7%,#fff)}
+.ls-tt tbody tr.selected td{background:#e9f0fa}
 .ls-tt .ls-tt-n{width:26px;color:var(--gm-muted);font-size:11px}
 .ls-tt tbody tr:nth-child(-n+3) .ls-tt-n{color:#B5122F;font-weight:800}
 .ls-tt td:nth-child(2){text-align:left}

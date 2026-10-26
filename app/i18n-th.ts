@@ -852,4 +852,14 @@ export const th:Record<string,string>={
  'clubs':'สโมสร',
  'matches played':'นัดที่แข่งแล้ว',
  'registered players':'นักเตะที่ลงทะเบียน',
+ // Table zones T1/T3 (26 Oct)
+ 'ACL Elite':'ACL Elite',
+ 'ACL Two':'ACL Two',
+ 'National stage':'รอบระดับประเทศ',
+ 'Champion · AFC Champions League Elite':'แชมป์ · ไปเอเอฟซี แชมเปี้ยนส์ลีก อีลิท',
+ 'AFC Champions League Elite':'ไปเอเอฟซี แชมเปี้ยนส์ลีก อีลิท',
+ 'AFC Champions League Two':'ไปเอเอฟซี แชมเปี้ยนส์ลีก ทู',
+ 'Relegated to Thai League 2':'ตกชั้นไปไทยลีก 2',
+ 'National Championship stage · promotion race':'เข้ารอบแชมเปี้ยนส์ลีกระดับประเทศ · ลุ้นเลื่อนชั้นไทยลีก 2',
+ 'Relegated to the Thailand Semi-pro League':'ตกชั้นไปไทยแลนด์ เซมิโปรลีก',
 };
