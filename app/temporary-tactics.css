@@ -23,3 +23,6 @@
 .practice-page button:focus-visible,.practice-page select:focus-visible{outline:2px solid #a20e36;outline-offset:3px}
 .practice-page [hidden]{display:none!important}
 @media(max-width:899px){.practice-page{padding:12px}.practice-heading{gap:8px}.practice-heading button{padding:9px 10px;font-size:13px}.practice-context{gap:6px;font-size:11px}.practice-start{margin:12px auto;padding:16px}}
+/* Line Up › a player's name opens his profile (27 Oct). */
+.sel-name-link{cursor:pointer;border-radius:3px}
+.sel-name-link:hover{text-decoration:underline;text-underline-offset:3px;color:var(--gm-accent,#B5122F)}

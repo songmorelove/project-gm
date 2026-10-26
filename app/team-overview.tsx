@@ -25,7 +25,7 @@ export function useTeamRoute(){
  useEffect(()=>{const read=()=>{const q=new URLSearchParams(location.search);setName(q.get('team'));setFrom(q.get('from'))};read();addEventListener('popstate',read);addEventListener('hashchange',read);return()=>{removeEventListener('popstate',read);removeEventListener('hashchange',read)}},[]);
  useLayoutEffect(()=>{if(name===null&&wasOpen.current){document.querySelector<HTMLButtonElement>('.md-hub tr.selected .md-club-button')?.focus({preventScroll:true})}wasOpen.current=name!==null},[name]);
  function open(name:string|null){const url=new URL(location.href);url.searchParams.delete('opponentPlayer');url.searchParams.delete('from');if(name)url.searchParams.set('team',name);else url.searchParams.delete('team');history.pushState(null,'',url.toString());setName(name);setFrom(null)}
- function back(){if(!from)return open(null);const url=new URL(location.href);for(const k of ['team','from','opponentPlayer'])url.searchParams.delete(k);url.hash=from;history.pushState(null,'',url.toString());dispatchEvent(new PopStateEvent('popstate'))}
+ function back(){if(!from)return open(null);if(from==='lineup'){history.back();return;}const url=new URL(location.href);for(const k of ['team','from','opponentPlayer'])url.searchParams.delete(k);url.hash=from;history.pushState(null,'',url.toString());dispatchEvent(new PopStateEvent('popstate'))}
  return {name,from,open,back};
 }
 /** Opens a club's team page (League & Stats › team) from another section; its Back button returns to that section. */

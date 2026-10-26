@@ -867,4 +867,6 @@ export const th:Record<string,string>={
  // Calendar legend (27 Oct)
  'Cup':'บอลถ้วย',
  '≤2 days rest':'พักไม่เกิน 2 วัน',
+ // Line Up names (27 Oct)
+ 'Open profile':'เปิดโปรไฟล์',
 };

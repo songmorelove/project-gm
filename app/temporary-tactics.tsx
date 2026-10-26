@@ -11,6 +11,8 @@ import {fixtureDateLabel} from '../application/matchday-fixture-state.mjs';
 import {useFixtureCatalog} from './use-fixture-catalog';
 import {PublishedMatchReport} from './published-match-report';
 import {TacticSelectionBoard} from './tactic-selection-board';
+import {getTeamPlayers} from '@/application/team-players';
+import type {SquadPlayer} from '../application/contracts';
 import {TacticalBoard} from './tactical-board';
 import {lineupExtras} from './lineup-extras';
 import {useCoachingConfirm} from './coaching-confirm';
@@ -108,7 +110,20 @@ export function TemporaryTacticsEditor({seed,onReset,opponentXI=null,choices=[],
    {/* Phones: the top menu is folded away, so the two views stay one tap apart here. */}
    <nav className="practice-views" aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>show('lineup')}>{tr('Line Up')}</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>show('board')}>{tr('Tactical Board')}</button></nav>
    <button onClick={onReset}>{tr('Reset to latest XI')}</button>{context}</header>
-  {tab==='lineup'&&<TacticSelectionBoard temporary benchLimit={seed.benchLimit} squad={squad} info={extras.info} positions={positions} onMove={(slot,x,y)=>setPositions(current=>({...current,[slot]:{x,y}}))} onResetPositions={()=>setPositions({})} name={tactic.name} phase={phase} formation={tactic.phaseFormations[phase]} places={tactic.placements[phase]} xi={tactic.xiPlayerIds} bench={tactic.benchPlayerIds} selected={selected} disabled={false} status={tr('Experimental layout · Whole squad')} error="" onName={()=>{}} onPhase={()=>{}} onFormation={formation=>edit({type:'formation',formation,phase})} onSelect={id=>setSelected(current=>current===id?null:id)} onPlace={(player,slot)=>edit({type:'place',player,slot,phase})} onBench={player=>edit({type:'bench',player})} onRemove={player=>edit({type:'remove',player})} onSave={()=>{}} library={null}/>}
+  {tab==='lineup'&&<TacticSelectionBoard onProfile={pl=>openSquadProfile(seed.club,pl)} temporary benchLimit={seed.benchLimit} squad={squad} info={extras.info} positions={positions} onMove={(slot,x,y)=>setPositions(current=>({...current,[slot]:{x,y}}))} onResetPositions={()=>setPositions({})} name={tactic.name} phase={phase} formation={tactic.phaseFormations[phase]} places={tactic.placements[phase]} xi={tactic.xiPlayerIds} bench={tactic.benchPlayerIds} selected={selected} disabled={false} status={tr('Experimental layout · Whole squad')} error="" onName={()=>{}} onPhase={()=>{}} onFormation={formation=>edit({type:'formation',formation,phase})} onSelect={id=>setSelected(current=>current===id?null:id)} onPlace={(player,slot)=>edit({type:'place',player,slot,phase})} onBench={player=>edit({type:'bench',player})} onRemove={player=>edit({type:'remove',player})} onSave={()=>{}} library={null}/>}
   {boardOpened&&<TacticalBoard temporary opponentXI={opponentXI} onDirtyChange={setBoardDirty} squad={squad} places={tactic.placements[phase]} positions={positions} formation={tactic.phaseFormations[phase]} name={tactic.name} canLoadXI={true} visible={tab==='board'}/>}
  </>;
+}
+
+/** Line Up › a player's name (27 Oct, owner): his profile on the club's team page; its Back button returns here. The
+ *  shell's link handling does the navigation, so the address and the client router stay in step. */
+function openSquadProfile(club:string,player:SquadPlayer){
+ const all=getTeamPlayers(club)??[];
+ const norm=(n:string)=>n.normalize('NFC').toUpperCase().replace(/\s+/g,' ').trim();
+ const found=all.find(t=>player.shirtNumber!=null&&t.shirtNumber===player.shirtNumber&&(norm(t.name)===norm(player.fullName??player.name)||all.filter(x=>x.shirtNumber===player.shirtNumber).length===1))
+  ??all.find(t=>norm(t.name)===norm(player.fullName??player.name));
+ const url=new URL('/',location.href);url.searchParams.set('team',club);url.searchParams.set('from','lineup');
+ if(found)url.searchParams.set('opponentPlayer',found.rowKey);
+ url.hash='competitions';
+ const a=document.createElement('a');a.href=url.pathname+url.search+url.hash;document.body.appendChild(a);a.click();a.remove();
 }

@@ -130,7 +130,8 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
   {publicPage?<ClubPicker subtitle={clubLine}/>:<div className="gm-clubbar-id">{crest}<span><strong>{teamName(displayedClub)}</strong><small>{clubLine}</small></span></div>}
   {fresh&&<span className="gm-clubbar-fresh" title={t('Source: official Thai League data')}><CheckIcon size={18} aria-hidden/><span><small>{fresh.day}</small><strong>{t('Official data {time}',{time:fresh.time})}</strong></span></span>}
   <div className="gm-clubbar-tools"><a className="gm-about-link" href={viewing?.href('/about')??'/about'} aria-current={current==='about'?'page':undefined} title={t('About this site · contact')}><Info size={15} aria-hidden/><span>{t('About')}</span></a><LanguageSwitch/></div></header>;
- const topNav=<nav className="gm-topnav" aria-label="Main sections">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} onClick={switchTacticsView} aria-current={active?'page':undefined}><Icon size={18} aria-hidden/><span>{t(g.label)}</span></a>;})}</nav>;
+ // English labels are longer than Thai: the top menu uses the short names in English so all sections fit at 1280px (27 Oct).
+ const topNav=<nav className="gm-topnav" aria-label="Main sections">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} onClick={switchTacticsView} aria-current={active?'page':undefined} title={t(g.label)}><Icon size={18} aria-hidden/><span>{locale==='en'?g.short??g.label:t(g.label)}</span></a>;})}</nav>;
  return <WorkspaceContext.Provider value={workspace}><div className="gm-shell gm-product-shell">
  {clubBar}{topNav}
  {['squad','planner','tactics'].includes(current)&&<TabletOrientationHint/>}
