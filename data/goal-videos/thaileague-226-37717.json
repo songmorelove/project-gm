@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37717,
+  "date": "2026-10-25",
+  "home": "Nakhonratchasima Mazda FC",
+  "away": "PATTAYA UNITED",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ นครราชสีมา มาสด้า เอฟซี พบ พัทยา ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 25-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=L7BKPD7zQQg",
+    "youtubeId": "L7BKPD7zQQg",
+    "viewedAt": "2026-10-27T02:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the official highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": "centre",
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty won by the scorer, stuttered run-up",
+      "patternTh": "จุดโทษที่หาเอง ดึงจังหวะก่อนยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 237.0,
+        "goal": 256.8,
+        "replay": 260.0
+      },
+      "how": "#10 Samuel Gomes gets into the box and is brought down; he takes the penalty himself, pausing in his run-up before scoring.",
+      "howTh": "#10 ซามูเอล โกเมส หลุดเข้าเขตโทษแล้วโดนขวางล้ม เขายิงจุดโทษเอง ดึงจังหวะก่อนยิงเข้าไป"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "home",
+      "scorer": 88,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Won the ball and beat three players himself",
+      "assistNoteTh": "แย่งบอลได้แล้วเลี้ยงผ่าน 3 คนเอง",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Ball won, turned past three defenders, low finish",
+      "patternTh": "แย่งบอล พลิกผ่านกองหลัง 3 คน ยิงเรียด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 269.0,
+        "goal": 274.0,
+        "replay": 278.0
+      },
+      "how": "Substitute #88 Patipan reaches the loose ball before #10, turns away from #6 Yotsakorn and two more, cuts onto his left and drills it past the keeper.",
+      "howTh": "ตัวสำรอง #88 ปฏิภาณ ถึงบอลก่อน #10 พลิกหนี #6 ยศกร และอีก 2 คน เข้าซ้ายแล้วกดเรียดผ่านผู้รักษาประตู"
+    }
+  ]
+}
