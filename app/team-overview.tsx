@@ -19,13 +19,22 @@ export function useTeamRoute(){
  // Public History API calls must not echo framework-internal history markers.
  // Otherwise the address changes without updating the router's canonical URL.
  const [name,setName]=useState<string|null>(null);
+ // The section the team page was opened from (calendar or results, 26 Oct): Back returns there.
+ const [from,setFrom]=useState<string|null>(null);
  const wasOpen=useRef(false);
- useEffect(()=>{const read=()=>setName(new URLSearchParams(location.search).get('team'));read();addEventListener('popstate',read);addEventListener('hashchange',read);return()=>{removeEventListener('popstate',read);removeEventListener('hashchange',read)}},[]);
+ useEffect(()=>{const read=()=>{const q=new URLSearchParams(location.search);setName(q.get('team'));setFrom(q.get('from'))};read();addEventListener('popstate',read);addEventListener('hashchange',read);return()=>{removeEventListener('popstate',read);removeEventListener('hashchange',read)}},[]);
  useLayoutEffect(()=>{if(name===null&&wasOpen.current){document.querySelector<HTMLButtonElement>('.md-hub tr.selected .md-club-button')?.focus({preventScroll:true})}wasOpen.current=name!==null},[name]);
- function open(name:string|null){const url=new URL(location.href);url.searchParams.delete('opponentPlayer');if(name)url.searchParams.set('team',name);else url.searchParams.delete('team');history.pushState(null,'',url.toString());setName(name)}
- return {name,open};
+ function open(name:string|null){const url=new URL(location.href);url.searchParams.delete('opponentPlayer');url.searchParams.delete('from');if(name)url.searchParams.set('team',name);else url.searchParams.delete('team');history.pushState(null,'',url.toString());setName(name);setFrom(null)}
+ function back(){if(!from)return open(null);const url=new URL(location.href);for(const k of ['team','from','opponentPlayer'])url.searchParams.delete(k);url.hash=from;history.pushState(null,'',url.toString());dispatchEvent(new PopStateEvent('popstate'))}
+ return {name,from,open,back};
 }
-export function TeamOverview({name,onBack,onTeam,renderMatch,matches=allMatches()}:{name:string;onBack:()=>void;onTeam:(name:string)=>void;renderMatch:(m:TeamMatch)=>ReactNode;matches?:TeamMatch[]}){
+/** Opens a club's team page (League & Stats › team) from another section; its Back button returns to that section. */
+export function openTeamPage(name:string,from?:string){
+ const url=new URL(location.href);url.searchParams.delete('opponentPlayer');url.searchParams.set('team',name);
+ if(from)url.searchParams.set('from',from);else url.searchParams.delete('from');
+ url.hash='competitions';history.pushState(null,'',url.toString());dispatchEvent(new PopStateEvent('popstate'));
+}
+export function TeamOverview({name,onBack,backLabel='League & Stats',onTeam,renderMatch,matches=allMatches()}:{name:string;onBack:()=>void;backLabel?:string;onTeam:(name:string)=>void;renderMatch:(m:TeamMatch)=>ReactNode;matches?:TeamMatch[]}){
  // The club's own league table (its group, for regional leagues); cups have no table.
  const {locale}=useI18n();
  const league=leagueOf(name);
@@ -62,7 +71,7 @@ export function TeamOverview({name,onBack,onTeam,renderMatch,matches=allMatches(
   setMatch(m);
  }
  useEffect(()=>{title.current?.focus()},[]);
- const back=<button className="to-back" onClick={onBack}><ArrowLeft size={16}/>{tr('League & Stats')}</button>;
+ const back=<button className="to-back" onClick={onBack}><ArrowLeft size={16}/>{tr(backLabel)}</button>;
  if(!model)return <section className="to-page">{back}<h1 ref={title} tabIndex={-1}>Team not found</h1></section>;
  const next=model.upcoming[0];
  function rows(list:TeamMatch[]){return list.length?list.map(m=>{

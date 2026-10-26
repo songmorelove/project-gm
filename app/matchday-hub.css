@@ -102,3 +102,13 @@ body:has(.md-viewport){overflow:hidden}
 .md-competitions button{border:1px solid var(--md-line);background:#fff;border-radius:999px;padding:7px 14px;font-size:12px;font-weight:600;color:var(--md-ink)}
 .md-competitions button[aria-pressed=true]{background:var(--md-red);border-color:var(--md-red);color:#fff}
 .md-table-group+.md-table-group{margin-top:18px}.md-table-group h3{margin:6px 4px 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--md-muted)}
+/* Club crest / name opens the team page (26 Oct): calendar cells, result rows, next matches, scoreboard. */
+.md-team-link{display:inline-flex;align-items:center;gap:inherit;min-width:0;cursor:pointer;border-radius:5px}
+/* A name-only link sits inside its text element and stays inline so line clamping keeps working. */
+strong>.md-team-link,b>.md-team-link{display:inline}
+strong>.md-team-link:hover,b>.md-team-link:hover,.md-team-link:hover>span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+.md-team-link:hover .md-crest{transform:scale(1.08)}
+.md-team-link .md-crest{transition:transform .12s}
+.gm-product-shell .md-sb-team{display:flex;flex-direction:column;align-items:center;gap:inherit;min-height:0!important;padding:2px 6px!important;border:0!important;border-radius:8px!important;background:none!important;color:inherit;font:inherit;cursor:pointer}
+.md-sb-team:hover strong{text-decoration:underline;text-underline-offset:3px}
+.md-sb-team:focus-visible{outline:2px solid #fff;outline-offset:2px}

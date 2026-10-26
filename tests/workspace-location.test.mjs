@@ -69,5 +69,5 @@ test('team and opponent-player navigation use public History API state, not fram
     }
     visit(tree);
   }
-  assert.equal(calls,5); // + previous/next player on the profile (replaceState)
+  assert.equal(calls,7); // + previous/next player on the profile (replaceState), + Back to the calendar/results and openTeamPage (26 Oct)
 });

@@ -862,4 +862,6 @@ export const th:Record<string,string>={
  'Relegated to Thai League 2':'ตกชั้นไปไทยลีก 2',
  'National Championship stage · promotion race':'เข้ารอบแชมเปี้ยนส์ลีกระดับประเทศ · ลุ้นเลื่อนชั้นไทยลีก 2',
  'Relegated to the Thailand Semi-pro League':'ตกชั้นไปไทยแลนด์ เซมิโปรลีก',
+ // Team links (26 Oct)
+ 'Open team page':'เปิดหน้าทีม',
 };
