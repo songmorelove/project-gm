@@ -6,7 +6,7 @@
  * the next match. The page scrolls on short screens instead of squeezing cards (the old one-screen fit cut cards off).
  * Every block links to the screen that holds the detail.
  */
-import {ChevronRight,CalendarDays,CircleAlert,FileSearch,ShieldAlert,Shirt,TriangleAlert,UserX} from 'lucide-react';
+import {ChevronRight,CalendarDays,CircleAlert,FileSearch,ShieldAlert,TriangleAlert,UserX} from 'lucide-react';
 import type {PipelineSummary} from '@/application/data-status.server';
 import {allMatches,competitionById,competitionShort,competitionKind,leagueOf,seasonData,seasonLoadState,squadOf,standingsGroups} from '@/application/football-store';
 import type {PublicMatch} from '@/application/public-dataset';
@@ -86,8 +86,7 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
   if(next)for(const p of (nd?.yellowRule?nd.atRisk:lw?.atRisk)??[])notes.push({key:'r'+p.number,level:'risk',icon:ShieldAlert,title:t('#{n} {name}: one more yellow = ban',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis#squad',link:t('Our team')});
   const lost=-a.lateSwings.reduce((s,x)=>s+Math.min(0,x.pointsChange),0);
   if(a.totalConceded&&a.lateConceded*2>a.totalConceded)notes.push({key:'late',level:'risk',icon:TriangleAlert,title:t('{c} of {t} goals conceded after the 75th minute',{c:a.lateConceded,t:a.totalConceded}),detail:lost?t('{n} points lost late',{n:lost}):undefined,href:'/?squadTab=analysis#squad',link:t('Our team')});
-  const gk=a.depth.find(g=>g.position==='GK');
-  if(gk&&gk.used===1&&gk.registered>1)notes.push({key:'gk',level:'info',icon:Shirt,title:t('Only one goalkeeper has played ({r} registered)',{r:gk.registered}),href:'/#squad',link:t('Squad')});
+  // 27 Oct (Film): the "only one goalkeeper has played" note is taken off the home page.
  }
  if(opponent){
   const last=resultsOf(opponent)[0];
@@ -131,8 +130,8 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
      <strong>{t('No match left in the official fixtures for this season.')}</strong>
      {ours.row&&<span>{t('Final position')}: {t('Rank {n}',{n:ours.row[0]??'—'})} · {ours.row[9]} {t('Pts')} · {ours.row[3]}-{ours.row[4]}-{ours.row[5]} {t('W-D-L')}</span>}</div>}
 
-    {(next||notes.length>0)&&<section className="hm-card hm-notes" aria-label={t('Before you pick the team')}>
-     <header><h2>{t('Before you pick the team')}</h2></header>
+    {(next||notes.length>0)&&<section className="hm-card hm-notes" aria-label={t('Before the next match')}>
+     <header><h2>{t('Before the next match')}</h2></header>
      {notes.length?<ul>{notes.map(n=>{const Icon=n.icon;return <li key={n.key} data-level={n.level}><a href={href(n.href)}>
       <span className="hm-note-icon"><Icon size={16} aria-hidden/></span>
       <span className="hm-note-text"><strong>{n.title}</strong>{n.detail&&<small>{n.detail}</small>}</span>

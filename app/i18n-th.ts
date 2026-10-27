@@ -499,7 +499,7 @@ export const th:Record<string,string>={
  'Only one goalkeeper has played ({r} registered)':'ผู้รักษาประตูได้ลงสนามแค่คนเดียว (ลงทะเบียน {r} คน)',
  '{c} of {t} goals conceded after the 75th minute':'เสีย {c} จาก {t} ลูกหลังนาทีที่ 75',
  '{n} points lost late':'เสียแต้มท้ายเกม {n} แต้ม',
- 'Before you pick the team':'ก่อนเลือกตัวผู้เล่น',
+ 'Before you pick the team':'ก่อนเลือกตัวผู้เล่น','Before the next match':'ประเด็นก่อนเกมถัดไป',
  'Team watch':'เฝ้าระวังทีม',
  'Squad sections':'ส่วนของหน้าทีม',
  'This match’s competition · counted from official match reports · card rules not yet confirmed for 2026/27':'รายการของนัดนี้ · นับจากรายงานการแข่งขันทางการ · กฎใบเหลืองยังไม่ได้ยืนยันกับปี 2026/27',
