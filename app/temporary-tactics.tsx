@@ -97,7 +97,8 @@ export function TemporaryTacticsEditor({seed,onReset,opponentXI=null,choices=[],
  const extras=useMemo(()=>lineupExtras(seed.club,seed.squad),[seed]);
  const squad=useMemo(()=>[...seed.squad,...extras.extra],[seed,extras]);
  const dirty=boardDirty||JSON.stringify(tactic)!==JSON.stringify(seed.tactic)||Object.keys(positions).length>0;
- useUnsavedChanges(dirty);
+ // The demo cannot save, so leaving or switching page never asks (owner, 27 Oct).
+ useUnsavedChanges(dirty,{warn:false});
  const edit=(action:PracticeAction)=>{setTactic(current=>editPracticeLineup(current,action,squad.map(player=>player.id),seed.benchLimit));setSelected(null);if(action.type==='formation')setPositions({});};
  const show=(next:'lineup'|'board')=>{if(next==='board')setBoardOpened(true);setTab(next);
   if(typeof history!=='undefined'&&typeof location!=='undefined'){const url=new URL(location.href);if(next==='board')url.searchParams.set('view','board');else url.searchParams.delete('view');history.pushState(null,'',url.pathname+url.search+url.hash);dispatchEvent(new Event('gm-navigation'));}};

@@ -13,8 +13,10 @@ export function fingerprint(value:unknown):string {
  if(value&&typeof value==='object')return '{'+Object.entries(value).filter(([,v])=>v!==undefined).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>JSON.stringify(k)+':'+fingerprint(v)).join(',')+'}';
  return JSON.stringify(value);
 }
-export function useUnsavedChanges(dirty:boolean){
- useEffect(()=>{if(!dirty)return;
+/** Asks before leaving a page with unsaved edits. `warn:false` (27 Oct, owner): the public demo has nothing to save,
+ * so its practice Line Up / Board never asks when you switch page. */
+export function useUnsavedChanges(dirty:boolean,{warn=true}:{warn?:boolean}={}){
+ useEffect(()=>{if(!dirty||!warn)return;
   const unload=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue='';};
   const navigate=(e:MouseEvent)=>{if(e.defaultPrevented)return;const a=(e.target as Element).closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target==='_blank'||a.hasAttribute('download')||a.getAttribute('href')?.startsWith('#gm-'))return;if(a.href===location.href)return;
    // Line Up ⇄ Tactical Board switch views on the same page and keep the practice; nothing is lost.
@@ -24,7 +26,7 @@ export function useUnsavedChanges(dirty:boolean){
    window.removeEventListener('beforeunload',unload);};
   window.addEventListener('beforeunload',unload);document.addEventListener('click',navigate,true);
   return()=>{window.removeEventListener('beforeunload',unload);document.removeEventListener('click',navigate,true);};
- },[dirty]);
+ },[dirty,warn]);
 }
 export function useCoachingLibrary<T extends PlannerDocument|CoachingBoard>(kind:DocumentKind,value:T,restore:(p:T)=>void){
  const headers=useWorkspaceHeaders();

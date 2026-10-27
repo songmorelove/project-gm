@@ -6,7 +6,7 @@ import {useCoachingLibrary,CoachingLibraryControls} from './coaching-library';
 import {boardSchema,type CoachingBoard} from '@/application/coaching-documents';
 import {useCoachingConfirm} from './coaching-confirm';
 import './tactical-board.css';
-import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,ImageDown,Play,Pause,Plus,Minus,Repeat,Video} from 'lucide-react';
+import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,Play,Pause,Plus,Minus,Repeat} from 'lucide-react';
 import {tr,teamTr,personTr} from './i18n';
 import {opponentPlacement,type OpponentXI} from '@/application/opponent-board';
 import {fixtureDateLabel} from '@/application/matchday-fixture-state.mjs';
@@ -255,8 +255,6 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
      {frame>0&&<button className="tb-icon" aria-label={tr('Delete frame')} title={tr('Delete frame')} disabled={disabled||recording} onClick={deleteFrame}><Minus size={16}/></button>}
      <button className="tb-play" aria-label={playT!==null?tr('Pause'):tr('Play')} title={frameCount<2?tr('Add a second frame first: press + and move players.'):undefined} disabled={frameCount<2||recording} onClick={()=>playT!==null?stopPlay():startPlay()}>{playT!==null?<Pause size={16}/>:<Play size={16}/>}</button>
      <button className="tb-icon" aria-label={tr('Loop')} title={tr('Loop')} aria-pressed={loop} disabled={recording} onClick={()=>setLoop(!loop)}><Repeat size={15}/></button>
-     <button className="tb-icon" onClick={exportImage} title={tr('Save image')}><ImageDown size={15}/><span className="tb-sr">{tr('Save image')}</span></button>
-     <button className="tb-icon tb-video" disabled={frameCount<2||recording||playT!==null} title={tr('Play once and save it as a video')} onClick={()=>startPlay(true)}><Video size={15}/><span className="tb-sr">{recording?tr('Recording…'):tr('Save video')}</span></button>
     </div>
    </div>
   </div>

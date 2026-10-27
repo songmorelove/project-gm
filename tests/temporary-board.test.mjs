@@ -71,8 +71,8 @@ test('temporary Board renders interactive tools without the library, files or pe
  assert.equal(labelled(tree,'board library'),undefined);
  assert.ok(!nodes.some(node=>node.props.type==='file'||node.props.className==='tb-file'));
  assert.doesNotMatch(text(tree),/Download backup|Import board file|Export PNG|Plans/);
- // Saving a picture of the board is a local download, not storage: allowed in temporary mode.
- assert.ok(button(tree,'Save image'));
+ // No picture or video export on the board (owner, 27 Oct).
+ assert.equal(button(tree,'Save image'),undefined);assert.equal(button(tree,'Save video'),undefined);
  for(const label of ['● Our player','⚽ Ball','▲ Cone','〰 Dribble'])assert.ok(labelled(tree,label),label);
  assert.deepEqual(q.dirty,[false]);q.assertNoPersistence();
 });
