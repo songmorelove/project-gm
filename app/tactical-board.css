@@ -273,3 +273,7 @@
  .gm-tactical-board .tb-rail hr{margin:2px 0!important}
 }
 @media(max-width:760px){.gm-tactical-board .tb-edit{display:flex!important}}
+/* v6 fix (27 Oct, Film: "can't scroll to the substitutes"): on short screens the bench was squeezed under the pieces
+   bar. Now the whole tab (load button, on the pitch, bench) scrolls as one list. */
+.tb-panel .tb-team{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+.tb-panel .tb-bench,.tb-panel .tb-bench-opp{flex:none!important;min-height:0!important;max-height:none!important;overflow:visible!important}
