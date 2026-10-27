@@ -13,6 +13,13 @@ export type UsageEvent={
  /** added by the server */ at?:number;city?:string|null;country?:string|null;
 };
 
+/**
+ * Only the live site counts (27 Oct, owner: a separate dev link to check changes before they go live). On Vercel
+ * that is VERCEL_ENV=production; preview / dev deployments read the same store but never write to it. Off Vercel
+ * (local runs, tests) VERCEL_ENV is unset and events are kept, so the flow can be checked end to end.
+ */
+export const countsUsage=(env:Record<string,string|undefined>)=>env.VERCEL_ENV===undefined||env.VERCEL_ENV==='production';
+
 const ID=/^[a-z0-9-]{8,40}$/i;
 const clip=(s:unknown,n:number)=>typeof s==='string'?s.replace(/\s+/g,' ').trim().slice(0,n):'';
 /** Query parameters that say what is on screen (team, opponent, tab…); everything else is dropped. */

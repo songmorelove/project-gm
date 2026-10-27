@@ -938,6 +938,7 @@ export const th:Record<string,string>={
  'Goals in each 15 minutes of the match':'จำนวนประตูในแต่ละช่วง 15 นาที',
  // Back office › Usage (27 Oct)
  'Usage':'การใช้งาน',
+ 'Dev link: visits here are not counted. The figures are from the live site.':'ลิงก์ dev: การเข้าใช้ที่นี่ไม่ถูกนับ ตัวเลขด้านล่างมาจากเว็บจริง',
  'Anonymous: each browser is one visitor. Pages opened, buttons pressed and time spent; nothing typed is recorded.':'ไม่ระบุชื่อ: 1 เบราว์เซอร์ = 1 คน บันทึกหน้าที่เปิด ปุ่มที่กด และเวลาที่ใช้ ไม่บันทึกสิ่งที่พิมพ์',
  'Range':'ช่วงเวลา',
  '{n} days':'{n} วัน',

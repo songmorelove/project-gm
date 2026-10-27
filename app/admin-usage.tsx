@@ -11,7 +11,7 @@ const RANGES = [1, 7, 14, 30, 90];
 const readNoTrack = () => { try { return localStorage.getItem("gm-no-track") === "1"; } catch { return false; } };
 const subscribeNoTrack = (fn: () => void) => { addEventListener("gm-no-track", fn); addEventListener("storage", fn); return () => { removeEventListener("gm-no-track", fn); removeEventListener("storage", fn); }; };
 
-export function AdminUsageView({ connected, range, summary, error }: { connected: boolean; range: number; summary: UsageSummary | null; error: string | null }) {
+export function AdminUsageView({ live = true, connected, range, summary, error }: { live?: boolean; connected: boolean; range: number; summary: UsageSummary | null; error: string | null }) {
   const { t, locale } = useI18n();
   const fmt = (ms: number, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale === "th" ? "th-TH" : "en-GB", { timeZone: "Asia/Bangkok", ...o }).format(ms);
   const when = (ms: number) => fmt(ms, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false });
@@ -21,6 +21,7 @@ export function AdminUsageView({ connected, range, summary, error }: { connected
   const toggleNoTrack = () => { try { if (noTrack) localStorage.removeItem("gm-no-track"); else localStorage.setItem("gm-no-track", "1"); dispatchEvent(new Event("gm-no-track")); } catch { /* storage blocked */ } };
 
   const head = <AdminHeader title="Usage" note={t("Anonymous: each browser is one visitor. Pages opened, buttons pressed and time spent; nothing typed is recorded.")}>
+    {!live && <p className="adm-u-dev-note">{t("Dev link: visits here are not counted. The figures are from the live site.")}</p>}
     <nav className="adm-seg" aria-label={t("Range")}>{RANGES.map(r => <a key={r} href={`/admin/usage?days=${r}`} aria-current={r === range ? "page" : undefined}>{r === 1 ? t("Today") : t("{n} days", { n: r })}</a>)}</nav>
   </AdminHeader>;
   const self = <section className="adm-card adm-u-self"><div><h2>{t("This browser")}</h2><p>{noTrack ? t("Not counted: your own visits from this browser are left out.") : t("Counted: visits from this browser are recorded like anyone else's.")}</p></div>
