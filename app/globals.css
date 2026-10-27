@@ -1316,3 +1316,6 @@ body { letter-spacing: -0.005em; }
   .coaching-pitch-panel > footer { grid-template-columns: auto 18px; }
   .coaching-pitch-panel > footer p { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* Dev link badge (27 Oct): only on the dev branch preview. */
+.gm-dev-badge{position:fixed;left:10px;bottom:10px;z-index:2147483000;padding:4px 10px;border-radius:999px;background:#f59e0b;color:#1f1300;font:700 11px/1.4 system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 2px 8px rgba(0,0,0,.25);pointer-events:none}

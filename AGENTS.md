@@ -25,6 +25,11 @@ Stack and data-source reference: [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md).
 ## How to work
 
 - Small, reversible changes on the `claude-workspace-*` branch; commit when tests pass; never force-push.
+- Since 27 Oct 2026 (owner): site changes go to the `dev` branch first. Merge the live branch
+  (`claude-workspace-20261014`, which the data bot also updates) into `dev`, push `dev`, and send the owner the dev
+  link (Vercel preview of `dev`). Only after the owner says it passes, merge `dev` into the live branch and push.
+  Data-only updates (results sync, goal-video readings) may go straight to the live branch. Visits on the dev link
+  are not counted in Back office › Usage.
 - Before finishing a change: `npm run typecheck`, `npm run build`, and the relevant `node --test tests/<file>.test.mjs`.
   Known pre-existing failures (Windows CRLF hash drift in historical 2025/26 pipeline tests) are listed in DEMO_PLAN.md.
 - UI: English and Thai via the translation files; light, professional, football information first; no source/audit

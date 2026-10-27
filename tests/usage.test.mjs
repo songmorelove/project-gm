@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 const source=readFileSync(new URL('../application/usage.ts',import.meta.url),'utf8');
 const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const {cleanEvent,keyPath,describePage,summarizeUsage,bangkokDay}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {cleanEvent,keyPath,describePage,summarizeUsage,bangkokDay,countsUsage}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 const NOW=Date.parse('2026-10-27T03:00:00Z');
 const V='visitor-aaaa-1111',S='session-bbbb-2222';
 
@@ -51,4 +51,11 @@ test('visitors, visits, pages and presses are summarised; visitors are numbered 
  assert.deepEqual(s.pages.find(p=>p.section==='Home'),{section:'Home',views:1,visitors:1,avgSeconds:60});
  assert.equal(s.actions.filter(a=>a.label==='รายงานคู่แข่ง').length,2,'same label on different pages stays apart');
  assert.equal(s.days.find(d=>d.day===bangkokDay(NOW)).visitors,2);
+});
+
+test('only the live site is counted; dev and preview links are not',()=>{
+ assert.equal(countsUsage({VERCEL_ENV:'production'}),true);
+ assert.equal(countsUsage({VERCEL_ENV:'preview'}),false);
+ assert.equal(countsUsage({VERCEL_ENV:'development'}),false);
+ assert.equal(countsUsage({}),true);
 });

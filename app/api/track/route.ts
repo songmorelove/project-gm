@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { cleanEvent } from "@/application/usage";
+import { cleanEvent, countsUsage } from "@/application/usage";
 import { saveUsageEvents, usageStore } from "@/application/usage-store.server";
 
 export const dynamic = "force-dynamic";
@@ -7,7 +7,8 @@ export const dynamic = "force-dynamic";
 // Usage events from the site's pages (anonymous; see application/usage.ts). Behind the demo password like every
 // other path. Without a connected store the events are dropped quietly.
 export async function POST(request: Request) {
-  if (!usageStore()) return new NextResponse(null, { status: 204 });
+  // Dev / preview links are for checking changes: their visits are not counted.
+  if (!usageStore() || !countsUsage(process.env)) return new NextResponse(null, { status: 204 });
   let body: unknown;
   try { body = JSON.parse((await request.text()).slice(0, 64000)); } catch { return new NextResponse(null, { status: 400 }); }
   const list = Array.isArray((body as { events?: unknown })?.events) ? (body as { events: unknown[] }).events.slice(0, 60) : [];
