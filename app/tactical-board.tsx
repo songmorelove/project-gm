@@ -250,8 +250,10 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
     <button disabled={disabled||!selected} onClick={remove} aria-label={tr('Delete selected')} title={tr('Delete selected')+' (Delete)'}><Trash2 size={16} aria-hidden="true"/></button>
    </div>
    <span className="tb-rail-gap" aria-hidden="true"/>
+   <div className="tb-edit tb-rail-end">
    <button className="tb-rail-view" disabled={disabled} aria-pressed={half} aria-label="Pitch view" title={half?tr('Full pitch'):tr('Left half pitch')} onClick={()=>setHalf(!half)}><Columns2 size={17} aria-hidden="true"/><span className="tb-tool-label" aria-hidden="true">{half?tr('Full pitch'):tr('Left half pitch')}</span></button>
    <button className="tb-rail-full" onClick={fullScreen} title={tr('Full screen')} aria-label={tr('Full screen')}><Maximize2 size={17} aria-hidden="true"/><span className="tb-sr">{tr('Full screen')}</span></button>
+   </div>
   </div>
   <div className="tb-timeline" role="group" aria-label={tr('Animation')}>
    <button className="tb-play" aria-label={playT!==null?tr('Pause'):tr('Play')} title={frameCount<2?tr('Add a second frame first: press + and move players.'):undefined} disabled={frameCount<2||recording} onClick={()=>playT!==null?stopPlay():startPlay()}>{playT!==null?<Pause size={16}/>:<Play size={16}/>}</button>

@@ -258,3 +258,18 @@
  .tb-panel .tb-bench{flex:none;max-height:220px}
  .gm-tactical-board .tb-empty,.gm-tactical-board .tb-inspector{left:50%!important}
 }
+/* v6 rail: compact edit buttons in pairs; short screens drop the tool labels so every control fits. */
+.gm-tactical-board .tb-edit{display:grid!important;grid-template-columns:repeat(2,28px);gap:4px;justify-content:center}
+.gm-tactical-board .tb-edit button{width:28px!important;height:28px!important;padding:0!important;border-radius:7px}
+.gm-tactical-board .tb-rail-end button{display:grid;place-items:center;border:0;background:#173826;color:#e5f1ea}
+.gm-tactical-board .tb-rail-end .tb-rail-view[aria-pressed=true]{background:#fde047;color:#0f2a1c}
+.gm-tactical-board .tb-rail-end .tb-tool-label{display:none!important}
+.gm-tactical-board .tb-rail>button{height:44px!important}
+@media(min-width:761px) and (max-height:820px){
+ .gm-tactical-board .tb-rail>button{height:34px!important;width:44px!important}
+ .gm-tactical-board .tb-rail .tb-tool-label{display:none!important}
+ .gm-tactical-board .tb-rail .tb-colours{grid-template-columns:repeat(2,22px);gap:3px}
+ .gm-tactical-board .tb-rail .tb-colours button{width:22px;height:22px}
+ .gm-tactical-board .tb-rail hr{margin:2px 0!important}
+}
+@media(max-width:760px){.gm-tactical-board .tb-edit{display:flex!important}}
