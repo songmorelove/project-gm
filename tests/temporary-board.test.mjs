@@ -164,5 +164,10 @@ test('Load opponent XI places their latest starters with numbers and names, repl
  assert.equal(opponents.length,11);assert.ok(labelled(tree,'opponent: Rival Player 1'));
  assert.match(text(tree),/arranged by listed position/);assert.equal(q.confirmations.at(-1).options.temporary,true);
  labelled(tree,'↶ Undo').props.onClick();tree=q.render();
+ assert.equal(objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).length,1);
+ // Clear opponents (27 Oct): one press takes every opponent off; undo brings them back.
+ button(tree,'Clear opponents').props.onClick();tree=q.render();
+ assert.equal(objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).length,0);assert.equal(button(tree,'Clear opponents'),undefined);
+ labelled(tree,'↶ Undo').props.onClick();tree=q.render();
  assert.equal(objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).length,1);q.assertNoPersistence();
 });

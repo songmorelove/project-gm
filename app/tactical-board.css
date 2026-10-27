@@ -277,3 +277,8 @@
    bar. Now the whole tab (load button, on the pitch, bench) scrolls as one list. */
 .tb-panel .tb-team{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
 .tb-panel .tb-bench,.tb-panel .tb-bench-opp{flex:none!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+/* Opponent tab: pick any club; clear them off the pitch (27 Oct). */
+.tb-opp-pick{flex:none;display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#64748b}
+.gm-tactical-board .tb-opp-pick select{height:34px;padding:0 8px;border:1px solid #cfd8e3;border-radius:8px;background:#f8fafc;color:var(--tb-ink);font-size:12.5px;font-weight:600}
+.gm-tactical-board .tb-panel .tb-clear{color:#9f1239}
+.gm-tactical-board .tb-panel .tb-clear:hover:not(:disabled){border-color:#9f1239}

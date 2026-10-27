@@ -6,7 +6,7 @@ import {useCoachingLibrary,CoachingLibraryControls} from './coaching-library';
 import {boardSchema,type CoachingBoard} from '@/application/coaching-documents';
 import {useCoachingConfirm} from './coaching-confirm';
 import './tactical-board.css';
-import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,Play,Pause,Plus,Minus,Repeat,Columns2} from 'lucide-react';
+import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,Play,Pause,Plus,Minus,Repeat,Columns2,Eraser} from 'lucide-react';
 import {tr,teamTr,personTr} from './i18n';
 import {opponentPlacement,type OpponentXI} from '@/application/opponent-board';
 import {fixtureDateLabel} from '@/application/matchday-fixture-state.mjs';
@@ -47,7 +47,7 @@ function wave(x1:number,y1:number,x2:number,y2:number){
  return d+`L${x2} ${y2}`;
 }
 
-type TacticalBoardProps={opponentXI?:OpponentXI|null;squad:readonly SquadPlayer[];places:Record<string,string|null>;positions?:Record<string,{x:number;y:number}>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void};
+type TacticalBoardProps={opponentXI?:OpponentXI|null;squad:readonly SquadPlayer[];places:Record<string,string|null>;positions?:Record<string,{x:number;y:number}>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void;opponentOptions?:readonly string[];nextOpponent?:string|null;opponentChoice?:string|null;onOpponentChange?:(name:string)=>void};
 function useBoardState({squad,places,positions,formation,name,source=null}:TacticalBoardProps){
  const seed=():Board=>({name:(name+' · Board').slice(0,120),source,items:formations[formation].map(slot=>({...slot,...positions?.[slot.id]})).flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:(100-slot.y)*10,y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
  const [board,setBoard]=useState<Board>(seed),[past,setPast]=useState<Board[]>([]),[future,setFuture]=useState<Board[]>([]),[tool,setTool]=useState<Tool>('select'),[selected,setSelected]=useState<string|null>(null),[half,setHalf]=useState(false),[colour,setColour]=useState<Colour>('white'),[message,setMessage]=useState(''),[frame,setFrame]=useState(0);
@@ -75,7 +75,7 @@ function PersistentTacticalBoard(props:TacticalBoardProps){
  const library=useCoachingLibrary<Board>('board',{...state.board,half:state.half},p=>{state.setBoard(p);state.setHalf(p.half??false);state.setPast([]);state.setFuture([]);state.setSelected(null);state.setMessage('');state.setFrame(0);});
  return <TacticalBoardEditor {...props} state={state} library={library}/>;
 }
-function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,state,library,opponentXI,squad}:TacticalBoardProps&{state:ReturnType<typeof useBoardState>;library?:ReturnType<typeof useCoachingLibrary<Board>>}){
+function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,state,library,opponentXI,squad,opponentOptions,nextOpponent:nextMatchOpponent=null,opponentChoice=null,onOpponentChange}:TacticalBoardProps&{state:ReturnType<typeof useBoardState>;library?:ReturnType<typeof useCoachingLibrary<Board>>}){
  const {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,frame:rawFrame,setFrame,initial}=state;
  const frames=(board.frames??[]) as Frame[],frameCount=frames.length+1,frame=Math.min(rawFrame,frames.length);
  const [playT,setPlayT]=useState<number|null>(null),[loop,setLoop]=useState(false),[speed,setSpeed]=useState(1),[recording,setRecording]=useState(false);
@@ -159,6 +159,8 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   commit({...board,items:[...kept,...placed],...(board.frames?{frames:board.frames.map(f=>Object.fromEntries(Object.entries(f).filter(([id])=>kept.some(i=>i.id===id))))}:{})});setHalf(false);setSelected(null);
   setMessage(tr('{team} XI from {date}, arranged by listed position (GK/DF/MF/FW), not their actual shape.',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})}));
  }
+ // 27 Oct (Film): clear every opponent off the board in one go (undo brings them back).
+ function clearOpponents(){if(disabled||!items.some(i=>i.kind==='opponent'))return;const kept=board.items.filter(i=>i.kind!=='opponent');commit({...board,items:kept,...(board.frames?{frames:board.frames.map(f=>Object.fromEntries(Object.entries(f).filter(([id])=>kept.some(i=>i.id===id))))}:{})});setSelected(null);setMessage(tr('Opponents cleared. Undo brings them back.'));}
  function addFrame(){if(disabled||frames.length>=30)return;stopPlay();commit({...board,frames:[...frames.slice(0,frame),{},...frames.slice(frame)]});setFrame(frame+1);setSelected(null);setTool('select');setMessage(tr('Frame {n}: drag players to where they move.',{n:frame+2}));}
  function deleteFrame(){if(disabled||frame<=0)return;stopPlay();commit({...board,frames:frames.filter((_,k)=>k!==frame-1)});setFrame(frame-1);}
  function stopPlay(){const st=play.current;play.current=null;if(st){cancelAnimationFrame(st.raf);if(st.recorder&&st.recorder.state!=='inactive')st.recorder.stop();}setPlayT(null);}
@@ -268,7 +270,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
   <aside className="tb-panel" aria-label={tr('Teams')}>
    <div className="tb-tabs" role="tablist" aria-label={tr('Teams')}>
     <button role="tab" aria-selected={side==='ours'} onClick={()=>setSide('ours')}><i style={{background:HOME}}/>{tr('Our team')}</button>
-    <button role="tab" aria-selected={side==='opp'} onClick={()=>setSide('opp')}><i style={{background:AWAY}}/><span>{opponentXI?teamTr(opponentXI.opponent):tr('Opponent')}</span></button>
+    <button role="tab" aria-selected={side==='opp'} onClick={()=>setSide('opp')}><i style={{background:AWAY}}/><span>{opponentChoice?teamTr(opponentChoice):opponentXI?teamTr(opponentXI.opponent):tr('Opponent')}</span></button>
    </div>
    {!library&&<input className="tb-name tb-sr" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>}
    <div className="tb-status" data-quiet={!(message||library?.loading||library?.busy||disabled||half)||undefined} title={`${board.items.filter(i=>i.kind==='player').length} ${tr('players')} · ${tr('Board edits do not change Line Up')}`}><div className="tb-mode tb-sr" aria-live="polite">{hint}</div>{(message||library?.loading||library?.busy||disabled||half)&&<p className="tb-feedback" aria-live="polite">{library?.loading?tr('Loading board…'):library?.busy?tr('Working…'):disabled?tr('Read only'):message}{half?' · '+tr('Right half hidden, not deleted'):''}</p>}</div>
@@ -280,9 +282,12 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
     {bench.length>0&&<div className="tb-bench" role="list" aria-label={tr('Not on the board')}>{bench.map(p=><button key={p.id} role="listitem" className="tb-bench-player" disabled={disabled} title={`${p.name} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('home',e,p.id)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('home',{x:300,y:320},p.id)))setTool('select');}}>{playerChip(p,24)}<span>{shortName(p.name)}</span><small>{p.positionCode??''}</small></button>)}</div>}
    </section>
    <section className="tb-team tb-team-opp" role="tabpanel" hidden={side!=='opp'} aria-label={tr('Opponent')}>
+    {!!opponentOptions?.length&&<label className="tb-opp-pick"><span>{tr('Opponent team')}</span><select disabled={disabled} value={opponentChoice??''} onChange={e=>onOpponentChange?.(e.target.value)}>{!opponentChoice&&<option value="">{tr('Choose a team')}</option>}{opponentOptions.map(n=><option key={n} value={n}>{teamTr(n)}{n===nextMatchOpponent?` · ${tr('next match')}`:''}</option>)}</select></label>}
+    {opponentChoice&&!opponentXI&&<p className="tb-opp-note">{tr('No official starting XI for this team yet.')}</p>}
     {opponentXI&&<button className="tb-load" disabled={disabled} onClick={loadOpponent} title={tr('{team}: starting XI from their latest match ({date})',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})})}><Users size={14}/><span>{tr('Load opponent XI')}</span></button>}
     {oppBench.length>0&&<div className="tb-bench tb-bench-opp" role="list" aria-label={tr('Opponent XI not on the board')}>{oppBench.map(p=><button key={p.number} role="listitem" className="tb-bench-player" disabled={disabled} title={`${personTr(p.name,p.nameTh)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('opponent',e,`opp:${p.number}`)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('opponent',{x:700,y:320},`opp:${p.number}`)))setTool('select');}}><svg width={24} height={24} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill={AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{p.number}</text></svg><span>{shortName(personTr(p.name,p.nameTh))}</span><small>{p.position??''}</small></button>)}</div>}
     {opponentXI&&<p className="tb-opp-note">{tr('Starting XI from {date} · {score}',{date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'}),score:`${teamTr(opponentXI.home)} ${opponentXI.homeScore}–${opponentXI.awayScore} ${teamTr(opponentXI.away)}`})}</p>}
+    {items.some(i=>i.kind==='opponent')&&<button className="tb-load tb-clear" disabled={disabled} onClick={clearOpponents}><Eraser size={14}/><span>{tr('Clear opponents')}</span></button>}
     {!opponentXI&&<p className="tb-opp-note">{tr('Use the pieces below to place opponents by hand.')}</p>}
    </section>
    <div className="tb-objects" role="toolbar" aria-label={tr('Drag onto the pitch')}>{dockButton('home','● Our player','Our player')}{dockButton('opponent','● Opponent','Opponent')}{dockButton('ball','⚽ Ball','Ball')}{dockButton('cone','▲ Cone','Cone')}</div>
