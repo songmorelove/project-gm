@@ -203,6 +203,7 @@ export const th:Record<string,string>={
  'Load opponent XI':'โหลด 11 ตัวคู่แข่ง','Replace the opponents on the board with their latest XI? You can undo this.':'แทนที่คู่แข่งบนบอร์ดด้วย 11 ตัวล่าสุดของเขา? ย้อนกลับได้',
  '{team} XI from {date}, arranged by listed position (GK/DF/MF/FW), not their actual shape.':'11 ตัวจริงของ {team} นัด {date} จัดวางตามตำแหน่งที่ลงทะเบียน (GK/DF/MF/FW) ไม่ใช่รูปแบบการเล่นจริงของเขา',
  '{team}: starting XI from their latest match ({date})':'{team}: 11 ตัวจริงจากนัดล่าสุด ({date})',
+ 'Moves':'จังหวะ','Move {n}':'จังหวะ {n}','Add move':'เพิ่มจังหวะ','Add a move, then drag players to where they go next':'กดเพิ่มจังหวะ แล้วลากนักเตะไปตำแหน่งถัดไป','Move {n}: drag players to where they go':'จังหวะ {n}: ลากนักเตะไปตำแหน่งที่จะไป','Pick a move to edit it, or press play':'เลือกจังหวะเพื่อแก้ หรือกดเล่น','On the pitch · {n}':'บนสนาม · {n}','click to pick on the board':'กดชื่อเพื่อเลือกบนกระดาน','drag onto the pitch':'ลากลงสนาม','Use the pieces below to place opponents by hand.':'ใช้ตัวหมากด้านล่างวางคู่แข่งเองได้',
  'Our team':'ทีมเรา','Not on the board':'ยังไม่อยู่บนบอร์ด','Drag players from the panel on the right, or use “Load current XI”.':'ลากผู้เล่นจากแผงด้านขวาลงสนาม หรือกด “โหลดตัวจริงปัจจุบัน”',
  // Line Up (design B)
  'Experimental layout · Whole squad':'ทดลองจัด · ผู้เล่นทั้งทีม',

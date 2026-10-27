@@ -6,7 +6,7 @@ import {useCoachingLibrary,CoachingLibraryControls} from './coaching-library';
 import {boardSchema,type CoachingBoard} from '@/application/coaching-documents';
 import {useCoachingConfirm} from './coaching-confirm';
 import './tactical-board.css';
-import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,Play,Pause,Plus,Minus,Repeat} from 'lucide-react';
+import {MousePointer2,MoveUpRight,ArrowUpRight,Spline,SquareDashed,Type,Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,Play,Pause,Plus,Minus,Repeat,Columns2} from 'lucide-react';
 import {tr,teamTr,personTr} from './i18n';
 import {opponentPlacement,type OpponentXI} from '@/application/opponent-board';
 import {fixtureDateLabel} from '@/application/matchday-fixture-state.mjs';
@@ -83,6 +83,7 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  // Board access is governed by its own authorized library response, not a Line Up read failure.
  const disabled=library?.blocked??false;
  const confirmation=useCoachingConfirm({temporary});
+ const [side,setSide]=useState<'ours'|'opp'>('ours');
  const dirty=library?.dirty??JSON.stringify({...board,half})!==initial;
  useEffect(()=>{onDirtyChange?.(dirty);},[dirty,onDirtyChange]);
  const svg=useRef<SVGSVGElement>(null),root=useRef<HTMLElement>(null),drag=useRef<{before:Board;id:string;start:{x:number;y:number};drawing:boolean;endpoint?:'start'|'end'}|null>(null);
@@ -208,8 +209,9 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  const loadXI=async()=>{if(board.items.length&&!await confirmation.confirm(tr('Replace the board with the current Line Up XI? You can undo this.')))return;commit(seed());setHalf(false);setSelected(null);setFrame(0);};
  const fullScreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.current?.requestFullscreen();}catch{setMessage(tr('Full screen is not supported in this browser.'));}};
  const dockButton=(kind:Place,label:string,text:string)=><button key={kind} className="tb-chip" disabled={disabled} aria-label={label} aria-pressed={tool===kind} title={`${tr(text)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown(kind,e)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;setTool(kind);setSelected(null);}}>{chip(kind,28)}<span>{tr(text)}</span></button>;
+ const pitchPlayers=board.items.filter(i=>i.kind==='player').sort((a,b)=>(a.number??99)-(b.number??99));
  const hint=playT!==null?(recording?tr('Recording video…'):tr('Playing')+` · ${tr('Frame')} ${Math.min(frameCount,Math.floor(playT)+1)}/${frameCount}`):frame>0&&tool==='select'?tr('Frame {n}: drag players to where they move.',{n:frame+1}):tool==='select'?tr('Drag to move · double-click to edit · Delete removes'):LINES.includes(tool as Kind)||tool==='zone'?tr('Drag on the pitch to draw'):tool==='text'?tr('Click the pitch to add a note'):tr('Click the pitch to place');
- return <section ref={root} hidden={!visible} className="gm-tactical-board" style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="top-toolbar-v5" aria-label="Tactical Board">
+ return <section ref={root} hidden={!visible} className="gm-tactical-board" style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="rail-panel-v6" aria-label="Tactical Board">
 {confirmation.dialog}
  {library&&<header className="tb-libbar">
   <input className="tb-name" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>
@@ -235,48 +237,53 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
 :<><circle cx={i.x} cy={i.y} r="22" fill={i.kind==='opponent'?AWAY:HOME} stroke="white" strokeWidth="3"/><text x={i.x} y={i.y+7} textAnchor="middle" fill="white" fontSize={i.kind==='player'&&i.number===undefined?15:19} fontWeight="700">{i.kind==='player'?(i.number??i.label.split(' ').map(w=>w[0]).slice(0,2).join('')):(i.number??i.label)}</text>{(i.kind==='player'||i.number!==undefined)&&i.label&&<><rect x={i.x-50} y={i.y+26} width="100" height="25" rx="6" fill="#0c2619e6"/><text x={i.x} y={i.y+44} textAnchor="middle" fill="white" fontSize="16" fontWeight="600">{shortName(i.label)}</text><title>{i.label}</title></>}</>}
  {selected===i.id&&tool==='select'&&(DRAWN.includes(i.kind)?<g data-selection="true"><circle data-endpoint="start" cx={i.x} cy={i.y} r="10" fill="#fff" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/><circle data-endpoint="end" cx={i.x2} cy={i.y2} r="10" fill="#fde68a" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/></g>:<circle data-selection="true" cx={i.x} cy={i.y} r="28" fill="none" stroke="#fde68a" strokeWidth="3" pointerEvents="none"/>)}</g>;})}
   </svg>
+  {/* v6 (27 Oct, Film chose design A): a vertical tool rail on the left, the pitch as big as the board allows, the
+      moves (frames) in a strip under the pitch, and one panel on the right with our team / the opponent as tabs. */}
   <div className="tb-rail" role="toolbar" aria-label="Board tools">
    {tools.map(([id,label,text,key])=>{const Icon=toolIcons[id];return <button key={id} disabled={disabled} aria-label={label} title={`${tr(text)} (${key})`} aria-pressed={tool===id} onClick={()=>{setTool(id);setSelected(null);}}><Icon size={18} aria-hidden="true"/><span className="tb-tool-label" aria-hidden="true">{tr(text)}</span></button>;})}
    <hr/>
    <div className="tb-colours" role="radiogroup" aria-label={tr('Line colour')}>{(Object.keys(COLOURS) as Colour[]).map(c=><button key={c} role="radio" aria-checked={colour===c} aria-label={tr(colourNames[c])} title={tr(colourNames[c])} disabled={disabled} onClick={()=>pickColour(c)}><i style={{background:COLOURS[c]}}/></button>)}</div>
    <hr/>
-   <button disabled={disabled||!past.length} onClick={undo} aria-label="↶ Undo" title={tr('Undo')+' (Ctrl+Z)'}><Undo2 size={18} aria-hidden="true"/></button>
-   <button disabled={disabled||!future.length} onClick={redo} aria-label="↷ Redo" title={tr('Redo')+' (Ctrl+Y)'}><Redo2 size={18} aria-hidden="true"/></button>
-   <button disabled={disabled||!selected} onClick={remove} aria-label={tr('Delete selected')} title={tr('Delete selected')+' (Delete)'}><Trash2 size={17} aria-hidden="true"/></button>
-   <span className="tb-rail-gap" aria-hidden="true"/>
-    <div className="tb-tray-tools tb-top-view">
-     <select disabled={disabled} aria-label="Pitch view" value={half?'half':'full'} onChange={e=>setHalf(e.target.value==='half')}><option value="full">{tr('Full pitch')}</option><option value="half">{tr('Left half pitch')}</option></select>
-     <button className="tb-icon" onClick={fullScreen} title={tr('Full screen')} aria-label={tr('Full screen')}><Maximize2 size={16}/><span className="tb-sr">{tr('Full screen')}</span></button>
-    </div>
-   <div className="tb-anim tb-top-anim" role="group" aria-label={tr('Animation')}>
-    <div className="tb-anim-head"><span>{tr('Frames')}</span><div className="tb-frames">{Array.from({length:frameCount},(_,k)=><button key={k} aria-label={`${tr('Frame')} ${k+1}`} aria-pressed={playT===null?frame===k:Math.min(frameCount-1,Math.floor(playT))===k} disabled={recording} onClick={()=>{stopPlay();setFrame(k);setSelected(null);}}>{k+1}</button>)}</div><select aria-label={tr('Speed')} value={speed} disabled={recording} onChange={e=>setSpeed(Number(e.target.value))}><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option></select></div>
-    <div className="tb-anim-row">
-     <button className="tb-icon" aria-label={tr('Add frame')} title={tr('Add frame: copy this moment, then move players')} disabled={disabled||frames.length>=30||recording} onClick={addFrame}><Plus size={16}/></button>
-     {frame>0&&<button className="tb-icon" aria-label={tr('Delete frame')} title={tr('Delete frame')} disabled={disabled||recording} onClick={deleteFrame}><Minus size={16}/></button>}
-     <button className="tb-play" aria-label={playT!==null?tr('Pause'):tr('Play')} title={frameCount<2?tr('Add a second frame first: press + and move players.'):undefined} disabled={frameCount<2||recording} onClick={()=>playT!==null?stopPlay():startPlay()}>{playT!==null?<Pause size={16}/>:<Play size={16}/>}</button>
-     <button className="tb-icon" aria-label={tr('Loop')} title={tr('Loop')} aria-pressed={loop} disabled={recording} onClick={()=>setLoop(!loop)}><Repeat size={15}/></button>
-    </div>
+   <div className="tb-edit">
+    <button disabled={disabled||!past.length} onClick={undo} aria-label="↶ Undo" title={tr('Undo')+' (Ctrl+Z)'}><Undo2 size={17} aria-hidden="true"/></button>
+    <button disabled={disabled||!future.length} onClick={redo} aria-label="↷ Redo" title={tr('Redo')+' (Ctrl+Y)'}><Redo2 size={17} aria-hidden="true"/></button>
+    <button disabled={disabled||!selected} onClick={remove} aria-label={tr('Delete selected')} title={tr('Delete selected')+' (Delete)'}><Trash2 size={16} aria-hidden="true"/></button>
    </div>
+   <span className="tb-rail-gap" aria-hidden="true"/>
+   <button className="tb-rail-view" disabled={disabled} aria-pressed={half} aria-label="Pitch view" title={half?tr('Full pitch'):tr('Left half pitch')} onClick={()=>setHalf(!half)}><Columns2 size={17} aria-hidden="true"/><span className="tb-tool-label" aria-hidden="true">{half?tr('Full pitch'):tr('Left half pitch')}</span></button>
+   <button className="tb-rail-full" onClick={fullScreen} title={tr('Full screen')} aria-label={tr('Full screen')}><Maximize2 size={17} aria-hidden="true"/><span className="tb-sr">{tr('Full screen')}</span></button>
   </div>
-  <aside className="tb-tray tb-tray-ours" aria-label={tr('Our team')}>
-   <section className="tb-team tb-team-ours">
-    <h3><i style={{background:HOME}}/>{tr('Our team')}</h3>
+  <div className="tb-timeline" role="group" aria-label={tr('Animation')}>
+   <button className="tb-play" aria-label={playT!==null?tr('Pause'):tr('Play')} title={frameCount<2?tr('Add a second frame first: press + and move players.'):undefined} disabled={frameCount<2||recording} onClick={()=>playT!==null?stopPlay():startPlay()}>{playT!==null?<Pause size={16}/>:<Play size={16}/>}</button>
+   <span className="tb-timeline-label">{tr('Moves')}</span>
+   <div className="tb-frames">{Array.from({length:frameCount},(_,k)=><button key={k} aria-label={`${tr('Frame')} ${k+1}`} aria-pressed={playT===null?frame===k:Math.min(frameCount-1,Math.floor(playT))===k} disabled={recording} onClick={()=>{stopPlay();setFrame(k);setSelected(null);}}>{tr('Move {n}',{n:k+1})}</button>)}</div>
+   <button className="tb-add-frame" aria-label={tr('Add frame')} title={tr('Add frame: copy this moment, then move players')} disabled={disabled||frames.length>=30||recording} onClick={addFrame}><Plus size={14} aria-hidden="true"/><span aria-hidden="true">{tr('Add move')}</span></button>
+   {frame>0&&<button className="tb-icon" aria-label={tr('Delete frame')} title={tr('Delete frame')} disabled={disabled||recording} onClick={deleteFrame}><Minus size={15}/></button>}
+   <span className="tb-timeline-hint" aria-live="polite">{playT!==null?hint:frameCount<2?tr('Add a move, then drag players to where they go next'):frame>0?tr('Move {n}: drag players to where they go',{n:frame+1}):tr('Pick a move to edit it, or press play')}</span>
+   <label className="tb-speed">{tr('Speed')}<select aria-label={tr('Speed')} value={speed} disabled={recording} onChange={e=>setSpeed(Number(e.target.value))}><option value={0.5}>0.5×</option><option value={1}>1×</option><option value={2}>2×</option></select></label>
+   <button className="tb-icon" aria-label={tr('Loop')} title={tr('Loop')} aria-pressed={loop} disabled={recording} onClick={()=>setLoop(!loop)}><Repeat size={15}/></button>
+  </div>
+  <aside className="tb-panel" aria-label={tr('Teams')}>
+   <div className="tb-tabs" role="tablist" aria-label={tr('Teams')}>
+    <button role="tab" aria-selected={side==='ours'} onClick={()=>setSide('ours')}><i style={{background:HOME}}/>{tr('Our team')}</button>
+    <button role="tab" aria-selected={side==='opp'} onClick={()=>setSide('opp')}><i style={{background:AWAY}}/><span>{opponentXI?teamTr(opponentXI.opponent):tr('Opponent')}</span></button>
+   </div>
+   {!library&&<input className="tb-name tb-sr" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>}
+   <div className="tb-status" data-quiet={!(message||library?.loading||library?.busy||disabled||half)||undefined} title={`${board.items.filter(i=>i.kind==='player').length} ${tr('players')} · ${tr('Board edits do not change Line Up')}`}><div className="tb-mode tb-sr" aria-live="polite">{hint}</div>{(message||library?.loading||library?.busy||disabled||half)&&<p className="tb-feedback" aria-live="polite">{library?.loading?tr('Loading board…'):library?.busy?tr('Working…'):disabled?tr('Read only'):message}{half?' · '+tr('Right half hidden, not deleted'):''}</p>}</div>
+   <section className="tb-team tb-team-ours" role="tabpanel" hidden={side!=='ours'} aria-label={tr('Our team')}>
     <button className="tb-load" disabled={disabled||!canLoadXI} title={canLoadXI?tr('Put the Line Up XI on the board'):temporary?tr('Choose a Line Up first'):tr('Load Line Up plans first')} onClick={loadXI}><RefreshCw size={14}/><span>{tr('Load current XI')}</span></button>
+    {pitchPlayers.length>0&&<><h4>{tr('On the pitch · {n}',{n:pitchPlayers.length})}<small>{tr('click to pick on the board')}</small></h4>
+    <div className="tb-onpitch">{pitchPlayers.map(i=><button key={i.id} aria-pressed={selected===i.id} title={i.label} onClick={()=>{setTool('select');setSelected(i.id);}}><b style={{background:HOME}}>{i.number??''}</b><span>{shortName(i.label)}</span></button>)}</div></>}
+    {bench.length>0&&<h4>{tr('Not on the board')}<small>{tr('drag onto the pitch')}</small></h4>}
     {bench.length>0&&<div className="tb-bench" role="list" aria-label={tr('Not on the board')}>{bench.map(p=><button key={p.id} role="listitem" className="tb-bench-player" disabled={disabled} title={`${p.name} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('home',e,p.id)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('home',{x:300,y:320},p.id)))setTool('select');}}>{playerChip(p,24)}<span>{shortName(p.name)}</span><small>{p.positionCode??''}</small></button>)}</div>}
    </section>
-  </aside>
-  <aside className="tb-tray" aria-label={tr('Drag onto the pitch')}>
-   <div className="tb-tray-top">
-    {!library&&<input className="tb-name tb-sr" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>}
-   </div>
-   <div className="tb-status" data-quiet={!(message||library?.loading||library?.busy||disabled||half)||undefined} title={`${board.items.filter(i=>i.kind==='player').length} ${tr('players')} · ${tr('Board edits do not change Line Up')}`}><div className="tb-mode tb-sr" aria-live="polite">{hint}</div>{(message||library?.loading||library?.busy||disabled||half)&&<p className="tb-feedback" aria-live="polite">{library?.loading?tr('Loading board…'):library?.busy?tr('Working…'):disabled?tr('Read only'):message}{half?' · '+tr('Right half hidden, not deleted'):''}</p>}</div>
-   <div className="tb-objects" role="toolbar" aria-label={tr('Drag onto the pitch')}>{dockButton('home','● Our player','Our player')}{dockButton('opponent','● Opponent','Opponent')}{dockButton('ball','⚽ Ball','Ball')}{dockButton('cone','▲ Cone','Cone')}</div>
-   <section className="tb-team">
-    <h3><i style={{background:AWAY}}/>{opponentXI?teamTr(opponentXI.opponent):tr('Opponent')}</h3>
+   <section className="tb-team tb-team-opp" role="tabpanel" hidden={side!=='opp'} aria-label={tr('Opponent')}>
     {opponentXI&&<button className="tb-load" disabled={disabled} onClick={loadOpponent} title={tr('{team}: starting XI from their latest match ({date})',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})})}><Users size={14}/><span>{tr('Load opponent XI')}</span></button>}
-       {oppBench.length>0&&<div className="tb-bench tb-bench-opp" role="list" aria-label={tr('Opponent XI not on the board')}>{oppBench.map(p=><button key={p.number} role="listitem" className="tb-bench-player" disabled={disabled} title={`${personTr(p.name,p.nameTh)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('opponent',e,`opp:${p.number}`)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('opponent',{x:700,y:320},`opp:${p.number}`)))setTool('select');}}><svg width={24} height={24} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill={AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{p.number}</text></svg><span>{shortName(personTr(p.name,p.nameTh))}</span><small>{p.position??''}</small></button>)}</div>}
+    {oppBench.length>0&&<div className="tb-bench tb-bench-opp" role="list" aria-label={tr('Opponent XI not on the board')}>{oppBench.map(p=><button key={p.number} role="listitem" className="tb-bench-player" disabled={disabled} title={`${personTr(p.name,p.nameTh)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown('opponent',e,`opp:${p.number}`)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('opponent',{x:700,y:320},`opp:${p.number}`)))setTool('select');}}><svg width={24} height={24} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill={AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{p.number}</text></svg><span>{shortName(personTr(p.name,p.nameTh))}</span><small>{p.position??''}</small></button>)}</div>}
     {opponentXI&&<p className="tb-opp-note">{tr('Starting XI from {date} · {score}',{date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'}),score:`${teamTr(opponentXI.home)} ${opponentXI.homeScore}–${opponentXI.awayScore} ${teamTr(opponentXI.away)}`})}</p>}
-</section>
+    {!opponentXI&&<p className="tb-opp-note">{tr('Use the pieces below to place opponents by hand.')}</p>}
+   </section>
+   <div className="tb-objects" role="toolbar" aria-label={tr('Drag onto the pitch')}>{dockButton('home','● Our player','Our player')}{dockButton('opponent','● Opponent','Opponent')}{dockButton('ball','⚽ Ball','Ball')}{dockButton('cone','▲ Cone','Cone')}</div>
   </aside>
   {!library?.loading&&!board.items.some(i=>i.kind==='player')&&<div className="tb-empty">{disabled?tr('No XI on this board.'):tr('Drag players from the panel on the right, or use “Load current XI”.')}</div>}
   {current&&tool==='select'&&<div className="tb-inspector"><strong>{current.kind==='player'?(current.label||`#${current.number??''}`):tr(current.kind==='arrow'?'Run':current.kind==='pass'?'Pass':current.kind==='dribble'?'Dribble':current.kind==='zone'?'Zone':current.kind==='text'?'Text':current.kind==='opponent'?'Opponent':current.kind==='cone'?'Cone':'Ball')}</strong>
