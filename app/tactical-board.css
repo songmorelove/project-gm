@@ -282,3 +282,6 @@
 .gm-tactical-board .tb-opp-pick select{height:34px;padding:0 8px;border:1px solid #cfd8e3;border-radius:8px;background:#f8fafc;color:var(--tb-ink);font-size:12.5px;font-weight:600}
 .gm-tactical-board .tb-panel .tb-clear{color:#9f1239}
 .gm-tactical-board .tb-panel .tb-clear:hover:not(:disabled){border-color:#9f1239}
+/* Make the team picker obvious (27 Oct, Film looked for it). */
+.tb-opp-pick{font-size:12px;color:var(--tb-ink)}
+.gm-tactical-board .tb-opp-pick select{height:38px;border:2px solid #1d4ed8;background:#eff6ff;font-size:13px;font-weight:700;cursor:pointer}
