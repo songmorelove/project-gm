@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-10-27T08:57:41.078Z",
+ "generatedAt": "2026-10-27T20:59:08.974Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "152df3a4ba7e2c2351e7a2625439cebb4a53ef2f90e829a2626be36087bcdb52"
+     "sha256": "e3f97690e87c1aaf8ef7d164ae59ab07a12cae57ea88128486ea0abe7070bd0d"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "5babcd5629bf878115136ab6bb8f7876367ccc4321d8e0b066775fab86058581"
+     "sha256": "394aa5f0afbd7b931a8f12e7e380a7885941a62d0661434c97145d7d5eedad84"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "b18a69e5d825c6fa11670af136c3a250908d052f4e5df014124774207ed7995a"
+     "sha256": "62051489a6d79c84c836d8a85bc36f4e75d8f8e0aef42a7674ca1e9a87d3de08"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "ea08e5bf793658d3e630bf5859e4778fc65433a0c6e320ae082082daa4cd80a4"
+     "sha256": "6ec597678d371e556ccfaa023d7ed8ee1112d0df65a3553a6f764f15117f90c4"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "602ca7aa385e9edb2cb0d393032aa94589c77ffa82e74aaff7bb4cd738b100c9"
+     "sha256": "88a3cc5f2a72263e928e6ec2f886c007b0291dd1fc8c49ea6888086133c2895c"
     }
    ]
   },
@@ -416,7 +416,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "a9cb578fbfce68fadb5aa2a7190b5be8fd27155c08f56cb91ebfa5216d131740"
+     "sha256": "9836fa88136b04aaca871ba52c00b1b3f5c762ca0d6968708c96b8de1146d7af"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "d08a0989262f540828e5d876a711f3c5716b8c691ac77abfdb7edecd5ddb53af"
+     "sha256": "6be11bcf5f685dbd4645686694c529ccb6fd69df6fb43eb756f5b67cf91ef919"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "2973a4dc94d8ad503ecf9cde1e1a0227bf2bed22da1b3e9301fd1daeb218f298"
+     "sha256": "36b0531498447916f13483b8ad402a2349d2568ee586f6bbb1837bd923bc6d3e"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "82e0a0905ddba58c0caf52f871021ed7958c2eceb49affa8d1e8f89fa2649cf0"
+     "sha256": "3d966b04b57c6afe2350b45693753eb06dc41c2782a857e65116da87194621c8"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "97ec4f88c31f5ec8313a406443de1fe5e871b305068060b46f3cde3e80900636"
+     "sha256": "95258b524bbf6a7c428bde4cf7b3c919a15a31072d8dd039386119f174b78103"
     }
    ]
   }
