@@ -66,7 +66,7 @@ export function AboutPage(){
    <section className="ab-card ab-who" aria-labelledby="ab-who">
     <h2 id="ab-who">{t('Who made it')}</h2>
     <div className="ab-person"><span className="ab-avatar ab-avatar-lg" aria-hidden>WZ</span><div><strong>{MAKER}</strong><small>{t('Data engineer · football data')}</small></div></div>
-    <p>{t('I work with data and want to bring that work into professional football. I built this site on my own — data, analysis and design — to show what a football department can do with the data that already exists.')}</p>
+    <p>{t('I work with data and want to bring that work into professional football. I developed this site from collecting the data and analysing it to designing the pages, to show what a football department can do with the data that already exists.')}</p>
     <p className="ab-note">{t('An independent demo: not an official site of the club or of Thai League.')}</p>
    </section>
 

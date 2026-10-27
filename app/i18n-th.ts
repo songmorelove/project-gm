@@ -826,7 +826,7 @@ export const th:Record<string,string>={
  'Made by':'ทำโดย',
  'Who made it':'ใครทำ',
  'Data engineer · football data':'Data engineer · ข้อมูลฟุตบอล',
- 'I work with data and want to bring that work into professional football. I built this site on my own — data, analysis and design — to show what a football department can do with the data that already exists.':'ผมทำงานด้านข้อมูล และอยากนำงานนี้มาช่วยฟุตบอลอาชีพ เว็บนี้ผมทำเองทั้งหมด ตั้งแต่เก็บข้อมูล วิเคราะห์ ไปจนถึงออกแบบหน้าเว็บ เพื่อให้เห็นว่าฝ่ายฟุตบอลใช้ข้อมูลที่มีอยู่แล้วทำอะไรได้บ้าง',
+ 'I work with data and want to bring that work into professional football. I developed this site from collecting the data and analysing it to designing the pages, to show what a football department can do with the data that already exists.':'ผมทำงานด้านข้อมูล และอยากนำความรู้ตรงนี้มาช่วยฟุตบอลอาชีพ เว็บนี้ผมพัฒนาขึ้นตั้งแต่การเก็บข้อมูล การวิเคราะห์ ไปจนถึงการออกแบบหน้าเว็บ เพื่อให้เห็นว่าฝ่ายฟุตบอลใช้ข้อมูลที่มีอยู่แล้วทำอะไรได้บ้าง',
  'An independent demo: not an official site of the club or of Thai League.':'เป็นเดโมที่ทำขึ้นเอง ไม่ใช่เว็บทางการของสโมสรหรือไทยลีก',
  'What it is for':'ทำเพื่ออะไร',
  'To give coaches and staff the numbers before and after every match, in one place:':'ให้โค้ชและทีมงานเห็นข้อมูลก่อนและหลังทุกนัด ในที่เดียว:',
