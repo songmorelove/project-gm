@@ -54,9 +54,13 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
  const opponentChoice=opponentPick??nextOpponent;
  const opponentXI=useMemo(()=>{try{return latestOpponentXI(opponentChoice,archivedMatchReports,asOf);}catch{return null;}},[opponentChoice,asOf]);
  const opponentOptions=useMemo(()=>{const mine=archivedMatchReports.filter(r=>r.home===club||r.away===club);if(!mine.length)return [];
-  const season=[...mine].sort((a,b)=>b.date.localeCompare(a.date))[0].season,tournaments=new Set(mine.filter(r=>r.season===season).map(r=>r.tournament)),names=new Set<string>();
-  for(const r of archivedMatchReports)if(r.season===season&&tournaments.has(r.tournament)&&r.date<=asOf){names.add(r.home);names.add(r.away);}
-  names.delete(club);if(nextOpponent)names.add(nextOpponent);return [...names].sort((a,b)=>teamTr(a).localeCompare(teamTr(b),'th'));},[club,asOf,nextOpponent]);
+  const season=[...mine].sort((a,b)=>b.date.localeCompare(a.date))[0].season,ours=mine.filter(r=>r.season===season);
+  // Our league = the competition we play most often; cups add the rest of their draw, listed after.
+  const count=new Map<number,number>();for(const r of ours)count.set(r.tournament,(count.get(r.tournament)??0)+1);
+  const league=[...count.entries()].sort((a,b)=>b[1]-a[1])[0][0],tournaments=new Set(count.keys()),seen=new Map<string,boolean>();
+  for(const r of archivedMatchReports)if(r.season===season&&tournaments.has(r.tournament)&&r.date<=asOf)for(const n of [r.home,r.away])seen.set(n,(seen.get(n)??false)||r.tournament===league);
+  seen.delete(club);if(nextOpponent&&!seen.has(nextOpponent))seen.set(nextOpponent,true);
+  return [...seen.entries()].map(([name,inLeague])=>({name,league:inLeague})).sort((a,b)=>teamTr(a.name).localeCompare(teamTr(b.name),'th'));},[club,asOf,nextOpponent]);
  const chosen=selection===null?results[0]:results.find(game=>game.fixtureKey===selection);
  const game=chosen?catalog.games.find(value=>value.fixtureKey===chosen.fixtureKey):null;
  const requestScope=JSON.stringify([club,season,generation,game?.sourceReference,game?.reportRevision,game?.eventAvailability,catalog.status,choosing,expired]);
@@ -94,7 +98,7 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
 // Line Up and Tactical Board are separate menu items on the same page (/tactics, /tactics?view=board).
 const viewFromUrl=():'lineup'|'board'=>typeof location!=='undefined'&&new URLSearchParams(location.search).get('view')==='board'?'board':'lineup';
 type XiChoice={key:string;label:string};
-export function TemporaryTacticsEditor({seed,onReset,opponentXI=null,choices=[],current=null,onPick,opponentOptions,nextOpponent=null,opponentChoice=null,onOpponentChange}:{seed:Seed;onReset:()=>void;opponentXI?:OpponentXI|null;choices?:XiChoice[];current?:string|null;onPick?:(key:string)=>void;opponentOptions?:readonly string[];nextOpponent?:string|null;opponentChoice?:string|null;onOpponentChange?:(name:string)=>void}){
+export function TemporaryTacticsEditor({seed,onReset,opponentXI=null,choices=[],current=null,onPick,opponentOptions,nextOpponent=null,opponentChoice=null,onOpponentChange}:{seed:Seed;onReset:()=>void;opponentXI?:OpponentXI|null;choices?:XiChoice[];current?:string|null;onPick?:(key:string)=>void;opponentOptions?:readonly {name:string;league:boolean}[];nextOpponent?:string|null;opponentChoice?:string|null;onOpponentChange?:(name:string)=>void}){
  const [tactic,setTactic]=useState<Tactic>(()=>structuredClone(seed.tactic));
  const [phase]=useState<TacticPhase>('formation');
  const [selected,setSelected]=useState<string|null>(null),[tab,setTab]=useState<'lineup'|'board'>(viewFromUrl),[boardOpened,setBoardOpened]=useState(()=>viewFromUrl()==='board'),[boardDirty,setBoardDirty]=useState(false);
