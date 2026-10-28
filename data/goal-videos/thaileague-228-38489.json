@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38489,
+  "date": "2026-10-10",
+  "home": "Suphanburi FC",
+  "away": "SAMUTSONGKHRAM CITY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ สุพรรณบุรี เอฟซี พบ สมุทรสงคราม ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 10-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=i1_D7j4wOTU",
+    "youtubeId": "i1_D7j4wOTU",
+    "viewedAt": "2026-10-28T23:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "away",
+      "scorer": 16,
+      "score": "0-1",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Lay-off, pass, right-footed finish",
+      "patternTh": "เบิ้ล จ่าย แปขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 95.4,
+        "goal": 105.7,
+        "replay": 115.8
+      },
+      "how": "#11 Kritchanol lays it back, #14 Thonthan feeds #16 Chitsanupong and he side-foots past #1 Thanongsak with his right.",
+      "howTh": "#11 กฤตชนล เบิ้ลมา #14 ธรธันย์ ให้ #16 ชิษณุพงษ์ แปขวาผ่านมือ #1 ทนงศักดิ์ เข้าไป"
+    },
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 24,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, powerful header",
+      "patternTh": "เปิด โหม่งเน้นๆ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 134.9,
+        "goal": 143.7,
+        "replay": 158.8
+      },
+      "how": "#24 Akarawit keeps the ball in and crosses for #9 Mohammad Osanikord to power a header in for the equaliser.",
+      "howTh": "#24 อัครวิทย์ เก็บบอลไว้ได้แล้วเปิดเข้ามา #9 โมฮัมหมัด โอซานิกอร์ด โหม่งเน้นๆ ตีเสมอ"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 77,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Touch past the defender, deflected right-footer",
+      "patternTh": "แตะหลบกองหลัง ยิงขวาแฉลบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 212.8,
+        "goal": 220.5,
+        "replay": 238.5
+      },
+      "how": "A ball into the box runs to substitute #77 Pathomphon, who touches it past #4 Naphop and his right-footed shot deflects in.",
+      "howTh": "บอลเปิดเข้ากรอบไปถึง #77 ปฐมพร ตัวสำรอง แตะหลบ #4 ณภพ แล้วยิงขวา บอลแฉลบผู้เล่นสมุทรสงครามเข้าไป"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38491,
+  "date": "2026-10-10",
+  "home": "THAPLUANG UNITED",
+  "away": "SAMUTSAKHON CITY",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] ทัพหลวง ยูไนเต็ด พบ สมุทรสาคร ซิตี้ | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Xoy1GVebqJQ",
+    "youtubeId": "Xoy1GVebqJQ",
+    "viewedAt": "2026-10-28T23:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came back to the scorer off a clearance, so there is no assist.",
+      "assistNoteTh": "บอลกลับมาถึงผู้ทำประตูจากการเคลียร์ไม่ขาด จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross blocked, clearance falls back, left-footed blast",
+      "patternTh": "เปิดติด เคลียร์ไม่ขาด ตะบันซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 79.2,
+        "goal": 91.6,
+        "replay": 103.9
+      },
+      "how": "#19 Yodsaphat feeds #7 Erik Zaerko, his cross is blocked, the clearance falls straight back to him and he blasts it in with his left.",
+      "howTh": "#19 ยศภัทร ฝากให้ #7 เอริก ซาร์โก เปิดเข้าไปติด บอลเคลียร์ไม่ขาดกลับมาเข้าทางเขา ตะบันซ้ายแสกหน้าผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "home",
+      "scorer": 93,
+      "score": "2-0",
+      "assist": 16,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Short pass, curled cross, glancing header",
+      "patternTh": "ส่งสั้น เปิดโค้ง โหม่งสะบัด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 260.2,
+        "goal": 264.8,
+        "replay": 271.0
+      },
+      "how": "Substitute #16 Uthen takes a short pass and curls in a cross that #93 Douglas Ferreira, escaping his marker, flicks in with his head.",
+      "howTh": "#16 อุเทน ตัวสำรองรับบอลสั้นแล้วเปิดโค้งเข้ามา #93 ดักลาส เฟร์เรรา หนีตัวประกบได้โหม่งสะบัดเข้าประตู"
+    }
+  ]
+}

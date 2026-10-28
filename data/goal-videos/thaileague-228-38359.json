@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38359,
+  "date": "2026-10-10",
+  "home": "ANGTHONG FC",
+  "away": "AYUTTHAYA PK FC",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ อ่างทอง เอฟซี พบ อยุธยา พีเค เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 10-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=aipubmCqIDQ",
+    "youtubeId": "aipubmCqIDQ",
+    "viewedAt": "2026-10-28T23:39+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Corner, header off the bar, follow-up",
+      "patternTh": "เตะมุม โหม่งชนคาน ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 114.4,
+        "goal": 118.3,
+        "replay": 130.1
+      },
+      "how": "A corner to the near post is headed onto the bar by #10 Patiphan and #11 Celio Santos, tussling with #4 Nattapong, lashes in the rebound.",
+      "howTh": "เตะมุมเปิดเสาแรก #10 ปฏิภาณ โหม่งชนคาน บอลกระเด้งมาเข้าทาง #11 เซลิโอ ซานโตส ที่เบียดกับ #4 ณัฐพงค์ ตวัดเต็มๆ เข้าไป"
+    },
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Space on the edge of the box, unchallenged shot",
+      "patternTh": "พื้นที่หน้ากรอบ ยิงโดยไม่มีคนประกบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 147.4,
+        "goal": 159.8,
+        "replay": 170.6
+      },
+      "how": "Ayutthaya's back three retreat, leaving #10 Patiphan room at the edge of the box, and he picks his spot.",
+      "howTh": "แนวรับสามคนของอยุธยาถอยลงไปหมด #10 ปฏิภาณ มีพื้นที่หน้ากรอบเขตโทษแล้วยิงเหน่งๆ เข้าไป"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "home",
+      "scorer": 91,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a defender's failed clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการสกัดไม่พ้นของกองหลัง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball into the box, poor clearance, finish",
+      "patternTh": "หยอดเข้ากรอบ สกัดไม่พ้น จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 215.2,
+        "goal": 221.4,
+        "replay": 228.5
+      },
+      "how": "Substitute #25 Porncha aims a ball for Celio, #6 Aekkarat fails to clear and #91 Marko Milenkovic puts it away.",
+      "howTh": "#25 พรชา ตัวสำรองหยอดมาหาเซลิโอ #6 เอกรัตน์ สกัดไม่พ้นอันตราย บอลมาเข้าทาง #91 มาร์โก มิเลนโควิช ยิงเข้าไป"
+    }
+  ]
+}
