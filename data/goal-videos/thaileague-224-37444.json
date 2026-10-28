@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37444,
+  "date": "2026-10-18",
+  "home": "PATTANI FC",
+  "away": "Buriram United",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ ปัตตานี เอฟซี พบ บุรีรัมย์ ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=GHqu24n6rHg",
+    "youtubeId": "GHqu24n6rHg",
+    "viewedAt": "2026-10-29T03:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball out to the right, first-time cross, finish",
+      "patternTh": "ออกขวา เปิดจังหวะเดียว จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 121.0,
+        "goal": 131.0,
+        "replay": 157.5
+      },
+      "how": "Buriram work it out to #19 Kingsley Schindler on the right; his first-time cross finds Paulinho's run and the ball reaches #7 Guilherme Bissoli, unmarked, for his fifth league goal of the season.",
+      "howTh": "บุรีรัมย์ไหลบอลออกขวาให้ #19 คิงสลีย์ ชินด์เลอร์ ที่เปิดจังหวะเดียวเข้ามา เปาลินโญ่วิ่งเข้าไป บอลถึง #7 กีแยร์เม บิสโซลี ที่ไม่มีตัวประกบ ยิงเข้าไปเป็นประตูที่ 5 ในลีกฤดูกาลนี้"
+    }
+  ]
+}

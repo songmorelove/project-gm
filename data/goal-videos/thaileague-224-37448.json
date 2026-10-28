@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37448,
+  "date": "2026-10-17",
+  "home": "Rayong FC",
+  "away": "Uthai Thani FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ระยอง เอฟซี พบ อุทัยธานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=gB7112Qaoew",
+    "youtubeId": "gB7112Qaoew",
+    "viewedAt": "2026-10-29T02:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "home",
+      "scorer": 98,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Scored straight from the corner",
+      "assistNoteTh": "ยิงเข้าโดยตรงจากลูกเตะมุม",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Corner straight in at the near post",
+      "patternTh": "เตะมุมเข้าประตูโดยตรงที่เสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 84.0,
+        "goal": 89.5,
+        "replay": 94.5
+      },
+      "how": "#98 Joao Felipe's corner drops at the near post, where nobody is guarding it, and bounces in past Caique Santos.",
+      "howTh": "#98 ชูเอา เฟลิเป เปิดเตะมุม บอลตกที่เสาแรกซึ่งไม่มีใครปิด แล้วกระดอนผ่านไคเก้ ซานโตส เข้าประตูไป"
+    },
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "away",
+      "scorer": 94,
+      "score": "1-1",
+      "playerSide": "home",
+      "assist": null,
+      "assistNote": "Own goal",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": "six-yard",
+      "pattern": "Through ball, clearance turned into his own net",
+      "patternTh": "บอลทะลุช่อง สกัดเข้าประตูตัวเอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 195.5,
+        "goal": 202.5,
+        "replay": 214.5
+      },
+      "how": "#10 Benjamin Davis slips a ball through for Trent Buhagiar; Wichaya comes out and Rayong's #94 Antonio Lara, trying to clear, turns it into his own net.",
+      "howTh": "#10 เบนจามิน เดวิส จ่ายทะลุช่องหาเทรนต์ บูฮาเจียร์ วิชญะพุ่งออกมา #94 อันโตนิโอ ลารา ของระยองพยายามสกัดแต่บอลเข้าประตูตัวเอง"
+    }
+  ]
+}

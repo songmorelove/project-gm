@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37447,
+  "date": "2026-10-18",
+  "home": "SISAKET UNITED",
+  "away": "BG Pathum United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ศรีสะเกษ ยูไนเต็ด พบ บีจี ปทุม ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=a1fmgYby-Tg",
+    "youtubeId": "a1fmgYby-Tg",
+    "viewedAt": "2026-10-29T02:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45-1",
+      "minute": "45+1",
+      "team": "away",
+      "scorer": 45,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "#10's shot deflected to him at the far post",
+      "assistNoteTh": "ลูกยิงของ #10 แฉลบมาหาเขาที่เสาไกล",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Shot deflected across goal, stretched finish at the far post",
+      "patternTh": "ยิงแฉลบตัดหน้าประตู ยืดขาจบที่เสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 84.5,
+        "goal": 91.0,
+        "replay": 98.0
+      },
+      "how": "#10 Lucas Andersen's shot is deflected towards the far post, where #45 Joao Machado stretches a long leg ahead of Jefesson to poke it in just before half-time.",
+      "howTh": "ลูกยิงของ #10 ลูคัส แอนเดอร์เซน แฉลบไปทางเสาไกล #45 ชูเอา มาชาโด ยืดขายาวตัดหน้าเจเฟสซอนแหย่เข้าไปก่อนหมดครึ่งแรก"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball, run off the shoulder, finish",
+      "patternTh": "บอลยาว วิ่งหลุดหลังไลน์ ยิงจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 213.5,
+        "goal": 222.0,
+        "replay": 229.5
+      },
+      "how": "Substitute #10 Deyvison launches it forward; #19 Kittipong runs past Edin Osmanovic onto the dropping ball, onside, and finishes for a stoppage-time equaliser.",
+      "howTh": "ตัวสำรอง #10 เดย์วิสัน เปิดบอลยาวขึ้นไป #19 กิตติพงษ์ วิ่งแซงเอดิน ออสมาโนวิช รับบอลที่ตกลงมาโดยไม่ล้ำหน้า แล้วยิงตีเสมอในช่วงทดเวลา"
+    }
+  ]
+}

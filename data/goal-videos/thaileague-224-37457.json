@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37457,
+  "date": "2026-10-24",
+  "home": "BG Pathum United",
+  "away": "Singha Chiangrai United",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ บีจี ปทุม ยูไนเต็ด พบ สิงห์ เชียงราย ยูไนเต็ด |บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27|24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=rz3B0Fh9Wc8",
+    "youtubeId": "rz3B0Fh9Wc8",
+    "viewedAt": "2026-10-29T03:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 91,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#8's cross deflected off the bar and fell to him",
+      "assistNoteTh": "บอลเปิดของ #8 แฉลบชนคานแล้วตกมาหาเขา",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Through ball, cross deflected onto the bar, tap-in",
+      "patternTh": "แทงทะลุ เปิดแฉลบชนคาน ยิงซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 38.0,
+        "goal": 50.0,
+        "replay": 60.0
+      },
+      "how": "#91 Ratthasat picks up a loose ball and feeds Ashley Coffey, who turns and slips #8 Akarapong in; his cross is deflected by a sliding defender onto the bar and drops for the 19-year-old Ratthasat to finish.",
+      "howTh": "#91 รัฐศาสตร์ เก็บบอลได้แล้วจ่ายให้แอชลีย์ คอฟฟีย์ พลิกตัวแทงต่อให้ #8 อัครพงศ์ หลุดเข้าไปเปิด บอลแฉลบกองหลังที่สไลด์ชนคานแล้วตกมาให้รัฐศาสตร์วัย 19 ปียิงเข้าไป"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "home",
+      "scorer": 37,
+      "score": "2-0",
+      "assist": 45,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Pass out wide, cut inside, low shot in off the post",
+      "patternTh": "จ่ายออกข้าง ตัดเข้าซ้าย ยิงชนเสาเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 188.0,
+        "goal": 197.0,
+        "replay": 209.0
+      },
+      "how": "Substitute #45 Joao Machado plays it out to #37 Fabio Kaufmann, who cuts in onto his left and places it in off the inside of the post for his first BG goal.",
+      "howTh": "ตัวสำรอง #45 ชูเอา มาชาโด จ่ายออกไปให้ #37 ฟาบิโอ คอฟมันน์ ตัดเข้าซ้ายแล้วยิงเน้นๆ บอลชนเสาด้านในเข้าประตู เป็นประตูแรกในเสื้อบีจี"
+    }
+  ]
+}

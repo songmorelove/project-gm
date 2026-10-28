@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37445,
+  "date": "2026-10-18",
+  "home": "Singha Chiangrai United",
+  "away": "Ratchaburi FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ สิงห์ เชียงราย ยูไนเต็ด พบ ราชบุรี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=mV-Is0YNm8s",
+    "youtubeId": "mV-Is0YNm8s",
+    "viewedAt": "2026-10-29T02:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "away",
+      "scorer": 15,
+      "score": "0-1",
+      "playerSide": "home",
+      "assist": null,
+      "assistNote": "Own goal",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง",
+      "situation": "own-goal",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": "six-yard",
+      "pattern": "Counter, pass across, turned in by a defender",
+      "patternTh": "สวนกลับ จ่ายตัดหน้า กองหลังสกัดเข้าประตูตัวเอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 94.5,
+        "goal": 102.5,
+        "replay": 111.0
+      },
+      "how": "Ratchaburi break with numbers; Thanawat feeds Robert Zulj and Ekanit's ball across is turned into his own net by Chiangrai's #15 Pattarapon, with Njiva and Pedro waiting behind him.",
+      "howTh": "ราชบุรีสวนกลับขึ้นมาหลายคน ธนวัฒน์ไหลให้โรเบิร์ต ซูล บอลที่เอกนิษฐ์จ่ายตัดหน้าถูก #15 ภัทรพล ของเชียงรายสกัดเข้าประตูตัวเอง โดยมีนจิวากับเปโดรรออยู่ด้านหลัง"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "away",
+      "scorer": 32,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The pass before the shot isn't clear in the clip",
+      "assistNoteTh": "ในคลิปไม่เห็นชัดว่าใครจ่ายก่อนยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Shot from a tight angle at the near post",
+      "patternTh": "ยิงมุมแคบเข้าเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 206.5,
+        "goal": 214.5,
+        "replay": 217.0
+      },
+      "how": "#32 Robert Zulj, expected to cross, shoots instead into the small gap Apirak has left at his near post.",
+      "howTh": "#32 โรเบิร์ต ซูล ที่ทุกคนคิดว่าจะเปิด เลือกยิงเข้าช่องเล็กๆ ที่เสาแรกซึ่งอภิรักษ์เปิดไว้"
+    },
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-2",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Cross after a post-hit header, finish from close range",
+      "patternTh": "เปิดหลังโหม่งชนเสา จบระยะประชิด",
+      "bodyPart": null,
+      "clip": {
+        "from": 246.5,
+        "goal": 254.0,
+        "replay": 257.0
+      },
+      "how": "After a header hits the post, Chiangrai keep the attack going; substitute #21 Douglas crosses accurately and #10 Jorge Costa gets the final touch from close range.",
+      "howTh": "หลังลูกโหม่งชนเสา เชียงรายยังบุกต่อ ตัวสำรอง #21 ดักลาส เปิดเข้ามาแม่นยำ #10 ชอร์ช คอสตา แตะสุดท้ายเข้าไปจากระยะใกล้"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37453,
+  "date": "2026-10-25",
+  "home": "LAMPHUN WARRIORS",
+  "away": "PATTANI FC",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ ลำพูน วอริเออร์ พบ ปัตตานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27| 25-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qg3tu-pjig8",
+    "youtubeId": "qg3tu-pjig8",
+    "viewedAt": "2026-10-29T03:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-0",
+      "assist": 30,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Move down the right, cross across goal, second ball laid back, finish",
+      "patternTh": "ไหลบอลทางขวา เปิดผ่านหน้าประตู เก็บแถวสอง ตบคืน ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 95.0,
+        "goal": 104.5,
+        "replay": 113.5
+      },
+      "how": "Luis Felipe and Ralph work it down the right and the cross runs across goal; #30 Suriya collects the second ball and lays it back for #14 Mohammed Osman to fire into the top corner.",
+      "howTh": "ลุยส์ เฟลิเป้ กับราล์ฟ ไหลบอลทางขวาแล้วเปิดผ่านหน้าประตูไป #30 สุริยา เก็บบอลแถวสองแล้วตบคืนให้ #14 โมฮัมเหม็ด ออสมาน ยิงเข้ามุมบน"
+    },
+    {
+      "id": "g45-3",
+      "minute": "45+3",
+      "team": "away",
+      "scorer": 8,
+      "score": "1-1",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Run down the right, cross, close-range finish",
+      "patternTh": "สปีดขึ้นขวา เปิด จบระยะประชิด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 144.5,
+        "goal": 152.5,
+        "replay": 169.5
+      },
+      "how": "#22 Boontawee gets in down the right and crosses for #8 Clayton da Silva to finish from close range; after a long VAR check the goal stands because Suriya's right foot played him onside.",
+      "howTh": "#22 บุญทวี หลุดขึ้นทางขวาแล้วเปิดเข้ามา #8 เคลย์ตัน ดา ซิลวา ยิงจ่อเข้าไป หลังตรวจ VAR นานเกือบ 4 นาที ประตูได้รับการยืนยันเพราะเท้าขวาของสุริยาทำให้ไม่ล้ำหน้า"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 30,
+      "score": "2-1",
+      "assist": 6,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Curling cross, flicked on, header in off the post",
+      "patternTh": "เปิดโค้ง โหม่งเช็ด โหม่งชนเสาเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 204.5,
+        "goal": 213.0,
+        "replay": 219.5
+      },
+      "how": "A curling cross is flicked on by #6 Christian Ilic and #30 Suriya, alone at the far post, heads it in off the post.",
+      "howTh": "บอลเปิดโค้งเข้ามา #6 คริสเตียน อิลิช โหม่งเช็ดต่อ #30 สุริยา ที่ยืนคนเดียวเสาไกลโหม่งชนเสาเข้าประตู"
+    },
+    {
+      "id": "g69",
+      "minute": "69",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "Ran into the box and scored himself",
+      "assistNoteTh": "เลี้ยงเข้ากรอบเขตโทษแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble into the box, feint, shot across the keeper",
+      "patternTh": "เลี้ยงเข้ากรอบ หลอกเปิด ยิงสวนผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 240.0,
+        "goal": 248.5,
+        "replay": 252.0
+      },
+      "how": "#9 Anderson Chaves carries it into the box from the right, shapes to cross, cuts back instead with the defenders backing off, and shoots across Damyanov.",
+      "howTh": "#9 แอนเดอร์สัน ชาเวส ลากบอลเข้ากรอบเขตโทษจากทางขวา ทำท่าจะเปิดแต่หักกลับ กองหลังไม่กล้าเข้าปะทะ แล้วยิงสวนดัมยานอฟเข้าไป"
+    }
+  ]
+}

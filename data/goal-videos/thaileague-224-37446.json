@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37446,
+  "date": "2026-10-18",
+  "home": "True Bangkok United",
+  "away": "Port FC",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ ทรู แบงค็อก ยูไนเต็ด พบ การท่าเรือ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=27rC0N-dpgY",
+    "youtubeId": "27rC0N-dpgY",
+    "viewedAt": "2026-10-29T02:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "away",
+      "scorer": 22,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "#25's pass was half-stopped by a sliding defender and ran to him off #24",
+      "assistNoteTh": "บอลจ่ายของ #25 โดนสไลด์สกัดแล้วไหลผ่าน #24 มาถึงเขา",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Break, pass through a challenge, dummy past two defenders, finish",
+      "patternTh": "สวนกลับ จ่ายผ่านการสไลด์ หลบกองหลังสองคน ยิงจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 180.0,
+        "goal": 188.5,
+        "replay": 192.0
+      },
+      "how": "#25 Chaiyaphon drives forward and waits before passing; Weerathep slides in, the ball runs on via Jakkaphan to #22 Worachit, who sidesteps Everton and Goncalves and shoots past Patiwat.",
+      "howTh": "#25 ชัยพล พาบอลขึ้นมาแล้วรอจังหวะจ่าย วีระเทพสไลด์เข้าสกัด บอลไหลผ่านจักรพันธ์ไปถึง #22 วรชิต ที่แตะหลบเอเวอร์ตันกับกอนซัลเวส แล้วยิงผ่านปฏิวัติเข้าไป"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-2",
+      "assist": 5,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Pass inside, dummy, right-foot strike",
+      "patternTh": "จ่ายเข้าใน หลอกหนึ่งที ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 215.5,
+        "goal": 224.0,
+        "replay": 231.5
+      },
+      "how": "#5 Peeradol gets into the box on the right and finds #14 Teerasak; Weerathep's attempt to nick it misses and Teerasak fires it in with his right foot.",
+      "howTh": "#5 พีรดนย์ เข้ากรอบเขตโทษทางขวาแล้วจ่ายให้ #14 ธีรศักดิ์ วีระเทพเข้าแย่งไม่โดน ธีรศักดิ์ยิงด้วยเท้าขวาเข้าไป"
+    }
+  ]
+}

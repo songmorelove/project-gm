@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37456,
+  "date": "2026-10-24",
+  "home": "Ratchaburi FC",
+  "away": "Chonburi FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ราชบุรี เอฟซี พบ ชลบุรี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=eYaP-lV7ubo",
+    "youtubeId": "eYaP-lV7ubo",
+    "viewedAt": "2026-10-29T03:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "home",
+      "scorer": 31,
+      "score": "1-0",
+      "assist": 32,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Corner to the far post, unmarked header",
+      "patternTh": "เตะมุมไปเสาไกล โหม่งโล่งๆ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 143.0,
+        "goal": 154.0,
+        "replay": 164.5
+      },
+      "how": "#32 Robert Zulj picks out the far post this time and #31 Sai van Wermeskerken, left alone seven or eight yards out, heads Ratchaburi in front.",
+      "howTh": "#32 โรเบิร์ต ซูล เลือกเปิดไปเสาไกล #31 ไซ ฟาน เวอร์เมสเคอร์เคน ยืนว่างคนเดียวห่างประตู 7-8 หลา โหม่งให้ราชบุรีขึ้นนำ"
+    },
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "away",
+      "scorer": 18,
+      "score": "1-1",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Pass into the box, turn and shot",
+      "patternTh": "จ่ายเข้าช่อง พลิกตัวยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 205.5,
+        "goal": 211.0,
+        "replay": 224.0
+      },
+      "how": "#8 Yotsakon threads it through to #18 Stenio Junior, who turns and drills it in; the flag goes up but VAR shows Daniel Ting's foot playing him on.",
+      "howTh": "#8 ยศกร แทงช่องให้ #18 สเตนิโอ จูเนียร์ พลิกตัวยิงเข้าไป ธงล้ำหน้ายกขึ้นแต่ VAR ชี้ว่าเท้าของแดเนียล ติง ทำให้ไม่ล้ำ"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "away",
+      "scorer": 2,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Set-piece delivery from a team-mate; the taker can't be identified in the clip",
+      "assistNoteTh": "ลูกตั้งเตะจากเพื่อนร่วมทีม ในคลิประบุตัวผู้เปิดไม่ได้",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Free kick into the box, header ahead of the keeper",
+      "patternTh": "ฟรีคิกเข้ากรอบ โหม่งตัดหน้าผู้รักษาประตู",
+      "bodyPart": "head",
+      "clip": {
+        "from": 243.5,
+        "goal": 251.0,
+        "replay": 264.5
+      },
+      "how": "Chonburi's free kick is swung into the box and #2 Enrique Linares gets there before Kampon to head the winner.",
+      "howTh": "ชลบุรีเปิดฟรีคิกเข้ากรอบเขตโทษ #2 เอ็นริเก้ ลินาเรส ถึงบอลก่อนกัมพล โหม่งเป็นประตูชัย"
+    }
+  ]
+}

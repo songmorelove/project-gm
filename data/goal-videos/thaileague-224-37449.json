@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37449,
+  "date": "2026-10-17",
+  "home": "Chonburi FC",
+  "away": "PT Prachuap FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ชลบุรี เอฟซี พบ พีที ประจวบ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=zd231EPRTK4",
+    "youtubeId": "zd231EPRTK4",
+    "viewedAt": "2026-10-29T02:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "home",
+      "scorer": 18,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Header saved; he headed in the rebound",
+      "assistNoteTh": "โหม่งติดเซฟ แล้วโหม่งซ้ำเข้าไปเอง",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Corner, header saved, headed rebound",
+      "patternTh": "เตะมุม โหม่งติดเซฟ โหม่งซ้ำ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 59.0,
+        "goal": 66.5,
+        "replay": 85.0
+      },
+      "how": "#11 Korawich's corner is headed goalwards and saved by Wattanachai, and #18 Stenio Junior heads the rebound in from two or three yards.",
+      "howTh": "#11 กรวิชญ์ เปิดเตะมุม ลูกโหม่งแรกติดเซฟวัฒนชัย #18 สเตนิโอ จูเนียร์ โหม่งซ้ำจากระยะ 2-3 หลาเข้าไป"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "away",
+      "scorer": 3,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The keeper dropped the corner at his feet",
+      "assistNoteTh": "ผู้รักษาประตูรับลูกเตะมุมหลุดมาที่เท้าเขา",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Corner, keeper drops it, close-range finish",
+      "patternTh": "เตะมุม ผู้รักษาประตูรับหลุด ยิงระยะประชิด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 194.5,
+        "goal": 202.5,
+        "replay": 212.0
+      },
+      "how": "#8 Saharat's corner is unchallenged but Kevin Mendoza fumbles it, and #3 Bernardo turns in the loose ball.",
+      "howTh": "#8 สหรัฐ เปิดเตะมุมเข้ามาโดยไม่มีใครรบกวน แต่เควิน เมนโดซา รับบอลหลุด #3 แบร์นาร์โด ยิงบอลที่หลุดออกมาเข้าไป"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 17,
+      "score": "1-2",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "centre",
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, through ball, round the keeper",
+      "patternTh": "สวนกลับ แทงทะลุ หลบผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 240.5,
+        "goal": 249.0,
+        "replay": 252.5
+      },
+      "how": "Prachuap break; #21 Tailson plays #17 Edgar Ortega through, he rounds the keeper and scores. The offside flag goes up but the VAR line shows him level.",
+      "howTh": "ประจวบสวนกลับ #21 ไทล์สัน แทงทะลุให้ #17 เอ็ดการ์ ออร์เตกา หลบผู้รักษาประตูแล้วยิงเข้าไป ธงล้ำหน้ายกแต่ VAR ตีเส้นแล้วไม่ล้ำ"
+    }
+  ]
+}

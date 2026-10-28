@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37452,
+  "date": "2026-10-25",
+  "home": "Uthai Thani FC",
+  "away": "Sukhothai FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ อุทัยธานี เอฟซี พบ สุโขทัย เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27| 25-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=n2BPnzUd-xc",
+    "youtubeId": "n2BPnzUd-xc",
+    "viewedAt": "2026-10-29T03:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g29",
+      "minute": "29",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 94,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": "left",
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Ball stolen, run to the byline, pulled back, finish",
+      "patternTh": "แย่งบอล เลี้ยงถึงเส้นหลัง ดึงกลับ ยิงจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 67.0,
+        "goal": 77.5,
+        "replay": 87.0
+      },
+      "how": "Wattana dawdles on the ball in his own half and is robbed; #94 Jefferson runs out of angle on the left, looks up and pulls it back for #9 Nathan Parafos to finish.",
+      "howTh": "วัฒนาชะล่าใจคุมบอลในแดนตัวเองแล้วโดนแย่ง #94 เจฟเฟอร์สัน เลี้ยงจนไม่มีมุมทางซ้าย มองแล้วดึงบอลกลับให้ #9 นาธาน ปาราฟอส ยิงเข้าไป"
+    },
+    {
+      "id": "g43",
+      "minute": "43",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Loose clearance, shimmy past the defender, cross, finish",
+      "patternTh": "เคลียร์ไม่ขาด หลอกผ่านกองหลัง เปิด จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 97.0,
+        "goal": 106.5,
+        "replay": 122.5
+      },
+      "how": "A poor clearance falls to Roberto, whose cross runs through to #10 Benjamin Davis; he fakes to cross, cuts past Thiti and then crosses for #7 Trent Buhagiar to finish. Davis's fourth assist of the season.",
+      "howTh": "การเคลียร์บอลที่ไม่ดีตกไปหาโรแบร์ตินโญ เปิดเลยไปถึง #10 เบนจามิน เดวิส ที่หลอกเปิดแล้วดึงบอลหลบธิติ ก่อนเปิดให้ #7 เทรนต์ บูฮาเจียร์ จบสกอร์ เป็นแอสซิสต์ที่ 4 ของเดวิสในฤดูกาลนี้"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-2",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Keeper's long ball, headed on, calm finish",
+      "patternTh": "บอลยาวจากผู้รักษาประตู โหม่งเช็ด ยิงนิ่มๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 202.5,
+        "goal": 210.0,
+        "replay": 247.5
+      },
+      "how": "Keeper Kittipun goes long, #9 Nathan Parafos flicks it on with his head and substitute #7 Alberto Gouvea, suddenly clear, slots it past Caique Santos.",
+      "howTh": "ผู้รักษาประตูกิตติพันธ์เปิดบอลยาว #9 นาธาน ปาราฟอส โหม่งเช็ดต่อ ตัวสำรอง #7 อัลแบร์โต กูเวีย หลุดเข้าไปยิงนิ่มๆ ผ่านไคเก้ ซานโตส"
+    }
+  ]
+}
