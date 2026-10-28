@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38625,
+  "date": "2026-10-25",
+  "home": "Samui United",
+  "away": "NAKHONSI UNITED",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ สมุย ยูไนเต็ด พบ นครศรี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม26/27 | 25-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=oiVcDulsIzw",
+    "youtubeId": "oiVcDulsIzw",
+    "viewedAt": "2026-10-29T03:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "away",
+      "scorer": 90,
+      "score": "0-1",
+      "assist": 92,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "One-two on the flank, cross, finish",
+      "patternTh": "ทำชิ่งริมเส้น เปิด จบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 70.0,
+        "goal": 80.0,
+        "replay": 100.0
+      },
+      "how": "#92 Artit plays it back to #2 Kingston, gets it straight back, makes room and crosses for #90 Cristhyan Souza to finish.",
+      "howTh": "#92 อาทิต คืนหลังให้ #2 คิงสตัน ที่เบิ้ลกลับมาให้ อาทิตทำทางแล้วเปิดเข้าไป #90 คริสเตียน ซูซ่า จบเรียบร้อย"
+    }
+  ]
+}

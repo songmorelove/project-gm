@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38366,
+  "date": "2026-10-25",
+  "home": "KASEMBUNDIT UNIVERSITY FC",
+  "away": "AYUTTHAYA PK FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ มหาวิทยาลัยเกษมบัณฑิต เอฟซี พบ อยุธยา พีเค เอฟซี | บีวายดี ดอลฟิน ลีกสาม26/27 | 25-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=msaVcmXdAJI",
+    "youtubeId": "msaVcmXdAJI",
+    "viewedAt": "2026-10-29T02:58+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g4",
+      "minute": "4",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The cross was poorly cleared and the scorer struck the second ball, so there is no assist.",
+      "assistNoteTh": "บอลเปิดถูกสกัดไม่ดีแล้วผู้ทำประตูยิงจังหวะสอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross, poor clearance, right-foot finish",
+      "patternTh": "เปิด สกัดไม่ดี ยิงขวาจังหวะสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 45.0,
+        "goal": 52.0,
+        "replay": 72.0
+      },
+      "how": "Kasem Bundit cross into the box, the clearance is poor and #7 Phithak drives the second ball past #88 Surasak with his right.",
+      "howTh": "เกษมบัณฑิตเปิดเข้ามา กองหลังสกัดไม่ดี จังหวะสอง #7 พิทักษ์ ยิงขวาผ่าน #88 สุรศักดิ์ เข้าไป"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "away",
+      "scorer": 63,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Shoulder into the box, knocked down, penalty",
+      "patternTh": "เบียดเข้ากรอบ โดนกระแทก จุดโทษ",
+      "bodyPart": null,
+      "clip": {
+        "from": 240.0,
+        "goal": 262.0,
+        "replay": 287.0
+      },
+      "how": "#45 Suksan muscles into the box and is knocked over, and #63 Phurewat sends the penalty to his right for Ayutthaya PK's first goal of the season.",
+      "howTh": "#45 สุขสันต์ เบียดเข้ากรอบแล้วโดนกระแทกล้ม #63 ภูรีวัฒน์ ยิงจุดโทษไปทางขวามือตัวเอง เป็นประตูแรกของอยุธยา PK ในฤดูกาลนี้"
+    }
+  ]
+}

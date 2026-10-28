@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38498,
+  "date": "2026-10-25",
+  "home": "SAMUTSONGKHRAM CITY",
+  "away": "VRN MUANGNONT  FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] สมุทรสงคราม ซิตี้ พบ วีอาร์เอ็น เมืองนนท์ เอฟซี | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=G2Gq02KqoU4",
+    "youtubeId": "G2Gq02KqoU4",
+    "viewedAt": "2026-10-29T02:59+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "away",
+      "scorer": 20,
+      "score": "0-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Three-pass break, flick back, first-time volley",
+      "patternTh": "สวนสามจังหวะ ตวัดหลัง วอลเลย์ไม่จับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 53.0,
+        "goal": 65.0,
+        "replay": 90.0
+      },
+      "how": "VRN break in three passes: #22 Chanasorn finds #7 Sosuke Kimura, who hooks it back for #20 Kwame Karikari to volley first time with his left into the corner.",
+      "howTh": "เมืองนนท์สวนกลับสามจังหวะ #22 ชนสรณ์ เปิดถึง #7 โซสุเกะ คิมูระ ตวัดกลับมาให้ #20 ควาเม คาริคาริ ซัดซ้ายไม่ต้องจับเสียบเสางดงาม"
+    },
+    {
+      "id": "g90-5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 40,
+      "score": "1-1",
+      "assist": 67,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Pass inside, dribble, curl into far post",
+      "patternTh": "ไม่โยน ส่งเข้าใน เลี้ยงหลบ ปั่นเสียบเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 216.0,
+        "goal": 230.0,
+        "replay": 250.0
+      },
+      "how": "Substitute #67 Nitithum opts not to cross and feeds fellow substitute #40 Gafar Durosinmi, who dribbles into space and curls a left-footer past #13 Jarudet for a stoppage-time equaliser.",
+      "howTh": "#67 นิติธรรม ตัวสำรองไม่โยนแต่ส่งให้ #40 กาฟาร์ ดูโรซินมี่ ตัวสำรองเลี้ยงหลบหาช่องแล้วปั่นซ้ายเสียบเสาผ่าน #13 จารุเดช ตีเสมอช่วงทดเวลา"
+    }
+  ]
+}

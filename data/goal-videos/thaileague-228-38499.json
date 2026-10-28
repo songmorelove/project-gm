@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38499,
+  "date": "2026-10-25",
+  "home": "Suphanburi FC",
+  "away": "SAMUTSAKHON CITY",
+  "score": "2-2",
+  "video": {
+    "title": "[ไฮไลต์] สุพรรณบุรี เอฟซี พบ สมุทรสาคร ซิตี้ | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=X8gmgeKed40",
+    "youtubeId": "X8gmgeKed40",
+    "viewedAt": "2026-10-29T02:59+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g3",
+      "minute": "3",
+      "team": "away",
+      "scorer": 40,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who lofted the ball forward, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนโยนบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Lofted ball, run past defender, right-foot finish",
+      "patternTh": "โยนโด่ง วิ่งแซง กดขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 44.0,
+        "goal": 52.0,
+        "replay": 72.0
+      },
+      "how": "A ball is lofted forward, #40 Yuto Yoshijima runs in behind #20 Meechok and drives it in with his right in the third minute.",
+      "howTh": "บอลถูกโยนโด่งขึ้นไป #40 ยูโตะ โยชิจิมะ วิ่งแซงหลัง #20 มีโชค แล้วกดขวาตูมเดียวเข้าไปในนาทีที่สาม"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 26,
+      "score": "1-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Corner, header",
+      "patternTh": "เตะมุม โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 176.0,
+        "goal": 182.0,
+        "replay": 200.0
+      },
+      "how": "#10 Keder Cunha delivers a corner into the box and #26 Nanthiphat heads the equaliser.",
+      "howTh": "#10 เคเดอร์ คุนญ่า เปิดเตะมุมเข้ามาในกรอบ #26 นันทิพัฒน์ โหม่งตีเสมอ"
+    },
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Curling cross, unmarked finish",
+      "patternTh": "ปั่นขวาโค้ง แปโล่ง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 200.0,
+        "goal": 206.0,
+        "replay": 235.0
+      },
+      "how": "#10 Keder Cunha curls in a right-footed cross that almost bounces in, and #9 Mohammad Osanikord, unmarked, sweeps it home.",
+      "howTh": "#10 เคเดอร์ คุนญ่า ปั่นขวาโค้งๆเข้ามาเกือบกระเด้งเข้าเอง #9 โมฮัมหมัด โอซานิกอร์ด แปขวาเข้าไปโล่งๆ"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "away",
+      "scorer": 13,
+      "score": "2-2",
+      "assist": 3,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross through a crowded box, right-foot finish",
+      "patternTh": "เปิด บอลผ่านกรอบ กดขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 244.0,
+        "goal": 258.0,
+        "replay": 287.0
+      },
+      "how": "#3 Sirapop crosses into a crowded Suphanburi box and the ball runs through to substitute #13 Wuttichat, who equalises with his right in stoppage time.",
+      "howTh": "#3 สิรภพ เปิดเข้ามาในกรอบที่มีผู้เล่นสุพรรณเต็ม บอลไหลไปเข้าขวาของ #13 วุฒิชาติ ตัวสำรองกดตีเสมอช่วงทดเวลา"
+    }
+  ]
+}

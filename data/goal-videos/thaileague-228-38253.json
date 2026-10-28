@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38253,
+  "date": "2026-10-25",
+  "home": "MARINES FC",
+  "away": "FLEET UNITED",
+  "score": "2-2",
+  "video": {
+    "title": "[ไฮไลต์] นาวิกโยธิน เอฟซี พบ สโมสรฟุตบอลกองเรือรบ | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=7IuDvVgJ984",
+    "youtubeId": "7IuDvVgJ984",
+    "viewedAt": "2026-10-29T02:58+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g19",
+      "minute": "19",
+      "team": "home",
+      "scorer": 18,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "A team-mate let the ball run through to the scorer, so there is no assist.",
+      "assistNoteTh": "เพื่อนร่วมทีมปล่อยบอลผ่านไปให้ผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Dummy, shot",
+      "patternTh": "ปล่อยผ่าน ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 36.0,
+        "goal": 41.0,
+        "replay": 66.0
+      },
+      "how": "#44 Nuttawut leaves the ball and #18 Chonlapat, a former Fleet academy player, fires in and declines to celebrate.",
+      "howTh": "#44 ณัฐวุฒิ ไม่ยิงปล่อยผ่าน #18 ชลพัฒน์ อดีตเยาวชนกองเรือรบยิงเข้าไปและไม่ดีใจ"
+    },
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "away",
+      "scorer": 34,
+      "score": "1-1",
+      "assist": 29,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Switch, control, deep cross to far post, finish",
+      "patternTh": "เปลี่ยนแกน เอาบอลลง โยนลึกเสาสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 68.0,
+        "goal": 76.0,
+        "replay": 110.0
+      },
+      "how": "#10 Sumet switches play, #29 Narakorn brings it down and floats a left-footed cross deep to the far post for #34 Somsak to equalise.",
+      "howTh": "#10 สุเมธ เปลี่ยนแกน #29 นรากร เอาบอลลงดีแล้วโยนซ้ายลึกไปเสาสอง #34 สมศักดิ์ ทำประตูตีเสมอ"
+    },
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "home",
+      "scorer": 15,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Corner, header, keeper fumbles, follow-up",
+      "patternTh": "เตะมุม โหม่ง ประตูรับไม่อยู่ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 135.0,
+        "goal": 143.0,
+        "replay": 165.0
+      },
+      "how": "#9 Nattakarn's corner is headed down, #1 Nawi can't hold it and #15 Sornchai follows up to fire past him.",
+      "howTh": "#9 ณัฐกานต์ เปิดเตะมุม ได้โหม่งบอลตกพื้น #1 นาวี รับไม่อยู่ #15 ศรชัย ตามซ้ำยิงสวนตัวเข้าไป"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "away",
+      "scorer": 34,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "Penalty in the clip (the official report lists it as an ordinary goal), so there is no assist.",
+      "assistNoteTh": "ในคลิปเป็นลูกจุดโทษ (รายงานทางการบันทึกเป็นประตูปกติ) จึงไม่มีผู้จ่าย",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 194.0,
+        "goal": 215.0,
+        "replay": 250.0
+      },
+      "how": "Substitute #9 Thanawat is brought down in the box and #34 Somsak converts the penalty, #20 Wutthipong diving the right way and almost keeping it out.",
+      "howTh": "#9 ธนวัตน์ ตัวสำรองโดนเกี่ยวในกรอบ #34 สมศักดิ์ ยิงจุดโทษตีเสมอ #20 วุฒิพงษ์ พุ่งถูกทางเกือบปัดได้"
+    }
+  ]
+}

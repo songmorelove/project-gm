@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38626,
+  "date": "2026-10-25",
+  "home": "FC YALA",
+  "away": "CHUMPHON UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ เอฟซี ยะลา พบ ชุมพร ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม26/27 | 25-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Gma9GiF3wFQ",
+    "youtubeId": "Gma9GiF3wFQ",
+    "viewedAt": "2026-10-29T03:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g7",
+      "minute": "7",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The scorer beat his man with pace and shot himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูใช้ความเร็วแซงกองหลังแล้วยิงเอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Pace down the left, past defender, shot inside the post",
+      "patternTh": "ใช้ความเร็วซ้าย แซงกองหลัง ยิงเสียบเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 70.0,
+        "goal": 80.0,
+        "replay": 105.0
+      },
+      "how": "#9 Taylon Marcolino uses his pace down the left to get past #23 Wuttipan and drills a left-footer in off the inside of the post.",
+      "howTh": "#9 เทย์ลอน มาร์โคลิโน่ ใช้ความเร็วทางซ้ายแซง #23 วุฒิพันธ์ แล้วยิงซ้ายอัดเสียบเสาเข้าไปอย่างสวยงาม"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": 70,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Cross, unmarked darting header",
+      "patternTh": "เปิด โฉบโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 183.0,
+        "goal": 198.0,
+        "replay": 222.0
+      },
+      "how": "#70 Anon crosses and #9 Taylon Marcolino, completely unmarked, darts in to head his second.",
+      "howTh": "#70 อานนท์ เปิดเข้ามา #9 เทย์ลอน มาร์โคลิโน่ ที่ไม่มีใครประกบโฉบโหม่งเข้าไปง่ายๆเป็นลูกที่สอง"
+    },
+    {
+      "id": "g79",
+      "minute": "79",
+      "team": "away",
+      "scorer": 7,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Penalty in the clip (the official report lists it as an ordinary goal), so there is no assist.",
+      "assistNoteTh": "ในคลิปเป็นลูกจุดโทษ (รายงานทางการบันทึกเป็นประตูปกติ) จึงไม่มีผู้จ่าย",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 230.0,
+        "goal": 262.0,
+        "replay": 275.0
+      },
+      "how": "A ball into the box strikes a Yala arm and #7 Thirawat sends #31 Suthipong the wrong way from the spot.",
+      "howTh": "บอลเปิดเข้ามาไปโดนแขนผู้เล่นยะลา #7 ถิรวัฒน์ ยิงจุดโทษ #31 สุธิพงศ์ พุ่งไปคนละทาง"
+    }
+  ]
+}
