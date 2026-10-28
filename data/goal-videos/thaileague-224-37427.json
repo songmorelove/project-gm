@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37427,
+  "date": "2026-09-11",
+  "home": "Buriram United",
+  "away": "Singha Chiangrai United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ บุรีรัมย์ ยูไนเต็ด พบ สิงห์ เชียงราย ยูไนเต็ด |บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27|11-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=KQqxzIyrWJg",
+    "youtubeId": "KQqxzIyrWJg",
+    "viewedAt": "2026-10-28T22:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": 55,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball won after a slip, pass, finish",
+      "patternTh": "คู่แข่งลื่นเสียบอล จ่ายให้ ยิงจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 46.5,
+        "goal": 58.0,
+        "replay": 70.5
+      },
+      "how": "Settasit loses his footing against #55 Theerathon, who comes away with the ball and plays in #7 Guilherme Bissoli, onside, to fire Buriram ahead.",
+      "howTh": "เศรษฐสิทธิ์ลื่นล้มเองขณะดวลกับ #55 ธีราทร ที่ได้บอลแล้วจ่ายให้ #7 กีแยร์เม บิสโซลี ซึ่งไม่ล้ำหน้า ยิงให้บุรีรัมย์ขึ้นนำ"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Shot hit the bar; he scored the rebound",
+      "assistNoteTh": "ลูกยิงชนคาน เขาซ้ำเข้าไป",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Goal-line save, shot off the bar, rebound",
+      "patternTh": "เซฟหน้าเส้น ยิงชนคาน ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 134.0,
+        "goal": 153.0,
+        "replay": 158.0
+      },
+      "how": "Etheridge saves twice, once with his foot on the line, then a Chiangrai shot comes back off the bar and #11 Robson Junior follows up to equalise.",
+      "howTh": "เอเธอริดจ์เซฟได้สองครั้ง ครั้งหนึ่งใช้เท้าเซฟหน้าเส้น แล้วลูกยิงของเชียงรายชนคานกระดอนออกมา #11 ร็อบสัน จูเนียร์ ตามซ้ำตีเสมอ"
+    }
+  ]
+}

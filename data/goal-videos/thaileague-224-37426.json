@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37426,
+  "date": "2026-09-11",
+  "home": "Port FC",
+  "away": "LAMPHUN WARRIORS",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ การท่าเรือ เอฟซี พบ ลำพูน วอริเออร์ | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 11-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=NlkZzKbjvbM",
+    "youtubeId": "NlkZzKbjvbM",
+    "viewedAt": "2026-10-28T22:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a push at a cross, right foot",
+      "patternTh": "จุดโทษจากการผลักตอนลูกเปิด ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 87.0,
+        "goal": 93.0,
+        "replay": 97.0
+      },
+      "how": "A Port cross is contested in the box and Athit Berg goes down after a push as he jumps; #7 Issam Sabhi stutters, strikes it with his right and it squeezes under Nont's arm.",
+      "howTh": "ลูกเปิดของการท่าเรือ จังหวะขึ้นโหม่งในกรอบเขตโทษ อาทิตย์ เบิร์ก ล้มลงหลังโดนผลัก #7 อิสซาม ซับฮี ซอยเท้าแล้วยิงด้วยเท้าขวา บอลลอดแขนนนท์เข้าไป"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "away",
+      "scorer": 28,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Beat his man and scored himself",
+      "assistNoteTh": "เลี้ยงหลอกคู่แข่งแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Feint past the defender, shot",
+      "patternTh": "หลอกผ่านกองหลัง ยิงเอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 194.5,
+        "goal": 201.5,
+        "replay": 210.0
+      },
+      "how": "#28 Rodrigo Maranhao sells his marker a dummy, gets away and shoots himself to level it; his second goal in two games.",
+      "howTh": "#28 โรดริโก มารันเยา หลอกตัวประกบหลุดไปแล้วยิงเองตีเสมอ เป็นประตูในสองเกมติดต่อกัน"
+    },
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "home",
+      "scorer": 14,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Pull-back from a team-mate; the passer can't be identified in the clip",
+      "assistNoteTh": "บอลไหลย้อนจากเพื่อนร่วมทีม ในคลิประบุตัวผู้จ่ายไม่ได้",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": "left",
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Diagonal long ball, pull-back, left-foot finish",
+      "patternTh": "บอลยาวเปลี่ยนฝั่ง ดึงกลับ ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 220.5,
+        "goal": 230.0,
+        "replay": 232.0
+      },
+      "how": "Port switch it with a long ball from right to left; the receiver looks up and pulls it back for substitute #14 Teerasak, who sweeps it in with his left.",
+      "howTh": "การท่าเรือเปิดบอลยาวเปลี่ยนฝั่งจากขวาไปซ้าย ผู้รับบอลมองหาเพื่อนแล้วดึงกลับให้ตัวสำรอง #14 ธีรศักดิ์ แปะด้วยเท้าซ้ายสวนเข้าไป"
+    }
+  ]
+}
