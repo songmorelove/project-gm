@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38351,
+  "date": "2026-10-03",
+  "home": "PRIME BANGKOK",
+  "away": "LOPBURI POMA FC",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] พราม แบงค็อก พบ ลพบุรี โพม่า เอฟซี | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=wLB_wp3U_dU",
+    "youtubeId": "wLB_wp3U_dU",
+    "viewedAt": "2026-10-28T23:24+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Set up, lifted finish",
+      "patternTh": "ตั้งให้ ยกข้ามหัว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 56.1,
+        "goal": 63.9,
+        "replay": 76.4
+      },
+      "how": "#17 Noppakhun sets the ball up for #8 Chawanwit, who only has to lift it over the keeper.",
+      "howTh": "#17 นพคุณ ตั้งป้อมให้เพื่อนง่ายๆ #8 ชวัลวิทย์ แค่ยกข้ามหัวผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 8,
+      "score": "2-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball out left, left-footed finish",
+      "patternTh": "ออกซ้าย ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183.6,
+        "goal": 191.3,
+        "replay": 199.5
+      },
+      "how": "#17 Noppakhun goes down the left and finds #8 Chawanwit, who scores his second with his left foot.",
+      "howTh": "#17 นพคุณ ออกซ้ายแล้วให้ #8 ชวัลวิทย์ ยิงด้วยซ้ายเป็นประตูที่สองของเขา"
+    }
+  ]
+}

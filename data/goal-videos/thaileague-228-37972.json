@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37972,
+  "date": "2026-10-04",
+  "home": "KHELANG UNITED",
+  "away": "KAMPHAENGPHET FC",
+  "score": "1-3",
+  "video": {
+    "title": "ไฮไลต์ เขลางค์ ยูไนเต็ด พบ กำแพงเพชร เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 4-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=f3CAt13HF8s",
+    "youtubeId": "f3CAt13HF8s",
+    "viewedAt": "2026-10-28T23:26+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g11",
+      "minute": "11",
+      "team": "away",
+      "scorer": 15,
+      "score": "0-1",
+      "assist": 23,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Cut inside, ball in behind, poked between the keeper's legs",
+      "patternTh": "ล็อกเข้ากลาง แทงลึก จิ้มลอดขา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 39.4,
+        "goal": 48.8,
+        "replay": 59.0
+      },
+      "how": "#15 Natthawut cuts inside and plays it back to #23 Yuta Yamaguchi, whose ball in behind sends him through to poke it between the keeper's legs.",
+      "howTh": "#15 ณัฐวุฒิ ล็อกเข้ากลางแล้วจ่ายย้อนให้ #23 ยูตะ ยามากูจิ แทงลึกกลับมา ณัฐวุฒิจิ้มลอดหว่างขาผู้รักษาประตู"
+    },
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "away",
+      "scorer": 23,
+      "score": "0-2",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Look up, low ball across, left-footed finish",
+      "patternTh": "มองในกรอบ เปิดเรียด ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 118.4,
+        "goal": 125.4,
+        "replay": 140.7
+      },
+      "how": "#33 Khwanchai looks up and rolls a low ball across from near the six-yard box for #23 Yuta Yamaguchi to finish with his left.",
+      "howTh": "#33 ขวัญชัย มองในกรอบแล้วเปิดเรียดจากหน้ากรอบหกหลา #23 ยูตะ ยามากูจิ ยิงด้วยซ้ายเข้าไป"
+    },
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "home",
+      "scorer": 70,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 147.2,
+        "goal": 177.6,
+        "replay": 186.3
+      },
+      "how": "A ball over the top leads to a penalty and #70 Yuri Roque sends #18 Jirasak the wrong way with his left.",
+      "howTh": "บอลหยอดเข้ากรอบนำไปสู่จุดโทษ #70 ยูริ โรเก วิ่งมายิงซ้ายหลอก #18 จิรศักดิ์ ไปผิดทาง"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-3",
+      "assist": null,
+      "assistNote": "The ball was headed on or deflected before the goal; the last touch can't be pinned to one team-mate.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Cross, header out, first-time shot from outside the box",
+      "patternTh": "เปิด โหม่งออก ยิงสวนนอกกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 207.1,
+        "goal": 217.5,
+        "replay": 222.9
+      },
+      "how": "#33 Khwanchai's cross is headed out and substitute #9 Poommipat hits it first time from outside the box.",
+      "howTh": "#33 ขวัญชัย เปิดเข้ากลาง บอลถูกโหม่งออกมา #9 ภูมิพัฒน์ ตัวสำรองยิงสวนจากนอกกรอบเขตโทษ"
+    }
+  ]
+}

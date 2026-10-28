@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38485,
+  "date": "2026-10-03",
+  "home": "PHETCHABURI PBRU FC",
+  "away": "ASSUMPTION UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "[ไฮไลต์] เพชรบุรี พีบีอาร์ยู เอฟซี พบ อัสสัมชัญ ยูไนเต็ด | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=XZ-dobSN17w",
+    "youtubeId": "XZ-dobSN17w",
+    "viewedAt": "2026-10-28T23:24+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "away",
+      "scorer": 17,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The scorer intercepted a misplaced pass, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูตัดบอลจากการจ่ายพลาดของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Misplaced pass, run through the middle, shot past the keeper",
+      "patternTh": "คู่แข่งจ่ายพลาด ลากติดเครื่องผ่านกลาง ยิงสวนผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 66.9,
+        "goal": 69.6,
+        "replay": 76.5
+      },
+      "how": "#15 Passakorn's pass goes astray, #17 Phongpech carries it through the middle and shoots past the keeper.",
+      "howTh": "#15 พาสกร จ่ายพลาด #17 พงศ์เพชร ลากติดเครื่องแหวกตรงกลางแล้วยิงสวนผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 70,
+      "score": "1-1",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Curled ball to the front of goal, header ahead of the keeper",
+      "patternTh": "เปิดโค้งหน้าประตู โฉบโหม่งตัดหน้าผู้รักษาประตู",
+      "bodyPart": "head",
+      "clip": {
+        "from": 98.1,
+        "goal": 110.2,
+        "replay": 117.9
+      },
+      "how": "#33 Aekkaphod curls the ball in front of goal and #70 Nithikrai darts in to head it before #38 Narathorn can punch.",
+      "howTh": "#33 เอกพจน์ เปิดโค้งมาหน้าประตู #70 นิธิไกร โฉบโหม่งตัดหน้า #38 นราธร ที่ตั้งมือรอชก"
+    },
+    {
+      "id": "g45-1",
+      "minute": "45+1",
+      "team": "away",
+      "scorer": 90,
+      "score": "1-2",
+      "assist": 99,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Combination, ball out right, cross, free header",
+      "patternTh": "เล่นใกล้ๆ หยอดออกขวา เปิด โขกโล่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 139.1,
+        "goal": 148.0,
+        "replay": 160.7
+      },
+      "how": "#8 Teerasil combines and slips it out to #99 Pitchayut on the right, whose cross finds #90 Arizio Badjana for a free header.",
+      "howTh": "#8 ธีรศิลป์ เล่นใกล้ๆ แล้วหยอดออกขวาให้ #99 พิชญุตม์ เปิดเข้ามา #90 อาริซิโอ บัดจานา โขกโล่งๆ"
+    }
+  ]
+}

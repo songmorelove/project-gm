@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38483,
+  "date": "2026-10-03",
+  "home": "ROYAL THAI ARMY FC",
+  "away": "RAJPRACHA",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ ทหารบก เอฟซี พบ สโมสรฟุตบอลราชประชา | บีวายดี ดอลฟิน ลีกสาม 26/27 | 3-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Flyo8oKz2IY",
+    "youtubeId": "Flyo8oKz2IY",
+    "viewedAt": "2026-10-28T23:24+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Long ball, one-on-one, unselfish square to the far post, tap-in",
+      "patternTh": "บอลยาว หลุดเดี่ยว ปาดเสาไกล แทปอิน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 107.0,
+        "goal": 115.1,
+        "replay": 125.3
+      },
+      "how": "A long ball sends #11 Prakiattichai through one-on-one; instead of shooting he squares it to the far post for #7 Atikan to score.",
+      "howTh": "บอลยาวทำให้ #11 ประเกียรติชัย หลุดเดี่ยว เลือกปาดไปเสาไกลแทนการยิงเอง #7 อติกันต์ ยิงเข้าไป"
+    }
+  ]
+}

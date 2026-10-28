@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38614,
+  "date": "2026-10-03",
+  "home": "RANONG PJ UNITED",
+  "away": "NAKHONSI UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] ระนอง พีเจ ยูไนเต็ด พบ นครศรี ยูไนเต็ด | ไทยลีก 3 ภาคใต้",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=mXm-iVpmhAY",
+    "youtubeId": "mXm-iVpmhAY",
+    "viewedAt": "2026-10-28T23:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "away",
+      "scorer": 92,
+      "score": "0-1",
+      "assist": 66,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Counter, cross to the far post, close-range header",
+      "patternTh": "สวนกลับ ยกเสาสอง โหม่งจ่อ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 185.8,
+        "goal": 195.6,
+        "replay": 203.0
+      },
+      "how": "Nakhonsi break; #90 Cristhyan Souza returns it to substitute #66 Sanan, whose cross to the far post is headed in from close range by #92 Artit.",
+      "howTh": "นครศรีสวนกลับ #90 คริสเตียน โซซา คืนบอลให้ #66 สนั่น ตัวสำรอง ยกไปเสาสอง #92 อาทิต วิ่งมาโหม่งจ่อเข้าประตู"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "home",
+      "scorer": 66,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a defender's headed clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการโหม่งสกัดของกองหลัง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross, headed clearance, chest down, left-footed volley",
+      "patternTh": "เปิด โหม่งสกัด พักอก ซัดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 238.6,
+        "goal": 245.4,
+        "replay": 254.5
+      },
+      "how": "#9 Shunto Watanabe crosses with his left, #6 Kanok heads it out only as far as #66 Tanapon, who chests it down and volleys in with his left.",
+      "howTh": "#9 ชุนโตะ วาตานาเบะ ยกด้วยซ้าย #6 กนก โหม่งสกัดไม่ไปไหน #66 ธนพนธ์ พักด้วยอกแล้วซัดซ้ายเข้าไป"
+    }
+  ]
+}

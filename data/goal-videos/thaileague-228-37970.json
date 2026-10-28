@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37970,
+  "date": "2026-10-04",
+  "home": "PAKNAMPHO FC",
+  "away": "CHIANGRAI  TSC  FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ปากน้ำโพ เอฟซี พบ เชียงราย ทีเอสซี เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 4-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=FeVOAuGN9nQ",
+    "youtubeId": "FeVOAuGN9nQ",
+    "viewedAt": "2026-10-28T23:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "away",
+      "scorer": 55,
+      "score": "0-1",
+      "assist": 41,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Curled cross, free header",
+      "patternTh": "เปิดโค้ง โหม่งโล่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 124.8,
+        "goal": 133.1,
+        "replay": 139.0
+      },
+      "how": "#41 Thanawat curls a cross into a crowded box and #55 Nirun, free of his marker, heads in from six yards.",
+      "howTh": "#41 ธนวัฒน์ เปิดโค้งเข้ากรอบที่มีผู้เล่นห้าคน #55 นิรันดร์ หลุดตัวประกบโหม่งโล่งๆ หน้ากรอบหกหลา"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "away",
+      "scorer": 15,
+      "score": "0-2",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Overlap, cross, near-post finish ahead of the defender",
+      "patternTh": "เติมซ้อน เปิด ตัดหน้ากองหลังยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 159.2,
+        "goal": 164.6,
+        "replay": 171.2
+      },
+      "how": "#17 Arucha overlaps and crosses; substitute #15 Panthakorn nips in front of #7 Phonchai and scores with his left from six yards.",
+      "howTh": "#17 อรุชา เติมซ้อนขึ้นมาเปิด #15 พันธกร ตัวสำรองแทรกตัดหน้า #7 พลชัย ยิงซ้ายหน้ากรอบหกหลา"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "home",
+      "scorer": 27,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The ball was headed on or deflected before the goal; the last touch can't be pinned to one team-mate.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross to the far post, headed back, cut onto the right, low drive",
+      "patternTh": "เปิดเสาสอง โหม่งเสริม จับเข้าขวา ยิงเรียด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 185.5,
+        "goal": 191.9,
+        "replay": 202.4
+      },
+      "how": "Substitute #47 Phanuwat crosses to the far post, the ball is headed back and substitute #27 Aphinan cuts onto his right and drills it in low.",
+      "howTh": "#47 ภานุวัฒน์ ตัวสำรองเปิดไปเสาสอง บอลถูกโหม่งเสริมกลับมา #27 อภินันท์ ตัวสำรองจับเข้าขวาแล้วยิงเรียดเข้าไป"
+    }
+  ]
+}

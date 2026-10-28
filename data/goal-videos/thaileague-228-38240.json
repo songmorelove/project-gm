@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38240,
+  "date": "2026-10-03",
+  "home": "BFB PATTAYA CITY",
+  "away": "BANBUENG FOOTBALL CLUB",
+  "score": "2-0",
+  "video": {
+    "title": "บีเอฟบี พัทยา ซิตี้ พบ บ้านบึง เอฟซี",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=HJviZWsdJX8",
+    "youtubeId": "HJviZWsdJX8",
+    "viewedAt": "2026-10-28T23:23+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "home",
+      "scorer": 28,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cross blocked, second ball, deflected left-footer",
+      "patternTh": "เปิดติดบล็อก บอลแถวสอง กดซ้ายแฉลบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 94.5,
+        "goal": 102.9,
+        "replay": 107.5
+      },
+      "how": "#10 Abdul Ayeh's cross is blocked by #44 Chalermpong, the ball drops to #28 Chonnakarn and his left-footed shot deflects past #90 Tissanu.",
+      "howTh": "#10 อับดุล อาเย่ เปิดติด #44 เฉลิมพงษ์ บอลตกมาแถวสองถึง #28 ชนกานต์ กดซ้ายแฉลบผ่าน #90 ธฤษณุ"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball forward, time and space, shot into the corner",
+      "patternTh": "ส่งบอลขึ้นหน้า มีพื้นที่ ยิงมุมดิก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 210.2,
+        "goal": 218.0,
+        "replay": 226.1
+      },
+      "how": "Substitute #14 Phornsak sends the ball on to #10 Abdul Ayeh, who has time and space to set himself and fire into the corner.",
+      "howTh": "#14 พรศักดิ์ ตัวสำรองส่งบอลให้ #10 อับดุล อาเย่ มีพื้นที่มีเวลาตั้งป้อมแล้วยิงมุมดิก"
+    }
+  ]
+}
