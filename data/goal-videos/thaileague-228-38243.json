@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38243,
+  "date": "2026-10-10",
+  "home": "BANBUENG FOOTBALL CLUB",
+  "away": "MNK SC",
+  "score": "3-1",
+  "video": {
+    "title": "[ไฮไลต์] บ้านบึง เอฟซี พบ เอ็มเอ็นเค เอสซี | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=iknxS9oL7PQ",
+    "youtubeId": "iknxS9oL7PQ",
+    "viewedAt": "2026-10-28T23:37+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "home",
+      "scorer": 94,
+      "score": "1-0",
+      "assist": 5,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball back into the box, headed down, thigh control, right-footed finish",
+      "patternTh": "เปิดกลับเข้ากรอบ โหม่งตั้ง พักหน้าขา แปขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 169.0,
+        "goal": 184.0,
+        "replay": 191.4
+      },
+      "how": "#10 Kroekrit sends it back into the box, #5 Seong Mingyu heads it down and substitute #94 Wanlop controls on his thigh and slots in with his right.",
+      "howTh": "#10 เกริกฤทธิ์ เปิดกลับเข้ากรอบ #5 ซอง มินกยู โหม่งตั้ง #94 วรรณลภย์ ตัวสำรองพักด้วยหน้าขาแล้วแปขวาเข้าไป"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "home",
+      "scorer": 44,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The delivery came from a player the commentary names in a way that doesn't match the line-up, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายเรียกชื่อคนเปิดบอลไม่ตรงกับรายชื่อผู้เล่น จึงไม่ระบุผู้จ่าย",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Set piece to the near post, keeper misses it, volley",
+      "patternTh": "ลูกนิ่งเสาแรก ผู้รักษาประตูออกไม่เจอบอล ซัดเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 206.6,
+        "goal": 212.0,
+        "replay": 223.1
+      },
+      "how": "A set piece is curled to the near post, the keeper comes and misses it and #44 Chalermpong, arriving ahead of the defence, smashes it in.",
+      "howTh": "ลูกนิ่งเปิดโค้งมาเสาแรก ผู้รักษาประตูออกไม่เจอบอล #44 เฉลิมพงษ์ โฉบมาถึงก่อนแนวรับแล้วซัดเข้าไป"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "away",
+      "scorer": 20,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick into the corner",
+      "patternTh": "ฟรีคิกโดยตรงเข้ามุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 236.7,
+        "goal": 242.4,
+        "replay": 248.8
+      },
+      "how": "#20 Thitiwut curls a right-footed free kick into the keeper's left-hand corner, through a gap as the wall leans away.",
+      "howTh": "#20 ธิติวุฒิ ยิงฟรีคิกด้วยขวาเข้ามุมซ้ายมือของตัวเอง ผ่านช่องที่กำแพงเอี้ยวตัวหลบ"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "home",
+      "scorer": 4,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "The ball came to the scorer from a clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการเคลียร์ของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Clearance, chest down, let it bounce, right-footed strike",
+      "patternTh": "บอลเคลียร์ออกมา พักอก ปล่อยตก ซัดขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 261.4,
+        "goal": 271.8,
+        "replay": 277.8
+      },
+      "how": "A free kick is cleared out to #4 Kaiyawut, who chests it down, lets it bounce once and drives a right-footed shot in off the post.",
+      "howTh": "บอลถูกเขี่ยทิ้งออกมาแถวสองถึง #4 ไกรยวุฒิ พักอกลงสวยปล่อยบอลตกทีนึงแล้วซัดขวาเบียดเสาเข้าไป"
+    }
+  ]
+}

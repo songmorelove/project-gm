@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38113,
+  "date": "2026-10-10",
+  "home": "PITCHAYA BUNDIT COLLEGE",
+  "away": "UDON BANJAN UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "[ไฮไลต์] วิทยาลัยพิชญบัณฑิต พบ อุดร-บ้านจั่น ยูไนเต็ด | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WvseBa0f4Cc",
+    "youtubeId": "WvseBa0f4Cc",
+    "viewedAt": "2026-10-28T23:36+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g11",
+      "minute": "11",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": 27,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Short back pass intercepted, ball across, follow-up",
+      "patternTh": "คืนหลังสั้น ตัดบอลได้ ปาดเข้าไป ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 64.6,
+        "goal": 73.5,
+        "replay": 85.5
+      },
+      "how": "#17 Worawat's back pass is under-hit, #27 James nips in and drives it across and #11 Kittikawin arrives to finish at the second attempt.",
+      "howTh": "#17 วรวรรธน์ คืนหลังน้ำหนักขาด #27 เจมส์ ตัดบอลได้แล้วปาดเข้าไป #11 กิตติกวิน วิ่งมาซ้ำเข้าประตู"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "away",
+      "scorer": 8,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Ball into the middle, shot blocked, close-range finish",
+      "patternTh": "ปาดเข้ากลาง ยิงติด ยัดจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 188.0,
+        "goal": 197.0,
+        "replay": 203.6
+      },
+      "how": "#7 Lursan slides it into the middle, substitute #20 Pornsawan's effort is blocked and #8 Nontawat smashes in the loose ball from close range.",
+      "howTh": "#7 เลอสันต์ ปาดเข้ากลาง #20 พรสวรรค์ ตัวสำรองยิงติด บอลมาเข้าทาง #8 นนธวัช ซัดจ่อเข้าไป"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "away",
+      "scorer": 52,
+      "score": "1-2",
+      "assist": 20,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Break, ball to the second line, diving shot",
+      "patternTh": "หลุดไป หยอดแถวสอง ล้มตัวยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 218.0,
+        "goal": 222.6,
+        "replay": 233.9
+      },
+      "how": "Substitute #20 Pornsawan gets away and picks out #52 Thammayut arriving late, who throws himself at it to fire in the winner.",
+      "howTh": "#20 พรสวรรค์ ตัวสำรองหลุดไปแล้วหยอดเข้าแถวสอง #52 ธรรมยุทธ ล้มตัวยิงตรงกรอบเป็นประตูชัย"
+    }
+  ]
+}

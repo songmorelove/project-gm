@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37980,
+  "date": "2026-10-10",
+  "home": "Chiangmai FC",
+  "away": "NORTHERN NAKHONMAESOT UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] เชียงใหม่ เอฟซี พบ นอร์ทเทิร์น นครแม่สอด ยูไนเต็ด | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=5j1SxdrLucg",
+    "youtubeId": "5j1SxdrLucg",
+    "viewedAt": "2026-10-28T23:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Cross, lay-back, first-time shot to the far post",
+      "patternTh": "เปิด คืนให้ ยิงไม่จับเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 75.6,
+        "goal": 84.6,
+        "replay": 94.9
+      },
+      "how": "#14 Nattawat feeds #15 Sutthiphat, his cross is laid back by #77 Sattrawut and #10 Boonkerd hits it first time into the far corner.",
+      "howTh": "#14 ณัฐวัฒน์ ออกให้ #15 สุทธิภัทร เปิดเข้ามา #77 ศาสตราวุธ คืนให้ #10 บุญเกิด ยิงไม่จับเสียบเสาไกล"
+    },
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "home",
+      "scorer": 23,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "A team-mate's shot deflected in off the scorer, so there is no assist.",
+      "assistNoteTh": "ลูกยิงของเพื่อนแฉลบโดนผู้ทำประตูเข้าไป จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Curled cross, scuffed header, follow-up deflected in",
+      "patternTh": "เปิดโค้ง โหม่งไม่ถนัด ยิงซ้ำแฉลบเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 165.2,
+        "goal": 171.4,
+        "replay": 176.1
+      },
+      "how": "A curled cross is headed awkwardly, substitute #47 Phakphum's follow-up is mis-hit and it deflects in off #23 Alisson Silva.",
+      "howTh": "บอลเปิดโค้งเข้ามา โหม่งไม่ถนัด #47 ภาคภูมิ ตัวสำรองยิงซ้ำผิดเหลี่ยม บอลแฉลบโดน #23 อลิสสัน ซิลวา เข้าประตู"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "home",
+      "scorer": 22,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 200.4,
+        "goal": 229.2,
+        "replay": 232.6
+      },
+      "how": "#18 Siriphop rushes out and catches substitute #22 Thongchai, who gets up to slot the penalty into the corner.",
+      "howTh": "#18 ศิริภพ ออกมาปะทะ #22 ทองชัย ตัวสำรอง ได้จุดโทษ ทองชัยแปนิ่มๆ เสียบมุมเข้าไปเอง"
+    }
+  ]
+}

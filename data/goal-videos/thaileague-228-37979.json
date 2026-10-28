@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37979,
+  "date": "2026-10-10",
+  "home": "KAMPHAENGPHET FC",
+  "away": "PAKNAMPHO FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ กำแพงเพชร เอฟซี พบ ปากน้ำโพ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 10-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=hrw9AwRXCNs",
+    "youtubeId": "hrw9AwRXCNs",
+    "viewedAt": "2026-10-28T23:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g29",
+      "minute": "29",
+      "team": "home",
+      "scorer": 23,
+      "score": "1-0",
+      "assist": 49,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross to the penalty spot, side-footed finish",
+      "patternTh": "เปิดจุดนัดพบ แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 62.6,
+        "goal": 69.5,
+        "replay": 81.4
+      },
+      "how": "#49 Ratchanon crosses to the penalty spot and #23 Yuta Yamaguchi side-foots it in.",
+      "howTh": "#49 รัชชานนท์ เปิดเข้าไปที่จุดนัดพบ #23 ยูตะ ยามากูจิ ยืนแปเข้าประตู"
+    },
+    {
+      "id": "g79",
+      "minute": "79",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Turn away, ball out right, cross, tap-in",
+      "patternTh": "คล้องหนี ออกขวา ครอส แทปอิน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 167.1,
+        "goal": 175.9,
+        "replay": 190.8
+      },
+      "how": "Substitute #10 Starnews turns away and finds #22 Pongsakorn on the right, whose cross is tapped in first time by substitute #11 Permyot.",
+      "howTh": "#10 สตาร์นิวส์ ตัวสำรองคล้องหนีแล้วให้ #22 พงศกร ทางขวา ครอสเข้ากรอบ #11 เพิ่มยศ ตัวสำรองแทปอินจังหวะเดียว"
+    }
+  ]
+}

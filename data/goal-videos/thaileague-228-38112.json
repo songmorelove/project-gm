@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38112,
+  "date": "2026-10-10",
+  "home": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "away": "ROI-ET PB UNITED",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่นมอดินแดง ฟุตบอลคลับ พบ ร้อยเอ็ด พีบี ยูไนเต็ด |บีวายดี ดอลฟิน ลีกสาม 26/27 |10-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=jzu8LNPZmDs",
+    "youtubeId": "jzu8LNPZmDs",
+    "viewedAt": "2026-10-28T23:36+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45-1",
+      "minute": "45+1",
+      "team": "home",
+      "scorer": 88,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball in, shot squirms past the keeper",
+      "patternTh": "เปิดเข้ามา ยิง บอลปลิ้นมือ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 109.5,
+        "goal": 117.1,
+        "replay": 122.6
+      },
+      "how": "The ball is worked in and #88 Aekkawit's shot is not struck hard, but it squirms off #22 Rawee's hand and into the net.",
+      "howTh": "บอลเปิดเข้ามา #88 เอกวิทย์ ซัดเข้าไป บอลไม่แรงมากแต่ปลิ้นมือ #22 ระวี เสียบตาข่าย"
+    }
+  ]
+}

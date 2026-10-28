@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38612,
+  "date": "2026-10-04",
+  "home": "YALA CITY",
+  "away": "PSU SURATTHANI CITY",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ ยะลา ซิตี้ พบ พีเอสยู สุราษฎร์ธานี ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 4-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WPsVSUNrcS4",
+    "youtubeId": "WPsVSUNrcS4",
+    "viewedAt": "2026-10-28T23:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "away",
+      "scorer": 56,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "High ball headed down, curled finish",
+      "patternTh": "บอลโด่ง โหม่งตั้ง ปั่นโค้ง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 146.0,
+        "goal": 151.3,
+        "replay": 159.8
+      },
+      "how": "A high ball is headed down into the path of #56 Tontawan, who curls it beyond the keeper's reach.",
+      "howTh": "บอลโด่งถูกโหม่งตั้งมาให้ #56 ต้นตะวัน เห็นช่องแล้วปั่นโค้งหนีมือผู้รักษาประตู"
+    }
+  ]
+}
