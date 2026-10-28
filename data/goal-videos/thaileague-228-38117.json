@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38117,
+  "date": "2026-10-17",
+  "home": "ROI-ET PB UNITED",
+  "away": "UBON KRUANAPAT FC",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] ร้อยเอ็ด พีบี ยูไนเต็ด พบ อุบล ครัวนภัส เอฟซี | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=L3Ox8TIB8AE",
+    "youtubeId": "L3Ox8TIB8AE",
+    "viewedAt": "2026-10-28T23:57+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "home",
+      "scorer": 17,
+      "score": "1-0",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, header",
+      "patternTh": "เปิด โขก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 40.0,
+        "goal": 50.0,
+        "replay": 66.0
+      },
+      "how": "#21 Sutthiwat crosses and #17 Teeraphong rises to head it in.",
+      "howTh": "#21 สุทธิวัฒน์ เปิดเข้ามา #17 ธีรพงษ์ ขึ้นโขกเข้าประตู"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who played the ball in, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Up the left, ball across, powerful finish",
+      "patternTh": "ขึ้นซ้าย เปิดกลาง ซัดแรง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 131.0,
+        "goal": 141.0,
+        "replay": 156.0
+      },
+      "how": "Ubon break up the left and play it into the middle; substitute #10 Chanon's shot is too powerful for #46 Peerapong, who gets a hand to it.",
+      "howTh": "อุบลขึ้นมาทางซ้ายแล้วเปิดเข้ากลาง #10 ชานนท์ ตัวสำรองซัดแรง #46 พีรพงษ์ ปัดโดนแต่บอลแรงเกิน"
+    },
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "home",
+      "scorer": 4,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The goal came from the second phase of a corner after the goalkeeper punched it out, and the final ball can't be confirmed from the clip.",
+      "assistNoteTh": "ประตูมาจากจังหวะต่อเนื่องหลังผู้รักษาประตูชกบอลจากเตะมุมออกมา และยืนยันบอลสุดท้ายจากคลิปไม่ได้",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Corner punched out, second phase, finish",
+      "patternTh": "เตะมุม ประตูชกออก จังหวะสอง ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 189.0,
+        "goal": 211.0,
+        "replay": 226.0
+      },
+      "how": "From a Roi-Et corner, #18 Paphawin punches clear, the ball is worked back in and #4 Teerapong scores.",
+      "howTh": "ร้อยเอ็ดได้เตะมุม #18 ปภาวิน ชกออกมา บอลถูกเล่นกลับเข้าไปอีกครั้งแล้ว #4 ธีระพงศ์ ทำประตูได้"
+    }
+  ]
+}

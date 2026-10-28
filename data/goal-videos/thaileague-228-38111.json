@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38111,
+  "date": "2026-10-12",
+  "home": "KORAT CITY",
+  "away": "YASOTHON FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ โคราช ซิตี้ พบ ยโสธร เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 12-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ZzmbAQ8rQvQ",
+    "youtubeId": "ZzmbAQ8rQvQ",
+    "viewedAt": "2026-10-28T23:52+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "home",
+      "scorer": 99,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 38.0,
+        "goal": 59.0,
+        "replay": 67.1
+      },
+      "how": "Yasothon get in a muddle with a short pass, Korat win a penalty and #99 Lopes waits for #18 Ronnachart to dive before slotting it the other way.",
+      "howTh": "ยโสธรเล่นสั้นไม่เข้าใจกันจนเสียจุดโทษ #99 โลเปส ดึงจังหวะให้ #18 รณชาติ ล้มตัวไปก่อนแล้วแปเข้าอีกฝั่ง"
+    }
+  ]
+}

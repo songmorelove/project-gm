@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38119,
+  "date": "2026-10-17",
+  "home": "UDON BANJAN UNITED",
+  "away": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ อุดร บ้านจั่น ยูไนเต็ด พบ ขอนแก่นมอดินแดง ฟุตบอลคลับ |บีวายดี ดอลฟิน ลีกสาม 26/27| 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=nN6rOFmQmJ8",
+    "youtubeId": "nN6rOFmQmJ8",
+    "viewedAt": "2026-10-28T23:58+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g29",
+      "minute": "29",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": 6,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Switch left, cut inside, curler",
+      "patternTh": "เปลี่ยนซ้าย แต่งเข้าขวา ปั่นเสียบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 111.0,
+        "goal": 117.0,
+        "replay": 137.0
+      },
+      "how": "#6 Naruebet spots #8 Nontawat free on the left; he takes it down, cuts onto his right and curls it in.",
+      "howTh": "#6 นฤเบศ เห็น #8 นนธวัช ว่างทางซ้ายจึงส่งให้ นนธวัชเอาบอลลงแล้วแต่งเข้าขวาปั่นเสียบเข้าไปสุดสวย"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 8,
+      "score": "2-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Lofted ball down the right, run, lift over keeper",
+      "patternTh": "หยอดขวา วิ่งแซง กระดกข้ามประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 174.0,
+        "goal": 184.0,
+        "replay": 203.0
+      },
+      "how": "#7 Lursan lofts a ball down the right, #8 Nontawat races onto it and lifts it over #28 Aphisit.",
+      "howTh": "#7 เลอสันต์ หยอดบอลไปทางขวา #8 นนธวัช ใช้ความเร็วเข้าไปแล้วกระดกข้าม #28 อภิสิทธิ์ เข้าประตู"
+    },
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "home",
+      "scorer": 95,
+      "score": "3-0",
+      "assist": 20,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, turn, through ball, round keeper",
+      "patternTh": "สวนกลับ พลิก แทงตามช่อง หลบประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 205.0,
+        "goal": 217.0,
+        "replay": 242.0
+      },
+      "how": "On the counter #20 Pornsawan turns and slides a pass through for #95 Panupong, who steps round #28 Aphisit and scores.",
+      "howTh": "จังหวะสวนกลับ #20 พรสวรรค์ พลิกตัวแล้วแทงตามช่องให้ #95 ภานุพงศ์ แตะหลบ #28 อภิสิทธิ์ แล้วยิงเข้าไป"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 91,
+      "score": "4-0",
+      "playerSide": "away",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Quick free kick, scramble, own goal",
+      "patternTh": "ฟรีคิกเล่นเร็ว บอลวุ่น ทำเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 258.0,
+        "goal": 268.0,
+        "replay": 290.0
+      },
+      "how": "Udon Banjan take a quick free kick and the ball bobbles to substitute #93 Felipe Menezes in front of goal; the commentary was unsure, and the official report credits an own goal by substitute #91 Theeraphon.",
+      "howTh": "อุดรบ้านจั่นเล่นฟรีคิกเร็ว บอลกระดอนไปถึง #93 เฟลิเป้ เมเนเซส ตัวสำรองหน้าประตู ผู้บรรยายไม่แน่ใจ ส่วนรายงานทางการบันทึกเป็นการทำเข้าประตูตัวเองของ #91 ธีระพล ตัวสำรอง"
+    }
+  ]
+}
