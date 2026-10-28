@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38110,
+  "date": "2026-10-11",
+  "home": "UBON KRUANAPAT FC",
+  "away": "ESAN FIGHTER  FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] อุบล ครัวนภัส เอฟซี พบ อีสาน ไฟท์เตอร์ เอฟซี | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=wQ_LRc9RiAU",
+    "youtubeId": "wQ_LRc9RiAU",
+    "viewedAt": "2026-10-28T23:44+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g44",
+      "minute": "44",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Ball forward, shot saved, follow-up",
+      "patternTh": "สาดขึ้นหน้า ยิงติดเซฟ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 108.7,
+        "goal": 119.4,
+        "replay": 131.4
+      },
+      "how": "#10 Chanon drives into the box and his shot is parried by #67 Peeraphat into the path of #9 Thakdanai, who scores.",
+      "howTh": "#10 ชานนท์ จี้เข้าไปในกรอบแล้วยิงติดเซฟ #67 พีรพัฒน์ บอลมาเข้าทาง #9 ทักษ์ดนัย ซ้ำเข้าไป"
+    },
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "away",
+      "scorer": 3,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Long ball, knock-on, poked finish",
+      "patternTh": "เปิดยาว ตบต่อ จิ้มเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 173.4,
+        "goal": 183.2,
+        "replay": 197.4
+      },
+      "how": "#7 Nitirach plays a long ball forward and #3 Mbongo'O Boris gets the final touch to poke in the equaliser.",
+      "howTh": "#7 นิติรัฐ เปิดยาวขึ้นหน้า #3 อึมบองโก บอริส แตะสุดท้ายจิ้มเข้าประตูตีเสมอ"
+    }
+  ]
+}
