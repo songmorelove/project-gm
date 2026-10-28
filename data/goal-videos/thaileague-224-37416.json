@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37416,
+  "date": "2026-09-05",
+  "home": "RASISALAI UNITED",
+  "away": "Port FC",
+  "score": "1-2",
+  "video": {
+    "title": "[ไฮไลต์] ราษีไศล ยูไนเต็ด พบ การท่าเรือ เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=bt4Er81wPys",
+    "youtubeId": "bt4Er81wPys",
+    "viewedAt": "2026-10-28T23:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g16",
+      "minute": "16",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#7's shot was saved; scored on the rebound",
+      "assistNoteTh": "#7 ยิงติดเซฟ ซ้ำเข้าไป",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Counter, shot saved, rebound",
+      "patternTh": "สวนกลับ ยิงติดเซฟ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 64.0,
+        "goal": 73.5,
+        "replay": 83.0
+      },
+      "how": "Rasisalai break; #7 Yuga Watanabe gets into the box and his shot is saved by Somporn, and #11 Ricardo Cardozo is in the right place to put in the rebound.",
+      "howTh": "ราษีไศลสวนกลับ #7 ยูกะ วาตานาเบะ หลุดเข้ากรอบเขตโทษ ยิงติดเซฟของสมพร #11 ริคาร์โด คาร์โดโซ ยืนถูกที่ถูกเวลาซ้ำเข้าไป"
+    },
+    {
+      "id": "g44",
+      "minute": "44",
+      "team": "away",
+      "scorer": 5,
+      "score": "1-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Run from midfield, pass through, finish",
+      "patternTh": "เลี้ยงขึ้นมาจากกลางสนาม จ่ายทะลุ ยิงจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 97.0,
+        "goal": 103.5,
+        "replay": 111.0
+      },
+      "how": "#7 Issam Sabhi carries the ball forward and plays it through; #5 Peeradol, onside, gets away from the last defender and finishes just before half-time.",
+      "howTh": "#7 อิสซาม ซับฮี เลี้ยงขึ้นมาแล้วจ่ายทะลุช่อง #5 พีรดนย์ ไม่ล้ำหน้า หลุดผู้เล่นคนสุดท้ายแล้วยิงเข้าไปก่อนหมดครึ่งแรก"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "away",
+      "scorer": 20,
+      "score": "1-2",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Second ball recycled, cross from the right, header",
+      "patternTh": "เก็บบอลแถวสอง เปิดจากขวา โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 202.0,
+        "goal": 209.5,
+        "replay": 238.0
+      },
+      "how": "Port win the second ball; Chaiyaphon, Suphanan and then #22 Worachit on the right, whose cross finds #20 Marcel Scalese unmarked for a header.",
+      "howTh": "การท่าเรือเก็บบอลแถวสอง ชัยพลให้ศุภนันท์ จ่ายออกขวาให้ #22 วรชิต เปิดเข้ามา #20 มาร์เซล สกาเลเซ โหม่งโล่งๆ เข้าไป"
+    }
+  ]
+}

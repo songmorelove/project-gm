@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "highlight-video-index",
+  "tournament": 231,
+  "season": "2026/27",
+  "foundAt": "2026-10-28T22:30:00+07:00",
+  "method": "YouTube search results read in the browser (youtube.com/results), one query per finished match with goals. The league channel (Thai League Official) or the broadcaster (AIS PLAY) first; where neither posted one, the highlight on a competing club's own official channel. Club-channel clips are linked only when the title names this fixture; matches with no such clip stay unlinked. Matches ending 0-0 have no goals to link.",
+  "matches": {
+    "39028": {
+      "date": "2026-09-06",
+      "round": "QUALIFIERS 1st ROUND",
+      "home": "เชียงใหม่ เอฟซี",
+      "away": "ชาติตระการ ซิตี้",
+      "score": "3-1",
+      "youtubeId": "6bgTvTxqFUo",
+      "url": "https://www.youtube.com/watch?v=6bgTvTxqFUo",
+      "title": "Highlight เมืองไทยคัพ เชียงใหม่เอฟซี พบ ชาติตระการซิตี้",
+      "publisher": "CMFC_OFFICIAL (YouTube)",
+      "length": "14:25"
+    },
+    "39070": {
+      "date": "2026-09-12",
+      "round": "QUALIFIERS 2nd ROUND",
+      "home": "เชียงใหม่ เอฟซี",
+      "away": "นอร์ทเทิร์น นครแม่สอด ยูไนเต็ด",
+      "score": "4-2",
+      "youtubeId": "TdLrqXsW2AI",
+      "url": "https://www.youtube.com/watch?v=TdLrqXsW2AI",
+      "title": "Highlights  เมืองไทยคัพ  เชียงใหม่เอฟซี พบ นอร์ทเทิร์นนครแม่สอด ยูไนเต็ด",
+      "publisher": "CMFC_OFFICIAL (YouTube)",
+      "length": "13:54"
+    },
+    "39066": {
+      "date": "2026-09-13",
+      "round": "QUALIFIERS 2nd ROUND",
+      "home": "สโมสรฟุตบอลกองเรือรบ",
+      "away": "บีเอฟบี พัทยา ซิตี้",
+      "score": "1-1",
+      "youtubeId": "ixRyjhdqvIA",
+      "url": "https://www.youtube.com/watch?v=ixRyjhdqvIA",
+      "title": "ไฮไลท์เมืองไทยคัพ_กองเรือรบ พบ บีเอฟบีพัทยาซิตี้",
+      "publisher": "สโมสรฟุตบอล กองเรือรบ (YouTube)",
+      "length": "6:20"
+    }
+  }
+}

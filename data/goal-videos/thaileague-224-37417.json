@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37417,
+  "date": "2026-09-05",
+  "home": "True Bangkok United",
+  "away": "SISAKET UNITED",
+  "score": "3-1",
+  "video": {
+    "title": "[ไฮไลต์] ทรู แบงค็อก ยูไนเต็ด พบ ศรีสะเกษ ยูไนเต็ด | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=1MaDfZiEkPQ",
+    "youtubeId": "1MaDfZiEkPQ",
+    "viewedAt": "2026-10-28T23:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": 27,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, header",
+      "patternTh": "เปิดบอล โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 42.5,
+        "goal": 47.5,
+        "replay": 53.0
+      },
+      "how": "#27 James Beresford crosses into the middle and #8 Thitipan rises above Pakornkiat to head it in, unmarked.",
+      "howTh": "#27 เจมส์ เบเรสฟอร์ด เปิดเข้ากลาง #8 ฐิติพันธ์ ลอยตัวขึ้นโหม่งตัดหน้าปกรณ์เกียรติเข้าไป โดยไม่มีตัวประกบ"
+    },
+    {
+      "id": "g22",
+      "minute": "22",
+      "team": "home",
+      "scorer": 4,
+      "score": "2-0",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Pass inside, left-foot shot",
+      "patternTh": "จ่ายเข้ากลาง ยิงด้วยซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 69.0,
+        "goal": 78.0,
+        "replay": 87.0
+      },
+      "how": "#18 Yonatan Cohen comes inside and finds #4 Weerathep, who has no one on him and finishes with his left foot.",
+      "howTh": "#18 โยนาทาน โคเฮน เลี้ยงเข้ากลางแล้วจ่ายให้ #4 วีระเทพ ที่ไม่มีตัวประกบ ยิงด้วยเท้าซ้ายเข้าไป"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 4,
+      "score": "3-0",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball, right-foot finish",
+      "patternTh": "บอลทะลุช่อง ยิงด้วยขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 107.5,
+        "goal": 111.5,
+        "replay": 114.5
+      },
+      "how": "#18 Cohen slips the ball through and #4 Weerathep breaks into the box and scores with his right foot.",
+      "howTh": "#18 โคเฮน ซอยบอลทะลุช่อง #4 วีระเทพ หลุดเข้ากรอบเขตโทษแล้วยิงด้วยเท้าขวาเข้าไป"
+    },
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "away",
+      "scorer": 20,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty for handball, stutter run-up",
+      "patternTh": "จุดโทษจากแฮนด์บอล ซอยเท้าก่อนยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 190.0,
+        "goal": 194.5,
+        "replay": 198.0
+      },
+      "how": "A Sisaket header from a corner hits Teerasil's arm; after a VAR check #20 Patrick stutters on the spot and sends the keeper the wrong way.",
+      "howTh": "ลูกโหม่งของศรีสะเกษจากเตะมุมไปโดนแขนธีรศิลป์ หลังตรวจ VAR #20 แพทริก ซอยเท้าอยู่กับที่แล้วยิงหลอกผู้รักษาประตูไปผิดทาง"
+    }
+  ]
+}

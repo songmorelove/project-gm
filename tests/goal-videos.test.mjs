@@ -5,16 +5,19 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 
 const dir=new URL('../data/goal-videos/',import.meta.url);
-const lineups=JSON.parse(readFileSync(new URL('../data/public/thaileague-226-lineups.json',import.meta.url),'utf8'));
+// Official line-ups and events per tournament (T1 224, T2 226, T3 228, FA Cup 230, League Cup 231).
+const lineupCache=new Map();
+const lineupsFor=t=>{if(!lineupCache.has(t))lineupCache.set(t,JSON.parse(readFileSync(new URL(`../data/public/thaileague-${t}-lineups.json`,import.meta.url),'utf8')));return lineupCache.get(t)};
 const SITUATIONS=new Set(['open-play','corner','free-kick','penalty','throw-in','own-goal',null]);
 const ORIGINS=new Set(['high-regain','counter','build-up','long-ball','set-piece','kick-off',null]);
 const FINALS=new Set(['cross','cut-back','through-ball','short-pass','solo','long-shot','rebound','scramble','set-piece-delivery','direct-free-kick','penalty','own-goal',null]);
 const FLANKS=new Set(['left','centre','right',null]),ZONES=new Set(['six-yard','box','outside',null]),BODY=new Set(['foot','head','other',null]);
 
-for(const file of readdirSync(dir).filter(f=>f.endsWith('.json'))){
+for(const file of readdirSync(dir).filter(f=>/^thaileague-\d+-\d+\.json$/.test(f))){
  test(`goal videos ${file} match the official report`,()=>{
   const m=JSON.parse(readFileSync(new URL(file,dir),'utf8'));
-  const report=lineups[String(m.providerMatchId)];assert.ok(report,'official report for the match');
+  assert.equal(file,`thaileague-${m.tournament}-${m.providerMatchId}.json`,'file named by tournament and match');
+  const report=lineupsFor(m.tournament)[String(m.providerMatchId)];assert.ok(report,'official report for the match');
   assert.equal(`${report.homeScore}-${report.awayScore}`,m.score);assert.equal(report.home,m.home);assert.equal(report.away,m.away);
   // every scoring event: goal, penalty, own goal (an own goal counts for the other side)
   const official=report.events.filter(e=>['goal','penalty_goal','own_goal'].includes(e.type)).map(e=>`${e.type==='own_goal'?(e.side==='home'?'away':'home'):e.side}:${e.side}:${e.player}:${e.minute}:${e.type}`).sort();

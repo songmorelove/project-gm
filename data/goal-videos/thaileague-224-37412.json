@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37412,
+  "date": "2026-09-06",
+  "home": "Sukhothai FC",
+  "away": "Buriram United",
+  "score": "1-3",
+  "video": {
+    "title": "[ไฮไลต์] สุโขทัย เอฟซี พบ บุรีรัมย์ ยูไนเต็ด | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=F5SAwtllKqo",
+    "youtubeId": "F5SAwtllKqo",
+    "viewedAt": "2026-10-28T23:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty for handball, down the middle",
+      "patternTh": "จุดโทษจากแฮนด์บอล ยิงกลางประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 101.0,
+        "goal": 106.0,
+        "replay": 110.0
+      },
+      "how": "A Buriram attack ends with the ball hitting a Sukhothai defender's raised right arm in the box; #7 Guilherme Bissoli waits, then rolls the penalty softly down the middle as Kittipun dives to his right.",
+      "howTh": "เกมบุกของบุรีรัมย์จบที่บอลโดนแขนขวาที่ยกสูงของกองหลังสุโขทัยในกรอบเขตโทษ #7 กีแยร์เม บิสโซลี ตั้งสมาธินานแล้วยิงเบาๆ เข้ากลางประตู ขณะกิตติพันธ์พุ่งไปทางขวา"
+    },
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-2",
+      "assist": 32,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Quick free kick, one-two, turn and left-foot shot",
+      "patternTh": "เล่นฟรีคิกเร็ว ทำชิ่ง พลิกตัวยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 119.5,
+        "goal": 124.0,
+        "replay": 130.0
+      },
+      "how": "Buriram take it quickly; #32 Robert Zulj slides the ball in to #7 Bissoli, who turns away from his marker and beats the keeper with his left foot.",
+      "howTh": "บุรีรัมย์เล่นเร็ว #32 โรเบิร์ต ซูล ยัดบอลเข้ามา #7 บิสโซลี พลิกหนีตัวประกบแล้วยิงด้วยเท้าซ้ายเข้าไป"
+    },
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-3",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Overlap down the right, cut-back, tap-in at the far post",
+      "patternTh": "สอดขึ้นทางขวา ปาดกลับ แตะเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 147.0,
+        "goal": 152.0,
+        "replay": 156.0
+      },
+      "how": "#2 Sasalak bursts past Thiti down the right and cuts the ball back across goal for #7 Bissoli to finish at the far post for his hat-trick.",
+      "howTh": "#2 ศศลักษณ์ แซงธิติขึ้นมาทางขวาแล้วปาดบอลผ่านหน้าประตู #7 บิสโซลี แตะเข้าเสาไกลครบแฮตทริก"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-3",
+      "assist": null,
+      "assistNote": "Deflected a team-mate's shot in after a corner",
+      "assistNoteTh": "สะกิดลูกยิงของเพื่อนร่วมทีมเปลี่ยนทางเข้าไปหลังเตะมุม",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Corner, loose ball shot, deflected in",
+      "patternTh": "เตะมุม บอลหลุด ยิง สะกิดเปลี่ยนทาง",
+      "bodyPart": null,
+      "clip": {
+        "from": 222.0,
+        "goal": 230.0,
+        "replay": 236.0
+      },
+      "how": "Sukhothai's corner is only half cleared; the loose ball is struck goalwards and substitute #9 Nathan touches it on, changing its direction past the keeper.",
+      "howTh": "ลูกเตะมุมของสุโขทัยเคลียร์ไม่ขาด บอลหลุดออกมาถูกยิงเข้าหาประตู ตัวสำรอง #9 นาธาน สะกิดเปลี่ยนทางผ่านผู้รักษาประตูเข้าไป"
+    }
+  ]
+}

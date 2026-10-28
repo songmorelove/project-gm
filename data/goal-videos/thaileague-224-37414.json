@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37414,
+  "date": "2026-09-06",
+  "home": "AYUTTHAYA UNITED",
+  "away": "Ratchaburi FC",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] อยุธยา ยูไนเต็ด พบ ราชบุรี เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=jdvV4QCMVpI",
+    "youtubeId": "jdvV4QCMVpI",
+    "viewedAt": "2026-10-28T23:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "home",
+      "scorer": 2,
+      "score": "1-0",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Corner to the far post, header down into the near corner",
+      "patternTh": "เตะมุมไปเสาไกล โหม่งกดลงพื้นเข้าเสาแรก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 45.5,
+        "goal": 49.5,
+        "replay": 59.5
+      },
+      "how": "#14 Hirotaka Mita's corner is aimed at the far post, where #2 Hwang Hyun-soo arrives unmarked and heads it down past Kampon.",
+      "howTh": "#14 ฮิโรทากะ มิตะ เปิดเตะมุมไปเสาไกล #2 ฮวาง ฮยอนซู สอดขึ้นมาโดยไม่มีตัวประกบ โหม่งกดลงพื้นผ่านกัมพลเข้าไป"
+    },
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "away",
+      "scorer": 8,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Won the ball and scored from distance",
+      "assistNoteTh": "แย่งบอลได้แล้วยิงไกลเอง",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": "centre",
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Interception, first-time long-range shot",
+      "patternTh": "ตัดบอลได้ ยิงไกลจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 98.0,
+        "goal": 105.5,
+        "replay": 114.0
+      },
+      "how": "Ayutthaya give the ball away in midfield; #8 Thanawat Suthijitthavorn picks it up, takes one touch and strikes from long range over the keeper's hand.",
+      "howTh": "อยุธยาเสียบอลกลางสนาม #8 ธนวัฒน์ สุทธิจิตธาวร เก็บบอลได้ จับหนึ่งทีแล้วยิงไกลข้ามมือผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "home",
+      "scorer": 6,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "#14's shot deflected off a defender to the scorer",
+      "assistNoteTh": "ลูกยิงของ #14 แฉลบกองหลังมาเข้าทางผู้ยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cut inside, shot deflected, rebound into the roof of the net",
+      "patternTh": "ตัดเข้าใน ยิงแฉลบ ซ้ำเสยหลังคาตาข่าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 201.0,
+        "goal": 209.0,
+        "replay": 216.5
+      },
+      "how": "Substitute #25 Kusano cuts inside and gives it to #14 Mita, whose shot deflects off Jonathan into the path of #6 Everton, who lashes it into the roof of the net.",
+      "howTh": "ตัวสำรอง #25 คุซาโนะ ตัดเข้าในให้ #14 มิตะ ยิงแฉลบโจนาธานมาเข้าทาง #6 เอเวอร์ตัน ซัดเสยเข้าหลังคาตาข่าย"
+    }
+  ]
+}

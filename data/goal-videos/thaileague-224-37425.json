@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37425,
+  "date": "2026-09-11",
+  "home": "Ratchaburi FC",
+  "away": "True Bangkok United",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] ราชบุรี เอฟซี พบ ทรู แบงค็อก ยูไนเต็ด | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=fDKM7oWcLzM",
+    "youtubeId": "fDKM7oWcLzM",
+    "viewedAt": "2026-10-28T23:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#21's low cross was cleared by a defender straight to the scorer",
+      "assistNoteTh": "บอลเปิดเรียดของ #21 ถูกกองหลังสกัดมาเข้าเท้าผู้ยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Through ball, low cross, blocked clearance, left-foot finish",
+      "patternTh": "แทงช่อง เปิดเรียด สกัดไม่ขาด ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 75.0,
+        "goal": 82.5,
+        "replay": 92.0
+      },
+      "how": "#27 Jesse Curran carries it forward and slips #21 Ekanit in down the right; his low cross is blocked by Suphan straight to #9 Bruno Mendes, who controls and finishes with his left foot.",
+      "howTh": "#27 เจสซี่ เคอร์แรน พาบอลขึ้นมาแล้วแทงช่องให้ #21 เอกนิษฐ์ ทางขวา เปิดเรียดเข้ามา สุพรรณสกัดไปเข้าเท้า #9 บรูโน่ เมนเดส ที่จับบอลแล้วยิงด้วยเท้าซ้ายเข้าไป"
+    }
+  ]
+}

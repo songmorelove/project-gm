@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37415,
+  "date": "2026-09-05",
+  "home": "Rayong FC",
+  "away": "PT Prachuap FC",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] ระยอง เอฟซี พบ พีที ประจวบ เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Kini71YBA_Y",
+    "youtubeId": "Kini71YBA_Y",
+    "viewedAt": "2026-10-28T23:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g46",
+      "minute": "46",
+      "team": "home",
+      "scorer": 98,
+      "score": "1-0",
+      "assist": 99,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Long ball headed down, shot across the keeper",
+      "patternTh": "บอลยาว โหม่งชิ่งลงมา ยิงเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 140.0,
+        "goal": 145.0,
+        "replay": 154.0
+      },
+      "how": "24 seconds into the second half a long ball is headed down by #99 Magerusan into the path of #98 Joao Giaccomoni, who shoots across keeper Wattanachai into the far corner. The flag stays down.",
+      "howTh": "เพิ่งเริ่มครึ่งหลังได้ 24 วินาที บอลยาวขึ้นมา #99 มาเกรูซาน โหม่งชิ่งลงมาให้ #98 ชูเอา จาคโคโมนี ยิงเฉียงผ่านมือวัฒนชัยเข้าเสาไกล ไม่มีล้ำหน้า"
+    }
+  ]
+}

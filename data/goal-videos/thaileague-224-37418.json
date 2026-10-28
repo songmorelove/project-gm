@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37418,
+  "date": "2026-09-05",
+  "home": "Singha Chiangrai United",
+  "away": "Chonburi FC",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] สิงห์ เชียงราย ยูไนเต็ด พบ ชลบุรี เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=nEkC21QDo5s",
+    "youtubeId": "nEkC21QDo5s",
+    "viewedAt": "2026-10-28T22:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "home",
+      "scorer": 21,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Keeper's long ball came off #11's foot to the scorer",
+      "assistNoteTh": "บอลยาวของผู้รักษาประตูไปโดนเท้า #11 แล้วเข้าทางผู้ยิง",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Keeper's long ball, lob over the keeper",
+      "patternTh": "บอลยาวจากผู้รักษาประตู ชิพข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 75.5,
+        "goal": 78.0,
+        "replay": 99.0
+      },
+      "how": "Keeper #1 Apirak goes long; the bouncing ball comes off #11 Robson's foot and runs to #21 Douglas, who lifts it over Chonburi keeper Kevin from inside the box.",
+      "howTh": "ผู้รักษาประตู #1 อภิรักษ์ เปิดบอลยาว บอลกระดอนไปโดนเท้า #11 ร็อบสัน แล้วเข้าทาง #21 ดักลาส ที่ชิพข้ามเควิน ผู้รักษาประตูชลบุรี จากในกรอบเขตโทษ"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "kind": "highlight-video-index",
+  "tournament": 230,
+  "season": "2026/27",
+  "foundAt": "2026-10-28T22:30:00+07:00",
+  "method": "YouTube search results read in the browser (youtube.com/results), one query per finished match with goals. The league channel (Thai League Official) or the broadcaster (AIS PLAY) first; where neither posted one, the highlight on a competing club's own official channel. Club-channel clips are linked only when the title names this fixture; matches with no such clip stay unlinked. Matches ending 0-0 have no goals to link.",
+  "matches": {
+    "39088": {
+      "date": "2026-09-22",
+      "round": "QUALIFICATION ROUND",
+      "home": "เมืองทอง ยูไนเต็ด",
+      "away": "แพร่ เอฟซี",
+      "score": "8-0",
+      "youtubeId": "HQb7VTSqhHQ",
+      "url": "https://www.youtube.com/watch?v=HQb7VTSqhHQ",
+      "title": "🎥 ชมไฮไลท์ เมืองทอง ยูไนเต็ด เปิดบ้านชนะ แพร่ เอฟซี 8-0 l เอฟเอคัพ 26/27 รอบคัดเลือก",
+      "publisher": "Muangthong United FC (YouTube)",
+      "length": "4:14"
+    },
+    "39089": {
+      "date": "2026-09-22",
+      "round": "QUALIFICATION ROUND",
+      "home": "พลังกาญจน์ เอฟซี",
+      "away": "เพชรบูรณ์ เอฟซี",
+      "score": "2-2",
+      "youtubeId": "JK0wD84YYg8",
+      "url": "https://www.youtube.com/watch?v=JK0wD84YYg8",
+      "title": "ไฮไลท์ รายการ ช้างเอฟ เอ คลับ 2026/27 (รอบคัดเลือก) \" พลังกาญจน์ เอฟซี vs เพชรบูรณ์ เอฟซี \" 22.09.69",
+      "publisher": "Phetchabun Football Club (YouTube)",
+      "length": "3:49"
+    },
+    "39091": {
+      "date": "2026-09-22",
+      "round": "QUALIFICATION ROUND",
+      "home": "ร้อยเอ็ด อลัน ฟุตบอลคลับ",
+      "away": "สงขลา เอฟซี",
+      "score": "1-5",
+      "youtubeId": "gOHr35hw_ks",
+      "url": "https://www.youtube.com/watch?v=gOHr35hw_ks",
+      "title": "ไฮไลท์ฟุตบอล 26/27 Chang FA Cup  : ร้อยเอ็ด อลัน  เอฟซี 1-5 สงขลา เอฟซี",
+      "publisher": "Songkhla FC (YouTube)",
+      "length": "2:58"
+    },
+    "39314": {
+      "date": "2026-10-20",
+      "round": "ROUND OF 64",
+      "home": "ชลบุรี เอฟซี",
+      "away": "บีเอฟบี พัทยา ซิตี้",
+      "score": "2-5",
+      "youtubeId": "x7v73KXev_E",
+      "url": "https://www.youtube.com/watch?v=x7v73KXev_E",
+      "title": "🎥 Inside Shark's View | ช้าง เอฟเอ คัพ 26/27 | ชลบุรี เอฟซี 2-5 บีเอฟบี พัทยา ซิตี้",
+      "publisher": "Chonburi FC (YouTube)",
+      "length": "13:18"
+    },
+    "39321": {
+      "date": "2026-10-20",
+      "round": "ROUND OF 64",
+      "home": "ร่มเกล้า ยูไนเต็ด",
+      "away": "สุโขทัย เอฟซี",
+      "score": "1-0",
+      "youtubeId": "6W5c14Es0pA",
+      "url": "https://www.youtube.com/watch?v=6W5c14Es0pA",
+      "title": "MATCH RECAP I ฟุตบอล Chang FA Cup ฤดูกาล 2026/27 รอบ 64 ทีม ร่มเกล้า ยูไนเต็ด พบ สุโขทัย เอฟซี",
+      "publisher": "Sukhothai FC (YouTube)",
+      "length": "7:56"
+    },
+    "39296": {
+      "date": "2026-10-21",
+      "round": "ROUND OF 64",
+      "home": "ราชบุรี เอฟซี",
+      "away": "ปัตตานี เอฟซี",
+      "score": "4-2",
+      "youtubeId": "3rpR5GF4PIw",
+      "url": "https://www.youtube.com/watch?v=3rpR5GF4PIw",
+      "title": "ไฮไลต์ ราชบุรี เอฟซี พบ ปัตตานี เอฟซี | ช้าง เอฟเอ คัพ 26/27 รอบ 64 ทีม | 21-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:40"
+    },
+    "39303": {
+      "date": "2026-10-21",
+      "round": "ROUND OF 64",
+      "home": "พิษณุโลก เอฟซี",
+      "away": "สโมสรฟุตบอลกองเรือรบ",
+      "score": "3-1",
+      "youtubeId": "RXy4ofNsIKM",
+      "url": "https://www.youtube.com/watch?v=RXy4ofNsIKM",
+      "title": "ไฮไลท์ช้างเอฟเอคัพ_พิษณุโลกเอฟซี พบ กองเรือรบ",
+      "publisher": "สโมสรฟุตบอล กองเรือรบ (YouTube)",
+      "length": "8:28"
+    },
+    "39305": {
+      "date": "2026-10-21",
+      "round": "ROUND OF 64",
+      "home": "ขอนแก่น ยูไนเต็ด",
+      "away": "บีจี ปทุม ยูไนเต็ด",
+      "score": "1-0",
+      "youtubeId": "8LPV-k7C00g",
+      "url": "https://www.youtube.com/watch?v=8LPV-k7C00g",
+      "title": "[ไฮไลต์] ขอนแก่น ยูไนเต็ด พบ บีจี ปทุม ยูไนเต็ด | CHANG FA CUP รอบ 64 ทีมสุดท้าย",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:04"
+    },
+    "39306": {
+      "date": "2026-10-21",
+      "round": "ROUND OF 64",
+      "home": "ราษีไศล ยูไนเต็ด",
+      "away": "การท่าเรือ เอฟซี",
+      "score": "1-3",
+      "youtubeId": "YMXzhLaWHuM",
+      "url": "https://www.youtube.com/watch?v=YMXzhLaWHuM",
+      "title": "[ไฮไลต์] ราษีไศล ยูไนเต็ด พบ การท่าเรือ เอฟซี | CHANG FA CUP รอบ 64 ทีมสุดท้าย",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "4:57"
+    },
+    "39308": {
+      "date": "2026-10-21",
+      "round": "ROUND OF 64",
+      "home": "บุรีรัมย์ ยูไนเต็ด",
+      "away": "ดีพียู เอฟซี",
+      "score": "8-0",
+      "youtubeId": "x-RFHvak53k",
+      "url": "https://www.youtube.com/watch?v=x-RFHvak53k",
+      "title": "[ไฮไลต์] บุรีรัมย์ ยูไนเต็ด พบ ดีพียู เอฟซี | CHANG FA CUP รอบ 64 ทีมสุดท้าย",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "4:55"
+    }
+  }
+}
