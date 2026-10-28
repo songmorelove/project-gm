@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37968,
+  "date": "2026-09-26",
+  "home": "Chiangmai FC",
+  "away": "PAKNAMPHO FC",
+  "score": "4-0",
+  "video": {
+    "title": "[ไฮไลต์] เชียงใหม่ เอฟซี พบ ปากน้ำโพ เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=xD7H-EP-xNI",
+    "youtubeId": "xD7H-EP-xNI",
+    "viewedAt": "2026-10-28T23:13+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g12",
+      "minute": "12",
+      "team": "home",
+      "scorer": 37,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball was headed on or deflected before the goal; the last touch can't be pinned to one team-mate.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball drops after a scuffed volley, header",
+      "patternTh": "วอลเลย์ไม่เต็ม บอลตก โหม่งเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 43.3,
+        "goal": 48.2,
+        "replay": 54.4
+      },
+      "how": "A volley is scuffed, the ball drops kindly and #37 Veerapat heads it in.",
+      "howTh": "จังหวะวอลเลย์ไม่ดี บอลตกมาเป็นกำไร #37 วีรภัทร โหม่งเข้าไป"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The goal came from a scramble, so there is no assist.",
+      "assistNoteTh": "ประตูมาจากความวุ่นวายหน้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Ball pulled back, half-clearance, battle, left-footed finish",
+      "patternTh": "ยกย้อนกลับ สกัดไม่พ้น เบียดแย่ง ตัดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 149.0,
+        "goal": 158.0,
+        "replay": 166.2
+      },
+      "how": "#47 Phakphum pulls the ball back, Paknampho fail to clear and #17 Ritthidet wins the tussle and finishes with his left.",
+      "howTh": "#47 ภาคภูมิ ยกย้อนกลับมา ปากน้ำโพสกัดไม่พ้น #17 ฤทธิเดช เข้าไปเบียดแย่งแล้วพลิกยิงด้วยซ้าย"
+    },
+    {
+      "id": "g69",
+      "minute": "69",
+      "team": "home",
+      "scorer": 37,
+      "score": "3-0",
+      "assist": 13,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball won, one-two, deflected left-footer",
+      "patternTh": "ตัดเกม เบิ้ล ยิงซ้ายแฉลบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 185.3,
+        "goal": 191.9,
+        "replay": 205.7
+      },
+      "how": "Chiangmai win the ball, #37 Veerapat exchanges passes with #13 Isaac Aboagye and his left-footed shot takes a deflection on the way in.",
+      "howTh": "เชียงใหม่ตัดเกมขึ้นมา #37 วีรภัทร เบิ้ลกับ #13 ไอแซค อาโบอาเย แล้วยิงซ้ายเต็มๆ บอลแฉลบแนวรับเข้าประตู"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "home",
+      "scorer": 47,
+      "score": "4-0",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick in off the bar",
+      "patternTh": "ฟรีคิกโดยตรงเช็ดคาน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 213.5,
+        "goal": 218.5,
+        "replay": 226.0
+      },
+      "how": "#47 Phakphum curls a left-footed free kick that dips in off the underside of the bar.",
+      "howTh": "#47 ภาคภูมิ ปั่นฟรีคิกด้วยซ้าย บอลมุดโดนคานเช็ดลงไป"
+    }
+  ]
+}

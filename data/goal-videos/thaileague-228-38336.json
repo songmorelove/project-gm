@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38336,
+  "date": "2026-09-20",
+  "home": "AYUTTHAYA PK FC",
+  "away": "NORTH BANGKOK UNIVERSITY",
+  "score": "0-4",
+  "video": {
+    "title": "[ไฮไลต์] อยุธยา พีเค เอฟซี พบ ม. นอร์ทกรุงเทพ | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ElJ4fUcV3qc",
+    "youtubeId": "ElJ4fUcV3qc",
+    "viewedAt": "2026-10-28T23:09+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45-1",
+      "minute": "45+1",
+      "team": "away",
+      "scorer": 44,
+      "score": "0-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Patient build-up, ball out left, cross, finish",
+      "patternTh": "ค่อยๆ ขึ้นเกม ออกซ้าย เปิดกลาง จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 103.8,
+        "goal": 123.1,
+        "replay": 133.6
+      },
+      "how": "North Bangkok work it out to the left and #7 Yoo Byungsoo finds #44 Ryosuke Nagasawa in the middle to score.",
+      "howTh": "นอร์ทกรุงเทพฯ ขึ้นเกมออกซ้าย #7 ยู บยองซู โยนเข้ากลางให้ #44 เรียวสุเกะ นากาซาวะ ทำประตู"
+    },
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Counter, pass across, near-post shot",
+      "patternTh": "สวนกลับ ป้ายให้ ยัดเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 156.2,
+        "goal": 166.0,
+        "replay": 175.6
+      },
+      "how": "On the break #10 Thirayu slides it across to substitute #19 Anuson, who drills it in at the near post.",
+      "howTh": "สวนกลับ #10 ถิรายุ ป้ายให้ #19 อนุสรณ์ ตัวสำรอง ตัดสินใจยัดเสาแรก"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-3",
+      "assist": 29,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Persistence on the flank, cut-back, tap-in",
+      "patternTh": "ดวลริมเส้น ปาดกลับ ยิงหน้าประตูโล่ง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 192.8,
+        "goal": 201.3,
+        "replay": 214.1
+      },
+      "how": "#29 Suradis keeps at #65 Bukkoree on the flank and cuts it back for #7 Yoo Byungsoo to tap into an empty net.",
+      "howTh": "#29 สุรดิษ ดวลกับ #65 บุคฆอรี ไม่ยอมแพ้แล้วปาดกลับ #7 ยู บยองซู ยิงหน้าประตูโล่ง"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-4",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Build-up, cross, free header",
+      "patternTh": "ขึ้นเกม เปิด โขกโล่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 252.5,
+        "goal": 263.6,
+        "replay": 269.0
+      },
+      "how": "#10 Thirayu and #23 Akarat move it on to #21 Aphidet, who crosses for #19 Anuson to head in unmarked.",
+      "howTh": "#10 ถิรายุ ต่อให้ #23 อัครัช ป้ายให้ #21 อภิเดช เปิดเข้าไป #19 อนุสรณ์ โขกโล่งๆ"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38101,
+  "date": "2026-09-26",
+  "home": "ESAN FIGHTER  FC",
+  "away": "KHON KAEN FC",
+  "score": "0-2",
+  "video": {
+    "title": "[ไฮไลต์] อีสาน ไฟท์เตอร์ เอฟซี พบ ขอนแก่น เอฟซี | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=DmtKFGhHYf8",
+    "youtubeId": "DmtKFGhHYf8",
+    "viewedAt": "2026-10-28T23:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g44",
+      "minute": "44",
+      "team": "away",
+      "scorer": 93,
+      "score": "0-1",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Pass, one-two, through on goal, left-footed finish",
+      "patternTh": "จ่าย ทำชิ่ง หลุดเดี่ยว ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 86.0,
+        "goal": 92.3,
+        "replay": 101.7
+      },
+      "how": "#7 Thanaphat feeds #93 Punyachot, who plays a one-two with #9 Charin, goes clear, shifts it and finishes with his left.",
+      "howTh": "#7 ธนพัฒน์ จ่ายให้ #93 ปุญญาโชติ ทำชิ่งกับ #9 ชรินทร์ หลุดเดี่ยว แต่งเข้าซ้ายแล้วยิงรอดช่อง"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 164.4,
+        "goal": 190.8,
+        "replay": 197.8
+      },
+      "how": "#28 Suradet's high boot catches substitute #13 Cholakran and #9 Charin sends the keeper the wrong way with his right.",
+      "howTh": "#28 สุรเดช ยกเท้าสกัดโดน #13 ชลกานต์ ตัวสำรอง ได้จุดโทษ #9 ชรินทร์ แปขวาหลอกผู้รักษาประตูไปคนละทาง"
+    }
+  ]
+}

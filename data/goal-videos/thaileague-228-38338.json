@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38338,
+  "date": "2026-09-20",
+  "home": "ANGTHONG FC",
+  "away": "CHAMCHURI UNITED",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ อ่างทอง เอฟซี พบ จามจุรี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 20-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WoKav5gxdn4",
+    "youtubeId": "WoKav5gxdn4",
+    "viewedAt": "2026-10-28T23:11+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": 80,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Press, ball won, lay-off, finish",
+      "patternTh": "เพรสแย่งบอลคืน ฝากต่อ จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 127.5,
+        "goal": 134.8,
+        "replay": 143.1
+      },
+      "how": "Angthong press and win the ball back; #80 Kroekphon lays it on for #19 Atikan to score.",
+      "howTh": "อ่างทองบีบแย่งบอลคืนมาได้ #80 เกริกพล ฝากต่อให้ #19 อติกานต์ ทำประตู"
+    },
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "home",
+      "scorer": 11,
+      "score": "2-0",
+      "assist": 36,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball won in midfield, chip into the box, finish ahead of the keeper",
+      "patternTh": "ตัดบอลกลางสนาม หยอดเข้ากรอบ ถึงก่อนผู้รักษาประตู",
+      "bodyPart": null,
+      "clip": {
+        "from": 146.4,
+        "goal": 157.1,
+        "replay": 161.7
+      },
+      "how": "Angthong win it in midfield and #36 Chanasorn chips a ball into the box; #11 Celio Santos gets there before #77 Ratanapong to score.",
+      "howTh": "อ่างทองตัดบอลได้กลางสนาม #36 ชนสรณ์ หยอดเข้ากรอบแม่นยำ #11 เซลิโอ ซานโตส ถึงก่อน #77 รัตนพงษ์"
+    },
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "home",
+      "scorer": 91,
+      "score": "3-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Probe in the box, cut-back, finish",
+      "patternTh": "เจาะในกรอบ หักย้อนกลับ ชาร์จ",
+      "bodyPart": null,
+      "clip": {
+        "from": 206.3,
+        "goal": 214.2,
+        "replay": 217.0
+      },
+      "how": "#10 Patiphan turns back inside in the box and cuts it back for #91 Marko Milenkovic to finish.",
+      "howTh": "#10 ปฏิภาณ หักย้อนกลับในกรอบแล้วตัดให้ #91 มาร์โก มิเลนโควิช ชาร์จเข้าไป"
+    }
+  ]
+}

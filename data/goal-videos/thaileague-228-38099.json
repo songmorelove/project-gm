@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38099,
+  "date": "2026-09-26",
+  "home": "SURIN CITY",
+  "away": "KORAT CITY",
+  "score": "0-3",
+  "video": {
+    "title": "[ไฮไลต์] สุรินทร์ ซิตี้ พบ โคราช ซิตี้ | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=F9qC4xQr3_E",
+    "youtubeId": "F9qC4xQr3_E",
+    "viewedAt": "2026-10-28T23:14+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "away",
+      "scorer": 99,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Header on, shot saved, follow-up",
+      "patternTh": "โหม่งเช็ด ยิงติดเซฟ ซ้ำดาบสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 122.6,
+        "goal": 128.4,
+        "replay": 140.8
+      },
+      "how": "A header is flicked on to #99 Lopes, whose first shot is parried by #1 Thanakorn straight back to him, and he buries the rebound.",
+      "howTh": "บอลถูกโหม่งเช็ดต่อมาถึง #99 โลเปส ยิงครั้งแรกติดเซฟ #1 ธนากรณ์ ปัดกลับมาเข้าทาง แล้วซ้ำดาบสองไม่พลาด"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 99,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Free kick with a dummy, bouncing shot",
+      "patternTh": "ฟรีคิก หลอกข้าม ยิงกระดอนพื้น",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 190.9,
+        "goal": 197.7,
+        "replay": 204.0
+      },
+      "how": "#14 Chonlasit steps over the free kick and #99 Lopes fires it in; the ball bounces in front of #1 Thanakorn and beats him.",
+      "howTh": "#14 ชลสิทธิ์ ข้ามหลอก #99 โลเปส ยิงฟรีคิก บอลกระดอนพื้นเปลี่ยนทิศหนี #1 ธนากรณ์ เข้าประตู"
+    },
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-3",
+      "assist": 44,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Header falls short, through ball, cut onto the right, curled finish",
+      "patternTh": "โหม่งสกัดตก แทงช่อง ล็อกเข้าขวา ปั่นเสียบมุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 217.0,
+        "goal": 224.0,
+        "replay": 229.8
+      },
+      "how": "#17 Wuttichai's header drops to #44 Peerapat, who slips #7 Kongphop through; he shifts it onto his right past #44 Dennis France and curls into the bottom corner.",
+      "howTh": "#17 วุฒิชัย โหม่งไปเข้าทาง #44 พีระภัทร แทงช่องให้ #7 ก้องภพ ล็อกเข้าขวาหลบ #44 เดนนิส ฟรองซ์ แล้วปั่นเสียบมุมล่าง"
+    }
+  ]
+}

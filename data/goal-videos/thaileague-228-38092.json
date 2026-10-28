@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38092,
+  "date": "2026-09-20",
+  "home": "PITCHAYA BUNDIT COLLEGE",
+  "away": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ วิทยาลัยพิชญบัณฑิต พบ ขอนแก่นมอดินแดง ฟุตบอลคลับ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 20-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=KimmREHVF7g",
+    "youtubeId": "KimmREHVF7g",
+    "viewedAt": "2026-10-28T23:08+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g2",
+      "minute": "2",
+      "team": "home",
+      "scorer": 55,
+      "score": "1-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball, through pass, finish between the keeper's legs",
+      "patternTh": "บอลยาว แทงช่อง ยิงลอดขาผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 36.8,
+        "goal": 42.5,
+        "replay": 53.5
+      },
+      "how": "A long ball is picked up by #10 Jung Jihun, who threads it through for #55 David Ngameni to slip under #28 Aphisit inside the first minute.",
+      "howTh": "บอลยาวถึง #10 จอง จีฮุน แทงช่องให้ #55 เดวิด อึงกาเมนี ยิงลอดขา #28 อภิสิทธิ์ ในนาทีแรก"
+    },
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "home",
+      "scorer": 7,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Combination play, ball to the far post, finish",
+      "patternTh": "เจาะเล่นร่วมกัน บอลไปเสาสอง ยิงซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 89.6,
+        "goal": 95.2,
+        "replay": 103.8
+      },
+      "how": "Pitchaya combine well through the middle and #7 Prasatporn finishes at the far post.",
+      "howTh": "พิชยบัณฑิตเจาะเล่นร่วมกันยอดเยี่ยม #7 ประสาตพร ยิงซ้ำที่เสาสองเข้าไป"
+    },
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "home",
+      "scorer": 7,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "A defender slipped on a long ball and the scorer took it on himself, so there is no assist.",
+      "assistNoteTh": "กองหลังลื่นจากบอลยาว ผู้ทำประตูเก็บบอลไปเอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Long ball, defender slips, carry in, placed finish",
+      "patternTh": "บอลยาว กองหลังลื่น ลากเข้าไป ยิงคมกริบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 135.0,
+        "goal": 141.1,
+        "replay": 146.9
+      },
+      "how": "#45 Kitti slips under a long ball and #7 Prasatporn takes it on, draws the keeper and places it in.",
+      "howTh": "#45 กิตติ ลื่นจากบอลยาว #7 ประสาตพร เก็บบอลลากเข้าไปแล้วยิงคมกริบ"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "home",
+      "scorer": 55,
+      "score": "4-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 219.7,
+        "goal": 237.4,
+        "replay": 243.5
+      },
+      "how": "Pitchaya win a penalty in stoppage time and #55 David Ngameni converts it.",
+      "howTh": "พิชยบัณฑิตได้จุดโทษในทดเวลา #55 เดวิด อึงกาเมนี ยิงเข้าไป"
+    }
+  ]
+}

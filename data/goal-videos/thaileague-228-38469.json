@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38469,
+  "date": "2026-09-20",
+  "home": "SAMUTSAKHON CITY",
+  "away": "RAJPRACHA",
+  "score": "3-1",
+  "video": {
+    "title": "[ไฮไลต์] สมุทรสาคร ซิตี้ พบ สโมสรฟุตบอลราชประชา | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=jmMbD4CTJ5E",
+    "youtubeId": "jmMbD4CTJ5E",
+    "viewedAt": "2026-10-28T23:11+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "home",
+      "scorer": 40,
+      "score": "1-0",
+      "assist": 32,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball out left, lofted left-footed cross, header to the far post",
+      "patternTh": "จ่ายออกซ้าย ยกซ้าย โหม่งเสาสอง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 38.6,
+        "goal": 47.3,
+        "replay": 52.5
+      },
+      "how": "#11 Kamin moves it out left, #32 Ratchapol lifts a left-footed cross and an unmarked #40 Yuto Yoshijima heads it into the far corner.",
+      "howTh": "#11 คามิน จ่ายออกซ้าย #32 รัชพล ยกด้วยซ้าย #40 ยูโตะ โยชิจิมะ ยืนโล่งโหม่งไปเสาสอง"
+    },
+    {
+      "id": "g24",
+      "minute": "24",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-0",
+      "assist": 40,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Through ball, shift left, pass in, finish",
+      "patternTh": "จ่ายทะลุ โยกซ้าย จ่ายเข้ากลาง ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 74.4,
+        "goal": 82.1,
+        "replay": 88.4
+      },
+      "how": "A ball through finds #40 Yuto Yoshijima, who shifts it left and passes in for #19 Jaranin to fire in.",
+      "howTh": "บอลทะลุมาถึง #40 ยูโตะ โยชิจิมะ โยกออกซ้ายแล้วจ่ายเข้ามา #19 จรณินท์ ยิงเข้าไป"
+    },
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 31,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Free kick, half-clearance, shot off the bar, keeper spills, tap-in",
+      "patternTh": "ฟรีคิก สกัดไม่ขาด ยิงชนคาน ผู้รักษาประตูรับไม่อยู่ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 122.8,
+        "goal": 141.5,
+        "replay": 147.1
+      },
+      "how": "#7 Monchit's free kick is only half-cleared, #14 Edem Buenortey's shot hits the bar and #45 Phacharathon can't hold it, leaving #31 Alexandre Vajente to tap in.",
+      "howTh": "ฟรีคิกของ #7 มนชิต ถูกสกัดไม่ขาด #14 เอเดม บูเอนอร์เตย์ ยิงชนคาน #45 พชรธน รับไม่ดี บอลกระดอนไปถึง #31 อเล็กซานเดร วาเจนเต ซ้ำจ่อๆ"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "home",
+      "scorer": 10,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Shift onto the left, shot",
+      "patternTh": "ล็อกเข้าซ้าย ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.6,
+        "goal": 194.0,
+        "replay": 201.9
+      },
+      "how": "#10 Phuwanet shifts the ball onto his left foot past a defender and shoots in.",
+      "howTh": "#10 ภูวเนตร ล็อกเข้าซ้ายหลบกองหลังแล้วยิงด้วยซ้ายเข้าไป"
+    }
+  ]
+}

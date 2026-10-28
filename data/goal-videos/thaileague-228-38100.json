@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38100,
+  "date": "2026-09-26",
+  "home": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "away": "YASOTHON FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่นมอดินแดง ฟุตบอลคลับ พบ ยโสธร เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 26-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Uo8iVKjoXqE",
+    "youtubeId": "Uo8iVKjoXqE",
+    "viewedAt": "2026-10-28T23:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g69",
+      "minute": "69",
+      "team": "away",
+      "scorer": 28,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Header saved, second effort, near-post header",
+      "patternTh": "โหม่งติดเซฟ พลิกยิงซ้ำ โฉบโหม่งเสาแรก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 141.2,
+        "goal": 155.8,
+        "replay": 167.9
+      },
+      "how": "A first header is saved, #10 Emerson Tavares turns for another effort and substitute #28 Peemmawat, with his first touch, darts in to head in at the near post.",
+      "howTh": "โหม่งครั้งแรกติดเซฟ #10 เอเมอร์สัน ตาวาเรส พลิกยิงอีกรอบ #28 ภีมวัจน์ ตัวสำรองที่เพิ่งลงมา โฉบโหม่งเสาแรกเข้าประตูด้วยสัมผัสแรก"
+    }
+  ]
+}

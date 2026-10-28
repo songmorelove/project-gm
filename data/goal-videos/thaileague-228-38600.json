@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38600,
+  "date": "2026-09-20",
+  "home": "Samui United",
+  "away": "RANONG PJ UNITED",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ สมุย ยูไนเต็ด พบ ระนอง พีเจ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 20-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=H7s6PZCqre8",
+    "youtubeId": "H7s6PZCqre8",
+    "viewedAt": "2026-10-28T23:12+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "home",
+      "scorer": 42,
+      "score": "1-0",
+      "playerSide": "away",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Cross to the far post, header across goal, own goal",
+      "patternTh": "ครอสเสาไกล โขกผ่านหน้าประตู ทำเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 126.4,
+        "goal": 139.6,
+        "replay": 149.0
+      },
+      "how": "#30 Tanapat crosses to the far post, #47 Suhaimee heads it across goal and in the scramble on the line it goes in; the official report gives it as an own goal by #42 Ryohei Maeda (the commentator credited #14 Sonupe).",
+      "howTh": "#30 ธนพัฒน์ ครอสไปเสาไกล #47 ซูไฮมี โขกผ่านหน้าประตู บอลวุ่นอยู่บนเส้นแล้วเข้าไป รายงานทางการให้เป็นการทำเข้าประตูตัวเองของ #42 เรียวเฮ มาเอดะ (ผู้บรรยายพูดถึง #14 โซนูเป)"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 47,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The scorer won or carried the ball himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Win the ball, run clear, near-post finish",
+      "patternTh": "ตัดบอลเอง เลี้ยงหลุด ยัดเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 226.6,
+        "goal": 230.1,
+        "replay": 236.6
+      },
+      "how": "Substitute #47 Suhaimee wins the ball, races clear, ignores team-mates alongside and drills it in at the near post.",
+      "howTh": "#47 ซูไฮมี ตัวสำรอง ตัดบอลเองแล้วเร่งเครื่องหนี มีเพื่อนตามมาแต่เลือกยิงเองยัดเสาแรก"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38227,
+  "date": "2026-09-20",
+  "home": "PADRIEW CITY",
+  "away": "BURAPHA UNITED",
+  "score": "0-4",
+  "video": {
+    "title": "[ไฮไลต์] แปดริ้ว ซิตี้ พบ บูรพา ยูไนเต็ด | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=HkUxFqSiSEA",
+    "youtubeId": "HkUxFqSiSEA",
+    "viewedAt": "2026-10-28T23:09+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 41,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Curled left-footed ball in front of goal, keeper and defender collide, in off the head",
+      "patternTh": "ปั่นซ้ายหน้าประตู ผู้รักษาประตูชนกองหลัง บอลโดนศีรษะเข้าไป",
+      "bodyPart": "head",
+      "clip": {
+        "from": 146.8,
+        "goal": 149.8,
+        "replay": 155.6
+      },
+      "how": "#41 Kasidech curls a left-footed ball across the face of goal; #38 Nattawoot and #3 Bernard Mintah collide and it goes in off #9 Adisak's head.",
+      "howTh": "#41 กษิดิ์เดช ปั่นซ้ายมาหน้าประตู #38 ณัฐวุฒิ ออกมาชนกับ #3 เบอร์นาร์ด มินทาห์ บอลโดนศีรษะ #9 อดิศักดิ์ เข้าประตู"
+    },
+    {
+      "id": "g66",
+      "minute": "66",
+      "team": "away",
+      "scorer": 6,
+      "score": "0-2",
+      "playerSide": "home",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Through on the right, beat a defender, cut-back, own goal",
+      "patternTh": "หยอดช่องขวา หลบกองหลัง ปาดเสาแรก ทำเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 171.4,
+        "goal": 180.4,
+        "replay": 185.2
+      },
+      "how": "#31 Pathomchai feeds #11 Kitsana, #41 Kasidech gets away from #39 Kongpon and drives it across the near post, where #6 Arongkorn's clearance comes off his shin into the net.",
+      "howTh": "#31 ปฐมชัย หยอดให้ #11 กฤษณ ต่อให้ #41 กษิดิ์เดช หลบ #39 ก้องพล แล้วปาดเสาแรก #6 อลงกรณ์ สกัดผิดเหลี่ยมโดนหน้าแข้งเข้าประตูตัวเอง"
+    },
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-3",
+      "assist": 88,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Through ball, low cross to the near post, finish",
+      "patternTh": "แทงทะลุ เปิดเสาแรก จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 207.8,
+        "goal": 217.8,
+        "replay": 226.0
+      },
+      "how": "#23 Chalermsak slips substitute #88 Teerawut through, he crosses to the near post and #9 Adisak scores his second.",
+      "howTh": "#23 เฉลิมศักดิ์ แทงให้ #88 ธีรวุธ ตัวสำรอง เปิดเสาแรก #9 อดิศักดิ์ ยิงประตูที่สองของเขา"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-4",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball won, one-two, finish",
+      "patternTh": "แย่งบอล ทำชิ่ง จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 246.8,
+        "goal": 259.0,
+        "replay": 266.8
+      },
+      "how": "#10 Chinonso Thomas wins the ball from #22 Jumnong, plays a one-two with substitute #33 Techin and slots in.",
+      "howTh": "#10 ชินอนโซ โทมัส แย่งบอลจาก #22 จำนงค์ ทำชิ่งกับ #33 เตชินท์ ตัวสำรอง แล้วสอดเข้าไปยิง"
+    }
+  ]
+}

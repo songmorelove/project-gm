@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38601,
+  "date": "2026-09-20",
+  "home": "FC YALA",
+  "away": "NAKHONSI UNITED",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ เอฟซี ยะลา พบ นครศรี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 20-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=TpqMelrdfO0",
+    "youtubeId": "TpqMelrdfO0",
+    "viewedAt": "2026-10-28T23:12+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "away",
+      "scorer": 92,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "One-two, shot saved, follow-up",
+      "patternTh": "ทำชิ่ง ยิงติดเซฟ ซ้ำดาบสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 80.3,
+        "goal": 88.5,
+        "replay": 99.4
+      },
+      "how": "#37 Kongpop plays a one-two and the attack ends with a shot that is parried; #92 Artit smashes in the rebound with his right.",
+      "howTh": "#37 ก้องภพ ทำชิ่ง 1-2 จังหวะยิงถูกปัดออกมา #92 อาทิต ซ้ำดาบสองด้วยขวาเต็มข้อ"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Shot squirms in",
+      "patternTh": "ยิงมุดเข้าประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 139.0,
+        "goal": 145.9,
+        "replay": 155.2
+      },
+      "how": "#10 Caua Silva's shot looks routine for the keeper but squirms into the net for the equaliser.",
+      "howTh": "#10 คาวา ซิลวา ยิงเข้ามา บอลน่าจะรับได้แต่มุดเข้าประตูไป ตีเสมอ"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 90,
+      "score": "1-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Break, cross, finish",
+      "patternTh": "ขึ้นเกม เปิด จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 178.7,
+        "goal": 188.5,
+        "replay": 194.6
+      },
+      "how": "#10 Jean Goncalves gets free and crosses for fellow Brazilian #90 Cristhyan Souza to score.",
+      "howTh": "#10 ฌอง กอนซัลเวส หลุดขึ้นไปแล้วเปิด #90 คริสเตียน โซซา ชาวบราซิลด้วยกันจบสกอร์"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Work it into the middle, cross, header",
+      "patternTh": "เบิ้ลเข้ากลาง เปิด โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 218.4,
+        "goal": 228.5,
+        "replay": 242.9
+      },
+      "how": "Yala work it into the middle through substitute #47 Pornsawan and the cross is headed in powerfully by #9 Taylon Marcolino.",
+      "howTh": "ยะลาเบิ้ลเข้ากลางผ่าน #47 พรสวรรค์ ตัวสำรอง แล้วบอลเปิดมา #9 ไทลอน มาร์โคลิโน โหม่งเต็มหัวเข้าประตู"
+    }
+  ]
+}
