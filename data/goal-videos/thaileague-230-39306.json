@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 230,
+  "providerMatchId": 39306,
+  "date": "2026-10-21",
+  "home": "RASISALAI UNITED",
+  "away": "Port FC",
+  "score": "1-3",
+  "video": {
+    "title": "[ไฮไลต์] ราษีไศล ยูไนเต็ด พบ การท่าเรือ เอฟซี | CHANG FA CUP รอบ 64 ทีมสุดท้าย",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=YMXzhLaWHuM",
+    "youtubeId": "YMXzhLaWHuM",
+    "viewedAt": "2026-10-28T22:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-230-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g2",
+      "minute": "2",
+      "team": "away",
+      "scorer": 28,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The keeper fumbled the lofted ball before #28 finished, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูรับบอลโด่งหลุดก่อน #28 จะซ้ำเข้าไป จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Lofted ball, keeper fumbles, tap-in",
+      "patternTh": "เปิดบอลโด่ง ผู้รักษาประตูรับหลุด ซ้ำเข้าไป",
+      "bodyPart": null,
+      "clip": {
+        "from": 29.0,
+        "goal": 35.0,
+        "replay": 45.6
+      },
+      "how": "A lofted ball drops on target and #1 Kiattisak spills it; #28 Erik Sviatchenko is there to put it in.",
+      "howTh": "บอลเปิดโด่งตกตรงกรอบ #1 เกียรติศักดิ์รับหลุด #28 อีริก สเวียตเชนโก ซ้ำเข้าประตู"
+    },
+    {
+      "id": "g11",
+      "minute": "11",
+      "team": "away",
+      "scorer": 18,
+      "score": "0-2",
+      "assist": 34,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Chipped ball in, header",
+      "patternTh": "ตักบอลเข้ากรอบ โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 55.1,
+        "goal": 62.8,
+        "replay": 66.1
+      },
+      "how": "Sviatchenko feeds #34 Nitipong, who chips the ball in; #18 Jude heads in.",
+      "howTh": "สเวียตเชนโกส่งให้ #34 นิติพงษ์ ตักบอลเข้าไป #18 จู๊ด โหม่งเข้าประตู"
+    },
+    {
+      "id": "g16",
+      "minute": "16",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Long ball, chip across, finish",
+      "patternTh": "บอลยาว ตักเข้ากลาง จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 100.4,
+        "goal": 111.2,
+        "replay": 113.4
+      },
+      "how": "A long ball finds #11 Ricardo Cardozo ahead of Nitipong; he chips it across and #9 Kim Jimin scores as Falkesgaard lets it slip.",
+      "howTh": "บอลยาวถึง #11 ริคาร์โด คาโดโซ ก่อนนิติพงษ์ ตักเข้าไป #9 คิม จีมิน จบสกอร์ ฟัลเคสการ์ดปล่อยหลุด"
+    },
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "away",
+      "scorer": 18,
+      "score": "1-3",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Corner to the far post, finish",
+      "patternTh": "เตะมุมเสาไกล จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 147.5,
+        "goal": 152.7,
+        "replay": 162.2
+      },
+      "how": "#10 Bordin picks out the far post from the corner and #18 Jude finishes.",
+      "howTh": "#10 บดินทร์ เปิดเตะมุมไปเสาไกล #18 จู๊ด จบสกอร์"
+    }
+  ]
+}

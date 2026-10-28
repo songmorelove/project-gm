@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 230,
+  "providerMatchId": 39305,
+  "date": "2026-10-21",
+  "home": "Khon Kaen United",
+  "away": "BG Pathum United",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] ขอนแก่น ยูไนเต็ด พบ บีจี ปทุม ยูไนเต็ด | CHANG FA CUP รอบ 64 ทีมสุดท้าย",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8LPV-k7C00g",
+    "youtubeId": "8LPV-k7C00g",
+    "viewedAt": "2026-10-28T22:53+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-230-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "home",
+      "scorer": 70,
+      "score": "1-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Ball in behind, run, cross, point-blank header",
+      "patternTh": "วางบอลหลังไลน์ วิ่งเข้ารับ เปิด โหม่งเผาขน",
+      "bodyPart": "head",
+      "clip": {
+        "from": 49.5,
+        "goal": 58.5,
+        "replay": 63.0
+      },
+      "how": "#27 Ongsa drops the ball in behind for #11 Watthana, who runs onto it and crosses; #70 Allan Carneva gets ahead of Saharat to head in from point-blank range.",
+      "howTh": "#27 องศา วางบอลไปหลังแนวรับ #11 วัฒนา วิ่งขึ้นมาเปิดเข้าไป #70 อัลลัน คาร์เนวา ตัดหน้าสหรัฐโหม่งเผาขนเข้าประตู"
+    }
+  ]
+}
