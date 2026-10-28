@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38620,
+  "date": "2026-10-18",
+  "home": "Samui United",
+  "away": "FC YALA",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ สมุย ยูไนเต็ด พบ เอฟซี ยะลา | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=4Rf0eycec9Y",
+    "youtubeId": "4Rf0eycec9Y",
+    "viewedAt": "2026-10-29T00:11+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Long throw, handball, penalty",
+      "patternTh": "ทุ่มไกล แฮนด์บอล จุดโทษ",
+      "bodyPart": null,
+      "clip": {
+        "from": 151.0,
+        "goal": 182.0,
+        "replay": 195.0
+      },
+      "how": "#10 Thomas O'Sullivan's long throw is judged to strike a Yala arm, and substitute #9 Vincent Boesen sends the penalty to his left.",
+      "howTh": "#10 โทมัส โอซัลลิแวน ทุ่มไกลเข้ามา บอลโดนแขนผู้เล่นยะลา #9 วินเซนต์ โบเซน ตัวสำรองสังหารจุดโทษไปทางซ้ายมือตัวเอง"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": 30,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Run from own half, keeper misses, empty net",
+      "patternTh": "ออกตัวจากแดนตัวเอง ประตูออกไม่ถึง ยิงโล่ง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 196.0,
+        "goal": 205.0,
+        "replay": 227.0
+      },
+      "how": "#30 Tanapat plays it forward, #9 Vincent Boesen runs from his own half, #31 Suthipong comes out and misses it and Boesen rolls it into the empty net.",
+      "howTh": "#30 ธนพัฒน์ จ่ายขึ้นไป #9 วินเซนต์ โบเซน ออกตัวจากแดนตัวเอง #31 สุธิพงศ์ ออกมาไม่ถึงบอล โบเซนแตะหนีแล้วยิงเข้าประตูโล่ง"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "away",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came to the scorer from a poor headed clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการโหม่งสกัดที่ไม่ดีของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Poor header clearance, bicycle kick",
+      "patternTh": "โหม่งสกัดไม่ดี จักรยานอากาศ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 228.0,
+        "goal": 237.0,
+        "replay": 258.0
+      },
+      "how": "#48 Wanthayawut's headed clearance only goes up in the air and #9 Taylon Marcolino meets it with a bicycle kick.",
+      "howTh": "#48 วรรณธญาวุฒิ โหม่งสกัดไม่ดี บอลลอยอยู่ #9 เทย์ลอน มาร์โคลิโน่ ตีจักรยานอากาศเข้าไป"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-1",
+      "assist": 16,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Ball across the box, tap-in for hat-trick",
+      "patternTh": "ปาดเข้ากลาง แตะเข้า แฮตทริก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 258.0,
+        "goal": 261.0,
+        "replay": 279.0
+      },
+      "how": "Substitute #16 Mika pulls it across the middle and #9 Vincent Boesen taps in to complete his hat-trick.",
+      "howTh": "#16 มิก้า ตัวสำรองปาดเข้ากลาง #9 วินเซนต์ โบเซน แตะเข้าไปครบแฮตทริก"
+    }
+  ]
+}

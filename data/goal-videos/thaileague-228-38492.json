@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38492,
+  "date": "2026-10-18",
+  "home": "SAMUTSONGKHRAM CITY",
+  "away": "THAPLUANG UNITED",
+  "score": "3-1",
+  "video": {
+    "title": "[ไฮไลต์] สมุทรสงคราม ซิตี้ พบ ทัพหลวง ยูไนเต็ด | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=7TPNyIYfRv8",
+    "youtubeId": "7TPNyIYfRv8",
+    "viewedAt": "2026-10-29T00:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "home",
+      "scorer": 40,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Break through, touch past keeper, penalty",
+      "patternTh": "หลุด แตะหนีประตู จุดโทษ",
+      "bodyPart": null,
+      "clip": {
+        "from": 90.0,
+        "goal": 116.0,
+        "replay": 147.0
+      },
+      "how": "Samutsongkhram get in behind, the ball is knocked past #1 Atituch and he brings the player down; #40 Gafar Durosinmi picks his spot from the penalty.",
+      "howTh": "สมุทรสงครามหลุดเข้าไปแล้วแตะหนี #1 อธิธัช ที่ทำฟาวล์ #40 กาฟาร์ ดูโรซินมี่ เลือกมุมยิงจุดโทษเข้าไป"
+    },
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "away",
+      "scorer": 15,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The goalkeeper spilled the cross and the ball came off the scorer, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูรับบอลเปิดหลุดแล้วบอลโดนตัวผู้ทำประตูเข้าไป จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Cross, keeper spills, bundled in",
+      "patternTh": "เปิด ผู้รักษาประตูรับหลุด เบียดเข้า",
+      "bodyPart": "other",
+      "clip": {
+        "from": 150.0,
+        "goal": 157.0,
+        "replay": 194.0
+      },
+      "how": "#99 Thanawat floats in a cross, #1 Nathaphat fumbles it and the ball goes in off #15 Suksan.",
+      "howTh": "#99 ธนวัช เปิดโรยเข้ามา #1 ณัฐภัทร์ รับบอลหลุด บอลไปโดนตัว #15 สุขสันต์ เข้าประตู"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who played the ball behind the defence, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนตัดบอลหลังไลน์ จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball behind the line, win duel, lift over",
+      "patternTh": "ตัดหลังไลน์ ดวล ยกข้าม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 196.0,
+        "goal": 203.0,
+        "replay": 228.0
+      },
+      "how": "A ball in behind the defence finds substitute #9 Isariyapol, who wins his duel and lifts it over the goalkeeper.",
+      "howTh": "บอลตัดหลังไลน์ให้ #9 อิสริยาพล ตัวสำรอง ดวลชนะแล้วยกข้ามผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "home",
+      "scorer": 67,
+      "score": "3-1",
+      "assist": 40,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Break, wait for support, slide through, lift in",
+      "patternTh": "หลุด รอเพื่อน ให้ช่อง ยกเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 229.0,
+        "goal": 237.0,
+        "replay": 253.0
+      },
+      "how": "#40 Gafar Durosinmi breaks away, waits for support and slides it through for substitute #67 Nitithum, who lifts it in.",
+      "howTh": "#40 กาฟาร์ ดูโรซินมี่ หลุดขึ้นมาแล้วรอเพื่อนเติม ให้ช่องกับ #67 นิติธรรม ตัวสำรองยกเข้าไป"
+    }
+  ]
+}

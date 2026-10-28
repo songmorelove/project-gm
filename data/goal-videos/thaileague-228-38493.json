@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38493,
+  "date": "2026-10-18",
+  "home": "VRN MUANGNONT  FC",
+  "away": "ASSUMPTION UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] วีอาร์เอ็น เมืองนนท์ เอฟซี พบ อัสสัมชัญ ยูไนเต็ด | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=hee4qZRvsLU",
+    "youtubeId": "hee4qZRvsLU",
+    "viewedAt": "2026-10-29T00:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g2",
+      "minute": "2",
+      "team": "home",
+      "scorer": 91,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The goalkeeper couldn't hold the free kick and the scorer poked in the loose ball, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูรับฟรีคิกไม่อยู่แล้วผู้ทำประตูจิ้มซ้ำ จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "In-swinging free kick, keeper spills, poke in",
+      "patternTh": "ฟรีคิกอินสวิง ผู้รักษาประตูรับไม่อยู่ จิ้ม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 52.0,
+        "goal": 61.0,
+        "replay": 95.0
+      },
+      "how": "Captain #5 Nathan whips in a left-footed in-swinging free kick, #38 Narathorn can't hold it and #91 Anirut pokes it in inside two minutes.",
+      "howTh": "กัปตัน #5 นาธาน เปิดฟรีคิกเท้าซ้ายอินสวิงเข้าปากประตู #38 นราธร รับไม่อยู่ #91 อนิรุธ จิ้มเข้าไปในนาทีที่สอง"
+    },
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "home",
+      "scorer": 6,
+      "score": "2-0",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross headed out, recycled, right-foot finish",
+      "patternTh": "เปิดถูกโหม่งออก ไหลคืน ซัดขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 110.0,
+        "goal": 123.0,
+        "replay": 150.0
+      },
+      "how": "#7 Sosuke Kimura's cross is headed out by #67 Supawit, #14 Panupong slides it back and #6 Wongsapat drives it in with his right, leaving #38 Narathorn rooted.",
+      "howTh": "#7 โซสุเกะ คิมูระ เปิดเข้ามาติด #67 ศุภวิชญ์ โหม่งออก #14 ภาณุพงษ์ ไหลคืนมาให้ #6 วงศพัทธ์ ซัดขวาเข้าไป #38 นราธร ได้แต่ยืนมอง"
+    },
+    {
+      "id": "g66",
+      "minute": "66",
+      "team": "away",
+      "scorer": 21,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Shots blocked, ball breaks, curled in off the post",
+      "patternTh": "ยิงติดบล็อก บอลไหลมา ปั่นเสียบเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 213.0,
+        "goal": 243.0,
+        "replay": 264.0
+      },
+      "how": "Assumption have two efforts blocked, including one from substitute #88 Panuwit, before the ball reaches 16-year-old substitute #21 Pitchaya, who curls it in off the post.",
+      "howTh": "อัสสัมชัญยิงติดบล็อกสองจังหวะรวมถึงของ #88 ภาณุวิชญ์ ตัวสำรอง ก่อนบอลไหลไปถึง #21 พิชญะ ตัวสำรองวัย 16 ปีปั่นโค้งเสียบเสาเข้าไป"
+    }
+  ]
+}

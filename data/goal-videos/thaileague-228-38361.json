@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38361,
+  "date": "2026-10-18",
+  "home": "PATHUMTHANI UNIVERSITY",
+  "away": "BANGKAPI FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ม.ปทุมธานี พบ บางกะปิ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=7jr2nSxHBPo",
+    "youtubeId": "7jr2nSxHBPo",
+    "viewedAt": "2026-10-29T00:09+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": 24,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball down the line, short cross, finish",
+      "patternTh": "วางหลังไลน์ เปิดใกล้ แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 63.0,
+        "goal": 75.0,
+        "replay": 100.0
+      },
+      "how": "A ball down the line finds #24 Woraset, who plays a short cross in and #7 Thitiwut steers it home.",
+      "howTh": "บอลวางหลังไลน์ให้ #24 วรเศรษฐ์ เปิดใกล้ๆเข้ามา #7 ฐิติวุฒิ แปเข้าไปเรียบร้อย"
+    },
+    {
+      "id": "g45-4",
+      "minute": "45+4",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Curling cross, control, turn and shoot",
+      "patternTh": "เปิดโค้ง พัก พลิกยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 125.0,
+        "goal": 131.0,
+        "replay": 141.0
+      },
+      "how": "#7 Kittiphan curls in a cross and #9 Watcharachai controls it, turns and fires in just before half-time.",
+      "howTh": "#7 กิตติพันธ์ เปิดโค้งเข้ามา #9 วัชรชัย พักบอลแล้วพลิกตัวยิงเข้าไปก่อนหมดครึ่งแรก"
+    }
+  ]
+}

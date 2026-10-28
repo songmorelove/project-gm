@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38621,
+  "date": "2026-10-18",
+  "home": "CHUMPHON UNITED",
+  "away": "NARA FC",
+  "score": "1-3",
+  "video": {
+    "title": "ไฮไลต์ ชุมพร ยูไนเต็ด พบ นรา เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8uuL7lZejII",
+    "youtubeId": "8uuL7lZejII",
+    "viewedAt": "2026-10-29T00:12+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g3",
+      "minute": "3",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": 70,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Win the ball, lift it in, header",
+      "patternTh": "ตัดบอล กระดกเปิด โหม่งเจาะ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 43.0,
+        "goal": 51.0,
+        "replay": 72.0
+      },
+      "how": "#4 Christian Sacchini wins it back, #70 Kim Junghyun collects and lifts it in, and #9 Richard Onyema heads past #96 Siwapong.",
+      "howTh": "#4 คริสเตียน ซัคคินี่ ตัดบอลได้ #70 คิม จุงฮยอน เก็บแล้วกระดกเปิด #9 ริชาร์ด โอนเยม่า โหม่งเจาะผ่าน #96 สิวะพงศ์"
+    },
+    {
+      "id": "g20",
+      "minute": "20",
+      "team": "away",
+      "scorer": 31,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came to the scorer from the goalkeeper's punch, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการชกของผู้รักษาประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Lofted ball, keeper punches, first-time volley",
+      "patternTh": "ยกบอล ผู้รักษาประตูทุบออก ซ้ำทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 90.0,
+        "goal": 99.0,
+        "replay": 121.0
+      },
+      "how": "#32 Pakaphum lifts the ball in, #40 Saifu punches it out after a collision with #5 Jeerapong, and #31 Pacharaphol volleys it straight back in first time.",
+      "howTh": "#32 ภคภูมิ ยกบอลขึ้นมา #40 ไซฟู ทุบออกจังหวะปะทะกับ #5 จิรพงศ์ บอลไปเข้าทาง #31 พัชรพล ซ้ำทันทีโดยไม่ต้องจับ"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, rise above defenders, header",
+      "patternTh": "เปิด ขึ้นโหม่งเหนือกองหลัง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 243.0,
+        "goal": 246.0,
+        "replay": 267.0
+      },
+      "how": "Substitute #7 Nattapon crosses and #9 De Lucas climbs above the Chumphon defence to head in.",
+      "howTh": "#7 ณัฐพล ตัวสำรองเปิดเข้ามา #9 เด ลูคัส ขึ้นคนเดียวเอาชนะเกมรับชุมพรโหม่งเข้าไป"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-3",
+      "assist": null,
+      "assistNote": "The scorer went through on his own, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูไปเองคนเดียว จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Break alone, beat defender, lift it in",
+      "patternTh": "ไปเอง ดวล ยกเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 269.0,
+        "goal": 276.0,
+        "replay": 289.0
+      },
+      "how": "Substitute #7 Nattapon breaks on his own, wins his duel and calmly lifts the ball in.",
+      "howTh": "#7 ณัฐพล ตัวสำรองไปเองคนเดียว ดวลชนะแล้วยกบอลเข้าไปอย่างใจเย็น"
+    }
+  ]
+}

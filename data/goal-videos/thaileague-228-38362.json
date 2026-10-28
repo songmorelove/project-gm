@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38362,
+  "date": "2026-10-18",
+  "home": "ROYAL THAI AIR FORCE FC",
+  "away": "ANGTHONG FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] ทหารอากาศ เอฟซี พบ อ่างทอง เอฟซี | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=uZ8PWmRXGAs",
+    "youtubeId": "uZ8PWmRXGAs",
+    "viewedAt": "2026-10-29T00:09+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "home",
+      "scorer": 71,
+      "score": "1-0",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Corner, recycled cross, header down, finish",
+      "patternTh": "เตะมุม เปิดซ้ำ โขกตั้ง ชาร์จซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 181.0,
+        "goal": 192.0,
+        "replay": 223.0
+      },
+      "how": "After a corner is headed away, #36 Nattapat returns it to #3 Sonthaya, whose second cross is headed down by #33 Sarawut for substitute #71 Abraao Lima to sweep in with his left.",
+      "howTh": "หลังเตะมุมถูกโขกสกัด #36 ณัฐพัชร์ ให้ #3 สนธยา เปิดอีกครั้ง #33 ศราวุธ โขกตั้งให้ #71 อับราโอ้ ลิม่า ตัวสำรองชาร์จซ้ายเข้าไป"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": 29,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Near-post cross, header",
+      "patternTh": "เปิดเสาแรก โขก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 255.0,
+        "goal": 258.0,
+        "replay": 280.0
+      },
+      "how": "#29 Kittisak crosses to the near post and #10 Patiphan heads in a stoppage-time equaliser.",
+      "howTh": "#29 กิตติศักดิ์ เปิดเสาแรก #10 ปฏิภาณ โขกตีเสมอในนาทีทดเวลา"
+    }
+  ]
+}

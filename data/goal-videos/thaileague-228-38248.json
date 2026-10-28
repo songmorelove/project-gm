@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38248,
+  "date": "2026-10-18",
+  "home": "PLUAKDAENG UNITED",
+  "away": "PADRIEW CITY",
+  "score": "1-3",
+  "video": {
+    "title": "ไฮไลต์ ปลวกแดง ยูไนเต็ด พบ แปดริ้ว ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=-p_R9d4BSok",
+    "youtubeId": "-p_R9d4BSok",
+    "viewedAt": "2026-10-29T00:08+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "away",
+      "scorer": 26,
+      "score": "0-1",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Lofted cross, header down, bicycle kick",
+      "patternTh": "เปิดโด่ง โหม่งชง จักรยานอากาศ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 55.0,
+        "goal": 60.0,
+        "replay": 82.0
+      },
+      "how": "#39 Kongpon lofts in a cross, #77 Pipattanapong heads it back into the middle and an unmarked #26 Tepasin finishes with a bicycle kick.",
+      "howTh": "#39 ก้องพล เปิดโด่งเข้ามา #77 พิพัฒนพงศ์ โหม่งชงเข้ากลาง #26 เทพศิลป์ ที่ไม่มีใครประกบตีจักรยานอากาศเข้าไป"
+    },
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "home",
+      "scorer": 41,
+      "score": "1-1",
+      "assist": 16,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Overlapping run, beat defender, ball in, left-foot finish",
+      "patternTh": "สอดขึ้น ดวลชนะ โยนเข้า ซัดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 83.0,
+        "goal": 93.0,
+        "replay": 111.0
+      },
+      "how": "#7 Jakkarin goes right, #16 Phubodin overlaps, beats #4 Nopphakhun and plays it in for #41 Warut to finish with his left.",
+      "howTh": "#7 จักริน ออกขวา #16 ภูบดินทร์ วิ่งสอดขึ้นมาเอาชนะ #4 นพคุณ แล้วโยนเข้ามา #41 วรุต ยิงซ้ายเข้าไป"
+    },
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "away",
+      "scorer": 90,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The scorer won the ball after a loose back pass, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูแย่งบอลได้จากการคืนบอลที่ไม่ดีของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Loose back pass, win duel, cut left, shot off the post",
+      "patternTh": "คืนบอลพลาด ดวลชนะ ตบซ้าย ยิงชนเสาเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 118.0,
+        "goal": 128.0,
+        "replay": 152.0
+      },
+      "how": "#19 Chiraphong's pass back is poor, #90 Oibo Godspower nips in, beats #29 Khajonsak, cuts onto his left and fires in off the post.",
+      "howTh": "#19 จิระพงค์ เล่นกลับไม่ดี #90 โออิโบ ก็อดสพาวเวอร์ ตามมาฉกได้ เอาชนะ #29 ขจรศักดิ์ ตบเข้าซ้ายแล้วยิงชนเสาเข้าไป"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "away",
+      "scorer": 20,
+      "score": "1-3",
+      "assist": null,
+      "assistNote": "The goalkeeper couldn't hold the free kick and the ball fell to the scorer, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูรับฟรีคิกไม่อยู่ บอลจึงไปเข้าทางผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Free kick, keeper fumbles, finish",
+      "patternTh": "ฟรีคิก ผู้รักษาประตูรับไม่อยู่ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 197.0,
+        "goal": 203.0,
+        "replay": 224.0
+      },
+      "how": "A Padriew free kick reaches #28 Ratchaphon, who can't hold it, and substitute #20 Ebenezer Karikari bundles it in amid a collision with #10 Tesu Mun.",
+      "howTh": "ฟรีคิกของแปดริ้วเลยไปถึง #28 รัชพล ที่เอาไม่อยู่ #20 เอเบเนเซอร์ คาริคาริ ตัวสำรองซ้ำเข้าไปจังหวะชนกับ #10 มุน เทซู"
+    }
+  ]
+}
