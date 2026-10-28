@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38251,
+  "date": "2026-10-25",
+  "home": "MNK SC",
+  "away": "BFB PATTAYA CITY",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] เอ็มเอ็นเค เอสซี พบ บีเอฟบี พัทยา ซิตี้ | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=_wM2APEtiqU",
+    "youtubeId": "_wM2APEtiqU",
+    "viewedAt": "2026-10-29T02:57+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-1",
+      "assist": 13,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Quick move, byline, cut-back, side-foot finish",
+      "patternTh": "เล่นเร็ว ถึงริมเส้น ตบกลับ เข้าชาร์จแถวสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 214.0,
+        "goal": 228.0,
+        "replay": 247.0
+      },
+      "how": "Pattaya play it quickly: #8 Kanokpoommisak feeds substitute #18 Alongkorn, who finds fellow substitute #13 Nititorn; he gets to the byline and cuts it back for Kanokpoommisak to side-foot in from the second line.",
+      "howTh": "พัทยาเล่นเร็ว #8 กนกภูมิศักดิ์ ฝากให้ #18 อลงกรณ์ ตัวสำรอง ดึงแล้วจ่ายให้ #13 นิติธร ตัวสำรองถึงริมเส้นตบกลับ กนกภูมิศักดิ์เข้าชาร์จแถวสองเน้นทิศทางเข้าไป"
+    }
+  ]
+}

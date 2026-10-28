@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38122,
+  "date": "2026-10-25",
+  "home": "UBON KRUANAPAT FC",
+  "away": "THE EASTERN UNIVERSITY OF MANAGEMENT AND TECHNOLOGY",
+  "score": "2-2",
+  "video": {
+    "title": "[ไฮไลต์] อุบล ครัวนภัส เอฟซี พบ ม. การจัดการและเทคโนโลยีอีสเทิร์น | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qyTT-ekIn-8",
+    "youtubeId": "qyTT-ekIn-8",
+    "viewedAt": "2026-10-29T02:56+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The cross dropped to a defender whose touch fell to the scorer, so there is no assist.",
+      "assistNoteTh": "บอลเปิดตกไปที่กองหลังแล้วแฉลบไปเข้าทางผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Burst down the left, cross, loose ball, close-range finish",
+      "patternTh": "กระชากซ้าย เปิด บอลแฉลบ ยิงจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 101.0,
+        "goal": 110.0,
+        "replay": 143.0
+      },
+      "how": "#77 Nutthikorn bursts down the left and crosses, the ball drops to #2 Phitakpong and squirms to substitute #10 Setthapong, who scores with his first touch from close range.",
+      "howTh": "#77 ณัฏฐิกรณ์ กระชากขึ้นมาเปิดซ้าย บอลตกมาที่ #2 พิทักษ์พงษ์ แล้วแฉลบไปเข้าทาง #10 เศรษฐพงศ์ ตัวสำรองยิงจ่อเข้าไปด้วยสัมผัสแรก"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 6,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Corner, near-post header",
+      "patternTh": "เตะมุม โหม่งเสาแรก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 183.0,
+        "goal": 191.0,
+        "replay": 215.0
+      },
+      "how": "Substitute #6 Wanchaiya whips in a right-footed corner and #9 Thakdanai attacks the near post to head past #26 Rapeepat.",
+      "howTh": "#6 วันไชยา ตัวสำรองเปิดเตะมุมด้วยขวา #9 ทักษ์ดนัย เทคตัวโหม่งเสาแรกผ่าน #26 ระพีพัฒน์"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 4,
+      "score": "2-1",
+      "assist": 6,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Corner, acrobatic volley",
+      "patternTh": "เตะมุม จักรยานอากาศวอลเลย์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 215.0,
+        "goal": 222.0,
+        "replay": 238.0
+      },
+      "how": "Another #6 Wanchaiya corner and #4 Satja meets it with an acrobatic right-footed volley to put Ubon ahead.",
+      "howTh": "#6 วันไชยา เปิดเตะมุมอีกครั้ง #4 สัจจา เอี้ยวตัวฮาล์ฟวอลเลย์ด้วยขวาแบบจักรยานอากาศพาอุบลขึ้นนำ"
+    },
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "away",
+      "scorer": 77,
+      "score": "2-2",
+      "assist": 87,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Curling left-foot cross, near-post header",
+      "patternTh": "เปิดโค้งซ้าย โหม่งเสาแรก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 239.0,
+        "goal": 245.0,
+        "replay": 277.0
+      },
+      "how": "#87 Ratthasat curls in a left-footed cross and #77 Nutthikorn, unmarked, heads in at the near post.",
+      "howTh": "#87 รัฐศาสตร์ เปิดซ้ายโค้งเข้ามา #77 ณัฏฐิกรณ์ ที่ไม่มีใครประกบโหม่งเสาแรกตีเสมอ"
+    }
+  ]
+}
