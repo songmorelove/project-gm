@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37439,
+  "date": "2026-10-11",
+  "home": "PT Prachuap FC",
+  "away": "Singha Chiangrai United",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ พีที ประจวบ เอฟซี พบ สิงห์ เชียงราย ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง26/27 |11-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=k1t5iq07ffg",
+    "youtubeId": "k1t5iq07ffg",
+    "viewedAt": "2026-10-29T01:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g46",
+      "minute": "46",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-1",
+      "assist": 80,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball, shot across the keeper",
+      "patternTh": "บอลทะลุช่อง ยิงสวนทางผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 130.5,
+        "goal": 137.5,
+        "replay": 141.5
+      },
+      "how": "25 seconds after Prachuap kick off the second half, Chiangrai win it and #80 Sansern slips #19 Gustavo Schutz through to shoot across Wattanachai.",
+      "howTh": "25 วินาทีหลังประจวบเขี่ยเริ่มครึ่งหลัง เชียงรายแย่งบอลได้ #80 สรรเสริญ แทงทะลุช่องให้ #19 กุสตาโว ชูตซ์ ยิงสวนทางวัฒนชัยเข้าไป"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "home",
+      "scorer": 3,
+      "score": "1-1",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cut onto the left, floated cross, header into the corner",
+      "patternTh": "ตัดเข้าซ้าย หยอดโค้ง โหม่งเสียบเสา",
+      "bodyPart": "head",
+      "clip": {
+        "from": 164.5,
+        "goal": 174.5,
+        "replay": 177.5
+      },
+      "how": "Substitute #21 Tailson cuts onto his left and floats a cross in, and #3 Bernardo gets in front of Jose Gomes to head it into the corner.",
+      "howTh": "ตัวสำรอง #21 ไทล์สัน ตัดเข้าซ้ายแล้วหยอดบอลโค้งเข้ามา #3 แบร์นาร์โด ตัดหน้าโชเซ่ โกเมส โหม่งเสียบเสาเข้าไป"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty, struck firmly into the corner",
+      "patternTh": "จุดโทษ ยิงแรงเข้ามุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 229.0,
+        "goal": 236.0,
+        "replay": 243.5
+      },
+      "how": "#17 Edgar Ortega, who won the penalty himself, sends Apirak the wrong way to put Prachuap ahead.",
+      "howTh": "#17 เอ็ดการ์ ออร์เตกา ที่เป็นคนได้จุดโทษเอง ยิงหลอกอภิรักษ์ไปผิดทาง พาประจวบขึ้นนำ"
+    }
+  ]
+}

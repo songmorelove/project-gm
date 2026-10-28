@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37438,
+  "date": "2026-10-11",
+  "home": "LAMPHUN WARRIORS",
+  "away": "True Bangkok United",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ ลำพูน วอริเออร์ พบ ทรู แบงค็อก ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 11-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=RaTTfzDoZFs",
+    "youtubeId": "RaTTfzDoZFs",
+    "viewedAt": "2026-10-29T01:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Took on his man and shot himself",
+      "assistNoteTh": "เลี้ยงดวลคู่แข่งแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "solo",
+      "shotZone": "outside",
+      "pattern": "Takes on the defender, shifts inside, shot from the edge",
+      "patternTh": "ดวลกองหลัง ขยับเข้าใน ยิงจากขอบกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 177.0,
+        "goal": 186.0,
+        "replay": 197.0
+      },
+      "how": "#19 Willian Popp faces up Puttinan as a team-mate overlaps, shifts the ball onto his right, checks at the edge of the box and drills it in.",
+      "howTh": "#19 วิลเลียน ป็อป เผชิญหน้ากับพุทธินันท์ขณะที่เพื่อนวิ่งอ้อมหลัง ขยับบอลเข้าขวา ดึงจังหวะหน้ากรอบเขตโทษแล้วยิงเข้าไป"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-2",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, pass into space, first-time finish",
+      "patternTh": "สวนกลับ จ่ายเข้าช่อง ยิงจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 226.0,
+        "goal": 235.0,
+        "replay": 241.5
+      },
+      "how": "Bangkok United break in stoppage time; #19 Popp feeds substitute #7 Kakana, who runs onto it and finishes first time to seal it.",
+      "howTh": "แบงค็อกสวนกลับในช่วงทดเวลา #19 ป็อป จ่ายให้ตัวสำรอง #7 คคนะ ที่วิ่งเข้ารับแล้วยิงจังหวะเดียวปิดเกม"
+    }
+  ]
+}

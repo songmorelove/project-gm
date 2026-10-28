@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37451,
+  "date": "2026-10-16",
+  "home": "AYUTTHAYA UNITED",
+  "away": "LAMPHUN WARRIORS",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ อยุธยา ยูไนเต็ด พบ ลำพูน วอริเออร์ | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 16-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=5m4QFM_09AU",
+    "youtubeId": "5m4QFM_09AU",
+    "viewedAt": "2026-10-29T02:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "A defender's miscued clearance fell to him",
+      "assistNoteTh": "กองหลังสกัดพลาดมาเข้าทางเขา",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Free kick into the box, miscued clearance, first-touch finish",
+      "patternTh": "ฟรีคิกเข้ากรอบ สกัดพลาด ยิงด้วยสัมผัสแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 168.0,
+        "goal": 175.0,
+        "replay": 186.0
+      },
+      "how": "#14 Mohammed Osman swings in a free kick, Hwang Hyun-soo's clearance comes off his shin straight to substitute #9 Anderson Chaves, who scores with his first touch after coming on.",
+      "howTh": "#14 โมฮัมเหม็ด ออสมาน เปิดฟรีคิกเข้ามา ฮวาง ฮยอนซู สกัดบอลโดนหน้าแข้งมาเข้าทางตัวสำรอง #9 แอนเดอร์สัน ชาเวส ที่ยิงเข้าไปด้วยสัมผัสแรกหลังลงสนาม"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "away",
+      "scorer": 23,
+      "score": "0-2",
+      "playerSide": "home",
+      "assist": null,
+      "assistNote": "Own goal",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "own-goal",
+      "shotZone": "six-yard",
+      "pattern": "Run to the byline, cross, turned in off a defender",
+      "patternTh": "เลี้ยงถึงเส้นหลัง เปิด โดนกองหลังเข้าประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 220.5,
+        "goal": 228.0,
+        "replay": 237.0
+      },
+      "how": "#11 Luis Felipe Machado races down the right to the byline and crosses; the ball hits the left foot of Ayutthaya's #23 Passakorn and goes in.",
+      "howTh": "#11 ลุยส์ เฟลิเป้ มาชาโด สปีดขึ้นทางขวาไปสุดเส้นแล้วเปิดเข้ามา บอลโดนเท้าซ้ายของ #23 พัสกร ของอยุธยาเข้าประตูตัวเอง"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37443,
+  "date": "2026-10-10",
+  "home": "BG Pathum United",
+  "away": "AYUTTHAYA UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ บีจี ปทุม ยูไนเต็ด พบ อยุธยา ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 10-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=cjoizFZUkmk",
+    "youtubeId": "cjoizFZUkmk",
+    "viewedAt": "2026-10-29T01:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g23",
+      "minute": "23",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 6,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Ball worked back, cross, flicked header",
+      "patternTh": "คืนบอล เปิด โหม่งสะบัด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 54.0,
+        "goal": 60.5,
+        "replay": 70.0
+      },
+      "how": "#25 Yuki Kusano plays it back to #6 Everton, whose cross is met first by #9 Willen Mota with a flicked header that beats Saranon, who had come off his line.",
+      "howTh": "#25 ยูกิ คุซาโนะ คืนบอลให้ #6 เอเวอร์ตัน เปิดเข้ามา #9 วิลเลน โมตา ขึ้นโหม่งสะบัดเป็นคนแรก ผ่านสรานนท์ที่ออกมาจากเส้นไกล"
+    },
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Scored at the third attempt in a goalmouth scramble",
+      "assistNoteTh": "ยิงซ้ำครั้งที่สามในความชุลมุนหน้าประตู",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Short corner, two blocked shots, finish at the third attempt",
+      "patternTh": "เตะมุมสั้น ยิงติดบล็อกสองครั้ง ครั้งที่สามเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 152.5,
+        "goal": 162.5,
+        "replay": 169.0
+      },
+      "how": "BG play the corner short and work the ball into the box; #11 Patrik's first shot is blocked by Willen Mota, it bounces back to him and his third effort, with his right foot, goes in through bodies.",
+      "howTh": "บีจีเล่นเตะมุมสั้นแล้วยัดบอลเข้ากรอบ ลูกยิงแรกของ #11 พาตริก ติดวิลเลน โมตา บอลเด้งกลับมาหาเขา ครั้งที่สามยิงด้วยเท้าขวาฝ่ากองผู้เล่นเข้าไป"
+    }
+  ]
+}

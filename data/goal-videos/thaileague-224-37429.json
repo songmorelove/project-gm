@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37429,
+  "date": "2026-09-20",
+  "home": "Sukhothai FC",
+  "away": "Port FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ สุโขทัย เอฟซี พบ การท่าเรือ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 20-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Ph4Ol36GNi4",
+    "youtubeId": "Ph4Ol36GNi4",
+    "viewedAt": "2026-10-29T01:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g3",
+      "minute": "3",
+      "team": "away",
+      "scorer": 5,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Port won the ball high up; the pass before the shot isn't clear in the clip",
+      "assistNoteTh": "การท่าเรือแย่งบอลได้สูง ในคลิปไม่เห็นชัดว่าใครจ่ายก่อนยิง",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "High press, ball won, left-foot shot at the near post",
+      "patternTh": "บีบสูง แย่งบอลได้ ยิงซ้ายเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 56.5,
+        "goal": 63.5,
+        "replay": 74.0
+      },
+      "how": "Sukhothai try to build from the back and lose the ball to Port's press; #5 Peeradol shoots with his weaker left foot into the unguarded near post after two minutes.",
+      "howTh": "สุโขทัยพยายามเซ็ตเกมจากแดนหลังแต่เสียบอลให้การบีบของการท่าเรือ #5 พีรดนย์ ยิงด้วยเท้าซ้ายที่ไม่ถนัดเข้าเสาแรกที่ไม่มีใครป้องกัน ตั้งแต่นาทีที่ 2"
+    },
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "home",
+      "scorer": 94,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Return pass from a team-mate; the passer can't be identified in the clip",
+      "assistNoteTh": "รับบอลคืนจากเพื่อนร่วมทีม ในคลิประบุตัวผู้จ่ายไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Lay-off and return, cut inside, long-range shot",
+      "patternTh": "ไหลออกแล้วรับคืน ดึงเข้าขวา ยิงไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 88.5,
+        "goal": 97.0,
+        "replay": 106.5
+      },
+      "how": "#94 Jefferson plays it off and calls for it back, shifts it onto his right past Noboru and fires from distance into the only corner available.",
+      "howTh": "#94 เจฟเฟอร์สัน ไหลบอลออกแล้วเรียกคืน ดึงเข้าขวาหลบโนโบรุ แล้วยิงไกลเข้ามุมเดียวที่มีอยู่"
+    },
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Run in behind, ball across, finish",
+      "patternTh": "หลุดเข้าไปด้านหลัง จ่ายตัดหน้า จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 132.5,
+        "goal": 142.0,
+        "replay": 154.5
+      },
+      "how": "#7 Alberto Gouvea gets in behind the Port defence and plays it across for #9 Nathan, who is unmarked to finish and turn the game round.",
+      "howTh": "#7 อัลแบร์โต กูเวีย หลุดเข้าไปด้านหลังแนวรับการท่าเรือแล้วจ่ายตัดหน้าให้ #9 นาธาน ที่ไม่มีตัวประกบยิงเข้าไป พลิกเกมขึ้นนำ"
+    }
+  ]
+}
