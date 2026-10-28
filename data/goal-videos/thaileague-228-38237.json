@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38237,
+  "date": "2026-10-04",
+  "home": "FLEET UNITED",
+  "away": "BURAPHA UNITED",
+  "score": "0-3",
+  "video": {
+    "title": "[ไฮไลต์] สโมสรฟุตบอลกองเรือรบ พบ บูรพา ยูไนเต็ด | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=fVenfS1W4AM",
+    "youtubeId": "fVenfS1W4AM",
+    "viewedAt": "2026-10-28T23:28+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Through ball, clearance falls, poked across, finish",
+      "patternTh": "แทงช่อง สกัดไม่ขาด จิ้มให้ จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 151.4,
+        "goal": 157.9,
+        "replay": 164.4
+      },
+      "how": "#41 Kasidech slips #9 Adisak in, the ball is half-cleared to #10 Chinonso Thomas and he pokes it across for an unmarked Adisak to score.",
+      "howTh": "#41 กษิดิ์เดช แทงให้ #9 อดิศักดิ์ บอลถูกสกัดไปเข้าทาง #10 ชินอนโซ โทมัส จิ้มมาให้อดิศักดิ์ที่ยืนโล่งจบสกอร์"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Combination, cut onto the right, cross, finish",
+      "patternTh": "เล่นสองจังหวะ ตัดเข้าขวา เปิด จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 204.7,
+        "goal": 212.8,
+        "replay": 222.2
+      },
+      "how": "#9 Adisak plays it to substitute #33 Techin, #10 Chinonso Thomas picks it up, cuts onto his right and crosses for Adisak to score again.",
+      "howTh": "#9 อดิศักดิ์ เล่นกับ #33 เตชินท์ ตัวสำรอง #10 ชินอนโซ โทมัส มองแล้วตัดเข้าขวาเปิดเข้ามา อดิศักดิ์ยิงประตูที่สอง"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-3",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Break, right-footed cross, finish",
+      "patternTh": "หลุดเข้ามา เปิดขวา จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 232.8,
+        "goal": 246.5,
+        "replay": 258.5
+      },
+      "how": "Substitute #11 Kitsana breaks clear, waits for support and crosses with his right for #10 Chinonso Thomas to finish.",
+      "howTh": "#11 กฤษณ ตัวสำรองหลุดเข้ามา มีเวลามองหาเพื่อนแล้วเปิดด้วยขวา #10 ชินอนโซ โทมัส จบสกอร์"
+    }
+  ]
+}

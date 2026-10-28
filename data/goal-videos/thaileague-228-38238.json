@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38238,
+  "date": "2026-10-04",
+  "home": "PLUAKDAENG UNITED",
+  "away": "MARINES FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ปลวกแดง ยูไนเต็ด พบ นาวิกโยธิน เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 4-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=5GNJdJg3nbY",
+    "youtubeId": "5GNJdJg3nbY",
+    "viewedAt": "2026-10-28T23:28+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Run to the byline, cross, shot saved, headed follow-up",
+      "patternTh": "ลากถึงเส้นหลัง เปิด ยิงติดเซฟ โหม่งซ้ำ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 86.0,
+        "goal": 96.4,
+        "replay": 107.4
+      },
+      "how": "#56 Worachet reaches the byline and crosses, #11 Patiphol's shot is saved by #28 Ratchaphon and #14 Seongju Oh heads in the rebound.",
+      "howTh": "#56 วรเชษฐ์ ลากถึงเส้นหลังแล้วเปิด #11 ปฏิพล ยิงติดเซฟ #28 รัชพล #14 โอ ซองจู โหม่งซ้ำเข้าไป"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 30,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Deflected shot, keeper can't clear, follow-up",
+      "patternTh": "ยิงแฉลบ ผู้รักษาประตูปัดไม่พ้น ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 145.4,
+        "goal": 152.2,
+        "replay": 160.4
+      },
+      "how": "#23 Thanawat's shot takes a deflection, #20 Wutthipong can't push it clear and #30 Chokchai pounces.",
+      "howTh": "#23 ธนวัฒน์ ยิงแฉลบ #20 วุฒิพงษ์ ปัดไม่พ้น #30 โชคชัย ซ้ำเข้าไป"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 30,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came to the scorer from a half-clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการเคลียร์ไม่ขาดของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Half-clearance, long-range strike",
+      "patternTh": "เคลียร์ไม่ขาด ยิงไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183.3,
+        "goal": 189.7,
+        "replay": 207.3
+      },
+      "how": "Marines only half-clear a cross and #30 Chokchai lets fly from distance for his second in four minutes.",
+      "howTh": "นาวิกโยธินเคลียร์บอลไม่ขาด #30 โชคชัย ยิงไกลเข้าไปเป็นประตูที่สองภายในสี่นาที"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38104,
+  "date": "2026-10-04",
+  "home": "KHON KAEN FC",
+  "away": "UBON KRUANAPAT FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่น เอฟซี พบ อุบล ครัวนภัส เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 4-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=kABwFOQeny8",
+    "youtubeId": "kABwFOQeny8",
+    "viewedAt": "2026-10-28T23:27+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 98,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Break down the left, cut-back, right-footer through the legs",
+      "patternTh": "หลุดริมเส้นซ้าย เคาะกลับ ยิงขวาลอดขา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 114.8,
+        "goal": 123.0,
+        "replay": 135.3
+      },
+      "how": "#98 Aphiwat breaks free down the left and knocks it back for #10 Jakkrit, whose right-footed shot squeezes through two pairs of legs including the keeper's.",
+      "howTh": "#98 อภิวัฒน์ หลุดขึ้นมาทางซ้ายแล้วเคาะกลับ #10 จักรกริช ยิงขวาลอดหว่างขาทั้งกองหลังและผู้รักษาประตู"
+    },
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball was headed on or deflected before the goal; the last touch can't be pinned to one team-mate.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball in, headed back, defender misses it, right-footed finish",
+      "patternTh": "วางบอลเข้ามา โหม่งชง กองหลังพลาด ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 156.3,
+        "goal": 168.6,
+        "replay": 179.9
+      },
+      "how": "#3 Issarapap's ball into the box is headed back across, #19 Ratthaphon misjudges it and #10 Chanon arrives from behind to lash it in with his right.",
+      "howTh": "#3 อิสระภาพ วางบอลเข้ามาแล้วถูกโหม่งชงกลับ #19 รัฐพล พลาด #10 ชานนท์ โผล่มาจากด้านหลังซัดขวาตูมเดียว"
+    }
+  ]
+}

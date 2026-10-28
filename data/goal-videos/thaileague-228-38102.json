@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38102,
+  "date": "2026-10-04",
+  "home": "YASOTHON FC",
+  "away": "PITCHAYA BUNDIT COLLEGE",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ยโสธร เอฟซี พบ วิทยาลัยพิชญบัณฑิต | บีวายดี ดอลฟิน ลีกสาม 26/27 | 4-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=q3MIhdF70Tw",
+    "youtubeId": "q3MIhdF70Tw",
+    "viewedAt": "2026-10-28T23:27+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g36",
+      "minute": "36",
+      "team": "home",
+      "scorer": 33,
+      "score": "1-0",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Left-footed cross to the far post, header",
+      "patternTh": "เปิดซ้ายเสาสอง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 122.9,
+        "goal": 133.2,
+        "replay": 143.5
+      },
+      "how": "#8 Silawit crosses with his left to the far post and #33 Wilker Santos attacks it to head Yasothon in front.",
+      "howTh": "#8 สิรวิช เปิดด้วยซ้ายไปเสาสอง #33 วิลเกอร์ ซานโตส โถมเข้ามาโหม่งเหน่งๆ"
+    },
+    {
+      "id": "g52",
+      "minute": "52",
+      "team": "away",
+      "scorer": 67,
+      "score": "1-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross drops, header from a late run",
+      "patternTh": "เปิดเข้ามา บอลตก สอดมาโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 192.4,
+        "goal": 197.9,
+        "replay": 202.8
+      },
+      "how": "#7 Prasatporn's cross evades the Yasothon defenders and #67 Ratchanon, arriving from behind, heads the equaliser.",
+      "howTh": "#7 ประสาตพร เปิดเข้ามา ผู้เล่นยโสธรเข้าไม่ถึงบอล #67 รัชชานนท์ สอดมาจากข้างหลังโหม่งตีเสมอ"
+    }
+  ]
+}

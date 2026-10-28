@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38480,
+  "date": "2026-10-04",
+  "home": "SAMUTSONGKHRAM CITY",
+  "away": "THONBURI UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] สมุทรสงคราม ซิตี้ พบ ธนบุรี ยูไนเต็ด | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=MUNOmcB3etk",
+    "youtubeId": "MUNOmcB3etk",
+    "viewedAt": "2026-10-28T23:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "away",
+      "scorer": 77,
+      "score": "0-1",
+      "assist": 13,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Look up, lofted ball, diving header",
+      "patternTh": "เงยหน้ามอง เปิดขึ้นหน้า พุ่งโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 47.7,
+        "goal": 52.8,
+        "replay": 69.0
+      },
+      "how": "#13 Wipoo looks up and sends the ball over #41 Ono Taisei, and #77 Ozobialu Kennedy launches himself into a diving header.",
+      "howTh": "#13 วิภู เงยหน้ามองแล้วเปิดข้าม #41 โอโนะ ไทเซ #77 โอโซเบียลู เคนเนดี พุ่งโหม่งสวนเข้าประตู"
+    },
+    {
+      "id": "g66",
+      "minute": "66",
+      "team": "home",
+      "scorer": 41,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Crowded box, left-footed curler",
+      "patternTh": "ในกรอบผู้เล่นเต็ม ปั่นซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.7,
+        "goal": 192.8,
+        "replay": 203.5
+      },
+      "how": "With seven or eight players packed in the box, #41 Ono Taisei curls in a left-footed shot for the equaliser.",
+      "howTh": "ในกรอบเขตโทษมีผู้เล่นเรียงกัน 7-8 คน #41 โอโนะ ไทเซ ปั่นด้วยซ้ายเข้าประตูตีเสมอ"
+    }
+  ]
+}

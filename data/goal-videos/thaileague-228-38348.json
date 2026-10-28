@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38348,
+  "date": "2026-10-04",
+  "home": "KASEMBUNDIT UNIVERSITY FC",
+  "away": "ANGTHONG FC",
+  "score": "2-2",
+  "video": {
+    "title": "[ไฮไลต์] ม. เกษมบัณฑิต เอฟซี พบ อ่างทอง เอฟซี | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=EenIJFmdQsA",
+    "youtubeId": "EenIJFmdQsA",
+    "viewedAt": "2026-10-28T23:29+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "home",
+      "scorer": 77,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The goal came from a defensive mistake in the waterlogged conditions, so there is no assist.",
+      "assistNoteTh": "ประตูมาจากความผิดพลาดของแนวรับในสนามที่มีน้ำขัง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball stuck in a puddle, defensive mix-up, finish",
+      "patternTh": "บอลติดแอ่งน้ำ แนวรับพลาด ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 83.5,
+        "goal": 96.8,
+        "replay": 104.4
+      },
+      "how": "The ball holds up in the standing water, Angthong fail to deal with it and #77 Chakhrit gratefully puts it away.",
+      "howTh": "บอลติดแอ่งน้ำ อ่างทองเคลียร์ไม่ได้ #77 ชาคริต ได้ส้มหล่นยิงเข้าไป"
+    },
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": 90,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Byline, ball back, cross, header",
+      "patternTh": "ถึงเส้นหลัง คืนหลัง เปิด โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 123.7,
+        "goal": 136.3,
+        "replay": 147.8
+      },
+      "how": "#22 Nithikorn digs it out at the byline, it goes back to substitute #90 Andrey Coutinho and his cross is headed in by #10 Diego Silva.",
+      "howTh": "#22 นิธิกร ตามบอลถึงเส้นหลังแล้วคืนหลังให้ #90 อังเดร คูตินโญ ตัวสำรองเปิดเข้ามา #10 ดิเอโก ซิลวา สอดมาโหม่งเข้าประตู"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "away",
+      "scorer": 11,
+      "score": "2-1",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick into the box, flick-on, lifted over the keeper",
+      "patternTh": "ฟรีคิกตักเข้ากรอบ โหม่งเช็ด กระดกข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 185.9,
+        "goal": 199.1,
+        "replay": 208.7
+      },
+      "how": "Angthong's free kick is chipped into the box, #33 Marciano Odair glances it on and #11 Celio Santos lifts it over #79 Woradanai and in off the bar.",
+      "howTh": "ฟรีคิกของอ่างทองตักเข้ากรอบ #33 มาร์เซียโน โอแดร์ โหม่งเช็ดเปลี่ยนทาง #11 เซลิโอ ซานโตส หลุดไปกระดกข้าม #79 วรดนัย เสียบคานเข้าไป"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 33,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Free kick through the wall, deflected in",
+      "patternTh": "ฟรีคิกทะลุกำแพง เปลี่ยนทางเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 230.0,
+        "goal": 236.3,
+        "replay": 251.1
+      },
+      "how": "#33 Marciano Odair's left-footed free kick goes through the wall and takes a deflection on its way in for a stoppage-time equaliser.",
+      "howTh": "#33 มาร์เซียโน โอแดร์ ยิงฟรีคิกด้วยซ้ายทะลุกำแพง บอลเปลี่ยนทางเข้าประตู ตีเสมอในทดเวลา"
+    }
+  ]
+}
