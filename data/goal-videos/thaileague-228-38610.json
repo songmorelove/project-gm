@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38610,
+  "date": "2026-10-04",
+  "home": "CHUMPHON UNITED",
+  "away": "MUANG TRANG UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] ชุมพร ยูไนเต็ด พบ เมืองตรัง ยูไนเต็ด | ไทยลีก 3 ภาคใต้",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=xIIPsmSeQPk",
+    "youtubeId": "xIIPsmSeQPk",
+    "viewedAt": "2026-10-28T23:33+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "away",
+      "scorer": 13,
+      "score": "0-1",
+      "assist": 70,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball lifted forward, beat the keeper to it",
+      "patternTh": "ยกบอลขึ้นหน้า ถึงก่อนผู้รักษาประตู",
+      "bodyPart": "head",
+      "clip": {
+        "from": 93.6,
+        "goal": 102.4,
+        "replay": 111.2
+      },
+      "how": "Captain #70 Peerapong lifts the ball forward and #13 Aphisit gets there a fraction before #40 Saifu to head it in.",
+      "howTh": "กัปตัน #70 พีรพงศ์ ยกบอลขึ้นหน้า #13 อภิสิทธิ์ ถึงบอลก่อน #40 ไซฟู แล้วใช้ศีรษะทำประตู"
+    },
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The goal came from a mix-up between two defenders, so there is no assist.",
+      "assistNoteTh": "ประตูมาจากความไม่เข้าใจกันของกองหลังสองคน จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Defensive mix-up, finish",
+      "patternTh": "กองหลังไม่เข้าใจกัน แซะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 118.2,
+        "goal": 123.1,
+        "replay": 136.7
+      },
+      "how": "#55 Aorachun and #15 Lucas Daubermann get in each other's way and #14 Ruttasat, chasing everything, steals in to equalise.",
+      "howTh": "#55 อรชุน กับ #15 ลูคัส เดาเบอร์มันน์ ไม่เข้าใจกัน #14 รัฐศาตร์ ที่ขยันวิ่งไล่แซะเข้าไปตีเสมอ"
+    }
+  ]
+}

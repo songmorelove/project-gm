@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38482,
+  "date": "2026-10-04",
+  "home": "SAMUTSAKHON CITY",
+  "away": "HUAHIN CITY",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] สมุทรสาคร ซิตี้ พบ หัวหิน ซิตี้ | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=4hq5Cwu4blg",
+    "youtubeId": "4hq5Cwu4blg",
+    "viewedAt": "2026-10-28T23:33+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "home",
+      "scorer": 40,
+      "score": "1-0",
+      "assist": 3,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball worked around the box, cross, diving header",
+      "patternTh": "บอลพัวพันหน้ากรอบ โยนเข้ามา พุ่งโขก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 83.8,
+        "goal": 89.1,
+        "replay": 99.7
+      },
+      "how": "#11 Kamin finds #3 Sirapop, whose cross is met by #40 Yuto Yoshijima, who shakes off #89 Pornnarong and heads it in off the turf.",
+      "howTh": "#11 คามิน ส่งให้ #3 สิรภพ โยนเข้ามา #40 ยูโตะ โยชิจิมะ สลัดตัวประกบ #89 พรณรงค์ พุ่งโขกบอลตกพื้นเข้าไป"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Penalty in the clip (the official report lists it as an ordinary goal), so there is no assist.",
+      "assistNoteTh": "ในคลิปเป็นลูกจุดโทษ (รายงานทางการบันทึกเป็นประตูปกติ) จึงไม่มีผู้จ่าย",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 163.0,
+        "goal": 182.8,
+        "replay": 193.0
+      },
+      "how": "#11 Kamin drives into the box and is brought down by #9 Patipan; #10 Phuwanet blasts the penalty to his right.",
+      "howTh": "#11 คามิน จี้เข้าเขตโทษแล้วถูก #9 ปฏิภาณ ทำฟาวล์ ได้จุดโทษ #10 ภูวเนตร ยิงแรงไปทางขวามือของตัวเอง"
+    }
+  ]
+}

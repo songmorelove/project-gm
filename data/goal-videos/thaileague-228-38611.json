@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38611,
+  "date": "2026-10-04",
+  "home": "Samui United",
+  "away": "PHUKET ANDAMAN FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ สมุย ยูไนเต็ด พบ ภูเก็ต อันดามัน เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 4-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=sQbLlak9Aas",
+    "youtubeId": "sQbLlak9Aas",
+    "viewedAt": "2026-10-28T23:33+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "away",
+      "scorer": 95,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 48.0,
+        "goal": 64.2,
+        "replay": 76.5
+      },
+      "how": "Phuket take a quick free kick, #18 Thiraphat brings down the runner and #95 Jefferson Rodrigues sends him the wrong way from the spot.",
+      "howTh": "ภูเก็ตเล่นฟรีคิกเร็ว #18 ธีรพัฒน์ เข้าทำฟาวล์ได้จุดโทษ #95 เจฟเฟอร์สัน โรดริเกส ยิงไปคนละทางกับผู้รักษาประตู"
+    },
+    {
+      "id": "g36",
+      "minute": "36",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, through ball, finish",
+      "patternTh": "สวนกลับ แทงทะลุ จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 83.8,
+        "goal": 93.0,
+        "replay": 98.7
+      },
+      "how": "Phuket lose the ball trying a feint, Samui counter with a quick pass through and #14 Oluwakorede Sonupe finishes.",
+      "howTh": "ภูเก็ตโยกหลอกแล้วเสียบอล สมุยสวนกลับแทงเร็ว #14 โอลูวาโคเรเด โซนูเป ได้บอลแล้วจบสกอร์"
+    },
+    {
+      "id": "g46",
+      "minute": "46",
+      "team": "away",
+      "scorer": 95,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The ball reached the scorer after a defender misjudged it, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูหลังกองหลังกะจังหวะพลาด จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball from the flank, looped in, defender misjudges, header",
+      "patternTh": "บอลริมเส้น งัดโด่ง กองหลังถอยโหม่งไม่ถึง โหม่งเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 152.8,
+        "goal": 158.4,
+        "replay": 173.1
+      },
+      "how": "A minute into the second half the ball is looped in from the flank, #4 Anthonio backs off and misjudges it and it drops onto #95 Jefferson Rodrigues' head.",
+      "howTh": "นาทีแรกของครึ่งหลัง บอลริมเส้นถูกงัดโด่งเข้ามา #4 อันโธนิโอ ถอยมาโหม่งไม่ถึง บอลมาเข้าศีรษะ #95 เจฟเฟอร์สัน โรดริเกส"
+    }
+  ]
+}
