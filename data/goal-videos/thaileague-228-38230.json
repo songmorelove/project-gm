@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38230,
+  "date": "2026-09-19",
+  "home": "BANBUENG FOOTBALL CLUB",
+  "away": "MARINES FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ บ้านบึง เอฟซี พบ นาวิกโยธิน เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=gRT3h2R_mMs",
+    "youtubeId": "gRT3h2R_mMs",
+    "viewedAt": "2026-10-28T23:04+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g28",
+      "minute": "28",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Hold-up on the left, slipped through, shot beats the keeper's fingertips",
+      "patternTh": "คุมบอลทางซ้าย แทงช่อง ยิงผ่านปลายมือ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 61.0,
+        "goal": 71.4,
+        "replay": 83.6
+      },
+      "how": "#7 Pedro Rodrigues holds the ball up on the left and slips #19 Sirawit through; his shot goes in off #20 Wutthipong's fingertips.",
+      "howTh": "#7 เปโดร โรดริเกส คุมบอลทางซ้ายแล้วแทงให้ #19 สิรวิชญ์ หลุดเข้าไปยิง #20 วุฒิพงษ์ ปัดโดนปลายมือแต่บอลเข้าประตู"
+    },
+    {
+      "id": "g34",
+      "minute": "34",
+      "team": "away",
+      "scorer": 56,
+      "score": "1-1",
+      "assist": 44,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross, header",
+      "patternTh": "ครอส โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 99.2,
+        "goal": 104.5,
+        "replay": 110.6
+      },
+      "how": "#44 Nuttawut sends in an accurate cross and #56 Worachet heads it past #90 Tissanu.",
+      "howTh": "#44 ณัฐวุฒิ ครอสมาแม่นยำ #56 วรเชษฐ์ โหม่งผ่านมือ #90 ธฤษณุ เข้าประตู"
+    },
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "away",
+      "scorer": 14,
+      "score": "1-2",
+      "assist": 44,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Space on the left, cross, finish",
+      "patternTh": "มีพื้นที่ทางซ้าย ครอส จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 118.8,
+        "goal": 127.7,
+        "replay": 132.8
+      },
+      "how": "#44 Nuttawut finds space on the left again and crosses for #14 Seongju Oh to finish and put Marines ahead.",
+      "howTh": "#44 ณัฐวุฒิ ได้พื้นที่ทางซ้ายอีกครั้งแล้วครอสไป #14 โอ ซองจู จบสกอร์พานาวิกโยธินพลิกขึ้นนำ"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37962,
+  "date": "2026-09-19",
+  "home": "PHITSANULOK FC",
+  "away": "SINGHA CHIANGRAI CITY",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ พิษณุโลก เอฟซี พบ สิงห์ เชียงราย ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Upa6Dg-D8Us",
+    "youtubeId": "Upa6Dg-D8Us",
+    "viewedAt": "2026-10-28T23:01+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g16",
+      "minute": "16",
+      "team": "home",
+      "scorer": 41,
+      "score": "1-0",
+      "assist": 45,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Blocked shot, ball won back, lay-off, near-post finish",
+      "patternTh": "ยิงติดบล็อก เก็บบอลได้ ตบให้ ยิงเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 82.9,
+        "goal": 92.0,
+        "replay": 103.6
+      },
+      "how": "#8 Ratthathammanun's shot is blocked; #45 Chayawut gathers, cuts inside and lays it off for #41 Worapart to drill in at the near post.",
+      "howTh": "#8 รัฐธรรมนูญ ยิงติดบล็อก #45 ชญาวุฒิ เก็บบอล ตัดเข้าในแล้วตบให้ #41 วรภัทร ยิงเสียบเสาแรก"
+    },
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 39,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The ball was headed on or deflected before the goal; the last touch can't be pinned to one team-mate.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Cross to the far post, headed down, poked in",
+      "patternTh": "เปิดเสาสอง โหม่งลงมา แหย่เข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 146.3,
+        "goal": 157.7,
+        "replay": 166.1
+      },
+      "how": "#23 Kitisak curls a ball to the far post, it is headed back down and #39 Natthawut pokes it in.",
+      "howTh": "#23 กิติศักดิ์ เปิดโค้งไปเสาสอง บอลถูกโหม่งตกลงมา #39 ณัฐวุฒิ แหย่เข้าไป"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "home",
+      "scorer": 45,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 176.2,
+        "goal": 191.2,
+        "replay": 198.4
+      },
+      "how": "#27 Sattra wins a penalty after a move with #10 Givanilton; #45 Chayawut sends the keeper the wrong way.",
+      "howTh": "#27 ศาสตรา ได้จุดโทษหลังเล่นกับ #10 กิวานิลตัน #45 ชญาวุฒิ ยิงหลอกผู้รักษาประตูไปคนละทาง"
+    }
+  ]
+}

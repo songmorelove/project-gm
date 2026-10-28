@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37958,
+  "date": "2026-09-20",
+  "home": "MAEJO UNITED",
+  "away": "KHELANG UNITED",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] แม่โจ้ ยูไนเต็ด พบ เขลางค์ ยูไนเต็ด | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ggZn-BpMnxE",
+    "youtubeId": "ggZn-BpMnxE",
+    "viewedAt": "2026-10-28T23:06+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Cross drops, shot saved, follow-up",
+      "patternTh": "เปิดบอลตก ยิงติดเซฟ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 67.7,
+        "goal": 70.4,
+        "replay": 77.4
+      },
+      "how": "A cross drops in the box, #49 Kritsanai's shot is saved and #9 Lucas Macedo knocks in the rebound.",
+      "howTh": "บอลเปิดตกในกรอบ #49 กฤษนัย ยิงติดเซฟ #9 ลูคัส มาเซโด ซ้ำเข้าไป"
+    }
+  ]
+}

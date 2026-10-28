@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38093,
+  "date": "2026-09-19",
+  "home": "UDON BANJAN UNITED",
+  "away": "SURIN CITY",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ อุดร บ้านจั่น ยูไนเต็ด พบ สุรินทร์ ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=xxFDyzF96oE",
+    "youtubeId": "xxFDyzF96oE",
+    "viewedAt": "2026-10-28T23:01+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Cut inside onto the left, shot into the corner",
+      "patternTh": "ตัดเข้าในใช้ซ้าย ยิงเข้ามุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 91.1,
+        "goal": 94.7,
+        "replay": 109.9
+      },
+      "how": "#10 Thanyakon comes inside onto his left foot and fires into the corner.",
+      "howTh": "#10 ธัญกรณ์ ตัดเข้าในใช้เท้าซ้ายซัดเข้ามุม"
+    },
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 95,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross from the flank, run from behind, glancing header",
+      "patternTh": "เปิดจากด้านข้าง เติมจากด้านหลัง โหม่งเช็ด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 120.0,
+        "goal": 126.6,
+        "replay": 134.5
+      },
+      "how": "A ball is crossed in from the side and #95 Panupong arrives from behind to glance a header into the net.",
+      "howTh": "บอลเปิดมาจากด้านข้าง #95 ภานุพงศ์ เติมมาจากด้านหลังโหม่งเช็ดเปลี่ยนทางเข้าประตู"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The free kick came back off the bar before the goal, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกชนคานเด้งออกมาก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Free kick off the bar, follow-up",
+      "patternTh": "ฟรีคิกชนคาน ยิงซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 181.9,
+        "goal": 189.2,
+        "replay": 207.5
+      },
+      "how": "#7 Lursan's curled free kick hits the bar and #10 Aliu Abdul shoots in the rebound.",
+      "howTh": "#7 เลอสันต์ ปั่นฟรีคิกชนคานเด้งออกมา #10 อาลิอู อับดุล ยิงซ้ำเข้าไป"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 10,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Cut inside onto the left, curled shot",
+      "patternTh": "แต่งเข้าซ้าย ปั่นเข้ามุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 225.7,
+        "goal": 229.4,
+        "replay": 244.6
+      },
+      "how": "#10 Aliu Abdul shifts the ball onto his left and curls it past the keeper for his second.",
+      "howTh": "#10 อาลิอู อับดุล แต่งเข้าซ้ายแล้วปั่นผ่านผู้รักษาประตู ประตูที่สองของเขา"
+    }
+  ]
+}

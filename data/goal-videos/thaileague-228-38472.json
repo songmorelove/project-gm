@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38472,
+  "date": "2026-09-19",
+  "home": "PHETCHABURI PBRU FC",
+  "away": "BANGKOK FC",
+  "score": "1-2",
+  "video": {
+    "title": "[ไฮไลต์] เพชรบุรี พีบีอาร์ยู เอฟซี พบ บางกอก เอฟซี | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=JuLrYxkr2uQ",
+    "youtubeId": "JuLrYxkr2uQ",
+    "viewedAt": "2026-10-28T23:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "away",
+      "scorer": 56,
+      "score": "0-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Wait for runners, left-footed cross to the far post, header",
+      "patternTh": "รอเพื่อนเติม เปิดซ้ายเสาสอง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 60.1,
+        "goal": 67.2,
+        "replay": 77.7
+      },
+      "how": "#7 Greg Houla waits for team-mates to arrive, crosses with his left to the far post and #56 Carlos Lima flies in to head home.",
+      "howTh": "#7 เกร็ก ฮูลา รอเพื่อนเติมแล้วเปิดด้วยซ้ายไปเสาสอง #56 คาร์ลอส ลิมา พุ่งโหม่งเต็มศีรษะ"
+    },
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "home",
+      "scorer": 99,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty won and scored",
+      "patternTh": "ได้จุดโทษแล้วยิงเอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 135.9,
+        "goal": 177.4,
+        "replay": 191.0
+      },
+      "how": "#99 Chayaphon gets away from #15 Warakorn and is brought down for a penalty, then sends #45 Yannasit the wrong way.",
+      "howTh": "#99 ชยพล หนี #15 วรากร แล้วถูกทำฟาวล์ได้จุดโทษ ยิงเองหลอก #45 ญาณสิทธิ์ ไปคนละทาง"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "away",
+      "scorer": 65,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Corner, looping header saved, follow-up",
+      "patternTh": "เตะมุม โหม่งย้อย ผู้รักษาประตูปัด ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 217.1,
+        "goal": 224.8,
+        "replay": 237.0
+      },
+      "how": "#19 Prachpeecha's corner is headed goalwards by #14 Sakda, #1 Tanawat parries and #65 Thitawee rifles in the loose ball with his right.",
+      "howTh": "#19 ปราชญ์ปรีชา เปิดเตะมุม #14 ศักดา โหม่งย้อย #1 ธนวัฒน์ ปัดออกมา #65 ทิตาวีร์ กดซ้ำด้วยขวาเต็มเท้า"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38339,
+  "date": "2026-09-19",
+  "home": "KASEMBUNDIT UNIVERSITY FC",
+  "away": "PRIME BANGKOK",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ มหาวิทยาลัยเกษมบัณฑิต เอฟซี พบ พราม แบงค็อก | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=YaBvbvZIL2U",
+    "youtubeId": "YaBvbvZIL2U",
+    "viewedAt": "2026-10-28T23:04+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball was headed on or deflected before the goal; the last touch can't be pinned to one team-mate.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross to the far post, headed back, shot in off the post",
+      "patternTh": "ครอสเสาไกล โหม่งตั้ง ยิงชิ่งเสาเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 232.2,
+        "goal": 240.4,
+        "replay": 247.5
+      },
+      "how": "#7 Phithak crosses to the far post, the ball is headed back into the middle and the shot goes in off the post; the official report credits #10 Diego Silva (the commentator named #17 Pakkapol).",
+      "howTh": "#7 พิทักษ์ ครอสไปเสาไกล บอลถูกโหม่งตั้งกลับมาแล้วยิงชิ่งเสาเข้าไป รายงานทางการให้เป็นประตูของ #10 ดิเอโก ซิลวา (ผู้บรรยายพูดถึง #17 ภัคพล)"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "home",
+      "scorer": 89,
+      "score": "2-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball out right, cross, flicked in",
+      "patternTh": "จ่ายออกขวา ครอส ดีดเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 261.2,
+        "goal": 265.4,
+        "replay": 272.7
+      },
+      "how": "The ball is worked out to #17 Pakkapol on the right, he crosses into the middle and #89 Wanit flicks it in.",
+      "howTh": "บอลจ่ายออกขวาให้ #17 ภัคพล ครอสเข้ามาตรงกลาง #89 วานิช ดีดเข้าประตู"
+    }
+  ]
+}

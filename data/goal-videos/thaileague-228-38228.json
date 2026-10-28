@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38228,
+  "date": "2026-09-19",
+  "home": "BFB PATTAYA CITY",
+  "away": "NAVY FC",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] บีเอฟบี พัทยา ซิตี้ พบ สโมสรฟุตบอลราชนาวี | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=1lBsJDZSNHw",
+    "youtubeId": "1lBsJDZSNHw",
+    "viewedAt": "2026-10-28T23:03+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "home",
+      "scorer": 98,
+      "score": "1-0",
+      "assist": 23,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball, control, cut past the defender, shot",
+      "patternTh": "บอลยาว เกี่ยวบอล ตัดหลบกองหลัง ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 51.2,
+        "goal": 59.7,
+        "replay": 68.6
+      },
+      "how": "#23 Kanok goes down the left and plays it long to #98 Marcelo Silva, who hooks it down, cuts past #18 Adisak and fires in.",
+      "howTh": "#23 กนก ฉีกออกซ้ายแล้วเปิดยาวให้ #98 มาร์เซโล ซิลวา เกี่ยวบอลติด ตัดหลบ #18 อดิศักดิ์ แล้วยิงเข้า"
+    },
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Quick throw, cross from the left, header squirms in",
+      "patternTh": "ทุ่มเร็ว เปิดจากซ้าย โหม่ง บอลปลิ้นมือเข้าไป",
+      "bodyPart": "head",
+      "clip": {
+        "from": 146.4,
+        "goal": 160.1,
+        "replay": 166.7
+      },
+      "how": "A quick throw reaches #10 Nattawut and then #8 Phutchapong, who crosses from the left; #9 Danilo Cezario heads it and the ball squirms through the keeper's hands.",
+      "howTh": "ทุ่มเร็วถึง #10 ณัฐวุฒิ ต่อให้ #8 ภุชพงศ์ เปิดจากซ้าย #9 ดานิโล เซซาริโอ โหม่ง บอลปลิ้นมือผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 98,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Break down the flank, shot from the right of the box",
+      "patternTh": "ฉีกริมเส้น ยิงจากฝั่งขวาของกรอบเขตโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 216.8,
+        "goal": 223.0,
+        "replay": 227.2
+      },
+      "how": "#10 Abdul Ayeh breaks away and #98 Marcelo Silva shoots in from the right side of the box for his second.",
+      "howTh": "#10 อับดุล อาเย่ ฉีกขึ้นไป #98 มาร์เซโล ซิลวา ยิงจากฝั่งขวาของกรอบเขตโทษ ประตูที่สองของเขา"
+    }
+  ]
+}

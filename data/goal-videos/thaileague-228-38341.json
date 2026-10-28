@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38341,
+  "date": "2026-09-19",
+  "home": "BANGKAPI FC",
+  "away": "FUTERA UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ บางกะปิ เอฟซี พบ ฟูเทร่า ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=68Ec_FEUCnE",
+    "youtubeId": "68Ec_FEUCnE",
+    "viewedAt": "2026-10-28T23:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "away",
+      "scorer": 17,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary names Rachan as the passer, but two Futera players share that name, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายบอกว่าราชันเป็นผู้จ่าย แต่ฟูทีร่ามีผู้เล่นชื่อราชันสองคน จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Chipped ball in behind, shot past the keeper",
+      "patternTh": "หยอดบอลหลังแนวรับ ยิงผ่านมือผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 100.6,
+        "goal": 105.3,
+        "replay": 116.6
+      },
+      "how": "A ball is chipped in behind down the left and #17 runs on to shoot past #25 Supanut.",
+      "howTh": "บอลถูกหยอดหลังแนวรับทางซ้าย #17 วิ่งเข้ารับแล้วยิงผ่านมือ #25 ศุภณัฐ"
+    },
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Long throw, ball drops, finish",
+      "patternTh": "ทุ่มไกล บอลตกหน้าประตู จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 137.0,
+        "goal": 140.9,
+        "replay": 157.2
+      },
+      "how": "#10 Napat's long throw drops right in front of #11 Cho Yunkwon, who finishes.",
+      "howTh": "#10 ณพัฐภ์ ทุ่มไกลเข้ามา บอลตกตรงหน้า #11 โช ยุนกวอน จบสกอร์"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "away",
+      "scorer": 6,
+      "score": "1-2",
+      "assist": 98,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross, header",
+      "patternTh": "เปิดเข้ากรอบ โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 208.3,
+        "goal": 211.6,
+        "replay": 227.1
+      },
+      "how": "Substitute #98 Seksit crosses and captain #6 Nattawut heads in the winner.",
+      "howTh": "#98 เสกสิทธิ์ ตัวสำรอง เปิดเข้ามา กัปตัน #6 ณัฐวุฒิ โหม่งประตูชัย"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38603,
+  "date": "2026-09-19",
+  "home": "CHUMPHON UNITED",
+  "away": "YALA CITY",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ชุมพร ยูไนเต็ด พบ ยะลา ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=f6xZkzCqV1A",
+    "youtubeId": "f6xZkzCqV1A",
+    "viewedAt": "2026-10-28T23:06+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The scorer won or carried the ball himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Interception, run alone, left-footed shot",
+      "patternTh": "ตัดบอล เลี้ยงคนเดียว ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 39.3,
+        "goal": 45.9,
+        "replay": 51.3
+      },
+      "how": "#11 Mahaday cuts out the ball, runs at the defence alone and hits a left-footed shot that #40 Saifu misjudges.",
+      "howTh": "#11 มหาเดร์ ตัดบอลได้แล้วเลี้ยงขึ้นมาคนเดียว ยิงด้วยซ้าย #40 ไซฟู จังหวะพลาด"
+    },
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball was headed on or deflected before the goal; the last touch can't be pinned to one team-mate.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Corner, headers in the box, headed in",
+      "patternTh": "เตะมุม แย่งโหม่งในกรอบ โหม่งซ้ำเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 68.0,
+        "goal": 84.2,
+        "replay": 96.3
+      },
+      "how": "#8 Jirakrit's corner is only headed out as far as #5 Jeerapong, the ball is headed back in and #14 Ruttasat follows up with a header.",
+      "howTh": "#8 จิรกฤต เปิดเตะมุม บอลถูกโหม่งสกัดไม่พ้นไปถึง #5 จิรพงศ์ โหม่งกลับเข้ามา #14 รัฐศาตร์ โหม่งซ้ำเข้าประตู"
+    },
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-2",
+      "assist": 29,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Poor build-out punished, ball out left, curled finish",
+      "patternTh": "เจ้าบ้านออกบอลพลาด จ่ายออกซ้าย ปั่นเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 197.8,
+        "goal": 204.5,
+        "replay": 211.3
+      },
+      "how": "Chumphon give the ball away playing out; #29 Pithak moves it out to #11 Mahaday on the left, who curls in a right-footed shot for his second.",
+      "howTh": "ชุมพรออกบอลพลาด #29 พิทักษ์ ได้บอลแล้วจ่ายออกซ้ายให้ #11 มหาเดร์ บรรจงปั่นด้วยขวาเข้าไป ประตูที่สองของเขา"
+    }
+  ]
+}

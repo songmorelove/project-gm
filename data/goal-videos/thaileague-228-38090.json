@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38090,
+  "date": "2026-09-20",
+  "home": "YASOTHON FC",
+  "away": "ROI-ET PB UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ยโสธร เอฟซี พบ ร้อยเอ็ด พีบี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 20-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qLRAY9bM7nY",
+    "youtubeId": "qLRAY9bM7nY",
+    "viewedAt": "2026-10-28T23:07+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g7",
+      "minute": "7",
+      "team": "away",
+      "scorer": 99,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Cross from the right, cut inside, left-footed shot",
+      "patternTh": "เปิดจากขวา ตัดเข้าใน ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 35.2,
+        "goal": 44.1,
+        "replay": 68.8
+      },
+      "how": "Roi-Et work the ball in from the right and #99 Saichon cuts inside to score with his left.",
+      "howTh": "ร้อยเอ็ดเปิดบอลจากขวาเข้ามา #99 สายชล ตัดเข้าในแล้วยิงด้วยซ้าย"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Patient build-up, finish",
+      "patternTh": "ค่อยๆ เจาะ จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 232.4,
+        "goal": 241.8,
+        "replay": 254.4
+      },
+      "how": "Yasothon probe patiently through #88 Sitichok and #28 Peemmawat before young #7 Ratthaphum scores the equaliser.",
+      "howTh": "ยโสธรค่อยๆ เจาะผ่าน #88 สิทธิโชค และ #28 ภีมวัจน์ ก่อนที่ดาวรุ่ง #7 รัฐภูมิ ยิงประตูตีเสมอ"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "away",
+      "scorer": 14,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Late winner",
+      "patternTh": "ประตูชัยช่วงท้าย",
+      "bodyPart": null,
+      "clip": {
+        "from": 259.6,
+        "goal": 270.7,
+        "replay": 277.2
+      },
+      "how": "Substitute #14 Arnon scores Roi-Et's late winner; the build-up isn't shown clearly in the clip.",
+      "howTh": "#14 อานนท์ ตัวสำรอง ยิงประตูชัยช่วงท้ายให้ร้อยเอ็ด คลิปไม่ได้แสดงจังหวะก่อนหน้าชัดเจน"
+    }
+  ]
+}

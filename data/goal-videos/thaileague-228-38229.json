@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38229,
+  "date": "2026-09-19",
+  "home": "FLEET UNITED",
+  "away": "CHACHOENGSAO HI-TEK FC",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] สโมสรฟุตบอลกองเรือรบ พบ ฉะเชิงเทรา ไฮเทค เอฟซี | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8MSEbWyi2OI",
+    "youtubeId": "8MSEbWyi2OI",
+    "viewedAt": "2026-10-28T23:04+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "home",
+      "scorer": 34,
+      "score": "1-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Ball won, run to the byline, cut-back, beat two, finish",
+      "patternTh": "ตัดบอลได้ ฉีกถึงเส้นหลัง ตวัดกลับ หลอกสองคน ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 102.8,
+        "goal": 109.8,
+        "replay": 117.1
+      },
+      "how": "Fleet win the ball; #11 Andayut races to the byline and whips it back into the middle, where #34 Somsak sends two defenders the wrong way and finishes with his right.",
+      "howTh": "กองเรือรบตัดบอลได้ #11 อัญฎายุทธ ฉีกถึงเส้นหลังแล้วตวัดเข้ากลาง #34 สมศักดิ์ หลอกกองหลังสองคนแล้วยิงด้วยขวา"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 72,
+      "score": "2-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass out wide, one-on-one, curled shot",
+      "patternTh": "จ่ายออกข้าง ดวลหนึ่งต่อหนึ่ง ปั่นเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 174.6,
+        "goal": 185.8,
+        "replay": 193.9
+      },
+      "how": "#10 Sumet plays it out to #72 So Jihoon, who beats #24 Jeera one-on-one and curls a right-footed shot past #95 Apisit.",
+      "howTh": "#10 สุเมธ จ่ายออกไปให้ #72 โซ จีฮุน ดวลผ่าน #24 จีระ แล้วปั่นด้วยขวาผ่าน #95 อภิสิทธิ์"
+    },
+    {
+      "id": "g79",
+      "minute": "79",
+      "team": "away",
+      "scorer": 5,
+      "score": "2-1",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Corner, faint touch, in",
+      "patternTh": "เตะมุม เช็ดบางๆ เข้าประตู",
+      "bodyPart": null,
+      "clip": {
+        "from": 216.5,
+        "goal": 224.4,
+        "replay": 232.0
+      },
+      "how": "#9 Supasan's corner drops near the six-yard area and goes in off a faint touch from #5 Yodsaporn.",
+      "howTh": "#9 ศุภสัณท์ เปิดเตะมุมตกหน้าประตู บอลเช็ดบางๆ จาก #5 ยศพร เข้าประตูไป"
+    }
+  ]
+}

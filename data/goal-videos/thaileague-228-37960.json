@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37960,
+  "date": "2026-09-20",
+  "home": "KAMPHAENGPHET FC",
+  "away": "CHATTRAKAN CITY",
+  "score": "3-1",
+  "video": {
+    "title": "[ไฮไลต์] กำแพงเพชร เอฟซี พบ ชาติตระการ ซิตี้ | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=blDQqjSUtk0",
+    "youtubeId": "blDQqjSUtk0",
+    "viewedAt": "2026-10-28T23:07+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "home",
+      "scorer": 80,
+      "score": "1-0",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Throw-in, cross to the far post, finish",
+      "patternTh": "ลูกทุ่ม ครอสเสาสอง จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 46.7,
+        "goal": 57.3,
+        "replay": 74.3
+      },
+      "how": "#14 Sitthichok throws to #33 Khwanchai, who crosses to the far post where #80 Jerry Akose finishes.",
+      "howTh": "#14 สิทธิโชค ทุ่มให้ #33 ขวัญชัย ครอสไปเสาสอง #80 เจอร์รี อาโคเซ จบสกอร์"
+    },
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 14,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Second ball at the edge of the box, left-footed volley",
+      "patternTh": "บอลแถวสองหน้ากรอบ ยิงซ้ายจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 91.3,
+        "goal": 95.6,
+        "replay": 102.1
+      },
+      "how": "The ball drops outside the box and #14 Kithithat strikes it sweetly with his left.",
+      "howTh": "บอลตกนอกกรอบเขตโทษ #14 กิติธัช ซัดด้วยซ้ายสวยงาม"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 23,
+      "score": "2-1",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Move down the left, pass, left-footed shot",
+      "patternTh": "ขึ้นเกมทางซ้าย จ่าย ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 157.8,
+        "goal": 168.2,
+        "replay": 186.7
+      },
+      "how": "#9 Poommipat moves it on, #33 Khwanchai feeds #23 Yuta Yamaguchi and he fires in with his left.",
+      "howTh": "#9 ภูมิพัฒน์ ส่งต่อ #33 ขวัญชัย จ่ายให้ #23 ยูตะ ยามากูจิ ยิงซ้ายเข้าไป"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "home",
+      "scorer": 95,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Ball won, quick exchange, finish",
+      "patternTh": "แย่งบอลได้ ตบต่อ จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 199.9,
+        "goal": 209.9,
+        "replay": 222.4
+      },
+      "how": "Chattrakan lose the ball and Kamphaengphet break; after a quick exchange #95 Chanachai finishes.",
+      "howTh": "ฉัตรการเสียบอล กำแพงเพชรขึ้นเกมเร็ว ตบต่อกันแล้ว #95 ชนะชัย จบสกอร์"
+    }
+  ]
+}

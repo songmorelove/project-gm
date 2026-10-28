@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38340,
+  "date": "2026-09-19",
+  "home": "PATHUMTHANI UNIVERSITY",
+  "away": "SINGBURI WARRIORS",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ มหาวิทยาลัยปทุมธานี พบ สิงห์บุรี วอร์ริเออร์ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=HoiRaC-8y6s",
+    "youtubeId": "HoiRaC-8y6s",
+    "viewedAt": "2026-10-28T23:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Wide right, overlap, cut-back, first-time shot",
+      "patternTh": "ออกขวา เติมซ้อน ตัดกลับ ยิงทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 152.0,
+        "goal": 159.4,
+        "replay": 170.1
+      },
+      "how": "#17 Panupong holds it on the right for the overlapping #2 Ratthakron, who cuts it back and #10 Im Chanhyeop strikes first time.",
+      "howTh": "#17 ภาณุพงศ์ รอ #2 รัฐกร เติมขึ้นมา รัฐกรตัดบอลกลับ #10 อิม ชานฮยอบ ซัดทันที"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Shake off a defender, switch, left-footed finish to the far post",
+      "patternTh": "หลบคู่แข่ง สวิตช์บอล ยิงซ้ายเสาสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 190.6,
+        "goal": 203.2,
+        "replay": 209.5
+      },
+      "how": "#8 Phatsakon shakes off his marker and switches the ball to #10 Thanadon, who picks his spot with his left foot at the far post.",
+      "howTh": "#8 ภัสกร หลบคู่แข่งแล้วสวิตช์ให้ #10 ธนดล เลือกมุมยิงด้วยซ้ายไปเสาสอง"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38091,
+  "date": "2026-09-20",
+  "home": "KHON KAEN FC",
+  "away": "UDON UNITED",
+  "score": "2-2",
+  "video": {
+    "title": "[ไฮไลต์] ขอนแก่น เอฟซี พบ อุดร ยูไนเต็ด | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=aVETReHOYYk",
+    "youtubeId": "aVETReHOYYk",
+    "viewedAt": "2026-10-28T23:08+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 93,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Dribble, shift left and right, lay-off, first-time finish",
+      "patternTh": "เลี้ยงเข้าไป ล็อกซ้ายขวา จ่าย ยิงจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 33.9,
+        "goal": 39.5,
+        "replay": 48.6
+      },
+      "how": "#93 Punyachot drives at the defence, shifts it left and right and lays it off for #10 Jakkrit, who finishes first time with his right past #19 Adisak.",
+      "howTh": "#93 ปุญญาโชติ ลุยเข้าไปเอง ล็อกซ้ายแล้วยกขวา ส่งให้ #10 จักรกริช ยิงขวาจังหวะเดียวผ่าน #19 อดิศักดิ์"
+    },
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "away",
+      "scorer": 38,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a team-mate's mis-hit shot, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากลูกยิงผิดเหลี่ยมของเพื่อน จึงไม่มีผู้จ่าย",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Corner, headed out, mis-hit falls kindly, curled finish",
+      "patternTh": "เตะมุม โหม่งสกัด เพื่อนยิงผิดเหลี่ยม ปั่นเข้ามุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 73.6,
+        "goal": 82.0,
+        "replay": 88.5
+      },
+      "how": "Udon's second corner is headed out, #6 Thadsakorn mis-hits his shot and it falls to #38 Amporn, who curls it into the corner.",
+      "howTh": "เตะมุมครั้งที่สองของอุดรถูกโหม่งสกัดออกมา #6 ธรรศกร ยิงผิดเหลี่ยมบอลไปเข้าทาง #38 อำพร บรรจงปั่นเข้ามุม"
+    },
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "home",
+      "scorer": 40,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Long-range left-footer",
+      "patternTh": "ยิงไกลเท้าซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 157.6,
+        "goal": 164.0,
+        "replay": 175.0
+      },
+      "how": "Substitute #40 Ratchanon hits a left-footed shot from distance that hooks into the bottom of the net.",
+      "howTh": "#40 รัชชานนท์ ตัวสำรอง ยิงไกลด้วยซ้าย บอลฮุกเข้าก้นตาข่าย"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 14,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Run into the box, deflected left-footed shot",
+      "patternTh": "วิ่งเข้าไป ยิงซ้าย บอลแฉลบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 209.6,
+        "goal": 221.5,
+        "replay": 232.2
+      },
+      "how": "Substitute #14 Pitipong runs onto the ball and his left-footed shot deflects off #22 Thanakorn into the net for a stoppage-time equaliser.",
+      "howTh": "#14 ปิติพงศ์ ตัวสำรอง วิ่งเข้าไปยิงด้วยซ้าย บอลแฉลบ #22 ธนากร เข้าประตู ตีเสมอในทดเวลา"
+    }
+  ]
+}

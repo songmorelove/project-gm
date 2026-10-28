@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37963,
+  "date": "2026-09-19",
+  "home": "CHIANGRAI  TSC  FC",
+  "away": "Chiangmai FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ เชียงราย ทีเอสซี เอฟซี พบ เชียงใหม่ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=QZDcGrl7JQM",
+    "youtubeId": "QZDcGrl7JQM",
+    "viewedAt": "2026-10-28T23:01+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g3",
+      "minute": "3",
+      "team": "home",
+      "scorer": 97,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Back-heel, break, cut back inside, shot",
+      "patternTh": "ตอกส้น สวนกลับ หักเข้าใน ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 35.5,
+        "goal": 39.5,
+        "replay": 50.6
+      },
+      "how": "A neat back-heel sets Chiangrai TSC away on the break; #97 Khemmachat cuts back inside and shoots, and #18 Donrit can't keep it out.",
+      "howTh": "ตอกส้นสวยแล้วเชียงรายสวนกลับ #97 เขมชาติ หักเข้าในแล้วยิง #18 ดลฤทธิ์ รับไม่อยู่"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "away",
+      "scorer": 5,
+      "score": "1-1",
+      "playerSide": "home",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Cross, own goal",
+      "patternTh": "เปิดเข้ากรอบ ทำเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 135.2,
+        "goal": 142.4,
+        "replay": 151.3
+      },
+      "how": "#47 Phakphum crosses and the ball ends in the net; the official report gives it as an own goal by #5 Thanadol (the commentator credited #19).",
+      "howTh": "#47 ภาคภูมิ เปิดเข้ามาแล้วบอลเข้าประตู รายงานทางการระบุเป็นการทำเข้าประตูตัวเองของ #5 ธนาดล (ผู้บรรยายพูดถึง #19)"
+    }
+  ]
+}

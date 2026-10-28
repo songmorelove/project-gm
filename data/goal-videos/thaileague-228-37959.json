@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37959,
+  "date": "2026-09-20",
+  "home": "PHICHIT UNITED 2025",
+  "away": "Thailand National Sports University Lampang Campus",
+  "score": "3-1",
+  "video": {
+    "title": "[ไฮไลต์] พิจิตร ยูไนเต็ด 2025 พบ ม. การกีฬาแห่งชาติ วิทยาเขตลำปาง | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=keIwEQ84MsE",
+    "youtubeId": "keIwEQ84MsE",
+    "viewedAt": "2026-10-28T23:06+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 93,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a defender's failed clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการสกัดพลาดของกองหลัง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball lifted forward, failed clearance, placed finish",
+      "patternTh": "ยกบอลขึ้นหน้า กองหลังสกัดพลาด แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 38.7,
+        "goal": 45.8,
+        "replay": 54.1
+      },
+      "how": "#16 Nirut lifts the ball forward for #10 Michael Anunobi, #36 Suwannapat fails to clear and #93 Suphachai shifts it onto his right and places it in.",
+      "howTh": "#16 นิรุธ ยกบอลขึ้นหน้าให้ #10 ไมเคิล อนูโนบี #36 สุวรรณภัทร สกัดไม่ขาด บอลเข้าทาง #93 ศุภชัย เอียงขวาแปเข้าไป"
+    },
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "away",
+      "scorer": 42,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball held up by a puddle, run in behind, right-footed finish",
+      "patternTh": "บอลติดแอ่งน้ำ วิ่งแทรก ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 81.4,
+        "goal": 88.2,
+        "replay": 96.5
+      },
+      "how": "A ball forward gets stuck in a puddle, #42 Nontavat nips in ahead of the defence and finishes with his right.",
+      "howTh": "บอลที่ส่งขึ้นมาติดแอ่งน้ำ #42 นนทวัฒน์ วิ่งแทรกเข้ามาแล้วยิงด้วยขวาเข้าประตู"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 8,
+      "score": "2-1",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Break down the flank, cross to the penalty spot, finish",
+      "patternTh": "หนีริมเส้น เปิดแถวจุดโทษ ชาร์จเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 130.4,
+        "goal": 136.8,
+        "replay": 146.7
+      },
+      "how": "#2 Ranyapakorn gets away down the flank, looks up and picks out substitute #8 Ekkabhum around the penalty spot to finish.",
+      "howTh": "#2 รัญญ์ญาปกรณ์ หนีขึ้นมาแล้วมองเพื่อน เปิดแถวจุดโทษให้ #8 เอกภูมิ ตัวสำรองชาร์จเข้าไป"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "home",
+      "scorer": 2,
+      "score": "3-1",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Interception, lay-off, cut inside, curled left-footer",
+      "patternTh": "ตัดบอล ส่งต่อ เข้าซ้าย ปั่นโค้ง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 166.3,
+        "goal": 177.8,
+        "replay": 198.6
+      },
+      "how": "#5 Thammarat intercepts and feeds #8 Ekkabhum, who slips it to #2 Ranyapakorn; he cuts inside and curls a left-footed shot in.",
+      "howTh": "#5 ธรรมรัตน์ ตัดบอลได้ส่งให้ #8 เอกภูมิ แปให้ #2 รัญญ์ญาปกรณ์ เข้าซ้ายปั่นโค้งเข้าไป"
+    }
+  ]
+}
