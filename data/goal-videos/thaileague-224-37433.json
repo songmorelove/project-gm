@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37433,
+  "date": "2026-09-19",
+  "home": "PATTANI FC",
+  "away": "PT Prachuap FC",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ ปัตตานี เอฟซี พบ พีที ประจวบ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=0vJPA8CGaq0",
+    "youtubeId": "0vJPA8CGaq0",
+    "viewedAt": "2026-10-29T00:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g28",
+      "minute": "28",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-1",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Pass out to the left, cross, late run and header",
+      "patternTh": "จ่ายออกซ้าย เปิด สอดขึ้นโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 34.5,
+        "goal": 43.0,
+        "replay": 50.0
+      },
+      "how": "#8 Saharat plays the ball out to #17 Edgar Ortega on the left and keeps running; Edgar's cross finds him arriving behind his marker to head past Damyanov.",
+      "howTh": "#8 สหรัฐ จ่ายออกซ้ายให้ #17 เอ็ดการ์ ออร์เตกา แล้ววิ่งต่อ เอ็ดการ์เปิดเข้ามา สหรัฐสอดขึ้นมาด้านหลังตัวประกบ โหม่งผ่านดัมยานอฟเข้าไป"
+    },
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty for a pull, down the middle",
+      "patternTh": "จุดโทษจากการดึง ยิงกลางประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 195.0,
+        "goal": 201.5,
+        "replay": 207.5
+      },
+      "how": "Jirapan is pulled down by Kirati, who gets a second yellow card; #10 Taua rolls the penalty down the middle as Damyanov dives to his right.",
+      "howTh": "จิรพันธ์ถูกกีรติดึงล้ม กีรติโดนเหลืองใบที่สองเป็นใบแดง #10 เตาอา ยิงจุดโทษเข้ากลางประตู ดัมยานอฟพุ่งไปทางขวา"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "away",
+      "scorer": 17,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "Picked up a poor back pass and went round the keeper",
+      "assistNoteTh": "ได้บอลจากการคืนหลังที่ผิดพลาด แล้วหลบผู้รักษาประตู",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": "centre",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Poor back pass, round the keeper",
+      "patternTh": "คืนหลังพลาด หลบผู้รักษาประตูเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 219.0,
+        "goal": 227.0,
+        "replay": 234.5
+      },
+      "how": "A Pattani back pass falls short; #17 Edgar Ortega nips in, sidesteps Damyanov and rolls it into the empty net.",
+      "howTh": "บอลคืนหลังของปัตตานีเบาเกินไป #17 เอ็ดการ์ ออร์เตกา ตัดเข้ามา หลบดัมยานอฟแล้วแตะเข้าประตูว่าง"
+    }
+  ]
+}

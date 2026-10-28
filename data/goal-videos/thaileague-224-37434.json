@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37434,
+  "date": "2026-09-19",
+  "home": "RASISALAI UNITED",
+  "away": "LAMPHUN WARRIORS",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ราษีไศล ยูไนเต็ด พบ ลำพูน วอริเออร์ | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 19-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Q9o9It3zJZQ",
+    "youtubeId": "Q9o9It3zJZQ",
+    "viewedAt": "2026-10-29T00:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g24",
+      "minute": "24",
+      "team": "away",
+      "scorer": 2,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "#11's shot was parried to him",
+      "assistNoteTh": "ลูกยิงของ #11 ถูกปัดมาเข้าทางเขา",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Shot parried, feint past the defender, right-foot finish",
+      "patternTh": "ยิงติดปัด หลอกผ่านกองหลัง ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 72.0,
+        "goal": 80.0,
+        "replay": 87.5
+      },
+      "how": "#11 Luis Felipe Machado cuts onto his left and forces a parry; #2 Wittaya picks up the loose ball, sends the sliding Jakkit the wrong way and drives it in with his right foot.",
+      "howTh": "#11 ลุยส์ เฟลิเป้ มาชาโด ตัดเข้าซ้ายแล้วยิงให้ผู้รักษาประตูปัดออกมา #2 วิทยา เก็บบอลได้ หลอกจักรกริชที่สไลด์เข้ามาแล้วยิงด้วยเท้าขวาเข้ากลางประตู"
+    },
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Lofted pass from a team-mate; the passer can't be identified in the clip",
+      "assistNoteTh": "บอลโยนจากเพื่อนร่วมทีม ในคลิประบุตัวผู้จ่ายไม่ได้",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Lofted pass, chest control, turn and shot",
+      "patternTh": "บอลโยน พักอก พลิกตัวยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 105.0,
+        "goal": 111.5,
+        "replay": 119.5
+      },
+      "how": "The ball is lifted in from the right; #10 Gilberto Macena chests it down, turns and fires low past Puttinan into the corner for his third goal of the season.",
+      "howTh": "บอลถูกโยนเข้ามาจากทางขวา #10 กิลแบร์โต มาเซนา พักอกแล้วพลิกตัวยิงเรียดผ่านพุทธินันท์เสียบมุม เป็นประตูที่ 3 ของฤดูกาล"
+    }
+  ]
+}

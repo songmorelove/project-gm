@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37423,
+  "date": "2026-09-12",
+  "home": "Uthai Thani FC",
+  "away": "PATTANI FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ อุทัยธานี เอฟซี พบ ปัตตานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27|12-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=UfdwXemn2I8",
+    "youtubeId": "UfdwXemn2I8",
+    "viewedAt": "2026-10-28T23:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#7's cross was scuffed on by #17 to the scorer",
+      "assistNoteTh": "บอลเปิดของ #7 โดน #17 เบาๆ เปลี่ยนทางไปหาผู้ยิง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cross from the right, scuffed shot, second-ball finish",
+      "patternTh": "เปิดจากขวา ยิงไม่เต็มเท้า เก็บบอลจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 33.5,
+        "goal": 42.5,
+        "replay": 55.0
+      },
+      "how": "#17 Jakkit releases #7 Trent Buhagiar down the right; his cross is barely touched by Jakkit's attempted shot and runs to #10 Benjamin Davis, who finishes.",
+      "howTh": "#17 จักรกฤษณ์ ปล่อยให้ #7 เทรนต์ บูฮาเจียร์ สปีดขึ้นขวาแล้วเปิดเข้ามา จักรกฤษณ์ยิงโดนบางๆ บอลเปลี่ยนทางไปหา #10 เบนจามิน เดวิส ที่ยิงเข้าไป"
+    },
+    {
+      "id": "g33",
+      "minute": "33",
+      "team": "away",
+      "scorer": 15,
+      "score": "1-1",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Move down the right, cross, first-time finish at the near post",
+      "patternTh": "ไหลขึ้นขวา เปิด ยิงจังหวะเดียวเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 112.5,
+        "goal": 119.0,
+        "replay": 124.5
+      },
+      "how": "Pattani work it down the right; #2 Ekkachai crosses and #15 Nattanan, left alone in the middle, finishes first time at the near post.",
+      "howTh": "ปัตตานีไหลบอลขึ้นทางขวา #2 เอกชัย เปิดเข้ามา #15 ณัฐนันท์ ที่ยืนอยู่คนเดียวตรงกลาง ยิงจังหวะเดียวเข้าเสาแรก"
+    },
+    {
+      "id": "g52",
+      "minute": "52",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": 64,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Short corner, cross, run to the near post",
+      "patternTh": "เตะมุมสั้น เปิด วิ่งเข้าเสาแรก",
+      "bodyPart": null,
+      "clip": {
+        "from": 170.0,
+        "goal": 180.5,
+        "replay": 186.0
+      },
+      "how": "Pattani play the corner short; #64 Thirapak gets it back, comes inside and delivers it to the near post, where #9 Igor Alves arrives ahead of his marker.",
+      "howTh": "ปัตตานีเล่นเตะมุมสั้น #64 ธีรภักดิ์ ได้บอลคืนแล้วตัดเข้ามาเปิดไปเสาแรก #9 อีกอร์ อัลเวส วิ่งเข้ามาตัดหน้าตัวประกบเข้าไป"
+    }
+  ]
+}

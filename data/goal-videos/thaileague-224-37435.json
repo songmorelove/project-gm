@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37435,
+  "date": "2026-09-18",
+  "home": "AYUTTHAYA UNITED",
+  "away": "Uthai Thani FC",
+  "score": "1-2",
+  "video": {
+    "title": "[ไฮไลต์] อยุธยา ยูไนเต็ด พบ อุทัยธานี เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=VxzvHHia9CE",
+    "youtubeId": "VxzvHHia9CE",
+    "viewedAt": "2026-10-29T00:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "home",
+      "scorer": 36,
+      "score": "1-0",
+      "assist": 25,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Corner cleared, overhead flick back in, header",
+      "patternTh": "เตะมุมถูกโหม่งเคลียร์ ดีดกลับเข้ากรอบ โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 119.0,
+        "goal": 128.5,
+        "replay": 137.0
+      },
+      "how": "Ayutthaya's corner is headed out to substitute #25 Yuki Kusano, who hooks it back in with a scissor kick, and #36 Diogo Brito heads it in.",
+      "howTh": "ลูกเตะมุมของอยุธยาถูกโหม่งเคลียร์ออกมาเข้าทางตัวสำรอง #25 ยูกิ คุซาโนะ ที่ดีดกรรไกรกลับเข้าไป #36 ดิโอโก บริโต โหม่งเข้าประตู"
+    },
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "away",
+      "scorer": 77,
+      "score": "1-1",
+      "assist": 99,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Cross, headed back across, header",
+      "patternTh": "เปิด โหม่งตั้ง โหม่งเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 151.0,
+        "goal": 159.5,
+        "replay": 167.5
+      },
+      "how": "#9 Itsuki Enomoto has time to cross; #99 Willian heads it back across goal and #77 Roberto Neto rises to head it in after a first effort.",
+      "howTh": "#9 อิตสึกิ เอโนโมโตะ มีเวลาเปิดบอล #99 วิลเลียน โหม่งตั้งกลับเข้ากลาง #77 โรแบร์โต้ เนโต้ ขึ้นโหม่งซ้ำเข้าไป"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 35,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Deflected in #10's shot",
+      "assistNoteTh": "ลูกยิงของ #10 แฉลบตัวเข้าไป",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Dribble, shot, deflection",
+      "patternTh": "เลี้ยงหลอก ยิง แฉลบเข้า",
+      "bodyPart": "other",
+      "clip": {
+        "from": 207.0,
+        "goal": 213.0,
+        "replay": 217.0
+      },
+      "how": "#10 Benjamin Davis shifts the ball left and right, cuts in from the right and shoots; the ball takes a touch off substitute #35 Sirod on its way in for the winner.",
+      "howTh": "#10 เบนจามิน เดวิส ล็อกบอลซ้ายขวา ตัดเข้าจากทางขวาแล้วยิง บอลแฉลบตัวสำรอง #35 สิโรจน์ เข้าไปเป็นประตูชัย"
+    }
+  ]
+}

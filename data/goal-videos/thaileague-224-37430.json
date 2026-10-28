@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37430,
+  "date": "2026-09-20",
+  "home": "Rayong FC",
+  "away": "Ratchaburi FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] ระยอง เอฟซี พบ ราชบุรี เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=d-adzutc_UM",
+    "youtubeId": "d-adzutc_UM",
+    "viewedAt": "2026-10-29T00:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g34",
+      "minute": "34",
+      "team": "away",
+      "scorer": 21,
+      "score": "0-1",
+      "assist": 3,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "six-yard",
+      "pattern": "Ball to the far post, headed back across, controlled and finished",
+      "patternTh": "บอลไปเสาไกล โหม่งตั้ง แปะลงแล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 90.0,
+        "goal": 100.0,
+        "replay": 106.0
+      },
+      "how": "#28 Thossawat sends it to the far post, #3 Tarek Aggoun heads it back across, and #21 Ekanit lets it run past Thanaset, cushions it with his left and prods it in with his right.",
+      "howTh": "#28 ทศวรรษ เปิดไปเสาไกล #3 ทาเร็ก อากูน โหม่งตั้งกลับมา #21 เอกนิษฐ์ ปล่อยบอลผ่านธนาเสฎฐ์ แปะด้วยซ้ายแล้วดีดด้วยขวาเข้ากลางประตู"
+    },
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "home",
+      "scorer": 98,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a VAR review",
+      "patternTh": "จุดโทษหลังตรวจ VAR",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 214.0,
+        "goal": 219.0,
+        "replay": 225.0
+      },
+      "how": "After a VAR review for a challenge by Robert Zulj, #98 Joao Felipe Giaccomoni sends Kampon the wrong way to equalise.",
+      "howTh": "หลังตรวจ VAR จังหวะเข้าปะทะของโรเบิร์ต ซูล #98 ชูเอา เฟลิเป จาคโคโมนี ยิงจุดโทษหลอกกัมพลไปผิดทาง ตีเสมอ"
+    }
+  ]
+}

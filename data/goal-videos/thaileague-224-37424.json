@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37424,
+  "date": "2026-09-12",
+  "home": "SISAKET UNITED",
+  "away": "AYUTTHAYA UNITED",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] ศรีสะเกษ ยูไนเต็ด พบ อยุธยา ยูไนเต็ด | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=TnL2CliDEqA",
+    "youtubeId": "TnL2CliDEqA",
+    "viewedAt": "2026-10-28T23:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty.",
+  "goals": [
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Beat his man and scored himself",
+      "assistNoteTh": "เลี้ยงผ่านคู่แข่งแล้วยิงเอง",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Skips past a challenge, shot into the top corner",
+      "patternTh": "เลี้ยงหลบการเข้าสกัด ยิงเสียบมุมบน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 189.0,
+        "goal": 195.5,
+        "replay": 203.0
+      },
+      "how": "#7 Lucas Serafim rides a sliding challenge at the edge of the Sisaket box and fires high past the keeper at the near post.",
+      "howTh": "#7 ลูคัส เซราฟิม เลี้ยงหลบการสไลด์สกัดที่ขอบกรอบเขตโทษศรีสะเกษ แล้วยิงเสียบมุมบนเสาใกล้ผ่านผู้รักษาประตู"
+    }
+  ]
+}
