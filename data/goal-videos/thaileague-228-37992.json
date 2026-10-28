@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37992,
+  "date": "2026-10-24",
+  "home": "Thailand National Sports University Lampang Campus",
+  "away": "Chiangmai FC",
+  "score": "0-4",
+  "video": {
+    "title": "[ไฮไลต์] ม. การกีฬาแห่งชาติ วิทยาเขตลำปาง พบ เชียงใหม่ เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=UQhYh8SmKCA",
+    "youtubeId": "UQhYh8SmKCA",
+    "viewedAt": "2026-10-29T00:13+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "away",
+      "scorer": 5,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball squirmed to the scorer off a defender after a flick-on, so there is no assist.",
+      "assistNoteTh": "บอลปลิ้นจากกองหลังไปเข้าทางผู้ทำประตูหลังลูกโหม่งเช็ด จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Lofted ball, flick-on, squirms loose, poke in",
+      "patternTh": "หยอด โหม่งเช็ด บอลปลิ้น จิ้ม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 34.0,
+        "goal": 38.0,
+        "replay": 60.0
+      },
+      "how": "#47 Phakphum drops a ball into the box, it is flicked on, #36 Suwannapat almost gathers it but it squirms to #5 Matheus Silva, who pokes in with his right.",
+      "howTh": "#47 ภาคภูมิ หยอดเข้าไป บอลถูกโหม่งเช็ด #36 สุวรรณภัทร เหมือนจะเอาอยู่แต่บอลปลิ้นไปเข้าทาง #5 มาเธอุส ซิลวา จิ้มขวาเข้าไป"
+    },
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "away",
+      "scorer": 13,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who played the ball forward, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Long ball, first-time lob in off the post",
+      "patternTh": "บอลยาว กระดกทันที ชนเสาเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 126.0,
+        "goal": 131.0,
+        "replay": 155.0
+      },
+      "how": "A long ball drops to substitute #13 Isaac Aboagye, who flicks it first time over the goalkeeper and in off the post.",
+      "howTh": "บอลยาวลงมา #13 ไอแซค อาโบอาจเย่ ตัวสำรองกระดกทันทีแบบไม่จับ บอลชนเสาเข้าประตู"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-3",
+      "assist": 5,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Long ball, control, beat two, deflected shot",
+      "patternTh": "วางยาว เอาบอลลง แหวกสองคน ยิงแฉลบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 198.0,
+        "goal": 210.0,
+        "replay": 236.0
+      },
+      "how": "#5 Matheus Silva plays it long, substitute #19 Kueanun brings it down beautifully, beats two defenders and his left-foot shot deflects off #77 Jirayut into the net.",
+      "howTh": "#5 มาเธอุส ซิลวา วางยาว #19 เกื้อหนุน ตัวสำรองเอาบอลลงสวย แหวกสองคนแล้วยิงซ้าย บอลปลิ้น #77 จิรายุทธ เข้าประตู"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "away",
+      "scorer": 6,
+      "score": "0-4",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who played the ball forward, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Chest down, flick over defender, near-post finish",
+      "patternTh": "เอาบอลลง กระดกข้ามหัว ยิงเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 236.0,
+        "goal": 243.0,
+        "replay": 266.0
+      },
+      "how": "Substitute #6 Sarawut brings the ball down in the box, flicks it over #36 Suwannapat and drills a left-footer in at the near post past #40 Thanachat.",
+      "howTh": "#6 ศราวุฒิ ตัวสำรองเอาบอลลงในกรอบ กระดกข้ามหัว #36 สุวรรณภัทร แล้วเข้าซ้ายยิงเสาแรกผ่าน #40 ธนชาติ"
+    }
+  ]
+}

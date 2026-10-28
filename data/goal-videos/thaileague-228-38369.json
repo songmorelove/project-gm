@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38369,
+  "date": "2026-10-24",
+  "home": "NORTH BANGKOK UNIVERSITY",
+  "away": "PRIME BANGKOK",
+  "score": "3-0",
+  "video": {
+    "title": "[ไฮไลต์] ม. นอร์ทกรุงเทพ พบ พราม แบงค็อก | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=gje60rZ0XQQ",
+    "youtubeId": "gje60rZ0XQQ",
+    "viewedAt": "2026-10-29T00:16+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g34",
+      "minute": "34",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Low free kick through the wall",
+      "patternTh": "ฟรีคิกเรียด ลอดกำแพง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 92.0,
+        "goal": 99.0,
+        "replay": 118.0
+      },
+      "how": "#7 Yoo Byungsoo drills a low free kick to the right that goes straight through the wall and into the net.",
+      "howTh": "#7 ยู บยองซู ยิงฟรีคิกเรียดไปทางขวาลอดกำแพงเข้าประตู"
+    },
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "home",
+      "scorer": 7,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who crossed the ball, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the right, header",
+      "patternTh": "เปิดขวา ตั้งคอโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 198.0,
+        "goal": 202.0,
+        "replay": 222.0
+      },
+      "how": "North Bangkok work it down the right and the cross lands on the head of #7 Yoo Byungsoo, who heads in.",
+      "howTh": "ม.นอร์ทกรุงเทพขึ้นทางขวาแล้วเปิดเข้ามาเข้าหัว #7 ยู บยองซู ตั้งคอโหม่งเข้าไป"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "home",
+      "scorer": 19,
+      "score": "3-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball, one-on-one, slot past keeper",
+      "patternTh": "แทงทะลุ หลุดเดี่ยว แปสวน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 243.0,
+        "goal": 251.0,
+        "replay": 280.0
+      },
+      "how": "#7 Yoo Byungsoo spots the run and plays substitute #19 Anuson through one-on-one; he picks his spot past #1 Phijak.",
+      "howTh": "#7 ยู บยองซู เห็นจังหวะแล้วแทงให้ #19 อนุสรณ์ ตัวสำรองหลุดเดี่ยว เลือกมุมแปสวน #1 พิจักษณ์ เข้าไป"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38254,
+  "date": "2026-10-24",
+  "home": "NAVY FC",
+  "away": "CUSTOMS UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ สโมสรฟุตบอลราชนาวี พบ คัสตอม ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ti3ukiXumhw",
+    "youtubeId": "ti3ukiXumhw",
+    "viewedAt": "2026-10-29T00:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "home",
+      "scorer": 51,
+      "score": "1-0",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick, beat marker, glancing header",
+      "patternTh": "ฟรีคิก ดวลชนะ โขกเช็ด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 78.0,
+        "goal": 85.0,
+        "replay": 104.0
+      },
+      "how": "#8 Phutchapong swings in a free kick that evades everyone until #51 Sirisak, who gets away from #22 Aitsara and glances it in.",
+      "howTh": "#8 ภุชพงศ์ เปิดฟรีคิกเข้ามา บอลไม่โดนใครจนถึง #51 ศิริศักดิ์ ที่ดวลเอาชนะ #22 อิสระ แล้วโขกเช็ดเข้าไป"
+    },
+    {
+      "id": "g57",
+      "minute": "57",
+      "team": "home",
+      "scorer": 27,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Run in behind, brought down, stutter-step penalty",
+      "patternTh": "หลุด โดนชน จุดโทษสับขา",
+      "bodyPart": null,
+      "clip": {
+        "from": 144.0,
+        "goal": 163.0,
+        "replay": 180.0
+      },
+      "how": "#11 Queran Verset breaks away and is brought down by #30 Naoki Uemoto; #27 Bruno Marcate uses a stutter run-up to send #31 Natthaphong the wrong way.",
+      "howTh": "#11 เควอราน แวร์เซ็ต ฉีกหนีไปแล้วโดน #30 นาโอกิ อุเอโมโตะ ชน #27 บรูโน่ มาร์กาเต้ วิ่งสับขายิงจุดโทษสวนตัว #31 ณัฐพงศ์"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "away",
+      "scorer": 6,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Free kick curled over the wall",
+      "patternTh": "ฟรีคิกปั่นข้ามกำแพง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 192.0,
+        "goal": 200.0,
+        "replay": 210.0
+      },
+      "how": "#6 Peeranat curls a right-footed free kick over the wall, leaving #18 Adisak rooted.",
+      "howTh": "#6 พีรณัฐ ปั่นฟรีคิกด้วยขวาข้ามกำแพง #18 อดิศักดิ์ ยืนขาตาย"
+    }
+  ]
+}

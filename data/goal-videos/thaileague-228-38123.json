@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38123,
+  "date": "2026-10-24",
+  "home": "SURIN CITY",
+  "away": "ROI-ET PB UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ สุรินทร์ ซิตี้ พบ ร้อยเอ็ด พีบี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=md9eCj-zNf0",
+    "youtubeId": "md9eCj-zNf0",
+    "viewedAt": "2026-10-29T00:14+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "away",
+      "scorer": 21,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The scorer's own long-range delivery went in untouched, so there is no assist.",
+      "assistNoteTh": "บอลระยะไกลของผู้ทำประตูเองเข้าประตูไปโดยไม่โดนใคร จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Curled ball from 30 yards, bounces in untouched",
+      "patternTh": "ปั่นซ้ายระยะ 30 หลา กระเด้งเข้าโดยไม่โดนใคร",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 88.0,
+        "goal": 93.0,
+        "replay": 120.0
+      },
+      "how": "#21 Sutthiwat curls a left-footed ball in from more than 30 yards; it bounces in the box and goes in without anyone touching it.",
+      "howTh": "#21 สุทธิวัฒน์ ปั่นซ้ายจากระยะกว่า 30 หลาเข้ามา บอลกระเด้งลงพื้นแล้วเข้าประตูไปโดยไม่โดนใคร"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 21,
+      "score": "1-1",
+      "assist": 1,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Keeper's long ball, first-time volley",
+      "patternTh": "ผู้รักษาประตูเปิดยาว ยิงไม่จับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183.0,
+        "goal": 198.0,
+        "replay": 225.0
+      },
+      "how": "Surin break quickly from #1 Thanakorn's long ball and #21 Nattawut hits the bouncing ball first time into the net.",
+      "howTh": "สุรินทร์โต้กลับเร็วจากบอลยาวของ #1 ธนากรณ์ #21 ณัฐวุฒิ แตะบอลกระเด้งทีเดียวแบบไม่ต้องจับตุงตาข่าย"
+    }
+  ]
+}

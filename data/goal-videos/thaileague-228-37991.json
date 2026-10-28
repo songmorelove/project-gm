@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37991,
+  "date": "2026-10-24",
+  "home": "MAEJO UNITED",
+  "away": "NORTHERN NAKHONMAESOT UNITED",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ แม่โจ้ ยูไนเต็ด พบ นอร์ทเทิร์น นครแม่สอด ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Z-nbu_0zCoQ",
+    "youtubeId": "Z-nbu_0zCoQ",
+    "viewedAt": "2026-10-29T00:12+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Pass, first-time lay-off, first-time finish",
+      "patternTh": "จ่าย แปะไม่จับ ซัดไม่จับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 190.0,
+        "goal": 197.0,
+        "replay": 214.0
+      },
+      "how": "#27 Diego Reis feeds substitute #10 Mathas, who lays it off first time for #9 Lucas Macedo to finish first time, onside.",
+      "howTh": "#27 ดิเอโก้ เรส จ่ายให้ #10 เมธัส ตัวสำรองแปะต่อแบบไม่จับ #9 ลูคัส มาเซโด้ สอดขึ้นมาไม่ล้ำหน้าซัดแบบไม่จับเหมือนกัน"
+    },
+    {
+      "id": "g90-5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": 26,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Cut inside, pass, first-time finish",
+      "patternTh": "ลากเข้าใน แทง แปไม่จับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 249.0,
+        "goal": 255.0,
+        "replay": 281.0
+      },
+      "how": "#26 Natithorn cuts inside and finds substitute #10 Mathas, who sweeps it in first time to seal the win.",
+      "howTh": "#26 เนติธร ลากเข้าในแล้วแทงให้ #10 เมธัส ตัวสำรองแปแบบไม่จับเข้าไปตอกฝาโลง"
+    }
+  ]
+}
