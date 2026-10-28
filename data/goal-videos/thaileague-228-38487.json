@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38487,
+  "date": "2026-10-11",
+  "home": "RAJPRACHA",
+  "away": "PHETCHABURI PBRU FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ สโมสรฟุตบอลราชประชา พบ เพชรบุรี พีบีอาร์ยู เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 11-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Ab_5BuzigyM",
+    "youtubeId": "Ab_5BuzigyM",
+    "viewedAt": "2026-10-28T23:48+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Free kick with a dummy, left-footed strike",
+      "patternTh": "ฟรีคิก หลอกหนึ่งจังหวะ ซัดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183.4,
+        "goal": 192.0,
+        "replay": 204.1
+      },
+      "how": "#7 Monchit stands over it but doesn't shoot, and substitute #8 Yuthapichai bends a left-footed free kick around the wall and past the keeper.",
+      "howTh": "#7 มนชิต ยืนหลอกไม่ได้ยิง #8 ยุทธพิชัย ตัวสำรองซัดฟรีคิกด้วยซ้ายหนีกำแพงและผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 23,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The scorer won or carried the ball himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Throw-in, turn, cut inside past the defender, shot",
+      "patternTh": "ทุ่ม พลิกเล่น ม้วนเข้าใน ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 238.0,
+        "goal": 248.4,
+        "replay": 255.3
+      },
+      "how": "From a throw, substitute #23 Chanatthanaphon turns, skips past #67 Eugene and, instead of passing wide, curls inside and beats the keeper.",
+      "howTh": "จากลูกทุ่ม #23 ชาณัฐธนพล ตัวสำรองพลิกเล่นได้ แตะหนี #67 ยูจีน แล้วเลือกม้วนเข้าในยิงเองผ่านมือผู้รักษาประตู"
+    }
+  ]
+}

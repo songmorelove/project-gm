@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38616,
+  "date": "2026-10-11",
+  "home": "MUANG TRANG UNITED",
+  "away": "RANONG PJ UNITED",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ เมืองตรัง ยูไนเต็ด พบ ระนอง พีเจ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 11-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=2hYcrOGAkMI",
+    "youtubeId": "2hYcrOGAkMI",
+    "viewedAt": "2026-10-28T23:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 90,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 229.0,
+        "goal": 250.3,
+        "replay": 261.4
+      },
+      "how": "#7 Rattasart goes down in the box after a quick attack and substitute #90 Diogo Pereira stutters and slots the penalty past #93 Akrachai.",
+      "howTh": "#7 รัฐศาสตร์ ล้มในกรอบหลังเกมรุกเร็ว ได้จุดโทษ #90 ดิโอโก เปเรรา ตัวสำรองซอยเท้ายิงผ่าน #93 อัครชัย"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "home",
+      "scorer": 20,
+      "score": "2-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Pressing, pass inside, finish",
+      "patternTh": "บีบกดดัน ขยับให้ตรงกลาง ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 270.2,
+        "goal": 277.9,
+        "replay": 284.0
+      },
+      "how": "#28 Amnuai's pressing forces the ball loose, substitute #10 Cristian Ivanobski moves it inside and #20 Anwa fires in to seal the win.",
+      "howTh": "#28 อำนวย บีบจนได้บอล #10 คริสเตียน อิวาโนบสกี ตัวสำรองขยับให้ #20 อันวา ตรงกลาง ยิงปิดกล่อง"
+    }
+  ]
+}

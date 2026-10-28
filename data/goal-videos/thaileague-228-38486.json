@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38486,
+  "date": "2026-10-11",
+  "home": "THONBURI UNITED",
+  "away": "VRN MUANGNONT  FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ธนบุรี ยูไนเต็ด พบ วีอาร์เอ็น เมืองนนท์ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 11-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=9_kd8T0uRAk",
+    "youtubeId": "9_kd8T0uRAk",
+    "viewedAt": "2026-10-28T23:48+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "away",
+      "scorer": 20,
+      "score": "0-1",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Ball out right, cut inside, cut-back, right-footed finish",
+      "patternTh": "ยกออกขวา เข้าใน ปาด ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 93.4,
+        "goal": 107.1,
+        "replay": 118.5
+      },
+      "how": "The ball is lifted out to #21 Sedtawut on the right; he comes inside and cuts it back for #20 Kwame Karikari to fire in with his right.",
+      "howTh": "บอลยกออกขวาถึง #21 เสฏฐวุฒิ เข้าในแล้วปาดมาที่จุดนัดพบ #20 ควาเม คาริคารี ยิงขวาผ่านมือ #30 ย่งอัน"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "home",
+      "scorer": 90,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Curled corner, ball forced in",
+      "patternTh": "เตะมุมปั่นโค้ง บอลทะลักเข้าประตู",
+      "bodyPart": null,
+      "clip": {
+        "from": 175.8,
+        "goal": 178.0,
+        "replay": 189.0
+      },
+      "how": "Thonburi's curled corner causes chaos in the six-yard box and substitute #90 Pongpranod gets the decisive touch to force it in.",
+      "howTh": "เตะมุมปั่นโค้งของธนบุรีเข้ามาวุ่นหน้าประตู #90 พงศ์ปณต ตัวสำรองแตะสุดท้ายบอลทะลักเข้าไป"
+    }
+  ]
+}
