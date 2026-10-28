@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38496,
+  "date": "2026-10-17",
+  "home": "BANGKOK FC",
+  "away": "RAJPRACHA",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ บางกอก เอฟซี พบ สโมสรฟุตบอลราชประชา | บีวายดี ดอลฟิน ลีกสาม 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=0vu3djLmGuE",
+    "youtubeId": "0vu3djLmGuE",
+    "viewedAt": "2026-10-29T00:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 99,
+      "score": "1-0",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Through ball, left-foot cross, free header in off the post",
+      "patternTh": "แทงช่อง เปิดซ้าย โหม่งเช็ดเสา",
+      "bodyPart": "head",
+      "clip": {
+        "from": 88.0,
+        "goal": 100.0,
+        "replay": 120.0
+      },
+      "how": "#19 Prachpeecha is played down the channel and curls a left-foot cross to #99 Jardel Capistrano, who is unmarked and heads in off the post.",
+      "howTh": "#19 ปราชญ์ปรีชา ได้บอลตามช่องแล้วเปิดซ้ายโรยมา #99 จาร์เดล กาปิสตราโน่ ว่างโหม่งเช็ดเสาเข้าไป"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 56,
+      "score": "2-0",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Through ball, feint, ball across, tap-in",
+      "patternTh": "แทงช่อง โยกหลอก ปาดเข้ากลาง ชาร์จจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 139.0,
+        "goal": 151.0,
+        "replay": 175.0
+      },
+      "how": "#21 Nonthaphut is played in on the left, sells a feint and pulls it across with his left for substitute #56 Carlos Lima to tap in; the commentary first credited #10 Wichaya.",
+      "howTh": "#21 นนทภัสส์ ได้บอลตามช่องทางซ้าย โยกหลอกแล้วปาดซ้ายเข้ากลาง #56 คาร์ลอส ลิม่า ตัวสำรองชาร์จจ่อเข้าไป ผู้บรรยายตอนแรกคิดว่าเป็น #10 วิชญะ"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 10,
+      "score": "3-0",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Up the left, ball across, deflects, finish",
+      "patternTh": "ขึ้นซ้าย ปาดเข้ากลาง แฉลบ ชาร์จ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 176.0,
+        "goal": 184.0,
+        "replay": 215.0
+      },
+      "how": "#21 Nonthaphut again gets to the byline and pulls it across; it deflects past #67 Eugene and #10 Wichaya slides in at the far side.",
+      "howTh": "#21 นนทภัสส์ ขึ้นมาอีกครั้งแล้วปาดเข้ากลาง บอลแฉลบผ่าน #67 ยูจีน ไปเข้าทาง #10 วิชญะ ชาร์จเข้าไป"
+    }
+  ]
+}

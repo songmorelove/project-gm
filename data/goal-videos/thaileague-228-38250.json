@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38250,
+  "date": "2026-10-17",
+  "home": "BFB PATTAYA CITY",
+  "away": "BURAPHA UNITED",
+  "score": "0-4",
+  "video": {
+    "title": "ไฮไลต์ บีเอฟบี พัทยา ซิตี้ พบ บูรพา ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=VjP9CZC0dF0",
+    "youtubeId": "VjP9CZC0dF0",
+    "viewedAt": "2026-10-28T23:59+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who crossed the ball, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Up the right, cross, powerful header over the line",
+      "patternTh": "ขึ้นขวา เปิด โหม่งเต็มหัวข้ามเส้น",
+      "bodyPart": "head",
+      "clip": {
+        "from": 46.0,
+        "goal": 52.0,
+        "replay": 72.0
+      },
+      "how": "Burapha attack down the right and #7 Kunburus meets the cross with a powerful header; #22 Polnaruet gets a hand to it but the ball is over the line.",
+      "howTh": "บูรพาขึ้นมาทางขวา #7 กุลบุรุษ โหม่งเต็มหัว #22 พลณฤต ปัดได้แต่บอลข้ามเส้นไปแล้ว"
+    },
+    {
+      "id": "g34",
+      "minute": "34",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who crossed the ball, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Near-post cross, header",
+      "patternTh": "เปิดเสาแรก โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 108.0,
+        "goal": 112.0,
+        "replay": 131.0
+      },
+      "how": "A cross to the near post is met by #10 Chinonso Thomas, who beats #6 Thosporn to it and heads in.",
+      "howTh": "บอลเปิดเสาแรก #10 ชินอนโซ่ โทมัส ตัดหน้า #6 ทศพร โหม่งเต็มหัวเข้าไป"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Into the box, tackled, penalty",
+      "patternTh": "เข้ากรอบ โดนสไลด์ จุดโทษ",
+      "bodyPart": null,
+      "clip": {
+        "from": 178.0,
+        "goal": 204.0,
+        "replay": 218.0
+      },
+      "how": "#10 Chinonso Thomas gets into the box and is caught on the ankle by #6 Thosporn's sliding challenge; he sends #22 Polnaruet the wrong way from the spot.",
+      "howTh": "#10 ชินอนโซ่ โทมัส เข้ากรอบเขตโทษแล้วโดน #6 ทศพร สไลด์โดนข้อเท้า เจ้าตัวสังหารจุดโทษหลอก #22 พลณฤต ผิดทาง"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-4",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Break, cross across the six-yard box, tap-in",
+      "patternTh": "หลุด เปิดหน้าประตู แปะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 245.0,
+        "goal": 253.0,
+        "replay": 268.0
+      },
+      "how": "Substitute #11 Kitsana breaks clear and crosses across the six-yard box for #10 Chinonso Thomas to tap in with his left for a hat-trick.",
+      "howTh": "#11 กฤษณ ตัวสำรองหลุดขึ้นมาแล้วเปิดหน้าประตู #10 ชินอนโซ่ โทมัส แปะซ้ายเข้าไปครบแฮตทริก"
+    }
+  ]
+}

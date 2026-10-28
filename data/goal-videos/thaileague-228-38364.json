@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38364,
+  "date": "2026-10-17",
+  "home": "SINGBURI WARRIORS",
+  "away": "LOPBURI POMA FC",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] สิงห์บุรี วอร์ริเออร์ พบ ลพบุรี โพม่า เอฟซี | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=cJNfdEeqJLI",
+    "youtubeId": "cJNfdEeqJLI",
+    "viewedAt": "2026-10-28T23:59+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Singburi won the ball back and the commentary names no passer, so the assist isn't recorded.",
+      "assistNoteTh": "สิงห์บุรีตัดบอลได้และผู้บรรยายไม่ได้ระบุคนจ่าย จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Win it back, shot in the box, powerful finish at the near post",
+      "patternTh": "ตัดบอล ยิงในกรอบ กดเต็มข้อเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 77.0,
+        "goal": 90.0,
+        "replay": 107.0
+      },
+      "how": "Singburi win the ball back and #7 Sirodom, on his second chance of the half, drives it hard at the near post; #36 Natthawut gets a hand to it but can't keep it out.",
+      "howTh": "สิงห์บุรีตัดบอลได้ #7 สิโรดม ได้โอกาสยิงครั้งที่สองของครึ่งแรก กดเต็มข้อเสาแรก #36 ณัฐวุฒิ เซฟโดนแต่บอลแรงเกินกันไม่อยู่"
+    }
+  ]
+}

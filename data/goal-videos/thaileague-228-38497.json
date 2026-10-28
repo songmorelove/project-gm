@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38497,
+  "date": "2026-10-17",
+  "home": "PHETCHABURI PBRU FC",
+  "away": "Suphanburi FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ เพชรบุรี พีบีอาร์ยู เอฟซี พบ สุพรรณบุรี เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WGIS2Y3_6Ek",
+    "youtubeId": "WGIS2Y3_6Ek",
+    "viewedAt": "2026-10-29T00:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "away",
+      "scorer": 22,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The goal came from a scramble, so there is no assist.",
+      "assistNoteTh": "ประตูมาจากความวุ่นวายหน้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Corner, punch, loose ball, volley",
+      "patternTh": "เตะมุม ชกออก บอลวุ่น ใส่เต็มข้อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 178.0,
+        "goal": 186.0,
+        "replay": 206.0
+      },
+      "how": "From a Suphanburi corner #1 Tanawat punches out, the ball bobbles around the box and substitute #22 Supphakrit smashes it in.",
+      "howTh": "สุพรรณบุรีได้เตะมุม #1 ธนวัฒน์ ชกออกมา บอลขุกขิกในกรอบแล้วไปเข้าทาง #22 ศุภกฤต ตัวสำรองใส่เต็มข้อเข้าไป"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "home",
+      "scorer": 44,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Run into the box, fouled, penalty",
+      "patternTh": "ไถเข้ากรอบ โดนฟาวล์ จุดโทษ",
+      "bodyPart": null,
+      "clip": {
+        "from": 206.0,
+        "goal": 232.0,
+        "replay": 242.0
+      },
+      "how": "Substitute #44 Atthapol drives into the box and is brought down, then gets up to smash the penalty under the bar, sending #1 Thanongsak the wrong way.",
+      "howTh": "#44 อรรถพล ตัวสำรองไถเข้ากรอบแล้วโดนฟาวล์ ลุกขึ้นมายิงจุดโทษเองเต็มข้อเสยใต้คาน #1 ทนงศักดิ์ ไปคนละทาง"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Ball dug out, defender misses, keeper fouls, penalty",
+      "patternTh": "งัดบอล กองหลังเตะวืด ประตูทำฟาวล์ จุดโทษ",
+      "bodyPart": null,
+      "clip": {
+        "from": 252.0,
+        "goal": 272.0,
+        "replay": 282.0
+      },
+      "how": "#20 Meechok digs the ball forward, a home defender air-kicks and #1 Tanawat brings down #10 Keder Cunha; #9 Mohammad Osanikord converts the stoppage-time penalty.",
+      "howTh": "#20 มีโชค งัดบอลขึ้นมา กองหลังเจ้าบ้านเตะวืด #1 ธนวัฒน์ ทำฟาวล์ #10 เคเดอร์ คุนญ่า #9 โมฮัมหมัด โอซานิกอร์ด ยิงจุดโทษช่วงทดเวลาเข้าไป"
+    }
+  ]
+}

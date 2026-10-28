@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38623,
+  "date": "2026-10-17",
+  "home": "YALA CITY",
+  "away": "PHUKET ANDAMAN FC",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] ยะลา ซิตี้ พบ ภูเก็ต อันดามัน เอฟซี | ไทยลีก 3 ภาคใต้",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=zf7rlSGFeSU",
+    "youtubeId": "zf7rlSGFeSU",
+    "viewedAt": "2026-10-29T00:02+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g43",
+      "minute": "43",
+      "team": "home",
+      "scorer": 47,
+      "score": "1-0",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, ball lifted forward, beat the keeper to it",
+      "patternTh": "สวนกลับ ยกบอลขึ้นหน้า ตัดหน้าผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 50.0,
+        "goal": 58.0,
+        "replay": 76.0
+      },
+      "how": "Yala break after a Phuket attack: #21 Esa lifts the ball forward and #47 Bunyamin chases it, gets there a step before the goalkeeper and finishes.",
+      "howTh": "ยะลาสวนกลับหลังภูเก็ตบุก #21 อีซา ยกบอลขึ้นไป #47 บุนยามิน วิ่งไล่ไปถึงก่อนผู้รักษาประตูที่ออกมาช้าไปก้าวเดียวแล้วยิงเข้าไป"
+    },
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "home",
+      "scorer": 21,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Wide free kick, in-swinger, untouched into the net",
+      "patternTh": "ฟรีคิกริมเส้น ปั่นอินสวิง ไม่โดนใครเข้าประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 116.0,
+        "goal": 121.0,
+        "replay": 140.0
+      },
+      "how": "#21 Esa whips an in-swinging free kick from wide; it bounces through the crowd untouched and creeps in past the goalkeeper.",
+      "howTh": "#21 อีซา ปั่นฟรีคิกอินสวิงจากริมเส้น บอลตกพื้นผ่านทุกคนโดยไม่มีใครโดนแล้วกลิ้งเข้าประตูไป"
+    }
+  ]
+}

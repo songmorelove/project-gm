@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38622,
+  "date": "2026-10-17",
+  "home": "NAKHONSI UNITED",
+  "away": "MUANG TRANG UNITED",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ นครศรี ยูไนเต็ด พบ เมืองตรัง ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=x-SGzlIZtBQ",
+    "youtubeId": "x-SGzlIZtBQ",
+    "viewedAt": "2026-10-29T00:01+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "away",
+      "scorer": 20,
+      "score": "0-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Break down the right, slide through, finish",
+      "patternTh": "ควบขวา ไหลช่อง ซัด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 81.0,
+        "goal": 89.0,
+        "replay": 111.0
+      },
+      "how": "#10 Cristian Ivanobski breaks down the right, takes his time and slides the ball through for an unmarked #20 Anwa to finish.",
+      "howTh": "#10 คริสเตียน อิวาโนบสกี้ ควบทางขวา มีเวลาแล้วไหลช่องให้ #20 อันวา ที่ไม่มีใครประกบจบเข้าไป"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 15,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who crossed the ball, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, free header",
+      "patternTh": "เปิด โขก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 200.0,
+        "goal": 203.0,
+        "replay": 222.0
+      },
+      "how": "A cross into the box finds #15 Lucas Daubermann completely unmarked and he heads it in.",
+      "howTh": "บอลเปิดเข้ามา #15 ลูคัส เดาเบอร์มันน์ ไม่มีใครประกบโขกเข้าไป"
+    }
+  ]
+}

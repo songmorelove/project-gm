@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38363,
+  "date": "2026-10-17",
+  "home": "PRIME BANGKOK",
+  "away": "FUTERA UNITED",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] พราม แบงค็อก พบ ฟูเทร่า ยูไนเต็ด | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=LL7GLFMDOo0",
+    "youtubeId": "LL7GLFMDOo0",
+    "viewedAt": "2026-10-28T23:59+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The pass came from a team-mate the commentary names in a way that doesn't match the line-up, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายเรียกชื่อคนจ่ายบอลไม่ตรงกับรายชื่อผู้เล่น จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball, cut onto left, finish",
+      "patternTh": "แทงทะลุช่อง เข้าซ้าย เจาะ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 73.0,
+        "goal": 80.0,
+        "replay": 110.0
+      },
+      "how": "A ball through the channel finds #8 Chawanwit, who shifts it onto his left and finishes.",
+      "howTh": "บอลแทงทะลุช่องให้ #8 ชวัลวิทย์ เข้าซ้ายแล้วเจาะเข้าไป"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who played the pass, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนจ่ายบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Pass into the channel, left-foot finish",
+      "patternTh": "ให้ช่อง ซัดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.0,
+        "goal": 191.0,
+        "replay": 209.0
+      },
+      "how": "Substitute #10 Pirada is played into the channel and drills a left-footer through the hands of #99 Padchaya.",
+      "howTh": "#10 พีรดา ตัวสำรองได้บอลในช่องแล้วซัดด้วยซ้ายผ่านมือ #99 ปรัชญา เข้าไป"
+    }
+  ]
+}

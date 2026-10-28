@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38249,
+  "date": "2026-10-17",
+  "home": "CUSTOMS UNITED",
+  "away": "MARINES FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ คัสตอม ยูไนเต็ด พบ นาวิกโยธิน เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=-LanOe-PYVs",
+    "youtubeId": "-LanOe-PYVs",
+    "viewedAt": "2026-10-28T23:58+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary doesn't name who played the through ball, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนแทงบอล จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": null,
+      "pattern": "Through ball, first-time drive",
+      "patternTh": "แทงช่อง ยิงทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 55.0,
+        "goal": 58.0,
+        "replay": 82.0
+      },
+      "how": "A ball is slipped into the channel and #14 Masaki Ueno hits it first time, straight through the goalkeeper's reach.",
+      "howTh": "บอลถูกแทงเข้าช่อง #14 มาซากิ อุเอโนะ ยิงทันทีแสกหน้าผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g20",
+      "minute": "20",
+      "team": "away",
+      "scorer": 25,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Marines won the ball back after a header hit the bar, so there is no assist.",
+      "assistNoteTh": "นาวิกโยธินแย่งบอลคืนมาได้หลังลูกโหม่งชนคาน จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Cross, header off the bar, win it back, shot in off the post",
+      "patternTh": "เปิด โหม่งชนคาน ตัดคืน ยิงเช็ดเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 84.0,
+        "goal": 96.0,
+        "replay": 118.0
+      },
+      "how": "#44 Nuttawut's cross is headed onto the bar; Marines win the ball back and #25 Taekyoung Lee finds an angle and fires in off the post.",
+      "howTh": "#44 ณัฐวุฒิ เปิดเข้ามาโหม่งชนคาน นาวิกโยธินตัดบอลคืนได้ #25 อี แทคยอง หาเหลี่ยมกดด้วยขวาเช็ดเสาเข้าไป"
+    },
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-1",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, first touch, near-post finish",
+      "patternTh": "เปิด จับบอลแรก ยิงเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 176.0,
+        "goal": 181.0,
+        "replay": 205.0
+      },
+      "how": "#22 Aitsara crosses accurately and substitute #17 Siwa controls it and drives it in at the near post with his right foot.",
+      "howTh": "#22 อิสระ เปิดมาแม่น #17 ศิวะ ตัวสำรองจับบอลแรกแล้ววาดขวาเสียบเสาแรกเข้าไป"
+    }
+  ]
+}
