@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38608,
+  "date": "2026-09-26",
+  "home": "RANONG PJ UNITED",
+  "away": "FC YALA",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ระนอง พีเจ ยูไนเต็ด พบ เอฟซี ยะลา | บีวายดี ดอลฟิน ลีกสาม 26/27 | 26-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Syg9-03tqj4",
+    "youtubeId": "Syg9-03tqj4",
+    "viewedAt": "2026-10-28T23:16+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g1",
+      "minute": "1",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Long-range shot",
+      "patternTh": "ยิงไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 45.0,
+        "goal": 49.4,
+        "replay": 55.9
+      },
+      "how": "Yala win the ball in the opening minute and #10 Caua Silva tries his luck from distance and scores.",
+      "howTh": "ยะลาได้บอลตั้งแต่นาทีแรก #10 คาวา ซิลวา ลองยิงไกลเข้าไป"
+    },
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Through alone, one-on-one, shot to the far post",
+      "patternTh": "หลุดคนเดียว ดวลผู้รักษาประตู ยิงเสาสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 78.5,
+        "goal": 85.3,
+        "replay": 92.0
+      },
+      "how": "A ball forward sends #9 Taylon Marcolino clear; he takes on #39 Suriya one-on-one and finishes at the far post.",
+      "howTh": "บอลยาวขึ้นหน้า #9 ไทลอน มาร์โคลิโน หลุดมาคนเดียว ดวลกับ #39 สุริยะ แล้วยิงไปเสาสอง"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 6,
+      "score": "1-2",
+      "playerSide": "away",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "situation": "own-goal",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Free kick drops in the box, own goal",
+      "patternTh": "ฟรีคิกตกในกรอบ ทำเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 100.6,
+        "goal": 110.8,
+        "replay": 123.6
+      },
+      "how": "#66 Tanapon's free kick drops in the box, Yala lose their footing in the scramble and the ball goes in; the official report gives it as an own goal by #6 Gafaiti Nourredine.",
+      "howTh": "#66 ธนพนธ์ เปิดฟรีคิกตกในกรอบ ยะลาเสียจังหวะแล้วบอลไหลเข้าประตู รายงานทางการให้เป็นการทำเข้าประตูตัวเองของ #6 กาไฟตี นูร์เรดดีน"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37964,
+  "date": "2026-09-27",
+  "home": "NORTHERN NAKHONMAESOT UNITED",
+  "away": "PHITSANULOK FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] นอร์ทเทิร์น นครแม่สอด ยูไนเต็ด พบ พิษณุโลก เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Cdmt6jh06UA",
+    "youtubeId": "Cdmt6jh06UA",
+    "viewedAt": "2026-10-28T23:16+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g20",
+      "minute": "20",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a failed clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการสกัดไม่ขาดของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Failed clearance, shot",
+      "patternTh": "สกัดไม่ขาด ยิงสวน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 56.9,
+        "goal": 61.6,
+        "replay": 69.8
+      },
+      "how": "Phitsanulok fail to clear a ball into the box and #10 Boonkerd fires in his second goal in two games.",
+      "howTh": "พิษณุโลกเคลียร์บอลไม่ขาด #10 บุญเกิด ยิงสวนเข้าไป ประตูในนัดที่สองติดต่อกัน"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "away",
+      "scorer": 39,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cross cushioned down, shot blocked, follow-up",
+      "patternTh": "เปิดเข้ามา พักบอล ยิงติดคน ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 151.8,
+        "goal": 160.7,
+        "replay": 168.5
+      },
+      "how": "Substitute #19 Premsak's cross is cushioned down, the shot hits a Mae Sot defender and #39 Natthawut follows up to equalise.",
+      "howTh": "#19 เปรมศักดิ์ ตัวสำรอง เปิดมา บอลถูกพักลง ยิงไปติดผู้เล่นแม่สอด #39 ณัฐวุฒิ ซ้ำเข้าไปตีเสมอ"
+    }
+  ]
+}

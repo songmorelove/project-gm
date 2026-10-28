@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38098,
+  "date": "2026-09-27",
+  "home": "UDON UNITED",
+  "away": "PITCHAYA BUNDIT COLLEGE",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] อุดร ยูไนเต็ด พบ วิทยาลัยพิชญบัณฑิต | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=0U1jmmWicVM",
+    "youtubeId": "0U1jmmWicVM",
+    "viewedAt": "2026-10-28T23:19+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 91,
+      "score": "1-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Shift past a man, cross, header",
+      "patternTh": "โยกหนี เปิด โขกเน้นๆ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 128.8,
+        "goal": 143.4,
+        "replay": 150.5
+      },
+      "how": "#17 Patipat shifts away from his marker and crosses for an unmarked #91 Mairon Oliveira to head in.",
+      "howTh": "#17 ปฏิพัทธิ์ โยกหนีแล้วเปิดเข้าไป #91 ไมรอน โอลิเวรา ไม่มีตัวประกบโขกเน้นๆ เข้าประตู"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "home",
+      "scorer": 8,
+      "score": "2-0",
+      "assist": 31,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Keeper's weak punch, cross to the near post, flicked in",
+      "patternTh": "ผู้รักษาประตูปัดไม่ดี เปิดเสาแรก ตวัดเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 173.2,
+        "goal": 183.6,
+        "replay": 194.0
+      },
+      "how": "#18 Aphisit's punch falls short, substitute #31 Kraiwit crosses to the near post and fellow substitute #8 Wasan flicks it in.",
+      "howTh": "#18 อภิสิทธิ์ ปัดออกมาไม่ดี #31 ไกรวิตร์ ตัวสำรองเปิดเสาแรก #8 วสันต์ ตัวสำรองตวัดเข้าไป"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 19,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a defender's poor clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการสกัดไม่ดีของกองหลัง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross, poor clearance, placed finish",
+      "patternTh": "เปิดเข้ามา สกัดไม่ดี แปเข้ามุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 226.3,
+        "goal": 234.5,
+        "replay": 238.8
+      },
+      "how": "A cross is poorly cleared by #22 Akkharasorn and substitute #19 Puriwat places it into the corner.",
+      "howTh": "บอลเปิดเข้ามา #22 อัครษร สกัดไม่ดี #19 ภูริวัจน์ ตัวสำรองแปเข้ามุมไป"
+    }
+  ]
+}

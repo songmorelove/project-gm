@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38605,
+  "date": "2026-09-27",
+  "home": "PSU SURATTHANI CITY",
+  "away": "NARA FC",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] พีเอสยู สุราษฎร์ธานี ซิตี้ พบ นรา เอฟซี | ไทยลีก 3 ภาคใต้",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=hu9zI0O1tn4",
+    "youtubeId": "hu9zI0O1tn4",
+    "viewedAt": "2026-10-28T23:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g33",
+      "minute": "33",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 56,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Counter, ball slid right, right-footed shot to the far post",
+      "patternTh": "สวนกลับ ป้ายออกขวา ยิงขวาเสียบเสาสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 82.8,
+        "goal": 93.2,
+        "replay": 101.9
+      },
+      "how": "PSU break through #56 Tontawan, who slides it right for #10 Natthawut to take a touch and drill it into the far corner.",
+      "howTh": "PSU สวนกลับผ่าน #56 ต้นตะวัน ป้ายต่อให้ #10 ณัฐวุฒิ จับบอลแล้วกดขวาเสียบเสาสอง"
+    },
+    {
+      "id": "g45-3",
+      "minute": "45+3",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The cross came from a player the commentary names in a way that doesn't match the line-up, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายเรียกชื่อคนเปิดบอลไม่ตรงกับรายชื่อผู้เล่น จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, near-post header",
+      "patternTh": "ยกเข้ามา ตัดหน้าโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 133.2,
+        "goal": 138.6,
+        "replay": 145.6
+      },
+      "how": "A ball is lifted into the box and #10 Natthawut darts in front of his marker to head his second.",
+      "howTh": "บอลถูกยกเข้ามาในกรอบ #10 ณัฐวุฒิ ตัดหน้าโหม่งเข้าประตู ประตูที่สองของเขา"
+    }
+  ]
+}

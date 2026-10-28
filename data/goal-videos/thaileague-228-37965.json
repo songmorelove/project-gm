@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37965,
+  "date": "2026-09-27",
+  "home": "MAEJO UNITED",
+  "away": "KAMPHAENGPHET FC",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ แม่โจ้ ยูไนเต็ด พบ กำแพงเพชร เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 27-09-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=AJUZ-X3P0Wg",
+    "youtubeId": "AJUZ-X3P0Wg",
+    "viewedAt": "2026-10-28T23:17+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "home",
+      "scorer": 49,
+      "score": "1-0",
+      "assist": 43,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Curled left-footed cross, challenge with the keeper, in",
+      "patternTh": "ปั่นซ้ายโค้ง ปะทะผู้รักษาประตู บอลเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 79.5,
+        "goal": 90.8,
+        "replay": 105.1
+      },
+      "how": "#43 Saran curls in a left-footed cross and #49 Kritsanai beats #18 Jirasak to it to put Maejo ahead.",
+      "howTh": "#43 ศรันย์ ปั่นซ้ายเปิดโค้งเข้ามา #49 กฤษนัย ปะทะกับ #18 จิรศักดิ์ แล้วบอลเข้าประตู"
+    },
+    {
+      "id": "g57",
+      "minute": "57",
+      "team": "home",
+      "scorer": 25,
+      "score": "2-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Short corner routine, cut inside, ball across, right-footed finish",
+      "patternTh": "เล่นสั้น หักเข้าใน ไขว้ ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 177.7,
+        "goal": 183.7,
+        "replay": 192.0
+      },
+      "how": "#19 Thammawat plays it to #43 Saran, who cuts inside; #11 Kitti's ball across falls to #25 Juan Odorisio, who side-foots in with his right.",
+      "howTh": "#19 ธรรมวัฒน์ ส่งให้ #43 ศรันย์ ตัดเข้าใน #11 กิตติ ไขว้บอลเข้าทาง #25 ฮวน โอโดริซิโอ แปขวาโล่งๆ เข้าไป"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Run down the right, cut inside, low ball, left-footed finish",
+      "patternTh": "ขึ้นทางขวา หักเข้าใน กดเรียด แปซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 243.8,
+        "goal": 249.8,
+        "replay": 256.7
+      },
+      "how": "#11 Kitti goes at #17 Wiroch on the right, cuts inside and drives a low ball across for #9 Lucas Macedo to sweep in with his left.",
+      "howTh": "#11 กิตติ ดวลกับ #17 วิโรจน์ ทางขวา หักเข้าในแล้วกดเรียดเข้ามา #9 ลูคัส มาเซโด แปซ้ายเข้าไป"
+    }
+  ]
+}
