@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38354,
+  "date": "2026-10-11",
+  "home": "NORTH BANGKOK UNIVERSITY",
+  "away": "ROYAL THAI AIR FORCE FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ มหาวิทยาลัยนอร์ทกรุงเทพ พบ ทหารอากาศ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 11-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=rOSEJwgY4js",
+    "youtubeId": "rOSEJwgY4js",
+    "viewedAt": "2026-10-28T23:46+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "home",
+      "scorer": 26,
+      "score": "1-0",
+      "playerSide": "away",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Left-footed cross, miskick, own goal",
+      "patternTh": "เปิดซ้าย เตะวืด ทำเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 57.5,
+        "goal": 64.6,
+        "replay": 75.8
+      },
+      "how": "#44 Ryosuke Nagasawa recycles it to #10 Thirayu, whose left-footed cross is miskicked by #26 Poomphat off his studs into his own net.",
+      "howTh": "#44 เรียวสุเกะ นากาซาวะ ส่งกลับให้ #10 ถิรายุ เปิดด้วยซ้าย #26 ภูมิพัฒน์ เตะวืดโดนปุ่มสตั๊ดเข้าประตูตัวเอง"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross to the far post, left-footed finish",
+      "patternTh": "เปิดเสาสอง ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 197.1,
+        "goal": 203.7,
+        "replay": 215.8
+      },
+      "how": "#14 Rikuto Kuroda whips a spinning left-footed cross to the far post and substitute #9 Sittirak sweeps it past #25 Kajbandit with his left.",
+      "howTh": "#14 ริคุโตะ คุโรดะ เปิดด้วยซ้ายบอลมีสปินไปเสาสอง #9 สิทธิรักษ์ ตัวสำรองยิงซ้ายผ่าน #25 กาจบัณฑิต"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "home",
+      "scorer": 29,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The keeper missed his punch and the ball went in off the scorer, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูชกไม่โดน บอลตกโดนผู้ทำประตูเข้าไป จึงไม่มีผู้จ่าย",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Corner, keeper misses his punch, in off the scorer",
+      "patternTh": "เตะมุม ผู้รักษาประตูชกไม่โดน บอลตกโดนเข้าไป",
+      "bodyPart": null,
+      "clip": {
+        "from": 231.0,
+        "goal": 242.2,
+        "replay": 251.4
+      },
+      "how": "Substitute #17 Phasagorn curls a corner towards goal, #99 Ponlagit misses his punch and the ball goes in off #29 Suradis for the winner.",
+      "howTh": "#17 ภาสกร ตัวสำรองเปิดเตะมุมโค้งเข้าหาประตู #99 พลกฤต ชกไม่โดน บอลตกโดน #29 สุรดิษ เข้าประตูเป็นประตูชัย"
+    }
+  ]
+}

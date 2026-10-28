@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38356,
+  "date": "2026-10-11",
+  "home": "FUTERA UNITED",
+  "away": "SINGBURI WARRIORS",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] ฟูเทร่า ยูไนเต็ด พบ สิงห์บุรี วอร์ริเออร์ | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=nU4wRCfMu9M",
+    "youtubeId": "nU4wRCfMu9M",
+    "viewedAt": "2026-10-28T23:47+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 44,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The scorer's first shot was blocked and he followed it up himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูยิงครั้งแรกติดแล้วตามซ้ำเอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Quick counter, one-two, shot blocked, follow-up",
+      "patternTh": "สวนเร็ว เบิ้ลตัดหลัง ยิงติด ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 113.7,
+        "goal": 124.8,
+        "replay": 136.2
+      },
+      "how": "Futera break quickly from a save, a one-two cuts through and #44 Pharanyou's first shot is blocked before he follows up to score.",
+      "howTh": "ฟูทีร่าออกบอลเร็วโต้กลับ เบิ้ลตัดหลังแนวรับ #44 ภรัณยู จับบอลแรกแล้วยิงติด ก่อนตามซ้ำเข้าไปเอง"
+    },
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-0",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Shift onto the left, curled cross, diving header",
+      "patternTh": "แต่งเข้าซ้าย เปิดโค้ง โถมโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 196.2,
+        "goal": 206.6,
+        "replay": 215.1
+      },
+      "how": "Substitute #8 Worrapon shifts it onto his left and curls a cross that #17 meets with a diving header.",
+      "howTh": "#8 วรพล ตัวสำรองแต่งเข้าซ้ายแล้วเปิดโค้งเข้ามา #17 โถมตัวโหม่งเข้าประตู"
+    }
+  ]
+}

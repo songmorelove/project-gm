@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38242,
+  "date": "2026-10-11",
+  "home": "MARINES FC",
+  "away": "CHACHOENGSAO HI-TEK FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ นาวิกโยธิน เอฟซี พบ ฉะเชิงเทรา ไฮเทค เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 11-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=tUo6Lb32If4",
+    "youtubeId": "tUo6Lb32If4",
+    "viewedAt": "2026-10-28T23:46+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Free-kick routine, dummy, pass, first-time finish",
+      "patternTh": "ลูกสูตรฟรีคิก หลอกเปิด จ่าย ยิงจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 66.7,
+        "goal": 75.8,
+        "replay": 84.4
+      },
+      "how": "A worked free kick: #33 Sarawut shapes to cross but slips it instead to #9 Supasan, who has made a run and finishes first time.",
+      "howTh": "ลูกสูตรฟรีคิก #33 สราวุธ ทำท่าจะเปิดเข้ากรอบแต่หลอกแล้วจ่ายให้ #9 ศุภสัณท์ ที่วิ่งนำทาง ยิงจังหวะเดียวเข้าไป"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 25,
+      "score": "1-1",
+      "assist": 50,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Lay-off, poke through, shake off the marker, finish",
+      "patternTh": "เบิ้ล จิ้มบอลทะลุ สลัดตัวประกบ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 178.0,
+        "goal": 187.2,
+        "replay": 197.1
+      },
+      "how": "#23 Noppadon lays it off, #50 Donyawat just about keeps the ball and pokes it through, and substitute #25 Taekyoung Lee shakes off his marker to score.",
+      "howTh": "#23 นพดล เบิ้ลจังหวะเดียว #50 ดนยวรรธน์ เอาบอลไม่อยู่แต่จิ้มต่อได้ #25 ลี แทกยอง ตัวสำรองสลัดตัวประกบแล้วยิงตีเสมอ"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "away",
+      "scorer": 5,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The scorer stole the ball from a defender himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูฉกบอลจากกองหลังได้เอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Steal the ball, run in, right-footed shot the keeper can't hold",
+      "patternTh": "ฉกบอล ขึ้นมา กดขวา ผู้รักษาประตูปัดไม่อยู่",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 210.4,
+        "goal": 225.9,
+        "replay": 236.7
+      },
+      "how": "#5 Yodsaporn pinches the ball off #56 Worachet, carries it forward and drives a right-footed shot that #20 Wutthipong can't keep out.",
+      "howTh": "#5 ยศพร ฉกบอลจาก #56 วรเชษฐ์ ขึ้นมาแล้วกดด้วยขวา #20 วุฒิพงษ์ ปัดไม่อยู่"
+    }
+  ]
+}
