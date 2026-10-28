@@ -12,7 +12,7 @@
     "publisher": "Thai League Official (YouTube)",
     "url": "https://www.youtube.com/watch?v=O0Y8qobPxOk",
     "youtubeId": "O0Y8qobPxOk",
-    "viewedAt": "2026-10-28T23:12+07:00"
+    "viewedAt": "2026-10-28T23:15+07:00"
   },
   "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
   "goals": [
@@ -71,7 +71,7 @@
       "minute": "51",
       "team": "away",
       "scorer": 7,
-      "score": "1-2",
+      "score": "2-1",
       "assist": 20,
       "assistNote": null,
       "assistNoteTh": null,
@@ -122,7 +122,7 @@
       "minute": "88",
       "team": "away",
       "scorer": 21,
-      "score": "2-3",
+      "score": "3-2",
       "assist": null,
       "assistNote": "The ball reached the scorer off a team-mate's mis-hit volley, so there is no assist.",
       "assistNoteTh": "บอลมาถึงผู้ทำประตูจากลูกวอลเลย์ผิดเหลี่ยมของเพื่อน จึงไม่มีผู้จ่าย",
