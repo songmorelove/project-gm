@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37976,
+  "date": "2026-10-11",
+  "home": "MAEJO UNITED",
+  "away": "PHICHIT UNITED 2025",
+  "score": "2-2",
+  "video": {
+    "title": "[ไฮไลต์] แม่โจ้ ยูไนเต็ด พบ พิจิตร ยูไนเต็ด 2025 | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=6n474vL-vHc",
+    "youtubeId": "6n474vL-vHc",
+    "viewedAt": "2026-10-28T23:42+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 125.1,
+        "goal": 148.2,
+        "replay": 156.7
+      },
+      "how": "#43 Saran crosses to the far post, substitute #27 Diego Reis wins it and is hacked down; substitute #11 Kitti sends #28 Suntiparp the wrong way.",
+      "howTh": "#43 ศรันย์ เปิดไปเสาสอง #27 ดิเอโก ไรส์ ตัวสำรองเก็บได้แล้วถูกหวด ได้จุดโทษ #11 กิตติ ตัวสำรองยิงหลอก #28 สันติภาพ ไปคนละทาง"
+    },
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "away",
+      "scorer": 2,
+      "score": "1-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Flick, cut inside, lay-off, left-footed finish",
+      "patternTh": "ดีดก้อย หักเข้าใน แตะให้ กดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 165.9,
+        "goal": 188.3,
+        "replay": 197.6
+      },
+      "how": "Substitute #8 Ekkabhum flicks it on, #10 Michael Anunobi beats #25 Juan Odorisio and cuts inside, and #2 Ranyapakorn drills it in with his left.",
+      "howTh": "#8 เอกภูมิ ตัวสำรองดีดก้อยมา #10 ไมเคิล อนูโนบี เอาชนะ #25 ฮวน แล้วหักเข้าใน #2 รัญญ์ญาปกรณ์ กดซ้ายเข้าไป"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball reached the scorer from a team-mate's shot, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากลูกยิงของเพื่อน จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Shot from the edge, ball falls to the striker, finish",
+      "patternTh": "ยิงด้วยปลายเท้า บอลเข้าทาง จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 215.1,
+        "goal": 222.6,
+        "replay": 230.0
+      },
+      "how": "#5 Nukoolkit pokes a shot goalwards and it runs to #9 Lucas Macedo, who holds off #4 Anuyut and scores.",
+      "howTh": "#5 นุกูลกิจ ยิงด้วยปลายเท้า บอลไปเข้าทาง #9 ลูคัส มาเซโด ที่บังตัว #4 อนุยุต แล้วยิงเข้าไป"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 98,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cross, miscontrol, blocked shot, follow-up",
+      "patternTh": "เปิด เก็บไม่อยู่ ยิงติด ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 239.0,
+        "goal": 245.7,
+        "replay": 255.2
+      },
+      "how": "Substitute #8 Ekkabhum crosses, #10 Michael Anunobi can't control it, a shot is blocked and #98 Parinya follows up for a stoppage-time equaliser.",
+      "howTh": "#8 เอกภูมิ ตัวสำรองเปิดหักเข้าใน #10 ไมเคิล อนูโนบี เก็บไม่อยู่ ยิงไปติดแนวรับ บอลไปเข้าทาง #98 ปริญญา ตีเสมอในทดเวลา"
+    }
+  ]
+}

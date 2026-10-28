@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38619,
+  "date": "2026-10-10",
+  "home": "NARA FC",
+  "away": "Samui United",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ นรา เอฟซี พบ สมุย ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 10-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=56syDtc0MDE",
+    "youtubeId": "56syDtc0MDE",
+    "viewedAt": "2026-10-28T23:41+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The scorer won or carried the ball himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble past four defenders, placed finish",
+      "patternTh": "แตะหลบสี่คน แปนิ่มๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 224.5,
+        "goal": 235.0,
+        "replay": 241.4
+      },
+      "how": "#14 Oluwakorede Sonupe picks up the ball with space, dances past four defenders and places it in for the only goal.",
+      "howTh": "#14 โอลูวาโคเรเด โซนูเป ได้บอลมีพื้นที่ แตะหลบกองหลังสองสามสี่คนแล้วแปนิ่มๆ เข้าประตูเดียวของเกม"
+    }
+  ]
+}
