@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37974,
+  "date": "2026-10-03",
+  "home": "SINGHA CHIANGRAI CITY",
+  "away": "MAEJO UNITED",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ สิงห์ เชียงราย ซิตี้ พบ แม่โจ้ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 3-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=oql4P_cmNYg",
+    "youtubeId": "oql4P_cmNYg",
+    "viewedAt": "2026-10-28T23:21+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g90-5",
+      "minute": "90+5",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The keeper failed to hold the ball before the goal, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูเก็บบอลไม่อยู่ก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Ball into the box, keeper fumbles, shot",
+      "patternTh": "เปิดเข้ากรอบ ผู้รักษาประตูเก็บไม่อยู่ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 239.4,
+        "goal": 242.2,
+        "replay": 257.1
+      },
+      "how": "A deep ball into the box is fumbled by substitute keeper #81 Naphol and #10 Mathas fires in the stoppage-time winner.",
+      "howTh": "บอลเปิดลึกเข้ากรอบ #81 ณพล ผู้รักษาประตูตัวสำรองเก็บบอลไม่ดี #10 เมธัส ยิงประตูชัยในทดเวลา"
+    }
+  ]
+}

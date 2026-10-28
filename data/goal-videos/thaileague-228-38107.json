@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38107,
+  "date": "2026-10-03",
+  "home": "UDON BANJAN UNITED",
+  "away": "KORAT CITY",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] อุดร-บ้านจั่น ยูไนเต็ด พบ โคราช ซิตี้ | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=uVUt-6J4Fyw",
+    "youtubeId": "uVUt-6J4Fyw",
+    "viewedAt": "2026-10-28T23:23+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": 71,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Clearance, poke forward, shift left, thunderbolt at the near post",
+      "patternTh": "สกัดออกมา จิ้มต่อ แต่งเข้าซ้าย ซัดเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 53.7,
+        "goal": 60.0,
+        "replay": 70.2
+      },
+      "how": "Korat clear an Udon Banjan set-piece, #71 Nattaphat pokes it on to #14 Chonlasit, who shifts it onto his left and rockets a shot from outside the box in at the near post.",
+      "howTh": "โคราชสกัดลูกตั้งเตะของอุดรบ้านจั่นออกมาได้ #71 ณัฐพัชร์ จิ้มต่อให้ #14 ชลสิทธิ์ แต่งเข้าซ้ายแล้วซัดเต็มข้อจากนอกกรอบเสียบเสาแรก"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "home",
+      "scorer": 95,
+      "score": "1-1",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Lay-off, one-two, left-footed finish",
+      "patternTh": "ฝากกลาง ทำชิ่ง ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 97.8,
+        "goal": 102.6,
+        "replay": 114.0
+      },
+      "how": "#7 Lursan lays it into the middle, #95 Panupong plays a one-two with #8 Nontawat and finishes with his left.",
+      "howTh": "#7 เลอสันต์ ฝากบอลมาตรงกลาง #95 ภานุพงศ์ ทำชิ่งกับ #8 นนธวัช แล้วยิงด้วยซ้ายเข้าไป"
+    }
+  ]
+}

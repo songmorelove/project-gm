@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37975,
+  "date": "2026-10-03",
+  "home": "PHICHIT UNITED 2025",
+  "away": "CHATTRAKAN CITY",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ พิจิตร ยูไนเต็ด 2025 พบ ชาติตระการ ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 3-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=c2ALaQrtKW4",
+    "youtubeId": "c2ALaQrtKW4",
+    "viewedAt": "2026-10-28T23:22+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Build-up, pass, turn onto the right, shot",
+      "patternTh": "ต่อบอล จ่าย พลิกเข้าขวา ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 63.8,
+        "goal": 72.5,
+        "replay": 83.3
+      },
+      "how": "#21 Aboubacar Kone and #98 Parinya combine, #2 Ranyapakorn feeds #10 Michael Anunobi and he turns onto his right to score.",
+      "howTh": "#21 อาบูบาการ์ โกเน เล่นกับ #98 ปริญญา #2 รัญญ์ญาปกรณ์ ส่งให้ #10 ไมเคิล อนูโนบี พลิกเข้าขวายิงเข้าไป"
+    },
+    {
+      "id": "g66",
+      "minute": "66",
+      "team": "away",
+      "scorer": 30,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross, control, right-footed shot",
+      "patternTh": "เปิดเข้ามา จับหนึ่งจังหวะ ซัดขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 161.3,
+        "goal": 166.0,
+        "replay": 174.1
+      },
+      "how": "Chattrakan work the ball in from #10 Patipat's cross and #30 Ittipol takes a touch and drives in the equaliser with his right.",
+      "howTh": "ฉัตรการบุกขึ้นมา #10 ปฏิพัทธ์ เปิดเข้ามา #30 อิทธิพล จับหนึ่งจังหวะแล้วซัดขวาตีเสมอ"
+    },
+    {
+      "id": "g69",
+      "minute": "69",
+      "team": "home",
+      "scorer": 14,
+      "score": "2-1",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Pass, scuffed shot in off the post",
+      "patternTh": "จ่าย ยิงไม่เต็มเท้า เข้าเสาใน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 185.6,
+        "goal": 195.6,
+        "replay": 207.0
+      },
+      "how": "Substitute #8 Ekkabhum sets up fellow substitute #14 Partchya, whose scuffed shot goes in off the inside of the post.",
+      "howTh": "#8 เอกภูมิ ตัวสำรองจ่ายให้ #14 ปรัชญา ตัวสำรอง ยิงไม่เต็มเท้าแต่บอลโดนเสาในเข้าไป"
+    },
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "away",
+      "scorer": 3,
+      "score": "2-2",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Escape down the flank, cross, header",
+      "patternTh": "หนีริมเส้น ยกเข้ามา โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 217.9,
+        "goal": 227.6,
+        "replay": 233.8
+      },
+      "how": "#7 Phatsakon gets away down the flank and lifts in a cross that #3 Eric Kumi heads in straight away for the equaliser.",
+      "howTh": "#7 พัสกร หลุดมาแล้วยกเข้ากรอบ #3 เอริก คูมี โหม่งตีเสมอแบบทันควัน"
+    }
+  ]
+}

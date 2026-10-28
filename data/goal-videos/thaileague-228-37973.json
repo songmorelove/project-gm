@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37973,
+  "date": "2026-10-03",
+  "home": "NORTHERN NAKHONMAESOT UNITED",
+  "away": "Thailand National Sports University Lampang Campus",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] นอร์ทเทิร์น นครแม่สอด ยูไนเต็ด พบ ม. การกีฬาแห่งชาติ วิทยาเขตลำปาง | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=k05udvzmS0Q",
+    "youtubeId": "k05udvzmS0Q",
+    "viewedAt": "2026-10-28T23:21+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "away",
+      "scorer": 59,
+      "score": "0-1",
+      "playerSide": "home",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Long ball flicked on, round the keeper, own goal",
+      "patternTh": "บอลยาว โหม่งเสริม หลบผู้รักษาประตู ทำเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 214.9,
+        "goal": 221.2,
+        "replay": 229.3
+      },
+      "how": "A long ball is flicked on, substitute #7 Aphilak goes round #18 Siriphop and #59 Natthaphon, sliding back to clear, turns it into his own net.",
+      "howTh": "บอลยาวถูกโหม่งเสริมไปถึง #7 อภิรักษ์ ตัวสำรอง แตะหลบ #18 ศิริภพ #59 ณัฐพล วิ่งมาสกัดผิดเหลี่ยมเข้าประตูตัวเอง"
+    }
+  ]
+}

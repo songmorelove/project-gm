@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38239,
+  "date": "2026-10-03",
+  "home": "CHACHOENGSAO HI-TEK FC",
+  "away": "NAVY FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ ฉะเชิงเทรา ไฮเทค เอฟซี พบ สโมสรฟุตบอลราชนาวี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 3-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Vy8sLBPUGKI",
+    "youtubeId": "Vy8sLBPUGKI",
+    "viewedAt": "2026-10-28T23:23+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The scorer pounced on a misplaced pass from the opposition, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลจากการจ่ายพลาดของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Misplaced pass, turn, shift right then left, shot into the corner",
+      "patternTh": "คู่แข่งจ่ายพลาด พลิกตัว แต่งขวาแล้วซ้าย ยิงเสียบมุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183.9,
+        "goal": 190.1,
+        "replay": 198.4
+      },
+      "how": "#18 Adisak's pass out goes astray and #7 Jaden Meyer, at the edge of the box, turns, shifts it right and then fires a left-footed shot into the corner.",
+      "howTh": "#18 อดิศักดิ์ จ่ายพลาด #7 เจเดน เมเยอร์ ได้บอลหน้ากรอบ พลิกตัวแต่งขวาแล้วซัดซ้ายเต็มข้อเสียบมุม"
+    }
+  ]
+}
