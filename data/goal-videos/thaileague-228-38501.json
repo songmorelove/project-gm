@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38501,
+  "date": "2026-10-24",
+  "home": "THAPLUANG UNITED",
+  "away": "ROYAL THAI ARMY FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ทัพหลวง ยูไนเต็ด พบ ทหารบก เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=EFPwzO-IWYs",
+    "youtubeId": "EFPwzO-IWYs",
+    "viewedAt": "2026-10-29T00:17+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The long ball broke loose in the box before reaching the scorer, so there is no assist.",
+      "assistNoteTh": "บอลยาวหลุดไปมาในกรอบก่อนถึงผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Long ball, loose ball, cut inside, finish",
+      "patternTh": "บอลยาว บอลหลุด เข้าขวาล็อกเข้าใน ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 76.0,
+        "goal": 97.0,
+        "replay": 120.0
+      },
+      "how": "#4 Sahapoom's long ball gets away from #6 Pakarapon, it breaks to #11 Prakiattichai, who cuts right, shifts it twice more and fires in.",
+      "howTh": "#4 สหภูมิ เปิดยาวหนี #6 ภครพล บอลไปเข้าทาง #11 ประเกียรติชัย เข้าขวาล็อกเข้าในอีกสองจังหวะแล้วยิงเข้าไป"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "home",
+      "scorer": 93,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Combination down the right, shot saved, follow-up",
+      "patternTh": "ต่อบอลขวา ยิงติดเซฟ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 152.0,
+        "goal": 162.0,
+        "replay": 190.0
+      },
+      "how": "#31 Thirawat combines with substitute #17 Thawin, whose left-footed shot is saved, and #93 Douglas Ferreira follows up.",
+      "howTh": "#31 ถิรวัฒน์ เล่นกับ #17 ทาวิน ตัวสำรอง แตะเข้าในแล้วยิงซ้ายติดเซฟ #93 ดักลาส เฟอร์ไรร่า ซ้ำเข้าไป"
+    },
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "away",
+      "scorer": 19,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Defensive error, shot saved, follow-up",
+      "patternTh": "กองหลังพลาด ยิงติดเซฟ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 190.0,
+        "goal": 203.0,
+        "replay": 222.0
+      },
+      "how": "Two minutes later a Thapluang defender errs, #19 Kritsanapol beats #6 Pakarapon to it, has his first effort saved by #1 Atituch and scores the rebound.",
+      "howTh": "สองนาทีต่อมากองหลังทัพหลวงพลาด #19 กฤษณพล ไปถึงก่อน #6 ภครพล ยิงแรกติด #1 อธิธัช แล้วซ้ำอีกทีไม่พลาด"
+    }
+  ]
+}

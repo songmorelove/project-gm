@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38627,
+  "date": "2026-10-24",
+  "home": "YALA CITY",
+  "away": "RANONG PJ UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ยะลา ซิตี้ พบ ระนอง พีเจ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=VBkpqkjeOa4",
+    "youtubeId": "VBkpqkjeOa4",
+    "viewedAt": "2026-10-29T00:19+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g24",
+      "minute": "24",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The scorer pounced on a poor clearance by the goalkeeper, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลจากการเตะผิดพลาดของผู้รักษาประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Back pass, keeper's poor kick, first-time finish",
+      "patternTh": "คืนหลัง ผู้รักษาประตูเตะพลาด ยิงสวน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 93.0,
+        "goal": 103.0,
+        "replay": 137.0
+      },
+      "how": "#21 Esa's short pass back forces #20 Bukhoree to kick it clear, and it goes straight to #10 Mesanan, who drives it back in first time.",
+      "howTh": "#21 อีซา ชิ่งสั้นกลับไปให้ #20 บูคอรีย์ ที่เตะออกมาไปเข้าทาง #10 เมษนันท์ ยิงสวนเปรี้ยงเดียวเข้าไป"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "home",
+      "scorer": 47,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The corner was chested on towards goal and the scorer added the final touch, so there is no clear assist.",
+      "assistNoteTh": "บอลเตะมุมถูกใช้หน้าอกดันเข้าหาประตูแล้วผู้ทำประตูสะกิดเป็นจังหวะสุดท้าย จึงไม่มีผู้จ่ายที่ชัดเจน",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Corner, chested on, final touch",
+      "patternTh": "เตะมุม ใช้หน้าอก สะกิดเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 142.0,
+        "goal": 148.0,
+        "replay": 193.0
+      },
+      "how": "#30 Isren swings in a corner, it is chested towards goal and #47 Bunyamin gets the final touch to equalise.",
+      "howTh": "#30 อิสเรน เปิดเตะมุมเข้ามา บอลถูกใช้หน้าอกดันเข้าหาประตู #47 บุนยามิน สะกิดอีกทีตีเสมอ"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "home",
+      "scorer": 79,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Ball drops, shot saved, follow-up",
+      "patternTh": "บอลตก ยิงติดเซฟ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 238.0,
+        "goal": 247.0,
+        "replay": 275.0
+      },
+      "how": "The ball drops in the box, #93 Akrachai saves the first effort and substitute #79 Somchai, on the pitch for five minutes, follows up.",
+      "howTh": "บอลตกพื้นในกรอบ #93 อัครชัย เซฟลูกแรกได้ #79 สมชาย ตัวสำรองที่เพิ่งลงมาซ้ำดาบสองเข้าไป"
+    }
+  ]
+}

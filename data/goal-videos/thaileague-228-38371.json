@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38371,
+  "date": "2026-10-24",
+  "home": "ANGTHONG FC",
+  "away": "SINGBURI WARRIORS",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ อ่างทอง เอฟซี พบ สิงห์บุรี วอร์ริเออร์ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=SMpJT-Yfuc8",
+    "youtubeId": "SMpJT-Yfuc8",
+    "viewedAt": "2026-10-29T00:17+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g29",
+      "minute": "29",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The goal came from a scramble, so there is no assist.",
+      "assistNoteTh": "ประตูมาจากความวุ่นวายหน้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Curling cross, header back, bicycle kick off the bar, scramble",
+      "patternTh": "โค้งเข้ากลาง โหม่งตั้ง จักรยานชนคาน วุ่น ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 70.0,
+        "goal": 100.0,
+        "replay": 104.0
+      },
+      "how": "#29 Kittisak curls in a left-footed ball, #80 Kroekphon heads it back, an overhead kick hits the bar and after #10 Patiphan's knock-down and #33 Marciano Odair's blocked effort, #11 Celio Santos follows up.",
+      "howTh": "#29 กิตติศักดิ์ ปั่นซ้ายโค้งเข้ากลาง #80 เกริกพล โหม่งตั้ง จักรยานอากาศชนคาน #10 ปฏิภาณ โหม่งชง #33 มาร์ซิอาโน่ ซ้ำติดกองหลัง สุดท้าย #11 เซลิโอ ซานโตส ซ้ำเข้าไป"
+    },
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Long ball, shot blocked, first-time finish at near post",
+      "patternTh": "หยอดยาว ยิงติดบล็อก ซัดทันทีเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 105.0,
+        "goal": 122.0,
+        "replay": 141.0
+      },
+      "how": "#89 Pharanmes plays it forward, #7 Sirodom's shot is blocked by #33 Marciano Odair and the ball spins to #10 Thanadon, who hits it first time inside the near post.",
+      "howTh": "#89 ภรัณเมศร์ หยอดไปข้างหน้า #7 สิโรดม เข้าซ้ายยิงติด #33 มาร์ซิอาโน่ บอลปั่นไปเข้าทาง #10 ธนดล ยิงไม่ต้องจับเสียบเสาแรก"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "home",
+      "scorer": 25,
+      "score": "2-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Interplay, dummy shot, pull-back, tap-in",
+      "patternTh": "ต่อบอล ง้างหลอก ตวัดกลับ แตะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 215.0,
+        "goal": 228.0,
+        "replay": 250.0
+      },
+      "how": "#30 Kamol and #11 Celio Santos combine to free #10 Patiphan, who shapes to shoot but pulls it back for substitute #25 Porncha to tap in.",
+      "howTh": "#30 กมล กับ #11 เซลิโอ ซานโตส ต่อบอลให้ #10 ปฏิภาณ ง้างเหมือนจะยิงแต่ตวัดกลับให้ #25 พรชา ตัวสำรองแทปอินเข้าไป"
+    }
+  ]
+}

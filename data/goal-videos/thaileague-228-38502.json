@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38502,
+  "date": "2026-10-24",
+  "home": "RAJPRACHA",
+  "away": "ASSUMPTION UNITED",
+  "score": "1-3",
+  "video": {
+    "title": "ไฮไลต์ สโมสรฟุตบอลราชประชา พบ อัสสัมชัญ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=o8Jd2ySKurQ",
+    "youtubeId": "o8Jd2ySKurQ",
+    "viewedAt": "2026-10-29T00:18+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 96,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball reached the scorer from a poor clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการเคลียร์ที่ไม่ดีของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Poor clearance, touch past defender, finish",
+      "patternTh": "เคลียร์ไม่ดี แตะหลบ ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 167.0,
+        "goal": 178.0,
+        "replay": 200.0
+      },
+      "how": "Substitute #21 Pitchaya's touch runs to the goalkeeper, #67 Eugene's clearance falls kindly for #96 Surachat, who calmly steps past a defender and fires in with his right.",
+      "howTh": "#21 พิชญะ ตัวสำรองแตะไปเข้าทางผู้รักษาประตู #67 ยูจีน เคลียร์ออกมาไม่ดีไปเข้าทาง #96 สุรเชษฐ์ ที่นิ่งแตะหลบแนวรับแล้วยิงขวาเข้าไป"
+    },
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 25,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Lay-off, long-range strike",
+      "patternTh": "ฝาก ซัดไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 200.0,
+        "goal": 208.0,
+        "replay": 234.0
+      },
+      "how": "#25 Saranpat lays it off and substitute #9 Nattawut finds space to drill a right-footer from distance that wrong-foots #24 Kontee.",
+      "howTh": "#25 ศรัณย์ภัทร ฝากให้ #9 ณัฐวุฒิ ตัวสำรองมีช่องซัดไกลด้วยขวา #24 กนต์ธีร์ เสียหลักกลับมาไม่ทัน"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "away",
+      "scorer": 21,
+      "score": "1-2",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Left-foot pass, control, step-overs, right-foot finish",
+      "patternTh": "วางซ้าย เอาบอลลง สับหลอก ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 235.0,
+        "goal": 245.0,
+        "replay": 260.0
+      },
+      "how": "#8 Teerasil plays a left-footed pass, substitute #21 Pitchaya brings it down, sells #7 Monchit two step-overs, cuts right and finishes past #69 Prapat.",
+      "howTh": "#8 ธีรศิลป์ วางด้วยซ้าย #21 พิชญะ ตัวสำรองเอาบอลลง สับหลอก #7 มนชิต สองทีแล้วเข้าขวายิงผ่าน #69 ประพัฒน์"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 21,
+      "score": "1-3",
+      "assist": 96,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, pass through, one-on-one, poke past keeper",
+      "patternTh": "โต้กลับ แตะทะลุ ดวลผู้รักษาประตู จิ้ม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 262.0,
+        "goal": 270.0,
+        "replay": 286.0
+      },
+      "how": "On the counter #96 Surachat slips substitute #21 Pitchaya through onside, and he takes his time before poking it past #69 Prapat.",
+      "howTh": "จังหวะโต้กลับ #96 สุรเชษฐ์ แตะให้ #21 พิชญะ ตัวสำรองหลุดไปไม่ล้ำหน้า ดวลกับ #69 ประพัฒน์ แล้วจิ้มเข้าไป"
+    }
+  ]
+}

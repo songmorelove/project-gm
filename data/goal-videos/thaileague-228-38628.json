@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38628,
+  "date": "2026-10-24",
+  "home": "NARA FC",
+  "away": "PHUKET ANDAMAN FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ นรา เอฟซี พบ ภูเก็ต อันดามัน เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 24-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=LwFJhCnsPPM",
+    "youtubeId": "LwFJhCnsPPM",
+    "viewedAt": "2026-10-29T00:19+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "A lofted ball was flicked on by a header before reaching the scorer, and the commentary doesn't make the final pass clear, so no assist is recorded.",
+      "assistNoteTh": "บอลที่ยกขึ้นมาถูกโหม่งเช็ดก่อนถึงผู้ทำประตู และผู้บรรยายไม่ได้ระบุบอลสุดท้ายชัดเจน จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Lofted ball, flick-on, one-on-one, round the keeper",
+      "patternTh": "ยกบอล โหม่งเช็ด หลุดเดี่ยว หลบประตู แป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 48.0,
+        "goal": 60.0,
+        "replay": 96.0
+      },
+      "how": "#67 Chatmongkol lifts a ball forward, it is glanced on and #7 Nattapon goes clear one-on-one, steps round the goalkeeper and carefully slots it in.",
+      "howTh": "#67 ฉัตรมงคล ยกบอลขึ้นมา บอลถูกโหม่งเช็ดต่อ #7 ณัฐพล หลุดเดี่ยว แตะหลบผู้รักษาประตูแล้วบรรจงแปเข้าไป"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The commentary doesn't clearly name who curled the ball in, so the passer isn't recorded.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชัดว่าใครปั่นบอลเข้ามา จึงไม่ระบุผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Curling ball, glancing header",
+      "patternTh": "ปั่นโค้ง โหม่งเปลี่ยนทาง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 175.0,
+        "goal": 183.0,
+        "replay": 209.0
+      },
+      "how": "A curling ball is sent in from deep and #9 De Lucas glances it with his head, changing direction past the goalkeeper.",
+      "howTh": "บอลปั่นโค้งเข้ามาจากแดนหลัง #9 เด ลูคัส สะบัดโหม่งเปลี่ยนทางเข้าประตู ผู้รักษาประตูรับไม่ทัน"
+    }
+  ]
+}

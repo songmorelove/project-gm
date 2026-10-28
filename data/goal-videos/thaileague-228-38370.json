@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38370,
+  "date": "2026-10-24",
+  "home": "FUTERA UNITED",
+  "away": "PATHUMTHANI UNIVERSITY",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] ฟูเทร่า ยูไนเต็ด พบ ม. ปทุมธานี | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=U9jPECY4rVk",
+    "youtubeId": "U9jPECY4rVk",
+    "viewedAt": "2026-10-29T00:16+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": 37,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Three passes, long ball wide, beat defender, finish",
+      "patternTh": "สามจังหวะ บอลยาวริมเส้น หลอกกองหลัง ซัด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 182.0,
+        "goal": 187.0,
+        "replay": 224.0
+      },
+      "how": "Pathumthani go from back to front in three passes: #30 Kititad to substitute #37 Tanongsak, whose long ball finds #10 Im Chanhyeop out wide; he shapes past #6 Nattawut, cuts into the box and scores.",
+      "howTh": "ม.ปทุมธานีเล่นแค่สามจังหวะ #30 กิตติทัต ขึ้นบอลให้ #37 ทนงศักดิ์ ตัวสำรอง เปิดยาวออกริมเส้นให้ #10 อิม ชานฮยอบ แต่งเหลี่ยมหลอก #6 ณัฐวุฒิ เข้ากรอบแล้วใส่เข้าไป"
+    }
+  ]
+}
