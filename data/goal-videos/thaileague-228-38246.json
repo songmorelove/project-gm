@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38246,
+  "date": "2026-10-18",
+  "home": "MNK SC",
+  "away": "NAVY FC",
+  "score": "0-4",
+  "video": {
+    "title": "ไฮไลต์ เอ็มเอ็นเค เอสซี พบ สโมสรฟุตบอลราชนาวี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=el9fuU-G6TM",
+    "youtubeId": "el9fuU-G6TM",
+    "viewedAt": "2026-10-29T00:07+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g21",
+      "minute": "21",
+      "team": "away",
+      "scorer": 31,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The cut-back was parried by the goalkeeper before the scorer finished, so there is no assist.",
+      "assistNoteTh": "บอลตบกลับถูกผู้รักษาประตูปัดก่อนผู้ทำประตูจะจบ จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Long ball, dribble into box, cut-back parried, finish",
+      "patternTh": "โยนยาว เลี้ยงเข้ากรอบ ตบกลับถูกปัด ซัด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 47.0,
+        "goal": 57.0,
+        "replay": 73.0
+      },
+      "how": "#2 Paphawin lets a long ball bounce, #11 Queran Verset dribbles into the box and cuts it back; #1 Ronnachat parries but the ball stays in the danger area and #31 Nurul fires in.",
+      "howTh": "#2 ปภาวิน ปล่อยบอลยาวตก #11 เควอราน แวร์เซ็ต เลี้ยงเข้ากรอบแล้วตบกลับ #1 รณชัช ปัดได้แต่บอลยังไม่ออกจากพื้นที่อันตราย #31 นูรูล ซัดเข้าไป"
+    },
+    {
+      "id": "g28",
+      "minute": "28",
+      "team": "away",
+      "scorer": 31,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The scorer's own ball across from the byline went in, so there is no assist.",
+      "assistNoteTh": "บอลที่ผู้ทำประตูตบกลับจากริมเส้นเองเข้าประตูไป จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Dribble to the byline, ball across, wrong-foots keeper",
+      "patternTh": "เลี้ยงถึงริมเส้น ตบกลับ ผู้รักษาประตูผิดเหลี่ยม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 73.0,
+        "goal": 87.0,
+        "replay": 101.0
+      },
+      "how": "#31 Nurul dribbles past defenders to the byline and, while falling, pokes the ball back across; it wrong-foots #1 Ronnachat and rolls in.",
+      "howTh": "#31 นูรูล เลี้ยงกินตัวไปถึงริมเส้นแล้วล้มพร้อมตบบอลกลับเข้ามา บอลทำ #1 รณชัช ผิดเหลี่ยมแล้วไหลเข้าประตู"
+    },
+    {
+      "id": "g45-3",
+      "minute": "45+3",
+      "team": "away",
+      "scorer": 31,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "The cross wasn't cleared and the ball broke to the scorer, so there is no assist.",
+      "assistNoteTh": "บอลเปิดไม่ถูกเคลียร์ออกจากพื้นที่อันตรายแล้วไปเข้าทางผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Wide run, cross, not cleared, finish",
+      "patternTh": "เลี้ยงริมเส้น เปิด เคลียร์ไม่ออก ซัด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 120.0,
+        "goal": 130.0,
+        "replay": 155.0
+      },
+      "how": "#31 Nurul feeds #77 Pikanet, who gets to the byline and crosses towards #11 Queran Verset; the ball isn't cleared and Nurul completes his hat-trick.",
+      "howTh": "#31 นูรูล ให้ #77 พิฆเนศ เลี้ยงไปถึงริมเส้นเปิดเข้าหา #11 เควอราน แวร์เซ็ต บอลไม่หลุดจากพื้นที่อันตรายแล้วนูรูลจบเป็นแฮตทริก"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "away",
+      "scorer": 27,
+      "score": "0-4",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "One-two, shot through the keeper's hands",
+      "patternTh": "ทำชิ่ง ยิง ผู้รักษาประตูปัดไม่อยู่",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 207.0,
+        "goal": 215.0,
+        "replay": 234.0
+      },
+      "how": "#27 Bruno Marcate plays a one-two with #11 Queran Verset and his shot is too strong for #1 Ronnachat, who gets a hand to it.",
+      "howTh": "#27 บรูโน่ มาร์กาเต้ ทำชิ่งกับ #11 เควอราน แวร์เซ็ต แล้วยิง #1 รณชัช ปัดโดนแต่กันไม่อยู่"
+    }
+  ]
+}

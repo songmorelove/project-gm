@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37982,
+  "date": "2026-10-18",
+  "home": "PAKNAMPHO FC",
+  "away": "MAEJO UNITED",
+  "score": "1-3",
+  "video": {
+    "title": "ไฮไลต์ ปากน้ำโพ เอฟซี พบ แม่โจ้ ยูไนเต็ด  | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=iH1m68v-nr4",
+    "youtubeId": "iH1m68v-nr4",
+    "viewedAt": "2026-10-29T00:03+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g20",
+      "minute": "20",
+      "team": "home",
+      "scorer": 37,
+      "score": "1-0",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Long ball, run clear, cut-back, left-foot finish",
+      "patternTh": "วางยาว หลุด ย้อนให้ แปซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 45.0,
+        "goal": 54.0,
+        "replay": 72.0
+      },
+      "how": "#13 Wisan plays it long, #14 Arnon gets away and pulls it back for an unmarked #37 Sorayut to sweep in with his left.",
+      "howTh": "#13 วิสันต์ วางยาวขึ้นหน้า #14 อานนท์ หนีหลุดแล้วย้อนบอลให้ #37 สรยุทธ์ ที่ไม่มีใครประกบแปซ้ายเข้าไป"
+    },
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": 27,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Recycle on the left, cross, control, shot off the keeper",
+      "patternTh": "เก็บบอลแถวสอง เปิด จับ ยิงติดประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 104.0,
+        "goal": 111.0,
+        "replay": 131.0
+      },
+      "how": "Maejo recycle it on the left, fellow substitute #27 Diego Reis crosses and substitute #11 Kitti controls and fires in with his right, the ball taking a touch off #99 Ekkapong.",
+      "howTh": "แม่โจ้เก็บบอลแถวสองทางซ้าย #27 ดิเอโก้ เรส ตัวสำรองเปิดเข้ามา #11 กิตติ ตัวสำรองจับบอลแล้วยิงขวา บอลติด #99 เอกพงศ์ นิดหนึ่งก่อนเข้าไป"
+    },
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": 43,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball, round the keeper, finish",
+      "patternTh": "แทงทะลุ แตะหลบประตู แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 148.0,
+        "goal": 157.0,
+        "replay": 186.0
+      },
+      "how": "#43 Saran spots the run and slides a perfectly weighted pass through for #9 Lucas Macedo, who rounds #99 Ekkapong and finishes with his left.",
+      "howTh": "#43 ศรันย์ เห็นเพื่อนขยับแล้วแทงทะลุน้ำหนักพอดีให้ #9 ลูคัส มาเซโด้ แตะหลบ #99 เอกพงศ์ แล้วแปซ้ายเข้าไป"
+    },
+    {
+      "id": "g79",
+      "minute": "79",
+      "team": "away",
+      "scorer": 27,
+      "score": "1-3",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, header back across, header in",
+      "patternTh": "เปิด โหม่งย้อน โหม่งเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 187.0,
+        "goal": 197.0,
+        "replay": 222.0
+      },
+      "how": "#43 Saran feeds #11 Kitti, whose cross is headed back across by #10 Mathas for #27 Diego Reis to head in.",
+      "howTh": "#43 ศรันย์ ฝากให้ #11 กิตติ เปิดเข้ามา #10 เมธัส โหม่งย้อนกลับมาให้ #27 ดิเอโก้ เรส โหม่งเข้าไป"
+    }
+  ]
+}

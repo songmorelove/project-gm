@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38116,
+  "date": "2026-10-18",
+  "home": "KHON KAEN FC",
+  "away": "PITCHAYA BUNDIT COLLEGE",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่น เอฟซี พบ วิทยาลัยพิชญบัณฑิต | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=c0WspJpBdc4",
+    "youtubeId": "c0WspJpBdc4",
+    "viewedAt": "2026-10-29T00:06+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g52",
+      "minute": "52",
+      "team": "away",
+      "scorer": 81,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Pitchaya won the ball back and the scorer chose to shoot himself, so there is no assist.",
+      "assistNoteTh": "พิชยบัณฑิตตัดบอลได้แล้วผู้ทำประตูตัดสินใจยิงเอง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Win it back, space, shot from distance",
+      "patternTh": "ตัดบอล มีพื้นที่ ซัดไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 170.0,
+        "goal": 176.0,
+        "replay": 198.0
+      },
+      "how": "Pitchaya win the ball back and #81 Phongsaran, given time and space by a deep Khon Kaen line, shoots from distance and finds the net.",
+      "howTh": "พิชยบัณฑิตตัดบอลได้ #81 พงศ์ศรัณย์ มีพื้นที่และเวลาเพราะแนวรับขอนแก่นประกบห่าง จึงตัดสินใจซัดไกลเข้าไป"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 98,
+      "score": "1-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Pass, flick to the far post, finish",
+      "patternTh": "แทงต่อ ตวัดเสาสอง เติมเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 204.0,
+        "goal": 211.0,
+        "replay": 227.0
+      },
+      "how": "#93 Punyachot plays it on to substitute #7 Thanaphat, who flicks it to the far post where fellow substitute #98 Aphiwat arrives to score.",
+      "howTh": "#93 ปุญญาโชติ แทงต่อให้ #7 ธนพัฒน์ ตัวสำรองตวัดไปเสาสอง #98 อภิวัฒน์ ตัวสำรองเติมเข้ามาทำประตู"
+    }
+  ]
+}

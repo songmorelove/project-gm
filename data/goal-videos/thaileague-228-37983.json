@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37983,
+  "date": "2026-10-18",
+  "home": "KHELANG UNITED",
+  "away": "Chiangmai FC",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] เขลางค์ ยูไนเต็ด พบ เชียงใหม่ เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=hY5M90yuTcE",
+    "youtubeId": "hY5M90yuTcE",
+    "viewedAt": "2026-10-29T00:03+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "away",
+      "scorer": 51,
+      "score": "0-1",
+      "assist": 91,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Curling cross, keeper misses, header into empty net",
+      "patternTh": "เปิดโค้ง ผู้รักษาประตูออกพลาด โหม่งโล่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 174.0,
+        "goal": 179.0,
+        "replay": 202.0
+      },
+      "how": "#91 Jakrapon curls in a cross, the Khelang goalkeeper comes and misses it, and substitute #51 Kongphob heads into the empty net.",
+      "howTh": "#91 จักรพล เปิดโค้งเข้ามา ผู้รักษาประตูเขลางค์ออกมาตัดไม่โดน #51 ก้องภพ ตัวสำรองโหม่งโล่งๆเข้าไป"
+    }
+  ]
+}

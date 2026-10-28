@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38115,
+  "date": "2026-10-18",
+  "home": "THE EASTERN UNIVERSITY OF MANAGEMENT AND TECHNOLOGY",
+  "away": "KORAT CITY",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] ม. การจัดการและเทคโนโลยีอีสเทิร์น พบ โคราช ซิตี้ | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qOk88_kWItA",
+    "youtubeId": "qOk88_kWItA",
+    "viewedAt": "2026-10-29T00:06+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "away",
+      "scorer": 44,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Lay-off, long shot off the post, follow-up",
+      "patternTh": "ฝาก ยิงไกลชนเสา ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 77.0,
+        "goal": 90.0,
+        "replay": 111.0
+      },
+      "how": "#90 Tengemo Emmenuel lays it off to #99 Lopes, whose shot from distance hits the post, and #44 Peerapat follows up.",
+      "howTh": "#90 เทนเกโม่ เอ็มมานูเอล ให้ #99 โลเปส ยิงไกลชนเสาเด้งออกมา #44 พีระภัทร ซ้ำเข้าไป"
+    },
+    {
+      "id": "g66",
+      "minute": "66",
+      "team": "home",
+      "scorer": 77,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a defender's sliding challenge, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการสไลด์สกัดของกองหลัง จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball into the middle, sliding block, right-foot finish",
+      "patternTh": "จ่ายเข้ากลาง สไลด์สกัด ซัดขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 167.0,
+        "goal": 177.0,
+        "replay": 197.0
+      },
+      "how": "#28 Tanapat finds substitute #10 Setthapong, who plays it into the middle; #15 Nantaphop slides in and the ball falls to #77 Nutthikorn, who fires in with his right.",
+      "howTh": "#28 ธนพัฒร์ ให้ #10 เศรษฐพงศ์ ตัวสำรองจ่ายเข้ากลาง #15 นันทภพ สไลด์สกัด บอลไปเข้าทาง #77 ณัฏฐิกรณ์ ซัดขวาเข้าไป"
+    }
+  ]
+}

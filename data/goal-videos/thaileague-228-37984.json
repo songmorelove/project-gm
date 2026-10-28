@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37984,
+  "date": "2026-10-18",
+  "home": "PHICHIT UNITED 2025",
+  "away": "CHIANGRAI  TSC  FC",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] พิจิตร ยูไนเต็ด 2025 พบ เชียงราย ทีเอสซี เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=yawtPAQKdKE",
+    "youtubeId": "yawtPAQKdKE",
+    "viewedAt": "2026-10-29T00:04+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "home",
+      "scorer": 2,
+      "score": "1-0",
+      "assist": 98,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Lofted ball, cross, header set-up, finish",
+      "patternTh": "ยกบอล เปิด โหม่งตั้ง ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 130.0,
+        "goal": 146.0,
+        "replay": 160.0
+      },
+      "how": "#2 Ranyapakorn lifts the ball forward, #14 Partchya crosses, #98 Parinya heads it down and Ranyapakorn arrives to finish.",
+      "howTh": "#2 รัญญ์ญาปกรณ์ ยกบอลขึ้นไป #14 ปรัชญา เปิดเข้ามา #98 ปริญญา โหม่งตั้งให้ แล้วรัญญ์ญาปกรณ์ เข้ามายิงเรียบร้อย"
+    },
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "home",
+      "scorer": 12,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Run in behind, touch hits keeper, follow-up",
+      "patternTh": "หลุด แตะติดประตู ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 184.0,
+        "goal": 193.0,
+        "replay": 222.0
+      },
+      "how": "#10 Michael Anunobi gets in behind onside, his touch past #18 Adisak hits the goalkeeper and substitute #12 Pratchaya fires in.",
+      "howTh": "#10 ไมเคิล อนูโนบี หลุดไปไม่ล้ำหน้า แตะบอลไปติด #18 อดิศักดิ์ แล้ว #12 ปรัชญา ตัวสำรองยิงเข้าไป"
+    }
+  ]
+}
