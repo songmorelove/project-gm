@@ -1,7 +1,8 @@
 "use client";
 // Match report page (26 Oct, Film: a page of its own, not a pop-up): score with half-time and both coaches, the
-// match on a 0–90′ strip, the full official highlight video with a button per goal that jumps to it, what decided
-// it, both line-ups with the minutes each player was on, and the goals in order. Prints to A4.
+// match on a 0–90′ strip, the full official highlight video with a button per goal that jumps to it, both teams'
+// pre-match formations on one pitch where the highlight shows them (29 Oct), what decided it, both line-ups with the
+// minutes each player was on, and the goals in order. Prints to A4.
 import {useMemo,useRef,useState,useSyncExternalStore} from 'react';
 const noSubscribe=()=>()=>{};
 import {ArrowLeft,Link2,Play,Printer} from 'lucide-react';
@@ -13,6 +14,7 @@ import {roundText} from './round-label';
 import {usePublicFootballContext} from './public-football-context';
 import {goalVideosForMatch,videoGoalForEvents,assistState,type ClubGoalVideo} from '../application/goal-videos';
 import {ClubCrest} from './club-crest';
+import {MatchFormation} from './match-formation';
 import {SituationChip,FINAL,FLANK,BODY,goalKey,useYouTube} from './goal-videos';
 import {tr,teamTr,personTr,callName} from './i18n';
 import './match-report-page.css';
@@ -147,6 +149,7 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
     </>:<div className="mr-novideo"><Play size={22}/><p>{tr('No highlight video for this match yet.')}</p></div>}
    </section>
    </div>
+   <MatchFormation report={r} events={A.events}/>
    <div className="ms-body">
     {lineup('home')}
     <section className="ms-mid">
