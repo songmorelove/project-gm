@@ -196,3 +196,5 @@
 @media (min-width:761px){.gm-product-shell .or-page[data-layout=a5] .or-controls .op-picker{flex:1 1 150px;max-width:230px;min-width:150px}
  .gm-product-shell .or-page .or-controls .op-trigger{height:32px;min-height:32px!important}
  .gm-product-shell .or-page .or-controls .op-panel{left:auto;right:auto}}
+/* QC 30 Oct: on a phone the controls stack, so the picker's 300px flex-basis became its height and left a blank gap. */
+@media (max-width:760px){.gm-product-shell .or-page .or-controls .op-picker{flex:0 0 auto}}

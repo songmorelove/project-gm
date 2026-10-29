@@ -7,6 +7,7 @@
  */
 import t2 from '../data/public/thaileague-226.json';
 import { withHonestAssists, type PublicDataset, type PublicMatch, type PublicPlayer, type PublicTeam, type StandingsRow } from './public-dataset';
+import clubIndex from '../data/public/clubs.json';
 
 export type CompetitionKind = 'T1' | 'T2' | 'T3' | 'cup';
 export type IndexEntry = {
@@ -55,8 +56,11 @@ export function allMatches(): PublicMatch[] {
 export function teamsByName(): Map<string, PublicTeam> {
   return memo('teams', () => { const m = new Map<string, PublicTeam>(); for (const d of competitions()) for (const t of d.teams) if (!m.has(t.name)) m.set(t.name, t); return m; });
 }
+// Clubs of other seasons (official team lists in data/public/clubs.json) keep their Thai names too (QC 30 Oct: last
+// season's clubs showed in English in the Thai club picker).
+const clubThai = new Map((clubIndex as { clubs: { name: string; nameTh: string | null }[] }).clubs.filter(c => c.nameTh).map(c => [c.name.toUpperCase(), c.nameTh as string]));
 export function teamThai(name: string): string | null {
-  return teamsByName().get(name)?.nameTh ?? null;
+  return teamsByName().get(name)?.nameTh ?? clubThai.get(name.toUpperCase()) ?? null;
 }
 /** The league (T1/T2/T3) a club plays in this season, if any. */
 export function leagueOf(club: string): PublicDataset | null {

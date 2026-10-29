@@ -394,6 +394,17 @@ html:has(.selection-tactics),body:has(.selection-tactics){height:100%;overflow:h
  .selection-tactics[data-temporary] .selection-tables thead th:nth-child(5){width:84px!important}
  .selection-tactics[data-temporary] .selection-tables thead th:nth-child(n+6){width:48px!important}
 }
+/* QC 30 Oct: on a phone the fixed column widths added up to more than the screen, leaving the player column 0px wide
+   (names invisible, rows ~190px tall). Narrower columns, and Apps/Minutes hidden there (goals stay). */
+@media(max-width:700px){
+ .gm-product-shell .selection-tactics[data-temporary] .selection-tables thead th:nth-child(1){width:30px!important}
+ .gm-product-shell .selection-tactics[data-temporary] .selection-tables thead th:nth-child(3){width:46px!important}
+ .selection-tactics[data-temporary] .selection-tables td:nth-child(2) button{flex-wrap:wrap;row-gap:2px}
+ .selection-tactics[data-temporary] .selection-tables thead th:nth-child(4){width:76px!important}
+ .selection-tactics[data-temporary] .selection-tables thead th:nth-child(n+6){width:40px!important}
+ .selection-tactics[data-temporary] .selection-tables :is(th,td):is(:nth-child(6),:nth-child(7)){display:none}
+ .selection-tactics[data-temporary] .selection-tables :is(th,td){padding-left:4px!important;padding-right:4px!important}
+}
 .practice-page .selection-tactics[data-temporary] header.selection-toolbar.selection-toolbar-plans,.gm-product-shell .practice-page .selection-tactics[data-temporary] .selection-toolbar.selection-toolbar-plans{display:none!important}
 @media(min-width:761px){.gm-product-shell .practice-page .practice-heading{justify-content:flex-start!important;gap:10px!important}.gm-product-shell .practice-page .practice-heading>.practice-context{margin-left:auto!important}}
 @media(min-width:761px){.gm-product-shell .practice-page .practice-heading>button{margin-left:0!important}}
