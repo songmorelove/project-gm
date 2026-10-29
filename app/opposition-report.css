@@ -150,10 +150,11 @@
 .or-pitch-note{margin:8px 0 0;font-size:12px;color:var(--gm-muted)}
 /* Line-ups (26 Oct, second pass — no pitch): match chips, the XI as a table, substitutions and missing regulars. */
 .or-lu-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
-.gm-product-shell .or-lu-chips button{flex:none;display:grid;grid-template-columns:auto auto;grid-template-areas:"d d" "t s";align-items:center;gap:1px 8px;min-height:0;padding:5px 10px;border:1px solid var(--gm-line,#dbe3ec);border-radius:10px;background:var(--gm-surface,#fff);color:var(--gm-text);font:inherit;text-align:left;cursor:pointer}
+.gm-product-shell .or-lu-chips button{flex:none;display:grid;grid-template-columns:auto auto;grid-template-areas:"d d" "t s" "f f";align-items:center;gap:1px 8px;min-height:0;padding:5px 10px;border:1px solid var(--gm-line,#dbe3ec);border-radius:10px;background:var(--gm-surface,#fff);color:var(--gm-text);font:inherit;text-align:left;cursor:pointer}
 .or-lu-chips small{grid-area:d;font-size:10.5px;color:var(--gm-muted)}
 .or-lu-chips span{grid-area:t;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
 .or-lu-chips .md-crest{width:16px!important;height:18px!important}
+.or-lu-chips em{grid-area:f;font-style:normal;font-size:11.5px;font-weight:700;color:#9E0F29;font-variant-numeric:tabular-nums}
 .or-lu-chips b{grid-area:s;font-size:11.5px;padding:0 6px;border-radius:5px;color:#fff;background:var(--gm-draw,#6B7785);font-variant-numeric:tabular-nums}
 .or-lu-chips b[data-result=W]{background:var(--gm-success,#1F7A4D)}.or-lu-chips b[data-result=L]{background:var(--gm-loss,#C2410C)}
 .gm-product-shell .or-lu-chips button[aria-pressed=true]{border-color:#193047;box-shadow:inset 0 0 0 1px #193047;background:#f3f6fa}
@@ -205,7 +206,40 @@
 .or-lu-missing li{display:grid;grid-template-columns:34px minmax(0,1fr) 26px 36px;grid-template-areas:"n p pos s" ". w w w";gap:0 6px;align-items:baseline}
 .or-lu-missing b{grid-area:n;color:var(--gm-muted)}.or-lu-missing span{grid-area:p;font-weight:600}.or-lu-missing small{grid-area:pos;font-size:10.5px;color:var(--gm-muted)}.or-lu-missing em{grid-area:s;font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .or-lu-missing i{grid-area:w;font-style:normal;font-size:11px;color:var(--gm-muted)}
-@media (max-width:900px){.or-lu-grid{grid-template-columns:1fr}.or-lu-xi th:nth-child(3),.or-lu-xi td:nth-child(3){display:none}.or-lu-starts i{width:36px}}
+/* Formation from the official highlight's line-up graphic (design A): pitch beside the XI, side panels below. */
+.or-lu-grid[data-plan]{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-areas:"plan xi" "side side"}
+.or-lu-grid[data-plan]>.or-lu-plan{grid-area:plan}.or-lu-grid[data-plan]>.or-lu-xi{grid-area:xi}
+.or-lu-grid[data-plan]>.or-lu-side{grid-area:side;flex-direction:row;align-items:flex-start}.or-lu-grid[data-plan]>.or-lu-side>section{flex:1 1 0}
+.or-lu-plan{display:flex;flex-direction:column;gap:8px;background:var(--gm-surface,#fff);border:1px solid var(--gm-line,#dbe3ec);border-radius:12px;padding:10px 12px;min-width:0}
+.or-lu-plan h3{display:flex;align-items:baseline;gap:10px;margin:0;font-size:13.5px}
+.or-lu-plan h3 b{font-size:21px;line-height:1;color:#9E0F29;font-variant-numeric:tabular-nums}
+.or-lu-pitch{position:relative;width:100%;aspect-ratio:105/68;background:#1E6A46;border-radius:10px;overflow:hidden;container-type:inline-size}
+.or-lu-pitch svg{position:absolute;inset:0;width:100%;height:100%}
+.or-lu-tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
+.or-lu-tok b{position:relative;display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;border-radius:50%;background:#C8102E;color:#fff;border:2px solid #fff;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.or-lu-tok[data-gk] b{background:#F4F6F9;color:#0F2239}
+.or-lu-tok[data-gk]{align-items:flex-start;transform:translate(-17px,-50%)}/* keep the keeper's name inside the pitch */
+.or-lu-xi h3 span i{font-style:normal}
+.or-lu-tok[data-empty] b{background:rgba(255,255,255,.12);border-style:dashed;box-shadow:none}
+.or-lu-tok i{position:absolute;right:-8px;top:-6px;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#facc15;color:#422006;font-size:9.5px;font-style:normal;font-weight:800}
+.or-lu-tok span{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600;color:#fff;background:rgba(15,34,57,.72);padding:1px 6px;border-radius:6px}
+.or-lu-dir{position:absolute;right:10px;bottom:6px;font-size:11px;color:#fff;opacity:.85}
+@container (max-width:470px){.or-lu-tok[data-gk]{transform:translate(-13px,-50%)}.or-lu-tok b{width:26px;height:26px;font-size:11.5px;border-width:1.5px}.or-lu-tok i{width:13px;height:13px;font-size:8px;right:-6px;top:-5px}.or-lu-tok{gap:2px}.or-lu-tok span{max-width:66px;font-size:9.5px;padding:0 4px}.or-lu-dir{font-size:9.5px}}
+.or-lu-plan-note{margin:0;font-size:12px;color:#8A5A00}
+.or-lu-src{margin:0;font-size:11.5px;color:var(--gm-muted)}
+.or-lu-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.or-lu-xi tr[data-differs] td{background:color-mix(in srgb,var(--gm-warning,#e6a700) 14%,transparent)}
+.or-lu-xi tr[data-differs] .or-lu-pos{outline:1.5px solid #c58a00}
+.or-lu-xi tr[data-differs] .or-lu-role{font-weight:700}
+.or-lu-role{white-space:nowrap;font-size:12.5px}
+.or-lu-differs{margin:6px 0 0;font-size:11.5px;color:#8A5A00}
+:root[data-theme="dark"] .or-lu-plan h3 b,:root[data-theme="dark"] .or-lu-chips em{color:var(--gm-accent-text,#e7a7ba)}
+:root[data-theme="dark"] .or-lu-plan-note,:root[data-theme="dark"] .or-lu-differs{color:var(--gm-warning,#e6c776)}
+.or-lu-grid[data-plan] .or-lu-subs{max-width:520px}
+@media (max-width:1240px){.or-lu-grid[data-plan] .or-lu-c-starts{display:none}}
+@media (max-width:1060px){.or-lu-grid[data-plan]{grid-template-columns:1fr;grid-template-areas:"plan" "xi" "side"}.or-lu-grid[data-plan]>.or-lu-plan .or-lu-pitch{max-width:720px}.or-lu-grid[data-plan] th.or-lu-c-starts,.or-lu-grid[data-plan] td.or-lu-c-starts{display:table-cell}.or-lu-grid[data-plan] i.or-lu-c-starts{display:inline}}
+@media (max-width:900px){.or-lu-grid{grid-template-columns:1fr}.or-lu-grid:not([data-plan]) .or-lu-c-pos{display:none}.or-lu-grid[data-plan] .or-lu-c-starts{display:none}.or-lu-starts i{width:36px}}
+@media (max-width:700px){.or-lu-grid[data-plan]>.or-lu-side{flex-direction:column;align-items:stretch}}
 @media (max-width:600px){.or-lu-xi{overflow-x:auto}.or-lu-xi table{min-width:520px}.or-lu-xi h3{flex-wrap:wrap}.or-lu-xi h3 span{margin-left:0;flex-basis:100%}}
 /* Opponent matches (26 Oct): summary, filters, richer rows. */
 .or-mx{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto}

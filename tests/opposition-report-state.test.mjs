@@ -24,6 +24,7 @@ const footballStore=load('application/football-store.ts',name=>name.endsWith('pu
 const teamPlayers=load('application/team-players.ts',name=>name.endsWith('football-store')?footballStore:name.endsWith('public-dataset')?publicDataset:name.endsWith('team-player-observation.mjs')?observations:{default:json(name.replace('../',''))});
 // This suite replays the 25 Sep fixture snapshot, so only the reviewed archive applies.
 const matchReports=load('application/match-report.ts',name=>name.endsWith('-lineups.json')?{default:{}}:({default:json(name.replace('../',''))}));
+const formations=load('application/formations.ts',name=>({default:json(name.replace('../',''))}));
 const games=createFixtureCatalog(json('data-staging/thai-league-2/2026-27/matches-normalized.json').matches,matchReports.archivedMatchReports);
 const snapshot=json('data-staging/thai-league-2/2026-27/official-snapshot.json');
 const mainClub='Police Tero FC',asOf='2026-10-07';
@@ -91,6 +92,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('team-players'))return name.startsWith('../application')?teamPlayers:{TeamPlayers:'TeamPlayers'};
     if(name.endsWith('match-report'))return name.endsWith('published-match-report')?{PublishedMatchReport:'PublishedMatchReport'}:matchReports;
     if(name.endsWith('team-overview'))return teamOverview;
+    if(name.endsWith('application/formations'))return formations;
     if(name.endsWith('matchday-fixture-state.mjs'))return fixtureState;
     if(name.endsWith('official-snapshot.json'))return {default:snapshot};
     if(name.endsWith('public-dataset'))return publicDatasetStub({table:snapshot.standings});
