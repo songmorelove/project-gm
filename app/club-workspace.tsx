@@ -95,6 +95,11 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
    if(window.location.hash!==want.hash){window.history.replaceState(null,'',want.path+want.hash);window.dispatchEvent(new HashChangeEvent('hashchange'));}}
   delete document.documentElement.dataset.navigating;
   window.dispatchEvent(new Event('gm-navigation'));
+  // 28 Oct: the router can commit the new page before it updates the address bar (seen going Home → Tactical
+  // Board: the menu kept Home highlighted). Read the address again once the browser has caught up.
+  const again=()=>window.dispatchEvent(new Event('gm-navigation'));
+  const raf=requestAnimationFrame(again),late=setTimeout(again,120);
+  return()=>{cancelAnimationFrame(raf);clearTimeout(late);};
  },[pathname]);
  useEffect(()=>{
   const internal=(e:Event)=>{const a=(e.target as Element|null)?.closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target||a.hasAttribute('download'))return null;
