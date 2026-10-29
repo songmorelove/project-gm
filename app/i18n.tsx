@@ -37,7 +37,11 @@ export function clubCase(name:string){
 }
 export const teamTr=(name:string)=>current==='th'?teamThai(name)??clubCase(name):clubCase(name);
 /** Some official line-ups write player names in capitals ("STRELI MAMBA"); shown in normal case. Display only. */
-const casePerson=(name:string)=>name&&/[A-Z]{3,}/.test(name)?name.replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase()):name;
+// Also: names written all in lower case ("thanadon ammat") get capitals, and runs of spaces collapse (QC 30 Oct).
+const casePerson=(name:string)=>{if(!name)return name;let n=name.replace(/\s+/g,' ').trim();
+ if(/[A-Z]{3,}/.test(n))n=n.replace(/\b[A-Z]{3,}\b/g,w=>w[0]+w.slice(1).toLowerCase());
+ if(/[a-z]/.test(n)&&!/[A-Z]/.test(n))n=n.replace(/(^|[\s'-])([a-z])/g,(_,a,c)=>a+c.toUpperCase());
+ return n};
 // Foreign (Latin-script) names of three or more words are shown as the first two names (27 Oct, owner): 'Samuel Gomes Da
 // Mata' → 'Samuel Gomes'. A particle in second place keeps the name after it ('Joao da Silva …' → 'Joao da Silva').
 const PARTICLE=/^(da|de|do|dos|das|del|della|di|du|van|von|der|den|le|la|el|al|bin|e|y)$/i;

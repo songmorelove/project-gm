@@ -51,5 +51,9 @@
 .tr-foot{flex:none;margin:0;font-size:10.5px;color:var(--tr-muted)}
 .tr-state{max-width:520px;margin:60px auto;text-align:center;color:var(--tr-muted)}
 @media (max-width:1100px){.tr-pair{grid-template-columns:1fr}.tr-sum p{display:none}}
+/* QC 30 Oct: two side-by-side tables left the player name a few letters wide on a tablet; one per row below 1300px,
+   and on a phone the table keeps a readable width and scrolls sideways inside its card. */
+@media (max-width:1300px){.tr-pair{grid-template-columns:1fr}}
+@media (max-width:760px){.tr-table{min-width:560px}}
 @media (max-width:760px){.tr-layout{grid-template-columns:1fr}.tr-clubs{max-height:220px}.tr-toggle{margin-left:0}.tr-sum{flex-wrap:wrap;gap:6px 0}}
 .tr-name small{display:none}
