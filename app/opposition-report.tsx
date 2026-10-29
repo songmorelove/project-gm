@@ -10,6 +10,7 @@ import {SubstitutionHabitsView,substitutionLine,useSubstitutionHabits} from './s
 import {oppositionUrl,readOppositionRoute,type OppositionPanel} from '../application/opposition-route';
 import {getTeamPlayers} from '../application/team-players';
 import {getArchivedReportByReference,getMatchReport,type MatchReport} from '../application/match-report';
+import {formationFor,slotRole,type SlotRole} from '../application/formations';
 import {teamScore,type TeamMatch} from '../application/team-overview';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
 import {clubNames,seasonData,seasonLoadState,competitionById,competitionShort,competitionKind as kindOfDataset} from '@/application/football-store';
@@ -80,14 +81,49 @@ function ResultList({matches,opponent,onOpen}:{matches:TeamMatch[];opponent:stri
 }
 
 const POS_ORDER=['GK','DF','MF','FW'];
-/** One match's line-up for the opponent (owner, 26 Oct: no pitch — where players stood is not in the data). The XI as
- *  a list by listed position, each with minutes, goals, cards, whether he is a regular this season (starts out of the
- *  season's line-ups) and whether he is new to the XI since their previous match; beside it the substitutions, the
- *  unused bench and the regulars missing from this XI. All from official team sheets and match events. */
+type Plan=NonNullable<ReturnType<typeof formationFor>>;
+type LineupPlayer=MatchReport['lineups']['home'][number];
+/** Where a slot sits on a horizontal pitch (goal on the left, attacking right; top = the team's left), in %. */
+function slotSpot(lines:Plan['lines'],line:number,index:number){
+ if(line===0)return {x:6,y:50};
+ const k=lines.length-1,n=lines[line].length;
+ const gap=n===1?0:n===2?30:Math.min(25,74/(n-1));
+ const wide=n>=4&&(index===0||index===n-1)&&line<k?2:0;// full-backs and wide midfielders a touch higher, as drawn
+ return {x:(k===1?50:22+(line-1)*(58/(k-1)))+wide,y:50+(index-(n-1)/2)*gap};
+}
+/** Formation card (owner, 29 Oct, design A): the line-up graphic from the official highlight drawn on a pitch with the
+ *  official names, and a link to the moment it appears in the video. */
+function FormationPitch({plan,players}:{plan:Plan;players:LineupPlayer[]}){
+ const note=currentLocale()==='th'?plan.noteTh:plan.note;
+ const link=plan.video.url+(plan.at!=null?`&t=${Math.floor(plan.at)}s`:'');
+ return <section className="or-lu-plan" aria-label={tr('Formation')}>
+  <h3>{tr('Formation')}<b>{plan.formation}</b></h3>
+  <div className="or-lu-pitch" role="img" aria-label={tr('Formation {f}',{f:plan.formation})}>
+   <svg viewBox="0 0 105 68" preserveAspectRatio="none" aria-hidden><g fill="none" stroke="#fff" strokeOpacity=".5" strokeWidth=".35">
+    <rect x="1.5" y="1.5" width="102" height="65"/><line x1="52.5" y1="1.5" x2="52.5" y2="66.5"/><circle cx="52.5" cy="34" r="9.15"/>
+    <rect x="1.5" y="13.85" width="16.5" height="40.3"/><rect x="1.5" y="24.85" width="5.5" height="18.3"/>
+    <rect x="87" y="13.85" width="16.5" height="40.3"/><rect x="98" y="24.85" width="5.5" height="18.3"/></g></svg>
+   {plan.lines.map((line,li)=>line.map((n,i)=>{const at=slotSpot(plan.lines,li,i),p=n==null?null:players.find(x=>x.number===n&&x.starter);
+    return <div key={`${li}-${i}`} className="or-lu-tok" data-gk={li===0||undefined} data-empty={n==null||undefined} style={{left:`${at.x}%`,top:`${at.y}%`}}>
+     <b>{n??'?'}{p?.captain&&<i title={tr('Captain')}>C</i>}</b>{p&&<span>{callName(personTr(p.name,p.nameTh))}</span>}</div>}))}
+   <span className="or-lu-dir">{tr('Attack →')}</span>
+  </div>
+  {(plan.drawn||note)&&<p className="or-lu-plan-note">{plan.drawn&&tr('The graphic labels it {label} but draws the players as {drawn}.',{label:plan.formation,drawn:plan.drawn})}{plan.drawn&&note?' ':''}{note}</p>}
+  <p className="or-lu-src">{tr('Source: line-up graphic in the official highlight ({publisher})',{publisher:plan.video.publisher})} · <a href={link} target="_blank" rel="noopener noreferrer">{tr('Watch the graphic')}</a> · {tr('The plan announced before kick-off, not where players stood for the whole match.')}</p>
+ </section>;
+}
+/** One match's line-up for the opponent. The XI with minutes, goals, cards, whether he is a regular this season (starts
+ *  out of the season's line-ups); beside it the substitutions, the unused bench and the regulars missing from this XI.
+ *  All from official team sheets and match events. Where the official highlight shows a line-up graphic, the formation
+ *  is drawn on a pitch and the XI follows it (role in the plan, highlighted where it differs from the sheet's GK/DF/MF/FW);
+ *  otherwise the XI is listed by the sheet's position (owner, 26 Oct: no pitch without a source for where players stood). */
 function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchReport;opponent:string;refreshing:boolean;onRefresh?:()=>void}){
  const side=report.home===opponent?'home':report.away===opponent?'away':null;
  if(!side)return <p>{tr('Lineup unavailable for this opponent.')}</p>;
  const players=report.lineups[side],starters=players.filter(player=>player.starter),bench=players.filter(player=>!player.starter);
+ const plan=formationFor(report,opponent);
+ const slots=new Map<number,{line:number;order:number}&SlotRole>();
+ plan?.lines.forEach((line,li)=>line.forEach((n,i)=>{if(n!=null)slots.set(n,{line:li,order:slots.size,...slotRole(plan.lines,li,i)})}));
  const read=report.eventsAvailable!==false;
  const ev=read?report.events.filter(e=>e.side===side):[];
  const subs=ev.filter(e=>e.type==='substitution');
@@ -108,7 +144,12 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
  const dropped=prev?prevXi.filter(q=>!starters.some(p=>key(p)===key(q))):[];
  // Regulars (started at least half of the season's line-ups) who are not in this XI.
  const missing=[...starts.values()].filter(x=>N>=4&&x.n*2>=N&&!starters.some(p=>key(p)===key(x.p))).sort((a,b)=>b.n-a.n);
- const sorted=[...starters].sort((a,b)=>POS_ORDER.indexOf(a.position??'MF')-POS_ORDER.indexOf(b.position??'MF')||a.number-b.number);
+ const byPos=(a:LineupPlayer,b:LineupPlayer)=>POS_ORDER.indexOf(a.position??'MF')-POS_ORDER.indexOf(b.position??'MF')||a.number-b.number;
+ // With a plan: back to front, left to right as drawn; starters the graphic does not place come last.
+ const sorted=[...starters].sort(plan?(a,b)=>(slots.get(a.number)?.order??99)-(slots.get(b.number)?.order??99)||byPos(a,b):byPos);
+ const lineOf=(p:LineupPlayer)=>plan?slots.get(p.number)?.line??-1:p.position;
+ const differs=(p:LineupPlayer)=>{const s=slots.get(p.number);return !!s&&!!p.position&&s.group!==p.position};
+ const anyDiffers=!!plan&&starters.some(differs);
  const mins=(n:number)=>{const off=offAt(n),red=cardOf(n)?.c==='red'?cardOf(n)!.m:null,end=off??red;return end!=null?Number(String(end).split('+')[0]):read?90:null};
  const comp=competitionById(report.tournament);
  return <article className="or-lineup or-lu" aria-label="Opponent match lineup" aria-busy={refreshing}>
@@ -116,19 +157,22 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
    <h2><ClubCrest name={opponent}/>{teamTr(opponent)} <b className="or-lu-score" data-result={res}><i>{tr(res)}</i>{us}–{them}</b></h2>
    <p>{dateLabel(report.date)}{comp?` · ${tr(competitionShort(comp))}`:''} · {side==='home'?tr('Home'):tr('Away')} · {tr('vs {team}',{team:teamTr(side==='home'?report.away:report.home)})}</p></div>
    {onRefresh&&<button type="button" disabled={refreshing} onClick={onRefresh}><RefreshCw size={15}/>{refreshing?tr('Checking…'):tr('Refresh')}</button>}</header>
-  <div className="or-lu-grid">
+  <div className="or-lu-grid" data-plan={plan?'':undefined}>
+   {plan&&<FormationPitch plan={plan} players={players}/>}
    <section className="or-lu-xi" aria-label={tr('Starting XI')}>
-    <h3>{tr('Starting XI')}<span>{N>1?tr('Starts this season: out of {n} line-ups, all competitions',{n:N}):''}</span></h3>
-    <table><thead><tr><th>{tr('No.')}</th><th>{tr('Player')}</th><th>{tr('Pos.')}</th><th>{tr('Min')}</th><th>{tr('In this match')}</th>{N>1&&<th>{tr('Starts')}</th>}</tr></thead>
-     <tbody>{sorted.map((p,i)=>{const g=goalsAt(p.number),c=cardOf(p.number),off=offAt(p.number),m=mins(p.number),n=startsOf(p),posChange=i>0&&sorted[i-1].position!==p.position;
-      return <tr key={p.number} data-pos={p.position??'MF'} data-break={posChange||undefined}>
+    <h3>{tr('Starting XI')}<span>{plan&&tr('In plan order: back to front, left → right')}{plan&&N>1&&<i className="or-lu-c-starts"> · </i>}{N>1&&<i className="or-lu-c-starts">{tr('Starts this season: out of {n} line-ups, all competitions',{n:N})}</i>}</span></h3>
+    <table><thead><tr><th>{tr('No.')}</th><th>{tr('Player')}</th><th className="or-lu-c-pos">{plan?tr('Sheet'):tr('Pos.')}</th>{plan&&<th>{tr('In plan')}</th>}<th>{tr('Min')}</th><th>{tr('In this match')}</th>{N>1&&<th className="or-lu-c-starts">{tr('Starts')}</th>}</tr></thead>
+     <tbody>{sorted.map((p,i)=>{const g=goalsAt(p.number),c=cardOf(p.number),off=offAt(p.number),m=mins(p.number),n=startsOf(p),s=slots.get(p.number),posChange=i>0&&lineOf(sorted[i-1])!==lineOf(p);
+      return <tr key={p.number} data-pos={p.position??'MF'} data-break={posChange||undefined} data-differs={differs(p)||undefined}>
        <td><b className="or-lu-no">{p.number}</b></td>
        <td><span className="or-lu-name">{personTr(p.name,p.nameTh)}</span>{p.captain&&<em className="or-lu-c" title={tr('Captain')}>C</em>}</td>
-       <td><span className="or-lu-pos" data-pos={p.position??'MF'}>{p.position??'—'}</span></td>
+       <td className="or-lu-c-pos"><span className="or-lu-pos" data-pos={p.position??'MF'}>{p.position??'—'}</span></td>
+       {plan&&<td className="or-lu-role">{s?tr(s.role):<span title={tr('Not placed in the graphic')}>—</span>}</td>}
        <td className="or-lu-min">{m!=null?<>{m}′{off!=null&&<small> ↓</small>}</>:'—'}</td>
        <td><div className="or-lu-ev">{g.map(x=><span key={x} className="or-lu-goal">⚽ {x}</span>)}{c&&<span className="or-lu-card" data-card={c.c}><i/>{c.m}′</span>}{off!=null&&<span className="or-lu-off">{tr('Off {m}′',{m:off})}</span>}</div></td>
-       {N>1&&<td><div className="or-lu-starts" data-regular={n*2>=N||undefined}><i><s style={{width:`${n/N*100}%`}}/></i><b>{n}/{N}</b></div></td>}
+       {N>1&&<td className="or-lu-c-starts"><div className="or-lu-starts" data-regular={n*2>=N||undefined}><i><s style={{width:`${n/N*100}%`}}/></i><b>{n}/{N}</b></div></td>}
       </tr>})}</tbody></table>
+    {anyDiffers&&<p className="or-lu-differs">{tr('Highlighted row = the role in the plan differs from the official sheet (the sheet only says GK/DF/MF/FW).')}</p>}
    </section>
    <aside className="or-lu-side">
     <section><h3>{tr('Substitutions')}<span>{subs.length}</span></h3>
@@ -234,8 +278,8 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
      </article>
     </div>
     </>:panel==='subs'?<SubstitutionHabitsView key={opponent} club={opponent}/>:panel==='goals'?<GoalAnalysis key={opponent} club={opponent} onReport={openGoalReport}/>:panel==='players'?players?<TeamPlayers key={opponent} club={opponent} players={players} paged={false} backLabel={tr('Back to Players')}/>:<div className="or-empty"><h2>{tr('Player list not available yet')}</h2></div>:panel==='lineups'?<>
-     {allResults.length>0&&<div className="or-lu-chips" role="group" aria-label={tr('Lineup match')}>{allResults.map(game=>{const sc=teamScore(game,opponent)!,other=game.home===opponent?game.away:game.home;return <button type="button" key={game.fixtureKey} aria-pressed={lineupGame?.fixtureKey===game.fixtureKey} onClick={()=>game.fixtureKey&&setLineupSelection({opponent,key:game.fixtureKey})}><small>{dateLabel(game.date,{day:'numeric',month:'short'})}</small><span><ClubCrest name={other}/>{teamTr(other)}</span><b data-result={sc.result}>{sc.scored}–{sc.conceded}</b></button>})}</div>}
-     {allResults.length>0&&<label className="or-lineup-picker or-lu-select">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {teamTr(game.home)} {tr('vs')} {teamTr(game.away)}{index===0?' · '+tr('Latest result'):''}</option>)}</select></label>}
+     {allResults.length>0&&<div className="or-lu-chips" role="group" aria-label={tr('Lineup match')}>{allResults.map(game=>{const sc=teamScore(game,opponent)!,other=game.home===opponent?game.away:game.home;return <button type="button" key={game.fixtureKey} aria-pressed={lineupGame?.fixtureKey===game.fixtureKey} onClick={()=>game.fixtureKey&&setLineupSelection({opponent,key:game.fixtureKey})}><small>{dateLabel(game.date,{day:'numeric',month:'short'})}</small><span><ClubCrest name={other}/>{teamTr(other)}</span><b data-result={sc.result}>{sc.scored}–{sc.conceded}</b>{(()=>{const f=formationFor(game,opponent);return f?<em title={tr('Formation')}>{f.formation}</em>:null})()}</button>})}</div>}
+     {allResults.length>0&&<label className="or-lineup-picker or-lu-select">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {teamTr(game.home)} {tr('vs')} {teamTr(game.away)}{(()=>{const f=formationFor(game,opponent);return f?' · '+f.formation:''})()}{index===0?' · '+tr('Latest result'):''}</option>)}</select></label>}
      {lineupGame?reportFor(lineupGame,true):<div className="or-empty"><h2>{tr('No completed match lineup available')}</h2></div>}
     </>:route.matchKey?<><button className="or-back" type="button" onClick={leaveMatch}><ArrowLeft size={16}/>{backToGoals?tr('Back to goals'):tr('Back to opponent matches')}</button>{requestedMatch?reportFor(catalog.games.find(game=>game.fixtureKey===requestedMatch.fixtureKey)!):<div className="or-empty"><h2>{tr('This match is not in this opponent’s completed matches')}</h2><p>{tr('Return to the match list to choose another report.')}</p></div>}</>:<article className="or-card or-matches-card"><header><h2>{tr('Completed matches')}</h2><span>{tr('{n} available',{n:allResults.length})} · {tr('all competitions')}</span></header><ResultList matches={allResults} opponent={opponent} onOpen={openMatch}/></article>}
    </div>
