@@ -447,7 +447,6 @@ export const th:Record<string,string>={
  'Watch the graphic ({t})':'ดูกราฟิกในไฮไลต์ ({t})','No line-up graphic for this team in the official highlight.':'ไฮไลต์ทางการไม่มีกราฟิกแผนของทีมนี้',
  'No line-up graphic for {team}':'ไม่มีกราฟิกแผนของ {team}','{team} attack →':'{team} บุก →','← {team} attack':'← {team} บุก',
  'Line-ups: the graphic in the official highlight ({publisher}) · events: the official match report':'แผน: กราฟิกในไฮไลต์ทางการ ({publisher}) · เหตุการณ์: รายงานการแข่งขันทางการ',
- 'Formations this matchweek':'แผนที่ใช้ในนัดนี้','From the line-up graphic in each official highlight':'จากกราฟิกแผนการเล่นในไฮไลต์ทางการของแต่ละนัด',
  'came on {m}′':'ลงมาเปลี่ยนนาที {m}',
  'on the bench':'อยู่ม้านั่งสำรอง ไม่ได้ลง',
  'not in the squad':'ไม่มีชื่อในทีม',
