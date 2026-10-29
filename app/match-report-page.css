@@ -109,7 +109,7 @@
  @page{size:A4 landscape;margin:8mm}
 }
 /* In the app shell the content area scrolls; the page itself must not clip (26 Oct). */
-.gm-product-shell .mr-page{overflow:visible;height:auto!important;flex:none}
+.gm-product-shell .mr-page{overflow:visible;height:auto!important;flex:0 0 auto!important}/* the shell gives its children flex:1 + min-height:0, which squeezed the page box and cut its white background short */
 .mr-page>.ms-top{border-radius:13px 13px 0 0}
 .gm-product-shell .mr-page a.mr-back{color:#fff!important;text-decoration:none!important}
 @media (min-width:1001px){.mr-hero{grid-template-columns:minmax(0,1fr) minmax(340px,440px)}}

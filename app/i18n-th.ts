@@ -441,6 +441,13 @@ export const th:Record<string,string>={
  'Highlighted row = the role in the plan differs from the official sheet (the sheet only says GK/DF/MF/FW).':'แถวสีเหลือง = ตำแหน่งในแผนต่างจากที่ใบทางการเขียน (ใบทางการบอกแค่ GK/DF/MF/FW)',
  'Left back':'แบ็กซ้าย','Right back':'แบ็กขวา','Centre-back':'เซ็นเตอร์แบ็ก','Left wing-back':'วิงแบ็กซ้าย','Right wing-back':'วิงแบ็กขวา',
  'Left midfield':'กองกลางซ้าย','Right midfield':'กองกลางขวา','Central midfield':'กองกลาง','Left forward':'กองหน้าซ้าย','Right forward':'กองหน้าขวา',
+ // Match report › Formations and Match results formation tags (29 Oct)
+ 'Formations':'แผนการเล่น','The line-up announced before kick-off; on each player what happened in this match.':'แผนที่ประกาศก่อนเริ่มเกม · บนตัวผู้เล่นคือสิ่งที่เกิดขึ้นจริงในนัดนี้',
+ 'Goal {m}′':'ประตู {m}′','Pen. {m}′':'จุดโทษ {m}′','OG {m}′':'เข้าประตูตัวเอง {m}′','Substituted':'ถูกเปลี่ยนออก','for {name}':'แทน {name}',
+ 'Watch the graphic ({t})':'ดูกราฟิกในไฮไลต์ ({t})','No line-up graphic for this team in the official highlight.':'ไฮไลต์ทางการไม่มีกราฟิกแผนของทีมนี้',
+ 'No line-up graphic for {team}':'ไม่มีกราฟิกแผนของ {team}','{team} attack →':'{team} บุก →','← {team} attack':'← {team} บุก',
+ 'Line-ups: the graphic in the official highlight ({publisher}) · events: the official match report':'แผน: กราฟิกในไฮไลต์ทางการ ({publisher}) · เหตุการณ์: รายงานการแข่งขันทางการ',
+ 'Formations this matchweek':'แผนที่ใช้ในนัดนี้','From the line-up graphic in each official highlight':'จากกราฟิกแผนการเล่นในไฮไลต์ทางการของแต่ละนัด',
  'came on {m}′':'ลงมาเปลี่ยนนาที {m}',
  'on the bench':'อยู่ม้านั่งสำรอง ไม่ได้ลง',
  'not in the squad':'ไม่มีชื่อในทีม',

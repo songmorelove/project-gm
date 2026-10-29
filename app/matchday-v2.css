@@ -313,3 +313,17 @@
  .gm-product-shell .md-hub.md2 .md-day.has-match .md-crest img{display:block;width:100%;height:100%;object-fit:contain}
  .gm-product-shell .md-hub.md2 .md-day.has-match :is(.md2-res,.md2-time){grid-row:2;grid-column:1/-1;margin:0!important;justify-self:stretch;text-align:center;font-size:9.5px!important;line-height:14px!important;padding:0 2px;border-radius:4px}
 }
+/* Formation from the official highlight's line-up graphic (29 Oct, design C): a tag beside each team, and the
+   formations used across the matchweek above the list. */
+.gm-product-shell .md-hub.md2 .md2-fixtures .md-match-team>.md2-shape{flex:none;overflow:visible}
+.md2-shape{flex:none;font-style:normal;font-size:10.5px;font-weight:600;line-height:16px;color:#33475E;background:#F4F6F9;border:1px solid #D6DDE5;border-radius:5px;padding:0 5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.md2-shapes{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 12px 6px;padding:7px 12px;border-radius:10px;background:#F4F6F9;font-size:12px;color:var(--gm-text,#0F2239)}
+.md2-shapes>b{font-size:12px}.md2-shapes>small{color:var(--gm-muted,#5A6B80);font-size:11px}
+.md2-shapes>span{display:inline-flex;align-items:center;gap:6px}
+.md2-shapes>span>b{font-variant-numeric:tabular-nums}
+.md2-shapes>span>i{display:block;height:8px;border-radius:4px;background:#193047}
+.md2-shapes>span>small{color:var(--gm-muted,#5A6B80);font-size:11px;font-variant-numeric:tabular-nums}
+:root[data-theme="dark"] .md2-shape{color:var(--gm-text);background:var(--gm-raised);border-color:var(--gm-line)}
+:root[data-theme="dark"] .md2-shapes{background:var(--gm-raised)}
+:root[data-theme="dark"] .md2-shapes>span>i{background:var(--gm-muted)}
+@media (max-width:560px){.gm-product-shell .md-hub.md2 .md2-fixtures .md-match-team>.md2-shape{display:none}.md2-shapes{margin:0 8px 6px;gap:4px 10px}}

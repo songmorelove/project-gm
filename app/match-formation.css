@@ -1,0 +1,60 @@
+/* Match report › Formations (29 Oct, design B). Horizontal pitch with the teams at each end; upright when narrow. */
+.mf{container:mf/inline-size;padding:14px 20px 12px;border-bottom:1px solid var(--ms-line,#e2e8f0)}
+.mf>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:10px}
+.mf>header h2{margin:0;font-size:15px;font-weight:700}
+.mf>header p{margin:0;font-size:11.5px;color:var(--ms-muted,#64748b)}
+.mf-grid{display:grid;grid-template-columns:190px minmax(0,1fr) 190px;grid-template-areas:"home pitch away";gap:14px;align-items:start}
+.mf-team{display:flex;flex-direction:column;gap:5px;min-width:0;padding-top:4px}
+.mf-team.home{grid-area:home}.mf-team.away{grid-area:away;align-items:flex-end;text-align:right}
+.mf-team h3{display:flex;align-items:center;gap:6px;margin:0;font-size:13px;font-weight:700}
+.mf-team.away h3{flex-direction:row-reverse}
+.mf-dot{flex:none;width:11px;height:11px;border-radius:50%}.mf-dot.home{background:#C8102E}.mf-dot.away{background:#F4F6F9;box-shadow:inset 0 0 0 1px #94a3b8}
+.mf-shape{font-size:28px;line-height:1;color:#9E0F29;font-variant-numeric:tabular-nums}
+.mf-team>small{font-size:11px;color:var(--ms-muted,#64748b)}
+.mf-note{margin:0;font-size:11px;color:#8A5A00}
+.mf-watch{font-size:11.5px;font-weight:600;color:#9E0F29}
+.mf-subs{display:flex;flex-direction:column;gap:3px;margin-top:6px;font-size:11.5px;width:100%}
+.mf-subs>b{font-size:11.5px}
+.mf-subs ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.mf-subs li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px}
+.mf-team.away .mf-subs li{justify-content:flex-end}
+.mf-subs li>span:first-child{font-weight:700;font-variant-numeric:tabular-nums}
+.mf-subs em{font-style:normal;color:var(--ms-muted,#64748b)}
+.mf-pitch{grid-area:pitch;position:relative;width:100%;aspect-ratio:105/64;background:#1E6A46;border-radius:12px;overflow:hidden}
+.mf-lines{position:absolute;inset:0;width:100%;height:100%}.mf-lines.v{display:none}
+.mf-tok{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px}
+.mf-tok>b{position:relative;display:grid;place-items:center;width:30px;height:30px;box-sizing:border-box;border-radius:50%;border:2px solid #fff;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mf-tok.home>b{background:#C8102E;color:#fff}.mf-tok.away>b{background:#F4F6F9;color:#0F2239}
+.mf-tok[data-empty]>b{background:rgba(255,255,255,.12)!important;color:#fff!important;border-style:dashed;box-shadow:none}
+.mf-tok>b>i{position:absolute;right:-7px;top:-6px;display:grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#facc15;color:#422006;font-size:9px;font-style:normal;font-weight:800}
+.mf-tok>span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10.5px;font-weight:600;color:#fff;background:rgba(15,34,57,.75);padding:0 5px;border-radius:5px}
+.mf-tok>.mf-chips{max-width:none;overflow:visible;background:none;padding:0}
+.mf-chips{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.mf-chips:empty{display:none}
+.mf-chip{display:inline-flex;align-items:center;gap:2px;font-style:normal;font-size:9.5px;font-weight:700;line-height:15px;padding:0 4px;border-radius:4px;white-space:nowrap}
+.mf-chip.goal{color:#14532D;background:#DCFCE7}.mf-chip.og{color:#7C2D12;background:#FFEDD5}.mf-chip.off{color:#9A3412;background:#FFF7ED}.mf-chip.card{color:#0F2239;background:#fff;box-shadow:inset 0 0 0 1px #e2e8f0}
+.mf-chip s{display:inline-block;width:6px;height:8px;border-radius:1px;background:#facc15;text-decoration:none}
+.mf-chip s[data-c=r]{background:#dc2626}.mf-chip s[data-c=yr]{background:linear-gradient(90deg,#facc15 50%,#dc2626 50%)}
+.mf-missing{position:absolute;top:50%;width:40%;margin:0;transform:translate(-50%,-50%);text-align:center;font-size:12px;color:#fff;opacity:.85}
+.mf-missing.home{left:25%}.mf-missing.away{left:75%}
+.mf-dir{position:absolute;bottom:6px;font-size:10.5px;color:#fff;opacity:.85;white-space:nowrap}.mf-dir.home{left:10px}.mf-dir.away{right:10px}
+.mf-key{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px;font-size:11px;color:#334155}
+.mf-key>span{display:inline-flex;align-items:center;gap:5px}
+.mf-key>small{margin-left:auto;font-size:10.5px;color:var(--ms-muted,#64748b)}
+@container mf (max-width:900px){
+ .mf-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pitch pitch" "home away"}
+}
+/* Narrow: the pitch stands upright, home at the bottom attacking up (team's left on the left), away at the top. */
+@container mf (max-width:600px){
+ .mf-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"away" "pitch" "home"}
+ .mf-team.away{align-items:flex-start;text-align:left}.mf-team.away h3{flex-direction:row}.mf-team.away .mf-subs li{justify-content:flex-start}
+ .mf-pitch{aspect-ratio:68/112}.mf-lines.h{display:none}.mf-lines.v{display:block}
+ .mf-tok{left:var(--y);top:calc(100% - var(--x))}
+ .mf-tok>b{width:26px;height:26px;font-size:11.5px;border-width:1.5px}
+ .mf-tok>span{max-width:76px;font-size:9.5px;padding:0 4px}
+ .mf-chip{font-size:8.5px;line-height:13px;padding:0 3px}
+ .mf-missing{width:80%;left:50%!important}.mf-missing.home{top:75%}.mf-missing.away{top:25%}
+ .mf-key>small{margin-left:0}
+ .mf-dir{display:none}
+}
+@media print{.mf{break-inside:avoid}.mf-pitch,.mf-tok>b,.mf-chip,.mf-tok>span{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
