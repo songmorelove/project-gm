@@ -28,10 +28,16 @@ const NOTES={
  '38488:home':['Four players in the graphic (#37, #41, #2, #47) are not in the official XI; those slots are left empty.','ผู้เล่นสี่คนในกราฟิก (#37 #41 #2 #47) ไม่อยู่ในใบทางการ จึงเว้นช่องเหล่านั้นไว้'],
  '38469:home':['The graphic prints the formation as 4-4-3; the players are drawn as 4-3-3.','กราฟิกพิมพ์แผนเป็น 4-4-3 แต่วางผู้เล่นแบบ 4-3-3'],
  '38246:away':['The formation label is not visible in the graphic; the formation is taken from how the players are drawn.','ไม่เห็นป้ายแผนในกราฟิก จึงใช้แผนตามการวางตัวผู้เล่น'],
+ '38103:home':['The graphic prints the formation as 4-3-4; the players are drawn as 3-4-3.','กราฟิกพิมพ์แผนเป็น 4-3-4 แต่วางผู้เล่นแบบ 3-4-3'],
+ '38468:away':['The graphic shows #18 in goal; the official XI has #1. That slot is left empty.','กราฟิกใส่ #18 เป็นผู้รักษาประตู แต่ใบทางการเป็น #1 จึงเว้นช่องนั้นไว้'],
 };
+// Printed labels that cannot be right (they do not add up to ten outfield players): the drawn shape is used.
+const LABEL_TYPO=new Set(['38469:home','38103:home']);
 
 const lineups=Object.fromEntries(TOURNAMENTS.map(t=>[t,JSON.parse(read(`data/public/thaileague-${t}-lineups.json`))]));
-const highlights=Object.fromEntries(TOURNAMENTS.map(t=>[t,JSON.parse(read(`data/goal-videos/sources/highlights-${t}.json`)).matches]));
+// Highlights: the goal-video lists (matches with goals) plus the list of matches that ended 0-0.
+const zeroZero=JSON.parse(read('data/formations/highlights-0-0-2026-27.json')).tournaments;
+const highlights=Object.fromEntries(TOURNAMENTS.map(t=>[t,{...JSON.parse(read(`data/goal-videos/sources/highlights-${t}.json`)).matches,...(zeroZero[t]??{})}]));
 const times=JSON.parse(read('data/formations/graphic-times-2026-27.json'));
 
 // League graphics name their competition; cup readings (C) are found in whichever cup's line-ups has the match.
@@ -59,7 +65,7 @@ for(const raw of read('data/formations/readings-2026-27.txt').split('\n')){
   const gk=xi.find(p=>p.position==='GK')?.number;
   if(ls[0].length!==1||(ls[0][0]!==null&&gk!=null&&ls[0][0]!==gk))errors.push(`${where}: first line is not the official goalkeeper`);
   const drawn=drawnShape(ls),layout=note.startsWith('LAYOUT');
-  const label=mid==='38469'&&key==='home'?drawn:F;// printed 4-4-3 (typo); see NOTES
+  const label=LABEL_TYPO.has(`${mid}:${key}`)?drawn:F;// see NOTES
   if(!layout&&drawn!==label)errors.push(`${where}: drawn ${drawn} vs label ${label}`);
   const n=NOTES[`${mid}:${key}`];
   return {formation:label,lines:ls,...(layout&&drawn!==label?{drawn}:{}),...(at!=null?{at}:{}),...(n?{note:n[0],noteTh:n[1]}:{})};
