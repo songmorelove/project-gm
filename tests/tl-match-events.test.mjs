@@ -65,6 +65,20 @@ test('a table goal the line-up block does not show is dropped only when that mak
   assert.equal(buildEvents({ raw, marks: [], blockGoals: [] }, { lineups, homeScore: 1, awayScore: 1 }).events.length, 2);
 });
 
+test('a special-score row the official score leaves out is dropped only when the confirmed goals then agree', () => {
+  // Ayutthaya PK 0-1 Chamchuri (2026/27): the table has a home "SPECIAL SCORE" at 25' and the away goal at 5'.
+  const raw = [{ minute: 5, side: 'away', player: 9, kind: 'goal' }, { minute: 46, side: 'home', player: 20, kind: 'sub_in' }, { minute: 46, side: 'home', player: 4, kind: 'sub_out' }];
+  const special = { home: 1, away: 0 };
+  const { events, problem } = buildEvents({ raw, marks: [], special, blockGoals: [{ side: 'away', minute: 5 }] }, { lineups, homeScore: 0, awayScore: 1 });
+  assert.equal(problem, undefined);
+  assert.deepEqual(events.map(e => `${e.side}${e.minute}${e.type}`), ['away5goal', 'home46substitution']);
+  // An awarded result that is in the official score still counts.
+  assert.equal(buildEvents({ raw, marks: [], special, blockGoals: [{ side: 'away', minute: 5 }] }, { lineups, homeScore: 1, awayScore: 1 }).events.length, 2);
+  // Dropping the row must make the score agree exactly; otherwise the report stays held back.
+  assert.match(buildEvents({ raw, marks: [], special, blockGoals: [{ side: 'away', minute: 5 }] }, { lineups, homeScore: 0, awayScore: 2 }).problem, /do not match/);
+  assert.match(buildEvents({ raw, marks: [], special, blockGoals: [] }, { lineups, homeScore: 0, awayScore: 1 }).problem, /do not match/);
+});
+
 test('a report shirt number that differs from the starting list is matched by the full name', () => {
   const named = { home: lineups.home.map(p => ({ ...p, name: p.number === 10 ? 'RAYNER MORAES COSTA' : `P${p.number}` })), away: lineups.away };
   const raw = [{ minute: 61, side: 'home', player: 100, name: 'Rayner  Moraes Costa', kind: 'goal' }];

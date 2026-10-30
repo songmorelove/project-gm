@@ -173,7 +173,14 @@ export function buildEvents(parsed, match) {
     return true;
   });
   const second = reconcile({ ...parsed, raw }, match);
-  return second.problem ? first : second;
+  if (!second.problem) return second;
+  // Third reading: a "SPECIAL SCORE" row (a goal with no scorer) that the official score leaves out
+  // (Ayutthaya PK v Chamchuri 2026/27: a home row at 25', final score 0-1) is dropped too, only when
+  // the confirmed goals alone then equal the official score.
+  const special = parsed.special ?? { home: 0, away: 0 };
+  if (!special.home && !special.away) return first;
+  const third = reconcile({ ...parsed, raw, special: { home: 0, away: 0 } }, match);
+  return third.problem ? first : third;
 }
 
 function reconcile({ raw, marks, special = { home: 0, away: 0 } }, { lineups, homeScore, awayScore }) {
