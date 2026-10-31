@@ -1,7 +1,7 @@
 // Assist totals from the goal videos (data/goal-videos): the last pass to each scorer as read from the official
 // highlight, never the official player stats, which record assists for only a small share of goals. A competition's
-// assists are counted only when (almost) every one of its matches with goals has been read, so a player's 0 means
-// no assist was seen in any of his team's goals; goals whose passer could not be told are counted per team instead.
+// assists are counted only when most of its matches with goals have been read (VIDEO_ASSIST_COVERAGE_MIN), so a 0 means
+// no assist was seen in his team's goals that were read; goals whose passer could not be told are counted per team.
 import {GOAL_VIDEO_FILES} from './goal-video-files';
 import {getMatchReport} from './match-report';
 import {assistState,type GoalVideoMatch} from './goal-videos';
