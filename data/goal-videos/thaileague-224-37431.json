@@ -26,6 +26,7 @@
       "assist": null,
       "assistNote": "Own goal",
       "assistNoteTh": "ทำเข้าประตูตัวเอง",
+      "assistStatus": "none",
       "situation": "own-goal",
       "origin": "build-up",
       "flank": "left",

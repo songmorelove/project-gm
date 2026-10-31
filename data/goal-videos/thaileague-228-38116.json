@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "Pitchaya won the ball back and the scorer chose to shoot himself, so there is no assist.",
       "assistNoteTh": "พิชยบัณฑิตตัดบอลได้แล้วผู้ทำประตูตัดสินใจยิงเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": "high-regain",
       "flank": null,

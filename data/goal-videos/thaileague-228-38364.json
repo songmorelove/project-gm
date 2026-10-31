@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "Singburi won the ball back and the commentary names no passer, so the assist isn't recorded.",
       "assistNoteTh": "สิงห์บุรีตัดบอลได้และผู้บรรยายไม่ได้ระบุคนจ่าย จึงไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
       "situation": "open-play",
       "origin": "high-regain",
       "flank": null,

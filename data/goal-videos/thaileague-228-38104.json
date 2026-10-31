@@ -50,6 +50,7 @@
       "assist": null,
       "assistNote": "The ball was headed on or deflected before the goal; the last touch can't be pinned to one team-mate.",
       "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
       "situation": "open-play",
       "origin": null,
       "flank": null,

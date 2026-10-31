@@ -112,13 +112,16 @@ function LeaderCard({title,unit,list,line,value=l=>String(l.value),note,onMore,c
 function PlayerStats({leaders,onPlayer}:{leaders:ReturnType<typeof playerLeaders>|null;onPlayer:(l:PlayerLeader)=>void}){
  if(!leaders)return null;
  const cards=(l:PlayerLeader)=><>{l.detail.yellow}<i className="ls-yc" aria-label={tr('Yellow cards')}/>{l.detail.red?<> {l.detail.red}<i className="ls-rc" aria-label={tr('Red cards')}/></>:null}</>;
- return <><div className="ls-grid4">
+ const ast=leaders.assists,va=leaders.videoAssists;
+ return <><div className={'ls-grid4'+(ast?' ls-grid5':'')}>
   <LeaderCard compact onPlayer={onPlayer} title={tr('Top scorers')} unit={tr('goals')} list={leaders.goals} note={tr('Goals')} line={l=>[teamTr(l.team),l.detail.minutes&&l.detail.goals?tr('{n} min per goal',{n:Math.round(l.detail.minutes/l.detail.goals)}):null].filter(Boolean).join(' · ')}/>
   <LeaderCard compact onPlayer={onPlayer} title={tr('Clean sheets')} unit={tr('matches')} list={leaders.cleanSheets} note={tr('Goalkeepers')} line={l=>[teamTr(l.team),l.detail.apps!==null&&l.detail.apps!==undefined?tr('{n} apps',{n:l.detail.apps}):null].filter(Boolean).join(' · ')}/>
   <LeaderCard compact onPlayer={onPlayer} asc title={tr('Minutes per goal')} unit={tr('min')} list={leaders.minutesPerGoal} note={tr('At least 2 goals')} line={l=>`${teamTr(l.team)} · ${tr('{g} goals in {m} min',{g:l.detail.goals??0,m:l.detail.minutes??0})}`}/>
   <LeaderCard compact onPlayer={onPlayer} title={tr('Yellow · red cards')} unit="" list={leaders.cards} value={cards} note={tr('Red first')} line={l=>[teamTr(l.team),l.player.position,l.detail.apps!==null&&l.detail.apps!==undefined?tr('{n} apps',{n:l.detail.apps}):null].filter(Boolean).join(' · ')}/>
+  {ast&&<LeaderCard compact onPlayer={onPlayer} title={tr('Assists')} unit={tr('assists')} list={ast} note={leaders.assistSource==='video'?tr('From the highlights'):undefined} line={l=>[teamTr(l.team),l.detail.apps!==null&&l.detail.apps!==undefined?tr('{n} apps',{n:l.detail.apps}):null].filter(Boolean).join(' · ')}/>}
  </div>
- {leaders.assists===null?<p className="ls-note"><b>{tr('Assists')}</b> {tr('The official data records {a} assists for the {g} goals credited to players (own goals aside), so assists are not ranked to avoid a wrong order.',{a:leaders.assistsRecorded,g:leaders.goalsRecorded})}</p>:null}</>;
+ {leaders.assistSource==='video'&&va?<p className="ls-note"><b>{tr('Assists')}</b> {tr('Read from the official highlights ({read} of {all} matches with goals): the passer is known for {k} goals; {n} had no assist (penalty, rebound off a save, scramble, own goal…); for {u} a team-mate passed but who can’t be told, so they are not counted.',{read:va.matchesRead,all:va.matchesWithGoals,k:va.known,n:va.none,u:va.unknown})}</p>
+ :ast===null?<p className="ls-note"><b>{tr('Assists')}</b> {tr('The official data records {a} assists for the {g} goals credited to players (own goals aside), so assists are not ranked to avoid a wrong order.',{a:leaders.assistsRecorded,g:leaders.goalsRecorded})}{va&&va.matchesWithGoals>0?' '+tr('The highlights have been read for {read} of {all} matches with goals — not enough to rank.',{read:va.matchesRead,all:va.matchesWithGoals}):''}</p>:null}</>;
 }
 
 function TeamHighlights({teams,onMore}:{teams:TeamStats[];onMore:()=>void}){

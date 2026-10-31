@@ -50,6 +50,7 @@
       "assist": null,
       "assistNote": "A pass in behind on the counter; the passer is not named",
       "assistNoteTh": "จ่ายตัดหลังในจังหวะสวน ไม่ได้ระบุคนจ่าย",
+      "assistStatus": "unknown",
       "situation": "open-play",
       "origin": "counter",
       "flank": "centre",

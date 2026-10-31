@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The commentary doesn't name who played the ball in, so the passer isn't recorded.",
       "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนจ่ายบอล จึงไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
       "situation": "open-play",
       "origin": null,
       "flank": null,

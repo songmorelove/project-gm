@@ -16,6 +16,9 @@ export type GoalVideoNote={id:string;minute:string;team:'home'|'away';scorer:num
  /** Own goals: the side of the player who put it in (team is the side the goal counts for). */
  playerSide?:'home'|'away';
  assist:number|null;assistNote:string|null;assistNoteTh:string|null;
+ /** Only when assist is null: 'none' — no team-mate gave the scorer the ball (penalty, own goal, direct free kick, a solo
+  *  run, a rebound off a save or block, a scramble, a clearance); 'unknown' — a team-mate did, but who can't be told. */
+ assistStatus?:'none'|'unknown';
  /** null: the clip starts after the restart, so how the move began is not seen. */
  situation:GoalSituation|null;
  /** null: the clip starts after the move began. Flank is the side the attack came down (where the final ball came from), as the attacking team's own left / centre / right — for goals against a club that is the defending side's opposite side. */
@@ -28,8 +31,9 @@ export type GoalVideoMatch={schemaVersion:1;kind:'goal-video-notes';tournament:n
 
 /** Assist as read from the clip: a shirt number; 'none' when the goal had no assist by its nature (penalty, own goal,
  *  direct free kick, a solo run); 'unknown' when the pass before the goal can't be seen — shown as "—", never as "no assist". */
-export function assistState(g:Pick<GoalVideoNote,'assist'|'situation'|'finalAction'>):number|'none'|'unknown'{
+export function assistState(g:Pick<GoalVideoNote,'assist'|'situation'|'finalAction'|'assistStatus'>):number|'none'|'unknown'{
  if(g.assist!==null)return g.assist;
+ if(g.assistStatus)return g.assistStatus;
  if(g.situation==='penalty'||g.situation==='own-goal')return 'none';
  if(g.finalAction==='solo'||g.finalAction==='penalty'||g.finalAction==='direct-free-kick'||g.finalAction==='own-goal')return 'none';
  return 'unknown';

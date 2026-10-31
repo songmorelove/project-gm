@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The keeper failed to hold the ball before the goal, so there is no assist.",
       "assistNoteTh": "ผู้รักษาประตูเก็บบอลไม่อยู่ก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": null,
       "flank": null,

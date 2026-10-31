@@ -75,6 +75,7 @@
       "assist": null,
       "assistNote": "Set-piece delivery from a team-mate; the taker can't be identified in the clip",
       "assistNoteTh": "ลูกตั้งเตะจากเพื่อนร่วมทีม ในคลิประบุตัวผู้เปิดไม่ได้",
+      "assistStatus": "unknown",
       "situation": "free-kick",
       "origin": "set-piece",
       "flank": null,

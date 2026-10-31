@@ -13,6 +13,10 @@ const ORIGINS=new Set(['high-regain','counter','build-up','long-ball','set-piece
 const FINALS=new Set(['cross','cut-back','through-ball','short-pass','solo','long-shot','rebound','scramble','set-piece-delivery','direct-free-kick','penalty','own-goal',null]);
 const FLANKS=new Set(['left','centre','right',null]),ZONES=new Set(['six-yard','box','outside',null]),BODY=new Set(['foot','head','other',null]);
 
+const minuteValue=m=>{const [a,b]=String(m).split('+');return Number(a)+(b?Number(b)/100:0)};
+// Ratchaburi–Chonburi 24 Oct: #8 Yotsakon's through ball at 60:23 on the broadcast clock (commentary names him); VAR
+// confirmed the goal, logged at 62', after #8 went off at 61'.
+const ON_PITCH_VAR=new Set(['37456/g62']);
 for(const file of readdirSync(dir).filter(f=>/^thaileague-\d+-\d+\.json$/.test(f))){
  test(`goal videos ${file} match the official report`,()=>{
   const m=JSON.parse(readFileSync(new URL(file,dir),'utf8'));
@@ -30,8 +34,22 @@ for(const file of readdirSync(dir).filter(f=>/^thaileague-\d+-\d+\.json$/.test(f
    if(g.situation==='penalty')assert.equal(g.finalAction,'penalty');
    if(['corner','free-kick','throw-in'].includes(g.situation))assert.equal(g.origin,'set-piece',g.id+' a set-piece goal starts from the set piece');
    assert.ok(g.how&&g.howTh&&g.pattern&&g.patternTh,g.id+' text in both languages');
-   if(g.assist!==null){assert.notEqual(g.assist,g.scorer);assert.ok(report.lineups[g.team].some(p=>p.number===g.assist),`${g.id} assist #${g.assist} in the ${g.team} line-up`)}
-   else assert.ok(g.assistNote&&g.assistNoteTh,g.id+' says why there is no assist');
+   if(g.assist!==null){assert.notEqual(g.assist,g.scorer);assert.ok(report.lineups[g.team].some(p=>p.number===g.assist),`${g.id} assist #${g.assist} in the ${g.team} line-up`);assert.equal(g.assistStatus,undefined,g.id+' no assist status beside an assist');
+    assert.notEqual(g.situation,'own-goal',g.id+' no assist on an own goal');
+    // The passer was on the pitch: a substitute had come on, a starter had not gone off or been sent off. A goal checked by VAR
+    // can be logged a minute after the change that followed it; those are listed in ON_PITCH_VAR after checking the broadcast clock.
+    const subs=report.events.filter(e=>e.side===g.team&&e.type==='substitution'),on=subs.find(e=>e.player===g.assist),off=subs.find(e=>e.out===g.assist);
+    const sent=report.events.find(e=>e.side===g.team&&e.player===g.assist&&(e.type==='red_card'||e.type==='second_yellow'));
+    const p=report.lineups[g.team].find(x=>x.number===g.assist),at=minuteValue(g.minute);
+    assert.ok(p.starter||on,`${g.id} assist #${g.assist} did not play`);
+    if(!ON_PITCH_VAR.has(`${m.providerMatchId}/${g.id}`)){
+     if(on)assert.ok(minuteValue(on.minute)<=at,`${g.id} assist #${g.assist} came on at ${on.minute}'`);
+     if(off)assert.ok(minuteValue(off.minute)>=at,`${g.id} assist #${g.assist} went off at ${off.minute}'`);
+     if(sent)assert.ok(minuteValue(sent.minute)>=at,`${g.id} assist #${g.assist} sent off at ${sent.minute}'`);
+    }}
+   else{assert.ok(g.assistNote&&g.assistNoteTh,g.id+' says why there is no assist');
+    assert.ok(['none','unknown'].includes(g.assistStatus),g.id+' assistStatus none or unknown');
+    if(g.situation==='penalty'||g.situation==='own-goal'||['penalty','own-goal','direct-free-kick'].includes(g.finalAction))assert.equal(g.assistStatus,'none',g.id+' none by its nature');}
    assert.ok(g.clip.from>last,g.id+' clips in video order');last=g.clip.from;
    for(const k of ['goal','replay'])if(g.clip[k]!=null)assert.ok(g.clip[k]>g.clip.from,`${g.id} ${k} after the start`);
   }

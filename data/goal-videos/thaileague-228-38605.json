@@ -50,6 +50,7 @@
       "assist": null,
       "assistNote": "The cross came from a player the commentary names in a way that doesn't match the line-up, so the passer isn't recorded.",
       "assistNoteTh": "ผู้บรรยายเรียกชื่อคนเปิดบอลไม่ตรงกับรายชื่อผู้เล่น จึงไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
       "situation": "open-play",
       "origin": null,
       "flank": null,

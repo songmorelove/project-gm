@@ -50,6 +50,7 @@
       "assist": null,
       "assistNote": "The ball reached the scorer off a defender's headed clearance, so there is no assist.",
       "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการโหม่งสกัดของกองหลัง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": null,
       "flank": null,

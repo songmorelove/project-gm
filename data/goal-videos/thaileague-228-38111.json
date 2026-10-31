@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "Penalty, so there is no assist.",
       "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "penalty",
       "origin": "set-piece",
       "flank": null,

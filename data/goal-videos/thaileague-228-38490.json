@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The pass before the goal can't be identified in the clip.",
       "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
       "situation": "open-play",
       "origin": "counter",
       "flank": null,

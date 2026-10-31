@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The keeper fumbled the lofted ball before #28 finished, so there is no assist.",
       "assistNoteTh": "ผู้รักษาประตูรับบอลโด่งหลุดก่อน #28 จะซ้ำเข้าไป จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": "long-ball",
       "flank": null,
