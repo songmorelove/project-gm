@@ -75,6 +75,7 @@
       "assist": null,
       "assistNote": "The ball reached the scorer off a defender's poor clearance, so there is no assist.",
       "assistNoteTh": "บอลมาถึงผู้ทำประตูจากการสกัดไม่ดีของกองหลัง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": null,
       "flank": null,

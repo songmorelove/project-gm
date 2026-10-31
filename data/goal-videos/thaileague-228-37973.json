@@ -26,6 +26,7 @@
       "assist": null,
       "assistNote": "Own goal, so there is no assist.",
       "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "own-goal",
       "origin": null,
       "flank": null,

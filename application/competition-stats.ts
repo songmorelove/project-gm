@@ -6,6 +6,7 @@
 import type {PublicDataset,PublicPlayer} from './public-dataset';
 import type {MatchReport} from './match-report';
 import {periodIndex} from './opponent-patterns';
+import {videoAssists,type VideoAssists} from './video-assists';
 
 export type CompetitionTotals={
  played:number;scheduled:number;goals:number;goalsPerMatch:number|null;
@@ -14,7 +15,9 @@ export type CompetitionTotals={
 };
 export type PlayerLeader={player:PublicPlayer;/** The club's name as in the competition's team list. */team:string;value:number;detail:{goals?:number;minutes?:number|null;yellow?:number;red?:number;apps?:number|null}};
 export type PlayerLeaders={goals:PlayerLeader[];cleanSheets:PlayerLeader[];minutesPerGoal:PlayerLeader[];cards:PlayerLeader[];
- /** Assists ranked only when the official data records them for most goals. */ assists:PlayerLeader[]|null;assistsRecorded:number;goalsRecorded:number};
+ /** Assists ranked when the official data records them for most goals, else from the goal videos when the
+  *  competition's highlights were all read (assistSource says which); null when neither. */
+ assists:PlayerLeader[]|null;assistSource:'official'|'video'|null;videoAssists:VideoAssists|null;assistsRecorded:number;goalsRecorded:number};
 export type TeamStats={
  team:string;played:number;goalsFor:number;goalsAgainst:number;goalsForPerMatch:number|null;goalsAgainstPerMatch:number|null;
  cleanSheets:number;failedToScore:number;homePoints:number;awayPoints:number;homeAttendance:number|null;
@@ -50,6 +53,7 @@ export function playerLeaders(d:PublicDataset,limit=5):PlayerLeaders{
  const n=(v:number|null|undefined)=>v??0;
  const rank=(list:PlayerLeader[],asc=false)=>list.sort((a,b)=>(asc?a.value-b.value:b.value-a.value)||n(a.player.stats.minutes)-n(b.player.stats.minutes)).slice(0,limit);
  const goalsRecorded=d.assistCoverage?.goals??all.reduce((t,p)=>t+n(p.stats.goals),0),assistsRecorded=d.assistCoverage?.recorded??all.reduce((t,p)=>t+n(p.stats.assists),0);
+ const official=goalsRecorded>0&&assistsRecorded>=goalsRecorded*0.5,video=official?null:videoAssists(d);
  return {
   goals:rank(all.filter(p=>n(p.stats.goals)>0).map(p=>({player:p,team:names.get(p.teamId)??p.team??'',value:p.stats.goals!,detail:{goals:p.stats.goals!,minutes:p.stats.minutes,apps:p.stats.appearances}}))),
   cleanSheets:rank(all.filter(p=>p.position==='GK'&&n(p.stats.cleanSheets)>0).map(p=>({player:p,team:names.get(p.teamId)??p.team??'',value:p.stats.cleanSheets!,detail:{apps:p.stats.appearances,minutes:p.stats.minutes}}))),
@@ -57,7 +61,9 @@ export function playerLeaders(d:PublicDataset,limit=5):PlayerLeaders{
   minutesPerGoal:rank(all.filter(p=>n(p.stats.goals)>=2&&n(p.stats.minutes)>0).map(p=>({player:p,team:names.get(p.teamId)??p.team??'',value:Math.round(p.stats.minutes!/p.stats.goals!),detail:{goals:p.stats.goals!,minutes:p.stats.minutes}})),true),
   // Red counts double for the order; both numbers are shown.
   cards:rank(all.filter(p=>n(p.stats.yellowCards)+n(p.stats.redCards)>0).map(p=>({player:p,team:names.get(p.teamId)??p.team??'',value:n(p.stats.yellowCards)+2*n(p.stats.redCards),detail:{yellow:n(p.stats.yellowCards),red:n(p.stats.redCards),apps:p.stats.appearances}}))),
-  assists:goalsRecorded>0&&assistsRecorded>=goalsRecorded*0.5?rank(all.filter(p=>n(p.stats.assists)>0).map(p=>({player:p,team:names.get(p.teamId)??p.team??'',value:p.stats.assists!,detail:{minutes:p.stats.minutes,apps:p.stats.appearances}}))):null,
+  assists:official?rank(all.filter(p=>n(p.stats.assists)>0).map(p=>({player:p,team:names.get(p.teamId)??p.team??'',value:p.stats.assists!,detail:{minutes:p.stats.minutes,apps:p.stats.appearances}})))
+   :video?.complete?rank([...video.byPlayer].map(([p,v])=>({player:p,team:names.get(p.teamId)??p.team??'',value:v,detail:{minutes:p.stats.minutes,apps:p.stats.appearances}}))):null,
+  assistSource:official?'official':video?.complete?'video':null,videoAssists:video,
   assistsRecorded,goalsRecorded};
 }
 

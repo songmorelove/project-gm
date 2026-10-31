@@ -1003,4 +1003,14 @@ export const th:Record<string,string>={
  '{h} h {m} min':'{h} ชม. {m} นาที',
  'Team page':'หน้าทีม',
  'player profile':'โปรไฟล์นักเตะ',
+ // Assists read from the highlights (31 Oct)
+ 'Assists in the league, read from the official highlights':'แอสซิสต์ในลีก อ่านจากคลิปไฮไลต์ทางการ',
+ 'Assists from the official highlights: {read} of {all} league matches with goals read; the passer is not known for {n} of this team’s goals; cups are not counted.':'แอสซิสต์จากคลิปไฮไลต์ทางการ: อ่านแล้ว {read} จาก {all} นัดในลีกที่มีประตู · ยังไม่รู้คนจ่าย {n} ลูกของทีมนี้ · ยังไม่นับบอลถ้วย',
+ 'Ast: league, from the official highlights':'แอสซิสต์: เฉพาะลีก จากคลิปไฮไลต์',
+ 'passer not known for {n} goals':'ยังไม่รู้คนจ่าย {n} ลูก',
+ '{read} of {all} matches read':'อ่านแล้ว {read}/{all} นัด',
+ 'assists':'แอสซิสต์',
+ 'From the highlights':'จากคลิปไฮไลต์',
+ 'Read from the official highlights ({read} of {all} matches with goals): the passer is known for {k} goals; {n} had no assist (penalty, rebound off a save, scramble, own goal…); for {u} a team-mate passed but who can’t be told, so they are not counted.':'อ่านจากคลิปไฮไลต์ทางการ ({read} จาก {all} นัดที่มีประตู): รู้คนจ่าย {k} ลูก · ไม่มีแอสซิสต์ {n} ลูก (จุดโทษ บอลกระดอนจากเซฟ ชุลมุน ทำเข้าประตูตัวเอง…) · อีก {u} ลูกมีเพื่อนร่วมทีมจ่ายแต่ดูไม่ออกว่าใคร จึงยังไม่นับ',
+ 'The highlights have been read for {read} of {all} matches with goals — not enough to rank.':'คลิปไฮไลต์อ่านแล้ว {read} จาก {all} นัดที่มีประตู ยังไม่พอจะจัดอันดับ',
 };

@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The scorer's first shot was blocked and he followed it up himself, so there is no assist.",
       "assistNoteTh": "ผู้ทำประตูยิงครั้งแรกติดแล้วตามซ้ำเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": "counter",
       "flank": null,

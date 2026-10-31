@@ -147,6 +147,12 @@
 .ls-grid4>.ls-card{overflow:hidden!important}
 .ls-grid4>.ls-card>ol{flex:1 1 auto;min-height:0;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain;padding-right:4px}
 
+/* Five cards when assists are ranked (from the highlights): 5 across, 3 then 2 on smaller screens, rows share the height. */
+.ls-grid4.ls-grid5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:1300px){.ls-grid4.ls-grid5{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}}
+@media (max-width:1000px){.ls-grid4.ls-grid5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.md-compact .ls-grid4.ls-grid5{grid-template-columns:1fr}
+
 /* One screen (21 Oct): table rows shrink to fit instead of scrolling; regional leagues show one region. */
 @media (min-width:761px) and (min-height:480px){
  .gm-product-shell .ls-scroll[data-fit=on]{overflow:hidden}

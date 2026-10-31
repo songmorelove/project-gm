@@ -50,6 +50,7 @@
       "assist": null,
       "assistNote": "Direct free kick, so there is no assist.",
       "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "free-kick",
       "origin": "set-piece",
       "flank": null,

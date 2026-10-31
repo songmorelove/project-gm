@@ -75,6 +75,7 @@
       "assist": null,
       "assistNote": "The pass before the shot is not clear",
       "assistNoteTh": "ไม่ชัดว่าใครจ่ายก่อนยิง",
+      "assistStatus": "unknown",
       "situation": "open-play",
       "origin": null,
       "flank": "centre",

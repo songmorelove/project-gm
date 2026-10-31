@@ -1,5 +1,6 @@
 import type {PublicPlayer,PublicStats} from './public-dataset';
-import {squadOf,allMatches} from './football-store';
+import {squadOf,allMatches,leagueOf} from './football-store';
+import {videoAssists,type VideoAssists} from './video-assists';
 
 /** Presentation row for any club's squad, built from the official public dataset. */
 export type TeamPlayer={
@@ -50,6 +51,19 @@ export function getTeamPlayers(club:string):TeamPlayer[]|null{
 export type StatScope='competition'|'all';
 export function withScope(players:TeamPlayer[],scope:StatScope):TeamPlayer[]{
  return scope==='all'?players.map(p=>p.seasonTotals?{...p,stats:{...p.stats,...p.seasonTotals}}:p):players;
+}
+/** The club's league assists as read from the goal videos, by squad row — only when the league's highlights were all
+ *  read (videoAssists). Shown where the official data hides assists (withHonestAssists); cups are not counted. */
+export type VideoAssistRows={counts:Map<string,number>;info:VideoAssists;league:string|null;unknown:number};
+export function videoAssistRows(club:string):VideoAssistRows|null{
+ const d=leagueOf(club);if(!d)return null;
+ const info=videoAssists(d);if(!info.complete)return null;
+ const counts=new Map<string,number>();for(const [p,n] of info.byPlayer)counts.set(toTeamPlayer(p).rowKey,n);
+ return {counts,info,league:d.competition?.name??null,unknown:info.unknownByTeam.get(club)??0};
+}
+/** Fills hidden (null) assist counts from the goal videos; a player with none read gets 0. */
+export function withVideoAssists(players:TeamPlayer[],v:VideoAssistRows|null):TeamPlayer[]{
+ return v?players.map(p=>p.stats.assists===null?{...p,stats:{...p.stats,assists:v.counts.get(p.rowKey)??0}}:p):players;
 }
 export type TeamPlayerSort='number'|'name'|'appearances'|'starts'|'minutes'|'goals'|'assists'|'yellowCards';
 const statSort:Partial<Record<TeamPlayerSort,keyof PublicStats>>={appearances:'appearances',starts:'starts',minutes:'minutes',goals:'goals',assists:'assists',yellowCards:'yellowCards'};

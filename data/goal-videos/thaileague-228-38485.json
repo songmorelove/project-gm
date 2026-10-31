@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The scorer intercepted a misplaced pass, so there is no assist.",
       "assistNoteTh": "ผู้ทำประตูตัดบอลจากการจ่ายพลาดของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": "high-regain",
       "flank": null,

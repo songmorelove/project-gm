@@ -75,6 +75,7 @@
       "assist": null,
       "assistNote": "The scorer stole the ball from a defender himself, so there is no assist.",
       "assistNoteTh": "ผู้ทำประตูฉกบอลจากกองหลังได้เอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": "high-regain",
       "flank": null,

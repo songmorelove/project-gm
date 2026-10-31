@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The commentary doesn't name who lofted the ball forward, so the passer isn't recorded.",
       "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนโยนบอล จึงไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
       "situation": "open-play",
       "origin": "long-ball",
       "flank": null,

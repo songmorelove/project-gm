@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The scorer pounced on a misplaced pass from the opposition, so there is no assist.",
       "assistNoteTh": "ผู้ทำประตูได้บอลจากการจ่ายพลาดของคู่แข่ง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": "high-regain",
       "flank": null,

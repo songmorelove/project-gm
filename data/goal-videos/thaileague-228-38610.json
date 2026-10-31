@@ -50,6 +50,7 @@
       "assist": null,
       "assistNote": "The goal came from a mix-up between two defenders, so there is no assist.",
       "assistNoteTh": "ประตูมาจากความไม่เข้าใจกันของกองหลังสองคน จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": null,
       "flank": null,

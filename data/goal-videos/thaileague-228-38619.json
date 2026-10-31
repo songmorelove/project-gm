@@ -25,6 +25,7 @@
       "assist": null,
       "assistNote": "The scorer won or carried the ball himself, so there is no assist.",
       "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
       "situation": "open-play",
       "origin": null,
       "flank": null,
