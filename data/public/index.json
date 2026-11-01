@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-01T10:25:15.042Z",
+ "generatedAt": "2026-11-01T20:50:54.410Z",
  "season": 33,
  "seasons": [
   33,
@@ -15,16 +15,16 @@
    "nameTh": "บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง 2026/27",
    "file": "thaileague-224.json",
    "lineupsFile": "thaileague-224-lineups.json",
-   "latestResultDate": "2026-10-31",
+   "latestResultDate": "2026-11-01",
    "matches": 240,
-   "finished": 51,
+   "finished": 53,
    "teams": 16,
    "players": 651,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "51 finished"
+     "detail": "53 finished"
     },
     {
      "name": "Standings games played = results listed",
@@ -34,7 +34,7 @@
     {
      "name": "Standings goals = sum of match scores",
      "ok": true,
-     "detail": "154 vs 154"
+     "detail": "161 vs 161"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -60,7 +60,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "3e9e574358df1e324d2a0411c0c05c07531ae00fb2b8b36c6dd897f6f6987449"
+     "sha256": "d7e0b6f2a3dcdaab4fe6a32aaa0e53732fd0505c5f6aed5b94c390ffbc218d69"
     },
     {
      "file": "teams.json",
@@ -68,15 +68,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "b7e85229dbfba5a31a48a0dece8324de317be5c00503fbff8c784585349966ab"
+     "sha256": "98dfe70d1e600f298821b79d92c18d2b0ce0463830028bac2288d1c920b5bd15"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "8a7f0c7df1d1a12ab9934657aa2c75dd63739f5605edb7c66157a9205f919905"
+     "sha256": "2d03137719edaedfdd3bc87c6687c28e4b3c8da892be1042e2806edfed949f68"
     },
     {
      "file": "players.json",
-     "sha256": "6bdc66d45ddf709aae3bd37d027963348a0a31a16ffa0909d2342d448776a5b3"
+     "sha256": "741d5041fbb34dbd78d774ef56f60e71a682e545daacd2f44f2df41b6108dbe3"
     }
    ]
   },
@@ -89,16 +89,16 @@
    "nameTh": "บีวายดี ซีล ไฟว์ ลีกสอง 2026/27",
    "file": "thaileague-226.json",
    "lineupsFile": "thaileague-226-lineups.json",
-   "latestResultDate": "2026-10-31",
+   "latestResultDate": "2026-11-01",
    "matches": 306,
-   "finished": 77,
+   "finished": 81,
    "teams": 18,
    "players": 666,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "77 finished"
+     "detail": "81 finished"
     },
     {
      "name": "Standings games played = results listed",
@@ -108,7 +108,7 @@
     {
      "name": "Standings goals = sum of match scores",
      "ok": true,
-     "detail": "214 vs 214"
+     "detail": "226 vs 226"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -134,7 +134,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "710955c05937205460a79132d5384f519bd08012fecd1e3d3165a134fd2f5d90"
+     "sha256": "22e7891cf11a8090d9b49d58414ed88a3283c5c72cdfbcee3c3d9af4b593b6c1"
     },
     {
      "file": "teams.json",
@@ -142,15 +142,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "19f1c2ebbacbc9e3f7b7e84f2b3317d57a26e30491df28b9661421ecccc507e0"
+     "sha256": "95944f3de80a918630ea6a225811fd62021ca407ecf80409077ecd9024640127"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "ee33f5ba7b5902127d8d420713b9ed331e977a01f19c56dd0034444307cf130f"
+     "sha256": "ebb9c63bf9c56e429d1e6664eb4934f7ca8d3026abad3fd7637464db608ac3ff"
     },
     {
      "file": "players.json",
-     "sha256": "435968a09134293e5e8f18c25f0ce5b88fe08c40324f964191555e32412179d8"
+     "sha256": "c8db4d79bd91af9c00a934caefef13a0e8f9682178b1376bf5cdbbd72baa17fd"
     }
    ]
   },
@@ -163,16 +163,16 @@
    "nameTh": "บีวายดี ดอลฟิน ลีกสาม 2026/27",
    "file": "thaileague-228.json",
    "lineupsFile": "thaileague-228-lineups.json",
-   "latestResultDate": "2026-10-31",
+   "latestResultDate": "2026-11-01",
    "matches": 728,
-   "finished": 201,
+   "finished": 217,
    "teams": 69,
    "players": 2262,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "201 finished"
+     "detail": "217 finished"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -198,7 +198,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "364650941c16b596ee33ec249c14791893acc94ebfd84639b1d00c843956afcf"
+     "sha256": "254616466d206a7849db413ee799395ae85b36fc3667ebdc6a86bcc87b596b1c"
     },
     {
      "file": "teams.json",
@@ -206,15 +206,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "34b849e98ba0b9b4dc01619180ea991d067a6fb07bd27c3adb2aec698018d945"
+     "sha256": "5f8e6d53e35049ad1b5a101ba1e3727834827595afa304d3f97348784c435276"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "4ff25c1bcc44736ebb7c5eca588ecea356b0ec9a9f179450a25b8985278d8126"
+     "sha256": "8d136e0b9acff717e5f75129672863d128f93de8a9f3ea12ec6c5463f7d977a8"
     },
     {
      "file": "players.json",
-     "sha256": "33d357c71158a9a1412feda8cfc2e1efddb8f9585c89f6734cb82ae2c3ba0a0f"
+     "sha256": "c1e2841e0dcec220f6fd89028a2e73deda4a851e48063e1c78c5ec0d58068d2a"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "cebdc0e044f8e543066e7ff323c11fded3de2ae1b4be49a9710f8420525c394c"
+     "sha256": "29fd1f7f5e6b4929fc2f06c181b271c18e470e277b2b3dab6cc37b85c8af6da9"
     }
    ]
   },
@@ -334,7 +334,7 @@
     },
     {
      "file": "standings.json",
-     "sha256": "d518600087251d96542d4456c116e1b9b46190c40fcbb762624d4d411b64aa8e"
+     "sha256": "5add3787263714b2339e3ba32b039405c4f4a3547de53ab7e4b10a059a6c1821"
     },
     {
      "file": "top-scorers.json",
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "a018aac0790d8fac87ead3d933b7a0962e07a2203e9a1c279b84d6b544c5e6a9"
+     "sha256": "13798c3d5ab7ad42f1e691fbbc2564d30d3fdba85eabe7c3a1204bced8ef1168"
     }
    ]
   },
@@ -416,7 +416,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "7f3e28d5d881062b834ae287a99a23b398021d31071a4bdb3ee0ad2cfb6490be"
+     "sha256": "0a7252874d3f0d27da288fe99ade869c87cb5c32414e50c88c19b3a4883e3d7d"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "279eaef505b61fa4ba4b3e51230d02aa66ab277f13f6bbb16a12177a976d16b1"
+     "sha256": "b63b8e72e8dbcb9daeab8fd6c3f9d776e403594bf8e827a05363546b83176d1e"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "4368db12c4d706b7f5feec0bd981db1dff185cc309934a9937ab3473b7ac6de4"
+     "sha256": "6691b0dbbb76c623d2b8af0f2db44c02c186d0cdbb44b021794911ce76baa91f"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "1ff5817a2972e25e12a7368e11d078213f9b2ba145b0c3cb2be2696656a5327d"
+     "sha256": "67f9235fb3533b40b752bcfb38cae4d766e5eec6d046fd85f80e790bbb10579a"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "2bacc188b7cd5d1f703337720bd7143fb79c519f30a4e8f3227c752e2d940f2d"
+     "sha256": "1c8ecd322c7382bdcef2c3095dda1549aecb12b5432c8f119131e6fdcfa7a789"
     }
    ]
   }
