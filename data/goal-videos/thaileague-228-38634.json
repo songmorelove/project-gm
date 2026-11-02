@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38634,
+  "date": "2026-10-31",
+  "home": "RANONG PJ UNITED",
+  "away": "NARA FC",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] ระนอง พีเจ ยูไนเต็ด พบ นรา เอฟซี | ไทยลีก 3 ภาคใต้",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=G-tkTX3xOEQ",
+    "youtubeId": "G-tkTX3xOEQ",
+    "viewedAt": "2026-11-03T01:47+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g12",
+      "minute": "12",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 35.3,
+        "goal": 73.5,
+        "replay": 84.3
+      },
+      "how": "Nara give the ball away and Ranong break; #10 Mesanan moves it out to the left and crosses, and the ball hits a Nara arm for a penalty. #19 Saraphob takes a short run-up and places it precisely.",
+      "howTh": "นราเสียบอลแล้วโดนสวนขึ้นมา #10 เมษนันท์แตะออกซ้ายแล้วเปิด บอลโดนแขนผู้เล่นนรา ได้จุดโทษ #19 สรภพ ธีรกุล ถอยไม่ไกลแต่ยิงได้คมเข้าไป"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": 66,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball won, three-on-two break, pass wide right, cut inside, curled finish off the bar",
+      "patternTh": "แย่งบอลได้ สวน 3 ต่อ 2 จ่ายไปขวาสุด แต่งเข้าซ้าย ปั่นชนใต้คาน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 179.3,
+        "goal": 195.0,
+        "replay": 203.2
+      },
+      "how": "Ranong win the ball from Nara's #19 Wichitchai and #66 Tanapon breaks three against two, then plays it out to the right for #10 Mesanan, who shifts inside onto his left and curls it in off the underside of the bar.",
+      "howTh": "ระนองแย่งบอลจาก #19 วิชิตชัยของนราได้ #66 ธนพลหลุดขึ้นมา 3 ต่อ 2 แล้วให้ไปขวาสุดถึง #10 เมษนันท์ จับขวาแล้วแต่งเข้าซ้ายปั่นชนใต้คานเข้าประตู"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38376,
+  "date": "2026-10-31",
+  "home": "ROYAL THAI AIR FORCE FC",
+  "away": "AYUTTHAYA PK FC",
+  "score": "4-0",
+  "video": {
+    "title": "[ไฮไลต์] ทหารอากาศ เอฟซี พบ อยุธยา พีเค เอฟซี | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=fH6ti-7Cs1M",
+    "youtubeId": "fH6ti-7Cs1M",
+    "viewedAt": "2026-11-03T01:38+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g34",
+      "minute": "34",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Crossed from the left by an overlapping team-mate the video doesn't name.",
+      "assistNoteTh": "ผู้เล่นที่เติมขึ้นมาทางซ้ายเปิดเข้ามา ไม่ได้ระบุชื่อ",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball switched back to the left, overlap, cross, finish",
+      "patternTh": "คืนบอลไปทางซ้าย ตัวเติม เปิดเข้ากลาง ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 42.7,
+        "goal": 54.0,
+        "replay": 77.7
+      },
+      "how": "Air Force work it short on the right, then #16 Witchayut plays it back to the left, where a team-mate overlaps and crosses into the middle; #14 Rikuto Kuroda controls and shoots in for his first goal for the club, with the Ayutthaya defence slow to react.",
+      "howTh": "ทหารอากาศต่อบอลสั้นทางขวา #16 วิชยุทธคืนบอลไปทางซ้ายที่มีตัวเติม เปิดเข้ากลาง #14 ริคุโตะ คุโรดะ เก็บบอลแล้วยิงเข้าไป เป็นประตูแรกของเขาให้ทีม แนวรับอยุธยาเข้าช้า"
+    },
+    {
+      "id": "g44",
+      "minute": "44",
+      "team": "home",
+      "scorer": 33,
+      "score": "2-0",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Loose pass picked off, lofted cross, header",
+      "patternTh": "ตัดบอลที่จ่ายไม่ดี เปิดโด่ง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 111.0,
+        "goal": 117.0,
+        "replay": 125.6
+      },
+      "how": "An Ayutthaya pass goes astray, Air Force pick it up and slide it to #14 Kuroda, who lofts it in for centre-back #33 Sarawut to head home his first of the season.",
+      "howTh": "อยุธยาจ่ายบอลไม่ดี ทหารอากาศเก็บได้แล้วไหลให้ #14 คุโรดะ เปิดโด่งเข้าไป #33 สราวุฒิ อินแป้น เซ็นเตอร์ฮาล์ฟโหม่งเข้า เป็นประตูแรกของเขา"
+    },
+    {
+      "id": "g45+1",
+      "minute": "45+1",
+      "team": "home",
+      "scorer": 71,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "Played through by a team-mate the video doesn't name.",
+      "assistNoteTh": "เพื่อนร่วมทีมจ่ายทะลุให้ ไม่ได้ระบุชื่อ",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball in, carry, through pass, curled left-foot finish",
+      "patternTh": "เปิดเข้ามา พาบอล จ่ายทะลุ ปั่นซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 161.0,
+        "goal": 170.0,
+        "replay": 183.3
+      },
+      "how": "After a ball into the box Air Force carry it a few strides and play it through an Ayutthaya defensive error to #71 Abraao, who curls it into the net with his left foot.",
+      "howTh": "หลังบอลเปิดเข้ามา ทหารอากาศพาบอล 2-3 จังหวะแล้วจ่ายทะลุจากความผิดพลาดของแนวรับอยุธยา #71 อับเรา ปั่นด้วยซ้ายเข้าตาข่าย"
+    },
+    {
+      "id": "g90+5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 33,
+      "score": "4-0",
+      "assist": null,
+      "assistNote": "Lofted in by a team-mate the commentary doesn't clearly name.",
+      "assistNoteTh": "เพื่อนร่วมทีมเปิดโด่งเข้ามา ฟังชื่อไม่ชัด",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Lofted ball in, header, goal",
+      "patternTh": "เปิดโด่ง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 219.2,
+        "goal": 229.0,
+        "replay": 241.5
+      },
+      "how": "Deep in stoppage time a lofted ball is headed in by #33 Sarawut for his second of the game.",
+      "howTh": "ทดเวลาบาดเจ็บ บอลเปิดโด่งเข้ามา #33 สราวุฒิ อินแป้น โหม่งเข้า เป็นประตูที่สองของเขาในเกม"
+    }
+  ]
+}

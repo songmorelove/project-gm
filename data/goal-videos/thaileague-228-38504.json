@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38504,
+  "date": "2026-11-01",
+  "home": "ROYAL THAI ARMY FC",
+  "away": "BANGKOK FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ทหารบก เอฟซี พบ บางกอก เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 1-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Lqg5YJJFjOM",
+    "youtubeId": "Lqg5YJJFjOM",
+    "viewedAt": "2026-11-03T01:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g23",
+      "minute": "23",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball was cleared to him, so there is no assist.",
+      "assistNoteTh": "บอลถูกปัดออกมาถึงเขา จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Clearance falls at the edge of the box, feint, shot",
+      "patternTh": "บอลถูกปัดออกมาหน้ากรอบ ง้างหลอก ซัด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 88.5,
+        "goal": 94.0,
+        "replay": 103.1
+      },
+      "how": "A clearance drops to #11 Prakiattichai at the edge of the box; he shifts onto his right, feints once and fires into the net. Six minutes earlier #7 Atikan's penalty had hit the post and the follow-up the bar.",
+      "howTh": "บอลถูกปัดออกมาตกที่ #11 ประเกียรติชัยหน้ากรอบ เข้าขวาง้างหลอกหนึ่งทีแล้วซัดตุงตาข่าย ก่อนหน้านั้นราวหกนาที #7 อติกันยิงจุดโทษชนเสาและจังหวะซ้ำก็ชนคาน"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "away",
+      "scorer": 19,
+      "score": "1-1",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Down the left, one-two, ball across to the far post, first-time finish",
+      "patternTh": "ริมเส้นซ้าย ชิ่ง ยัดเข้าเสาสอง แปไม่จับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 116.6,
+        "goal": 126.0,
+        "replay": 129.8
+      },
+      "how": "#62 Jakapat feeds #2 Jetjinn on the left, who plays a one-two with #10 Wichaya, gets into the box and pushes it across to the far post, where substitute #19 Prachpeecha side-foots in first time past #20 Puangdao on the line.",
+      "howTh": "#62 จักรพรรดิ์ให้บอลริมเส้นซ้าย #2 เจตจินต์คืนให้ #10 วิชยะแล้วรับกลับเข้ากรอบ ยัดเข้าไปเสาสอง #19 ปราชญ์พีชา ตัวสำรองวิ่งมาแปไม่จับ #20 พวงดาวยืนบนเส้นแต่เคลียร์ไม่ทัน"
+    },
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The ball came off a defender's headed clearance, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการโหม่งสกัดของกองหลัง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Throw-in worked, cross, headed clearance, first-time left-foot volley",
+      "patternTh": "ทุ่มแล้วเล่นต่อ เปิดเข้ามา โหม่งสกัดไม่ขาด หวดซ้ายไม่จับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 197.2,
+        "goal": 203.0,
+        "replay": 210.7
+      },
+      "how": "After a throw-in substitute #11 Padungsak crosses; #4 Sahapoom heads it out only as far as #10 Wichaya, who hits it first time with his left to win it for Bangkok FC.",
+      "howTh": "จังหวะทุ่มแล้วเล่นต่อ #11 ผดุงศักดิ์ ตัวสำรองเปิดเข้ามา #4 สหภูมิโหม่งสกัดไม่ขาด บอลมาเข้าซ้ายของ #10 วิชยะ หวดไม่จับเข้าไป บางกอกแซงนำ"
+    }
+  ]
+}

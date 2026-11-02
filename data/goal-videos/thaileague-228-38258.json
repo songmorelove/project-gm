@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38258,
+  "date": "2026-10-31",
+  "home": "FLEET UNITED",
+  "away": "MNK SC",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] สโมสรฟุตบอลกองเรือรบ พบ เอ็มเอ็นเค เอสซี | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=0kXxIdPCQaU",
+    "youtubeId": "0kXxIdPCQaU",
+    "viewedAt": "2026-11-03T01:39+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "home",
+      "scorer": 34,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#8 Nathayu's attempt hit the keeper and the ball was knocked back to the scorer; who touched it last isn't clear.",
+      "assistNoteTh": "#8 ณายุแตะเข้าไปติดผู้รักษาประตู แล้วบอลถูกตบกลับมาให้คนยิง ไม่ชัดว่าใครแตะสุดท้าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Lofted ball, close-range attempt blocked by the keeper, knocked back, finish",
+      "patternTh": "โยนเข้ามา แตะติดผู้รักษาประตู ตบกลับ ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 208.5,
+        "goal": 222.5,
+        "replay": 230.5
+      },
+      "how": "After two Somsak efforts, #10 Sumet lofts the ball in again; #8 Nathayu's close-range attempt is blocked by #1 Ronnachat, the ball is knocked back and substitute #34 Somsak finally scores at his third try.",
+      "howTh": "หลังสมศักดิ์ยิงไปสองครั้ง #10 สุเมธโยนเข้ามาอีก #8 ณายุแตะเข้าไปติด #1 รณชัช บอลถูกตบกลับมาให้ #34 สมศักดิ์ มุสิกพันธ์ ตัวสำรอง ยิงเข้าในครั้งที่สาม"
+    }
+  ]
+}

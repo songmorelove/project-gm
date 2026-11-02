@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37998,
+  "date": "2026-10-31",
+  "home": "PHICHIT UNITED 2025",
+  "away": "KHELANG UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ พิจิตร ยูไนเต็ด 2025 พบ เขลางค์ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=aX6OSNz9QzU",
+    "youtubeId": "aX6OSNz9QzU",
+    "viewedAt": "2026-11-03T01:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "home",
+      "scorer": 93,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The keeper dropped the cross, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูรับบอลครอสหลุดมือ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Cross from the left, keeper fumbles, open goal",
+      "patternTh": "เปิดจากซ้าย ผู้รักษาประตูรับหลุดมือ ยิงประตูโล่ง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 46.7,
+        "goal": 54.5,
+        "replay": 63.4
+      },
+      "how": "#98 Parinya cuts onto his left and lifts a cross in; keeper #20 Nadthawat drops it and #93 Suphachai shoots into the empty net.",
+      "howTh": "#98 ปริญญาเข้าซ้ายแล้วยกบอลเข้ามา #20 ณัฐวัฒน์รับบอลหลุดมือ #93 ศุภชัย ธรรมรักษ์ ยิงเข้าประตูที่โล่ง"
+    },
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "home",
+      "scorer": 93,
+      "score": "2-0",
+      "assist": 16,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "One-two, cross, late run, header",
+      "patternTh": "ทำชิ่ง เปิด สอดจากด้านหลัง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 100.8,
+        "goal": 105.5,
+        "replay": 110.8
+      },
+      "how": "Phichit play a neat one-two and #16 Nirut crosses; #93 Suphachai arrives from behind the defence to head in his second.",
+      "howTh": "พิจิตรทำชิ่งกันสวย #16 นิรุจเปิดเข้ามา #93 ศุภชัยสอดมาจากด้านหลังโหม่งเข้าไป เป็นประตูที่สองของเขา"
+    },
+    {
+      "id": "g83",
+      "minute": "83",
+      "team": "away",
+      "scorer": 11,
+      "score": "2-1",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Burst forward, neat pass, near-post finish",
+      "patternTh": "กระชากขึ้นมา จ่ายสวย ยิงเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 181.7,
+        "goal": 189.5,
+        "replay": 197.6
+      },
+      "how": "#69 Sirachat bursts forward and cuts in from the left, #18 Poovadol threads a neat pass and substitute #11 Kiattisak finishes inside the near post.",
+      "howTh": "#69 ศิรชัชกระชากขึ้นมาแล้วเข้าในทางซ้าย #18 ภูดล จ่ายสวย #11 เกียรติศักดิ์ ตัวสำรองยิงเข้าเสาแรก"
+    }
+  ]
+}

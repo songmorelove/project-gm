@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38126,
+  "date": "2026-11-01",
+  "home": "ROI-ET PB UNITED",
+  "away": "ESAN FIGHTER  FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] ร้อยเอ็ด พีบี ยูไนเต็ด พบ อีสาน ไฟท์เตอร์ เอฟซี | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=j3mZtYkgy1A",
+    "youtubeId": "j3mZtYkgy1A",
+    "viewedAt": "2026-11-03T01:58+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกยิงตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Curled direct free kick",
+      "patternTh": "ฟรีคิกปั่นโค้งเข้าประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 157.0,
+        "goal": 159.5,
+        "replay": 164.1
+      },
+      "how": "Two minutes after coming on, #10 Abdelrahman curls a free kick from around 25 yards over the Roi Et wall and in.",
+      "howTh": "#10 อับเดลราห์มาน ลงสนามได้สองนาที ปั่นฟรีคิกระยะประมาณ 25 หลาข้ามกำแพงร้อยเอ็ดเข้าไป"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-1",
+      "assist": 39,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, header down into the ground and in",
+      "patternTh": "เปิดเข้ามา โขกลงพื้นเข้าประตู",
+      "bodyPart": "head",
+      "clip": {
+        "from": 174.8,
+        "goal": 177.8,
+        "replay": 185.4
+      },
+      "how": "Roi Et hit back straight away: #39 Jirayu crosses and substitute #14 Arnon heads it down into the ground and in.",
+      "howTh": "ร้อยเอ็ดตีเสมอทันที #39 จิรายุเปิดเข้ามา #14 อานนท์ ตัวสำรองโขกลงพื้นเข้าไปอย่างสวยงาม"
+    }
+  ]
+}

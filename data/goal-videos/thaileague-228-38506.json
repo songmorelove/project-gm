@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38506,
+  "date": "2026-11-01",
+  "home": "THONBURI UNITED",
+  "away": "Suphanburi FC",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ ธนบุรี ยูไนเต็ด พบ สุพรรณบุรี เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 1-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=HgTjLi-BsFw",
+    "youtubeId": "HgTjLi-BsFw",
+    "viewedAt": "2026-11-03T01:56+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": 74,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Quick attack, cut-back, left-foot side-foot finish",
+      "patternTh": "บุกเร็ว ปาดกลับมา แปด้วยซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 103.6,
+        "goal": 113.5,
+        "replay": 122.3
+      },
+      "how": "Suphanburi carry the ball up quickly, #74 Naphat cuts it back and #14 Samuel Silva side-foots it in with his left, keeper Yongann stretching in vain, for his second of the season.",
+      "howTh": "สุพรรณบุรีพาบอลขึ้นมาเร็ว #74 นภัสปาดกลับมา #14 ซามูเอล ซิลวา แปด้วยซ้ายเข้าไป ย่งอันพยายามสุดตัวแต่เซฟไม่ได้ เป็นประตูที่สองของเขาในซีซั่นนี้"
+    },
+    {
+      "id": "g43",
+      "minute": "43",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Control and pass, time and space, unstoppable shot",
+      "patternTh": "จับแล้วแปให้ มีเวลา ยิงเต็มข้อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 132.2,
+        "goal": 138.5,
+        "replay": 145.8
+      },
+      "how": "Captain #33 Kunanon controls and passes, and #10 Pascal, with time and space, hits a shot nobody could stop to level almost straight away.",
+      "howTh": "#33 คุณานนท์ กัปตันทีมจับบอลแล้วแปให้ #10 ปาสกาล มีโอกาสมีเวลาแล้วยิงแบบที่ใครก็รับไม่ได้ ตีเสมอได้ทันควัน"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "home",
+      "scorer": 11,
+      "score": "2-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Burst past the full-back, ball driven across, touch on",
+      "patternTh": "กระชากหนีแบ็ค ยัดบอลเข้ามา แตะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 192.6,
+        "goal": 199.5,
+        "replay": 214.2
+      },
+      "how": "#10 Pascal accelerates away from #55 Thanet and drives the ball across, half shot and half pass; #11 Tanasrap gets the final touch.",
+      "howTh": "#10 ปาสกาลใช้ความเร็วกระชากหนี #55 ธเนศแล้วยัดบอลเข้ามากึ่งยิงกึ่งผ่าน #11 ธนทรัพย์สัมผัสบอลสุดท้ายเข้าไป"
+    },
+    {
+      "id": "g90+3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 10,
+      "score": "3-1",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Interception, break down the open left, pass, cut onto the right foot, near-post finish",
+      "patternTh": "ตัดบอลได้ สวนทางซ้ายที่โล่ง ไหลให้ ล็อกเข้าขวา ยิงหักข้อเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 222.2,
+        "goal": 234.5,
+        "replay": 243.5
+      },
+      "how": "A Suphanburi ball in is cut out and Thonburi break down the empty left; substitute #77 Kennedy rolls it on, #10 Pascal cuts onto his right and bends it in at the near post with #1 Thanongsak caught out.",
+      "howTh": "ธนบุรีดักบอลที่สุพรรณเปิดเข้ามาได้แล้วสวนทางซ้ายที่โล่ง #77 เคนเนดี้ ตัวสำรองไหลต่อ #10 ปาสกาลล็อกเข้าขวายิงหักข้อเสาแรก #1 ธนงศักดิ์ถลำไปแล้วกลับมาปัดไม่ทัน"
+    }
+  ]
+}

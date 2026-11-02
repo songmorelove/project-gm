@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38127,
+  "date": "2026-11-01",
+  "home": "UDON UNITED",
+  "away": "UBON KRUANAPAT FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ อุดร ยูไนเต็ด พบ อุบล ครัวนภัส เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 1-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=HraZe9shppc",
+    "youtubeId": "HraZe9shppc",
+    "viewedAt": "2026-11-03T01:51+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "home",
+      "scorer": 71,
+      "score": "1-0",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Pressing run, pass to the striker, side-foot finish",
+      "patternTh": "จี้เข้าไป จ่ายให้กองหน้า แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 139.4,
+        "goal": 145.5,
+        "replay": 159.2
+      },
+      "how": "After several Udon attacks #77 Phalakon picks his option and gives it to #71 Ademola Sodiq, who side-foots it in.",
+      "howTh": "หลังอุดรบุกอยู่หลายชุด #77 พลากรเลือกจ่ายให้ #71 โซดิก อเดเยมี แปเข้าไป"
+    },
+    {
+      "id": "g69",
+      "minute": "69",
+      "team": "home",
+      "scorer": 71,
+      "score": "2-0",
+      "assist": 88,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Mishit cross, hooked down, quick finish",
+      "patternTh": "เปิดไม่ดี เกี่ยวบอลลง แต่งตัวเร็ว ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 162.6,
+        "goal": 169.5,
+        "replay": 180.0
+      },
+      "how": "Half-time substitute #88 Alongkorn's cross is poor, but #71 Ademola Sodiq hooks it down, adjusts quickly and scores his second.",
+      "howTh": "#88 อลงกรณ์ ตัวสำรองครึ่งหลังเปิดมาไม่ดี แต่ #71 โซดิก อเดเยมี เกี่ยวบอลลงแล้วแต่งตัวเร็วยิงเข้า เป็นประตูที่สองของเขาในเกม"
+    }
+  ]
+}

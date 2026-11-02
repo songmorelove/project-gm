@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38631,
+  "date": "2026-11-01",
+  "home": "MUANG TRANG UNITED",
+  "away": "YALA CITY",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ เมืองตรัง ยูไนเต็ด พบ ยะลา ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 1-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8SRPmYMdQlk",
+    "youtubeId": "8SRPmYMdQlk",
+    "viewedAt": "2026-11-03T02:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "home",
+      "scorer": 90,
+      "score": "1-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Lofted cross, header",
+      "patternTh": "ยกบอลเข้ามา โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 125.4,
+        "goal": 133.5,
+        "replay": 139.7
+      },
+      "how": "Substitute #10 Cristian lifts a cross in and fellow substitute #90 Diogo Pereira heads Muang Trang in front.",
+      "howTh": "#10 คริสเตียน ตัวสำรองยกบอลเข้ามา #90 ดิโอโก้ เปเรร่า ตัวสำรองอีกคนโหม่งเข้าไป เมืองตรังออกนำ"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "He carried the ball into the box himself; the pass before isn't named.",
+      "assistNoteTh": "พาบอลเข้ากรอบเอง ไม่ได้ระบุคนจ่ายก่อนหน้า",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Run into the box, shift onto the left, curled finish",
+      "patternTh": "พาบอลเข้ากรอบ ล็อกเข้าซ้าย ปั่นยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 173.2,
+        "goal": 181.0,
+        "replay": 188.6
+      },
+      "how": "#10 Cristian, playing his first match in Thailand, carries the ball into the box, shifts onto his left and curls a beautiful shot in.",
+      "howTh": "#10 คริสเตียน ที่ลงเล่นในไทยเป็นครั้งแรก พาบอลเข้ากรอบเขตโทษแล้วล็อกเข้าซ้ายปั่นยิงเข้าไปอย่างสวยงาม"
+    },
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "home",
+      "scorer": 90,
+      "score": "3-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, powerful header",
+      "patternTh": "เปิด โหม่งเต็มๆ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 200.9,
+        "goal": 203.6,
+        "replay": 213.8
+      },
+      "how": "#10 Cristian crosses again and #90 Diogo Pereira meets it full on with his head for his second.",
+      "howTh": "#10 คริสเตียนเปิดมาอีกครั้ง #90 ดิโอโก้ เปเรร่า เข้าศีรษะเต็มๆ เป็นประตูที่สองของเขา"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "home",
+      "scorer": 10,
+      "score": "4-0",
+      "assist": 90,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Break with space, cut onto the right, pass, left-foot finish",
+      "patternTh": "หลุดไปมีพื้นที่ ล็อกเข้าขวา จ่าย ยกบอลกดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 230.9,
+        "goal": 242.5,
+        "replay": 251.0
+      },
+      "how": "#90 Diogo Pereira gets away with time and space, cuts onto his right and squares it to #10 Cristian, who lifts the ball and hammers it in with his left; the keeper gets a hand to it but cannot keep it out.",
+      "howTh": "#90 ดิโอโก้ เปเรร่า หลุดไปมีความเร็ว มีพื้นที่ มีเวลา ล็อกเข้าขวาแล้วจ่ายให้ #10 คริสเตียน ยกบอลแล้วกดซ้ายเต็มข้อ ผู้รักษาประตูรับไม่อยู่ บอลกระเด็นเข้าประตู"
+    }
+  ]
+}

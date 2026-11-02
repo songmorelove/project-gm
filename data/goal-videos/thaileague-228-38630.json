@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38630,
+  "date": "2026-11-01",
+  "home": "NAKHONSI UNITED",
+  "away": "PSU SURATTHANI CITY",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ นครศรี ยูไนเต็ด พบ พีเอสยู สุราษฎร์ธานี ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 1-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=DkfrtvW_ErU",
+    "youtubeId": "DkfrtvW_ErU",
+    "viewedAt": "2026-11-03T01:59+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g7",
+      "minute": "7",
+      "team": "away",
+      "scorer": 56,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "He won the ball himself and ran on, so there is no assist.",
+      "assistNoteTh": "ตัดบอลได้เองแล้วควบเข้าไป จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Interception, run, placed finish to the far post",
+      "patternTh": "ตัดบอลได้ ควบเข้าไป แปเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 50.1,
+        "goal": 58.5,
+        "replay": 66.2
+      },
+      "how": "#56 Tontawan cuts out a pass, races clear and, with the angle open, places it into the far corner before a defender can close him down.",
+      "howTh": "#56 ต้นตะวันตัดบอลได้แล้วควบเข้าไป มุมเปิดกว้าง เลือกแปไปที่เสาไกลก่อนกองหลังจะวิ่งเข้ามาถึง"
+    },
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "home",
+      "scorer": 90,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 94.8,
+        "goal": 107.0,
+        "replay": 115.0
+      },
+      "how": "A Nakhon Si player is tripped in a challenge in the box and #90 Cristhyan Noto Souza creeps up to the ball and scores the penalty.",
+      "howTh": "ผู้เล่นนครศรีโดนขัดขาในจังหวะแย่งบอลในกรอบ ได้จุดโทษ #90 คริสเตียน โนโต ซูซ่า ย่องเข้ามายิงเข้าไป"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "away",
+      "scorer": 8,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty for handball, stutter run-up",
+      "patternTh": "จุดโทษจากแฮนด์บอล ซอยเท้ายิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183.2,
+        "goal": 209.5,
+        "replay": 217.4
+      },
+      "how": "#6 Kanok handles in the box and is sent off; substitute #8 Osvaldo stutters in his run-up and scores, #26 Rattanachat going the right way but too late.",
+      "howTh": "#6 กนกทำแฮนด์บอลในกรอบและโดนใบแดง #8 ออสวัลโด เนโต้ ตัวสำรองซอยเท้ายิงเข้า #26 รัตนชาติพุ่งถูกทางแต่ไม่ทัน"
+    }
+  ]
+}

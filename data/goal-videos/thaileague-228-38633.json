@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38633,
+  "date": "2026-10-31",
+  "home": "PHUKET ANDAMAN FC",
+  "away": "FC YALA",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ ภูเก็ต อันดามัน เอฟซี พบ เอฟซี ยะลา | บีวายดี ดอลฟิน ลีกสาม 26/27 | 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=pnIXZthHarU",
+    "youtubeId": "pnIXZthHarU",
+    "viewedAt": "2026-11-03T01:46+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g83",
+      "minute": "83",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": 66,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball from the back over the top, delicate chip over the keeper",
+      "patternTh": "ยกบอลยาวจากแดนหลังตามช่อง ชิปข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 222.9,
+        "goal": 233.0,
+        "replay": 248.8
+      },
+      "how": "#66 Patawee lifts an accurate ball from his own half into the channel and half-time substitute #9 Sarod runs on and chips it delicately over #31 Suthipong.",
+      "howTh": "#66 ปฐวี เทียมทัน ยกบอลจากแดนหลังตามช่องอย่างแม่นยำ #9 สาโรจน์ จิตเสนาะ ตัวสำรองครึ่งหลังวิ่งเข้าไปชิปบางๆข้ามหัว #31 สุทธิพงษ์"
+    }
+  ]
+}

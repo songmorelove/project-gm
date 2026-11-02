@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38508,
+  "date": "2026-10-31",
+  "home": "SAMUTSAKHON CITY",
+  "away": "VRN MUANGNONT  FC",
+  "score": "4-0",
+  "video": {
+    "title": "[ไฮไลต์] สมุทรสาคร ซิตี้ พบ วีอาร์เอ็น เมืองนนท์ เอฟซี | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=aIqSzkFczqM",
+    "youtubeId": "aIqSzkFczqM",
+    "viewedAt": "2026-11-03T01:41+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g34",
+      "minute": "34",
+      "team": "home",
+      "scorer": 40,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The cross was contested in the air and dropped to him, so there is no assist.",
+      "assistNoteTh": "บอลครอสโดนแย่งโหม่งแล้วตกมาที่เขา จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Far-post cross, aerial duel, ball drops, turn and shoot",
+      "patternTh": "ครอสเสาไกล แย่งโหม่ง บอลตกมา พลิกยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 65.6,
+        "goal": 73.5,
+        "replay": 79.1
+      },
+      "how": "#19 Jaranin crosses with his left foot to the far post; players go up for it, the ball drops to #40 Yuto Yoshijima, who hooks it down, turns and finishes with his right foot.",
+      "howTh": "#19 จรนินทร์ครอสด้วยเท้าซ้ายไปเสาไกล ผู้เล่นแย่งโหม่งกันตรงนั้น บอลตกไปที่ #40 ยูโตะ โยชิจิมะ เกี่ยวบอลแล้วพลิกตัวยิงด้วยขวาเข้าไป"
+    },
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-0",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball into the middle, no-look pass, shift onto the left, near-post finish",
+      "patternTh": "บอลเข้ากลาง จ่ายมองหลอก เข้าซ้าย ยิงหักเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 102.6,
+        "goal": 109.0,
+        "replay": 112.7
+      },
+      "how": "#33 Jeerapat feeds the middle and #77 Chaiyut disguises a pass for #19 Jaranin, who shifts onto his left and drills it inside the near post with #13 Jarudet left watching.",
+      "howTh": "#33 จีรพัฒน์ให้บอลเข้ากลาง #77 ชัยยุทธมองหลอกแล้วจ่ายให้ #19 จรนินทร์ เข้าซ้ายยิงหักเสาแรก #13 จารุเดชได้แต่มอง"
+    },
+    {
+      "id": "g45+3",
+      "minute": "45+3",
+      "team": "home",
+      "scorer": 10,
+      "score": "3-0",
+      "assist": 40,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Poor clearance, cross, header set up at the far post, volley",
+      "patternTh": "เคลียร์ไม่ดี ครอส โหม่งตั้งเสาไกล วอลเลย์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 129.7,
+        "goal": 136.0,
+        "replay": 143.5
+      },
+      "how": "A poor VRN clearance is crossed back in, #40 Yuto heads it down at the far post and #10 Phuwanet volleys it in.",
+      "howTh": "VRN เตะออกมาไม่ดี บอลถูกครอสกลับเข้ามา #40 ยูโตะโหม่งตั้งที่เสาไกล #10 ภูวเนศวอลเลย์เข้าไป"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "home",
+      "scorer": 10,
+      "score": "4-0",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Low cross, unmarked at the near post, side-foot",
+      "patternTh": "โรยบอลเข้ามา เสาแรกไม่มีคนคุม แปะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 219.3,
+        "goal": 229.0,
+        "replay": 239.2
+      },
+      "how": "#19 Jaranin rolls a ball in with his left foot and #10 Phuwanet, unmarked at the near post, side-foots his second of the day.",
+      "howTh": "#19 จรนินทร์โรยบอลด้วยเท้าซ้ายเข้ามา #10 ภูวเนศที่เสาแรกไม่มีใครคุมแปะเข้าไป เป็นประตูที่สองของเขาในวันนี้"
+    }
+  ]
+}

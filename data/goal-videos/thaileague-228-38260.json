@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38260,
+  "date": "2026-10-31",
+  "home": "BURAPHA UNITED",
+  "away": "NAVY FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ บูรพา ยูไนเต็ด พบ สโมสรฟุตบอลราชนาวี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=9ITR2dXN5d0",
+    "youtubeId": "9ITR2dXN5d0",
+    "viewedAt": "2026-11-03T01:43+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "away",
+      "scorer": 77,
+      "score": "0-1",
+      "assist": 31,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Loose ball won, break down the right, narrow-angle finish",
+      "patternTh": "เก็บบอลที่จ่ายพลาดได้ สวนขึ้นทางขวา ยิงมุมแคบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 66.2,
+        "goal": 78.5,
+        "replay": 89.8
+      },
+      "how": "A Burapha pass goes astray, #19 Akarawin picks it up and Navy break; #31 Nurul carries it down the right and gives it to #77 Pikanet, who forces a shot in from a narrow angle with Navy's first attempt.",
+      "howTh": "บูรพาจ่ายบอลไม่ตรงเพื่อน #19 อัครวินเก็บได้แล้วราชนาวีสวนขึ้นไป #31 นูรูลพาบอลทางขวาแล้วให้ #77 พิฆเนศ กดเบียดเข้าไปจากมุมแคบ เป็นโอกาสยิงครั้งแรกของราชนาวี"
+    }
+  ]
+}

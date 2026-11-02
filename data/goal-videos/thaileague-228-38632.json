@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38632,
+  "date": "2026-10-31",
+  "home": "CHUMPHON UNITED",
+  "away": "Samui United",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] ชุมพร ยูไนเต็ด พบ สมุย ยูไนเต็ด | ไทยลีก 3 ภาคใต้",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=onRo1TtILkY",
+    "youtubeId": "onRo1TtILkY",
+    "viewedAt": "2026-11-03T01:41+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "#47 Suhaimee crossed from the right, then a scramble after a missed clearance, so there is no assist.",
+      "assistNoteTh": "#47 ซูไฮมีเปิดจากทางขวา แล้วเกิดการชุลมุนหลังกองหลังเคลียร์ไม่โดน จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Cross from the right, missed clearance, scramble, finish",
+      "patternTh": "เปิดจากขวา เคลียร์ไม่โดน ชุลมุน ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 216.0,
+        "goal": 230.0,
+        "replay": 238.6
+      },
+      "how": "Samui switch it to #47 Suhaimee on the right, where most of their attacks went; his cross is missed by #23 Wuttipan, the second attempt to block is too late, and substitute #9 Vincent Boesen forces it in.",
+      "howTh": "สมุยเปลี่ยนบอลไปทางขวาให้ #47 ซูไฮมีที่เกมส่วนใหญ่มาทางเขา เปิดเข้ามา #23 วุฒิพันธ์เคลียร์ไม่โดน จังหวะสองตามบล็อกช้าไป #9 วินเซนต์ โบเซน ตัวสำรองดันเข้าไป"
+    }
+  ]
+}

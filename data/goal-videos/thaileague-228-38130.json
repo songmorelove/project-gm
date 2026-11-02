@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38130,
+  "date": "2026-10-31",
+  "home": "KHON KAEN FC",
+  "away": "UDON BANJAN UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] ขอนแก่น เอฟซี พบ อุดร-บ้านจั่น ยูไนเต็ด | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=dDw8ZVyYtZ8",
+    "youtubeId": "dDw8ZVyYtZ8",
+    "viewedAt": "2026-11-03T01:46+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Second phase of a corner after two clearances and headers back in, so there is no clear assist.",
+      "assistNoteTh": "จังหวะต่อเนื่องจากลูกเตะมุม บอลโดนสกัดสองจังหวะแล้วโหม่งหนุนกลับเข้ามา จึงไม่มีผู้จ่ายชัดเจน",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Corner cleared twice, headed back in, centre-back finishes",
+      "patternTh": "เตะมุมโดนสกัดสองครั้ง โหม่งหนุนกลับ เซ็นเตอร์ฮาล์ฟยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 132.3,
+        "goal": 151.0,
+        "replay": 173.3
+      },
+      "how": "After a corner Udon Banjan clear twice but the ball is headed back in; centre-back #19 Ratthaphon, still up from the corner, gets it in the box and scores.",
+      "howTh": "หลังลูกเตะมุม อุดรบ้านจั่นช่วยกันสกัดออกมาสองจังหวะแต่โดนโหม่งหนุนกลับเข้ามา #19 รัฐพล ภูผารส เซ็นเตอร์ฮาล์ฟที่ขึ้นมาเล่นลูกเตะมุมยังไม่ลงไป ได้บอลในกรอบแล้วยิงเข้า"
+    },
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 98,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": "six-yard",
+      "pattern": "Shot, attempted clearance on the line goes in",
+      "patternTh": "ยิงเข้ามา กองหลังพยายามเคลียร์หน้าปากประตูแต่เข้าประตูตัวเอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 221.9,
+        "goal": 232.0,
+        "replay": 242.0
+      },
+      "how": "Udon Banjan's Ariu tries to break through and substitute Felipe shoots; Khon Kaen #98 Aphiwat tries to clear in front of goal and turns it into his own net.",
+      "howTh": "อาริวของอุดรบ้านจั่นพยายามแหวกเข้ามา เฟลิเป้ตัวสำรองได้ยิง #98 อภิวัฒน์ของขอนแก่นพยายามเคลียร์หน้าปากประตูแต่บอลเข้าประตูตัวเอง"
+    }
+  ]
+}

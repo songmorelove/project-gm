@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38257,
+  "date": "2026-11-01",
+  "home": "PADRIEW CITY",
+  "away": "BANBUENG FOOTBALL CLUB",
+  "score": "3-0",
+  "video": {
+    "title": "[ไฮไลต์] แปดริ้ว ซิตี้ พบ บ้านบึง เอฟซี | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=xwmt4mHsmB4",
+    "youtubeId": "xwmt4mHsmB4",
+    "viewedAt": "2026-11-03T01:58+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45+3",
+      "minute": "45+3",
+      "team": "home",
+      "scorer": 90,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The keeper fumbled the shot, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูรับบอลหลุดมือ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Shot fumbled by the keeper, tap-in",
+      "patternTh": "ยิงแล้วผู้รักษาประตูรับหลุด แตะซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 89.4,
+        "goal": 102.5,
+        "replay": 109.3
+      },
+      "how": "#11 Achirawat cuts onto his left and shoots; the Ban Bueng keeper spills it straight to #90 Godspower, who scores just before half-time.",
+      "howTh": "#11 อชิรวัฒน์เข้าซ้ายแล้วยิง ผู้รักษาประตูบ้านบึงรับหลุดเข้าทาง #90 ก็อดพาวเวอร์ ยิงเข้าก่อนหมดครึ่งแรก"
+    },
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "home",
+      "scorer": 25,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The ball was hooked clear to him, so there is no assist.",
+      "assistNoteTh": "บอลโดนเกี่ยวสกัดออกมาถึงเขา จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Clearance, first-time long-range shot",
+      "patternTh": "บอลโดนสกัดออกมา ยิงไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 113.0,
+        "goal": 117.0,
+        "replay": 136.9
+      },
+      "how": "A Ban Bueng defender hooks the ball away and #25 Siraphat strikes from long range into the corner, leaving the keeper no chance.",
+      "howTh": "กองหลังบ้านบึงเกี่ยวบอลสกัดออกมา #25 ศิรพัฒน์ลองยิงไกลสวยงดงาม ผู้รักษาประตูหมดสิทธิ์"
+    },
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "home",
+      "scorer": 11,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "Crossed by a team-mate the video doesn't name.",
+      "assistNoteTh": "เพื่อนร่วมทีมเปิดเข้ามา ไม่ได้ระบุชื่อ",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Accurate cross, free header",
+      "patternTh": "เปิดแม่น โหม่งว่าง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 146.0,
+        "goal": 152.0,
+        "replay": 161.2
+      },
+      "how": "Moments after Paet Riw make changes an accurate cross finds #11 Achirawat alone, and after hitting the bar earlier he finally heads one in.",
+      "howTh": "หลังแปดริ้วเปลี่ยนตัวไม่นาน บอลเปิดมาแม่น #11 อชิรวัฒน์ตั้งคอรอโหม่งอยู่คนเดียวเข้าไป หลังจากก่อนหน้านี้เคยชนคาน"
+    }
+  ]
+}

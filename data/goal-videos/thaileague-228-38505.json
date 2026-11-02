@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38505,
+  "date": "2026-11-01",
+  "home": "RAJPRACHA",
+  "away": "HUAHIN CITY",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ สโมสรฟุตบอลราชประชา พบ หัวหิน ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 1-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=jNSkbGFl2_0",
+    "youtubeId": "jNSkbGFl2_0",
+    "viewedAt": "2026-11-03T01:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g79",
+      "minute": "79",
+      "team": "away",
+      "scorer": 23,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "A long ball forward; who played it isn't named.",
+      "assistNoteTh": "บอลยาวขึ้นมา ไม่ได้ระบุคนเตะ",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Long ball, superb control, dribble, shot onto the stronger foot",
+      "patternTh": "บอลยาว ดึงบอลสวย เลี้ยงจี้ ตบเข้าเท้าถนัดแล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 172.0,
+        "goal": 182.5,
+        "replay": 192.2
+      },
+      "how": "A long ball forward is brought down beautifully by substitute #23 Jirapat; with space in front of him he decides to go himself, dribbles at the defence, shifts onto his stronger foot and scores after several near misses.",
+      "howTh": "บอลยาวขึ้นมา #23 จีรพัฒน์ ตัวสำรองดึงบอลได้สวย มีพื้นที่แล้วเลือกไปเอง เลี้ยงจี้เข้าไปแล้วตบเข้าข้างถนัดยิงเข้า หลังจากพลาดโอกาสมาหลายครั้ง"
+    }
+  ]
+}

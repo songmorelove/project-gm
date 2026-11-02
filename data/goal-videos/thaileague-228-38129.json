@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38129,
+  "date": "2026-10-31",
+  "home": "THE EASTERN UNIVERSITY OF MANAGEMENT AND TECHNOLOGY",
+  "away": "YASOTHON FC",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] ม. การจัดการและเทคโนโลยีอีสเทิร์น พบ ยโสธร เอฟซี | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=c7OEoh5SUvo",
+    "youtubeId": "c7OEoh5SUvo",
+    "viewedAt": "2026-11-03T01:42+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "home",
+      "scorer": 5,
+      "score": "1-0",
+      "assist": 87,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball out to the left, curling cross, unmarked header",
+      "patternTh": "บอลออกซ้าย ปั่นโค้งเข้ามา โหม่งว่าง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 165.0,
+        "goal": 176.5,
+        "replay": 187.8
+      },
+      "how": "Captain #91 Nattapong moves it out to the left and #87 Ratthasat curls a cross in perfectly; centre-back #5 Kritsada is alone and heads in.",
+      "howTh": "#91 ณัฐพงษ์ กัปตันทีม ให้บอลออกทางซ้าย #87 รัฐศาสตร์ปั่นโค้งเข้ามาพอดิบพอดี #5 กฤษดา อุตมกุล แนวรับตัวสุดท้ายยืนอยู่คนเดียวโหม่งเข้าไป"
+    },
+    {
+      "id": "g90+5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 37,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The pass to him isn't named.",
+      "assistNoteTh": "ไม่ได้ระบุคนจ่ายให้",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "One touch, right-foot shot from distance",
+      "patternTh": "แต่งหนึ่งจังหวะ สับขวาระยะไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 234.6,
+        "goal": 238.0,
+        "replay": 244.4
+      },
+      "how": "In stoppage time #37 Atthaphon takes one touch and strikes with his right foot from a good distance, catching the Yasothon keeper off guard.",
+      "howTh": "ทดเวลาบาดเจ็บ #37 อรรถพร จันทวัน แต่งหนึ่งจังหวะแล้วสับด้วยขวาจากระยะไกลพอสมควร ผู้รักษาประตูยโสธรเผลอ"
+    }
+  ]
+}

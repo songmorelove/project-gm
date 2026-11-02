@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38128,
+  "date": "2026-11-01",
+  "home": "PITCHAYA BUNDIT COLLEGE",
+  "away": "KORAT CITY",
+  "score": "4-0",
+  "video": {
+    "title": "[ไฮไลต์] วิทยาลัยพิชญบัณฑิต พบ โคราช ซิตี้ | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8LG_kevRu4w",
+    "youtubeId": "8LG_kevRu4w",
+    "viewedAt": "2026-11-03T01:52+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Long ball, pass into the channel, ball back in, left-foot finish",
+      "patternTh": "บอลยาว แทงตามช่อง เปิดกลับเข้ามา ตวัดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 36.6,
+        "goal": 46.0,
+        "replay": 62.9
+      },
+      "how": "A long ball reaches #7 Prasatporn, who plays #22 Wongsakorn into the channel; Wongsakorn sends it back in and Prasatporn hooks it in with his left foot.",
+      "howTh": "บอลยาวถึง #7 ปราสาทพร แทงตามช่องให้ #22 วงศกร เปิดกลับเข้ามา ปราสาทพรตวัดซ้ายเข้าไป"
+    },
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "home",
+      "scorer": 7,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Scored after the keeper failed to hold #55 David's effort, so there is no assist.",
+      "assistNoteTh": "ยิงซ้ำหลังผู้รักษาประตูเซฟลูกของ #55 เดวิดไม่อยู่ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Counter, effort not held, tap-in",
+      "patternTh": "สวนกลับ ผู้รักษาประตูเซฟไม่อยู่ จ่อเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 108.6,
+        "goal": 117.5,
+        "replay": 127.6
+      },
+      "how": "Pitchaya Bundit break well; #55 David's effort is not held by the Korat keeper and #7 Prasatporn, following in, taps in his second.",
+      "howTh": "พิชญบัณฑิตสวนกลับได้ดี #55 เดวิดทำบอลเข้าไป ผู้รักษาประตูโคราชเซฟไม่อยู่ #7 ปราสาทพรตามมาจ่อเข้าเป็นประตูที่สอง"
+    },
+    {
+      "id": "g45+2",
+      "minute": "45+2",
+      "team": "home",
+      "playerSide": "away",
+      "scorer": 28,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Shot deflected in off a defender",
+      "patternTh": "ยิงไปโดนกองหลังเปลี่ยนทางเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 143.2,
+        "goal": 151.0,
+        "replay": null
+      },
+      "how": "A header keeps the attack alive and the follow-up shot deflects off Korat's #28 Njamen into the net just before half-time.",
+      "howTh": "โหม่งต่อขึ้นมาดีแล้วมีการยิงตามไป บอลไปโดน #28 เอ็นจาเมน ของโคราชเปลี่ยนทางเข้าประตูก่อนหมดครึ่งแรก"
+    },
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "home",
+      "scorer": 11,
+      "score": "4-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross half-cleared, deliberate ball to the far post, header",
+      "patternTh": "เปิดโดนเคลียร์ เปิดไปเสาสอง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 171.4,
+        "goal": 178.5,
+        "replay": 196.0
+      },
+      "how": "#17 Korawit's cross is cleared to #7 Prasatporn, who picks out the far post and #11 Kittikawin heads it in with perfect weight.",
+      "howTh": "#17 กรวิทย์เปิดครั้งแรกโดนเคลียร์ออกมาเข้าทาง #7 ปราสาทพร ตั้งใจเปิดไปเสาสอง #11 กิตติกวินโหม่งน้ำหนักพอดีเข้าไป"
+    }
+  ]
+}

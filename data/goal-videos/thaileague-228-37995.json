@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37995,
+  "date": "2026-11-01",
+  "home": "Thailand National Sports University Lampang Campus",
+  "away": "CHATTRAKAN CITY",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] ม. การกีฬาแห่งชาติ วิทยาเขตลำปาง พบ ชาติตระการ ซิตี้ | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=mVJwnjrbgs0",
+    "youtubeId": "mVJwnjrbgs0",
+    "viewedAt": "2026-11-03T01:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "away",
+      "scorer": 97,
+      "score": "0-1",
+      "assist": 3,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball breaks loose, through pass, left-foot control and lift over the keeper",
+      "patternTh": "บอลเด้งกลับมา จ่ายทะลุ จับซ้าย ยกข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 56.5,
+        "goal": 67.5,
+        "replay": 77.3
+      },
+      "how": "A deep ball is blocked and bounces back to #3 Eric Kumi, who slips #97 Oscar Plape clean through; Plape controls with his left and lifts it over keeper Thanachat with his left.",
+      "howTh": "บอลที่จะเปิดลึกไม่ผ่านแล้วเด้งกลับมาที่ #3 เอริค คูมิ จ่ายทะลุให้ #97 ออสการ์ ปลาเป้ หลุดหมด จับบอลด้วยซ้ายแล้วยกด้วยซ้ายผ่านธนชาติผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "home",
+      "scorer": 77,
+      "score": "1-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Poked pass, finish",
+      "patternTh": "จิ้มบอลให้ ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 107.6,
+        "goal": 111.0,
+        "replay": 121.0
+      },
+      "how": "#7 Aphilak pokes the ball on and lets #77 Jirayut shoot in for his first goal of the season.",
+      "howTh": "#7 อภิรักษ์ สวัสดิ์ จิ้มบอลมาแล้วปล่อยให้ #77 จิรายุทธ ศรีภูแพน ยิงเข้า เป็นประตูแรกของเขาในฤดูกาลนี้"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 27,
+      "score": "2-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball dropped in, control, lay-back, left-foot finish at the second touch",
+      "patternTh": "หยอดให้ เอาลง ย้อนกลับมา ยิงซ้ายจังหวะสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 134.9,
+        "goal": 143.0,
+        "replay": 150.3
+      },
+      "how": "#77 Jirayut drops the ball in for #7 Aphilak, who brings it down and lays it back; #27 Piriya looks to have lost it but gets a second touch and fires it with his left past keeper Narukit.",
+      "howTh": "#77 จิรายุทธหยอดให้ #7 อภิรักษ์เอาลงได้แล้วย้อนกลับมา #27 พิริยะดูเหมือนจะไม่ได้แต่แตะจังหวะสองได้ แล้วซัดด้วยซ้ายผ่านมือนฤกิจเข้าไป"
+    }
+  ]
+}

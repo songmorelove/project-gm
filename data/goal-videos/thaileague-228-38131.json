@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38131,
+  "date": "2026-10-31",
+  "home": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "away": "SURIN CITY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่นมอดินแดง ฟุตบอลคลับ พบ สุรินทร์ ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8VILXxCP8Ds",
+    "youtubeId": "8VILXxCP8Ds",
+    "viewedAt": "2026-11-03T01:42+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "home",
+      "scorer": 30,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Scored after the keeper parried the cross, so there is no assist.",
+      "assistNoteTh": "ยิงเข้าหลังผู้รักษาประตูปัดบอลครอส จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cross parried, ball drops, finish",
+      "patternTh": "เปิดเข้ามาโดนปัด บอลตกมา ยิงซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 73.6,
+        "goal": 79.0,
+        "replay": 82.7
+      },
+      "how": "#8 Suphakit crosses and #1 Thanakorn parries it, but the ball drops to #30 Panuwat, who fires in at the second attempt.",
+      "howTh": "#8 สุภกิจเปิดเข้ามา #1 ธนากรปัดได้แต่บอลตกมาเข้าทาง #30 ภาณุวัฒน์ ยิงซ้ำเข้าไป"
+    },
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "home",
+      "scorer": 88,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The ball was worked back to him; the passer isn't named.",
+      "assistNoteTh": "บอลถูกเล่นกลับมาให้ ไม่ได้ระบุคนจ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Ball recycled, late run from deep, right-foot shot into the far corner",
+      "patternTh": "บอลวนกลับมา เติมจากแถวสอง ยิงขวาเสียบเสาสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 144.6,
+        "goal": 155.5,
+        "replay": 160.0
+      },
+      "how": "Mordindang recycle the ball from the right and #88 Aekkawit arrives from the second line to hit a right-foot shot from distance past #1 Thanakorn into the far corner.",
+      "howTh": "มอดินแดงเล่นบอลกลับมาจากทางขวา #88 เอกวิทย์เติมมาจากแถวสองยิงไกลด้วยเท้าขวาหนีมือ #1 ธนากรเสียบเสาสอง"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "away",
+      "scorer": 30,
+      "score": "2-1",
+      "assist": 67,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "First-time cross to the far post, finish",
+      "patternTh": "เปิดจังหวะเดียวไปเสาสอง ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 182.7,
+        "goal": 191.0,
+        "replay": 196.4
+      },
+      "how": "#99 Watthanapon finds #67 Thanakorn, whose first-time ball reaches substitute #30 Songphon at the far post before the defence can get back.",
+      "howTh": "#99 วัฒนพลให้บอล #67 ธนากร เปิดจังหวะเดียวไปเสาสอง #30 ทรงพล ตัวสำรองยิงเข้า แนวรับตามไม่ทัน"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38507,
+  "date": "2026-10-31",
+  "home": "PHETCHABURI PBRU FC",
+  "away": "SAMUTSONGKHRAM CITY",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] เพชรบุรี พีบีอาร์ยู เอฟซี พบ สมุทรสงคราม ซิตี้ | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=kJnuAoiEIOA",
+    "youtubeId": "kJnuAoiEIOA",
+    "viewedAt": "2026-11-03T01:44+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g52",
+      "minute": "52",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "A defender's misjudgement left the ball to him, so there is no assist.",
+      "assistNoteTh": "กองหลังจังหวะพลาดปล่อยบอลมาเข้าทาง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Long ball, defender lets it run, full-blooded finish",
+      "patternTh": "บอลยาว กองหลังปล่อยบอลผ่าน ใส่เต็มข้อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 117.7,
+        "goal": 121.5,
+        "replay": 136.8
+      },
+      "how": "A long ball forward looks harmless, but a Phetchaburi defender leaves it and it runs into the path of #9 Isariyapol, who smashes it in.",
+      "howTh": "บอลยาวขึ้นมาดูเหมือนไม่มีอะไร แต่กองหลังเพชรบุรีจะเล่นเองแล้วปล่อยบอลผ่าน บอลมาเข้าทาง #9 อิสริยพล ใส่เต็มข้อเข้าไป"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "home",
+      "scorer": 99,
+      "score": "1-1",
+      "assist": 44,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Throw-in recycled, curling ball over the defence, glancing header",
+      "patternTh": "บอลทุ่มเปลี่ยนกันหลายจังหวะ โยนโค้งข้ามแนวหลัง โหม่งเช็ด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 197.6,
+        "goal": 202.5,
+        "replay": 219.9
+      },
+      "how": "After a throw-in is worked around for several passes, substitute #44 Atthapol curls a right-footed ball over the defence and #99 Chayaphon rises alone to glance it into the far corner for a late equaliser.",
+      "howTh": "หลังบอลทุ่มเปลี่ยนกันอยู่ 4-5 จังหวะ #44 อรรถพล สามสี ตัวสำรองโยนด้วยขวาโค้งข้ามแนวหลัง #99 ชยพลขึ้นโหม่งคนเดียวเช็ดไปเสาสอง ตีเสมอช่วงท้ายเกม"
+    }
+  ]
+}

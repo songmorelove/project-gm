@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37997,
+  "date": "2026-10-31",
+  "home": "PHITSANULOK FC",
+  "away": "PAKNAMPHO FC",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ พิษณุโลก เอฟซี พบ ปากน้ำโพ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WtmcUrmw9OA",
+    "youtubeId": "WtmcUrmw9OA",
+    "viewedAt": "2026-11-03T01:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 39,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Turn and flicked through ball, one-on-one, finish past the keeper",
+      "patternTh": "พลิกแล้วดีดทะลุ หลุดตัวต่อตัว แปผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 82.9,
+        "goal": 88.5,
+        "replay": 101.9
+      },
+      "how": "#39 Natthawut turns and flicks the ball through, #10 Givanilton runs clear onside and slides it past the advancing keeper Jakkaphong.",
+      "howTh": "#39 ณัฐวุฒิ เนื้อไม้ พลิกแล้วดีดบอลทะลุให้ #10 กิวานิลตัน หลุดตัวต่อตัวโดยไม่ล้ำหน้า แปผ่านจักรพงษ์ผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "home",
+      "scorer": 8,
+      "score": "2-0",
+      "assist": 23,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Pass, first-time right-foot finish",
+      "patternTh": "จ่ายให้ กดขวาไม่จับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 176.9,
+        "goal": 183.5,
+        "replay": 190.8
+      },
+      "how": "#39 Natthawut keeps the attack going, substitute #23 Kitisak gives it to #8 Ratthathammanun and he hits it first time with his right foot.",
+      "howTh": "#39 ณัฐวุฒิยังไม่หยุดบุก #23 กิตติศักดิ์ ตัวสำรองให้บอล #8 รัฐธรรมนูญ ดียิ่ง กดขวาแบบไม่จับเข้าไป"
+    },
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-0",
+      "assist": 96,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball won back, chipped pass, control, left-foot finish",
+      "patternTh": "แย่งบอลคืนได้ ตักบอลข้าม จับบอลแรก ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 199.1,
+        "goal": 210.0,
+        "replay": 214.0
+      },
+      "how": "#96 Punnapob presses, wins the ball back and scoops it over with his left foot; #9 Felipe Augusto controls it first and finishes with his left.",
+      "howTh": "#96 บุญภพ นามนู จี้จนเก็บบอลได้แล้วตักบอลด้วยเท้าซ้าย #9 ฟิลิเป้ อูกุสโต จับบอลแรกแล้วยิงซ้ายเข้าไป"
+    },
+    {
+      "id": "g90+4",
+      "minute": "90+4",
+      "team": "away",
+      "scorer": 27,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "His own free kick came back off the wall, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกของเขาเองติดกำแพงแล้วกลับมา จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Free kick hits the wall, second shot goes in",
+      "patternTh": "ฟรีคิกติดกำแพง ยิงซ้ำเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 256.2,
+        "goal": 266.0,
+        "replay": 275.2
+      },
+      "how": "Against ten men, #27 Aphinan's right-foot free kick hits the wall but comes back to him and his second right-foot shot goes in.",
+      "howTh": "พิษณุโลกเหลือ 10 คน #27 อภินันท์ สุภาเชาว์ ยิงฟรีคิกด้วยขวาติดกำแพง บอลกลับมาที่เขาแล้วยิงขวาซ้ำเข้าไป"
+    }
+  ]
+}

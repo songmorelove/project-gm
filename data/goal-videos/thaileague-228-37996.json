@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 37996,
+  "date": "2026-11-01",
+  "home": "CHIANGRAI  TSC  FC",
+  "away": "KAMPHAENGPHET FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] เชียงราย ทีเอสซี เอฟซี พบ กำแพงเพชร เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=X4esWLjlscE",
+    "youtubeId": "X4esWLjlscE",
+    "viewedAt": "2026-11-03T01:51+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g19",
+      "minute": "19",
+      "team": "away",
+      "scorer": 23,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Crossed from the left with a slight deflection; the crosser isn't named.",
+      "assistNoteTh": "เปิดมาจากทางซ้ายและมีแฉลบเล็กน้อย ไม่ได้ระบุชื่อคนเปิด",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the left, slight deflection, header",
+      "patternTh": "เปิดจากซ้าย มีแฉลบ โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 56.6,
+        "goal": 60.5,
+        "replay": 69.2
+      },
+      "how": "Kamphaeng Phet cross from the left, the ball takes a slight deflection and #23 Yuta Yamaguchi, in exactly the right place, heads it in.",
+      "howTh": "กำแพงเพชรเปิดเข้ามาจากทางซ้าย บอลมีแฉลบเล็กน้อยแล้วเข้าทาง #23 ยูตะ ยามากูจิ ที่อยู่ถูกที่ถูกเวลา โหม่งเข้าไป"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "home",
+      "scorer": 97,
+      "score": "1-1",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Settled cross, well-directed header",
+      "patternTh": "ตั้งป้อมเปิด โหม่งทิศทางดี",
+      "bodyPart": "head",
+      "clip": {
+        "from": 237.3,
+        "goal": 241.0,
+        "replay": 248.4
+      },
+      "how": "#17 Arucha sets himself and crosses with good weight, and substitute #97 Khemmachat heads it in for a late equaliser, his third of the season.",
+      "howTh": "#17 อรุชาตั้งป้อมเปิดเข้าไปน้ำหนักดี #97 เขมชาติ ปากหวาน ตัวสำรองโหม่งทิศทางดีเข้าไปตีเสมอช่วงท้าย เป็นประตูที่สามของเขาในฤดูกาลนี้"
+    }
+  ]
+}
