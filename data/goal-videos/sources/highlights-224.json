@@ -3,7 +3,7 @@
   "kind": "highlight-video-index",
   "tournament": 224,
   "season": "2026/27",
-  "foundAt": "2026-10-28T22:30:00+07:00",
+  "foundAt": "2026-11-03T00:50:00+07:00",
   "method": "YouTube search results read in the browser (youtube.com/results), one query per finished match with goals; the official league channel (Thai League Official) first, the broadcaster's channel (AIS PLAY) where the league channel had none. Matches ending 0-0 have no goals to link.",
   "matches": {
     "37415": {
@@ -557,6 +557,66 @@
       "title": "ไฮไลต์ ราษีไศล ยูไนเต็ด พบ อยุธยา ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27| 25-10-2569",
       "publisher": "Thai League Official (YouTube)",
       "length": "5:53"
+    },
+    "37629": {
+      "date": "2026-10-30",
+      "round": 7,
+      "home": "ศรีสะเกษ ยูไนเต็ด",
+      "away": "ราชบุรี เอฟซี",
+      "score": "2-5",
+      "youtubeId": "czFHlUeuN7g",
+      "url": "https://www.youtube.com/watch?v=czFHlUeuN7g",
+      "title": "ไฮไลต์ ศรีสะเกษ ยูไนเต็ด พบ ราชบุรี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27| 30-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "6:12"
+    },
+    "37633": {
+      "date": "2026-10-31",
+      "round": 7,
+      "home": "ปัตตานี เอฟซี",
+      "away": "ราษีไศล ยูไนเต็ด",
+      "score": "2-1",
+      "youtubeId": "svJPN9RC2RE",
+      "url": "https://www.youtube.com/watch?v=svJPN9RC2RE",
+      "title": "ไฮไลต์ ปัตตานี เอฟซี พบ ราษีไศล ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27| 31-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:05"
+    },
+    "37628": {
+      "date": "2026-10-31",
+      "round": 7,
+      "home": "ทรู แบงค็อก ยูไนเต็ด",
+      "away": "อุทัยธานี เอฟซี",
+      "score": "2-0",
+      "youtubeId": "Vnum-Lao68M",
+      "url": "https://www.youtube.com/watch?v=Vnum-Lao68M",
+      "title": "ไฮไลต์ ทรู แบงค็อก ยูไนเต็ด พบ อุทัยธานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27| 31-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:58"
+    },
+    "37632": {
+      "date": "2026-11-01",
+      "round": 7,
+      "home": "สุโขทัย เอฟซี",
+      "away": "อยุธยา ยูไนเต็ด",
+      "score": "0-3",
+      "youtubeId": "Bt71SsO8eH0",
+      "url": "https://www.youtube.com/watch?v=Bt71SsO8eH0",
+      "title": "[ไฮไลต์] สุโขทัย เอฟซี พบ อยุธยา ยูไนเต็ด | ไทยลีก 1",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "4:58"
+    },
+    "37634": {
+      "date": "2026-11-01",
+      "round": 7,
+      "home": "ระยอง เอฟซี",
+      "away": "ลำพูน วอริเออร์",
+      "score": "0-4",
+      "youtubeId": "eCCombuc64c",
+      "url": "https://www.youtube.com/watch?v=eCCombuc64c",
+      "title": "[ไฮไลต์] ระยอง เอฟซี พบ ลำพูน วอริเออร์ | ไทยลีก 1",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:15"
     }
   }
 }

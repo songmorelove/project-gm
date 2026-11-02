@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37724,
+  "date": "2026-11-01",
+  "home": "Chiangmai United",
+  "away": "UTTARADIT FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] เชียงใหม่ ยูไนเต็ด พบ อุตรดิตถ์ เอฟซี | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=xiwe71FxvrA",
+    "youtubeId": "xiwe71FxvrA",
+    "viewedAt": "2026-11-03T01:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Crossed from the left by a team-mate the video doesn't name.",
+      "assistNoteTh": "เพื่อนร่วมทีมครอสจากทางซ้าย ไม่ได้ระบุชื่อ",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Switch of play, cross from the left, late run, side-foot finish",
+      "patternTh": "เปลี่ยนแกนเกม ครอสจากซ้าย สอดเข้ากรอบ วางเท้าแปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 32.5,
+        "goal": 42.0,
+        "replay": 49.5
+      },
+      "how": "Chiangmai switch the play from right to left and the ball is crossed back in; #19 Yotsak arrives in the box with nobody tracking him and side-foots it through #43 Brendon's legs.",
+      "howTh": "เชียงใหม่เปลี่ยนแกนจากขวาไปซ้ายแล้วครอสกลับเข้ามา #19 ยศศักดิ์สอดเข้ากรอบโดยไม่มีใครตามประกบ วางเท้าแปลอดหว่างขา #43 เบรนดอนเข้าไป"
+    },
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 91,
+      "score": "1-1",
+      "assist": 95,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Ball won back, cross from the left, glancing header",
+      "patternTh": "แย่งบอลคืนมาได้ เปิดจากซ้าย โหม่งย้อน",
+      "bodyPart": "head",
+      "clip": {
+        "from": 91.4,
+        "goal": 105.5,
+        "replay": 113.2
+      },
+      "how": "#26 Surachett feeds the middle and #95 Judivan's shot comes to nothing; Judivan keeps at it, wins the second ball and crosses from the left, and #91 Luan glances a header back in.",
+      "howTh": "#26 สุรเชษฐ์ยัดเข้ากลาง #95 จูดิวานวนกลับมายิงแต่ไม่ได้ผล จูดิวานยังขยันไปเล่นจังหวะสองเอาบอลคืนมาได้แล้วเปิดจากทางซ้าย #91 ลวน ซานโตส โหม่งย้อนเข้าไป"
+    }
+  ]
+}

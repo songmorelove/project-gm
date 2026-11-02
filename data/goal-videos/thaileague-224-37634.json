@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37634,
+  "date": "2026-11-01",
+  "home": "Rayong FC",
+  "away": "LAMPHUN WARRIORS",
+  "score": "0-4",
+  "video": {
+    "title": "[ไฮไลต์] ระยอง เอฟซี พบ ลำพูน วอริเออร์ | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=eCCombuc64c",
+    "youtubeId": "eCCombuc64c",
+    "viewedAt": "2026-11-03T01:33+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "away",
+      "scorer": 6,
+      "score": "0-1",
+      "assist": 5,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Short corner, ball worked back, half-shot half-cross, header",
+      "patternTh": "เตะมุมเล่นสั้น คืนบอลกลับ กึ่งยิงกึ่งเปิด โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 34.6,
+        "goal": 48.5,
+        "replay": 61.6
+      },
+      "how": "Lamphun play a corner short and #14 Osman works it back; #5 Chatmongkol strikes it from distance, half shot and half cross, and #6 Christian Ilic heads it on past #30 Wichaya.",
+      "howTh": "ลำพูนเล่นเตะมุมสั้น #14 ออสมันคืนบอลกลับ #5 ฉัตรมงคลซัดจากระยะไกลกึ่งยิงกึ่งเปิด #6 คริสเตียน อิลิช โหม่งต่อเข้าไปผ่าน #30 วิชยะ"
+    },
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-2",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball in from the left, cushioned lay-off, finish",
+      "patternTh": "เปิดจากซ้าย พักบอล ไหลให้ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 91.4,
+        "goal": 98.0,
+        "replay": 103.7
+      },
+      "how": "#6 Christian Ilic moves up on the left and plays it into the middle, #14 Osman cushions it and lays it off, and #9 Anderson Chaves finishes through a crowd of Rayong defenders for his third of the season.",
+      "howTh": "#6 คริสเตียน อิลิช ขยับขึ้นทางซ้ายแล้วเปิดเข้ากลาง #14 ออสมันพักบอลแล้วไหลให้ #9 แอนเดอร์สัน ชาเวส ยิงเข้าท่ามกลางผู้เล่นระยองที่ยืนกันอยู่หลายคน เป็นประตูที่สามของฤดูกาล"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-3",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Quick one-twos, unselfish square ball, easy finish",
+      "patternTh": "ชิ่งกันไม่กี่จังหวะ ไหลให้เพื่อน ยิงง่ายๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 117.3,
+        "goal": 128.5,
+        "replay": 133.8
+      },
+      "how": "Lamphun cut through with a few quick one-twos while Rayong stand and watch, and #14 Osman unselfishly slides it across for #9 Anderson Chaves to tap in. Chaves was sent off early in the second half.",
+      "howTh": "ลำพูนทำชิ่งกันไม่กี่จังหวะ ผู้เล่นระยองได้แต่ยืนมอง #14 ออสมันใจกว้างไหลบอลให้ #9 แอนเดอร์สัน ชาเวส ยิงง่ายๆ ชาเวสโดนใบแดงช่วงต้นครึ่งหลัง"
+    },
+    {
+      "id": "g90+1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-4",
+      "assist": null,
+      "assistNote": "A quick move; the last pass to him isn't named.",
+      "assistNoteTh": "เกมรุกไม่กี่จังหวะ ไม่ได้ระบุคนจ่ายบอลสุดท้าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Quick move, cut onto the right foot, curled finish",
+      "patternTh": "เล่นไม่กี่จังหวะ เข้าขวา ปั่นเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 269.9,
+        "goal": 274.5,
+        "replay": 280.2
+      },
+      "how": "Ten-man Lamphun break in a few passes and #14 Mohammed Osman shifts onto his right foot and coolly curls it in before a Rayong defender can block.",
+      "howTh": "ลำพูนที่เหลือ 10 คนบุกขึ้นมาไม่กี่จังหวะ #14 โมฮัมเหม็ด ออสมัน เข้าขวาแล้วปั่นเข้าไปอย่างเลือดเย็น ผู้เล่นระยองมาบล็อกไม่ทัน"
+    }
+  ]
+}

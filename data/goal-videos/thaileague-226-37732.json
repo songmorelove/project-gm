@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37732,
+  "date": "2026-10-30",
+  "home": "MAHASARAKHAM CC FC",
+  "away": "CHANTHABURI FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ มหาสารคาม ซีซี เอฟซี พบ จันทบุรี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 30-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Bxn6F5rOKLo",
+    "youtubeId": "Bxn6F5rOKLo",
+    "viewedAt": "2026-11-03T01:13+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g36",
+      "minute": "36",
+      "team": "home",
+      "scorer": 23,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 57.6,
+        "goal": 110.8,
+        "replay": 116.0
+      },
+      "how": "Mahasarakham work it from the right through #36 Petcharat; #23 Chitchanok cuts inside in the box and is tripped by #8 Sirawut. The referee first plays advantage, then gives the penalty after talking with his assistant, and #23 beats #21 Prin with power and placement.",
+      "howTh": "มหาสารคามเล่นจากทางขวาผ่าน #36 เพชรรัตน์ #23 ชิตชนกตัดเข้าในกรอบแล้วโดน #8 ศิรวุฒิ ขัดล้ม ผู้ตัดสินให้เล่นต่อก่อน แล้วหารือกับผู้ช่วยจึงชี้จุดโทษ #23 ยิงเองได้ทั้งแรงและทิศทาง เอาชนะ #21 ปริญ"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37632,
+  "date": "2026-11-01",
+  "home": "Sukhothai FC",
+  "away": "AYUTTHAYA UNITED",
+  "score": "0-3",
+  "video": {
+    "title": "[ไฮไลต์] สุโขทัย เอฟซี พบ อยุธยา ยูไนเต็ด | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Bt71SsO8eH0",
+    "youtubeId": "Bt71SsO8eH0",
+    "viewedAt": "2026-11-03T01:32+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 27,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": "six-yard",
+      "pattern": "Cross, defender's touch turns it in",
+      "patternTh": "เปิดเข้ามา กองหลังแหย่บอลเข้าประตูตัวเอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 141.5,
+        "goal": 145.0,
+        "replay": 152.2
+      },
+      "how": "#5 Atsadawut, onside, crosses into the box; #6 Ewerton stretches for it, but Sukhothai #27 Thiti gets the touch that turns it into his own net.",
+      "howTh": "#5 อัสดาวุธเปิดเข้ามาโดยไม่ล้ำหน้า #6 เอเวอร์ตันยื่นขาจะยิง แต่ #27 ฐิติ ทุมพร ของสุโขทัยแหย่บอลเปลี่ยนทางเข้าประตูตัวเอง"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Scored from a rebound after a save, so there is no assist.",
+      "assistNoteTh": "ซ้ำหลังผู้รักษาประตูเซฟ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Runner through on goal, saved, calm rebound",
+      "patternTh": "หลุดเดี่ยว ติดเซฟ ซ้ำอย่างใจเย็น",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 177.1,
+        "goal": 182.5,
+        "replay": 186.9
+      },
+      "how": "#3 Warinthon is left unmarked and goes clean through; his shot is saved and #9 Willen Mota waits for the right moment before putting the rebound away with his right foot.",
+      "howTh": "#3 วรินทรไม่มีใครตามจนหลุดเดี่ยว ยิงติดเซฟ #9 วิลเลน โมต้า รอจังหวะจนชัวร์แล้วซ้ำด้วยขวา"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "away",
+      "scorer": 77,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 192.2,
+        "goal": 225.5,
+        "replay": 231.4
+      },
+      "how": "#77 Caique slips #23 Passakorn into the box and his cross hits a Sukhothai arm for a penalty; Caique stutters in his run-up and drives it in, #99 Kittipun getting fingertips to it.",
+      "howTh": "#77 ไคเก้แทงให้ #23 ภาสกรทะลุเข้ากรอบแล้วเปิด บอลติดแขนผู้เล่นสุโขทัย ได้จุดโทษ ไคเก้ซอยเท้านิดหนึ่งแล้วยิงแรง #99 กิตติพันธ์ปัดโดนปลายมือแต่บอลยังเข้า"
+    }
+  ]
+}

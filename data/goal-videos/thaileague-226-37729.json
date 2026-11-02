@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37729,
+  "date": "2026-10-31",
+  "home": "Chainat Hornbill",
+  "away": "Kasetsart FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ชัยนาท ฮอร์นบิล พบ เกษตรศาสตร์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=YbCzKSOy9fU",
+    "youtubeId": "YbCzKSOy9fU",
+    "viewedAt": "2026-11-03T01:19+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g22",
+      "minute": "22",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball came off a Chainat block before it reached him, so there is no assist.",
+      "assistNoteTh": "บอลโดนบล็อกของชัยนาทก่อนกระดอนไปถึงเขา จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Free-kick routine, touch blocked, rebound finished",
+      "patternTh": "ลูกสูตรฟรีคิก สะกิดติดบล็อก บอลกระดอนมาซัดเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 62.2,
+        "goal": 66.6,
+        "replay": 72.0
+      },
+      "how": "Kasetsart play a rehearsed free kick from the left about 30 yards out that pulls the Chainat defence apart; a touch is blocked by #95 Siraset and the ball bounces to #14 Phodchara, who finishes from close in.",
+      "howTh": "เกษตรศาสตร์เล่นลูกสูตรฟรีคิกทางซ้ายห่างประมาณ 30 หลา แนวรับชัยนาทหลงไปหมด บอลสะกิดไปติดบล็อกของ #95 ศิรเศรษฐ์ แล้วกระดอนเข้าทาง #14 พชร ซัดเข้าในระยะใกล้"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "home",
+      "scorer": 18,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกยิงตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick, swerving shot inside the post",
+      "patternTh": "ฟรีคิกยิงตรง บอลส่ายเสียบข้างเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 141.0,
+        "goal": 145.6,
+        "replay": 155.2
+      },
+      "how": "Half-time substitute #18 Piyaruck hits a free kick from around 30 yards with his full instep; the ball swerves and goes in just inside the post past #1 Thirawooth.",
+      "howTh": "#18 ปิยรักษ์ ตัวสำรองครึ่งหลังยิงฟรีคิกระยะประมาณ 30 หลาเต็มข้อ บอลพุ่งส่ายเสียบข้างเสาผ่าน #1 ธีรวุฒิเข้าไป"
+    }
+  ]
+}

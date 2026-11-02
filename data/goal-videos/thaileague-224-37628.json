@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37628,
+  "date": "2026-10-31",
+  "home": "True Bangkok United",
+  "away": "Uthai Thani FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ ทรู แบงค็อก ยูไนเต็ด พบ อุทัยธานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27| 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Vnum-Lao68M",
+    "youtubeId": "Vnum-Lao68M",
+    "viewedAt": "2026-11-03T01:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "home",
+      "scorer": 37,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball reached him off a half-clearance after a save, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงเขาจากการปัดออกมาไม่ขาดหลังเซฟ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Turn and shot saved, ball back in, half-cleared, finish",
+      "patternTh": "พลิกยิงติดเซฟ เปิดกลับเข้ามา ปัดออกมาไม่ขาด ซัดเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 138.5,
+        "goal": 147.0,
+        "replay": 164.0
+      },
+      "how": "#27 James Beresford works his way in, turns away from #3 Charalampous and shoots; #97 Caique saves but can't hold it, Beresford, off balance, still gets the ball back in, it is only half-cleared and #37 Picha fires in.",
+      "howTh": "#27 เจมส์ เบเรสฟอร์ดค่อยๆจี้เข้าไป พลิกหนี #3 ชาลัมบอส แล้วยิงติดเซฟ #97 ไคเก้ แต่ปัดไม่ขาด เบเรสฟอร์ดเสียหลักแต่ยังเปิดกลับเข้ามาได้ บอลถูกปัดออกมาไม่ขาดแล้วเข้าทาง #37 พิชา ซัดเข้าไป"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "home",
+      "scorer": 20,
+      "score": "2-0",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Counter down the left, shot saved, rebound to the shooter, ball across, finish",
+      "patternTh": "สวนกลับทางซ้าย ยิงติดเซฟ บอลกลับมาที่คนยิง เปิดให้เพื่อนยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 281.4,
+        "goal": 295.5,
+        "replay": 302.0
+      },
+      "how": "Bangkok break from their own half down the open left; #19 Willian Popp takes on #13 Jeong Tae-wook, cuts onto his right and shoots, #97 Caique parries it back to him, and Popp plays it across for #20 Marc Cardona to finish, with #19 Wattana already committed.",
+      "howTh": "แบงค็อกสวนกลับจากแดนตัวเองทางซ้ายที่โล่ง #19 วิลเลียน ป๊อบ ดวลกับ #13 จอง แทวุค หักเข้าขวาแล้วยิง #97 ไคเก้ปัดไม่ไปไหน บอลกลับมาที่ป๊อบ แล้วส่งต่อให้ #20 มาร์ก การ์โดน่า ยิงเข้าไปขณะที่ #19 วัฒนาถลำไปแล้ว"
+    }
+  ]
+}

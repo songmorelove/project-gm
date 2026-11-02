@@ -3,7 +3,7 @@
   "kind": "highlight-video-index",
   "tournament": 226,
   "season": "2026/27",
-  "foundAt": "2026-10-25T07:30:00+07:00",
+  "foundAt": "2026-11-03T00:50:00+07:00",
   "method": "YouTube search results read in the browser (youtube.com/results), one query per finished match with goals; the official league channel (Thai League Official) first, the broadcaster's channel (AIS PLAY) where the league channel had none. Matches ending 0-0 have no goals to link.",
   "matches": {
     "37659": {
@@ -761,6 +761,102 @@
       "title": "ไฮไลต์ นครราชสีมา มาสด้า เอฟซี พบ พัทยา ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 25-10-2569",
       "publisher": "Thai League Official (YouTube)",
       "length": "5:16"
+    },
+    "37732": {
+      "date": "2026-10-30",
+      "round": 9,
+      "home": "มหาสารคาม ซีซี เอฟซี",
+      "away": "จันทบุรี เอฟซี",
+      "score": "1-0",
+      "youtubeId": "Bxn6F5rOKLo",
+      "url": "https://www.youtube.com/watch?v=Bxn6F5rOKLo",
+      "title": "ไฮไลต์ มหาสารคาม ซีซี เอฟซี พบ จันทบุรี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 30-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:09"
+    },
+    "37731": {
+      "date": "2026-10-31",
+      "round": 9,
+      "home": "แพร่ ยูไนเต็ด",
+      "away": "ขอนแก่น ยูไนเต็ด",
+      "score": "0-3",
+      "youtubeId": "XZcKoYlvaDc",
+      "url": "https://www.youtube.com/watch?v=XZcKoYlvaDc",
+      "title": "ไฮไลต์ แพร่ ยูไนเต็ด พบ ขอนแก่น ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 31-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:02"
+    },
+    "37730": {
+      "date": "2026-10-31",
+      "round": 9,
+      "home": "นครราชสีมา มาสด้า เอฟซี",
+      "away": "สงขลา เอฟซี",
+      "score": "4-1",
+      "youtubeId": "-AL2nkI3jcM",
+      "url": "https://www.youtube.com/watch?v=-AL2nkI3jcM",
+      "title": "ไฮไลต์ นครราชสีมา มาสด้า เอฟซี พบ สงขลา เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 31-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:03"
+    },
+    "37729": {
+      "date": "2026-10-31",
+      "round": 9,
+      "home": "ชัยนาท ฮอร์นบิล",
+      "away": "เกษตรศาสตร์ เอฟซี",
+      "score": "1-1",
+      "youtubeId": "YbCzKSOy9fU",
+      "url": "https://www.youtube.com/watch?v=YbCzKSOy9fU",
+      "title": "ไฮไลต์ ชัยนาท ฮอร์นบิล พบ เกษตรศาสตร์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 31-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "4:51"
+    },
+    "37728": {
+      "date": "2026-10-31",
+      "round": 9,
+      "home": "เมืองเลย ยูไนเต็ด",
+      "away": "เมืองทอง ยูไนเต็ด",
+      "score": "1-3",
+      "youtubeId": "vr6ZTJDLTWk",
+      "url": "https://www.youtube.com/watch?v=vr6ZTJDLTWk",
+      "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ เมืองทอง ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 31-10-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:12"
+    },
+    "37726": {
+      "date": "2026-11-01",
+      "round": 9,
+      "home": "โปลิศ เทโร เอฟซี",
+      "away": "หนองบัว พิชญ เอฟซี",
+      "score": "0-6",
+      "youtubeId": "0ZnvMsa_Lzc",
+      "url": "https://www.youtube.com/watch?v=0ZnvMsa_Lzc",
+      "title": "[ไฮไลต์] โปลิศ เทโร เอฟซี พบ หนองบัว พิชญ เอฟซี | ไทยลีก 2",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "4:58"
+    },
+    "37725": {
+      "date": "2026-11-01",
+      "round": 9,
+      "home": "พัทยา ยูไนเต็ด",
+      "away": "พลังกาญจน์ เอฟซี",
+      "score": "2-2",
+      "youtubeId": "gZIiMufdtUs",
+      "url": "https://www.youtube.com/watch?v=gZIiMufdtUs",
+      "title": "[ไฮไลต์] พัทยา ยูไนเต็ด พบ พลังกาญจน์ เอฟซี | ไทยลีก 2",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:36"
+    },
+    "37724": {
+      "date": "2026-11-01",
+      "round": 9,
+      "home": "เชียงใหม่ ยูไนเต็ด",
+      "away": "อุตรดิตถ์ เอฟซี",
+      "score": "1-1",
+      "youtubeId": "xiwe71FxvrA",
+      "url": "https://www.youtube.com/watch?v=xiwe71FxvrA",
+      "title": "[ไฮไลต์] เชียงใหม่ ยูไนเต็ด พบ อุตรดิตถ์ เอฟซี | ไทยลีก 2",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:00"
     }
   }
 }

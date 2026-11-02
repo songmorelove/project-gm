@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37731,
+  "date": "2026-10-31",
+  "home": "Phrae United",
+  "away": "Khon Kaen United",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ แพร่ ยูไนเต็ด พบ ขอนแก่น ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=XZcKoYlvaDc",
+    "youtubeId": "XZcKoYlvaDc",
+    "viewedAt": "2026-11-03T01:14+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "away",
+      "scorer": 91,
+      "score": "0-1",
+      "assist": 99,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": "right",
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball, laid into space, pace, low shot through the keeper's legs",
+      "patternTh": "บอลยาว จ่ายเข้าช่อง ใช้ความเร็ว ยิงลอดขาผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 68.8,
+        "goal": 82.8,
+        "replay": 91.2
+      },
+      "how": "A lofted ball forward is brought down by #99 Jetsada, who plays #91 Settawut into space; Settawut outpaces #5 Thanakorn on the right and squeezes a shot from a narrow angle through #93 Kiadtiphon's legs, and raises a hand to say sorry to the home crowd.",
+      "howTh": "บอลโด่งขึ้นมา #99 เจษฎาจับลงแล้วจ่ายให้ #91 เศรษฐวุฒิ ใช้ความเร็วฉีก #5 ธนากรทางขวา ยิงมุมแคบลอดขา #93 เกียรติพลเข้าไป แล้วยกมือขอโทษเจ้าบ้าน"
+    },
+    {
+      "id": "g45+1",
+      "minute": "45+1",
+      "team": "away",
+      "scorer": 91,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "He took the ball when #7 Veeraphong lost control; there was no pass.",
+      "assistNoteTh": "เก็บบอลที่ #7 วีรพงษ์คุมไม่อยู่ ไม่มีการจ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Counter, team-mate loses control, chip over the keeper",
+      "patternTh": "สวนกลับ เพื่อนคุมบอลหลุด ช้อนข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 115.3,
+        "goal": 125.5,
+        "replay": 136.2
+      },
+      "how": "#92 Chitsanuphong carries the counter past three players and finds #7 Veeraphong, who gets past #5 Thanakorn but stumbles and loses the ball; #91 Settawut runs in behind him and chips it over #93 Kiadtiphon.",
+      "howTh": "#92 ชิษณุพงษ์พาบอลสวนกลับแหวกมา 3 คนแล้วให้ #7 วีรพงษ์ ลากหลบ #5 ธนากรได้แต่เสียหลัก บอลหลุด #91 เศรษฐวุฒิวิ่งซ้อนเข้ามาช้อนข้าม #93 เกียรติพล"
+    },
+    {
+      "id": "g90+1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 228.9,
+        "goal": 248.8,
+        "replay": 255.0
+      },
+      "how": "Substitute #70 Allan wins a penalty in a duel after cutting past #49 Chaiyasit; #19 Kwon Dae-hee calmly sends #93 Kiadtiphon the wrong way.",
+      "howTh": "#70 อลัน ตัวสำรองสับหลบ #49 ชัยสิทธิ์ในกรอบ ได้จุดโทษ #19 ควอน แดฮี ยิงเยือกเย็นหลอก #93 เกียรติพลทิ้งตัวไปอีกทาง"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37725,
+  "date": "2026-11-01",
+  "home": "PATTAYA UNITED",
+  "away": "KANCHANABURI POWER FC",
+  "score": "2-2",
+  "video": {
+    "title": "[ไฮไลต์] พัทยา ยูไนเต็ด พบ พลังกาญจน์ เอฟซี | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=gZIiMufdtUs",
+    "youtubeId": "gZIiMufdtUs",
+    "viewedAt": "2026-11-03T01:24+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": 42,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Lofted ball, defence misses it, late run, rounds the keeper, soft finish",
+      "patternTh": "บอลโด่ง กองหลังไม่เจอบอล สอดขึ้นมา แต่งหลบผู้รักษาประตู ยิงนิ่ม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 50.3,
+        "goal": 56.5,
+        "replay": 63.5
+      },
+      "how": "#42 Santipap lofts the ball into a wide space; it bounces past the Pattaya defenders, who miss it, and #10 John Baggio runs in, sidesteps keeper #19 Thitikit and rolls it in.",
+      "howTh": "#42 สันติภาพเปิดบอลโด่งเข้าพื้นที่กว้าง บอลตกพื้นผ่านแนวรับพัทยาที่ไม่เจอบอล #10 จอห์น บาจโจ้ วิ่งสอดขึ้นมาแต่งหลบ #19 ฐิติกิตติ์ ผู้รักษาประตู แล้วยิงนิ่มๆเข้าไป"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 70,
+      "score": "1-1",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "six-yard",
+      "pattern": "Long ball, poor clearing header, scuffed shot, back-heel to the far post",
+      "patternTh": "บอลยาว โหม่งสกัดไม่ดี ยิงไม่โดน ตอกส้นให้เสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 119.2,
+        "goal": 129.6,
+        "replay": 136.6
+      },
+      "how": "A long ball is headed poorly by #3 Apisit; in the scramble #77 Andre Luis miskicks his shot but back-heels it on to half-time substitute #70 Tiago at the far post, who sweeps it in.",
+      "howTh": "บอลยาวเข้ามา #3 อภิสิทธิ์โหม่งสกัดไม่ดี ในจังหวะชุลมุน #77 อันเดร หลุยส์ ยิงไม่โดนแต่ตอกส้นไปให้ #70 เชียโก ตัวสำรองครึ่งหลังที่สอดเข้ามาเสาไกล ยิงเข้าไปง่ายๆ"
+    },
+    {
+      "id": "g57",
+      "minute": "57",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Cut inside, pass, shift onto the left foot, shot",
+      "patternTh": "โยกเข้าใน จ่ายให้ แต่งเข้าซ้าย ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 161.0,
+        "goal": 168.5,
+        "replay": 176.9
+      },
+      "how": "#10 John Baggio shifts inside and slips the ball to #7 Jean Hebert, who shapes to go right, switches onto his left foot and finishes, not an easy shot.",
+      "howTh": "#10 จอห์น บาจโจ้ โยกเข้าในแล้วจ่ายให้ #7 ฌอง เอแบร์ แต่งหาจังหวะทางขวาก่อนเปลี่ยนเข้าซ้ายแล้วยิงเข้าไป ซึ่งยิงไม่ง่าย"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "home",
+      "scorer": 70,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty, retaken",
+      "patternTh": "จุดโทษ ได้ยิงใหม่",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 207.4,
+        "goal": 247.5,
+        "replay": 256.0
+      },
+      "how": "#23 Somkid dribbles past two players and is clipped in the box by #20 Pakapol. The first kick is ordered to be retaken and keeper #31 Sumethee is booked; on the retake #70 Tiago stutters and places it to the keeper's right, out of reach even though he goes the right way.",
+      "howTh": "#23 สมคิดเลี้ยงผ่านมา 2 คนแล้วโดน #20 ภคพลสะกิดล้มในกรอบ ได้จุดโทษ การยิงครั้งแรกต้องยิงใหม่และ #31 สุเมธีได้ใบเหลือง ครั้งที่สอง #70 เชียโก ซอยเท้าแล้วยิงไปทางขวามือของผู้รักษาประตู ถึงจะพุ่งถูกทางแต่บอลหนีมือ"
+    }
+  ]
+}

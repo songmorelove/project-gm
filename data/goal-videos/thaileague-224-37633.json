@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37633,
+  "date": "2026-10-31",
+  "home": "PATTANI FC",
+  "away": "RASISALAI UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ปัตตานี เอฟซี พบ ราษีไศล ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27| 31-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=svJPN9RC2RE",
+    "youtubeId": "svJPN9RC2RE",
+    "viewedAt": "2026-11-03T01:29+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g3",
+      "minute": "3",
+      "team": "home",
+      "scorer": 96,
+      "score": "1-0",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Shot blocked, ball recycled, cross, free header",
+      "patternTh": "ยิงติดบล็อก บอลกลับมาอีกที เปิด โหม่งว่าง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 51.7,
+        "goal": 66.0,
+        "replay": 75.7
+      },
+      "how": "Pattani build down the left; #2 Ekkachai's shot is blocked and the ball comes back out, #9 Igor Neves crosses well and #96 Carlos Neto, left unmarked, rises alone to head in.",
+      "howTh": "ปัตตานีพาบอลมาทางซ้าย #2 เอกชัยยิงติดบล็อก บอลกระดอนออกมาไม่ไกล #9 อิกอร์ เนเวส เปิดเข้ามาได้ดี #96 คาร์ลอส เนโต้ ที่ไม่มีคนประกบลอยตัวโหม่งเข้าไปคนเดียว"
+    },
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The ball came off a team-mate's back after a shot, so there is no assist.",
+      "assistNoteTh": "บอลจากการยิงไปโดนหลังเพื่อนแล้วกระดอนมา จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cut back inside, shot blocked, rebound, left-foot finish",
+      "patternTh": "หักกลับเข้าใน ยิงติด บอลกระดอน ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 110.5,
+        "goal": 117.0,
+        "replay": 120.4
+      },
+      "how": "#64 Thirapak looks inside and cuts back; the first attempt hits #2 Ekkachai's back and bounces to #10 Felipe Nunes, who hammers it in with his left foot past #99 Sakkongpop.",
+      "howTh": "#64 ธีรภัคมองข้างในแล้วหักกลับ จังหวะแรกบอลไปโดนหลัง #2 เอกชัย แล้วกระดอนเข้าทาง #10 ฟิลิเป้ นูเนส ยิงซ้ายเน้นๆผ่าน #99 ศักดิ์ก้องภพ"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "away",
+      "scorer": 5,
+      "score": "2-1",
+      "assist": 93,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "left",
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Deep free kick, everyone up, free header",
+      "patternTh": "ฟรีคิกระยะไกล ขึ้นไปรอหมด โหม่งว่าง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 192.0,
+        "goal": 195.5,
+        "replay": 204.5
+      },
+      "how": "Rasisalai send everyone up for a deep free kick from the left; #93 Piyawat delivers it with his left foot into the middle of the goal and #5 Ramon Rodrigues climbs alone, with nobody challenging, to head in.",
+      "howTh": "ราษีไศลขึ้นไปรอหมดในจังหวะฟรีคิกไกลทางซ้าย #93 ปิยวัฒน์เปิดด้วยซ้ายเข้ากลางประตู #5 รามอน โรดริเกส ลอยตัวโหม่งคนเดียวโดยไม่มีใครกระโดดเบียด"
+    }
+  ]
+}
