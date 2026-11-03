@@ -70,6 +70,53 @@ test('league table by points per match with shared ranks; changes of coach in th
  assert.equal(C.coachDisplay('JOSE ALVES BORGES'),'Jose Alves Borges');assert.equal(C.coachInitials('SANTI CHAIYAPHUAK'),'SC');
 });
 
+// Coaches page, 4 Nov (Film: "สถิติกับการค้นหาต้องดีกว่านี้"): sortable table with a fair minimum, leaders, the club's
+// record before → after a change, splits, the table halves, and a search over coach and club names.
+test('coach table: clean sheets, form, a fair ranking minimum, any column sorted, leaders, zone scope',()=>{
+ const games=C.coachGames(build()),{spells}=C.allSpells(games);
+ assert.equal(C.rankMinimum(games,226),3,'median 3 league matches → half rounded up is 2, never below 3');
+ const table=C.leagueCoachTable(games,spells,226,1);
+ const one=table.find(r=>r.coach==='COACH ONE'),boss=table.find(r=>r.coach==='NEW BOSS');
+ assert.deepEqual([one.cleanSheets,one.failedToScore,one.form.map(g=>g.result),one.spellGames],[1,0,['W','D'],4]);
+ assert.deepEqual([boss.cleanSheets,boss.failedToScore,boss.form.map(g=>g.result)],[1,1,['L','D','W']]);
+ assert.deepEqual(C.sortCoachTable(table,'gaPm',1).map(r=>[r.rank,r.coach]),[[1,'COACH ONE'],[2,'NEW BOSS'],[3,'ANOTHER']]);
+ assert.deepEqual(C.sortCoachTable(table,'gfPm',3).map(r=>[r.rank,r.coach]),[[1,'NEW BOSS'],[null,'COACH ONE'],[null,'ANOTHER']],'below the minimum: listed, unranked');
+ const withPos=table.map(r=>({...r,position:r.club==='A FC'?2:r.club==='B FC'?1:null}));
+ assert.deepEqual(C.sortCoachTable(withPos,'position',1).map(r=>[r.rank,r.coach]),[[1,'NEW BOSS'],[2,'COACH ONE'],[null,'ANOTHER']],'unknown position: after, unranked');
+ const lead=C.coachLeaders(table,1);
+ assert.deepEqual([lead.ppg.row.coach,lead.scored.row.coach,lead.conceded.row.coach,lead.longest.row.coach],['COACH ONE','NEW BOSS','COACH ONE','COACH ONE']);
+ assert.deepEqual(C.leagueCoachTable(games,spells,226,1,C.clubScope(['b fc'])).map(r=>r.coach),['NEW BOSS'],'zone scope');
+ const changes=C.seasonChanges(games,spells,226);
+ assert.deepEqual(changes.map(c=>[c.to,c.before?.n??null,c.before?.ppg??null,c.after.n]),[['ANOTHER',2,1,1],['NEW BOSS',null,null,3]],'close-season change: no league match before');
+ assert.deepEqual(C.seasonChanges(games,spells,226,C.clubScope(['C FC'])).map(c=>c.club),['C FC']);
+});
+
+test('coach profile: splits, record against the top and bottom half, impact of a change of coach',()=>{
+ const games=C.coachGames(build()),{spells}=C.allSpells(games);
+ const one=C.coachSpells(spells,'COACH ONE')[0];
+ const s=C.splits(one.games);
+ assert.deepEqual([s.home.n,s.away.n,s.league.n,s.cups.n,s.cleanSheets,s.failedToScore],[2,2,4,0,3,0]);
+ assert.equal(s.biggestWin.id,1004,'3-0 away is the widest win');assert.equal(s.heaviestDefeat,null);
+ const place=c=>({'B FC':{rank:1,size:3},'C FC':{rank:3,size:3}})[c]??null;
+ const h=C.vsTableHalves(one.games,place);
+ assert.deepEqual([h.top.n,h.top.w,h.bottom.n,h.bottom.w,h.bottom.d,h.unknown],[2,2,2,1,1,0]);
+ const another=C.coachSpells(spells,'ANOTHER')[0];
+ assert.deepEqual(C.spellImpact(spells,another,'2026/27'),{predecessor:'COACH THREE',before:C.record(C.coachSpells(spells,'COACH THREE')[0].games.filter(g=>g.season==='2026/27')),after:C.record(another.games)});
+ assert.equal(C.spellImpact(spells,C.coachSpells(spells,'NEW BOSS')[0],'2026/27').before,null,'predecessor had no league match this season');
+ assert.equal(C.spellImpact(spells,one,'2026/27'),null,'spell began before this season');
+});
+
+test('coach search: names by any word, clubs by any of their names, current coaches first',()=>{
+ const games=C.coachGames(build()),{spells}=C.allSpells(games),names=build().names;
+ const th=c=>c==='B FC'?['บี เอฟซี']:[];
+ const find=q=>C.searchCoaches(names,spells,q,th,'2026/27');
+ assert.deepEqual(find('boss').map(h=>h.coach),['NEW BOSS']);
+ assert.deepEqual(find('coach').map(h=>[h.coach,h.current]),[['COACH ONE',true],['COACH THREE',false],['COACH TWO',false]]);
+ assert.deepEqual(find('newb').map(h=>h.coach),['NEW BOSS'],'spaces ignored');
+ assert.deepEqual(find('บี').map(h=>[h.coach,h.club]),[['NEW BOSS','B FC'],['COACH TWO','B FC']],'a club in Thai finds its coaches, the current one first');
+ assert.deepEqual(find('b'),[],'one letter is not enough');
+});
+
 test('players who followed a coach: appeared under him at two clubs, matched by shirt number and name',()=>{
  const f=build();
  // Somchai played for C FC under Coach Three? No line-up in 2025/26 here, so nobody followed anyone.
