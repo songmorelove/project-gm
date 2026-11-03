@@ -4088,17 +4088,17 @@
    }
   ],
   "next_match": {
-   "id": 38259,
-   "home_team": 7187,
-   "home_team_name": "ปลวกแดง ยูไนเต็ด",
-   "home_team_name_en": "PLUAKDAENG UNITED",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-98d1056f-34df-4782-ba3f-b7a52f142308.jpg",
-   "away_team": 7184,
-   "away_team_name": "บีเอฟบี พัทยา ซิตี้",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-75d2f60b-cb5a-416f-a13d-7edd3a929927.jpg",
-   "away_team_name_en": "BFB PATTAYA CITY",
-   "start_date": "2026-10-31",
-   "start_time": "15:30:00"
+   "id": 38264,
+   "home_team": 7184,
+   "home_team_name": "บีเอฟบี พัทยา ซิตี้",
+   "home_team_name_en": "BFB PATTAYA CITY",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-75d2f60b-cb5a-416f-a13d-7edd3a929927.jpg",
+   "away_team": 7193,
+   "away_team_name": "สโมสรฟุตบอลกองเรือรบ",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-208d7ae8-2e4d-4cdc-b357-75fc7890b20d.jpg",
+   "away_team_name_en": "FLEET UNITED",
+   "start_date": "2026-11-07",
+   "start_time": "18:00:00"
   },
   "detail": {
    "id": 7261,
@@ -4195,16 +4195,16 @@
    }
   ],
   "next_match": {
-   "id": 38259,
-   "home_team": 7187,
-   "home_team_name": "ปลวกแดง ยูไนเต็ด",
-   "home_team_name_en": "PLUAKDAENG UNITED",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-98d1056f-34df-4782-ba3f-b7a52f142308.jpg",
-   "away_team": 7184,
-   "away_team_name": "บีเอฟบี พัทยา ซิตี้",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-75d2f60b-cb5a-416f-a13d-7edd3a929927.jpg",
-   "away_team_name_en": "BFB PATTAYA CITY",
-   "start_date": "2026-10-31",
+   "id": 38261,
+   "home_team": 7185,
+   "home_team_name": "เอ็มเอ็นเค เอสซี",
+   "home_team_name_en": "MNK SC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-39efdd0a-c20f-4a50-a7b6-2d461460c231.jpg",
+   "away_team": 7187,
+   "away_team_name": "ปลวกแดง ยูไนเต็ด",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-98d1056f-34df-4782-ba3f-b7a52f142308.jpg",
+   "away_team_name_en": "PLUAKDAENG UNITED",
+   "start_date": "2026-11-08",
    "start_time": "15:30:00"
   },
   "detail": {
@@ -7356,7 +7356,7 @@
    "away_team_name": "เพชรบุรี พีบีอาร์ยู เอฟซี",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260811-095455-3e428ba6-4c18-4b21-8ff3-cbf570c95042.png",
    "away_team_name_en": "PHETCHABURI PBRU FC",
-   "start_date": "2026-11-07",
+   "start_date": "2026-11-08",
    "start_time": "15:30:00"
   },
   "detail": {
@@ -7616,7 +7616,7 @@
    "away_team_name": "เพชรบุรี พีบีอาร์ยู เอฟซี",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260811-095455-3e428ba6-4c18-4b21-8ff3-cbf570c95042.png",
    "away_team_name_en": "PHETCHABURI PBRU FC",
-   "start_date": "2026-11-07",
+   "start_date": "2026-11-08",
    "start_time": "15:30:00"
   },
   "detail": {
