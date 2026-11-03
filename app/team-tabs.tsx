@@ -1,0 +1,42 @@
+"use client";
+/**
+ * One team page, FM style (owner, 3 Nov 2026: "ทีมตรงข้ามก็คือทีม ที่เรากดตรงลีค" — chose one page): a club's
+ * Overview, Fixtures & results, Squad and — for any club but your own — the Opposition report are tabs of the same
+ * page. The first three live on League & Stats › team, the report on its own page; this bar ties them together.
+ */
+import {usePublicFootballContext} from './public-football-context';
+import {useLinkHref} from './app-links';
+import {teamTarget} from '@/application/app-links';
+import {ClubCrest} from './club-crest';
+import {useI18n} from './i18n';
+import './team-tabs.css';
+
+export type TeamTab='overview'|'fixtures'|'squad'|'opposition';
+/** Team page addresses per tab (Overview has no view parameter). */
+export const teamTabTarget=(club:string,tab:TeamTab)=>tab==='opposition'?`/?opponent=${encodeURIComponent(club)}#opposition`:tab==='overview'?teamTarget(club):teamTarget(club).replace('#competitions',`&view=${tab}#competitions`);
+export const TEAM_TAB_LABEL:Record<TeamTab,string>={overview:'Overview',fixtures:'Fixtures & results',squad:'Squad',opposition:'Opposition report'};
+
+function TabLink({club,tab,active}:{club:string;tab:TeamTab;active:boolean}){
+ const {t}=useI18n();
+ const href=useLinkHref(teamTabTarget(club,tab));
+ return <a href={href} aria-current={active?'page':undefined}>{t(TEAM_TAB_LABEL[tab])}</a>;
+}
+/** The team's name and its tabs, shown on the Opposition report page (the team page has its own tab bar). */
+export function TeamTabs({club,active}:{club:string;active:TeamTab}){
+ const {teamName,t}=useI18n();
+ const context=usePublicFootballContext();
+ const own=context?.selection.club?.name??null;
+ const tabs:TeamTab[]=own===club?['overview','fixtures','squad']:['overview','fixtures','squad','opposition'];
+ return <nav className="gm-teamtabs" aria-label={t('Team page')}>
+  <span className="gm-teamtabs-id"><ClubCrest name={club}/><strong>{teamName(club)}</strong></span>
+  {tabs.map(tab=><TabLink key={tab} club={club} tab={tab} active={tab===active}/>)}
+ </nav>;
+}
+/** The Opposition report tab on the team page's own tab bar (any club but your own). */
+export function OppositionTabLink({club}:{club:string}){
+ const {t}=useI18n();
+ const context=usePublicFootballContext();
+ const href=useLinkHref(teamTabTarget(club,'opposition'));
+ if((context?.selection.club?.name??null)===club)return null;
+ return <a className="to-tab-link" href={href}>{t('Opposition report')}</a>;
+}

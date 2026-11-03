@@ -20,6 +20,7 @@ const cupLabel=(id:number)=>tr(competitionShort(competitionById(id)));
 import {ClubCrest} from './club-crest';
 import {TeamLink,SheetPlayerLink,CompetitionLink} from './app-links';
 import {CoachesSideBySide} from './coaches-page';
+import {TeamTabs} from './team-tabs';
 import {TeamPlayers} from './team-players';
 import {PublishedMatchReport} from './published-match-report';
 import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,headCoachOf,countdownLabel,daysUntil} from './opposition-briefing';
@@ -249,7 +250,8 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  },[opponent,panel,route?.matchKey]);
  const renderLineup=useCallback((report:MatchReport,options:{refreshing:boolean;onRefresh?:()=>void})=><OpponentLineup report={report} opponent={opponent??''} {...options}/>,[opponent]);
  const reportFor=(game:CatalogFixture,onlyLineup=false)=>game.eventAvailability==='unavailable'?<div className="or-empty" role="status"><h2>{tr('Match details temporarily unavailable')}</h2><button onClick={catalog.retry} disabled={catalog.status==='loading'}>{tr('Check again')}</button></div>:game.sourceReference?<PublishedMatchReport key={game.fixtureKey} target={{reference:game.sourceReference,home:game.home,away:game.away,minimumRevision:game.reportRevision}} archive={getArchivedReportByReference(game.sourceReference)} onReport={catalog.acceptReport} renderReport={onlyLineup?renderLineup:undefined}/>:<div className="or-empty"><h2>{onlyLineup?tr('Lineup not available yet'):tr('Match report not available yet')}</h2><p>{tr('The recorded result is available in Matches.')}</p></div>;
- return <section className="or-page" data-layout="a5" aria-labelledby="opposition-title" ref={page} style={availableHeight?{height:availableHeight}:undefined}>
+ return <section className="or-page" data-layout="a5" data-team-tabs={opponent?'':undefined} aria-labelledby="opposition-title" ref={page} style={availableHeight?{height:availableHeight}:undefined}>
+  {opponent&&<TeamTabs club={opponent} active="opposition"/>}
   <header className="or-heading"><div><p className="or-eyebrow">{tr('PREPARE FOR THE OPPOSITION')}</p><h1 id="opposition-title">{tr('Opposition Report')}</h1><p className="or-profile-context"><span>{tr('Your club')}: {teamTr(mainClub)}</span><span>{model.mode==='next'?tr('Next opponent'):tr('Exploring')}: {opponent?teamTr(opponent):'—'}</span></p></div><button className="or-refresh" type="button" aria-label="Refresh opposition report" title={tr('Refresh')} disabled={catalog.status==='loading'} onClick={()=>{setAsOf(today());catalog.retry();}}><RefreshCw size={15}/><span>{catalog.status==='loading'?tr('Checking…'):tr('Refresh')}</span></button></header>
   <div className="or-controls"><div className="or-mode" role="group" aria-label="Opponent selection mode"><button type="button" aria-pressed={model.mode==='next'} onClick={()=>change({selectedOpponent:null})}>{tr('Next opponent')}</button><button type="button" aria-pressed={model.mode==='explore'} onClick={()=>change({selectedOpponent:opponent??''})}>{tr('Explore opponent')}</button></div>
    <OpponentPicker value={opponent} options={model.opponentOptions} mainClub={mainClub} upcoming={nextOpponents} onChoose={name=>change({selectedOpponent:name})}/>

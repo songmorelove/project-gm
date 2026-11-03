@@ -1,0 +1,20 @@
+/* One team page (3 Nov 2026): the team's tabs above the Opposition report, styled like the team page's own tabs. */
+.gm-teamtabs{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;border-bottom:1px solid #dce3eb;padding:0 2px;margin:0 0 6px}
+.gm-teamtabs-id{display:inline-flex;align-items:center;gap:8px;margin-right:6px;font-size:16px}
+.gm-teamtabs-id [class*=crest],.gm-teamtabs-id img{width:24px!important;height:26px!important}
+.gm-product-shell .gm-teamtabs a,.gm-teamtabs a{display:inline-flex;align-items:center;min-height:40px;padding:0;border-bottom:3px solid transparent;color:#697d90;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gm-product-shell .gm-teamtabs a:hover,.gm-teamtabs a:hover{color:var(--gm-text,#0F2239)}
+.gm-product-shell .gm-teamtabs a[aria-current=page],.gm-teamtabs a[aria-current=page]{border-color:#a01039;color:#a01039}
+/* The team page's own tab bar: the Opposition report tab is a link to that page. */
+.gm-product-shell .to-tabs a.to-tab-link,.to-tabs a.to-tab-link{border-bottom:3px solid transparent;padding:12px 0;color:#697d90;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gm-product-shell .to-tabs a.to-tab-link:hover{color:#a01039}
+/* Laptop and tablet layout of the Opposition report (opposition-a5.css): the team tabs take the first row. */
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]{grid-template-rows:auto auto auto minmax(0,1fr) auto!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>.gm-teamtabs{grid-column:1/-1!important;grid-row:1!important;margin:0}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>:is(.or-heading,.or-controls,.or-tabs){grid-row:2!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>.or-hero{grid-row:3!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>:is(.or-content,.or-empty){grid-row:4!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>.or-load-note{grid-row:5!important}
+}
+@media (max-width:760px){.gm-teamtabs{gap:4px 16px}.gm-teamtabs-id{flex-basis:100%;padding-top:4px}.gm-product-shell .gm-teamtabs a,.gm-teamtabs a{min-height:36px}}
