@@ -6,12 +6,22 @@
  * meetings with the viewer's own coach, formations, substitutions and the players who followed him. Also the small
  * pieces shown on other pages (team page, opposition report, transfers). Official starting lists only; names in their
  * official (English) spelling; unknown stays "—".
+ *
+ * 4 Nov 2026 (owner: "สถิติกับการค้นหาต้องดีกว่านี้"): a search over coach and club names (Thai or English) with the
+ * coach's club, league and record in each result; League 3 by zone; leader tiles; a table sortable by any column with
+ * a fair ranking minimum; before → after for each change of coach; and on a coach's page splits, the table halves,
+ * the impact of his arrival and every result of the spell at a glance.
  */
-import {useMemo,useState,useSyncExternalStore,type ReactNode} from 'react';
+import {useEffect,useId,useMemo,useRef,useState,useSyncExternalStore,type ReactNode} from 'react';
 import {ArrowRight,ClipboardList,Search} from 'lucide-react';
-import {loadCoachIndex,coachGames,allSpells,coachSpells,currentSpell,careerRows,leagueCoachTable,sharedRank,seasonChanges,headToHead,formationCounts,subHabits,record,coachDisplay,coachInitials,clubSpells,sameClub,type CoachIndexFile,type CoachGame,type Spell,type OneOff,type Record_} from '@/application/coaches';
-import {coachSlug} from '@/application/app-links';
-import {competitionById,competitionShort,leagueOf,seasonData,seasonLoadState} from '@/application/football-store';
+import {loadCoachIndex,coachGames,allSpells,coachSpells,currentSpell,careerRows,leagueCoachTable,sharedRank,seasonChanges,headToHead,formationCounts,subHabits,record,coachDisplay,coachInitials,clubSpells,sameClub,
+ rankMinimum,sortCoachTable,coachLeaders,clubScope,searchCoaches,splits,vsTableHalves,spellImpact,ASCENDING_SORTS,
+ type CoachIndexFile,type CoachGame,type Spell,type OneOff,type Record_,type CoachSort,type CoachTableRow,type CoachLeader,type CoachHit} from '@/application/coaches';
+import {coachSlug,coachTarget,withSeason} from '@/application/app-links';
+import {competitionById,competitionShort,leagueOf,seasonData,seasonLoadState,teamThai} from '@/application/football-store';
+import {zonesOf,zoneOfClub,zoneShort} from '@/application/league-zones';
+import type {PublicDataset} from '@/application/public-dataset';
+import {navigate} from './nav-trail';
 import {usePublicFootballContext} from './public-football-context';
 import {TeamLink,MatchLink,CompetitionLink,PlayerLink,CoachLink,fixtureKeyOf,squadFor,useLinkHref} from './app-links';
 import {ClubCrest} from './club-crest';
@@ -73,45 +83,169 @@ export function CoachesRoute(){
  return <CoachList data={coaches.data} club={club} season={season}/>;
 }
 
-function CoachList({data,club,season}:{data:Coaches;club:string|null;season:string}){
+const readParam=(k:string)=>typeof window==='undefined'?null:new URLSearchParams(window.location.search).get(k);
+/** The list's league and zone live in the address, so Back from a coach's page returns to the same view. */
+function setParams(next:Record<string,string|null>){
+ const u=new URL(window.location.href);
+ for(const [k,v] of Object.entries(next)){if(v===null)u.searchParams.delete(k);else u.searchParams.set(k,v);}
+ if(u.href!==window.location.href)window.history.replaceState(window.history.state,'',u);
+}
+const pct=(r:Record_)=>r.n?`${Math.round(r.w/r.n*100)}%`:'—';
+const perMatch=(goals:number,n:number)=>n?(goals/n).toFixed(2):'—';
+/** A club's place in its table now (League 3: in its zone) and the size of that table, from the official standings. */
+function placeIn(d:PublicDataset|null,club:string):{rank:number;size:number}|null{
+ if(!d)return null;
+ const s=d.standings.find(x=>x.team&&sameClub(x.team,club));
+ if(!s||s.rank===null)return null;
+ return {rank:s.rank,size:d.standings.filter(x=>x.team&&x.group===s.group).length};
+}
+/** "Thai League 3 · Northeast" for a spell's latest league match (or the league and season when not loaded). */
+function useSpellLeague(){
+ const {t,locale}=useI18n();
+ return (s:Spell|null)=>{
+  if(!s)return null;
+  const g=[...s.games].reverse().find(x=>x.kind!=='cup');if(!g)return t('Cups');
+  const d=g.season===seasonData().seasonLabel?competitionById(g.tournament):null;
+  if(!d)return `${t(leagueLabel(g.kind))} ${g.season}`;
+  const zone=zoneOfClub(d,s.club);
+  return t(competitionShort(d))+(zone?` · ${zoneShort(zone,locale)}`:'');
+ };
+}
+
+/** Search over coach names and club names (Thai or English): a list under the box, keyboard and mouse. */
+function CoachSearch({data}:{data:Coaches}){
  const {t,teamName}=useI18n();
+ const context=usePublicFootballContext();
+ const leagueOfSpell=useSpellLeague();
+ const id=useId();
+ const [query,setQuery]=useState('');
+ const [open,setOpen]=useState(false);
+ const [active,setActive]=useState(0);
+ const box=useRef<HTMLDivElement>(null);
+ const newest=useMemo(()=>[...data.file.competitions].map(c=>c.season).sort().pop()??seasonData().seasonLabel,[data]);
+ const hits=useMemo(()=>searchCoaches(data.file.names,data.spells,query,c=>[teamThai(c)],newest),[data,query,newest]);
+ const shown=hits.slice(0,8);
+ const q=query.trim();
+ const hrefOf=(n:string)=>withSeason(context?.href(coachTarget(n))??coachTarget(n));
+ useEffect(()=>{setActive(0)},[query]);
+ const go=(h:CoachHit)=>{setOpen(false);navigate(hrefOf(h.coach));};
+ const onKey=(e:React.KeyboardEvent<HTMLInputElement>)=>{
+  if(e.key==='Escape'){setOpen(false);return;}
+  if(!shown.length)return;
+  if(e.key==='ArrowDown'){e.preventDefault();setOpen(true);setActive(a=>(a+1)%shown.length);}
+  else if(e.key==='ArrowUp'){e.preventDefault();setOpen(true);setActive(a=>(a-1+shown.length)%shown.length);}
+  else if(e.key==='Enter'&&open){e.preventDefault();go(shown[active]);}
+ };
+ const expanded=open&&q.length>=2;
+ return <div className="co-searchbox" ref={box} onBlur={e=>{if(!box.current?.contains(e.relatedTarget as Node|null))setOpen(false)}}>
+  <label className="co-search"><Search size={16} aria-hidden/>
+   <input role="combobox" aria-expanded={expanded} aria-controls={id+'-list'} aria-autocomplete="list" aria-activedescendant={expanded&&shown.length?`${id}-o${active}`:undefined}
+    value={query} onChange={e=>{setQuery(e.target.value);setOpen(true);}} onFocus={()=>setOpen(true)} onKeyDown={onKey}
+    placeholder={t('Coach or club name')} aria-label={t('Find a coach by name or club')}/></label>
+  {expanded&&<div className="co-drop">
+   <p className="co-drop-head" aria-live="polite">{hits.length?t('{n} coaches found',{n:hits.length})+(hits.length>shown.length?` · ${t('first {n} shown',{n:shown.length})}`:''):t('No coach or club with that name in the official starting lists.')}</p>
+   {shown.length>0&&<ul id={id+'-list'} role="listbox" aria-label={t('Coaches found')}>{shown.map((h,i)=>{
+    const s=h.latest,rec=s?record(s.games):null;
+    return <li key={h.coach} id={`${id}-o${i}`} role="option" aria-selected={i===active} onMouseEnter={()=>setActive(i)}>
+     <a href={hrefOf(h.coach)} onClick={()=>setOpen(false)} tabIndex={-1}>
+      <span className="co-drop-av" aria-hidden>{coachInitials(h.coach)}</span>
+      <span className="co-drop-main"><b>{coachDisplay(h.coach)}</b>
+       <small>{s?<><span className="co-club"><ClubCrest name={s.club}/>{teamName(s.club)}</span>{leagueOfSpell(s)&&<> · {leagueOfSpell(s)}</>}</>:'—'}
+        {h.club&&s&&!sameClub(h.club,s.club)&&<> · {t('formerly at {club}',{club:teamName(h.club)})}</>}</small></span>
+      <span className="co-drop-side">{h.current?<em className="co-now">{t('In charge')}</em>:<em className="co-past">{s?t('Former · until {d}',{d:day(s.to,{month:'short',year:'numeric'})}):t('Former')}</em>}
+       {rec&&<small>{t('{n} matches',{n:rec.n})} · {wdl(rec)} · {ppgText(rec)}</small>}</span>
+     </a></li>;})}</ul>}
+  </div>}
+ </div>;
+}
+
+function LeaderTile({label,leader,value,sub,date=false}:{label:string;leader:CoachLeader|null;value:(l:CoachLeader)=>ReactNode;sub:(l:CoachLeader)=>ReactNode;date?:boolean}){
+ const {teamName}=useI18n();
+ return <div className="co-leader" data-date={date||undefined}><small>{label}</small>
+  {leader?<><div className="co-leader-who"><CoachLink name={leader.row.coach} className="co-strong"/><span className="co-club"><ClubCrest name={leader.row.club}/>{teamName(leader.row.club)}</span></div>
+   <strong>{value(leader)}</strong><span>{sub(leader)}</span></>:<strong>—</strong>}
+ </div>;
+}
+function Form({games}:{games:CoachGame[]}){
+ const {t,teamName}=useI18n();
+ return <span className="co-form">{games.map(g=><i key={g.id+(g.home?'h':'a')} className="co-res" data-result={g.result} title={`${day(g.date,{day:'numeric',month:'short'})} · ${g.home?t('Home'):t('Away')} ${teamName(g.opponent)} ${g.gf}–${g.ga}`}>{t(g.result)}</i>)}</span>;
+}
+const SORT_COLS:[CoachSort|null,string,string?][]=[[null,'#','co-n'],[null,'Coach'],[null,'Club'],['position','Table position','co-n'],['since','First match'],['n','P','co-n'],['wdl','W-D-L','co-n'],['winPct','Win %','co-n'],
+ ['gfPm','Scored per match','co-n'],['gaPm','Conceded per match','co-n'],['cleanSheets','Clean sheets','co-n'],[null,'Last 5'],['ppg','Pts per match','co-n']];
+
+function CoachList({data,club,season}:{data:Coaches;club:string|null;season:string}){
+ const {t,teamName,locale}=useI18n();
  const leagues=data.file.competitions.filter(c=>c.season===season&&c.kind!=='cup').sort((a,b)=>a.kind.localeCompare(b.kind));
  const own=club?leagueOf(club)?.tournament??null:null;
- const [pick,setPick]=useState<number|null>(null);
+ const [pick,setPick]=useState<number|null>(()=>{const v=Number(readParam('league'));return leagues.some(l=>l.tournament===v)?v:null});
  const tournament=pick??(leagues.some(l=>l.tournament===own)?own:leagues[0]?.tournament??null);
- const rows=useMemo(()=>tournament===null?[]:leagueCoachTable(data.games,data.spells,tournament),[data,tournament]);
- const changes=useMemo(()=>tournament===null?[]:seasonChanges(data.games,data.spells,tournament),[data,tournament]);
- const [query,setQuery]=useState('');
- const found=useMemo(()=>{const q=query.trim().toUpperCase();if(q.length<2)return [];
-  return data.file.names.filter(n=>n.includes(q)).slice(0,12).map(n=>({name:n,spell:coachSpells(data.spells,n)[0]??null}));},[query,data]);
- const ranked=rows.filter(r=>r.rank!==null),rest=rows.filter(r=>r.rank===null);
+ const dataset=tournament!==null?competitionById(tournament):null;
+ const zones=zonesOf(dataset);
+ const [zonePick,setZonePick]=useState<string|null>(()=>readParam('zone'));
+ const zone=zones.length>1?(zones.find(z=>z.id===zonePick)?.id??zoneOfClub(dataset,club)??zones[0].id):null;
+ const scope=useMemo(()=>zone?clubScope(zones.find(z=>z.id===zone)?.teams):null,[zone,dataset]);// eslint-disable-line react-hooks/exhaustive-deps
+ const min=useMemo(()=>tournament===null?3:rankMinimum(data.games,tournament,scope),[data,tournament,scope]);
+ const rows=useMemo(()=>tournament===null?[]:leagueCoachTable(data.games,data.spells,tournament,min,scope).map(r=>({...r,position:placeIn(dataset,r.club)?.rank??null})),[data,tournament,min,scope,dataset]);
+ const [sort,setSort]=useState<CoachSort>('ppg');
+ const sorted=useMemo(()=>sortCoachTable(rows,sort,min),[rows,sort,min]);
+ const leaders=useMemo(()=>coachLeaders(rows,min),[rows,min]);
+ const changes=useMemo(()=>tournament===null?[]:seasonChanges(data.games,data.spells,tournament,scope),[data,tournament,scope]);
+ const ranked=sorted.filter(r=>r.rank!==null),rest=sorted.filter(r=>r.rank===null);
  const label=(id:number)=>{const d=competitionById(id);return d?t(competitionShort(d)):String(id)};
- const row=(r:typeof rows[number])=><tr key={r.club} aria-current={club&&sameClub(r.club,club)?'true':undefined}>
-  <td className="co-n">{r.rank===null?'—':`${r.rank}${sharedRank(rows,r.rank)?'=':''}`}</td>
+ const scopeName=tournament===null?t('League'):label(tournament)+(zone?` · ${zoneShort(zone,locale)}`:'');
+ const chooseLeague=(id:number)=>{setPick(id);setZonePick(null);setParams({league:String(id),zone:null});};
+ const chooseZone=(z:string)=>{setZonePick(z);setParams({league:tournament!==null?String(tournament):null,zone:z});};
+ const row=(r:CoachTableRow)=><tr key={r.club} aria-current={club&&sameClub(r.club,club)?'true':undefined}>
+  <td className="co-n">{r.rank===null?'—':`${r.rank}${sharedRank(sorted,r.rank)?'=':''}`}</td>
   <td><CoachLink name={r.coach} className="co-strong"/></td>
   <td><span className="co-club"><ClubCrest name={r.club}/><TeamLink name={r.club}>{teamName(r.club)}</TeamLink></span></td>
-  <td className="co-muted">{day(r.since)}</td><td className="co-n">{r.record.n}</td><td className="co-n">{wdl(r.record)}</td><td className="co-n">{r.record.gf}–{r.record.ga}</td><td className="co-n co-strong">{ppgText(r.record)}</td></tr>;
+  <td className="co-n" data-sorted={sort==='position'||undefined}>{r.position??'—'}</td>
+  <td className="co-muted" data-sorted={sort==='since'||undefined}>{day(r.since)}</td>
+  <td className="co-n" data-sorted={sort==='n'||undefined}>{r.record.n}</td>
+  <td className="co-n" data-sorted={sort==='wdl'||undefined}>{wdl(r.record)}</td>
+  <td className="co-n" data-sorted={sort==='winPct'||undefined}>{pct(r.record)}</td>
+  <td className="co-n" data-sorted={sort==='gfPm'||undefined}>{perMatch(r.record.gf,r.record.n)}</td>
+  <td className="co-n" data-sorted={sort==='gaPm'||undefined}>{perMatch(r.record.ga,r.record.n)}</td>
+  <td className="co-n" data-sorted={sort==='cleanSheets'||undefined}>{r.cleanSheets}</td>
+  <td><Form games={r.form}/></td>
+  <td className="co-n co-strong" data-sorted={sort==='ppg'||undefined}>{ppgText(r.record)}</td></tr>;
  return <section className="co-page" aria-labelledby="co-title">
   <header className="co-head"><div><h1 id="co-title">{t('Coaches')}</h1><p>{t('Head coaches by points per league match since they took over')} · {season}</p></div>
-   <label className="co-search"><Search size={16} aria-hidden/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t('Find a coach')} aria-label={t('Find a coach')}/></label></header>
-  {found.length>0&&<ul className="co-found" aria-label={t('Coaches found')}>{found.map(f=><li key={f.name}><CoachLink name={f.name} className="co-strong"/>{f.spell&&<small>{teamName(f.spell.club)} · {day(f.spell.to,{month:'short',year:'numeric'})}</small>}</li>)}</ul>}
-  {query.trim().length>=2&&!found.length&&<p className="co-muted">{t('No coach with that name in the official starting lists.')}</p>}
-  <div className="co-tabs" role="group" aria-label={t('League')}>{leagues.map(l=><button type="button" key={l.tournament} aria-pressed={l.tournament===tournament} onClick={()=>setPick(l.tournament)}>{label(l.tournament)}</button>)}</div>
-  <div className="co-grid">
-   <article className="co-card"><header><h2>{tournament!==null?<CompetitionLink tournament={tournament}>{label(tournament)}</CompetitionLink>:t('League')}</h2><small>{t('League matches only, current spell with the club')}</small></header>
-    <div className="co-scroll"><table className="co-table"><thead><tr><th className="co-n">#</th><th>{t('Coach')}</th><th>{t('Club')}</th><th>{t('First match')}</th><th className="co-n">{t('P')}</th><th className="co-n">{t('W-D-L')}</th><th className="co-n">{t('Goals')}</th><th className="co-n">{t('Pts per match')}</th></tr></thead>
-     <tbody>{ranked.map(row)}{rest.length>0&&<tr className="co-sub"><th colSpan={8}>{t('Fewer than {n} league matches',{n:3})}</th></tr>}{rest.map(row)}</tbody></table></div>
-   </article>
-   <article className="co-card"><header><h2>{t('Changes of coach this season')}</h2><small>{t('Date = first match with the new name on the sheet')}</small></header>
-    {changes.length?<ul className="co-changes">{changes.map(c=><li key={c.club+c.date}><div><span className="co-club"><ClubCrest name={c.club}/><TeamLink name={c.club}>{teamName(c.club)}</TeamLink></span><small>{day(c.date,{day:'numeric',month:'short'})}{c.preseason?` · ${t('close season')}`:''}</small></div>
-     <p>{c.from?<CoachLink name={c.from}/>:'—'} <ArrowRight size={13} aria-hidden/> <CoachLink name={c.to} className="co-strong"/> <small>{t('{n} matches',{n:c.games})}</small></p></li>)}</ul>:<p className="co-muted">{t('No change of coach this season.')}</p>}
-   </article>
-  </div>
+   <CoachSearch data={data}/></header>
+  <nav className="co-scope" aria-label={t('League')}>
+   <div className="co-tabs" role="group" aria-label={t('League')}>{leagues.map(l=><button type="button" key={l.tournament} aria-pressed={l.tournament===tournament} onClick={()=>chooseLeague(l.tournament)}>{label(l.tournament)}</button>)}</div>
+   {zones.length>1&&<div className="co-zones" role="group" aria-label={t('League zone')}>{zones.map(z=><button type="button" key={z.id} aria-pressed={z.id===zone} onClick={()=>chooseZone(z.id)}>{zoneShort(z.id,locale)}<small>{z.teams.length}</small></button>)}</div>}
+  </nav>
+  <section className="co-leaders" aria-label={t('Leaders · {scope}',{scope:scopeName})}>
+   <LeaderTile label={t('Best points per league match')} leader={leaders.ppg} value={l=>l.value.toFixed(2)} sub={l=>`${t('{n} league matches',{n:l.row.record.n})} · ${wdl(l.row.record)}`}/>
+   <LeaderTile label={t('Most goals scored per match')} leader={leaders.scored} value={l=>l.value.toFixed(2)} sub={l=>t('{g} goals in {n} matches',{g:l.row.record.gf,n:l.row.record.n})}/>
+   <LeaderTile label={t('Fewest conceded per match')} leader={leaders.conceded} value={l=>l.value.toFixed(2)} sub={l=>t('{g} conceded in {n} matches',{g:l.row.record.ga,n:l.row.record.n})}/>
+   <LeaderTile date label={t('Longest in charge')} leader={leaders.longest} value={l=>day(l.row.since,{day:'numeric',month:'short',year:'2-digit'})} sub={l=>t('{n} matches, all competitions',{n:l.row.spellGames})}/>
+  </section>
+  <article className="co-card co-table-card"><header><h2>{tournament!==null?<CompetitionLink tournament={tournament}>{scopeName}</CompetitionLink>:scopeName}</h2>
+   <small>{t('League matches only, current spell with the club')} · {t('Ranked from {n} league matches',{n:min})} · {t('Click a column to sort')}</small></header>
+   <div className="co-scroll"><table className="co-table co-sortable"><thead><tr>{SORT_COLS.map(([k,l,cls])=>{const on=k!==null&&sort===k;
+    return <th key={l} className={cls} aria-sort={on?(ASCENDING_SORTS.has(k)?'ascending':'descending'):undefined}>{k===null?(l==='#'?'#':t(l)):<button type="button" aria-pressed={on} onClick={()=>setSort(k)}>{t(l)}{on&&<i aria-hidden>{ASCENDING_SORTS.has(k)?'▲':'▼'}</i>}</button>}</th>;})}</tr></thead>
+    <tbody>{ranked.map(row)}{rest.length>0&&<tr className="co-sub"><th colSpan={SORT_COLS.length}>{t('Fewer than {n} league matches',{n:min})}</th></tr>}{rest.map(row)}</tbody></table></div>
+  </article>
+  <article className="co-card"><header><h2>{t('Changes of coach this season')}{changes.length>0&&<span className="co-count">{changes.length}</span>}</h2><small>{t('Date = first match with the new name on the sheet')} · {t('Points per league match before → after')}</small></header>
+   {changes.length?<ul className="co-changes co-changes-grid">{changes.map(c=>{const up=c.before&&c.after&&c.before.ppg!==null&&c.after.ppg!==null?c.after.ppg-c.before.ppg:null;
+    return <li key={c.club+c.date}><div><span className="co-club"><ClubCrest name={c.club}/><TeamLink name={c.club}>{teamName(c.club)}</TeamLink></span><small>{day(c.date,{day:'numeric',month:'short'})}{c.preseason?` · ${t('close season')}`:''}</small></div>
+     <p>{c.from?<CoachLink name={c.from}/>:'—'} <ArrowRight size={13} aria-hidden/> <CoachLink name={c.to} className="co-strong"/></p>
+     <p className="co-impact"><span>{c.before?<><b>{ppgText(c.before)}</b> <small>{t('{n} matches',{n:c.before.n})}</small></>:<b>—</b>}</span><ArrowRight size={12} aria-hidden/><span>{c.after?<><b>{ppgText(c.after)}</b> <small>{t('{n} matches',{n:c.after.n})}</small></>:<b>—</b>}</span>
+      {up!==null&&<em data-up={up>0.005||undefined} data-down={up<-0.005||undefined}>{up>0?'+':''}{up.toFixed(2)}</em>}</p></li>;})}</ul>
+   :<p className="co-muted">{t('No change of coach this season.')}</p>}
+  </article>
   <p className="co-foot">{t('From the official starting lists: names as printed there. A match whose list names no head coach is not counted; a name on one list between two matches of the same coach is a note, not a change.')}</p>
  </section>;
 }
 
 function Tile({label,value,sub}:{label:string;value:ReactNode;sub?:ReactNode}){return <div className="co-tile"><small>{label}</small><strong>{value}</strong>{sub&&<span>{sub}</span>}</div>;}
+/** "4–0 vs Chiang Mai · 12 Oct" with the score linking to the match report when it is in the loaded season. */
+function BigGame({g}:{g:CoachGame}){
+ const {t,teamName}=useI18n();
+ return <span className="co-big"><span className="co-result"><Res r={g.result}/><Score g={g}/></span> <span>{g.home?t('Home'):t('Away')} <TeamLink name={g.opponent} season={g.season}>{teamName(g.opponent)}</TeamLink></span> <small className="co-muted">{day(g.date,{day:'numeric',month:'short',year:'2-digit'})}</small></span>;
+}
 
 function CoachProfile({name,data,club}:{name:string;data:Coaches;club:string|null}){
  const {t,teamName,personName}=useI18n();
@@ -124,8 +258,22 @@ function CoachProfile({name,data,club}:{name:string;data:Coaches;club:string|nul
  const shown=latest?latest.games:[];
  const rec=record(shown),league=shown.filter(g=>g.kind!=='cup');
  const leagueId=league.length?league[league.length-1].tournament:null;
- const table=current&&leagueId!==null&&league[league.length-1].season===season?leagueCoachTable(data.games,data.spells,leagueId):[];
+ const inSeason=leagueId!==null&&league[league.length-1].season===season;
+ const leagueData=inSeason?competitionById(leagueId!):null;
+ // League 3: ranked among the coaches of his zone (same minimum as the Coaches list).
+ const zone=latest?zoneOfClub(leagueData,latest.club):null;
+ const scope=zone?clubScope(zonesOf(leagueData).find(z=>z.id===zone)?.teams):null;
+ const table=current&&inSeason?leagueCoachTable(data.games,data.spells,leagueId!,rankMinimum(data.games,leagueId!,scope),scope):[];
  const mine=table.find(r=>r.coach===name);
+ const [filter,setFilter]=useState<'all'|'league'|'cups'|'home'|'away'>('all');
+ const [all,setAll]=useState(false);
+ const listed=games.filter(g=>filter==='all'||(filter==='league'?g.kind!=='cup':filter==='cups'?g.kind==='cup':filter==='home'?g.home:!g.home));
+ const split=splits(shown);
+ // Against the top and bottom half of his league table as it stands (this season's league matches only).
+ const halves=inSeason?vsTableHalves(league.filter(g=>g.tournament===leagueId),c=>placeIn(leagueData,c)):null;
+ // A spell that began this season after another coach's (current or already over): both records at the club.
+ const impact=latest?spellImpact(data.spells,latest,season):null;
+ const {locale}=useI18n();
  const shape=formationCounts(shown.filter(g=>g.season===(latest?.games[latest.games.length-1].season??season)));
  const subs=subHabits(shown);
  const ours=club?currentSpell(data.spells,club)?.coach??null:null;
@@ -141,7 +289,7 @@ function CoachProfile({name,data,club}:{name:string;data:Coaches;club:string|nul
    <div className="co-who"><p className="co-kicker"><ClipboardList size={15} aria-hidden/>{t('Head coach')}</p>
     <h1 id="co-name">{coachDisplay(name)}</h1>
     {latest&&<p className="co-line"><span className="co-club"><ClubCrest name={latest.club}/><TeamLink name={latest.club} season={latest.games[latest.games.length-1].season}>{teamName(latest.club)}</TeamLink></span>
-     {leagueName(league[league.length-1])&&<span>{leagueName(league[league.length-1])}{mine?.rank?` · ${t('#{n} of {m} coaches',{n:mine.rank,m:table.filter(r=>r.rank!==null).length})}`:''}</span>}
+     {leagueName(league[league.length-1])&&<span>{leagueName(league[league.length-1])}{zone?` · ${zoneShort(zone,locale)}`:''}{mine?.rank?` · ${t('#{n} of {m} coaches',{n:mine.rank,m:table.filter(r=>r.rank!==null).length})}`:''}</span>}
      <span>{current?t('First match with the club {d}',{d:day(latest.from)}):t('With the club {a} – {b}',{a:day(latest.from,{month:'short',year:'numeric'}),b:day(latest.to,{month:'short',year:'numeric'})})}</span></p>}</div>
    <div className="co-hero-side">{showOpposition&&<a className="co-cta" href={opposition}>{t('Opposition report: {club}',{club:teamName(latest!.club)})}<ArrowRight size={15} aria-hidden/></a>}
     <small>{t('Official starting-list spelling: {name}',{name:(data.file.spellings?.[name]??[name]).join(' / ')})}</small></div>
@@ -149,20 +297,40 @@ function CoachProfile({name,data,club}:{name:string;data:Coaches;club:string|nul
 
   {latest&&<section className="co-tiles" aria-label={t('Current spell')}>
    <Tile label={current?t('Matches with {club}',{club:teamName(latest.club)}):t('Last spell')} value={rec.n} sub={<>{t('All competitions')} · <b data-r="W">{t('W')} {rec.w}</b> · <b data-r="D">{t('D')} {rec.d}</b> · <b data-r="L">{t('L')} {rec.l}</b></>}/>
-   <Tile label={t('Points per league match')} value={ppgText(record(league))} sub={mine?.rank?t('#{n} of {m} coaches in the league',{n:`${mine.rank}${sharedRank(table,mine.rank)?'=':''}`,m:table.filter(r=>r.rank!==null).length}):t('{n} league matches',{n:league.length})}/>
+   <Tile label={t('Points per league match')} value={ppgText(record(league))} sub={mine?.rank?t(zone?'#{n} of {m} coaches in the zone':'#{n} of {m} coaches in the league',{n:`${mine.rank}${sharedRank(table,mine.rank)?'=':''}`,m:table.filter(r=>r.rank!==null).length}):t('{n} league matches',{n:league.length})}/>
    <Tile label={t('Scored – conceded')} value={`${rec.gf}–${rec.ga}`} sub={t('{n} matches',{n:rec.n})}/>
    <Tile label={t('Main formation')} value={shape.list[0]?.[0]??'—'} sub={shape.read?t('{n} of {m} matches with the formation read',{n:shape.list[0][1],m:shape.read}):t('No line-up graphic read')}/>
    <Tile label={t('First substitution (average)')} value={subs.firstAvg!==null?`${Math.round(subs.firstAvg)}′`:'—'} sub={subs.perMatch!==null?t('{n} changes per match',{n:subs.perMatch.toFixed(1)}):t('Events not read')}/>
   </section>}
 
+  {latest&&shown.length>0&&<section className="co-card co-strip" aria-label={t('Every result of the spell')}><header><h2>{current?t('Every match with {club}',{club:teamName(latest.club)}):t('Every match of the last spell')}</h2>
+   <small>{t('Oldest → newest · all competitions')} · {t('underlined = cup')} · <b data-r="W">{t('W')} {rec.w}</b> <b data-r="D">{t('D')} {rec.d}</b> <b data-r="L">{t('L')} {rec.l}</b></small></header>
+   <div className="co-strip-row">{shown.map(g=><MatchLink key={g.id+(g.home?'h':'a')} fixtureKey={g.season===season?fixtureKeyOf(g.id):null} className="co-sq-link"
+    title={`${day(g.date,{day:'numeric',month:'short',year:'2-digit'})} · ${g.kind==='cup'?t('Cup'):t('League')} · ${g.home?t('Home'):t('Away')} ${teamName(g.opponent)} ${g.gf}–${g.ga}`}>
+    <i className="co-sq" data-result={g.result} data-cup={g.kind==='cup'||undefined}><span>{g.gf}–{g.ga}</span></i></MatchLink>)}</div>
+  </section>}
+
   <div className="co-cols">
    <div className="co-col">
     <article className="co-card"><header><h2>{t('Recent matches')}</h2><small>{t('{n} matches on the official lists',{n:games.length})}</small></header>
+     <div className="co-chips" role="group" aria-label={t('Filter matches')}>{(['all','league','cups','home','away'] as const).map(f=><button type="button" key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{t(f==='all'?'All':f==='league'?'League':f==='cups'?'Cups':f==='home'?'Home':'Away')}<small>{games.filter(g=>f==='all'||(f==='league'?g.kind!=='cup':f==='cups'?g.kind==='cup':f==='home'?g.home:!g.home)).length}</small></button>)}</div>
      <div className="co-scroll"><table className="co-table"><thead><tr><th>{t('Date')}</th><th>{t('Competition')}</th><th>{t('Opponent')}</th><th className="co-n">{t('Result')}</th><th>{t('Opponent coach')}</th></tr></thead>
-      <tbody>{games.slice(0,8).map(g=><tr key={g.id+(g.home?'h':'a')} aria-current={club&&sameClub(g.opponent,club)?'true':undefined}><td className="co-muted">{day(g.date,{day:'numeric',month:'short',year:'2-digit'})}</td><td><Comp g={g}/></td>
+      <tbody>{(all?listed:listed.slice(0,8)).map(g=><tr key={g.id+(g.home?'h':'a')} aria-current={club&&sameClub(g.opponent,club)?'true':undefined}><td className="co-muted">{day(g.date,{day:'numeric',month:'short',year:'2-digit'})}</td><td><Comp g={g}/></td>
        <td><small className="co-muted">{g.home?t('Home'):t('Away')}</small> <TeamLink name={g.opponent} season={g.season}>{teamName(g.opponent)}</TeamLink></td>
-       <td className="co-n"><span className="co-result"><Res r={g.result}/><Score g={g}/></span></td><td>{g.opponentCoach?<CoachLink name={g.opponentCoach}/>:<span className="co-muted">—</span>}</td></tr>)}</tbody></table></div>
+       <td className="co-n"><span className="co-result"><Res r={g.result}/><Score g={g}/></span></td><td>{g.opponentCoach?<CoachLink name={g.opponentCoach}/>:<span className="co-muted">—</span>}</td></tr>)}
+       {!listed.length&&<tr><td colSpan={5} className="co-muted">{t('No matches with this filter.')}</td></tr>}</tbody></table></div>
+     {listed.length>8&&<button type="button" className="co-showall" aria-expanded={all} onClick={()=>setAll(a=>!a)}>{all?t('Show fewer'):t('Show all {n} matches',{n:listed.length})}</button>}
     </article>
+    {latest&&shown.length>0&&<article className="co-card"><header><h2>{t('Splits')}</h2><small>{current?t('With {club} · all competitions',{club:teamName(latest.club)}):t('Last spell · all competitions')}</small></header>
+     <div className="co-scroll"><table className="co-table co-splits"><thead><tr><th/><th className="co-n">{t('P')}</th><th className="co-n">{t('W-D-L')}</th><th className="co-n">{t('Win %')}</th><th className="co-n">{t('Scored – conceded')}</th><th className="co-n">{t('Pts per match')}</th></tr></thead>
+      <tbody>{([['Home',split.home],['Away',split.away],['League',split.league],['Cups',split.cups]] as const).map(([l,r])=><tr key={l}><th scope="row">{t(l)}</th><td className="co-n">{r.n||'—'}</td><td className="co-n">{r.n?wdl(r):'—'}</td><td className="co-n">{pct(r)}</td><td className="co-n">{r.n?`${r.gf}–${r.ga}`:'—'}</td><td className="co-n co-strong">{ppgText(r)}</td></tr>)}</tbody></table></div>
+     <dl className="co-facts">
+      <div><dt>{t('Clean sheets')}</dt><dd>{split.cleanSheets}<small> / {rec.n}</small></dd></div>
+      <div><dt>{t('Failed to score')}</dt><dd>{split.failedToScore}<small> / {rec.n}</small></dd></div>
+      <div className="co-facts-wide"><dt>{t('Biggest win')}</dt><dd>{split.biggestWin?<BigGame g={split.biggestWin}/>:'—'}</dd></div>
+      <div className="co-facts-wide"><dt>{t('Heaviest defeat')}</dt><dd>{split.heaviestDefeat?<BigGame g={split.heaviestDefeat}/>:'—'}</dd></div>
+     </dl>
+    </article>}
     <article className="co-card"><header><h2>{t('Career')}</h2><small>{t('Official data from 2025/26')}</small></header>
      <div className="co-scroll"><table className="co-table"><thead><tr><th>{t('Season')}</th><th>{t('Club')}</th><th>{t('Competition')}</th><th>{t('Spell')}</th><th className="co-n">{t('P')}</th><th className="co-n">{t('W-D-L')}</th><th className="co-n">{t('Goals')}</th><th className="co-n">{t('Pts per match')}</th></tr></thead>
       <tbody>{careerRows(data.spells,name).map(r=><tr key={r.season+r.club+r.kind}><td>{r.season}</td><td><span className="co-club"><ClubCrest name={r.club}/><TeamLink name={r.club} season={r.season}>{teamName(r.club)}</TeamLink></span></td><td>{r.league?(()=>{const d=competitionById(r.games[0].tournament);return d&&r.season===season?<CompetitionLink tournament={d.tournament}>{t(competitionShort(d))}</CompetitionLink>:t(leagueLabel(r.kind))})():t('Cups')}</td>
@@ -171,6 +339,16 @@ function CoachProfile({name,data,club}:{name:string;data:Coaches;club:string|nul
     </article>
    </div>
    <div className="co-col co-col-side">
+    {impact&&impact.before&&impact.after&&<article className="co-card"><header><h2>{current?t('Since he arrived'):t('His spell against the one before')}</h2><small>{t('{club} · league matches this season',{club:teamName(latest!.club)})}</small></header>
+     <div className="co-pair co-impact-pair"><div><small>{t('Before · {coach}',{coach:coachDisplay(impact.predecessor)})}</small><strong>{ppgText(impact.before)}</strong><small>{t('pts per match')} · {t('{n} matches',{n:impact.before.n})} · {wdl(impact.before)}</small></div>
+      <div data-up={(impact.after.ppg??0)>(impact.before.ppg??0)+0.005||undefined} data-down={(impact.after.ppg??0)<(impact.before.ppg??0)-0.005||undefined}><small>{t('With {coach}',{coach:coachDisplay(name)})}</small><strong>{ppgText(impact.after)}</strong><small>{t('pts per match')} · {t('{n} matches',{n:impact.after.n})} · {wdl(impact.after)}</small></div></div>
+     <p className="co-muted co-small">{t('Goals per match {a} → {b} scored, {c} → {d} conceded',{a:perMatch(impact.before.gf,impact.before.n),b:perMatch(impact.after.gf,impact.after.n),c:perMatch(impact.before.ga,impact.before.n),d:perMatch(impact.after.ga,impact.after.n)})}</p>
+    </article>}
+    {halves&&halves.top.n+halves.bottom.n>=4&&<article className="co-card"><header><h2>{t('Against the table')}</h2><small>{t('League matches this season · opponents’ position now{zone}',{zone:zone?` (${zoneShort(zone,locale)})`:''})}</small></header>
+     <table className="co-table co-splits"><thead><tr><th/><th className="co-n">{t('P')}</th><th className="co-n">{t('W-D-L')}</th><th className="co-n">{t('Pts per match')}</th></tr></thead>
+      <tbody>{([['Top half',halves.top],['Bottom half',halves.bottom]] as const).map(([l,r])=><tr key={l}><th scope="row">{t(l)}</th><td className="co-n">{r.n||'—'}</td><td className="co-n">{r.n?wdl(r):'—'}</td><td className="co-n co-strong">{ppgText(r)}</td></tr>)}</tbody></table>
+     {halves.unknown>0&&<p className="co-muted co-small">{t('{n} match(es) against a club not in the table now are left out.',{n:halves.unknown})}</p>}
+    </article>}
     {ours&&ours!==name&&<article className="co-card"><header><h2>{t('Against our coach')}</h2><small>{t('vs')} <CoachLink name={ours}/></small></header>
      {meet.length?<><div className="co-pair"><div><strong>{meetRec.w}-{meetRec.d}-{meetRec.l}</strong><small>{t('{name}: W-D-L',{name:coachDisplay(name)})}</small></div><div><strong>{meetRec.gf}–{meetRec.ga}</strong><small>{t('Goals')}</small></div></div>
       <ul className="co-list">{meet.map(g=><li key={g.id}><span><small className="co-muted">{day(g.date)}</small><span><TeamLink name={g.club} season={g.season}>{teamName(g.club)}</TeamLink> – <TeamLink name={g.opponent} season={g.season}>{teamName(g.opponent)}</TeamLink></span></span><span className="co-result"><Res r={g.result}/><Score g={g}/></span></li>)}</ul></>
