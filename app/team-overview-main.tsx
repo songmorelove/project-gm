@@ -6,6 +6,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,ChevronRight} from 'lucide-react';
 import type {PublicDataset,StandingsRow} from '@/application/public-dataset';
 import {tableZones} from '@/application/discipline';
+import {hasZones} from '@/application/league-zones';
 import {competitionById,competitionKind,competitionShort,seasonData} from '@/application/football-store';
 import {getMatchReport} from '@/application/match-report';
 import {MatchLink,PlayerLink} from './app-links';
@@ -62,7 +63,7 @@ export function TeamOverviewMain({name,model,table,league,players,onOpen,onTeam}
  const move=history.length>1?history[history.length-2].rank-history[history.length-1].rank:null;
  return <div className="tom">
   <section className="tom-strip" aria-label={tr('Season statistics')}>
-   <div className="tom-big"><small>{tr('League position')}</small><strong>{row[0]??'—'}<em>/{teams}</em></strong>{move!==null&&move!==0&&<i data-up={move>0||undefined}>{move>0?'▲':'▼'}{Math.abs(move)}</i>}</div>
+   <div className="tom-big"><small>{tr(league&&hasZones(league)?'Zone position':'League position')}</small><strong>{row[0]??'—'}<em>/{teams}</em></strong>{move!==null&&move!==0&&<i data-up={move>0||undefined}>{move>0?'▲':'▼'}{Math.abs(move)}</i>}</div>
    <div className="tom-big"><small>{tr('Points')}</small><strong>{row[9]??'—'}</strong><span>{tr('{n} played',{n:row[2]??0})}</span></div>
    <dl className="tom-nums">
     <div><dt>{tr('W-D-L')}</dt><dd>{row[3]}-{row[4]}-{row[5]}</dd></div>

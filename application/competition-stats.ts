@@ -30,7 +30,9 @@ const finishedOf=(d:PublicDataset)=>d.matches.filter(m=>m.eventStatus!=='CANCELL
 const key=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
 /** Reports for this competition and season, with events read. */
 export function competitionReports(d:PublicDataset,reports:readonly MatchReport[],season:string){
- return reports.filter(r=>r.tournament===d.tournament&&r.season===season&&r.eventsAvailable!==false);
+ // One zone of a zoned league (application/league-zones.ts) keeps only its own clubs' matches.
+ const clubs=d.zone?new Set(d.teams.map(t=>t.name.toUpperCase())):null;
+ return reports.filter(r=>r.tournament===d.tournament&&r.season===season&&r.eventsAvailable!==false&&(!clubs||clubs.has(r.home.toUpperCase())));
 }
 const average=(list:number[])=>list.length?Math.round(list.reduce((a,b)=>a+b,0)/list.length):null;
 

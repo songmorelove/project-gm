@@ -2,6 +2,8 @@
 // viewer's language.
 import {tr} from './i18n';
 const NAMES:Record<string,string>={'ROUND OF 64':'Round of 64','ROUND OF 32':'Round of 32','ROUND OF 16':'Round of 16','QUARTER-FINAL':'Quarter-final','QUARTER FINAL':'Quarter-final','SEMI-FINAL':'Semi-final','SEMI FINAL':'Semi-final','FINAL':'Final',
+ // Thai League 3 national stage (2025/26 data: "SEMI FINAL ROUND", "THIRD PLACE ROUND", "FINAL ROUND").
+ 'SEMI FINAL ROUND':'Semi-final','FINAL ROUND':'Final','THIRD PLACE ROUND':'Third-place match',
  'QUALIFICATION ROUND':'Qualification round','QUALIFIERS 1st ROUND':'Qualifiers, 1st round','QUALIFIERS 2nd ROUND':'Qualifiers, 2nd round','PLAY-OFF ROUND':'Play-off round'};
 export function roundText(round:number|string|null|undefined):string{
  if(round===null||round===undefined)return '';

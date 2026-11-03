@@ -20,7 +20,8 @@ export function withSeason(href:string,season?:string|null):string{
 export const teamTarget=(club:string)=>`/?team=${enc(club)}&from=link#competitions`;
 export const playerTarget=(club:string,rowKey:string)=>`/?team=${enc(club)}&opponentPlayer=${enc(rowKey)}&from=link#competitions`;
 export const matchTarget=(fixtureKey:string)=>`/match-report?match=${enc(fixtureKey)}`;
-export const competitionTarget=(tournament:number)=>`/?competition=${tournament}#competitions`;
+/** League & Stats on a competition; `zone` picks one zone of a league played in zones (Thai League 3). */
+export const competitionTarget=(tournament:number,zone?:string|null)=>`/?competition=${tournament}${zone?`&zone=${enc(zone)}`:''}#competitions`;
 export const coachTarget=(coach:string)=>`/coaches?coach=${enc(coachSlug(coach))}`;
 export const coachesTarget='/coaches';
 

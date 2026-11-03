@@ -74,9 +74,9 @@ export function MatchLink({fixtureKey,className,title,children}:{fixtureKey:stri
  return <a className={cx('gm-link','gm-match-link',className)} href={href} title={title}>{children}</a>;
 }
 
-export function CompetitionLink({tournament,className,children}:{tournament:number|null|undefined;className?:string;children:ReactNode}){
+export function CompetitionLink({tournament,zone,className,children}:{tournament:number|null|undefined;zone?:string|null;className?:string;children:ReactNode}){
  const known=tournament!==null&&tournament!==undefined&&seasonData().competitions.some(d=>d.tournament===tournament);
- const href=useLinkHref(known?competitionTarget(tournament!):'/');
+ const href=useLinkHref(known?competitionTarget(tournament!,zone):'/');
  if(!known)return <span className={className}>{children}</span>;
  return <a className={cx('gm-link','gm-competition-link',className)} href={href}>{children}</a>;
 }

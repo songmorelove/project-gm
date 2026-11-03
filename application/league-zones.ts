@@ -60,7 +60,7 @@ export function zoneDataset(d: PublicDataset, zoneId: string): PublicDataset {
     const squads = Object.fromEntries(Object.entries(d.squads ?? {}).filter(([k]) => ids.has(k)));
     const people = new Set(Object.values(squads).flat().map(p => p.providerPersonId).filter(x => x !== null && x !== undefined));
     return {
-      ...d, teams, squads,
+      ...d, zone: zoneId, teams, squads,
       matches: d.matches.filter(m => zoneMatch(m, zone)),
       standings: d.standings.filter(s => s.group === zoneId),
       topScorers: d.topScorers.filter(s => people.has(s.providerPersonId)),
