@@ -54,3 +54,10 @@
 .tof .tom-results a:has(.tof-sc){height:auto;min-height:36px;padding-top:5px;padding-bottom:5px}
 @media (max-width:760px){.or-teamhero .or-idtools{flex-wrap:wrap;width:100%}.gm-product-shell .or-teamhero .op-picker{flex:1 1 auto;width:auto}}
 @media (max-width:760px){.or-teamhero .or-idrow{flex-wrap:nowrap;align-items:flex-start}.or-teamhero .or-id{flex:1 1 0}.or-teamhero .or-idrow>[class*=crest]{width:36px!important;height:40px!important}.or-teamhero .or-idrow{flex-wrap:wrap}.or-teamhero .or-idtools{flex-basis:100%}}
+/* QC 4 Nov (phone): four team tabs plus the squad glance pushed the page sideways and wrapped the labels; on a phone
+   the tabs scroll in one line and the glance (also on the squad table) is left out of the tab row. */
+@media (max-width:760px){
+ .gm-product-shell .to-tabs{gap:18px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+ .gm-product-shell .to-tabs button,.gm-product-shell .to-tabs a.to-tab-link{white-space:nowrap;flex:none}
+ .gm-product-shell .to-tabs>.sq-glance{display:none!important}
+}

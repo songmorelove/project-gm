@@ -269,6 +269,70 @@ export function searchCoaches(names:readonly string[],spells:readonly Spell[],qu
  }
  return [...hits.values()].sort((a,b)=>b.score-a.score||Number(b.current)-Number(a.current)||(b.latest?.to??'').localeCompare(a.latest?.to??'')||a.coach.localeCompare(b.coach));
 }
+export type CoachSummary={coach:string;current:boolean;latest:Spell;clubs:string[];
+ /** League matches per league level coached ("T1" → 24). */ levels:Record<string,number>;
+ league:Record_;all:Record_;cleanSheets:number;formation:{name:string;n:number;read:number}|null;firstSub:number|null;
+ /** The latest arrival straight after another coach: the club's league points per match before → after (that season). */
+ impact:{club:string;season:string;predecessor:string;before:Record_;after:Record_;delta:number}|null;
+ firstMatch:string;lastMatch:string};
+/**
+ * One line per coach for recruiting (owner, 4 Nov 2026: "ระบบค้นหาโค้ช … user คือผู้จัดการทีมไว้หาโค้ช"): whether he
+ * is in charge of a club now, the league levels he has coached at, his league and overall records, clean sheets, main
+ * formation, average first substitution, and how the club's results moved when he last took over from someone.
+ * Everything from the official starting lists (since 2025/26); `currentSeason` = newest season with data.
+ */
+export function coachSummaries(spells:readonly Spell[],currentSeason:string):CoachSummary[]{
+ const by=new Map<string,Spell[]>();
+ for(const s of spells){const l=by.get(s.coach)??[];l.push(s);by.set(s.coach,l);}
+ const out:CoachSummary[]=[];
+ for(const [coach,list] of by){
+  list.sort((a,b)=>b.to.localeCompare(a.to));
+  const latest=list[0],games=list.flatMap(s=>s.games),league=games.filter(g=>g.kind!=='cup');
+  const levels:Record<string,number>={};for(const g of league)levels[g.kind]=(levels[g.kind]??0)+1;
+  const f=formationCounts(games),subs=subHabits(games);
+  let impact:CoachSummary['impact']=null;
+  for(const sp of list){const im=spellImpact(spells,sp,sp.games[0].season);
+   if(im&&im.before&&im.after&&im.before.ppg!==null&&im.after.ppg!==null){impact={club:sp.club,season:sp.games[0].season,predecessor:im.predecessor,before:im.before,after:im.after,delta:im.after.ppg-im.before.ppg};break;}}
+  out.push({coach,current:latest.games[latest.games.length-1].season===currentSeason&&currentSpell(spells,latest.club)?.coach===coach,latest,
+   clubs:[...new Map(list.map(s=>[up(s.club),s.club])).values()],levels,league:record(league),all:record(games),cleanSheets:games.filter(g=>g.ga===0).length,
+   formation:f.list[0]?{name:f.list[0][0],n:f.list[0][1],read:f.read}:null,firstSub:subs.firstAvg,impact,
+   firstMatch:list[list.length-1].from,lastMatch:latest.to});
+ }
+ return out;
+}
+export type FinderFilters={status:'all'|'available'|'employed';levels:string[];minLeague:number;minPpg:number|null;formation:string|null;
+ attack:boolean;defence:boolean;improved:boolean;text:string};
+export const emptyFinder:FinderFilters={status:'all',levels:[],minLeague:0,minPpg:null,formation:null,attack:false,defence:false,improved:false,text:''};
+/** Thresholds behind the style filters (league matches): "scores a lot" and "tight at the back". */
+export const FINDER_ATTACK=1.5,FINDER_DEFENCE=1.0;
+export type FinderSort='ppg'|'n'|'gf'|'ga'|'impact'|'recent';
+/**
+ * Filters and orders coach summaries. `clubNames` gives a club's other names (Thai) for the text filter. With a
+ * performance order, coaches under `minForRank` league matches go after the rest (a 3-match spell does not top the list).
+ */
+export function findCoaches(list:readonly CoachSummary[],f:FinderFilters,sort:FinderSort,clubNames:(club:string)=>readonly (string|null|undefined)[]=()=>[],minForRank=10):CoachSummary[]{
+ const q=fold(f.text);
+ const perMatch=(x:number,r:Record_)=>r.n?x/r.n:null;
+ const hit=(c:CoachSummary)=>{
+  if(f.status==='available'&&c.current)return false;if(f.status==='employed'&&!c.current)return false;
+  if(f.levels.length&&!f.levels.some(l=>(c.levels[l]??0)>0))return false;
+  if(c.league.n<f.minLeague)return false;
+  if(f.minPpg!==null&&(c.league.ppg===null||c.league.ppg<f.minPpg))return false;
+  if(f.formation&&c.formation?.name!==f.formation)return false;
+  if(f.attack&&!((perMatch(c.league.gf,c.league)??0)>=FINDER_ATTACK))return false;
+  if(f.defence&&!((perMatch(c.league.ga,c.league)??99)<=FINDER_DEFENCE))return false;
+  if(f.improved&&!(c.impact&&c.impact.delta>0))return false;
+  if(q.length>=2&&!(textScore(c.coach,q)||c.clubs.some(cl=>textScore(cl,q)||clubNames(cl).some(n=>n&&textScore(n,q)))))return false;
+  return true;
+ };
+ const value=(c:CoachSummary):number|null=>sort==='ppg'?c.league.ppg:sort==='n'?c.league.n:sort==='gf'?perMatch(c.league.gf,c.league):sort==='ga'?perMatch(c.league.ga,c.league):sort==='impact'?c.impact?.delta??null:Date.parse(c.lastMatch);
+ const asc=sort==='ga';const fair=sort!=='n'&&sort!=='recent'&&sort!=='impact';
+ return list.filter(hit).sort((a,b)=>{
+  if(fair){const ra=a.league.n>=minForRank,rb=b.league.n>=minForRank;if(ra!==rb)return ra?-1:1;}
+  const x=value(a),y=value(b);if(x===null&&y===null)return a.coach.localeCompare(b.coach);if(x===null)return 1;if(y===null)return -1;
+  return (asc?x-y:y-x)||b.league.n-a.league.n||a.coach.localeCompare(b.coach);
+ });
+}
 /** Display spelling: the official capitals in title case ("SANTI CHAIYAPHUAK" → "Santi Chaiyaphuak"). */
 export const coachDisplay=(name:string)=>name.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,c=>c.toUpperCase());
 export const coachInitials=(name:string)=>{const w=name.split(/\s+/).filter(Boolean);return ((w[0]?.[0]??'')+(w.length>1?w[w.length-1][0]:'')).toUpperCase();};

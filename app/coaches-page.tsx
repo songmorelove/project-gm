@@ -13,9 +13,10 @@
  * the impact of his arrival and every result of the spell at a glance.
  */
 import {useEffect,useId,useMemo,useRef,useState,useSyncExternalStore,type ReactNode} from 'react';
-import {ArrowRight,ClipboardList,Search} from 'lucide-react';
+import {ArrowRight,ClipboardList,Search,Star,SlidersHorizontal,X} from 'lucide-react';
 import {loadCoachIndex,coachGames,allSpells,coachSpells,currentSpell,careerRows,leagueCoachTable,sharedRank,seasonChanges,headToHead,formationCounts,subHabits,record,coachDisplay,coachInitials,clubSpells,sameClub,
  rankMinimum,sortCoachTable,coachLeaders,clubScope,searchCoaches,splits,vsTableHalves,spellImpact,ASCENDING_SORTS,
+ coachSummaries,findCoaches,emptyFinder,FINDER_ATTACK,FINDER_DEFENCE,type CoachSummary,type FinderFilters,type FinderSort,
  type CoachIndexFile,type CoachGame,type Spell,type OneOff,type Record_,type CoachSort,type CoachTableRow,type CoachLeader,type CoachHit} from '@/application/coaches';
 import {coachSlug,coachTarget,withSeason} from '@/application/app-links';
 import {competitionById,competitionShort,leagueOf,seasonData,seasonLoadState,teamThai} from '@/application/football-store';
@@ -69,6 +70,7 @@ export function CoachesRoute(){
  const context=usePublicFootballContext();
  const {t}=useI18n();
  const slug=useSyncExternalStore<string|null|undefined>(onAddress,()=>new URLSearchParams(window.location.search).get('coach'),()=>undefined);
+ const view=useSyncExternalStore<string|null>(onAddress,()=>new URLSearchParams(window.location.search).get('view'),()=>null);
  const coaches=useCoaches();
  const season=context?.selection.season??seasonData().seasonLabel;
  const loading=<section className="co-page"><div className="co-state" role="status" aria-busy="true">{t('Loading coaches…')}</div></section>;
@@ -80,7 +82,13 @@ export function CoachesRoute(){
   const name=coaches.data.bySlug.get(slug);
   return name?<CoachProfile key={name} name={name} data={coaches.data} club={club}/>:<section className="co-page"><div className="co-state" role="status"><h1>{t('Coach not found')}</h1><p>{t('No official starting list names this coach.')}</p><a href={context?.href('/coaches')??'/coaches'}>{t('All coaches')}</a></div></section>;
  }
- return <CoachList data={coaches.data} club={club} season={season}/>;
+ return view==='find'?<CoachFinder data={coaches.data} season={season}/>:<CoachList data={coaches.data} club={club} season={season}/>;
+}
+/** The two ways into the coaches: the league tables of coaches, and the search for a coach to hire. */
+function CoachViews({view}:{view:'list'|'find'}){
+ const {t}=useI18n();
+ const list=useLinkHref('/coaches'),find=useLinkHref('/coaches?view=find');
+ return <nav className="co-views" aria-label={t('Coaches')}><a href={list} aria-current={view==='list'?'page':undefined}>{t('Coaches by league')}</a><a href={find} aria-current={view==='find'?'page':undefined}><Search size={14} aria-hidden/>{t('Find a coach to hire')}</a></nav>;
 }
 
 const readParam=(k:string)=>typeof window==='undefined'?null:new URLSearchParams(window.location.search).get(k);
@@ -210,6 +218,7 @@ function CoachList({data,club,season}:{data:Coaches;club:string|null;season:stri
   <td><Form games={r.form}/></td>
   <td className="co-n co-strong" data-sorted={sort==='ppg'||undefined}>{ppgText(r.record)}</td></tr>;
  return <section className="co-page" aria-labelledby="co-title">
+  <CoachViews view="list"/>
   <header className="co-head"><div><h1 id="co-title">{t('Coaches')}</h1><p>{t('Head coaches by points per league match since they took over')} · {season}</p></div>
    <CoachSearch data={data}/></header>
   <nav className="co-scope" aria-label={t('League')}>
@@ -421,4 +430,110 @@ export function CoachMoves({tournament}:{tournament:number}){
   <ul className="co-changes">{changes.slice(0,8).map(c=><li key={c.club+c.date}><div><span className="co-club"><ClubCrest name={c.club}/><TeamLink name={c.club}>{teamName(c.club)}</TeamLink></span><small>{day(c.date,{day:'numeric',month:'short'})}{c.preseason?` · ${t('close season')}`:''}</small></div>
    <p><span className="co-in">{t('In')}</span> <CoachLink name={c.to} className="co-strong"/>{c.from&&<> · <span className="co-out">{t('Out')}</span> <CoachLink name={c.from}/></>}</p></li>)}</ul>
  </article>;
+}
+
+const SHORTLIST_KEY='gm-coach-shortlist';
+/** The coaches a viewer has starred while searching: kept in this browser only (a convenience, not shared). */
+function useShortlist(){
+ const [list,setList]=useState<string[]>([]);
+ useEffect(()=>{try{const v=JSON.parse(localStorage.getItem(SHORTLIST_KEY)??'[]');if(Array.isArray(v))setList(v.filter(x=>typeof x==='string'))}catch{}},[]);
+ const save=(next:string[])=>{setList(next);try{localStorage.setItem(SHORTLIST_KEY,JSON.stringify(next))}catch{}};
+ return {list,toggle:(n:string)=>save(list.includes(n)?list.filter(x=>x!==n):[...list,n]),clear:()=>save([])};
+}
+const FINDER_SORTS:[FinderSort,string][]=[['ppg','Pts per league match'],['n','League matches coached'],['gf','Scored per match'],['ga','Conceded per match'],['impact','Change after taking over'],['recent','Most recent match']];
+const per=(x:number,r:Record_)=>r.n?(x/r.n).toFixed(2):'—';
+const signed=(n:number)=>`${n>0?'+':''}${n.toFixed(2)}`;
+const LEVELS=['T1','T2','T3'];
+const levelShort=(k:string)=>`L${k.slice(1)}`;
+
+/**
+ * Find a coach to hire (owner, 4 Nov 2026: "ระบบค้นหาโค้ช … user คือผู้จัดการทีมไว้หาโค้ช"): every head coach on the
+ * official starting lists since 2025/26, filtered by availability, league level, experience, results and style, ordered
+ * by any measure; a shortlist kept in this browser and a side-by-side comparison of up to four.
+ */
+function CoachFinder({data,season}:{data:Coaches;season:string}){
+ const {t,teamName}=useI18n();
+ const leagueOfSpell=useSpellLeague();
+ const newest=useMemo(()=>[...data.file.competitions].map(c=>c.season).sort().pop()??season,[data,season]);
+ const all=useMemo(()=>coachSummaries(data.spells,newest),[data,newest]);
+ const [f,setF]=useState<FinderFilters>(emptyFinder);
+ const [sort,setSort]=useState<FinderSort>('ppg');
+ const [more,setMore]=useState(25);
+ const [compare,setCompare]=useState(false);
+ const short=useShortlist();
+ const MIN=10;
+ const found=useMemo(()=>findCoaches(all,f,sort,c=>[teamThai(c)],MIN),[all,f,sort]);
+ useEffect(()=>setMore(25),[f,sort]);
+ const set=(p:Partial<FinderFilters>)=>setF(x=>({...x,...p}));
+ const counts={all:all.length,available:all.filter(c=>!c.current).length,employed:all.filter(c=>c.current).length};
+ const formations=useMemo(()=>{const m=new Map<string,number>();for(const c of all)if(c.formation)m.set(c.formation.name,(m.get(c.formation.name)??0)+1);return [...m.entries()].sort((a,b)=>b[1]-a[1])},[all]);
+ const active=(f.status!=='all'?1:0)+(f.levels.length?1:0)+(f.minLeague?1:0)+(f.minPpg!==null?1:0)+(f.formation?1:0)+(f.attack?1:0)+(f.defence?1:0)+(f.improved?1:0)+(f.text.trim().length>=2?1:0);
+ const starred=short.list.map(n=>all.find(c=>c.coach===n)).filter((c):c is CoachSummary=>Boolean(c));
+ const status=(c:CoachSummary)=>c.current?<em className="co-now">{t('In charge')}</em>:<em className="co-free" title={t('No head-coach entry on the latest official lists of Thai League 1–3 and the cups; he may be working elsewhere.')}>{t('Not at a league club now')}</em>;
+ const levels=(c:CoachSummary)=><span className="cf-levels">{LEVELS.filter(l=>c.levels[l]).map(l=><b key={l} title={t('{n} league matches',{n:c.levels[l]})}>{levelShort(l)}<small>{c.levels[l]}</small></b>)}{!LEVELS.some(l=>c.levels[l])&&<span className="co-muted">{t('Cups only')}</span>}</span>;
+ const impact=(c:CoachSummary)=>c.impact?<span className="cf-impact" data-up={c.impact.delta>0.005||undefined} data-down={c.impact.delta<-0.005||undefined} title={t('{club} {season}: {a} → {b} points per league match after taking over from {coach}',{club:teamName(c.impact.club),season:c.impact.season,a:ppgText(c.impact.before),b:ppgText(c.impact.after),coach:coachDisplay(c.impact.predecessor)})}>{signed(c.impact.delta)}</span>:<span className="co-muted">—</span>;
+ const shown=found.slice(0,more);
+ return <section className="co-page cf" aria-labelledby="cf-title">
+  <CoachViews view="find"/>
+  <header className="co-head"><div><h1 id="cf-title">{t('Find a coach to hire')}</h1><p>{t('Every head coach on the official starting lists since 2025/26 · filter, compare, shortlist')}</p></div></header>
+  <div className="cf-layout">
+   <details className="co-card cf-filters" open>
+    <summary><SlidersHorizontal size={15} aria-hidden/>{t('Filters')}{active>0&&<span className="co-count">{active}</span>}</summary>
+    <label className="cf-field cf-text"><span>{t('Coach or club name')}</span><span className="co-search"><Search size={15} aria-hidden/><input value={f.text} onChange={e=>set({text:e.target.value})} placeholder={t('e.g. Udon, โปลิศ, Santi')}/></span></label>
+    <fieldset className="cf-field"><legend>{t('Status')}</legend><div className="cf-seg">{(['all','available','employed'] as const).map(k=><button key={k} type="button" aria-pressed={f.status===k} onClick={()=>set({status:k})}>{t(k==='all'?'All':k==='available'?'Not at a league club now':'In charge')}<small>{counts[k]}</small></button>)}</div></fieldset>
+    <fieldset className="cf-field"><legend>{t('Has coached in')}</legend><div className="cf-seg">{LEVELS.map(l=><button key={l} type="button" aria-pressed={f.levels.includes(l)} onClick={()=>set({levels:f.levels.includes(l)?f.levels.filter(x=>x!==l):[...f.levels,l]})}>{t(`Thai League ${l.slice(1)}`)}</button>)}</div></fieldset>
+    <label className="cf-field"><span>{t('League matches coached, at least')}</span><select value={f.minLeague} onChange={e=>set({minLeague:Number(e.target.value)})}>{[0,10,20,30,40].map(n=><option key={n} value={n}>{n?t('{n} matches',{n}):t('Any')}</option>)}</select></label>
+    <label className="cf-field"><span>{t('Points per league match, at least')}</span><select value={f.minPpg??''} onChange={e=>set({minPpg:e.target.value===''?null:Number(e.target.value)})}><option value="">{t('Any')}</option>{[1,1.3,1.5,1.8,2].map(n=><option key={n} value={n}>{n.toFixed(1)}</option>)}</select></label>
+    <label className="cf-field"><span>{t('Main formation')}</span><select value={f.formation??''} onChange={e=>set({formation:e.target.value||null})}><option value="">{t('Any')}</option>{formations.map(([name,n])=><option key={name} value={name}>{name} ({n})</option>)}</select></label>
+    <fieldset className="cf-field"><legend>{t('Style and results')}</legend>
+     <label className="cf-check"><input type="checkbox" checked={f.attack} onChange={e=>set({attack:e.target.checked})}/>{t('Teams score {n}+ per league match',{n:FINDER_ATTACK.toFixed(1)})}</label>
+     <label className="cf-check"><input type="checkbox" checked={f.defence} onChange={e=>set({defence:e.target.checked})}/>{t('Teams concede {n} or fewer per league match',{n:FINDER_DEFENCE.toFixed(1)})}</label>
+     <label className="cf-check"><input type="checkbox" checked={f.improved} onChange={e=>set({improved:e.target.checked})}/>{t('Results improved when he took over')}</label>
+    </fieldset>
+    {active>0&&<button type="button" className="cf-reset" onClick={()=>setF(emptyFinder)}><X size={14} aria-hidden/>{t('Clear filters')}</button>}
+   </details>
+   <div className="cf-main">
+    {starred.length>0&&<article className="co-card cf-short"><header><h2><Star size={15} aria-hidden/>{t('Shortlist')}<span className="co-count">{starred.length}</span></h2>
+     <div className="cf-short-tools">{starred.length>=2&&<button type="button" aria-pressed={compare} onClick={()=>setCompare(c=>!c)}>{compare?t('Hide comparison'):t('Compare side by side')}</button>}<button type="button" onClick={()=>{short.clear();setCompare(false)}}>{t('Clear')}</button></div></header>
+     {!compare&&<ul className="cf-short-list">{starred.map(c=><li key={c.coach}><CoachLink name={c.coach} className="co-strong"/><small>{teamName(c.latest.club)}</small><button type="button" aria-label={t('Remove {name} from the shortlist',{name:coachDisplay(c.coach)})} onClick={()=>short.toggle(c.coach)}><X size={13}/></button></li>)}</ul>}
+     {compare&&<CoachCompare list={starred.slice(0,4)} status={status} levels={levels} impact={impact}/>}
+     {compare&&starred.length>4&&<p className="co-muted">{t('The first four of the shortlist are compared.')}</p>}
+    </article>}
+    <article className="co-card cf-results"><header><h2>{t('{n} coaches found',{n:found.length})}</h2>
+     <label className="cf-sort"><span>{t('Order by')}</span><select value={sort} onChange={e=>setSort(e.target.value as FinderSort)}>{FINDER_SORTS.map(([k,l])=><option key={k} value={k}>{t(l)}</option>)}</select></label>
+     <small>{sort==='ppg'||sort==='gf'||sort==='ga'?t('Coaches with fewer than {n} league matches are listed after the others',{n:MIN}):t('League matches only unless marked')}</small></header>
+     {found.length?<div className="co-scroll"><table className="co-table cf-table"><thead><tr><th aria-label={t('Shortlist')}/><th>{t('Coach')}</th><th>{t('Latest club')}</th><th>{t('Leagues coached')}</th><th className="co-n">{t('League matches')}</th><th className="co-n">{t('W-D-L')}</th><th className="co-n">{t('Pts per match')}</th><th className="co-n">{t('Scored per match')}</th><th className="co-n">{t('Conceded per match')}</th><th>{t('Main formation')}</th><th className="co-n">{t('First substitution')}</th><th className="co-n" title={t('Points per league match at his latest club after he took over, against his predecessor that season')}>{t('After taking over')}</th></tr></thead>
+      <tbody>{shown.map(c=>{const on=short.list.includes(c.coach);return <tr key={c.coach} data-few={c.league.n<MIN||undefined}>
+       <td><button type="button" className="cf-star" aria-pressed={on} aria-label={on?t('Remove {name} from the shortlist',{name:coachDisplay(c.coach)}):t('Add {name} to the shortlist',{name:coachDisplay(c.coach)})} onClick={()=>short.toggle(c.coach)}><Star size={15}/></button></td>
+       <td><div className="cf-who"><CoachLink name={c.coach} className="co-strong"/>{status(c)}</div></td>
+       <td><span className="co-club"><ClubCrest name={c.latest.club}/><TeamLink name={c.latest.club} season={c.latest.games[c.latest.games.length-1].season}>{teamName(c.latest.club)}</TeamLink></span><small className="cf-sub">{leagueOfSpell(c.latest)}{c.current?'':` · ${t('until {d}',{d:day(c.latest.to,{month:'short',year:'numeric'})})}`}</small></td>
+       <td>{levels(c)}</td>
+       <td className="co-n">{c.league.n}</td><td className="co-n">{wdl(c.league)}</td><td className="co-n co-strong" data-sorted={sort==='ppg'||undefined}>{ppgText(c.league)}</td>
+       <td className="co-n" data-sorted={sort==='gf'||undefined}>{per(c.league.gf,c.league)}</td><td className="co-n" data-sorted={sort==='ga'||undefined}>{per(c.league.ga,c.league)}</td>
+       <td>{c.formation?<span title={t('{n} of {m} matches with the formation read',{n:c.formation.n,m:c.formation.read})}>{c.formation.name}</span>:<span className="co-muted">—</span>}</td>
+       <td className="co-n">{c.firstSub!==null?`${Math.round(c.firstSub)}′`:'—'}</td>
+       <td className="co-n" data-sorted={sort==='impact'||undefined}>{impact(c)}</td></tr>})}</tbody></table></div>
+      :<p className="co-muted">{t('No coach matches these filters.')}</p>}
+     {found.length>more&&<button type="button" className="cf-more" onClick={()=>setMore(m=>m+25)}>{t('Show {n} more',{n:Math.min(25,found.length-more)})}</button>}
+    </article>
+   </div>
+  </div>
+  <p className="co-foot">{t('From the official starting lists since 2025/26: names as printed there. "Not at a league club now" means no head-coach entry on the latest lists of Thai League 1–3 and the cups — he may be working elsewhere. Formations are read from the official highlight line-up graphics where available.')}</p>
+ </section>;
+}
+/** Up to four shortlisted coaches side by side; the best figure in each row is marked. */
+function CoachCompare({list,status,levels,impact}:{list:CoachSummary[];status:(c:CoachSummary)=>ReactNode;levels:(c:CoachSummary)=>ReactNode;impact:(c:CoachSummary)=>ReactNode}){
+ const {t,teamName}=useI18n();
+ const best=(f:(c:CoachSummary)=>number|null,low=false)=>{const v=list.map(f).filter((x):x is number=>x!==null);return v.length?(low?Math.min(...v):Math.max(...v)):null};
+ const mark=(v:number|null,b:number|null)=>v!==null&&b!==null&&Math.abs(v-b)<1e-9&&list.length>1||undefined;
+ const ppg=best(c=>c.league.ppg),gf=best(c=>c.league.n?c.league.gf/c.league.n:null),ga=best(c=>c.league.n?c.league.ga/c.league.n:null,true),n=best(c=>c.league.n),cs=best(c=>c.all.n?c.cleanSheets/c.all.n:null),im=best(c=>c.impact?.delta??null);
+ const rows:[string,(c:CoachSummary)=>ReactNode,((c:CoachSummary)=>boolean|undefined)?][]=[
+  ['Status',status],['Latest club',c=><span className="co-club"><ClubCrest name={c.latest.club}/>{teamName(c.latest.club)}</span>],['Leagues coached',levels],
+  ['League matches',c=>c.league.n,c=>mark(c.league.n,n)],['W-D-L',c=>wdl(c.league)],['Pts per league match',c=>ppgText(c.league),c=>mark(c.league.ppg,ppg)],
+  ['Scored per match',c=>per(c.league.gf,c.league),c=>mark(c.league.n?c.league.gf/c.league.n:null,gf)],['Conceded per match',c=>per(c.league.ga,c.league),c=>mark(c.league.n?c.league.ga/c.league.n:null,ga)],
+  ['Clean sheets',c=>`${c.cleanSheets} / ${c.all.n}`,c=>mark(c.all.n?c.cleanSheets/c.all.n:null,cs)],['Main formation',c=>c.formation?.name??'—'],
+  ['First substitution',c=>c.firstSub!==null?`${Math.round(c.firstSub)}′`:'—'],['After taking over',impact,c=>mark(c.impact?.delta??null,im)],
+  ['On the lists',c=>`${day(c.firstMatch,{month:'short',year:'2-digit'})} – ${day(c.lastMatch,{month:'short',year:'2-digit'})}`]];
+ return <div className="co-scroll"><table className="co-table cf-compare"><thead><tr><th/>{list.map(c=><th key={c.coach}><CoachLink name={c.coach} className="co-strong"/></th>)}</tr></thead>
+  <tbody>{rows.map(([label,cell,isBest])=><tr key={label}><th scope="row">{t(label)}</th>{list.map(c=><td key={c.coach} data-best={isBest?.(c)}>{cell(c)}</td>)}</tr>)}</tbody></table></div>;
 }

@@ -117,6 +117,27 @@ test('coach search: names by any word, clubs by any of their names, current coac
  assert.deepEqual(find('b'),[],'one letter is not enough');
 });
 
+test('coach finder: availability, levels, experience, style and impact, a fair order',()=>{
+ const games=C.coachGames(build()),{spells}=C.allSpells(games);
+ const all=C.coachSummaries(spells,'2026/27');
+ const by=n=>all.find(c=>c.coach===n);
+ assert.deepEqual([by('COACH ONE').current,by('COACH ONE').league.n,by('COACH ONE').levels.T2,by('COACH ONE').league.ppg],[true,4,4,2.5],'the one-off match under another name is not his');
+ assert.equal(by('COACH TWO').current,false);
+ assert.deepEqual([by('ANOTHER').impact.predecessor,by('ANOTHER').impact.delta],['COACH THREE',-1]);
+ assert.equal(by('NEW BOSS').impact,null,'the predecessor had no league match that season');
+ const find=(f,sort='ppg')=>C.findCoaches(all,{...C.emptyFinder,...f},sort,c=>c==='B FC'?['บี เอฟซี']:[],3).map(c=>c.coach);
+ assert.deepEqual(find({}),['COACH ONE','NEW BOSS','COACH THREE','COACH TWO','ANOTHER'],'fewer than 3 league matches go after the rest');
+ assert.deepEqual(find({status:'available'}),['COACH THREE','COACH TWO']);
+ assert.deepEqual(find({status:'employed'}),['COACH ONE','NEW BOSS','ANOTHER']);
+ assert.deepEqual(find({minLeague:3}),['COACH ONE','NEW BOSS','COACH THREE']);
+ assert.deepEqual(find({text:'บี'}),['NEW BOSS','COACH TWO'],'a club in Thai finds every coach it had');
+ assert.deepEqual(find({attack:true}),['COACH ONE']);
+ assert.deepEqual(find({improved:true}),[]);
+ assert.deepEqual(find({levels:['T1']}),[]);
+ assert.deepEqual(find({},'ga'),['COACH ONE','NEW BOSS','COACH THREE','COACH TWO','ANOTHER'],'fewest conceded first');
+ assert.deepEqual(find({minPpg:1.3}),['COACH ONE','NEW BOSS']);
+});
+
 test('players who followed a coach: appeared under him at two clubs, matched by shirt number and name',()=>{
  const f=build();
  // Somchai played for C FC under Coach Three? No line-up in 2025/26 here, so nobody followed anyone.
