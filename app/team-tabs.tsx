@@ -4,6 +4,7 @@
  * Overview, Fixtures & results, Squad and — for any club but your own — the Opposition report are tabs of the same
  * page. The first three live on League & Stats › team, the report on its own page; this bar ties them together.
  */
+import type {ReactNode} from 'react';
 import {usePublicFootballContext} from './public-football-context';
 import {useLinkHref} from './app-links';
 import {teamTarget} from '@/application/app-links';
@@ -21,14 +22,19 @@ function TabLink({club,tab,active}:{club:string;tab:TeamTab;active:boolean}){
  const href=useLinkHref(teamTabTarget(club,tab));
  return <a href={href} aria-current={active?'page':undefined}>{t(TEAM_TAB_LABEL[tab])}</a>;
 }
-/** The team's name and its tabs, shown on the Opposition report page (the team page has its own tab bar). */
-export function TeamTabs({club,active}:{club:string;active:TeamTab}){
+/** A link to one tab of a team's page (e.g. "Explore their players" → Squad). */
+export function TeamTabLink({club,tab,className,children}:{club:string;tab:TeamTab;className?:string;children:ReactNode}){
+ const href=useLinkHref(teamTabTarget(club,tab));
+ return <a className={className} href={href}>{children}</a>;
+}
+/** The team's tabs on the Opposition report page (the team page has its own tab bar); `bare`: without the name. */
+export function TeamTabs({club,active,bare=false}:{club:string;active:TeamTab;bare?:boolean}){
  const {teamName,t}=useI18n();
  const context=usePublicFootballContext();
  const own=context?.selection.club?.name??null;
  const tabs:TeamTab[]=own===club?['overview','fixtures','squad']:['overview','fixtures','squad','opposition'];
  return <nav className="gm-teamtabs" aria-label={t('Team page')}>
-  <span className="gm-teamtabs-id"><ClubCrest name={club}/><strong>{teamName(club)}</strong></span>
+  {!bare&&<span className="gm-teamtabs-id"><ClubCrest name={club}/><strong>{teamName(club)}</strong></span>}
   {tabs.map(tab=><TabLink key={tab} club={club} tab={tab} active={tab===active}/>)}
  </nav>;
 }

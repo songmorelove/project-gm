@@ -11,7 +11,7 @@ import {TeamPlayers} from './team-players';
 import {TeamOverviewMain,TeamFixturesView} from './team-overview-main';
 import {Glance} from './public-squad';
 import {useFitCount} from './use-shrink-rows';
-import {goBack} from './nav-trail';
+import {goBack,useCanGoBack} from './nav-trail';
 import {CompetitionLink} from './app-links';
 import {CoachLine} from './coaches-page';
 import {OppositionTabLink} from './team-tabs';
@@ -78,7 +78,9 @@ export function TeamOverview({name,onBack,backLabel='League & Stats',onTeam,rend
   setMatch(m);
  }
  useEffect(()=>{title.current?.focus()},[]);
- const back=<button className="to-back" onClick={onBack}><ArrowLeft size={16}/>{tr(backLabel)}</button>;
+ // Opened from a link: the top bar's Back does the same, so the page's own plain "Back" is left out (4 Nov walkthrough).
+ const canGoBack=useCanGoBack();
+ const back=backLabel==='Back'&&canGoBack?null:<button className="to-back" onClick={onBack}><ArrowLeft size={16}/>{tr(backLabel)}</button>;
  if(!model)return <section className="to-page">{back}<h1 ref={title} tabIndex={-1}>Team not found</h1></section>;
  const next=model.upcoming[0];
  function rows(list:TeamMatch[]){return list.length?list.map(m=>{
