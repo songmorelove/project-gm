@@ -7,7 +7,8 @@
  */
 import {useMemo,type ReactNode} from 'react';
 import {usePublicFootballContext} from './public-football-context';
-import {withSeason,teamTarget,playerTarget,matchTarget,competitionTarget,squadRowFor} from '@/application/app-links';
+import {withSeason,teamTarget,playerTarget,matchTarget,competitionTarget,coachTarget,squadRowFor} from '@/application/app-links';
+import {coachDisplay} from '@/application/coaches';
 import {getTeamPlayers,type TeamPlayer} from '@/application/team-players';
 import {dataVersion,seasonData,teamsByName} from '@/application/football-store';
 import {publicClubs,publicSeasons} from '@/application/public-football-context';
@@ -78,4 +79,10 @@ export function CompetitionLink({tournament,className,children}:{tournament:numb
  const href=useLinkHref(known?competitionTarget(tournament!):'/');
  if(!known)return <span className={className}>{children}</span>;
  return <a className={cx('gm-link','gm-competition-link',className)} href={href}>{children}</a>;
+}
+
+/** A head coach's page (names as printed on the official starting lists). */
+export function CoachLink({name,className,children}:{name:string;className?:string;children?:ReactNode}){
+ const href=useLinkHref(coachTarget(name));
+ return <a className={cx('gm-link','gm-coach-link',className)} href={href}>{children??coachDisplay(name)}</a>;
 }

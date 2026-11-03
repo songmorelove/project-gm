@@ -4,6 +4,7 @@
 // (scripts/tl-sync/transfers.mjs): same club = stayed (hidden unless asked), another club = shown and marked as ours,
 // nothing found = "not in Thai League records" (or "from abroad" for an Import).
 import {TeamLink,SheetPlayerLink} from './app-links';
+import {CoachMoves} from './coaches-page';
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowDownLeft,ArrowUpRight,Search,X} from 'lucide-react';
 import {clubNames,competitionById,competitionShort,seasonLoadState} from '@/application/football-store';
@@ -109,6 +110,7 @@ export function TransfersPage(){
      <div><dt>{tr('Re-registered (same club)')}</dt><dd>{sum.stayed}</dd></div>
      <p>{tr('“No Club” in the official list: most are players registered again at the same club (hidden here); for the rest we show last season’s club from official records, marked *.')}</p>
     </dl>
+    {!selected&&L&&<CoachMoves tournament={L.tournament}/>}
     {selected?<div className="tr-pair">
      <article className="tr-card"><header><h2><ArrowDownLeft size={15}/>{tr('Arrivals')} · {teamName(selected)}</h2><small>{tr('{n} players',{n:selected.in.filter(isMove).filter(hit).length})}</small></header>
       <div className="tr-scroll"><table className="tr-table"><thead><tr><th>#</th><th>{tr('Player')}</th><th>{tr('Pos.')}</th><th>{tr('Age')}</th><th>{tr('From')}</th><th>{tr('Type')}</th><th>{tr('Registered')}</th></tr></thead>

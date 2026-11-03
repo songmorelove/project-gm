@@ -19,6 +19,7 @@ const competitionKind=(d:ReturnType<typeof competitionById>)=>d?kindOfDataset(d)
 const cupLabel=(id:number)=>tr(competitionShort(competitionById(id)));
 import {ClubCrest} from './club-crest';
 import {TeamLink,SheetPlayerLink,CompetitionLink} from './app-links';
+import {CoachesSideBySide} from './coaches-page';
 import {TeamPlayers} from './team-players';
 import {PublishedMatchReport} from './published-match-report';
 import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,headCoachOf,countdownLabel,daysUntil} from './opposition-briefing';
@@ -272,7 +273,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
      </article>
      <article className="or-card or-side-card"><header><h2>{tr('Side by side')}</h2><span>{tr('League this season')}</span></header>
       <TaleOfTheTape mainClub={mainClub} opponent={opponent}/>
-      {(()=>{const c=headCoachOf(opponent);return c?<p className="or-coach">{tr('Head coach')}: <b>{c.name}</b></p>:null})()}
+      <CoachesSideBySide opponent={opponent} mainClub={mainClub} fallback={(()=>{const c=headCoachOf(opponent);return c?<p className="or-coach">{tr('Head coach')}: <b>{c.name}</b></p>:null})()}/>
       {subsLine&&<button type="button" className="or-subs-line" onClick={()=>change({panel:'subs'})}>{subsLine} <ArrowRight size={12}/></button>}
       <CardWatch club={opponent} season={season} tournament={fixture?.tournament??null}/>
       <div className="or-side-links"><button className="or-link" type="button" onClick={()=>{setLineupSelection(null);change({panel:'lineups'});}}>{tr('View latest lineup')} <ArrowRight size={14}/></button><button className="or-link" type="button" onClick={()=>change({panel:'players'})}>{tr('Explore their players')}{players&&<small> · {players.length}</small>} <ArrowRight size={14}/></button></div>

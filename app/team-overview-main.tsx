@@ -8,6 +8,7 @@ import type {PublicDataset,StandingsRow} from '@/application/public-dataset';
 import {tableZones} from '@/application/discipline';
 import {competitionById,competitionKind,competitionShort} from '@/application/football-store';
 import {MatchLink,PlayerLink} from './app-links';
+import {ClubCoaches} from './coaches-page';
 import {positionHistory,type PositionPoint} from '@/application/position-history';
 import {teamScore,matchKey,type TeamMatch} from '@/application/team-overview';
 import type {TeamPlayer} from '@/application/team-players';
@@ -93,6 +94,7 @@ export function TeamOverviewMain({name,model,table,league,players,onOpen,onTeam}
     <article className="to-panel tom-card tom-scorers"><header><h2>{tr('Top scorers')}</h2><small>{tr('This competition')}</small></header>
      {scorers.length?<ol>{scorers.map(p=><li key={p.rowKey}><b>{p.shirtNumber??''}</b><span><PlayerLink club={name} player={p}>{callName(personTr(p.name,p.nameTh))}</PlayerLink><small>{p.position}</small></span><strong>{p.stats.goals}</strong></li>)}</ol>:<p className="to-empty">{tr('No goals yet.')}</p>}
     </article>
+    <ClubCoaches club={name}/>
    </div>
   </div>
  </div>;

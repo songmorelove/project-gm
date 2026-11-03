@@ -13,6 +13,7 @@ import {Glance} from './public-squad';
 import {useFitCount} from './use-shrink-rows';
 import {goBack} from './nav-trail';
 import {CompetitionLink} from './app-links';
+import {CoachLine} from './coaches-page';
 import {roundText} from './round-label';
 import {fixtureDateLabel as date,fixtureStatusLabel,isFixtureUpcoming,bangkokToday} from '../application/matchday-fixture-state.mjs';
 const show=(v:string|number|null|undefined)=>v===null||v===undefined?'—':v;
@@ -89,7 +90,7 @@ export function TeamOverview({name,onBack,backLabel='League & Stats',onTeam,rend
  }):<p className="to-empty">{tr('No matches available.')}</p>}
  const list=filter==='Results'?model.results:filter==='Upcoming'?model.fixtures.filter(isFixtureUpcoming):filter==='Other statuses'?model.fixtures.filter(m=>!isResult(m)&&!isFixtureUpcoming(m)):model.fixtures;
  return <section className="to-page" ref={page} aria-label={tr('Team overview')}>
-  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?<CompetitionLink tournament={league.tournament}>{tr(competitionShort(league))}</CompetitionLink>:'—'}{group?.group&&standingsGroups(league!).length>1?` · ${tr(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:''} · {seasonData().seasonLabel}</p></div>
+  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?<CompetitionLink tournament={league.tournament}>{tr(competitionShort(league))}</CompetitionLink>:'—'}{group?.group&&standingsGroups(league!).length>1?` · ${tr(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:''} · {seasonData().seasonLabel}<CoachLine club={name}/></p></div>
    <select aria-label={tr('Select team')} value={name} onChange={e=>onTeam(e.target.value)}>{table.map(r=><option key={r[1]} value={r[1]}>{teamTr(r[1])}</option>)}</select>
   </header>
   <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}{tab==='Squad'&&players&&!match&&<Glance players={players}/>}</nav>

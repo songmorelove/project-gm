@@ -19,7 +19,7 @@ import {MatchFormation} from './match-formation';
 import {SituationChip,FINAL,FLANK,BODY,goalKey,useYouTube} from './goal-videos';
 import {tr,teamTr,personTr,callName} from './i18n';
 import './match-report-page.css';
-import {TeamLink,SheetPlayerLink,CompetitionLink} from './app-links';
+import {TeamLink,SheetPlayerLink,CompetitionLink,CoachLink} from './app-links';
 import {useCanGoBack} from './nav-trail';
 
 type Side='home'|'away';
@@ -135,7 +135,7 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
    <section className="ms-score" data-result={ownResult??undefined}>
     {(['home','away'] as const).map(s=><div key={s} className={'ms-team '+s} data-won={A.winner===s||undefined}>
      <TeamLink name={r[s]} className="gm-link-block" tabIndex={-1} ariaHidden><ClubCrest name={r[s]}/></TeamLink><div><h2><TeamLink name={r[s]}>{teamTr(r[s])}</TeamLink></h2>
-      <small>{coaches?.[s]?`${tr('Head coach')} ${titleCase(coaches[s]!)}`:''}</small>{context.rank?.[s]?.rank?<small className="ms-rank">{tr('Now #{n} · {p} pts',{n:context.rank[s]!.rank!,p:context.rank[s]!.points??'—'})}</small>:null}
+      <small>{coaches?.[s]?<>{tr('Head coach')} <CoachLink name={coaches[s]!}>{titleCase(coaches[s]!)}</CoachLink></>:''}</small>{context.rank?.[s]?.rank?<small className="ms-rank">{tr('Now #{n} · {p} pts',{n:context.rank[s]!.rank!,p:context.rank[s]!.points??'—'})}</small>:null}
       <ul className="ms-scorers">{scorers(s).map(([k,x])=><li key={k}>{playerLink(x.side,x.number,callName(person(x.side,x.number)))}{x.tag} {x.minutes.join(', ')}</li>)}</ul></div></div>)}
     <div className="ms-board"><strong>{r.homeScore}<i>–</i>{r.awayScore}</strong>
      {A.known&&<small>{tr('Half-time')} {A.ht.home}–{A.ht.away}</small>}

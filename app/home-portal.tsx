@@ -25,6 +25,7 @@ import {ClubCrest} from './club-crest';
 import {seasonGames} from './use-fixture-catalog';
 import './home-portal.css';
 import {TeamLink,MatchLink,CompetitionLink,SheetPlayerLink,fixtureKeyOf} from './app-links';
+import {CoachLine} from './coaches-page';
 
 type LineupReport={tournament:number;date:string;home:string;away:string;homeScore:number;awayScore:number;
  lineups:{home:{number:number;name:string}[];away:{number:number;name:string}[]};events:{minute:number|string;side:'home'|'away';type:string;player:number}[];eventsAvailable:boolean};
@@ -126,6 +127,7 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
      </div>
      <div className="hm-next-foot">
       <span>{next.home===club?t('Home'):t('Away')}{next.venue?` · ${locale==='th'&&next.venueTh?next.venueTh:next.venue}`:''}</span>
+      <CoachLine club={opponent} link={false}/>
       <span className="hm-next-form">{t('{team} form',{team:teamName(opponent)})}<Form list={formOf(opponent)}/></span>
       <span className="hm-next-cta">{t('Open opposition report')}<ChevronRight size={15} aria-hidden/></span>
      </div>

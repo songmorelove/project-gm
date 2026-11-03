@@ -13,6 +13,7 @@ export const productModules = [
  {id:'fixtures',label:'Match results',href:'/#fixtures'},
  {id:'competitions',label:'League & Stats',href:'/#competitions'},
  {id:'players',label:'Player search',href:'/#players'},
+ {id:'coaches',label:'Coaches',href:'/coaches'},
  {id:'transfers',label:'Transfers',href:'/transfers'},
  {id:'scouting',label:'Scouting',href:'/scouting'},
  {id:'recruitment',label:'Recruitment',href:'/scouting?view=Pipeline'},
@@ -35,6 +36,8 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Match results',short:'Results',primary:'fixtures',members:['fixtures']},
  {label:'League & Stats',short:'League',primary:'competitions',members:['competitions']},
  {label:'Player search',short:'Players',primary:'players',members:['players']},
+ // Owner, 3 Nov 2026: "โค้ชผมขอ tab ขึ้นมาเลย" — head coaches get their own tab.
+ {label:'Coaches',short:'Coaches',primary:'coaches',members:['coaches']},
  {label:'Transfers',short:'Transfers',primary:'transfers',members:['transfers']},
 ];
 const parkedNavigationGroups:readonly NavigationGroup[]=[
