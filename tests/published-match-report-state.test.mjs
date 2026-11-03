@@ -89,6 +89,7 @@ test('corrected score/date/venue update selected header and fixture list without
   if(name.endsWith('round-label'))return {roundText:r=>typeof r==='number'?'MD '+r:String(r??'')};
   if(name.endsWith('use-shrink-rows'))return {useShrinkRows:()=>{},useFitCount:()=>null};
   if(name.endsWith('league-stats'))return {LeagueStats:'LeagueStats'};
+  if(name.endsWith('league-zones'))return {zonesOf:()=>[],zoneOfClub:()=>null,zoneName:z=>z,hasZones:()=>false};
   if(name.endsWith('published-match-report'))return {PublishedMatchReport:'PublishedMatchReport'};
   if(name.endsWith('application/formations'))return {matchFormation:()=>null};
   if(name.endsWith('application/goal-videos'))return {goalVideosForMatch:()=>[]};
