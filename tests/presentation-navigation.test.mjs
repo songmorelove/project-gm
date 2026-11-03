@@ -27,6 +27,13 @@ test('Match calendar, Match results and League & Stats are separate pages (owner
  for(const route of ['/#competitions','/?team=Phrae+United#competitions','/?stats=teams#competitions'])assert.equal(navigationGroupForModule(activeProductModule(route)).primary,'competitions',route);
 });
 
+test('one team page keeps the menu on the section it was opened from (4 Nov 2026)',()=>{
+ assert.equal(activeProductModule('/?opponent=Phrae+United&via=competitions#opposition'),'competitions');
+ assert.equal(activeProductModule('/?team=Phrae+United&from=link&via=opposition#competitions'),'opposition');
+ assert.equal(activeProductModule('/?opponent=Phrae+United#opposition'),'opposition');
+ assert.equal(activeProductModule('/?team=Phrae+United&from=link#competitions'),'competitions');
+});
+
 test('Player search is its own page (owner, 21 Oct 2026)',()=>{
  for(const route of ['/#players','/?dbPlayer=228%7CX%7Ctl-person-1#players'])assert.equal(navigationGroupForModule(activeProductModule(route)).primary,'players',route);
  assert.equal(usesMatchdayHubNavigation('/#players'),false);
