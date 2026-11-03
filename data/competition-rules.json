@@ -115,32 +115,132 @@
       ]
     },
     "T3": {
-      "status": "reported",
-      "statusNote": "Format of the 2025/26 season: each region's champion and runner-up go to the National Championship stage (its final two and the third-place play-off winner are promoted to Thai League 2); the last club of each region was relegated to the Thailand Semi-pro League. The official 2026/27 Thai League 3 regulation was not found online.",
+      "status": "announced",
+      "statusNote": "2026/27 (FA Thailand council, 10 Aug 2026): the top two of each zone go to the Champions League stage and three clubs are promoted to Thai League 2. The announcement does not say how many clubs go down; in 2025/26 the last club of each zone was relegated to the Thailand Semi-pro League, so that place is marked as last season's rule.",
       "zones": [
         {
           "from": 1,
           "to": 2,
           "kind": "qualify",
-          "label": "National Championship stage · promotion race"
+          "label": "Champions League stage · promotion race",
+          "confirmed": true
         },
         {
           "from": -1,
           "to": -1,
           "kind": "relegation",
-          "label": "Relegated to the Thailand Semi-pro League"
+          "label": "Relegated in 2025/26 (last of each zone) · 2026/27 not announced",
+          "confirmed": false
         }
       ],
+      "format": {
+        "2026/27": {
+          "status": "announced",
+          "steps": [
+            {
+              "kind": "dates",
+              "text": "Season: 19 September 2026 – 12 June 2027."
+            },
+            {
+              "kind": "zones",
+              "text": "Zone stage: each zone is a league of its own."
+            },
+            {
+              "kind": "qualify",
+              "text": "The champion and runner-up of each zone, 12 clubs, go to the Champions League stage."
+            },
+            {
+              "kind": "groups",
+              "text": "Champions League stage: two groups of six; each club plays four matches."
+            },
+            {
+              "kind": "knockout",
+              "text": "The top two of each group go to the semi-finals; the winners play the final, the losers play for third place."
+            },
+            {
+              "kind": "promotion",
+              "text": "Champion, runner-up and third place are promoted to Thai League 2: three clubs."
+            },
+            {
+              "kind": "relegation",
+              "text": "Relegation is not in the announcement. In 2025/26 the last club of each zone went down to the Thailand Semi-pro League: six clubs."
+            }
+          ],
+          "sources": [
+            {
+              "title": "TFCA — FA Thailand council approves Thai League 3 2026/27: 69 clubs in six zones; top two of each zone to the Champions League stage (two groups of six, four matches each); top two of each group to the semi-finals; champion, runner-up and third promoted (10 Aug 2026)",
+              "url": "https://www.tfca-thailand.org/TH/news_article/news214.html",
+              "retrievedAt": "2026-11-04T02:10:00+07:00"
+            },
+            {
+              "title": "Siamsport — Thai League 2026/27 calendar (Thai League 3: 19 Sep 2026 – 12 Jun 2027)",
+              "url": "https://www.siamsport.co.th/football-thailand/thaileague-1/104358/",
+              "retrievedAt": "2026-11-04T02:10:00+07:00"
+            },
+            {
+              "title": "Wikipedia — 2025–26 Thai League 3 (top two of each region to the National Championship; three promoted; one relegated per region)",
+              "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_3",
+              "retrievedAt": "2026-11-04T02:10:00+07:00"
+            }
+          ]
+        },
+        "2025/26": {
+          "status": "played",
+          "steps": [
+            {
+              "kind": "zones",
+              "text": "Zone stage: each zone is a league of its own."
+            },
+            {
+              "kind": "qualify",
+              "text": "The champion and runner-up of each zone, 12 clubs, went to the national stage."
+            },
+            {
+              "kind": "groups",
+              "text": "National stage: three groups of four, home and away; the group winners and the best runner-up went through."
+            },
+            {
+              "kind": "knockout",
+              "text": "Semi-finals, final and third-place match over two legs; aggregate score, then extra time and penalties."
+            },
+            {
+              "kind": "promotion",
+              "text": "Champion, runner-up and the third-place winner were promoted to Thai League 2: three clubs."
+            },
+            {
+              "kind": "relegation",
+              "text": "The last club of each zone was relegated to the Thailand Semi-pro League: six clubs."
+            }
+          ],
+          "sources": [
+            {
+              "title": "Wikipedia — 2025–26 Thai League 3 (top two of each region to the National Championship; three promoted; one relegated per region)",
+              "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_3",
+              "retrievedAt": "2026-11-04T02:10:00+07:00"
+            },
+            {
+              "title": "Wikipedia — 2025–26 Thai League 3 National Championship",
+              "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_3_National_Championship",
+              "retrievedAt": "2026-11-04T02:10:00+07:00"
+            }
+          ]
+        }
+      },
       "sources": [
+        {
+          "title": "TFCA — FA Thailand council approves Thai League 3 2026/27: 69 clubs in six zones; top two of each zone to the Champions League stage (two groups of six, four matches each); top two of each group to the semi-finals; champion, runner-up and third promoted (10 Aug 2026)",
+          "url": "https://www.tfca-thailand.org/TH/news_article/news214.html",
+          "retrievedAt": "2026-11-04T02:10:00+07:00"
+        },
         {
           "title": "Wikipedia — 2025–26 Thai League 3 (top two of each region to the National Championship; three promoted; one relegated per region)",
           "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_3",
-          "retrievedAt": "2026-10-26T17:45:00+07:00"
+          "retrievedAt": "2026-11-04T02:10:00+07:00"
         },
         {
           "title": "Wikipedia — 2025–26 Thai League 3 National Championship",
           "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_3_National_Championship",
-          "retrievedAt": "2026-10-26T17:45:00+07:00"
+          "retrievedAt": "2026-11-04T02:10:00+07:00"
         }
       ]
     }
