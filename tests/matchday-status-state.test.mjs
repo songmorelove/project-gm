@@ -32,6 +32,8 @@ function fixture(){
   if(name==='./i18n')return i18nStub;
   if(name.endsWith('reviewed-event-fixtures.json'))return {default:registry};
   if(name.endsWith('team-overview'))return {useTeamRoute:()=>({name:null,open:()=>{}})};
+  if(name.endsWith('app-links'))return {TeamLink:'TeamLink',SheetPlayerLink:'SheetPlayerLink',CompetitionLink:'CompetitionLink',MatchLink:'MatchLink',PlayerLink:'PlayerLink',CoachLink:'CoachLink',CoachesLink:'CoachesLink',fixtureKeyOf:()=>null,sheetPlayer:()=>null};
+  if(name.endsWith('nav-trail'))return {goBack:()=>{},useCanGoBack:()=>false,navigate:()=>{}};
   if(name.endsWith('club-crest'))return {ClubCrest:'crest'};
   if(name.endsWith('round-label'))return {roundText:r=>typeof r==='number'?'MD '+r:String(r??'')};
   if(name.endsWith('use-shrink-rows'))return {useShrinkRows:()=>{},useFitCount:()=>null};

@@ -881,6 +881,8 @@ export const th:Record<string,string>={
  'Relegated to the Thailand Semi-pro League':'ตกชั้นไปไทยแลนด์ เซมิโปรลีก',
  // Team links (26 Oct)
  'Open team page':'เปิดหน้าทีม',
+ // Site-wide links and Back (3 Nov 2026)
+ 'Back':'ย้อนกลับ','Back to the previous page':'กลับไปหน้าก่อนหน้า',
  // Calendar legend (27 Oct)
  'Cup':'บอลถ้วย',
  '≤2 days rest':'พักไม่เกิน 2 วัน',

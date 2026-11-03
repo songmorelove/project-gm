@@ -3,6 +3,7 @@
  * Player search (design A): every Thai League 1–3 player of the season, with filters on the left, a paged
  * results table in the middle and the selected player on the right. Official figures only; unknown is "—".
  */
+import {TeamLink} from './app-links';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type CSSProperties,type ReactNode} from 'react';
 import {ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Search,X} from 'lucide-react';
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
@@ -144,7 +145,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
       {c.id?<button type="button" aria-pressed={sort===c.id} onClick={()=>{setSort(c.id!);setPage(0)}}>{t(c.label)}</button>:t(c.label)}</th>)}</tr></thead>
      <tbody>{shown.map(r=>{const p=r.player;return <tr key={r.key} aria-selected={pick?.key===r.key} onClick={()=>setSelected(r.key)} onDoubleClick={()=>openProfile(r)}>
       <td className="l"><button type="button" className="psx-name" onClick={()=>setSelected(r.key)} onKeyDown={e=>{if(e.key==='Enter'&&pick?.key===r.key){e.preventDefault();openProfile(r)}}}><Photo row={r} size="s"/><b>{personName(p.name,p.nameTh)}</b></button></td>
-      <td className="l"><span className="psx-team"><ClubCrest name={r.club}/><span className="psx-team-n">{teamName(r.club)}</span></span></td>
+      <td className="l"><span className="psx-team"><ClubCrest name={r.club}/><span className="psx-team-n"><TeamLink name={r.club}>{teamName(r.club)}</TeamLink></span></span></td>
       <td className="l psx-muted" title={leagueLine(r)}>{r.league}{r.group?' · '+(REGION_SHORT[r.group]?.[locale==='th'?1:0]??t(titleCase(r.group))):''}</td>
       <td><span className="tp-position" data-position={p.position}>{p.position}</span></td>
       <td>{r.age??'—'}</td><td>{r.height??'—'}</td><td>{r.weight??'—'}</td><td>{r.apps??'—'}</td><td>{r.minutes??'—'}</td>
@@ -160,7 +161,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
    </div>
    {pick?<aside className="psx-card psx-preview" aria-label={t('Selected player')}>
     <header><Photo row={pick} size="l"/><div><h2>{personName(pick.player.name,pick.player.nameTh)}</h2>
-     <small><span className="psx-team"><ClubCrest name={pick.club}/><span className="psx-team-n">{teamName(pick.club)}</span></span></small>
+     <small><span className="psx-team"><ClubCrest name={pick.club}/><span className="psx-team-n"><TeamLink name={pick.club}>{teamName(pick.club)}</TeamLink></span></span></small>
      <small>{leagueLine(pick)}</small>
      <small><span className="tp-position" data-position={pick.player.position}>{pick.player.position}</span> · {pick.player.shirtNumber!==null?`#${pick.player.shirtNumber} · `:''}{countryShort(pick.player.countryCode)??t(pick.player.country)}{pick.quota&&pick.quota!=='TH'?' · '+t(QUOTA_LABEL[pick.quota]):''}</small></div></header>
     <dl className="psx-kv">{([['Age',pick.age],['Height',pick.height],['Weight',pick.weight],['Apps',pick.apps],['Min',pick.minutes],['Goals',pick.goals]] as const).map(([k,v])=><div key={k}><dd>{v??'—'}</dd><dt>{t(k)}</dt></div>)}</dl>

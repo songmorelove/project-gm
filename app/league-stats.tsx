@@ -14,6 +14,7 @@ import {leagueRules,tableZones} from '@/application/discipline';
 import {competitionTotals,playerLeaders,teamStats,venueTable,type PlayerLeader,type TeamStats} from '@/application/competition-stats';
 import {ClubCrest as Crest} from './club-crest';
 import {tr,teamTr,personTr,useI18n} from './i18n';
+import {MatchLink,fixtureKeyOf} from './app-links';
 import './league-stats.css';
 
 const ZONE_SHORT:Record<string,string>={champion:'Champion',asia:'ACL Elite',asia2:'ACL Two',promotion:'Promoted',playoff:'Play-off',qualify:'National stage',relegation:'Relegated'};
@@ -22,8 +23,13 @@ const show=(v:number|string|null|undefined)=>v===null||v===undefined?'—':v;
 const pct=(a:number,b:number)=>b?`${Math.round(a/b*100)}%`:'—';
 const num=(v:number|null,locale:string)=>v===null?'—':v.toLocaleString(locale==='th'?'th-TH':'en-GB');
 
-function Form({value}:{value:string}){
- return <span className="ls-form" aria-label={`${tr('Recent form')}: ${value||'—'}`}>{value?value.split('').map((v,i)=><i key={i} data-result={v}>{tr(v)}</i>):'—'}</span>;
+/** The official form line; each letter opens that match's report when the club's latest results in this competition
+ *  give exactly the same letters (3 Nov) — otherwise the letters stay plain. */
+function Form({value,club,competition}:{value:string;club?:string;competition?:PublicDataset|null}){
+ const games=club&&competition&&value?competition.matches.filter(m=>m.eventStatus==='FINISHED'&&m.date&&m.homeScore!==null&&m.awayScore!==null&&(m.home===club||m.away===club)).sort((a,b)=>a.date!.localeCompare(b.date!)).slice(-value.length):[];
+ const letter=(m:typeof games[number])=>{const f=m.home===club?m.homeScore!:m.awayScore!,a=m.home===club?m.awayScore!:m.homeScore!;return f>a?'W':f<a?'L':'D'};
+ const linked=games.length===value.length&&games.every((m,i)=>letter(m)===value[i]);
+ return <span className="ls-form" aria-label={`${tr('Recent form')}: ${value||'—'}`}>{value?value.split('').map((v,i)=>linked?<MatchLink key={i} fixtureKey={fixtureKeyOf(games[i].providerMatchId)} className="ls-form-link" title={`${teamTr(games[i].home)} ${games[i].homeScore}–${games[i].awayScore} ${teamTr(games[i].away)}`}><i data-result={v}>{tr(v)}</i></MatchLink>:<i key={i} data-result={v}>{tr(v)}</i>):'—'}</span>;
 }
 
 const regionLabel=(g:string|null)=>g?g.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase()):'';
@@ -79,7 +85,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
       const rows:StandingsRow[]=venue==='all'?g.rows:venueTable(competition,venue,g.rows.map(r=>r[1])).map((r,i)=>[i+1,r.team,r.played,r.won,r.drawn,r.lost,r.goalsFor,r.goalsAgainst,r.goalsFor-r.goalsAgainst,r.points,''] as const);
       const hist=venue==='all'?positionHistory(competition.matches,g.rows.map(r=>r[1]),new Map(g.rows.map(r=>[r[1],r[0]]))):null;
       return <section key={g.group??'table'}>{allGroups.length>1&&<div className="ls-groups" role="group" aria-label={tr('Region')}>{allGroups.map(x=><button key={x.group} type="button" aria-pressed={x.group===g.group} onClick={()=>setGroupPick(x.group)}>{tr(regionLabel(x.group))}</button>)}</div>}<table className="ls-table"><thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map(t=><th key={t}>{tr(t)}</th>)}{venue==='all'&&<th>{tr('Last 5')}</th>}{venue==='all'&&<th className="ls-next-h">{tr('Next')}</th>}</tr></thead>
-       <tbody>{rows.map(r=>{const zone=venue==='all'&&groups.length===1?zoneOf(r[0],g.rows.length):null;const mv=hist?movement(hist.get(r[1])):null,nx=venue==='all'?nextOf(r[1]):null;return <tr key={r[1]} className={r[1]===clubName?'selected':''} data-zone={zone?.kind} title={zone?tr(zone.label):undefined} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))onTeam(r[1])}}><td>{show(r[0])}{mv?<i className="ls-move" data-up={mv>0||undefined} title={tr('{n} places since the previous matchday',{n:(mv>0?'+':'')+mv})}>{mv>0?'▲':'▼'}{Math.abs(mv)}</i>:null}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(r[1])}><Crest name={r[1]}/><span>{teamTr(r[1])}</span></button></td>{r.slice(2,10).map((v,i)=><td key={i} className={i===7?'ls-pts':i===6&&typeof v==='number'&&v>0?'ls-plus':undefined}>{i===6&&typeof v==='number'&&v>0?'+'+v:show(v as number|null)}</td>)}{venue==='all'&&<td><Form value={r[10]}/></td>}{venue==='all'&&<td className="ls-next">{nx?<span title={`${nx.date} · ${teamTr(nx.opp)} · ${nx.home?tr('Home'):tr('Away')}`}><Crest name={nx.opp}/><small>{nx.home?tr('H'):tr('A')}</small></span>:null}</td>}</tr>;})}</tbody></table></section>;})}</div>
+       <tbody>{rows.map(r=>{const zone=venue==='all'&&groups.length===1?zoneOf(r[0],g.rows.length):null;const mv=hist?movement(hist.get(r[1])):null,nx=venue==='all'?nextOf(r[1]):null;return <tr key={r[1]} className={r[1]===clubName?'selected':''} data-zone={zone?.kind} title={zone?tr(zone.label):undefined} onClick={e=>{if(!(e.target as HTMLElement).closest('button,a'))onTeam(r[1])}}><td>{show(r[0])}{mv?<i className="ls-move" data-up={mv>0||undefined} title={tr('{n} places since the previous matchday',{n:(mv>0?'+':'')+mv})}>{mv>0?'▲':'▼'}{Math.abs(mv)}</i>:null}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(r[1])}><Crest name={r[1]}/><span>{teamTr(r[1])}</span></button></td>{r.slice(2,10).map((v,i)=><td key={i} className={i===7?'ls-pts':i===6&&typeof v==='number'&&v>0?'ls-plus':undefined}>{i===6&&typeof v==='number'&&v>0?'+'+v:show(v as number|null)}</td>)}{venue==='all'&&<td><Form value={r[10]} club={r[1]} competition={competition}/></td>}{venue==='all'&&<td className="ls-next">{nx?<span title={`${nx.date} · ${teamTr(nx.opp)} · ${nx.home?tr('Home'):tr('Away')}`}><Crest name={nx.opp}/><small>{nx.home?tr('H'):tr('A')}</small></span>:null}</td>}</tr>;})}</tbody></table></section>;})}</div>
      {zoneRules?.zones&&venue==='all'&&groups.length===1&&<p className="ls-zones">{zoneRules.zones.map(z=><span key={z.kind} data-zone={z.kind} title={tr(z.label)}><i/>{tr(ZONE_SHORT[z.kind])}</span>)}{zoneRules.status!=='confirmed'&&<small title={zoneRules.sources.map(x=>x.title).join(' · ')}>* {tr('Format of last season')}</small>}</p>}
     </article>
     </>}
@@ -153,7 +159,7 @@ function TeamTable({reports,teams,sort,onSort,clubName,onTeam,locale}:{reports:n
    <colgroup><col className="ls-tt-rank"/><col className="ls-tt-club"/>{COLS.map(([k])=><col key={k} data-sorted={sort===k||undefined}/>)}</colgroup>
    <thead><tr className="ls-tt-groups"><th colSpan={3}/>{GROUPS.map(([g,cols])=><th key={g} colSpan={cols.length} data-g={g}><span>{tr(g)}</span></th>)}</tr>
     <tr><th>#</th><th>{tr('Club')}</th>{COLS.map(([k,l])=><th key={k} data-sorted={sort===k||undefined}>{k==='scoredFirstRecord'?<span className="ls-tt-static">{tr(l)}</span>:<button type="button" aria-pressed={sort===k} onClick={()=>onSort(k as keyof TeamStats)}>{k==='yellow'||k==='red'?<i className={k==='yellow'?'ls-yc':'ls-rc'} aria-hidden/>:null}{tr(l)}{sort===k?<i aria-hidden>{LOW_FIRST.has(k)?'▲':'▼'}</i>:null}</button>}</th>)}</tr></thead>
-   <tbody>{sorted.map((t,i)=><tr key={t.team} className={t.team===clubName?'selected':''} onClick={e=>{if(!(e.target as HTMLElement).closest('button'))onTeam(t.team)}}><td className="ls-tt-n">{typeof t[sort]==='number'?i+1:'—'}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(t.team)}><Crest name={t.team}/><span>{teamTr(t.team)}</span></button></td>
+   <tbody>{sorted.map((t,i)=><tr key={t.team} className={t.team===clubName?'selected':''} onClick={e=>{if(!(e.target as HTMLElement).closest('button,a'))onTeam(t.team)}}><td className="ls-tt-n">{typeof t[sort]==='number'?i+1:'—'}</td><td><button className="md-club-button" type="button" onClick={()=>onTeam(t.team)}><Crest name={t.team}/><span>{teamTr(t.team)}</span></button></td>
     {COLS.map(([k])=>{const on=sort===k||undefined;if(k==='scoredFirstRecord')return <td key={k} data-sorted={on}>{t.scoredFirst===null?'—':<span className="ls-tt-frac">{t.scoredFirstWon}<small>/{t.scoredFirst}</small></span>}</td>;
      const v=t[k];if(k==='goalsForPerMatch'||k==='goalsAgainstPerMatch')return <td key={k} data-sorted={on}>{v===null?'—':(v as number).toFixed(1)}</td>;
      if(k==='homeAttendance')return <td key={k} data-sorted={on}>{num(v as number|null,locale)}</td>;

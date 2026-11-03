@@ -18,6 +18,7 @@ const competitionKind=(d:ReturnType<typeof competitionById>)=>d?kindOfDataset(d)
 /** Short cup name for result rows (league rows need no tag). */
 const cupLabel=(id:number)=>tr(competitionShort(competitionById(id)));
 import {ClubCrest} from './club-crest';
+import {TeamLink,SheetPlayerLink,CompetitionLink} from './app-links';
 import {TeamPlayers} from './team-players';
 import {PublishedMatchReport} from './published-match-report';
 import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,headCoachOf,countdownLabel,daysUntil} from './opposition-briefing';
@@ -154,8 +155,8 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
  const comp=competitionById(report.tournament);
  return <article className="or-lineup or-lu" aria-label="Opponent match lineup" aria-busy={refreshing}>
   <header className="or-lu-head"><div><p className="or-eyebrow">{tr('ACTUAL MATCH LINEUP')}</p>
-   <h2><ClubCrest name={opponent}/>{teamTr(opponent)} <b className="or-lu-score" data-result={res}><i>{tr(res)}</i>{us}–{them}</b></h2>
-   <p>{dateLabel(report.date)}{comp?` · ${tr(competitionShort(comp))}`:''} · {side==='home'?tr('Home'):tr('Away')} · {tr('vs {team}',{team:teamTr(side==='home'?report.away:report.home)})}</p></div>
+   <h2><ClubCrest name={opponent}/><TeamLink name={opponent}>{teamTr(opponent)}</TeamLink> <b className="or-lu-score" data-result={res}><i>{tr(res)}</i>{us}–{them}</b></h2>
+   <p>{dateLabel(report.date)}{comp?<> · <CompetitionLink tournament={comp.tournament}>{tr(competitionShort(comp))}</CompetitionLink></>:''} · {side==='home'?tr('Home'):tr('Away')} · {tr('vs')} <TeamLink name={side==='home'?report.away:report.home}>{teamTr(side==='home'?report.away:report.home)}</TeamLink></p></div>
    {onRefresh&&<button type="button" disabled={refreshing} onClick={onRefresh}><RefreshCw size={15}/>{refreshing?tr('Checking…'):tr('Refresh')}</button>}</header>
   <div className="or-lu-grid" data-plan={plan?'':undefined}>
    {plan&&<FormationPitch plan={plan} players={players}/>}
@@ -165,7 +166,7 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
      <tbody>{sorted.map((p,i)=>{const g=goalsAt(p.number),c=cardOf(p.number),off=offAt(p.number),m=mins(p.number),n=startsOf(p),s=slots.get(p.number),posChange=i>0&&lineOf(sorted[i-1])!==lineOf(p);
       return <tr key={p.number} data-pos={p.position??'MF'} data-break={posChange||undefined} data-differs={differs(p)||undefined}>
        <td><b className="or-lu-no">{p.number}</b></td>
-       <td><span className="or-lu-name">{personTr(p.name,p.nameTh)}</span>{p.captain&&<em className="or-lu-c" title={tr('Captain')}>C</em>}</td>
+       <td><span className="or-lu-name"><SheetPlayerLink club={opponent} name={p.name} number={p.number}>{personTr(p.name,p.nameTh)}</SheetPlayerLink></span>{p.captain&&<em className="or-lu-c" title={tr('Captain')}>C</em>}</td>
        <td className="or-lu-c-pos"><span className="or-lu-pos" data-pos={p.position??'MF'}>{p.position??'—'}</span></td>
        {plan&&<td className="or-lu-role">{s?tr(s.role):<span title={tr('Not placed in the graphic')}>—</span>}</td>}
        <td className="or-lu-min">{m!=null?<>{m}′{off!=null&&<small> ↓</small>}</>:'—'}</td>
@@ -180,7 +181,7 @@ function OpponentLineup({report,opponent,refreshing,onRefresh}:{report:MatchRepo
      {bench.some(p=>onAt(p.number)==null)&&<p className="or-lu-unused"><span>{tr('Unused')}</span>{bench.filter(p=>onAt(p.number)==null).map(p=><i key={p.number}>#{p.number} {nm(p.number)}{p.position==='GK'?' · GK':''}</i>)}</p>}
     </section>
     {(missing.length>0||dropped.length>0)&&<section><h3>{tr('Regulars not in this XI')}<span>{missing.length}</span></h3>
-     {missing.length?<ul className="or-lu-missing">{missing.map(({p,n})=>{const onBench=bench.find(b=>key(b)===key(p));return <li key={key(p)}><b>#{p.number}</b><span>{callName(personTr(p.name,p.nameTh??null))}</span><small>{p.position??''}</small><em>{n}/{N}</em><i>{onBench?(onAt(onBench.number)!=null?tr('came on {m}′',{m:onAt(onBench.number)!}):tr('on the bench')):tr('not in the squad')}</i></li>})}</ul>:<p className="or-lu-muted">{tr('All their regulars started.')}</p>}
+     {missing.length?<ul className="or-lu-missing">{missing.map(({p,n})=>{const onBench=bench.find(b=>key(b)===key(p));return <li key={key(p)}><b>#{p.number}</b><span><SheetPlayerLink club={opponent} name={p.name} number={p.number}>{callName(personTr(p.name,p.nameTh??null))}</SheetPlayerLink></span><small>{p.position??''}</small><em>{n}/{N}</em><i>{onBench?(onAt(onBench.number)!=null?tr('came on {m}′',{m:onAt(onBench.number)!}):tr('on the bench')):tr('not in the squad')}</i></li>})}</ul>:<p className="or-lu-muted">{tr('All their regulars started.')}</p>}
     </section>}
    </aside>
   </div>
@@ -255,7 +256,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
   {catalog.status==='error'&&<p className="or-load-note" role="status">{tr('Could not check for updates. Showing the last available match list.')} <button type="button" onClick={catalog.retry}>{tr('Try again')}</button></p>}
   {!route?<div className="or-empty" role="status">{tr('Opening opposition report…')}</div>:!availableSeason?<div className="or-empty"><h2>{tr('Loading {season}…',{season})}</h2><p>{tr('If this does not finish, no official data has been downloaded for this season yet.')}</p></div>:!opponent?<div className="or-empty" role="status"><UsersRound size={28}/><h2>{model.mode==='explore'?tr('Choose an opponent'):catalog.status==='loading'?tr('Checking the next match…'):catalog.status==='error'?tr('Next match could not be confirmed'):tr('No upcoming fixture available')}</h2><p>{model.selectionError==='own-club'?tr('Choose a different club to prepare against.'):model.mode==='explore'?tr('Select a team above to explore a possible matchup.'):tr('You can still explore another opponent using the selector above.')}</p></div>:<>
    <article className="or-hero" data-layout="strip"><div className="or-match-label sr-only"><span>{fixture?tr('NEXT SCHEDULED MATCH'):tr('EXPLORING AN OPPONENT')}</span><span>{fixture?competitionName:tr('Your club stays {club}',{club:teamTr(mainClub)})}</span></div>
-    <div className="or-strip-teams"><ClubCrest name={opponent}/><b>{teamTr(opponent)}</b><span className="or-strip-vs">{tr('vs')}</span><b>{teamTr(mainClub)}</b><ClubCrest name={mainClub}/></div>
+    <div className="or-strip-teams"><ClubCrest name={opponent}/><b><TeamLink name={opponent} className="gm-link-light">{teamTr(opponent)}</TeamLink></b><span className="or-strip-vs">{tr('vs')}</span><b><TeamLink name={mainClub} className="gm-link-light">{teamTr(mainClub)}</TeamLink></b><ClubCrest name={mainClub}/></div>
     <div className="or-fixture-meta">{fixture?<><span>{[competitionName,`${dateLabel(fixture.date,{weekday:'short',day:'numeric',month:'short'})} ${/^\d{2}:\d{2}$/.test(fixture.kickoffAsDisplayed)?fixture.kickoffAsDisplayed:tr('Kick-off to be confirmed')}`,fixture.venue??tr('Venue to be confirmed')].filter(Boolean).join(' · ')}</span><b>{fixture.home===mainClub?tr('HOME'):tr('AWAY')}</b></>:<><span>{tr('Explore their recent matches and players.')}</span>{model.nextOpponent&&<button type="button" onClick={()=>change({selectedOpponent:null})}>{tr('Back to next opponent')} <ArrowRight size={15}/></button>}</>}</div>
     {model.recentResults.length>0&&<div className="or-strip-form"><small>{tr('Form')}</small><FormChips matches={model.recentResults} club={opponent}/></div>}
     {fixture&&countdownLabel(daysUntil(fixture.date))&&<span className="or-countdown">{countdownLabel(daysUntil(fixture.date))}</span>}

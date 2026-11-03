@@ -28,6 +28,11 @@ import {Check as CheckIcon} from 'lucide-react';
 import {UsageTracker} from './usage-tracker';
 import {crestSrc} from '@/application/club-crests';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
+import {startTrail,setNavigator,useCanGoBack,goBack} from './nav-trail';
+import {PlayerHoverCard} from './player-hover-card';
+import {ArrowLeft} from 'lucide-react';
+// The Back button needs every page change of this tab, from the first one.
+if(typeof window!=='undefined')startTrail();
 import './product-theme.css';
 import './responsive-layout.css';
 import './founder-workspace-review.css';
@@ -104,15 +109,23 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  useEffect(()=>{
   const internal=(e:Event)=>{const a=(e.target as Element|null)?.closest?.('a[href]') as HTMLAnchorElement|null;if(!a||a.target||a.hasAttribute('download'))return null;
    const to=new URL(a.href,window.location.href);if(to.origin!==window.location.origin||/^\/(api|data|assets)\//.test(to.pathname))return null;return to};
+  // Another view of the same page (3 Nov, site-wide links: a team page, a profile, another match report): the page
+  // follows the address itself, so only the address changes — like the pages' own in-page navigation.
+  const samePage=(to:URL)=>{window.history.pushState(null,'',to.pathname+to.search+to.hash);window.dispatchEvent(new PopStateEvent('popstate'));window.dispatchEvent(new Event('gm-navigation'));window.scrollTo(0,0);};
+  const otherPage=(to:URL)=>{pendingAddress={path:to.pathname+to.search,hash:to.hash};document.documentElement.dataset.navigating='1';setTimeout(()=>{delete document.documentElement.dataset.navigating},4000);router.push(to.pathname+to.search+to.hash);};
+  const go=(to:URL)=>{if(to.pathname!==window.location.pathname)otherPage(to);else if(to.search!==window.location.search)samePage(to);else if(to.hash!==window.location.hash)window.location.hash=to.hash;};
+  setNavigator(href=>{const to=new URL(href,window.location.href);if(to.origin===window.location.origin)go(to);else window.location.assign(href);});
   const onClick=(e:MouseEvent)=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const to=internal(e);if(!to)return;
    // Same page, only the #section changes: the browser's hash navigation is already instant.
    if(to.pathname===window.location.pathname&&to.search===window.location.search)return;
-   e.preventDefault();pendingAddress={path:to.pathname+to.search,hash:to.hash};document.documentElement.dataset.navigating='1';setTimeout(()=>{delete document.documentElement.dataset.navigating},4000);router.push(to.pathname+to.search+to.hash);};
+   e.preventDefault();go(to);};
   const warm=new Set<string>();
   const onHover=(e:Event)=>{const to=internal(e);if(!to||to.pathname===window.location.pathname)return;const k=to.pathname+to.search;if(warm.has(k))return;warm.add(k);router.prefetch(k);};
   document.addEventListener('click',onClick);document.addEventListener('pointerover',onHover,{passive:true});document.addEventListener('focusin',onHover);
-  return()=>{document.removeEventListener('click',onClick);document.removeEventListener('pointerover',onHover);document.removeEventListener('focusin',onHover);};
+  return()=>{setNavigator(null);document.removeEventListener('click',onClick);document.removeEventListener('pointerover',onHover);document.removeEventListener('focusin',onHover);};
  },[router]);
+ const canGoBack=useCanGoBack();
+ const backButton=<button type="button" className="gm-back" hidden={!canGoBack} onClick={()=>goBack('/home')} title={t('Back to the previous page')} aria-label={t('Back to the previous page')}><ArrowLeft size={17} aria-hidden/><span>{t('Back')}</span></button>;
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
  const publicPage=['home','squad','tactics','board','opposition','schedule','fixtures','competitions','players','transfers','data','plan','about'].includes(current);
@@ -131,7 +144,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const fresh=builtAt&&!Number.isNaN(builtAt.getTime())?{day:new Intl.DateTimeFormat(displayLocale(),{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Bangkok'}).format(builtAt),time:new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(builtAt)}:null;
  // Site name first (owner, 25 Oct); the club being viewed is a secondary chip that opens the club picker.
  const clubLine=[viewedLeague?t(competitionShort(viewedLeague)):null,displayedSeason].filter(Boolean).join(' · ');
- const clubBar=<header className="gm-clubbar"><a className="gm-site" href={viewing?.href('/home')??'/home'} aria-label="Project GM — Home"><span className="gm-site-mark" aria-hidden>GM</span><span className="gm-site-name"><strong>Project GM</strong><small>{t('Football department')}</small></span></a>
+ const clubBar=<header className="gm-clubbar">{backButton}<a className="gm-site" href={viewing?.href('/home')??'/home'} aria-label="Project GM — Home"><span className="gm-site-mark" aria-hidden>GM</span><span className="gm-site-name"><strong>Project GM</strong><small>{t('Football department')}</small></span></a>
   <span className="gm-site-sep" aria-hidden/>
   {publicPage?<ClubPicker subtitle={clubLine}/>:<div className="gm-clubbar-id">{crest}<span><strong>{teamName(displayedClub)}</strong><small>{clubLine}</small></span></div>}
   {fresh&&<span className="gm-clubbar-fresh" title={t('Source: official Thai League data')}><CheckIcon size={18} aria-hidden/><span><small>{fresh.day}</small><strong>{t('Official data {time}',{time:fresh.time})}</strong></span></span>}
@@ -142,9 +155,9 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  {clubBar}{topNav}
  {['squad','planner','tactics'].includes(current)&&<TabletOrientationHint/>}
  <aside className="gm-sidebar"><button ref={railTrigger} className="gm-rail-expand gm-crest-trigger" aria-expanded={open} aria-haspopup="dialog" aria-label="Expand navigation" title="Expand navigation" onClick={()=>setOpen(true)}>{crest}</button>{content}<NavigationScrollHint/></aside>
- <header className="gm-mobile-bar"><Sheet open={open} onOpenChange={setOpen}><SheetTrigger ref={navTrigger} className="gm-crest-trigger" title="Open navigation" aria-label="Open navigation"><MenuIcon size={18} aria-hidden/>{crest}</SheetTrigger><SheetContent side="left" className="gm-mobile-drawer" onCloseAutoFocus={event=>{event.preventDefault();(railTrigger.current?.getBoundingClientRect().width?railTrigger.current:navTrigger.current)?.focus();}}><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}<NavigationScrollHint/></SheetContent></Sheet><div className="gm-mobile-identity"><div><strong>{teamName(displayedClub)}</strong><small>{[viewedLeague?t(competitionShort(viewedLeague)):'PROJECT GM',displayedSeason].join(' · ')}</small></div></div><div id="workspace-top-controls"/></header>
+ <header className="gm-mobile-bar">{canGoBack&&backButton}<Sheet open={open} onOpenChange={setOpen}><SheetTrigger ref={navTrigger} className="gm-crest-trigger" title="Open navigation" aria-label="Open navigation"><MenuIcon size={18} aria-hidden/>{crest}</SheetTrigger><SheetContent side="left" className="gm-mobile-drawer" onCloseAutoFocus={event=>{event.preventDefault();(railTrigger.current?.getBoundingClientRect().width?railTrigger.current:navTrigger.current)?.focus();}}><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}<NavigationScrollHint/></SheetContent></Sheet><div className="gm-mobile-identity"><div><strong>{teamName(displayedClub)}</strong><small>{[viewedLeague?t(competitionShort(viewedLeague)):'PROJECT GM',displayedSeason].join(' · ')}</small></div></div><div id="workspace-top-controls"/></header>
  <nav className="gm-tabbar" aria-label="Main sections">{navigationGroups.filter(g=>TAB_BAR.includes(g.primary)).map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon aria-hidden/><span>{t(g.short??g.label)}</span></a>;})}<button type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)}><MenuIcon aria-hidden/><span>{t('More')}</span></button></nav>
- <WorkspaceSkipLink/><div className="gm-content" id="gm-main-content" tabIndex={-1}>{group.members.length>1&&group.primary!=='schedule'&&<div className="gm-schedule-context"><p>{group.label}</p><nav aria-label={`${group.label} sections`}>{group.members.map(id=>{const m=productModules.find(m=>m.id===id)!;return <a key={id} href={m.href} aria-current={current===id?'page':undefined}>{id==='recruitment'?'Pipeline':m.label}{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav></div>}{current==='schedule'&&!usesMatchdayHubNavigation(location)&&<ScheduleNavigation location={location}/>} {children}</div></div></WorkspaceContext.Provider>;
+ <PlayerHoverCard/><WorkspaceSkipLink/><div className="gm-content" id="gm-main-content" tabIndex={-1}>{group.members.length>1&&group.primary!=='schedule'&&<div className="gm-schedule-context"><p>{group.label}</p><nav aria-label={`${group.label} sections`}>{group.members.map(id=>{const m=productModules.find(m=>m.id===id)!;return <a key={id} href={m.href} aria-current={current===id?'page':undefined}>{id==='recruitment'?'Pipeline':m.label}{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav></div>}{current==='schedule'&&!usesMatchdayHubNavigation(location)&&<ScheduleNavigation location={location}/>} {children}</div></div></WorkspaceContext.Provider>;
 }
 const TAB_BAR:readonly string[]=['home','squad','opposition','schedule'];
 export function ScheduleNavigation({location}:{location:string}){

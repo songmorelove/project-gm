@@ -7,6 +7,7 @@ import {ArrowUpRight,ChevronRight} from 'lucide-react';
 import type {PublicDataset,StandingsRow} from '@/application/public-dataset';
 import {tableZones} from '@/application/discipline';
 import {competitionById,competitionKind,competitionShort} from '@/application/football-store';
+import {MatchLink,PlayerLink} from './app-links';
 import {positionHistory,type PositionPoint} from '@/application/position-history';
 import {teamScore,matchKey,type TeamMatch} from '@/application/team-overview';
 import type {TeamPlayer} from '@/application/team-players';
@@ -69,7 +70,7 @@ export function TeamOverviewMain({name,model,table,league,players,onOpen,onTeam}
     <div><dt>{tr('Away')}</dt><dd>{away.n?`${away.w}-${away.d}-${away.l}`:'—'}</dd></div>
     <div><dt>{tr('Clean sheets')}</dt><dd>{cleanSheets}</dd></div>
    </dl>
-   <div className="tom-form"><small>{tr('Last 5 · all competitions')}</small><span>{form.map(m=>{const s=teamScore(m,name)!;return <i key={matchKey(m)} data-result={s.result} title={`${date(m.date)} · ${teamTr(m.home===name?m.away:m.home)} ${s.scored}–${s.conceded}`}>{tr(s.result)}</i>})}</span></div>
+   <div className="tom-form"><small>{tr('Last 5 · all competitions')}</small><span>{form.map(m=>{const s=teamScore(m,name)!;return <MatchLink key={matchKey(m)} fixtureKey={m.fixtureKey??null} className="tom-form-link" title={`${date(m.date)} · ${teamTr(m.home===name?m.away:m.home)} ${s.scored}–${s.conceded}`}><i data-result={s.result}>{tr(s.result)}</i></MatchLink>})}</span></div>
   </section>
   <div className="tom-grid">
    <article className="to-panel tom-card"><header><h2>{tr('League position by matchday')}</h2><small>{tr('Rebuilt from official results')}</small></header>
@@ -90,7 +91,7 @@ export function TeamOverviewMain({name,model,table,league,players,onOpen,onTeam}
      {after.length>0&&<ul className="tom-after">{after.map(m=>{const o=m.home===name?m.away:m.home,r=rowOf(o);return <li key={matchKey(m)}><button type="button" onClick={()=>onOpen(m)}><time>{date(m.date)}</time><ClubCrest name={o}/><span>{teamTr(o)}</span><small>{m.home===name?tr('H'):tr('A')}{r?` · #${r[0]}`:''}</small></button></li>})}</ul>}
     </article>
     <article className="to-panel tom-card tom-scorers"><header><h2>{tr('Top scorers')}</h2><small>{tr('This competition')}</small></header>
-     {scorers.length?<ol>{scorers.map(p=><li key={p.rowKey}><b>{p.shirtNumber??''}</b><span>{callName(personTr(p.name,p.nameTh))}<small>{p.position}</small></span><strong>{p.stats.goals}</strong></li>)}</ol>:<p className="to-empty">{tr('No goals yet.')}</p>}
+     {scorers.length?<ol>{scorers.map(p=><li key={p.rowKey}><b>{p.shirtNumber??''}</b><span><PlayerLink club={name} player={p}>{callName(personTr(p.name,p.nameTh))}</PlayerLink><small>{p.position}</small></span><strong>{p.stats.goals}</strong></li>)}</ol>:<p className="to-empty">{tr('No goals yet.')}</p>}
     </article>
    </div>
   </div>

@@ -1,5 +1,6 @@
 "use client";
 import {useEffect,useRef,useState} from 'react';
+import {navigate} from './nav-trail';
 import {getTeamPlayers,squadGlance} from '../application/team-players';
 import {seasonData,leagueOf,competitionShort} from '../application/football-store';
 import {TeamPlayers} from './team-players';
@@ -43,7 +44,7 @@ const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeigh
  const [tab,setTab]=useState<Tab>('players');
  useEffect(()=>{const read=()=>{const v=new URLSearchParams(location.search).get('squadTab');setTab(v==='analysis'||v==='goals'?v:'players')};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read);},[]);
  const choose=(next:Tab)=>{setTab(next);const u=new URL(location.href);if(next!=='players')u.searchParams.set('squadTab',next);else u.searchParams.delete('squadTab');history.pushState(history.state,'',u);};
- const openReport=(g:ClubGoalVideo)=>{const m=seasonGames().find(x=>x.date===g.match.date&&x.home===g.match.home&&x.away===g.match.away);const h=m?`/?match=${encodeURIComponent(m.fixtureKey)}#fixtures`:'/#fixtures';location.assign(publicContext?.href(h)??h)};
+ const openReport=(g:ClubGoalVideo)=>{const m=seasonGames().find(x=>x.date===g.match.date&&x.home===g.match.home&&x.away===g.match.away);const h=m?`/match-report?match=${encodeURIComponent(m.fixtureKey)}`:'/#fixtures';navigate(publicContext?.href(h)??h)};
  const publicContext=usePublicFootballContext();
  const league=leagueOf(club);
  const {t,teamName}=useI18n();

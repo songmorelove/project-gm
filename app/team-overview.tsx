@@ -11,6 +11,8 @@ import {TeamPlayers} from './team-players';
 import {TeamOverviewMain,TeamFixturesView} from './team-overview-main';
 import {Glance} from './public-squad';
 import {useFitCount} from './use-shrink-rows';
+import {goBack} from './nav-trail';
+import {CompetitionLink} from './app-links';
 import {roundText} from './round-label';
 import {fixtureDateLabel as date,fixtureStatusLabel,isFixtureUpcoming,bangkokToday} from '../application/matchday-fixture-state.mjs';
 const show=(v:string|number|null|undefined)=>v===null||v===undefined?'—':v;
@@ -25,7 +27,9 @@ export function useTeamRoute(){
  useEffect(()=>{const read=()=>{const q=new URLSearchParams(location.search);setName(q.get('team'));setFrom(q.get('from'))};read();addEventListener('popstate',read);addEventListener('hashchange',read);return()=>{removeEventListener('popstate',read);removeEventListener('hashchange',read)}},[]);
  useLayoutEffect(()=>{if(name===null&&wasOpen.current){document.querySelector<HTMLButtonElement>('.md-hub tr.selected .md-club-button')?.focus({preventScroll:true})}wasOpen.current=name!==null},[name]);
  function open(name:string|null){const url=new URL(location.href);url.searchParams.delete('opponentPlayer');url.searchParams.delete('from');if(name)url.searchParams.set('team',name);else url.searchParams.delete('team');history.pushState(null,'',url.toString());setName(name);setFrom(null)}
- function back(){if(!from)return open(null);if(from==='lineup'){history.back();return;}const url=new URL(location.href);for(const k of ['team','from','opponentPlayer'])url.searchParams.delete(k);url.hash=from;history.pushState(null,'',url.toString());dispatchEvent(new PopStateEvent('popstate'))}
+ function back(){if(!from)return open(null);if(from==='lineup'){history.back();return;}
+  // Opened from a link elsewhere on the site (3 Nov): Back returns to that page.
+  if(from==='link'){const u=new URL(location.href);for(const k of ['team','from','opponentPlayer'])u.searchParams.delete(k);u.hash='competitions';goBack(u.pathname+u.search+u.hash);return;}const url=new URL(location.href);for(const k of ['team','from','opponentPlayer'])url.searchParams.delete(k);url.hash=from;history.pushState(null,'',url.toString());dispatchEvent(new PopStateEvent('popstate'))}
  return {name,from,open,back};
 }
 /** Opens a club's team page (League & Stats › team) from another section; its Back button returns to that section. */
@@ -85,7 +89,7 @@ export function TeamOverview({name,onBack,backLabel='League & Stats',onTeam,rend
  }):<p className="to-empty">{tr('No matches available.')}</p>}
  const list=filter==='Results'?model.results:filter==='Upcoming'?model.fixtures.filter(isFixtureUpcoming):filter==='Other statuses'?model.fixtures.filter(m=>!isResult(m)&&!isFixtureUpcoming(m)):model.fixtures;
  return <section className="to-page" ref={page} aria-label={tr('Team overview')}>
-  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?tr(competitionShort(league)):'—'}{group?.group&&standingsGroups(league!).length>1?` · ${tr(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:''} · {seasonData().seasonLabel}</p></div>
+  <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?<CompetitionLink tournament={league.tournament}>{tr(competitionShort(league))}</CompetitionLink>:'—'}{group?.group&&standingsGroups(league!).length>1?` · ${tr(group.group.charAt(0)+group.group.slice(1).toLowerCase())}`:''} · {seasonData().seasonLabel}</p></div>
    <select aria-label={tr('Select team')} value={name} onChange={e=>onTeam(e.target.value)}>{table.map(r=><option key={r[1]} value={r[1]}>{teamTr(r[1])}</option>)}</select>
   </header>
   <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}{tab==='Squad'&&players&&!match&&<Glance players={players}/>}</nav>

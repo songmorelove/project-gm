@@ -3,6 +3,7 @@
 // The official list shows "No Club" for most arrivals; the data step fills that from last season's official records
 // (scripts/tl-sync/transfers.mjs): same club = stayed (hidden unless asked), another club = shown and marked as ours,
 // nothing found = "not in Thai League records" (or "from abroad" for an Import).
+import {TeamLink,SheetPlayerLink} from './app-links';
 import {useEffect,useMemo,useState} from 'react';
 import {ArrowDownLeft,ArrowUpRight,Search,X} from 'lucide-react';
 import {clubNames,competitionById,competitionShort,seasonLoadState} from '@/application/football-store';
@@ -65,7 +66,7 @@ export function TransfersPage(){
  const scopeIn=(selected?selected.in:teams.flatMap(t=>t.in)),scopeOut=(selected?selected.out:[]);
  const sum={in:scopeIn.filter(m=>m.origin?.kind!=='stayed').length,loans:[...scopeIn,...scopeOut].filter(m=>m.type==='Loan').length,imports:scopeIn.filter(m=>m.type==='Import').length,stayed:scopeIn.filter(m=>m.origin?.kind==='stayed').length,out:selected?scopeOut.length:null,unknown:scopeIn.filter(m=>m.origin?.kind==='unknown').length};
  const typeChip=(m:Move)=><i className="tr-type" data-t={m.type}>{tr(m.type==='Loan'?'Loan':m.type==='Import'?'Import':'Transfer')}</i>;
- const fromCell=(m:Move)=>{if(m.from)return <span className="tr-club"><Crest name={m.from.name} logo={m.from.logo}/>{clubName(m.from)}</span>;
+ const fromCell=(m:Move)=>{if(m.from)return <span className="tr-club"><Crest name={m.from.name} logo={m.from.logo}/><TeamLink name={m.from.name}>{clubName(m.from)}</TeamLink></span>;
   const o=m.origin;if(!o)return <span className="tr-muted">—</span>;
   if(o.kind==='stayed')return <span className="tr-muted">{tr('Same club last season')}</span>;
   if(o.kind==='inferred')return <span className="tr-club" title={tr('Not given in the official list · last season’s club from official line-ups and squads')}><Crest name={canon(o.team!)}/>{teamTr(canon(o.team!))}<sup>*</sup></span>;
@@ -73,11 +74,11 @@ export function TransfersPage(){
   return <span className="tr-muted" title={tr('The official list gives no club and the player is not in last season’s Thai League records (youth, amateur or another country)')}>{tr('Not in Thai League records')}</span>};
  const row=(m:Move,i:number,team?:Team)=><tr key={i} data-stayed={m.origin?.kind==='stayed'||undefined}>
   <td className="tr-no">{m.shirt??''}</td>
-  <td className="tr-name"><b>{personTr(m.name,m.nameTh).replace(/\b[A-Z]{2,}\b/g,w=>w[0]+w.slice(1).toLowerCase())}</b>{m.nat&&m.nat!=='TH'&&<small>{m.nat}</small>}</td>
+  <td className="tr-name"><b><SheetPlayerLink club={(m.dir==='in'?(team??selected)?.name:m.to?.name)??''} name={m.name} number={m.shirt}>{personTr(m.name,m.nameTh).replace(/\b[A-Z]{2,}\b/g,w=>w[0]+w.slice(1).toLowerCase())}</SheetPlayerLink></b>{m.nat&&m.nat!=='TH'&&<small>{m.nat}</small>}</td>
   <td><span className="tr-pos" data-pos={m.pos??undefined}>{m.pos??'—'}</span></td>
   <td className="tr-num">{m.age??'—'}</td>
-  {team?<td className="tr-cell"><span className="tr-club"><Crest name={team.name} logo={team.logo}/>{teamName(team)}</span></td>:null}
-  <td className="tr-cell">{m.dir==='in'?fromCell(m):<span className="tr-club">{m.to?<><Crest name={m.to.name} logo={m.to.logo}/>{clubName(m.to)}</>:'—'}</span>}</td>
+  {team?<td className="tr-cell"><span className="tr-club"><Crest name={team.name} logo={team.logo}/><TeamLink name={team.name}>{teamName(team)}</TeamLink></span></td>:null}
+  <td className="tr-cell">{m.dir==='in'?fromCell(m):<span className="tr-club">{m.to?<><Crest name={m.to.name} logo={m.to.logo}/><TeamLink name={m.to.name}>{clubName(m.to)}</TeamLink></>:'—'}</span>}</td>
   <td>{typeChip(m)}</td>
   <td className="tr-date">{m.contractStart?dateLabel(m.contractStart,{day:'numeric',month:'short'}):'—'}</td>
  </tr>;

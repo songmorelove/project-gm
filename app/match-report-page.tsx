@@ -4,7 +4,8 @@
 // pre-match formations on one pitch where the highlight shows them (29 Oct), what decided it, both line-ups with the
 // minutes each player was on, and the goals in order. Prints to A4.
 import {useMemo,useRef,useState,useSyncExternalStore} from 'react';
-const noSubscribe=()=>()=>{};
+// The match follows the address: another match report opened from a link replaces it in place.
+const onAddress=(fn:()=>void)=>{addEventListener('popstate',fn);addEventListener('gm-navigation',fn);return()=>{removeEventListener('popstate',fn);removeEventListener('gm-navigation',fn);};};
 import {ArrowLeft,Link2,Play,Printer} from 'lucide-react';
 import {getArchivedReportByReference,getMatchReport,type MatchReport} from '../application/match-report';
 import {competitionById,competitionShort,leagueOf,seasonData,seasonLoadState,standingsGroups} from '../application/football-store';
@@ -18,11 +19,13 @@ import {MatchFormation} from './match-formation';
 import {SituationChip,FINAL,FLANK,BODY,goalKey,useYouTube} from './goal-videos';
 import {tr,teamTr,personTr,callName} from './i18n';
 import './match-report-page.css';
+import {TeamLink,SheetPlayerLink,CompetitionLink} from './app-links';
+import {useCanGoBack} from './nav-trail';
 
 type Side='home'|'away';
 type Ev=MatchReport['events'][number];
 type Player=MatchReport['lineups']['home'][number]&{dateOfBirth?:string|null};
-export type SummaryContext={competition:string;round:string;date:string;own?:string|null;rank?:Partial<Record<Side,{rank:number|null;points:number|null;form:string}>>};
+export type SummaryContext={competition:string;tournament?:number|null;round:string;date:string;own?:string|null;rank?:Partial<Record<Side,{rank:number|null;points:number|null;form:string}>>};
 
 const GOALS=new Set(['goal','penalty_goal','own_goal']);
 const OFF=new Set(['red_card','second_yellow']);
@@ -58,6 +61,7 @@ function analyse(r:MatchReport){
 
 export function MatchReportView({report:r,context,shareUrl,backHref}:{report:MatchReport;context:SummaryContext;shareUrl:string;backHref:string}){
  const A=useMemo(()=>analyse(r),[r]);
+ const canGoBack=useCanGoBack();
  const videos=useMemo(()=>goalVideosForMatch(r),[r]);
  const video=useMemo(()=>videoGoalForEvents(A.goals,videos),[A.goals,videos]);
  // The full official highlight; a goal button jumps the player to where that goal's move starts.
@@ -71,7 +75,9 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
  const coaches=(r as MatchReport&{headCoaches?:Partial<Record<Side,string|null>>}).headCoaches;
  const ownSide:Side|null=context.own===r.home?'home':context.own===r.away?'away':null;
  const ownResult=ownSide?(A.winner===null?'D':A.winner===ownSide?'W':'L'):null;
- const scorers=(s:Side)=>{const m=new Map<string,string[]>();for(const e of A.goals){if(forSide(e)!==s)continue;const n=callName(person(e.side as Side,e.player))+(e.type==='own_goal'?` (${tr('og')})`:e.type==='penalty_goal'?` (${tr('pen')})`:'');m.set(n,[...(m.get(n)??[]),`${e.minute}′`])}return [...m].map(([n,ms])=>`${n} ${ms.join(', ')}`)};
+ // Scorers under each team, each name a link to the player (an own goal's scorer plays for the other side).
+ const scorers=(s:Side)=>{const m=new Map<string,{side:Side;number:number;tag:string;minutes:string[]}>();for(const e of A.goals){if(forSide(e)!==s)continue;const tag=e.type==='own_goal'?` (${tr('og')})`:e.type==='penalty_goal'?` (${tr('pen')})`:'';const k=`${e.side}:${e.player}:${tag}`;const x=m.get(k)??{side:e.side as Side,number:e.player,tag,minutes:[]};x.minutes.push(`${e.minute}′`);m.set(k,x)}return [...m.entries()]};
+ const playerLink=(side:Side,number:number,text:string)=>{const p=r.lineups[side].find(x=>x.number===number);return p?<SheetPlayerLink club={r[side]} name={p.name} number={p.number}>{text}</SheetPlayerLink>:<>{text}</>};
  // What decided it — only lines the events support.
  const story:string[]=[];
  if(A.known&&A.goals.length){
@@ -108,29 +114,29 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
   const used=bench.filter(p=>A.mins.has(A.key(s,p.number))).sort((a,b)=>order(A.mins.get(A.key(s,a.number))!.in!)-order(A.mins.get(A.key(s,b.number))!.in!)),unused=bench.filter(p=>!A.mins.has(A.key(s,p.number)));
   const row=(p:Player,sub:boolean)=>{const m=A.mins.get(A.key(s,p.number));return <tr key={p.number} data-off={m?.out!==undefined||undefined}>
    <td className="ms-no">{p.number}</td>
-   <td className="ms-name"><span>{shortName(personTr(p.name,p.nameTh??null))}</span>{p.captain&&<b className="ms-c" title={tr('Captain')}>C</b>}{icons(s,p.number)}</td>
+   <td className="ms-name"><span><SheetPlayerLink club={r[s]} name={p.name} number={p.number}>{shortName(personTr(p.name,p.nameTh??null))}</SheetPlayerLink></span>{p.captain&&<b className="ms-c" title={tr('Captain')}>C</b>}{icons(s,p.number)}</td>
    <td className="ms-pos">{p.position??''}</td>
    <td className="ms-sub">{sub&&m?.in!==undefined?<em className="in">▲ {m.in}′</em>:null}{m?.out!==undefined?<em className="out">▼ {m.out}′</em>:null}</td>
    <td className="ms-min">{A.known?(A.played(s,p.number)??'—'):'—'}</td></tr>};
   return <section className="ms-xi" aria-label={teamTr(r[s])}>
-   <h3><ClubCrest name={r[s]}/><span>{teamTr(r[s])}</span></h3>
+   <h3><ClubCrest name={r[s]}/><span><TeamLink name={r[s]}>{teamTr(r[s])}</TeamLink></span></h3>
    <table><thead><tr><th>#</th><th>{tr('Starting XI')}</th><th>{tr('Pos.')}</th><th/><th title={tr('Minutes played')}>{tr('Min')}</th></tr></thead>
     <tbody>{starters.map(p=>row(p,false))}</tbody>
     {used.length>0&&<tbody className="ms-used"><tr><th colSpan={5}>{tr('Came on')}</th></tr>{used.map(p=>row(p,true))}</tbody>}</table>
-   {unused.length>0&&<p className="ms-unused"><b>{tr('Unused')}</b> {unused.map(p=>`${p.number} ${callName(personTr(p.name,p.nameTh??null))}`).join(' · ')}</p>}
+   {unused.length>0&&<p className="ms-unused"><b>{tr('Unused')}</b> {unused.map((p,i)=><span key={p.number}>{i>0?' · ':''}{p.number} <SheetPlayerLink club={r[s]} name={p.name} number={p.number}>{callName(personTr(p.name,p.nameTh??null))}</SheetPlayerLink></span>)}</p>}
   </section>};
  return <article className="ms-page mr-page" aria-label={tr('Match report')}>
    <header className="ms-top">
-    <a className="mr-back" href={backHref}><ArrowLeft size={14}/>{tr('Match results')}</a>
-    <span>{context.competition} · {context.round} · {context.date}{r.kickoff?` · ${r.kickoff}`:''}{r.venue?` · ${r.venue}`:''}{r.attendance?` · ${tr('Attendance')} ${r.attendance.toLocaleString()}`:''}</span>
+    <a className="mr-back" href={backHref} onClick={e=>{if(canGoBack){e.preventDefault();history.back();}}}><ArrowLeft size={14}/>{canGoBack?tr('Back'):tr('Match results')}</a>
+    <span><CompetitionLink tournament={context.tournament} className="gm-link-light">{context.competition}</CompetitionLink> · {context.round} · {context.date}{r.kickoff?` · ${r.kickoff}`:''}{r.venue?` · ${r.venue}`:''}{r.attendance?` · ${tr('Attendance')} ${r.attendance.toLocaleString()}`:''}</span>
     <nav className="ms-actions"><button type="button" onClick={copy}><Link2 size={14}/>{copied?tr('Link copied'):tr('Copy link')}</button><button type="button" onClick={()=>window.print()}><Printer size={14}/>{tr('Print / PDF')}</button></nav>
    </header>
    <div className="mr-hero"><div className="mr-left">
    <section className="ms-score" data-result={ownResult??undefined}>
     {(['home','away'] as const).map(s=><div key={s} className={'ms-team '+s} data-won={A.winner===s||undefined}>
-     <ClubCrest name={r[s]}/><div><h2>{teamTr(r[s])}</h2>
+     <TeamLink name={r[s]} className="gm-link-block" tabIndex={-1} ariaHidden><ClubCrest name={r[s]}/></TeamLink><div><h2><TeamLink name={r[s]}>{teamTr(r[s])}</TeamLink></h2>
       <small>{coaches?.[s]?`${tr('Head coach')} ${titleCase(coaches[s]!)}`:''}</small>{context.rank?.[s]?.rank?<small className="ms-rank">{tr('Now #{n} · {p} pts',{n:context.rank[s]!.rank!,p:context.rank[s]!.points??'—'})}</small>:null}
-      <ul className="ms-scorers">{scorers(s).map(x=><li key={x}>{x}</li>)}</ul></div></div>)}
+      <ul className="ms-scorers">{scorers(s).map(([k,x])=><li key={k}>{playerLink(x.side,x.number,callName(person(x.side,x.number)))}{x.tag} {x.minutes.join(', ')}</li>)}</ul></div></div>)}
     <div className="ms-board"><strong>{r.homeScore}<i>–</i>{r.awayScore}</strong>
      {A.known&&<small>{tr('Half-time')} {A.ht.home}–{A.ht.away}</small>}
      {ownResult&&<em data-r={ownResult}>{tr(ownResult==='W'?'Win':ownResult==='D'?'Draw':'Loss')}</em>}</div>
@@ -157,8 +163,8 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
      <table className="ms-facts"><thead><tr><th><ClubCrest name={r.home}/></th><th/><th><ClubCrest name={r.away}/></th></tr></thead><tbody>{facts.map(([l,h,a])=><tr key={l}><td>{h}</td><th>{l}</th><td>{a}</td></tr>)}</tbody></table>
      {A.goals.length>0&&<><h3>{tr('Goals')}</h3><ol className="ms-goals">{A.steps.map(({e,home,away},i)=>{const v=video.get(e);const s=forSide(e);return <li key={i} data-side={s}>
       <b>{e.minute}′</b><span className="ms-run">{home}–{away}</span>
-      <div><strong>{shortName(person(e.side as Side,e.player))}{e.type==='own_goal'?` (${tr('og')})`:e.type==='penalty_goal'?` (${tr('pen')})`:''}</strong>
-       <small>{teamTr(r[s])}{v?<> · <SituationChip situation={v.situation}/>{v.finalAction?` ${tr(FINAL[v.finalAction])}`:''}{v.flank?` · ${tr('from the {side}',{side:tr(FLANK[v.flank])})}`:''}{v.bodyPart&&v.bodyPart!=='foot'?` · ${tr(BODY[v.bodyPart])}`:''}{v.assist!==null?` · ${tr('Assist {name}',{name:callName(person(e.side as Side,v.assist))})}`:assistState(v)==='none'?'':` · ${tr('Assist —')}`}</>:null}</small></div>
+      <div><strong>{playerLink(e.side as Side,e.player,shortName(person(e.side as Side,e.player)))}{e.type==='own_goal'?` (${tr('og')})`:e.type==='penalty_goal'?` (${tr('pen')})`:''}</strong>
+       <small><TeamLink name={r[s]}>{teamTr(r[s])}</TeamLink>{v?<> · <SituationChip situation={v.situation}/>{v.finalAction?` ${tr(FINAL[v.finalAction])}`:''}{v.flank?` · ${tr('from the {side}',{side:tr(FLANK[v.flank])})}`:''}{v.bodyPart&&v.bodyPart!=='foot'?` · ${tr(BODY[v.bodyPart])}`:''}{v.assist!==null?<> · {tr('Assist')} {playerLink(e.side as Side,v.assist,callName(person(e.side as Side,v.assist)))}</>:assistState(v)==='none'?'':` · ${tr('Assist —')}`}</>:null}</small></div>
       {v&&<button type="button" className="gv-watch" aria-label={tr('Watch the goal')} title={tr('Watch the goal')} onClick={()=>play(v)}><Play size={12}/></button>}</li>})}</ol></>}
     </section>
     {lineup('away')}
@@ -170,7 +176,7 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
 /** /match-report?match=<fixture key>: finds the fixture in the loaded season and its official report. */
 export function MatchReportRoute(){
  const context=usePublicFootballContext();
- const key=useSyncExternalStore<string|null|undefined>(noSubscribe,()=>new URLSearchParams(window.location.search).get('match'),()=>undefined);
+ const key=useSyncExternalStore<string|null|undefined>(onAddress,()=>new URLSearchParams(window.location.search).get('match'),()=>undefined);
  const season=context?.selection.season??seasonData().seasonLabel;
  const own=context?.ready?context.selection.club?.name??null:null;
  const back=context?.href('/#fixtures')??'/#fixtures';
@@ -183,5 +189,5 @@ export function MatchReportRoute(){
  const rankOf=(name:string)=>{const d=leagueOf(name);const row=d?standingsGroups(d).flatMap(g=>g.rows).find(r=>r[1]===name):null;return row?{rank:row[0],points:row[9],form:row[10]}:undefined};
  const comp=game.tournament!=null?competitionById(game.tournament):null;
  const shareUrl=typeof window==='undefined'?'':window.location.href;
- return <MatchReportView report={report} backHref={back} shareUrl={shareUrl} context={{competition:comp?tr(competitionShort(comp)):'',round:typeof game.round==='number'?tr('Matchweek {n}',{n:game.round}):roundText(game.round),date:game.date?fixtureDateLabel(game.date,{day:'numeric',month:'long',year:'numeric'}):'',own,rank:{home:rankOf(game.home),away:rankOf(game.away)}}}/>;
+ return <MatchReportView report={report} backHref={back} shareUrl={shareUrl} context={{competition:comp?tr(competitionShort(comp)):'',tournament:comp?.tournament??null,round:typeof game.round==='number'?tr('Matchweek {n}',{n:game.round}):roundText(game.round),date:game.date?fixtureDateLabel(game.date,{day:'numeric',month:'long',year:'numeric'}):'',own,rank:{home:rankOf(game.home),away:rankOf(game.away)}}}/>;
 }
