@@ -7,7 +7,7 @@
  */
 import {createContext,Fragment,useCallback,useContext,useEffect,useMemo,useState,type ReactNode} from 'react';
 import {th} from './i18n-th';
-import {teamThai} from '@/application/football-store';
+import {teamThai,competitions,dataVersion} from '@/application/football-store';
 import {setDisplayLocale,displayLocale} from '../application/display-locale.mjs';
 export {displayLocale};
 
@@ -36,6 +36,15 @@ export function clubCase(name:string){
  }).join('');
 }
 export const teamTr=(name:string)=>current==='th'?teamThai(name)??clubCase(name):clubCase(name);
+// Stadiums (QC 4 Nov: English capitals in the Thai UI): the official Thai name the match list gives for the same venue.
+let venues:{version:number;map:Map<string,string>}|null=null;
+const venueKey=(v:string)=>v.toUpperCase().replace(/[^A-Z0-9ก-๙]+/g,' ').trim();
+export function venueTr(venue:string|null|undefined):string|null{
+ if(!venue)return venue??null;
+ if(current!=='th')return venue;
+ if(venues?.version!==dataVersion()){const map=new Map<string,string>();for(const d of competitions())for(const m of d.matches)if(m.venue&&m.venueTh&&!map.has(venueKey(m.venue)))map.set(venueKey(m.venue),m.venueTh);venues={version:dataVersion(),map};}
+ return venues.map.get(venueKey(venue))??venue;
+}
 /** Some official line-ups write player names in capitals ("STRELI MAMBA"); shown in normal case. Display only. */
 // Also: names written all in lower case ("thanadon ammat") get capitals, and runs of spaces collapse (QC 30 Oct).
 const casePerson=(name:string)=>{if(!name)return name;let n=name.replace(/\s+/g,' ').trim();
@@ -49,10 +58,13 @@ export const shortPersonName=(name:string)=>{const w=name.trim().split(/\s+/);if
  return PARTICLE.test(w[1])?w.slice(0,3).join(' '):w.slice(0,2).join(' ');};
 export const personCase=(name:string)=>shortPersonName(casePerson(name));
 /** The full official name, for profile headings and search. */
-export const personFull=(name:string)=>casePerson(name);
+export const personFull=(name:string)=>cleanName(casePerson(name));
 /** The name a player is called by: first name (Thai usage); a short particle keeps the next word ("De Araujo", not "De"). */
 export const callName=(full:string)=>{const w=full.trim().split(/\s+/);return w.length>1&&w[0].length<=3&&!/^[\u0E00-\u0E7F]/.test(w[0])?`${w[0]} ${w[1]}`:w[0]??''};
-export const personTr=(name:string,nameTh?:string|null)=>current==='th'&&thai(nameTh)?nameTh!:personCase(name);
+/** QC 4 Nov: a few official names arrive broken (a dotted circle and a control character, or a stray Thai tone mark in
+ *  front); those characters are dropped, and a name with nothing left reads "—" (unknown). */
+export const cleanName=(s:string)=>s.replace(/[\u0000-\u001F\u007F-\u009F\u25CC]/g,'').replace(/^[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\s]+/,'').trim()||'—';
+export const personTr=(name:string,nameTh?:string|null)=>cleanName(current==='th'&&thai(nameTh)?nameTh!:personCase(name));
 const fallback:I18n={locale:'en',setLocale:()=>{},t:fill,teamName:n=>clubCase(n),personName:n=>personCase(n)};
 const Context=createContext<I18n>(fallback);
 

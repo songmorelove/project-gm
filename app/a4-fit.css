@@ -280,3 +280,10 @@
   .gm-product-shell.gm-shell .gm-topnav{padding:0 8px;gap:2px}
   .gm-product-shell.gm-shell .gm-topnav a{padding:0 7px;font-size:13.5px;gap:6px}
 }
+/* QC 4 Nov: with the Coaches tab the eleven menu items were wider than 1280 px (the owner's screen) and the last was cut. */
+@media(min-width:1251px) and (max-width:1400px){
+  .gm-product-shell.gm-shell .gm-topnav{padding:0 12px;gap:2px}
+  .gm-product-shell.gm-shell .gm-topnav a{padding:0 8px;gap:6px}
+}
+/* QC 4 Nov: letter spacing made for English capitals splits Thai vowels and tone marks from their letters. */
+html[lang=th] .gm-product-shell *{letter-spacing:normal!important}

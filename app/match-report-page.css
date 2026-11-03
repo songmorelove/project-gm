@@ -123,3 +123,4 @@
 /* QC 30 Oct: the name/coach block may not grow past its column (long coach names pushed it over the score on phones). */
 .ms-team>div{min-width:0;max-width:100%}
 @media (max-width:600px){.mr-left .ms-team h2{font-size:14px}.mr-left .ms-score{gap:8px;padding:12px 10px}}
+.ms-sub .red{color:#b91c1c;display:inline-flex;align-items:center;gap:3px}.ms-sub .red i{width:7px;height:10px;border-radius:1px;background:#dc2626;display:inline-block}

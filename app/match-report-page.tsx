@@ -17,7 +17,7 @@ import {goalVideosForMatch,videoGoalForEvents,assistState,type ClubGoalVideo} fr
 import {ClubCrest} from './club-crest';
 import {MatchFormation} from './match-formation';
 import {SituationChip,FINAL,FLANK,BODY,goalKey,useYouTube} from './goal-videos';
-import {tr,teamTr,personTr,callName} from './i18n';
+import {tr,teamTr,personTr,callName,venueTr} from './i18n';
 import './match-report-page.css';
 import {TeamLink,SheetPlayerLink,CompetitionLink,CoachLink} from './app-links';
 import {useCanGoBack} from './nav-trail';
@@ -47,12 +47,12 @@ function analyse(r:MatchReport){
  for(const e of goals){if(forSide(e)==='home')h++;else a++;if(base(e.minute)<=45)ht={home:h,away:a};
   trail={home:Math.max(trail.home,a-h),away:Math.max(trail.away,h-a)};lead={home:Math.max(lead.home,h-a),away:Math.max(lead.away,a-h)};steps.push({e,home:h,away:a})}
  // Minutes on the pitch, from substitutions and sendings-off (stoppage time not counted).
- const mins=new Map<string,{on:number;off:number|null;in?:string|number;out?:string|number}>();
+ const mins=new Map<string,{on:number;off:number|null;in?:string|number;out?:string|number;red?:boolean}>();
  const key=(s:Side,n:number)=>s+':'+n;
  for(const s of ['home','away'] as const)for(const p of r.lineups[s])if(p.starter)mins.set(key(s,p.number),{on:0,off:null});
  for(const e of events){const s=e.side as Side;
   if(e.type==='substitution'){mins.set(key(s,e.player),{on:base(e.minute),off:null,in:e.minute});if(e.out!==undefined){const o=mins.get(key(s,e.out));if(o){o.off=base(e.minute);o.out=e.minute}}}
-  if(OFF.has(e.type)){const o=mins.get(key(s,e.player));if(o){o.off=base(e.minute);o.out=e.minute}}}
+  if(OFF.has(e.type)){const o=mins.get(key(s,e.player));if(o){o.off=base(e.minute);o.out=e.minute;o.red=true}}}
  const played=(s:Side,n:number)=>{const m=mins.get(key(s,n));return m?Math.max(1,(m.off??90)-m.on):null};
  const winner:Side|null=r.homeScore>r.awayScore?'home':r.awayScore>r.homeScore?'away':null;
  const decisive=winner?steps.find(x=>forSide(x.e)===winner&&(winner==='home'?x.home:x.away)===(winner==='home'?r.awayScore:r.homeScore)+1)?.e??null:null;
@@ -116,7 +116,7 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
    <td className="ms-no">{p.number}</td>
    <td className="ms-name"><span><SheetPlayerLink club={r[s]} name={p.name} number={p.number}>{shortName(personTr(p.name,p.nameTh??null))}</SheetPlayerLink></span>{p.captain&&<b className="ms-c" title={tr('Captain')}>C</b>}{icons(s,p.number)}</td>
    <td className="ms-pos">{p.position??''}</td>
-   <td className="ms-sub">{sub&&m?.in!==undefined?<em className="in">▲ {m.in}′</em>:null}{m?.out!==undefined?<em className="out">▼ {m.out}′</em>:null}</td>
+   <td className="ms-sub">{sub&&m?.in!==undefined?<em className="in">▲ {m.in}′</em>:null}{m?.out!==undefined?(m.red?<em className="red" title={tr('Sent off')}><i aria-hidden/>{m.out}′</em>:<em className="out">▼ {m.out}′</em>):null}</td>
    <td className="ms-min">{A.known?(A.played(s,p.number)??'—'):'—'}</td></tr>};
   return <section className="ms-xi" aria-label={teamTr(r[s])}>
    <h3><ClubCrest name={r[s]}/><span><TeamLink name={r[s]}>{teamTr(r[s])}</TeamLink></span></h3>
@@ -128,7 +128,7 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
  return <article className="ms-page mr-page" aria-label={tr('Match report')}>
    <header className="ms-top">
     <a className="mr-back" href={backHref} onClick={e=>{if(canGoBack){e.preventDefault();history.back();}}}><ArrowLeft size={14}/>{canGoBack?tr('Back'):tr('Match results')}</a>
-    <span><CompetitionLink tournament={context.tournament} className="gm-link-light">{context.competition}</CompetitionLink> · {context.round} · {context.date}{r.kickoff?` · ${r.kickoff}`:''}{r.venue?` · ${r.venue}`:''}{r.attendance?` · ${tr('Attendance')} ${r.attendance.toLocaleString()}`:''}</span>
+    <span><CompetitionLink tournament={context.tournament} className="gm-link-light">{context.competition}</CompetitionLink> · {context.round} · {context.date}{r.kickoff?` · ${r.kickoff}`:''}{r.venue?` · ${venueTr(r.venue)}`:''}{r.attendance?` · ${tr('Attendance')} ${r.attendance.toLocaleString()}`:''}</span>
     <nav className="ms-actions"><button type="button" onClick={copy}><Link2 size={14}/>{copied?tr('Link copied'):tr('Copy link')}</button><button type="button" onClick={()=>window.print()}><Printer size={14}/>{tr('Print / PDF')}</button></nav>
    </header>
    <div className="mr-hero"><div className="mr-left">

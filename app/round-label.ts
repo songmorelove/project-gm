@@ -9,7 +9,7 @@ export function roundText(round:number|string|null|undefined):string{
  if(round===null||round===undefined)return '';
  if(typeof round==='number')return `${tr('MD')} ${round}`;
  const later=/\(ตกค้าง\)/.test(round),base=round.replace(/\s*\(ตกค้าง\)\s*/,'').trim();
- const md=/^MD\s*(\d+)$/i.exec(base);
+ const md=/^(?:MD|MATCH\s*DAY)\s*(\d+)$/i.exec(base);
  const text=md?`${tr('MD')} ${md[1]}`:tr(NAMES[base]??NAMES[base.toUpperCase()]??base);
  return later?`${text} ${tr('(rearranged)')}`:text;
 }

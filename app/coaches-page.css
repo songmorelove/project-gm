@@ -244,3 +244,11 @@ a.co-sq-link:hover .co-sq{outline:2px solid #0F2239;outline-offset:1px}
  .cf-filters>summary{cursor:pointer}
  .cf-sort{margin-left:0}
 }
+.co-drop-all{display:block;padding:9px 14px;border-top:1px solid var(--gm-line,#E3E9F0);font-size:13px;font-weight:600;color:var(--gm-text,#0F2239);text-decoration:none}.co-drop-all:hover{background:#F4F6F9}
+.co-views{flex:none}.cf-filters{gap:16px}
+@media (min-width:761px){.cf-layout{grid-template-columns:250px minmax(0,1fr)}}
+@media (max-width:760px){.cf-layout{grid-template-columns:minmax(0,1fr)}}
+.cf-gfga{white-space:nowrap}.cf-gfga b{font-weight:500}.cf-gfga b[data-on]{font-weight:700}
+.cf-sub{white-space:nowrap}
+.cf-filters>summary{min-height:24px}.cf-filters:not([open]){padding-bottom:14px}
+.cf-table th,.cf-table td{padding-left:6px!important;padding-right:6px!important}

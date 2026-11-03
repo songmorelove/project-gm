@@ -329,3 +329,14 @@
 .ls-nat-groups td:nth-child(2) .md-club-button span,.ls-tie .md-club-button span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .ls-tie .md-club-button{max-width:100%}
 .ls-zcompare-scroll{overflow-x:auto;scrollbar-width:thin;max-width:100%}.ls-zcompare-scroll table{min-width:560px}
+/* QC 4 Nov: phone — long League 3 club names pushed the points off the card; the table scrolls sideways and names
+   are cut with "…"; the zone legend wraps. Champions League stage: the race cards are not a scroll box of their own. */
+.md-compact .ls-table-layout .ls-scroll{overflow-x:auto}
+@media (max-width:760px){
+ .ls-table .md-club-button span{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+ .ls-zones{flex-wrap:wrap;white-space:normal}
+ .ls-zones small{margin-left:0}
+}
+.ls-nat-main>.ls-race{flex:none;overflow:visible;min-height:auto}
+.ls-race .md-club-button{min-width:0;max-width:100%}
+.ls-race .md-club-button span{white-space:nowrap;min-width:0}

@@ -53,14 +53,16 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  const zones=useMemo(()=>competition&&!cup?zonesOf(competition):[],[competition,cup]);
  const [zonePick,setZonePick]=useState<Record<number,string>>(()=>{const z=urlParam('zone'),id=Number(urlParam('competition'));return z&&id?{[id]:z}:{}});
  // A link to a zone (team page header "ภาคตะวันออกเฉียงเหนือ", Back) changes the address while this page stays mounted.
- useEffect(()=>{const read=()=>{const z=urlParam('zone'),id=Number(urlParam('competition'));if(z&&id)setZonePick(p=>p[id]===z?p:{...p,[id]:z});};
+ useEffect(()=>{const read=()=>{const z=urlParam('zone'),id=Number(urlParam('competition'));if(id)setZonePick(p=>{if((p[id]??null)===z)return p;const n={...p};if(z)n[id]=z;else delete n[id];return n;});};
   addEventListener('popstate',read);addEventListener('gm-navigation',read);return()=>{removeEventListener('popstate',read);removeEventListener('gm-navigation',read);};},[]);
  const picked=competition?zonePick[competition.tournament]:undefined;
  const zone=!zones.length||!competition?null:picked&&(picked===NATIONAL||zones.some(z=>z.id===picked))?picked:zoneOfClub(competition,clubName)??zones[0].id;
  const national=zone===NATIONAL;
  /** The competition as this page shows it: one zone of a zoned league, else the whole competition. */
  const view=competition&&zone&&!national?zoneDataset(competition,zone):competition;
- const chooseZone=(z:string)=>{if(!competition)return;setZonePick(p=>({...p,[competition.tournament]:z}));const u=new URL(location.href);u.searchParams.set('competition',String(competition.tournament));u.searchParams.set('zone',z);history.replaceState(history.state,'',u);};
+ // A zone or competition picked here is a step Back returns to (QC 4 Nov: Back after a zone link went to Home).
+ const chooseZone=(z:string)=>{if(!competition)return;setZonePick(p=>({...p,[competition.tournament]:z}));const u=new URL(location.href);u.searchParams.set('competition',String(competition.tournament));u.searchParams.set('zone',z);if(u.href!==location.href)history.pushState(history.state,'',u);};
+ const chooseCompetition=(id:number)=>{onCompetition(id);const u=new URL(location.href);u.searchParams.set('competition',String(id));u.searchParams.delete('zone');if(u.href!==location.href)history.pushState(history.state,'',u);};
  const format=seasonFormat(zoneKind,season);
  // A zone rule not in this season's announcement (Thai League 3 relegation, 2026/27) is marked as last season's rule.
  const tentative=(z:{confirmed?:boolean}|null)=>Boolean(z&&z.confirmed===false&&format?.status!=='played');
@@ -84,7 +86,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  return <section className="ls" data-tab={tab} aria-label={tr('League & Stats')}>
   <header className="ls-head">
    <h1>{tr('League & Stats')}</h1>
-   <div className="md-competitions ls-comps" role="group" aria-label={tr('Competition')}>{competitions.map(d=><button key={d.tournament} type="button" aria-pressed={d.tournament===competition?.tournament} onClick={()=>onCompetition(d.tournament)} title={label(d)}>{label(d).replace(/\s*\d{4}\/\d{2,4}$/,'')}</button>)}</div>
+   <div className="md-competitions ls-comps" role="group" aria-label={tr('Competition')}>{competitions.map(d=><button key={d.tournament} type="button" aria-pressed={d.tournament===competition?.tournament} onClick={()=>chooseCompetition(d.tournament)} title={label(d)}>{label(d).replace(/\s*\d{4}\/\d{2,4}$/,'')}</button>)}</div>
    <nav className="ls-tabs" aria-label={tr('League & Stats sections')}>{([['table','Table'],['players','Player stats'],['teams','Team stats']] as const).map(([k,l])=><button key={k} type="button" aria-pressed={tab===k} onClick={()=>choose(k)}>{tr(l)}</button>)}</nav>
   </header>
   {competition&&zones.length>0&&<nav className="ls-zonebar" aria-label={tr('League zone')}>
@@ -237,7 +239,7 @@ function NationalStage({competition,season,clubName,onTeam,onZone}:{competition:
     <div className="ls-race">{race.map(z=><section key={z.zone}>
      <h3><button type="button" onClick={()=>onZone(z.zone)} title={tr('Open the {zone} table',{zone:tr(zoneName(z.zone))})}>{tr(zoneName(z.zone))}</button><small>{tr('{n} clubs',{n:zones.find(x=>x.id===z.zone)?.teams.length??'—'})}</small></h3>
      <ol><li className="ls-race-head" aria-hidden><span/><span/><small>{tr('P')}</small><small>{tr('Pts')}</small></li>{z.rows.map((r,i)=><li key={r[1]} data-in={i<places||undefined} className={r[1]===clubName?'selected':''}><span className="ls-race-rank">{show(r[0])}</span>{club(r[1])}<small>{show(r[2])}</small><b>{show(r[9])}</b></li>)}</ol>
-     <p>{z.gap===null?'—':z.gap===0?tr('Place {r} is level on points',{r:places+1}):tr('Place {r} is {n} points behind',{r:places+1,n:z.gap})}</p>
+     <p>{z.gap===null?'—':z.gap===0?tr('Place {r} is level on points',{r:places+1}):tr(z.gap===1?'Place {r} is 1 point behind':'Place {r} is {n} points behind',{r:places+1,n:z.gap})}</p>
     </section>)}</div>
     <ZoneCompare competition={competition} season={season} onZone={onZone}/>
    </>}

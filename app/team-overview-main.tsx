@@ -6,7 +6,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {ArrowUpRight,ChevronRight} from 'lucide-react';
 import type {PublicDataset,StandingsRow} from '@/application/public-dataset';
 import {tableZones} from '@/application/discipline';
-import {hasZones} from '@/application/league-zones';
+import {hasZones,isNationalStage} from '@/application/league-zones';
 import {competitionById,competitionKind,competitionShort,seasonData} from '@/application/football-store';
 import {getMatchReport} from '@/application/match-report';
 import {MatchLink,PlayerLink} from './app-links';
@@ -48,7 +48,8 @@ export function TeamOverviewMain({name,model,table,league,players,onOpen,onTeam}
  const context=usePublicFootballContext();
  const row=model.row,teams=table.length;
  const history=useMemo(()=>league?positionHistory(league.matches,table.map(r=>r[1]),new Map(table.map(r=>[r[1],r[0]]))).get(name)??[]:[],[league,table,name]);
- const leagueResults=model.results.filter(m=>!m.tournament||!league||m.tournament===league.tournament);
+ // A zoned league's national-stage games are not part of the zone record shown here (QC 4 Nov, 2025/26 Nara United).
+ const leagueResults=model.results.filter(m=>(!m.tournament||!league||m.tournament===league.tournament)&&!isNationalStage((m as {stage?:string|null}).stage));
  const split=(home:boolean)=>{const l=leagueResults.filter(m=>(m.home===name)===home).map(m=>teamScore(m,name)!);return {w:l.filter(s=>s.result==='W').length,d:l.filter(s=>s.result==='D').length,l:l.filter(s=>s.result==='L').length,n:l.length}};
  const home=split(true),away=split(false);
  const cleanSheets=leagueResults.filter(m=>teamScore(m,name)!.conceded===0).length;

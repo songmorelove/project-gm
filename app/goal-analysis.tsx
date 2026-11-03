@@ -84,7 +84,7 @@ export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVi
    <article className="ga-card ga2-lanes">
     <h3>{side==='for'?t('Which side do they attack?'):t('Which side are they attacked?')}</h3>
     <div className="ga2-lane-row">{(['left','centre','right'] as const).map(k=>{const n=flank.get(k);return <button type="button" key={k} data-on={on('flank',k)||undefined} data-top={topFlank&&topFlank[0]===k&&n>0||undefined} onClick={()=>toggle('flank',k)} style={{'--f':`${seenFlank?n/Math.max(1,...(['left','centre','right'] as const).map(x=>flank.get(x)))*100:0}%`} as React.CSSProperties}>
-     <span className="ga2-fill"/><b>{n}</b><span className="ga2-arrow" aria-hidden>↑</span><small>{sideName(k)}</small></button>})}</div>
+     <span className="ga2-fill"/><b>{seenFlank?n:'—'}</b><span className="ga2-arrow" aria-hidden>↑</span><small>{sideName(k)}</small></button>})}</div>
     <p className="ga2-note">{side==='for'?t('Left and right are their own left and right, attacking upwards.'):t('Named from our side: their left is our right.')}{flank.unseen?` ${t('Not seen in the clip')}: ${flank.unseen}`:''}</p>
    </article>
    <article className="ga-card ga2-how">
@@ -107,8 +107,10 @@ export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVi
       <button type="button" className="ga-report" onClick={()=>onReport(goals[0])}><FileText size={13}/>{t('Match report')}</button></header>
      <ol>{goals.map(g=><li key={goalKey(g)}><button type="button" onClick={()=>setWatch(goalKey(g))}>
       <b className="ga-min">{g.minute}′</b>
-      <span className="ga-who"><strong>{first(g.scorerPerson)}</strong><small>{g.assistPerson?t('Assist {name}',{name:first(g.assistPerson)}):t('Assist —')} · {g.score.replace('-','–')}</small></span>
-      <span className="ga-tags"><i className="ga-flank" data-none={!g.flank||undefined}>↑ {g.flank?sideName(g.flank):'—'}</i><i data-s={g.situation??'unknown'}>{g.situation?t(SITUATION[g.situation]):'—'}</i>{g.finalAction&&<i>{t(FINAL[g.finalAction])}</i>}</span>
+      {/* QC 4 Nov: an own goal is credited to the other side's player — say so instead of listing him as their scorer. */}
+      <span className="ga-who">{g.situation==='own-goal'?<><strong>{t('Own goal')}</strong><small>{t('by {name} ({team})',{name:first(g.scorerPerson),team:teamName(g.concedingTeam)})} · {g.score.replace('-','–')}</small></>
+       :<><strong>{first(g.scorerPerson)}</strong><small>{g.assistPerson?t('Assist {name}',{name:first(g.assistPerson)}):t('Assist —')} · {g.score.replace('-','–')}</small></>}</span>
+      <span className="ga-tags"><i className="ga-flank" data-none={!g.flank||undefined}>↑ {g.flank?sideName(g.flank):'—'}</i><i data-s={g.situation??'unknown'}>{g.situation?t(SITUATION[g.situation]):'—'}</i>{g.finalAction&&!(g.situation==='own-goal'&&(FINAL as Record<string,string>)[g.finalAction]===SITUATION['own-goal'])&&<i>{t((FINAL as Record<string,string>)[g.finalAction])}</i>}</span>
       <span className="ga-play"><Play size={13}/>{t('Watch clip')}</span></button></li>)}</ol>
     </section>})}
    {!byMatch.length&&<p className="ga-none">{t('No goal matches this filter.')}</p>}
