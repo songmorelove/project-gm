@@ -34,6 +34,9 @@ function build(){
 
 test('the index keeps the official spelling in capitals, formations and substitutions as read',()=>{
  assert.equal(coachName('  Santi   Chaiyaphuak '),'SANTI CHAIYAPHUAK');
+ // Two printings of one coach, checked and joined with the owner's OK (3 Nov); stray PDF punctuation is dropped.
+ assert.equal(coachName('Laksana Kamreun'),'LAKSANA KHAMRUEN');assert.equal(coachName('STEVEN THOMAS MCGARY'),'STEVEN THOMAS MCGARRY');
+ assert.equal(coachName('NARONGTHANAPHON CHOEITHAISONGCHODOK ('),'NARONGTHANAPHON CHOEITHAISONGCHODOK');
  assert.equal(coachName(''),null);assert.equal(coachName(null),null);
  const f=build();
  assert.ok(f.names.includes('COACH TWO')&&!f.names.includes('Coach Two'),'one name per spelling, in capitals');
@@ -74,6 +77,7 @@ test('players who followed a coach: appeared under him at two clubs, matched by 
  const committed=JSON.parse(readFileSync(new URL('../data/public/coaches.json',import.meta.url),'utf8'));
  assert.equal(committed.kind,'head-coaches');assert.ok(committed.matches.length>1000);
  assert.ok(committed.names.every(x=>x===x.toUpperCase()));
+ assert.ok(!committed.names.includes('LAKSANA KAMREUN')&&committed.spellings['LAKSANA KHAMRUEN'].includes('LAKSANA KAMREUN'));
 });
 
 test('the Coaches tab is in the menu and the data file is served',()=>{

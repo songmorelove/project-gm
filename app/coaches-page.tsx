@@ -27,7 +27,7 @@ function start(){
  store={status:'loading',data:null};
  loadCoachIndex().then(file=>{
   if(!file)store={status:'failed',data:null};
-  else{const games=coachGames(file),{spells,oneOffs}=allSpells(games);store={status:'ready',data:{file,games,spells,oneOffs,bySlug:new Map(file.names.map(n=>[coachSlug(n),n]))}};}
+  else{const games=coachGames(file),{spells,oneOffs}=allSpells(games);store={status:'ready',data:{file,games,spells,oneOffs,bySlug:new Map([...Object.entries(file.spellings??{}).flatMap(([n,all])=>all.map(a=>[coachSlug(a),n] as [string,string])),...file.names.map(n=>[coachSlug(n),n] as [string,string])])}};}
   listeners.forEach(fn=>fn());
  });
 }
@@ -144,7 +144,7 @@ function CoachProfile({name,data,club}:{name:string;data:Coaches;club:string|nul
      {leagueName(league[league.length-1])&&<span>{leagueName(league[league.length-1])}{mine?.rank?` · ${t('#{n} of {m} coaches',{n:mine.rank,m:table.filter(r=>r.rank!==null).length})}`:''}</span>}
      <span>{current?t('First match with the club {d}',{d:day(latest.from)}):t('With the club {a} – {b}',{a:day(latest.from,{month:'short',year:'numeric'}),b:day(latest.to,{month:'short',year:'numeric'})})}</span></p>}</div>
    <div className="co-hero-side">{showOpposition&&<a className="co-cta" href={opposition}>{t('Opposition report: {club}',{club:teamName(latest!.club)})}<ArrowRight size={15} aria-hidden/></a>}
-    <small>{t('Official starting-list spelling: {name}',{name})}</small></div>
+    <small>{t('Official starting-list spelling: {name}',{name:(data.file.spellings?.[name]??[name]).join(' / ')})}</small></div>
   </header>
 
   {latest&&<section className="co-tiles" aria-label={t('Current spell')}>

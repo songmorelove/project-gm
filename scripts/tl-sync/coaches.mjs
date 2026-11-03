@@ -15,7 +15,18 @@ import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
-export const coachName=n=>typeof n==='string'&&n.trim()?n.normalize('NFC').toUpperCase().replace(/\s+/g,' ').trim():null;
+/**
+ * One coach printed two ways on the official lists (owner, 3 Nov 2026: "คนเดียวได้เลย"). Each pair was checked: the same
+ * club, one spelling's last match followed by the other's first, never two clubs on the same day. The latest
+ * spelling is the one shown; both are listed on the coach's page.
+ */
+export const SPELLINGS={
+ 'LAKSANA KAMREUN':'LAKSANA KHAMRUEN',          // Chainat Hornbill: to 15 Mar 2026, then from 22 Mar 2026
+ 'STEVEN THOMAS MCGARY':'STEVEN THOMAS MCGARRY', // Nakhonsi United: Mar–Apr 2026, then from Sep 2026
+};
+// Capitals, single spaces, no stray punctuation left by the PDF reading ("… CHOEITHAISONGCHODOK (").
+const printed=n=>typeof n==='string'&&n.trim()?n.normalize('NFC').toUpperCase().replace(/\s+/g,' ').replace(/[^\p{L}'.-]+$/u,'').trim()||null:null;
+export const coachName=n=>{const c=printed(n);return c?SPELLINGS[c]??c:null;};
 const upper=n=>String(n??'').toUpperCase().replace(/\s+/g,' ').trim();
 const base=m=>Number(String(m).split('+')[0]);
 const order=m=>{const [a,b]=String(m).split('+');return Number(a)+Number(b??0)/100};
@@ -34,7 +45,8 @@ export function subSummary(report,side){
  */
 export function coachIndex(datasets,{lineups,formations,people=[]}){
  const names=[],at=new Map();
- const ix=n=>{const c=coachName(n);if(!c)return null;if(!at.has(c)){at.set(c,names.length);names.push(c);}return at.get(c);};
+ const spellings={};
+ const ix=n=>{const c=coachName(n);if(!c)return null;const p=printed(n);if(p!==c)(spellings[c]??=new Set([c])).add(p);if(!at.has(c)){at.set(c,names.length);names.push(c);}return at.get(c);};
  const competitions=[],matches=[];
  // Who appeared under which coach, for the players-who-followed list: coach → person → club|season → apps.
  const people_=new Map();
@@ -86,7 +98,9 @@ export function coachIndex(datasets,{lineups,formations,people=[]}){
   method:'Head coaches as printed on the official starting lists (one name per team and match; none when the list names no head coach). Formations from the official highlight graphics where read; substitutions from the official match reports where their events were read. Players who followed a coach: appeared (started or came on) under him at two or more clubs, matched to the official person index by the registered shirt number and a shared name.',
   columns:['id','tournament','date','home','away','homeScore','awayScore','homeCoach','awayCoach','homeFormation','awayFormation','homeSubs','awaySubs'],
   subsColumns:['count','firstMinute','halfTime'],
-  competitions,names,matches,followers};
+  competitions,names,matches,followers,
+  // Coaches printed in more than one way (shown name first).
+  spellings:Object.fromEntries(Object.entries(spellings).map(([c,set])=>[c,[...set]]))};
 }
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

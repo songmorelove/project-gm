@@ -11,7 +11,9 @@ export type SubSummary=[count:number,firstMinute:number|null,halfTime:number];
 type Row=[id:number,tournament:number,date:string,home:string,away:string,homeScore:number,awayScore:number,
  homeCoach:number|null,awayCoach:number|null,homeFormation:string|null,awayFormation:string|null,homeSubs:SubSummary|null,awaySubs:SubSummary|null];
 export type Follower={key:string;personId:number|null;name:string|null;nameTh:string|null;position:string|null;now:{team:string;season:string}|null;spells:{team:string;season:string;apps:number}[]};
-export type CoachIndexFile={schemaVersion:1;names:string[];competitions:{tournament:number;season:string;kind:string}[];matches:Row[];followers:Record<string,Follower[]>;generatedAt?:string|null};
+export type CoachIndexFile={schemaVersion:1;names:string[];competitions:{tournament:number;season:string;kind:string}[];matches:Row[];followers:Record<string,Follower[]>;generatedAt?:string|null;
+ /** Coaches printed in more than one way on the official lists (shown name first; owner agreed to join them). */
+ spellings?:Record<string,string[]>};
 export type CoachGame={id:number;tournament:number;season:string;kind:string;date:string;club:string;opponent:string;home:boolean;
  gf:number;ga:number;result:'W'|'D'|'L';coach:string|null;opponentCoach:string|null;formation:string|null;subs:SubSummary|null};
 export type Spell={coach:string;club:string;from:string;to:string;games:CoachGame[]};
