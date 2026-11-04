@@ -112,7 +112,7 @@ function MatchdayMode(){
  const facts:{key:string;title:React.ReactNode;body?:string}[]=[];
  facts.push({key:'table',title:<>{st?.rank!=null?t('Rank {n}',{n:st.rank}):'—'}{st?.points!=null?` · ${st.points} ${t('Pts')}`:''}{view.form.length>0&&<span className="mdm-form" aria-label={view.form.map(f=>f.label).join(', ')}>{view.form.map(f=><i key={f.key} data-result={f.r} title={f.label}>{t(f.r)}</i>)}</span>}</>,body:st?.table??undefined});
  for(const k of view.tips)facts.push({key:k.kind,title:k.title,body:k.body});
- if(view.spFor||view.spAgainst)facts.push({key:'sp',title:[view.spFor?t('Set pieces: scored {n} of {t}',{n:view.spFor.n,t:view.spFor.of})+(view.spFor.top&&view.spFor.n?` (${t('most: {k}',{k:t(SET_PIECE_LABEL[view.spFor.top])})})`:''):null,view.spAgainst?t('conceded {n} of {t}',{n:view.spAgainst.n,t:view.spAgainst.of}):null].filter(Boolean).join(' · '),
+ if(view.spFor||view.spAgainst)facts.push({key:'sp',title:[view.spFor?t('Set pieces: scored {n} of {t} goals whose start the clip shows',{n:view.spFor.n,t:view.spFor.of})+(view.spFor.top&&view.spFor.n?` (${t('most: {k}',{k:t(SET_PIECE_LABEL[view.spFor.top])})})`:''):null,view.spAgainst?t('conceded {n} of {t}',{n:view.spAgainst.n,t:view.spAgainst.of}):null].filter(Boolean).join(' · '),
   body:t('Clips read: {n} of {m} matches',{n:view.sp.read,m:view.sp.matches})});
  if(view.firstSub!==null)facts.push({key:'sub',title:t('Their first change usually comes around {m}′.',{m:view.firstSub})});
 

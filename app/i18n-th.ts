@@ -1178,7 +1178,7 @@ export const th:Record<string,string>={
  'No links yet. Make one for each person you send the demo to.':'ยังไม่มีลิงก์ สร้างให้แต่ละคนที่จะส่งเดโมไปให้',
  // Set pieces, matchday mode, compare (5 Nov 2026)
  'All goals':'ประตูทั้งหมด','Set pieces':'ลูกตั้งเตะ','Scored from set pieces':'ยิงได้จากลูกตั้งเตะ',
- 'of {n} goals':'จาก {n} ประตู','The clip starts after the restart.':'คลิปเริ่มหลังจังหวะเริ่มเล่นใหม่','By type':'แยกตามประเภท',
+ 'of {n} goals whose start the clip shows':'จาก {n} ประตูที่คลิปเห็นจังหวะเริ่ม','The clip starts after the restart.':'คลิปเริ่มหลังจังหวะเริ่มเล่นใหม่','By type':'แยกตามประเภท',
  'Free kick · direct':'ฟรีคิกยิงตรง','Free kick · played in':'ฟรีคิกเปิดเข้าทำ','Set piece · restart not seen':'ลูกตั้งเตะ · ไม่เห็นว่าเริ่มจากอะไร',
  'not counting penalties':'ไม่นับจุดโทษ','Last action':'จังหวะสุดท้าย',
  'Clips read: {n} of {m} matches':'อ่านคลิปแล้ว {n} จาก {m} นัด','including {n} goalless (no clip needed)':'รวมนัด 0–0 {n} นัด (ไม่ต้องอ่านคลิป)',
@@ -1189,7 +1189,7 @@ export const th:Record<string,string>={
  'Kicked off':'เริ่มแข่งแล้ว','Kick-off time has passed':'เลยเวลาเริ่มแข่งแล้ว','{d} days {h} hours {m} minutes to kick-off':'อีก {d} วัน {h} ชั่วโมง {m} นาทีจะเริ่มแข่ง',
  'days':'วัน','hours':'ชั่วโมง','sec':'วินาที','Loading…':'กำลังโหลด…',
  'formation not read':'ยังไม่ได้อ่านแผนการเล่น','{date} vs {team}':'{date} พบ {team}',
- 'Set pieces: scored {n} of {t}':'ลูกตั้งเตะ: ยิงได้ {n} จาก {t} ประตู','most: {k}':'มากสุด: {k}','conceded {n} of {t}':'เสีย {n} จาก {t}',
+ 'Set pieces: scored {n} of {t} goals whose start the clip shows':'ลูกตั้งเตะ: ยิงได้ {n} จาก {t} ประตูที่คลิปเห็นจังหวะเริ่ม','most: {k}':'มากสุด: {k}','conceded {n} of {t}':'เสีย {n} จาก {t}',
  'Our players: suspensions':'นักเตะเรา: โทษแบน','{comp} · counted from {n} official match reports':'{comp} · นับจากรายงานการแข่งขันทางการ {n} นัด',
  'card rule as reported, not yet confirmed':'กฎใบเหลืองตามที่มีรายงาน ยังไม่ได้รับการยืนยัน','{team} in brief':'{team} โดยสรุป','Last starting XI':'ตัวจริงนัดล่าสุด',
  'Official starting lists; formation read from the match highlight’s line-up graphic. Attack is up.':'รายชื่อตัวจริงจากใบส่งตัวทางการ แผนการเล่นอ่านจากกราฟิกรายชื่อในคลิปไฮไลต์ · เกมรุกขึ้นด้านบน',

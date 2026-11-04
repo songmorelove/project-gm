@@ -35,7 +35,7 @@ export function SetPieceGoals({club,onReport}:{club:string;onReport:(g:ClubGoalV
   return <article className="spg-side" data-side={forClub?'for':'against'}>
    <header>
     <h3>{forClub?t('Scored from set pieces'):t('Conceded from set pieces')}</h3>
-    <p className="spg-big"><b>{s?s.setPieces:'—'}</b>{s&&<small>{t('of {n} goals',{n:seen})}</small>}<span>{pct(s?.share??null)}</span></p>
+    <p className="spg-big"><b>{s?s.setPieces:'—'}</b>{s&&<small>{t('of {n} goals whose start the clip shows',{n:seen})}</small>}<span>{pct(s?.share??null)}</span></p>
     {s&&seen>0&&<div className="spg-split" aria-hidden="true"><i data-k="set" style={{flexGrow:s.setPieces}}/><i data-k="open" style={{flexGrow:s.openPlay}}/><i data-k="og" style={{flexGrow:s.ownGoals}}/></div>}
     {s&&<p className="spg-mix"><span><i data-k="set"/>{t('Set pieces')} {s.setPieces}</span><span><i data-k="open"/>{t('Open play')} {s.openPlay}</span>{s.ownGoals>0&&<span><i data-k="og"/>{t('Own goal')} {s.ownGoals}</span>}{s.unseen>0&&<span title={t('The clip starts after the restart.')}>{t('Not seen in the clip')} {s.unseen}</span>}</p>}
    </header>
