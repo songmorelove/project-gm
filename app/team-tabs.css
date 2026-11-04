@@ -1,0 +1,63 @@
+/* One team page (3 Nov 2026): the team's tabs above the Opposition report, styled like the team page's own tabs. */
+.gm-teamtabs{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;border-bottom:1px solid #dce3eb;padding:0 2px;margin:0 0 6px}
+.gm-teamtabs-id{display:inline-flex;align-items:center;gap:8px;margin-right:6px;font-size:16px}
+.gm-teamtabs-id [class*=crest],.gm-teamtabs-id img{width:24px!important;height:26px!important}
+.gm-product-shell .gm-teamtabs a,.gm-teamtabs a{display:inline-flex;align-items:center;min-height:40px;padding:0;border-bottom:3px solid transparent;color:#697d90;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gm-product-shell .gm-teamtabs a:hover,.gm-teamtabs a:hover{color:var(--gm-text,#0F2239)}
+.gm-product-shell .gm-teamtabs a[aria-current=page],.gm-teamtabs a[aria-current=page]{border-color:#a01039;color:#a01039}
+/* The team page's own tab bar: the Opposition report tab is a link to that page. */
+.gm-product-shell .to-tabs a.to-tab-link,.to-tabs a.to-tab-link{border-bottom:3px solid transparent;padding:12px 0;color:#697d90;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gm-product-shell .to-tabs a.to-tab-link:hover{color:#a01039}
+/* Opposition report as a tab of the team page (3 Nov): team header, tabs, match band, then the report's sections. */
+.gm-product-shell .or-page[data-team-tabs]>.or-hero.or-teamhero{display:flex!important;flex-direction:column;align-items:stretch!important;gap:8px!important;padding:0!important;background:transparent!important;color:var(--gm-text,#0F2239)!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+.or-teamhero .or-idrow{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap}
+.or-teamhero .or-idrow>[class*=crest]{width:44px!important;height:48px!important;flex:none}
+.or-teamhero .or-id{flex:1 1 320px;min-width:0}
+.gm-product-shell .or-teamhero .or-id h2{margin:0;font-size:24px;line-height:1.2;color:var(--gm-text,#0F2239)}
+.or-teamhero .or-id p{margin:2px 0 0;color:var(--gm-muted,#5A6B80);font-size:13.5px;display:flex;flex-wrap:wrap;gap:0 4px}
+.or-teamhero .or-id p .co-inline::before{content:"· "}
+.or-teamhero .or-idtools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gm-product-shell .or-teamhero .or-next-chip{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--gm-line,#D6DDE5);background:var(--gm-surface,#fff);color:var(--gm-text,#0F2239);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.gm-product-shell .or-teamhero .or-next-chip[aria-pressed=true]{background:#FBEFF1;border-color:#FBEFF1;color:var(--gm-accent,#B5122F);font-weight:700;cursor:default}
+.gm-product-shell .or-teamhero .or-next-chip:disabled{display:none}
+.or-teamhero .gm-teamtabs{margin:0}
+.gm-product-shell .or-teamhero .or-band{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:9px 14px;border-radius:12px;background:var(--a5-navy,#0F2239);color:#fff}
+.gm-product-shell .or-teamhero .or-band .or-fixture-meta{display:flex;align-items:baseline;gap:4px 14px;flex-wrap:wrap;padding:0;border:0;color:#C9D3DF;font-size:12.5px}
+.or-teamhero .or-band .or-fixture-meta strong{color:#fff;font-size:14px}
+.or-teamhero .or-band .or-countdown{order:-1}
+.or-subbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.or-subbar .or-tabs{flex:1 1 auto;margin:0!important;border:0!important}
+.gm-product-shell .or-subbar .or-subbar-refresh{min-height:34px;padding:0 12px;font-size:12.5px}
+.or-page:has(.tp-profile-shell)>.or-subbar{display:none}
+/* Laptop and tablet layout of the Opposition report (opposition-a5.css): the team tabs take the first row. */
+@media (min-width:761px) and (min-height:480px){
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>*{grid-column:1!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>.or-hero{grid-row:1!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>.or-subbar{grid-row:2!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>:is(.or-content,.or-empty){grid-row:3!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>.or-load-note{grid-row:4!important}
+ .gm-product-shell .or-page[data-layout=a5][data-team-tabs]>.or-heading{position:absolute!important}
+}
+@media (max-width:760px){.gm-teamtabs{gap:4px 16px}.gm-teamtabs-id{flex-basis:100%;padding-top:4px}.gm-product-shell .gm-teamtabs a,.gm-teamtabs a{min-height:36px}}
+/* Team › Fixtures & results: filters and scorers (moved from the Opposition report's old Matches tab, 3 Nov). */
+.tof-filters{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.tof-filters button{display:inline-flex;align-items:center;gap:5px;min-height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--gm-line,#D6DDE5);background:var(--gm-surface,#fff);color:var(--gm-muted,#5A6B80);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.tof-filters button em{font-style:normal;font-weight:500;opacity:.8}
+.tof-filters button[aria-pressed=true]{background:#0F2239;border-color:#0F2239;color:#fff}
+.tom-opp small.tof-sc{display:block;color:#33475E;font-size:11.5px;white-space:normal;line-height:1.35}
+/* User walkthrough fixes (4 Nov): the team picker sits next to the badge and opens towards the left (it is at the
+   right edge; opening right pushed the whole page sideways); a result with scorers grows to fit them. */
+.or-teamhero .or-idtools{flex-wrap:nowrap}
+.gm-product-shell .or-teamhero .op-picker{position:relative;flex:0 0 240px;width:240px}
+.gm-product-shell .or-teamhero .op-panel{left:auto!important;right:0!important}
+.tof .tom-results a:has(.tof-sc){height:auto;min-height:36px;padding-top:5px;padding-bottom:5px}
+@media (max-width:760px){.or-teamhero .or-idtools{flex-wrap:wrap;width:100%}.gm-product-shell .or-teamhero .op-picker{flex:1 1 auto;width:auto}}
+@media (max-width:760px){.or-teamhero .or-idrow{flex-wrap:nowrap;align-items:flex-start}.or-teamhero .or-id{flex:1 1 0}.or-teamhero .or-idrow>[class*=crest]{width:36px!important;height:40px!important}.or-teamhero .or-idrow{flex-wrap:wrap}.or-teamhero .or-idtools{flex-basis:100%}}
+/* QC 4 Nov (phone): four team tabs plus the squad glance pushed the page sideways and wrapped the labels; on a phone
+   the tabs scroll in one line and the glance (also on the squad table) is left out of the tab row. */
+@media (max-width:760px){
+ .gm-product-shell .to-tabs{gap:18px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+ .gm-product-shell .to-tabs button,.gm-product-shell .to-tabs a.to-tab-link{white-space:nowrap;flex:none}
+ .gm-product-shell .to-tabs>.sq-glance{display:none!important}
+}

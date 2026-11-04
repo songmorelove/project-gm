@@ -47,6 +47,8 @@ export type PublicDataset = {
   squads: Record<string, PublicPlayer[]>; checks: { name: string; ok: boolean; detail: string }[];
   /** Assists the official data records against goals scored, counted before assists are hidden (withHonestAssists). */
   assistCoverage?: { recorded: number; goals: number; complete: boolean };
+  /** Set when this is one zone of a league played in zones (application/league-zones.ts zoneDataset). */
+  zone?: string;
 };
 
 /** Share of goals that must carry an official assist before assist counts are shown. */

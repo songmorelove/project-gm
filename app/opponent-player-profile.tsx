@@ -9,6 +9,7 @@ import {displayLocale} from '../application/display-locale.mjs';
 import {seasonData} from '../application/football-store';
 import {PlayerCareer,PlayerTeamSplit,usePerson} from './player-career';
 import {PlayerGoalVideos} from './goal-videos';
+import {TeamLink} from './app-links';
 
 const KPIS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
 
@@ -36,7 +37,7 @@ export function OpponentPlayerProfile({player,club,titleRef}:{player:TeamPlayer;
    <span className="pp-photo" data-position={player.position}>{photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" referrerPolicy="no-referrer" onError={()=>setFailed(photo)}/></>:<svg viewBox="0 0 40 40" aria-hidden><circle cx="20" cy="14" r="8"/><path d="M5 38c2-9 8-13 15-13s13 4 15 13z"/></svg>}
     <b aria-label={player.shirtNumber!==null?`${t('Shirt number')} ${player.shirtNumber}`:undefined}>{player.shirtNumber??'—'}</b></span>
    <div className="pp-who"><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>
-    <p>{other?<>{other} · </>:null}{teamName(club)}</p>
+    <p>{other?<>{other} · </>:null}<TeamLink name={club}>{teamName(club)}</TeamLink></p>
     <ul className="pp-chips"><li className="pp-pos" data-position={player.position}>{player.position}</li>{country!=='—'&&<li title={t(country)}>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}
      {age!==null&&<li>{t('{n} yrs',{n:age})}{bornText?` · ${bornText}`:''}</li>}{age===null&&bornText&&<li className="pp-bad-dob" title={t('The official record gives this birth date, which cannot be right for a league player.')}>{t('Age —')} · {t('official birth date {d} looks wrong',{d:bornText})}</li>}{height?<li>{height} cm</li>:null}</ul></div>
    <div className="pp-kpis"><dl>{KPIS.map(([k,label])=><div key={k}><dd data-zero={stats[k]===0||undefined}>{stats[k]??'—'}</dd><dt>{t(label)}</dt></div>)}</dl>

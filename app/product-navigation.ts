@@ -13,6 +13,7 @@ export const productModules = [
  {id:'fixtures',label:'Match results',href:'/#fixtures'},
  {id:'competitions',label:'League & Stats',href:'/#competitions'},
  {id:'players',label:'Player search',href:'/#players'},
+ {id:'coaches',label:'Coaches',href:'/coaches'},
  {id:'transfers',label:'Transfers',href:'/transfers'},
  {id:'scouting',label:'Scouting',href:'/scouting'},
  {id:'recruitment',label:'Recruitment',href:'/scouting?view=Pipeline'},
@@ -35,6 +36,8 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Match results',short:'Results',primary:'fixtures',members:['fixtures']},
  {label:'League & Stats',short:'League',primary:'competitions',members:['competitions']},
  {label:'Player search',short:'Players',primary:'players',members:['players']},
+ // Owner, 3 Nov 2026: "โค้ชผมขอ tab ขึ้นมาเลย" — head coaches get their own tab.
+ {label:'Coaches',short:'Coaches',primary:'coaches',members:['coaches']},
  {label:'Transfers',short:'Transfers',primary:'transfers',members:['transfers']},
 ];
 const parkedNavigationGroups:readonly NavigationGroup[]=[
@@ -58,6 +61,9 @@ export function activeProductModule(location:string):ProductModuleId {
  const u=new URL(location||'/', 'http://local.invalid');
  if(u.pathname==='/squad-planner'||u.hash==='#squad-planner'||u.hash==='#squad-depth')return 'planner';
  if(u.pathname==='/scouting')return u.searchParams.get('view')==='Pipeline'||u.searchParams.get('view')==='Recruitment'?'recruitment':'scouting';
+ // One team page (4 Nov): its tabs live on two addresses; `via` keeps the menu on the section the team was opened from.
+ if(u.hash==='#opposition'&&u.searchParams.get('via')==='competitions')return 'competitions';
+ if(u.hash==='#competitions'&&u.searchParams.has('team')&&u.searchParams.get('via')==='opposition')return 'opposition';
  if(u.pathname==='/opponents'||u.hash==='#opposition')return 'opposition';
  if(u.hash==='#fixtures'||u.pathname==='/match-report')return 'fixtures';
  if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||u.hash==='#calendar')return 'schedule';

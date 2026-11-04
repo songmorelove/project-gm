@@ -247,13 +247,13 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
    <div className="tb-colours" role="radiogroup" aria-label={tr('Line colour')}>{(Object.keys(COLOURS) as Colour[]).map(c=><button key={c} role="radio" aria-checked={colour===c} aria-label={tr(colourNames[c])} title={tr(colourNames[c])} disabled={disabled} onClick={()=>pickColour(c)}><i style={{background:COLOURS[c]}}/></button>)}</div>
    <hr/>
    <div className="tb-edit">
-    <button disabled={disabled||!past.length} onClick={undo} aria-label="↶ Undo" title={tr('Undo')+' (Ctrl+Z)'}><Undo2 size={17} aria-hidden="true"/></button>
-    <button disabled={disabled||!future.length} onClick={redo} aria-label="↷ Redo" title={tr('Redo')+' (Ctrl+Y)'}><Redo2 size={17} aria-hidden="true"/></button>
+    <button disabled={disabled||!past.length} onClick={undo} aria-label={tr('↶ Undo')} title={tr('Undo')+' (Ctrl+Z)'}><Undo2 size={17} aria-hidden="true"/></button>
+    <button disabled={disabled||!future.length} onClick={redo} aria-label={tr('↷ Redo')} title={tr('Redo')+' (Ctrl+Y)'}><Redo2 size={17} aria-hidden="true"/></button>
     <button disabled={disabled||!selected} onClick={remove} aria-label={tr('Delete selected')} title={tr('Delete selected')+' (Delete)'}><Trash2 size={16} aria-hidden="true"/></button>
    </div>
    <span className="tb-rail-gap" aria-hidden="true"/>
    <div className="tb-edit tb-rail-end">
-   <button className="tb-rail-view" disabled={disabled} aria-pressed={half} aria-label="Pitch view" title={half?tr('Full pitch'):tr('Left half pitch')} onClick={()=>setHalf(!half)}><Columns2 size={17} aria-hidden="true"/><span className="tb-tool-label" aria-hidden="true">{half?tr('Full pitch'):tr('Left half pitch')}</span></button>
+   <button className="tb-rail-view" disabled={disabled} aria-pressed={half} aria-label={tr('Pitch view')} title={half?tr('Full pitch'):tr('Left half pitch')} onClick={()=>setHalf(!half)}><Columns2 size={17} aria-hidden="true"/><span className="tb-tool-label" aria-hidden="true">{half?tr('Full pitch'):tr('Left half pitch')}</span></button>
    <button className="tb-rail-full" onClick={fullScreen} title={tr('Full screen')} aria-label={tr('Full screen')}><Maximize2 size={17} aria-hidden="true"/><span className="tb-sr">{tr('Full screen')}</span></button>
    </div>
   </div>

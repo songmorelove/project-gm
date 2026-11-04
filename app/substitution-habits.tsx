@@ -21,7 +21,7 @@ export function useSubstitutionHabits(club:string|null):SubstitutionHabits|null{
 /** One line for the briefing: when the first change comes and what they do when behind. */
 export function substitutionLine(h:SubstitutionHabits|null):string|null{
  if(!h||h.matches.length<2||h.firstSub.avg===null)return null;
- const parts=[tr('First change around {m}′',{m:round(h.firstSub.median)})];
+ const parts=[tr('First change around {m}′',{m:round(h.firstSub.avg)})];
  if(h.firstSub.halfTimeMatches>=2)parts.push(tr('at half-time in {n} of {of}',{n:h.firstSub.halfTimeMatches,of:h.matches.length}));
  const t=h.byState.trailing;if(t.subs>=3)parts.push(tr('when behind, {n} of {of} changes more attacking',{n:t.attacking,of:t.subs}));
  return parts.join(' · ');
@@ -52,7 +52,7 @@ export function SubstitutionHabitsView({club}:{club:string}){
  return <div className="sh sh2">
   <section className="sh2-top">
    <div className="sh2-coach"><small>{tr('Head coach')}</small><b>{h.coach?titleCase(h.coach):'—'}</b><span>{tr('From their last {n} matches',{n:N})}</span></div>
-   <div className="sh2-fact"><small>{tr('First change')}</small><b>{tr('Around minute {m}',{m:round(h.firstSub.median)})}</b><span>{h.firstSub.halfTimeMatches?tr('At half-time in {n} of {of} matches',{n:h.firstSub.halfTimeMatches,of:N}):tr('Earliest {a}′ · latest {b}′',{a:round(h.firstSub.earliest),b:round(h.firstSub.latest)})}</span></div>
+   <div className="sh2-fact"><small>{tr('First change')}</small><b>{tr('Around minute {m}',{m:round(h.firstSub.avg)})}</b><span>{h.firstSub.halfTimeMatches?tr('At half-time in {n} of {of} matches',{n:h.firstSub.halfTimeMatches,of:N}):tr('Earliest {a}′ · latest {b}′',{a:round(h.firstSub.earliest),b:round(h.firstSub.latest)})}</span></div>
    <div className="sh2-fact"><small>{tr('Changes most often')}</small><b>{busiest&&busiest.count?tr(WINDOW_WORD[busiest.label]):'—'}</b><span>{busiest?tr('{n} of {of} changes',{n:busiest.count,of:h.totalSubs}):''}</span></div>
    <div className="sh2-fact"><small>{tr('Players changed per match')}</small><b>{tr('{n} players',{n:Math.round(h.avgSubs)})}</b><span>{tr('All five used in {n} of {of} matches',{n:h.usedAll,of:N})}</span></div>
    <div className="sh2-fact" data-good={h.subGoals.length>0||undefined}><small>{tr('Goals by substitutes')}</small><b>{h.subGoals.length?tr('{n} goals',{n:h.subGoals.length}):tr('None yet')}</b><span>{h.subGoals.slice(0,2).map(g=>`${name(g)} ${g.minute}′`).join(' · ')}</span></div>

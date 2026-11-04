@@ -3,7 +3,7 @@
  * Player profile sections built on the one-player-across-competitions index: this season with the club in
  * every competition, earlier seasons/clubs, and the official match log. Unknown figures render as "—".
  */
-import {useEffect,useRef,useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight} from 'lucide-react';
 import {careerSections,loadPerson,matchLog,type CareerEntry,type CareerStats,type Person} from '@/application/player-career';
 import {seasonData,allMatches} from '@/application/football-store';
@@ -11,6 +11,7 @@ import type {TeamPlayer} from '@/application/team-players';
 import {displayLocale} from '../application/display-locale.mjs';
 import {useI18n} from './i18n';
 import './player-career.css';
+import {TeamLink,MatchLink,CompetitionLink,fixtureKeyOf} from './app-links';
 
 const COLS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
 const cell=(v:number|null|undefined)=>v??'—';
@@ -30,7 +31,7 @@ export function PlayerSeasonTotals({player,club}:{player:TeamPlayer;club:string}
  </section>;
 }
 
-function StatsRow({label,sub,stats,strong}:{label:string;sub?:string;stats:CareerStats|null;strong?:boolean}){
+function StatsRow({label,sub,stats,strong}:{label:React.ReactNode;sub?:string;stats:CareerStats|null;strong?:boolean}){
  return <tr className={strong?'pc-total':undefined}><th scope="row">{label}{sub&&<small>{sub}</small>}</th>{COLS.map(([k])=><td key={k} data-zero={stats?.[k]===0||undefined}>{cell(stats?.[k])}</td>)}</tr>;
 }
 
@@ -89,18 +90,18 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
  return <>
   {part!=='log'&&now.length>0&&<section className="pc-block"><h2>{t('This season by competition')}</h2>
    <div className="pc-scroll"><table className="pc-table"><thead><tr><th scope="col">{t('Competition')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>
-    <tbody>{now.map(e=><StatsRow key={e.tournament} label={t(competitionLabel(e))} sub={e.shirtNumber!==null?`#${e.shirtNumber}`:undefined} stats={e.stats}/>)}
+    <tbody>{now.map(e=><StatsRow key={e.tournament} label={<CompetitionLink tournament={e.tournament}>{t(competitionLabel(e))}</CompetitionLink>} sub={e.shirtNumber!==null?`#${e.shirtNumber}`:undefined} stats={e.stats}/>)}
      {now.length>1&&<StatsRow label={t('All competitions')} stats={total} strong/>}</tbody></table></div>
   </section>}
   {part!=='log'&&<section className="pc-block pc-careerblock"><h2>{t('Other seasons and clubs')}<Pager page={cp} pages={careerPages} onPage={setCareerPage} label={t('Other seasons and clubs')}/></h2>
    {career.length?<div className="pc-scroll"><table className="pc-table"><thead><tr><th scope="col">{t('Season')} · {t('Club')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>
-    <tbody>{careerShown.map(c=><StatsRow key={`${c.seasonLabel}|${c.team}`} label={`${c.seasonLabel} · ${teamName(c.team)}`} sub={c.entries.map(e=>t(competitionLabel(e))).join(' · ')} stats={c.stats}/>)}</tbody></table></div>
+    <tbody>{careerShown.map(c=><StatsRow key={`${c.seasonLabel}|${c.team}`} label={<>{c.seasonLabel} · <TeamLink name={c.team} season={c.seasonLabel}>{teamName(c.team)}</TeamLink></>} sub={c.entries.map(e=>t(competitionLabel(e))).join(' · ')} stats={c.stats}/>)}</tbody></table></div>
    :<p className="pc-note">{t('No other season or club in the official data.')}</p>}
   </section>}
   {part!=='tables'&&<section className="pc-block pc-logblock"><h2>{t('Match log')} · {seasonLabel}{part==='log'&&log.length>0&&<small>{t('{n} matches',{n:log.length})} · {t('From official team sheets and match reports.')}</small>}{part==='log'&&<Pager page={lp} pages={logPages} onPage={setLogPage} label={t('Match log')}/>}</h2>
    {log.length?<><div className="pc-scroll" data-scroll={part==='log'&&!paging||undefined} ref={part==='log'?logRef:undefined}><table className="pc-table pc-log"><thead><tr><th scope="col">{t('Date')}</th><th scope="col">{t('Opponent')}</th><th scope="col">{t('Result')}</th><th scope="col">{t('Role')}</th><th scope="col">{t('Min')}</th><th scope="col">{t('Goals')}</th><th scope="col">{t('YC')}</th></tr></thead>
-    <tbody>{shown.map(r=><tr key={r.id}><td>{date(r.date)}<small>{tag(r.tournament)}</small></td><td>{teamName(r.opponent)}<small>{t(r.venue==='home'?'Home':'Away')}</small></td>
-     <td><span className="pc-score" data-result={r.goalsFor>r.goalsAgainst?'W':r.goalsFor<r.goalsAgainst?'L':'D'}>{r.goalsFor}–{r.goalsAgainst}</span></td>
+    <tbody>{shown.map(r=><tr key={r.id}><td>{date(r.date)}<small>{tag(r.tournament)}</small></td><td><TeamLink name={r.opponent}>{teamName(r.opponent)}</TeamLink><small>{t(r.venue==='home'?'Home':'Away')}</small></td>
+     <td><MatchLink fixtureKey={fixtureKeyOf(r.id)} className="pc-score-link" title={t('Match report')}><span className="pc-score" data-result={r.goalsFor>r.goalsAgainst?'W':r.goalsFor<r.goalsAgainst?'L':'D'}>{r.goalsFor}–{r.goalsAgainst}</span></MatchLink></td>
      <td><span className="pc-role" data-role={r.role}><i aria-hidden/>{roleText(r)}</span></td><td className="pc-min" data-zero={r.minutes===0||undefined}>{r.minutes!=null?<>{r.minutes}′<i aria-hidden><s style={{width:`${Math.min(100,r.minutes/90*100)}%`}}/></i></>:'—'}</td><td data-zero={r.goals===0||undefined}>{r.goals?<>⚽ {r.goals}</>:cell(r.goals)}</td><td data-zero={r.yellow===0||undefined}>{cell(r.yellow)}</td></tr>)}</tbody></table></div>
     {part!=='log'&&log.length>8&&<button className="pc-more" onClick={()=>setShowAll(v=>!v)}>{showAll?t('Show fewer'):t('Show all {n} matches',{n:log.length})}</button>}
     {part!=='log'&&<p className="pc-note">{t('From official team sheets and match reports.')}</p>}</>

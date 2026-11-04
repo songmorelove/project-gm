@@ -12,6 +12,7 @@ import {seasonData} from '@/application/football-store';
 import {usePerson} from './player-career';
 import {useI18n} from './i18n';
 import {PlayerGoalVideos} from './goal-videos';
+import {TeamLink,MatchLink,fixtureKeyOf} from './app-links';
 
 const STATS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
 
@@ -27,7 +28,7 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
  const other=player.nameTh&&/[\u0E00-\u0E7F]/.test(player.nameTh)?(personName(player.name,player.nameTh)===player.name?player.nameTh:player.name):null;
  return <aside className="tp-side" aria-label={t('Selected player')}>
   <header>{photo?<span className="tp-side-photo" data-position={player.position}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={()=>setPhotoFailed(photo)}/><b>{player.shirtNumber??'—'}</b></span>:<span className="tp-side-no" data-position={player.position}>{player.shirtNumber??'—'}</span>}
-   <div><h3>{personName(player.name,player.nameTh)}</h3><small>{other?<>{other} · </>:null}<span className="tp-position" data-position={player.position}>{player.position}</span> · <span className="tp-side-club">{teamName(club)}</span></small></div></header>
+   <div><h3>{personName(player.name,player.nameTh)}</h3><small>{other?<>{other} · </>:null}<span className="tp-position" data-position={player.position}>{player.position}</span> · <span className="tp-side-club"><TeamLink name={club}>{teamName(club)}</TeamLink></span></small></div></header>
   <div className="tp-side-body">
   <dl className="tp-side-facts">{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   <section className="tp-side-season"><h4>{t('This season')}</h4>
@@ -35,11 +36,11 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
   </section>
   {recent.length>0&&<section><h4>{t('Last {n} matches',{n:recent.length})}</h4>
    <ol className="tp-side-recent">{[...recent].reverse().map((m,i)=>{const r=roles[recent.length-1-i];const res=m.goalsFor>m.goalsAgainst?'W':m.goalsFor<m.goalsAgainst?'L':'D';
-    return <li key={m.id} title={`${teamName(m.opponent)} · ${t(m.venue==='home'?'Home':'Away')} · ${t(roleLabels[r])}`}><i data-role={r} aria-hidden/><span><strong>{teamName(m.opponent)}</strong><small>{t(m.venue==='home'?'Home':'Away')} · {t(roleLabels[r])}</small></span><b data-result={res}>{m.goalsFor}–{m.goalsAgainst}</b></li>;})}</ol>
+    return <li key={m.id} title={`${teamName(m.opponent)} · ${t(m.venue==='home'?'Home':'Away')} · ${t(roleLabels[r])}`}><i data-role={r} aria-hidden/><span><strong><TeamLink name={m.opponent}>{teamName(m.opponent)}</TeamLink></strong><small>{t(m.venue==='home'?'Home':'Away')} · {t(roleLabels[r])}</small></span><MatchLink fixtureKey={fixtureKeyOf(m.id)} className="tp-side-score" title={t('Match report')}><b data-result={res}>{m.goalsFor}–{m.goalsAgainst}</b></MatchLink></li>;})}</ol>
   </section>}
   <PlayerGoalVideos club={club} player={{providerPersonId:player.providerPersonId,name:player.name}}/>
   {earlier.length>0&&<section><h4>{t('Earlier seasons')}</h4>
-   <ul className="tp-side-career">{earlier.map(c=><li key={`${c.seasonLabel}|${c.team}`}><span><strong>{c.seasonLabel}</strong><small>{teamName(c.team)}</small></span><span>{t('{n} apps',{n:c.stats.appearances??'—'})} · {c.stats.minutes??'—'}′ · {t('{n} goals',{n:c.stats.goals??'—'})}</span></li>)}</ul>
+   <ul className="tp-side-career">{earlier.map(c=><li key={`${c.seasonLabel}|${c.team}`}><span><strong>{c.seasonLabel}</strong><small><TeamLink name={c.team} season={c.seasonLabel}>{teamName(c.team)}</TeamLink></small></span><span>{t('{n} apps',{n:c.stats.appearances??'—'})} · {c.stats.minutes??'—'}′ · {t('{n} goals',{n:c.stats.goals??'—'})}</span></li>)}</ul>
   </section>}
   </div>
   <button type="button" className="tp-side-open" onClick={onOpen}>{t('Open full profile')}<ArrowRight size={16} aria-hidden/></button>

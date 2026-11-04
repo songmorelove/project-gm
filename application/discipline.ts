@@ -19,9 +19,15 @@ export type CardRules={yellowBans:{at:number;matches:number}[];redCardMinimumBan
 /** Table zone. Negative positions count from the bottom of the table or region (-1 = last), so one rule fits regions of
  *  different sizes (Thai League 3). */
 export type ZoneKind='champion'|'asia'|'asia2'|'promotion'|'playoff'|'qualify'|'relegation';
-export type ZoneRule={from:number;to:number;kind:ZoneKind;label:string};
-type RulesFile={leagues:Record<string,{zones?:ZoneRule[];cards?:CardRules;status:string;sources:{title:string;url:string;retrievedAt:string}[]}>};
+/** `confirmed: false` = carried over from last season and not in this season's announcement (shown with a caveat). */
+export type ZoneRule={from:number;to:number;kind:ZoneKind;label:string;confirmed?:boolean};
+export type RuleSource={title:string;url:string;retrievedAt:string};
+/** A league's season format as announced (Thai League 3: zones, national stage, promotion, relegation), step by step. */
+export type SeasonFormat={status:string;steps:{kind:string;text:string}[];sources:RuleSource[]};
+type RulesFile={leagues:Record<string,{zones?:ZoneRule[];cards?:CardRules;status:string;statusNote?:string;format?:Record<string,SeasonFormat>;sources:RuleSource[]}>};
 const rules=rulesFile as unknown as RulesFile;
+/** The format of a league for one season, when it is recorded. */
+export function seasonFormat(kind:string|null|undefined,season:string|null|undefined):SeasonFormat|null{return kind&&season?rules.leagues[kind]?.format?.[season]??null:null;}
 
 export type DisciplineEntry={number:number;name:string;nameTh:string|null;yellows:number;
  /** League matches still to serve before playing again (0 = available). */ matchesLeft:number;

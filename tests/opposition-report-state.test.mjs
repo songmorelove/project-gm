@@ -67,7 +67,7 @@ function viewHarness(path,exportName,imports,browser){
   const react={useState(initial){const i=cursor++;if(!(i in slots))slots[i]=typeof initial==='function'?initial():initial;
     return [slots[i],next=>{const value=typeof next==='function'?next(slots[i]):next;if(!Object.is(value,slots[i])){slots[i]=value;changed=true}}]},
     useEffect:effect,useLayoutEffect:effect,useMemo:fn=>fn(),useCallback:fn=>fn,useRef(initial){const i=cursor++;if(!(i in slots))slots[i]={current:initial};return slots[i]},Fragment:'fragment'};
-  const require=name=>name==='./i18n'?{tr:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamTr:n=>n,personTr:n=>n,callName:n=>String(n).split(' ')[0],displayLocale:()=>'en-GB',useI18n:()=>({locale:'en',t:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamName:n=>n,personName:n=>n})}:name==='react'?react:name==='lucide-react'||name.endsWith('.css')?{}:imports(name);
+  const require=name=>name==='./i18n'?{tr:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamTr:n=>n,venueTr:v=>v??null,personTr:n=>n,callName:n=>String(n).split(' ')[0],displayLocale:()=>'en-GB',useI18n:()=>({locale:'en',t:(t,v)=>v?t.replace(/\{(\w+)\}/g,(_,k)=>String(v[k])):t,teamName:n=>n,personName:n=>n})}:name==='react'?react:name==='lucide-react'||name.endsWith('.css')?{}:imports(name);
   const h=(tag,props,...children)=>typeof tag==='function'&&['ResultList','OpponentLineup'].includes(tag.name)?tag({...props,children}):({tag:typeof tag==='function'?tag.name:tag,props:props??{},children});
   class TestButton {focus(){browser.document.activeElement=this}}
   class TestDate extends Date {constructor(...args){super(...(args.length?args:['2026-10-07T05:00:00Z']))}}
@@ -100,6 +100,8 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('opponent-patterns-card'))return {OpponentPatternsCard:'OpponentPatternsCard'};
     if(name.endsWith('application/discipline'))return {clubDiscipline:()=>null};
     if(name.endsWith('opposition-briefing'))return {Takeaways:'Takeaways',TaleOfTheTape:'TaleOfTheTape',countdownLabel:()=>null,daysUntil:()=>null,standingOf:()=>null,FormChips:'FormChips',headCoachOf:()=>null};
+    if(name.endsWith('app-links'))return {TeamLink:'TeamLink',SheetPlayerLink:'SheetPlayerLink',CompetitionLink:'CompetitionLink',MatchLink:'MatchLink',PlayerLink:'PlayerLink',CoachLink:'CoachLink',CoachesLink:'CoachesLink',fixtureKeyOf:()=>null,sheetPlayer:()=>null};
+    if(name.endsWith('nav-trail'))return {goBack:()=>{},useCanGoBack:()=>false,navigate:()=>{}};if(name.endsWith('coaches-page'))return {CoachesSideBySide:'CoachesSideBySide',ClubCoaches:'ClubCoaches',CoachLine:'CoachLine',CoachMoves:'CoachMoves'};if(name.endsWith('team-tabs'))return {TeamTabs:'TeamTabs',OppositionTabLink:'OppositionTabLink',TeamTabLink:'TeamTabLink'};if(name.endsWith('scroll-row'))return {ScrollRow:'ScrollRow'};
     if(name.endsWith('club-crest'))return {ClubCrest:'ClubCrest'};
     if(name.endsWith('use-fixture-catalog'))return {useFixtureCatalog:()=>catalog};
     throw Error(name);
@@ -124,25 +126,27 @@ test('Next shows the real fixture, Explore retains main club and removes fixture
   assert.ok(/^\d{2}:\d{2}$/.test(kickoff)?visibleText(hero).includes(kickoff):/Kick-off to be confirmed/.test(visibleText(hero)));
   select(tree,'Choose opponent').props.onChange({target:{value:'Phrae United'}});
   tree=f.render();hero=byClass(tree,'or-hero');
-  assert.equal(button(tree,'Explore opponent').props['aria-pressed'],true);
+  assert.equal(button(tree,'Next opponent').props['aria-pressed'],false);
   assert.ok(visibleText(hero).includes(mainClub));assert.ok(visibleText(hero).includes('Phrae United'));
   assert.doesNotMatch(visibleText(hero),/NEXT SCHEDULED MATCH/);assert.ok(!visibleText(hero).includes(initial.nextFixture.venue));
   assert.equal(byClass(tree,'or-fixture-meta').children.flat(Infinity).some(node=>visibleText(node).includes(fixtureState.fixtureDateLabel(initial.nextFixture.date,{day:'numeric',month:'long',year:'numeric'}))),false);
-  button(tree,'Back to next opponent').props.onClick();tree=f.render();
+  button(tree,'Next opponent').props.onClick();tree=f.render();
   assert.equal(button(tree,'Next opponent').props['aria-pressed'],true);assert.ok(visibleText(byClass(tree,'or-hero')).includes(nextOpponent));
   assert.equal(f.browser.location.searchParams.get('mainClub'),mainClub);
 });
 
 test('known roster profile navigation notifies the parent and Back restores Next without stale selection',()=>{
-  const f=fixture();let tree=f.render();button(tree,'Players').props.onClick();tree=f.render();
+  // Players is no longer a report tab (it is the team page's Squad, 3 Nov); old addresses still open it.
+  const f=fixture({href:route.oppositionUrl(baseUrl,{panel:'players'}).href});let tree=f.render();
   const playerPanel=byTag(tree,'TeamPlayers');assert.equal(playerPanel.props.club,nextOpponent);
   const roster=teamPlayers.getTeamPlayers(nextOpponent);assert.deepEqual(playerPanel.props.players,roster);
   const child=f.playerView();let childTree=child.render(playerPanel.props);
   const playerButton=byClass(childTree,'tp-player-link');assert.ok(playerButton);
   playerButton.props.onClick({currentTarget:new child.TestButton()});
   assert.ok(f.browser.notifications.includes('gm-opposition-navigation'));
-  tree=f.render();assert.equal(button(tree,'Explore opponent').props['aria-pressed'],true);
-  assert.doesNotMatch(visibleText(byClass(tree,'or-hero')),/NEXT SCHEDULED MATCH/);
+  // The next opponent stays the next opponent while one of its players is open (3 Nov: its match against us still shows).
+  tree=f.render();assert.equal(button(tree,'Next opponent').props['aria-pressed'],true);
+  assert.match(visibleText(byClass(tree,'or-hero')),/NEXT SCHEDULED MATCH/);
   assert.equal(f.browser.location.searchParams.get('opponent'),nextOpponent);assert.equal(f.browser.location.searchParams.get('reportTab'),'players');
   childTree=child.render(playerPanel.props);assert.equal(byTag(childTree,'OpponentPlayerProfile').props.club,nextOpponent);
   f.browser.history.back();tree=f.render();childTree=child.render(playerPanel.props);
@@ -153,7 +157,7 @@ test('known roster profile navigation notifies the parent and Back restores Next
 test('Phrae can explore Tero observations and return from their profile without changing main club',()=>{
   const f=fixture({club:'Phrae United',href:'https://workspace.test/?mainClub=thaileague%3Aclub%3A42&season=2026%2F27#opposition'});
   let tree=f.render();select(tree,'Choose opponent').props.onChange({target:{value:'Police Tero FC'}});
-  tree=f.render();button(tree,'Players').props.onClick();tree=f.render();
+  tree=f.render();f.browser.history.pushState(null,'',route.oppositionUrl(f.browser.location.href,{panel:'players'}).href);f.browser.dispatchEvent(new Event('popstate'));tree=f.render();
   const panel=byTag(tree,'TeamPlayers');assert.ok(panel,'Tero must have an observed roster in the public Players tab');
   assert.equal(panel.props.club,'Police Tero FC');assert.equal(panel.props.players.length,teamPlayers.getTeamPlayers('Police Tero FC').length);
   const child=f.playerView();let childTree=child.render(panel.props);
@@ -217,12 +221,12 @@ test('Profile Back and Forward preserve roster filters, scroll and return focus'
 test('a player deep link stays in the selected opponent and clears its profile through the nested return action',()=>{
   const club='Phrae United',player=teamPlayers.getTeamPlayers(club)[0];
   const url=teamPlayers.teamPlayerUrl(baseUrl,club,player),f=fixture({href:url.href});
-  let tree=f.render();assert.equal(button(tree,'Explore opponent').props['aria-pressed'],true);
+  let tree=f.render();assert.equal(button(tree,'Next opponent').props['aria-pressed'],false);
   const panel=byTag(tree,'TeamPlayers'),child=f.playerView();let childTree=child.render(panel.props);
   assert.deepEqual(byTag(childTree,'OpponentPlayerProfile').props.player,player);
   byClass(childTree,'to-back').props.onClick();tree=f.render();childTree=child.render(panel.props);
   assert.equal(f.browser.location.searchParams.has('opponentPlayer'),false);assert.ok(f.browser.notifications.includes('gm-opposition-navigation'));
-  assert.equal(byTag(childTree,'OpponentPlayerProfile'),undefined);assert.equal(button(tree,'Explore opponent').props['aria-pressed'],true);
+  assert.equal(byTag(childTree,'OpponentPlayerProfile'),undefined);assert.equal(button(tree,'Next opponent').props['aria-pressed'],false);
   assert.equal(f.browser.location.searchParams.get('opponent'),club);
 });
 
@@ -251,7 +255,7 @@ test('unknown or own-club URL selections never fall back to a real opponent or e
     const url=new URL(baseUrl);url.searchParams.set('opponent',name);url.searchParams.set('reportTab','players');
     const tree=fixture({href:url.href}).render();
     assert.equal(byClass(tree,'or-hero'),undefined);assert.equal(byTag(tree,'TeamPlayers'),undefined);assert.equal(byTag(tree,'PublishedMatchReport'),undefined);
-    assert.equal(button(tree,'Explore opponent').props['aria-pressed'],true);
+    assert.equal(button(tree,'Next opponent').props['aria-pressed'],false);
     if(name===mainClub)assert.match(visibleText(tree),/Choose a different club/);
   }
 });

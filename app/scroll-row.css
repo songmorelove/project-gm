@@ -1,0 +1,9 @@
+.gm-scrollrow{position:relative;min-width:0}
+.gm-scrollrow>div{scrollbar-width:none}
+.gm-scrollrow>div::-webkit-scrollbar{display:none}
+.gm-scrollrow[data-right]>div{mask-image:linear-gradient(90deg,#000 calc(100% - 56px),transparent)}
+.gm-scrollrow[data-left]>div{mask-image:linear-gradient(90deg,transparent,#000 56px)}
+.gm-scrollrow[data-left][data-right]>div{mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+.gm-scrollrow-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:32px;height:32px;border-radius:50%;border:1px solid var(--gm-line,#D6DDE5);background:var(--gm-surface,#fff);color:var(--gm-text,#0F2239);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(15,34,57,.15);cursor:pointer;padding:0}
+.gm-scrollrow-btn.left{left:-2px}.gm-scrollrow-btn.right{right:-2px}
+.gm-scrollrow-btn:hover{border-color:var(--gm-accent,#B5122F);color:var(--gm-accent,#B5122F)}

@@ -18,7 +18,8 @@ function Crest({name}:{name:string}){
  return src?<img className="cp-crest" src={src} alt="" width={24} height={24} loading="lazy"/>:<span className="cp-crest cp-crest-none" aria-hidden>{name.slice(0,2)}</span>;
 }
 
-export function OpponentPicker({value,options,mainClub,upcoming,onChoose}:{value:string|null;options:string[];mainClub:string;upcoming:{name:string;date:string}[];onChoose:(name:string)=>void}){
+export function OpponentPicker({value,options,mainClub,upcoming,onChoose,label}:{value:string|null;options:string[];mainClub:string;upcoming:{name:string;date:string}[];onChoose:(name:string)=>void;
+ /** Button text instead of the chosen club (the team header already names it, 3 Nov). */label?:string}){
  const {t,teamName}=useI18n();
  const [open,setOpen]=useState(false),[query,setQuery]=useState(''),[league,setLeague]=useState('all');
  const box=useRef<HTMLDivElement>(null),input=useRef<HTMLInputElement>(null);
@@ -49,7 +50,7 @@ export function OpponentPicker({value,options,mainClub,upcoming,onChoose}:{value
   <Crest name={n}/><span>{teamName(n)}{extra&&<small className="op-extra">{extra}</small>}</span>{n===value&&<Check size={15} aria-label={t('Selected')}/>}</button></li>;
  return <div className="cp op-picker" ref={box}>
   <button type="button" className="op-trigger" aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(o=>!o)} aria-label={t('Choose opponent')}>
-   <Search size={15} aria-hidden/>{value?<Crest name={value}/>:null}<span>{value?teamName(value):t('Choose an opponent')}</span><ChevronDown size={16} aria-hidden/>
+   <Search size={15} aria-hidden/>{label?<span>{label}</span>:<>{value?<Crest name={value}/>:null}<span>{value?teamName(value):t('Choose an opponent')}</span></>}<ChevronDown size={16} aria-hidden/>
   </button>
   {open&&<div className="cp-panel op-panel" role="dialog" aria-label={t('Choose opponent')}>
    <div className="cp-top">

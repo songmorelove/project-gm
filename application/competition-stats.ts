@@ -30,7 +30,11 @@ const finishedOf=(d:PublicDataset)=>d.matches.filter(m=>m.eventStatus!=='CANCELL
 const key=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
 /** Reports for this competition and season, with events read. */
 export function competitionReports(d:PublicDataset,reports:readonly MatchReport[],season:string){
- return reports.filter(r=>r.tournament===d.tournament&&r.season===season&&r.eventsAvailable!==false);
+ // One zone of a zoned league (application/league-zones.ts) keeps only its own clubs' matches.
+ // (QC 4 Nov: by the zone's own matches, so a zone club's national-stage games are not counted in the zone.)
+ const key=(date:string|null,home:string,away:string)=>`${date}|${home.toUpperCase()}|${away.toUpperCase()}`;
+ const own=d.zone?new Set(d.matches.map(m=>key(m.date,m.home,m.away))):null;
+ return reports.filter(r=>r.tournament===d.tournament&&r.season===season&&r.eventsAvailable!==false&&(!own||own.has(key(r.date,r.home,r.away))));
 }
 const average=(list:number[])=>list.length?Math.round(list.reduce((a,b)=>a+b,0)/list.length):null;
 

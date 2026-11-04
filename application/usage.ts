@@ -53,6 +53,7 @@ const SECTION:[RegExp|((u:URL)=>boolean),string][]=[
  [u=>u.pathname==='/match-report','Match report'],
  [u=>u.pathname==='/about','About'],
  [u=>u.pathname==='/transfers','Transfers'],
+ [u=>u.pathname==='/coaches','Coaches'],
  [u=>u.pathname==='/tactics'&&u.searchParams.get('view')==='board','Tactical Board'],
  [u=>u.pathname==='/tactics','Line Up'],
  [u=>u.pathname==='/home','Home'],

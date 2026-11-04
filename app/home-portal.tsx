@@ -24,6 +24,8 @@ import {goalVideosFor} from '@/application/goal-videos';
 import {ClubCrest} from './club-crest';
 import {seasonGames} from './use-fixture-catalog';
 import './home-portal.css';
+import {TeamLink,MatchLink,CompetitionLink,SheetPlayerLink,fixtureKeyOf} from './app-links';
+import {CoachLine} from './coaches-page';
 
 type LineupReport={tournament:number;date:string;home:string;away:string;homeScore:number;awayScore:number;
  lineups:{home:{number:number;name:string}[];away:{number:number;name:string}[]};events:{minute:number|string;side:'home'|'away';type:string;player:number}[];eventsAvailable:boolean};
@@ -63,9 +65,9 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
  const scorers=(r:LineupReport,team:string)=>{
   const side=r.home===team?'home':'away',other=side==='home'?'away':'home';
   const list=r.events.filter(e=>((e.type==='goal'||e.type==='penalty_goal')&&e.side===side)||(e.type==='own_goal'&&e.side===other));
-  const by=new Map<string,{name:string;mins:string[]}>();
+  const by=new Map<string,{name:string;club:string;sheet:string;number:number;mins:string[]}>();
   for(const e of list){const own=e.type==='own_goal';const name=scorerName(own?r[other]:team,e.player,r.lineups[e.side].find(p=>p.number===e.player)?.name??String(e.player))+(own?` (${t('OG')})`:e.type==='penalty_goal'?` (${t('pen.')})`:'');
-   const k=e.side+e.player+own;by.set(k,{name,mins:[...(by.get(k)?.mins??[]),`${e.minute}′`]})}
+   const k=e.side+e.player+own;by.set(k,{name,club:r[e.side],sheet:r.lineups[e.side].find(p=>p.number===e.player)?.name??'',number:e.player,mins:[...(by.get(k)?.mins??[]),`${e.minute}′`]})}
   return [...by.values()];
  };
  const outcome=(m:PublicMatch,team:string)=>{const f=m.home===team?m.homeScore!:m.awayScore!,a=m.home===team?m.awayScore!:m.homeScore!;return f>a?'W':f<a?'L':'D'};
@@ -73,6 +75,8 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
  const ours=tableOf(club),theirs=opponent?tableOf(opponent):null;
  const formOf=(c:string)=>resultsOf(c).slice(0,5).reverse().map(m=>outcome(m,c)); // oldest → newest, latest on the right
  const Form=({list}:{list:string[]})=><span className="hm-form" aria-label={list.join(' ')}>{list.map((f,i)=><i key={i} data-result={f}>{t(f)}</i>)}</span>;
+ // Each result of the form line opens its match report (3 Nov).
+ const FormLinks=({team}:{team:string})=>{const list=resultsOf(team).slice(0,5).reverse();return <span className="hm-form" aria-label={list.map(m=>outcome(m,team)).join(' ')}>{list.map(m=><MatchLink key={m.providerMatchId} fixtureKey={fixtureKeyOf(m.providerMatchId)} className="hm-form-link" title={`${teamName(m.home)} ${m.homeScore}–${m.awayScore} ${teamName(m.away)}`}><i data-result={outcome(m,team)}>{t(outcome(m,team))}</i></MatchLink>)}</span>};
 
  // What to act on before picking the team (all counted from official data).
  const notes:Note[]=[];
@@ -123,6 +127,7 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
      </div>
      <div className="hm-next-foot">
       <span>{next.home===club?t('Home'):t('Away')}{next.venue?` · ${locale==='th'&&next.venueTh?next.venueTh:next.venue}`:''}</span>
+      <CoachLine club={opponent} link={false}/>
       <span className="hm-next-form">{t('{team} form',{team:teamName(opponent)})}<Form list={formOf(opponent)}/></span>
       <span className="hm-next-cta">{t('Open opposition report')}<ChevronRight size={15} aria-hidden/></span>
      </div>
@@ -142,16 +147,16 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
     <div className="hm-pair">
      {last&&<section className="hm-card hm-result" aria-label={t('Latest result')}>
       <header><h2>{t('Latest result')}</h2><a className="hm-more" href={reportLink(last)}>{t('Match report')}<ChevronRight size={14} aria-hidden/></a></header>
-      <p className="hm-result-meta">{date(last.date!,{weekday:'short',day:'numeric',month:'short'})} · {compName(last.tournament)} · {last.home===club?t('Home'):t('Away')}<i data-result={outcome(last,club)}>{t(outcome(last,club))}</i></p>
+      <p className="hm-result-meta">{date(last.date!,{weekday:'short',day:'numeric',month:'short'})} · <CompetitionLink tournament={last.tournament}>{compName(last.tournament)}</CompetitionLink> · {last.home===club?t('Home'):t('Away')}<i data-result={outcome(last,club)}>{t(outcome(last,club))}</i></p>
       <div className="hm-score">
-       <span><ClubCrest name={last.home}/><strong>{teamName(last.home)}</strong></span>
-       <b>{last.homeScore}–{last.awayScore}</b>
-       <span><ClubCrest name={last.away}/><strong>{teamName(last.away)}</strong></span>
+       <span><ClubCrest name={last.home}/><strong><TeamLink name={last.home}>{teamName(last.home)}</TeamLink></strong></span>
+       <MatchLink fixtureKey={fixtureKeyOf(last.providerMatchId)} title={t('Match report')}><b>{last.homeScore}–{last.awayScore}</b></MatchLink>
+       <span><ClubCrest name={last.away}/><strong><TeamLink name={last.away}>{teamName(last.away)}</TeamLink></strong></span>
       </div>
-      {lastReport?.eventsAvailable?<div className="hm-scorers">{(['home','away'] as const).map(side=><ul key={side}>{scorers(lastReport,last[side]).map(s=><li key={s.name}>{s.name} <small>{s.mins.join(', ')}</small></li>)}</ul>)}</div>
+      {lastReport?.eventsAvailable?<div className="hm-scorers">{(['home','away'] as const).map(side=><ul key={side}>{scorers(lastReport,last[side]).map(s=><li key={s.name}><SheetPlayerLink club={s.club} name={s.sheet} number={s.number}>{s.name}</SheetPlayerLink> <small>{s.mins.join(', ')}</small></li>)}</ul>)}</div>
        :<p className="hm-empty">{lastReport?t('Line-up read from the official starting list'):t('Waiting for the official match report')}</p>}
      </section>}
-     {videoInSeason&&<ClubLatestGoals club={club} reportHref={gv=>{const m=seasonGames().find(x=>x.date===gv.match.date&&x.home===gv.match.home&&x.away===gv.match.away);return m?href(`/?match=${encodeURIComponent(m.fixtureKey)}#fixtures`):null}}/>}
+     {videoInSeason&&<ClubLatestGoals club={club} reportHref={gv=>{const m=seasonGames().find(x=>x.date===gv.match.date&&x.home===gv.match.home&&x.away===gv.match.away);return m?href(`/match-report?match=${encodeURIComponent(m.fixtureKey)}`):null}}/>}
     </div>
    </div>
 
@@ -159,14 +164,14 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
     {g&&tableRows.length>0&&<section className="hm-card hm-table" aria-label={t('League table')}>
      <header><h2>{t('League table')}</h2><span>{ours.groups.length>1&&g.group?`${t(competitionShort(league!))} · ${t(g.group.charAt(0)+g.group.slice(1).toLowerCase())}`:t(competitionShort(league!))}</span><a className="hm-more" href={href('/#competitions')}>{t('League & Stats')}<ChevronRight size={14} aria-hidden/></a></header>
      <table><thead><tr><th>#</th><th>{t('Club')}</th><th>{t('P')}</th><th>{t('GD')}</th><th>{t('Pts')}</th></tr></thead>
-      <tbody>{tableRows.map(r=><tr key={String(r[1])} aria-current={r[1]===club?'true':undefined} data-opp={r[1]===opponent||undefined}><td>{r[0]}</td><td><ClubCrest name={String(r[1])}/>{teamName(String(r[1]))}{r[1]===opponent&&<em className="hm-opp-tag">{t('Next up')}</em>}</td><td>{r[2]}</td><td>{Number(r[8])>0?`+${r[8]}`:r[8]}</td><td><strong>{r[9]}</strong></td></tr>)}</tbody></table>
-     {results.length>0&&<div className="hm-table-form"><span>{t('Last {n} results',{n:Math.min(5,results.length)})}</span><Form list={formOf(club)}/></div>}
+      <tbody>{tableRows.map(r=><tr key={String(r[1])} aria-current={r[1]===club?'true':undefined} data-opp={r[1]===opponent||undefined}><td>{r[0]}</td><td><ClubCrest name={String(r[1])}/><TeamLink name={String(r[1])}>{teamName(String(r[1]))}</TeamLink>{r[1]===opponent&&<em className="hm-opp-tag">{t('Next up')}</em>}</td><td>{r[2]}</td><td>{Number(r[8])>0?`+${r[8]}`:r[8]}</td><td><strong>{r[9]}</strong></td></tr>)}</tbody></table>
+     {results.length>0&&<div className="hm-table-form"><span>{t('Last {n} results',{n:Math.min(5,results.length)})}</span><FormLinks team={club}/></div>}
     </section>}
     {upcoming.length>1&&<section className="hm-card hm-fixtures" aria-label={t('After the next match')}>
      <header><h2>{t('After the next match')}</h2><a className="hm-more" href={href('/#calendar')}>{t('Match calendar')}<ChevronRight size={14} aria-hidden/></a></header>
      <ul>{upcoming.slice(1,5).map(m=>{const o=m.home===club?m.away:m.home;return <li key={m.providerMatchId}>
       <span className="hm-fx-date"><b>{date(m.date!,{day:'numeric'})}</b><small>{date(m.date!,{month:'short'})}</small></span>
-      <ClubCrest name={o}/><span className="hm-fx-text"><strong>{teamName(o)}</strong><small>{[kickoff(m),compName(m.tournament)].filter(Boolean).join(' · ')}</small></span>
+      <ClubCrest name={o}/><span className="hm-fx-text"><strong><TeamLink name={o}>{teamName(o)}</TeamLink></strong><small>{kickoff(m)?`${kickoff(m)} · `:''}<CompetitionLink tournament={m.tournament}>{compName(m.tournament)}</CompetitionLink></small></span>
       <span className="hm-fx-ha" data-home={m.home===club||undefined}>{m.home===club?t('Home'):t('Away')}</span></li>})}</ul>
     </section>}
    </aside>
