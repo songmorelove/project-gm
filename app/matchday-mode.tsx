@@ -114,7 +114,9 @@ function MatchdayMode(){
  for(const k of view.tips)facts.push({key:k.kind,title:k.title,body:k.body});
  if(view.spFor||view.spAgainst)facts.push({key:'sp',title:[view.spFor?t('Set pieces: scored {n} of {t} goals whose start the clip shows',{n:view.spFor.n,t:view.spFor.of})+(view.spFor.top&&view.spFor.n?` (${t('most: {k}',{k:t(SET_PIECE_LABEL[view.spFor.top])})})`:''):null,view.spAgainst?t('conceded {n} of {t}',{n:view.spAgainst.n,t:view.spAgainst.of}):null].filter(Boolean).join(' · '),
   body:t('Clips read: {n} of {m} matches',{n:view.sp.read,m:view.sp.matches})});
- if(view.firstSub!==null)facts.push({key:'sub',title:t('Their first change usually comes around {m}′.',{m:view.firstSub})});
+ // The scoring takeaway already ends with the first-change line when it is shown (QC 5 Nov: it was said twice).
+ const subLine=view.firstSub!==null?t('Their first change usually comes around {m}′.',{m:view.firstSub}):null;
+ if(subLine&&!view.tips.some(k=>k.body?.includes(subLine)))facts.push({key:'sub',title:subLine});
 
  return shell(<>
   <section className="mdm-hero" aria-label={t('Next match')}>
