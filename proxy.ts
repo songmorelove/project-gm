@@ -18,7 +18,7 @@ const DETECTOR_PATH = "/tools/detect.html";
 const RESERVED: Record<string, string> = {
   "X-Robots-Tag": NO_INDEX,
   "tdm-reservation": "1",
-  "X-Copyright": "(c) 2026 WingZab. All rights reserved. No copying, scraping or AI training. See /llms.txt",
+  "X-Copyright": "(c) 2026 WingZab - Wanakorn C. All rights reserved. No copying, scraping or AI training. See /llms.txt",
 };
 /** Public notices bots must be able to read without the password. */
 const NOTICES = new Set(["/llms.txt", "/ai.txt", "/.well-known/tdmrep.json"]);

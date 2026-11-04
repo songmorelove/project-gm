@@ -26,7 +26,7 @@ export default async function DemoAccess({ searchParams }: { searchParams: Promi
         {/* Usage tracking (27 Oct): said plainly before anyone opens the demo. */}
         <p style={{ margin: 0, fontSize: 12, color: "#7A8899", lineHeight: 1.5 }}>เว็บนี้บันทึกการใช้งานแบบไม่ระบุชื่อ (หน้าที่เปิดและปุ่มที่กด) เพื่อนำไปปรับปรุงเดโม<br />This demo records anonymous usage (pages opened, buttons pressed) to improve it.</p>
         {/* Owner, 4 Nov 2026: the terms said before anyone opens the demo. */}
-        <p style={{ margin: 0, fontSize: 12, color: "#7A8899", lineHeight: 1.5 }}>© 2026 WingZab · สงวนลิขสิทธิ์ การเข้าใช้ถือว่ายอมรับว่าจะไม่คัดลอก ดัดแปลง หรือใช้ AI/บอทดึงข้อมูลจากเว็บนี้<br />By opening the demo you agree not to copy, adapt or extract this site with AI or bots.</p>
+        <p style={{ margin: 0, fontSize: 12, color: "#7A8899", lineHeight: 1.5 }}>© 2026 WingZab · วนากร เชื้อเมืองแสน (หมีพูห์) · สงวนลิขสิทธิ์ การเข้าใช้ถือว่ายอมรับว่าจะไม่คัดลอก ดัดแปลง หรือใช้ AI/บอทดึงข้อมูลจากเว็บนี้<br />© 2026 WingZab · Wanakorn C. By opening the demo you agree not to copy, adapt or extract this site with AI or bots.</p>
       </div>
     </form>
   </main>;

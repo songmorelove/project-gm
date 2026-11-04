@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   icons: {icon:'/favicon.svg'},
   // Owner, 4 Nov 2026: reserved work — not for indexing, copying, data mining or AI training (see /llms.txt).
   robots: "noindex, nofollow, noarchive, noai, noimageai",
-  authors: [{ name: "WingZab" }],
-  other: { copyright: "© 2026 WingZab. All rights reserved.", "tdm-reservation": "1" },
+  authors: [{ name: "WingZab · Wanakorn C. (วนากร เชื้อเมืองแสน)" }],
+  other: { copyright: "© 2026 WingZab · Wanakorn C. (วนากร เชื้อเมืองแสน). All rights reserved.", "tdm-reservation": "1" },
 };
 
 export default function RootLayout({

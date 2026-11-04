@@ -1137,6 +1137,6 @@ export const th:Record<string,string>={
  'First sub':'เปลี่ยนตัวแรก',
  // Copyright and use (owner, 4 Nov 2026).
  'Copyright and use':'ลิขสิทธิ์และการใช้งาน',
- '© 2026 {maker}. All rights reserved. The design, code, analyses and the data read from match video (goals, formations, head coaches) are {maker}’s work; official league data belongs to Thai League.':'© 2026 {maker} · สงวนลิขสิทธิ์ งานออกแบบ โค้ด การวิเคราะห์ และข้อมูลที่อ่านจากคลิป (ประตู แผนการเล่น หัวหน้าผู้ฝึกสอน) เป็นผลงานของ {maker} ส่วนข้อมูลทางการเป็นของไทยลีก',
+ '© 2026 {maker}. All rights reserved. The design, code, analyses and the data read from match video (goals, formations, head coaches) are the maker’s own work; official league data belongs to Thai League.':'© 2026 {maker} · สงวนลิขสิทธิ์ งานออกแบบ โค้ด การวิเคราะห์ และข้อมูลที่อ่านจากคลิป (ประตู แผนการเล่น หัวหน้าผู้ฝึกสอน) เป็นผลงานของผู้จัดทำ ส่วนข้อมูลทางการเป็นของไทยลีก',
  'No copying, adapting, reproducing or rebuilding this site or its data — by hand, by bots or with AI — and no use of it to train or build other systems, without written permission.':'ห้ามคัดลอก ดัดแปลง ทำซ้ำ หรือสร้างเว็บหรือข้อมูลนี้ขึ้นใหม่ ไม่ว่าด้วยมือ บอท หรือ AI และห้ามนำไปฝึกหรือสร้างระบบอื่น โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร',
 };
