@@ -57,3 +57,4 @@ html[lang=th] .ab-eyebrow{letter-spacing:0}
  .ab-counts{justify-content:space-between}.ab-counts>div{padding:0 8px}
  .ab-channel{flex-wrap:wrap}
 }
+.ab-rights p{margin:6px 0 0;font-size:13.5px;color:var(--gm-muted,#5A6B80);line-height:1.6}

@@ -102,5 +102,12 @@ export function AboutPage(){
    </div>
    <dl className="ab-counts">{counts.map(c=><div key={c.label}><dt>{t(c.label)}</dt><dd>{ready?c.n.toLocaleString('en-US'):'–'}</dd></div>)}</dl>
   </section>
+
+  {/* Owner, 4 Nov 2026: copyright and terms of use, in plain words. */}
+  <section className="ab-card ab-rights" aria-labelledby="ab-rights">
+   <h2 id="ab-rights">{t('Copyright and use')}</h2>
+   <p>{t('© 2026 {maker}. All rights reserved. The design, code, analyses and the data read from match video (goals, formations, head coaches) are {maker}’s work; official league data belongs to Thai League.',{maker:MAKER})}</p>
+   <p>{t('No copying, adapting, reproducing or rebuilding this site or its data — by hand, by bots or with AI — and no use of it to train or build other systems, without written permission.')}</p>
+  </section>
  </div>;
 }

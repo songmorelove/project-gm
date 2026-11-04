@@ -11,11 +11,20 @@ import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminGateMode, adminToken, isAdminPath
  * The back office (/admin/*) has a second gate with its own password (ADMIN_PASSWORD, also set by the owner),
  * so demo visitors never see it. Hosted without ADMIN_PASSWORD, the back office stays locked.
  */
-const NO_INDEX = "noindex, nofollow, noarchive";
+const NO_INDEX = "noindex, nofollow, noarchive, noai, noimageai";
 const DETECTOR_PATH = "/tools/detect.html";
+/** Owner, 4 Nov 2026: say on every response — pages and data files alike — that the work is reserved and may not be
+ *  mined, copied or used to train AI (robots, TDM reservation protocol, a copyright header). Invisible to visitors. */
+const RESERVED: Record<string, string> = {
+  "X-Robots-Tag": NO_INDEX,
+  "tdm-reservation": "1",
+  "X-Copyright": "(c) 2026 WingZab. All rights reserved. No copying, scraping or AI training. See /llms.txt",
+};
+/** Public notices bots must be able to read without the password. */
+const NOTICES = new Set(["/llms.txt", "/ai.txt", "/.well-known/tdmrep.json"]);
 
 function withNoIndex(response: NextResponse) {
-  response.headers.set("X-Robots-Tag", NO_INDEX);
+  for (const [k, v] of Object.entries(RESERVED)) response.headers.set(k, v);
   return response;
 }
 
@@ -35,7 +44,7 @@ async function adminGate(request: NextRequest) {
   const password = process.env.ADMIN_PASSWORD;
   const cookie = request.cookies.get(ADMIN_COOKIE)?.value ?? "";
   if (mode === "required" && password && cookie && sameText(cookie, await adminToken(password))) return withNoIndex(NextResponse.next());
-  if (path.startsWith("/api/")) return new NextResponse("Admin sign-in required.", { status: 401, headers: { "X-Robots-Tag": NO_INDEX } });
+  if (path.startsWith("/api/")) return new NextResponse("Admin sign-in required.", { status: 401, headers: RESERVED });
   return toSignIn(request, ADMIN_ACCESS_PATH);
 }
 
@@ -43,17 +52,17 @@ export async function proxy(request: NextRequest) {
   const password = process.env.DEMO_PASSWORD;
   if (!password) {
     // On the host a missing password must not silently publish the site.
-    if (process.env.VERCEL) return new NextResponse("DEMO_PASSWORD is not set for this deployment.", { status: 503, headers: { "X-Robots-Tag": NO_INDEX } });
+    if (process.env.VERCEL) return new NextResponse("DEMO_PASSWORD is not set for this deployment.", { status: 503, headers: RESERVED });
     return adminGate(request);
   }
   const path = request.nextUrl.pathname;
-  if (path === DEMO_ACCESS_PATH || path === "/api/demo-access") return withNoIndex(NextResponse.next());
+  if (path === DEMO_ACCESS_PATH || path === "/api/demo-access" || NOTICES.has(path)) return withNoIndex(NextResponse.next());
   // The goal-replay pose detector (owner approved 25 Oct 2026): a static page with detector code only, no club or
   // player data, embedded as a frame in the YouTube watch page, where the demo cookie is not sent.
   if (path === DETECTOR_PATH) return withNoIndex(NextResponse.next());
   const cookie = request.cookies.get(DEMO_COOKIE)?.value ?? "";
   if (cookie && sameText(cookie, await demoToken(password))) return adminGate(request);
-  if (path.startsWith("/api/")) return new NextResponse("Sign in required.", { status: 401, headers: { "X-Robots-Tag": NO_INDEX } });
+  if (path.startsWith("/api/")) return new NextResponse("Sign in required.", { status: 401, headers: RESERVED });
   return toSignIn(request, DEMO_ACCESS_PATH);
 }
 
