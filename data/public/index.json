@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-03T22:00:02.697Z",
+ "generatedAt": "2026-11-04T10:51:19.641Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "bb085eda6cb79178d5451ef250ca77835876c6aa0aeb9149260b6d636c1aab76"
+     "sha256": "bb5121387c26eee123370b3b216c7fe92b7c39af4250c5f0e00a761249bdd0cd"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "5a810653e98c56d9e6f6c71d302319d538284c270ba3699ca65971cd78fc3cd7"
+     "sha256": "4b047c6b191311fdff4e070237a2ee5143b747a7fa38e6474cff484bef270c26"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "2bae79d1b11973cf22991ab8d9d0907f8c4ae436b84a4ab2c28886b4e4ee043f"
+     "sha256": "ad5c05353fe3b2d60b0d9d9c5441baef9479820e173cd5c83e8782644ecf142f"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "277c769d2e7e9ca7e44bc62401c56ae84b03725b88b7eca2dee9439b3fe0b150"
+     "sha256": "d9cfe14ea816bbf27f11c824a89b27e5f28e3fe2cc8530cd2915360ddb6116b3"
     }
    ]
   },
@@ -291,16 +291,16 @@
    "nameTh": "เมืองไทย คัพ 2026/27",
    "file": "thaileague-231.json",
    "lineupsFile": "thaileague-231-lineups.json",
-   "latestResultDate": "2026-11-03",
+   "latestResultDate": "2026-11-04",
    "matches": 47,
-   "finished": 35,
+   "finished": 37,
    "teams": 78,
    "players": 2024,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "35 finished"
+     "detail": "37 finished"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -326,7 +326,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "f7179ce3009843dccc594bb27ed47765e73ab57a0e458593e1b9c1dc59dfaaa4"
+     "sha256": "24f9a70ad59b048343348f3c9f8f4665b12190944f1b0a6e7f655cf8bd7fab61"
     },
     {
      "file": "teams.json",
@@ -334,15 +334,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "8e03620e9574be1a446560a8fde72020152ce77961425eae5eaf5ecc8da77da6"
+     "sha256": "117b8cf90312272aca6984f52c70162f0e300f98bfcd616545a74926441e791d"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "d1dde626caea2d0859af745ecb772305705acb1f89598f7b3cf709373e0ca0e1"
+     "sha256": "6c24879f9aab8a3971e1546545cce7be02a00750cbb5bccac949b0265e9f6103"
     },
     {
      "file": "players.json",
-     "sha256": "8eb653ed08a4fc0384c047fa799fd5b8021512bd4983ee4aa27174e3ab847aa9"
+     "sha256": "51696531dfd952724dccfed665be11abb323d0c64cbeed1541741cd85c5dede9"
     }
    ]
   },
@@ -416,7 +416,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "d94e57c8bffe153b9b67c6fa84ae520eb3f5f6f94ab75104a029f7aeac3d245f"
+     "sha256": "2679d6a06ef7e5bf81acb63fdde6c604e15c54c8be42285c56578a77e5276b32"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "6e8bbc378ef96a4554601176e06dd31656f4c2cdcc568d53928ca42f8bc80b1e"
+     "sha256": "b4ec5fbe7f253925a22991f93157d5bf7db0f462e565ff41215ba5f606add65d"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "bd6206c268cec540bb117d8efcfb73166235e38d08364c70b0023f2cb15e4589"
+     "sha256": "89199351f8ebc26168982ea9a6b0a6d3f980e3878c3455de392640de2a5d4946"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "832c01a04c1b8c119321dd280bc9f962fd1a31c90f981f8ae58e2f725fd6c6ce"
+     "sha256": "912a2790acea25469b1391ea04812ac31b1e4c62fc2ae667c059fa7d306f2eb6"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "5c3d8354f32634f8cdc68d3f19fd9a09c205f3cbcd396087455f668b6b816614"
+     "sha256": "db0245d1e51a5a2113eda1e35ba53a4c68edd7dcbb042ef6abc3bb1c74f7681e"
     }
    ]
   }
