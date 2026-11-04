@@ -13,7 +13,7 @@ import {allMatches,competitionById,competitionKind,competitionShort,leagueOf,sea
 import {archivedMatchReports} from '@/application/match-report';
 import {clubDiscipline} from '@/application/discipline';
 import {formationFor} from '@/application/formations';
-import {opponentPatterns,median} from '@/application/opponent-patterns';
+import {opponentPatterns,averageMinute} from '@/application/opponent-patterns';
 import {getTeamPlayers} from '@/application/team-players';
 import {goalVideosFor} from '@/application/goal-videos';
 import {currentSpell,coachDisplay} from '@/application/coaches';
@@ -85,7 +85,7 @@ function MatchdayMode(){
   const xi=(team:string)=>{const x=lastXI(team,archivedMatchReports,season,next.date!);const f=x?formationFor({tournament:x.tournament,date:x.date,home:x.home,away:x.away},team):null;return x?{x,formation:f?.formation??null,rows:xiRows(x.starters,f?.lines)}:null};
   const patterns=opponentPatterns(opponent,archivedMatchReports,season);
   const sp=setPieceReport({club:opponent,finished:allMatches(),goals:goalVideosFor(opponent),reports:archivedMatchReports,season});
-  return {comp,discipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:median(patterns.firstSubMinutes),
+  return {comp,discipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:averageMinute(patterns.firstSubMinutes),
    tips:takeaways(opponent,season,getTeamPlayers(opponent)),sp,spFor:setPieceLine(sp.scored),spAgainst:setPieceLine(sp.conceded),
    form:allMatches().filter(m=>(m.home===opponent||m.away===opponent)&&m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.date).sort((a,b)=>b.date!.localeCompare(a.date!)).slice(0,5).reverse()
     .map(m=>{const f=m.home===opponent?m.homeScore!:m.awayScore!,a=m.home===opponent?m.awayScore!:m.homeScore!;return {key:m.providerMatchId,r:f>a?'W':f<a?'L':'D',label:`${teamName(m.home===opponent?m.away:m.home)} ${f}–${a}`}})};

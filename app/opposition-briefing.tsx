@@ -7,7 +7,7 @@
 import {useMemo} from 'react';
 import {Eye,TrendingDown,TriangleAlert} from 'lucide-react';
 import {archivedMatchReports} from '../application/match-report';
-import {opponentPatterns,median} from '../application/opponent-patterns';
+import {opponentPatterns,averageMinute} from '../application/opponent-patterns';
 import {leagueOf,seasonData,competitionShort} from '../application/football-store';
 import type {TeamMatch} from '../application/team-overview';
 import {withScope,type TeamPlayer} from '../application/team-players';
@@ -53,7 +53,7 @@ export function takeaways(club:string,season:string,players:TeamPlayer[]|null):T
    // A tie is said as a tie (26 Oct: three periods with 2 each read as "most in 31–45+").
    out.push({kind:'weakness',title:top.length===1?tr('Most goals conceded: {p}′',{p:p.periods[i].label}):tr('Most conceded: {n} each in {p}',{n:conceded[i],p:top.map(k=>p.periods[k].label+'′').join(', ')}),
     body:top.length===1?tr('{c} of {t} goals conceded, from {m} matches this season.',{c:conceded[i],t:totalConceded,m:p.eventMatches}):tr('{t} conceded in {m} matches this season.',{t:totalConceded,m:p.eventMatches})});}
-  const late=scored[4]+scored[5],first=median(p.firstSubMinutes);
+  const late=scored[4]+scored[5],first=averageMinute(p.firstSubMinutes);
   const sub=first!==null?' '+tr('Their first change usually comes around {m}′.',{m:first}):'';
   if(totalScored>0&&late*2>totalScored)out.push({kind:'danger',title:tr('{l} of {t} goals came after the 60th minute',{l:late,t:totalScored}),body:tr('The end of the match is when they score most.')+sub});
   else if(totalScored>0){const top=peaks(scored),i=top[0];
@@ -129,12 +129,12 @@ export function GoalsByPeriod({club,season}:{club:string;season:string}){
  </article>;
 }
 
-/** Changes and discipline from the same reports: first substitution (median), yellow and red cards. */
+/** Changes and discipline from the same reports: first substitution (average minute), yellow and red cards. */
 export function MatchFacts({club,season}:{club:string;season:string}){
  const p=useMemo(()=>opponentPatterns(club,archivedMatchReports,season),[club,season]);
- const first=median(p.firstSubMinutes);
+ const first=averageMinute(p.firstSubMinutes);
  return <dl className="or-facts">
-  <div><dd>{first!==null?`${first}′`:'—'}</dd><dt>{tr('First change (median)')}</dt></div>
+  <div><dd>{first!==null?`${first}′`:'—'}</dd><dt>{tr('First change (average)')}</dt></div>
   <div><dd>{p.eventMatches?p.yellow:'—'}</dd><dt>{tr('Yellow cards')}</dt></div>
   <div><dd>{p.eventMatches?p.sentOff:'—'}</dd><dt>{tr('Sent off')}</dt></div>
  </dl>;

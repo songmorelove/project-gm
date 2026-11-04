@@ -1,7 +1,7 @@
 "use client";
 import {useMemo} from 'react';
 import {archivedMatchReports} from '../application/match-report';
-import {opponentPatterns,median} from '../application/opponent-patterns';
+import {opponentPatterns,averageMinute} from '../application/opponent-patterns';
 import {getTeamPlayers} from '../application/team-players';
 import {tr,personTr} from './i18n';
 
@@ -10,7 +10,7 @@ export function OpponentPatternsCard({club,season}:{club:string;season:string}){
  const p=useMemo(()=>opponentPatterns(club,archivedMatchReports,season),[club,season]);
  if(!p.lineupMatches)return null;
  const max=Math.max(1,...p.periods.flatMap(x=>[x.scored,x.conceded]));
- const firstSub=median(p.firstSubMinutes);
+ const firstSub=averageMinute(p.firstSubMinutes);
  // Match-report names are printed in capitals; show the official squad name when number and a name word agree.
  const squad=getTeamPlayers(club)??[];
  const words=(n:string)=>new Set(n.toUpperCase().split(/[^A-Z]+/).filter(w=>w.length>2));
@@ -34,7 +34,7 @@ export function OpponentPatternsCard({club,season}:{club:string;season:string}){
     <dl className="or-mini-stats">
      <div><dt>{tr('Yellow cards')}</dt><dd>{p.eventMatches?p.yellow:'—'}</dd></div>
      <div><dt>{tr('Sent off')}</dt><dd>{p.eventMatches?p.sentOff:'—'}</dd></div>
-     <div><dt>{tr('First change (median)')}</dt><dd>{firstSub!==null?`${firstSub}′`:'—'}</dd></div>
+     <div><dt>{tr('First change (average)')}</dt><dd>{firstSub!==null?`${firstSub}′`:'—'}</dd></div>
     </dl>
    </section>
    <section aria-label={tr('Most used starters')}>

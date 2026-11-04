@@ -50,6 +50,11 @@ export function opponentPatterns(club: string, reports: readonly MatchReport[], 
   return { eventMatches, lineupMatches: mine.length, periods, yellow, sentOff, firstSubMinutes, usualStarters };
 }
 
+/** Rounded mean. The first change is said as the average minute everywhere (QC 4–5 Nov: the briefing said the median,
+ *  46′, beside the substitution habits' and the match brief's average, 51′, for the same club). */
+export function averageMinute(values: number[]): number | null {
+  return values.length ? Math.round(values.reduce((a, b) => a + b, 0) / values.length) : null;
+}
 export function median(values: number[]): number | null {
   if (!values.length) return null;
   const s = [...values].sort((a, b) => a - b);

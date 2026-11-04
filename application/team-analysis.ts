@@ -6,7 +6,7 @@
 import type {MatchReport} from './match-report';
 import type {PublicDataset} from './public-dataset';
 import type {TeamPlayer} from './team-players';
-import {opponentPatterns,periodIndex,median,type OpponentPatterns} from './opponent-patterns';
+import {opponentPatterns,periodIndex,averageMinute,type OpponentPatterns} from './opponent-patterns';
 
 const key=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
 const minuteValue=(m:number|string)=>{const [a,b]=String(m).split('+');return Number(a)+Number(b??0)/100;};
@@ -99,5 +99,5 @@ export function teamAnalysis(club:string,league:PublicDataset,reports:readonly M
  const patterns=opponentPatterns(club,reports,season);
  const totalConceded=patterns.periods.reduce((t,p)=>t+p.conceded,0),totalScored=patterns.periods.reduce((t,p)=>t+p.scored,0);
  return {patterns,lateSwings:lateSwings(club,reports,season),lateConceded:patterns.periods[5].conceded,totalConceded,lateScored:patterns.periods[5].scored,totalScored,
-  subs:substitutionSplit(club,reports,season),home:venueRecord(club,league,'home'),away:venueRecord(club,league,'away'),depth:squadDepth(players),firstSub:median(patterns.firstSubMinutes)};
+  subs:substitutionSplit(club,reports,season),home:venueRecord(club,league,'home'),away:venueRecord(club,league,'away'),depth:squadDepth(players),firstSub:averageMinute(patterns.firstSubMinutes)};
 }
