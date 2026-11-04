@@ -1,7 +1,8 @@
 "use client";
 
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
-import {ArrowLeft,ArrowRight,Check,ChevronRight,RefreshCw,Search,UsersRound} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Check,ChevronRight,RefreshCw,Search,Share2,UsersRound} from 'lucide-react';
+import {briefUrl} from '../application/match-brief';
 import {buildOppositionReport} from '../application/opposition-report';
 import {useShrinkRows} from './use-shrink-rows';
 import {GoalAnalysis} from './goal-analysis';
@@ -281,6 +282,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     </div>
    </article>
    <div className="or-subbar"><nav className="or-tabs" aria-label="Opposition report sections">{(Object.entries(panels()) as [OppositionPanel,string][]).filter(([key])=>SECTIONS.includes(key)||key===panel).map(([key,label])=><button type="button" key={key} aria-current={panel===key?'page':undefined} onClick={()=>change({panel:key,matchKey:null})}>{label}</button>)}</nav>
+    <a className="or-brief-link" href={briefUrl(typeof window==='undefined'?null:location.href,opponent)} title={tr('One page for the coaches: send it on LINE as an image, or save it as a PDF.')}><Share2 size={15} aria-hidden/><span>{tr('Send as image / PDF')}</span></a>
     <button className="or-refresh or-subbar-refresh" type="button" aria-label="Refresh opposition report" title={tr('Refresh')} disabled={catalog.status==='loading'} onClick={()=>{setAsOf(today());catalog.retry();}}><RefreshCw size={15}/><span>{catalog.status==='loading'?tr('Checking…'):tr('Update')}</span></button></div>
    <div className="or-content" ref={region}>
     {panel==='briefing'?<><div className="or-brief">

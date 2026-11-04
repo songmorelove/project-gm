@@ -15,7 +15,7 @@ test('presentation menu has Home and the four coach pages (Data status and the 9
 });
 
 test('opposition report owns its hash route and keeps the legacy opponent page under the same menu',()=>{
- for(const route of ['/#opposition','/?opponent=Phrae+United#opposition','/opponents','/opponents?match=MCH_001']) {
+ for(const route of ['/#opposition','/?opponent=Phrae+United#opposition','/opponents','/opponents?match=MCH_001','/brief?opponent=UTTARADIT+FC']) {
   assert.equal(activeProductModule(route),'opposition',route);
   assert.equal(navigationGroupForModule(activeProductModule(route)).label,'Opposition Report');
  }
