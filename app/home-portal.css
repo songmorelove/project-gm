@@ -132,3 +132,10 @@
 .hm-next-none strong{font-size:16px}
 .gm-product-shell.gm-shell a.hm-next:hover .hm-next-cta{background:#fff;color:#B5122F}
 .gm-product-shell.gm-shell a.hm-next:hover .hm-next-cta svg{color:#B5122F}
+/* Matchday mode link under the next-match card (5 Nov 2026). */
+.gm-product-shell.gm-shell a.hm-matchday{display:flex;align-items:center;gap:10px;margin-top:-4px;padding:9px 14px;border-radius:12px;border:1px solid var(--gm-line);background:var(--gm-surface,#fff);color:var(--gm-text);text-decoration:none}
+.gm-product-shell.gm-shell a.hm-matchday>svg:first-child{flex:none;color:#B5122F}
+.hm-matchday>span{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;flex:1;min-width:0}
+.hm-matchday strong{font-size:14px}
+.hm-matchday small{font-size:12px;color:var(--gm-muted)}
+.gm-product-shell.gm-shell a.hm-matchday:hover{border-color:#B5122F}

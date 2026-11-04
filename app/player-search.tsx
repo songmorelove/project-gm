@@ -14,6 +14,8 @@ import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
 import {ClubCrest} from './club-crest';
 import {MatchdayViewport} from './matchday-hub';
 import {OpponentPlayerProfile} from './opponent-player-profile';
+import {PickBox,PickButton,CompareBar,PlayerCompare,setPicks} from './player-compare';
+import {readCompare,withCompare,resolveRows} from '@/application/player-compare';
 import {useI18n} from './i18n';
 import './team-players.css';
 import './player-search.css';
@@ -65,6 +67,8 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  const [page,setPage]=useState(0);
  const [selected,setSelected]=useState<string|null>(null);
  const [open,setOpen]=useState<string|null>(null);
+ // Player comparison (5 Nov 2026): ?compare=id1,id2[,id3] opens the players side by side; the link can be shared.
+ const [cmp,setCmp]=useState<string[]>([]);
  const set=<K extends keyof SearchFilters>(k:K,v:SearchFilters[K])=>{setF(x=>({...x,[k]:v}));setPage(0)};
  const results=useMemo(()=>sortRows(filterRows(all,f,teamName),sort),[all,f,sort,teamName]);
  const groups=useMemo(()=>[...new Set(all.filter(r=>r.league==='T3'&&r.group).map(r=>r.group!))],[all]);
@@ -76,13 +80,17 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
   const measure=()=>{const head=el.querySelector('thead')?.getBoundingClientRect().height??24;
    const fit=matchMedia('(min-width: 761px) and (min-height: 480px)').matches;
    setPerPage(fit?Math.max(4,Math.floor((el.clientHeight-head-1)/ROW)):PHONE_ROWS)};
-  measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect()},[ready,open]);
+  measure();const ro=new ResizeObserver(measure);ro.observe(el);return()=>ro.disconnect()},[ready,open,cmp.length>=2]);
  const pages=Math.max(1,Math.ceil(results.length/perPage)),current=Math.min(page,pages-1);
  const shown=results.slice(current*perPage,(current+1)*perPage);
  const pick=results.find(r=>r.key===selected)??shown[0]??null;
  const maxG90=Math.max(0.01,...results.map(r=>r.goalsPer90??0));
  // Full profile: its own history entry, so the browser Back button returns to the search.
- useEffect(()=>{const read=()=>setOpen(new URLSearchParams(location.search).get('dbPlayer'));read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
+ useEffect(()=>{const read=()=>{setOpen(new URLSearchParams(location.search).get('dbPlayer'));setCmp(readCompare(location.search))};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
+ const comparedHere=useRef(false);
+ function openCompare(ids:string[]){history.pushState(null,'',withCompare(location.href,ids));comparedHere.current=true;setCmp(ids);scrollTo({top:0})}
+ function closeCompare(){setPicks(cmp);if(comparedHere.current){comparedHere.current=false;history.back();return}history.replaceState(null,'',withCompare(location.href,[]));setCmp([])}
+ function changeCompare(ids:string[]){if(ids.length<2){setPicks(ids);if(comparedHere.current){comparedHere.current=false;history.back();return}history.replaceState(null,'',withCompare(location.href,[]));setCmp([]);return}history.replaceState(null,'',withCompare(location.href,ids));setCmp(ids)}
  const openedHere=useRef(false);
  function openProfile(r:SearchRow){const u=new URL(location.href);u.searchParams.set('dbPlayer',r.key);history.pushState(null,'',u);openedHere.current=true;setSelected(r.key);setOpen(r.key);scrollTo({top:0})}
  function closeProfile(){if(openedHere.current){openedHere.current=false;history.back();return}const u=new URL(location.href);u.searchParams.delete('dbPlayer');history.replaceState(null,'',u);setOpen(null)}
@@ -105,6 +113,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
    {openRow?<OpponentPlayerProfile key={openRow.key} player={openRow.player} club={openRow.club} titleRef={title}/>:<h2 ref={title} tabIndex={-1}>{t('Player unavailable')}</h2>}
   </article></div>;}
 
+ if(cmp.length>=2)return <div className="pc-wrap"><PlayerCompare rows={resolveRows(all,cmp)} ids={cmp} onBack={closeCompare} onOpen={openProfile} onChange={changeCompare}/></div>;
  const chips=activeChips(f);
  return <MatchdayViewport minHeight={760}><section className="psx" aria-label={t('Player search')}>
   <header className="psx-head"><h1>{t('Player search')}</h1>
@@ -139,12 +148,13 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
       return <button type="button" key={c.id} className="psx-chip" onClick={()=>{setF(x=>({...x,...c.clear}));setPage(0)}} aria-label={t('Remove filter')+': '+text}>{text}<X size={11} aria-hidden/></button>})}
      {(chips.length>0||f.query)&&<button type="button" className="psx-clear" onClick={()=>{setF(defaultFilters);setPage(0)}}>{t('Clear filters')}</button>}
     </div>
+    <CompareBar rows={all} onCompare={openCompare}/>
     <div className="psx-table" ref={box}><table>
      <colgroup>{COLS.map(c=><col key={c.label} className={'psx-c-'+(c.id??c.label.toLowerCase())}/>)}</colgroup>
      <thead><tr>{COLS.map(c=><th key={c.label} className={c.className} aria-sort={c.id&&c.id===sort?(c.id==='age'||c.id==='name'||c.id==='club'?'ascending':'descending'):undefined}>
       {c.id?<button type="button" aria-pressed={sort===c.id} onClick={()=>{setSort(c.id!);setPage(0)}}>{t(c.label)}</button>:t(c.label)}</th>)}</tr></thead>
      <tbody>{shown.map(r=>{const p=r.player;return <tr key={r.key} aria-selected={pick?.key===r.key} onClick={()=>setSelected(r.key)} onDoubleClick={()=>openProfile(r)}>
-      <td className="l"><button type="button" className="psx-name" onClick={()=>setSelected(r.key)} onKeyDown={e=>{if(e.key==='Enter'&&pick?.key===r.key){e.preventDefault();openProfile(r)}}}><Photo row={r} size="s"/><b>{personName(p.name,p.nameTh)}</b></button></td>
+      <td className="l"><span className="psx-namecell"><PickBox row={r}/><button type="button" className="psx-name" onClick={()=>setSelected(r.key)} onKeyDown={e=>{if(e.key==='Enter'&&pick?.key===r.key){e.preventDefault();openProfile(r)}}}><Photo row={r} size="s"/><b>{personName(p.name,p.nameTh)}</b></button></span></td>
       <td className="l"><span className="psx-team"><ClubCrest name={r.club}/><span className="psx-team-n"><TeamLink name={r.club}>{teamName(r.club)}</TeamLink></span></span></td>
       <td className="l psx-muted" title={leagueLine(r)}>{r.league}{r.group?' · '+(REGION_SHORT[r.group]?.[locale==='th'?1:0]??t(titleCase(r.group))):''}</td>
       <td><span className="tp-position" data-position={p.position}>{p.position}</span></td>
@@ -174,7 +184,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
      {pick.player.position==='GK'?<li><span>{t('Clean sheets')}</span><b>{pick.cleanSheets??'—'}</b></li>:<li><span>{t('Man of the match')}</span><b>{pick.motm??'—'}</b></li>}
      <li><span>{t('Last season')}</span><LastSeason key={pick.key} row={pick} season={season}/></li>
     </ul>
-    <button type="button" className="psx-open" onClick={()=>openProfile(pick)}>{t('Open full profile')}<ArrowRight size={14} aria-hidden/></button>
+    <div className="psx-actions"><PickButton row={pick}/><button type="button" className="psx-open" onClick={()=>openProfile(pick)}>{t('Open full profile')}<ArrowRight size={14} aria-hidden/></button></div>
     <p className="psx-note">{t('Table and card: league figures for {season}',{season})}{pick.club===club?' · '+t('Your club'):''}</p>
    </aside>:<aside className="psx-card psx-preview"><p className="psx-note">{t('No players match these filters.')}</p></aside>}
   </div>

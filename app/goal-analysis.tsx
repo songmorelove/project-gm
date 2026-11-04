@@ -11,6 +11,7 @@ import {FileText,Play,X} from 'lucide-react';
 import {goalVideosFor,type ClubGoalVideo,type GoalSituation} from '@/application/goal-videos';
 import {allMatches} from '@/application/football-store';
 import {GoalVideoLightbox,goalKey,SITUATION,FINAL,FLANK,ZONE,BODY} from './goal-videos';
+import {SetPieceGoals} from './set-piece-goals';
 import {useI18n,callName} from './i18n';
 import './goal-analysis.css';
 
@@ -24,7 +25,23 @@ function count<T extends string>(list:ClubGoalVideo[],read:(g:ClubGoalVideo)=>T|
  return {items:[...m.entries()].sort((a,b)=>b[1]-a[1]),unseen,get:(k:T)=>m.get(k)??0};
 }
 
+/** Goals has two views (5 Nov 2026): every goal, or set pieces only (application/set-piece-goals.ts). The choice is
+ *  kept while the page is open, so a clip's match report › Back returns to the same view. */
+let lastView:'all'|'set'='all';
 export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}){
+ const {t}=useI18n();
+ const [view,setViewState]=useState<'all'|'set'>(()=>lastView);
+ const setView=(v:'all'|'set')=>{lastView=v;setViewState(v);};
+ return <div className="ga ga-wrap">
+  <div className="ga-views" role="group" aria-label={t('Goals')}>
+   <button type="button" aria-pressed={view==='all'} onClick={()=>setView('all')}>{t('All goals')}</button>
+   <button type="button" aria-pressed={view==='set'} onClick={()=>setView('set')}>{t('Set pieces')}</button>
+  </div>
+  {view==='set'?<SetPieceGoals club={club} onReport={onReport}/>:<AllGoals club={club} onReport={onReport}/>}
+ </div>;
+}
+
+function AllGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}){
  const {t,locale,teamName,personName}=useI18n();
  const all=useMemo(()=>{const inSeason=new Set(allMatches().map(m=>`${m.date}|${m.home}|${m.away}`));
   return goalVideosFor(club).filter(g=>inSeason.has(`${g.match.date}|${g.match.home}|${g.match.away}`))},[club]);

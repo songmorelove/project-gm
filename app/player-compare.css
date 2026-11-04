@@ -1,0 +1,69 @@
+/* Player comparison (5 Nov 2026): picks in Player search, the compare bar, the side-by-side view. */
+.psx-namecell{display:flex;align-items:center;gap:4px;min-width:0}
+.pc-tick{display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;height:24px;cursor:pointer}
+.pc-tick input{width:15px;height:15px;margin:0;accent-color:#B5122F;cursor:pointer}
+.pc-tick input:disabled{cursor:not-allowed;opacity:.4}
+.pc-bar{display:flex;align-items:center;gap:8px;flex:none;margin:0 10px 6px;padding:6px 8px 6px 10px;border-radius:10px;background:#fdf2f4;border:1px solid #f3c6d0;color:#7f1026;font-size:12.5px;min-width:0}
+.pc-bar>b{white-space:nowrap}
+.pc-bar-list{display:flex;gap:4px;min-width:0;overflow:hidden;flex:1}
+.gm-product-shell .pc-bar .pc-bar-chip{display:inline-flex;align-items:center;gap:4px;min-height:24px!important;height:24px;padding:0 8px!important;border:1px solid #f3c6d0!important;border-radius:999px!important;background:#fff!important;color:#7f1026;font:inherit;font-size:12px!important;white-space:nowrap;cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.pc-bar small{white-space:nowrap;color:#9d4157}
+.gm-product-shell .pc-bar .pc-go{min-height:28px!important;height:28px;padding:0 12px!important;border:0!important;border-radius:8px!important;background:#B5122F!important;color:#fff!important;font:inherit;font-size:12.5px!important;font-weight:700;white-space:nowrap;cursor:pointer}
+.gm-product-shell .pc-bar .pc-bar-clear{min-height:28px!important;height:28px;padding:0 8px!important;border:0!important;background:none!important;color:#9d4157;font:inherit;font-size:12px!important;text-decoration:underline;cursor:pointer}
+.psx-actions{margin-top:auto;display:flex;gap:6px}
+.psx-actions .psx-open{flex:1;margin-top:0!important}
+.gm-product-shell .pc-pick{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:32px!important;padding:0 10px!important;border:1px solid #B5122F!important;border-radius:9px!important;background:#fff!important;color:#B5122F!important;font:inherit;font-size:12.5px!important;font-weight:700;white-space:nowrap;cursor:pointer}
+.gm-product-shell .pc-pick[aria-pressed=true]{background:#fdf2f4!important}
+.gm-product-shell .pc-pick:disabled{opacity:.45;cursor:not-allowed}
+.gm-product-shell a.pc-profile{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:4px 10px;border:1px solid #B5122F;border-radius:999px;color:#B5122F;font-size:12.5px;font-weight:700;text-decoration:none}
+.gm-product-shell a.pc-profile:hover{background:#fdf2f4}
+
+/* The comparison */
+.pc-wrap{padding:4px 0 24px}
+.pc{display:flex;flex-direction:column;gap:12px;max-width:1080px;margin:0 auto;--pc-label:190px}
+.pc-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gm-product-shell .pc-head h1{margin:0;font-size:22px;flex:1}
+.gm-product-shell .pc-copy{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--gm-line);border-radius:9px;background:var(--gm-surface,#fff);color:var(--gm-text);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pc-missing{margin:0;padding:8px 12px;border-radius:10px;background:#fff6e0;color:#7a4a00;font-size:13px}
+.pc-grid{display:flex;flex-direction:column;background:var(--gm-surface,#fff);border:1px solid var(--gm-line);border-radius:14px;overflow:hidden}
+.pc-row{display:grid;grid-template-columns:var(--pc-label) repeat(var(--pc-n),minmax(0,1fr));align-items:center;border-top:1px solid var(--gm-line)}
+.pc-row:first-child{border-top:0}
+.pc-label{display:flex;flex-direction:column;padding:9px 14px;font-size:13px;font-weight:600;color:var(--gm-muted)}
+.pc-label small{font-weight:400;font-size:11px;line-height:1.3}
+.pc-val{padding:9px 12px;text-align:center;font-size:17px;font-weight:700;color:var(--gm-text);font-variant-numeric:tabular-nums;border-left:1px solid var(--gm-line);align-self:stretch;display:flex;align-items:center;justify-content:center}
+.pc-val[data-best]{background:#e8f6ee;color:#1f6a46}
+.pc-val[data-best]::after{content:"★";margin-left:6px;font-size:12px;color:#2f8f5f}
+.pc-text{flex-direction:column;gap:2px;font-size:13.5px;font-weight:600}
+.pc-text small{font-size:11.5px;font-weight:400;color:var(--gm-muted)}
+.pc-people{align-items:stretch;background:var(--gm-raised,#f4f7fa)}
+.pc-person{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 10px 12px;text-align:center;border-left:1px solid var(--gm-line);min-width:0}
+.pc-num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#193047;color:#fff;font-weight:800;font-size:15px}
+.pc-person[data-position=GK] .pc-num{background:#256647}.pc-person[data-position=FW] .pc-num{background:#96334f}.pc-person[data-position=DF] .pc-num{background:#85621f}
+.gm-product-shell .pc-name{border:0;background:none;padding:0;font:inherit;font-size:15px;font-weight:700;color:var(--gm-text);cursor:pointer;text-decoration:underline;text-decoration-color:var(--gm-line);text-underline-offset:3px;overflow-wrap:anywhere}
+.pc-club{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--gm-muted);min-width:0}
+.pc-club .md-crest{width:20px!important;height:22px!important;font-size:8px}
+.pc-pos{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--gm-muted)}
+.gm-product-shell .pc-remove{position:absolute;top:6px;right:6px;display:grid;place-items:center;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;background:none;color:var(--gm-muted);cursor:pointer}
+.gm-product-shell .pc-remove:hover{background:#fdf2f4;color:#B5122F}
+.gm-product-shell .pc-add{display:none}
+.pc-note{margin:0;font-size:12px;color:var(--gm-muted)}
+/* Two players leave room for a third: an "add" slot. */
+.pc[data-n="2"] .pc-people{grid-template-columns:var(--pc-label) repeat(2,minmax(0,1fr)) 150px}
+.pc[data-n="2"] .pc-row:not(.pc-people){grid-template-columns:var(--pc-label) repeat(2,minmax(0,1fr)) 150px}
+.pc[data-n="2"] .pc-row:not(.pc-people)::after{content:"";align-self:stretch;border-left:1px dashed var(--gm-line)}
+.gm-product-shell .pc[data-n="2"] .pc-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-left:1px dashed var(--gm-line);background:none;color:#B5122F;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+@media (max-width:760px){
+ .pc{--pc-label:0px}
+ .pc-row,.pc[data-n] .pc-row:not(.pc-people),.pc[data-n="2"] .pc-people{grid-template-columns:repeat(var(--pc-n),minmax(0,1fr))!important}
+ .pc-row:not(.pc-people)::after{display:none}
+ .pc-label{grid-column:1/-1;padding:8px 12px 0;font-size:12.5px}
+ .pc-people>.pc-label{display:none}
+ .pc-val{border-left:0;font-size:16px;padding:6px 8px 9px}
+ .pc-val+.pc-val{border-left:1px solid var(--gm-line)}
+ .pc-person{padding:12px 6px 10px}.pc-person:first-of-type{border-left:0}
+ .gm-product-shell .pc[data-n] .pc-add{display:none}
+ .gm-product-shell .pc-head h1{font-size:19px;flex-basis:100%;order:3}
+}
+/* Phones: the picked names get their own line under the bar's actions. */
+.md-compact .pc-bar{flex-wrap:wrap;margin:0 8px 6px}
+.md-compact .pc-bar-list{order:5;flex-basis:100%;flex-wrap:wrap}
