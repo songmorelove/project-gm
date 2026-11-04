@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 export const metadata = { title: "Project GM", robots: { index: false, follow: false } };
 
 // Private demo sign-in. Plain HTML form (works without JavaScript and in in-app browsers), Thai + English.
-export default async function DemoAccess({ searchParams }: { searchParams: Promise<{ next?: string; error?: string }> }) {
+export default async function DemoAccess({ searchParams }: { searchParams: Promise<{ next?: string; error?: string; link?: string }> }) {
   const query = await searchParams;
   const next = safeNext(query.next);
   return <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "#EEF1F4", padding: 16, fontFamily: "'Anuphan','Segoe UI',system-ui,sans-serif", color: "#0F2239" }}>
@@ -14,6 +14,9 @@ export default async function DemoAccess({ searchParams }: { searchParams: Promi
         <h1 style={{ margin: "4px 0 0", fontSize: 22 }}>เดโมส่วนตัว · Private demo</h1>
       </div>
       <div style={{ padding: 22, display: "flex", flexDirection: "column", gap: 14 }}>
+        {/* Personal links (5 Nov 2026): a revoked or unknown /k/ link lands here with a friendly note. */}
+        {query.link === "invalid" && <p role="status" style={{ margin: 0, padding: "10px 12px", borderRadius: 10, background: "#FFF4E5", color: "#7A3E00", fontSize: 14, lineHeight: 1.55 }}>ลิงก์นี้ใช้ไม่ได้แล้ว ขอลิงก์ใหม่จากผู้ส่ง หรือใส่รหัสผ่านด้านล่าง<br />This link no longer works. Ask the sender for a new one, or enter the password below.</p>}
+        {query.link === "unavailable" && <p role="status" style={{ margin: 0, padding: "10px 12px", borderRadius: 10, background: "#FFF4E5", color: "#7A3E00", fontSize: 14, lineHeight: 1.55 }}>ลิงก์ส่วนตัวใช้ไม่ได้ชั่วคราว ใส่รหัสผ่านด้านล่างแทน<br />Personal links are not available right now. Enter the password below.</p>}
         <p style={{ margin: 0, fontSize: 14, color: "#5A6B80", lineHeight: 1.6 }}>ใส่รหัสผ่านเพื่อเปิดเดโม<br />Enter the password to open the demo.</p>
         <input type="hidden" name="next" value={next} />
         <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 600 }}>

@@ -13,6 +13,7 @@ import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminGateMode, adminToken, isAdminPath
  */
 const NO_INDEX = "noindex, nofollow, noarchive, noai, noimageai";
 const DETECTOR_PATH = "/tools/detect.html";
+const LINK_PATH = /^\/k\/[A-Za-z0-9_-]{1,64}$/;
 /** Owner, 4 Nov 2026: say on every response — pages and data files alike — that the work is reserved and may not be
  *  mined, copied or used to train AI (robots, TDM reservation protocol, a copyright header). Invisible to visitors. */
 const RESERVED: Record<string, string> = {
@@ -60,6 +61,8 @@ export async function proxy(request: NextRequest) {
   // The goal-replay pose detector (owner approved 25 Oct 2026): a static page with detector code only, no club or
   // player data, embedded as a frame in the YouTube watch page, where the demo cookie is not sent.
   if (path === DETECTOR_PATH) return withNoIndex(NextResponse.next());
+  // Personal links (application/personal-links.ts, 5 Nov 2026): /k/<token> signs in without the password.
+  if (LINK_PATH.test(path)) return withNoIndex(NextResponse.next());
   const cookie = request.cookies.get(DEMO_COOKIE)?.value ?? "";
   if (cookie && sameText(cookie, await demoToken(password))) return adminGate(request);
   if (path.startsWith("/api/")) return new NextResponse("Sign in required.", { status: 401, headers: RESERVED });

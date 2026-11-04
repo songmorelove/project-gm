@@ -1,6 +1,6 @@
 import { AdminUsageView } from "../../admin-usage";
 import { bangkokDay, summarizeUsage, type UsageSummary } from "@/application/usage";
-import { loadUsage, usageStore } from "@/application/usage-store.server";
+import { loadUsage, usageReady } from "@/application/usage-store.server";
 import { countsUsage } from "@/application/usage";
 
 export const dynamic = "force-dynamic";
@@ -15,7 +15,7 @@ async function read(range: number, now: number): Promise<{ summary: UsageSummary
 export default async function AdminUsagePage({ searchParams }: { searchParams: Promise<{ days?: string }> }) {
   const want = Number((await searchParams).days);
   const range = [1, 7, 14, 30, 90].includes(want) ? want : 14;
-  if (!usageStore()) return <AdminUsageView live={countsUsage(process.env)} connected={false} range={range} summary={null} error={null} />;
+  if (!usageReady()) return <AdminUsageView live={countsUsage(process.env)} connected={false} range={range} summary={null} error={null} />;
   const { summary, error } = await read(range, new Date().getTime());
   return <AdminUsageView live={countsUsage(process.env)} connected range={range} summary={summary} error={error} />;
 }

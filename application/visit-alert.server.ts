@@ -7,7 +7,7 @@
  * visitor in Back office › Usage, else "new visitor" / "returning visitor"), the first page, device, city and time.
  */
 import {describePage,type UsageEvent} from './usage';
-import {usageStore} from './usage-store.server';
+import {storePipeline} from './usage-store.server';
 
 const SECTION_TH:Record<string,string>={'Home':'หน้าหลัก','Squad':'ทีม','Line Up':'จัดตัวผู้เล่น','Tactical Board':'กระดานแทคติก','Opposition Report':'รายงานคู่แข่ง',
  'Match calendar':'ตารางแข่ง','Match results':'ผลการแข่งขัน','League & Stats':'ลีก & สถิติ','Player search':'ค้นหานักเตะ','Coaches':'โค้ช','Transfers':'ตลาดซื้อขาย',
@@ -19,11 +19,9 @@ export function alertTopic(env:Record<string,string|undefined>=process.env){
  return topic&&/^[A-Za-z0-9_-]{6,64}$/.test(topic)?{topic,server:(env.NTFY_SERVER?.trim()||'https://ntfy.sh').replace(/\/$/,'')}:null;
 }
 
+// The usage store (or, on a laptop, its in-memory stand-in); nothing when neither is there.
 async function redis(commands:(string|number)[][]):Promise<unknown[]>{
- const store=usageStore();if(!store)return [];
- const res=await fetch(`${store.url}/pipeline`,{method:'POST',headers:{authorization:`Bearer ${store.token}`,'content-type':'application/json'},body:JSON.stringify(commands),cache:'no-store',signal:AbortSignal.timeout(5000)});
- if(!res.ok)return [];
- return ((await res.json()) as {result?:unknown}[]).map(x=>x.result);
+ try{return await storePipeline(commands)}catch{return []}
 }
 
 /** The text of one push (pure, for tests). */

@@ -27,6 +27,14 @@ test('only the pose detector page is open without the cookie (owner approved 25 
  assert.equal(r.status,200);assert.match(r.headers.get('X-Robots-Tag'),/noindex/);
  for(const p of ['/tools/other.html','/tools/detect.html/x','/tools/','/data/public/x.json'])assert.equal((await proxy(req(p))).status,307);
 });
+test('a personal link /k/<token> opens without the password (5 Nov 2026), with the reserved-rights headers; nothing else under /k does',async()=>{
+ const proxy=load({DEMO_PASSWORD:'s3cret'});const r=await proxy(req('/k/AbC_-12345678901234567'));
+ assert.equal(r.status,200);assert.match(r.headers.get('X-Robots-Tag'),/noindex/);assert.equal(r.headers.get('tdm-reservation'),'1');assert.match(r.headers.get('X-Copyright'),/All rights reserved/);
+ for(const p of ['/k','/k/','/k/a/b','/k/a.json','/kx/abc','/api/k/abc'])assert.notEqual((await proxy(req(p))).status,200,p);
+ // The links API is back office: demo cookie alone is not enough once the admin password is set.
+ const both=load({DEMO_PASSWORD:'s3cret',ADMIN_PASSWORD:'adm1n'});
+ assert.equal((await both(req('/api/admin/links',await gate.demoToken('s3cret')))).status,401);
+});
 test('on the host a missing DEMO_PASSWORD closes the site; local development stays open',async()=>{
  assert.equal((await load({VERCEL:'1'})(req('/home'))).status,503);
  assert.equal((await load({})(req('/home'))).status,200);
