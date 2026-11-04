@@ -1,0 +1,155 @@
+"use client";
+/**
+ * Matchday mode ("โหมดวันแข่ง", 5 Nov 2026): one phone-first page for the viewed club's next match, without the top
+ * menu — kick-off countdown, venue, head coaches, our players at risk of a ban, the opponent in a few lines, both
+ * teams' last starting XI and formation, and the way into the full opposition report. Big type, one hand at 390px;
+ * a centred column on desktop. Opened from Home's next-match card and the calendar's match panel.
+ * Every line comes from the same official data and readings as the pages it summarises; unknown is "—".
+ */
+import {useEffect,useMemo,useState} from 'react';
+import {ThemeProvider} from 'next-themes';
+import {ArrowLeft,ArrowRight,MapPin,ShieldAlert,Shirt,UserX} from 'lucide-react';
+import {allMatches,competitionById,competitionKind,competitionShort,leagueOf,seasonData,seasonLoadState} from '@/application/football-store';
+import {archivedMatchReports} from '@/application/match-report';
+import {clubDiscipline} from '@/application/discipline';
+import {formationFor} from '@/application/formations';
+import {opponentPatterns,median} from '@/application/opponent-patterns';
+import {getTeamPlayers} from '@/application/team-players';
+import {goalVideosFor} from '@/application/goal-videos';
+import {currentSpell,coachDisplay} from '@/application/coaches';
+import {setPieceReport,setPieceLine,SET_PIECE_LABEL} from '@/application/set-piece-goals';
+import {nextMatchOf,kickoffAt,countdown,lastXI,xiRows,type LastXI} from '@/application/matchday-mode';
+import {LocaleProvider,LanguageSwitch,useI18n,callName,venueTr} from './i18n';
+import {PublicFootballProvider,usePublicFootballContext} from './public-football-context';
+import {FootballDataProvider} from './football-data';
+import {UsageTracker} from './usage-tracker';
+import {ClubCrest} from './club-crest';
+import {useCoaches} from './coaches-page';
+import {takeaways,standingOf,daysUntil,countdownLabel,headCoachOf} from './opposition-briefing';
+import '@fontsource/anuphan/400.css';
+import '@fontsource/anuphan/600.css';
+import '@fontsource/anuphan/700.css';
+import './matchday-mode.css';
+
+const bangkokDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+
+/** The page without the workspace menus: the same providers as the shell, then the matchday view. */
+export function MatchdayModePage(){
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><UsageTracker/><MatchdayMode/></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
+}
+
+function Countdown({kickoff,date}:{kickoff:number|null;date:string|null}){
+ const {t}=useI18n();
+ const [now,setNow]=useState<number|null>(null);
+ useEffect(()=>{setNow(Date.now());const id=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(id);},[]);
+ if(kickoff===null||now===null){const label=countdownLabel(daysUntil(date));return <p className="mdm-count mdm-count-days" role="timer">{label??'—'}</p>;}
+ const c=countdown(kickoff,now);
+ if(c.state!=='before')return <p className="mdm-count mdm-count-days" role="timer">{c.state==='started'?t('Kicked off'):t('Kick-off time has passed')}</p>;
+ const two=(n:number)=>String(n).padStart(2,'0');
+ return <p className="mdm-count" role="timer" aria-label={t('{d} days {h} hours {m} minutes to kick-off',{d:c.days,h:c.hours,m:c.minutes})}>
+  {c.days>0&&<span><b>{c.days}</b><small>{t('days')}</small></span>}
+  <span><b>{two(c.hours)}</b><small>{t('hours')}</small></span>
+  <span><b>{two(c.minutes)}</b><small>{t('min')}</small></span>
+  {c.days===0&&<span><b>{two(c.seconds)}</b><small>{t('sec')}</small></span>}
+ </p>;
+}
+
+type XIData={x:LastXI;formation:string|null;rows:LastXI['starters'][]}|null;
+/** One team's last starting XI in rows, the front line on top (attack is up), with the match it was from. */
+function XI({title,data}:{title:string;data:XIData}){
+ const {t,teamName,personName,locale}=useI18n();
+ const v=data;
+ return <div className="mdm-xi-team"><h3>{title}{v?.formation&&<b className="mdm-shape">{v.formation}</b>}</h3>
+  {v?<><p className="mdm-sub">{t('{date} vs {team}',{date:new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(v.x.date+'T12:00:00Z')),team:teamName(v.x.opponent)})} · {v.x.side==='home'?`${v.x.homeScore}–${v.x.awayScore}`:`${v.x.awayScore}–${v.x.homeScore}`}{!v.formation&&` · ${t('formation not read')}`}</p>
+   <ol className="mdm-rows">{[...v.rows].reverse().map((row,i)=><li key={i}>{row.map(p=><span key={p.number} className="mdm-player"><b>{p.number}</b>{callName(personName(p.name,p.nameTh))}{p.captain&&<i title={t('Captain')}>C</i>}</span>)}</li>)}</ol></>
+  :<p className="mdm-sub">—</p>}
+ </div>;
+}
+
+function MatchdayMode(){
+ const context=usePublicFootballContext();
+ const {t,teamName,personName,locale}=useI18n();
+ const coaches=useCoaches();
+ const club=context?.ready?context.selection.club?.name??null:null;
+ const season=context?.selection.season??'';
+ const href=(h:string)=>context?.href(h)??h;
+ const loaded=!!club&&seasonData().seasonLabel===season&&seasonLoadState()!=='pending';
+ const today=bangkokDay();
+ const next=useMemo(()=>loaded&&club?nextMatchOf(club,allMatches(),today):null,[loaded,club,today]);
+ const opponent=next&&club?(next.home===club?next.away:next.home):null;
+
+ const view=useMemo(()=>{
+  if(!next||!club||!opponent)return null;
+  const comp=competitionById(next.tournament)??leagueOf(club);
+  const discipline=comp?clubDiscipline(club,comp,competitionKind(comp),archivedMatchReports,season):null;
+  const xi=(team:string)=>{const x=lastXI(team,archivedMatchReports,season,next.date!);const f=x?formationFor({tournament:x.tournament,date:x.date,home:x.home,away:x.away},team):null;return x?{x,formation:f?.formation??null,rows:xiRows(x.starters,f?.lines)}:null};
+  const patterns=opponentPatterns(opponent,archivedMatchReports,season);
+  const sp=setPieceReport({club:opponent,finished:allMatches(),goals:goalVideosFor(opponent),reports:archivedMatchReports,season});
+  return {comp,discipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:median(patterns.firstSubMinutes),
+   tips:takeaways(opponent,season,getTeamPlayers(opponent)),sp,spFor:setPieceLine(sp.scored),spAgainst:setPieceLine(sp.conceded),
+   form:allMatches().filter(m=>(m.home===opponent||m.away===opponent)&&m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.date).sort((a,b)=>b.date!.localeCompare(a.date!)).slice(0,5).reverse()
+    .map(m=>{const f=m.home===opponent?m.homeScore!:m.awayScore!,a=m.home===opponent?m.awayScore!:m.homeScore!;return {key:m.providerMatchId,r:f>a?'W':f<a?'L':'D',label:`${teamName(m.home===opponent?m.away:m.home)} ${f}–${a}`}})};
+ },[next,club,opponent,season,teamName]);
+
+ const shell=(body:React.ReactNode)=><main className="mdm" lang={locale}>
+  <header className="mdm-top"><a className="mdm-back" href={href('/home')}><ArrowLeft size={18} aria-hidden/>{t('Home (section)')}</a><strong>{t('Matchday mode')}</strong><LanguageSwitch/></header>
+  {body}
+ </main>;
+ if(!context?.ready)return shell(<p className="mdm-note" role="status">{t('Loading…')}</p>);
+ if(!club)return shell(<p className="mdm-note">{t('Choose a club')}</p>);
+ if(!loaded)return shell(<p className="mdm-note" role="status">{t('Loading {season}…',{season})}</p>);
+ if(!next||!opponent||!view)return shell(<section className="mdm-card"><h2>{teamName(club)}</h2><p>{t('No match left in the official fixtures for this season.')}</p></section>);
+
+ const kick=/^\d{2}:\d{2}$/.test(next.kickoffAsDisplayed)?next.kickoffAsDisplayed:null;
+ const day=new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(next.date+'T12:00:00Z'));
+ const who=(p:{number:number;name:string;nameTh:string|null})=>`#${p.number} ${callName(personName(p.name,p.nameTh))}`;
+ const coachOf=(team:string)=>{const s=coaches.data?currentSpell(coaches.data.spells,team):null;return s?coachDisplay(s.coach):headCoachOf(team)?.name??null};
+ const oppHref=href(`/?opponent=${encodeURIComponent(opponent)}#opposition`);
+ const d=view.discipline,st=view.standing;
+ const team=(name:string)=><div className="mdm-team"><ClubCrest name={name}/><strong>{teamName(name)}</strong><small>{t('Head coach')}: {coachOf(name)??'—'}</small></div>;
+
+ // The opponent in a few lines, each from the opposition report's own data.
+ const facts:{key:string;title:React.ReactNode;body?:string}[]=[];
+ facts.push({key:'table',title:<>{st?.rank!=null?t('Rank {n}',{n:st.rank}):'—'}{st?.points!=null?` · ${st.points} ${t('Pts')}`:''}{view.form.length>0&&<span className="mdm-form" aria-label={view.form.map(f=>f.label).join(', ')}>{view.form.map(f=><i key={f.key} data-result={f.r} title={f.label}>{t(f.r)}</i>)}</span>}</>,body:st?.table??undefined});
+ for(const k of view.tips)facts.push({key:k.kind,title:k.title,body:k.body});
+ if(view.spFor||view.spAgainst)facts.push({key:'sp',title:[view.spFor?t('Set pieces: scored {n} of {t}',{n:view.spFor.n,t:view.spFor.of})+(view.spFor.top&&view.spFor.n?` (${t('most: {k}',{k:t(SET_PIECE_LABEL[view.spFor.top])})})`:''):null,view.spAgainst?t('conceded {n} of {t}',{n:view.spAgainst.n,t:view.spAgainst.of}):null].filter(Boolean).join(' · '),
+  body:t('Clips read: {n} of {m} matches',{n:view.sp.read,m:view.sp.matches})});
+ if(view.firstSub!==null)facts.push({key:'sub',title:t('Their first change usually comes around {m}′.',{m:view.firstSub})});
+
+ return shell(<>
+  <section className="mdm-hero" aria-label={t('Next match')}>
+   <p className="mdm-comp">{view.comp?t(competitionShort(view.comp)):''}{typeof next.round==='number'?` · ${t('Matchweek {n}',{n:next.round})}`:''}</p>
+   <div className="mdm-teams">{team(next.home)}<span className="mdm-vs">{t('vs')}</span>{team(next.away)}</div>
+   <Countdown kickoff={kickoffAt(next.date,next.kickoffAsDisplayed)} date={next.date}/>
+   <p className="mdm-when">{day} · {kick??t('Kick-off to be confirmed')}</p>
+   <p className="mdm-venue"><MapPin size={18} aria-hidden/><span>{venueTr(next.venue)??t('Venue to be confirmed')}<small>{next.home===club?t('We are at home'):t('We are away')}</small></span></p>
+  </section>
+
+  <section className="mdm-card mdm-risk" aria-label={t('Our players: suspensions')}>
+   <h2><ShieldAlert size={20} aria-hidden/>{t('Our players: suspensions')}</h2>
+   {d?<>
+    <p className="mdm-line" data-level="out"><UserX size={18} aria-hidden/><span><b>{t('Suspended')}</b>{d.suspended.length?d.suspended.map(p=>`${who(p)} (${p.reason==='red'?t('red card'):t('{n} yellows',{n:p.yellows})})`).join(', '):t('None')}</span></p>
+    {d.yellowRule?<p className="mdm-line" data-level="risk"><ShieldAlert size={18} aria-hidden/><span><b>{t('One card from a ban')}</b>{d.atRisk.length?d.atRisk.map(p=>`${who(p)} (${t('{n} yellows',{n:p.yellows})})`).join(', '):t('None')}</span></p>
+     :<p className="mdm-sub">{t('Sending-offs only · this competition’s yellow-card rule is not recorded')}</p>}
+    <p className="mdm-sub">{t('{comp} · counted from {n} official match reports',{comp:view.comp?t(competitionShort(view.comp)):'',n:d.reportsRead})}{d.rules.status!=='confirmed'&&d.yellowRule?` · ${t('card rule as reported, not yet confirmed')}`:''}</p>
+   </>:<p className="mdm-sub">—</p>}
+  </section>
+
+  <section className="mdm-card mdm-facts" aria-label={t('{team} in brief',{team:teamName(opponent)})}>
+   <h2>{t('{team} in brief',{team:teamName(opponent)})}</h2>
+   <ul>{facts.slice(0,6).map(f=><li key={f.key}><strong>{f.title}</strong>{f.body&&<small>{f.body}</small>}</li>)}</ul>
+  </section>
+
+  <section className="mdm-card mdm-xi" aria-label={t('Last starting XI')}>
+   <h2><Shirt size={20} aria-hidden/>{t('Last starting XI')}</h2>
+   <XI title={teamName(opponent)} data={view.theirs}/>
+   <XI title={teamName(club)} data={view.ours}/>
+   <p className="mdm-sub">{t('Official starting lists; formation read from the match highlight’s line-up graphic. Attack is up.')}</p>
+  </section>
+
+  <nav className="mdm-actions" aria-label={t('More')}>
+   <a className="mdm-primary" href={oppHref}>{t('Full opposition report')}<ArrowRight size={20} aria-hidden/></a>
+   <a href={href('/tactics')}>{t('Line Up')}</a>
+  </nav>
+ </>);
+}

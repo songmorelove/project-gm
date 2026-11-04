@@ -6,7 +6,7 @@
  * the next match. The page scrolls on short screens instead of squeezing cards (the old one-screen fit cut cards off).
  * Every block links to the screen that holds the detail.
  */
-import {ChevronRight,CalendarDays,CircleAlert,FileSearch,ShieldAlert,TriangleAlert,UserX} from 'lucide-react';
+import {ChevronRight,CalendarDays,CircleAlert,FileSearch,ShieldAlert,Smartphone,TriangleAlert,UserX} from 'lucide-react';
 import type {PipelineSummary} from '@/application/data-status.server';
 import {allMatches,competitionById,competitionShort,competitionKind,leagueOf,seasonData,seasonLoadState,squadOf,standingsGroups} from '@/application/football-store';
 import type {PublicMatch} from '@/application/public-dataset';
@@ -118,7 +118,7 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
   <header className="hm-head"><h1 id="hm-title">{t('What you need to know today')}</h1><span>{date(today,{weekday:'long',day:'numeric',month:'long'})}</span></header>
   <div className="hm-grid">
    <div className="hm-main">
-    {next&&opponent?<a className="hm-next" href={href('/#opposition')}>
+    {next&&opponent?<><a className="hm-next" href={href('/#opposition')}>
      <div className="hm-next-top"><span>{t('Next match')} · {compName(next.tournament)}</span>{countdownLabel(daysUntil(next.date))&&<b>{countdownLabel(daysUntil(next.date))}</b>}</div>
      <div className="hm-next-teams">
       <span className="hm-next-team"><ClubCrest name={next.home}/><strong>{teamName(next.home)}</strong><small>{rankText(next.home===club?ours:theirs)}</small></span>
@@ -131,7 +131,9 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
       <span className="hm-next-form">{t('{team} form',{team:teamName(opponent)})}<Form list={formOf(opponent)}/></span>
       <span className="hm-next-cta">{t('Open opposition report')}<ChevronRight size={15} aria-hidden/></span>
      </div>
-    </a>:<div className="hm-next hm-next-none"><div className="hm-next-top"><span>{t('Season {s}',{s:season})}</span></div>
+    </a>
+    {/* Matchday mode (5 Nov 2026): the same match on one phone page. */}
+    <a className="hm-matchday" href={href('/matchday')}><Smartphone size={16} aria-hidden/><span><strong>{t('Matchday mode')}</strong><small>{t('Countdown, venue, last XIs and card watch on one phone page')}</small></span><ChevronRight size={15} aria-hidden/></a></>:<div className="hm-next hm-next-none"><div className="hm-next-top"><span>{t('Season {s}',{s:season})}</span></div>
      <strong>{t('No match left in the official fixtures for this season.')}</strong>
      {ours.row&&<span>{t('Final position')}: {t('Rank {n}',{n:ours.row[0]??'—'})} · {ours.row[9]} {t('Pts')} · {ours.row[3]}-{ours.row[4]}-{ours.row[5]} {t('W-D-L')}</span>}</div>}
 
