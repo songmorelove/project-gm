@@ -64,7 +64,7 @@ export function activeProductModule(location:string):ProductModuleId {
  // One team page (4 Nov): its tabs live on two addresses; `via` keeps the menu on the section the team was opened from.
  if(u.hash==='#opposition'&&u.searchParams.get('via')==='competitions')return 'competitions';
  if(u.hash==='#competitions'&&u.searchParams.has('team')&&u.searchParams.get('via')==='opposition')return 'opposition';
- if(u.pathname==='/opponents'||u.hash==='#opposition')return 'opposition';
+ if(u.pathname==='/opponents'||u.pathname==='/brief'||u.hash==='#opposition')return 'opposition';
  if(u.hash==='#fixtures'||u.pathname==='/match-report')return 'fixtures';
  if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||u.hash==='#calendar')return 'schedule';
  if(u.hash==='#competitions')return 'competitions';

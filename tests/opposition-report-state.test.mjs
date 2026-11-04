@@ -103,6 +103,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('app-links'))return {TeamLink:'TeamLink',SheetPlayerLink:'SheetPlayerLink',CompetitionLink:'CompetitionLink',MatchLink:'MatchLink',PlayerLink:'PlayerLink',CoachLink:'CoachLink',CoachesLink:'CoachesLink',fixtureKeyOf:()=>null,sheetPlayer:()=>null};
     if(name.endsWith('nav-trail'))return {goBack:()=>{},useCanGoBack:()=>false,navigate:()=>{}};if(name.endsWith('coaches-page'))return {CoachesSideBySide:'CoachesSideBySide',ClubCoaches:'ClubCoaches',CoachLine:'CoachLine',CoachMoves:'CoachMoves'};if(name.endsWith('team-tabs'))return {TeamTabs:'TeamTabs',OppositionTabLink:'OppositionTabLink',TeamTabLink:'TeamTabLink'};if(name.endsWith('scroll-row'))return {ScrollRow:'ScrollRow'};
     if(name.endsWith('club-crest'))return {ClubCrest:'ClubCrest'};
+    if(name.endsWith('application/match-brief'))return {briefUrl:(_,club)=>'/brief?opponent='+encodeURIComponent(club)};
     if(name.endsWith('use-fixture-catalog'))return {useFixtureCatalog:()=>catalog};
     throw Error(name);
   },browser);
@@ -269,6 +270,13 @@ test('loading, read failure and confirmed empty fixture list have distinct neutr
     assert.equal(refresh.props.disabled,status==='loading');
     if(status==='error'){button(tree,'Try again').props.onClick();assert.equal(f.catalog.retries,1)}
   }
+});
+
+test('the sub-bar links to the one-page brief of the opponent shown (Match brief, 5 Nov)',()=>{
+  const url=route.oppositionUrl(baseUrl,{selectedOpponent:'Phrae United'}),tree=fixture({href:url.href}).render();
+  const link=byClass(tree,'or-brief-link');
+  assert.equal(link.tag,'a');assert.equal(link.props.href,'/brief?opponent=Phrae%20United');
+  assert.match(visibleText(link),/Send as image \/ PDF/);
 });
 
 test('no opponent results produces unknown goal totals and no fabricated latest lineup',()=>{

@@ -61,3 +61,7 @@
  .gm-product-shell .to-tabs button,.gm-product-shell .to-tabs a.to-tab-link{white-space:nowrap;flex:none}
  .gm-product-shell .to-tabs>.sq-glance{display:none!important}
 }
+/* Match brief (5 Nov 2026): the way into the one-page brief, beside Update in the Opposition report sub-bar. */
+.gm-product-shell .or-subbar .or-brief-link{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--or-line,#D6DDE5);background:#fff;color:inherit;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gm-product-shell .or-subbar .or-brief-link:hover{border-color:var(--gm-accent,#B5122F);color:var(--gm-accent,#B5122F)}
+.gm-product-shell .or-subbar .or-brief-link:focus-visible{outline:2px solid var(--gm-accent,#B5122F);outline-offset:2px}
