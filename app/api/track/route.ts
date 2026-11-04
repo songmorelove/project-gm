@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cleanEvent, countsUsage } from "@/application/usage";
 import { saveUsageEvents, usageStore } from "@/application/usage-store.server";
+import { alertNewVisits } from "@/application/visit-alert.server";
 
 export const dynamic = "force-dynamic";
 
@@ -20,5 +21,7 @@ export async function POST(request: Request) {
   const events = clean.map(e => ({ ...e, at: e.t + skew, city: city ? decodeURIComponent(city).slice(0, 60) : null, country: country?.slice(0, 4) ?? null }));
   if (!events.length) return new NextResponse(null, { status: 204 });
   try { await saveUsageEvents(events); } catch { return new NextResponse(null, { status: 503 }); }
+  // A push to the owner's phone for a new visit (only when NTFY_TOPIC is set on the host).
+  await alertNewVisits(events, new URL(request.url).origin);
   return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }
