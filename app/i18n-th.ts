@@ -1158,4 +1158,11 @@ export const th:Record<string,string>={
  'Official starting lists; formation read from the match highlight’s line-up graphic. Attack is up.':'รายชื่อตัวจริงจากใบส่งตัวทางการ แผนการเล่นอ่านจากกราฟิกรายชื่อในคลิปไฮไลต์ · เกมรุกขึ้นด้านบน',
  'Full opposition report':'รายงานคู่แข่งฉบับเต็ม',
  'From {n} of {m} matches (clips, else official match events). Missed or saved penalties are not recorded, so penalties won or given away can be more.':'ข้อมูล {n} จาก {m} นัด (จากคลิป หรือเหตุการณ์ในรายงานทางการ) · จุดโทษที่ยิงพลาดหรือถูกเซฟไม่มีบันทึก จุดโทษที่ได้หรือเสียจริงจึงอาจมากกว่านี้',
+ 'Compare':'เทียบ','Up to {n} players':'เทียบได้สูงสุด {n} คน','Compare {name}':'เทียบ {name}','In the comparison':'เลือกแล้ว','Compare players':'เทียบนักเตะ',
+ 'Remove {name}':'เอา {name} ออก','Tick one more player':'เลือกอีกอย่างน้อย 1 คน','Compare {n} players':'เทียบ {n} คน','Compare with other players':'เทียบกับนักเตะคนอื่น',
+ 'Goals per 90':'ประตูต่อ 90 นาที','From 90 league minutes up':'นับเมื่อเล่นในลีกตั้งแต่ 90 นาที',
+ 'Assists read from the official highlight clips where the league does not record them':'แอสซิสต์อ่านจากคลิปไฮไลต์ทางการ ในลีกที่ไม่มีบันทึกแอสซิสต์',
+ '{n} player(s) in this link are not in this season’s league squads.':'นักเตะ {n} คนในลิงก์นี้ไม่อยู่ในรายชื่อทีมลีกฤดูกาลนี้','Add a player':'เพิ่มนักเตะ','best':'ดีที่สุด',
+ 'Position history':'ประวัติตำแหน่ง','Official team sheets; roles from the match video’s line-up graphic':'ตำแหน่งจากใบส่งตัวทางการ · บทบาทจากกราฟิกรายชื่อในคลิปการแข่งขัน',
+ '{s} starts · {d} read from video':'ตัวจริง {s} นัด · อ่านจากคลิป {d} นัด','League figures for {season} · the best of each row is marked · unknown is “—”':'ตัวเลขในลีก {season} · ★ = ดีที่สุดของแถว · ไม่ทราบ = “—”',
 };
