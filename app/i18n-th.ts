@@ -1139,4 +1139,14 @@ export const th:Record<string,string>={
  'Copyright and use':'ลิขสิทธิ์และการใช้งาน',
  '© 2026 {maker}. All rights reserved. The design, code, analyses and the data read from match video (goals, formations, head coaches) are the maker’s own work; official league data belongs to Thai League.':'© 2026 {maker} · สงวนลิขสิทธิ์ งานออกแบบ โค้ด การวิเคราะห์ และข้อมูลที่อ่านจากคลิป (ประตู แผนการเล่น หัวหน้าผู้ฝึกสอน) เป็นผลงานของผู้จัดทำ ส่วนข้อมูลทางการเป็นของไทยลีก',
  'No copying, adapting, reproducing or rebuilding this site or its data — by hand, by bots or with AI — and no use of it to train or build other systems, without written permission.':'ห้ามคัดลอก ดัดแปลง ทำซ้ำ หรือสร้างเว็บหรือข้อมูลนี้ขึ้นใหม่ ไม่ว่าด้วยมือ บอท หรือ AI และห้ามนำไปฝึกหรือสร้างระบบอื่น โดยไม่ได้รับอนุญาตเป็นลายลักษณ์อักษร',
+ // Set pieces, matchday mode, compare (5 Nov 2026)
+ 'All goals':'ประตูทั้งหมด','Set pieces':'ลูกตั้งเตะ','Scored from set pieces':'ยิงได้จากลูกตั้งเตะ',
+ 'of {n} goals':'จาก {n} ประตู','The clip starts after the restart.':'คลิปเริ่มหลังจังหวะเริ่มเล่นใหม่','By type':'แยกตามประเภท',
+ 'Free kick · direct':'ฟรีคิกยิงตรง','Free kick · played in':'ฟรีคิกเปิดเข้าทำ','Set piece · restart not seen':'ลูกตั้งเตะ · ไม่เห็นว่าเริ่มจากอะไร',
+ 'not counting penalties':'ไม่นับจุดโทษ','Last action':'จังหวะสุดท้าย',
+ 'Clips read: {n} of {m} matches':'อ่านคลิปแล้ว {n} จาก {m} นัด','including {n} goalless (no clip needed)':'รวมนัด 0–0 {n} นัด (ไม่ต้องอ่านคลิป)',
+ 'Read from the official highlight clips; a match not read yet is unknown, not zero.':'อ่านจากคลิปไฮไลต์ทางการ นัดที่ยังไม่ได้อ่านถือว่ายังไม่ทราบ ไม่ใช่ศูนย์',
+ 'No clips read for this club yet':'ยังไม่ได้อ่านคลิปของทีมนี้','Set-piece goals stay unknown until the official highlight clips are read.':'ประตูจากลูกตั้งเตะยังไม่ทราบจนกว่าจะอ่านคลิปไฮไลต์ทางการ',
+ 'Penalty goals for':'ยิงจุดโทษเข้า','Penalty goals against':'เสียประตูจากจุดโทษ',
+ 'From {n} of {m} matches (clips, else official match events). Missed or saved penalties are not recorded, so penalties won or given away can be more.':'ข้อมูล {n} จาก {m} นัด (จากคลิป หรือเหตุการณ์ในรายงานทางการ) · จุดโทษที่ยิงพลาดหรือถูกเซฟไม่มีบันทึก จุดโทษที่ได้หรือเสียจริงจึงอาจมากกว่านี้',
 };
