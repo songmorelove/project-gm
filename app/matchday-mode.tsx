@@ -92,7 +92,7 @@ function MatchdayMode(){
  },[next,club,opponent,season,teamName]);
 
  const shell=(body:React.ReactNode)=><main className="mdm" lang={locale}>
-  <header className="mdm-top"><a className="mdm-back" href={href('/home')}><ArrowLeft size={18} aria-hidden/>{t('Home (section)')}</a><strong>{t('Matchday mode')}</strong><LanguageSwitch/></header>
+  <header className="mdm-top"><a className="mdm-back" href={href('/home')}><ArrowLeft size={18} aria-hidden/>{locale==='en'?t('Home'):t('Home (section)')}</a><strong>{t('Matchday mode')}</strong><LanguageSwitch/></header>
   {body}
  </main>;
  if(!context?.ready)return shell(<p className="mdm-note" role="status">{t('Loading…')}</p>);
