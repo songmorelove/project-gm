@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-06T10:48:23.415Z",
+ "generatedAt": "2026-11-06T21:48:41.355Z",
  "season": 33,
  "seasons": [
   33,
@@ -15,16 +15,16 @@
    "nameTh": "บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง 2026/27",
    "file": "thaileague-224.json",
    "lineupsFile": "thaileague-224-lineups.json",
-   "latestResultDate": "2026-11-02",
+   "latestResultDate": "2026-11-06",
    "matches": 240,
-   "finished": 54,
+   "finished": 55,
    "teams": 16,
    "players": 651,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "54 finished"
+     "detail": "55 finished"
     },
     {
      "name": "Standings games played = results listed",
@@ -60,7 +60,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "0403e6f2675779597d955545abb30efa60d5a40828a0366706367caf70a96091"
+     "sha256": "bd2bdc18906fd317c49f9de48bd1e5d3b7d0b14bcecb8b6665756f0728f0609a"
     },
     {
      "file": "teams.json",
@@ -68,15 +68,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "0bcb28cba11e1d094ead5bb96f05d949d93147cc3ea199a8393954ead719791d"
+     "sha256": "5d8dab61259a6d324b3dff943ed856f2f773973694cfa81126a8e762b8660825"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "9228a694fb6399a2afed20e10ba71c7b54624532a00a835ca335f6d1871d16e3"
+     "sha256": "4ae9b9abc2bed889c21e94bf12abedfc98f5f2429c25737e8d7bff17a9289174"
     },
     {
      "file": "players.json",
-     "sha256": "d3368700baf23aa153faf01b6219a985d3d1bdf59593cd10e26c483487504307"
+     "sha256": "7bf8f7381a54ad47815519c12560cca1f6e35e331238ebcab5b4b59bbffdcab7"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "ae109aaa276e7c408d392ac32b006037ac33d661183d8faa43ef249161cb9a84"
+     "sha256": "c42bced45d504ff9d9ef14f382a26efc92bcea31264bab66901490e75928833e"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "cad8b764e633cb84db2400cb013176592d8c5b1ca410c2079e4d29e5027d44ec"
+     "sha256": "23ef939ebfb8282bceb869fc4e4c6fd2b85fbbfd76ecb41bfcb5bdd426434d92"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "d4cd55ea09c47761920c74f88640ba9c828e2bd8de831cabd379cdd3b663751f"
+     "sha256": "2075bedbc742395fdb2dc1eaff977f8c11db6a4822b0f39bcf03da95fbffd7a5"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "bccdef4cc00f93a305bf0524665a1a4e5bdd7322248cc93c2ea941c1653c05bf"
+     "sha256": "a12163f5505a09d23de09cfc405524f35dda0ea37f42a34acde6a7934ce6dda2"
     }
    ]
   },
@@ -416,7 +416,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "8cf48a65e009ac95c4e54a4dda261bf4077da6e2fccda568d3b93ff9ea760640"
+     "sha256": "1dfc1af8073bf69af9654ecd5dad1e8568edadd77920f40e44204c991cdc2021"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "5703dc1fe21731dd9724b2db26279a4f1403bc9eaf6b212fa700293da1e18332"
+     "sha256": "891cbb376a45233f21e2b2aa6a17e2f0cc1590642d7a61c8e20281fa57ff77c2"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "eb1dda6e6680da371cba7fa0377a3f9170e5481cce288a6c5f5fd41159d5749d"
+     "sha256": "3c36e22f191cf1a83e6786f2908c37d0f0576257150d8bf38ade61cad5ec31eb"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "08f7b65b1c2eae6a4ffc678838c72d7320a593522066af93c0179d3be3e69b69"
+     "sha256": "6e500bc45dfa6426a76b4877a288b1e07b9e40954eb6d3e7d2d4d287248b4f14"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "f1e2a0a095335b96a12fd82d64511d8bb1119e466fd52d410760aa911594d868"
+     "sha256": "8c480f54a87f727532db80956af346043fe4cb3e82526d15ff70a2597a7dcb81"
     }
    ]
   }
