@@ -5238,136 +5238,6 @@
   "stage": 1208
  },
  {
-  "id": 7803,
-  "tournament_team_name": "พราม แบงค็อก",
-  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20221025-214221-a68339ad-e6ce-4e62-8511-476a1ae9f53f.png",
-  "tournament_team_name_en": "PRIME BANGKOK",
-  "stage_name": "CENTRAL",
-  "stage_name_en": "CENTRAL",
-  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-edf980ca-dc53-432c-a699-0ee3ca65113d.jpg",
-  "tournament_team_hide_score": false,
-  "last_match_result": [
-   {
-    "date": "2026-11-01",
-    "time": "15:30",
-    "result": "W",
-    "away_team": "สิงห์บุรี วอร์ริเออร์",
-    "away_team_en": "SINGBURI WARRIORS",
-    "away_team_id": 7164,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-7f1968d4-d777-48ae-8eca-db6d206ab2bc.jpg",
-    "away_goal_count": 1,
-    "home_goal_count": 6
-   },
-   {
-    "date": "2026-10-24",
-    "time": "15:30",
-    "result": "L",
-    "home_team": "มหาวิทยาลัยนอร์ทกรุงเทพ",
-    "home_team_en": "NORTH BANGKOK UNIVERSITY",
-    "home_team_id": 7159,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-4da0df59-4e2c-4d3f-af06-a4a0502f00cd.jpg",
-    "away_goal_count": 0,
-    "home_goal_count": 3
-   },
-   {
-    "date": "2026-10-17",
-    "time": "15:30",
-    "result": "W",
-    "away_team": "ฟูเทร่า ยูไนเต็ด",
-    "away_team_en": "FUTERA UNITED",
-    "away_team_id": 7166,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-efbf00eb-c065-4103-8cc5-7dd7663e96af.jpg",
-    "away_goal_count": 0,
-    "home_goal_count": 2
-   },
-   {
-    "date": "2026-10-10",
-    "time": "15:30",
-    "result": "L",
-    "home_team": "จามจุรี ยูไนเต็ด",
-    "home_team_en": "CHAMCHURI UNITED",
-    "home_team_id": 7158,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-8bb9052e-323d-4ad0-ae32-489a530d5da5.jpg",
-    "away_goal_count": 1,
-    "home_goal_count": 2
-   },
-   {
-    "date": "2026-10-03",
-    "time": "15:30",
-    "result": "W",
-    "away_team": "ลพบุรี โพม่า เอฟซี",
-    "away_team_en": "LOPBURI POMA FC",
-    "away_team_id": 7165,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260811-094903-69731a96-87cf-45fd-ae84-1bbc889b358f.png",
-    "away_goal_count": 0,
-    "home_goal_count": 2
-   },
-   {
-    "date": "2026-09-19",
-    "time": "15:30",
-    "result": "L",
-    "home_team": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
-    "home_team_en": "KASEMBUNDIT UNIVERSITY FC",
-    "home_team_id": 7162,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-e082d678-561d-4929-8de8-504039afc90c.jpg",
-    "away_goal_count": 0,
-    "home_goal_count": 2
-   }
-  ],
-  "next_match": {
-   "id": 38379,
-   "home_team": 7167,
-   "home_team_name": "บางกะปิ เอฟซี",
-   "home_team_name_en": "BANGKAPI FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-97b06964-ff1a-4bcd-b470-068d93b47773.jpg",
-   "away_team": 7163,
-   "away_team_name": "พราม แบงค็อก",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-edf980ca-dc53-432c-a699-0ee3ca65113d.jpg",
-   "away_team_name_en": "PRIME BANGKOK",
-   "start_date": "2026-11-08",
-   "start_time": "15:30:00"
-  },
-  "detail": {
-   "id": 7271,
-   "rank": 5,
-   "is_checked_qualification": false,
-   "is_checked_delegate": false,
-   "is_checked_playoff": false,
-   "organizer": 2,
-   "stage": 1208
-  },
-  "sequence": 0,
-  "current_rank": 5,
-  "previous_rank": null,
-  "match_play": 6,
-  "win": 3,
-  "draw": 0,
-  "lose": 3,
-  "goal_for": 11,
-  "goal_against": 8,
-  "goal_difference": 3,
-  "point": 9,
-  "is_checked": false,
-  "is_checked_delegate": false,
-  "is_checked_playoff": false,
-  "yellow_card": 8,
-  "red_card": 1,
-  "match_result": {},
-  "home_matches_results": {
-   "FUTERA UNITED": "2-0",
-   "LOPBURI POMA FC": "2-0",
-   "SINGBURI WARRIORS": "6-1"
-  },
-  "away_matches_results": {
-   "CHAMCHURI UNITED": "2-1",
-   "NORTH BANGKOK UNIVERSITY": "3-0",
-   "KASEMBUNDIT UNIVERSITY FC": "2-0"
-  },
-  "organizer": 2,
-  "tournament_team": 7163,
-  "stage": 1208
- },
- {
   "id": 7802,
   "tournament_team_name": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
   "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20240704-104632-7c7e3ae0-616d-4e01-a8dc-3f8ef1fc58ab.png",
@@ -5495,6 +5365,136 @@
   },
   "organizer": 2,
   "tournament_team": 7162,
+  "stage": 1208
+ },
+ {
+  "id": 7803,
+  "tournament_team_name": "พราม แบงค็อก",
+  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20221025-214221-a68339ad-e6ce-4e62-8511-476a1ae9f53f.png",
+  "tournament_team_name_en": "PRIME BANGKOK",
+  "stage_name": "CENTRAL",
+  "stage_name_en": "CENTRAL",
+  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-edf980ca-dc53-432c-a699-0ee3ca65113d.jpg",
+  "tournament_team_hide_score": false,
+  "last_match_result": [
+   {
+    "date": "2026-11-01",
+    "time": "15:30",
+    "result": "W",
+    "away_team": "สิงห์บุรี วอร์ริเออร์",
+    "away_team_en": "SINGBURI WARRIORS",
+    "away_team_id": 7164,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-7f1968d4-d777-48ae-8eca-db6d206ab2bc.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 6
+   },
+   {
+    "date": "2026-10-24",
+    "time": "15:30",
+    "result": "L",
+    "home_team": "มหาวิทยาลัยนอร์ทกรุงเทพ",
+    "home_team_en": "NORTH BANGKOK UNIVERSITY",
+    "home_team_id": 7159,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-4da0df59-4e2c-4d3f-af06-a4a0502f00cd.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 3
+   },
+   {
+    "date": "2026-10-17",
+    "time": "15:30",
+    "result": "W",
+    "away_team": "ฟูเทร่า ยูไนเต็ด",
+    "away_team_en": "FUTERA UNITED",
+    "away_team_id": 7166,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-efbf00eb-c065-4103-8cc5-7dd7663e96af.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 2
+   },
+   {
+    "date": "2026-10-10",
+    "time": "15:30",
+    "result": "L",
+    "home_team": "จามจุรี ยูไนเต็ด",
+    "home_team_en": "CHAMCHURI UNITED",
+    "home_team_id": 7158,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-8bb9052e-323d-4ad0-ae32-489a530d5da5.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 2
+   },
+   {
+    "date": "2026-10-03",
+    "time": "15:30",
+    "result": "W",
+    "away_team": "ลพบุรี โพม่า เอฟซี",
+    "away_team_en": "LOPBURI POMA FC",
+    "away_team_id": 7165,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260811-094903-69731a96-87cf-45fd-ae84-1bbc889b358f.png",
+    "away_goal_count": 0,
+    "home_goal_count": 2
+   },
+   {
+    "date": "2026-09-19",
+    "time": "15:30",
+    "result": "L",
+    "home_team": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
+    "home_team_en": "KASEMBUNDIT UNIVERSITY FC",
+    "home_team_id": 7162,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-e082d678-561d-4929-8de8-504039afc90c.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 2
+   }
+  ],
+  "next_match": {
+   "id": 38379,
+   "home_team": 7167,
+   "home_team_name": "บางกะปิ เอฟซี",
+   "home_team_name_en": "BANGKAPI FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-97b06964-ff1a-4bcd-b470-068d93b47773.jpg",
+   "away_team": 7163,
+   "away_team_name": "พราม แบงค็อก",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-edf980ca-dc53-432c-a699-0ee3ca65113d.jpg",
+   "away_team_name_en": "PRIME BANGKOK",
+   "start_date": "2026-11-08",
+   "start_time": "15:30:00"
+  },
+  "detail": {
+   "id": 7271,
+   "rank": 5,
+   "is_checked_qualification": false,
+   "is_checked_delegate": false,
+   "is_checked_playoff": false,
+   "organizer": 2,
+   "stage": 1208
+  },
+  "sequence": 0,
+  "current_rank": 5,
+  "previous_rank": null,
+  "match_play": 6,
+  "win": 3,
+  "draw": 0,
+  "lose": 3,
+  "goal_for": 11,
+  "goal_against": 8,
+  "goal_difference": 3,
+  "point": 9,
+  "is_checked": false,
+  "is_checked_delegate": false,
+  "is_checked_playoff": false,
+  "yellow_card": 8,
+  "red_card": 1,
+  "match_result": {},
+  "home_matches_results": {
+   "FUTERA UNITED": "2-0",
+   "LOPBURI POMA FC": "2-0",
+   "SINGBURI WARRIORS": "6-1"
+  },
+  "away_matches_results": {
+   "CHAMCHURI UNITED": "2-1",
+   "NORTH BANGKOK UNIVERSITY": "3-0",
+   "KASEMBUNDIT UNIVERSITY FC": "2-0"
+  },
+  "organizer": 2,
+  "tournament_team": 7163,
   "stage": 1208
  },
  {
