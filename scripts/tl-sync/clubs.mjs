@@ -17,7 +17,8 @@ export function clubIndex(datasets) {
   // Latest season first, so names are the most recent official spelling.
   for (const d of [...datasets].sort((a, b) => (b.season?.id ?? 0) - (a.season?.id ?? 0))) {
     const kind = d.competition?.kind;
-    if (!kind || kind === 'cup') continue;
+    // A club's level is its senior league; cups and the U-21 league don't set it.
+    if (!kind || kind === 'cup' || kind === 'U21') continue;
     const season = d.competition?.seasonLabel ?? d.season?.name;
     for (const t of d.teams ?? []) {
       if (t.clubId === null || t.clubId === undefined) continue;

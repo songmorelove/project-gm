@@ -102,7 +102,7 @@ export function buildPeople(datasets) {
     }
     index.set(key, person);
   }
-  const ORDER = { T1: 1, T2: 2, T3: 3, cup: 4 };
+  const ORDER = { T1: 1, T2: 2, T3: 3, cup: 4, U21: 5 };
   for (const person of index.values()) person.entries.sort((a, b) =>
     String(b.seasonLabel).localeCompare(String(a.seasonLabel)) || (ORDER[a.kind] ?? 9) - (ORDER[b.kind] ?? 9) || a.tournament - b.tournament);
   // Squad rows get the player's season for that club across every competition (league + cups).

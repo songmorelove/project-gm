@@ -44,7 +44,7 @@ function lastSeasonClubs(previousSeason) {
   for (const f of readdirSync(PUBLIC).filter(f => /^people-\d{2}\.json$/.test(f))) {
     for (const p of Object.values(JSON.parse(readFileSync(join(PUBLIC, f), 'utf8')))) {
       if (!p.personId) continue;
-      const teams = [...new Set(p.entries.filter(e => e.seasonLabel === previousSeason && e.kind !== 'cup').map(e => e.team))];
+      const teams = [...new Set(p.entries.filter(e => e.seasonLabel === previousSeason && e.kind !== 'cup' && e.kind !== 'U21').map(e => e.team))];
       const any = [...new Set(p.entries.filter(e => e.seasonLabel === previousSeason).map(e => e.team))];
       byId.set(p.personId, teams.length ? teams : any);
     }

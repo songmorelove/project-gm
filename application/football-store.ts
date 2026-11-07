@@ -11,7 +11,7 @@ import clubIndex from '../data/public/clubs.json';
 
 export type CompetitionKind = 'T1' | 'T2' | 'T3' | 'cup';
 export type IndexEntry = {
-  id: number; season: number; seasonLabel: string | null; kind: CompetitionKind; name: string | null; nameTh: string | null;
+  id: number; season: number; seasonLabel: string | null; kind: CompetitionKind | 'U21'; name: string | null; nameTh: string | null;
   file: string; lineupsFile: string | null; latestResultDate: string | null; matches: number; finished: number; teams: number; players: number;
 };
 export type SeasonData = { seasonLabel: string; competitions: PublicDataset[]; lineups: Record<string, unknown>[]; /** When the published data was built (index.json). */ generatedAt?: string | null };

@@ -50,10 +50,10 @@ test('sync stores verbatim API data with lineage and logs the run', async () => 
   globalThis.fetch = fetchStub;
   try {
     const record = await run(parseArgs([]), () => {}, root);
-    // Only the senior-men main competitions are picked by default (U-21 excluded).
+    // The senior-men main competitions and, since 7 Nov 2026, the U-21 Youngster League are picked by default.
     // Default is the latest two seasons that have a main competition (here 33 and 31).
     assert.deepEqual(record.seasons, [33, 31]);
-    assert.deepEqual(Object.keys(record.summary).sort(), ['199', '226']);
+    assert.deepEqual(Object.keys(record.summary).sort(), ['199', '226', '229']);
     const s = record.summary[226];
     assert.equal(s.matches, 3);
     assert.equal(s.finished, 2);

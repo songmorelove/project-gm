@@ -33,7 +33,8 @@ const fileName = c => `${c.clubId !== null ? `club-${c.clubId}` : `team-${sha256
 export async function run(log = console.log, root = ROOT, fetchImpl = fetch) {
   const pub = join(root, 'data', 'public');
   const index = JSON.parse(readFileSync(join(pub, 'index.json'), 'utf8'));
-  const datasets = [...index.datasets].sort((a, b) => b.season - a.season)
+  // Senior competitions first, so a club's crest is its senior one, not its U-21 team's.
+  const datasets = [...index.datasets].sort((a, b) => b.season - a.season || Number(a.kind === 'U21') - Number(b.kind === 'U21'))
     .map(d => JSON.parse(readFileSync(join(pub, d.file), 'utf8')));
   const out = join(root, 'public', 'assets', 'clubs', 'tl');
   mkdirSync(out, { recursive: true });

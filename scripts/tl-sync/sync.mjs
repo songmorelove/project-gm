@@ -22,8 +22,9 @@ import { fileURLToPath } from 'node:url';
 
 export const API = 'https://competition.tl.prod.c0d1um.io/thaileague/api/';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-// Senior men's competitions shown on thaileague.co.th (by English name, not by id).
-export const MAIN_COMPETITION = /\bLEAGUE (I|II|III)\b|FA CUP|MUANG ?THAI CUP|LEAGUE CUP|REVO CUP|^REVO THAI LEAGUE$|^MUANG THAI LEAGUE$|^THAI LEAGUE 3\b/i;
+// Senior men's competitions shown on thaileague.co.th (by English name, not by id), and the league's U-21 youth
+// league (owner, 7 Nov 2026: "จัดเลยครับผม U-21"), which the site keeps apart from the senior pages.
+export const MAIN_COMPETITION = /\bLEAGUE (I|II|III)\b|FA CUP|MUANG ?THAI CUP|LEAGUE CUP|REVO CUP|^REVO THAI LEAGUE$|^MUANG THAI LEAGUE$|^THAI LEAGUE 3\b|\bU-?21 YOUNGSTER LEAGUE\b/i;
 
 const sha256 = data => createHash('sha256').update(data).digest('hex');
 const sleep = ms => new Promise(r => setTimeout(r, ms));

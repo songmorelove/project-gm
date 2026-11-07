@@ -57,6 +57,8 @@ export function coachIndex(datasets,{lineups,formations,people=[]}){
   const hit=list.filter(p=>[...words(p.name)].some(x=>w.has(x)));return hit.length===1?hit[0]:null;};
  const under=new Map();
  for(const d of [...datasets].sort((a,b)=>a.id-b.id)){
+  // Senior head coaches only: the U-21 league's coaches are not in the coach pages (7 Nov 2026).
+  if(d.kind==='U21')continue;
   const file=lineups(d);if(!file)continue;
   competitions.push({tournament:d.id,season:d.seasonLabel,kind:d.kind});
   const shapes=new Map((formations(d)?.matches??[]).map(m=>[String(m.providerMatchId),m]));
