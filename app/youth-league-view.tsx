@@ -108,8 +108,9 @@ function YouthResults({league}:{league:PublicDataset}){
  const rounds=useMemo(()=>{const first=new Map<string,string>();for(const m of shown){const k=String(m.round);const d=m.date??'9999';if(!first.has(k)||d<first.get(k)!)first.set(k,d);}
   return [...first.entries()].sort((a,b)=>a[1].localeCompare(b[1])).map(([k])=>k);},[shown]);
  const t=today();
- // Opens on the matchweek of the latest result (a rearranged game can be the latest).
- const latest=shown.filter(m=>m.homeScore!==null&&m.date&&m.date<=t).sort((x,y)=>(y.date??'').localeCompare(x.date??''))[0];
+ // Opens on the matchweek of the latest result, a regular matchweek first (a lone rearranged game makes a thin page).
+ const results=shown.filter(m=>m.homeScore!==null&&m.date&&m.date<=t).sort((x,y)=>(y.date??'').localeCompare(x.date??''));
+ const latest=results.find(m=>typeof m.round==='number')??results[0];
  const lastPlayed=latest?String(latest.round):undefined;
  const [pick,setPick]=useState<string|null>(null);
  const current=pick&&rounds.includes(pick)?pick:lastPlayed??rounds[0]??'';
