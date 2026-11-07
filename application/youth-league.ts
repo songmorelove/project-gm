@@ -94,3 +94,47 @@ export function youthPoints(m:Pick<PublicMatch,'homeScore'|'awayScore'|'homePena
  if(m.homePenalties===null||m.awayPenalties===null||m.homePenalties===undefined||m.awayPenalties===undefined||m.homePenalties===m.awayPenalties)return null;
  return m.homePenalties>m.awayPenalties?[2,1]:[1,2];
 }
+
+const lineupsLoaded=new Map<string,Promise<Record<string,unknown>|null>>();
+/** The season's U-21 match reports (official team sheets and events), keyed by match id; null when not published. */
+export function loadYouthLineups(seasonLabel:string):Promise<Record<string,unknown>|null>{
+ let p=lineupsLoaded.get(seasonLabel);
+ if(!p){
+  p=fetchJson<{datasets:YouthIndexEntry[]}>('index.json').then(async index=>{
+   const entry=index.datasets.find(d=>d.kind==='U21'&&d.seasonLabel===seasonLabel);
+   return entry?.lineupsFile?fetchJson<Record<string,unknown>>(entry.lineupsFile):null;
+  });
+  lineupsLoaded.set(seasonLabel,p);
+  p.catch(()=>lineupsLoaded.delete(seasonLabel));
+ }
+ return p;
+}
+
+type ReportPlayer={number:number;name:string};
+type ReportEvent={type:string;side:'home'|'away';player:number;minute:number|string};
+type Report={home:string;away:string;lineups?:{home:ReportPlayer[];away:ReportPlayer[]};events?:ReportEvent[];eventsAvailable?:boolean};
+export type YouthGoal={side:'home'|'away';minute:string;type:'goal'|'penalty_goal'|'own_goal';name:string;player:PublicPlayer|null};
+const minuteOrder=(m:number|string)=>{const [a,b]=String(m).split('+');return Number(a)+Number(b??0)/100;};
+/**
+ * The goals of one U-21 match from its official report, in order, with the scorer as the squad player when the shirt
+ * number matches the club's U-21 squad (so the name can open the profile). An own goal is shown on the side it
+ * counted for. Null when the report has no events.
+ */
+export function youthGoals(d:PublicDataset,report:unknown):YouthGoal[]|null{
+ const r=report as Report|null;
+ if(!r||r.eventsAvailable===false||!Array.isArray(r.events))return null;
+ const squadOf=(team:string)=>{const t=d.teams.find(x=>x.name===team);return t?d.squads[String(t.id)]??[]:[]};
+ return r.events.filter(e=>e.type==='goal'||e.type==='penalty_goal'||e.type==='own_goal')
+  .sort((a,b)=>minuteOrder(a.minute)-minuteOrder(b.minute))
+  .map(e=>{
+   const team=e.side==='home'?r.home:r.away;
+   const sheet=r.lineups?.[e.side]?.find(p=>p.number===e.player);
+   const player=squadOf(team).find(p=>p.shirtNumber===e.player&&(!sheet||sameName(p.name,sheet.name)))??null;
+   const credited=e.type==='own_goal'?(e.side==='home'?'away':'home'):e.side;
+   return {side:credited,minute:String(e.minute),type:e.type as YouthGoal['type'],name:player?.name??titleCase(sheet?.name??`#${e.player}`),player};
+  });
+}
+const words=(s:string)=>s.toUpperCase().replace(/[^A-Z฀-๿ ]/g,' ').split(/\s+/).filter(Boolean);
+/** Squad name and team-sheet name agree when they share a word (sheets print capitals, sometimes one name only). */
+const sameName=(a:string,b:string)=>{const x=new Set(words(a));return words(b).some(w=>x.has(w));};
+const titleCase=(s:string)=>s.toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase());

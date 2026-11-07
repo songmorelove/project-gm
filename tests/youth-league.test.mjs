@@ -80,3 +80,18 @@ test('a profile lists this season\'s U-21 games apart from the senior total', ()
  }
  assert.ok(youth&&checked>=10,`${checked} checked`);
 });
+
+test('a U-21 match\'s scorers come from its official report and add up to the score', ()=>{
+ const reports=read(u21.lineupsFile);
+ let checked=0,linked=0,goals=0;
+ for(const m of league.matches.filter(x=>x.homeScore!==null)){
+  const r=reports[String(m.providerMatchId)];if(!r||r.eventsAvailable===false)continue;
+  const list=Y.youthGoals(league,r);
+  assert.equal(list.filter(g=>g.side==='home').length,m.homeScore,`${m.home} v ${m.away}`);
+  assert.equal(list.filter(g=>g.side==='away').length,m.awayScore,`${m.home} v ${m.away}`);
+  for(const g of list){goals++;if(g.player){linked++;const team=league.teams.find(t=>t.id===g.player.teamId);assert.ok(team,'scorer is in a U-21 squad');}}
+  checked++;
+ }
+ assert.ok(checked>=30,`${checked} matches checked`);
+ assert.ok(linked/goals>0.8,`${linked} of ${goals} scorers matched to a squad player`);
+});

@@ -5,17 +5,19 @@
  * Loaded on its own (application/youth-league.ts), never mixed into the senior pages. Official data only; an unknown
  * figure is "—".
  */
-import {useEffect,useMemo,useState} from 'react';
-import {ChevronLeft,ChevronRight} from 'lucide-react';
-import type {PublicDataset} from '@/application/public-dataset';
+import {useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {ArrowLeft,ChevronLeft,ChevronRight} from 'lucide-react';
+import type {PublicDataset,PublicPlayer} from '@/application/public-dataset';
 import {competitionShort} from '@/application/football-store';
-import {loadYouthLeague,youthGroups,youthCrossTable,youthMatches,youngsters,type YoungsterRow} from '@/application/youth-league';
+import {loadYouthLeague,loadYouthLineups,youthGoals,youthGroups,youthCrossTable,youthMatches,youngsters,type YoungsterRow} from '@/application/youth-league';
 import type {StandingsRow} from '@/application/public-dataset';
 import {competitionTotals,playerLeaders} from '@/application/competition-stats';
 import {ageOn,toTeamPlayer} from '@/application/team-players';
 import {ClubCrest as Crest} from './club-crest';
 import {tr,teamTr,personTr,useI18n} from './i18n';
 import {roundText} from './round-label';
+import {OpponentPlayerProfile} from './opponent-player-profile';
+import './team-players.css';
 import './league-stats.css';
 import './youth-league.css';
 
@@ -23,6 +25,10 @@ type Tab='table'|'results'|'players';
 const urlParam=(k:string)=>typeof window==='undefined'?null:new URLSearchParams(window.location?.search??'').get(k);
 const show=(v:number|null|undefined)=>v===null||v===undefined?'—':String(v);
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+/** A U-21 player's address in the page (?u21Player=), unique per club: "<team id>~<row key>". */
+const playerKey=(p:PublicPlayer)=>`${p.teamId}~${toTeamPlayer(p).rowKey}`;
+/** Opens a U-21 player's profile; `list` = the players the profile can step through (the list it was opened from). */
+type OpenPlayer=(p:PublicPlayer,list?:PublicPlayer[])=>void;
 
 export function YouthLeagueView({season,competitions,onCompetition,onTeam}:{season:string;
  /** The senior competitions, for the competition chips. */ competitions:PublicDataset[];onCompetition:(id:number)=>void;
@@ -37,6 +43,30 @@ export function YouthLeagueView({season,competitions,onCompetition,onTeam}:{seas
  const choose=(t:Tab)=>{setTab(t);const u=new URL(location.href);if(t==='table')u.searchParams.delete('stats');else u.searchParams.set('stats',t);history.replaceState(history.state,'',u);};
  const label=(d:PublicDataset)=>tr(competitionShort(d)).replace(/\s*\d{4}\/\d{2,4}$/,'');
  const league=state.league;
+ // Player profile (owner, 8 Nov 2026: "สามารถกดและไปโผล่โปรไฟล์นักเตะได้"): opened from any name on this page, in the
+ // same frame as Player search's profile; the address keeps it, so Back closes it.
+ const [open,setOpen]=useState<string|null>(()=>urlParam('u21Player'));
+ const [stepList,setStepList]=useState<string[]>([]);
+ const openedHere=useRef(false);
+ const title=useRef<HTMLHeadingElement|null>(null);
+ useEffect(()=>{const read=()=>setOpen(new URLSearchParams(location.search).get('u21Player'));addEventListener('popstate',read);return()=>removeEventListener('popstate',read);},[]);
+ useEffect(()=>{if(open)title.current?.focus();},[open]);
+ const openPlayer:OpenPlayer=(p,list)=>{const k=playerKey(p);const u=new URL(location.href);u.searchParams.set('u21Player',k);history.pushState(history.state,'',u);openedHere.current=true;setStepList((list??[p]).map(playerKey));setOpen(k);scrollTo({top:0});};
+ const closePlayer=()=>{if(openedHere.current){openedHere.current=false;history.back();return}const u=new URL(location.href);u.searchParams.delete('u21Player');history.replaceState(history.state,'',u);setOpen(null);};
+ const stepPlayer=(k:string)=>{const u=new URL(location.href);u.searchParams.set('u21Player',k);history.replaceState(history.state,'',u);setOpen(k);};
+ if(open&&league){
+  const all=league.teams.flatMap(t=>(league.squads[String(t.id)]??[]).map(p=>({p,team:t.name})));
+  const hit=all.find(x=>playerKey(x.p)===open)??null;
+  const i=stepList.indexOf(open),prev=i>0?stepList[i-1]:null,next=i>=0&&i<stepList.length-1?stepList[i+1]:null;
+  return <div className="gm-public-squad psx-profile-wrap yl-profile"><article className="to-panel tp-profile-shell" aria-label={tr('Player profile')}>
+   <div className="tp-profile-bar"><button className="to-back" onClick={closePlayer}><ArrowLeft size={16}/>{tr('Back to the U-21 league')}</button>
+    {hit&&<span className="tp-crumb">{tr('U-21 League')} › {teamTr(hit.team)} › {personTr(hit.p.name,hit.p.nameTh)}</span>}
+    {i>=0&&stepList.length>1&&<nav className="tp-step" aria-label={tr('Players')}><button type="button" disabled={!prev} onClick={()=>prev&&stepPlayer(prev)}><ChevronLeft size={16} aria-hidden/>{tr('Previous player')}</button>
+     <span>{i+1} / {stepList.length}</span><button type="button" disabled={!next} onClick={()=>next&&stepPlayer(next)}>{tr('Next player')}<ChevronRight size={16} aria-hidden/></button></nav>}
+   </div>
+   {hit?<OpponentPlayerProfile key={open} player={toTeamPlayer(hit.p)} club={hit.team} titleRef={title} youth/>:<h2 ref={title} tabIndex={-1}>{tr('Player unavailable')}</h2>}
+  </article></div>;
+ }
  return <section className="ls yl" data-tab={tab} aria-label={tr('League & Stats')}>
   <header className="ls-head">
    <h1>{tr('League & Stats')}</h1>
@@ -51,9 +81,13 @@ export function YouthLeagueView({season,competitions,onCompetition,onTeam}:{seas
   :!league?<p className="md-empty-inline">{tr('No U-21 league in the official data for {season}.',{season})}</p>
   :<>
    <p className="yl-format"><b>{locale==='th'?(league.competition?.nameTh??league.competition?.name):league.competition?.name}</b> {tr('Two groups of eight. Each club plays its own group home and away and the other group once (22 matches). A draw goes to penalties: the winner gets 2 points, the loser 1. Then the clubs placed the same in each group meet; 1st v 1st plays for the title.')}</p>
-   {tab==='table'?<YouthTable league={league} season={season} onTeam={onTeam}/>:tab==='results'?<YouthResults league={league}/>:<YouthPlayers league={league} senior={competitions} onTeam={onTeam}/>}
+   {tab==='table'?<YouthTable league={league} season={season} onTeam={onTeam} onPlayer={openPlayer}/>:tab==='results'?<YouthResults league={league} season={season} onPlayer={openPlayer}/>:<YouthPlayers league={league} senior={competitions} onTeam={onTeam} onPlayer={openPlayer}/>}
   </>}
  </section>;
+}
+
+function PlayerName({p,onPlayer,list,children}:{p:PublicPlayer;onPlayer:OpenPlayer;list?:PublicPlayer[];children?:ReactNode}){
+ return <button type="button" className="yl-player" onClick={()=>onPlayer(p,list)} title={tr('Open the player profile')}>{children??personTr(p.name,p.nameTh)}</button>;
 }
 
 function Club({name,onTeam}:{name:string;onTeam?:(name:string)=>void}){
@@ -68,7 +102,7 @@ function Standings({rows,onTeam}:{rows:StandingsRow[];onTeam:(name:string)=>void
    <td><span className="ls-form">{(r[10]||'').split('').map((c,i)=><i key={i} data-result={c}>{tr(c)}</i>)}</span></td></tr>)}</tbody></table>;
 }
 
-function YouthTable({league,season,onTeam}:{league:PublicDataset;season:string;onTeam:(name:string)=>void}){
+function YouthTable({league,season,onTeam,onPlayer}:{league:PublicDataset;season:string;onTeam:(name:string)=>void;onPlayer:OpenPlayer}){
  const groups=useMemo(()=>youthGroups(league),[league]);
  const cross=useMemo(()=>youthCrossTable(league),[league]);
  const [view,setView]=useState<'groups'|'cross'>('groups');
@@ -92,16 +126,19 @@ function YouthTable({league,season,onTeam}:{league:PublicDataset;season:string;o
     <div className="ls-scroll"><Standings rows={g.rows} onTeam={onTeam}/></div>
    </article>)}
    <article className="ls-card yl-scorers"><header><h2>{tr('Top scorers')}</h2><span>{tr('goals')}</span></header>
-    <ol className="yl-list">{leaders.goals.map(l=><li key={toTeamPlayer(l.player).rowKey}><span><b>{personTr(l.player.name,l.player.nameTh)}</b><small>{teamTr(l.team)}{l.detail.minutes?` · ${l.detail.minutes}′`:''}</small></span><strong>{l.value}</strong></li>)}
+    <ol className="yl-list">{leaders.goals.map(l=><li key={toTeamPlayer(l.player).rowKey}><span><b><PlayerName p={l.player} onPlayer={onPlayer} list={leaders.goals.map(x=>x.player)}/></b><small>{teamTr(l.team)}{l.detail.minutes?` · ${l.detail.minutes}′`:''}</small></span><strong>{l.value}</strong></li>)}
      {!leaders.goals.length&&<li className="md-empty-inline">{tr('No goals recorded yet.')}</li>}</ol>
    </article>
   </div>
  </>;
 }
 
-function YouthResults({league}:{league:PublicDataset}){
+function YouthResults({league,season,onPlayer}:{league:PublicDataset;season:string;onPlayer:OpenPlayer}){
  const {locale}=useI18n();
  const all=useMemo(()=>youthMatches(league),[league]);
+ // Scorers come from the official match reports (loaded with this tab; 8 Nov 2026).
+ const [reports,setReports]=useState<Record<string,unknown>|null>(null);
+ useEffect(()=>{let live=true;loadYouthLineups(season).then(r=>{if(live)setReports(r)},()=>{});return()=>{live=false};},[season]);
  const [group,setGroup]=useState<'all'|'GROUP A'|'GROUP B'|'cross'>('all');
  const shown=all.filter(m=>group==='all'||(group==='cross'?m.group===null:m.group===group));
  // Matchweeks as the official data numbers them (a rearranged game keeps its own label), in date order.
@@ -130,18 +167,29 @@ function YouthResults({league}:{league:PublicDataset}){
    return <li key={m.providerMatchId}>
     <span className="yl-tag">{m.date?dateLabel(m.date):'—'}{m.kickoffAsDisplayed?` · ${m.kickoffAsDisplayed}`:''}<br/>{m.group===null?tr('Cross-group'):tr(m.group==='GROUP A'?'Group A':'Group B')}</span>
     <span className="yl-side yl-home"><span>{teamTr(m.home)}</span><Crest name={m.home}/></span>
-    <strong className="yl-score">{done?`${m.homeScore}–${m.awayScore}`:tr('vs')}{pens?<small>{tr('pens {h}–{a}',{h:m.homePenalties!,a:m.awayPenalties!})}</small>:null}</strong>
+    <strong className="yl-score" data-pending={!done&&!!m.date&&m.date<t||undefined}>{done?`${m.homeScore}–${m.awayScore}`:m.date&&m.date<t?tr('No result yet'):tr('vs')}{pens?<small>{tr('pens {h}–{a}',{h:m.homePenalties!,a:m.awayPenalties!})}</small>:null}</strong>
     <span className="yl-side"><Crest name={m.away}/><span>{teamTr(m.away)}</span></span>
     <small className="yl-venue">{locale==='th'?m.venueTh??m.venue??'':m.venue??''}</small>
+    {done&&reports&&<Scorers league={league} report={reports[String(m.providerMatchId)]} onPlayer={onPlayer}/>}
    </li>})}
    {!games.length&&<li className="md-empty-inline">{tr('No matches.')}</li>}</ul></div>
  </article>;
 }
 
+/** A match's goals under its score, home side on the left; a name opens the profile. */
+function Scorers({league,report,onPlayer}:{league:PublicDataset;report:unknown;onPlayer:OpenPlayer}){
+ const goals=youthGoals(league,report);
+ if(!goals?.length)return null;
+ const side=(s:'home'|'away')=>goals.filter(g=>g.side===s).map((g,i)=><span key={i}>{g.player?<PlayerName p={g.player} onPlayer={onPlayer}/>:g.name}<small> {g.minute}′{g.type==='penalty_goal'?` ${tr('(pen)')}`:g.type==='own_goal'?` ${tr('(og)')}`:''}</small></span>);
+ return <div className="yl-scorers-line"><p className="yl-home">{side('home')}</p><i aria-hidden>⚽</i><p>{side('away')}</p></div>;
+}
+
 type SortKey='minutes'|'goals'|'apps'|'age';
-function YouthPlayers({league,senior,onTeam}:{league:PublicDataset;senior:PublicDataset[];onTeam:(name:string)=>void}){
+type SeniorFilter='all'|'played'|'not';
+function YouthPlayers({league,senior,onTeam,onPlayer}:{league:PublicDataset;senior:PublicDataset[];onTeam:(name:string)=>void;onPlayer:OpenPlayer}){
  const rows=useMemo(()=>youngsters(league,senior,d=>competitionShort(d)),[league,senior]);
- const [onlySenior,setOnlySenior]=useState(false);
+ // Senior football: all / has played / not yet — "not yet" with U-21 minutes is the list of who might be ready next.
+ const [seniorFilter,setSeniorFilter]=useState<SeniorFilter>('all');
  // Clubs also field over-age players in this league (7 Nov 2026: 72 of 436 who played were 22 or older).
  const [young,setYoung]=useState(true);
  // Most U-21 players are on a senior registration list; what a coach wants is who has actually played senior football.
@@ -152,15 +200,18 @@ function YouthPlayers({league,senior,onTeam}:{league:PublicDataset;senior:Public
  const q=query.trim().toLocaleLowerCase();
  const val=(r:YoungsterRow,k:SortKey)=>k==='age'?ageOn(r.player.dateOfBirth??null,t):k==='apps'?r.player.stats.appearances??null:k==='goals'?r.player.stats.goals??null:r.player.stats.minutes??null;
  const isYoung=(r:YoungsterRow)=>{const a=ageOn(r.player.dateOfBirth??null,t);return a!==null&&a<=21};
- const shown=rows.filter(r=>(!young||isYoung(r))&&(!onlySenior||played(r).length>0)&&(!q||[r.player.name,r.player.nameTh??'',r.team,teamTr(r.team)].some(s=>s.toLocaleLowerCase().includes(q))))
+ const bySenior=(r:YoungsterRow)=>seniorFilter==='all'||(seniorFilter==='played'?played(r).length>0:played(r).length===0);
+ const shown=rows.filter(r=>(!young||isYoung(r))&&bySenior(r)&&(!q||[r.player.name,r.player.nameTh??'',r.team,teamTr(r.team)].some(s=>s.toLocaleLowerCase().includes(q))))
   .sort((a,b)=>{const x=val(a,sort),y=val(b,sort);if(x===null)return 1;if(y===null)return -1;return sort==='age'?x-y:y-x;});
- const withSenior=rows.filter(r=>(!young||isYoung(r))&&played(r).length).length;
+ const base=rows.filter(r=>!young||isYoung(r));
+ const counts={all:base.length,played:base.filter(r=>played(r).length>0).length,not:base.filter(r=>played(r).length===0).length};
  const youngCount=rows.filter(isYoung).length;
  const openSenior=(r:YoungsterRow)=>{const s=r.senior[0];if(!s)return;onTeam(s.team);};
  return <article className="ls-card yl-players">
   <header><h2>{tr('U-21 players')}</h2>
    <label className="yl-check"><input type="checkbox" checked={young} onChange={e=>setYoung(e.target.checked)}/>{tr('Aged 21 or under ({n})',{n:youngCount})}</label>
-   <label className="yl-check"><input type="checkbox" checked={onlySenior} onChange={e=>setOnlySenior(e.target.checked)}/>{tr('Has played senior football ({n})',{n:withSenior})}</label>
+   <div className="ls-seg yl-senior-seg" role="group" aria-label={tr('Senior football this season')}>{([['all','All ({n})'],['played','Has played senior football ({n})'],['not','No senior game yet ({n})']] as const).map(([k,l])=>
+    <button key={k} type="button" aria-pressed={seniorFilter===k} onClick={()=>setSeniorFilter(k)}>{tr(l,{n:counts[k]})}</button>)}</div>
    <input className="yl-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={tr('Search player or club')} aria-label={tr('Search player or club')}/>
    <span>{tr('{n} players',{n:shown.length})}</span></header>
   <div className="ls-scroll"><table className="ls-team-table yl-table"><thead><tr>
@@ -168,7 +219,7 @@ function YouthPlayers({league,senior,onTeam}:{league:PublicDataset;senior:Public
    {(['age','apps','minutes','goals'] as const).map(k=><th key={k} aria-sort={sort===k?'descending':undefined}><button type="button" onClick={()=>setSort(k)}>{tr(k==='age'?'Age':k==='apps'?'Apps':k==='minutes'?'Minutes':'Goals')}</button></th>)}
    <th>{tr('Senior squad this season')}</th></tr></thead>
    <tbody>{shown.map(r=>{const p=r.player,s=p.stats;return <tr key={`${r.team}|${toTeamPlayer(p).rowKey}`}>
-    <td className="yl-name"><b>{personTr(p.name,p.nameTh)}</b>{p.position?<small>{p.position}</small>:null}</td>
+    <td className="yl-name"><b><PlayerName p={p} onPlayer={onPlayer} list={shown.map(x=>x.player)}/></b>{p.position?<small>{p.position}</small>:null}</td>
     <td><Club name={r.team}/></td>
     <td>{show(ageOn(p.dateOfBirth??null,t))}</td><td>{show(s.appearances)}</td><td>{show(s.minutes)}</td><td>{show(s.goals)}</td>
     <td className="yl-senior">{played(r).length?played(r).map((x,i)=><button key={i} type="button" onClick={()=>openSenior({...r,senior:[x]})} title={tr('Open the senior club page')}>

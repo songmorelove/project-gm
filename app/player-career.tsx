@@ -12,6 +12,7 @@ import {displayLocale} from '../application/display-locale.mjs';
 import {useI18n} from './i18n';
 import './player-career.css';
 import {TeamLink,MatchLink,CompetitionLink,fixtureKeyOf,useLinkHref} from './app-links';
+import {loadYouthLineups} from '@/application/youth-league';
 
 const COLS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
 const cell=(v:number|null|undefined)=>v??'—';
@@ -74,10 +75,15 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
  const [logPage,setLogPage]=useState(0),[careerPage,setCareerPage]=useState(0);
  const {seasonLabel,lineups}=seasonData();
  const person=state.person;
+ // A player with U-21 games this season: the U-21 match reports are loaded too, so the log lists those games
+ // (labelled "U-21 League"; 7–8 Nov 2026).
+ const hasYouth=!!person?.entries.some(e=>e.seasonLabel===seasonLabel&&e.kind==='U21');
+ const [youthLineups,setYouthLineups]=useState<Record<string,unknown>|null>(null);
+ useEffect(()=>{if(!hasYouth||part==='tables')return;let live=true;loadYouthLineups(seasonLabel).then(l=>{if(live)setYouthLineups(l)},()=>{});return()=>{live=false};},[hasYouth,seasonLabel,part]);
  if(state.status==='loading')return part==='log'?null:<section className="pc-block" aria-busy="true"><p className="pc-note">{t('Loading career…')}</p></section>;
  if(!person)return null;
  const {now,youth,total,career}=careerSections(person,seasonLabel,club);
- const log=matchLog(person,seasonLabel,club,lineups);
+ const log=matchLog(person,seasonLabel,club,youthLineups?[...lineups,youthLineups]:lineups);
  // The profile's log column scrolls on its own, so it lists every match.
  // Paging only when at least four rows fit; on very short screens (opponent profile under the report banner) the log
  // scrolls instead of showing one match per page (26 Oct).
