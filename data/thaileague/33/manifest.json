@@ -1,6 +1,6 @@
 {
- "startedAt": "2026-11-06T21:45:16.971Z",
- "finishedAt": "2026-11-06T21:48:37.933Z",
+ "startedAt": "2026-11-07T09:55:58.363Z",
+ "finishedAt": "2026-11-07T09:59:47.798Z",
  "seasons": [
   33,
   32
@@ -86,8 +86,8 @@
    "latestResult": "2026-11-06",
    "players": 651,
    "pdfs": {
-    "downloaded": 2,
-    "cached": 108,
+    "downloaded": 0,
+    "cached": 110,
     "failed": 0
    }
   },
@@ -153,183 +153,183 @@
   {
    "file": "data/thaileague/33/tournaments.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-public/?show_in_public_website=True",
-   "retrievedAt": "2026-11-06T21:45:18.318Z",
+   "retrievedAt": "2026-11-07T09:55:59.842Z",
    "sha256": "585e27b56dbf64dadd0863a2cde5f540e2572480159754ea9bbdaacb497e372d",
    "items": 8
   },
   {
    "file": "data/thaileague/33/224/matches.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/match-day-match-public/?tournament=224&only_valid_match=true&page=1",
-   "retrievedAt": "2026-11-06T21:45:19.166Z",
+   "retrievedAt": "2026-11-07T09:56:00.648Z",
    "sha256": "bd2bdc18906fd317c49f9de48bd1e5d3b7d0b14bcecb8b6665756f0728f0609a",
    "items": 240
   },
   {
    "file": "data/thaileague/33/224/teams.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=224",
-   "retrievedAt": "2026-11-06T21:45:21.087Z",
+   "retrievedAt": "2026-11-07T09:56:02.577Z",
    "sha256": "a601419e3e921e66857f5a23a44df7ab0886192c304307359f685b783bfa013c",
    "items": 16
   },
   {
    "file": "data/thaileague/33/224/standings.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/stage-standing-public/dashboard/?tournament=224",
-   "retrievedAt": "2026-11-06T21:45:21.622Z",
+   "retrievedAt": "2026-11-07T09:56:02.989Z",
    "sha256": "5d8dab61259a6d324b3dff943ed856f2f773973694cfa81126a8e762b8660825",
    "items": 16
   },
   {
    "file": "data/thaileague/33/224/top-scorers.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/top_scorers/?tournament=224",
-   "retrievedAt": "2026-11-06T21:45:21.902Z",
+   "retrievedAt": "2026-11-07T09:56:03.231Z",
    "sha256": "4ae9b9abc2bed889c21e94bf12abedfc98f5f2429c25737e8d7bff17a9289174",
    "items": 10
   },
   {
    "file": "data/thaileague/33/224/players.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=224&tournament_team=<team>",
-   "retrievedAt": "2026-11-06T21:45:30.922Z",
-   "sha256": "7bf8f7381a54ad47815519c12560cca1f6e35e331238ebcab5b4b59bbffdcab7",
+   "retrievedAt": "2026-11-07T09:56:13.467Z",
+   "sha256": "eb70d8fe4c97a99ec76977326ca1af322041d70e2093505b31ae0b1d655a2074",
    "items": 16
   },
   {
    "file": "data/thaileague/33/226/matches.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/match-day-match-public/?tournament=226&only_valid_match=true&page=1",
-   "retrievedAt": "2026-11-06T21:45:33.774Z",
+   "retrievedAt": "2026-11-07T09:56:14.084Z",
    "sha256": "d289b9d8cdf017d3cc492e205c1a5e5c206a38f263565c5aae84ebc2b8c61f95",
    "items": 306
   },
   {
    "file": "data/thaileague/33/226/teams.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=226",
-   "retrievedAt": "2026-11-06T21:45:36.248Z",
+   "retrievedAt": "2026-11-07T09:56:16.594Z",
    "sha256": "39a8ef39eac8e29801fa49eb821c803aa14aa14ad6bb1dba11ba3cf6767e48fc",
    "items": 18
   },
   {
    "file": "data/thaileague/33/226/standings.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/stage-standing-public/dashboard/?tournament=226",
-   "retrievedAt": "2026-11-06T21:45:36.639Z",
+   "retrievedAt": "2026-11-07T09:56:16.980Z",
    "sha256": "95944f3de80a918630ea6a225811fd62021ca407ecf80409077ecd9024640127",
    "items": 18
   },
   {
    "file": "data/thaileague/33/226/top-scorers.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/top_scorers/?tournament=226",
-   "retrievedAt": "2026-11-06T21:45:36.881Z",
+   "retrievedAt": "2026-11-07T09:56:17.218Z",
    "sha256": "ebb9c63bf9c56e429d1e6664eb4934f7ca8d3026abad3fd7637464db608ac3ff",
    "items": 10
   },
   {
    "file": "data/thaileague/33/226/players.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=<team>",
-   "retrievedAt": "2026-11-06T21:45:45.180Z",
-   "sha256": "c42bced45d504ff9d9ef14f382a26efc92bcea31264bab66901490e75928833e",
+   "retrievedAt": "2026-11-07T09:56:27.270Z",
+   "sha256": "7c6cd93891ebde18dade32bfbe0578c84b2b2345c93507e6a6a5bac413529ee9",
    "items": 18
   },
   {
    "file": "data/thaileague/33/228/matches.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/match-day-match-public/?tournament=228&only_valid_match=true&page=1",
-   "retrievedAt": "2026-11-06T21:45:45.573Z",
-   "sha256": "647e296dd4ebe6d3a3873f0a79f542a2b192542c73a40053355942b9d361f6eb",
+   "retrievedAt": "2026-11-07T09:56:27.693Z",
+   "sha256": "457ef1f27267f9b7519eb2e68df6b3227b1fc6c94b770e1147fa76f8531163ff",
    "items": 729
   },
   {
    "file": "data/thaileague/33/228/teams.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=228",
-   "retrievedAt": "2026-11-06T21:45:52.022Z",
+   "retrievedAt": "2026-11-07T09:56:34.373Z",
    "sha256": "e142b9a1e46e222a9f6af2974d4e51c3f38b78de726f34539ae1c988935874b5",
    "items": 69
   },
   {
    "file": "data/thaileague/33/228/standings.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/stage-standing-public/dashboard/?tournament=228",
-   "retrievedAt": "2026-11-06T21:45:53.139Z",
-   "sha256": "dc572714c759db8731518378d2561e049015779535a3dd60da493fca4744a15c",
+   "retrievedAt": "2026-11-07T09:56:35.440Z",
+   "sha256": "742bcd92b44f835e7546b0ca62fbb8cc3d17d8a447a163f21b15d70bdbaed9a1",
    "items": 69
   },
   {
    "file": "data/thaileague/33/228/top-scorers.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/top_scorers/?tournament=228",
-   "retrievedAt": "2026-11-06T21:45:53.384Z",
+   "retrievedAt": "2026-11-07T09:56:35.683Z",
    "sha256": "8d136e0b9acff717e5f75129672863d128f93de8a9f3ea12ec6c5463f7d977a8",
    "items": 10
   },
   {
    "file": "data/thaileague/33/228/players.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=<team>",
-   "retrievedAt": "2026-11-06T21:46:19.886Z",
-   "sha256": "23ef939ebfb8282bceb869fc4e4c6fd2b85fbbfd76ecb41bfcb5bdd426434d92",
+   "retrievedAt": "2026-11-07T09:57:10.839Z",
+   "sha256": "c2bca2a0c9ebe2e1a00ba47765d24906b2abb14113d4d8860cad54b546bd3308",
    "items": 69
   },
   {
    "file": "data/thaileague/33/230/matches.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/match-day-match-public/?tournament=230&only_valid_match=true&page=1",
-   "retrievedAt": "2026-11-06T21:46:20.277Z",
+   "retrievedAt": "2026-11-07T09:57:11.225Z",
    "sha256": "7e7e0d3b5f32faa4f4b338c96c7781e2f59314165a317381e7f014eed59ddc00",
    "items": 50
   },
   {
    "file": "data/thaileague/33/230/teams.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=230",
-   "retrievedAt": "2026-11-06T21:46:20.815Z",
+   "retrievedAt": "2026-11-07T09:57:11.739Z",
    "sha256": "4d35e6797303d3824c72ab03b1669e66c7405857cb6ebd330b173714e1ecd9cd",
    "items": 82
   },
   {
    "file": "data/thaileague/33/230/standings.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/stage-standing-public/dashboard/?tournament=230",
-   "retrievedAt": "2026-11-06T21:46:21.635Z",
+   "retrievedAt": "2026-11-07T09:57:12.657Z",
    "sha256": "52b77d8a4617dfa14fc29b4c1997889679fc2f9a656e406db4eb36ed04f80566",
    "items": 100
   },
   {
    "file": "data/thaileague/33/230/top-scorers.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/top_scorers/?tournament=230",
-   "retrievedAt": "2026-11-06T21:46:21.877Z",
+   "retrievedAt": "2026-11-07T09:57:12.895Z",
    "sha256": "db6a67848a045a286c73fa140fa1356ed288eede06447792018fe320272cebdb",
    "items": 10
   },
   {
    "file": "data/thaileague/33/230/players.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=230&tournament_team=<team>",
-   "retrievedAt": "2026-11-06T21:46:52.704Z",
-   "sha256": "2075bedbc742395fdb2dc1eaff977f8c11db6a4822b0f39bcf03da95fbffd7a5",
+   "retrievedAt": "2026-11-07T09:57:49.941Z",
+   "sha256": "1658814aa062cb659e742e000d2f4baeccabfc72fb702c32b2130f01f7766856",
    "items": 82
   },
   {
    "file": "data/thaileague/33/231/matches.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/match-day-match-public/?tournament=231&only_valid_match=true&page=1",
-   "retrievedAt": "2026-11-06T21:46:53.098Z",
+   "retrievedAt": "2026-11-07T09:57:50.308Z",
    "sha256": "2be9ac3dcdbc1b290de251c9f07031425b7dd54615bbdfb5736ae4c91517ebe4",
    "items": 47
   },
   {
    "file": "data/thaileague/33/231/teams.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=231",
-   "retrievedAt": "2026-11-06T21:46:53.610Z",
+   "retrievedAt": "2026-11-07T09:57:50.809Z",
    "sha256": "403a095f5c09dd67354fb03297e4c5142365df200a1483fb15f9bda90fb715e7",
    "items": 78
   },
   {
    "file": "data/thaileague/33/231/standings.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/stage-standing-public/dashboard/?tournament=231",
-   "retrievedAt": "2026-11-06T21:46:54.368Z",
+   "retrievedAt": "2026-11-07T09:57:51.732Z",
    "sha256": "6bf60409ce12be700acb3d32f4aed4b3d4af137448bd2de7d70dd4ff1acb7c52",
    "items": 92
   },
   {
    "file": "data/thaileague/33/231/top-scorers.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/top_scorers/?tournament=231",
-   "retrievedAt": "2026-11-06T21:46:54.611Z",
+   "retrievedAt": "2026-11-07T09:57:51.968Z",
    "sha256": "76225ddce080226a4c2e17204e770005a78040551d1970fb04c25f2460d37218",
    "items": 10
   },
   {
    "file": "data/thaileague/33/231/players.json",
    "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=231&tournament_team=<team>",
-   "retrievedAt": "2026-11-06T21:47:19.583Z",
-   "sha256": "a12163f5505a09d23de09cfc405524f35dda0ea37f42a34acde6a7934ce6dda2",
+   "retrievedAt": "2026-11-07T09:58:21.960Z",
+   "sha256": "323313a122795c45fc08e26488ef74cb3f3c7a088a8846ca860eeaf002ca232a",
    "items": 78
   }
  ],
