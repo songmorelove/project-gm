@@ -38,7 +38,7 @@ function memo<T>(key: string, make: () => T): T {
 }
 
 const kindOf = (d: PublicDataset): CompetitionKind => {
-  if (d.competition?.kind) return d.competition.kind;
+  if (d.competition?.kind && d.competition.kind !== 'U21') return d.competition.kind;
   const name = d.competition?.name ?? '';
   return /CUP/i.test(name) ? 'cup' : /\bLEAGUE III\b|THAI LEAGUE 3/i.test(name) ? 'T3' : /\bLEAGUE II\b|^MUANG THAI LEAGUE/i.test(name) || d.tournament === 226 ? 'T2' : 'T1';
 };

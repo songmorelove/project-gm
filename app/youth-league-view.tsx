@@ -1,0 +1,179 @@
+"use client";
+/**
+ * League & Stats › U-21 (owner, 7 Nov 2026: "จัดเลยครับผม U-21"): the PEA U-21 Youngster League as its own competition
+ * — its two group tables, results and fixtures, and its players next to their senior registrations this season.
+ * Loaded on its own (application/youth-league.ts), never mixed into the senior pages. Official data only; an unknown
+ * figure is "—".
+ */
+import {useEffect,useMemo,useState} from 'react';
+import {ChevronLeft,ChevronRight} from 'lucide-react';
+import type {PublicDataset} from '@/application/public-dataset';
+import {competitionShort} from '@/application/football-store';
+import {loadYouthLeague,youthGroups,youthCrossTable,youthMatches,youngsters,type YoungsterRow} from '@/application/youth-league';
+import type {StandingsRow} from '@/application/public-dataset';
+import {competitionTotals,playerLeaders} from '@/application/competition-stats';
+import {ageOn,toTeamPlayer} from '@/application/team-players';
+import {ClubCrest as Crest} from './club-crest';
+import {tr,teamTr,personTr,useI18n} from './i18n';
+import {roundText} from './round-label';
+import './league-stats.css';
+import './youth-league.css';
+
+type Tab='table'|'results'|'players';
+const urlParam=(k:string)=>typeof window==='undefined'?null:new URLSearchParams(window.location?.search??'').get(k);
+const show=(v:number|null|undefined)=>v===null||v===undefined?'—':String(v);
+const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+
+export function YouthLeagueView({season,competitions,onCompetition,onTeam}:{season:string;
+ /** The senior competitions, for the competition chips. */ competitions:PublicDataset[];onCompetition:(id:number)=>void;
+ /** Opens a senior club's page (U-21 clubs are their senior clubs' youth teams). */ onTeam:(name:string)=>void}){
+ const {locale}=useI18n();
+ const [state,setState]=useState<{status:'loading'|'loaded'|'failed';league:PublicDataset|null}>({status:'loading',league:null});
+ const [retry,setRetry]=useState(0);
+ useEffect(()=>{let live=true;setState({status:'loading',league:null});
+  loadYouthLeague(season).then(league=>{if(live)setState({status:'loaded',league})},()=>{if(live)setState({status:'failed',league:null})});
+  return()=>{live=false};},[season,retry]);
+ const [tab,setTab]=useState<Tab>(()=>{const t=urlParam('stats');return t==='results'||t==='players'?t:'table'});
+ const choose=(t:Tab)=>{setTab(t);const u=new URL(location.href);if(t==='table')u.searchParams.delete('stats');else u.searchParams.set('stats',t);history.replaceState(history.state,'',u);};
+ const label=(d:PublicDataset)=>tr(competitionShort(d)).replace(/\s*\d{4}\/\d{2,4}$/,'');
+ const league=state.league;
+ return <section className="ls yl" data-tab={tab} aria-label={tr('League & Stats')}>
+  <header className="ls-head">
+   <h1>{tr('League & Stats')}</h1>
+   <div className="md-competitions ls-comps" role="group" aria-label={tr('Competition')}>
+    {competitions.map(d=><button key={d.tournament} type="button" aria-pressed={false} onClick={()=>onCompetition(d.tournament)} title={label(d)}>{label(d)}</button>)}
+    <button type="button" aria-pressed title={tr('U-21 Youngster League')}>U-21</button>
+   </div>
+   <nav className="ls-tabs" aria-label={tr('League & Stats sections')}>{([['table','Table'],['results','Results & fixtures'],['players','Young players']] as const).map(([k,l])=><button key={k} type="button" aria-pressed={tab===k} onClick={()=>choose(k)}>{tr(l)}</button>)}</nav>
+  </header>
+  {state.status==='loading'?<p className="md-empty-inline" role="status">{tr('Loading the U-21 league…')}</p>
+  :state.status==='failed'?<p className="md-empty-inline" role="alert">{tr('The U-21 league did not load.')} <button type="button" onClick={()=>setRetry(n=>n+1)}>{tr('Try again')}</button></p>
+  :!league?<p className="md-empty-inline">{tr('No U-21 league in the official data for {season}.',{season})}</p>
+  :<>
+   <p className="yl-format"><b>{locale==='th'?(league.competition?.nameTh??league.competition?.name):league.competition?.name}</b> {tr('Two groups of eight. Each club plays its own group home and away and the other group once (22 matches). A draw goes to penalties: the winner gets 2 points, the loser 1. Then the clubs placed the same in each group meet; 1st v 1st plays for the title.')}</p>
+   {tab==='table'?<YouthTable league={league} season={season} onTeam={onTeam}/>:tab==='results'?<YouthResults league={league}/>:<YouthPlayers league={league} senior={competitions} onTeam={onTeam}/>}
+  </>}
+ </section>;
+}
+
+function Club({name,onTeam}:{name:string;onTeam?:(name:string)=>void}){
+ const body=<><Crest name={name}/><span>{teamTr(name)}</span></>;
+ return onTeam?<button type="button" className="md-club-button" onClick={()=>onTeam(name)} title={tr('Open the senior club page')}>{body}</button>:<span className="md-club-button">{body}</span>;
+}
+
+function Standings({rows,onTeam}:{rows:StandingsRow[];onTeam:(name:string)=>void}){
+ return <table className="ls-table"><thead><tr>{['#','Club','P','W','D','L','GF','GA','GD','Pts'].map(t=><th key={t}>{tr(t)}</th>)}<th>{tr('Last 5')}</th></tr></thead>
+  <tbody>{rows.map(r=><tr key={r[1]}><td>{show(r[0])}</td><td><Club name={r[1]} onTeam={onTeam}/></td>
+   {[r[2],r[3],r[4],r[5],r[6],r[7]].map((v,i)=><td key={i}>{show(v)}</td>)}<td>{r[8]===null?'—':r[8]>0?`+${r[8]}`:r[8]}</td><td className="ls-pts">{show(r[9])}</td>
+   <td><span className="ls-form">{(r[10]||'').split('').map((c,i)=><i key={i} data-result={c}>{tr(c)}</i>)}</span></td></tr>)}</tbody></table>;
+}
+
+function YouthTable({league,season,onTeam}:{league:PublicDataset;season:string;onTeam:(name:string)=>void}){
+ const groups=useMemo(()=>youthGroups(league),[league]);
+ const cross=useMemo(()=>youthCrossTable(league),[league]);
+ const [view,setView]=useState<'groups'|'cross'>('groups');
+ const totals=useMemo(()=>competitionTotals(league,[],season),[league,season]);
+ const leaders=useMemo(()=>playerLeaders(league,12),[league]);
+ return <>
+  <dl className="ls-kpis">
+   <div><dt>{tr('Played')}</dt><dd>{totals.played}<small> / {totals.scheduled} {tr('matches')}</small></dd></div>
+   <div><dt>{tr('Goals')}</dt><dd>{totals.goals}<small> {totals.goalsPerMatch===null?'':tr('{n} per match',{n:totals.goalsPerMatch.toFixed(2)})}</small></dd></div>
+   <div><dt>{tr('Clubs')}</dt><dd>{league.teams.length}</dd></div>
+  </dl>
+  {cross&&<div className="ls-seg yl-view" role="group" aria-label={tr('Table view')}>
+   <button type="button" aria-pressed={view==='groups'} onClick={()=>setView('groups')}>{tr('Group matches')}</button>
+   <button type="button" aria-pressed={view==='cross'} onClick={()=>setView('cross')}>{tr('Cross-group matches')}</button>
+   <small>{tr('The official data keeps the group matches and the cross-group matches in separate tables.')}</small></div>}
+  <div className="yl-layout" data-view={view}>
+   {view==='cross'&&cross?<article className="ls-card yl-group yl-cross"><header><h2>{tr('Cross-group matches')}</h2><span>{tr('Official table')}</span></header>
+    <div className="ls-scroll"><Standings rows={cross} onTeam={onTeam}/></div></article>
+   :groups.map(g=><article key={g.group} className="ls-card yl-group">
+    <header><h2>{tr(g.group==='GROUP A'?'Group A':g.group==='GROUP B'?'Group B':g.group)}</h2><span>{tr('Official table')}</span></header>
+    <div className="ls-scroll"><Standings rows={g.rows} onTeam={onTeam}/></div>
+   </article>)}
+   <article className="ls-card yl-scorers"><header><h2>{tr('Top scorers')}</h2><span>{tr('goals')}</span></header>
+    <ol className="yl-list">{leaders.goals.map(l=><li key={toTeamPlayer(l.player).rowKey}><span><b>{personTr(l.player.name,l.player.nameTh)}</b><small>{teamTr(l.team)}{l.detail.minutes?` · ${l.detail.minutes}′`:''}</small></span><strong>{l.value}</strong></li>)}
+     {!leaders.goals.length&&<li className="md-empty-inline">{tr('No goals recorded yet.')}</li>}</ol>
+   </article>
+  </div>
+ </>;
+}
+
+function YouthResults({league}:{league:PublicDataset}){
+ const {locale}=useI18n();
+ const all=useMemo(()=>youthMatches(league),[league]);
+ const [group,setGroup]=useState<'all'|'GROUP A'|'GROUP B'|'cross'>('all');
+ const shown=all.filter(m=>group==='all'||(group==='cross'?m.group===null:m.group===group));
+ // Matchweeks as the official data numbers them (a rearranged game keeps its own label), in date order.
+ const rounds=useMemo(()=>{const first=new Map<string,string>();for(const m of shown){const k=String(m.round);const d=m.date??'9999';if(!first.has(k)||d<first.get(k)!)first.set(k,d);}
+  return [...first.entries()].sort((a,b)=>a[1].localeCompare(b[1])).map(([k])=>k);},[shown]);
+ const t=today();
+ // Opens on the matchweek of the latest result (a rearranged game can be the latest).
+ const latest=shown.filter(m=>m.homeScore!==null&&m.date&&m.date<=t).sort((x,y)=>(y.date??'').localeCompare(x.date??''))[0];
+ const lastPlayed=latest?String(latest.round):undefined;
+ const [pick,setPick]=useState<string|null>(null);
+ const current=pick&&rounds.includes(pick)?pick:lastPlayed??rounds[0]??'';
+ const i=rounds.indexOf(current);
+ // "4 (ตกค้าง)" = a game of matchweek 4 played later: "Matchweek 4 (rearranged)".
+ const roundLabel=(r:string)=>{const m=/^(\d+)\s*(\(ตกค้าง\))?$/.exec(r);return m?`${tr('Matchweek {n}',{n:m[1]})}${m[2]?` ${tr('(rearranged)')}`:''}`:roundText(r)};
+ const dateLabel=(d:string)=>new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
+ const games=shown.filter(m=>String(m.round)===current);
+ return <article className="ls-card yl-results">
+  <header><h2>{current?roundLabel(current):tr('Results & fixtures')}</h2>
+   <div className="ls-seg" role="group" aria-label={tr('Group')}>{([['all','All'],['GROUP A','Group A'],['GROUP B','Group B'],['cross','Cross-group']] as const).map(([k,l])=><button key={k} type="button" aria-pressed={group===k} onClick={()=>{setGroup(k);setPick(null)}}>{tr(l)}</button>)}</div>
+   <div className="md-round-controls"><button type="button" aria-label={tr('Previous matchweek')} disabled={i<=0} onClick={()=>setPick(rounds[i-1])}><ChevronLeft size={16}/></button>
+    <select aria-label={tr('Matchweek')} value={current} onChange={e=>setPick(e.target.value)}>{rounds.map(r=><option key={r} value={r}>{roundLabel(r)}</option>)}</select>
+    <button type="button" aria-label={tr('Next matchweek')} disabled={i<0||i>=rounds.length-1} onClick={()=>setPick(rounds[i+1])}><ChevronRight size={16}/></button></div>
+  </header>
+  <div className="ls-scroll"><ul className="yl-games">{games.map(m=>{const done=m.homeScore!==null&&m.awayScore!==null;const pens=done&&m.homePenalties!==null&&m.awayPenalties!==null&&m.homeScore===m.awayScore;
+   return <li key={m.providerMatchId}>
+    <span className="yl-tag">{m.date?dateLabel(m.date):'—'}{m.kickoffAsDisplayed?` · ${m.kickoffAsDisplayed}`:''}<br/>{m.group===null?tr('Cross-group'):tr(m.group==='GROUP A'?'Group A':'Group B')}</span>
+    <span className="yl-side yl-home"><span>{teamTr(m.home)}</span><Crest name={m.home}/></span>
+    <strong className="yl-score">{done?`${m.homeScore}–${m.awayScore}`:tr('vs')}{pens?<small>{tr('pens {h}–{a}',{h:m.homePenalties!,a:m.awayPenalties!})}</small>:null}</strong>
+    <span className="yl-side"><Crest name={m.away}/><span>{teamTr(m.away)}</span></span>
+    <small className="yl-venue">{locale==='th'?m.venueTh??m.venue??'':m.venue??''}</small>
+   </li>})}
+   {!games.length&&<li className="md-empty-inline">{tr('No matches.')}</li>}</ul></div>
+ </article>;
+}
+
+type SortKey='minutes'|'goals'|'apps'|'age';
+function YouthPlayers({league,senior,onTeam}:{league:PublicDataset;senior:PublicDataset[];onTeam:(name:string)=>void}){
+ const rows=useMemo(()=>youngsters(league,senior,d=>competitionShort(d)),[league,senior]);
+ const [onlySenior,setOnlySenior]=useState(false);
+ // Clubs also field over-age players in this league (7 Nov 2026: 72 of 436 who played were 22 or older).
+ const [young,setYoung]=useState(true);
+ // Most U-21 players are on a senior registration list; what a coach wants is who has actually played senior football.
+ const played=(r:YoungsterRow)=>r.senior.filter(x=>(x.apps??0)>0);
+ const [query,setQuery]=useState('');
+ const [sort,setSort]=useState<SortKey>('minutes');
+ const t=today();
+ const q=query.trim().toLocaleLowerCase();
+ const val=(r:YoungsterRow,k:SortKey)=>k==='age'?ageOn(r.player.dateOfBirth??null,t):k==='apps'?r.player.stats.appearances??null:k==='goals'?r.player.stats.goals??null:r.player.stats.minutes??null;
+ const isYoung=(r:YoungsterRow)=>{const a=ageOn(r.player.dateOfBirth??null,t);return a!==null&&a<=21};
+ const shown=rows.filter(r=>(!young||isYoung(r))&&(!onlySenior||played(r).length>0)&&(!q||[r.player.name,r.player.nameTh??'',r.team,teamTr(r.team)].some(s=>s.toLocaleLowerCase().includes(q))))
+  .sort((a,b)=>{const x=val(a,sort),y=val(b,sort);if(x===null)return 1;if(y===null)return -1;return sort==='age'?x-y:y-x;});
+ const withSenior=rows.filter(r=>(!young||isYoung(r))&&played(r).length).length;
+ const youngCount=rows.filter(isYoung).length;
+ const openSenior=(r:YoungsterRow)=>{const s=r.senior[0];if(!s)return;onTeam(s.team);};
+ return <article className="ls-card yl-players">
+  <header><h2>{tr('U-21 players')}</h2>
+   <label className="yl-check"><input type="checkbox" checked={young} onChange={e=>setYoung(e.target.checked)}/>{tr('Aged 21 or under ({n})',{n:youngCount})}</label>
+   <label className="yl-check"><input type="checkbox" checked={onlySenior} onChange={e=>setOnlySenior(e.target.checked)}/>{tr('Has played senior football ({n})',{n:withSenior})}</label>
+   <input className="yl-search" type="search" value={query} onChange={e=>setQuery(e.target.value)} placeholder={tr('Search player or club')} aria-label={tr('Search player or club')}/>
+   <span>{tr('{n} players',{n:shown.length})}</span></header>
+  <div className="ls-scroll"><table className="ls-team-table yl-table"><thead><tr>
+   <th>{tr('Player')}</th><th>{tr('U-21 club')}</th>
+   {(['age','apps','minutes','goals'] as const).map(k=><th key={k} aria-sort={sort===k?'descending':undefined}><button type="button" onClick={()=>setSort(k)}>{tr(k==='age'?'Age':k==='apps'?'Apps':k==='minutes'?'Minutes':'Goals')}</button></th>)}
+   <th>{tr('Senior squad this season')}</th></tr></thead>
+   <tbody>{shown.map(r=>{const p=r.player,s=p.stats;return <tr key={`${r.team}|${toTeamPlayer(p).rowKey}`}>
+    <td className="yl-name"><b>{personTr(p.name,p.nameTh)}</b>{p.position?<small>{p.position}</small>:null}</td>
+    <td><Club name={r.team}/></td>
+    <td>{show(ageOn(p.dateOfBirth??null,t))}</td><td>{show(s.appearances)}</td><td>{show(s.minutes)}</td><td>{show(s.goals)}</td>
+    <td className="yl-senior">{played(r).length?played(r).map((x,i)=><button key={i} type="button" onClick={()=>openSenior({...r,senior:[x]})} title={tr('Open the senior club page')}>
+     {teamTr(x.team)} · {tr(x.competition)} <small>{tr('{a} apps · {m} min',{a:show(x.apps),m:show(x.minutes)})}</small></button>)
+     :r.senior.length?<small>{tr('Registered, no senior game yet')}</small>:<small>—</small>}</td>
+   </tr>})}</tbody></table>
+   {!shown.length&&<p className="md-empty-inline">{tr('No players match.')}</p>}</div>
+ </article>;
+}

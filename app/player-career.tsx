@@ -11,12 +11,13 @@ import type {TeamPlayer} from '@/application/team-players';
 import {displayLocale} from '../application/display-locale.mjs';
 import {useI18n} from './i18n';
 import './player-career.css';
-import {TeamLink,MatchLink,CompetitionLink,fixtureKeyOf} from './app-links';
+import {TeamLink,MatchLink,CompetitionLink,fixtureKeyOf,useLinkHref} from './app-links';
 
 const COLS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
 const cell=(v:number|null|undefined)=>v??'—';
 
 function competitionLabel(e:Pick<CareerEntry,'kind'|'competition'>){
+ if(e.kind==='U21')return 'U-21 League';
  if(e.kind&&e.kind!=='cup')return `Thai League ${e.kind.slice(1)}`;
  return /FA CUP/i.test(e.competition??'')?'FA Cup':'League Cup';
 }
@@ -67,6 +68,7 @@ function Pager({page,pages,onPage,label}:{page:number;pages:number;onPage:(p:num
 
 export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;club:string;state:ReturnType<typeof usePerson>;part?:'all'|'tables'|'log'}){
  const {t,teamName}=useI18n();
+ const youthHref=useLinkHref('/?competition=u21#competitions');
  const [showAll,setShowAll]=useState(false);
  const [logRef,logRows]=useFitRows(36,42),[careerRef,careerRows]=useFitRows(40,34);
  const [logPage,setLogPage]=useState(0),[careerPage,setCareerPage]=useState(0);
@@ -74,7 +76,7 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
  const person=state.person;
  if(state.status==='loading')return part==='log'?null:<section className="pc-block" aria-busy="true"><p className="pc-note">{t('Loading career…')}</p></section>;
  if(!person)return null;
- const {now,total,career}=careerSections(person,seasonLabel,club);
+ const {now,youth,total,career}=careerSections(person,seasonLabel,club);
  const log=matchLog(person,seasonLabel,club,lineups);
  // The profile's log column scrolls on its own, so it lists every match.
  // Paging only when at least four rows fit; on very short screens (opponent profile under the report banner) the log
@@ -88,14 +90,15 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
  const roleText=(r:(typeof log)[number])=>r.role==='started'?t('Started'):r.role==='sub'?t('Came on {m}′',{m:String(r.onMinute??'')}):r.role==='unused'?t('Unused substitute'):t('On the bench');
  const tag=(id:number)=>{const e=person.entries.find(x=>x.tournament===id);return e?t(competitionLabel(e)):''};
  return <>
-  {part!=='log'&&now.length>0&&<section className="pc-block"><h2>{t('This season by competition')}</h2>
+  {part!=='log'&&(now.length>0||youth.length>0)&&<section className="pc-block"><h2>{t('This season by competition')}</h2>
    <div className="pc-scroll"><table className="pc-table"><thead><tr><th scope="col">{t('Competition')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>
     <tbody>{now.map(e=><StatsRow key={e.tournament} label={<CompetitionLink tournament={e.tournament}>{t(competitionLabel(e))}</CompetitionLink>} sub={e.shirtNumber!==null?`#${e.shirtNumber}`:undefined} stats={e.stats}/>)}
-     {now.length>1&&<StatsRow label={t('All competitions')} stats={total} strong/>}</tbody></table></div>
+     {now.length>1&&<StatsRow label={t('All competitions')} stats={total} strong/>}
+     {youth.map(e=><StatsRow key={e.tournament} label={<a className="gm-link gm-competition-link" href={youthHref}>{t('U-21 League')}</a>} sub={[teamName(e.team),e.shirtNumber!==null?`#${e.shirtNumber}`:null,now.length?t('not in the total'):null].filter(Boolean).join(' · ')} stats={e.stats}/>)}</tbody></table></div>
   </section>}
   {part!=='log'&&<section className="pc-block pc-careerblock"><h2>{t('Other seasons and clubs')}<Pager page={cp} pages={careerPages} onPage={setCareerPage} label={t('Other seasons and clubs')}/></h2>
    {career.length?<div className="pc-scroll"><table className="pc-table"><thead><tr><th scope="col">{t('Season')} · {t('Club')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>
-    <tbody>{careerShown.map(c=><StatsRow key={`${c.seasonLabel}|${c.team}`} label={<>{c.seasonLabel} · <TeamLink name={c.team} season={c.seasonLabel}>{teamName(c.team)}</TeamLink></>} sub={c.entries.map(e=>t(competitionLabel(e))).join(' · ')} stats={c.stats}/>)}</tbody></table></div>
+    <tbody>{careerShown.map(c=><StatsRow key={`${c.seasonLabel}|${c.team}|${c.youth?'U21':''}`} label={<>{c.seasonLabel} · <TeamLink name={c.team} season={c.seasonLabel}>{teamName(c.team)}</TeamLink>{c.youth?' U-21':''}</>} sub={c.entries.map(e=>t(competitionLabel(e))).join(' · ')} stats={c.stats}/>)}</tbody></table></div>
    :<p className="pc-note">{t('No other season or club in the official data.')}</p>}
   </section>}
   {part!=='tables'&&<section className="pc-block pc-logblock"><h2>{t('Match log')} · {seasonLabel}{part==='log'&&log.length>0&&<small>{t('{n} matches',{n:log.length})} · {t('From official team sheets and match reports.')}</small>}{part==='log'&&<Pager page={lp} pages={logPages} onPage={setLogPage} label={t('Match log')}/>}</h2>

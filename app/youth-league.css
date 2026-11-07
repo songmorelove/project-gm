@@ -1,0 +1,59 @@
+/* League & Stats › U-21 (7 Nov 2026). Builds on league-stats.css. */
+.yl-format{margin:0;font-size:12px;color:var(--gm-muted);line-height:1.45;flex:none}
+.yl-format b{color:var(--gm-text);margin-right:4px}
+.yl-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr);gap:8px}
+.yl .ls-table tr[data-zone=champion] td:first-child{box-shadow:inset 3px 0 #1f7a4d}
+.yl-list{list-style:none;margin:0;padding:0;overflow:auto;min-height:0;flex:1}
+.yl-list li{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--gm-line,#eef2f6);font-size:12.5px}
+.yl-list li>span{display:flex;flex-direction:column;min-width:0;flex:1}
+.yl-list li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-list li small{color:var(--gm-muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-list li strong{font-size:15px;font-variant-numeric:tabular-nums}
+.yl-results,.yl-players{flex:1;min-height:0}
+.yl-results>header .ls-seg{margin-left:auto}
+.yl-results .md-round-controls{display:flex;align-items:center;gap:4px}
+.yl-results .md-round-controls select{max-width:190px}
+.yl-games{list-style:none;margin:0;padding:0}
+.yl-games>li{display:grid;grid-template-columns:150px minmax(0,1fr) 92px minmax(0,1fr) minmax(0,180px);align-items:center;gap:8px;padding:6px 2px;border-top:1px solid var(--gm-line,#eef2f6);font-size:13px}
+.yl-tag{font-size:11px;color:var(--gm-muted);white-space:nowrap}
+.yl-side{display:flex;align-items:center;gap:6px;min-width:0}
+.yl-side>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-home{justify-content:flex-end;text-align:right}
+.yl-side .md-crest{width:18px;height:20px;flex:none}
+.yl-score{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
+.yl-score small{font-size:10.5px;font-weight:500;color:var(--gm-muted)}
+.yl-venue{font-size:11px;color:var(--gm-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-players>header{gap:10px}
+.yl-check{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.yl-search{min-height:30px;border:1px solid var(--gm-line,#dbe3ec);border-radius:8px;padding:0 10px;font-size:12.5px;min-width:180px}
+.yl-table th button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.yl-table th[aria-sort] button{font-weight:700;color:var(--gm-text)}
+.yl-table td{text-align:center}
+.yl-table td.yl-name,.yl-table td:nth-child(2),.yl-table td.yl-senior{text-align:left}
+.yl-name b{font-weight:600;margin-right:6px}
+.yl-name small{color:var(--gm-muted);font-size:11px}
+.yl-senior button{display:block;border:0;background:none;padding:1px 0;text-align:left;font-size:12px;color:var(--gm-link,#1d4f91);cursor:pointer}
+.yl-senior small{color:var(--gm-muted);margin-left:4px}
+@media (max-width:1180px){.yl-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.yl-scorers{grid-column:1/-1}}
+@media (max-width:760px){
+ .yl-layout{display:flex;flex-direction:column}
+ .yl-games>li{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);row-gap:2px}
+ .yl-tag{grid-column:1/-1}
+ .yl-venue{grid-column:1/-1;text-align:center}
+ .yl-results>header .ls-seg{margin-left:0;overflow-x:auto;max-width:100%}
+ .yl-search{min-width:0;flex:1}
+ .yl-players .ls-scroll{overflow-x:auto}
+ .yl-table{min-width:640px}
+}
+.yl-view{align-self:flex-start;align-items:center;gap:2px;flex:none;flex-wrap:wrap}
+.yl-view small{font-size:11px;color:var(--gm-muted);padding:0 8px}
+.yl-layout[data-view=cross]{grid-template-columns:minmax(0,2fr) minmax(0,.75fr)}
+@media (max-width:1180px){.yl-layout[data-view=cross]{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .yl-group .ls-scroll{overflow-x:auto}
+ .yl .ls-table th:last-child,.yl .ls-table td:last-child{display:none}
+ .yl .ls-table td:nth-child(2) .md-club-button span{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+ .yl-view small{padding:2px 4px}
+}
+.yl .ls-table td:nth-child(2) .md-club-button span{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.yl-tag{line-height:1.35}

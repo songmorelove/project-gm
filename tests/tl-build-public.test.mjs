@@ -107,3 +107,11 @@ test('a short past-season registration list is completed from the official line-
   const again = partial.squads[1].find(p => p.shirtNumber === 3);
   assert.equal(again.stats.appearances, null); assert.equal(again.stats.starts, 2);
 });
+
+test('the U-21 Youngster League is its own kind, apart from the senior leagues and cups', async () => {
+  const { competitionKind } = await import('../scripts/tl-sync/build-public.mjs');
+  assert.equal(competitionKind({ name_en: 'PEA U-21 YOUNGSTER LEAGUE 2026/27' }), 'U21');
+  assert.equal(competitionKind({ name_en: 'PEA U-21 YOUNGSTER LEAGUE 2025' }), 'U21');
+  assert.equal(competitionKind({ name_en: 'BYD SEAL 5 LEAGUE II 2026/27' }), 'T2');
+  assert.equal(competitionKind({ name_en: 'CHANG FA CUP 2026/27' }), 'cup');
+});
