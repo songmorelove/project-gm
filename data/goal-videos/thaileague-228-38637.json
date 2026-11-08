@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38637,
+  "date": "2026-11-07",
+  "home": "NARA FC",
+  "away": "NAKHONSI UNITED",
+  "score": "3-1",
+  "video": {
+    "title": "[ไฮไลต์] นรา เอฟซี พบ นครศรี ยูไนเต็ด | ไทยลีก 3 ภาคใต้",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=xLu6rFXuz0A",
+    "youtubeId": "xLu6rFXuz0A",
+    "viewedAt": "2026-11-08T13:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "home",
+      "scorer": 32,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#7's cross was flicked on before it reached the scorer; the commentary does not say who flicked it.",
+      "assistNoteTh": "บอลเปิดของ #7 ถูกโหม่งเช็ดก่อนถึงผู้ยิง คำบรรยายไม่ได้บอกว่าใครโหม่ง",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross, flick-on, side-foot finish at the far post",
+      "patternTh": "เปิดเข้ามา โหม่งเช็ด แปรเข้าเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 64,
+        "goal": 72,
+        "replay": 83
+      },
+      "how": "#7 T.nattapon crosses, the ball is flicked on with a header and drops for #32 Pakaphum, who side-foots it into the far post from close range.",
+      "howTh": "#7 ณัฐพล เปิดเข้ามา มีการโหม่งเช็ดต่อ บอลตกมาให้ #32 ภคภูมิ แปรเข้าเสาไกลในระยะเผาขน"
+    },
+    {
+      "id": "g21",
+      "minute": "21",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The ball was forced in and ricocheted into his path, so there is no assist.",
+      "assistNoteTh": "บอลที่ยัดเข้ามากระเด้งไปเข้าทางผู้ยิง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Ball forced in, ricochet, finish",
+      "patternTh": "ยัดบอลเข้ามา บอลกระเด้ง ตั้งให้ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 103.5,
+        "goal": 109.5,
+        "replay": 115.5
+      },
+      "how": "Nara force the ball into the box and it ricochets kindly into the path of #9 Pedro, who finishes.",
+      "howTh": "นรายัดบอลเข้ามาในกรอบ บอลกระเด้งกลายเป็นตั้งให้ #9 Pedro ยิงเข้าไป"
+    },
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-0",
+      "assist": 67,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Shift inside, cross, header into the ground",
+      "patternTh": "โยกหาช่อง เปิดเข้ามา โหม่งกดพื้น",
+      "bodyPart": "head",
+      "clip": {
+        "from": 152,
+        "goal": 157,
+        "replay": 166
+      },
+      "how": "#67 Rueangthanarot shifts the ball and crosses, and #9 Pedro heads it down into the ground and past the diving #26 Rattanachat for his second of the game.",
+      "howTh": "#67 ฉัตรมงคล โยกหาช่องแล้วเปิดเข้ามา #9 Pedro โหม่งกดตกพื้นตรงตำรา ผ่าน #26 รัตนชาติ ที่พุ่งไปไม่ถึง เป็นประตูที่ 2 ของเจ้าตัวในนัดนี้"
+    },
+    {
+      "id": "g58",
+      "minute": "58",
+      "team": "away",
+      "scorer": 19,
+      "score": "3-1",
+      "assist": 90,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Lay-off, return pass, finish",
+      "patternTh": "ฝากบอล ได้คืน จบเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 210,
+        "goal": 219,
+        "replay": 228
+      },
+      "how": "Half-time substitute #19 Caelan lays the ball off and #90 Cristhyan returns it, and he finishes past the diving keeper for Nakhonsi's consolation.",
+      "howTh": "#19 เคแลน ตัวสำรองครึ่งหลังฝากบอลแล้ว #90 Cristhyan เอาคืนให้ จบเข้าไปโดยผู้รักษาประตูพุ่งไม่ทัน เป็นประตูตีไข่แตกของนครศรี"
+    }
+  ]
+}

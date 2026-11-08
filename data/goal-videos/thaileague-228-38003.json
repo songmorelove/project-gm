@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38003,
+  "date": "2026-11-07",
+  "home": "MAEJO UNITED",
+  "away": "Thailand National Sports University Lampang Campus",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] แม่โจ้ ยูไนเต็ด พบ ม. การกีฬาแห่งชาติ วิทยาเขตลำปาง | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=c2pLmkcq9kI",
+    "youtubeId": "c2pLmkcq9kI",
+    "viewedAt": "2026-11-08T12:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": 10,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Cross, header back across, header",
+      "patternTh": "เปิดเข้ามา โหม่งตั้งให้ โหม่งเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 174,
+        "goal": 183,
+        "replay": 198
+      },
+      "how": "Ten minutes from time the ball is crossed in, substitute #10 Mathas heads it back across and fellow substitute #11 Kitti, arriving from behind, gets in front of #36 Suwannapat to head it in despite two markers.",
+      "howTh": "สิบนาทีก่อนจบเกม บอลถูกเปิดเข้ามา #10 เมธัส ตัวสำรองโหม่งตั้งให้ #11 กิตติ ที่วิ่งมาจากด้านหลังโฉบตัดหน้า #36 สุวรรณภัทร โหม่งเต็มหัวเข้าไปแม้โดนประกบสองคน"
+    }
+  ]
+}
