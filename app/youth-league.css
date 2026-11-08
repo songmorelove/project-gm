@@ -72,3 +72,63 @@
  .yl-senior-seg{overflow-x:auto;max-width:100%}
 }
 .yl-score[data-pending]{font-size:11px;font-weight:600;color:var(--gm-muted)}
+/* Club names open the U-21 club page; U-21 club page; Youth minutes (8 Nov 2026). */
+.yl-club-link{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.yl-club-link:hover span,.yl-club-link:focus-visible span{text-decoration:underline;color:var(--gm-link,#1d4f91)}
+.yl-club{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.yl-club-head{display:flex;flex-direction:column;gap:8px;flex:none}
+.yl-club-head .to-back{align-self:flex-start}
+.yl-club-who{display:flex;align-items:center;gap:12px}
+.yl-club-who .md-crest{width:40px;height:44px;flex:none}
+.yl-club-who h2{margin:0;font-size:18px}
+.yl-club-who p{margin:2px 0 0;font-size:12px;color:var(--gm-muted)}
+.yl-senior-link{margin-left:auto;border:1px solid var(--gm-line,#dbe3ec);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.yl-records{display:flex;flex-wrap:wrap;gap:8px 24px}
+.yl-record{display:flex;align-items:center;gap:10px;font-size:12px}
+.yl-record>span{color:var(--gm-muted);white-space:nowrap}
+.yl-record b{color:var(--gm-text)}
+.yl-record dl{display:flex;gap:10px;margin:0}
+.yl-record dl div{display:flex;flex-direction:column;align-items:center}
+.yl-record dt{font-size:10.5px;color:var(--gm-muted)}
+.yl-record dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.yl-club-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+.yl-club-list{list-style:none;margin:0;padding:0}
+.yl-club-list>li{display:grid;grid-template-columns:118px minmax(0,1fr) 78px;grid-template-rows:auto auto;align-items:center;gap:2px 8px;padding:6px 2px;border-top:1px solid var(--gm-line,#eef2f6);font-size:13px}
+.yl-result{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;border-radius:6px;padding:2px 0;background:#eef2f6}
+.yl-result[data-result=W]{background:#1f7a4d;color:#fff}
+.yl-result[data-result=L]{background:#c0442b;color:#fff}
+.yl-result[data-result=D]{background:#6b7a8c;color:#fff}
+.yl-result small{font-size:10px;font-weight:500;opacity:.9}
+.yl-club-goals{grid-column:2/4;margin:0;display:flex;flex-wrap:wrap;gap:2px 8px;font-size:11.5px;color:var(--gm-muted)}
+.yl-club-goals:empty{display:none}
+.yl-club-goals .yl-player{color:var(--gm-text);font-weight:500}
+.yl-chances{flex:1;min-height:0}
+.yl-chances>header{gap:10px;flex-wrap:wrap}
+.yl-note{margin:0 0 6px;font-size:11.5px;color:var(--gm-muted)}
+.yl-chance-table tr[data-own] td{background:#fff7e0;font-weight:600}
+.yl-share{min-width:150px}
+.yl-share{display:flex;align-items:center;gap:8px}
+.yl-share span{flex:1;height:8px;border-radius:4px;background:#eef2f6;overflow:hidden}
+.yl-share i{display:block;height:100%;background:#1f7a4d}
+.yl-share b{font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+@media (max-width:1180px){.yl-club-body{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .yl-club-who{flex-wrap:wrap}
+ .yl-senior-link{margin-left:0}
+ .yl-record{flex-direction:column;align-items:flex-start;gap:4px}
+ .yl-club-list>li{grid-template-columns:88px minmax(0,1fr) 64px}
+ .yl-chance-table{min-width:720px}
+ .yl-chances .ls-scroll{overflow-x:auto}
+}
+@media (max-width:760px){
+ .yl-club-squad .ls-scroll,.yl-club-games .ls-scroll{overflow-x:auto}
+ .yl-club-squad .yl-table{min-width:0}
+ .yl-record dl{flex-wrap:wrap;gap:8px}
+ .yl-club-head .yl-club-who>div{min-width:0}
+}
+.yl-chance-table .yl-name small{margin-left:6px}
+.yl-chance-table td.yl-share{display:table-cell}
+.yl-share>span{display:inline-block;vertical-align:middle;width:calc(100% - 60px)}
+.yl-share>b{display:inline-block;vertical-align:middle;margin-left:6px}
+/* Four tabs in English do not fit a phone: the tab row scrolls sideways on its own. */
+@media (max-width:760px){.yl .ls-tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.yl .ls-tabs button{flex:none}}

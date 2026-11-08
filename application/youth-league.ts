@@ -138,3 +138,46 @@ const words=(s:string)=>s.toUpperCase().replace(/[^A-Z฀-๿ ]/g,' ').split(/\s
 /** Squad name and team-sheet name agree when they share a word (sheets print capitals, sometimes one name only). */
 const sameName=(a:string,b:string)=>{const x=new Set(words(a));return words(b).some(w=>x.has(w));};
 const titleCase=(s:string)=>s.toLowerCase().replace(/\b\p{L}/gu,c=>c.toUpperCase());
+
+/** Age in whole years on a day (YYYY-MM-DD); null without a date of birth. */
+export function ageAt(dateOfBirth:string|null|undefined,day:string):number|null{
+ if(!dateOfBirth)return null;
+ const [y,m,d]=dateOfBirth.slice(0,10).split('-').map(Number),[ty,tm,td]=day.split('-').map(Number);
+ if(!y||!ty)return null;
+ return ty-y-((tm<m||(tm===m&&td<d))?1:0);
+}
+
+export type YouthShareRow={team:string;
+ /** League minutes of the whole squad (official season stats); null when none are recorded. */ minutes:number|null;
+ youthMinutes:number;/** youthMinutes / minutes (0–1). */ share:number|null;
+ /** Players aged `maxAge` or under who played. */ players:number;
+ top:{player:PublicPlayer;minutes:number}|null;
+ /** Age of the players who played, weighted by their minutes. */ avgAge:number|null};
+/**
+ * How much of a senior league's minutes each club gives to players aged `maxAge` or under (owner, 8 Nov 2026: "ทีมไหน
+ * ให้โอกาสเด็ก"), from the official season stats of that competition. Age is taken on `day`; a player without a date of
+ * birth counts in the total but never as young. Ordered by share, highest first.
+ */
+export function youthMinutesShare(d:PublicDataset,day:string,maxAge=21):YouthShareRow[]{
+ return d.teams.map(t=>{
+  const squad=d.squads[String(t.id)]??[];
+  let minutes:number|null=null,youthMinutes=0,players=0,ageMin=0,ageSum=0;let top:YouthShareRow['top']=null;
+  for(const p of squad){
+   const m=p.stats.minutes;
+   if(m===null||m===undefined||m<=0)continue;
+   minutes=(minutes??0)+m;
+   const a=ageAt(p.dateOfBirth,day);
+   if(a!==null){ageMin+=m;ageSum+=a*m;}
+   if(a!==null&&a<=maxAge){youthMinutes+=m;players++;if(!top||m>top.minutes)top={player:p,minutes:m};}
+  }
+  return {team:t.name,minutes,youthMinutes,share:minutes?youthMinutes/minutes:null,players,top,avgAge:ageMin?ageSum/ageMin:null};
+ }).sort((a,b)=>(b.share??-1)-(a.share??-1)||b.youthMinutes-a.youthMinutes||a.team.localeCompare(b.team,'en'));
+}
+
+export type YouthRecord={group:string|null;rank:number|null;played:number|null;won:number|null;drawn:number|null;lost:number|null;goalsFor:number|null;goalsAgainst:number|null;points:number|null};
+/** A U-21 club's two official records: in its group, and against the other group. */
+export function youthRecords(d:PublicDataset,team:string):{group:YouthRecord|null;cross:YouthRecord|null}{
+ const of=(rows:StandingsRow[]|undefined,group:string|null):YouthRecord|null=>{const r=rows?.find(x=>x[1]===team);return r?{group,rank:r[0],played:r[2],won:r[3],drawn:r[4],lost:r[5],goalsFor:r[6],goalsAgainst:r[7],points:r[9]}:null};
+ const g=youthGroups(d).find(x=>x.rows.some(r=>r[1]===team));
+ return {group:g?of(g.rows,g.group):null,cross:of(youthCrossTable(d)??undefined,null)};
+}

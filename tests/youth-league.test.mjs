@@ -95,3 +95,35 @@ test('a U-21 match\'s scorers come from its official report and add up to the sc
  assert.ok(checked>=30,`${checked} matches checked`);
  assert.ok(linked/goals>0.8,`${linked} of ${goals} scorers matched to a squad player`);
 });
+
+test('youth minutes: each senior club\'s league minutes to players aged 21 or under, from the official season stats', ()=>{
+ const day='2026-11-08';
+ for(const d of index.datasets.filter(x=>x.seasonLabel==='2026/27'&&['T1','T2','T3'].includes(x.kind)).map(x=>read(x.file))){
+  const rows=Y.youthMinutesShare(d,day);
+  assert.equal(rows.length,d.teams.length);
+  for(const r of rows){
+   const team=d.teams.find(t=>t.name===r.team),squad=d.squads[String(team.id)];
+   const played=squad.filter(p=>(p.stats.minutes??0)>0);
+   const total=played.reduce((a,p)=>a+p.stats.minutes,0);
+   const young=played.filter(p=>{const a=Y.ageAt(p.dateOfBirth,day);return a!==null&&a<=21});
+   assert.equal(r.minutes,total||null,r.team);
+   assert.equal(r.youthMinutes,young.reduce((a,p)=>a+p.stats.minutes,0),r.team);
+   assert.equal(r.players,young.length,r.team);
+   assert.ok(r.share===null||(r.share>=0&&r.share<=1),r.team);
+  }
+  for(let i=1;i<rows.length;i++)assert.ok((rows[i-1].share??-1)>=(rows[i].share??-1),'ordered by share');
+ }
+ assert.equal(Y.ageAt('2005-11-09','2026-11-08'),20);
+ assert.equal(Y.ageAt('2005-11-08','2026-11-08'),21);
+ assert.equal(Y.ageAt(null,'2026-11-08'),null);
+});
+
+test('a U-21 club page reads its two official records', ()=>{
+ for(const t of league.teams){
+  const {group,cross}=Y.youthRecords(league,t.name);
+  assert.ok(group&&/GROUP [AB]/.test(group.group),t.name);
+  assert.ok(cross,t.name);
+  const played=league.matches.filter(m=>(m.home===t.name||m.away===t.name)&&m.homeScore!==null).length;
+  assert.ok((group.played??0)+(cross.played??0)<=played,`${t.name}: records within the results`);
+ }
+});
