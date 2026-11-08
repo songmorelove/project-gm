@@ -16,6 +16,7 @@ const METHOD='Formation label and where each starter stands: read by eye from th
 const NOTES={
  '37711:home':['The graphic puts #11 at left back and #9 at right midfield.','กราฟิกวาง #11 เป็นแบ็กซ้าย และ #9 เป็นปีกขวา'],
  '38336:away':['The graphic shows #29 twice and leaves out #38 (in the official XI); those two slots are left empty.','กราฟิกใส่ #29 ซ้ำสองช่องและไม่มี #38 (ตัวจริงตามใบทางการ) จึงเว้นสองช่องนั้นไว้'],
+ '38264:away':['The graphic shows #29 twice and leaves out #8 (in the official XI); those two slots are left empty.','กราฟิกใส่ #29 ซ้ำสองช่องและไม่มี #8 (ตัวจริงตามใบทางการ) จึงเว้นสองช่องนั้นไว้'],
  '37967:away':['The graphic shows #10 twice and leaves out #18 (in the official XI); those two slots are left empty.','กราฟิกใส่ #10 ซ้ำสองช่องและไม่มี #18 (ตัวจริงตามใบทางการ) จึงเว้นสองช่องนั้นไว้'],
  '38096:home':['The graphic shows #39 twice and leaves out #32 (in the official XI); those two slots are left empty.','กราฟิกใส่ #39 ซ้ำสองช่องและไม่มี #32 (ตัวจริงตามใบทางการ) จึงเว้นสองช่องนั้นไว้'],
  '38238:home':['The graphic shows #19 twice and leaves out #16 (in the official XI); those two slots are left empty.','กราฟิกใส่ #19 ซ้ำสองช่องและไม่มี #16 (ตัวจริงตามใบทางการ) จึงเว้นสองช่องนั้นไว้'],

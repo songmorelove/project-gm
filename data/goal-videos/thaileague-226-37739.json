@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37739,
+  "date": "2026-11-07",
+  "home": "UTTARADIT FC",
+  "away": "Police Tero FC",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ อุตรดิตถ์ เอฟซี พบ โปลิศ เทโร เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 7-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=pxwyLgrCy9c",
+    "youtubeId": "pxwyLgrCy9c",
+    "viewedAt": "2026-11-08T09:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g7",
+      "minute": "7",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": 91,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Long ball into the box, laid off, first-time strike",
+      "patternTh": "บอลยาวเข้ากรอบเขตโทษ พักบอลให้ ซัดเต็มข้อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 42,
+        "goal": 50.3,
+        "replay": 56.5
+      },
+      "how": "#26 Surachett plays a long ball forward for #91 Luan Santos; he cushions it down and #8 Suchanon smashes it in — Uttaradit's first attempt of the game.",
+      "howTh": "#26 สุรเชษฐ์ ทิ้งบอลยาวขึ้นหน้าหา #91 Luan Santos ซึ่งพักบอลลงให้ #8 สุชานนท์ ซัดเต็มข้อเข้าไป เป็นการยิงครั้งแรกของเจ้าบ้าน"
+    },
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-0",
+      "assist": 28,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball out to the left, cross, header",
+      "patternTh": "ออกบอลไปทางซ้าย เปิดเข้ากลาง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 113.5,
+        "goal": 122.5,
+        "replay": 130.5
+      },
+      "how": "The ball goes out to the space on the left, #7 Chonlawit has support and #28 Tochio crosses from the left; #17 Kritsada flicks a header into the net.",
+      "howTh": "บอลออกไปพื้นที่ว่างทางซ้าย #7 ชลวิทย์ มีเพื่อนเติมขึ้นมา #28 โตชิโอะ ตั้งหลักหยอดเข้ามา #17 กฤษฎา สะบัดโหม่งทุบตาข่าย"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "home",
+      "scorer": 95,
+      "score": "3-0",
+      "assist": 26,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Down the left, cut back, deflected shot",
+      "patternTh": "เข้าทางซ้าย หักกลับ ยิงแฉลบเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 182,
+        "goal": 187.5,
+        "replay": 194
+      },
+      "how": "#95 Judivan feeds #26 Surachett on the left; he cuts back to #95 Judivan, whose shot from about 15 yards deflects off #3 Jeferson and goes in past the keeper's hand.",
+      "howTh": "#95 Judivan ส่งให้ #26 สุรเชษฐ์ เข้าทางซ้าย หักกลับมาให้ #95 Judivan ยิงจากระยะราว 15 หลา บอลแฉลบ #3 Jeferson ผ่านมือผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "home",
+      "scorer": 95,
+      "score": "4-0",
+      "assist": null,
+      "assistNote": "The corner was headed on in the box before the shot; the commentary does not say who headed it.",
+      "assistNoteTh": "ลูกเตะมุมมีการโหม่งต่อในกรอบเขตโทษก่อนจังหวะยิง คำบรรยายไม่ได้บอกว่าใครโหม่ง",
+      "assistStatus": "unknown",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Corner, header, turn and shot off the post, in off the keeper",
+      "patternTh": "เตะมุม โหม่งต่อ กลับตัวยิงชนเสา บอลโดนผู้รักษาประตูเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 245.5,
+        "goal": 253.5,
+        "replay": 262
+      },
+      "how": "#5 Nattawat curls a corner into the middle, it is headed on and a home player turns and shoots; the ball hits the post and goes in off keeper #18 Anipong as he tries to push it away. The official report credits #95 Judivan.",
+      "howTh": "#5 ณัฐวัฒน์ เปิดเตะมุมโค้งเข้ากลาง มีการโหม่งต่อ แล้วผู้เล่นเจ้าบ้านกลับตัวยิง บอลชนเสาแล้วโดน #18 อณิพงษ์ ที่พยายามปัดออกเข้าประตูไป รายงานทางการให้เป็นประตูของ #95 Judivan"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37738,
+  "date": "2026-11-07",
+  "home": "CHANTHABURI FC",
+  "away": "Phrae United",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ จันทบุรี เอฟซี พบ แพร่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 7-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=1O4dHXxw6rA",
+    "youtubeId": "1O4dHXxw6rA",
+    "viewedAt": "2026-11-08T10:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g16",
+      "minute": "16",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 10,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball out to the left, lofted pass into the box, control, side-foot finish",
+      "patternTh": "ออกบอลทางซ้าย หยอดเข้ากรอบเขตโทษ เอาบอลลงแล้วแปรเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 66,
+        "goal": 78.5,
+        "replay": 85
+      },
+      "how": "#49 Chaiyasit plays it to #7 Kento, who goes out to the left and finds #10 Taku; he lofts the ball into the box, #9 K.nunes brings it down, moves it on and side-foots it in.",
+      "howTh": "#49 ชัยสิทธิ์ ส่งให้ #7 Kento ออกซ้ายมาถึง #10 Taku ที่หยอดบอลเข้าเขตโทษ #9 K.nunes เอาบอลลงแล้วไถต่อก่อนแปรง่ายๆ เข้าไป"
+    },
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-2",
+      "assist": 22,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball from deep, defence and keeper leave it to each other, poked in",
+      "patternTh": "ทิ้งยาวจากแดนตัวเอง กองหลังกับผู้รักษาประตูผิดจังหวะกันเอง ฉกเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 139.5,
+        "goal": 143,
+        "replay": 146.5
+      },
+      "how": "#22 Mr.tide launches a long ball from his own half; #28 Chatchai shields it for keeper #21 Prin to come and collect, but they leave it to each other and the ball runs on to #9 K.nunes, who pokes it in.",
+      "howTh": "#22 พงศ์ศิลป์ ทิ้งบอลยาวมาจากแดนตัวเอง #28 ชาติชาย พยายามบังบอลให้ผู้รักษาประตู #21 ปริญญ์ ออกมารับ แต่ผิดจังหวะกันเอง บอลเลยไปถึง #9 K.nunes ฉกเข้าไป"
+    },
+    {
+      "id": "g90p7",
+      "minute": "90+7",
+      "team": "away",
+      "scorer": 37,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "The commentary's name for the crosser is unclear, so the assist is left open.",
+      "assistNoteTh": "คำบรรยายเอ่ยชื่อคนเปิดไม่ชัด จึงไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Late build-up, cross, header",
+      "patternTh": "เดินบอลช่วงทดเวลา เปิดเข้ากลาง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 238,
+        "goal": 250.5,
+        "replay": 271
+      },
+      "how": "Deep in stoppage time #49 Chaiyasit carries the ball forward and exchanges passes with #8 W.bunsuk; the ball is crossed in and #37 Ekkalarp heads it in, clashing heads with #28 Chatchai as he does.",
+      "howTh": "ช่วงทดเวลา #49 ชัยสิทธิ์ ลากบอลขึ้นมาเองแล้วเล่นกับ #8 วรุฒน์ ก่อนมีการเปิดเข้ามา #37 เอกลาภ โหม่งสะบัดเข้าประตู จังหวะนั้นศีรษะปะทะกับ #28 ชาติชาย"
+    }
+  ]
+}
