@@ -1,20 +1,20 @@
 [
  {
-  "person_id": 22072,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-170521-f5a470c2-c4fe-4520-984a-dc091c5ac52e",
-  "first_name": "CAIO DA",
-  "last_name": "CONCEICAO SILVA",
-  "first_name_en": "CAIO DA",
-  "last_name_en": "CONCEICAO SILVA",
-  "goal_for": 6
- },
- {
   "person_id": 87039,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-123122-211a22cc-a00e-4e6a-a33c-9f3b2c5219a0.png",
   "first_name": "MUBARAK MOHAMMED",
   "last_name": "AHMED",
   "first_name_en": "MUBARAK MOHAMMED",
   "last_name_en": "AHMED",
+  "goal_for": 6
+ },
+ {
+  "person_id": 22072,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-170521-f5a470c2-c4fe-4520-984a-dc091c5ac52e",
+  "first_name": "CAIO DA",
+  "last_name": "CONCEICAO SILVA",
+  "first_name_en": "CAIO DA",
+  "last_name_en": "CONCEICAO SILVA",
   "goal_for": 6
  },
  {
@@ -27,15 +27,6 @@
   "goal_for": 6
  },
  {
-  "person_id": 1228,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250811-185630-c39b0fcc-ae35-4afa-806b-952cf234b812.png",
-  "first_name": "CAIO",
-  "last_name": "RODRIGUES DA CRUZ",
-  "first_name_en": "CAIO",
-  "last_name_en": "RODRIGUES DA CRUZ",
-  "goal_for": 5
- },
- {
   "person_id": 795,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-194101-f68f5675-1e90-4cbd-8058-c059460753b3.png",
   "first_name": "TIAGO",
@@ -45,22 +36,13 @@
   "goal_for": 5
  },
  {
-  "person_id": 94922,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-121742-5a98032b-01d0-4293-8b3f-24f123148e26.png",
-  "first_name": "ROBSON",
-  "last_name": "CARLOS DUARTE",
-  "first_name_en": "ROBSON",
-  "last_name_en": "CARLOS DUARTE",
-  "goal_for": 4
- },
- {
-  "person_id": 93737,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115558-b3845ee4-84a8-48ee-b613-828d040bfc5a.png",
-  "first_name": "LUAN",
-  "last_name": "COSTA DE CARVALHO",
-  "first_name_en": "LUAN",
-  "last_name_en": "COSTA DE CARVALHO",
-  "goal_for": 4
+  "person_id": 1228,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250811-185630-c39b0fcc-ae35-4afa-806b-952cf234b812.png",
+  "first_name": "CAIO",
+  "last_name": "RODRIGUES DA CRUZ",
+  "first_name_en": "CAIO",
+  "last_name_en": "RODRIGUES DA CRUZ",
+  "goal_for": 5
  },
  {
   "person_id": 5632,
@@ -69,15 +51,24 @@
   "last_name": "ศรีวนิชย์",
   "first_name_en": "KRITSADA",
   "last_name_en": "SRIWANIT",
-  "goal_for": 4
+  "goal_for": 5
  },
  {
-  "person_id": 64041,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-185543-0899eeaf-b9d9-443a-9257-ded44fb76406",
-  "first_name": "PEDRO HENRIQUE CORTES OLIVEIRA",
-  "last_name": "GOIS",
-  "first_name_en": "PEDRO HENRIQUE CORTES OLIVEIRA",
-  "last_name_en": "GOIS",
+  "person_id": 20921,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155329-a1395523-015d-4e10-81b4-feca22426e37.png",
+  "first_name": "ปิยณัฐ",
+  "last_name": "ทอดสนิท",
+  "first_name_en": "PAYANAT",
+  "last_name_en": "THODSANID",
+  "goal_for": 5
+ },
+ {
+  "person_id": 67998,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-212055-a35f6b24-4074-441a-a83f-756e72309605.png",
+  "first_name": "THIAGO",
+  "last_name": "RODRIGUES DA SILVA",
+  "first_name_en": "THIAGO",
+  "last_name_en": "RODRIGUES DA SILVA",
   "goal_for": 4
  },
  {
@@ -87,6 +78,15 @@
   "last_name": "RAKOTONOMENJANAHARY",
   "first_name_en": "JOHN BAGGIO MARTIAL",
   "last_name_en": "RAKOTONOMENJANAHARY",
+  "goal_for": 4
+ },
+ {
+  "person_id": 64041,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-185543-0899eeaf-b9d9-443a-9257-ded44fb76406",
+  "first_name": "PEDRO HENRIQUE CORTES OLIVEIRA",
+  "last_name": "GOIS",
+  "first_name_en": "PEDRO HENRIQUE CORTES OLIVEIRA",
+  "last_name_en": "GOIS",
   "goal_for": 4
  }
 ]
