@@ -850,6 +850,17 @@
   "tournament_team_hide_score": false,
   "last_match_result": [
    {
+    "date": "2026-11-07",
+    "time": "18:30",
+    "result": "D",
+    "away_team": "สิงห์ เชียงราย ยูไนเต็ด",
+    "away_team_en": "Singha Chiangrai United",
+    "away_team_id": 7119,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-a637f567-7c3a-47bf-9b2c-2cbffe912990.jpg",
+    "away_goal_count": 2,
+    "home_goal_count": 2
+   },
+   {
     "date": "2026-10-31",
     "time": "19:00",
     "result": "L",
@@ -928,16 +939,16 @@
    }
   ],
   "next_match": {
-   "id": 37465,
-   "home_team": 7123,
-   "home_team_name": "อุทัยธานี เอฟซี",
-   "home_team_name_en": "Uthai Thani FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-4136b67b-e945-45c8-b176-2316fd870b49.jpg",
-   "away_team": 7119,
-   "away_team_name": "สิงห์ เชียงราย ยูไนเต็ด",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-a637f567-7c3a-47bf-9b2c-2cbffe912990.jpg",
-   "away_team_name_en": "Singha Chiangrai United",
-   "start_date": "2026-11-07",
+   "id": 37474,
+   "home_team": 7120,
+   "home_team_name": "ชลบุรี เอฟซี",
+   "home_team_name_en": "Chonburi FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-8a667a93-36eb-4b23-ab5d-51b9ec185af5.jpg",
+   "away_team": 7123,
+   "away_team_name": "อุทัยธานี เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-4136b67b-e945-45c8-b176-2316fd870b49.jpg",
+   "away_team_name_en": "Uthai Thani FC",
+   "start_date": "2026-11-21",
    "start_time": "18:30:00"
   },
   "detail": {
@@ -956,21 +967,21 @@
   "win": 3,
   "draw": 2,
   "lose": 3,
-  "goal_for": 13,
-  "goal_against": 11,
+  "goal_for": 15,
+  "goal_against": 13,
   "goal_difference": 2,
   "point": 11,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 12,
+  "yellow_card": 13,
   "red_card": 2,
   "match_result": {},
   "home_matches_results": {
    "PATTANI FC": "1-2",
    "Sukhothai FC": "1-2",
    "RASISALAI UNITED": "4-2",
-   "Singha Chiangrai United": "0-0"
+   "Singha Chiangrai United": "2-2"
   },
   "away_matches_results": {
    "Rayong FC": "1-1",
@@ -2035,6 +2046,17 @@
   "tournament_team_hide_score": false,
   "last_match_result": [
    {
+    "date": "2026-11-07",
+    "time": "18:30",
+    "result": "D",
+    "home_team": "อุทัยธานี เอฟซี",
+    "home_team_en": "Uthai Thani FC",
+    "home_team_id": 7123,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-4136b67b-e945-45c8-b176-2316fd870b49.jpg",
+    "away_goal_count": 2,
+    "home_goal_count": 2
+   },
+   {
     "date": "2026-10-24",
     "time": "19:00",
     "result": "L",
@@ -2102,16 +2124,16 @@
    }
   ],
   "next_match": {
-   "id": 37465,
-   "home_team": 7123,
-   "home_team_name": "อุทัยธานี เอฟซี",
-   "home_team_name_en": "Uthai Thani FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-4136b67b-e945-45c8-b176-2316fd870b49.jpg",
-   "away_team": 7119,
-   "away_team_name": "สิงห์ เชียงราย ยูไนเต็ด",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-a637f567-7c3a-47bf-9b2c-2cbffe912990.jpg",
-   "away_team_name_en": "Singha Chiangrai United",
-   "start_date": "2026-11-07",
+   "id": 37469,
+   "home_team": 7119,
+   "home_team_name": "สิงห์ เชียงราย ยูไนเต็ด",
+   "home_team_name_en": "Singha Chiangrai United",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-a637f567-7c3a-47bf-9b2c-2cbffe912990.jpg",
+   "away_team": 7122,
+   "away_team_name": "ลำพูน วอริเออร์",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-8133b927-c823-4a91-971b-cc0d943f78f8.jpg",
+   "away_team_name_en": "LAMPHUN WARRIORS",
+   "start_date": "2026-11-22",
    "start_time": "18:30:00"
   },
   "detail": {
@@ -2130,8 +2152,8 @@
   "win": 1,
   "draw": 2,
   "lose": 4,
-  "goal_for": 4,
-  "goal_against": 8,
+  "goal_for": 6,
+  "goal_against": 10,
   "goal_difference": -4,
   "point": 5,
   "is_checked": false,
@@ -2148,7 +2170,7 @@
   "away_matches_results": {
    "Buriram United": "1-1",
    "PT Prachuap FC": "2-1",
-   "Uthai Thani FC": "0-0",
+   "Uthai Thani FC": "2-2",
    "BG Pathum United": "2-0"
   },
   "organizer": 2,

@@ -9,15 +9,6 @@
   "goal_for": 6
  },
  {
-  "person_id": 2241,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260923-211216-7b338488-21d7-4e0d-934e-90a5868dec15.png",
-  "first_name": "พีรดนย์",
-  "last_name": "ฉ่ำรัศมี",
-  "first_name_en": "PEERADOL",
-  "last_name_en": "CHAMRASAMEE",
-  "goal_for": 5
- },
- {
   "person_id": 85071,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260825-164125-4b51b6df-7410-406d-8ea4-3803eade8b2d",
   "first_name": "GUILHERME",
@@ -27,13 +18,13 @@
   "goal_for": 5
  },
  {
-  "person_id": 64037,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250902-114227-3dd965af-664c-4cf9-bdee-a835c4c1e9eb.png",
-  "first_name": "พงศกร ",
-  "last_name": "สังขโสภา",
-  "first_name_en": "PHONGSAKON",
-  "last_name_en": "SANGKASOPHA",
-  "goal_for": 4
+  "person_id": 2241,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260923-211216-7b338488-21d7-4e0d-934e-90a5868dec15.png",
+  "first_name": "พีรดนย์",
+  "last_name": "ฉ่ำรัศมี",
+  "first_name_en": "PEERADOL",
+  "last_name_en": "CHAMRASAMEE",
+  "goal_for": 5
  },
  {
   "person_id": 87823,
@@ -42,6 +33,15 @@
   "last_name": "EWERTON",
   "first_name_en": "DA SILVA  PEREIRA",
   "last_name_en": "EWERTON",
+  "goal_for": 4
+ },
+ {
+  "person_id": 83755,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-231937-d1675140-1a0e-4500-a107-3e7797ddd476.png",
+  "first_name": "WILLIAN",
+  "last_name": "LIRA SOUSA",
+  "first_name_en": "WILLIAN",
+  "last_name_en": "LIRA SOUSA",
   "goal_for": 4
  },
  {
@@ -81,12 +81,12 @@
   "goal_for": 4
  },
  {
-  "person_id": 22357,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260923-214112-5ba5a31e-eb21-4cd9-9955-6110b3495fa4.png",
-  "first_name": "ธีรศักดิ์",
-  "last_name": "เผยพิมาย",
-  "first_name_en": "TEERASAK",
-  "last_name_en": "POEIPHIMAI",
+  "person_id": 64037,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250902-114227-3dd965af-664c-4cf9-bdee-a835c4c1e9eb.png",
+  "first_name": "พงศกร ",
+  "last_name": "สังขโสภา",
+  "first_name_en": "PHONGSAKON",
+  "last_name_en": "SANGKASOPHA",
   "goal_for": 4
  }
 ]
