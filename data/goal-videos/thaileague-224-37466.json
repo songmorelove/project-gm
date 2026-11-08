@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37466,
+  "date": "2026-11-07",
+  "home": "AYUTTHAYA UNITED",
+  "away": "PATTANI FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ อยุธยา ยูไนเต็ด พบ ปัตตานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 7-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=91X_WRWxj0M",
+    "youtubeId": "91X_WRWxj0M",
+    "viewedAt": "2026-11-08T10:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g20",
+      "minute": "20",
+      "team": "home",
+      "scorer": 6,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#7's cross took a deflection on its way to the far post, so there is no assist.",
+      "assistNoteTh": "บอลเปิดของ #7 แฉลบก่อนไปถึงเสาไกล จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball worked to the right, early cross, deflection, far-post finish",
+      "patternTh": "เดินบอลออกขวา เปิดเร็ว บอลแฉลบ เข้าเสาไกล",
+      "bodyPart": null,
+      "clip": {
+        "from": 34.5,
+        "goal": 46,
+        "replay": 57.5
+      },
+      "how": "#3 Warinthon cuts inside to #10 Chanukun, who moves it out to the right; #7 L.dias crosses early, the ball takes a deflection and #6 Ewerton charges in at the far post to put it in.",
+      "howTh": "#3 วรินทร ตัดเข้ากลางให้ #10 ชานุกูล ที่ออกบอลไปทางขวา #7 L.dias เลือกเปิดเร็ว บอลแฉลบ #6 Ewerton พุ่งชาร์จเข้าไปที่เสาไกล"
+    },
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "home",
+      "scorer": 25,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "He ran onto the ball on a counter after a loose Pattani pass; the commentary does not make clear who played it to him.",
+      "assistNoteTh": "ได้บอลในจังหวะสวนกลับหลังปัตตานีคืนบอลไม่แม่น คำบรรยายไม่ชัดว่าใครส่งให้",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Counter, run around the defender, shot in off the post",
+      "patternTh": "สวนกลับ วิ่งอ้อมกองหลัง ยิงชนเสาเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 181,
+        "goal": 193,
+        "replay": 200
+      },
+      "how": "A loose Pattani pass sets Ayutthaya away on the counter; #25 Kusano pushes the ball past #19 Ittipon, who tries to block him off, runs round him to collect it and shoots in off the post.",
+      "howTh": "ปัตตานีคืนบอลไม่แม่น อยุธยาได้เกมสวน #25 Kusano แตะบอลผ่าน #19 อิทธิพล ที่พยายามใช้ตัวบัง แล้ววิ่งอ้อมไปรับบอลเองก่อนยิงชนเสาเข้าไป"
+    },
+    {
+      "id": "g90p7",
+      "minute": "90+7",
+      "team": "away",
+      "scorer": 22,
+      "score": "2-1",
+      "assist": 8,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass, cut inside, left-foot shot deflected in",
+      "patternTh": "รับบอล เกี่ยวเข้าใน ยิงซ้ายแฉลบเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 241,
+        "goal": 245.5,
+        "replay": 259.5
+      },
+      "how": "Deep in stoppage time #8 Clayton.s finds #22 Boontawee, who cuts inside onto his left foot; his shot gets past #55 Srayut's attempt to block and deflects in.",
+      "howTh": "ช่วงทดเวลา #8 Clayton.s ส่งให้ #22 บุญทวี เกี่ยวเข้าซ้ายแล้วอัดด้วยเท้าซ้าย บอลรอดการบล็อกของ #55 ศรายุธ และแฉลบเข้าประตู"
+    }
+  ]
+}
