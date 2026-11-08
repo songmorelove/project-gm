@@ -157,3 +157,5 @@
  .mb-print .mb-card{zoom:.6645;break-inside:avoid;page-break-inside:avoid}
 }
 
+/* The goal boxes cover every competition; the header row (position, W-D-L, goals) is the league (8 Nov 2026). */
+.mb-card .mb-box-n small{display:block;font-size:13px;font-weight:500;color:var(--mb-muted);text-align:right;line-height:1.2}

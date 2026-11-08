@@ -1284,6 +1284,7 @@ export const th:Record<string,string>={
  'Senior club page':'หน้าทีมชุดใหญ่',
  'Show all registered ({n})':'แสดงทุกคนในทะเบียน ({n})',
  '{n} players used':'ใช้ผู้เล่น {n} คน',
+ '{m} matches · all competitions':'{m} นัด · ทุกรายการ',
  'Registered, no senior game yet':'มีชื่อในทะเบียน ยังไม่ได้ลงเล่น',
  'Search player or club':'ค้นหานักเตะหรือทีม',
  'U-21 club':'ทีม U-21',

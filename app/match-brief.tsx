@@ -49,6 +49,7 @@ function briefData(opponent:string,mainClub:string,season:string,today:string){
  const plan=xi?formationFor({tournament:xi.tournament??undefined,date:xi.date,home:xi.report.home,away:xi.report.away},opponent):null;
  const players=getTeamPlayers(opponent);
  return {opponent,mainClub,season,fixture,standing:standingOf(opponent),coach:headCoachOf(opponent),form:recentForm(matches,opponent,5),formations,
+  /** Finished matches the goal boxes cover (every competition this season). */ played:finished.length,
   scored:goalSide(goals,true),conceded:goalSide(goals,false),officialFor,officialAgainst,
   periods:patterns.eventMatches?patterns.periods:null,eventMatches:patterns.eventMatches,
   xi:xi?{...xi,formation:plan?.formation??null,lines:xiLines(xi.starters,plan?.lines??null)}:null,
@@ -63,7 +64,13 @@ function cardWatch(opponent:string,fixture:ReturnType<typeof nextMeeting>,season
  const comp=fixture?competitionById(fixture.tournament):null;
  const w=comp?clubDiscipline(opponent,comp,competitionKind(comp),archivedMatchReports,season):null;
  if(!w||!fixture||w.nextMatch?.date!==fixture.date)return null;
- return {suspended:w.suspended,atRisk:w.yellowRule?w.atRisk:[],confirmed:w.rules.status==='confirmed'};
+ // Team sheets print names in capitals and often without the Thai name: show the squad's name for the same shirt when
+ // the two agree (8 Nov 2026: the Chanthaburi card read "#8 Sirawut" next to "#8 ศิรวุฒิ").
+ const squad=getTeamPlayers(opponent)??[];
+ const words=(x:string)=>x.toUpperCase().replace(/[^A-Z\u0E00-\u0E7F ]/g,' ').split(/\s+/).filter(Boolean);
+ const named=<E extends {number:number;name:string;nameTh:string|null}>(e:E):E=>{const p=squad.find(x=>x.shirtNumber===e.number);
+  return p&&words(p.name).some(w=>words(e.name).includes(w))?{...e,name:p.name,nameTh:p.nameTh??e.nameTh}:e;};
+ return {suspended:w.suspended.map(named),atRisk:(w.yellowRule?w.atRisk:[]).map(named),confirmed:w.rules.status==='confirmed'};
 }
 type Brief=ReturnType<typeof briefData>;
 
@@ -73,7 +80,7 @@ const who=(p:{number?:number|null;shirtNumber?:number|null;name:string;nameTh:st
 
 function GoalBox({b,kind}:{b:Brief;kind:'scored'|'conceded'}){
  const s:GoalSide=kind==='scored'?b.scored:b.conceded;
- const official=kind==='scored'?b.officialFor:b.officialAgainst;
+ const official=kind==='scored'?b.officialFor:b.officialAgainst,played=b.played;
  const peak=b.periods?peakPeriods(b.periods,kind):null;
  const max=b.periods?Math.max(1,...b.periods.map(p=>p[kind])):1;
  // Lanes are the opponent's own left / centre / right in both boxes: for goals they conceded, the scorers came down
@@ -82,7 +89,7 @@ function GoalBox({b,kind}:{b:Brief;kind:'scored'|'conceded'}){
  const top=s.topFlank&&(kind==='scored'?s.topFlank:defendingSide(s.topFlank));
  const situations=s.situations.slice(0,4);
  return <section className="mb-box" data-kind={kind}>
-  <header className="mb-box-h"><span className="mb-box-t">{kind==='scored'?tr('How they score'):tr('How they concede')}</span><span className="mb-box-n">{tr('{n} goals',{n:official})}</span></header>
+  <header className="mb-box-h"><span className="mb-box-t">{kind==='scored'?tr('How they score'):tr('How they concede')}</span><span className="mb-box-n">{tr('{n} goals',{n:official})}<small>{tr('{m} matches · all competitions',{m:played})}</small></span></header>
   <div className="mb-row">
    {s.total?<div className="mb-sit">{situations.map(x=><span key={x.key}><b>{x.n}</b> {tr(SITUATION[x.key as keyof typeof SITUATION]??x.key)}</span>)}{s.situationUnseen>0&&<span className="mb-unseen"><b>{s.situationUnseen}</b> {tr('Not seen in the clip')}</span>}</div>:<div className="mb-none">—</div>}</div>
   <div className="mb-row"><span className="mb-row-k">{kind==='scored'?tr('Attack down'):tr('Attacked down')}<small> · {tr('their left / right')}{s.total>0&&s.flankUnseen>0?' · '+tr('not seen {n}',{n:s.flankUnseen}):''}</small></span>
