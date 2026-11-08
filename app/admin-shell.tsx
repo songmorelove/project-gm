@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Database, ShieldCheck, History, Milestone, ExternalLink, LogOut, Users, Link2 } from "lucide-react";
+import { LayoutDashboard, Database, ShieldCheck, History, Milestone, ExternalLink, LogOut, Users, Link2, BadgeCheck } from "lucide-react";
 import { LocaleProvider, LanguageSwitch, useI18n } from "./i18n";
 import "./a4-fit.css";
 import "./admin.css";
@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/usage", label: "Usage", icon: Users },
   { href: "/admin/links", label: "Personal links", icon: Link2 },
+  { href: "/admin/members", label: "Members", icon: BadgeCheck },
   { href: "/admin/database", label: "Database", icon: Database },
   { href: "/admin/data", label: "Data checks", icon: ShieldCheck },
   { href: "/admin/updates", label: "Update history", icon: History },

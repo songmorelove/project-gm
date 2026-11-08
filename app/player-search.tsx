@@ -93,7 +93,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  // Full profile: its own history entry, so the browser Back button returns to the search.
  useEffect(()=>{const read=()=>{setOpen(new URLSearchParams(location.search).get('dbPlayer'));setCmp(readCompare(location.search))};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
  const comparedHere=useRef(false);
- function openCompare(ids:string[]){history.pushState(null,'',withCompare(location.href,ids));comparedHere.current=true;setCmp(ids);scrollTo({top:0})}
+ function openCompare(ids:string[]){history.pushState(null,'',withCompare(location.href,ids));dispatchEvent(new Event('gm-navigation'));comparedHere.current=true;setCmp(ids);scrollTo({top:0})}
  function closeCompare(){setPicks(cmp);if(comparedHere.current){comparedHere.current=false;history.back();return}history.replaceState(null,'',withCompare(location.href,[]));setCmp([])}
  function changeCompare(ids:string[]){if(ids.length<2){setPicks(ids);if(comparedHere.current){comparedHere.current=false;history.back();return}history.replaceState(null,'',withCompare(location.href,[]));setCmp([]);return}history.replaceState(null,'',withCompare(location.href,ids));setCmp(ids)}
  const openedHere=useRef(false);

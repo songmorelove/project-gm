@@ -1,0 +1,33 @@
+import { NextRequest, NextResponse } from "next/server";
+import { safeNext } from "@/application/demo-gate";
+import { OAUTH_COOKIE, OAUTH_MAX_AGE, googleAuthUrl, googleConfig, packOauth, pkceChallenge, randomToken, sessionSecret } from "@/application/membership";
+import { membershipLive } from "@/application/member-status.server";
+
+export const dynamic = "force-dynamic";
+
+const NO_STORE = { "Cache-Control": "no-store, private", "Referrer-Policy": "no-referrer" };
+
+/** Where Google sends the browser back: this host's callback (the owner registers it in Google Cloud). */
+const callbackUrl =(request: NextRequest) => new URL("/api/member/google/callback", request.nextUrl.origin).toString();
+
+function back(request: NextRequest, reason: string) {
+  const url = new URL("/member", request.url);
+  url.searchParams.set("signin", reason);
+  const r = NextResponse.redirect(url, 303);
+  for (const [k, v] of Object.entries(NO_STORE)) r.headers.set(k, v);
+  return r;
+}
+
+// Sign in with Google (application/membership.ts): OAuth code flow with PKCE; state and verifier wait in an HttpOnly
+// cookie for ten minutes. ?next= is the page to return to (same site only).
+export async function GET(request: NextRequest) {
+  const google = googleConfig();
+  if (!membershipLive()) return back(request, "off");
+  if (!google || !sessionSecret()) return back(request, "setup");
+  const state = randomToken(24), verifier = randomToken(48);
+  const next = safeNext(request.nextUrl.searchParams.get("next"));
+  const response = NextResponse.redirect(googleAuthUrl({ clientId: google.clientId, redirectUri: callbackUrl(request), state, challenge: await pkceChallenge(verifier) }), 303);
+  for (const [k, v] of Object.entries(NO_STORE)) response.headers.set(k, v);
+  response.cookies.set(OAUTH_COOKIE, packOauth({ state, verifier, next }), { httpOnly: true, secure: request.nextUrl.protocol === "https:", sameSite: "lax", path: "/api/member/google", maxAge: OAUTH_MAX_AGE });
+  return response;
+}

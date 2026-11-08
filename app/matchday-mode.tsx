@@ -30,12 +30,13 @@ import '@fontsource/anuphan/400.css';
 import '@fontsource/anuphan/600.css';
 import '@fontsource/anuphan/700.css';
 import './matchday-mode.css';
+import {MemberGate} from './membership';
 
 const bangkokDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
 
 /** The page without the workspace menus: the same providers as the shell, then the matchday view. */
 export function MatchdayModePage(){
- return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><UsageTracker/><MatchdayMode/></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><PublicFootballProvider><FootballDataProvider><UsageTracker/><MemberGate><MatchdayMode/></MemberGate></FootballDataProvider></PublicFootballProvider></LocaleProvider></ThemeProvider>;
 }
 
 function Countdown({kickoff,date}:{kickoff:number|null;date:string|null}){
