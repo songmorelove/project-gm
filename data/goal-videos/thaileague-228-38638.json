@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38638,
+  "date": "2026-11-07",
+  "home": "CHUMPHON UNITED",
+  "away": "PSU SURATTHANI CITY",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ชุมพร ยูไนเต็ด พบ พีเอสยู สุราษฎร์ธานี ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 7-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=f2N_Og2ulIg",
+    "youtubeId": "f2N_Og2ulIg",
+    "viewedAt": "2026-11-08T12:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g22",
+      "minute": "22",
+      "team": "away",
+      "scorer": 56,
+      "score": "0-1",
+      "assist": 24,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball won in midfield, counter, pass through, one-on-one",
+      "patternTh": "ตัดบอลกลางสนาม สวนกลับ แทงทะลุ ดวลตัวต่อตัว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 62,
+        "goal": 73,
+        "replay": 86.5
+      },
+      "how": "Chumphon lose the ball after a throw-in and PSU break through #10 Natthawut; #24 Manphian slides the ball through for #56 Tontawan, who goes one-on-one with keeper #40 Saifu and scores.",
+      "howTh": "ชุมพรเสียบอลหลังลูกทุ่ม พีเอสยูสวนกลับผ่าน #10 ณัฐวุฒิ #24 กันต์กวี แทงบอลให้ #56 ต้นตะวัน หลุดไปดวลตัวต่อตัวกับผู้รักษาประตู #40 ไซฟู แล้วจบเรียบร้อย"
+    },
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-2",
+      "assist": 71,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Midfield mix-up, ball won, out to the right, pass, shot past the keeper",
+      "patternTh": "ผิดพลาดกันเองกลางสนาม แย่งบอลได้ ออกขวา ส่งให้ยิงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 229,
+        "goal": 241,
+        "replay": 247.5
+      },
+      "how": "A mix-up between #92 Airfan and #8 Jirakrit in midfield lets substitute #71 Sirawit in; he works it out to the right and slips it to #19 Bernardo, who shoots past #40 Saifu.",
+      "howTh": "#92 อิรฟาน กับ #8 จิรกฤต ผิดพลาดกันเองกลางสนาม #71 สิรวิชญ์ ตัวสำรองขยันเข้าไปได้บอล ออกขวาแล้วไหลให้ #19 Bernardo ยิงผ่านตัว #40 ไซฟู เข้าไป"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": 70,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Down the left, ball in, first-time left-foot finish",
+      "patternTh": "ขึ้นทางซ้าย เปิดเข้ามา ซัดซ้ายทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 267,
+        "goal": 273,
+        "replay": 280
+      },
+      "how": "Chumphon go up the left, #70 Kim plays the ball in and #9 Onyema hits it first time with his left foot.",
+      "howTh": "ชุมพรขึ้นมาทางซ้าย #70 Kim เปิดเข้ามา #9 Onyema ไม่จับ ซัดด้วยซ้ายทันทีเข้าไป"
+    }
+  ]
+}
