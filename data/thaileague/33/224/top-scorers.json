@@ -9,15 +9,6 @@
   "goal_for": 6
  },
  {
-  "person_id": 85071,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260825-164125-4b51b6df-7410-406d-8ea4-3803eade8b2d",
-  "first_name": "GUILHERME",
-  "last_name": "BISSOLI CAMPOS",
-  "first_name_en": "GUILHERME",
-  "last_name_en": "BISSOLI CAMPOS",
-  "goal_for": 5
- },
- {
   "person_id": 2241,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260923-211216-7b338488-21d7-4e0d-934e-90a5868dec15.png",
   "first_name": "พีรดนย์",
@@ -27,13 +18,22 @@
   "goal_for": 5
  },
  {
-  "person_id": 87823,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260903-195725-b848323a-d2a5-41e5-b620-fd137c887037.png",
-  "first_name": "DA SILVA  PEREIRA",
-  "last_name": "EWERTON",
-  "first_name_en": "DA SILVA  PEREIRA",
-  "last_name_en": "EWERTON",
-  "goal_for": 4
+  "person_id": 85071,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260825-164125-4b51b6df-7410-406d-8ea4-3803eade8b2d",
+  "first_name": "GUILHERME",
+  "last_name": "BISSOLI CAMPOS",
+  "first_name_en": "GUILHERME",
+  "last_name_en": "BISSOLI CAMPOS",
+  "goal_for": 5
+ },
+ {
+  "person_id": 88011,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260812-150013-0fe7857b-ff45-4f91-bd4f-422b9a4caf8d.png",
+  "first_name": "EDGAR ANTONIO",
+  "last_name": "MENDEZ ORTEGA",
+  "first_name_en": "EDGAR ANTONIO",
+  "last_name_en": "MENDEZ ORTEGA",
+  "goal_for": 5
  },
  {
   "person_id": 83755,
@@ -42,6 +42,15 @@
   "last_name": "LIRA SOUSA",
   "first_name_en": "WILLIAN",
   "last_name_en": "LIRA SOUSA",
+  "goal_for": 4
+ },
+ {
+  "person_id": 94991,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-164441-7a7ed496-cbf9-474b-a27e-f0efae6acce1.png",
+  "first_name": "NATHAN",
+  "last_name": "PALAFOZ DE SOUSA",
+  "first_name_en": "NATHAN",
+  "last_name_en": "PALAFOZ DE SOUSA",
   "goal_for": 4
  },
  {
@@ -54,15 +63,6 @@
   "goal_for": 4
  },
  {
-  "person_id": 88011,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260812-150013-0fe7857b-ff45-4f91-bd4f-422b9a4caf8d.png",
-  "first_name": "EDGAR ANTONIO",
-  "last_name": "MENDEZ ORTEGA",
-  "first_name_en": "EDGAR ANTONIO",
-  "last_name_en": "MENDEZ ORTEGA",
-  "goal_for": 4
- },
- {
   "person_id": 94816,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-094456-90169525-0cf3-4e04-8c05-d81a5f7b28a0.png",
   "first_name": "JEFESSON VIEIRA",
@@ -72,12 +72,12 @@
   "goal_for": 4
  },
  {
-  "person_id": 94991,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-164441-7a7ed496-cbf9-474b-a27e-f0efae6acce1.png",
-  "first_name": "NATHAN",
-  "last_name": "PALAFOZ DE SOUSA",
-  "first_name_en": "NATHAN",
-  "last_name_en": "PALAFOZ DE SOUSA",
+  "person_id": 87823,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260903-195725-b848323a-d2a5-41e5-b620-fd137c887037.png",
+  "first_name": "DA SILVA  PEREIRA",
+  "last_name": "EWERTON",
+  "first_name_en": "DA SILVA  PEREIRA",
+  "last_name_en": "EWERTON",
   "goal_for": 4
  },
  {
