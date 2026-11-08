@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38004,
+  "date": "2026-11-07",
+  "home": "KHELANG UNITED",
+  "away": "PHITSANULOK FC",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] เขลางค์ ยูไนเต็ด พบ พิษณุโลก เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=g1AiYxI03fA",
+    "youtubeId": "g1AiYxI03fA",
+    "viewedAt": "2026-11-08T11:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "away",
+      "scorer": 39,
+      "score": "0-1",
+      "assist": 96,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Attack down the left, low pass, control and turn, near-post finish",
+      "patternTh": "บุกทางซ้าย จ่ายเรียด จับพลิกยิงเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 116,
+        "goal": 127.5,
+        "replay": 139
+      },
+      "how": "Phitsanulok attack down the left through #96 Punnapob N. and #23 Kitisak; #96 Punnapob N. plays a low pass in, #39 Natthawut controls it with his left foot, turns and shoots with his right inside the near post past #23 K.lattaphon.",
+      "howTh": "พิษณุโลกบุกทางซ้ายผ่าน #96 ปุณณภพ กับ #23 กิติศักดิ์ #96 ปุณณภพ จ่ายเรียดเข้ามา #39 ณัฐวุฒิิ จับด้วยซ้าย พลิกตัวยิงด้วยขวาเข้าเสาแรกผ่าน #23 ลัทธพล"
+    }
+  ]
+}

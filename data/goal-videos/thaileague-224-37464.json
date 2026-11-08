@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37464,
+  "date": "2026-11-07",
+  "home": "Port FC",
+  "away": "Chonburi FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ การท่าเรือ เอฟซี พบ ชลบุรี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 7-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=f9B1qP8WjEU",
+    "youtubeId": "f9B1qP8WjEU",
+    "viewedAt": "2026-11-08T10:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g12",
+      "minute": "12",
+      "team": "home",
+      "scorer": 5,
+      "score": "1-0",
+      "assist": 14,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Cross, header off a team-mate, flicked back, left-foot shot",
+      "patternTh": "เปิดเข้ามา โหม่งโดนเพื่อน ดีดกลับมา ยิงเท้าซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 37,
+        "goal": 46,
+        "replay": 52.5
+      },
+      "how": "#4 Suphanan plays it short to #24 Jakkaphan, who looks up and crosses; the header hits a Port team-mate, #14 Teerasak flicks the loose ball back — the commentators were not sure he meant it — and #5 Peeradol hammers it in with his left foot.",
+      "howTh": "#4 ศุภนันท์ ส่งสั้นให้ #24 จักรพันธ์ มองแล้วเปิดเข้าไป ลูกโหม่งไปโดนพวกเดียวกัน #14 ธีรศักดิ์ ดีดบอลตอกกลับมา ผู้บรรยายก็ไม่แน่ใจว่าตั้งใจหรือไม่ แล้ว #5 พีรดนย์ ซัดด้วยเท้าซ้ายเข้าไป"
+    },
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "A first header was blocked and the ball was crossed in again; the commentary does not name who delivered it.",
+      "assistNoteTh": "โหม่งครั้งแรกติดบล็อก แล้วมีการเปิดเข้ามาอีกครั้ง คำบรรยายไม่ได้บอกชื่อคนเปิด",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball into the box, header blocked, second cross, free header",
+      "patternTh": "หยอดเข้ากรอบ โหม่งติดบล็อก เปิดซ้ำ โหม่งเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 162,
+        "goal": 171.5,
+        "replay": 177
+      },
+      "how": "Chonburi put the ball into the box and a first header is blocked; the ball is crossed in again and #9 Dennis, unmarked behind #36 A.peerawat, who cannot get up high enough, heads the equaliser.",
+      "howTh": "ชลบุรีหยอดบอลเข้ากรอบเขตโทษ โหม่งครั้งแรกติดบล็อก บอลถูกเปิดเข้ามาอีกครั้ง #9 Dennis ที่ยืนอยู่ด้านหลัง #36 พีฬาวัช ซึ่งขึ้นโหม่งไม่สุด โขกเข้าไปตีเสมอ"
+    }
+  ]
+}

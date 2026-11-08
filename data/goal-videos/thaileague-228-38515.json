@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38515,
+  "date": "2026-11-07",
+  "home": "THONBURI UNITED",
+  "away": "HUAHIN CITY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ธนบุรี ยูไนเต็ด พบ หัวหิน ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 7-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=tKWTqwt_VG4",
+    "youtubeId": "tKWTqwt_VG4",
+    "viewedAt": "2026-11-08T12:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g16",
+      "minute": "16",
+      "team": "home",
+      "scorer": 4,
+      "score": "1-0",
+      "assist": 98,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Curling corner, unmarked header down",
+      "patternTh": "เตะมุมโค้ง โหม่งกดลงพื้นโดยไม่มีตัวประกบ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 41,
+        "goal": 46,
+        "replay": 57
+      },
+      "how": "#98 Wisarut curls a right-footed corner into the box and #4 Piravich, left unmarked by #89 R.pornnarong, heads it down into the net.",
+      "howTh": "#98 วิศรุต เปิดเตะมุมโค้งด้วยเท้าขวาเข้ามา #4 พีรวิชญ์ ที่หลุดจากการประกบของ #89 พรณรงค์ โหม่งกดลงพื้นเข้าประตู"
+    },
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "home",
+      "scorer": 13,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The commentary does not name who delivered the set piece.",
+      "assistNoteTh": "คำบรรยายไม่ได้บอกชื่อคนเปิดลูกตั้งเตะ",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Set piece to the near post, flicked in",
+      "patternTh": "ลูกตั้งเตะเปิดเสาแรก สะกิดเปลี่ยนทางเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 79,
+        "goal": 85,
+        "replay": 100
+      },
+      "how": "Two minutes later another set piece is swung in with the left foot to the near post, and #13 Wipoo, on his own, flicks it in with his right foot past #24 Watcharapol.",
+      "howTh": "อีกสองนาทีต่อมา ลูกตั้งเตะถูกเปิดด้วยเท้าซ้ายไปที่เสาแรก #13 วิภู ที่อยู่คนเดียวสะกิดด้วยขวาเปลี่ยนทางผ่าน #24 วัชรพล เข้าไป"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "away",
+      "scorer": 23,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary does not name who crossed.",
+      "assistNoteTh": "คำบรรยายไม่ได้บอกชื่อคนเปิด",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "To the byline, turn, cross to the far post, finish",
+      "patternTh": "ไปสุดเส้น ล็อกหลบ เปิดเสาไกล แปะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 219.5,
+        "goal": 229,
+        "replay": 245
+      },
+      "how": "Hua Hin get to the byline, a sharp turn creates the space and the ball is crossed to the far post, where substitute #23 Jirapat turns it in past #30 Youngaun.",
+      "howTh": "หัวหินไปถึงสุดเส้น ล็อกหลบได้สวยแล้วเปิดไปเสาไกล #23 จิรพัฒน์ ตัวสำรองแปะเข้าไป #30 ย่งอัน เซฟไม่ไหว"
+    }
+  ]
+}

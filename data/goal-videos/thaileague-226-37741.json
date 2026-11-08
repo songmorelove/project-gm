@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37741,
+  "date": "2026-11-07",
+  "home": "Muangthong United",
+  "away": "PATTAYA UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ เมืองทอง ยูไนเต็ด พบ พัทยา ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 7-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=g56pbHCYNPE",
+    "youtubeId": "g56pbHCYNPE",
+    "viewedAt": "2026-11-08T10:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 28,
+      "score": "1-0",
+      "assist": 11,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick lofted in, header down, in off the keeper's shin",
+      "patternTh": "ฟรีคิกเปิดยกเข้ามา โหม่งกดลงพื้น บอลโดนหน้าแข้งผู้รักษาประตูเข้าไป",
+      "bodyPart": "head",
+      "clip": {
+        "from": 152,
+        "goal": 157,
+        "replay": 163
+      },
+      "how": "#11 Jaroensak lifts a free kick into the box and #28 Kim Dongsu heads it down hard into the ground; keeper #19 Thitikit misjudges the bounce and the ball goes in off his shin.",
+      "howTh": "#11 เจริญศักดิ์ เปิดฟรีคิกยกเข้ามาในกรอบเขตโทษ #28 Kim Dongsu โหม่งกดลงพื้นอย่างแรง ผู้รักษาประตู #19 ฐิติกิตต์ กะจังหวะผิด บอลโดนหน้าแข้งพุ่งเข้าประตู"
+    },
+    {
+      "id": "g66",
+      "minute": "66",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary says the shot was taken by #20 after he ran at the defence, while the official report names #7 as the scorer, so the last pass to the scorer cannot be told.",
+      "assistNoteTh": "คำบรรยายบอกว่า #20 เป็นคนลากเข้าไปยิง แต่รายงานทางการให้ #7 เป็นผู้ทำประตู จึงบอกไม่ได้ว่าใครจ่ายให้ผู้ทำประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Run at the defence on the left, shot deflected in",
+      "patternTh": "ลากบอลเข้าทางซ้าย ยิงแฉลบเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 187,
+        "goal": 199,
+        "replay": 205
+      },
+      "how": "Pattaya work the ball forward down the left; the commentary has #20 Jirapong running at #27 Kempter and shooting, and the ball deflects off #28 Kim Dongsu's shoulder past the wrong-footed keeper. The official report credits #7 Karn.",
+      "howTh": "พัทยาเดินบอลขึ้นมาทางซ้าย คำบรรยายบอกว่า #20 จิระพงษ์ ลากจี้ใส่ #27 Kempter แล้วยิง บอลแฉลบหัวไหล่ #28 Kim Dongsu เปลี่ยนทางผ่านผู้รักษาประตูที่พุ่งผิดทาง รายงานทางการให้เป็นประตูของ #7 กานต์"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "away",
+      "scorer": 23,
+      "score": "1-2",
+      "assist": 7,
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Throw-in, headed clearance, cut inside, ball across, placed finish",
+      "patternTh": "บอลทุ่ม โหม่งสกัดออกมา หักเข้ากลาง เปิดให้ยิงแปรเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 227,
+        "goal": 232.5,
+        "replay": 242.7
+      },
+      "how": "In the 89th minute a throw-in is headed out, the ball reaches #7 Karn, who cuts inside and plays it across to an unmarked #23 Somkid; he side-foots a curling shot past keeper #26 Khanaphod inside the post.",
+      "howTh": "นาทีที่ 89 บอลทุ่มถูกโหม่งสกัดออกมาเข้าทาง #7 กานต์ หักเข้ามาแล้วเปิดให้ #23 สมคิด ที่ว่างอยู่ แปรโค้งหนีมือผู้รักษาประตู #26 คณพศ เสียบเสาเข้าไป"
+    }
+  ]
+}
