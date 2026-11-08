@@ -38,8 +38,9 @@ function Form({value,club,competition}:{value:string;club?:string;competition?:P
  return <span className="ls-form" aria-label={`${tr('Recent form')}: ${value||'—'}`}>{value?value.split('').map((v,i)=>linked?<MatchLink key={i} fixtureKey={fixtureKeyOf(games[i].providerMatchId)} className="ls-form-link" title={`${teamTr(games[i].home)} ${games[i].homeScore}–${games[i].awayScore} ${teamTr(games[i].away)}`}><i data-result={v}>{tr(v)}</i></MatchLink>:<i key={i} data-result={v}>{tr(v)}</i>):'—'}</span>;
 }
 
-export function LeagueStats({competition,competitions,onCompetition,clubName,season,onTeam,roundPanel}:{
+export function LeagueStats({competition,competitions,onCompetition,clubName,season,onTeam,roundPanel,onYouth}:{
  competition:PublicDataset|null;competitions:PublicDataset[];onCompetition:(id:number)=>void;clubName:string;season:string;onTeam:(name:string)=>void;
+ /** Opens the U-21 league (its own view, 7 Nov 2026); no chip when absent. */ onYouth?:()=>void;
  /** Cup competitions have no table: their results by round. */ roundPanel:React.ReactNode;
 }){
  const {locale}=useI18n();
@@ -86,7 +87,8 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  return <section className="ls" data-tab={tab} aria-label={tr('League & Stats')}>
   <header className="ls-head">
    <h1>{tr('League & Stats')}</h1>
-   <div className="md-competitions ls-comps" role="group" aria-label={tr('Competition')}>{competitions.map(d=><button key={d.tournament} type="button" aria-pressed={d.tournament===competition?.tournament} onClick={()=>chooseCompetition(d.tournament)} title={label(d)}>{label(d).replace(/\s*\d{4}\/\d{2,4}$/,'')}</button>)}</div>
+   <div className="md-competitions ls-comps" role="group" aria-label={tr('Competition')}>{competitions.map(d=><button key={d.tournament} type="button" aria-pressed={d.tournament===competition?.tournament} onClick={()=>chooseCompetition(d.tournament)} title={label(d)}>{label(d).replace(/\s*\d{4}\/\d{2,4}$/,'')}</button>)}
+    {onYouth&&<button type="button" aria-pressed={false} onClick={onYouth} title={tr('U-21 Youngster League')}>U-21</button>}</div>
    <nav className="ls-tabs" aria-label={tr('League & Stats sections')}>{([['table','Table'],['players','Player stats'],['teams','Team stats']] as const).map(([k,l])=><button key={k} type="button" aria-pressed={tab===k} onClick={()=>choose(k)}>{tr(l)}</button>)}</nav>
   </header>
   {competition&&zones.length>0&&<nav className="ls-zonebar" aria-label={tr('League zone')}>

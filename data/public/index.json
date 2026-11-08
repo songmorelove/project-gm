@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-07T20:31:10.394Z",
+ "generatedAt": "2026-11-08T01:46:28.437Z",
  "season": 33,
  "seasons": [
   33,
@@ -215,6 +215,70 @@
     {
      "file": "players.json",
      "sha256": "d2fc2a64380e52552fefa26a48ca6a91cf951608a09621bbc656f967bcec0961"
+    }
+   ]
+  },
+  {
+   "id": 229,
+   "season": 33,
+   "seasonLabel": "2026/27",
+   "kind": "U21",
+   "name": "PEA U-21 YOUNGSTER LEAGUE 2026/27",
+   "nameTh": "PEA U-21 YOUNGSTER LEAGUE 2026/27",
+   "file": "thaileague-229.json",
+   "lineupsFile": "thaileague-229-lineups.json",
+   "latestResultDate": "2026-11-06",
+   "matches": 176,
+   "finished": 44,
+   "teams": 16,
+   "players": 821,
+   "checks": [
+    {
+     "name": "Every finished match has a score",
+     "ok": true,
+     "detail": "44 finished"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "821 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "8 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
+    }
+   ],
+   "sources": [
+    {
+     "file": "matches.json",
+     "sha256": "d1adf4bbaacaaa11e48918b37d11faaf381f15f78562514248c89fd1d92b7074"
+    },
+    {
+     "file": "teams.json",
+     "sha256": "ac6101b8166fd4b47604b1983c29d364913f9c604ff6566652def41880045aaa"
+    },
+    {
+     "file": "standings.json",
+     "sha256": "b9458b1aba83653d001e395ccc2d450301bbb2b47944706bcc4e35e67eceb10b"
+    },
+    {
+     "file": "top-scorers.json",
+     "sha256": "6a0cf5fe21be09617a8dd7a4cfd6e7f8e911bd798fc99cd2029a6a9e4a471d15"
+    },
+    {
+     "file": "players.json",
+     "sha256": "623b79fe1b49959d3082ed6dc3d9843bef61587ab4a42c8f8481ecfadaefc045"
     }
    ]
   },
@@ -545,6 +609,70 @@
     {
      "file": "players.json",
      "sha256": "460a4e9d75a91be13502ddb1de48aeb76b13974abc16b3a07e5979a0edffdbdf"
+    }
+   ]
+  },
+  {
+   "id": 212,
+   "season": 32,
+   "seasonLabel": "2025/26",
+   "kind": "U21",
+   "name": "PEA U-21 YOUNGSTER LEAGUE 2025",
+   "nameTh": "PEA U-21 YOUNGSTER LEAGUE 2025",
+   "file": "thaileague-212.json",
+   "lineupsFile": "thaileague-212-lineups.json",
+   "latestResultDate": "2025-12-24",
+   "matches": 74,
+   "finished": 72,
+   "teams": 12,
+   "players": 293,
+   "checks": [
+    {
+     "name": "Every finished match has a score",
+     "ok": true,
+     "detail": "72 finished"
+    },
+    {
+     "name": "Player goals never exceed team goals",
+     "ok": true,
+     "detail": "all teams"
+    },
+    {
+     "name": "Player appearances never exceed team games",
+     "ok": true,
+     "detail": "74 players"
+    },
+    {
+     "name": "Implausible or missing heights shown as unknown",
+     "ok": true,
+     "detail": "0 players"
+    },
+    {
+     "name": "Minutes are plausible for appearances",
+     "ok": true,
+     "detail": "all players"
+    }
+   ],
+   "sources": [
+    {
+     "file": "matches.json",
+     "sha256": "87fbda3b7e093be6a53fe6ef9c2d855119037f788889ea22146054ae856eb246"
+    },
+    {
+     "file": "teams.json",
+     "sha256": "7f4dbc23d3cb7a03573b5a19c8321d5d21a48234081318b68db5e9b45f50fa1a"
+    },
+    {
+     "file": "standings.json",
+     "sha256": "ba2b3d4477a867241b2687b2b508eb41b238c9abcaf69d814ae868fafed72ab9"
+    },
+    {
+     "file": "top-scorers.json",
+     "sha256": "9abb421c24bc62ea2a01edc2db8294da5337168d0d2dbe5f945db8364b56285b"
+    },
+    {
+     "file": "players.json",
+     "sha256": "0ebb6e26c13c140b8775aa80ecad9573b3f89b4d6de3e37c649054e9f831cd9f"
     }
    ]
   },

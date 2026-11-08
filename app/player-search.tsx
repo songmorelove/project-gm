@@ -17,6 +17,8 @@ import {OpponentPlayerProfile} from './opponent-player-profile';
 import {PickBox,PickButton,CompareBar,PlayerCompare,setPicks} from './player-compare';
 import {readCompare,withCompare,resolveRows} from '@/application/player-compare';
 import {useI18n} from './i18n';
+import {loadYouthLeague} from '@/application/youth-league';
+import type {PublicDataset} from '@/application/public-dataset';
 import './team-players.css';
 import './player-search.css';
 
@@ -59,9 +61,12 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  useSyncExternalStore(onSeasonData,dataVersion,dataVersion);
  const {t,teamName,personName,locale}=useI18n();
  const ready=seasonData().seasonLabel===season;
- const all=useMemo(()=>ready?searchRows(bangkokToday()):[],
+ // The U-21 league (7 Nov 2026) is loaded on its own, for the "Plays U-21 league" filter and the U-21 line.
+ const [youth,setYouth]=useState<PublicDataset|null>(null);
+ useEffect(()=>{let live=true;loadYouthLeague(season).then(d=>{if(live)setYouth(d)},()=>{});return()=>{live=false};},[season]);
+ const all=useMemo(()=>ready?searchRows(bangkokToday(),youth):[],
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  [ready,dataVersion()]);
+  [ready,dataVersion(),youth]);
  const [f,setF]=useState<SearchFilters>(defaultFilters);
  const [sort,setSort]=useState<SearchSort>('minutes');
  const [page,setPage]=useState(0);
@@ -140,7 +145,8 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
     <section><div className="psx-ck psx-more" role="group" aria-label={t('More')}>
      <button type="button" aria-pressed={f.scored} onClick={()=>set('scored',!f.scored)}>{t('Scored')}</button>
      <button type="button" aria-pressed={f.noYellow} onClick={()=>set('noYellow',!f.noYellow)}>{t('No yellows')}</button>
-     <button type="button" aria-pressed={f.loan} onClick={()=>set('loan',!f.loan)} title={t('Registered on loan from another club')}>{t('On loan')}</button></div></section>
+     <button type="button" aria-pressed={f.loan} onClick={()=>set('loan',!f.loan)} title={t('Registered on loan from another club')}>{t('On loan')}</button>
+     {youth&&<button type="button" aria-pressed={!!f.u21} onClick={()=>set('u21',!f.u21)} title={t('Also played in the U-21 Youngster League this season')}>{t('Plays U-21 league')}</button>}</div></section>
    </aside>
    <div className="psx-card psx-results">
     <div className="psx-chips"><b>{t('{n} players',{n:results.length.toLocaleString('en')})}</b>
@@ -179,6 +185,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
      {pick.age===null&&pick.player.dateOfBirth&&<li className="psx-warn"><span>{t('Birth date in official record')}</span><b>{pick.player.dateOfBirth} ⚠</b></li>}
      <li><span>{t('Official age group')}</span><b>{pick.ageGroup??'—'}</b></li>
      {pick.loanFrom&&<li><span>{t('On loan from')}</span><b>{teamName(pick.loanFrom)}</b></li>}
+     {pick.u21&&(pick.u21.apps??0)>0&&<li><span>{t('U-21 League')}</span><b>{t('{a} apps · {m} min · {g} goals',{a:pick.u21.apps??'—',m:pick.u21.minutes??'—',g:pick.u21.goals??'—'})}</b></li>}
      <li><span>{t('Starts')} · {t('Goals/90')}</span><b>{pick.starts??'—'} · {pick.goalsPer90===null?'—':pick.goalsPer90.toFixed(2)}</b></li>
      <li><span>{t('Yellow · red cards')}</span><b>{pick.yellows??'—'} · {pick.reds??'—'}</b></li>
      {pick.player.position==='GK'?<li><span>{t('Clean sheets')}</span><b>{pick.cleanSheets??'—'}</b></li>:<li><span>{t('Man of the match')}</span><b>{pick.motm??'—'}</b></li>}

@@ -12,7 +12,9 @@ const files=readdirSync(dir).filter(f=>/^thaileague-\d+\.json$/.test(f));
 test('every competition of the season with official line-ups has a formation file',()=>{
  const seasons=new Set(files.map(f=>JSON.parse(readFileSync(new URL(f,dir),'utf8')).season));
  for(const f of readdirSync(new URL('../data/public/',import.meta.url)).filter(f=>/^thaileague-\d+-lineups\.json$/.test(f))){
-  const t=f.match(/\d+/)[0];if(!seasons.has(json(`../data/public/thaileague-${t}.json`).season.name))continue;
+  const t=f.match(/\d+/)[0];const d=json(`../data/public/thaileague-${t}.json`);if(!seasons.has(d.season.name))continue;
+  // The U-21 league has no official highlight videos, so no formation graphic to read (7 Nov 2026).
+  if(d.competition?.kind==='U21')continue;
   assert.ok(files.includes(`thaileague-${t}.json`),f);
  }
 });

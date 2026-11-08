@@ -16,6 +16,8 @@ export type SearchRow={
  goalsPer90:number|null;
  /** Share of the club's finished league minutes this player was on the pitch (0–1). */
  share:number|null;
+ /** This season in the U-21 Youngster League (same official person id), when that league is loaded (7 Nov 2026). */
+ u21:{team:string;apps:number|null;minutes:number|null;goals:number|null}|null;
 };
 export const isThai=(p:Pick<TeamPlayer,'country'|'countryCode'>)=>p.countryCode==='TH'||p.countryCode==='THA'||p.country==='Thailand';
 
@@ -25,8 +27,11 @@ function finishedByClub(d:PublicDataset){
  for(const m of d.matches)if(m.eventStatus==='FINISHED'){n.set(m.home,(n.get(m.home)??0)+1);n.set(m.away,(n.get(m.away)??0)+1)}
  return n;
 }
-export function searchRows(today:string):SearchRow[]{
+export function searchRows(today:string,youth:PublicDataset|null=null):SearchRow[]{
  const rows:SearchRow[]=[];
+ const u21=new Map<number,NonNullable<SearchRow['u21']>>();
+ if(youth)for(const t of youth.teams)for(const p of youth.squads[String(t.id)]??[])
+  if(p.providerPersonId!==null&&p.providerPersonId!==undefined)u21.set(p.providerPersonId,{team:t.name,apps:p.stats.appearances??null,minutes:p.stats.minutes??null,goals:p.stats.goals??null});
  const clubName=new Map<number,string>();
  for(const d of competitions())for(const t of d.teams)if(t.clubId!==null&&!clubName.has(t.clubId))clubName.set(t.clubId,t.name);
  for(const d of competitions()){
@@ -46,7 +51,8 @@ export function searchRows(today:string):SearchRow[]{
      weight:player.weightKg,motm:player.manOfTheMatch,ageGroup:player.ageGroup,quota:isThai(player)?'TH':player.quotaZone,
      loanFrom:player.loanFromClubId===null?null:clubName.get(player.loanFromClubId)??null,
      goalsPer90:minutes!==null&&minutes>=90&&goals!==null?goals/minutes*90:null,
-     share:minutes!==null&&games>0?Math.min(1,minutes/(games*90)):null});
+     share:minutes!==null&&games>0?Math.min(1,minutes/(games*90)):null,
+     u21:player.providerPersonId!==null?u21.get(player.providerPersonId)??null:null});
    }
   }
  }
@@ -61,6 +67,7 @@ export type SearchFilters={
  ageMin:number;ageMax:number;ageGroups:('U21'|'U23')[];
  nationality:'all'|'thai'|'foreign';quota:Quota[];
  heightMin:number;heightMax:number;scored:boolean;noYellow:boolean;loan:boolean;
+ /** Also played in the U-21 Youngster League this season. */ u21?:boolean;
 };
 export const defaultFilters:SearchFilters={query:'',leagues:['T1','T2','T3'],group:'all',team:'all',position:'All',ageMin:AGE_RANGE[0],ageMax:AGE_RANGE[1],ageGroups:[],
  nationality:'all',quota:[],heightMin:HEIGHT_RANGE[0],heightMax:HEIGHT_RANGE[1],scored:false,noYellow:false,loan:false};
@@ -84,6 +91,7 @@ export function filterRows(rows:SearchRow[],f:SearchFilters,teamLabel:(club:stri
   if(f.scored&&!((r.goals??0)>0))return false;
   if(f.noYellow&&!(r.yellows===0&&(r.minutes??0)>0))return false;
   if(f.loan&&!r.loanFrom&&p.loanFromClubId===null)return false;
+  if(f.u21&&!((r.u21?.apps??0)>0))return false;
   if(q&&!(norm(p.name).includes(q)||norm(p.nameTh??'').includes(q)||norm(r.club).includes(q)||norm(teamLabel(r.club)).includes(q)||String(p.shirtNumber)===q))return false;
   return true;
  });
@@ -113,6 +121,7 @@ export function activeChips(f:SearchFilters):Chip[]{
  if(f.scored)c.push({id:'scored',label:'Scored',clear:{scored:false}});
  if(f.noYellow)c.push({id:'noYellow',label:'No yellows',clear:{noYellow:false}});
  if(f.loan)c.push({id:'loan',label:'On loan',clear:{loan:false}});
+ if(f.u21)c.push({id:'u21',label:'Plays U-21 league',clear:{u21:false}});
  return c;
 }
 export const QUOTA_LABEL:Record<Quota,string>={S:'ASEAN',A:'Asian (AFC)',F:'Other foreign'};

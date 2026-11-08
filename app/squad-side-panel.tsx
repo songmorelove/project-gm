@@ -40,7 +40,7 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
   </section>}
   <PlayerGoalVideos club={club} player={{providerPersonId:player.providerPersonId,name:player.name}}/>
   {earlier.length>0&&<section><h4>{t('Earlier seasons')}</h4>
-   <ul className="tp-side-career">{earlier.map(c=><li key={`${c.seasonLabel}|${c.team}`}><span><strong>{c.seasonLabel}</strong><small><TeamLink name={c.team} season={c.seasonLabel}>{teamName(c.team)}</TeamLink></small></span><span>{t('{n} apps',{n:c.stats.appearances??'—'})} · {c.stats.minutes??'—'}′ · {t('{n} goals',{n:c.stats.goals??'—'})}</span></li>)}</ul>
+   <ul className="tp-side-career">{earlier.map(c=><li key={`${c.seasonLabel}|${c.team}|${c.youth?'U21':''}`}><span><strong>{c.seasonLabel}</strong><small><TeamLink name={c.team} season={c.seasonLabel}>{teamName(c.team)}</TeamLink>{c.youth?' U-21':''}</small></span><span>{t('{n} apps',{n:c.stats.appearances??'—'})} · {c.stats.minutes??'—'}′ · {t('{n} goals',{n:c.stats.goals??'—'})}</span></li>)}</ul>
   </section>}
   </div>
   <button type="button" className="tp-side-open" onClick={onOpen}>{t('Open full profile')}<ArrowRight size={16} aria-hidden/></button>

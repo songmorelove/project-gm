@@ -345,8 +345,9 @@ export const seasonLabelOf = meta => {
   const y = Number(String(meta?.season_start_date ?? '').slice(0, 4));
   return y ? `${y}/${String((y + 1) % 100).padStart(2, '0')}` : null;
 };
-/** League tier 1-3, or 'cup'. */
-export const competitionKind = meta => /CUP/i.test(meta?.name_en ?? '') ? 'cup'
+/** League tier 1-3, 'cup', or 'U21' (the U-21 Youngster League, a youth league kept apart from the senior pages). */
+export const competitionKind = meta => /\bU-?21\b|YOUNGSTER/i.test(meta?.name_en ?? '') ? 'U21'
+  : /CUP/i.test(meta?.name_en ?? '') ? 'cup'
   : /\bLEAGUE III\b|THAI LEAGUE 3/i.test(meta?.name_en ?? '') ? 'T3'
   : /\bLEAGUE II\b|^MUANG THAI LEAGUE$/i.test((meta?.name_en ?? '').trim()) ? 'T2' : 'T1';
 

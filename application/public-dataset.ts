@@ -40,7 +40,7 @@ export type PublicStanding = {
 export type PublicTeam = { id: number; clubId: number | null; name: string; nameTh: string | null; logo: string | null };
 export type PublicDataset = {
   schemaVersion: 1; generatedAt: string; season: { id: number; name: string | null }; tournament: number;
-  competition?: { id: number; name: string | null; nameTh: string | null; kind?: 'T1' | 'T2' | 'T3' | 'cup'; seasonLabel?: string | null };
+  competition?: { id: number; name: string | null; nameTh: string | null; kind?: 'T1' | 'T2' | 'T3' | 'cup' | 'U21'; seasonLabel?: string | null };
   sources: { file: string; sha256: string }[]; latestResultDate: string | null;
   teams: PublicTeam[]; matches: PublicMatch[]; standings: PublicStanding[];
   topScorers: { providerPersonId: number; name: string | null; nameTh: string | null; goals: number | null }[];

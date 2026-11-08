@@ -13,27 +13,34 @@ const reports=Object.values(json('../data/public/thaileague-226-lineups.json'));
 const formations=json('../data/formations/thaileague-226.json').matches;
 const goalFiles=readdirSync(new URL('../data/goal-videos/',import.meta.url)).filter(f=>/^thaileague-226-\d+\.json$/.test(f)).map(f=>json('../data/goal-videos/'+f));
 const US='Police Tero FC',THEM='UTTARADIT FC';
+// The data moves on after each sync (the 7 Nov match was played on the day); these tests read it as it stood on
+// 5 Nov 2026, so they keep checking the same brief (8 Nov 2026).
+const AS_OF='2026-11-05';
+const asOf=ms=>ms.map(m=>m.date&&m.date>AS_OF?{...m,homeScore:null,awayScore:null,homePenalties:null,awayPenalties:null,eventStatus:'SCHEDULED'}:m);
+const t2m=asOf(t2.matches);
+const reportsAsOf=reports.filter(r=>r.date<=AS_OF);
+const goalFilesAsOf=goalFiles.filter(m=>m.date<=AS_OF);
 
 test('the brief opens on the next meeting: away at Uttaradit, 7 Nov 2026, matchday 10, with the official venue', ()=>{
- const f=B.nextMeeting(t2.matches,US,THEM,'2026-11-05');
+ const f=B.nextMeeting(t2m,US,THEM,'2026-11-05');
  assert.deepEqual({date:f.date,kickoff:f.kickoff,round:f.round,home:f.home,away:f.away,weAreHome:f.weAreHome,venueTh:f.venueTh},
   {date:'2026-11-07',kickoff:'18:30',round:10,home:THEM,away:US,weAreHome:false,venueTh:'สนามกีฬากลางจังหวัดอุตรดิตถ์ (หมอนไม้)'});
  // After that match the next meeting is the return fixture, at home.
  const back=B.nextMeeting(t2.matches,US,THEM,'2026-11-08');
  assert.equal(back.date,'2027-02-28');assert.equal(back.weAreHome,true);
- assert.equal(B.nextMeeting(t2.matches,US,'No Such Club','2026-11-05'),null);
- assert.equal(B.upcomingOpponents(t2.matches,US,'2026-11-05')[0].opponent,THEM);
+ assert.equal(B.nextMeeting(t2m,US,'No Such Club','2026-11-05'),null);
+ assert.equal(B.upcomingOpponents(t2m,US,'2026-11-05')[0].opponent,THEM);
 });
 
 test('form: last five finished matches, oldest to newest, with W/D/L from the club’s side', ()=>{
- const form=B.recentForm(t2.matches,THEM,5);
+ const form=B.recentForm(t2m,THEM,5);
  assert.deepEqual(form.map(g=>`${g.date} ${g.result} ${g.scored}-${g.conceded}`),
   ['2026-10-11 W 3-2','2026-10-15 D 1-1','2026-10-18 L 2-3','2026-10-24 W 2-0','2026-11-01 D 1-1']);
  assert.equal(form.at(-1).home,false);
 });
 
 test('formations from the highlight graphics: counted, most used first; matches without a graphic are not guessed', ()=>{
- const games=t2.matches.filter(m=>(m.home===THEM||m.away===THEM)&&m.homeScore!==null).map(m=>{
+ const games=t2m.filter(m=>(m.home===THEM||m.away===THEM)&&m.homeScore!==null).map(m=>{
   const f=formations.find(x=>x.date===m.date&&x.home===m.home&&x.away===m.away);const side=f?(f.home===THEM?f.sides.home:f.sides.away):null;
   return {date:m.date,formation:side?.formation??null};});
  const s=B.formationSummary(games);
@@ -44,7 +51,7 @@ test('formations from the highlight graphics: counted, most used first; matches 
 });
 
 test('how they score and concede, from the goal readings; unread readings are counted as unseen', ()=>{
- const goals=goalFiles.filter(m=>m.home===THEM||m.away===THEM).flatMap(m=>m.goals.map(g=>({forClub:(g.team==='home'?m.home:m.away)===THEM,situation:g.situation,flank:g.flank,finalAction:g.finalAction})));
+ const goals=goalFilesAsOf.filter(m=>m.home===THEM||m.away===THEM).flatMap(m=>m.goals.map(g=>({forClub:(g.team==='home'?m.home:m.away)===THEM,situation:g.situation,flank:g.flank,finalAction:g.finalAction})));
  const scored=B.goalSide(goals,true),conceded=B.goalSide(goals,false);
  // Every goal of their season is read: 17 scored, 12 conceded (the official results).
  assert.equal(scored.total,17);assert.equal(conceded.total,12);
@@ -69,7 +76,7 @@ test('peak periods keep ties together and stay silent without goals', ()=>{
 });
 
 test('last starting XI from the latest official team sheet, in sheet-position rows when no graphic was shown', ()=>{
- const xi=B.lastStartingXI(reports,THEM,'2026/27');
+ const xi=B.lastStartingXI(reportsAsOf,THEM,'2026/27');
  assert.equal(xi.date,'2026-11-01');assert.equal(xi.opponent,'Chiangmai United');assert.equal(xi.home,false);
  assert.deepEqual([xi.scored,xi.conceded],[1,1]);
  assert.equal(xi.starters.length,11);
@@ -91,9 +98,11 @@ test('key players by minutes and goals; unknown minutes are not ranked', ()=>{
  assert.equal(k.byMinutes.length,5);
  for(let i=1;i<k.byMinutes.length;i++)assert.ok(k.byMinutes[i-1].stats.minutes>=k.byMinutes[i].stats.minutes);
  assert.ok(k.scorers.length>0&&k.scorers.every(p=>p.stats.goals>0));
- // The card's list: the four most-used, plus the leading scorer (#17, 4 goals) who is not among them, marked.
+ // The card's list: the four most-used, plus the leading scorer(s) when not among them, marked. (Season totals move
+ // with every match, so the expected rows are worked out from the data rather than written down.)
  const rows=B.keyPlayerRows(squad,4);
- assert.deepEqual(rows.map(r=>r.player.shirtNumber),[43,26,10,28,17]);
+ const byMin=[...squad].filter(p=>p.stats.minutes!=null).sort((a,b)=>b.stats.minutes-a.stats.minutes);
+ assert.deepEqual(rows.slice(0,4).map(r=>r.player.stats.minutes),byMin.slice(0,4).map(p=>p.stats.minutes));
  const top=Math.max(...squad.map(p=>p.stats.goals??0));
  assert.ok(rows.length>=4&&rows.length<=7);
  assert.ok(rows.some(r=>r.topScorer&&r.player.stats.goals===top));

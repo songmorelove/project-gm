@@ -49,6 +49,20 @@
     "failed": 0
    }
   },
+  "212": {
+   "season": 32,
+   "name": "PEA U-21 YOUNGSTER LEAGUE 2025",
+   "matches": 74,
+   "finished": 72,
+   "teams": 12,
+   "latestResult": "2025-12-24",
+   "players": 74,
+   "pdfs": {
+    "downloaded": 144,
+    "cached": 0,
+    "failed": 0
+   }
+  },
   "213": {
    "season": 32,
    "name": "CHANG FA CUP 2025/26",
@@ -116,6 +130,20 @@
    "pdfs": {
     "downloaded": 30,
     "cached": 434,
+    "failed": 0
+   }
+  },
+  "229": {
+   "season": 33,
+   "name": "PEA U-21 YOUNGSTER LEAGUE 2026/27",
+   "matches": 176,
+   "finished": 44,
+   "teams": 16,
+   "latestResult": "2026-11-06",
+   "players": 821,
+   "pdfs": {
+    "downloaded": 88,
+    "cached": 0,
     "failed": 0
    }
   },
@@ -331,6 +359,41 @@
    "retrievedAt": "2026-11-07T20:29:45.492Z",
    "sha256": "adc1a36bcbebe10c2f9c9c518bbbe198bd617bf9e477a146eae9e0095fad16cf",
    "items": 78
+  },
+  {
+   "file": "data/thaileague/33/229/matches.json",
+   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/match-day-match-public/?tournament=229&only_valid_match=true&page=1",
+   "retrievedAt": "2026-11-07T13:49:58.922Z",
+   "sha256": "d1adf4bbaacaaa11e48918b37d11faaf381f15f78562514248c89fd1d92b7074",
+   "items": 176
+  },
+  {
+   "file": "data/thaileague/33/229/teams.json",
+   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/tournament-team-dropdown-public/?tournament=229",
+   "retrievedAt": "2026-11-07T13:50:00.356Z",
+   "sha256": "ac6101b8166fd4b47604b1983c29d364913f9c604ff6566652def41880045aaa",
+   "items": 16
+  },
+  {
+   "file": "data/thaileague/33/229/standings.json",
+   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/stage-standing-public/dashboard/?tournament=229",
+   "retrievedAt": "2026-11-07T13:50:01.015Z",
+   "sha256": "b9458b1aba83653d001e395ccc2d450301bbb2b47944706bcc4e35e67eceb10b",
+   "items": 32
+  },
+  {
+   "file": "data/thaileague/33/229/top-scorers.json",
+   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/top_scorers/?tournament=229",
+   "retrievedAt": "2026-11-07T13:50:01.254Z",
+   "sha256": "6a0cf5fe21be09617a8dd7a4cfd6e7f8e911bd798fc99cd2029a6a9e4a471d15",
+   "items": 10
+  },
+  {
+   "file": "data/thaileague/33/229/players.json",
+   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=229&tournament_team=<team>",
+   "retrievedAt": "2026-11-07T13:50:12.120Z",
+   "sha256": "623b79fe1b49959d3082ed6dc3d9843bef61587ab4a42c8f8481ecfadaefc045",
+   "items": 16
   }
  ],
  "seasonId": 33

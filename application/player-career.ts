@@ -8,7 +8,7 @@ import type {PublicStats} from './public-dataset';
 import {competitionById} from './football-store';
 
 export type CareerStats=Pick<PublicStats,'appearances'|'starts'|'minutes'|'goals'|'assists'|'yellowCards'|'redCards'>;
-export type CareerEntry={seasonLabel:string|null;tournament:number;kind:'T1'|'T2'|'T3'|'cup'|null;competition:string|null;competitionTh:string|null;
+export type CareerEntry={seasonLabel:string|null;tournament:number;kind:'T1'|'T2'|'T3'|'cup'|'U21'|null;competition:string|null;competitionTh:string|null;
  teamId:number;team:string;shirtNumber:number|null;source:'official-squad'|'match-reports';stats:CareerStats|null};
 export type Person={key:string;personId:number|null;name:string|null;nameTh:string|null;dateOfBirth:string|null;nationality:string|null;
  photo:string|null;heightCm:number|null;position:string|null;entries:CareerEntry[];nationalityCode?:string|null};
@@ -33,15 +33,18 @@ export function sumStats(entries:CareerEntry[]):CareerStats{
  for(const k of STAT_KEYS){const v=entries.map(e=>e.stats?.[k]);out[k]=v.length&&v.every(x=>typeof x==='number')?(v as number[]).reduce((a,b)=>a+b,0):null;}
  return out;
 }
-/** This season with the displayed club, one row per competition, plus earlier spells and seasons. */
+/** This season with the displayed club, one row per competition, plus earlier spells and seasons.
+ *  The U-21 league (7 Nov 2026) is its own row: never added to a senior total, and this season's U-21 rows (any club)
+ *  are listed apart (`youth`). */
 export function careerSections(person:Person,seasonLabel:string,clubName:string){
- const now=person.entries.filter(e=>e.seasonLabel===seasonLabel&&club(e.team)===club(clubName));
- const other=person.entries.filter(e=>!now.includes(e));
- // Earlier seasons/clubs grouped by season + club, competitions summed.
+ const now=person.entries.filter(e=>e.seasonLabel===seasonLabel&&club(e.team)===club(clubName)&&e.kind!=='U21');
+ const youth=person.entries.filter(e=>e.seasonLabel===seasonLabel&&e.kind==='U21');
+ const other=person.entries.filter(e=>!now.includes(e)&&!youth.includes(e));
+ // Earlier seasons/clubs grouped by season + club (U-21 apart), competitions summed.
  const groups=new Map<string,CareerEntry[]>();
- for(const e of other){const k=`${e.seasonLabel}|${club(e.team)}`;groups.set(k,[...(groups.get(k)??[]),e]);}
- const career=[...groups.values()].map(list=>({seasonLabel:list[0].seasonLabel,team:list[0].team,entries:list,stats:sumStats(list)}));
- return {now,total:sumStats(now),career};
+ for(const e of other){const k=`${e.seasonLabel}|${club(e.team)}|${e.kind==='U21'?'U21':''}`;groups.set(k,[...(groups.get(k)??[]),e]);}
+ const career=[...groups.values()].map(list=>({seasonLabel:list[0].seasonLabel,team:list[0].team,youth:list[0].kind==='U21',entries:list,stats:sumStats(list)}));
+ return {now,youth,total:sumStats(now),career};
 }
 
 type LineupPlayer={number:number;name:string;starter:boolean};

@@ -17,7 +17,8 @@ const KPIS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals
 // Player profile (design A, 18 Oct 2026): one slim identity card with this season's numbers, then the season by
 // competition and earlier seasons on the left and the official match log on the right. Only official facts;
 // anything unknown is left out or shown as "—", never 0.
-export function OpponentPlayerProfile({player,club,titleRef}:{player:TeamPlayer;club:string;titleRef:RefObject<HTMLHeadingElement|null>}){
+export function OpponentPlayerProfile({player,club,titleRef,youth=false}:{player:TeamPlayer;club:string;titleRef:RefObject<HTMLHeadingElement|null>;
+ /** Opened from the U-21 league (7–8 Nov 2026): the player's U-21 registration; the numbers are U-21 games. */ youth?:boolean}){
  const identity=getPublishedRosterIdentity(club,player);
  const playerId=typeof identity?.canonicalPlayerId==='string'?identity.canonicalPlayerId:undefined;
  const {t,teamName,personName}=useI18n();
@@ -38,12 +39,12 @@ export function OpponentPlayerProfile({player,club,titleRef}:{player:TeamPlayer;
    <span className="pp-photo" data-position={player.position}>{photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" referrerPolicy="no-referrer" onError={()=>setFailed(photo)}/></>:<svg viewBox="0 0 40 40" aria-hidden><circle cx="20" cy="14" r="8"/><path d="M5 38c2-9 8-13 15-13s13 4 15 13z"/></svg>}
     <b aria-label={player.shirtNumber!==null?`${t('Shirt number')} ${player.shirtNumber}`:undefined}>{player.shirtNumber??'—'}</b></span>
    <div className="pp-who"><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>
-    <p>{other?<>{other} · </>:null}<TeamLink name={club}>{teamName(club)}</TeamLink></p>
+    <p>{other?<>{other} · </>:null}<TeamLink name={club}>{teamName(club)}</TeamLink>{youth?' U-21':''}</p>
     <ul className="pp-chips"><li className="pp-pos" data-position={player.position}>{player.position}</li>{country!=='—'&&<li title={t(country)}>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}
      {age!==null&&<li>{t('{n} yrs',{n:age})}{bornText?` · ${bornText}`:''}</li>}{age===null&&bornText&&<li className="pp-bad-dob" title={t('The official record gives this birth date, which cannot be right for a league player.')}>{t('Age —')} · {t('official birth date {d} looks wrong',{d:bornText})}</li>}{height?<li>{height} cm</li>:null}</ul>
-    <CompareFromProfile player={player}/></div>
+    {!youth&&<CompareFromProfile player={player}/>}</div>
    <div className="pp-kpis"><dl>{KPIS.map(([k,label])=><div key={k}><dd data-zero={stats[k]===0||undefined}>{stats[k]??'—'}</dd><dt>{t(label)}</dt></div>)}</dl>
-    <p>{season} · {player.seasonTotals?t('All competitions'):t('This competition')}</p></div>
+    <p>{season} · {youth?t('U-21 League'):player.seasonTotals?t('All competitions'):t('This competition')}</p></div>
   </header>
   <div className="pp-body">
    <div className="pp-col pp-left"><PlayerCareer player={player} club={club} state={career} part="tables"/><PlayerTeamSplit club={club} state={career}/><PlayerGoalVideos club={club} player={{providerPersonId:player.providerPersonId,name:player.name}}/></div>

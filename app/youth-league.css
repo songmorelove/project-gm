@@ -1,0 +1,134 @@
+/* League & Stats › U-21 (7 Nov 2026). Builds on league-stats.css. */
+.yl-format{margin:0;font-size:12px;color:var(--gm-muted);line-height:1.45;flex:none}
+.yl-format b{color:var(--gm-text);margin-right:4px}
+.yl-layout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr);gap:8px}
+.yl .ls-table tr[data-zone=champion] td:first-child{box-shadow:inset 3px 0 #1f7a4d}
+.yl-list{list-style:none;margin:0;padding:0;overflow:auto;min-height:0;flex:1}
+.yl-list li{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--gm-line,#eef2f6);font-size:12.5px}
+.yl-list li>span{display:flex;flex-direction:column;min-width:0;flex:1}
+.yl-list li b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-list li small{color:var(--gm-muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-list li strong{font-size:15px;font-variant-numeric:tabular-nums}
+.yl-results,.yl-players{flex:1;min-height:0}
+.yl-results>header .ls-seg{margin-left:auto}
+.yl-results .md-round-controls{display:flex;align-items:center;gap:4px}
+.yl-results .md-round-controls select{max-width:190px}
+.yl-games{list-style:none;margin:0;padding:0}
+.yl-games>li{display:grid;grid-template-columns:150px minmax(0,1fr) 92px minmax(0,1fr) minmax(0,180px);align-items:center;gap:8px;padding:6px 2px;border-top:1px solid var(--gm-line,#eef2f6);font-size:13px}
+.yl-tag{font-size:11px;color:var(--gm-muted);white-space:nowrap}
+.yl-side{display:flex;align-items:center;gap:6px;min-width:0}
+.yl-side>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-home{justify-content:flex-end;text-align:right}
+.yl-side .md-crest{width:18px;height:20px;flex:none}
+.yl-score{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;font-size:14px}
+.yl-score small{font-size:10.5px;font-weight:500;color:var(--gm-muted)}
+.yl-venue{font-size:11px;color:var(--gm-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yl-players>header{gap:10px}
+.yl-check{display:flex;align-items:center;gap:6px;font-size:12px;white-space:nowrap}
+.yl-search{min-height:30px;border:1px solid var(--gm-line,#dbe3ec);border-radius:8px;padding:0 10px;font-size:12.5px;min-width:180px}
+.yl-table th button{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer}
+.yl-table th[aria-sort] button{font-weight:700;color:var(--gm-text)}
+.yl-table td{text-align:center}
+.yl-table td.yl-name,.yl-table td:nth-child(2),.yl-table td.yl-senior{text-align:left}
+.yl-name b{font-weight:600;margin-right:6px}
+.yl-name small{color:var(--gm-muted);font-size:11px}
+.yl-senior button{display:block;border:0;background:none;padding:1px 0;text-align:left;font-size:12px;color:var(--gm-link,#1d4f91);cursor:pointer}
+.yl-senior small{color:var(--gm-muted);margin-left:4px}
+@media (max-width:1180px){.yl-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.yl-scorers{grid-column:1/-1}}
+@media (max-width:760px){
+ .yl-layout{display:flex;flex-direction:column}
+ .yl-games>li{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);row-gap:2px}
+ .yl-tag{grid-column:1/-1}
+ .yl-venue{grid-column:1/-1;text-align:center}
+ .yl-results>header .ls-seg{margin-left:0;overflow-x:auto;max-width:100%}
+ .yl-search{min-width:0;flex:1}
+ .yl-players .ls-scroll{overflow-x:auto}
+ .yl-table{min-width:640px}
+}
+.yl-view{align-self:flex-start;align-items:center;gap:2px;flex:none;flex-wrap:wrap}
+.yl-view small{font-size:11px;color:var(--gm-muted);padding:0 8px}
+.yl-layout[data-view=cross]{grid-template-columns:minmax(0,2fr) minmax(0,.75fr)}
+@media (max-width:1180px){.yl-layout[data-view=cross]{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .yl-group .ls-scroll{overflow-x:auto}
+ .yl .ls-table th:last-child,.yl .ls-table td:last-child{display:none}
+ .yl .ls-table td:nth-child(2) .md-club-button span{max-width:132px;overflow:hidden;text-overflow:ellipsis}
+ .yl-view small{padding:2px 4px}
+}
+.yl .ls-table td:nth-child(2) .md-club-button span{max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.yl-tag{line-height:1.35}
+/* Player names open the profile (8 Nov 2026). */
+.yl-player{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.yl-player:hover,.yl-player:focus-visible{color:var(--gm-link,#1d4f91);text-decoration:underline}
+.yl-games>li{grid-template-rows:auto auto}
+.yl-scorers-line{grid-column:2/5;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:8px;font-size:11.5px;color:var(--gm-muted);margin-top:-2px}
+.yl-scorers-line>i{text-align:center;font-style:normal;font-size:10px;opacity:.7}
+.yl-scorers-line p{margin:0;display:flex;flex-wrap:wrap;gap:2px 8px}
+.yl-scorers-line p.yl-home{justify-content:flex-end;text-align:right}
+.yl-scorers-line .yl-player{color:var(--gm-text);font-weight:500}
+.yl-senior-seg button{white-space:nowrap}
+@media (max-width:760px){
+ .yl-scorers-line{grid-column:1/-1;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr)}
+ .yl-senior-seg{overflow-x:auto;max-width:100%}
+}
+.yl-score[data-pending]{font-size:11px;font-weight:600;color:var(--gm-muted)}
+/* Club names open the U-21 club page; U-21 club page; Youth minutes (8 Nov 2026). */
+.yl-club-link{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;min-width:0}
+.yl-club-link:hover span,.yl-club-link:focus-visible span{text-decoration:underline;color:var(--gm-link,#1d4f91)}
+.yl-club{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.yl-club-head{display:flex;flex-direction:column;gap:8px;flex:none}
+.yl-club-head .to-back{align-self:flex-start}
+.yl-club-who{display:flex;align-items:center;gap:12px}
+.yl-club-who .md-crest{width:40px;height:44px;flex:none}
+.yl-club-who h2{margin:0;font-size:18px}
+.yl-club-who p{margin:2px 0 0;font-size:12px;color:var(--gm-muted)}
+.yl-senior-link{margin-left:auto;border:1px solid var(--gm-line,#dbe3ec);background:#fff;border-radius:8px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.yl-records{display:flex;flex-wrap:wrap;gap:8px 24px}
+.yl-record{display:flex;align-items:center;gap:10px;font-size:12px}
+.yl-record>span{color:var(--gm-muted);white-space:nowrap}
+.yl-record b{color:var(--gm-text)}
+.yl-record dl{display:flex;gap:10px;margin:0}
+.yl-record dl div{display:flex;flex-direction:column;align-items:center}
+.yl-record dt{font-size:10.5px;color:var(--gm-muted)}
+.yl-record dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.yl-club-body{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+.yl-club-list{list-style:none;margin:0;padding:0}
+.yl-club-list>li{display:grid;grid-template-columns:118px minmax(0,1fr) 78px;grid-template-rows:auto auto;align-items:center;gap:2px 8px;padding:6px 2px;border-top:1px solid var(--gm-line,#eef2f6);font-size:13px}
+.yl-result{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums;border-radius:6px;padding:2px 0;background:#eef2f6}
+.yl-result[data-result=W]{background:#1f7a4d;color:#fff}
+.yl-result[data-result=L]{background:#c0442b;color:#fff}
+.yl-result[data-result=D]{background:#6b7a8c;color:#fff}
+.yl-result small{font-size:10px;font-weight:500;opacity:.9}
+.yl-club-goals{grid-column:2/4;margin:0;display:flex;flex-wrap:wrap;gap:2px 8px;font-size:11.5px;color:var(--gm-muted)}
+.yl-club-goals:empty{display:none}
+.yl-club-goals .yl-player{color:var(--gm-text);font-weight:500}
+.yl-chances{flex:1;min-height:0}
+.yl-chances>header{gap:10px;flex-wrap:wrap}
+.yl-note{margin:0 0 6px;font-size:11.5px;color:var(--gm-muted)}
+.yl-chance-table tr[data-own] td{background:#fff7e0;font-weight:600}
+.yl-share{min-width:150px}
+.yl-share{display:flex;align-items:center;gap:8px}
+.yl-share span{flex:1;height:8px;border-radius:4px;background:#eef2f6;overflow:hidden}
+.yl-share i{display:block;height:100%;background:#1f7a4d}
+.yl-share b{font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+@media (max-width:1180px){.yl-club-body{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){
+ .yl-club-who{flex-wrap:wrap}
+ .yl-senior-link{margin-left:0}
+ .yl-record{flex-direction:column;align-items:flex-start;gap:4px}
+ .yl-club-list>li{grid-template-columns:88px minmax(0,1fr) 64px}
+ .yl-chance-table{min-width:720px}
+ .yl-chances .ls-scroll{overflow-x:auto}
+}
+@media (max-width:760px){
+ .yl-club-squad .ls-scroll,.yl-club-games .ls-scroll{overflow-x:auto}
+ .yl-club-squad .yl-table{min-width:0}
+ .yl-record dl{flex-wrap:wrap;gap:8px}
+ .yl-club-head .yl-club-who>div{min-width:0}
+}
+.yl-chance-table .yl-name small{margin-left:6px}
+.yl-chance-table td.yl-share{display:table-cell}
+.yl-share>span{display:inline-block;vertical-align:middle;width:calc(100% - 60px)}
+.yl-share>b{display:inline-block;vertical-align:middle;margin-left:6px}
+/* Four tabs in English do not fit a phone: the tab row scrolls sideways on its own. */
+@media (max-width:760px){.yl .ls-tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.yl .ls-tabs button{flex:none}}

@@ -33,7 +33,9 @@ export function loadSeason(seasonLabel:string,fresh=false){
 }
 async function fetchSeason(seasonLabel:string){
  const index=await get<{generatedAt?:string;datasets:IndexEntry[]}>('index.json');
- const entries=index.datasets.filter(d=>d.seasonLabel===seasonLabel||(!d.seasonLabel&&seasonLabel==='2026/27'));
+ // The U-21 league is kept apart: its clubs share senior clubs' names, so it never joins the senior pages' data
+ // (application/youth-league.ts loads it for its own views).
+ const entries=index.datasets.filter(d=>(d.seasonLabel===seasonLabel||(!d.seasonLabel&&seasonLabel==='2026/27'))&&d.kind!=='U21');
  const competitions=await Promise.all(entries.map(d=>get<PublicDataset>(d.file)));
  // A line-up file that still fails leaves the rest usable; the notice says some data is missing.
  const settled=await Promise.allSettled(entries.filter(d=>d.lineupsFile).map(d=>get<Record<string,unknown>>(d.lineupsFile!)));
