@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38135,
+  "date": "2026-11-07",
+  "home": "SURIN CITY",
+  "away": "UDON UNITED",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] สุรินทร์ ซิตี้ พบ อุดร ยูไนเต็ด | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=DgCi3_adqoo",
+    "youtubeId": "DgCi3_adqoo",
+    "viewedAt": "2026-11-08T11:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g90p5",
+      "minute": "90+5",
+      "team": "away",
+      "scorer": 38,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary does not name who took the corner.",
+      "assistNoteTh": "คำบรรยายไม่ได้บอกชื่อคนเปิดเตะมุม",
+      "assistStatus": "unknown",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Corner after a save, header",
+      "patternTh": "เตะมุมหลังจังหวะเซฟ โหม่งเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 220.5,
+        "goal": 224.5
+      },
+      "how": "In the last minute of stoppage time, keeper #1 Thanakorn makes a fine save from #91 Natan's header; from the corner that follows, #38 Amporn rises to head Udon United's winner against ten men.",
+      "howTh": "นาทีสุดท้ายของการทดเวลา ผู้รักษาประตู #1 ธนากรณ์ เซฟลูกโหม่งของ #91 Natan ไว้ได้ ลูกเตะมุมที่ตามมา #38 อำพร ขึ้นโหม่งเข้าไปเป็นประตูชัยของอุดร ยูไนเต็ด ขณะเจ้าถิ่นเหลือ 10 คน"
+    }
+  ]
+}

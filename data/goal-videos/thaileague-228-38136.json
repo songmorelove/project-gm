@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38136,
+  "date": "2026-11-07",
+  "home": "UDON BANJAN UNITED",
+  "away": "THE EASTERN UNIVERSITY OF MANAGEMENT AND TECHNOLOGY",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] อุดร-บ้านจั่น ยูไนเต็ด พบ ม. การจัดการและเทคโนโลยีอีสเทิร์น | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=zZv5iLbspw8",
+    "youtubeId": "zZv5iLbspw8",
+    "viewedAt": "2026-11-08T11:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The far-post cross may have touched a visiting player before #8 got there; the commentary is not sure, so the assist is left open.",
+      "assistNoteTh": "บอลเปิดเสาไกลอาจโดนผู้เล่นทีมเยือนก่อนถึง #8 คำบรรยายไม่แน่ใจ จึงไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "One-two, cross to the far post, charge in",
+      "patternTh": "เคาะสองจังหวะ เปิดเสาไกล พุ่งชาร์จเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 163,
+        "goal": 180.5,
+        "replay": 185
+      },
+      "how": "A half-clearance falls back to #52 Thammayut, who plays a one-two with #19 S.jittabut and crosses to the far post; #8 Nontawat charges in and the ball crosses the line, possibly off a visiting player.",
+      "howTh": "บอลที่ถูกเคลียร์ไม่ขาดกลับมาเข้าทาง #52 ธรรมยุทธ เคาะสองจังหวะกับ #19 สุวิชา แล้วเปิดเข้าเสาไกล #8 นนธวัช พุ่งชาร์จเข้าไป บอลข้ามเส้นประตู อาจโดนผู้เล่นทีมเยือนก่อน"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 77,
+      "score": "1-1",
+      "assist": 20,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball to the near post, flick-on, lay-off, right-foot strike",
+      "patternTh": "เปิดเสาแรก โหม่งเช็ด แปะให้ วิ่งมาซัดขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 201.5,
+        "goal": 208,
+        "replay": 214.5
+      },
+      "how": "The ball is delivered to the near post and flicked on to #20 Suwannasri, who lays it off; #77 Nutthikorn runs onto it and strikes it in with his right foot for the equaliser.",
+      "howTh": "บอลถูกเปิดมาที่เสาแรก โหม่งเช็ดต่อไปถึง #20 กฤติน ที่แปะให้ #77 ณัฏฐิกรณ์ วิ่งเข้ามาซัดด้วยขวาเต็มข้อเป็นประตูตีเสมอ"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty, keeper gets a hand to it",
+      "patternTh": "จุดโทษ ผู้รักษาประตูพุ่งถูกทางแต่ปัดไม่ออก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 227.5,
+        "goal": 263,
+        "replay": 269
+      },
+      "how": "#10 M.aliu plays it back to #52 Thammayut, whose ball into the box sees #41 Phanthakan go down; the referee gives a penalty and books #45 Kittiphop. #10 M.aliu steps up and, although keeper #22 Promsin goes the right way and gets a hand to it, the shot is too firm.",
+      "howTh": "#10 M.aliu แต่งย้อนให้ #52 ธรรมยุทธ เปิดเข้าเขตโทษ #41 พันธกานต์ ล้มลง ผู้ตัดสินให้จุดโทษและใบเหลือง #45 กิตติภพ #10 M.aliu ย่องเข้ามายิง ผู้รักษาประตู #22 พรหมศิลป์ พุ่งถูกทางและปัดถูกแต่บอลแรงเกินไป"
+    }
+  ]
+}

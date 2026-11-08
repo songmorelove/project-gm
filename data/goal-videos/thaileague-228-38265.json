@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38265,
+  "date": "2026-11-07",
+  "home": "MARINES FC",
+  "away": "PADRIEW CITY",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] นาวิกโยธิน เอฟซี พบ แปดริ้ว ซิตี้ | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=7ayATvV4GDI",
+    "youtubeId": "7ayATvV4GDI",
+    "viewedAt": "2026-11-08T11:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "home",
+      "scorer": 56,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "He won the ball back himself before shooting, so there is no assist.",
+      "assistNoteTh": "แย่งบอลกลับมาได้เองก่อนยิง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Pass intercepted, ball won back, strike from the edge of the box",
+      "patternTh": "บอลโดนดัก แย่งกลับมาได้ สับไกลหน้ากรอบเขตโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 44,
+        "goal": 63,
+        "replay": 75
+      },
+      "how": "#15 Sornchai drives a ball into the middle and #9 Nattakarn tries to touch it on to #25 Taekyoung, but the pass is cut out; #56 Worachet chases, wins the ball back, carries it forward and strikes it with his right foot from the edge of the box past keeper #38 Nattawoot.",
+      "howTh": "#15 ศรชัย ยัดบอลเข้ากลาง #9 ณัฐกานต์ พยายามสะกิดต่อให้ #25 Taekyoung แต่บอลเบาไปโดนดัก #56 วรเชษฐ์ ไล่แย่งกลับมาได้ พาบอลขึ้นมาแล้วสับไกลด้วยขวาหน้ากรอบเขตโทษ บอลหนีมือ #38 ณัฐวุฒิ เข้าไป"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": 18,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball out to the left, short chip, touch past the defender, far-post finish",
+      "patternTh": "ออกบอลทางซ้าย หยอดสั้นๆ แตะหนีกองหลัง ยิงเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 218,
+        "goal": 226.5,
+        "replay": 233
+      },
+      "how": "#70 Jakrayut moves it out to #18 Chonlapat on the left, who chips a short ball for #9 Nattakarn; he touches it away from #24 C.suanrat and shoots into the far post.",
+      "howTh": "#70 จักรายุทธ์ ออกบอลไปทางซ้ายให้ #18 ชลพัฒน์ ที่หยอดมาสั้นๆ ให้ #9 ณัฐกานต์ แตะหนี #24 ชยันต์ แล้วยิงเข้าเสาไกล"
+    }
+  ]
+}
