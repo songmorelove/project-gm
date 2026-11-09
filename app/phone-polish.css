@@ -37,4 +37,11 @@
  .psx-filter-toggle[aria-expanded=true]{border-color:var(--gm-accent,#971c3d);color:var(--gm-accent-text,#9e0f29)}
  .psx-filter-toggle b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gm-accent,#971c3d);color:#fff;font-size:11px}
  .psx .psx-filters:not([data-open]){display:none}
+
+ /* Opposition report (10 Nov 2026): the header took 60% of the first screen on every tab. On a phone the next-match
+    band shows on the summary only, the image/PDF link on the summary only (the brief), and the refresh button goes
+    (reloading the page does the same). */
+ :root .gm-product-shell .or-page:not([data-panel=briefing]) .or-band{display:none}
+ :root .gm-product-shell .or-page:not([data-panel=briefing]) .or-subbar .or-brief-link{display:none}
+ :root .gm-product-shell .or-page .or-subbar .or-subbar-refresh{display:none}
 }

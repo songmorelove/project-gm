@@ -1359,5 +1359,5 @@ export const th:Record<string,string>={
  '{u} of {l} min':'{u} จาก {l} นาที','+7 days':'+7 วัน','+30 days':'+30 วัน','End pass':'ยกเลิกแพ็ก','Give the trial back':'คืนเวลาทดลอง',
  'Payments':'การชำระเงิน','No payments yet.':'ยังไม่มีการชำระเงิน','test payment {a} baht':'จ่ายแบบทดสอบ {a} บาท','given by the owner':'เจ้าของเว็บให้ฟรี',
  // Phone review (9 Nov 2026)
- 'All sections':'ทุกหน้า','Hide filters':'ซ่อนตัวกรอง',
+ 'All sections':'ทุกหน้า','Hide filters':'ซ่อนตัวกรอง','Fit to screen':'ย่อให้พอดีจอ','Zoom in to read':'ขยายเพื่ออ่าน',
 };

@@ -75,6 +75,8 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  // Player comparison (5 Nov 2026): ?compare=id1,id2[,id3] opens the players side by side; the link can be shared.
  const [cmp,setCmp]=useState<string[]>([]);
  const [showFilters,setShowFilters]=useState(false);
+ // Phones (10 Nov 2026): the preview card sits below the table, out of sight, so a tap on a player opens the profile.
+ const phone=()=>matchMedia('(max-width: 760px)').matches;
  const set=<K extends keyof SearchFilters>(k:K,v:SearchFilters[K])=>{setF(x=>({...x,[k]:v}));setPage(0)};
  const results=useMemo(()=>sortRows(filterRows(all,f,teamName),sort),[all,f,sort,teamName]);
  const groups=useMemo(()=>[...new Set(all.filter(r=>r.league==='T3'&&r.group).map(r=>r.group!))],[all]);
@@ -162,8 +164,8 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
      <colgroup>{COLS.map(c=><col key={c.label} className={'psx-c-'+(c.id??c.label.toLowerCase())}/>)}</colgroup>
      <thead><tr>{COLS.map(c=><th key={c.label} className={c.className} aria-sort={c.id&&c.id===sort?(c.id==='age'||c.id==='name'||c.id==='club'?'ascending':'descending'):undefined}>
       {c.id?<button type="button" aria-pressed={sort===c.id} onClick={()=>{setSort(c.id!);setPage(0)}}>{t(c.label)}</button>:t(c.label)}</th>)}</tr></thead>
-     <tbody>{shown.map(r=>{const p=r.player;return <tr key={r.key} aria-selected={pick?.key===r.key} onClick={()=>setSelected(r.key)} onDoubleClick={()=>openProfile(r)}>
-      <td className="l"><span className="psx-namecell"><PickBox row={r}/><button type="button" className="psx-name" onClick={()=>setSelected(r.key)} onKeyDown={e=>{if(e.key==='Enter'&&pick?.key===r.key){e.preventDefault();openProfile(r)}}}><Photo row={r} size="s"/><b>{personName(p.name,p.nameTh)}</b></button></span></td>
+     <tbody>{shown.map(r=>{const p=r.player;return <tr key={r.key} aria-selected={pick?.key===r.key} onClick={e=>{if(phone()&&!(e.target as Element).closest('a,label,input')){openProfile(r);return}setSelected(r.key)}} onDoubleClick={()=>openProfile(r)}>
+      <td className="l"><span className="psx-namecell"><PickBox row={r}/><button type="button" className="psx-name" onClick={e=>{if(phone()){e.stopPropagation();openProfile(r);return}setSelected(r.key)}} onKeyDown={e=>{if(e.key==='Enter'&&pick?.key===r.key){e.preventDefault();openProfile(r)}}}><Photo row={r} size="s"/><b>{personName(p.name,p.nameTh)}</b></button></span></td>
       <td className="l"><span className="psx-team"><ClubCrest name={r.club}/><span className="psx-team-n"><TeamLink name={r.club}>{teamName(r.club)}</TeamLink></span></span></td>
       <td className="l psx-muted" title={leagueLine(r)}>{r.league}{r.group?' · '+(REGION_SHORT[r.group]?.[locale==='th'?1:0]??t(titleCase(r.group))):''}</td>
       <td><span className="tp-position" data-position={p.position}>{p.position}</span></td>

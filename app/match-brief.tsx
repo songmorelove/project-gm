@@ -8,7 +8,7 @@
  */
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Printer,Share2} from 'lucide-react';
+import {Printer,Share2,ZoomIn,ZoomOut} from 'lucide-react';
 import {toBlob} from 'html-to-image';
 import {allMatches,clubNames,competitionById,competitionKind,competitionShort,seasonData,seasonLoadState} from '@/application/football-store';
 import {clubDiscipline} from '@/application/discipline';
@@ -176,10 +176,17 @@ export function MatchBriefCard({b}:{b:Brief}){
 
 /** Scales the 1080-wide card down to the space available (the card itself stays 1080 wide, 1350 tall unless it needs more). */
 function Stage({children}:{children:React.ReactNode}){
- const box=useRef<HTMLDivElement>(null);const [k,setK]=useState(1),[h,setH]=useState(H);
+ const box=useRef<HTMLDivElement>(null);const [k,setK]=useState(1),[h,setH]=useState(H),[zoom,setZoom]=useState(false);
  useEffect(()=>{const el=box.current;if(!el)return;const fit=()=>{setK(Math.min(1,el.clientWidth/W));const card=el.querySelector<HTMLElement>('.mb-card');if(card)setH(Math.max(H,card.offsetHeight));};fit();const o=new ResizeObserver(fit);o.observe(el);const card=el.querySelector('.mb-card');if(card)o.observe(card);return()=>o.disconnect();},[]);
- return <div className="mb-stage" ref={box}><div className="mb-stage-box" style={{height:h*k}}><div className="mb-scaler" style={{transform:`scale(${k})`}}>{children}</div></div></div>;
+ // Phone review (10 Nov 2026): on a phone the whole card fits at about a third of its size, too small to read. A tap
+ // (or the button) shows it at a readable size to pan around; the shared image and PDF are unchanged.
+ const small=k<0.6,zoomed=zoom&&small,z=zoomed?ZOOM:k;
+ return <div className="mb-stage" ref={box} data-zoomed={zoomed?'':undefined}>
+  {small&&<button type="button" className="mb-zoom" aria-pressed={zoomed} onClick={()=>setZoom(v=>!v)}>{zoomed?<ZoomOut size={15} aria-hidden/>:<ZoomIn size={15} aria-hidden/>}{zoomed?tr('Fit to screen'):tr('Zoom in to read')}</button>}
+  <div className="mb-stage-pan"><div className="mb-stage-box" style={{height:h*z,...(zoomed?{width:W*z,maxWidth:'none'}:{})}} onClick={()=>{if(small&&!zoomed)setZoom(true)}}><div className="mb-scaler" style={{transform:`scale(${z})`}}>{children}</div></div></div></div>;
 }
+/** Readable on a phone: the 1080-wide card at about 780 px. */
+const ZOOM=0.72;
 
 const readOpponent=()=>typeof window==='undefined'?null:new URLSearchParams(window.location.search).get('opponent');
 
