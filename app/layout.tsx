@@ -31,7 +31,7 @@ export default function RootLayout({
 }>) {
   const membership = process.env.MEMBERSHIP === "on";
   return (
-    <html lang="en" suppressHydrationWarning data-membership={membership ? "on" : undefined}>
+    <html lang="th" suppressHydrationWarning data-membership={membership ? "on" : undefined}>
       <body>{membership && <><style>{"html[data-member-hide] body{visibility:hidden}"}</style><script dangerouslySetInnerHTML={{ __html: membershipScript }} /></>}{children}{isDev && <div className="gm-dev-badge" role="note" aria-label="Dev link">DEV · ไม่ใช่เว็บจริง · not counted</div>}</body>
     </html>
   );

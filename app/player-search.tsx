@@ -5,7 +5,7 @@
  */
 import {TeamLink} from './app-links';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type CSSProperties,type ReactNode} from 'react';
-import {ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Search,X} from 'lucide-react';
+import {ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Search,SlidersHorizontal,X} from 'lucide-react';
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
 import {AGE_RANGE,HEIGHT_RANGE,QUOTA_LABEL,activeChips,defaultFilters,filterRows,searchRows,sortRows,type LeagueKind,type Quota,type SearchFilters,type SearchRow,type SearchSort} from '@/application/player-search';
 import {usePerson} from './player-career';
@@ -74,6 +74,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  const [open,setOpen]=useState<string|null>(null);
  // Player comparison (5 Nov 2026): ?compare=id1,id2[,id3] opens the players side by side; the link can be shared.
  const [cmp,setCmp]=useState<string[]>([]);
+ const [showFilters,setShowFilters]=useState(false);
  const set=<K extends keyof SearchFilters>(k:K,v:SearchFilters[K])=>{setF(x=>({...x,[k]:v}));setPage(0)};
  const results=useMemo(()=>sortRows(filterRows(all,f,teamName),sort),[all,f,sort,teamName]);
  const groups=useMemo(()=>[...new Set(all.filter(r=>r.league==='T3'&&r.group).map(r=>r.group!))],[all]);
@@ -124,9 +125,11 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
   <header className="psx-head"><h1>{t('Player search')}</h1>
    <span className="psx-sub">{t('{n} players · {c} teams · Thai League 1–3 · {season}',{n:all.length.toLocaleString('en'),c:clubs,season})}</span>
    <label className="psx-q"><Search size={14} aria-hidden/><input type="search" value={f.query} placeholder={t('Name, team or shirt number')} aria-label={t('Search players')} onChange={e=>set('query',e.target.value)}/></label>
+   {/* Phone (9 Nov 2026): the filters fold away behind one button so the players come first. */}
+   <button type="button" className="psx-filter-toggle" aria-expanded={showFilters} aria-controls="psx-filters" onClick={()=>setShowFilters(v=>!v)}><SlidersHorizontal size={15} aria-hidden/>{showFilters?t('Hide filters'):t('Filters')}{chips.length>0&&<b>{chips.length}</b>}</button>
   </header>
   <div className="psx-grid">
-   <aside className="psx-card psx-filters" aria-label={t('Filters')}>
+   <aside className="psx-card psx-filters" id="psx-filters" data-open={showFilters?'':undefined} aria-label={t('Filters')}>
     <section><p className="psx-lbl">{t('League')}</p><div className="psx-ck">{LEAGUES.map(k=>{const on=f.leagues.includes(k);
      return <button type="button" key={k} aria-pressed={on} onClick={()=>{const next=on?f.leagues.filter(x=>x!==k):[...f.leagues,k].sort();setF(x=>({...x,leagues:next.length?next:[k],team:'all',group:k==='T3'&&on?'all':x.group}));setPage(0)}} title={t(leagueName(k))}>{t('League {n}',{n:k.slice(1)})}</button>})}</div>
      {f.leagues.includes('T3')&&groups.length>0&&<select className="psx-select" aria-label={t('Thai League 3 region')} value={f.group} onChange={e=>{setF(x=>({...x,group:e.target.value,team:'all'}));setPage(0)}}>

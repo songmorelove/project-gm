@@ -55,6 +55,8 @@ jobs:
 
       - name: Club crests
         run: node scripts/tl-sync/crests.mjs || echo "Crests step failed - keeping the previous crests."
+      - name: Small crests for the pages
+        run: node scripts/tl-sync/crest-thumbs.mjs || echo "Small crests step failed - pages keep the original crests."
       - name: Club index
         run: node scripts/tl-sync/clubs.mjs
       - name: Head coaches

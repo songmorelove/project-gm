@@ -32,6 +32,7 @@ import {startTrail,setNavigator,useCanGoBack,goBack} from './nav-trail';
 import {PlayerHoverCard} from './player-hover-card';
 import {ArrowLeft,BadgeCheck} from 'lucide-react';
 import {MemberGate,MemberChip} from './membership';
+import './phone-polish.css';
 // The Back button needs every page change of this tab, from the first one.
 if(typeof window!=='undefined')startTrail();
 import './product-theme.css';
@@ -91,7 +92,8 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  // 'Home' already means the home side (เหย้า) in the dictionary; the section name gets its own key.
  const t=((k:string,v?:Record<string,string|number>)=>k==='Home'&&locale!=='en'?tr('Home (section)'):tr(k,v)) as typeof tr;
  const [location,setLocation]=useState(()=>shellHydrated?window.location.pathname+window.location.search+window.location.hash:''),[open,setOpen]=useState(false),[signingOut,setSigningOut]=useState(false),[accountError,setAccountError]=useState('');
- useEffect(()=>observeWorkspaceLocation(value=>{setLocation(value);setOpen(false);}),[]);
+ const [more,setMore]=useState(false);
+ useEffect(()=>observeWorkspaceLocation(value=>{setLocation(value);setOpen(false);setMore(false);}),[]);
  useEffect(()=>{shellHydrated=true;},[]);
  const router=useRouter(),pathname=usePathname();
  // A client navigation does not fire popstate: re-read the address when the route changes.
@@ -157,7 +159,14 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  {['squad','planner','tactics'].includes(current)&&<TabletOrientationHint/>}
  <aside className="gm-sidebar"><button ref={railTrigger} className="gm-rail-expand gm-crest-trigger" aria-expanded={open} aria-haspopup="dialog" aria-label="Expand navigation" title="Expand navigation" onClick={()=>setOpen(true)}>{crest}</button>{content}<NavigationScrollHint/></aside>
  <header className="gm-mobile-bar">{canGoBack&&backButton}<Sheet open={open} onOpenChange={setOpen}><SheetTrigger ref={navTrigger} className="gm-crest-trigger" title="Open navigation" aria-label="Open navigation"><MenuIcon size={18} aria-hidden/>{crest}</SheetTrigger><SheetContent side="left" closeLabel={tr('Close')} className="gm-mobile-drawer" onCloseAutoFocus={event=>{event.preventDefault();(railTrigger.current?.getBoundingClientRect().width?railTrigger.current:navTrigger.current)?.focus();}}><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}<NavigationScrollHint/></SheetContent></Sheet><div className="gm-mobile-identity"><div><strong>{teamName(displayedClub)}</strong><small>{[viewedLeague?t(competitionShort(viewedLeague)):'PROJECT GM',displayedSeason].join(' · ')}</small></div></div><MemberChip compact/><div id="workspace-top-controls"/></header>
- <nav className="gm-tabbar" aria-label="Main sections">{navigationGroups.filter(g=>TAB_BAR.includes(g.primary)).map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon aria-hidden/><span>{t(g.short??g.label)}</span></a>;})}<button type="button" aria-haspopup="dialog" onClick={()=>setOpen(true)}><MenuIcon aria-hidden/><span>{t('More')}</span></button></nav>
+ <nav className="gm-tabbar" aria-label="Main sections">{navigationGroups.filter(g=>TAB_BAR.includes(g.primary)).map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon aria-hidden/><span>{t(g.short??g.label)}</span></a>;})}<button type="button" aria-haspopup="dialog" aria-expanded={more} onClick={()=>setMore(true)}><MenuIcon aria-hidden/><span>{t('More')}</span></button></nav>
+ {/* Phone review (9 Nov 2026): "More" opens every section at once as a grid from the bottom (it used to open the long
+     side menu with the club pickers first; the first club visitor on a phone pressed it five times). */}
+ <Sheet open={more} onOpenChange={setMore}><SheetContent side="bottom" closeLabel={tr('Close')} className="gm-more-sheet"><SheetTitle className="gm-more-title">{t('All sections')}</SheetTitle><SheetDescription className="sr-only">{t('All sections')}</SheetDescription>
+  <nav className="gm-more-grid" aria-label={t('All sections')}>{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined} onClick={e=>{setMore(false);switchTacticsView(e);}}><Icon aria-hidden/><span>{locale==='en'?g.short??g.label:t(g.label)}</span></a>;})}
+   <a href={viewing?.href('/about')??'/about'} aria-current={current==='about'?'page':undefined} onClick={()=>setMore(false)}><Info aria-hidden/><span>{t('About')}</span></a></nav>
+  <div className="gm-more-foot"><button type="button" className="gm-more-club" onClick={()=>{setMore(false);setTimeout(()=>setOpen(true),220);}}>{crest}<span><small>{t('Change club or season')}</small><strong>{teamName(displayedClub)}</strong></span></button><LanguageSwitch/></div>
+ </SheetContent></Sheet>
  <PlayerHoverCard/><WorkspaceSkipLink/><div className="gm-content" id="gm-main-content" tabIndex={-1}>{group.members.length>1&&group.primary!=='schedule'&&<div className="gm-schedule-context"><p>{group.label}</p><nav aria-label={`${group.label} sections`}>{group.members.map(id=>{const m=productModules.find(m=>m.id===id)!;return <a key={id} href={m.href} aria-current={current===id?'page':undefined}>{id==='recruitment'?'Pipeline':m.label}{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav></div>}{current==='schedule'&&!usesMatchdayHubNavigation(location)&&<ScheduleNavigation location={location}/>} <MemberGate>{children}</MemberGate></div></div></WorkspaceContext.Provider>;
 }
 const TAB_BAR:readonly string[]=['home','squad','opposition','schedule'];

@@ -1,0 +1,40 @@
+/* Phone review (9 Nov 2026, owner: "มือถือมันไม่น่าดู … มาทำให้มือถือน่าใช้งานกันครับ"). Phone widths only; the laptop and
+   tablet layouts are unchanged. */
+
+/* The "More" sheet: every section at once, as a grid, from the bottom. */
+.gm-more-sheet{padding:14px 14px calc(16px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;max-height:85vh;overflow:auto;background:var(--gm-surface,#fbfcfe)}
+.gm-more-title{font-size:13px;font-weight:700;color:var(--gm-muted,#51637a);margin:2px 4px 10px;letter-spacing:.02em}
+.gm-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gm-more-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px;border:1px solid var(--gm-line,#d4dee9);border-radius:12px;background:#fff;color:var(--gm-text,#172840);text-decoration:none;font-size:13px;font-weight:600;line-height:1.25;text-align:center}
+.gm-more-grid a svg{width:22px;height:22px;color:var(--gm-muted,#51637a)}
+.gm-more-grid a[aria-current=page]{border-color:var(--gm-accent,#971c3d);background:var(--gm-selected,#f7e3e7);color:var(--gm-accent-text,#9e0f29)}
+.gm-more-grid a[aria-current=page] svg{color:var(--gm-accent,#971c3d)}
+.gm-more-grid a:active{background:var(--gm-raised,#e8eef5)}
+.gm-more-foot{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--gm-line,#d4dee9)}
+.gm-more-club{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--gm-line,#d4dee9);border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer}
+.gm-more-club .gm-team-crest,.gm-more-club .gm-team-crest-fallback{width:28px;height:31px;flex:none;object-fit:contain}
+.gm-more-club span{display:flex;flex-direction:column;min-width:0}
+.gm-more-club small{font-size:11.5px;color:var(--gm-muted,#51637a)}
+.gm-more-club strong{font-size:14px;color:var(--gm-text,#172840);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Player search: the filters button shows only on a phone. */
+.psx-filter-toggle{display:none}
+
+@media (max-width:760px){
+ /* Phone bar: the menu button was a white box whose white menu icon could not be seen; now a light veil on the red
+    bar with the icon showing and the crest on a small white tile. */
+ :root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-crest-trigger{background:rgba(255,255,255,.16);border:0;color:#fff;min-height:42px;padding:4px 8px 4px 9px;gap:8px;border-radius:12px}
+ :root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-crest-trigger>svg{display:block;width:20px;height:20px;color:#fff;flex:none}
+ :root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-crest-trigger :is(.gm-team-crest,.gm-team-crest-fallback){width:32px;height:34px;padding:2px;border-radius:8px;background:#fff;object-fit:contain}
+ :root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-crest-trigger:is(:hover,[aria-expanded=true]){background:rgba(255,255,255,.26)}
+ /* The Back arrow on the red bar was dark navy; white like the rest of the bar. */
+ :root .gm-product-shell.gm-shell>.gm-mobile-bar .gm-back{color:#fff;background:transparent;border-color:transparent}
+ :root .gm-product-shell.gm-shell>.gm-mobile-bar .gm-back svg{color:#fff}
+
+ /* Player search: filters fold away; the players come first. */
+ .psx-head{flex-wrap:wrap}
+ .psx-filter-toggle{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--gm-line,#d4dee9);border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--gm-text,#172840);cursor:pointer}
+ .psx-filter-toggle[aria-expanded=true]{border-color:var(--gm-accent,#971c3d);color:var(--gm-accent-text,#9e0f29)}
+ .psx-filter-toggle b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gm-accent,#971c3d);color:#fff;font-size:11px}
+ .psx .psx-filters:not([data-open]){display:none}
+}
