@@ -8,7 +8,7 @@
  */
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Printer,Share2} from 'lucide-react';
+import {Printer,Share2,ZoomIn,ZoomOut} from 'lucide-react';
 import {toBlob} from 'html-to-image';
 import {allMatches,clubNames,competitionById,competitionKind,competitionShort,seasonData,seasonLoadState} from '@/application/football-store';
 import {clubDiscipline} from '@/application/discipline';
@@ -49,6 +49,7 @@ function briefData(opponent:string,mainClub:string,season:string,today:string){
  const plan=xi?formationFor({tournament:xi.tournament??undefined,date:xi.date,home:xi.report.home,away:xi.report.away},opponent):null;
  const players=getTeamPlayers(opponent);
  return {opponent,mainClub,season,fixture,standing:standingOf(opponent),coach:headCoachOf(opponent),form:recentForm(matches,opponent,5),formations,
+  /** Finished matches the goal boxes cover (every competition this season). */ played:finished.length,
   scored:goalSide(goals,true),conceded:goalSide(goals,false),officialFor,officialAgainst,
   periods:patterns.eventMatches?patterns.periods:null,eventMatches:patterns.eventMatches,
   xi:xi?{...xi,formation:plan?.formation??null,lines:xiLines(xi.starters,plan?.lines??null)}:null,
@@ -63,7 +64,13 @@ function cardWatch(opponent:string,fixture:ReturnType<typeof nextMeeting>,season
  const comp=fixture?competitionById(fixture.tournament):null;
  const w=comp?clubDiscipline(opponent,comp,competitionKind(comp),archivedMatchReports,season):null;
  if(!w||!fixture||w.nextMatch?.date!==fixture.date)return null;
- return {suspended:w.suspended,atRisk:w.yellowRule?w.atRisk:[],confirmed:w.rules.status==='confirmed'};
+ // Team sheets print names in capitals and often without the Thai name: show the squad's name for the same shirt when
+ // the two agree (8 Nov 2026: the Chanthaburi card read "#8 Sirawut" next to "#8 ศิรวุฒิ").
+ const squad=getTeamPlayers(opponent)??[];
+ const words=(x:string)=>x.toUpperCase().replace(/[^A-Z\u0E00-\u0E7F ]/g,' ').split(/\s+/).filter(Boolean);
+ const named=<E extends {number:number;name:string;nameTh:string|null}>(e:E):E=>{const p=squad.find(x=>x.shirtNumber===e.number);
+  return p&&words(p.name).some(w=>words(e.name).includes(w))?{...e,name:p.name,nameTh:p.nameTh??e.nameTh}:e;};
+ return {suspended:w.suspended.map(named),atRisk:(w.yellowRule?w.atRisk:[]).map(named),confirmed:w.rules.status==='confirmed'};
 }
 type Brief=ReturnType<typeof briefData>;
 
@@ -73,7 +80,7 @@ const who=(p:{number?:number|null;shirtNumber?:number|null;name:string;nameTh:st
 
 function GoalBox({b,kind}:{b:Brief;kind:'scored'|'conceded'}){
  const s:GoalSide=kind==='scored'?b.scored:b.conceded;
- const official=kind==='scored'?b.officialFor:b.officialAgainst;
+ const official=kind==='scored'?b.officialFor:b.officialAgainst,played=b.played;
  const peak=b.periods?peakPeriods(b.periods,kind):null;
  const max=b.periods?Math.max(1,...b.periods.map(p=>p[kind])):1;
  // Lanes are the opponent's own left / centre / right in both boxes: for goals they conceded, the scorers came down
@@ -82,7 +89,7 @@ function GoalBox({b,kind}:{b:Brief;kind:'scored'|'conceded'}){
  const top=s.topFlank&&(kind==='scored'?s.topFlank:defendingSide(s.topFlank));
  const situations=s.situations.slice(0,4);
  return <section className="mb-box" data-kind={kind}>
-  <header className="mb-box-h"><span className="mb-box-t">{kind==='scored'?tr('How they score'):tr('How they concede')}</span><span className="mb-box-n">{tr('{n} goals',{n:official})}</span></header>
+  <header className="mb-box-h"><span className="mb-box-t">{kind==='scored'?tr('How they score'):tr('How they concede')}</span><span className="mb-box-n">{tr('{n} goals',{n:official})}<small>{tr('{m} matches · all competitions',{m:played})}</small></span></header>
   <div className="mb-row">
    {s.total?<div className="mb-sit">{situations.map(x=><span key={x.key}><b>{x.n}</b> {tr(SITUATION[x.key as keyof typeof SITUATION]??x.key)}</span>)}{s.situationUnseen>0&&<span className="mb-unseen"><b>{s.situationUnseen}</b> {tr('Not seen in the clip')}</span>}</div>:<div className="mb-none">—</div>}</div>
   <div className="mb-row"><span className="mb-row-k">{kind==='scored'?tr('Attack down'):tr('Attacked down')}<small> · {tr('their left / right')}{s.total>0&&s.flankUnseen>0?' · '+tr('not seen {n}',{n:s.flankUnseen}):''}</small></span>
@@ -169,10 +176,17 @@ export function MatchBriefCard({b}:{b:Brief}){
 
 /** Scales the 1080-wide card down to the space available (the card itself stays 1080 wide, 1350 tall unless it needs more). */
 function Stage({children}:{children:React.ReactNode}){
- const box=useRef<HTMLDivElement>(null);const [k,setK]=useState(1),[h,setH]=useState(H);
+ const box=useRef<HTMLDivElement>(null);const [k,setK]=useState(1),[h,setH]=useState(H),[zoom,setZoom]=useState(false);
  useEffect(()=>{const el=box.current;if(!el)return;const fit=()=>{setK(Math.min(1,el.clientWidth/W));const card=el.querySelector<HTMLElement>('.mb-card');if(card)setH(Math.max(H,card.offsetHeight));};fit();const o=new ResizeObserver(fit);o.observe(el);const card=el.querySelector('.mb-card');if(card)o.observe(card);return()=>o.disconnect();},[]);
- return <div className="mb-stage" ref={box}><div className="mb-stage-box" style={{height:h*k}}><div className="mb-scaler" style={{transform:`scale(${k})`}}>{children}</div></div></div>;
+ // Phone review (10 Nov 2026): on a phone the whole card fits at about a third of its size, too small to read. A tap
+ // (or the button) shows it at a readable size to pan around; the shared image and PDF are unchanged.
+ const small=k<0.6,zoomed=zoom&&small,z=zoomed?ZOOM:k;
+ return <div className="mb-stage" ref={box} data-zoomed={zoomed?'':undefined}>
+  {small&&<button type="button" className="mb-zoom" aria-pressed={zoomed} onClick={()=>setZoom(v=>!v)}>{zoomed?<ZoomOut size={15} aria-hidden/>:<ZoomIn size={15} aria-hidden/>}{zoomed?tr('Fit to screen'):tr('Zoom in to read')}</button>}
+  <div className="mb-stage-pan"><div className="mb-stage-box" style={{height:h*z,...(zoomed?{width:W*z,maxWidth:'none'}:{})}} onClick={()=>{if(small&&!zoomed)setZoom(true)}}><div className="mb-scaler" style={{transform:`scale(${z})`}}>{children}</div></div></div></div>;
 }
+/** Readable on a phone: the 1080-wide card at about 780 px. */
+const ZOOM=0.72;
 
 const readOpponent=()=>typeof window==='undefined'?null:new URLSearchParams(window.location.search).get('opponent');
 

@@ -5,7 +5,7 @@
  */
 import {TeamLink} from './app-links';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,useSyncExternalStore,type CSSProperties,type ReactNode} from 'react';
-import {ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Search,X} from 'lucide-react';
+import {ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Search,SlidersHorizontal,X} from 'lucide-react';
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
 import {AGE_RANGE,HEIGHT_RANGE,QUOTA_LABEL,activeChips,defaultFilters,filterRows,searchRows,sortRows,type LeagueKind,type Quota,type SearchFilters,type SearchRow,type SearchSort} from '@/application/player-search';
 import {usePerson} from './player-career';
@@ -74,6 +74,9 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  const [open,setOpen]=useState<string|null>(null);
  // Player comparison (5 Nov 2026): ?compare=id1,id2[,id3] opens the players side by side; the link can be shared.
  const [cmp,setCmp]=useState<string[]>([]);
+ const [showFilters,setShowFilters]=useState(false);
+ // Phones (10 Nov 2026): the preview card sits below the table, out of sight, so a tap on a player opens the profile.
+ const phone=()=>matchMedia('(max-width: 760px)').matches;
  const set=<K extends keyof SearchFilters>(k:K,v:SearchFilters[K])=>{setF(x=>({...x,[k]:v}));setPage(0)};
  const results=useMemo(()=>sortRows(filterRows(all,f,teamName),sort),[all,f,sort,teamName]);
  const groups=useMemo(()=>[...new Set(all.filter(r=>r.league==='T3'&&r.group).map(r=>r.group!))],[all]);
@@ -93,7 +96,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  // Full profile: its own history entry, so the browser Back button returns to the search.
  useEffect(()=>{const read=()=>{setOpen(new URLSearchParams(location.search).get('dbPlayer'));setCmp(readCompare(location.search))};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
  const comparedHere=useRef(false);
- function openCompare(ids:string[]){history.pushState(null,'',withCompare(location.href,ids));comparedHere.current=true;setCmp(ids);scrollTo({top:0})}
+ function openCompare(ids:string[]){history.pushState(null,'',withCompare(location.href,ids));dispatchEvent(new Event('gm-navigation'));comparedHere.current=true;setCmp(ids);scrollTo({top:0})}
  function closeCompare(){setPicks(cmp);if(comparedHere.current){comparedHere.current=false;history.back();return}history.replaceState(null,'',withCompare(location.href,[]));setCmp([])}
  function changeCompare(ids:string[]){if(ids.length<2){setPicks(ids);if(comparedHere.current){comparedHere.current=false;history.back();return}history.replaceState(null,'',withCompare(location.href,[]));setCmp([]);return}history.replaceState(null,'',withCompare(location.href,ids));setCmp(ids)}
  const openedHere=useRef(false);
@@ -124,9 +127,11 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
   <header className="psx-head"><h1>{t('Player search')}</h1>
    <span className="psx-sub">{t('{n} players · {c} teams · Thai League 1–3 · {season}',{n:all.length.toLocaleString('en'),c:clubs,season})}</span>
    <label className="psx-q"><Search size={14} aria-hidden/><input type="search" value={f.query} placeholder={t('Name, team or shirt number')} aria-label={t('Search players')} onChange={e=>set('query',e.target.value)}/></label>
+   {/* Phone (9 Nov 2026): the filters fold away behind one button so the players come first. */}
+   <button type="button" className="psx-filter-toggle" aria-expanded={showFilters} aria-controls="psx-filters" onClick={()=>setShowFilters(v=>!v)}><SlidersHorizontal size={15} aria-hidden/>{showFilters?t('Hide filters'):t('Filters')}{chips.length>0&&<b>{chips.length}</b>}</button>
   </header>
   <div className="psx-grid">
-   <aside className="psx-card psx-filters" aria-label={t('Filters')}>
+   <aside className="psx-card psx-filters" id="psx-filters" data-open={showFilters?'':undefined} aria-label={t('Filters')}>
     <section><p className="psx-lbl">{t('League')}</p><div className="psx-ck">{LEAGUES.map(k=>{const on=f.leagues.includes(k);
      return <button type="button" key={k} aria-pressed={on} onClick={()=>{const next=on?f.leagues.filter(x=>x!==k):[...f.leagues,k].sort();setF(x=>({...x,leagues:next.length?next:[k],team:'all',group:k==='T3'&&on?'all':x.group}));setPage(0)}} title={t(leagueName(k))}>{t('League {n}',{n:k.slice(1)})}</button>})}</div>
      {f.leagues.includes('T3')&&groups.length>0&&<select className="psx-select" aria-label={t('Thai League 3 region')} value={f.group} onChange={e=>{setF(x=>({...x,group:e.target.value,team:'all'}));setPage(0)}}>
@@ -159,8 +164,8 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
      <colgroup>{COLS.map(c=><col key={c.label} className={'psx-c-'+(c.id??c.label.toLowerCase())}/>)}</colgroup>
      <thead><tr>{COLS.map(c=><th key={c.label} className={c.className} aria-sort={c.id&&c.id===sort?(c.id==='age'||c.id==='name'||c.id==='club'?'ascending':'descending'):undefined}>
       {c.id?<button type="button" aria-pressed={sort===c.id} onClick={()=>{setSort(c.id!);setPage(0)}}>{t(c.label)}</button>:t(c.label)}</th>)}</tr></thead>
-     <tbody>{shown.map(r=>{const p=r.player;return <tr key={r.key} aria-selected={pick?.key===r.key} onClick={()=>setSelected(r.key)} onDoubleClick={()=>openProfile(r)}>
-      <td className="l"><span className="psx-namecell"><PickBox row={r}/><button type="button" className="psx-name" onClick={()=>setSelected(r.key)} onKeyDown={e=>{if(e.key==='Enter'&&pick?.key===r.key){e.preventDefault();openProfile(r)}}}><Photo row={r} size="s"/><b>{personName(p.name,p.nameTh)}</b></button></span></td>
+     <tbody>{shown.map(r=>{const p=r.player;return <tr key={r.key} aria-selected={pick?.key===r.key} onClick={e=>{if(phone()&&!(e.target as Element).closest('a,label,input')){openProfile(r);return}setSelected(r.key)}} onDoubleClick={()=>openProfile(r)}>
+      <td className="l"><span className="psx-namecell"><PickBox row={r}/><button type="button" className="psx-name" onClick={e=>{if(phone()){e.stopPropagation();openProfile(r);return}setSelected(r.key)}} onKeyDown={e=>{if(e.key==='Enter'&&pick?.key===r.key){e.preventDefault();openProfile(r)}}}><Photo row={r} size="s"/><b>{personName(p.name,p.nameTh)}</b></button></span></td>
       <td className="l"><span className="psx-team"><ClubCrest name={r.club}/><span className="psx-team-n"><TeamLink name={r.club}>{teamName(r.club)}</TeamLink></span></span></td>
       <td className="l psx-muted" title={leagueLine(r)}>{r.league}{r.group?' · '+(REGION_SHORT[r.group]?.[locale==='th'?1:0]??t(titleCase(r.group))):''}</td>
       <td><span className="tp-position" data-position={p.position}>{p.position}</span></td>

@@ -157,3 +157,12 @@
  .mb-print .mb-card{zoom:.6645;break-inside:avoid;page-break-inside:avoid}
 }
 
+/* The goal boxes cover every competition; the header row (position, W-D-L, goals) is the league (8 Nov 2026). */
+.mb-card .mb-box-n small{display:block;font-size:13px;font-weight:500;color:var(--mb-muted);text-align:right;line-height:1.2}
+/* Phone review (10 Nov 2026): the card fits a phone at about a third of its size; "Zoom in to read" shows it at a
+   readable size to pan around. */
+.mb-zoom{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;margin:0 0 8px;border:1px solid var(--gm-line,#D6DDE5);border-radius:8px;background:#fff;color:var(--gm-text,#0F2239);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.mb-zoom[aria-pressed=true]{border-color:var(--gm-accent,#B5122F);color:var(--gm-accent,#B5122F)}
+.mb-stage:not([data-zoomed]) .mb-zoom+.mb-stage-pan .mb-stage-box{cursor:zoom-in}
+.mb-stage[data-zoomed] .mb-stage-pan{overflow:auto;-webkit-overflow-scrolling:touch;max-height:78vh;border-radius:8px;box-shadow:inset 0 0 0 1px var(--gm-line,#D6DDE5)}
+.mb-stage[data-zoomed] .mb-stage-box{margin:0;box-shadow:none;border-radius:0}

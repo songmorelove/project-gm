@@ -22,6 +22,8 @@ export const productModules = [
  {id:'data',label:'Data status',href:'/data-status'},
  {id:'plan',label:'90-day plan',href:'/plan'},
  {id:'about',label:'About',href:'/about'},
+ // Membership (9 Nov 2026, dev only): account, free trial and passes. Not in the menus; the club-bar chip opens it.
+ {id:'member',label:'Membership',href:'/member'},
 ] as const;
 export type ProductModuleId=typeof productModules[number]['id'];
 type NavigationGroup={label:string;/** Short label for the phone tab bar. */short?:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
@@ -44,6 +46,7 @@ const parkedNavigationGroups:readonly NavigationGroup[]=[
  {label:'Data status',primary:'data',members:['data']},
  {label:'90-day plan',primary:'plan',members:['plan']},
  {label:'About',primary:'about',members:['about']},
+ {label:'Membership',primary:'member',members:['member']},
  {label:'Recruitment',primary:'recruitment',members:['planner','scouting','recruitment']},
  {label:'Performance',primary:'training',members:['training','medical','development']},
  {label:'Club',primary:'staff',members:['staff','finances']},

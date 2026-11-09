@@ -1,0 +1,86 @@
+/* Membership (9 Nov 2026, dev only): the lock card, the club-bar chip, the plans page. */
+html[data-member-hide] body{visibility:hidden}
+
+/* Chip: in the dark club bar (desktop) and the red phone bar, so white on a light veil. */
+.mbr-chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.mbr-chip:hover,.mbr-chip:focus-visible{background:rgba(255,255,255,.22)}
+.mbr-chip[data-kind=trial]{border-color:#f5c451;background:rgba(245,196,81,.18)}
+.mbr-chip[data-kind=member],.mbr-chip[data-kind=vip]{border-color:#7fd3a3;background:rgba(127,211,163,.16)}
+.mbr-chip[data-kind=expired]{border-color:#f5c451;background:#f5c451;color:#3a2a00}
+.mbr-chip span{font-variant-numeric:tabular-nums}
+.gm-product-shell .gm-clubbar-tools a.mbr-chip{color:#fff}
+.gm-product-shell .gm-clubbar-tools a.mbr-chip[data-kind=expired]{color:#3a2a00;background:#f5c451}
+.mbr-chip-compact{height:30px;padding:0 9px;font-size:12px;margin-left:auto;flex:none}
+.gm-mobile-bar .mbr-chip{margin-right:4px}
+.gm-product-shell.gm-shell>.gm-mobile-bar a.mbr-chip{color:#fff}
+.gm-product-shell.gm-shell>.gm-mobile-bar a.mbr-chip[data-kind=expired]{color:#3a2a00}
+
+/* Lock card, in place of the view. */
+.mbr-lock{display:flex;justify-content:center;align-items:flex-start;padding:48px 16px;min-height:60vh}
+.mbr-lock-card{width:min(560px,100%);background:var(--gm-surface,#fff);border:1px solid var(--gm-line,#d4dee9);border-radius:14px;padding:28px 28px 22px;box-shadow:0 10px 30px rgba(15,34,57,.08);text-align:center;color:var(--gm-text,#172840)}
+.mbr-lock-icon{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--gm-selected,#f7e3e7);color:var(--gm-accent,#971c3d);margin-bottom:8px}
+.mbr-kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gm-accent,#971c3d)}
+.mbr-lock-card h1{margin:4px 0 6px;font-size:24px;line-height:1.25}
+.mbr-note{margin:0 0 14px;color:var(--gm-muted,#51637a);font-size:14px}
+.mbr-lead{margin:0 0 16px;font-size:15px;line-height:1.5}
+.mbr-free{margin:18px 0 6px;font-size:12.5px;color:var(--gm-muted,#51637a);line-height:1.5}
+.mbr-free b{color:var(--gm-text,#172840);margin-right:4px}
+.mbr-more{font-size:13px;color:var(--gm-accent-text,#9e0f29);font-weight:600}
+.mbr-lock-plans{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mbr-plan-mini{display:inline-flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--gm-line,#d4dee9);border-radius:10px;text-decoration:none;color:inherit;background:var(--gm-canvas,#f6f8fb);min-width:170px;justify-content:space-between}
+.mbr-plan-mini b{font-size:15px}
+.mbr-plan-mini span{font-size:15px;font-weight:700;color:var(--gm-accent,#971c3d)}
+.mbr-plan-mini:hover{border-color:var(--gm-accent,#971c3d)}
+
+/* Sign in. */
+.mbr-signin{display:flex;flex-direction:column;align-items:center;gap:12px}
+.mbr-google{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:1px solid #dadce0;border-radius:22px;background:#fff;color:#1f1f1f;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.mbr-google:hover,.mbr-google:focus-visible{background:#f7f8f8;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.mbr-setup{margin:0;font-size:13px;color:var(--gm-muted,#51637a);background:var(--gm-raised,#e8eef5);border-radius:8px;padding:10px 12px}
+.mbr-test{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:8px;padding:10px 12px;border:1px dashed var(--gm-line,#d4dee9);border-radius:10px;font-size:12.5px}
+.mbr-test label{display:flex;flex-direction:column;gap:4px;text-align:left;color:var(--gm-muted,#51637a)}
+.mbr-test input{height:34px;border:1px solid var(--gm-line,#d4dee9);border-radius:8px;padding:0 10px;font-size:13px;min-width:220px}
+.mbr-test button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:0;border-radius:8px;background:var(--gm-text,#172840);color:#fff;font-weight:600;cursor:pointer}
+.mbr-test small{width:100%;color:var(--gm-danger,#b42318)}
+
+/* Plans page (/member). */
+.mbr-page{max-width:1040px;margin:0 auto;padding:22px 20px 40px;display:flex;flex-direction:column;gap:16px;color:var(--gm-text,#172840)}
+.mbr-page>header h1{margin:0;font-size:24px}
+.mbr-page>header p{margin:4px 0 0;color:var(--gm-muted,#51637a);font-size:14px}
+.mbr-flash{margin:0;padding:10px 12px;border-radius:8px;font-size:13.5px;background:#fff4e5;border:1px solid #f5c451;color:#5c3d00}
+.mbr-flash[data-ok]{background:#e9f7ef;border-color:#7fd3a3;color:#14532d}
+.mbr-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;align-items:start}
+.mbr-card{background:var(--gm-surface,#fff);border:1px solid var(--gm-line,#d4dee9);border-radius:12px;padding:18px}
+.mbr-card h2{margin:0 0 10px;font-size:16px}
+.mbr-account dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.mbr-account dt{color:var(--gm-muted,#51637a)}
+.mbr-account dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.mbr-bar{height:8px;border-radius:4px;background:var(--gm-raised,#e8eef5);overflow:hidden;margin:4px 0 2px}
+.mbr-bar i{display:block;height:100%;background:#f0a800}
+.mbr-out{margin-top:14px;border:1px solid var(--gm-line,#d4dee9);background:transparent;border-radius:8px;height:32px;padding:0 12px;font:inherit;font-size:13px;cursor:pointer}
+.mbr-plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mbr-plan{border:1px solid var(--gm-line,#d4dee9);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;background:var(--gm-canvas,#f6f8fb)}
+.mbr-plan[data-picked]{border-color:var(--gm-accent,#971c3d);box-shadow:0 0 0 2px var(--gm-selected,#f7e3e7)}
+.mbr-plan h3{margin:0;font-size:15px}
+.mbr-page .mbr-plan .mbr-price{font-size:28px;font-weight:800;color:var(--gm-accent,#971c3d);line-height:1.1}
+.mbr-page .mbr-plan .mbr-price small{font-size:13px;font-weight:600;color:var(--gm-muted,#51637a);margin-left:4px}
+.mbr-plan p{margin:0;font-size:12.5px;color:var(--gm-muted,#51637a)}
+.mbr-buy{margin-top:8px;height:38px;border:0;border-radius:8px;background:var(--gm-accent,#971c3d);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.mbr-buy:disabled{opacity:.55;cursor:default}
+.mbr-test-note{margin:10px 0 0;font-size:12px;color:var(--gm-muted,#51637a)}
+.mbr-lists{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}
+.mbr-lists ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.mbr-lists li{display:flex;gap:8px;align-items:flex-start}
+.mbr-lists li svg{flex:none;margin-top:2px}
+.mbr-lists li span{display:flex;flex-direction:column}
+.mbr-lists li small{color:var(--gm-muted,#51637a);font-size:12px}
+.mbr-history{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--gm-muted,#51637a);display:flex;flex-direction:column;gap:4px}
+@media (max-width:760px){
+ .mbr-lock{padding:20px 12px}
+ .mbr-lock-card{padding:22px 16px 18px}
+ .mbr-lock-card h1{font-size:21px}
+ .mbr-page{padding:14px 12px 28px}
+ .mbr-grid,.mbr-lists{grid-template-columns:minmax(0,1fr)}
+ .mbr-test input{min-width:0;width:100%}
+ .mbr-test label{width:100%}
+}
