@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38635,
+  "date": "2026-11-08",
+  "home": "FC YALA",
+  "away": "YALA CITY",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ เอฟซี ยะลา พบ ยะลา ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qbUN3QcPaeI",
+    "youtubeId": "qbUN3QcPaeI",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Ball won, out to the right, shift inside, shot",
+      "patternTh": "ตัดบอลได้ ออกขวา ขยับเข้าใน ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 33.0,
+        "goal": 41.2,
+        "replay": 45.2
+      },
+      "how": "Yala City intercept and play it out to #11 Mahaday, who shifts it inside and back onto his right before shooting; the keeper goes down a fraction late.",
+      "howTh": "ยะลา ซิตี้ ดักบอลได้แล้วเปิดออกไปให้ #11 มะฮาดี ล็อกเข้าซ้ายแล้วแต่งกลับเข้าขวายิง ผู้รักษาประตูล้มช้าไปนิด"
+    },
+    {
+      "id": "g23",
+      "minute": "23",
+      "team": "away",
+      "scorer": 89,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Loose pass intercepted, one-two, finish",
+      "patternTh": "ตัดบอลจากการจ่ายพลาด ทำชิ่ง จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 102.8,
+        "goal": 110.1,
+        "replay": 114.6
+      },
+      "how": "#47 Pornsawan's pass is picked off by #89 Burhanuddeen, who plays a one-two through a hesitant FC Yala defence and scores.",
+      "howTh": "บอลจ่ายของ #47 พรสวรรค์ ไปเข้าทาง #89 บุรฮานุดดีน ที่ทำชิ่ง 1-2 ผ่านแนวรับเอฟซี ยะลา ที่ชะงักกันหมดแล้วยิงเข้าไป"
+    }
+  ]
+}

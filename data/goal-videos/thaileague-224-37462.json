@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37462,
+  "date": "2026-11-08",
+  "home": "BG Pathum United",
+  "away": "Rayong FC",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ บีจี ปทุม ยูไนเต็ด พบ ระยอง เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=H32xN7CK6VE",
+    "youtubeId": "H32xN7CK6VE",
+    "viewedAt": "2026-11-09T19:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g22",
+      "minute": "22",
+      "team": "home",
+      "scorer": 4,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#18 Chanathip's touch came back off a player before it reached the scorer; the last touch can't be pinned to one team-mate.",
+      "assistNoteTh": "บอลของ #18 ชนาธิป ไปโดนผู้เล่นก่อนมาถึงผู้ทำประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Combination on the edge of the box, loose ball, drive into the far top corner",
+      "patternTh": "ประสานงานหน้ากรอบเขตโทษ บอลหลุดมา ยิงเข้าสามเหลี่ยมเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 68.6,
+        "goal": 76.0,
+        "replay": 81.9
+      },
+      "how": "After a ball to the byline, #10 Andersen and #18 Chanathip combine around the box; Chanathip's touch goes astray but falls to #4 Leon James, who drives it with his right into the far top corner.",
+      "howTh": "หลังบอลไปถึงเส้นหลัง #10 อันเดอร์เซน กับ #18 ชนาธิป ประสานงานกันหน้ากรอบเขตโทษ บอลของชนาธิปหลุดไป แต่กลายเป็นมาเข้าทาง #4 ลีออน เจมส์ ที่ยิงด้วยขวาเต็มข้อเข้าสามเหลี่ยมเสาไกล"
+    },
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "home",
+      "playerSide": "away",
+      "scorer": 37,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Left-wing cross, defender's header into his own net",
+      "patternTh": "เปิดจากริมเส้นซ้าย กองหลังโหม่งสกัดเข้าประตูตัวเอง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 121.2,
+        "goal": 125.0,
+        "replay": 137.3
+      },
+      "how": "#2 Chanon crosses from the left and Rayong's #37 Mayron Marques, trying to head it clear, sends it into his own net as keeper #30 Wichaya comes out.",
+      "howTh": "#2 ชานนท์ เปิดจากทางซ้าย #37 ไมรอน มาร์เกส ของระยองโหม่งสกัดพลาดเข้าประตูตัวเอง ขณะที่ #30 วิชญะ ออกมาพอดี"
+    },
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 8,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "#19 Coffey's ball across took a touch off a sliding defender before it reached the scorer, so there is no assist.",
+      "assistNoteTh": "บอลของ #19 คอฟฟีย์ โดนกองหลังที่สไลด์สกัดก่อนถึงผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Ball squared across the six-yard box, deflection, tap-in",
+      "patternTh": "ตัดบอลขวางหน้าประตู บอลแฉลบ แตะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 222.7,
+        "goal": 229.0,
+        "replay": 231.6
+      },
+      "how": "#6 Sarach finds #19 Coffey, who cuts across and squares it; Rayong's #37 Mayron slides in but only diverts it to #8 Akarapong, who taps in from close range.",
+      "howTh": "#6 ศรัช ส่งให้ #19 คอฟฟีย์ ที่ตัดเข้ามาแล้วจิ้มบอลขวางหน้าประตู #37 ไมรอน ของระยองสไลด์สกัดไม่ขาด บอลกลายเป็นมาเข้าทาง #8 อัครพงษ์ แตะเข้าประตูระยะประชิด"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37461,
+  "date": "2026-11-08",
+  "home": "PT Prachuap FC",
+  "away": "SISAKET UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ พีที ประจวบ เอฟซี พบ ศรีสะเกษ ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=7fcR48aaQR8",
+    "youtubeId": "7fcR48aaQR8",
+    "viewedAt": "2026-11-09T19:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g57",
+      "minute": "57",
+      "team": "away",
+      "scorer": 93,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Fast break two against two, chop inside, left-foot shot",
+      "patternTh": "สวนกลับเร็ว 2 ต่อ 2 สับเข้าใน ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 117.1,
+        "goal": 123.0,
+        "replay": 126.1
+      },
+      "how": "Sisaket break two against two; #93 Doucoure chops inside past #23 Kannarin and drills a left-footed shot past keeper #39 Wattanachai.",
+      "howTh": "ศรีสะเกษสวนกลับเร็ว 2 ต่อ 2 #93 ดูกูเร่ สับหลอกเข้าซ้ายผ่าน #23 กันนรินทร์ แล้วยิงด้วยซ้ายผ่าน #39 วัฒนชัย"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a VAR review, keeper sent the wrong way",
+      "patternTh": "จุดโทษหลังตรวจ VAR ยิงคนละทางกับผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 156.8,
+        "goal": 209.5,
+        "replay": 211.8
+      },
+      "how": "#17 Edgar Mendez goes down in the box under a challenge; after a VAR check the penalty is given and #10 Taua sends the keeper the wrong way.",
+      "howTh": "#17 เอ็ดการ์ เมนเดซ ล้มในกรอบเขตโทษ หลังตรวจ VAR ผู้ตัดสินให้จุดโทษ #10 เตาอา ยิงไปคนละทางกับผู้รักษาประตู"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-1",
+      "assist": 88,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Right-wing cross to the far post, header",
+      "patternTh": "เปิดจากทางขวาไปเสาสอง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 249.9,
+        "goal": 260.6,
+        "replay": 269.1
+      },
+      "how": "Prachuap break down the right; #88 Jirapan takes a touch and crosses to the far post, where #17 Edgar Mendez heads it towards the far corner and in.",
+      "howTh": "ประจวบพาบอลมาทางขวา #88 จิรพันธ์ จับบอลแรกแล้วเปิดไปเสาสอง #17 เอ็ดการ์ เมนเดซ ขึ้นโหม่งเลือกมุมเสาไกลเข้าประตู"
+    }
+  ]
+}

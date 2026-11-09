@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38514,
+  "date": "2026-11-08",
+  "home": "VRN MUANGNONT  FC",
+  "away": "PHETCHABURI PBRU FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ วีอาร์เอ็น เมืองนนท์ เอฟซี พบ เพชรบุรี พีบีอาร์ยู เอฟซี | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=fRmbXnNbR-o",
+    "youtubeId": "fRmbXnNbR-o",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "away",
+      "scorer": 23,
+      "score": "0-1",
+      "assist": 99,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Loose pass picked up, ball played in, round the keeper, finish",
+      "patternTh": "ตัดบอลจากการจ่ายพลาด วางบอลเข้าไป หลบผู้รักษาประตู จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 201.1,
+        "goal": 215.0,
+        "replay": 220.3
+      },
+      "how": "#5 Nathan's pass goes straight to #99 Chayaphon, who plays it on with his left; #23 Chanatthanaphon runs through onside, steps round keeper #13 Jarudet, stays on his feet and finishes.",
+      "howTh": "บอลจ่ายของ #5 นาธาน ไปเข้าทาง #99 ชยพล ที่วางต่อด้วยซ้าย #23 ชนัตถ์ธนพล สอดขึ้นมาโดยไม่ล้ำ แตะหลบ #13 จารุเดช เกือบล้มแต่ตั้งหลักได้แล้วบรรจงเข้าประตู"
+    }
+  ]
+}

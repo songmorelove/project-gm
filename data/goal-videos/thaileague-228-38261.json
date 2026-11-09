@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38261,
+  "date": "2026-11-08",
+  "home": "MNK SC",
+  "away": "PLUAKDAENG UNITED",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ เอ็มเอ็นเค เอสซี พบ ปลวกแดง ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=21MrgzbISBg",
+    "youtubeId": "21MrgzbISBg",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g7",
+      "minute": "7",
+      "team": "away",
+      "scorer": 41,
+      "score": "0-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Lay-off, left-foot cross, glancing header",
+      "patternTh": "ตบกลับ เปิดซ้าย โฉบโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 37.0,
+        "goal": 46.1,
+        "replay": 54.9
+      },
+      "how": "#79 Pornpreecha plays it back to #7 Jakkarin, who crosses first time with his left; #41 Warut glances a header in as keeper #1 Ronnachat comes and misses the ball.",
+      "howTh": "#79 พรปรีชา ตบกลับให้ #7 จักรินทร์ เปิดด้วยเท้าซ้าย #41 วรุตม์ โฉบโหม่งเข้าไป ขณะที่ #1 รณชัช ออกมาไม่เจอบอล"
+    },
+    {
+      "id": "g21",
+      "minute": "21",
+      "team": "away",
+      "scorer": 41,
+      "score": "0-2",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Long ball from the right, run in, finish",
+      "patternTh": "บอลยาวจากทางขวา วิ่งเข้าไป จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 95.8,
+        "goal": 101.0,
+        "replay": 106.6
+      },
+      "how": "#77 Peeraphat sends a long ball in from the right and #41 Warut runs on to it to steer it past the keeper.",
+      "howTh": "#77 พีรพัฒน์ โยนยาวเข้ามาจากทางขวา #41 วรุตม์ วิ่งเข้าไปแปเข้าประตู"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "away",
+      "scorer": 41,
+      "score": "0-3",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball won high up, pass into the middle, left-foot finish",
+      "patternTh": "ตัดบอลได้ในแดนบน ส่งเข้ากลาง แปซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 130.9,
+        "goal": 141.2,
+        "replay": 150.8
+      },
+      "how": "#7 Jakkarin wins the ball off #27 Chalathan and plays it into the middle, where #41 Warut is waiting to finish with his left for his hat-trick.",
+      "howTh": "#7 จักรินทร์ แย่งบอลจาก #27 ชลธาร แล้วตบเข้ากลาง #41 วรุตม์ รออยู่แล้วแปด้วยเท้าซ้าย ครบแฮตทริก"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38001,
+  "date": "2026-11-08",
+  "home": "KAMPHAENGPHET FC",
+  "away": "NORTHERN NAKHONMAESOT UNITED",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ กำแพงเพชร เอฟซี พบ นอร์ทเทิร์น นครแม่สอด ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qBKZo2f4FB8",
+    "youtubeId": "qBKZo2f4FB8",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 23,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball worked to the flank, cross, header",
+      "patternTh": "ไหลบอลออกริม เปิดเข้าใน โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 60.2,
+        "goal": 68.0,
+        "replay": 70.8
+      },
+      "how": "#9 Poommipat and #27 Nontakorn move it on to #23 Yuta Yamaguchi, who crosses into the middle; #10 Steve Mbarga is there to head it in.",
+      "howTh": "#9 ภูมิพัฒน์ และ #27 นนทกร ไหลบอลต่อให้ #23 ยูตะ ยามากูจิ เปิดเข้าด้านใน #10 สตีฟ เอ็มบาก้า ยืนรออยู่แล้วโขกเข้าไป"
+    },
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "away",
+      "scorer": 5,
+      "score": "1-1",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Feint to cross, cross to the far post, header",
+      "patternTh": "หลอกจะเปิด เปิดเสาสอง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 102.9,
+        "goal": 108.0,
+        "replay": 113.8
+      },
+      "how": "#11 Thanat shapes to cross with his right, sends #15 Natthawut the wrong way and crosses to the far post, where #5 Natthachai heads in between #23 Yuta and #17 Wiroch.",
+      "howTh": "#11 ธเนศ หลอกจะเปิดด้วยขวาจน #15 ณัฐวุฒิ หลงทาง แล้วเปิดไปเสาสอง #5 ณัฐชัย โหม่งเข้าไประหว่าง #23 ยูตะ กับ #17 วิโรจน์"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The commentary only describes #11 Thanat's delivery going in; it's not clear whether anyone touched it.",
+      "assistNoteTh": "ผู้บรรยายพูดเพียงว่าบอลเปิดของ #11 ธเนศ เข้าประตู ไม่ชัดว่ามีใครสัมผัสบอลหรือไม่",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Delivery into the box that goes in",
+      "patternTh": "บอลเปิดเข้ากรอบแล้วเข้าประตู",
+      "bodyPart": null,
+      "clip": {
+        "from": 167.2,
+        "goal": 175.0
+      },
+      "how": "Just after the restart #11 Thanat sends the ball into the box and it ends up in the net to put Northern Nakhonmaesot 2-1 up.",
+      "howTh": "หลังเริ่มครึ่งหลังไม่นาน #11 ธเนศ เปิดบอลเข้ากรอบแล้วบอลเข้าประตูไป นอร์ทเทิร์น นครแม่สอด แซง 2-1"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "home",
+      "scorer": 23,
+      "score": "2-2",
+      "assist": 81,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Lofted pass, no-look lay-off, poked under the keeper",
+      "patternTh": "ลอยบอลมา จ่ายแบบไม่มอง จิ้มลอดขา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 260.9,
+        "goal": 266.0,
+        "replay": 270.7
+      },
+      "how": "Substitute #81 Worrachai brings the ball forward and, with a no-look pass, sets up #23 Yuta Yamaguchi, who pokes it through the legs of keeper #18 Siriphop for the equaliser.",
+      "howTh": "#81 วรชัย ตัวสำรองไหลบอลมาแล้วจ่ายแบบไม่มองให้ #23 ยูตะ ยามากูจิ จิ้มลอดขา #18 สิริภพ ตีเสมอ"
+    }
+  ]
+}

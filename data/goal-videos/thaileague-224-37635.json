@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37635,
+  "date": "2026-11-02",
+  "home": "Chonburi FC",
+  "away": "BG Pathum United",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ ชลบุรี เอฟซี พบ บีจี ปทุม ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 2-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=4OqVKFL0-QU",
+    "youtubeId": "4OqVKFL0-QU",
+    "viewedAt": "2026-11-09T19:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "home",
+      "scorer": 15,
+      "score": "1-0",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Ball worked through to the left, one feint, cross, close-range finish",
+      "patternTh": "บอลทะลุไปทางซ้าย หลอกหนึ่งจังหวะ เปิดกลาง ชาร์จจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 223.6,
+        "goal": 234,
+        "replay": 235.4
+      },
+      "how": "The ball is worked through to the left, where #18 Stenio beats his man with one feint and crosses into the middle; #15 Saharat charges in to finish from close range.",
+      "howTh": "บอลถูกส่งทะลุไปทางซ้าย #18 สเตนิโอ หลอกหนึ่งจังหวะแล้วเปิดเข้ากลาง #15 สหรัฐ ชาร์จเข้าไปจ่อเข้าประตูระยะประชิด"
+    }
+  ]
+}

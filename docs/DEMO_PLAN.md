@@ -53,6 +53,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 9 Nov (20:30, scheduled job, data only) — **Highlights of 2 and 7–8 Nov read** (plus Ayutthaya PK–Chamchuri, 17 Oct, whose official highlight is now listed): 29 matches, 88 goals — T1 6 matches / 17 goals (incl. Chonburi–BG Pathum, 2 Nov), T2 4 / 15, T3 19 / 56. Assists known 47, no assist 18, passer not seen 23. Videos: 28 Thai League Official, 1 AIS PLAY (Chattrakan City–Chiangrai TSC); none missing; highlight lists updated. Same method as 3 and 8 Nov (Thai track from the player's caption request, frames only for set pieces). Not read: the move of Elias's 3-2 in Nakhon Pathom 6-2 Mahasarakham (not shown clearly); Suphanburi–Army 11': official scorer #10 kept, the commentary names #11 (quoted in the description). Formation graphics: 28 matches read (Korat City–Roi-Et 0-0 added to the 0-0 list); not read: Rayong's side (animated line by line, never complete on screen) and Suphanburi–Army (no graphic found); Yala City's graphic shows #1 in goal while the official XI has #20 (slot left empty with a note). No Police Tero match in this batch.
 - 15 Oct (night) — **A2 design applied** (chosen from 3 directions on the "Project GM — UI directions" canvas, refined from
   Sofascore, Hudl/StatsBomb, FotMob, Opta Analyst and Apple Sports references). Light "analyst desk" look: one
   Thai+Latin family (Anuphan, bundled for offline), navy ink, Police Tero red only for active state and key numbers,

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38134,
+  "date": "2026-11-08",
+  "home": "ESAN FIGHTER  FC",
+  "away": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ อีสาน ไฟท์เตอร์ เอฟซี พบ ขอนแก่นมอดินแดง ฟุตบอลคลับ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=4b8P5-tXDg8",
+    "youtubeId": "4b8P5-tXDg8",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Lofted ball into the box, control, left-foot finish",
+      "patternTh": "เปิดโด่งเข้ากรอบ เอาบอลลง ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 67.2,
+        "goal": 76.4,
+        "replay": 80.0
+      },
+      "how": "Captain #21 Anansak lofts the ball into the box, #7 Wasawat brings it down and fires in with his left; the keeper gets a fingertip to it but cannot keep it out.",
+      "howTh": "#21 อนันต์ศักดิ์ กัปตันทีม เปิดโด่งเข้ากรอบ #7 วสวัตติ์ เอาบอลลงแล้วยิงด้วยซ้าย ผู้รักษาประตูปัดโดนปลายนิ้วแต่ไม่พ้น"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-2",
+      "assist": 30,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": null,
+      "pattern": "Mistake at the back, ball lifted over the defence, finish",
+      "patternTh": "กองหลังพลาด ยกข้ามแนวรับ จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.3,
+        "goal": 191.0,
+        "replay": 202.3
+      },
+      "how": "After a mistake at the back by #14 Satrayu, #30 Panuwat lifts the ball over the whole defence and substitute #10 Surachai, onside, gets clear and scores.",
+      "howTh": "หลังจาก #14 ศัสตรายุทธ เล่นพลาด #30 ภาณุวัฒน์ ยกบอลข้ามแนวรับทั้งแผง #10 สุรชัย ตัวสำรองหลุดเข้าไปโดยไม่ล้ำหน้าแล้วจบสกอร์"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 31,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Shot blocked, follow-up from the second line",
+      "patternTh": "ยิงติดบล็อก ซ้ำจากแถวสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 223.5,
+        "goal": 236.0,
+        "replay": 241.7
+      },
+      "how": "#9 Bright Friday keeps the ball alive in the box but his shot is blocked by #39 Supawat; #31 Wansakda strikes the loose ball in from the second line.",
+      "howTh": "#9 ไบรท์ ฟรายเดย์ เก็บบอลในกรอบได้แต่ยิงติด #39 ศุภวัฒน์ #31 วันศักดิ์ ซัดซ้ำจากแถวสองเข้าไป"
+    }
+  ]
+}
