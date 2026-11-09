@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37463,
+  "date": "2026-11-08",
+  "home": "RASISALAI UNITED",
+  "away": "True Bangkok United",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ ราษีไศล ยูไนเต็ด พบ ทรู แบงค็อก ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=KCfxH3hTziY",
+    "youtubeId": "KCfxH3hTziY",
+    "viewedAt": "2026-11-09T19:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g25",
+      "minute": "25",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": 37,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Long ball, shot saved, return pass, finish",
+      "patternTh": "บอลยาว ยิงติดเซฟ ทำชิ่งคืน จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 52.2,
+        "goal": 67.0,
+        "replay": 73.5
+      },
+      "how": "From #3 Everton's long ball #7 Kakana has a shot saved; the attack goes on, #37 Picha plays it back to Kakana first time and he finishes.",
+      "howTh": "จากบอลยาวของ #3 เอเวอร์ตัน #7 คาคานา ยิงติดเซฟ เกมรุกยังต่อเนื่อง #37 พิชา ทำชิ่งคืนจังหวะเดียวให้คาคานาแปเข้าประตู"
+    },
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "#27 Beresford's long ball was miscleared by a defender before it reached the scorer, so there is no assist.",
+      "assistNoteTh": "บอลยาวของ #27 เบเรสฟอร์ด ถูกกองหลังเคลียร์พลาดก่อนถึงผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Long ball from his own half, miscleared, control and finish",
+      "patternTh": "บอลยาวจากแดนตัวเอง กองหลังเคลียร์พลาด คุมบอลแล้วจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 106.5,
+        "goal": 110.0,
+        "replay": 114.1
+      },
+      "how": "#27 Beresford launches a long ball from his own half; a Rasisalai defender mis-kicks the clearance and #19 Willian Popp controls it, shifts onto his right and scores.",
+      "howTh": "#27 เบเรสฟอร์ด เปิดยาวจากแดนตัวเอง กองหลังราษีไศลเตะเคลียร์พลาด #19 วิลเลียน ป็อปป์ คุมบอลลง เข้าขวาแล้วยิงเข้าไป"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-3",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass in, lay-off, first-time curled finish",
+      "patternTh": "ส่งเข้าไป ทำชิ่งคืน ยิงปั่นจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 188.6,
+        "goal": 193.0,
+        "replay": 202.4
+      },
+      "how": "#37 Picha slips it to #7 Kakana, who cannot turn and lays it back to the onrushing #19 Willian Popp; Popp curls it first time past the keeper for 3-0.",
+      "howTh": "#37 พิชา ส่งให้ #7 คาคานา ที่หันหลังประตูอยู่ คาคานาพลิกบอลคืนให้ #19 วิลเลียน ป็อปป์ ที่เติมขึ้นมา ป็อปป์ยิงปั่นจังหวะเดียวเข้าไป 3-0"
+    }
+  ]
+}

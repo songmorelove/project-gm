@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38510,
+  "date": "2026-11-08",
+  "home": "SAMUTSONGKHRAM CITY",
+  "away": "SAMUTSAKHON CITY",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ สมุทรสงคราม ซิตี้ พบ สมุทรสาคร ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=DvCt7AI03yc",
+    "youtubeId": "DvCt7AI03yc",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Sustained attack, poor clearance, finish in space",
+      "patternTh": "บุกต่อเนื่อง สกัดไม่ดี จบสกอร์ในพื้นที่ว่าง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 46.5,
+        "goal": 79.5,
+        "replay": 86.6
+      },
+      "how": "Samut Sakhon keep the attack going after a poor clearance — #10 Phuwanet, #32 Ratchapol and #18 Yanapat are all involved — and #11 Kamin finishes from open space.",
+      "howTh": "สมุทรสาครบุกต่อเนื่องหลังสมุทรสงครามสกัดไม่ดี #10 ภูวเนศ #32 รัชพล และ #18 ญาณพัฒน์ ต่อบอลกัน แล้ว #11 คามิน จบสกอร์ในพื้นที่ว่าง"
+    },
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "away",
+      "scorer": 40,
+      "score": "0-2",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Switch, one-two, cut inside, cut-back",
+      "patternTh": "เปลี่ยนฝั่ง ทำชิ่ง ตัดเข้าใน คัตแบ็ก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 177.3,
+        "goal": 182.0,
+        "replay": 202.6
+      },
+      "how": "The ball is switched and worked through a one-two to #18 Yanapat, who cuts inside and pulls it back for #40 Yuto Yoshijima, free in the middle, to score his second.",
+      "howTh": "บอลถูกเปลี่ยนฝั่งแล้วทำชิ่งให้ #18 ญาณพัฒน์ ตัดเข้าในแล้วคัตแบ็ก #40 ยูโตะ โยชิจิมะ ที่ว่างอยู่ตรงกลางยิงเป็นประตูที่สอง"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The commentary names two different passers, so the assist is not recorded.",
+      "assistNoteTh": "ผู้บรรยายพูดชื่อผู้จ่ายสองคนไม่ตรงกัน จึงไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": null,
+      "pattern": "Ball through the channel, flicked finish",
+      "patternTh": "บอลทะลุช่อง ตวัดจบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 229.7,
+        "goal": 237.1,
+        "replay": 242.4
+      },
+      "how": "In stoppage time a ball is slipped through the channel, substitute #9 Isariyapol gets there before the keeper and flicks it in.",
+      "howTh": "ช่วงทดเจ็บบอลถูกส่งทะลุช่อง #9 อิสริยพล ตัวสำรองถึงบอลก่อนผู้รักษาประตูแล้วตวัดเข้าไป"
+    }
+  ]
+}

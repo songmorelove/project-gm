@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37460,
+  "date": "2026-11-08",
+  "home": "Ratchaburi FC",
+  "away": "Buriram United",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ราชบุรี เอฟซี พบ บุรีรัมย์ ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=GRRKQomBLJQ",
+    "youtubeId": "GRRKQomBLJQ",
+    "viewedAt": "2026-11-09T19:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g16",
+      "minute": "16",
+      "team": "away",
+      "scorer": 3,
+      "score": "0-1",
+      "assist": 55,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Corner into the middle, unmarked header",
+      "patternTh": "เตะมุมเข้ากลาง โหม่งแบบไม่มีตัวประกบ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 38.0,
+        "goal": 46.0,
+        "replay": 56.8
+      },
+      "how": "#55 Theerathon swings a corner into the middle and #3 Pansa, left unmarked, gets up first to head it in.",
+      "howTh": "#55 ธีราทร เปิดเตะมุมเข้ากลาง #3 พันศา ที่ไม่มีตัวประกบขึ้นโหม่งได้ก่อนเข้าประตู"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 92,
+      "score": "1-1",
+      "assist": 6,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass into the box, shift onto the left foot, shot",
+      "patternTh": "วางบอลเข้ากรอบ เข้าซ้าย ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 217.8,
+        "goal": 224.0,
+        "replay": 228.1
+      },
+      "how": "#8 Thanawat feeds #6 Pedro Tanausu, who plays it in to #92 Njiva; he shifts onto his left and shoots past keeper #13 Etheridge for 1-1.",
+      "howTh": "#8 ธนวัฒน์ ส่งให้ #6 เปโดร ตาเนาซู ที่วางบอลให้ #92 เอ็นจิวา ขยับเข้าซ้ายแล้วยิงผ่าน #13 เอเธอริดจ์ ตีเสมอ 1-1"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Ball flicked forward, chip over the advancing keeper",
+      "patternTh": "กระดกบอลไปข้างหน้า ช้อนข้ามผู้รักษาประตูที่ออกมา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 246.7,
+        "goal": 250.6,
+        "replay": 260.0
+      },
+      "how": "Deep in stoppage time the ball is flicked forward and #10 Moyano lifts it over the advancing keeper for the winner.",
+      "howTh": "ช่วงทดเจ็บ บอลถูกกระดกไปข้างหน้า #10 โมยาโน่ ช้อนข้ามผู้รักษาประตูที่ออกมาไกล เป็นประตูชัย"
+    }
+  ]
+}

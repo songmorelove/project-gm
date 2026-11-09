@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38132,
+  "date": "2026-11-08",
+  "home": "YASOTHON FC",
+  "away": "KHON KAEN FC",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ ยโสธร เอฟซี พบ ขอนแก่น เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=yeZHtWvnww0",
+    "youtubeId": "yeZHtWvnww0",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g25",
+      "minute": "25",
+      "team": "away",
+      "scorer": 16,
+      "score": "0-1",
+      "assist": 93,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Quick throw-in, pass, right-foot drive",
+      "patternTh": "ทุ่มเร็ว จ่าย ซัดด้วยขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 59.3,
+        "goal": 64.4,
+        "replay": 66.4
+      },
+      "how": "#10 Jakkrit throws it in quickly, #93 Punyachotc moves it on to #16 Taweesak and he drives it into the net with his right.",
+      "howTh": "#10 จักรกฤษณ์ ทุ่มเร็วเข้ามา #93 ปัณยโชติ ส่งต่อให้ #16 ทวีศักดิ์ ซัดด้วยขวาตุงตาข่าย"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-2",
+      "assist": 93,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball out to the right, run inside, pass, finish past the keeper",
+      "patternTh": "ออกบอลทางขวา เลี้ยงเข้าใน จ่าย ยิงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 143.6,
+        "goal": 154.6,
+        "replay": 157.4
+      },
+      "how": "#10 Jakkrit plays it out to the right, #93 Punyachotc carries it inside at speed and slips it to #7 Thanaphat, who shoots with his right past keeper #18 Ronnachart.",
+      "howTh": "#10 จักรกฤษณ์ ให้บอลออกทางขวา #93 ปัณยโชติ เร่งความเร็วเข้าด้านในแล้วจ่ายให้ #7 ธนภัทร ยิงด้วยขวาหนีมือ #18 รณชาติ"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Ball worked inside, unmarked tap-in",
+      "patternTh": "บอลมาด้านใน จิ้มเข้าแบบไม่มีตัวประกบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 252.4,
+        "goal": 262.8,
+        "replay": 279.4
+      },
+      "how": "Late on the ball comes inside and #10 Jakkrit, unmarked, taps it in.",
+      "howTh": "ช่วงท้ายเกมบอลมาด้านใน #10 จักรกฤษณ์ ที่ไม่มีตัวประกบจิ้มเข้าไปสบายๆ"
+    }
+  ]
+}

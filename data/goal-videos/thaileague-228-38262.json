@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38262,
+  "date": "2026-11-08",
+  "home": "BANBUENG FOOTBALL CLUB",
+  "away": "CUSTOMS UNITED",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ บ้านบึง เอฟซี พบ คัสตอม ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=UeBOBdXGH6U",
+    "youtubeId": "UeBOBdXGH6U",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g2",
+      "minute": "2",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Lofted ball into the box, early goal",
+      "patternTh": "เปิดโด่งเข้ากรอบ ประตูเร็ว",
+      "bodyPart": null,
+      "clip": {
+        "from": 31.4,
+        "goal": 37.4,
+        "replay": 44.2
+      },
+      "how": "In the second minute #10 Kroekrit picks his spot and lofts the ball into the box; #11 Soumah, loosely marked, scores.",
+      "howTh": "นาทีที่ 2 #10 เกริกฤทธิ์ เล็งแล้วเปิดเข้ากรอบ #11 ซูมาห์ ที่ประกบหลวมๆ ทำประตู"
+    },
+    {
+      "id": "g33",
+      "minute": "33",
+      "team": "home",
+      "scorer": 4,
+      "score": "2-0",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Run to the byline, cut-back, unmarked left-foot finish",
+      "patternTh": "ลากถึงเส้นหลัง หักกลับ ยิงซ้ายแบบไม่มีตัวประกบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 79.7,
+        "goal": 86.0,
+        "replay": 91.0
+      },
+      "how": "#77 Jirapol goes forward, skips past #4 Teerawat into the box and pulls it back from the byline; #4 Kaiyawut, alone, drives it in with his left.",
+      "howTh": "#77 จิรพล เติมขึ้นมา แตะหลบ #4 ธีรวัฒน์ เข้ากรอบ ลากถึงเส้นหลังแล้วหักกลับ #4 กายวุฒิ ที่ยืนโล่งซัดด้วยซ้าย"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 96,
+      "score": "3-0",
+      "assist": 44,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick chipped over the line, run in behind, finish",
+      "patternTh": "ฟรีคิกหยอดข้ามไลน์ หลุดเข้าไป จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 194.1,
+        "goal": 199.9,
+        "replay": 204.7
+      },
+      "how": "#44 Chalermpong chips a free kick over the Customs line; second-half substitute #96 gets in behind, steps round the keeper and slots it in with his left.",
+      "howTh": "#44 เฉลิมพงษ์ หยอดฟรีคิกข้ามแนวรับคัสตอม #96 ตัวสำรองครึ่งหลังหลุดเข้าไป แตะหลบผู้รักษาประตูแล้วแปะด้วยซ้าย"
+    }
+  ]
+}

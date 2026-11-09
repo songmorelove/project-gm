@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38365,
+  "date": "2026-10-17",
+  "home": "AYUTTHAYA PK FC",
+  "away": "CHAMCHURI UNITED",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ อยุธยา พีเค เอฟซี พบ จามจุรี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 17-10-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=vUEUVLkGiJU",
+    "youtubeId": "vUEUVLkGiJU",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "away",
+      "scorer": 12,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cut inside, shot parried, follow-up",
+      "patternTh": "ตัดเข้ากลาง ยิงติดปัด ชาร์จซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 42.0,
+        "goal": 54.8,
+        "replay": 64.8
+      },
+      "how": "#11 Watcharapong carries it forward and cuts it into the middle; #7 Kongnat's first shot is parried by keeper #88 Surasak but not cleared, and #12 Pannathorn charges in to score.",
+      "howTh": "#11 วัชรพงษ์ พาบอลขึ้นมาแล้วปาดเข้ากลาง #7 คงณัฐ ยิงจังหวะแรก #88 สุรศักดิ์ ปัดไม่พ้น #12 ปัณณธร ชาร์จเข้าไปซ้ำเข้าประตู"
+    }
+  ]
+}

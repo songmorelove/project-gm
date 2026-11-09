@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37735,
+  "date": "2026-11-08",
+  "home": "PT SATUN FC",
+  "away": "Chiangmai United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ พีที สตูล เอฟซี พบ เชียงใหม่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=pplLFzJn1Dg",
+    "youtubeId": "pplLFzJn1Dg",
+    "viewedAt": "2026-11-09T20:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Advantage played, dipping curler into the top corner",
+      "patternTh": "ผู้ตัดสินให้เล่นต่อ ยิงโค้งหยดเข้าสามเหลี่ยม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 103.5,
+        "goal": 110.0,
+        "replay": 121.6
+      },
+      "how": "The referee plays advantage and #7 Woogeun Jeong strikes a dipping, curling shot that beats keeper #25 Amran and drops into the top corner.",
+      "howTh": "ผู้ตัดสินให้เล่นต่อ #7 อูกึน จอง ยิงไม่แรงแต่น้ำหนักดี บอลโค้งหนีมือ #25 อัมรัน หยดลงสามเหลี่ยม"
+    },
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "home",
+      "scorer": 55,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Ball worked back to him, onto the right foot, drive",
+      "patternTh": "บอลคืนกลับมา ดึงเข้าขวา ซัด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 232.2,
+        "goal": 236.0,
+        "replay": 247.7
+      },
+      "how": "The ball is worked back to #55 Soffan, who pulls it onto his right foot and drives it in for the equaliser despite carrying a knock.",
+      "howTh": "บอลถูกส่งคืนกลับไปให้ #55 ซอฟฟาน ที่ดึงเข้าเท้าขวาแล้วซัดเข้าไปตีเสมอ ทั้งที่ยังเจ็บอยู่"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37465,
+  "date": "2026-11-07",
+  "home": "Uthai Thani FC",
+  "away": "Singha Chiangrai United",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ อุทัยธานี เอฟซี พบ สิงห์ เชียงราย ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 7-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ET9l3C6TzJE",
+    "youtubeId": "ET9l3C6TzJE",
+    "viewedAt": "2026-11-09T19:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "away",
+      "scorer": 90,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": null,
+      "pattern": "Ball lifted over the defence, run in behind, shot through the keeper's legs",
+      "patternTh": "ยกบอลข้ามแนวรับ หลุดเข้าไป ยิงลอดขาผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 88.8,
+        "goal": 95.3,
+        "replay": 99.0
+      },
+      "how": "A ball is lifted over the Uthai Thani defence; #90 Wendell gets clear, lets it drop and slides his shot through the legs of keeper #97 Caique Santos.",
+      "howTh": "บอลถูกยกข้ามแนวรับอุทัยธานี #90 เวนเดล หลุดเข้าไป รอให้บอลตกพื้นแล้วยิงลอดขา #97 ไคเก้ ซานโตส"
+    },
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "home",
+      "scorer": 99,
+      "score": "1-1",
+      "assist": 5,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Short free kick on the right, cross, header down into the ground",
+      "patternTh": "ฟรีคิกทางขวาเล่นสั้น เปิดเข้าไป โหม่งกดลงพื้น",
+      "bodyPart": "head",
+      "clip": {
+        "from": 112.5,
+        "goal": 119.0,
+        "replay": 126.4
+      },
+      "how": "A free kick on the right is played short to #5 Suporn, who crosses with his right; #99 Willian Lira runs in front of his marker and heads it down into the net.",
+      "howTh": "ฟรีคิกทางขวาเล่นสั้นให้ #5 สุพร เปิดด้วยขวา #99 วิลเลียน ลีร่า วิ่งตัดหน้าตัวประกบแล้วโหม่งกดลงพื้นเข้าประตู"
+    },
+    {
+      "id": "g45-3",
+      "minute": "45+3",
+      "team": "home",
+      "scorer": 8,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Shift inside, onto the right foot, shot",
+      "patternTh": "ขยับเข้าใน เข้าขวา ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 143.3,
+        "goal": 151.0,
+        "replay": 154.3
+      },
+      "how": "In first-half stoppage time #8 William Weidersjoe shifts the ball inside and back onto his right foot, then shoots in to put Uthai Thani 2-1 up.",
+      "howTh": "ช่วงทดเจ็บครึ่งแรก #8 วิลเลียม ไวเดอร์เชอ ขยับบอลเข้าใน เข้าเท้าขวาแล้วยิงเข้าไป พาอุทัยธานีแซง 2-1"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 10,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": null,
+      "pattern": "Direct free kick curled round the wall into the far top corner",
+      "patternTh": "ฟรีคิกโดยตรง ปั่นผ่านกำแพงเข้าสามเหลี่ยมเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 222.7,
+        "goal": 226.0,
+        "replay": 229.2
+      },
+      "how": "In stoppage time #10 Jorge Eduardo curls a right-footed free kick past the wall into the far top corner; keeper #97 has no chance.",
+      "howTh": "ช่วงทดเจ็บ #10 จอร์จ เอดูอาร์โด ปั่นฟรีคิกด้วยเท้าขวาผ่านกำแพงเข้าสามเหลี่ยมเสาไกล ผู้รักษาประตู #97 หมดสิทธิ์เซฟ"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38380,
+  "date": "2026-11-08",
+  "home": "SINGBURI WARRIORS",
+  "away": "CHAMCHURI UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ สิงห์บุรี วอร์ริเออร์ พบ จามจุรี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=FxmyzYRSvys",
+    "youtubeId": "FxmyzYRSvys",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball lifted in behind, chest down, left-foot finish",
+      "patternTh": "หยอดหลังแนวรับ พักอก ตวัดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 69.3,
+        "goal": 78.6,
+        "replay": 91.6
+      },
+      "how": "#19 Sa'ad Muhammed picks his spot and lifts a ball over the defence with his left; #10 Thanadon times his run, chests it down and flicks it past keeper #77 Ratanapong.",
+      "howTh": "#19 ซาอัด มูฮัมเหม็ด เล็งแล้วยกบอลข้ามแนวรับด้วยซ้าย #10 ธนดล สอดเข้าไปโดยไม่ล้ำ พักอกแล้วตวัดผ่าน #77 รัตนพงษ์"
+    },
+    {
+      "id": "g45-5",
+      "minute": "45+5",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The goal came from a scramble, so there is no assist.",
+      "assistNoteTh": "ประตูมาจากความวุ่นวายหน้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Cross, far-post scramble, left-foot finish",
+      "patternTh": "เปิดเสาไกล ชุลมุน ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 132.5,
+        "goal": 142.0,
+        "replay": 150.5
+      },
+      "how": "In first-half stoppage time #8 Natee crosses with his left, the ball bobbles around at the far post after keeper #13 Banhan punches the first effort, #4 Thammarat keeps it alive and #7 Kongnat equalises with his left.",
+      "howTh": "ช่วงทดเจ็บครึ่งแรก #8 นที เปิดด้วยซ้าย บอลชุลมุนที่เสาไกลหลัง #13 บรรหาร ชกจังหวะแรก #4 ธรรมรัตน์ ตามคืนมา แล้ว #7 คงณัฐ ซ้ายตีเสมอ"
+    },
+    {
+      "id": "g69",
+      "minute": "69",
+      "team": "away",
+      "scorer": 12,
+      "score": "1-2",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick from the corner of the box, delivery redirected in",
+      "patternTh": "ฟรีคิกมุมกรอบ ยัดเข้ามา เปลี่ยนทางเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 233.0,
+        "goal": 246.0,
+        "replay": 248.4
+      },
+      "how": "From a free kick at the corner of the box #8 Natee whips the ball in and #12 Pannathorn redirects it into the net to put Chamchuri ahead.",
+      "howTh": "ฟรีคิกมุมกรอบเขตโทษ #8 นที ยัดบอลเข้ามา #12 ปัณณธร เปลี่ยนทางเข้าประตู พาจามจุรีแซง"
+    }
+  ]
+}

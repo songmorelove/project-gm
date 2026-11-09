@@ -30,6 +30,7 @@ const NOTES={
  '38469:home':['The graphic prints the formation as 4-4-3; the players are drawn as 4-3-3.','กราฟิกพิมพ์แผนเป็น 4-4-3 แต่วางผู้เล่นแบบ 4-3-3'],
  '38246:away':['The formation label is not visible in the graphic; the formation is taken from how the players are drawn.','ไม่เห็นป้ายแผนในกราฟิก จึงใช้แผนตามการวางตัวผู้เล่น'],
  '38103:home':['The graphic prints the formation as 4-3-4; the players are drawn as 3-4-3.','กราฟิกพิมพ์แผนเป็น 4-3-4 แต่วางผู้เล่นแบบ 3-4-3'],
+ '38635:away':['The graphic shows #1 in goal; the official XI has #20. That slot is left empty.','กราฟิกใส่ #1 เป็นผู้รักษาประตู แต่ใบทางการเป็น #20 จึงเว้นช่องนั้นไว้'],
  '38468:away':['The graphic shows #18 in goal; the official XI has #1. That slot is left empty.','กราฟิกใส่ #18 เป็นผู้รักษาประตู แต่ใบทางการเป็น #1 จึงเว้นช่องนั้นไว้'],
 };
 // Printed labels that cannot be right (they do not add up to ten outfield players): the drawn shape is used.

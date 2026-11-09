@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37734,
+  "date": "2026-11-08",
+  "home": "Nongbua Pitchaya FC",
+  "away": "Chainat Hornbill",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ หนองบัว พิชญ เอฟซี พบ ชัยนาท ฮอร์นบิล | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=y-dQGyh-GJY",
+    "youtubeId": "y-dQGyh-GJY",
+    "viewedAt": "2026-11-09T20:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 33,
+      "score": "1-0",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "six-yard",
+      "pattern": "Combination in the box, pass across instead of a shot, tap-in",
+      "patternTh": "ประสานงานในกรอบ ไม่ยิงเองแต่ข้ามให้เพื่อน จ่อเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 31.8,
+        "goal": 38.0,
+        "replay": 46.0
+      },
+      "how": "#11 Thanayut feeds #10 Luan Costa in the box, the ball comes back to #9 Lucas Lima, who could shoot but squares it across for #33 Caio Rodrigues to tap in.",
+      "howTh": "#11 ธนายุต ไหลต่อให้ #10 ลวน คอสต้า ในกรอบ บอลคืนกลับมาที่ #9 ลูคัส ลิม่า ที่เลือกไม่ยิงเองแต่ข้ามให้ #33 ไคโอ โรดริเกซ จ่อเข้าไป"
+    },
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "away",
+      "scorer": 19,
+      "score": "1-1",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cut-back",
+      "shotZone": null,
+      "pattern": "Overlap on the right, drive into the box, cut-back, near-post finish",
+      "patternTh": "เติมริมขวา พาเข้ากรอบ เปิดตัด เสาแรก",
+      "bodyPart": null,
+      "clip": {
+        "from": 62.0,
+        "goal": 72.0,
+        "replay": 79.4
+      },
+      "how": "Chainat go down the right: #24 Piyarot plays in #8 Anuwat, who carries it into the box past #33 Caio Rodrigues and cuts it back; #19 Mubarak darts in at the near post to score.",
+      "howTh": "ชัยนาทบุกทางขวา #24 ปิยะโรจน์ ไหลต่อให้ #8 อนุวัติ เติมขึ้นมาดวลกับ #33 ไคโอ โรดริเกซ พาบอลเข้ากรอบแล้วเปิดตัด #19 มูบารัค โฉบเสาแรกเข้าไป"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball played up, turn past the marker, pass, poked finish",
+      "patternTh": "ส่งขึ้นหน้า แปะหนีตัวประกบ จ่าย ยื่นเท้าแหย่",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 167.9,
+        "goal": 176.0,
+        "replay": 184.2
+      },
+      "how": "#10 Luan Costa takes a ball forward, flicks it past #7 Mongkonchai and slides it to #9 Lucas Lima, who pokes it in to repay the favour from the first goal.",
+      "howTh": "#10 ลวน คอสต้า รับบอลขึ้นมา แปะหนี #7 มงคลชัย แล้วจ่ายให้ #9 ลูคัส ลิม่า ยื่นขาแหย่เข้าไป ตอบแทนเพื่อนจากประตูแรก"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "away",
+      "scorer": 19,
+      "score": "2-2",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Run to the byline, cross to the second line, header",
+      "patternTh": "ลากสุดเส้นหลัง เปิดตัดมาแถวสอง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 236.0,
+        "goal": 242.0,
+        "replay": 248.4
+      },
+      "how": "Substitute #11 Thanchot reaches the byline and crosses back into the second line, where #19 Mubarak heads in his second; replays show no offside.",
+      "howTh": "#11 ธนโชติ ตัวสำรอง ลากถึงเส้นหลังแล้วเปิดตัดมาแถวสอง #19 มูบารัค โหม่งเป็นลูกที่สองของเขา ภาพช้าไม่มีล้ำหน้า"
+    }
+  ]
+}

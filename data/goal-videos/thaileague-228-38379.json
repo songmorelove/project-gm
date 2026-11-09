@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38379,
+  "date": "2026-11-08",
+  "home": "BANGKAPI FC",
+  "away": "PRIME BANGKOK",
+  "score": "0-4",
+  "video": {
+    "title": "ไฮไลต์ บางกะปิ เอฟซี พบ พราม แบงค็อก | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=XYZoN6rG1EM",
+    "youtubeId": "XYZoN6rG1EM",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-1",
+      "assist": 15,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball won, accurate cross, chest down, shot",
+      "patternTh": "ตัดบอลได้ ครอสแม่น พักอก ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 41.0,
+        "goal": 51.6,
+        "replay": 61.8
+      },
+      "how": "Prime Bangkok win the ball and #15 Kaishu Kuroi crosses; #8 Chawanwit chests it down and picks his spot.",
+      "howTh": "พราม แบงค็อก ตัดบอลได้ #15 ไคชู คุโรอิ ครอสเข้ามา #8 ชวัลวิทย์ พักอกแล้วเลือกมุมยิงเข้าไป"
+    },
+    {
+      "id": "g43",
+      "minute": "43",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-2",
+      "assist": 16,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Run in behind, ball squared, tap-in",
+      "patternTh": "หลุดเข้าไป ปาดให้ จิ้ม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 99.1,
+        "goal": 108.8,
+        "replay": 120.0
+      },
+      "how": "#15 Kaishu Kuroi and #17 Noppakhun combine, #16 Wachirawit gets clear on his own and squares it for #8 Chawanwit to tap in.",
+      "howTh": "#15 ไคชู คุโรอิ เล่นกับ #17 นพคุณ #16 วชิรวิทย์ หลุดเข้าไปคนเดียวแล้วปาดให้ #8 ชวัลวิทย์ จิ้มเข้าไป"
+    },
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Run down the right, contact in the box, penalty",
+      "patternTh": "เร่งทางขวา โดนสัมผัสในกรอบ จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 132.4,
+        "goal": 151.1,
+        "replay": 158.2
+      },
+      "how": "#15 Kaishu Kuroi races down the right and is brought down by #13 Thammawat; #8 Chawanwit sends keeper #40 Ruangyot the wrong way with his left for his hat-trick.",
+      "howTh": "#15 ไคชู คุโรอิ เร่งมาทางขวาแล้วโดน #13 ธรรมวัฒน์ ทำฟาวล์ #8 ชวัลวิทย์ ยิงด้วยซ้ายหลอก #40 เรืองยศ ไปคนละทาง ครบแฮตทริก"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-4",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Short combination on the right, onto the left foot, finish",
+      "patternTh": "ทำชิ่งสั้นทางขวา เข้าซ้าย จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 252.5,
+        "goal": 269.0,
+        "replay": 273.4
+      },
+      "how": "In stoppage time #15 Kaishu Kuroi and #8 Chawanwit combine on the right; Chawanwit works it onto his left and scores his fourth.",
+      "howTh": "ช่วงทดเจ็บ #15 ไคชู คุโรอิ เล่นสั้นกับ #8 ชวัลวิทย์ ทางขวา ชวัลวิทย์เข้าซ้ายแล้วยิงเป็นประตูที่สี่ของเขา"
+    }
+  ]
+}

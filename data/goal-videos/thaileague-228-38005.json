@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38005,
+  "date": "2026-11-07",
+  "home": "CHATTRAKAN CITY",
+  "away": "CHIANGRAI  TSC  FC",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] ชาติตระการ ซิตี้ พบ เชียงราย ทีเอสซี เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=rZDTUvkYRnE",
+    "youtubeId": "rZDTUvkYRnE",
+    "viewedAt": "2026-11-09T20:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "home",
+      "scorer": 97,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The keeper's punch fell back to the scorer, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการปัดของผู้รักษาประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cross, defensive mix-up, keeper's punch not cleared, flick in",
+      "patternTh": "เปิดเข้ากรอบ กองหลังพลาดกันเอง ผู้รักษาประตูปัดไม่พ้น กระดกเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 198.7,
+        "goal": 204.0,
+        "replay": 214.3
+      },
+      "how": "Late on, #30 Ittipol sends the ball into the box; the Chiangrai defence gets in a tangle, keeper #1 Pattarawut cannot punch it clear and #97 Oscar Plape flicks it in for the winner.",
+      "howTh": "ช่วงท้ายเกม #30 อิทธิพล เปิดเข้ากรอบ กองหลังเชียงรายพลาดกันเอง #1 ภัทราวุฒิ ปัดออกมาไม่พ้น #97 ออสการ์ ปาเป้ กระดกเข้าประตูเป็นประตูชัย"
+    }
+  ]
+}
