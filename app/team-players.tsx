@@ -49,10 +49,9 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const officialAst=players.some(p=>p.stats.assists!==null||(p.seasonTotals?.assists??null)!==null);
  const videoAst=officialAst?null:videoAssistRows(club);
  const rows=filterTeamPlayers(withVideoAssists(withScope(players,multi?scope:'competition'),videoAst),query,position,sort);
- // Player cards were removed (owner, 19 Oct 2026): the table is the view on laptops and tablets. Phones (10 Nov 2026,
- // owner: "ตารางไม่เหมาะกับดูมือถือ") get the cards again — the table could show only five columns there.
- const [view,setView]=useState<'cards'|'table'>(initialView);
- useEffect(()=>{if(typeof matchMedia!=='function')return;const m=matchMedia('(max-width: 760px)');const pick=()=>setView(m.matches?'cards':initialView);pick();m.addEventListener('change',pick);return()=>m.removeEventListener('change',pick)},[initialView]);
+ // Player cards were removed (owner, 19 Oct 2026): the table is the only view. (Tried again on phones on 10 Nov; the
+ // owner asked for the table back the same night.)
+ const [view]=useState<'cards'|'table'>(initialView);
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
  const scoped=multi?scope:'competition';
  const POS=[['GK','Goalkeepers'],['DF','Defenders'],['MF','Midfielders'],['FW','Forwards'],['—','Position not recorded']] as const;
