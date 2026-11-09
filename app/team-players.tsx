@@ -49,8 +49,10 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const officialAst=players.some(p=>p.stats.assists!==null||(p.seasonTotals?.assists??null)!==null);
  const videoAst=officialAst?null:videoAssistRows(club);
  const rows=filterTeamPlayers(withVideoAssists(withScope(players,multi?scope:'competition'),videoAst),query,position,sort);
- // Player cards were removed (owner, 19 Oct 2026): the table is the only view.
- const [view]=useState<'cards'|'table'>(initialView);
+ // Player cards were removed (owner, 19 Oct 2026): the table is the view on laptops and tablets. Phones (10 Nov 2026,
+ // owner: "ตารางไม่เหมาะกับดูมือถือ") get the cards again — the table could show only five columns there.
+ const [view,setView]=useState<'cards'|'table'>(initialView);
+ useEffect(()=>{if(typeof matchMedia!=='function')return;const m=matchMedia('(max-width: 760px)');const pick=()=>setView(m.matches?'cards':initialView);pick();m.addEventListener('change',pick);return()=>m.removeEventListener('change',pick)},[initialView]);
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
  const scoped=multi?scope:'competition';
  const POS=[['GK','Goalkeepers'],['DF','Defenders'],['MF','Midfielders'],['FW','Forwards'],['—','Position not recorded']] as const;
@@ -101,7 +103,7 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
    <div className="tp-table-layout"><div className="tp-table-scroll" data-paged={paged||undefined} ref={tableScroll}><table><thead><tr>{sortHead('number','No.','Shirt number','tp-c-no')}{sortHead('name','Player','Player name','tp-c-name')}<th scope="col" className="tp-c-pos">{t('Pos')}</th><th scope="col" className="tp-c-nat">{t('Country')}</th><th scope="col" className="tp-num tp-c-age">{t('Age')}</th><th scope="col" className="tp-c-last" title={t('Involvement in the last {n} matches',{n:recent.matches.length})}>{t('Last {n}',{n:recent.matches.length||5})}</th>{sortHead('appearances','Apps','Appearances')}{sortHead('starts','Starts','Starts')}{sortHead('minutes','Min','Minutes played','tp-num tp-c-min')}{sortHead('goals','Goals','Goals')}{hasAst&&sortHead('assists','Ast',videoAst?'Assists in the league, read from the official highlights':'Assists')}{sortHead('yellowCards','YC','Yellow cards')}</tr></thead>
     <tbody>{shown.map(p=>{const share=shareOf(p),age=ageOf(p),roles=recent.roles[p.rowKey]??[];return <tr key={p.rowKey} data-position={p.position} aria-selected={current?.rowKey===p.rowKey} onClick={e=>{
       // Phones and tablets have no side panel (≤979px): a tap anywhere on the row opens the player (10 Nov 2026).
-      if(matchMedia('(max-width: 979px)').matches&&!(e.target as Element).closest('button,a,label,input,select')){const b=e.currentTarget.querySelector<HTMLButtonElement>('.tp-player-link');if(b){openPlayer(p,b);return}}
+      if(typeof matchMedia==='function'&&matchMedia('(max-width: 979px)').matches&&!(e.target as Element).closest('button,a,label,input,select')){const b=e.currentTarget.querySelector<HTMLButtonElement>('.tp-player-link');if(b){openPlayer(p,b);return}}
       setSelected(p.rowKey)}}><td>{p.shirtNumber??'—'}</td><td><button className="tp-player-link" title={personName(p.name,p.nameTh)} onClick={e=>openPlayer(p,e.currentTarget)}>{personName(p.name,p.nameTh)}</button>{p.nameTh&&/[\u0E00-\u0E7F]/.test(p.nameTh)&&<small className="tp-name-th tp-name-alt" lang={locale==='th'?'en':'th'}>{locale==='th'?personFull(p.name):p.nameTh}</small>}</td><td><span className="tp-position" data-position={p.position}>{p.position}</span></td><td className="tp-nat" title={t(p.country)}>{countryShort(p.countryCode)??t(p.country)}</td><td className="tp-num">{age??'—'}</td>
      <td><span className="tp-last" role="img" aria-label={roles.map((r,i)=>`${teamName(recent.matches[i].opponent)}: ${t(ROLE[r])}`).join(', ')}>{roles.map((r,i)=><i key={i} data-role={r} title={`${teamName(recent.matches[i].opponent)} · ${t(ROLE[r])}`}/>)}</span></td>
      {(['appearances','starts'] as const).map(k=><td key={k} className="tp-num" data-zero={p.stats[k]===0||undefined}>{p.stats[k]??'—'}</td>)}

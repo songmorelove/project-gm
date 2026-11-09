@@ -76,7 +76,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
  const [cmp,setCmp]=useState<string[]>([]);
  const [showFilters,setShowFilters]=useState(false);
  // Phones (10 Nov 2026): the preview card sits below the table, out of sight, so a tap on a player opens the profile.
- const phone=()=>matchMedia('(max-width: 760px)').matches;
+ const phone=()=>typeof matchMedia==='function'&&matchMedia('(max-width: 760px)').matches;
  const set=<K extends keyof SearchFilters>(k:K,v:SearchFilters[K])=>{setF(x=>({...x,[k]:v}));setPage(0)};
  const results=useMemo(()=>sortRows(filterRows(all,f,teamName),sort),[all,f,sort,teamName]);
  const groups=useMemo(()=>[...new Set(all.filter(r=>r.league==='T3'&&r.group).map(r=>r.group!))],[all]);
