@@ -17,6 +17,9 @@
 .gm-more-club small{font-size:11.5px;color:var(--gm-muted,#51637a)}
 .gm-more-club strong{font-size:14px;color:var(--gm-text,#172840);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
+/* Match calendar list: phones only (wider screens show it all in the cells). */
+.md2-agenda{display:none}
+
 /* Player search: the filters button shows only on a phone. */
 .psx-filter-toggle{display:none}
 
@@ -44,4 +47,97 @@
  :root .gm-product-shell .or-page:not([data-panel=briefing]) .or-band{display:none}
  :root .gm-product-shell .or-page:not([data-panel=briefing]) .or-subbar .or-brief-link{display:none}
  :root .gm-product-shell .or-page .or-subbar .or-subbar-refresh{display:none}
+
+ /* Match calendar (10 Nov 2026, owner: "หน้าปฏิทินไม่ค่อยสวยเลย"): a clean month grid — no cell lines, no "N league
+    matches" notes, the club's matches as coloured tiles (win green, draw grey, loss red, next match outlined) with the
+    opponent's crest and the score — then the month's matches as a list, then the chosen match. */
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md2-head .md-reset{display:none}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md2-cal-panel{border-radius:14px;overflow:hidden}
+ :root .gm-product-shell .md-hub.md2 .md2-month-sum{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:10px 10px 4px;border-bottom:0;scrollbar-width:none}
+ :root .gm-product-shell .md-hub.md2 .md2-month-sum::-webkit-scrollbar{display:none}
+ :root .gm-product-shell .md-hub.md2 .md2-month-sum>span{flex:none;display:inline-flex;align-items:baseline;gap:4px;padding:5px 10px;border-radius:999px;background:var(--gm-raised,#eef2f6);font-size:12px;white-space:nowrap}
+ :root .gm-product-shell .md-hub.md2 .md2-month-sum>span b{font-size:13px}
+ :root .gm-product-shell .md-hub.md2 .md2-month-sum>.md2-warn{background:#fef3c7}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-weekdays{background:none;padding:4px 6px 0}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-weekdays span{font-size:11px;font-weight:600;padding:4px 0!important}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-calendar{grid-template-rows:none!important;grid-auto-rows:54px;gap:4px;padding:4px 6px 10px}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day{border:0!important;padding:0!important;background:none!important;min-height:0;align-items:center;justify-content:flex-start;overflow:visible}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.outside{visibility:hidden}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day>.md2-daynum{font-size:13px;font-weight:600;line-height:28px;color:var(--gm-text,#172840);opacity:.75;text-align:center;width:100%}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.today>.md2-daynum{align-self:center;width:28px;height:28px;border-radius:50%;background:var(--md-red,#b5122f);color:#fff;opacity:1}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day>.md2-others{display:none}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match{padding:0!important}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match>button[data-own]{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;padding:12px 2px 3px!important;border:0!important;border-radius:10px;background:var(--md2-draw);color:#fff;box-shadow:none}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match>button[data-own][data-result=W]{background:var(--md2-win)}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match>button[data-own][data-result=L]{background:var(--md2-loss)}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match>button[data-own].upcoming{background:#fff;color:var(--md2-navy);box-shadow:inset 0 0 0 2px var(--md2-navy)}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match>button[data-own][aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--md2-navy)!important}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match>button[data-own].upcoming[aria-pressed=true]{background:var(--md2-navy);color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--md2-navy)!important}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match>button[data-own].upcoming:not([aria-pressed=true]){box-shadow:inset 0 0 0 2px var(--md2-navy)!important}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match .md2-day{position:absolute;top:2px;left:5px;font-size:10px;font-weight:700;opacity:.85;color:inherit}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match .md-crest{display:grid!important;place-items:center;width:24px!important;height:24px!important;padding:2px;border-radius:50%;background:#fff;box-sizing:border-box}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match :is(.md2-res,.md2-time){background:none!important;color:inherit!important;font-size:11px!important;line-height:13px!important;font-weight:800;padding:0!important;text-align:center;font-variant-numeric:tabular-nums}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match .md2-res-k{display:none}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match .md-crest{order:1}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match :is(.md2-res,.md2-time){order:2}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-detail{scroll-margin-top:84px}
+ /* The month's matches as a list. */
+ .md2-agenda{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:4px 10px 12px;border-top:1px solid var(--gm-line,#d4dee9)}
+ .md2-agenda li{margin:0}
+ :root .gm-product-shell .md2-agenda button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:8px 10px!important;border:1px solid var(--gm-line,#d4dee9);border-radius:12px;background:#fff;text-align:left;font:inherit;color:var(--gm-text,#172840);min-height:56px}
+ :root .gm-product-shell .md2-agenda button[aria-pressed=true]{border-color:var(--md2-navy,#193047);box-shadow:0 0 0 1px var(--md2-navy,#193047)}
+ .md2-agenda time{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+ .md2-agenda time b{font-size:18px;font-weight:800}
+ .md2-agenda time small{font-size:11px;color:var(--gm-muted,#51637a)}
+ .md2-ag-team{display:flex;align-items:center;gap:8px;min-width:0}
+ .md2-ag-team .md-crest{width:26px!important;height:28px!important;flex:none}
+ .md2-ag-team>span{display:flex;flex-direction:column;min-width:0}
+ .md2-ag-team strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .md2-ag-team small{font-size:11.5px;color:var(--gm-muted,#51637a)}
+ .md2-ag-res,.md2-ag-time{min-width:52px;padding:5px 8px;border-radius:8px;text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+ .md2-ag-res{background:var(--md2-draw,#6B7785);color:#fff}
+ .md2-ag-res[data-result=W]{background:var(--md2-win,#1F7A4D)}
+ .md2-ag-res[data-result=L]{background:var(--md2-loss,#C2410C)}
+ .md2-ag-time{background:#fff;color:var(--md2-navy,#193047);box-shadow:inset 0 0 0 2px var(--md2-navy,#193047)}
+
+ /* Calendar (owner, 10 Nov 2026: "หน้าแมตควรอยู่ข้างบน"): the chosen (or next) match comes first, then the month. */
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md2-layout{display:flex!important;flex-direction:column;gap:10px}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md2-layout>.md-detail{order:-1}
+
+ /* Player search: a tap opens the full profile, so the preview card that sat under the table goes (owner, 10 Nov). */
+ :root .gm-product-shell .psx .psx-preview{display:none}
+
+ /* Squad on a phone: the player cards, one per row, compact (owner: "ตารางไม่เหมาะกับดูมือถือ"). */
+ :root .gm-product-shell .tp-cards{gap:14px;padding:4px 10px 16px}
+ :root .gm-product-shell .tp-cards h3{margin:0 0 6px;font-size:14px}
+ :root .gm-product-shell .tp-card-grid{grid-template-columns:minmax(0,1fr);gap:6px}
+ :root .gm-product-shell .tp-card{grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"no name min" "no stats stats";gap:4px 10px;padding:9px 12px;border-radius:12px;align-items:center}
+ :root .gm-product-shell .tp-card-no{font-size:19px;align-self:center;text-align:center}
+ :root .gm-product-shell .tp-card-name strong{font-size:14.5px;line-height:1.25}
+ :root .gm-product-shell .tp-card-name small{font-size:11.5px;margin-top:0}
+ :root .gm-product-shell .tp-card-minutes{gap:3px;min-width:74px;align-items:flex-end}
+ :root .gm-product-shell .tp-card-minutes>span{font-size:13px;font-weight:700}
+ :root .gm-product-shell .tp-card-minutes i{width:74px;height:5px}
+ :root .gm-product-shell .tp-card-stats{border-top:0;padding-top:0;justify-content:flex-start;gap:4px 12px;flex-wrap:wrap;font-size:11.5px}
+ :root .gm-product-shell .tp-card-stats b{font-size:12.5px}
+
+ /* Coaches on a phone (owner: "ปรับปรุงหน้าโค้ชด้วย ไม่ผ่าน"): the tables showed only their first columns and hid the
+    rest off the edge. Each keeps what fits: ranking — #, coach, club, W-D-L, points per match; a coach's matches —
+    date, opponent, result; career — season, club, matches, W-D-L, points per match; splits without win %. */
+ :root .gm-product-shell .co-sortable{min-width:0!important;width:100%;table-layout:auto}
+ :root .gm-product-shell .co-sortable :is(th,td):is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(8),:nth-child(9),:nth-child(10),:nth-child(11),:nth-child(12)){display:none}
+ :root .gm-product-shell .co-sortable :is(thead th,tbody td):is(:first-child,:nth-child(2)){position:static;box-shadow:none;width:auto;min-width:0;max-width:none}
+ :root .gm-product-shell .co-sortable :is(th,td):first-child{width:26px;padding-left:4px;padding-right:2px}
+ :root .gm-product-shell .co-sortable td:nth-child(2){white-space:normal;line-height:1.25}
+ :root .gm-product-shell .co-sortable td:nth-child(3) .co-club{max-width:76px}
+ :root .gm-product-shell :is(.co-sortable,.co-recent,.co-career,.co-splits){font-size:13px}
+ :root .gm-product-shell :is(.co-sortable,.co-recent,.co-career) td:not(.co-n){white-space:normal;line-height:1.25}
+ :root .gm-product-shell :is(.co-sortable,.co-recent,.co-career) td .co-club a{white-space:normal;overflow-wrap:anywhere}
+ :root .gm-product-shell .co-sortable th button{white-space:normal;line-height:1.15;text-align:right}
+ :root .gm-product-shell .co-sortable td:last-child{font-size:15px}
+ :root .gm-product-shell :is(.co-recent,.co-career,.co-splits){min-width:0!important;width:100%}
+ :root .gm-product-shell .co-recent :is(th,td):is(:nth-child(2),:nth-child(5)){display:none}
+ :root .gm-product-shell .co-career :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(7)){display:none}
+ :root .gm-product-shell .co-splits:has(thead th:nth-child(6)) :is(th,td):nth-child(4){display:none}
+ :root .gm-product-shell :is(.co-sortable,.co-recent,.co-career,.co-splits) :is(th,td){padding-left:4px;padding-right:4px}
 }
