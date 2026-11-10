@@ -33,7 +33,11 @@ export type DisciplineEntry={number:number;name:string;nameTh:string|null;yellow
  /** League matches still to serve before playing again (0 = available). */ matchesLeft:number;
  reason:'yellow'|'red'|null;cardDate:string|null};
 export type ClubDiscipline={club:string;nextMatch:{date:string|null;opponent:string;home:boolean}|null;
- suspended:DisciplineEntry[];atRisk:DisciplineEntry[];rules:CardRules;reportsRead:number;
+ suspended:DisciplineEntry[];atRisk:DisciplineEntry[];
+ /** Every player with a card this season, closest to a ban first (11 Nov 2026, tester: "a team table of yellow cards,
+  *  and how many more until a ban"). `toBan` = yellows still to come before the next ban; null without a yellow rule. */
+ cards:(DisciplineEntry&{toBan:number|null})[];
+ rules:CardRules;reportsRead:number;
  tournament:number;/** false = this competition's yellow-card rule is not recorded: only sending-offs are counted. */ yellowRule:boolean};
 
 /** Used when a competition's card rules are not recorded: a sending-off still bans at least the next match. */
@@ -89,10 +93,14 @@ export function clubDiscipline(club:string,league:PublicDataset,kind:string,repo
   out.push({number:row.number,name:row.name,nameTh:row.nameTh,yellows:row.yellows,matchesLeft:left,reason:last?.reason??null,cardDate:last?.date??null});
  }
  const atThreshold=(y:number)=>cardRules.yellowBans.some(b=>b.at===y+1);
+ const nextAt=(y:number)=>cardRules.yellowBans.map(b=>b.at).filter(at=>at>y).sort((a,b)=>a-b)[0]??null;
+ const cards=out.filter(p=>p.yellows>0||p.matchesLeft>0).map(p=>{const at=nextAt(p.yellows);return {...p,toBan:at===null?null:at-p.yellows}})
+  .sort((a,b)=>(b.matchesLeft>0?1:0)-(a.matchesLeft>0?1:0)||(a.toBan??99)-(b.toBan??99)||b.yellows-a.yellows||a.number-b.number);
  return {club,
   nextMatch:next?{date:next.date,opponent:next.home===club?next.away:next.home,home:next.home===club}:null,
   suspended:out.filter(p=>p.matchesLeft>0).sort((a,b)=>a.number-b.number),
   atRisk:out.filter(p=>p.matchesLeft===0&&atThreshold(p.yellows)).sort((a,b)=>b.yellows-a.yellows||a.number-b.number),
+  cards,
   rules:cardRules,reportsRead:mine.length,tournament:league.tournament,yellowRule:cardRules.yellowBans.length>0};
 }
 

@@ -82,3 +82,10 @@
 .gm-product-shell .gm-public-squad>.sq-goals{grid-column:1/-1;grid-row:2;align-self:stretch;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain}
 /* Squad › Goals: long lists; the two columns scroll together inside the tab, the headers with the breakdown stay on top. */
 .sq-goals .gv-goals{align-items:start}
+/* Cards this season (testers, 11 Nov 2026) */
+.ta-cards-table{width:100%;border-collapse:collapse;font-size:13px}
+.ta-cards-table th,.ta-cards-table td{padding:7px 6px;border-bottom:1px solid var(--gm-line,#e5e9ef);text-align:left}
+.ta-cards-table thead th{font-size:11px;color:var(--gm-muted,#6b7684);font-weight:600}
+.ta-cards-table td:nth-child(2){text-align:center;font-weight:700;width:56px}
+.ta-cards-table tr[data-k=risk] td:last-child{color:#B45309;font-weight:700}
+.ta-cards-table tr[data-k=out] td:last-child{color:#B5122F;font-weight:700}
