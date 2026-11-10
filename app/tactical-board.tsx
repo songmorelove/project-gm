@@ -181,6 +181,12 @@ function TacticalBoardEditor({canLoadXI,visible,temporary=false,onDirtyChange,st
  }
  // While recording, paint each played moment of the pitch onto the video canvas.
  useEffect(()=>{const st=play.current;if(!recording||!st?.canvas||!svg.current||st.drawing)return;st.drawing=true;const copy=svg.current.cloneNode(true) as SVGSVGElement;copy.setAttribute('xmlns','http://www.w3.org/2000/svg');copy.setAttribute('width',String(st.canvas.width));copy.setAttribute('height',String(st.canvas.height));copy.querySelectorAll('[data-selection]').forEach(e=>e.remove());const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)],{type:'image/svg+xml'}));const img=new Image();img.onload=()=>{st.canvas?.getContext('2d')?.drawImage(img,0,0);URL.revokeObjectURL(url);st.drawing=false;};img.onerror=()=>{URL.revokeObjectURL(url);st.drawing=false;};img.src=url;},[playT,recording]);
+ // Phones (finger QC, 10 Nov 2026): with the move tool the empty grass lets the page scroll (CSS: touch-action pan-y),
+ // so the board no longer traps the page. A finger that lands on a player, an arrow or its handles still drags it:
+ // cancelling the move of that touch keeps the page still (Safari and Chrome ignore touch-action on SVG shapes); taps
+ // and double taps are untouched.
+ useEffect(()=>{const el=svg.current;if(!el||typeof el.addEventListener!=='function')return;const hold=(e:TouchEvent)=>{if(e.cancelable&&(e.target as Element|null)?.closest?.('[data-board-item],[data-endpoint],[data-selection]'))e.preventDefault();};
+  el.addEventListener('touchmove',hold,{passive:false});return()=>el.removeEventListener('touchmove',hold);},[]);
  useEffect(()=>()=>{const st=play.current;if(st){cancelAnimationFrame(st.raf);if(st.recorder&&st.recorder.state!=='inactive')st.recorder.stop();}},[]);
  const fileName=()=>(board.name||'tactical-board').replace(/[^\w฀-๿ -]+/g,'').trim().replace(/\s+/g,'-')||'tactical-board';
  const latest=useRef({drop:(_kind:Place,_x:number,_y:number,_player?:string)=>{}});

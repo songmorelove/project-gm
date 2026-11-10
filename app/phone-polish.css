@@ -107,20 +107,6 @@
  /* Player search: a tap opens the full profile, so the preview card that sat under the table goes (owner, 10 Nov). */
  :root .gm-product-shell .psx .psx-preview{display:none}
 
- /* Squad on a phone: the player cards, one per row, compact (owner: "ตารางไม่เหมาะกับดูมือถือ"). */
- :root .gm-product-shell .tp-cards{gap:14px;padding:4px 10px 16px}
- :root .gm-product-shell .tp-cards h3{margin:0 0 6px;font-size:14px}
- :root .gm-product-shell .tp-card-grid{grid-template-columns:minmax(0,1fr);gap:6px}
- :root .gm-product-shell .tp-card{grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"no name min" "no stats stats";gap:4px 10px;padding:9px 12px;border-radius:12px;align-items:center}
- :root .gm-product-shell .tp-card-no{font-size:19px;align-self:center;text-align:center}
- :root .gm-product-shell .tp-card-name strong{font-size:14.5px;line-height:1.25}
- :root .gm-product-shell .tp-card-name small{font-size:11.5px;margin-top:0}
- :root .gm-product-shell .tp-card-minutes{gap:3px;min-width:74px;align-items:flex-end}
- :root .gm-product-shell .tp-card-minutes>span{font-size:13px;font-weight:700}
- :root .gm-product-shell .tp-card-minutes i{width:74px;height:5px}
- :root .gm-product-shell .tp-card-stats{border-top:0;padding-top:0;justify-content:flex-start;gap:4px 12px;flex-wrap:wrap;font-size:11.5px}
- :root .gm-product-shell .tp-card-stats b{font-size:12.5px}
-
  /* Coaches on a phone (owner: "ปรับปรุงหน้าโค้ชด้วย ไม่ผ่าน"): the tables showed only their first columns and hid the
     rest off the edge. Each keeps what fits: ranking — #, coach, club, W-D-L, points per match; a coach's matches —
     date, opponent, result; career — season, club, matches, W-D-L, points per match; splits without win %. */
@@ -140,4 +126,47 @@
  :root .gm-product-shell .co-career :is(th,td):is(:nth-child(3),:nth-child(4),:nth-child(7)){display:none}
  :root .gm-product-shell .co-splits:has(thead th:nth-child(6)) :is(th,td):nth-child(4){display:none}
  :root .gm-product-shell :is(.co-sortable,.co-recent,.co-career,.co-splits) :is(th,td){padding-left:4px;padding-right:4px}
+
+ /* Finger test of the whole site (owner, 10 Nov 2026: "ลองจำลองเป็นนิ้วใช้งานว่าติดอะไรตรงไหน"). */
+ /* One scroll per page: a swipe that starts on a table, a list or a card always moves the page. Boxes that only slide
+    sideways can't take an up-down swipe for themselves, and no box holds on to a swipe when it reaches its end. */
+ :root .gm-product-shell .gm-content *{overscroll-behavior-y:auto!important}
+ :root .gm-product-shell :is(.pc-scroll,.tr-scroll,.ls-scroll,.co-scroll,.or-lu-xi,.to-scroll,.md2-month-sum,.md2-rounds,.ls-tabs,.or-tabs,.co-views,.md-competitions,.tb-frames){overflow-y:hidden!important}
+ /* Tactics board: with the move tool, a swipe on empty grass scrolls the page (players and arrows still drag; see
+    tactical-board.tsx). Drawing tools keep the whole pitch for the finger. */
+ :root .gm-product-shell .tb-stage[data-tool=select]>svg{touch-action:pan-y!important}
+ /* Transfers: the clubs were a 220 px box scrolling inside the page; now one row of club chips that slides sideways. */
+ :root .gm-product-shell .tr-clubs{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;gap:6px;padding:6px;scrollbar-width:none}
+ :root .gm-product-shell .tr-clubs .tr-club-btn{flex:0 0 auto;width:auto;max-width:180px;min-height:40px!important;grid-template-columns:22px auto auto auto;border:1px solid var(--tr-line,#e2e8f0)!important;border-radius:20px!important;padding:3px 10px 3px 6px!important}
+ :root .gm-product-shell .tr-clubs .tr-club-btn[data-own]{box-shadow:none;border-color:#B5122F!important}
+ /* Coaches: the club column shrank to one letter a line ("อ/ุ/ด/ร"…). Club names now break only between words. */
+ :root .gm-product-shell .co-sortable td:nth-child(3) .co-club{min-width:80px;max-width:118px;gap:5px}
+ :root .gm-product-shell :is(.co-sortable,.co-recent,.co-career) td .co-club a{overflow-wrap:normal;word-break:normal}
+ /* The last column (points a match) must stay on screen: tighter cells; on the narrowest phones the W-D-L column goes
+    (it is on each coach's page). */
+ :root .gm-product-shell .co-sortable :is(th,td){padding-left:3px;padding-right:3px}
+ :root .gm-product-shell .co-table-card{padding-left:6px;padding-right:6px}
+ @media (max-width:360px){
+  :root .gm-product-shell .co-sortable :is(th,td):nth-child(7){display:none}
+  :root .gm-product-shell .co-sortable td:nth-child(3) .co-club{min-width:70px}
+  :root .gm-product-shell .co-sortable td:nth-child(3) .co-club>:not(a){display:none}
+ }
+ /* Previous / next player above a profile: it pushed the profile wider than the screen. */
+ :root .gm-product-shell .tp-profile-bar{flex-wrap:wrap;row-gap:6px}
+ :root .gm-product-shell .tp-step{flex:0 1 auto;min-width:0;gap:4px}
+ :root .gm-product-shell .tp-step button{min-height:36px;padding:0 8px;white-space:nowrap}
+ /* Results list: a long away-team name ran off the edge of the card; it now ends with "…". */
+ :root .gm-product-shell .md-team-link>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+ /* Opponent report tabs stay on one line (they slide if they don't fit). */
+ :root .gm-product-shell .or-tabs button{white-space:nowrap;flex:0 0 auto}
+ /* A player's profile: less side padding, and the one table without its own sideways strip gets one, so the whole
+    profile no longer slides sideways. */
+ :root .gm-product-shell .tp-profile-shell{padding:12px 8px}
+ :root .gm-product-shell .player-dossier :not(.pc-scroll)>table.pc-table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+ /* Taps: text boxes and menus big enough for a finger, and 16 px text so iPhone doesn't zoom the page in when one is
+    tapped (the page then stays zoomed and feels stuck). Small selects inside tables keep their size. */
+ :root .gm-product-shell .gm-content :is(input[type=search],input[type=text],input:not([type]),select):not(td *){font-size:16px!important;min-height:38px}
+ :root .gm-product-shell .md-hub.md2 .md2-list-panel>header .md2-rounds button{height:34px;min-height:34px}
+ :root .gm-product-shell .pc-tick{width:32px;height:32px}
+ :root .gm-product-shell .pc-tick input{width:18px;height:18px}
 }
