@@ -166,3 +166,4 @@
 .mb-stage:not([data-zoomed]) .mb-zoom+.mb-stage-pan .mb-stage-box{cursor:zoom-in}
 .mb-stage[data-zoomed] .mb-stage-pan{overflow:auto;-webkit-overflow-scrolling:touch;max-height:78vh;border-radius:8px;box-shadow:inset 0 0 0 1px var(--gm-line,#D6DDE5)}
 .mb-stage[data-zoomed] .mb-stage-box{margin:0;box-shadow:none;border-radius:0}
+.mb-card .mb-pos[data-empty]{background:none}

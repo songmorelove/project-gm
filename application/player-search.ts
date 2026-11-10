@@ -83,7 +83,8 @@ export function filterRows(rows:SearchRow[],f:SearchFilters,teamLabel:(club:stri
   if(f.team!=='all'&&r.club!==f.team)return false;
   if(f.position!=='All'&&p.position!==f.position)return false;
   if(!inRange(r.age,f.ageMin,f.ageMax,AGE_RANGE))return false;
-  if(f.ageGroups.length&&!(r.ageGroup&&f.ageGroups.includes(r.ageGroup)))return false;
+  // An under-21 player is also under 23 (11 Nov 2026, tester: "U23" left out the U-21 players of the same club).
+  if(f.ageGroups.length&&!(r.ageGroup&&(f.ageGroups.includes(r.ageGroup)||(r.ageGroup==='U21'&&f.ageGroups.includes('U23')))))return false;
   if(f.nationality==='thai'&&r.quota!=='TH')return false;
   if(f.nationality==='foreign'&&(r.quota==='TH'||(p.country==='—'&&!p.countryCode)))return false;
   if(f.nationality==='foreign'&&f.quota.length&&!(r.quota&&r.quota!=='TH'&&f.quota.includes(r.quota)))return false;

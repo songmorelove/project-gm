@@ -110,3 +110,9 @@ html body{font-family:var(--gm-font);font-feature-settings:"tnum" 1;-webkit-font
 .gm-product-shell .gm-clubbar-tools a.gm-about-link:hover,.gm-product-shell .gm-clubbar-tools a.gm-about-link[aria-current=page]{background:rgba(255,255,255,.24)}
 .gm-account-about{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:8px;color:var(--gm-text);font-size:12.5px;font-weight:600;text-decoration:none}
 .gm-account-about:hover{background:var(--gm-surface-2,#f1f5f9)}
+
+/* Result letters ช ส พ (11 Nov 2026, testers: in Anuphan bold "พ" (loss) reads as "W", a win). Sarabun's looped letters
+   for just these three characters (unicode-range, 1.4 KB; Sarabun is SIL OFL 1.1, licence in public/fonts). */
+@font-face{font-family:'GM Result';src:url('/fonts/gm-result-sarabun-700.woff') format('woff');font-weight:100 900;font-style:normal;font-display:swap;unicode-range:U+0E0A,U+0E1E,U+0E2A}
+:is(.hm-form,.hm-result-meta,.or-form-chips,.or-lu-score,.md-form,.ls-form,.co-form,.co-result,.mdm-form,.mb-form) i,
+.or-result,.md2-res-k,.co-res,a.gm-link>i{font-family:'GM Result','Anuphan','Segoe UI',system-ui,sans-serif}

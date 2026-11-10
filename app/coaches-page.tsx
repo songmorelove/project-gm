@@ -393,13 +393,14 @@ export function ClubCoaches({club}:{club:string}){
   {oneOffs.length>0&&<p className="co-note">{t('{n} match(es) with another name on the list, not counted as a change',{n:oneOffs.length})}</p>}
  </article>;
 }
-/** One line: "Head coach <name>" for a club now (team page header, Home). */
-export function CoachLine({club,link=true}:{club:string;link?:boolean}){
- const {t}=useI18n();
+/** One line: "Head coach <name>" for a club now (team page header, Home). `named` says whose coach (Home's next-match
+ *  card: testers took the opponent's coach for ours, 11 Nov 2026). */
+export function CoachLine({club,link=true,named=false}:{club:string;link?:boolean;named?:boolean}){
+ const {t,teamName}=useI18n();
  const coaches=useCoaches();
  const s=coaches.data?currentSpell(coaches.data.spells,club):null;
  if(!s)return null;
- return <span className="co-inline">{t('Head coach')} {link?<CoachLink name={s.coach}/>:coachDisplay(s.coach)}</span>;
+ return <span className="co-inline">{named?t('{team} head coach',{team:teamName(club)}):t('Head coach')} {link?<CoachLink name={s.coach}/>:coachDisplay(s.coach)}</span>;
 }
 /** Opposition report › Side by side: both head coaches, since when, this season, formations, meetings. */
 export function CoachesSideBySide({opponent,mainClub,fallback=null}:{opponent:string;mainClub:string;fallback?:ReactNode}){

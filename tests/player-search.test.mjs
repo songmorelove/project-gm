@@ -23,6 +23,7 @@ test('age range never guesses an unknown age; open ends mean no limit',()=>{
  assert.deepEqual(filterRows(rows,{...defaultFilters,ageMin:24}).map(r=>r.key),['Old Foreign DF','Bench GK']);
  assert.deepEqual(filterRows(rows,{...defaultFilters,ageMin:24,ageMax:28}).map(r=>r.key),['Bench GK']);
  assert.deepEqual(filterRows(rows,{...defaultFilters,ageGroups:['U21']}).map(r=>r.key),['Young Thai FW']);
+ assert.ok(filterRows(rows,{...defaultFilters,ageGroups:['U23']}).some(r=>r.key==='Young Thai FW'),'U23 includes the U-21 players');
 });
 test('team, league, region, nationality and quota filters',()=>{
  assert.deepEqual(filterRows(rows,{...defaultFilters,team:'B FC'}).map(r=>r.key),['Young Thai FW']);

@@ -169,7 +169,7 @@ export const th:Record<string,string>={
 'More':'เพิ่มเติม',
 
  '{n} teams':'{n} ทีม',
- 'Home (section)':'หน้าหลัก','Change club or season':'เปลี่ยนสโมสรหรือฤดูกาล','Official data {time}':'ข้อมูลทางการ {time}',
+ 'Home (section)':'หน้าหลัก','Change club or season':'เปลี่ยนสโมสรหรือฤดูกาล','Official data {time}':'ข้อมูลไทยลีก {time}',
  'Pick a club to see what is new.':'เลือกสโมสรเพื่อดูความเคลื่อนไหวล่าสุด','Data update':'ข้อมูลอัปเดต',
  'Official Thai League data is in':'ข้อมูลทางการไทยลีกเข้าระบบแล้ว',
  '{l} line-ups · {e} match reports read · {p} of {c} automated checks passed':'{l} ใบรายชื่อ · อ่านรายงานแมตช์ {e} ฉบับ · ตรวจผ่าน {p}/{c}',
@@ -1360,4 +1360,9 @@ export const th:Record<string,string>={
  'Payments':'การชำระเงิน','No payments yet.':'ยังไม่มีการชำระเงิน','test payment {a} baht':'จ่ายแบบทดสอบ {a} บาท','given by the owner':'เจ้าของเว็บให้ฟรี',
  // Phone review (9 Nov 2026)
  'All sections':'ทุกหน้า','Matches this month':'นัดของเดือนนี้','Hide filters':'ซ่อนตัวกรอง','Fit to screen':'ย่อให้พอดีจอ','Zoom in to read':'ขยายเพื่ออ่าน',
+ // Tester round (11 Nov 2026): numbers say their scope, whose site and whose coach
+ 'The clips do not show the side':'คลิปไม่เห็นฝั่งที่บุก','Outfield players by minutes · all competitions':'ผู้เล่นในสนาม เรียงตามนาทีลงเล่น · ทุกรายการ',
+ 'Their goals come down most often':'ยิงได้มาทางฝั่งนี้บ่อยสุด','Goals against them come down most often':'เสียประตูมาทางฝั่งนี้บ่อยสุด',
+ 'No period stands out yet':'ยังไม่มีช่วงไหนเด่นชัด','{n} of {t} goals have a clip':'มีคลิป {n} จาก {t} ประตู','{team} head coach':'โค้ช {team}',
+ 'A demo by Wanakorn (Mee Pooh), not the club’s official site · data from Thai League’s official records':'เว็บเดโมโดย วนากร (หมีพูห์) · ไม่ใช่เว็บทางการของสโมสร · ข้อมูลจากบันทึกทางการของไทยลีก',
 };

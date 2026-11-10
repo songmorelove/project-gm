@@ -81,7 +81,11 @@ const who=(p:{number?:number|null;shirtNumber?:number|null;name:string;nameTh:st
 function GoalBox({b,kind}:{b:Brief;kind:'scored'|'conceded'}){
  const s:GoalSide=kind==='scored'?b.scored:b.conceded;
  const official=kind==='scored'?b.officialFor:b.officialAgainst,played=b.played;
- const peak=b.periods?peakPeriods(b.periods,kind):null;
+ // A "most" is said only for one clear period with 3+ goals out of 6+ (11 Nov 2026, testers: a 3-3-3 tie and a peak of
+ // 2 read as patterns). Sides are shown only when the clips showed at least one (0/0/0 read as "broken").
+ const rawPeak=b.periods?peakPeriods(b.periods,kind):null;
+ const peak=rawPeak&&rawPeak.labels.length===1&&rawPeak.n>=3&&rawPeak.total>=6?rawPeak:null;
+ const flankSeen=s.total-s.flankUnseen;
  const max=b.periods?Math.max(1,...b.periods.map(p=>p[kind])):1;
  // Lanes are the opponent's own left / centre / right in both boxes: for goals they conceded, the scorers came down
  // the other side (the attacking team's left is the defending team's right).
@@ -92,8 +96,8 @@ function GoalBox({b,kind}:{b:Brief;kind:'scored'|'conceded'}){
   <header className="mb-box-h"><span className="mb-box-t">{kind==='scored'?tr('How they score'):tr('How they concede')}</span><span className="mb-box-n">{tr('{n} goals',{n:official})}<small>{tr('{m} matches · all competitions',{m:played})}</small></span></header>
   <div className="mb-row">
    {s.total?<div className="mb-sit">{situations.map(x=><span key={x.key}><b>{x.n}</b> {tr(SITUATION[x.key as keyof typeof SITUATION]??x.key)}</span>)}{s.situationUnseen>0&&<span className="mb-unseen"><b>{s.situationUnseen}</b> {tr('Not seen in the clip')}</span>}</div>:<div className="mb-none">—</div>}</div>
-  <div className="mb-row"><span className="mb-row-k">{kind==='scored'?tr('Attack down'):tr('Attacked down')}<small> · {tr('their left / right')}{s.total>0&&s.flankUnseen>0?' · '+tr('not seen {n}',{n:s.flankUnseen}):''}</small></span>
-   {s.total?<div className="mb-lanes">{(['left','centre','right'] as const).map(f=><span key={f} data-top={top===f||undefined}><small>{f==='centre'?tr('Centre'):tr(f==='left'?'Left':'Right')}</small><b>{lane(f)}</b></span>)}</div>:<div className="mb-none">—</div>}</div>
+  <div className="mb-row"><span className="mb-row-k">{kind==='scored'?tr('Attack down'):tr('Attacked down')}<small> · {tr('their left / right')}{flankSeen>0&&s.flankUnseen>0?' · '+tr('not seen {n}',{n:s.flankUnseen}):''}</small></span>
+   {flankSeen>0?<div className="mb-lanes">{(['left','centre','right'] as const).map(f=><span key={f} data-top={top===f||undefined}><small>{f==='centre'?tr('Centre'):tr(f==='left'?'Left':'Right')}</small><b>{lane(f)}</b></span>)}</div>:<div className="mb-none">{s.total?tr('The clips do not show the side'):'—'}</div>}</div>
   <div className="mb-row"><span className="mb-row-k">{tr('When')}{peak&&<em> · {tr('most {p}′ ({n})',{p:peak.labels.join(', '),n:peak.n})}</em>}</span>
    {b.periods?<ol className="mb-periods" aria-label={tr('When')}>{b.periods.map(p=><li key={p.label} data-peak={peak?.labels.includes(p.label)||undefined}><b>{p[kind]}</b><i style={{height:`${Math.round(p[kind]/max*100)}%`}}/><small>{p.label}</small></li>)}</ol>:<div className="mb-none">—</div>}</div>
   {s.total!==official&&<div className="mb-note">{tr('Read from the official highlights: {n} of {t} goals',{n:s.total,t:official})}</div>}
@@ -127,7 +131,7 @@ export function MatchBriefCard({b}:{b:Brief}){
     <div className="mb-tile"><span className="mb-k">{tr('League position')}</span><b className="mb-v">{st?.rank!=null?'#'+st.rank:'—'}</b><span className="mb-s">{st?tr('{p} pts · {n} played',{p:dash(st.points),n:dash(st.played)}):'—'}</span></div>
     <div className="mb-tile"><span className="mb-k">{tr('W-D-L')}</span><b className="mb-v">{st&&st.won!==null&&st.drawn!==null?`${st.won}-${st.drawn}-${dash(lost)}`:'—'}</b><span className="mb-s">{tr('League')}</span></div>
     <div className="mb-tile"><span className="mb-k">{tr('Goals')}</span><b className="mb-v">{st&&st.goalsFor!==null&&st.goalsAgainst!==null?`${st.goalsFor}–${st.goalsAgainst}`:'—'}</b><span className="mb-s">{tr('Scored–conceded')}</span></div>
-    <div className="mb-tile"><span className="mb-k">{tr('Recent form')}</span>{b.form.length?<span className="mb-form">{b.form.map(g=><i key={g.date+g.opponent} data-r={g.result}>{tr(g.result)}</i>)}</span>:<b className="mb-v">—</b>}<span className="mb-s">{tr('Last {n}, oldest first',{n:b.form.length||5})}</span></div>
+    <div className="mb-tile"><span className="mb-k">{tr('Recent form')}</span>{b.form.length?<span className="mb-form">{b.form.map(g=><i key={g.date+g.opponent} data-r={g.result}>{tr(g.result)}</i>)}</span>:<b className="mb-v">—</b>}<span className="mb-s">{tr('Last {n}, oldest first',{n:b.form.length||5})} · {tr('all competitions')}</span></div>
    </section>
    {b.cards&&(b.cards.suspended.length>0||b.cards.atRisk.length>0)&&<section className="mb-cards">
     {b.cards.suspended.length>0&&<span><b className="mb-ban">{tr('Suspended')}</b> {b.cards.suspended.map(p=>`${who(p)} (${p.reason==='red'?tr('red card'):tr('{n} yellows',{n:p.yellows})})`).join(', ')}</span>}
@@ -143,13 +147,13 @@ export function MatchBriefCard({b}:{b:Brief}){
      <header className="mb-box-h"><span className="mb-box-t">{tr('Last starting XI')}</span>{b.xi?.formation&&<span className="mb-box-n">{b.xi.formation}</span>}</header>
      {b.xi?<>
       <div className="mb-xi-match">{day(b.xi.date)} · {b.xi.home?tr('Home'):tr('Away')} {tr('vs')} {teamTr(b.xi.opponent)} <b>{b.xi.scored}–{b.xi.conceded}</b></div>
-      <ul className="mb-xi-lines">{b.xi.lines.map((l,i)=><li key={i}><span className="mb-pos">{l.label??'·'}</span><span className="mb-names">{l.players.map(p=><span key={p.number}>{who(p)}{p.captain&&<i title={tr('Captain')}>C</i>}</span>)}</span></li>)}</ul>
+      <ul className="mb-xi-lines">{b.xi.lines.map((l,i)=><li key={i}>{l.label?<span className="mb-pos">{l.label}</span>:<span className="mb-pos" data-empty aria-hidden/>}<span className="mb-names">{l.players.map(p=><span key={p.number}>{who(p)}{p.captain&&<i title={tr('Captain')}>C</i>}</span>)}</span></li>)}</ul>
       <div className="mb-note">{b.xi.formation?tr('Rows as drawn on the highlight’s line-up graphic'):tr('Rows by sheet position, not where they stood')}</div>
      </>:<div className="mb-none">—</div>}
     </section>
     <section className="mb-box mb-players">
      <header className="mb-box-h"><span className="mb-box-t">{tr('Key players')}</span></header>
-     <span className="mb-row-k">{tr('By minutes played · all competitions')}</span>
+     <span className="mb-row-k">{tr('Outfield players by minutes · all competitions')}</span>
      {b.players?.length?<ol className="mb-pl">{b.players.map(({player:p,topScorer})=><li key={p.rowKey} data-top={topScorer||undefined}><span className="mb-pl-n"><span>{who(p)}</span>{b.cards?.suspended.some(x=>x.number===p.shirtNumber)&&<i className="mb-ban-tag">{tr('Banned')}</i>}</span><small>{p.position}</small><b>{p.stats.minutes!=null?`${p.stats.minutes}′`:'—'}</b><em>{p.stats.goals?`⚽ ${p.stats.goals}`:''}</em></li>)}</ol>:<div className="mb-none">—</div>}
      {b.players?.some(r=>r.topScorer)&&<div className="mb-note"><i className="mb-top-key" aria-hidden/> {tr('Top scorer')}</div>}
     </section>
