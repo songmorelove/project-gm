@@ -1365,4 +1365,8 @@ export const th:Record<string,string>={
  'Their goals come down most often':'ยิงได้มาทางฝั่งนี้บ่อยสุด','Goals against them come down most often':'เสียประตูมาทางฝั่งนี้บ่อยสุด',
  'No period stands out yet':'ยังไม่มีช่วงไหนเด่นชัด','{n} of {t} goals have a clip':'มีคลิป {n} จาก {t} ประตู','{team} head coach':'โค้ช {team}',
  'A demo by WingZab, not the club’s official site · data from Thai League’s official records':'เว็บเดโมโดย WingZab · ไม่ใช่เว็บทางการของสโมสร · ข้อมูลจากบันทึกทางการของไทยลีก',
+ // Tester round 2 (11 Nov 2026): league matches by default in the opposition report and the brief
+ 'Which matches':'นับนัดไหน','Joint top scorers':'ดาวซัลโวร่วมของทีม','League · {n} official match reports':'ลีก · จากรายงานแมตช์ทางการ {n} นัด',
+ '{m} matches · league':'{m} นัด · ลีก','Outfield players by minutes · league':'ผู้เล่นในสนาม เรียงตามนาทีลงเล่น · ลีก','league matches only':'นับเฉพาะนัดลีก',
+ 'Minutes are the league’s official figures ({o}′); the match log adds up to {l}′. The official count can differ, for example a player sent off may be counted for the whole match.':'นาทีในตารางเป็นตัวเลขทางการของลีก ({o}′) ส่วนบันทึกรายนัดรวมได้ {l}′ ตัวเลขทางการอาจนับต่างกัน เช่น นัดที่โดนไล่ออกอาจถูกนับเต็มเกม',
 };

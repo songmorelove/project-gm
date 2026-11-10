@@ -87,7 +87,8 @@ function MatchdayMode(){
   const patterns=opponentPatterns(opponent,archivedMatchReports,season);
   const sp=setPieceReport({club:opponent,finished:allMatches(),goals:goalVideosFor(opponent),reports:archivedMatchReports,season});
   return {comp,discipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:averageMinute(patterns.firstSubMinutes),
-   tips:takeaways(opponent,season,getTeamPlayers(opponent)),sp,spFor:setPieceLine(sp.scored),spAgainst:setPieceLine(sp.conceded),
+   // A league match is read from league matches (11 Nov 2026: cup goals against lower-league sides made the tips).
+   tips:takeaways(opponent,season,getTeamPlayers(opponent),comp&&competitionKind(comp)==='cup'?'all':'league'),sp,spFor:setPieceLine(sp.scored),spAgainst:setPieceLine(sp.conceded),
    form:allMatches().filter(m=>(m.home===opponent||m.away===opponent)&&m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.date).sort((a,b)=>b.date!.localeCompare(a.date!)).slice(0,5).reverse()
     .map(m=>{const f=m.home===opponent?m.homeScore!:m.awayScore!,a=m.home===opponent?m.awayScore!:m.homeScore!;return {key:m.providerMatchId,r:f>a?'W':f<a?'L':'D',label:`${teamName(m.home===opponent?m.away:m.home)} ${f}–${a}`}})};
  },[next,club,opponent,season,teamName]);

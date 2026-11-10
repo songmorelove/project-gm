@@ -9,7 +9,9 @@
 import {useMemo,useState} from 'react';
 import {FileText,Play,X} from 'lucide-react';
 import {goalVideosFor,type ClubGoalVideo,type GoalSituation} from '@/application/goal-videos';
-import {allMatches} from '@/application/football-store';
+import {allMatches,leagueOf,seasonData} from '@/application/football-store';
+import {opponentPatterns} from '@/application/opponent-patterns';
+import {reportsInScope,useReportScope} from './opposition-briefing';
 import {GoalVideoLightbox,goalKey,SITUATION,FINAL,FLANK,ZONE,BODY} from './goal-videos';
 import {SetPieceGoals} from './set-piece-goals';
 import {useI18n,callName} from './i18n';
@@ -28,7 +30,8 @@ function count<T extends string>(list:ClubGoalVideo[],read:(g:ClubGoalVideo)=>T|
 /** Goals has two views (5 Nov 2026): every goal, or set pieces only (application/set-piece-goals.ts). The choice is
  *  kept while the page is open, so a clip's match report › Back returns to the same view. */
 let lastView:'all'|'set'='all';
-export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}){
+/** `scoped`: follow the opposition report's league / all-competitions switch (Squad › Goals keeps every match). */
+export function GoalAnalysis({club,onReport,scoped=false}:{club:string;onReport:(g:ClubGoalVideo)=>void;scoped?:boolean}){
  const {t}=useI18n();
  const [view,setViewState]=useState<'all'|'set'>(()=>lastView);
  const setView=(v:'all'|'set')=>{lastView=v;setViewState(v);};
@@ -37,18 +40,24 @@ export function GoalAnalysis({club,onReport}:{club:string;onReport:(g:ClubGoalVi
    <button type="button" aria-pressed={view==='all'} onClick={()=>setView('all')}>{t('All goals')}</button>
    <button type="button" aria-pressed={view==='set'} onClick={()=>setView('set')}>{t('Set pieces')}</button>
   </div>
-  {view==='set'?<SetPieceGoals club={club} onReport={onReport}/>:<AllGoals club={club} onReport={onReport}/>}
+  {view==='set'?<SetPieceGoals club={club} onReport={onReport}/>:<AllGoals club={club} onReport={onReport} scoped={scoped}/>}
  </div>;
 }
 
-function AllGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}){
+function AllGoals({club,onReport,scoped}:{club:string;onReport:(g:ClubGoalVideo)=>void;scoped:boolean}){
  const {t,locale,teamName,personName}=useI18n();
+ const chosen=useReportScope(),scope=scoped?chosen:'all';
+ const leagueId=scope==='league'?leagueOf(club)?.tournament??null:null;
  const all=useMemo(()=>{const inSeason=new Set(allMatches().map(m=>`${m.date}|${m.home}|${m.away}`));
-  return goalVideosFor(club).filter(g=>inSeason.has(`${g.match.date}|${g.match.home}|${g.match.away}`))},[club]);
+  return goalVideosFor(club).filter(g=>inSeason.has(`${g.match.date}|${g.match.home}|${g.match.away}`)&&(leagueId===null||g.match.tournament===leagueId))},[club,leagueId]);
+ // When goals come is read from the official match reports, every goal, the same as the summary's chart (11 Nov 2026,
+ // testers: the summary said "most 16–30" from 19 goals, this tab "no clear period" from the 8 with a clip).
+ const reports=useMemo(()=>opponentPatterns(club,reportsInScope(club,scope),seasonData().seasonLabel),[club,scope]);
  // Goals in the official results this season, so the clip-based counts say what share they cover (11 Nov 2026,
  // testers: the summary said 19 goals, this tab 8, with nothing saying why).
  const official=useMemo(()=>{let f=0,a=0;for(const m of allMatches()){if(m.homeScore==null||m.awayScore==null)continue;
-  if(m.home===club){f+=m.homeScore;a+=m.awayScore}else if(m.away===club){f+=m.awayScore;a+=m.homeScore}}return {for:f,against:a}},[club]);
+  if(leagueId!==null&&m.tournament!==leagueId)continue;
+  if(m.home===club){f+=m.homeScore;a+=m.awayScore}else if(m.away===club){f+=m.awayScore;a+=m.homeScore}}return {for:f,against:a}},[club,leagueId]);
  const [side,setSide]=useState<'for'|'against'>('for');
  const [filter,setFilter]=useState<Filter>(null);
  const [watch,setWatch]=useState<string|null>(null);
@@ -65,7 +74,7 @@ function AllGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}
  const sit=count(list,g=>g.situation),fin=count(list,g=>g.finalAction),flank=count(list,g=>g.flank),zone=count(list,g=>g.shotZone);
  const matches=new Set(all.map(g=>g.match.providerMatchId)).size;
 
- const periods=[0,15,30,45,60,75].map((s,i)=>({label:i===5?'76–90+':i===2?'31–45+':`${s+1}–${s+15}`,n:list.filter(g=>{const b=Number(String(g.minute).split('+')[0]);return i===5?b>75:i===2?b>30&&b<=45:b>s&&b<=s+15}).length}));
+ const periods=reports.periods.map(p=>({label:p.label,n:side==='for'?p.scored:p.conceded}));
  const maxP=Math.max(1,...periods.map(p=>p.n));
  // A period or a side is called out only when it clearly leads (11 Nov 2026, testers: "most often 31–45" on a 3-3-3
  // tie, "mostly down the right" from 1 of 2): one leader, 3+ goals in it, 6+ goals in all; sides from 3+ seen goals.
@@ -123,7 +132,7 @@ function AllGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}
    <article className="ga-card ga2-when">
     <h3>{side==='for'?t('When do they score?'):t('When do they concede?')}</h3>
     <ol>{periods.map(p=><li key={p.label} data-top={p===topP&&p.n>0||undefined}><b>{p.n}</b><i><s style={{height:`${Math.max(3,p.n/maxP*100)}%`}}/></i><small>{p.label}′</small></li>)}</ol>
-    <p className="ga2-note">{t('Goals in each 15 minutes of the match')}</p>
+    <p className="ga2-note">{t('Goals in each 15 minutes of the match')} · {t(scope==='league'?'League · {n} official match reports':'All competitions · {n} official match reports',{n:reports.eventMatches})}</p>
    </article>
   </div>
 
