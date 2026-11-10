@@ -84,6 +84,15 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
  if(!person)return null;
  const {now,youth,total,career}=careerSections(person,seasonLabel,club);
  const log=matchLog(person,seasonLabel,club,youthLineups?[...lineups,youthLineups]:lineups);
+ // The league's minutes can differ from the match log (11 Nov 2026, tester: 305′ official, 262′ adding up the log; the
+ // match where he was sent off at 47′ counts 90 in the official total). The official figure stays; a note says so when
+ // the log has every appearance, so the gap is in the minutes and not a missing match.
+ const seniorIds=new Set(now.map(e=>e.tournament));
+ const logged=log.filter(r=>seniorIds.has(r.tournament)&&(r.role==='started'||r.role==='sub'));
+ const officialMin=now.every(e=>e.stats?.minutes!=null)?now.reduce((a,e)=>a+(e.stats?.minutes??0),0):null;
+ const officialApps=now.reduce((a,e)=>a+(e.stats?.appearances??0),0);
+ const logMin=logged.every(r=>r.minutes!=null)?logged.reduce((a,r)=>a+(r.minutes??0),0):null;
+ const minutesGap=officialMin!==null&&logMin!==null&&logged.length===officialApps&&logged.length>0&&officialMin!==logMin;
  // The profile's log column scrolls on its own, so it lists every match.
  // Paging only when at least four rows fit; on very short screens (opponent profile under the report banner) the log
  // scrolls instead of showing one match per page (26 Oct).
@@ -101,6 +110,7 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
     <tbody>{now.map(e=><StatsRow key={e.tournament} label={<CompetitionLink tournament={e.tournament}>{t(competitionLabel(e))}</CompetitionLink>} sub={e.shirtNumber!==null?`#${e.shirtNumber}`:undefined} stats={e.stats}/>)}
      {now.length>1&&<StatsRow label={t('All competitions')} stats={total} strong/>}
      {youth.map(e=><StatsRow key={e.tournament} label={<a className="gm-link gm-competition-link" href={youthHref}>{t('U-21 League')}</a>} sub={[teamName(e.team),e.shirtNumber!==null?`#${e.shirtNumber}`:null,now.length?t('not in the total'):null].filter(Boolean).join(' · ')} stats={e.stats}/>)}</tbody></table></div>
+   {minutesGap&&<p className="pc-note">{t('Minutes are the league’s official figures ({o}′); the match log adds up to {l}′. The official count can differ, for example a player sent off may be counted for the whole match.',{o:officialMin!,l:logMin!})}</p>}
   </section>}
   {part!=='log'&&<section className="pc-block pc-careerblock"><h2>{t('Other seasons and clubs')}<Pager page={cp} pages={careerPages} onPage={setCareerPage} label={t('Other seasons and clubs')}/></h2>
    {career.length?<div className="pc-scroll"><table className="pc-table"><thead><tr><th scope="col">{t('Season')} · {t('Club')}</th>{COLS.map(([k,l])=><th scope="col" key={k}>{t(l)}</th>)}</tr></thead>

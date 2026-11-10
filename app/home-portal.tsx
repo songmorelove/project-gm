@@ -117,7 +117,7 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
  return <section className="hm" aria-labelledby="hm-title">
   <header className="hm-head"><h1 id="hm-title">{t('What you need to know today')}</h1><span>{date(today,{weekday:'long',day:'numeric',month:'long'})}</span></header>
   {/* Whose site this is, on the first screen (11 Nov 2026: 3 of 4 testers took it for the club's official app). */}
-  <p className="hm-owner">{t('A demo by Wanakorn (Mee Pooh), not the club’s official site · data from Thai League’s official records')} · <a href="/about">{t('About')}</a></p>
+  <p className="hm-owner">{t('A demo by WingZab, not the club’s official site · data from Thai League’s official records')} · <a href="/about">{t('About')}</a></p>
   <div className="hm-grid">
    <div className="hm-main">
     {next&&opponent?<><a className="hm-next" href={href('/#opposition')}>

@@ -4,7 +4,7 @@
  * Every sentence is computed from official data (match reports, squads, standings) and stays silent when
  * the sample is too small; nothing is estimated.
  */
-import {useMemo} from 'react';
+import {useMemo,useSyncExternalStore} from 'react';
 import {Eye,TrendingDown,TriangleAlert} from 'lucide-react';
 import {archivedMatchReports} from '../application/match-report';
 import {opponentPatterns,averageMinute} from '../application/opponent-patterns';
@@ -12,6 +12,20 @@ import {leagueOf,seasonData,competitionShort} from '../application/football-stor
 import type {TeamMatch} from '../application/team-overview';
 import {withScope,type TeamPlayer} from '../application/team-players';
 import {tr,teamTr,personTr,callName} from './i18n';
+import {inScope,onReportScope,reportScope,setReportScope,type ReportScope} from '../application/report-scope';
+
+/** The report's scope (league / all competitions), shared by the summary and the goals tab. */
+export function useReportScope():ReportScope{return useSyncExternalStore(onReportScope,reportScope,()=>'league');}
+/** The club's official match reports in scope this season. */
+export function reportsInScope(club:string,scope:ReportScope){return inScope(archivedMatchReports,scope,leagueOf(club)?.tournament??null);}
+const scopeLabel=(scope:ReportScope)=>scope==='league'?tr('League matches'):tr('All competitions');
+/** League matches / all competitions, above the summary and the goals tab. */
+export function ScopeSwitch(){
+ const scope=useReportScope();
+ return <div className="or-scope" role="group" aria-label={tr('Which matches')}>
+  {(['league','all'] as const).map(s=><button type="button" key={s} aria-pressed={scope===s} onClick={()=>setReportScope(s)}>{scopeLabel(s)}</button>)}
+ </div>;
+}
 
 const bangkokToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 export function daysUntil(date:string|null,today=bangkokToday()):number|null{
@@ -42,8 +56,9 @@ const MIN_GOALS=6,MIN_PEAK=3;
 const peaks=(v:number[])=>{const m=Math.max(...v);return v.map((x,i)=>x===m?i:-1).filter(i=>i>=0)};
 
 /** Up to three observations; each needs at least 3 matches with read events (or a scorer with goals). */
-export function takeaways(club:string,season:string,players:TeamPlayer[]|null):Takeaway[]{
- const p=opponentPatterns(club,archivedMatchReports,season);
+export function takeaways(club:string,season:string,players:TeamPlayer[]|null,scope:ReportScope='all'):Takeaway[]{
+ const p=opponentPatterns(club,reportsInScope(club,scope),season);
+ const where=scopeLabel(scope);
  const out:Takeaway[]=[];
  const scored=p.periods.map(x=>x.scored),conceded=p.periods.map(x=>x.conceded);
  const totalScored=scored.reduce((a,b)=>a+b,0),totalConceded=conceded.reduce((a,b)=>a+b,0);
@@ -55,26 +70,26 @@ export function takeaways(club:string,season:string,players:TeamPlayer[]|null):T
   else if(totalConceded>=MIN_GOALS&&conceded[peaks(conceded)[0]]>=MIN_PEAK){const top=peaks(conceded),i=top[0];
    // A tie is said as a tie (26 Oct: three periods with 2 each read as "most in 31–45+").
    out.push({kind:'weakness',title:top.length===1?tr('Most goals conceded: {p}′',{p:p.periods[i].label}):tr('Most conceded: {n} each in {p}',{n:conceded[i],p:top.map(k=>p.periods[k].label+'′').join(', ')}),
-    body:top.length===1?tr('{c} of {t} goals conceded, from {m} matches this season.',{c:conceded[i],t:totalConceded,m:p.eventMatches}):tr('{t} conceded in {m} matches this season.',{t:totalConceded,m:p.eventMatches})});}
+    body:(top.length===1?tr('{c} of {t} goals conceded, from {m} matches this season.',{c:conceded[i],t:totalConceded,m:p.eventMatches}):tr('{t} conceded in {m} matches this season.',{t:totalConceded,m:p.eventMatches}))+' · '+where});}
   const late=scored[4]+scored[5],first=averageMinute(p.firstSubMinutes);
   const sub=first!==null?' '+tr('Their first change usually comes around {m}′.',{m:first}):'';
-  if(totalScored>=MIN_GOALS&&late*2>totalScored)out.push({kind:'danger',title:tr('{l} of {t} goals came after the 60th minute',{l:late,t:totalScored}),body:tr('The end of the match is when they score most.')+sub});
+  if(totalScored>=MIN_GOALS&&late*2>totalScored)out.push({kind:'danger',title:tr('{l} of {t} goals came after the 60th minute',{l:late,t:totalScored}),body:tr('The end of the match is when they score most.')+sub+' · '+where});
   else if(totalScored>=MIN_GOALS&&scored[peaks(scored)[0]]>=MIN_PEAK){const top=peaks(scored),i=top[0];
    out.push({kind:'danger',title:top.length===1?tr('Most goals scored: {p}′',{p:p.periods[i].label}):tr('Most scored: {n} each in {p}',{n:scored[i],p:top.map(k=>p.periods[k].label+'′').join(', ')}),
-    body:(top.length===1?tr('{s} of {t} goals scored.',{s:scored[i],t:totalScored}):tr('{t} scored in {m} matches this season.',{t:totalScored,m:p.eventMatches}))+sub});}
+    body:(top.length===1?tr('{s} of {t} goals scored.',{s:scored[i],t:totalScored}):tr('{t} scored in {m} matches this season.',{t:totalScored,m:p.eventMatches}))+sub+' · '+where});}
  }
- const ranked=players?withScope(players,'all').filter(x=>(x.stats.goals??0)>0).sort((a,b)=>(b.stats.goals??0)-(a.stats.goals??0)||(b.stats.minutes??0)-(a.stats.minutes??0)):[];
+ const ranked=players?withScope(players,scope==='league'?'competition':'all').filter(x=>(x.stats.goals??0)>0).sort((a,b)=>(b.stats.goals??0)-(a.stats.goals??0)||(b.stats.minutes??0)-(a.stats.minutes??0)):[];
  const top=ranked[0]??null,joint=top?ranked.filter(x=>x.stats.goals===top.stats.goals):[];
  // Joint top scorers are named together, not one picked by minutes.
  if(top&&joint.length>1&&joint.length<=3){
   out.push({kind:'watch',title:`${joint.map(x=>`#${x.shirtNumber??'—'} ${callName(personTr(x.name,x.nameTh))}`).join(' · ')} · ${tr('{n} goals each',{n:top.stats.goals!})}`,
-   body:tr('Joint top scorers · all competitions')});
+   body:tr('Joint top scorers')+' · '+where});
  }else if(top){
   const goals=top.stats.goals!;
   // "of the team's goals" only when every match of the season was read, so the team total is complete.
   const ofTeam=p.eventMatches===p.lineupMatches&&totalScored>=goals?tr('{g} of the team’s {t} goals',{g:goals,t:totalScored}):plural(goals,'{n} goal','{n} goals');
   out.push({kind:'watch',title:`#${top.shirtNumber??'—'} ${personTr(top.name,top.nameTh)} · ${ofTeam}`,
-   body:[POSITION[top.position]?tr(POSITION[top.position]):null,top.stats.starts!==null?tr('{n} starts',{n:top.stats.starts}):null,top.stats.minutes!==null?tr('{n} minutes',{n:top.stats.minutes}):null,tr('all competitions')].filter(Boolean).join(' · ')});
+   body:[POSITION[top.position]?tr(POSITION[top.position]):null,top.stats.starts!==null?tr('{n} starts',{n:top.stats.starts}):null,top.stats.minutes!==null?tr('{n} minutes',{n:top.stats.minutes}):null,where].filter(Boolean).join(' · ')});
  }
  return out;
 }
@@ -82,7 +97,8 @@ export function takeaways(club:string,season:string,players:TeamPlayer[]|null):T
 const TAG:Record<Takeaway['kind'],string>={weakness:'Weakness',danger:'Danger',watch:'Watch'};
 const ICON:Record<Takeaway['kind'],typeof Eye>={weakness:TrendingDown,danger:TriangleAlert,watch:Eye};
 export function Takeaways({club,season,players}:{club:string;season:string;players:TeamPlayer[]|null}){
- const list=useMemo(()=>takeaways(club,season,players),[club,season,players]);
+ const scope=useReportScope();
+ const list=useMemo(()=>takeaways(club,season,players,scope),[club,season,players,scope]);
  if(!list.length)return null;
  return <section className="or-takeaways" aria-label={tr('Three things to know')}>
   {list.map(k=>{const Icon=ICON[k.kind];return <article key={k.kind} data-kind={k.kind}><span className="or-tk-icon" aria-hidden="true"><Icon size={15}/></span><div><span className="or-tag">{tr(TAG[k.kind])}</span><h2>{k.title}</h2><p>{k.body}</p></div></article>;})}
@@ -116,11 +132,12 @@ export function TaleOfTheTape({mainClub,opponent}:{mainClub:string;opponent:stri
 
 /** Goals for and against in each 15-minute period, from the official match reports read this season. */
 export function GoalsByPeriod({club,season}:{club:string;season:string}){
- const p=useMemo(()=>opponentPatterns(club,archivedMatchReports,season),[club,season]);
+ const scope=useReportScope();
+ const p=useMemo(()=>opponentPatterns(club,reportsInScope(club,scope),season),[club,season,scope]);
  const scored=p.periods.reduce((t,x)=>t+x.scored,0),conceded=p.periods.reduce((t,x)=>t+x.conceded,0);
  const max=Math.max(1,...p.periods.flatMap(x=>[x.scored,x.conceded]));
  return <article className="or-card or-goals" aria-label={tr('Goals by period')}>
-  <header><h2>{tr('Goals by period')}</h2><span>{p.eventMatches?tr('All competitions · {n} official match reports',{n:p.eventMatches}):tr('No match reports yet')}</span></header>
+  <header><h2>{tr('Goals by period')}</h2><span>{p.eventMatches?(scope==='league'?tr('League · {n} official match reports',{n:p.eventMatches}):tr('All competitions · {n} official match reports',{n:p.eventMatches})):tr('No match reports yet')}</span></header>
   {p.eventMatches?<>
    <p className="or-goals-legend"><span data-side="for">{tr('Scored')} {scored}</span><span data-side="against">{tr('Conceded')} {conceded}</span></p>
    <ol className="or-goals-chart" role="img" aria-label={p.periods.map(x=>`${x.label}′: ${tr('Scored')} ${x.scored}, ${tr('Conceded')} ${x.conceded}`).join('; ')}>
@@ -134,7 +151,8 @@ export function GoalsByPeriod({club,season}:{club:string;season:string}){
 
 /** Changes and discipline from the same reports: first substitution (average minute), yellow and red cards. */
 export function MatchFacts({club,season}:{club:string;season:string}){
- const p=useMemo(()=>opponentPatterns(club,archivedMatchReports,season),[club,season]);
+ const scope=useReportScope();
+ const p=useMemo(()=>opponentPatterns(club,reportsInScope(club,scope),season),[club,season,scope]);
  const first=averageMinute(p.firstSubMinutes);
  return <dl className="or-facts">
   <div><dd>{first!==null?`${first}′`:'—'}</dd><dt>{tr('First change (average)')}</dt></div>

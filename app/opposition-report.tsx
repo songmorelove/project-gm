@@ -27,7 +27,7 @@ import {ScrollRow} from './scroll-row';
 import {CoachLine} from './coaches-page';
 import {TeamPlayers} from './team-players';
 import {PublishedMatchReport} from './published-match-report';
-import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,headCoachOf,countdownLabel,daysUntil} from './opposition-briefing';
+import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,ScopeSwitch,headCoachOf,countdownLabel,daysUntil} from './opposition-briefing';
 import {clubDiscipline} from '../application/discipline';
 import {archivedMatchReports} from '../application/match-report';
 import {leagueOf,competitionKind as kindOfLeague} from '@/application/football-store';
@@ -285,6 +285,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     <a className="or-brief-link" href={briefUrl(typeof window==='undefined'?null:location.href,opponent)} title={tr('One page for the coaches: send it on LINE as an image, or save it as a PDF.')}><Share2 size={15} aria-hidden/><span>{tr('Send as image / PDF')}</span></a>
     <button className="or-refresh or-subbar-refresh" type="button" aria-label="Refresh opposition report" title={tr('Refresh')} disabled={catalog.status==='loading'} onClick={()=>{setAsOf(today());catalog.retry();}}><RefreshCw size={15}/><span>{catalog.status==='loading'?tr('Checking…'):tr('Update')}</span></button></div>
    <div className="or-content" ref={region}>
+    {(panel==='briefing'||panel==='goals')&&<ScopeSwitch/>}
     {panel==='briefing'?<><div className="or-brief">
      <Takeaways club={opponent} season={season} players={players}/>
      <GoalsByPeriod club={opponent} season={season}/>
@@ -300,7 +301,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
       <div className="or-side-links"><button className="or-link" type="button" onClick={()=>{setLineupSelection(null);change({panel:'lineups'});}}>{tr('View latest lineup')} <ArrowRight size={14}/></button><TeamTabLink club={opponent} tab="squad" className="or-link">{tr('Explore their players')}{players&&<small> · {players.length}</small>} <ArrowRight size={14}/></TeamTabLink></div>
      </article>
     </div>
-    </>:panel==='subs'?<SubstitutionHabitsView key={opponent} club={opponent}/>:panel==='goals'?<GoalAnalysis key={opponent} club={opponent} onReport={openGoalReport}/>:panel==='players'?players?<TeamPlayers key={opponent} club={opponent} players={players} paged={false} backLabel={tr('Back to Players')}/>:<div className="or-empty"><h2>{tr('Player list not available yet')}</h2></div>:panel==='lineups'?<>
+    </>:panel==='subs'?<SubstitutionHabitsView key={opponent} club={opponent}/>:panel==='goals'?<GoalAnalysis key={opponent} club={opponent} onReport={openGoalReport} scoped/>:panel==='players'?players?<TeamPlayers key={opponent} club={opponent} players={players} paged={false} backLabel={tr('Back to Players')}/>:<div className="or-empty"><h2>{tr('Player list not available yet')}</h2></div>:panel==='lineups'?<>
      {allResults.length>0&&<ScrollRow className="or-lu-chips" label={tr('Lineup match')}>{allResults.map(game=>{const sc=teamScore(game,opponent)!,other=game.home===opponent?game.away:game.home;return <button type="button" key={game.fixtureKey} aria-pressed={lineupGame?.fixtureKey===game.fixtureKey} onClick={()=>game.fixtureKey&&setLineupSelection({opponent,key:game.fixtureKey})}><small>{dateLabel(game.date,{day:'numeric',month:'short'})}</small><span><ClubCrest name={other}/>{teamTr(other)}</span><b data-result={sc.result}>{sc.scored}–{sc.conceded}</b>{(()=>{const f=formationFor(game,opponent);return f?<em title={tr('Formation')}>{f.formation}</em>:null})()}</button>})}</ScrollRow>}
      {allResults.length>0&&<label className="or-lineup-picker or-lu-select">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {teamTr(game.home)} {tr('vs')} {teamTr(game.away)}{(()=>{const f=formationFor(game,opponent);return f?' · '+f.formation:''})()}{index===0?' · '+tr('Latest result'):''}</option>)}</select></label>}
      {lineupGame?reportFor(lineupGame,true):<div className="or-empty"><h2>{tr('No completed match lineup available')}</h2></div>}

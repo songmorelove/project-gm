@@ -10,7 +10,7 @@ import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {Printer,Share2,ZoomIn,ZoomOut} from 'lucide-react';
 import {toBlob} from 'html-to-image';
-import {allMatches,clubNames,competitionById,competitionKind,competitionShort,seasonData,seasonLoadState} from '@/application/football-store';
+import {allMatches,clubNames,competitionById,competitionKind,competitionShort,leagueOf,seasonData,seasonLoadState} from '@/application/football-store';
 import {clubDiscipline} from '@/application/discipline';
 import {archivedMatchReports} from '@/application/match-report';
 import {opponentPatterns} from '@/application/opponent-patterns';
@@ -31,30 +31,37 @@ import './match-brief.css';
 const W=1080,H=1350;
 const bangkokToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const up=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
-const MAKER='WingZab · วนากร เชื้อเมืองแสน (หมีพูห์)';
+const MAKER='WingZab';
 
 /** Everything on the card for one opponent, read from the loaded season. */
 function briefData(opponent:string,mainClub:string,season:string,today:string){
- const matches=allMatches();
- const fixture=nextMeeting(matches,mainClub,opponent,today);
+ const every=allMatches();
+ const fixture=nextMeeting(every,mainClub,opponent,today);
+ // A league match is briefed from league matches only (11 Nov 2026, testers: the watch player's goals and the "most"
+ // period came from cup ties against lower-league sides). A cup tie, or no fixture, uses every competition.
+ const fixtureComp=fixture?competitionById(fixture.tournament):null;
+ const leagueId=fixtureComp&&competitionKind(fixtureComp)!=='cup'?leagueOf(opponent)?.tournament??null:null;
+ const scope:'league'|'all'=leagueId!==null?'league':'all';
+ const matches=leagueId===null?every:every.filter(m=>m.tournament===leagueId);
+ const reports=leagueId===null?archivedMatchReports:archivedMatchReports.filter(r=>r.tournament===leagueId);
  const finished=matches.filter(m=>(up(m.home)===up(opponent)||up(m.away)===up(opponent))&&m.homeScore!==null&&m.awayScore!==null&&m.date&&m.eventStatus!=='CANCELLED');
  const formations=formationSummary(finished.map(m=>({date:m.date!,formation:formationFor(m,opponent)?.formation??null})));
  // Goals of this season's matches only, as read from the official highlights.
  const inSeason=new Set(matches.map(m=>`${m.date}|${m.home}|${m.away}`));
- const goals=goalVideosFor(opponent).filter(g=>inSeason.has(`${g.match.date}|${g.match.home}|${g.match.away}`));
+ const goals=goalVideosFor(opponent).filter(g=>inSeason.has(`${g.match.date}|${g.match.home}|${g.match.away}`)&&(leagueId===null||g.match.tournament===leagueId));
  const officialFor=finished.reduce((n,m)=>n+(up(m.home)===up(opponent)?m.homeScore!:m.awayScore!),0);
  const officialAgainst=finished.reduce((n,m)=>n+(up(m.home)===up(opponent)?m.awayScore!:m.homeScore!),0);
- const patterns=opponentPatterns(opponent,archivedMatchReports,season);
+ const patterns=opponentPatterns(opponent,reports,season);
  const xi=lastStartingXI(archivedMatchReports,opponent,season);
  const plan=xi?formationFor({tournament:xi.tournament??undefined,date:xi.date,home:xi.report.home,away:xi.report.away},opponent):null;
  const players=getTeamPlayers(opponent);
- return {opponent,mainClub,season,fixture,standing:standingOf(opponent),coach:headCoachOf(opponent),form:recentForm(matches,opponent,5),formations,
-  /** Finished matches the goal boxes cover (every competition this season). */ played:finished.length,
+ return {opponent,mainClub,season,fixture,scope,standing:standingOf(opponent),coach:headCoachOf(opponent),form:recentForm(matches,opponent,5),formations,
+  /** Finished matches the goal boxes cover (this season; league only for a league fixture). */ played:finished.length,
   scored:goalSide(goals,true),conceded:goalSide(goals,false),officialFor,officialAgainst,
   periods:patterns.eventMatches?patterns.periods:null,eventMatches:patterns.eventMatches,
   xi:xi?{...xi,formation:plan?.formation??null,lines:xiLines(xi.starters,plan?.lines??null)}:null,
-  subs:subsSummary(substitutionHabits(opponent,archivedMatchReports,season)),
-  players:players?keyPlayerRows(withScope(players,'all'),4):null,
+  subs:subsSummary(substitutionHabits(opponent,reports,season)),
+  players:players?keyPlayerRows(withScope(players,scope==='league'?'competition':'all'),4):null,
   cards:cardWatch(opponent,fixture,season),
   generatedAt:seasonData().generatedAt??null};
 }
@@ -93,7 +100,7 @@ function GoalBox({b,kind}:{b:Brief;kind:'scored'|'conceded'}){
  const top=s.topFlank&&(kind==='scored'?s.topFlank:defendingSide(s.topFlank));
  const situations=s.situations.slice(0,4);
  return <section className="mb-box" data-kind={kind}>
-  <header className="mb-box-h"><span className="mb-box-t">{kind==='scored'?tr('How they score'):tr('How they concede')}</span><span className="mb-box-n">{tr('{n} goals',{n:official})}<small>{tr('{m} matches · all competitions',{m:played})}</small></span></header>
+  <header className="mb-box-h"><span className="mb-box-t">{kind==='scored'?tr('How they score'):tr('How they concede')}</span><span className="mb-box-n">{tr('{n} goals',{n:official})}<small>{tr(b.scope==='league'?'{m} matches · league':'{m} matches · all competitions',{m:played})}</small></span></header>
   <div className="mb-row">
    {s.total?<div className="mb-sit">{situations.map(x=><span key={x.key}><b>{x.n}</b> {tr(SITUATION[x.key as keyof typeof SITUATION]??x.key)}</span>)}{s.situationUnseen>0&&<span className="mb-unseen"><b>{s.situationUnseen}</b> {tr('Not seen in the clip')}</span>}</div>:<div className="mb-none">—</div>}</div>
   <div className="mb-row"><span className="mb-row-k">{kind==='scored'?tr('Attack down'):tr('Attacked down')}<small> · {tr('their left / right')}{flankSeen>0&&s.flankUnseen>0?' · '+tr('not seen {n}',{n:s.flankUnseen}):''}</small></span>
@@ -119,7 +126,7 @@ export function MatchBriefCard({b}:{b:Brief}){
     {crest?<img className="mb-crest" src={crest} alt="" width={92} height={92}/>:<span className="mb-crest mb-crest-none" aria-hidden>{teamTr(b.opponent).slice(0,2)}</span>}
     <div className="mb-id-text"><div className="mb-name" data-long={teamTr(b.opponent).length>18||undefined}>{teamTr(b.opponent)}</div>
      <div className="mb-sub">{[tableName,b.season].filter(Boolean).join(' · ')}{b.coach&&<> · {tr('Head coach')} <b>{b.coach.name}</b></>}</div></div>
-    <div className="mb-eyebrow"><span className="mb-tag">{tr('Match brief')}</span><span className="mb-for">{ours&&<img src={ours} alt="" width={30} height={30}/>}{tr('For {club}',{club:teamTr(b.mainClub)})}</span>{asOf&&<span className="mb-asof">{tr('Data as of {d}',{d:day(asOf,{day:'numeric',month:'short',year:'numeric'})})}</span>}</div>
+    <div className="mb-eyebrow"><span className="mb-tag">{tr('Match brief')}</span><span className="mb-for">{ours&&<img src={ours} alt="" width={30} height={30}/>}{tr('For {club}',{club:teamTr(b.mainClub)})}</span>{asOf&&<span className="mb-asof">{tr('Data as of {d}',{d:day(asOf,{day:'numeric',month:'short',year:'numeric'})})}{b.scope==='league'?' · '+tr('league matches only'):''}</span>}</div>
    </div>
    {f?<div className="mb-fix">
     <div><b>{dateLabel(f.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</b><span>{[f.kickoff??tr('Kick-off to be confirmed'),comp?tr(competitionShort(comp)):null,typeof f.round==='number'?tr('Matchweek {n}',{n:f.round}):f.round?tr(String(f.round)):null].filter(Boolean).join(' · ')}</span></div>
@@ -131,7 +138,7 @@ export function MatchBriefCard({b}:{b:Brief}){
     <div className="mb-tile"><span className="mb-k">{tr('League position')}</span><b className="mb-v">{st?.rank!=null?'#'+st.rank:'—'}</b><span className="mb-s">{st?tr('{p} pts · {n} played',{p:dash(st.points),n:dash(st.played)}):'—'}</span></div>
     <div className="mb-tile"><span className="mb-k">{tr('W-D-L')}</span><b className="mb-v">{st&&st.won!==null&&st.drawn!==null?`${st.won}-${st.drawn}-${dash(lost)}`:'—'}</b><span className="mb-s">{tr('League')}</span></div>
     <div className="mb-tile"><span className="mb-k">{tr('Goals')}</span><b className="mb-v">{st&&st.goalsFor!==null&&st.goalsAgainst!==null?`${st.goalsFor}–${st.goalsAgainst}`:'—'}</b><span className="mb-s">{tr('Scored–conceded')}</span></div>
-    <div className="mb-tile"><span className="mb-k">{tr('Recent form')}</span>{b.form.length?<span className="mb-form">{b.form.map(g=><i key={g.date+g.opponent} data-r={g.result}>{tr(g.result)}</i>)}</span>:<b className="mb-v">—</b>}<span className="mb-s">{tr('Last {n}, oldest first',{n:b.form.length||5})} · {tr('all competitions')}</span></div>
+    <div className="mb-tile"><span className="mb-k">{tr('Recent form')}</span>{b.form.length?<span className="mb-form">{b.form.map(g=><i key={g.date+g.opponent} data-r={g.result}>{tr(g.result)}</i>)}</span>:<b className="mb-v">—</b>}<span className="mb-s">{tr('Last {n}, oldest first',{n:b.form.length||5})} · {tr(b.scope==='league'?'league':'all competitions')}</span></div>
    </section>
    {b.cards&&(b.cards.suspended.length>0||b.cards.atRisk.length>0)&&<section className="mb-cards">
     {b.cards.suspended.length>0&&<span><b className="mb-ban">{tr('Suspended')}</b> {b.cards.suspended.map(p=>`${who(p)} (${p.reason==='red'?tr('red card'):tr('{n} yellows',{n:p.yellows})})`).join(', ')}</span>}
@@ -153,7 +160,7 @@ export function MatchBriefCard({b}:{b:Brief}){
     </section>
     <section className="mb-box mb-players">
      <header className="mb-box-h"><span className="mb-box-t">{tr('Key players')}</span></header>
-     <span className="mb-row-k">{tr('Outfield players by minutes · all competitions')}</span>
+     <span className="mb-row-k">{tr(b.scope==='league'?'Outfield players by minutes · league':'Outfield players by minutes · all competitions')}</span>
      {b.players?.length?<ol className="mb-pl">{b.players.map(({player:p,topScorer})=><li key={p.rowKey} data-top={topScorer||undefined}><span className="mb-pl-n"><span>{who(p)}</span>{b.cards?.suspended.some(x=>x.number===p.shirtNumber)&&<i className="mb-ban-tag">{tr('Banned')}</i>}</span><small>{p.position}</small><b>{p.stats.minutes!=null?`${p.stats.minutes}′`:'—'}</b><em>{p.stats.goals?`⚽ ${p.stats.goals}`:''}</em></li>)}</ol>:<div className="mb-none">—</div>}
      {b.players?.some(r=>r.topScorer)&&<div className="mb-note"><i className="mb-top-key" aria-hidden/> {tr('Top scorer')}</div>}
     </section>
