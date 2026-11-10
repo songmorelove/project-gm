@@ -3,7 +3,7 @@
  * Squad → Our team: the club's own season from official data (application/team-analysis.ts):
  * takeaways, goals by period, late goals that changed results, depth by position and availability signals.
  */
-import {useMemo} from 'react';
+import {useEffect,useMemo} from 'react';
 import {TrendingDown,TrendingUp,Repeat2,UserX} from 'lucide-react';
 import {archivedMatchReports} from '../application/match-report';
 import {teamAnalysis} from '../application/team-analysis';
@@ -26,6 +26,9 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
  const next=useMemo(()=>nextMatchDiscipline(club,competitions(),competitionKind,archivedMatchReports,season,today()),[club,season]);
  const leagueWatch=useMemo(()=>league?clubDiscipline(club,league,competitionKind(league),archivedMatchReports,season):null,[club,league,season]);
  const absent=useMemo(()=>{const r=recentInvolvement(club,players,seasonData().lineups??[]);return absentRegulars(r.roles as Record<string,string[]>,players);},[club,players]);
+ // Home's card warnings open this view at the card table (?focus=cards).
+ useEffect(()=>{if(typeof window==='undefined'||new URLSearchParams(window.location.search).get('focus')!=='cards')return;
+  const t=setTimeout(()=>document.getElementById('ta-cards')?.scrollIntoView({block:'start'}),250);return()=>clearTimeout(t);},[]);
  if(!a||!league)return <p className="ta-empty">{tr('No league data for this club yet.')}</p>;
  const lost=a.lateSwings.reduce((t,s)=>t+Math.min(0,s.pointsChange),0),won=a.lateSwings.reduce((t,s)=>t+Math.max(0,s.pointsChange),0);
  const scored=a.patterns.periods.map(p=>p.scored),conceded=a.patterns.periods.map(p=>p.conceded);
@@ -83,6 +86,15 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
      {!next?.suspended.length&&!(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).length&&!absent.length&&<li>{tr('No availability flags from the official data.')}</li>}
     </ul>
    </article>
+   {/* Every player's league cards and how many more until a ban (11 Nov 2026, tester: "a team table of yellow cards"). */}
+   {leagueWatch&&leagueWatch.cards.length>0&&<article className="ta-card ta-cards" id="ta-cards">
+    <header><h2>{tr('Cards this season')}</h2><span>{tr(competitionShort(league))} · {tr('{n} official match reports',{n:leagueWatch.reportsRead})}</span></header>
+    <table className="ta-cards-table"><thead><tr><th scope="col">{tr('Player')}</th><th scope="col">{tr('Yellows')}</th><th scope="col">{tr('Until a ban')}</th></tr></thead>
+     <tbody>{leagueWatch.cards.map(p=><tr key={p.number} data-k={p.matchesLeft>0?'out':p.toBan===1?'risk':undefined}>
+      <th scope="row">{pname(p.number,personTr(p.name,p.nameTh))}</th><td>{p.yellows}</td>
+      <td>{p.matchesLeft>0?(p.reason==='red'?tr('suspended · red card'):tr('suspended next match')):p.toBan===null?'—':p.toBan===1?tr('one more = ban'):tr('{n} more',{n:p.toBan})}</td></tr>)}</tbody></table>
+    <p className="ta-foot">{leagueWatch.yellowRule?tr('A ban at {list} yellows ({source}).',{list:leagueWatch.rules.yellowBans.map(b=>b.at).join(', '),source:leagueWatch.rules.status==='confirmed'?tr('league regulations'):tr('as reported: {t}',{t:leagueWatch.rules.sources[0]?.title??'—'})}):tr('This league’s yellow-card rule is not in our records: only sending-offs are counted.')} {tr('A red card bans at least the next match.')}</p>
+   </article>}
   </div>
  </section>;
 }

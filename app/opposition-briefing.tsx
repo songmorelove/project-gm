@@ -8,7 +8,7 @@ import {useMemo,useSyncExternalStore} from 'react';
 import {Eye,TrendingDown,TriangleAlert} from 'lucide-react';
 import {archivedMatchReports} from '../application/match-report';
 import {opponentPatterns,averageMinute} from '../application/opponent-patterns';
-import {leagueOf,seasonData,competitionShort} from '../application/football-store';
+import {allMatches,leagueOf,seasonData,competitionShort} from '../application/football-store';
 import type {TeamMatch} from '../application/team-overview';
 import {withScope,type TeamPlayer} from '../application/team-players';
 import {tr,teamTr,personTr,callName} from './i18n';
@@ -55,11 +55,16 @@ const MIN_GOALS=6,MIN_PEAK=3;
 /** Indexes of the highest value (several when tied). */
 const peaks=(v:number[])=>{const m=Math.max(...v);return v.map((x,i)=>x===m?i:-1).filter(i=>i>=0)};
 
-/** Up to three observations; each needs at least 3 matches with read events (or a scorer with goals). */
+/** Up to four observations: the current run (when long enough), then periods (3+ matches with read events) and the
+ *  scorer to watch. */
 export function takeaways(club:string,season:string,players:TeamPlayer[]|null,scope:ReportScope='all'):Takeaway[]{
  const p=opponentPatterns(club,reportsInScope(club,scope),season);
  const where=scopeLabel(scope);
+ // The plainest fact first (11 Nov 2026, tester coach: "what I'd tell the players is that they haven't scored in 4
+ // league games" — the summary didn't say it): the current run in their latest matches, when it is long enough.
+ const streak=currentRun(club,scope);
  const out:Takeaway[]=[];
+ if(streak)out.push({kind:streak.kind,title:streak.title,body:streak.scores+' · '+where});
  const scored=p.periods.map(x=>x.scored),conceded=p.periods.map(x=>x.conceded);
  const totalScored=scored.reduce((a,b)=>a+b,0),totalConceded=conceded.reduce((a,b)=>a+b,0);
  if(p.eventMatches>=3){
@@ -94,6 +99,26 @@ export function takeaways(club:string,season:string,players:TeamPlayer[]|null,sc
  return out;
 }
 
+/** The opponent's current run in its latest finished matches (in scope), newest first: no goal (3+), no win (4+),
+ *  lost (3+), clean sheets (3+), unbeaten (4+), won (3+) — the first that holds, in that order. */
+function currentRun(club:string,scope:ReportScope):{kind:'weakness'|'danger';title:string;scores:string}|null{
+ const league=scope==='league'?leagueOf(club)?.tournament??null:null;
+ const games=allMatches().filter(m=>(m.home===club||m.away===club)&&m.homeScore!==null&&m.awayScore!==null&&m.date&&m.eventStatus!=='CANCELLED'&&(league===null||m.tournament===league))
+  .sort((a,b)=>b.date!.localeCompare(a.date!)).map(m=>{const home=m.home===club;return {f:home?m.homeScore!:m.awayScore!,a:home?m.awayScore!:m.homeScore!}});
+ const run=(ok:(g:{f:number;a:number})=>boolean)=>{let n=0;for(const g of games){if(!ok(g))break;n++}return n};
+ const scores=(n:number)=>games.slice(0,n).reverse().map(g=>`${g.f}–${g.a}`).join(', ');
+ const rules:[number,number,'weakness'|'danger',string,(g:{f:number;a:number})=>boolean][]=[
+  [3,0,'weakness','No goal in their last {n} matches',g=>g.f===0],
+  [4,0,'weakness','No win in their last {n} matches',g=>g.f<=g.a],
+  [3,0,'weakness','Lost their last {n} matches',g=>g.f<g.a],
+  [3,0,'danger','No goal conceded in their last {n} matches',g=>g.a===0],
+  [4,0,'danger','Unbeaten in their last {n} matches',g=>g.f>=g.a],
+  [3,0,'danger','Won their last {n} matches',g=>g.f>g.a],
+ ];
+ for(const [min,,kind,title,ok] of rules){const n=run(ok);if(n>=min)return {kind,title:tr(title,{n}),scores:scores(n)};}
+ return null;
+}
+
 const TAG:Record<Takeaway['kind'],string>={weakness:'Weakness',danger:'Danger',watch:'Watch'};
 const ICON:Record<Takeaway['kind'],typeof Eye>={weakness:TrendingDown,danger:TriangleAlert,watch:Eye};
 export function Takeaways({club,season,players}:{club:string;season:string;players:TeamPlayer[]|null}){
@@ -101,7 +126,7 @@ export function Takeaways({club,season,players}:{club:string;season:string;playe
  const list=useMemo(()=>takeaways(club,season,players,scope),[club,season,players,scope]);
  if(!list.length)return null;
  return <section className="or-takeaways" aria-label={tr('Three things to know')}>
-  {list.map(k=>{const Icon=ICON[k.kind];return <article key={k.kind} data-kind={k.kind}><span className="or-tk-icon" aria-hidden="true"><Icon size={15}/></span><div><span className="or-tag">{tr(TAG[k.kind])}</span><h2>{k.title}</h2><p>{k.body}</p></div></article>;})}
+  {list.map((k,i)=>{const Icon=ICON[k.kind];return <article key={k.kind+i} data-kind={k.kind}><span className="or-tk-icon" aria-hidden="true"><Icon size={15}/></span><div><span className="or-tag">{tr(TAG[k.kind])}</span><h2>{k.title}</h2><p>{k.body}</p></div></article>;})}
  </section>;
 }
 

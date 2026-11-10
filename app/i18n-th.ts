@@ -1369,4 +1369,13 @@ export const th:Record<string,string>={
  'Which matches':'นับนัดไหน','Joint top scorers':'ดาวซัลโวร่วมของทีม','League · {n} official match reports':'ลีก · จากรายงานแมตช์ทางการ {n} นัด',
  '{m} matches · league':'{m} นัด · ลีก','Outfield players by minutes · league':'ผู้เล่นในสนาม เรียงตามนาทีลงเล่น · ลีก','league matches only':'นับเฉพาะนัดลีก',
  'Minutes are the league’s official figures ({o}′); the match log adds up to {l}′. The official count can differ, for example a player sent off may be counted for the whole match.':'นาทีในตารางเป็นตัวเลขทางการของลีก ({o}′) ส่วนบันทึกรายนัดรวมได้ {l}′ ตัวเลขทางการอาจนับต่างกัน เช่น นัดที่โดนไล่ออกอาจถูกนับเต็มเกม',
+ // Cards table (11 Nov 2026)
+ 'Cards this season':'ใบเหลือง-แดงฤดูกาลนี้','Yellows':'ใบเหลือง','Until a ban':'ถึงโดนแบน','one more = ban':'อีก 1 ใบโดนแบน','{n} more':'อีก {n} ใบ',
+ 'suspended next match':'ติดแบนนัดหน้า','A ban at {list} yellows ({source}).':'โดนแบนเมื่อสะสมครบ {list} ใบ ({source})','league regulations':'ตามระเบียบลีก',
+ 'as reported: {t}':'ตามที่สื่อรายงาน: {t}','This league’s yellow-card rule is not in our records: only sending-offs are counted.':'ยังไม่มีกฎสะสมใบเหลืองของลีกนี้ในข้อมูล นับเฉพาะใบแดง',
+ 'A red card bans at least the next match.':'ใบแดงโดนแบนอย่างน้อย 1 นัด','{n} official match reports':'รายงานแมตช์ทางการ {n} นัด',
+ // Current run (11 Nov 2026)
+ 'No goal in their last {n} matches':'ยิงไม่ได้ {n} นัดติด','No win in their last {n} matches':'ไม่ชนะ {n} นัดติด','Lost their last {n} matches':'แพ้ {n} นัดติด',
+ 'No goal conceded in their last {n} matches':'ไม่เสียประตู {n} นัดติด','Unbeaten in their last {n} matches':'ไม่แพ้ {n} นัดติด','Won their last {n} matches':'ชนะ {n} นัดติด',
+ 'Our side':'ฝั่งเรา','Conceded {c} of {t} after the 75th minute ({p} points lost) · all competitions':'เสีย {c} จาก {t} ลูกหลังนาที 75 (เสียแต้ม {p}) · ทุกรายการ',
 };

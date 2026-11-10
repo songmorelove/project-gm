@@ -86,8 +86,8 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
   const a=teamAnalysis(club,league,archivedMatchReports,seasonData().seasonLabel??'',players);
   const nd=nextMatchDiscipline(club,competitions(),competitionKind,archivedMatchReports,seasonData().seasonLabel??'',today);
   const lw=clubDiscipline(club,league,competitionKind(league),archivedMatchReports,seasonData().seasonLabel??'');
-  if(next)for(const p of nd?.suspended??[])notes.push({key:'s'+p.number,level:'out',icon:UserX,title:t('#{n} {name} suspended for the next match',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis#squad',link:t('Our team')});
-  if(next)for(const p of (nd?.yellowRule?nd.atRisk:lw?.atRisk)??[])notes.push({key:'r'+p.number,level:'risk',icon:ShieldAlert,title:t('#{n} {name}: one more yellow = ban',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis#squad',link:t('Our team')});
+  if(next)for(const p of nd?.suspended??[])notes.push({key:'s'+p.number,level:'out',icon:UserX,title:t('#{n} {name} suspended for the next match',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis&focus=cards#squad',link:t('Our team')});
+  if(next)for(const p of (nd?.yellowRule?nd.atRisk:lw?.atRisk)??[])notes.push({key:'r'+p.number,level:'risk',icon:ShieldAlert,title:t('#{n} {name}: one more yellow = ban',{n:p.number,name:personName(p.name,p.nameTh)}),href:'/?squadTab=analysis&focus=cards#squad',link:t('Our team')});
   const lost=-a.lateSwings.reduce((s,x)=>s+Math.min(0,x.pointsChange),0);
   if(a.totalConceded&&a.lateConceded*2>a.totalConceded)notes.push({key:'late',level:'risk',icon:TriangleAlert,title:t('{c} of {t} goals conceded after the 75th minute',{c:a.lateConceded,t:a.totalConceded}),detail:lost?t('{n} points lost late',{n:lost}):undefined,href:'/?squadTab=analysis#squad',link:t('Our team')});
   // 27 Oct (Film): the "only one goalkeeper has played" note is taken off the home page.

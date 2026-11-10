@@ -12,6 +12,7 @@ import {Printer,Share2,ZoomIn,ZoomOut} from 'lucide-react';
 import {toBlob} from 'html-to-image';
 import {allMatches,clubNames,competitionById,competitionKind,competitionShort,leagueOf,seasonData,seasonLoadState} from '@/application/football-store';
 import {clubDiscipline} from '@/application/discipline';
+import {teamAnalysis} from '@/application/team-analysis';
 import {archivedMatchReports} from '@/application/match-report';
 import {opponentPatterns} from '@/application/opponent-patterns';
 import {substitutionHabits} from '@/application/substitution-habits';
@@ -63,6 +64,7 @@ function briefData(opponent:string,mainClub:string,season:string,today:string){
   subs:subsSummary(substitutionHabits(opponent,reports,season)),
   players:players?keyPlayerRows(withScope(players,scope==='league'?'competition':'all'),4):null,
   cards:cardWatch(opponent,fixture,season),
+  ours:ourSide(mainClub,fixture,season),
   generatedAt:seasonData().generatedAt??null};
 }
 /** Who misses the match or is one yellow from a ban (the site's card watch), only when this fixture is the opponent's
@@ -78,6 +80,17 @@ function cardWatch(opponent:string,fixture:ReturnType<typeof nextMeeting>,season
  const named=<E extends {number:number;name:string;nameTh:string|null}>(e:E):E=>{const p=squad.find(x=>x.shirtNumber===e.number);
   return p&&words(p.name).some(w=>words(e.name).includes(w))?{...e,name:p.name,nameTh:p.nameTh??e.nameTh}:e;};
  return {suspended:w.suspended.map(named),atRisk:(w.yellowRule?w.atRisk:[]).map(named),confirmed:w.rules.status==='confirmed'};
+}
+/** Our side on the same page (11 Nov 2026, tester coach: "the brief has only them — who of ours is about to be banned,
+ *  our late goals"): our card watch for this fixture, and the late-goals problem when it is a real pattern (as on Home). */
+function ourSide(club:string,fixture:ReturnType<typeof nextMeeting>,season:string){
+ const cards=cardWatch(club,fixture,season);
+ const league=leagueOf(club);
+ const a=league?teamAnalysis(club,league,archivedMatchReports,season,getTeamPlayers(club)??[]):null;
+ const lost=a?-a.lateSwings.reduce((t,s)=>t+Math.min(0,s.pointsChange),0):0;
+ const late=a&&a.totalConceded>=6&&a.lateConceded*2>a.totalConceded?{late:a.lateConceded,total:a.totalConceded,lost}:null;
+ if(!late&&!cards?.suspended.length&&!cards?.atRisk.length)return null;
+ return {cards,late};
 }
 type Brief=ReturnType<typeof briefData>;
 
@@ -144,6 +157,12 @@ export function MatchBriefCard({b}:{b:Brief}){
     {b.cards.suspended.length>0&&<span><b className="mb-ban">{tr('Suspended')}</b> {b.cards.suspended.map(p=>`${who(p)} (${p.reason==='red'?tr('red card'):tr('{n} yellows',{n:p.yellows})})`).join(', ')}</span>}
     {b.cards.atRisk.length>0&&<span><b>{tr('One card from a ban')}</b> {b.cards.atRisk.map(who).join(', ')}</span>}
     {!b.cards.confirmed&&<small>{tr('From official match reports · card rules not confirmed this season')}</small>}
+   </section>}
+   {b.ours&&<section className="mb-ours">
+    <b className="mb-ours-k">{tr('Our side')}</b>
+    {b.ours.cards?.suspended.length?<span><b className="mb-ban">{tr('Suspended')}</b> {b.ours.cards.suspended.map(who).join(', ')}</span>:null}
+    {b.ours.cards?.atRisk.length?<span><b>{tr('One card from a ban')}</b> {b.ours.cards.atRisk.map(who).join(', ')}</span>:null}
+    {b.ours.late&&<span>{tr('Conceded {c} of {t} after the 75th minute ({p} points lost) · all competitions',{c:b.ours.late.late,t:b.ours.late.total,p:b.ours.late.lost})}</span>}
    </section>}
    <div className="mb-two">
     <GoalBox b={b} kind="scored"/>
