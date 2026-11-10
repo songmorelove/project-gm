@@ -640,7 +640,7 @@ function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWri
 
   useEffect(() => {
     // The bare address opens Home ("what you need to know today"); in-app links always carry a #view (25 Oct).
-    if (!window.location.hash && window.location.pathname === "/" && !window.location.search) { window.location.replace("/home"); return; }
+    if (!window.location.hash && window.location.pathname === "/" && !window.location.search) { try { sessionStorage.setItem("gm-trail-replaced", "1"); } catch {} window.location.replace("/home"); return; }
     if (!window.location.hash) window.history.replaceState(null, "", "#squad");
     queueMicrotask(readLocation);
     window.addEventListener("popstate", readLocation);

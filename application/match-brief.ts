@@ -109,7 +109,9 @@ export function xiLines(starters:readonly XIPlayer[],plan?:readonly (readonly (n
   const placed=new Set<number>();
   const lines=plan.map(line=>({label:null,players:line.map(n=>starters.find(p=>p.number===n)).filter((p):p is XIPlayer=>{if(!p||placed.has(p.number))return false;placed.add(p.number);return true})}));
   const rest=starters.filter(p=>!placed.has(p.number));
-  return [...lines.filter(l=>l.players.length),...(rest.length?[{label:null,players:rest}]:[])];
+  // The goalkeeper's row keeps its label; the outfield rows follow the graphic and are not named.
+  const named=lines.filter(l=>l.players.length).map(l=>l.players.length===1&&l.players[0].position==='GK'?{...l,label:'GK'}:l);
+  return [...named,...(rest.length?[{label:null,players:rest}]:[])];
  }
  const by=(pos:string|null)=>starters.filter(p=>(POS.includes(p.position??'')?p.position:null)===pos).sort((a,b)=>a.number-b.number);
  return [...POS.map(p=>({label:p,players:by(p)})),{label:null,players:by(null)}].filter(l=>l.players.length);
@@ -126,11 +128,12 @@ export function keyPlayers<P extends PlayerLike>(players:readonly P[],n=5,scorer
 }
 
 /**
- * One list for the card: the most-used players (by minutes) plus the club's leading scorer(s) when not among them
- * (joint leaders together, up to three), by minutes. `topScorer` marks the leading scorer(s).
+ * One list for the card: the most-used outfield players (by minutes) plus the club's leading scorer(s) when not among
+ * them (joint leaders together, up to three), by minutes. `topScorer` marks the leading scorer(s). Goalkeepers are left
+ * out (11 Nov 2026, testers: "players to watch" opened with the goalkeeper because he plays every minute).
  */
 export function keyPlayerRows<P extends PlayerLike>(players:readonly P[],minutes=4):{player:P;topScorer:boolean}[]{
- const k=keyPlayers(players,minutes,players.length);
+ const k=keyPlayers(players.filter(p=>p.position!=='GK'),minutes,players.length);
  const best=k.scorers[0]?.stats.goals??0;
  const leaders=best>0?k.scorers.filter(p=>p.stats.goals===best):[];
  const list=[...k.byMinutes,...(leaders.length<=3?leaders.filter(p=>!k.byMinutes.includes(p)):[])];

@@ -139,3 +139,7 @@
 .hm-matchday strong{font-size:14px}
 .hm-matchday small{font-size:12px;color:var(--gm-muted)}
 .gm-product-shell.gm-shell a.hm-matchday:hover{border-color:#B5122F}
+/* Whose site this is, under the heading (testers, 11 Nov 2026) */
+.gm-product-shell .hm-owner{margin:2px 0 12px;font-size:12px;line-height:1.45;color:var(--gm-muted)}
+.gm-product-shell .hm-owner a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.hm-next-form .hm-scope{margin-left:6px;font-size:11px;opacity:.75;font-weight:500}

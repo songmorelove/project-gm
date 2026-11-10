@@ -28,7 +28,10 @@ export function startTrail(){
   // A tab with one history entry has nothing to go back to (a new tab can inherit the opener's session storage).
   if(saved&&Array.isArray(saved.stack)&&Number.isInteger(saved.index)&&window.history.length>1)trail=saved;
  }catch{}
- record('push');
+ // The bare address replaces itself with /home (project-gm-client): the new page takes the old one's place in the
+ // trail, so Back does not lead to it — or out of the site (11 Nov 2026, testers: Back on the first page showed a blank page).
+ let replaced=false;try{replaced=sessionStorage.getItem('gm-trail-replaced')==='1';sessionStorage.removeItem('gm-trail-replaced');}catch{}
+ record(replaced?'replace':'push');
  const push=window.history.pushState,replace=window.history.replaceState;
  window.history.pushState=function(this:History,...args:Parameters<History['pushState']>){const out=push.apply(this,args);record('push');return out;};
  window.history.replaceState=function(this:History,...args:Parameters<History['replaceState']>){const out=replace.apply(this,args);record('replace');return out;};

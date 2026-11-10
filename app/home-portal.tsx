@@ -116,6 +116,8 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
 
  return <section className="hm" aria-labelledby="hm-title">
   <header className="hm-head"><h1 id="hm-title">{t('What you need to know today')}</h1><span>{date(today,{weekday:'long',day:'numeric',month:'long'})}</span></header>
+  {/* Whose site this is, on the first screen (11 Nov 2026: 3 of 4 testers took it for the club's official app). */}
+  <p className="hm-owner">{t('A demo by Wanakorn (Mee Pooh), not the club’s official site · data from Thai League’s official records')} · <a href="/about">{t('About')}</a></p>
   <div className="hm-grid">
    <div className="hm-main">
     {next&&opponent?<><a className="hm-next" href={href('/#opposition')}>
@@ -127,8 +129,8 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
      </div>
      <div className="hm-next-foot">
       <span>{next.home===club?t('Home'):t('Away')}{next.venue?` · ${locale==='th'&&next.venueTh?next.venueTh:next.venue}`:''}</span>
-      <CoachLine club={opponent} link={false}/>
-      <span className="hm-next-form">{t('{team} form',{team:teamName(opponent)})}<Form list={formOf(opponent)}/></span>
+      <CoachLine club={opponent} link={false} named/>
+      <span className="hm-next-form">{t('{team} form',{team:teamName(opponent)})}<Form list={formOf(opponent)}/><small className="hm-scope">{t('all competitions')}</small></span>
       <span className="hm-next-cta">{t('Open opposition report')}<ChevronRight size={15} aria-hidden/></span>
      </div>
     </a>

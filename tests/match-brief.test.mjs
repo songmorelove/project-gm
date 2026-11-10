@@ -98,10 +98,11 @@ test('key players by minutes and goals; unknown minutes are not ranked', ()=>{
  assert.equal(k.byMinutes.length,5);
  for(let i=1;i<k.byMinutes.length;i++)assert.ok(k.byMinutes[i-1].stats.minutes>=k.byMinutes[i].stats.minutes);
  assert.ok(k.scorers.length>0&&k.scorers.every(p=>p.stats.goals>0));
- // The card's list: the four most-used, plus the leading scorer(s) when not among them, marked. (Season totals move
- // with every match, so the expected rows are worked out from the data rather than written down.)
+ // The card's list: the four most-used outfield players, plus the leading scorer(s) when not among them, marked.
+ // (Season totals move with every match, so the expected rows are worked out from the data rather than written down.)
  const rows=B.keyPlayerRows(squad,4);
- const byMin=[...squad].filter(p=>p.stats.minutes!=null).sort((a,b)=>b.stats.minutes-a.stats.minutes);
+ assert.ok(rows.every(r=>r.player.position!=='GK'),'no goalkeeper among the players to watch');
+ const byMin=[...squad].filter(p=>p.stats.minutes!=null&&p.position!=='GK').sort((a,b)=>b.stats.minutes-a.stats.minutes);
  assert.deepEqual(rows.slice(0,4).map(r=>r.player.stats.minutes),byMin.slice(0,4).map(p=>p.stats.minutes));
  const top=Math.max(...squad.map(p=>p.stats.goals??0));
  assert.ok(rows.length>=4&&rows.length<=7);

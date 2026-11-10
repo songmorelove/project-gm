@@ -45,6 +45,10 @@ function AllGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}
  const {t,locale,teamName,personName}=useI18n();
  const all=useMemo(()=>{const inSeason=new Set(allMatches().map(m=>`${m.date}|${m.home}|${m.away}`));
   return goalVideosFor(club).filter(g=>inSeason.has(`${g.match.date}|${g.match.home}|${g.match.away}`))},[club]);
+ // Goals in the official results this season, so the clip-based counts say what share they cover (11 Nov 2026,
+ // testers: the summary said 19 goals, this tab 8, with nothing saying why).
+ const official=useMemo(()=>{let f=0,a=0;for(const m of allMatches()){if(m.homeScore==null||m.awayScore==null)continue;
+  if(m.home===club){f+=m.homeScore;a+=m.awayScore}else if(m.away===club){f+=m.awayScore;a+=m.homeScore}}return {for:f,against:a}},[club]);
  const [side,setSide]=useState<'for'|'against'>('for');
  const [filter,setFilter]=useState<Filter>(null);
  const [watch,setWatch]=useState<string|null>(null);
@@ -63,7 +67,10 @@ function AllGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}
 
  const periods=[0,15,30,45,60,75].map((s,i)=>({label:i===5?'76–90+':i===2?'31–45+':`${s+1}–${s+15}`,n:list.filter(g=>{const b=Number(String(g.minute).split('+')[0]);return i===5?b>75:i===2?b>30&&b<=45:b>s&&b<=s+15}).length}));
  const maxP=Math.max(1,...periods.map(p=>p.n));
- const topP=[...periods].sort((a,b)=>b.n-a.n)[0];
+ // A period or a side is called out only when it clearly leads (11 Nov 2026, testers: "most often 31–45" on a 3-3-3
+ // tie, "mostly down the right" from 1 of 2): one leader, 3+ goals in it, 6+ goals in all; sides from 3+ seen goals.
+ const pTotal=periods.reduce((a,p)=>a+p.n,0),pMax=Math.max(...periods.map(p=>p.n)),pTop=periods.filter(p=>p.n===pMax);
+ const topP=pTotal>=6&&pMax>=3&&pTop.length===1?pTop[0]:null;
 
  // Goals grouped by match, newest first.
  const byMatch=[...shown.reduce((m,g)=>m.set(g.match.providerMatchId,[...(m.get(g.match.providerMatchId)??[]),g]),new Map<number,ClubGoalVideo[]>()).values()];
@@ -71,7 +78,10 @@ function AllGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}
  // Side of attack: the attacking team's own left / right. For goals conceded the lanes are named from our side
  // (their left = our right), the way a coach reads his own defence.
  const sideName=(k:'left'|'centre'|'right')=>side==='for'?t(FLANK[k]):k==='centre'?t('Centre'):t(k==='left'?'Our right':'Our left');
- const seenFlank=flank.items.reduce((n,[,v])=>n+v,0),topFlank=flank.items[0];
+ const seenFlank=flank.items.reduce((n,[,v])=>n+v,0);
+ const topFlank=seenFlank>=3&&flank.items[0]&&flank.items[0][1]>(flank.items[1]?.[1]??0)?flank.items[0]:null;
+ const flankMajority=!!topFlank&&topFlank[1]*2>seenFlank;
+ const flankSpread=flank.items.map(([k,n])=>`${sideName(k as 'left')} ${n}`).join(' · ');
  const total=list.length;
  const setPieces=['corner','free-kick','throw-in','penalty'].reduce((n,k)=>n+sit.get(k as GoalSituation),0);
  const inBox=zone.get('six-yard')+zone.get('box'),seenZone=inBox+zone.get('outside');
@@ -87,13 +97,13 @@ function AllGoals({club,onReport}:{club:string;onReport:(g:ClubGoalVideo)=>void}
     <button type="button" aria-pressed={side==='against'} onClick={()=>{setSide('against');setFilter(null)}}>{t('Conceded')} <b>{conceded.length}</b></button>
    </div>
    {filter&&<button type="button" className="ga-filter" onClick={()=>setFilter(null)}>{t('Showing')}: {filter.dim==='flank'?sideName(filter.value as 'left'):t(LABEL[filter.dim][filter.value])} · {shown.length}<X size={13} aria-label={t('Clear')}/></button>}
-   <span className="ga-src">{t('From {n} matches with official highlight clips',{n:matches})}</span>
+   <span className="ga-src">{t('From {n} matches with official highlight clips',{n:matches})}{(side==='for'?official.for:official.against)>list.length?' · '+t('{n} of {t} goals have a clip',{n:list.length,t:side==='for'?official.for:official.against}):''}</span>
   </header>
 
   <div className="ga2-facts">
-   <div><small>{side==='for'?t('Most of their goals come down'):t('Most goals against them come down')}</small><b>{seenFlank&&topFlank?sideName(topFlank[0]):'—'}</b><span>{seenFlank&&topFlank?t('{n} of {t} goals',{n:topFlank[1],t:seenFlank}):t('Not seen in the clip')}</span></div>
+   <div><small>{side==='for'?t(flankMajority||!topFlank?'Most of their goals come down':'Their goals come down most often'):t(flankMajority||!topFlank?'Most goals against them come down':'Goals against them come down most often')}</small><b>{topFlank?sideName(topFlank[0] as 'left'):'—'}</b><span>{topFlank?t('{n} of {t} goals',{n:topFlank[1],t:seenFlank}):seenFlank?flankSpread:t('Not seen in the clip')}</span></div>
    <div><small>{side==='for'?t('Goals from set pieces'):t('Conceded from set pieces')}</small><b>{t('{n} of {t}',{n:setPieces,t:total})}</b><span>{[['corner','Corners'],['free-kick','Free kicks'],['throw-in','Throw-ins'],['penalty','Penalties']].filter(([k])=>sit.get(k as GoalSituation)).map(([k,l])=>`${t(l)} ${sit.get(k as GoalSituation)}`).join(' · ')||t('None')}</span></div>
-   <div><small>{side==='for'?t('They score most in'):t('They concede most in')}</small><b>{topP&&topP.n?t('Minutes {p}',{p:topP.label}):'—'}</b><span>{topP?t('{n} goals',{n:topP.n}):''}</span></div>
+   <div><small>{side==='for'?t('They score most in'):t('They concede most in')}</small><b>{topP?t('Minutes {p}',{p:topP.label}):'—'}</b><span>{topP?t('{n} goals',{n:topP.n}):pTotal?t('No period stands out yet'):''}</span></div>
    <div><small>{t('Shot from inside the box')}</small><b>{seenZone?t('{n} of {t}',{n:inBox,t:seenZone}):'—'}</b><span>{seenZone?t('Outside the box {n}',{n:zone.get('outside')}):''}</span></div>
   </div>
 

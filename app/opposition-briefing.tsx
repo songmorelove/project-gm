@@ -37,6 +37,7 @@ export function standingOf(club:string){
 const POSITION:Record<string,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
 export type Takeaway={kind:'weakness'|'danger'|'watch';title:string;body:string};
 const plural=(n:number,one:string,many:string)=>tr(n===1?one:many,{n});
+const MIN_GOALS=6,MIN_PEAK=3;
 /** Indexes of the highest value (several when tied). */
 const peaks=(v:number[])=>{const m=Math.max(...v);return v.map((x,i)=>x===m?i:-1).filter(i=>i>=0)};
 
@@ -49,14 +50,16 @@ export function takeaways(club:string,season:string,players:TeamPlayer[]|null):T
  if(p.eventMatches>=3){
   const early=scored[0]+scored[1],earlyAgainst=conceded[0]+conceded[1];
   if(early===0&&earlyAgainst>0)out.push({kind:'weakness',title:tr('No goal in the first 30 minutes yet'),body:tr('But {c} conceded in that time, from {m} matches this season.',{c:earlyAgainst,m:p.eventMatches})});
-  else if(totalConceded>0){const top=peaks(conceded),i=top[0];
+  // A period is called out only with enough goals to mean something (11 Nov 2026, testers: "most in 46–60′" from 4–5
+  // goals, the same period as both weakness and danger): 6+ goals in all, 3+ in the period.
+  else if(totalConceded>=MIN_GOALS&&conceded[peaks(conceded)[0]]>=MIN_PEAK){const top=peaks(conceded),i=top[0];
    // A tie is said as a tie (26 Oct: three periods with 2 each read as "most in 31–45+").
    out.push({kind:'weakness',title:top.length===1?tr('Most goals conceded: {p}′',{p:p.periods[i].label}):tr('Most conceded: {n} each in {p}',{n:conceded[i],p:top.map(k=>p.periods[k].label+'′').join(', ')}),
     body:top.length===1?tr('{c} of {t} goals conceded, from {m} matches this season.',{c:conceded[i],t:totalConceded,m:p.eventMatches}):tr('{t} conceded in {m} matches this season.',{t:totalConceded,m:p.eventMatches})});}
   const late=scored[4]+scored[5],first=averageMinute(p.firstSubMinutes);
   const sub=first!==null?' '+tr('Their first change usually comes around {m}′.',{m:first}):'';
-  if(totalScored>0&&late*2>totalScored)out.push({kind:'danger',title:tr('{l} of {t} goals came after the 60th minute',{l:late,t:totalScored}),body:tr('The end of the match is when they score most.')+sub});
-  else if(totalScored>0){const top=peaks(scored),i=top[0];
+  if(totalScored>=MIN_GOALS&&late*2>totalScored)out.push({kind:'danger',title:tr('{l} of {t} goals came after the 60th minute',{l:late,t:totalScored}),body:tr('The end of the match is when they score most.')+sub});
+  else if(totalScored>=MIN_GOALS&&scored[peaks(scored)[0]]>=MIN_PEAK){const top=peaks(scored),i=top[0];
    out.push({kind:'danger',title:top.length===1?tr('Most goals scored: {p}′',{p:p.periods[i].label}):tr('Most scored: {n} each in {p}',{n:scored[i],p:top.map(k=>p.periods[k].label+'′').join(', ')}),
     body:(top.length===1?tr('{s} of {t} goals scored.',{s:scored[i],t:totalScored}):tr('{t} scored in {m} matches this season.',{t:totalScored,m:p.eventMatches}))+sub});}
  }

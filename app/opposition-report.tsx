@@ -278,7 +278,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     <TeamTabs club={opponent} active="opposition" bare/>
     <div className="or-band">{fixture&&countdownLabel(daysUntil(fixture.date))&&<span className="or-countdown">{countdownLabel(daysUntil(fixture.date))}</span>}
      <div className="or-fixture-meta">{fixture?<><strong>{tr('Plays us')} · {[competitionName,`${dateLabel(fixture.date,{weekday:'short',day:'numeric',month:'short'})} ${/^\d{2}:\d{2}$/.test(fixture.kickoffAsDisplayed)?fixture.kickoffAsDisplayed:tr('Kick-off to be confirmed')}`].filter(Boolean).join(' · ')}</strong><span>{fixture.home===mainClub?tr('We are at home'):tr('We are away')} · {venueTr(fixture.venue)??tr('Venue to be confirmed')}</span></>:<span>{tr('No match against us scheduled · their recent matches and players.')}</span>}</div>
-     {model.recentResults.length>0&&<div className="or-strip-form"><small>{tr('Form')}</small><FormChips matches={model.recentResults} club={opponent}/></div>}
+     {model.recentResults.length>0&&<div className="or-strip-form"><small>{tr('Form')} · {tr('all competitions')}</small><FormChips matches={model.recentResults} club={opponent}/></div>}
     </div>
    </article>
    <div className="or-subbar"><nav className="or-tabs" aria-label="Opposition report sections">{(Object.entries(panels()) as [OppositionPanel,string][]).filter(([key])=>SECTIONS.includes(key)||key===panel).map(([key,label])=><button type="button" key={key} aria-current={panel===key?'page':undefined} onClick={()=>change({panel:key,matchKey:null})}>{label}</button>)}</nav>
