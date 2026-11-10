@@ -31,7 +31,7 @@ import './match-brief.css';
 const W=1080,H=1350;
 const bangkokToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const up=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
-const MAKER='WingZab · วนากร เชื้อเมืองแสน (หมีพูห์)';
+const MAKER='WingZab';
 
 /** Everything on the card for one opponent, read from the loaded season. */
 function briefData(opponent:string,mainClub:string,season:string,today:string){

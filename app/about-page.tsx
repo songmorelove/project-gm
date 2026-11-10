@@ -11,9 +11,8 @@ import {displayLocale,useI18n} from './i18n';
 import './about-page.css';
 
 const MAKER='WingZab';
-/** The maker's real name beside the brand (owner, 4 Nov 2026: "WingZab · วนากร เชื้อเมืองแสน (หมีพูห์)"), so the site and
- *  the CV read as the same person. English pages use the CV's spelling. */
-const REAL_NAME:Record<string,string>={th:'วนากร เชื้อเมืองแสน (หมีพูห์)',en:'Wanakorn C.'};
+// The site names its maker as the brand only (owner, 11 Nov 2026: "เว็บเดโมโดย WingZab ใช้ชื่อนี้ทุกที่ในเว็บ"; until then
+// the real name stood beside it, 4 Nov 2026).
 const LINE_ID='poohmeee';
 const PHONE='094-141-6482';
 const PHONE_LINK='tel:+66941416482';
@@ -29,7 +28,6 @@ function CopyButton({value,label}:{value:string;label:string}){
 
 export function AboutPage(){
  const {t,locale}=useI18n();
- const realName=REAL_NAME[locale]??REAL_NAME.en;
  const ctx=usePublicFootballContext();
  const href=(h:string)=>ctx?.href(h)??h;
  const data=seasonData();
@@ -62,14 +60,14 @@ export function AboutPage(){
    </div>
    <div className="ab-maker" aria-label={t('Made by {name}',{name:MAKER})}>
     <span className="ab-avatar" aria-hidden>WZ</span>
-    <span><small>{t('Made by')}</small><strong>{MAKER}</strong><small className="ab-realname">{realName}</small></span>
+    <span><small>{t('Made by')}</small><strong>{MAKER}</strong></span>
    </div>
   </section>
 
   <div className="ab-grid">
    <section className="ab-card ab-who" aria-labelledby="ab-who">
     <h2 id="ab-who">{t('Who made it')}</h2>
-    <div className="ab-person"><span className="ab-avatar ab-avatar-lg" aria-hidden>WZ</span><div><strong>{MAKER}</strong><small className="ab-person-name">{realName}</small><small>{t('Data engineer · football data')}</small></div></div>
+    <div className="ab-person"><span className="ab-avatar ab-avatar-lg" aria-hidden>WZ</span><div><strong>{MAKER}</strong><small>{t('Data engineer · football data')}</small></div></div>
     <p>{t('I work with data and want to bring that work into professional football. I developed this site from collecting the data and analysing it to designing the pages, to show what a football department can do with the data that already exists.')}</p>
     <p className="ab-note">{t('An independent demo: not an official site of the club or of Thai League.')}</p>
    </section>
@@ -95,7 +93,7 @@ export function AboutPage(){
      <a className="ab-act" href={PHONE_LINK}>{t('Call')}</a>
      <CopyButton value={PHONE} label={t('phone number')}/>
     </div>
-    <p className="ab-sign">— {MAKER} · {realName}</p>
+    <p className="ab-sign">— {MAKER}</p>
    </section>
   </div>
 
@@ -110,7 +108,7 @@ export function AboutPage(){
   {/* Owner, 4 Nov 2026: copyright and terms of use, in plain words. */}
   <section className="ab-card ab-rights" aria-labelledby="ab-rights">
    <h2 id="ab-rights">{t('Copyright and use')}</h2>
-   <p>{t('© 2026 {maker}. All rights reserved. The design, code, analyses and the data read from match video (goals, formations, head coaches) are the maker’s own work; official league data belongs to Thai League.',{maker:`${MAKER} · ${realName}`})}</p>
+   <p>{t('© 2026 {maker}. All rights reserved. The design, code, analyses and the data read from match video (goals, formations, head coaches) are the maker’s own work; official league data belongs to Thai League.',{maker:MAKER})}</p>
    <p>{t('No copying, adapting, reproducing or rebuilding this site or its data — by hand, by bots or with AI — and no use of it to train or build other systems, without written permission.')}</p>
   </section>
  </div>;
