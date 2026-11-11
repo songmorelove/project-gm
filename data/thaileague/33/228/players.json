@@ -2,7 +2,7 @@
  {
   "team": 7215,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7215&page=1",
-  "retrievedAt": "2026-11-10T21:56:58.034Z",
+  "retrievedAt": "2026-11-11T10:44:22.297Z",
   "players": [
    {
     "id": 15240,
@@ -1836,7 +1836,7 @@
  {
   "team": 7214,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7214&page=1",
-  "retrievedAt": "2026-11-10T21:56:58.893Z",
+  "retrievedAt": "2026-11-11T10:44:23.117Z",
   "players": [
    {
     "id": 5125,
@@ -3607,7 +3607,7 @@
  {
   "team": 7213,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7213&page=1",
-  "retrievedAt": "2026-11-10T21:56:58.530Z",
+  "retrievedAt": "2026-11-11T10:44:22.893Z",
   "players": [
    {
     "id": 15286,
@@ -5189,7 +5189,7 @@
  {
   "team": 7212,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7212&page=1",
-  "retrievedAt": "2026-11-10T21:56:58.687Z",
+  "retrievedAt": "2026-11-11T10:44:23.051Z",
   "players": [
    {
     "id": 33555,
@@ -7149,7 +7149,7 @@
  {
   "team": 7211,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7211&page=1",
-  "retrievedAt": "2026-11-10T21:56:59.445Z",
+  "retrievedAt": "2026-11-11T10:44:23.894Z",
   "players": [
    {
     "id": 15290,
@@ -8857,7 +8857,7 @@
  {
   "team": 7210,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7210&page=1",
-  "retrievedAt": "2026-11-10T21:56:59.994Z",
+  "retrievedAt": "2026-11-11T10:44:24.703Z",
   "players": [
    {
     "id": 39704,
@@ -11006,7 +11006,7 @@
  {
   "team": 7209,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7209&page=1",
-  "retrievedAt": "2026-11-10T21:57:00.112Z",
+  "retrievedAt": "2026-11-11T10:44:24.892Z",
   "players": [
    {
     "id": 18253,
@@ -12903,7 +12903,7 @@
  {
   "team": 7208,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7208&page=1",
-  "retrievedAt": "2026-11-10T21:57:00.317Z",
+  "retrievedAt": "2026-11-11T10:44:24.981Z",
   "players": [
    {
     "id": 46457,
@@ -12992,8 +12992,8 @@
     "birth_date": "2003-02-12",
     "nationality_zone": null,
     "age_zone": "U23",
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 2,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260903-093318-508393be-25a2-4c44-96cf-f5d9e94cc373.jpg",
     "total_line_up": 3,
@@ -14800,7 +14800,7 @@
  {
   "team": 7207,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7207&page=1",
-  "retrievedAt": "2026-11-10T21:57:01.166Z",
+  "retrievedAt": "2026-11-11T10:44:25.758Z",
   "players": [
    {
     "id": 3766,
@@ -17705,7 +17705,7 @@
  {
   "team": 7206,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7206&page=1",
-  "retrievedAt": "2026-11-10T21:57:01.544Z",
+  "retrievedAt": "2026-11-11T10:44:26.351Z",
   "players": [
    {
     "id": 31781,
@@ -19539,7 +19539,7 @@
  {
   "team": 7205,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7205&page=1",
-  "retrievedAt": "2026-11-10T21:57:01.537Z",
+  "retrievedAt": "2026-11-11T10:44:26.573Z",
   "players": [
    {
     "id": 1153,
@@ -21436,7 +21436,7 @@
  {
   "team": 7204,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7204&page=1",
-  "retrievedAt": "2026-11-10T21:57:01.739Z",
+  "retrievedAt": "2026-11-11T10:44:26.722Z",
   "players": [
    {
     "id": 62269,
@@ -23522,7 +23522,7 @@
  {
   "team": 7203,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7203&page=1",
-  "retrievedAt": "2026-11-10T21:57:02.852Z",
+  "retrievedAt": "2026-11-11T10:44:28.054Z",
   "players": [
    {
     "id": 1645,
@@ -25230,7 +25230,7 @@
  {
   "team": 7202,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7202&page=1",
-  "retrievedAt": "2026-11-10T21:57:03.106Z",
+  "retrievedAt": "2026-11-11T10:44:28.433Z",
   "players": [
    {
     "id": 46276,
@@ -27442,7 +27442,7 @@
  {
   "team": 7201,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7201&page=1",
-  "retrievedAt": "2026-11-10T21:57:03.112Z",
+  "retrievedAt": "2026-11-11T10:44:28.454Z",
   "players": [
    {
     "id": 11950,
@@ -27922,7 +27922,7 @@
     "total_time": 427,
     "match_count": 6,
     "clean_sheet": 0,
-    "goal_for": 2,
+    "goal_for": 3,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
@@ -29402,7 +29402,7 @@
  {
   "team": 7200,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7200&page=1",
-  "retrievedAt": "2026-11-10T21:57:03.226Z",
+  "retrievedAt": "2026-11-11T10:44:28.329Z",
   "players": [
    {
     "id": 33475,
@@ -31299,7 +31299,7 @@
  {
   "team": 7199,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7199&page=1",
-  "retrievedAt": "2026-11-10T21:57:04.400Z",
+  "retrievedAt": "2026-11-11T10:44:29.979Z",
   "players": [
    {
     "id": 34347,
@@ -33574,7 +33574,7 @@
  {
   "team": 7198,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7198&page=1",
-  "retrievedAt": "2026-11-10T21:57:04.965Z",
+  "retrievedAt": "2026-11-11T10:44:30.269Z",
   "players": [
    {
     "id": 3276,
@@ -36983,7 +36983,7 @@
  {
   "team": 7197,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7197&page=1",
-  "retrievedAt": "2026-11-10T21:57:04.518Z",
+  "retrievedAt": "2026-11-11T10:44:30.238Z",
   "players": [
    {
     "id": 15608,
@@ -38817,7 +38817,7 @@
  {
   "team": 7196,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7196&page=1",
-  "retrievedAt": "2026-11-10T21:57:04.907Z",
+  "retrievedAt": "2026-11-11T10:44:30.228Z",
   "players": [
    {
     "id": 5048,
@@ -40777,7 +40777,7 @@
  {
   "team": 7195,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7195&page=1",
-  "retrievedAt": "2026-11-10T21:57:05.960Z",
+  "retrievedAt": "2026-11-11T10:44:31.681Z",
   "players": [
    {
     "id": 33472,
@@ -42611,7 +42611,7 @@
  {
   "team": 7194,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7194&page=1",
-  "retrievedAt": "2026-11-10T21:57:05.967Z",
+  "retrievedAt": "2026-11-11T10:44:31.878Z",
   "players": [
    {
     "id": 3112,
@@ -44634,7 +44634,7 @@
  {
   "team": 7193,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7193&page=1",
-  "retrievedAt": "2026-11-10T21:57:06.347Z",
+  "retrievedAt": "2026-11-11T10:44:31.918Z",
   "players": [
    {
     "id": 22847,
@@ -46405,7 +46405,7 @@
  {
   "team": 7192,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7192&page=1",
-  "retrievedAt": "2026-11-10T21:57:07.506Z",
+  "retrievedAt": "2026-11-11T10:44:33.331Z",
   "players": [
    {
     "id": 4921,
@@ -48365,7 +48365,7 @@
  {
   "team": 7191,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7191&page=1",
-  "retrievedAt": "2026-11-10T21:57:07.411Z",
+  "retrievedAt": "2026-11-11T10:44:33.513Z",
   "players": [
    {
     "id": 62538,
@@ -50199,7 +50199,7 @@
  {
   "team": 7190,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7190&page=1",
-  "retrievedAt": "2026-11-10T21:57:07.305Z",
+  "retrievedAt": "2026-11-11T10:44:33.424Z",
   "players": [
    {
     "id": 7229,
@@ -51970,7 +51970,7 @@
  {
   "team": 7188,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7188&page=1",
-  "retrievedAt": "2026-11-10T21:57:07.890Z",
+  "retrievedAt": "2026-11-11T10:44:33.838Z",
   "players": [
    {
     "id": 5509,
@@ -54182,7 +54182,7 @@
  {
   "team": 7187,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7187&page=1",
-  "retrievedAt": "2026-11-10T21:57:08.677Z",
+  "retrievedAt": "2026-11-11T10:44:34.873Z",
   "players": [
    {
     "id": 62609,
@@ -54213,7 +54213,7 @@
     "tnm_shirt_number": 4,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260903-232511-da4008a3-3beb-48fe-be49-1186579dc1c1.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 5,
+    "total_subtitutes_on_bench": 6,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
@@ -54276,7 +54276,7 @@
     "tnm_shirt_number": 6,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234025-7b5447fd-1eb3-428c-864c-3403a5b889ec.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 5,
+    "total_subtitutes_on_bench": 6,
     "total_man_of_the_match": 0,
     "total_substitute_in": 2,
     "total_substitute_out": 0,
@@ -54339,13 +54339,13 @@
     "tnm_shirt_number": 7,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234025-5dd0fe85-2c11-42ac-8c1e-0f430c0f3625.jpg",
     "total_line_up": 4,
-    "total_subtitutes_on_bench": 1,
+    "total_subtitutes_on_bench": 2,
     "total_man_of_the_match": 1,
-    "total_substitute_in": 1,
+    "total_substitute_in": 2,
     "total_substitute_out": 0,
     "total_assist": 3,
-    "total_time": 395,
-    "match_count": 5,
+    "total_time": 427,
+    "match_count": 6,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -54465,7 +54465,7 @@
     "tnm_shirt_number": 10,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260903-232510-49c9b0d7-5f2f-451e-ae3e-c9cbe0855a2f.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 4,
+    "total_subtitutes_on_bench": 5,
     "total_man_of_the_match": 0,
     "total_substitute_in": 2,
     "total_substitute_out": 0,
@@ -54527,16 +54527,16 @@
     "waiting_payment": false,
     "tnm_shirt_number": 14,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234025-7b3b2f3a-0ab5-47a9-bb0e-6eae6cdbb153.jpg",
-    "total_line_up": 2,
+    "total_line_up": 3,
     "total_subtitutes_on_bench": 3,
     "total_man_of_the_match": 1,
     "total_substitute_in": 2,
-    "total_substitute_out": 1,
+    "total_substitute_out": 2,
     "total_assist": 0,
-    "total_time": 195,
-    "match_count": 4,
+    "total_time": 263,
+    "match_count": 5,
     "clean_sheet": 0,
-    "goal_for": 2,
+    "goal_for": 3,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
@@ -54590,23 +54590,23 @@
     "waiting_payment": false,
     "tnm_shirt_number": 16,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234025-a084ebb4-3ab2-4b41-849d-df38cdf5d830.jpg",
-    "total_line_up": 5,
+    "total_line_up": 6,
     "total_subtitutes_on_bench": 0,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 2,
     "total_assist": 1,
-    "total_time": 380,
-    "match_count": 5,
+    "total_time": 470,
+    "match_count": 6,
     "clean_sheet": 0,
     "goal_for": 2,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
-    "yellow_card_acc": 0,
+    "yellow_card_acc": 1,
     "red_card_serious_foul_play_acc": 0,
     "red_card_violent_conduct_acc": 0,
-    "yellow_card": 0,
+    "yellow_card": 1,
     "red_card_serious_foul_play": 0,
     "red_card_violent_conduct": 0,
     "second_yellow_count": 0,
@@ -54654,13 +54654,13 @@
     "tnm_shirt_number": 18,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234025-c34b8d51-42da-40c7-9ad1-77047b5635de.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 3,
+    "total_subtitutes_on_bench": 4,
     "total_man_of_the_match": 0,
-    "total_substitute_in": 2,
+    "total_substitute_in": 3,
     "total_substitute_out": 0,
     "total_assist": 1,
-    "total_time": 82,
-    "match_count": 2,
+    "total_time": 104,
+    "match_count": 3,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -54716,14 +54716,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 19,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260823-232321-9ddbe429-5ba6-4c4d-8f47-3ebbc0b68edd.jpg",
-    "total_line_up": 5,
+    "total_line_up": 6,
     "total_subtitutes_on_bench": 0,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
     "total_assist": 0,
-    "total_time": 450,
-    "match_count": 5,
+    "total_time": 540,
+    "match_count": 6,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -54780,7 +54780,7 @@
     "tnm_shirt_number": 20,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234025-febb001d-969d-47be-9a5f-aef0ae863496.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 5,
+    "total_subtitutes_on_bench": 6,
     "total_man_of_the_match": 0,
     "total_substitute_in": 2,
     "total_substitute_out": 0,
@@ -54843,7 +54843,7 @@
     "tnm_shirt_number": 22,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260823-232321-a88455c0-be06-4877-862d-d1baa38c78fe.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 1,
+    "total_subtitutes_on_bench": 2,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
@@ -54905,14 +54905,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 23,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260823-232321-a2cbfbe9-25d8-4c0d-b7c3-c8e556af8716.jpg",
-    "total_line_up": 4,
+    "total_line_up": 5,
     "total_subtitutes_on_bench": 1,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
     "total_substitute_out": 0,
     "total_assist": 0,
-    "total_time": 404,
-    "match_count": 5,
+    "total_time": 494,
+    "match_count": 6,
     "clean_sheet": 1,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -55031,14 +55031,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 28,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234025-61812e10-7bfb-4742-bb76-2a67ccee4bc4.jpg",
-    "total_line_up": 5,
+    "total_line_up": 6,
     "total_subtitutes_on_bench": 0,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
     "total_assist": 0,
-    "total_time": 450,
-    "match_count": 5,
+    "total_time": 540,
+    "match_count": 6,
     "clean_sheet": 1,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -55051,7 +55051,7 @@
     "red_card_serious_foul_play": 0,
     "red_card_violent_conduct": 0,
     "second_yellow_count": 0,
-    "goal_against": -9,
+    "goal_against": -13,
     "shirt_name": "RATCHAPHON",
     "shirt_number": 28,
     "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260817-103408-f3938e8f-5d1e-43d4-a896-3fcb720b48ee.png",
@@ -55094,14 +55094,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 29,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234025-70a812ee-e6da-4894-a28b-c3b7851d3753.jpg",
-    "total_line_up": 2,
+    "total_line_up": 3,
     "total_subtitutes_on_bench": 2,
     "total_man_of_the_match": 0,
     "total_substitute_in": 2,
     "total_substitute_out": 1,
     "total_assist": 0,
-    "total_time": 259,
-    "match_count": 4,
+    "total_time": 349,
+    "match_count": 5,
     "clean_sheet": 1,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -55157,16 +55157,16 @@
     "waiting_payment": false,
     "tnm_shirt_number": 30,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234026-d97697fb-7c54-45ad-adef-b608c70be115.jpg",
-    "total_line_up": 4,
+    "total_line_up": 5,
     "total_subtitutes_on_bench": 1,
     "total_man_of_the_match": 1,
     "total_substitute_in": 1,
     "total_substitute_out": 3,
     "total_assist": 0,
-    "total_time": 367,
-    "match_count": 5,
+    "total_time": 457,
+    "match_count": 6,
     "clean_sheet": 1,
-    "goal_for": 2,
+    "goal_for": 3,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
@@ -55221,7 +55221,7 @@
     "tnm_shirt_number": 31,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260831-224927-eba80bb8-3c80-4f66-a459-00f274bb63e3.jpg",
     "total_line_up": 1,
-    "total_subtitutes_on_bench": 4,
+    "total_subtitutes_on_bench": 5,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
     "total_substitute_out": 0,
@@ -55283,23 +55283,23 @@
     "waiting_payment": false,
     "tnm_shirt_number": 41,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234026-5ee846f1-7da7-45e1-b27f-cb799d4fff7f.jpg",
-    "total_line_up": 5,
+    "total_line_up": 6,
     "total_subtitutes_on_bench": 0,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 5,
     "total_assist": 1,
-    "total_time": 350,
-    "match_count": 5,
+    "total_time": 440,
+    "match_count": 6,
     "clean_sheet": 0,
     "goal_for": 6,
     "penalty_goal": 1,
     "penalty_goal_miss": 0,
     "own_goal": 0,
-    "yellow_card_acc": 1,
+    "yellow_card_acc": 2,
     "red_card_serious_foul_play_acc": 0,
     "red_card_violent_conduct_acc": 0,
-    "yellow_card": 1,
+    "yellow_card": 2,
     "red_card_serious_foul_play": 0,
     "red_card_violent_conduct": 0,
     "second_yellow_count": 0,
@@ -55347,7 +55347,7 @@
     "tnm_shirt_number": 44,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234026-19c37e59-96cd-4aa9-8c3f-2e0e3c917835.jpg",
     "total_line_up": 1,
-    "total_subtitutes_on_bench": 4,
+    "total_subtitutes_on_bench": 5,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 1,
@@ -55410,7 +55410,7 @@
     "tnm_shirt_number": 46,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260817-234026-8d5b50dd-8baf-4638-9e68-54f5f245cdfe.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 5,
+    "total_subtitutes_on_bench": 6,
     "total_man_of_the_match": 0,
     "total_substitute_in": 3,
     "total_substitute_out": 0,
@@ -55472,14 +55472,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 54,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260831-224927-7bd7d9ba-0597-4f3a-b157-6fb2be342425.jpg",
-    "total_line_up": 5,
+    "total_line_up": 6,
     "total_subtitutes_on_bench": 0,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
     "total_assist": 0,
-    "total_time": 450,
-    "match_count": 5,
+    "total_time": 540,
+    "match_count": 6,
     "clean_sheet": 1,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -55599,7 +55599,7 @@
     "tnm_shirt_number": 77,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260823-232321-f97e66e3-b57e-410c-8453-e81e60b33166.jpg",
     "total_line_up": 3,
-    "total_subtitutes_on_bench": 0,
+    "total_subtitutes_on_bench": 1,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 3,
@@ -55661,14 +55661,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 79,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260823-232321-02c6a085-0732-4f1f-a3f5-a9cd5430e809.jpg",
-    "total_line_up": 4,
+    "total_line_up": 5,
     "total_subtitutes_on_bench": 1,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
     "total_substitute_out": 2,
     "total_assist": 1,
-    "total_time": 364,
-    "match_count": 5,
+    "total_time": 454,
+    "match_count": 6,
     "clean_sheet": 1,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -55788,7 +55788,7 @@
     "tnm_shirt_number": 88,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260903-232510-4f72272e-9cbc-4151-83c6-40a0a8f15cad.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 5,
+    "total_subtitutes_on_bench": 6,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
     "total_substitute_out": 0,
@@ -55850,23 +55850,23 @@
     "waiting_payment": false,
     "tnm_shirt_number": 95,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260823-232321-87dfad6c-9218-49cf-81c6-94243e1c3e8a.jpg",
-    "total_line_up": 1,
+    "total_line_up": 2,
     "total_subtitutes_on_bench": 4,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
-    "total_substitute_out": 1,
+    "total_substitute_out": 2,
     "total_assist": 0,
-    "total_time": 46,
-    "match_count": 1,
+    "total_time": 104,
+    "match_count": 2,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
-    "yellow_card_acc": 0,
+    "yellow_card_acc": 1,
     "red_card_serious_foul_play_acc": 0,
     "red_card_violent_conduct_acc": 0,
-    "yellow_card": 0,
+    "yellow_card": 1,
     "red_card_serious_foul_play": 0,
     "red_card_violent_conduct": 0,
     "second_yellow_count": 0,
@@ -55953,7 +55953,7 @@
  {
   "team": 7186,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7186&page=1",
-  "retrievedAt": "2026-11-10T21:57:09.091Z",
+  "retrievedAt": "2026-11-11T10:44:35.129Z",
   "players": [
    {
     "id": 803,
@@ -57976,7 +57976,7 @@
  {
   "team": 7185,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7185&page=1",
-  "retrievedAt": "2026-11-10T21:57:09.098Z",
+  "retrievedAt": "2026-11-11T10:44:35.297Z",
   "players": [
    {
     "id": 48680,
@@ -61385,7 +61385,7 @@
  {
   "team": 7184,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7184&page=1",
-  "retrievedAt": "2026-11-10T21:57:09.435Z",
+  "retrievedAt": "2026-11-11T10:44:35.446Z",
   "players": [
    {
     "id": 61397,
@@ -61415,14 +61415,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 1,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-1c5d64c3-aeea-40a7-8a4f-7d004e61c791.jpg",
-    "total_line_up": 4,
+    "total_line_up": 5,
     "total_subtitutes_on_bench": 2,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 1,
     "total_assist": 0,
-    "total_time": 345,
-    "match_count": 4,
+    "total_time": 435,
+    "match_count": 5,
     "clean_sheet": 2,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -61435,7 +61435,7 @@
     "red_card_serious_foul_play": 0,
     "red_card_violent_conduct": 0,
     "second_yellow_count": 0,
-    "goal_against": -5,
+    "goal_against": -7,
     "shirt_name": "CHANAMETH",
     "shirt_number": 1,
     "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-105610-e7b2797b-0de3-4b31-b679-fb66cc672716.png",
@@ -61479,13 +61479,13 @@
     "tnm_shirt_number": 3,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-e11b811a-fd10-407b-85cf-97724c2b8004.jpg",
     "total_line_up": 1,
-    "total_subtitutes_on_bench": 5,
+    "total_subtitutes_on_bench": 6,
     "total_man_of_the_match": 0,
-    "total_substitute_in": 3,
+    "total_substitute_in": 4,
     "total_substitute_out": 1,
     "total_assist": 0,
     "total_time": 115,
-    "match_count": 4,
+    "match_count": 5,
     "clean_sheet": 3,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -61541,14 +61541,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 5,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-0bb0dcb0-443c-41d6-8fb4-4c975ef96224.jpg",
-    "total_line_up": 2,
+    "total_line_up": 3,
     "total_subtitutes_on_bench": 4,
     "total_man_of_the_match": 0,
     "total_substitute_in": 2,
     "total_substitute_out": 2,
     "total_assist": 0,
-    "total_time": 188,
-    "match_count": 4,
+    "total_time": 278,
+    "match_count": 5,
     "clean_sheet": 2,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -61667,23 +61667,23 @@
     "waiting_payment": false,
     "tnm_shirt_number": 7,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-7bb2faf1-9bdd-4afa-89e4-47b53e9f6b49.jpg",
-    "total_line_up": 4,
+    "total_line_up": 5,
     "total_subtitutes_on_bench": 2,
     "total_man_of_the_match": 0,
     "total_substitute_in": 2,
     "total_substitute_out": 1,
     "total_assist": 1,
-    "total_time": 364,
-    "match_count": 6,
+    "total_time": 454,
+    "match_count": 7,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
-    "yellow_card_acc": 1,
+    "yellow_card_acc": 2,
     "red_card_serious_foul_play_acc": 0,
     "red_card_violent_conduct_acc": 0,
-    "yellow_card": 1,
+    "yellow_card": 2,
     "red_card_serious_foul_play": 0,
     "red_card_violent_conduct": 0,
     "second_yellow_count": 0,
@@ -61730,14 +61730,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 8,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-fed54dfa-97e2-45fd-9efc-9ba2308283f6.jpg",
-    "total_line_up": 5,
+    "total_line_up": 6,
     "total_subtitutes_on_bench": 0,
     "total_man_of_the_match": 1,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
     "total_assist": 0,
-    "total_time": 450,
-    "match_count": 5,
+    "total_time": 540,
+    "match_count": 6,
     "clean_sheet": 3,
     "goal_for": 1,
     "penalty_goal": 0,
@@ -61794,7 +61794,7 @@
     "tnm_shirt_number": 9,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-42e22bc2-1e09-4f30-9935-437ed9807ef9.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 6,
+    "total_subtitutes_on_bench": 7,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
@@ -61856,16 +61856,16 @@
     "waiting_payment": false,
     "tnm_shirt_number": 10,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-ccf356f7-8934-429a-ba10-a9678bb694ab.jpg",
-    "total_line_up": 6,
+    "total_line_up": 7,
     "total_subtitutes_on_bench": 0,
     "total_man_of_the_match": 1,
     "total_substitute_in": 0,
     "total_substitute_out": 1,
     "total_assist": 2,
-    "total_time": 540,
-    "match_count": 6,
+    "total_time": 630,
+    "match_count": 7,
     "clean_sheet": 0,
-    "goal_for": 2,
+    "goal_for": 3,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
@@ -61920,13 +61920,13 @@
     "tnm_shirt_number": 11,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-7cdba82b-9a4b-451a-b482-aa5104a31fec.jpg",
     "total_line_up": 5,
-    "total_subtitutes_on_bench": 0,
+    "total_subtitutes_on_bench": 1,
     "total_man_of_the_match": 0,
-    "total_substitute_in": 0,
-    "total_substitute_out": 3,
+    "total_substitute_in": 1,
+    "total_substitute_out": 4,
     "total_assist": 0,
-    "total_time": 393,
-    "match_count": 5,
+    "total_time": 413,
+    "match_count": 6,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -61982,16 +61982,16 @@
     "waiting_payment": false,
     "tnm_shirt_number": 13,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-141808c6-cbb3-4ac6-baad-dd4292941e8c.jpg",
-    "total_line_up": 5,
+    "total_line_up": 6,
     "total_subtitutes_on_bench": 1,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
     "total_substitute_out": 1,
     "total_assist": 0,
-    "total_time": 468,
-    "match_count": 6,
+    "total_time": 558,
+    "match_count": 7,
     "clean_sheet": 0,
-    "goal_for": 0,
+    "goal_for": 1,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
@@ -62045,14 +62045,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 14,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-8c8e9eee-8130-40b2-80f5-b1786f063d1e.jpg",
-    "total_line_up": 1,
+    "total_line_up": 2,
     "total_subtitutes_on_bench": 5,
     "total_man_of_the_match": 0,
     "total_substitute_in": 5,
-    "total_substitute_out": 1,
+    "total_substitute_out": 2,
     "total_assist": 0,
-    "total_time": 143,
-    "match_count": 6,
+    "total_time": 213,
+    "match_count": 7,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -62109,7 +62109,7 @@
     "tnm_shirt_number": 16,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-71492424-f326-4203-92b9-872693492c76.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 2,
+    "total_subtitutes_on_bench": 3,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
@@ -62172,7 +62172,7 @@
     "tnm_shirt_number": 17,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260915-144728-bc90a8f6-5546-49d6-8aaa-1b24c844388a.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 6,
+    "total_subtitutes_on_bench": 7,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
@@ -62235,13 +62235,13 @@
     "tnm_shirt_number": 18,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-fda1747f-697b-4491-873b-175caa4f0f56.jpg",
     "total_line_up": 1,
-    "total_subtitutes_on_bench": 4,
+    "total_subtitutes_on_bench": 5,
     "total_man_of_the_match": 0,
-    "total_substitute_in": 3,
+    "total_substitute_in": 4,
     "total_substitute_out": 1,
     "total_assist": 0,
     "total_time": 52,
-    "match_count": 4,
+    "match_count": 5,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -62297,16 +62297,16 @@
     "waiting_payment": false,
     "tnm_shirt_number": 20,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-cfb0a8dc-bda4-470d-bb51-75c59152d250.jpg",
-    "total_line_up": 3,
+    "total_line_up": 4,
     "total_subtitutes_on_bench": 2,
     "total_man_of_the_match": 0,
     "total_substitute_in": 2,
-    "total_substitute_out": 3,
+    "total_substitute_out": 4,
     "total_assist": 0,
-    "total_time": 309,
-    "match_count": 5,
+    "total_time": 379,
+    "match_count": 6,
     "clean_sheet": 0,
-    "goal_for": 0,
+    "goal_for": 1,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
@@ -62361,7 +62361,7 @@
     "tnm_shirt_number": 22,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-741d2b05-dcff-4bc8-9f27-d31b34e4822c.jpg",
     "total_line_up": 2,
-    "total_subtitutes_on_bench": 4,
+    "total_subtitutes_on_bench": 5,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
     "total_substitute_out": 0,
@@ -62423,23 +62423,23 @@
     "waiting_payment": false,
     "tnm_shirt_number": 23,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181418-41782bb6-31c3-472a-8a53-ce771cac9bfa.jpg",
-    "total_line_up": 6,
+    "total_line_up": 7,
     "total_subtitutes_on_bench": 0,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 0,
     "total_assist": 1,
-    "total_time": 540,
-    "match_count": 6,
+    "total_time": 630,
+    "match_count": 7,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
-    "yellow_card_acc": 2,
+    "yellow_card_acc": 3,
     "red_card_serious_foul_play_acc": 0,
     "red_card_violent_conduct_acc": 0,
-    "yellow_card": 2,
+    "yellow_card": 3,
     "red_card_serious_foul_play": 0,
     "red_card_violent_conduct": 0,
     "second_yellow_count": 0,
@@ -62486,14 +62486,14 @@
     "waiting_payment": false,
     "tnm_shirt_number": 24,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-159cd5ee-459a-4afd-8ad0-283a3213aad2.jpg",
-    "total_line_up": 3,
+    "total_line_up": 4,
     "total_subtitutes_on_bench": 3,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
-    "total_substitute_out": 3,
+    "total_substitute_out": 4,
     "total_assist": 1,
-    "total_time": 209,
-    "match_count": 4,
+    "total_time": 299,
+    "match_count": 5,
     "clean_sheet": 0,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -62676,7 +62676,7 @@
     "tnm_shirt_number": 28,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-64a9b65e-f880-4055-b646-ad86a9a389d9.jpg",
     "total_line_up": 5,
-    "total_subtitutes_on_bench": 1,
+    "total_subtitutes_on_bench": 2,
     "total_man_of_the_match": 0,
     "total_substitute_in": 0,
     "total_substitute_out": 4,
@@ -62865,7 +62865,7 @@
     "tnm_shirt_number": 38,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-d2e88123-7d50-4a5a-8894-db42d62c194a.jpg",
     "total_line_up": 0,
-    "total_subtitutes_on_bench": 6,
+    "total_subtitutes_on_bench": 7,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
     "total_substitute_out": 0,
@@ -62928,7 +62928,7 @@
     "tnm_shirt_number": 39,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-f4b74bd0-5b83-43cb-ad90-50d312f7c99c.jpg",
     "total_line_up": 1,
-    "total_subtitutes_on_bench": 4,
+    "total_subtitutes_on_bench": 5,
     "total_man_of_the_match": 0,
     "total_substitute_in": 1,
     "total_substitute_out": 1,
@@ -63054,13 +63054,13 @@
     "tnm_shirt_number": 66,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-8a367e34-a056-4de7-8013-170c9ad54582.jpg",
     "total_line_up": 2,
-    "total_subtitutes_on_bench": 4,
+    "total_subtitutes_on_bench": 5,
     "total_man_of_the_match": 0,
-    "total_substitute_in": 4,
+    "total_substitute_in": 5,
     "total_substitute_out": 1,
     "total_assist": 0,
-    "total_time": 341,
-    "match_count": 6,
+    "total_time": 361,
+    "match_count": 7,
     "clean_sheet": 3,
     "goal_for": 0,
     "penalty_goal": 0,
@@ -63116,23 +63116,23 @@
     "waiting_payment": false,
     "tnm_shirt_number": 98,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-181417-b9c2a248-3c2d-4bfa-899b-1b8c65b033eb.jpg",
-    "total_line_up": 6,
+    "total_line_up": 7,
     "total_subtitutes_on_bench": 0,
-    "total_man_of_the_match": 3,
+    "total_man_of_the_match": 4,
     "total_substitute_in": 0,
     "total_substitute_out": 2,
     "total_assist": 0,
-    "total_time": 533,
-    "match_count": 6,
+    "total_time": 623,
+    "match_count": 7,
     "clean_sheet": 0,
-    "goal_for": 6,
+    "goal_for": 7,
     "penalty_goal": 0,
     "penalty_goal_miss": 0,
     "own_goal": 0,
-    "yellow_card_acc": 2,
+    "yellow_card_acc": 3,
     "red_card_serious_foul_play_acc": 0,
     "red_card_violent_conduct_acc": 0,
-    "yellow_card": 2,
+    "yellow_card": 3,
     "red_card_serious_foul_play": 0,
     "red_card_violent_conduct": 0,
     "second_yellow_count": 0,
@@ -63156,7 +63156,7 @@
  {
   "team": 7183,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7183&page=1",
-  "retrievedAt": "2026-11-10T21:57:10.440Z",
+  "retrievedAt": "2026-11-11T10:44:36.979Z",
   "players": [
    {
     "id": 39948,
@@ -65557,7 +65557,7 @@
  {
   "team": 7182,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7182&page=1",
-  "retrievedAt": "2026-11-10T21:57:10.400Z",
+  "retrievedAt": "2026-11-11T10:44:36.828Z",
   "players": [
    {
     "id": 62165,
@@ -67265,7 +67265,7 @@
  {
   "team": 7181,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7181&page=1",
-  "retrievedAt": "2026-11-10T21:57:10.769Z",
+  "retrievedAt": "2026-11-11T10:44:37.224Z",
   "players": [
    {
     "id": 7815,
@@ -69036,7 +69036,7 @@
  {
   "team": 7180,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7180&page=1",
-  "retrievedAt": "2026-11-10T21:57:11.765Z",
+  "retrievedAt": "2026-11-11T10:44:38.567Z",
   "players": [
    {
     "id": 6031,
@@ -72130,7 +72130,7 @@
  {
   "team": 7179,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7179&page=1",
-  "retrievedAt": "2026-11-10T21:57:11.693Z",
+  "retrievedAt": "2026-11-11T10:44:38.452Z",
   "players": [
    {
     "id": 58487,
@@ -73964,7 +73964,7 @@
  {
   "team": 7178,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7178&page=1",
-  "retrievedAt": "2026-11-10T21:57:11.902Z",
+  "retrievedAt": "2026-11-11T10:44:38.627Z",
   "players": [
    {
     "id": 18363,
@@ -75861,7 +75861,7 @@
  {
   "team": 7177,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7177&page=1",
-  "retrievedAt": "2026-11-10T21:57:12.259Z",
+  "retrievedAt": "2026-11-11T10:44:39.109Z",
   "players": [
    {
     "id": 58596,
@@ -76076,8 +76076,8 @@
     "birth_date": "1991-09-18",
     "nationality_zone": null,
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 7,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-102617-dcf52309-ab02-4ede-b5a2-a498c2fb3b35.jpg",
     "total_line_up": 6,
@@ -77337,7 +77337,7 @@
     "nationality_zone": null,
     "age_zone": null,
     "banned": true,
-    "waiting_payment": false,
+    "waiting_payment": true,
     "tnm_shirt_number": 79,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-102617-627aaf7b-7321-4b54-bfea-96cc2a9a04d1.jpg",
     "total_line_up": 7,
@@ -77695,7 +77695,7 @@
  {
   "team": 7176,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7176&page=1",
-  "retrievedAt": "2026-11-10T21:57:12.929Z",
+  "retrievedAt": "2026-11-11T10:44:39.933Z",
   "players": [
    {
     "id": 4896,
@@ -79277,7 +79277,7 @@
  {
   "team": 7175,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7175&page=1",
-  "retrievedAt": "2026-11-10T21:57:13.188Z",
+  "retrievedAt": "2026-11-11T10:44:40.134Z",
   "players": [
    {
     "id": 3165,
@@ -80859,7 +80859,7 @@
  {
   "team": 7174,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7174&page=1",
-  "retrievedAt": "2026-11-10T21:57:13.720Z",
+  "retrievedAt": "2026-11-11T10:44:40.898Z",
   "players": [
    {
     "id": 39413,
@@ -82882,7 +82882,7 @@
  {
   "team": 7173,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7173&page=1",
-  "retrievedAt": "2026-11-10T21:57:13.802Z",
+  "retrievedAt": "2026-11-11T10:44:41.096Z",
   "players": [
    {
     "id": 26725,
@@ -84212,7 +84212,7 @@
  {
   "team": 7172,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7172&page=1",
-  "retrievedAt": "2026-11-10T21:57:14.450Z",
+  "retrievedAt": "2026-11-11T10:44:41.644Z",
   "players": [
    {
     "id": 2887,
@@ -85813,8 +85813,8 @@
     "birth_date": "2005-10-13",
     "nationality_zone": null,
     "age_zone": "U21",
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 67,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260908-122809-5d179723-6dcf-475b-b57c-504b9ef49e68.jpg",
     "total_line_up": 6,
@@ -86046,7 +86046,7 @@
  {
   "team": 7171,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7171&page=1",
-  "retrievedAt": "2026-11-10T21:57:14.690Z",
+  "retrievedAt": "2026-11-11T10:44:41.992Z",
   "players": [
    {
     "id": 47469,
@@ -88069,7 +88069,7 @@
  {
   "team": 7170,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7170&page=1",
-  "retrievedAt": "2026-11-10T21:57:15.377Z",
+  "retrievedAt": "2026-11-11T10:44:42.844Z",
   "players": [
    {
     "id": 2834,
@@ -89966,7 +89966,7 @@
  {
   "team": 7169,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7169&page=1",
-  "retrievedAt": "2026-11-10T21:57:15.206Z",
+  "retrievedAt": "2026-11-11T10:44:43.064Z",
   "players": [
    {
     "id": 14362,
@@ -91989,7 +91989,7 @@
  {
   "team": 7168,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7168&page=1",
-  "retrievedAt": "2026-11-10T21:57:16.197Z",
+  "retrievedAt": "2026-11-11T10:44:43.780Z",
   "players": [
    {
     "id": 30857,
@@ -94453,7 +94453,7 @@
  {
   "team": 7167,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7167&page=1",
-  "retrievedAt": "2026-11-10T21:57:16.226Z",
+  "retrievedAt": "2026-11-11T10:44:44.190Z",
   "players": [
    {
     "id": 23155,
@@ -96791,7 +96791,7 @@
  {
   "team": 7166,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7166&page=1",
-  "retrievedAt": "2026-11-10T21:57:16.787Z",
+  "retrievedAt": "2026-11-11T10:44:44.865Z",
   "players": [
    {
     "id": 25665,
@@ -99192,7 +99192,7 @@
  {
   "team": 7165,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7165&page=1",
-  "retrievedAt": "2026-11-10T21:57:16.974Z",
+  "retrievedAt": "2026-11-11T10:44:45.039Z",
   "players": [
    {
     "id": 29217,
@@ -101719,7 +101719,7 @@
  {
   "team": 7164,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7164&page=1",
-  "retrievedAt": "2026-11-10T21:57:17.604Z",
+  "retrievedAt": "2026-11-11T10:44:45.469Z",
   "players": [
    {
     "id": 56701,
@@ -103616,7 +103616,7 @@
  {
   "team": 7163,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7163&page=1",
-  "retrievedAt": "2026-11-10T21:57:17.922Z",
+  "retrievedAt": "2026-11-11T10:44:46.155Z",
   "players": [
    {
     "id": 25334,
@@ -106017,7 +106017,7 @@
  {
   "team": 7162,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7162&page=1",
-  "retrievedAt": "2026-11-10T21:57:18.458Z",
+  "retrievedAt": "2026-11-11T10:44:47.181Z",
   "players": [
    {
     "id": 27911,
@@ -109489,7 +109489,7 @@
  {
   "team": 7161,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7161&page=1",
-  "retrievedAt": "2026-11-10T21:57:18.275Z",
+  "retrievedAt": "2026-11-11T10:44:46.711Z",
   "players": [
    {
     "id": 24337,
@@ -111260,7 +111260,7 @@
  {
   "team": 7160,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7160&page=1",
-  "retrievedAt": "2026-11-10T21:57:19.180Z",
+  "retrievedAt": "2026-11-11T10:44:47.308Z",
   "players": [
    {
     "id": 19363,
@@ -113157,7 +113157,7 @@
  {
   "team": 7159,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7159&page=1",
-  "retrievedAt": "2026-11-10T21:57:19.308Z",
+  "retrievedAt": "2026-11-11T10:44:47.939Z",
   "players": [
    {
     "id": 39820,
@@ -115180,7 +115180,7 @@
  {
   "team": 7158,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7158&page=1",
-  "retrievedAt": "2026-11-10T21:57:19.833Z",
+  "retrievedAt": "2026-11-11T10:44:48.584Z",
   "players": [
    {
     "id": 20811,
@@ -117392,7 +117392,7 @@
  {
   "team": 7157,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7157&page=1",
-  "retrievedAt": "2026-11-10T21:57:20.622Z",
+  "retrievedAt": "2026-11-11T10:44:49.210Z",
   "players": [
    {
     "id": 55670,
@@ -119541,7 +119541,7 @@
  {
   "team": 7156,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7156&page=1",
-  "retrievedAt": "2026-11-10T21:57:21.018Z",
+  "retrievedAt": "2026-11-11T10:44:50.082Z",
   "players": [
    {
     "id": 45205,
@@ -122257,7 +122257,7 @@
  {
   "team": 7155,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7155&page=1",
-  "retrievedAt": "2026-11-10T21:57:20.951Z",
+  "retrievedAt": "2026-11-11T10:44:50.471Z",
   "players": [
    {
     "id": 3479,
@@ -124154,7 +124154,7 @@
  {
   "team": 7154,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7154&page=1",
-  "retrievedAt": "2026-11-10T21:57:21.247Z",
+  "retrievedAt": "2026-11-11T10:44:50.332Z",
   "players": [
    {
     "id": 32017,
@@ -126240,7 +126240,7 @@
  {
   "team": 7153,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7153&page=1",
-  "retrievedAt": "2026-11-10T21:57:22.192Z",
+  "retrievedAt": "2026-11-11T10:44:51.349Z",
   "players": [
    {
     "id": 38923,
@@ -128893,7 +128893,7 @@
  {
   "team": 7152,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7152&page=1",
-  "retrievedAt": "2026-11-10T21:57:22.481Z",
+  "retrievedAt": "2026-11-11T10:44:52.191Z",
   "players": [
    {
     "id": 33294,
@@ -130916,7 +130916,7 @@
  {
   "team": 7151,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7151&page=1",
-  "retrievedAt": "2026-11-10T21:57:22.925Z",
+  "retrievedAt": "2026-11-11T10:44:52.382Z",
   "players": [
    {
     "id": 31601,
@@ -133254,7 +133254,7 @@
  {
   "team": 7150,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7150&page=1",
-  "retrievedAt": "2026-11-10T21:57:23.227Z",
+  "retrievedAt": "2026-11-11T10:44:52.659Z",
   "players": [
    {
     "id": 54283,
@@ -134899,7 +134899,7 @@
  {
   "team": 7149,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7149&page=1",
-  "retrievedAt": "2026-11-10T21:57:24.292Z",
+  "retrievedAt": "2026-11-11T10:44:54.179Z",
   "players": [
    {
     "id": 4159,
@@ -137111,7 +137111,7 @@
  {
   "team": 7148,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7148&page=1",
-  "retrievedAt": "2026-11-10T21:57:24.526Z",
+  "retrievedAt": "2026-11-11T10:44:54.298Z",
   "players": [
    {
     "id": 38584,
@@ -139134,7 +139134,7 @@
  {
   "team": 7147,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7147&page=1",
-  "retrievedAt": "2026-11-10T21:57:24.363Z",
+  "retrievedAt": "2026-11-11T10:44:54.369Z",
   "players": [
    {
     "id": 48426,
@@ -140905,7 +140905,7 @@
  {
   "team": 7146,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=228&tournament_team=7146&page=1",
-  "retrievedAt": "2026-11-10T21:57:24.885Z",
+  "retrievedAt": "2026-11-11T10:44:54.601Z",
   "players": [
    {
     "id": 21910,
