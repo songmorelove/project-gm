@@ -60,7 +60,7 @@ function briefData(opponent:string,mainClub:string,season:string,today:string){
   /** Finished matches the goal boxes cover (this season; league only for a league fixture). */ played:finished.length,
   scored:goalSide(goals,true),conceded:goalSide(goals,false),officialFor,officialAgainst,
   periods:patterns.eventMatches?patterns.periods:null,eventMatches:patterns.eventMatches,
-  xi:xi?{...xi,formation:plan?.formation??null,lines:xiLines(xi.starters,plan?.lines??null)}:null,
+  xi:xi?{...xi,formation:plan?.formation??null,drawn:plan?.drawn??null,lines:xiLines(xi.starters,plan?.lines??null)}:null,
   subs:subsSummary(substitutionHabits(opponent,reports,season)),
   players:players?keyPlayerRows(withScope(players,scope==='league'?'competition':'all'),4):null,
   cards:cardWatch(opponent,fixture,season),
@@ -170,11 +170,11 @@ export function MatchBriefCard({b}:{b:Brief}){
    </div>
    <div className="mb-two mb-two-b">
     <section className="mb-box mb-xi">
-     <header className="mb-box-h"><span className="mb-box-t">{tr('Last starting XI')}</span>{b.xi?.formation&&<span className="mb-box-n">{b.xi.formation}</span>}</header>
+     <header className="mb-box-h"><span className="mb-box-t">{tr('Last starting XI')}</span>{b.xi?.formation&&<span className="mb-box-n">{b.xi.drawn??b.xi.formation}</span>}</header>
      {b.xi?<>
       <div className="mb-xi-match">{day(b.xi.date)} · {b.xi.home?tr('Home'):tr('Away')} {tr('vs')} {teamTr(b.xi.opponent)} <b>{b.xi.scored}–{b.xi.conceded}</b></div>
-      <ul className="mb-xi-lines">{b.xi.lines.map((l,i)=><li key={i}>{l.label?<span className="mb-pos">{l.label}</span>:<span className="mb-pos" data-empty aria-hidden/>}<span className="mb-names">{l.players.map(p=><span key={p.number}>{who(p)}{p.captain&&<i title={tr('Captain')}>C</i>}</span>)}</span></li>)}</ul>
-      <div className="mb-note">{b.xi.formation?tr('Rows as drawn on the highlight’s line-up graphic'):tr('Rows by sheet position, not where they stood')}</div>
+      <ul className="mb-xi-lines">{b.xi.lines.map((l,i)=><li key={i}>{l.label?<span className="mb-pos">{l.label}</span>:<span className="mb-pos" data-empty aria-hidden/>}<span className="mb-names">{l.players.map(p=><span key={p.number} data-sheet={p.fromSheet||undefined}>{who(p)}{p.captain&&<i title={tr('Captain')}>C</i>}</span>)}</span></li>)}</ul>
+      <div className="mb-note">{b.xi.formation?tr('Rows as drawn on the highlight’s line-up graphic'):tr('Rows by sheet position, not where they stood')}{b.xi.drawn&&b.xi.formation?' · '+tr('labelled {label}',{label:b.xi.formation}):''}{b.xi.lines.some(l=>l.players.some(p=>p.fromSheet))?' · '+tr('dashed: from the official list (wrong number on the graphic)'):''}</div>
      </>:<div className="mb-none">—</div>}
     </section>
     <section className="mb-box mb-players">

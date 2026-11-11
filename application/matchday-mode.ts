@@ -4,6 +4,7 @@
  * coaches. These are the pure parts; every figure comes from the official data the rest of the site reads.
  */
 import type {MatchReport} from './match-report';
+import {placeStarters} from './formation-slots';
 
 export type FixtureLike={date:string|null;home:string;away:string;homeScore:number|null;awayScore:number|null;eventStatus?:string;kickoffAsDisplayed?:string;tournament?:number};
 
@@ -54,14 +55,14 @@ export function lastXI(team:string,reports:readonly MatchReport[],season:string,
 
 /**
  * The XI in rows, goalkeeper first. With the formation read from the match video the rows are its lines (shirt
- * numbers, own left to right); a starter the drawing leaves out is added to an extra row so nobody is lost. Without
- * a formation, rows follow the official sheet's positions (GK, DF, MF, FW).
+ * numbers, own left to right), each slot in its place: a slot the graphic fills wrongly takes an official starter it
+ * leaves out (marked fromSheet, application/formations.ts placeStarters), and anyone still left over goes in an extra
+ * row so nobody is lost. Without a formation, rows follow the official sheet's positions (GK, DF, MF, FW).
  */
-export function xiRows(starters:readonly Starter[],lines?:readonly (number|null)[][]|null):Starter[][]{
+export function xiRows(starters:readonly Starter[],lines?:readonly (number|null)[][]|null):(Starter&{fromSheet?:true})[][]{
  if(lines&&lines.length){
-  const used=new Set<number>();
-  const rows=lines.map(line=>line.map(n=>{const p=n===null?undefined:starters.find(s=>s.number===n&&!used.has(s.number));if(p)used.add(p.number);return p}).filter((p):p is Starter=>!!p));
-  const rest=starters.filter(s=>!used.has(s.number));
+  const {lines:placed,rest}=placeStarters(lines,starters);
+  const rows=placed.map(line=>line.flatMap(slot=>slot?[slot.fromSheet?{...slot.player,fromSheet:true as const}:slot.player]:[]));
   return [...rows.filter(r=>r.length),...(rest.length?[rest]:[])];
  }
  const by=new Map<string,Starter[]>();

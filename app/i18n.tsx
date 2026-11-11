@@ -62,10 +62,16 @@ export const personFull=(name:string)=>cleanName(casePerson(name));
 /** The name a player is called by: first name (Thai usage); a short particle keeps the next word ("De Araujo", not "De"). */
 export const callName=(full:string)=>{const w=full.trim().split(/\s+/);return w.length>1&&w[0].length<=3&&!/^[\u0E00-\u0E7F]/.test(w[0])?`${w[0]} ${w[1]}`:w[0]??''};
 /** QC 4 Nov: a few official names arrive broken (a dotted circle and a control character, or a stray Thai tone mark in
- *  front); those characters are dropped, and a name with nothing left reads "—" (unknown). */
-export const cleanName=(s:string)=>s.replace(/[\u0000-\u001F\u007F-\u009F\u25CC]/g,'').replace(/^[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\s]+/,'').trim()||'—';
+ *  front); those characters are dropped, and a name with nothing left reads "—" (unknown). 11 Nov 2026 (testers: "some
+ *  names have odd vowels"): the same for a stray mark at the start of any word, a mark typed twice ("ชืื่น"), and a
+ *  second vowel stacked on one letter ("เชื้ิอ" — Thai writing never puts two vowels above one letter; the first is
+ *  kept); repeated spaces read as one. */
+const MARK='\u0E31\u0E34-\u0E3A\u0E47-\u0E4E',ABOVE='\u0E31\u0E34-\u0E37\u0E47';
+const LEADING_MARKS=new RegExp(`(^|\\s)[${MARK}]+`,'g'),DOUBLED=new RegExp(`([${MARK}])\\1+`,'g'),STACKED=new RegExp(`([${ABOVE}])([\u0E48-\u0E4C]*)[${ABOVE}]+`,'g');
+export const cleanName=(s:string)=>s.replace(/[\u0000-\u001F\u007F-\u009F\u25CC]/g,'').replace(/\s+/g,' ').trim()
+ .replace(LEADING_MARKS,'$1').replace(DOUBLED,'$1').replace(STACKED,'$1$2').trim()||'—';
 export const personTr=(name:string,nameTh?:string|null)=>cleanName(current==='th'&&thai(nameTh)?nameTh!:personCase(name));
-const fallback:I18n={locale:'en',setLocale:()=>{},t:fill,teamName:n=>clubCase(n),personName:n=>personCase(n)};
+const fallback:I18n={locale:'en',setLocale:()=>{},t:fill,teamName:n=>clubCase(n),personName:n=>cleanName(personCase(n))};
 const Context=createContext<I18n>(fallback);
 
 // The chosen language survives client navigations: a page opened from the menu starts in it instead of rendering
@@ -84,7 +90,8 @@ export function LocaleProvider({children}:{children:ReactNode}){
   locale,setLocale,
   t:(text,vars)=>fill(locale==='th'?th[text]??text:text,vars),
   teamName:name=>locale==='th'?teamThai(name)??clubCase(name):clubCase(name),
-  personName:(name,nameTh)=>locale==='th'&&thai(nameTh)?nameTh!:personCase(name),
+  // Cleaned like personTr, so a name reads the same on every page (11 Nov 2026: match day showed "◌ิ").
+  personName:(name,nameTh)=>cleanName(locale==='th'&&thai(nameTh)?nameTh!:personCase(name)),
  }),[locale,setLocale]);
  current=locale;setDisplayLocale(locale);
  return <Context.Provider value={value}><Fragment key={locale}>{children}</Fragment></Context.Provider>;

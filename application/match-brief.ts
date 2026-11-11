@@ -5,6 +5,7 @@
  * Nothing is estimated: what the data does not say stays null and is shown as "—".
  */
 import type {PublicMatch} from './public-dataset';
+import {placeStarters} from './formation-slots';
 
 const up=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
 const same=(a:string,b:string)=>up(a)===up(b);
@@ -86,7 +87,7 @@ export function peakPeriods(periods:readonly {label:string;scored:number;concede
 
 type LineupRow={number:number;name:string;nameTh?:string|null;position:string|null;starter:boolean;captain?:boolean};
 export type ReportLike={date:string;home:string;away:string;homeScore:number;awayScore:number;tournament?:number;season?:string;lineups:Record<'home'|'away',readonly LineupRow[]>};
-export type XIPlayer={number:number;name:string;nameTh:string|null;position:string|null;captain:boolean};
+export type XIPlayer={number:number;name:string;nameTh:string|null;position:string|null;captain:boolean;/** Placed from the official sheet in a slot the graphic filled wrongly. */fromSheet?:true};
 export type XILine={label:string|null;players:XIPlayer[]};
 export type BriefXI={date:string;opponent:string;home:boolean;scored:number;conceded:number;tournament:number|null;starters:XIPlayer[];report:ReportLike};
 const POS=['GK','DF','MF','FW'];
@@ -101,14 +102,14 @@ export function lastStartingXI(reports:readonly ReportLike[],club:string,season?
 }
 /**
  * The XI in rows. With the match's line-up graphic (`plan`: lines from the goalkeeper outward, left → right as drawn)
- * the rows follow it; otherwise the rows are the official sheet's positions (GK, DF, MF, FW), ordered by shirt number —
- * not where they stood. Starters the graphic does not place come last, unlabelled.
+ * the rows follow it, each slot in its place: a slot the graphic fills wrongly takes an official starter it leaves out
+ * (marked fromSheet, application/formations.ts placeStarters); anyone still left over comes last, unlabelled. Otherwise
+ * the rows are the official sheet's positions (GK, DF, MF, FW), ordered by shirt number — not where they stood.
  */
 export function xiLines(starters:readonly XIPlayer[],plan?:readonly (readonly (number|null)[])[]|null):XILine[]{
  if(plan&&plan.length){
-  const placed=new Set<number>();
-  const lines=plan.map(line=>({label:null,players:line.map(n=>starters.find(p=>p.number===n)).filter((p):p is XIPlayer=>{if(!p||placed.has(p.number))return false;placed.add(p.number);return true})}));
-  const rest=starters.filter(p=>!placed.has(p.number));
+  const {lines:placed,rest}=placeStarters(plan,starters);
+  const lines=placed.map(line=>({label:null as string|null,players:line.flatMap(slot=>slot?[slot.fromSheet?{...slot.player,fromSheet:true as const}:slot.player]:[])}));
   // The goalkeeper's row keeps its label; the outfield rows follow the graphic and are not named.
   const named=lines.filter(l=>l.players.length).map(l=>l.players.length===1&&l.players[0].position==='GK'?{...l,label:'GK'}:l);
   return [...named,...(rest.length?[{label:null,players:rest}]:[])];

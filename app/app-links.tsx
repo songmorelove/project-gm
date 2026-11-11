@@ -5,7 +5,7 @@
  * can be shared; the shell turns ordinary clicks into in-app navigations. When the target cannot be found in the
  * loaded data (a name not in the squad, a match not in this season) the text stays plain — never a broken link.
  */
-import {useMemo,type ReactNode} from 'react';
+import {Fragment,useMemo,type ReactNode} from 'react';
 import {usePublicFootballContext} from './public-football-context';
 import {withSeason,teamTarget,playerTarget,matchTarget,competitionTarget,coachTarget,squadRowFor} from '@/application/app-links';
 import {coachDisplay} from '@/application/coaches';
@@ -31,12 +31,21 @@ export function knownClub(name:string,season?:string|null){
  return linkableSeason(season)&&publicClubs.some(c=>upper(c.name)===upper(name)&&Boolean(c.seasons?.[season]));
 }
 
+/** A club name that breaks only between words, its last two words kept together (11 Nov 2026, testers on phones:
+ *  "เอฟซี" split as "เอฟ / ซี" — Thai line breaking cuts inside a word — or sat alone on a line). */
+export function clubWords(text:string):ReactNode{
+ const w=text.split(' ').filter(Boolean);
+ if(w.length<2)return <span className="gm-words">{text}</span>;
+ return <>{w.slice(0,-2).map((x,i)=><Fragment key={i}><span className="gm-words">{x}</span>{' '}</Fragment>)}<span className="gm-words">{w.slice(-2).join(' ')}</span></>;
+}
+
 export function TeamLink({name,season,className,title,tabIndex,ariaHidden,children}:{name:string;season?:string|null;className?:string;title?:string;
  /** A crest next to a linked name: clickable, but skipped by Tab and screen readers (the name is the link). */
  tabIndex?:number;ariaHidden?:boolean;children?:ReactNode}){
  const href=useLinkHref(teamTarget(name),season);
- if(!knownClub(name,season))return <span className={className}>{children??teamTr(name)}</span>;
- return <a className={cx('gm-link','gm-team-link',className)} href={href} title={title} tabIndex={tabIndex} aria-hidden={ariaHidden||undefined}>{children??teamTr(name)}</a>;
+ const label=typeof children==='string'?clubWords(children):children??clubWords(teamTr(name));
+ if(!knownClub(name,season))return <span className={className}>{label}</span>;
+ return <a className={cx('gm-link','gm-team-link',className)} href={href} title={title} tabIndex={tabIndex} aria-hidden={ariaHidden||undefined}>{label}</a>;
 }
 
 // Squads of the loaded season, by club (rebuilt when the season's data changes).

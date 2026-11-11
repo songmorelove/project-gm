@@ -57,21 +57,35 @@ const sameMatch=(a:MatchReport,b:MatchReport)=>a.date===b.date&&a.home===b.home&
 // No link → the printed name stays as it is.
 export type SquadEntry={providerPersonId:number|null;team:string|null;shirtNumber:number|null;name:string;nameTh:string|null;shirtName?:string|null};
 const words=(n:string)=>new Set(n.toUpperCase().split(/[^A-Z]+/).filter(w=>w.length>2));
+/** A printed name with no Latin word (11 Nov 2026: 22 players, e.g. Yala City's goalkeeper printed as "◌ิ" — the same
+ *  stray mark starts his registered name — or a name printed in Thai): same club and shirt number, and either a Thai
+ *  word in common with the registration, or — when nothing readable was printed — the one registered player with that
+ *  number. */
+function unreadable(p:{number:number;name:string},squad:readonly SquadEntry[]):SquadEntry|undefined{
+ const same=squad.filter(s=>s.shirtNumber===p.number);
+ const raw=p.name.replace(/[\u0000-\u001F\u007F-\u009F\u25CC]/g,'').trim();
+ if(/[\u0E01-\u0E2E]/.test(raw)){const mine=raw.split(/\s+/);return same.find(s=>{const known=new Set([...(s.nameTh??'').split(/\s+/),...s.name.split(/\s+/)]);return mine.some(w=>known.has(w));});}
+ if(/[A-Za-z]/.test(raw))return undefined;
+ return new Set(same.map(s=>s.providerPersonId??s.name)).size===1?same[0]:undefined;
+}
 function linker(squads:readonly SquadEntry[]){
  const byTeam=new Map<string,SquadEntry[]>();
  for(const p of squads){if(!p.team)continue;const key=p.team.toUpperCase();byTeam.set(key,[...(byTeam.get(key)??[]),p]);}
  return (report:MatchReport):MatchReport=>{
   const side=(team:string,list:MatchReport['lineups']['home'])=>list.map(p=>{
-   const printed=words(p.name);
-   const hit=(byTeam.get(team.toUpperCase())??[]).find(s=>s.shirtNumber===p.number&&[...words(s.name),...words(s.shirtName??'')].some(w=>printed.has(w)));
+   const printed=words(p.name),squad=byTeam.get(team.toUpperCase())??[];
+   const hit=squad.find(s=>s.shirtNumber===p.number&&[...words(s.name),...words(s.shirtName??'')].some(w=>printed.has(w)))
+    ??(printed.size?undefined:unreadable(p,squad));
    return hit?{...p,name:hit.name,nameTh:hit.nameTh,...(hit.providerPersonId!==null?{providerPersonId:hit.providerPersonId}:{})}:p;
   });
   return {...report,lineups:{home:side(report.home,report.lineups.home),away:side(report.away,report.lineups.away)}};
  };
 }
-/** Reviewed reports plus the official line-up files of a season (one record per match). */
+/** Reviewed reports plus the official line-up files of a season (one record per match). The reviewed reports' names are
+ *  linked the same way (11 Nov 2026, testers: one player showed as "Suwit" in early-season matches and "สุวิทย์" in
+ *  later ones — the reviewed September reports kept the printed capitals and no Thai name). */
 export function buildArchive(lineupFiles:readonly Record<string,unknown>[],squads:readonly SquadEntry[]):MatchReport[]{
- const link=linker(squads),out=[...publishedReports];
+ const link=linker(squads),out=publishedReports.map(link);
  // Regional leagues (Thai League 3) reuse match numbers across groups: those matches keep their
  // official match id (the file key) so each one stays a separate, correctly linked report.
  const numberKey=(r:MatchReport)=>`${r.season}|${r.tournament}|${r.sourceMatchNumber}`;

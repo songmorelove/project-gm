@@ -55,14 +55,16 @@ function Countdown({kickoff,date}:{kickoff:number|null;date:string|null}){
  </p>;
 }
 
-type XIData={x:LastXI;formation:string|null;rows:LastXI['starters'][]}|null;
+type XIData={x:LastXI;formation:string|null;drawn:string|null;rows:(LastXI['starters'][number]&{fromSheet?:true})[][]}|null;
 /** One team's last starting XI in rows, the front line on top (attack is up), with the match it was from. */
 function XI({title,data}:{title:string;data:XIData}){
  const {t,teamName,personName,locale}=useI18n();
  const v=data;
- return <div className="mdm-xi-team"><h3>{title}{v?.formation&&<b className="mdm-shape">{v.formation}</b>}</h3>
+ return <div className="mdm-xi-team"><h3>{title}{v?.formation&&<b className="mdm-shape">{v.drawn??v.formation}</b>}</h3>
   {v?<><p className="mdm-sub">{t('{date} vs {team}',{date:new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(v.x.date+'T12:00:00Z')),team:teamName(v.x.opponent)})} · {v.x.side==='home'?`${v.x.homeScore}–${v.x.awayScore}`:`${v.x.awayScore}–${v.x.homeScore}`}{!v.formation&&` · ${t('formation not read')}`}</p>
-   <ol className="mdm-rows">{[...v.rows].reverse().map((row,i)=><li key={i}>{row.map(p=><span key={p.number} className="mdm-player"><b>{p.number}</b>{callName(personName(p.name,p.nameTh))}{p.captain&&<i title={t('Captain')}>C</i>}</span>)}</li>)}</ol></>
+   <ol className="mdm-rows">{[...v.rows].reverse().map((row,i)=><li key={i}>{row.map(p=><span key={p.number} className="mdm-player" data-sheet={p.fromSheet||undefined} title={p.fromSheet?t('Placed from the official starting list'):undefined}><b>{p.number}</b>{callName(personName(p.name,p.nameTh))}{p.captain&&<i title={t('Captain')}>C</i>}</span>)}</li>)}</ol>
+   {v.drawn&&v.formation&&<p className="mdm-sub mdm-xi-note">{t('The graphic labels it {label} but draws the players as {drawn}.',{label:v.formation,drawn:v.drawn})}</p>}
+   {v.rows.some(r=>r.some(p=>p.fromSheet))&&<p className="mdm-sub mdm-xi-note">{t('Dashed: the graphic showed a wrong number in that place; the player is taken from the official starting list.')}</p>}</>
   :<p className="mdm-sub">—</p>}
  </div>;
 }
@@ -83,7 +85,7 @@ function MatchdayMode(){
   if(!next||!club||!opponent)return null;
   const comp=competitionById(next.tournament)??leagueOf(club);
   const discipline=comp?clubDiscipline(club,comp,competitionKind(comp),archivedMatchReports,season):null;
-  const xi=(team:string)=>{const x=lastXI(team,archivedMatchReports,season,next.date!);const f=x?formationFor({tournament:x.tournament,date:x.date,home:x.home,away:x.away},team):null;return x?{x,formation:f?.formation??null,rows:xiRows(x.starters,f?.lines)}:null};
+  const xi=(team:string)=>{const x=lastXI(team,archivedMatchReports,season,next.date!);const f=x?formationFor({tournament:x.tournament,date:x.date,home:x.home,away:x.away},team):null;return x?{x,formation:f?.formation??null,drawn:f?.drawn??null,rows:xiRows(x.starters,f?.lines)}:null};
   const patterns=opponentPatterns(opponent,archivedMatchReports,season);
   const sp=setPieceReport({club:opponent,finished:allMatches(),goals:goalVideosFor(opponent),reports:archivedMatchReports,season});
   return {comp,discipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:averageMinute(patterns.firstSubMinutes),
