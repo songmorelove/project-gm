@@ -4,7 +4,10 @@ import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 
 // Matchday mode (5 Nov 2026): the next match, its kick-off countdown in Thailand time, and both teams' last XI.
-const code=ts.transpileModule(readFileSync(new URL('../application/matchday-mode.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+// The module's one import (application/formation-slots.ts, no imports of its own) is handed in as a data URL.
+const esm=path=>ts.transpileModule(readFileSync(new URL(path,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const slotsUrl='data:text/javascript;base64,'+Buffer.from(esm('../application/formation-slots.ts')).toString('base64');
+const code=esm('../application/matchday-mode.ts').replace(/(['"])\.\/formation-slots\1/,JSON.stringify(slotsUrl));
 const M=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 test('next match: from today on, not played or cancelled, earliest first (then kick-off time)', ()=>{
@@ -45,7 +48,24 @@ test('last XI: the most recent official starting list before the match, ordered 
 
 test('XI rows follow the formation read from the video; nobody is dropped', ()=>{
  const s=M.lastXI('A FC',[report('2026-10-20','A FC','B FC','home',xi())],'2026/27','2026-11-01').starters;
+ // A slot the graphic filled wrongly keeps its place and takes the starter the drawing left out (11 Nov 2026: a 4-3-3
+ // showed as 3-3-3-1-1 when those were stacked in an extra row).
  const rows=M.xiRows(s,[[1],[5,4,3,2],[8,6,10],[11,9,null]]);
- assert.deepEqual(rows.map(r=>r.map(p=>p.number)),[[1],[5,4,3,2],[8,6,10],[11,9],[7]]);
+ assert.deepEqual(rows.map(r=>r.map(p=>p.number)),[[1],[5,4,3,2],[8,6,10],[11,9,7]]);
+ assert.deepEqual(rows.flat().filter(p=>p.fromSheet).map(p=>p.number),[7]);
  assert.deepEqual(M.xiRows(s,null).map(r=>r.length),[1,4,3,3]);
+});
+
+test('wrong slots are filled by sheet position first; a goalkeeper slot only by a goalkeeper', ()=>{
+ const s=M.lastXI('A FC',[report('2026-10-20','A FC','B FC','home',xi())],'2026/27','2026-11-01').starters;
+ const pos=Object.fromEntries(s.map(p=>[p.number,p.position]));
+ // Two wrong slots in different lines: the left-out defender goes to the back line, the forward up front.
+ const left=s.filter(p=>p.position==='DF')[0].number,fw=s.filter(p=>p.position==='FW')[0].number;
+ const plan=[[1],[null,...s.filter(p=>p.position==='DF').slice(1).map(p=>p.number)],s.filter(p=>p.position==='MF').map(p=>p.number),[...s.filter(p=>p.position==='FW').slice(1).map(p=>p.number),null]];
+ const rows=M.xiRows(s,plan);
+ assert.deepEqual(rows.map(r=>r.length),[1,4,3,3]);
+ assert.equal(rows[1][0].number,left);assert.equal(rows[3][2].number,fw);assert.equal(pos[rows[3][2].number],'FW');
+ // The graphic's goalkeeper is not in the XI and no listed goalkeeper is left: the slot stays empty, nobody is lost.
+ const noKeeper=M.xiRows(s.filter(p=>p.position!=='GK'),[[null],s.filter(p=>p.position==='DF').map(p=>p.number),[...s.filter(p=>p.position==='MF').map(p=>p.number)],s.filter(p=>p.position==='FW').map(p=>p.number)]);
+ assert.deepEqual(noKeeper.map(r=>r.length),[4,3,3]);
 });

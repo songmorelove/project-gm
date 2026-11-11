@@ -24,7 +24,7 @@ const footballStore=load('application/football-store.ts',name=>name.endsWith('pu
 const teamPlayers=load('application/team-players.ts',name=>name.endsWith('video-assists')?{videoAssists:()=>({complete:false})}:name.endsWith('football-store')?footballStore:name.endsWith('public-dataset')?publicDataset:name.endsWith('team-player-observation.mjs')?observations:{default:json(name.replace('../',''))});
 // This suite replays the 25 Sep fixture snapshot, so only the reviewed archive applies.
 const matchReports=load('application/match-report.ts',name=>name.endsWith('-lineups.json')?{default:{}}:({default:json(name.replace('../',''))}));
-const formations=load('application/formations.ts',name=>({default:json(name.replace('../',''))}));
+const formations=load('application/formations.ts',name=>name.endsWith('formation-slots')?load('application/formation-slots.ts',()=>{throw Error(name);}):({default:json(name.replace('../',''))}));
 const games=createFixtureCatalog(json('data-staging/thai-league-2/2026-27/matches-normalized.json').matches,matchReports.archivedMatchReports);
 const snapshot=json('data-staging/thai-league-2/2026-27/official-snapshot.json');
 const mainClub='Police Tero FC',asOf='2026-10-07';

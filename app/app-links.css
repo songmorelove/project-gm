@@ -39,3 +39,6 @@
 .gm-pcard-club{color:var(--gm-muted,#5A6B80)}
 .gm-product-shell a.gm-pcard-open,.gm-pcard-open{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:8px;background:var(--gm-accent,#B5122F);color:#fff!important;text-decoration:none;font-weight:700}
 .gm-pcard-open:hover{filter:brightness(1.08)}
+
+/* Club names break only between words (clubWords). */
+.gm-words{white-space:nowrap}

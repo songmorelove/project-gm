@@ -5,7 +5,10 @@ import ts from 'typescript';
 
 // Match brief (owner, 4–5 Nov 2026): the pure pieces of the one-page brief, checked on the published official data for
 // Police Tero's next league match (away at Uttaradit FC, 7 Nov 2026).
-const code=ts.transpileModule(readFileSync(new URL('../application/match-brief.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+// The module's one import (application/formation-slots.ts, no imports of its own) is handed in as a data URL.
+const esm=path=>ts.transpileModule(readFileSync(new URL(path,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const slotsUrl='data:text/javascript;base64,'+Buffer.from(esm('../application/formation-slots.ts')).toString('base64');
+const code=esm('../application/match-brief.ts').replace(/(['"])\.\/formation-slots\1/,JSON.stringify(slotsUrl));
 const B=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const t2=json('../data/public/thaileague-226.json');
@@ -85,9 +88,12 @@ test('last starting XI from the latest official team sheet, in sheet-position ro
  assert.equal(lines[0].label,'GK');
  assert.equal(lines.reduce((n,l)=>n+l.players.length,0),11);
  for(const l of lines)assert.deepEqual(l.players.map(p=>p.number),[...l.players.map(p=>p.number)].sort((a,b)=>a-b));
- // With a graphic, the rows follow it; a starter it does not place comes last; a wrong slot (null) is skipped.
- const s=[1,2,3,4].map(n=>({number:n,name:'P'+n,nameTh:null,position:n===1?'GK':'DF',captain:false}));
- assert.deepEqual(B.xiLines(s,[[1],[3,null,2]]).map(l=>l.players.map(p=>p.number)),[[1],[3,2],[4]]);
+ // With a graphic, the rows follow it; a wrong slot (null) keeps its place and takes the starter the graphic left out
+ // (marked fromSheet); anyone still left over comes last.
+ const s=[1,2,3,4,5].map(n=>({number:n,name:'P'+n,nameTh:null,position:n===1?'GK':'DF',captain:false}));
+ const drawn=B.xiLines(s,[[1],[3,null,2]]);
+ assert.deepEqual(drawn.map(l=>l.players.map(p=>p.number)),[[1],[3,4,2],[5]]);
+ assert.deepEqual(drawn.flatMap(l=>l.players).filter(p=>p.fromSheet).map(p=>p.number),[4]);
  assert.equal(B.lastStartingXI(reports,'No Such Club'),null);
 });
 

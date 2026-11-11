@@ -29,22 +29,4 @@ export function formationFor(match:{tournament?:number;date:string|null;home:str
  return f&&m?{...f,video:m.video}:null;
 }
 
-/** Listed-position group of a slot in the drawn line-up (the official sheet only says GK/DF/MF/FW). */
-export type SlotRole={group:'GK'|'DF'|'MF'|'FW';role:string};
-/** Plain role of a slot from where the graphic draws it: back line, middle lines, front line; left/right only at the
- *  ends of a line wide enough to have flanks. Nothing beyond what the drawing shows. */
-export function slotRole(lines:readonly unknown[][],line:number,index:number):SlotRole{
- if(line===0)return {group:'GK',role:'Goalkeeper'};
- const n=lines[line].length,last=lines.length-1;
- const end=index===0?'left':index===n-1?'right':null;
- if(line===1){
-  if(n>=4&&end)return {group:'DF',role:n>=5?(end==='left'?'Left wing-back':'Right wing-back'):(end==='left'?'Left back':'Right back')};
-  return {group:'DF',role:'Centre-back'};
- }
- if(line===last){
-  if(n>=3&&end)return {group:'FW',role:end==='left'?'Left forward':'Right forward'};
-  return {group:'FW',role:'Forward'};
- }
- if(n>=3&&end)return {group:'MF',role:end==='left'?'Left midfield':'Right midfield'};
- return {group:'MF',role:'Central midfield'};
-}
+export {slotRole,placeStarters,type SlotRole} from './formation-slots';

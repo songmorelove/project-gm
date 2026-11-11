@@ -63,6 +63,8 @@ html:has(.mdm),body:has(.mdm){background:var(--mdm-bg)}
 .mdm-rows{list-style:none;margin:2px 0 0;padding:10px 6px;display:flex;flex-direction:column;gap:8px;border-radius:14px;background:linear-gradient(#eaf5ee,#dcefe3)}
 .mdm-rows li{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
 .mdm-player{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:5px 9px 5px 5px;border-radius:999px;background:#fff;box-shadow:0 1px 2px #0f2a1a1f;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mdm-player[data-sheet]{box-shadow:none;outline:2px dashed #8a99ad;outline-offset:-2px}
+.mdm-xi-note{margin-top:8px;font-size:13px}
 .mdm-player b{display:grid;place-items:center;min-width:26px;height:26px;border-radius:50%;background:var(--mdm-navy);color:#fff;font-size:13px}
 .mdm-player i{font-style:normal;font-size:11px;font-weight:800;padding:1px 5px;border-radius:5px;background:#fde68a;color:#7a4a00}
 
