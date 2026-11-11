@@ -415,3 +415,6 @@ html:has(.selection-tactics),body:has(.selection-tactics){height:100%;overflow:h
 .sel-card[data-state=risk]{background:#fef3c7;color:#92400e}
 .sel-card i{display:inline-block;width:7px;height:10px;border-radius:1.5px;background:#facc15;box-shadow:0 0 0 1px #ca8a04 inset}
 .sel-card-summary{font-weight:400}
+
+/* Shown on phones only (app/phone-polish.css): the table slides sideways there. */
+.sel-swipe{display:none}

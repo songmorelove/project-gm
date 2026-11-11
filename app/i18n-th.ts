@@ -1230,6 +1230,7 @@ export const th:Record<string,string>={
  'Read from the official highlights: {n} of {t} goals':'อ่านจากคลิปไฮไลต์ทางการ {n} จาก {t} ลูก',
  'Rows as drawn on the highlight’s line-up graphic':'แถวตามกราฟิกรายชื่อในไฮไลต์ทางการ',
  'Placed from the official starting list':'ใส่ตามใบส่งรายชื่อตัวจริงทางการ',
+ 'Swipe the table sideways for more columns':'ปัดตารางไปทางซ้ายเพื่อดูคอลัมน์อื่น',
  'Dashed: the graphic showed a wrong number in that place; the player is taken from the official starting list.':'กรอบเส้นประ = กราฟิกในคลิปขึ้นเบอร์ผิดตรงนั้น ชื่อนี้ใส่ตามใบส่งรายชื่อตัวจริงทางการ',
  'labelled {label}':'ป้ายในคลิปเขียน {label}',
  'dashed: from the official list (wrong number on the graphic)':'เส้นประ = ใส่ตามใบส่งรายชื่อทางการ (กราฟิกขึ้นเบอร์ผิด)',

@@ -169,4 +169,47 @@
  :root .gm-product-shell .md-hub.md2 .md2-list-panel>header .md2-rounds button{height:34px;min-height:34px}
  :root .gm-product-shell .pc-tick{width:32px;height:32px}
  :root .gm-product-shell .pc-tick input{width:18px;height:18px}
+
+ /* Squad table and the Line Up list (owner, 11 Nov 2026, iPhone at 320 px: "ตารางผมเอานิ้วขยับไม่ได้", "หน้าแทคติก
+    ก็ขยับไม่ได้" — columns were hidden to fit, and on the narrowest phones the Line Up list ran past the screen with the
+    position menus cut off and no way to reach them). Every column is back; the table slides sideways under the finger
+    while the shirt number and name stay on the left; an up-down swipe still moves the page. */
+ :root .gm-product-shell .tp-panel .tp-table-scroll,
+ :root .gm-product-shell .selection-tactics .selection-table-scroll{overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;height:auto!important;scrollbar-width:none}
+ :root .gm-product-shell .tp-panel .tp-table-scroll>table,
+ :root .gm-product-shell .selection-tactics .selection-tables table{width:max-content!important;min-width:100%!important;table-layout:auto!important}
+ :root .gm-product-shell :is(.tp-swipe,.sel-swipe){display:block;margin:0 0 6px;font-size:12.5px;color:var(--gm-muted)}
+ /* Squad: age, last five, starts, minutes, assists, yellow cards (nationality stays on the profile). */
+ :root .gm-product-shell .tp-panel .tp-table-scroll :is(th,td):is(:nth-child(5),:nth-child(6),:nth-child(8),:nth-child(9),:nth-child(11),:nth-child(12)){display:table-cell}
+ :root .gm-product-shell .tp-panel .tp-table-scroll :is(th,td):nth-child(-n+2){position:sticky;z-index:1}
+ :root .gm-product-shell .tp-panel .tp-table-scroll thead th:nth-child(-n+2){z-index:3}
+ :root .gm-product-shell .tp-panel .tp-table-scroll tbody td:nth-child(-n+2){background:var(--gm-surface)}
+ :root .gm-product-shell .tp-panel .tp-table-scroll :is(th,td):nth-child(1){left:0;width:40px!important;min-width:40px;max-width:40px}
+ :root .gm-product-shell .tp-panel .tp-table-scroll :is(th,td):nth-child(2){left:40px;width:136px!important;min-width:136px;max-width:136px;box-shadow:6px 0 6px -6px rgba(15,34,57,.3)}
+ :root .gm-product-shell .tp-panel .tp-table-scroll td:nth-child(2)>*{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+ :root .gm-product-shell .tp-panel .tp-table-scroll :is(th,td):nth-child(n+3){white-space:nowrap}
+ /* Line Up: last five, apps, minutes and yellow cards back; the position menu sits right after the name. */
+ :root .gm-product-shell .selection-tactics .selection-tables :is(th,td):is(.sel-last,:nth-child(n+5)){display:table-cell!important}
+ :root .gm-product-shell .selection-tactics .selection-tables tr.selection-group>th{display:table-cell!important}
+ :root .gm-product-shell .selection-tactics .selection-tables thead th{width:auto!important}
+ :root .gm-product-shell .selection-tactics .selection-tables tr[data-player-row]>:is(th,td):nth-child(-n+2),
+ :root .gm-product-shell .selection-tactics .selection-tables thead th:nth-child(-n+2){position:sticky;z-index:1}
+ :root .gm-product-shell .selection-tactics .selection-tables thead th:nth-child(-n+2){z-index:3}
+ :root .gm-product-shell .selection-tactics .selection-tables tr[data-player-row]>td:nth-child(-n+2){background:var(--gm-canvas)}
+ :root .gm-product-shell .selection-tactics .selection-tables :is(tr[data-player-row],thead tr)>:nth-child(1){left:0;width:30px!important;min-width:30px;max-width:30px}
+ :root .gm-product-shell .selection-tactics .selection-tables :is(tr[data-player-row],thead tr)>:nth-child(2){left:30px;width:112px!important;min-width:112px;max-width:112px;box-shadow:6px 0 6px -6px rgba(15,34,57,.3)}
+ :root .gm-product-shell .selection-tactics .selection-tables tr[data-player-row]>td:nth-child(2) .sel-name-link{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ :root .gm-product-shell .selection-tactics .selection-tables tr[data-player-row]>td:nth-child(2)>button{max-width:100%;min-width:0}
+ :root .gm-product-shell .selection-tactics .selection-tables :is(tr[data-player-row],thead tr)>:nth-child(3){width:40px!important;min-width:40px;padding-left:2px!important;padding-right:2px!important}
+ :root .gm-product-shell .selection-tactics .selection-tables :is(tr[data-player-row],thead tr)>:nth-child(4){min-width:84px}
+ :root .gm-product-shell .selection-tactics .selection-tables :is(tr[data-player-row],thead tr)>:nth-child(n+5){min-width:44px}
+ /* Squad filters: three menus side by side were 78 px each at 320 px ("ทุ…"); search on its own row, position and sort
+    side by side, the competition menu (the longest label) on its own row. */
+ :root .gm-product-shell .tp-controls{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:row dense;gap:6px}
+ :root .gm-product-shell .tp-controls>.tp-search,:root .gm-product-shell .tp-controls>select:not(.tp-pos-select,.tp-sort-select){grid-column:1/-1;width:100%!important;max-width:none}
+ :root .gm-product-shell .tp-controls>select{width:100%!important;min-width:0;max-width:none}
+ /* About: the three counts ran 7 px past a 320 px screen (the tab bar followed). They share the width now. */
+ :root .gm-product-shell .ab-counts{flex-wrap:wrap;row-gap:6px}
+ :root .gm-product-shell .ab-counts>div{flex:1 1 0;min-width:0;padding:0 6px}
+ :root .gm-product-shell .ab-counts dt{white-space:normal}
 }
