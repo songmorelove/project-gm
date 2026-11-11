@@ -27,15 +27,6 @@
   "goal_for": 8
  },
  {
-  "person_id": 88037,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
-  "first_name": "MARCELO",
-  "last_name": "DE SOUSA SILVA",
-  "first_name_en": "MARCELO",
-  "last_name_en": "DE SOUSA SILVA",
-  "goal_for": 7
- },
- {
   "person_id": 5279,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-112841-f9ebfe9e-a7f5-4cdc-9358-57e6038d3bf8.png",
   "first_name": "สมศักดิ์",
@@ -45,12 +36,12 @@
   "goal_for": 7
  },
  {
-  "person_id": 21707,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260911-120528-fb4f0a9e-ae37-4212-9354-76a43ceaa5eb.png",
-  "first_name": "YOO",
-  "last_name": "BYUNGSOO",
-  "first_name_en": "YOO",
-  "last_name_en": "BYUNGSOO",
+  "person_id": 88037,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
+  "first_name": "MARCELO",
+  "last_name": "DE SOUSA SILVA",
+  "first_name_en": "MARCELO",
+  "last_name_en": "DE SOUSA SILVA",
   "goal_for": 7
  },
  {
@@ -63,12 +54,21 @@
   "goal_for": 7
  },
  {
-  "person_id": 904,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260817-103039-0bb33b39-91f1-405a-b915-84c3d15a7450.png",
-  "first_name": "วรุต",
-  "last_name": "ตรงกระโทก",
-  "first_name_en": "WARUT",
-  "last_name_en": "TRONGKRATOK",
+  "person_id": 21707,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260911-120528-fb4f0a9e-ae37-4212-9354-76a43ceaa5eb.png",
+  "first_name": "YOO",
+  "last_name": "BYUNGSOO",
+  "first_name_en": "YOO",
+  "last_name_en": "BYUNGSOO",
+  "goal_for": 7
+ },
+ {
+  "person_id": 94935,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-153903-2e499652-417b-4b97-af07-3426d78760bd.png",
+  "first_name": "VINCENT",
+  "last_name": "BOESEN",
+  "first_name_en": "VINCENT",
+  "last_name_en": "BOESEN",
   "goal_for": 6
  },
  {

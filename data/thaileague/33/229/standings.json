@@ -1176,6 +1176,17 @@
   "tournament_team_hide_score": false,
   "last_match_result": [
    {
+    "date": "2026-11-11",
+    "time": "16:00",
+    "result": "D",
+    "home_team": "ระยอง เอฟซี",
+    "home_team_en": "Rayong FC",
+    "home_team_id": 7233,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 0
+   },
+   {
     "date": "2026-11-02",
     "time": "15:30",
     "result": "W",
@@ -1221,17 +1232,17 @@
    }
   ],
   "next_match": {
-   "id": 38764,
-   "home_team": 7233,
-   "home_team_name": "ระยอง เอฟซี",
-   "home_team_name_en": "Rayong FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
-   "away_team": 7222,
-   "away_team_name": "การท่าเรือ เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
-   "away_team_name_en": "Port FC",
-   "start_date": "2026-11-11",
-   "start_time": "16:00:00"
+   "id": 38766,
+   "home_team": 7222,
+   "home_team_name": "การท่าเรือ เอฟซี",
+   "home_team_name_en": "Port FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
+   "away_team": 7223,
+   "away_team_name": "พัทยา ยูไนเต็ด",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
+   "away_team_name_en": "PATTAYA UNITED",
+   "start_date": "2026-11-26",
+   "start_time": "15:30:00"
   },
   "detail": {
    "id": 7312,
@@ -1256,7 +1267,7 @@
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 5,
+  "yellow_card": 7,
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
@@ -1282,6 +1293,17 @@
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
   "tournament_team_hide_score": false,
   "last_match_result": [
+   {
+    "date": "2026-11-11",
+    "time": "16:00",
+    "result": "D",
+    "away_team": "การท่าเรือ เอฟซี",
+    "away_team_en": "Port FC",
+    "away_team_id": 7222,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 0
+   },
    {
     "date": "2026-11-02",
     "time": "16:00",
@@ -1328,16 +1350,16 @@
    }
   ],
   "next_match": {
-   "id": 38764,
+   "id": 38767,
    "home_team": 7233,
    "home_team_name": "ระยอง เอฟซี",
    "home_team_name_en": "Rayong FC",
    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
-   "away_team": 7222,
-   "away_team_name": "การท่าเรือ เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
-   "away_team_name_en": "Port FC",
-   "start_date": "2026-11-11",
+   "away_team": 7226,
+   "away_team_name": "ชลบุรี เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
+   "away_team_name_en": "Chonburi FC",
+   "start_date": "2026-11-25",
    "start_time": "16:00:00"
   },
   "detail": {
