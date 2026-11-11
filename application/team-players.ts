@@ -94,12 +94,15 @@ export function ageOn(dateOfBirth:string|null,day:string):number|null{
 }
 export type SquadGlance={registered:number;used:number;foreign:number;minutesAge:number|null;topScorer:TeamPlayer|null;topGoals:number;topCount:number};
 /** Squad facts from official squads and season totals (unknown figures are left out, never counted as 0). */
-export function squadGlance(players:TeamPlayer[],day:string):SquadGlance{
- const minutesOf=(p:TeamPlayer)=>(p.seasonTotals??p.stats).minutes;
+/** `scope`: 'competition' reads the league's official stats, 'all' the season in every competition (12 Nov 2026: Squad
+ *  follows the league / all-competitions switch, league by default). */
+export function squadGlance(players:TeamPlayer[],day:string,scope:StatScope='all'):SquadGlance{
+ const statsOf=(p:TeamPlayer)=>scope==='all'?(p.seasonTotals??p.stats):p.stats;
+ const minutesOf=(p:TeamPlayer)=>statsOf(p).minutes;
  const used=players.filter(p=>(minutesOf(p)??0)>0);
  let weight=0,sum=0;
  for(const p of used){const age=ageOn(p.dateOfBirth,day),m=minutesOf(p)!;if(age===null)continue;sum+=age*m;weight+=m;}
- const goals=(p:TeamPlayer)=>(p.seasonTotals??p.stats).goals??0;
+ const goals=(p:TeamPlayer)=>statsOf(p).goals??0;
  const top=[...players].sort((a,b)=>goals(b)-goals(a)||(minutesOf(b)??0)-(minutesOf(a)??0))[0]??null;
  return {registered:players.length,used:used.length,foreign:players.filter(p=>p.country!=='—'&&p.country!=='Thailand').length,
   minutesAge:weight?Math.round(sum/weight*10)/10:null,topScorer:top&&goals(top)>0?top:null,

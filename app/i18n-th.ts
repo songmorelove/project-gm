@@ -1383,4 +1383,13 @@ export const th:Record<string,string>={
  'No goal in their last {n} matches':'ยิงไม่ได้ {n} นัดติด','No win in their last {n} matches':'ไม่ชนะ {n} นัดติด','Lost their last {n} matches':'แพ้ {n} นัดติด',
  'No goal conceded in their last {n} matches':'ไม่เสียประตู {n} นัดติด','Unbeaten in their last {n} matches':'ไม่แพ้ {n} นัดติด','Won their last {n} matches':'ชนะ {n} นัดติด',
  'Our side':'ฝั่งเรา','Conceded {c} of {t} after the 75th minute ({p} points lost) · all competitions':'เสีย {c} จาก {t} ลูกหลังนาที 75 (เสียแต้ม {p}) · ทุกรายการ',
+ // League matches by default on team summaries (12 Nov 2026)
+ '{n} goals · league matches':'{n} ประตู · นัดลีก','{n} goal · league matches':'{n} ประตู · นัดลีก','{n} goal each · league matches':'คนละ {n} ประตู · นัดลีก',
+ 'Last 5 · league matches':'5 นัดล่าสุด · นัดลีก','Last {n} league results':'ผล {n} นัดลีกล่าสุด','league matches':'นัดลีก',
+ 'Conceded {c} of {t} after the 75th minute ({p} points lost) · league matches':'เสีย {c} จาก {t} ลูกหลังนาที 75 (เสียแต้ม {p}) · นัดลีก',
+ 'Conceded most, {n} in each of: {p}':'เสียมากที่สุดช่วงละ {n} ลูก: {p}','Scored most, {n} in each of: {p}':'ยิงได้มากที่สุดช่วงละ {n} ลูก: {p}',
+ '{t} goals conceded · too few to see a pattern':'เสีย {t} ลูก · ยังน้อยเกินจะเห็นรูปแบบ','{t} goals scored · too few to see a pattern':'ยิงได้ {t} ลูก · ยังน้อยเกินจะเห็นรูปแบบ',
+ '{t} goals scored · home {h} pts, away {w} pts':'ยิงได้ {t} ลูก · เหย้า {h} แต้ม เยือน {w} แต้ม',
+ '#{n}: the league’s season stats count {o} yellows, including the 2 of his sending-off for a second yellow ({d}); the table counts {c} towards a ban.':'#{n}: สถิติทางการของลีกนับ {o} ใบ รวม 2 ใบในนัดที่โดนไล่ออกจากใบเหลืองใบที่สอง ({d}) ตารางนี้นับ {c} ใบที่สะสมไปสู่การแบน',
+ '#{n}: the league’s season stats count {o} yellows; {c} are read from the match reports.':'#{n}: สถิติทางการของลีกนับ {o} ใบ ส่วนรายงานแมตช์อ่านได้ {c} ใบ',
 };

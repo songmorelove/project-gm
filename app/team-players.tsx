@@ -8,6 +8,8 @@ import {SquadSidePanel} from './squad-side-panel';
 import './team-players.css';
 import {OpponentPlayerProfile} from './opponent-player-profile';
 import {useI18n,personFull} from './i18n';
+import {useReportScope} from './opposition-briefing';
+import {setReportScope} from '@/application/report-scope';
 
 export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel='Opponent player profile',initialView='table',paged=true}:{players:TeamPlayer[];club:string;backLabel?:string;profileLabel?:string;initialView?:'cards'|'table';
  /** false: the whole squad in one list that scrolls (own Squad page, owner 21 Oct); true: rows that fit + ‹ › pager. */
@@ -44,7 +46,10 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const scroller=()=>tableScroll.current&&tableScroll.current.scrollHeight>tableScroll.current.clientHeight?tableScroll.current:scroll.current;
  // Season in every competition (league + cups) when the club played more than one; otherwise this competition.
  const multi=players.some(p=>p.seasonCompetitions.length>1);
- const [scope,setScope]=useState<StatScope>('all');
+ // League only by default and one choice for the visit, shared with Squad › Our team / Goals and the opposition report
+ // (12 Nov 2026, owner: team numbers count league matches unless asked otherwise).
+ const scope:StatScope=useReportScope()==='league'?'competition':'all';
+ const setScope=(next:StatScope)=>setReportScope(next==='competition'?'league':'all');
  // Official assists are hidden (too few recorded); the league's assists read from the highlights stand in when complete.
  const officialAst=players.some(p=>p.stats.assists!==null||(p.seasonTotals?.assists??null)!==null);
  const videoAst=officialAst?null:videoAssistRows(club);

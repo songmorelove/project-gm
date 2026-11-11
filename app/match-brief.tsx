@@ -64,7 +64,7 @@ function briefData(opponent:string,mainClub:string,season:string,today:string){
   subs:subsSummary(substitutionHabits(opponent,reports,season)),
   players:players?keyPlayerRows(withScope(players,scope==='league'?'competition':'all'),4):null,
   cards:cardWatch(opponent,fixture,season),
-  ours:ourSide(mainClub,fixture,season),
+  ours:ourSide(mainClub,fixture,season,scope==='league'),
   generatedAt:seasonData().generatedAt??null};
 }
 /** Who misses the match or is one yellow from a ban (the site's card watch), only when this fixture is the opponent's
@@ -83,12 +83,14 @@ function cardWatch(opponent:string,fixture:ReturnType<typeof nextMeeting>,season
 }
 /** Our side on the same page (11 Nov 2026, tester coach: "the brief has only them — who of ours is about to be banned,
  *  our late goals"): our card watch for this fixture, and the late-goals problem when it is a real pattern (as on Home). */
-function ourSide(club:string,fixture:ReturnType<typeof nextMeeting>,season:string){
+function ourSide(club:string,fixture:ReturnType<typeof nextMeeting>,season:string,leagueOnly:boolean){
  const cards=cardWatch(club,fixture,season);
  const league=leagueOf(club);
- const a=league?teamAnalysis(club,league,archivedMatchReports,season,getTeamPlayers(club)??[]):null;
+ // Our late goals count the same matches as the rest of the brief: league matches for a league fixture (12 Nov 2026).
+ const reports=leagueOnly&&league?archivedMatchReports.filter(r=>r.tournament===league.tournament):archivedMatchReports;
+ const a=league?teamAnalysis(club,league,reports,season,getTeamPlayers(club)??[]):null;
  const lost=a?-a.lateSwings.reduce((t,s)=>t+Math.min(0,s.pointsChange),0):0;
- const late=a&&a.totalConceded>=6&&a.lateConceded*2>a.totalConceded?{late:a.lateConceded,total:a.totalConceded,lost}:null;
+ const late=a&&a.totalConceded>=6&&a.lateConceded*2>=a.totalConceded?{late:a.lateConceded,total:a.totalConceded,lost}:null;
  if(!late&&!cards?.suspended.length&&!cards?.atRisk.length)return null;
  return {cards,late};
 }
@@ -162,7 +164,7 @@ export function MatchBriefCard({b}:{b:Brief}){
     <b className="mb-ours-k">{tr('Our side')}</b>
     {b.ours.cards?.suspended.length?<span><b className="mb-ban">{tr('Suspended')}</b> {b.ours.cards.suspended.map(who).join(', ')}</span>:null}
     {b.ours.cards?.atRisk.length?<span><b>{tr('One card from a ban')}</b> {b.ours.cards.atRisk.map(who).join(', ')}</span>:null}
-    {b.ours.late&&<span>{tr('Conceded {c} of {t} after the 75th minute ({p} points lost) · all competitions',{c:b.ours.late.late,t:b.ours.late.total,p:b.ours.late.lost})}</span>}
+    {b.ours.late&&<span>{tr(b.scope==='league'?'Conceded {c} of {t} after the 75th minute ({p} points lost) · league matches':'Conceded {c} of {t} after the 75th minute ({p} points lost) · all competitions',{c:b.ours.late.late,t:b.ours.late.total,p:b.ours.late.lost})}</span>}
    </section>}
    <div className="mb-two">
     <GoalBox b={b} kind="scored"/>

@@ -277,6 +277,4 @@
 .gm-product-shell .or-page .or-subs-line:hover{background:#e2e8f0!important}
 .or-subs-line svg{vertical-align:-2px;display:inline-block!important;margin-left:2px}
 /* League matches / all competitions (testers, 11 Nov 2026) */
-.or-scope{display:inline-flex;gap:4px;margin:0 0 10px;padding:3px;border-radius:999px;background:var(--gm-raised,#eef1f5)}
-.or-scope button{border:0;background:none;border-radius:999px;padding:6px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--gm-muted,#5b6675);cursor:pointer;min-height:32px}
-.or-scope button[aria-pressed=true]{background:#fff;color:var(--gm-text,#14202e);box-shadow:0 1px 3px rgba(20,32,46,.15)}
+/* .or-scope (league / all competitions switch) moved to scope-switch.css on 12 Nov 2026: Squad uses it too. */

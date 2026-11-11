@@ -2,6 +2,9 @@
  * Which matches the opposition report counts (11 Nov 2026, testers: "watch #22, 5 of 19 goals" — all five in the FA Cup,
  * three of them in an 8–0 against a lower-league side; in the league he had none). League matches by default; one
  * switch shows every competition. The choice is kept for the visit (summary and goals tab read the same one).
+ * 12 Nov 2026 (owner: team summaries — form, when goals come and go, top scorers — count league matches by default):
+ * the same switch now also drives Squad (players, our team, goals) and the opposition report's form; Home and the
+ * team page, which have no switch, show league matches and say so.
  */
 export type ReportScope = 'league' | 'all';
 

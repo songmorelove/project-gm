@@ -89,3 +89,22 @@
 .ta-cards-table td:nth-child(2){text-align:center;font-weight:700;width:56px}
 .ta-cards-table tr[data-k=risk] td:last-child{color:#B45309;font-weight:700}
 .ta-cards-table tr[data-k=out] td:last-child{color:#B5122F;font-weight:700}
+/* 12 Nov 2026: the cards table (added 11 Nov) became a 4th card in a one-row grid; on laptops it spilled into an
+   implicit second row that covered the goals chart and squashed the first row. Laptop: chart and late goals take
+   the full height, availability and the cards table share the third column (the table scrolls). */
+.ta-grid{grid-template-rows:auto minmax(0,1fr)}
+.ta-grid>.ta-card:nth-child(1){grid-column:1;grid-row:1/3}
+.ta-grid>.ta-card:nth-child(2){grid-column:2;grid-row:1/3}
+.ta-grid>.ta-side{grid-column:3;grid-row:1;max-height:220px}
+.ta-grid>.ta-side:last-child{grid-row:1/3;max-height:none}
+.ta-grid>.ta-cards{grid-column:3;grid-row:2;overflow:hidden}
+.ta-cards-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.ta-cards-table thead th{position:sticky;top:0;background:var(--gm-surface,#fff)}
+.ta-cards .ta-cards-table th,.ta-cards .ta-cards-table td{padding:5px 6px}
+@media (max-width:1000px){.ta-grid{grid-template-rows:none}.ta-grid>.ta-card:nth-child(1),.ta-grid>.ta-card:nth-child(2){grid-row:auto}
+ .ta-grid>.ta-card:nth-child(2){grid-column:2}.ta-grid>.ta-side,.ta-grid>.ta-side:last-child,.ta-grid>.ta-cards{grid-column:1/-1;grid-row:auto;max-height:none}
+ .ta-cards-scroll{overflow:visible}}
+@media (max-width:760px),(max-height:479px){.ta-grid>.ta-card:nth-child(1),.ta-grid>.ta-card:nth-child(2),.ta-grid>.ta-side,.ta-grid>.ta-cards{grid-column:auto;grid-row:auto}}
+.ta-diff{color:#B45309;font-weight:700;margin-left:1px}
+.ta-diff-note{color:#8a5a12}
+.ta-cards>header h2{white-space:nowrap}

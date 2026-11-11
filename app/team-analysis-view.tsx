@@ -15,6 +15,7 @@ import type {TeamPlayer} from '../application/team-players';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
 import {ClubCrest} from './club-crest';
 import {tr,teamTr,personTr,callName} from './i18n';
+import {reportsInScope,useReportScope} from './opposition-briefing';
 import './team-analysis.css';
 
 const POS:Record<string,string>={GK:'Goalkeepers',DF:'Defenders',MF:'Midfielders',FW:'Forwards'};
@@ -22,7 +23,10 @@ const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).forma
 
 export function TeamAnalysisView({club,season,players}:{club:string;season:string;players:TeamPlayer[]}){
  const league=leagueOf(club);
- const a=useMemo(()=>league?teamAnalysis(club,league,archivedMatchReports,season,players):null,[club,league,season,players]);
+ // League matches by default, like the opposition report (12 Nov 2026, owner); the switch sits above this view.
+ const scope=useReportScope();
+ const a=useMemo(()=>league?teamAnalysis(club,league,reportsInScope(club,scope),season,players):null,[club,league,season,players,scope]);
+ const scopeText=scope==='league'?tr('League matches'):tr('All competitions');
  const next=useMemo(()=>nextMatchDiscipline(club,competitions(),competitionKind,archivedMatchReports,season,today()),[club,season]);
  const leagueWatch=useMemo(()=>league?clubDiscipline(club,league,competitionKind(league),archivedMatchReports,season):null,[club,league,season]);
  const absent=useMemo(()=>{const r=recentInvolvement(club,players,seasonData().lineups??[]);return absentRegulars(r.roles as Record<string,string[]>,players);},[club,players]);
@@ -33,6 +37,12 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
  const lost=a.lateSwings.reduce((t,s)=>t+Math.min(0,s.pointsChange),0),won=a.lateSwings.reduce((t,s)=>t+Math.max(0,s.pointsChange),0);
  const scored=a.patterns.periods.map(p=>p.scored),conceded=a.patterns.periods.map(p=>p.conceded);
  const bestScore=scored.indexOf(Math.max(...scored)),worstConcede=conceded.indexOf(Math.max(...conceded));
+ // A period is "most" only when it leads alone with 3+ of 6+ goals, as in the opposition report (11 Nov testers:
+ // "most 31–45" when it was 3-3-3). Ties name every leading period; too few goals say so instead of a pattern.
+ const peakOf=(v:number[],total:number)=>{const m=Math.max(...v),at=v.map((x,i)=>x===m?i:-1).filter(i=>i>=0);
+  return total<6||m<3?{kind:'few' as const,n:m,at}:{kind:at.length===1?'one' as const:'tie' as const,n:m,at}};
+ const scorePeak=peakOf(scored,a.totalScored),concedePeak=peakOf(conceded,a.totalConceded);
+ const periodList=(at:number[])=>at.map(i=>a.patterns.periods[i].label+'′').join(', ');
  const max=Math.max(1,...scored,...conceded);
  const byNumber=(n:number)=>players.find(p=>p.shirtNumber===n);
  const pname=(n:number,fallback:string)=>{const p=byNumber(n);return `#${n} ${p?personTr(p.name,p.nameTh):fallback}`;};
@@ -45,14 +55,17 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
  const lastMatch=involvement.matches[involvement.matches.length-1]??null,lastComp=lastMatch?competitionById(lastMatch.tournament):null;
  const absentGroups=[...absent.filter(x=>!flagged.has(x.player.shirtNumber??-1)).reduce((m,x)=>m.set(x.outLast,[...(m.get(x.outLast)??[]),x]),new Map<number,typeof absent>()).entries()].sort((a,b)=>b[0]-a[0]);
  const record=(r:typeof a.home)=>`${r.won}-${r.drawn}-${r.lost}`;
+ // The league's official yellow-card count for the same shirt (league stats), when it differs from the count above.
+ const officialDiff=(p:{number:number;yellows:number;secondYellowDates?:string[]})=>{const o=byNumber(p.number)?.stats.yellowCards??null;if(o===null||o===p.yellows)return null;
+  const sy=p.secondYellowDates??[];return {official:o,second:sy.length&&o===p.yellows+2*sy.length?sy.map(x=>dateLabel(x,{day:'numeric',month:'short'})).join(', '):null};};
  const nextComp=next?competitionById(next.tournament):null;
  const takeaways=[
-  a.totalConceded?{kind:'weak',icon:TrendingDown,label:tr('Biggest weakness'),title:tr('{c} of {t} goals conceded in {p}′',{c:conceded[worstConcede],t:a.totalConceded,p:a.patterns.periods[worstConcede].label}),
+  a.totalConceded?{kind:'weak',icon:TrendingDown,label:tr('Biggest weakness'),title:concedePeak.kind==='one'?tr('{c} of {t} goals conceded in {p}′',{c:conceded[worstConcede],t:a.totalConceded,p:a.patterns.periods[worstConcede].label}):concedePeak.kind==='tie'?tr('Conceded most, {n} in each of: {p}',{n:concedePeak.n,p:periodList(concedePeak.at)}):tr('{t} goals conceded · too few to see a pattern',{t:a.totalConceded}),
    body:lost?tr('Goals after the 75th minute cost {n} points this season.',{n:-lost}):tr('From {m} official match reports.',{m:a.patterns.eventMatches})}:null,
   a.subs.matches?{kind:'subs',icon:Repeat2,label:tr('After the first change'),title:tr('Conceded {a} after the first substitution, {b} before',{a:a.subs.after.conceded,b:a.subs.before.conceded}),
    body:tr('Scored {a} after, {b} before · first change usually around {m}′',{a:a.subs.after.scored,b:a.subs.before.scored,m:a.firstSub??'—'})}:null,
-  a.totalScored?{kind:'strong',icon:TrendingUp,label:tr('Strength'),title:tr('Most goals scored: {p}′',{p:a.patterns.periods[bestScore].label}),
-   body:tr('{s} of {t} goals scored · home {h} pts, away {w} pts',{s:scored[bestScore],t:a.totalScored,h:a.home.points,w:a.away.points})}:null,
+  a.totalScored?{kind:'strong',icon:TrendingUp,label:tr('Strength'),title:scorePeak.kind==='one'?tr('Most goals scored: {p}′',{p:a.patterns.periods[bestScore].label}):scorePeak.kind==='tie'?tr('Scored most, {n} in each of: {p}',{n:scorePeak.n,p:periodList(scorePeak.at)}):tr('{t} goals scored · too few to see a pattern',{t:a.totalScored}),
+   body:scorePeak.kind==='one'?tr('{s} of {t} goals scored · home {h} pts, away {w} pts',{s:scored[bestScore],t:a.totalScored,h:a.home.points,w:a.away.points}):tr('{t} goals scored · home {h} pts, away {w} pts',{t:a.totalScored,h:a.home.points,w:a.away.points})}:null,
  ].filter(Boolean) as {kind:string;icon:typeof TrendingUp;label:string;title:string;body:string}[];
  return <section className="ta" aria-label={tr('Our team')}>
   <dl className="ta-kpis">
@@ -60,17 +73,17 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
    <div><dt>{tr('Home')}</dt><dd>{record(a.home)}<small> · {tr('{n} pts',{n:a.home.points})}</small></dd></div>
    <div><dt>{tr('Away')}</dt><dd>{record(a.away)}<small> · {tr('{n} pts',{n:a.away.points})}</small></dd></div>
    <div><dt>{tr('League goals')}</dt><dd>{a.home.goalsFor+a.away.goalsFor}–{a.home.goalsAgainst+a.away.goalsAgainst}</dd></div>
-   <div data-alert={a.lateConceded*2>a.totalConceded||undefined}><dt>{tr('Conceded after 75′')}</dt><dd>{a.lateConceded}<small> / {a.totalConceded} · {tr('all competitions')}</small></dd></div>
+   <div data-alert={a.totalConceded>=6&&a.lateConceded*2>=a.totalConceded||undefined}><dt>{tr('Conceded after 75′')}</dt><dd>{a.lateConceded}<small> / {a.totalConceded} · {scopeText}</small></dd></div>
   </dl>
   <div className="ta-tks">{takeaways.map(k=><article key={k.kind} data-kind={k.kind}><span className="ta-ic"><k.icon size={15}/></span><div><em>{k.label}</em><b>{k.title}</b><span>{k.body}</span></div></article>)}</div>
   <div className="ta-grid">
-   <article className="ta-card"><header><h2>{tr('Goals by period')}</h2><span>{tr('All competitions · {n} official match reports',{n:a.patterns.eventMatches})}</span></header>
+   <article className="ta-card"><header><h2>{tr('Goals by period')}</h2><span>{tr(scope==='league'?'League · {n} official match reports':'All competitions · {n} official match reports',{n:a.patterns.eventMatches})}</span></header>
     <p className="ta-legend"><span data-side="for">{tr('Scored')} {a.totalScored}</span><span data-side="against">{tr('Conceded')} {a.totalConceded}</span></p>
     <ol className="ta-chart" role="img" aria-label={a.patterns.periods.map(p=>`${p.label}′: ${tr('Scored')} ${p.scored}, ${tr('Conceded')} ${p.conceded}`).join('; ')}>
-     {a.patterns.periods.map((p,i)=><li key={p.label} data-hot={i===worstConcede&&p.conceded>0||undefined}><div>{([['for',p.scored],['against',p.conceded]] as const).map(([side,n])=><span key={side} data-side={side} data-zero={n===0||undefined} style={{height:`${n?Math.round(n/max*100):0}%`}}><b>{n}</b></span>)}</div><small>{p.label}′</small></li>)}
+     {a.patterns.periods.map((p,i)=><li key={p.label} data-hot={concedePeak.kind==='one'&&i===worstConcede||undefined}><div>{([['for',p.scored],['against',p.conceded]] as const).map(([side,n])=><span key={side} data-side={side} data-zero={n===0||undefined} style={{height:`${n?Math.round(n/max*100):0}%`}}><b>{n}</b></span>)}</div><small>{p.label}′</small></li>)}
     </ol>
    </article>
-   <article className="ta-card"><header><h2>{tr('Goals after 75′, match by match')}</h2><span>{tr('Score at 75′ → full time')}</span></header>
+   <article className="ta-card"><header><h2>{tr('Goals after 75′, match by match')}</h2><span>{tr('Score at 75′ → full time')} · {scopeText}</span></header>
     {a.lateSwings.length?<ol className="ta-swings">{a.lateSwings.map(s=><li key={s.date+s.opponent} data-change={s.pointsChange<0?'lost':s.pointsChange>0?'won':'same'}>
      <span className="ta-date">{dateLabel(s.date,{day:'numeric',month:'short'})}</span><ClubCrest name={s.opponent}/><span className="ta-opp">{teamTr(s.opponent)}<small>{s.home?tr('Home'):tr('Away')}</small></span>
      <span className="ta-score">{s.at75[0]}–{s.at75[1]} → <b>{s.final[0]}–{s.final[1]}</b></span><strong>{s.pointsChange>0?`+${s.pointsChange}`:s.pointsChange<0?String(s.pointsChange):'±0'}</strong></li>)}</ol>:<p className="ta-empty">{tr('No goals after the 75th minute yet.')}</p>}
@@ -89,11 +102,13 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
    {/* Every player's league cards and how many more until a ban (11 Nov 2026, tester: "a team table of yellow cards"). */}
    {leagueWatch&&leagueWatch.cards.length>0&&<article className="ta-card ta-cards" id="ta-cards">
     <header><h2>{tr('Cards this season')}</h2><span>{tr(competitionShort(league))} · {tr('{n} official match reports',{n:leagueWatch.reportsRead})}</span></header>
-    <table className="ta-cards-table"><thead><tr><th scope="col">{tr('Player')}</th><th scope="col">{tr('Yellows')}</th><th scope="col">{tr('Until a ban')}</th></tr></thead>
+    <div className="ta-cards-scroll"><table className="ta-cards-table"><thead><tr><th scope="col">{tr('Player')}</th><th scope="col">{tr('Yellows')}</th><th scope="col">{tr('Until a ban')}</th></tr></thead>
      <tbody>{leagueWatch.cards.map(p=><tr key={p.number} data-k={p.matchesLeft>0?'out':p.toBan===1?'risk':undefined}>
-      <th scope="row">{pname(p.number,personTr(p.name,p.nameTh))}</th><td>{p.yellows}</td>
+      <th scope="row">{pname(p.number,personTr(p.name,p.nameTh))}</th><td>{p.yellows}{officialDiff(p)&&<sup className="ta-diff">*</sup>}</td>
       <td>{p.matchesLeft>0?(p.reason==='red'?tr('suspended · red card'):tr('suspended next match')):p.toBan===null?'—':p.toBan===1?tr('one more = ban'):tr('{n} more',{n:p.toBan})}</td></tr>)}</tbody></table>
-    <p className="ta-foot">{leagueWatch.yellowRule?tr('A ban at {list} yellows ({source}).',{list:leagueWatch.rules.yellowBans.map(b=>b.at).join(', '),source:leagueWatch.rules.status==='confirmed'?tr('league regulations'):tr('as reported: {t}',{t:leagueWatch.rules.sources[0]?.title??'—'})}):tr('This league’s yellow-card rule is not in our records: only sending-offs are counted.')} {tr('A red card bans at least the next match.')}</p>
+    {/* Official season stats first (12 Nov 2026, owner): when they count a different number, say it and why. */}
+    {leagueWatch.cards.filter(officialDiff).map(p=>{const d=officialDiff(p)!;return <p key={'d'+p.number} className="ta-foot ta-diff-note">* {d.second?tr('#{n}: the league’s season stats count {o} yellows, including the 2 of his sending-off for a second yellow ({d}); the table counts {c} towards a ban.',{n:p.number,o:d.official,d:d.second,c:p.yellows}):tr('#{n}: the league’s season stats count {o} yellows; {c} are read from the match reports.',{n:p.number,o:d.official,c:p.yellows})}</p>})}
+    <p className="ta-foot">{leagueWatch.yellowRule?tr('A ban at {list} yellows ({source}).',{list:leagueWatch.rules.yellowBans.map(b=>b.at).join(', '),source:leagueWatch.rules.status==='confirmed'?tr('league regulations'):tr('as reported: {t}',{t:leagueWatch.rules.sources[0]?.title??'—'})}):tr('This league’s yellow-card rule is not in our records: only sending-offs are counted.')} {tr('A red card bans at least the next match.')}</p></div>
    </article>}
   </div>
  </section>;

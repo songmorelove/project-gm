@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {navigate} from './nav-trail';
 import {getTeamPlayers,squadGlance} from '../application/team-players';
+import {ScopeSwitch,useReportScope} from './opposition-briefing';
 import {seasonData,leagueOf,competitionShort} from '../application/football-store';
 import {TeamPlayers} from './team-players';
 import {TeamAnalysisView} from './team-analysis-view';
@@ -21,13 +22,15 @@ function shortName(p:{shirtName?:string|null;shirtNumber?:number|null},full:stri
 }
 export function Glance({players}:{players:NonNullable<ReturnType<typeof getTeamPlayers>>}){
  const {t,personName}=useI18n();
- const g=squadGlance(players,new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()));
+ // League by default, like the table under it (12 Nov 2026); a club with only league matches reads the same either way.
+ const league=useReportScope()==='league';
+ const g=squadGlance(players,new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()),league?'competition':'all');
  const top=g.topScorer;
  return <section className="sq-glance" aria-label={t('Squad at a glance')}>
   <div><span>{t('Players used')}</span><strong>{g.used}<small> / {g.registered}</small></strong><p>{t('played at least one minute this season')}</p></div>
   <div><span>{t('Age by minutes played')}</span><strong>{g.minutesAge??'—'}</strong><p>{t('average age, weighted by minutes')}</p></div>
   <div><span>{t('Foreign players')}</span><strong>{g.foreign}</strong><p>{t('in the registered squad')}</p></div>
-  <div><span>{t('Top scorer')}</span><strong className="sq-name" title={top&&g.topCount<=1?personName(top.name,top.nameTh):undefined}>{!top?'—':g.topCount>1?t('{n} players',{n:g.topCount}):<>{shortName(top,personName(top.name,top.nameTh))}<small> · {t('{n} goals',{n:g.topGoals})}</small></>}</strong><p>{!top?t('No goals recorded yet.'):g.topCount>1?t('{n} goal each · all competitions',{n:g.topGoals}):t(g.topGoals===1?'{n} goal · all competitions':'{n} goals · all competitions',{n:g.topGoals})}</p></div>
+  <div><span>{t('Top scorer')}</span><strong className="sq-name" title={top&&g.topCount<=1?personName(top.name,top.nameTh):undefined}>{!top?'—':g.topCount>1?t('{n} players',{n:g.topCount}):<>{shortName(top,personName(top.name,top.nameTh))}<small> · {t('{n} goals',{n:g.topGoals})}</small></>}</strong><p>{!top?t('No goals recorded yet.'):g.topCount>1?t(league?'{n} goal each · league matches':'{n} goal each · all competitions',{n:g.topGoals}):t(league?(g.topGoals===1?'{n} goal · league matches':'{n} goals · league matches'):(g.topGoals===1?'{n} goal · all competitions':'{n} goals · all competitions'),{n:g.topGoals})}</p></div>
  </section>;
 }
 
@@ -50,8 +53,8 @@ const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeigh
  const {t,teamName}=useI18n();
  const leagueName=league?t(competitionShort(league)):null;
  return <section ref={page} className="gm-public-squad" data-flow={height===undefined?'page':'fit'} style={height?{height}:undefined} aria-label={`${club} squad`}>
-  <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p>{players&&<nav className="sq-tabs" aria-label={t('Squad sections')}><button type="button" aria-pressed={tab==='players'} onClick={()=>choose('players')}>{t('Players')}</button><button type="button" aria-pressed={tab==='analysis'} onClick={()=>choose('analysis')}>{t('Our team')}</button><button type="button" aria-pressed={tab==='goals'} onClick={()=>choose('goals')}>{t('Goals')}</button></nav>}</header>
-  {players&&tab==='goals'?<div className="sq-goals"><GoalAnalysis key={club+':'+season} club={club} onReport={openReport}/></div>:players&&tab==='analysis'?<TeamAnalysisView club={club} season={season} players={players}/>:<>{players&&<Glance players={players}/>}
+  <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p>{players&&<nav className="sq-tabs" aria-label={t('Squad sections')}><button type="button" aria-pressed={tab==='players'} onClick={()=>choose('players')}>{t('Players')}</button><button type="button" aria-pressed={tab==='analysis'} onClick={()=>choose('analysis')}>{t('Our team')}</button><button type="button" aria-pressed={tab==='goals'} onClick={()=>choose('goals')}>{t('Goals')}</button></nav>}{players&&tab!=='players'&&<ScopeSwitch/>}</header>
+  {players&&tab==='goals'?<div className="sq-goals"><GoalAnalysis key={club+':'+season} club={club} onReport={openReport} scoped/></div>:players&&tab==='analysis'?<TeamAnalysisView club={club} season={season} players={players}/>:<>{players&&<Glance players={players}/>}
   {players?<TeamPlayers key={club+':'+season} players={players} club={club} paged={false} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}</>}
  </section>;
 }

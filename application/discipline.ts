@@ -31,7 +31,11 @@ export function seasonFormat(kind:string|null|undefined,season:string|null|undef
 
 export type DisciplineEntry={number:number;name:string;nameTh:string|null;yellows:number;
  /** League matches still to serve before playing again (0 = available). */ matchesLeft:number;
- reason:'yellow'|'red'|null;cardDate:string|null};
+ reason:'yellow'|'red'|null;cardDate:string|null;
+ /** Dates of league matches where he was sent off for a second yellow. Those two yellows are not added to the
+  *  running count (they bring a red-card ban instead); the league's season stats count both (12 Nov 2026: #23 at
+  *  Police Tero, official 6, counted 4). Lets the card table say why the two numbers differ. */
+ secondYellowDates?:string[]};
 export type ClubDiscipline={club:string;nextMatch:{date:string|null;opponent:string;home:boolean}|null;
  suspended:DisciplineEntry[];atRisk:DisciplineEntry[];
  /** Every player with a card this season, closest to a ban first (11 Nov 2026, tester: "a team table of yellow cards,
@@ -60,7 +64,7 @@ export function clubDiscipline(club:string,league:PublicDataset,kind:string,repo
  // The club's finished league matches, in date order: each one after a card serves one match of a ban.
  const finished=league.matches.filter(m=>(m.home===club||m.away===club)&&m.homeScore!==null&&m.awayScore!==null&&m.date).map(m=>m.date!).sort();
  const next=league.matches.filter(m=>(m.home===club||m.away===club)&&m.homeScore===null&&m.date&&m.eventStatus!=='CANCELLED').sort((a,b)=>a.date!.localeCompare(b.date!))[0]??null;
- const players=new Map<number,DisciplineEntry&{bans:{date:string;matches:number;reason:'yellow'|'red'}[]}>();
+ const players=new Map<number,DisciplineEntry&{bans:{date:string;matches:number;reason:'yellow'|'red'}[];second:string[]}>();
  for(const r of mine){
   const side=key(r.home)===key(club)?'home':'away';
   const events=r.events.filter(e=>e.side===side).sort((a,b)=>order(a.minute)-order(b.minute));
@@ -68,7 +72,8 @@ export function clubDiscipline(club:string,league:PublicDataset,kind:string,repo
   for(const e of events){
    if(e.type!=='yellow'&&e.type!=='red_card'&&e.type!=='second_yellow')continue;
    const who=r.lineups[side].find(p=>p.number===e.player);
-   const row=players.get(e.player)??{number:e.player,name:who?.name??`#${e.player}`,nameTh:who?.nameTh??null,yellows:0,matchesLeft:0,reason:null,cardDate:null,bans:[]};
+   const row=players.get(e.player)??{number:e.player,name:who?.name??`#${e.player}`,nameTh:who?.nameTh??null,yellows:0,matchesLeft:0,reason:null,cardDate:null,bans:[],second:[]};
+   if(e.type==='second_yellow')row.second.push(r.date);
    if(e.type==='yellow'&&!sentOff.has(e.player)){
     row.yellows++;
     const ban=cardRules.yellowBans.find(b=>b.at===row.yellows);
@@ -90,7 +95,8 @@ export function clubDiscipline(club:string,league:PublicDataset,kind:string,repo
    pointer=start+served;
    if(ban.matches>served){left+=ban.matches-served;last=ban;}
   }
-  out.push({number:row.number,name:row.name,nameTh:row.nameTh,yellows:row.yellows,matchesLeft:left,reason:last?.reason??null,cardDate:last?.date??null});
+  out.push({number:row.number,name:row.name,nameTh:row.nameTh,yellows:row.yellows,matchesLeft:left,reason:last?.reason??null,cardDate:last?.date??null,
+   ...(row.second.length?{secondYellowDates:row.second}:{})});
  }
  const atThreshold=(y:number)=>cardRules.yellowBans.some(b=>b.at===y+1);
  const nextAt=(y:number)=>cardRules.yellowBans.map(b=>b.at).filter(at=>at>y).sort((a,b)=>a-b)[0]??null;
