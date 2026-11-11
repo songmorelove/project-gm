@@ -9,7 +9,18 @@ import {buildArchive,setArchive,type SquadEntry} from '../application/match-repo
 import type {PublicDataset} from '../application/public-dataset';
 import {usePublicFootballContext} from './public-football-context';
 import {useI18n} from './i18n';
+import {activeProductModule} from './product-navigation';
+import bundledLeague from '../data/public/thaileague-226.json';
+import bundledLeagueLineups from '../data/public/thaileague-226-lineups.json';
 import './football-data.css';
+
+// Thai League 2 2026/27 and its line-ups are already inside the page's JavaScript (application/football-store.ts,
+// match-report.ts). When the published index describes that same build of the file (same source hashes and latest result),
+// the copy in hand is used instead of downloading ~200 KB again (11 Nov 2026, first open on a phone). An open tab from
+// an older release sees different hashes and downloads the current file as before.
+type Fingerprinted={sources?:unknown;latestResultDate?:string|null};
+const sameBuild=(entry:IndexEntry&Fingerprinted,inHand:Fingerprinted)=>JSON.stringify(entry.sources??null)===JSON.stringify(inHand.sources??0)&&(entry.latestResultDate??null)===(inHand.latestResultDate??null);
+const bundledFor=(entry:IndexEntry&Fingerprinted)=>entry.file==='thaileague-226.json'&&sameBuild(entry,bundledLeague as Fingerprinted);
 
 // Hosted cold starts can drop a request: each file is tried three times before the load counts as failed (26 Oct —
 // Film's Line Up once showed only the bundled league data: no cup XI, no last-5 marks, no data time).
@@ -31,14 +42,26 @@ export function loadSeason(seasonLabel:string,fresh=false){
  if(!p){p=fetchSeason(seasonLabel);seasonCache.set(seasonLabel,p);p.then(r=>{if(r.partial||!r.competitions.length)seasonCache.delete(seasonLabel)},()=>seasonCache.delete(seasonLabel));}
  return p;
 }
+// Pages that show nothing until the whole season is in (Home, the opposition report, match day) start the download as
+// soon as this code runs in the browser, before React builds the page (11 Nov 2026, first open on a mid-range phone:
+// the request otherwise went out ~0.6 s after the JavaScript arrived; the opposition report shows ~0.5 s sooner). Pages that open on
+// the bundled Thai League 2 file (squad, calendar, league) keep starting it after they show: started early, the
+// downloads compete with their first render (league table ~0.8 s later). The provider picks up the same download.
+const WAITS_FOR_SEASON=new Set(['home','opposition']);
+if(typeof window!=='undefined'){try{
+ if(window.location.pathname==='/matchday'||WAITS_FOR_SEASON.has(activeProductModule(window.location.href)))
+  loadSeason(new URL(window.location.href).searchParams.get('season')??'2026/27').catch(()=>{});
+}catch{/* the provider loads it */}}
 async function fetchSeason(seasonLabel:string){
  const index=await get<{generatedAt?:string;datasets:IndexEntry[]}>('index.json');
  // The U-21 league is kept apart: its clubs share senior clubs' names, so it never joins the senior pages' data
  // (application/youth-league.ts loads it for its own views).
  const entries=index.datasets.filter(d=>(d.seasonLabel===seasonLabel||(!d.seasonLabel&&seasonLabel==='2026/27'))&&d.kind!=='U21');
- const competitions=await Promise.all(entries.map(d=>get<PublicDataset>(d.file)));
- // A line-up file that still fails leaves the rest usable; the notice says some data is missing.
- const settled=await Promise.allSettled(entries.filter(d=>d.lineupsFile).map(d=>get<Record<string,unknown>>(d.lineupsFile!)));
+ // Competitions and line-ups download together (11 Nov 2026: line-ups used to wait for every competition file). A
+ // line-up file that still fails leaves the rest usable; the notice says some data is missing.
+ const lineupsP=Promise.allSettled(entries.filter(d=>d.lineupsFile).map(d=>bundledFor(d)&&d.lineupsFile==='thaileague-226-lineups.json'?Promise.resolve(bundledLeagueLineups as unknown as Record<string,unknown>):get<Record<string,unknown>>(d.lineupsFile!)));
+ const competitions=await Promise.all(entries.map(d=>bundledFor(d)?Promise.resolve(bundledLeague as unknown as PublicDataset):get<PublicDataset>(d.file)));
+ const settled=await lineupsP;
  const lineups=settled.map(r=>r.status==='fulfilled'?r.value:{});
  return {competitions,lineups,generatedAt:index.generatedAt??null,partial:settled.some(r=>r.status==='rejected')};
 }
