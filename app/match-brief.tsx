@@ -79,7 +79,9 @@ function cardWatch(opponent:string,fixture:ReturnType<typeof nextMeeting>,season
  const words=(x:string)=>x.toUpperCase().replace(/[^A-Z\u0E00-\u0E7F ]/g,' ').split(/\s+/).filter(Boolean);
  const named=<E extends {number:number;name:string;nameTh:string|null}>(e:E):E=>{const p=squad.find(x=>x.shirtNumber===e.number);
   return p&&words(p.name).some(w=>words(e.name).includes(w))?{...e,name:p.name,nameTh:p.nameTh??e.nameTh}:e;};
- return {suspended:w.suspended.map(named),atRisk:(w.yellowRule?w.atRisk:[]).map(named),confirmed:w.rules.status==='confirmed'};
+ // Recent sendings-off whose ban may be longer than the minimum (12 Nov 2026, tester coach: "include it in the image").
+ const reds=w.recentSendingsOff.filter((p,i,all)=>!w.suspended.some(s=>s.number===p.number)&&all.findIndex(x=>x.number===p.number)===i).map(named);
+ return {suspended:w.suspended.map(named),atRisk:(w.yellowRule?w.atRisk:[]).map(named),reds,confirmed:w.rules.status==='confirmed'};
 }
 /** Our side on the same page (11 Nov 2026, tester coach: "the brief has only them — who of ours is about to be banned,
  *  our late goals"): our card watch for this fixture, and the late-goals problem when it is a real pattern (as on Home). */
@@ -91,7 +93,7 @@ function ourSide(club:string,fixture:ReturnType<typeof nextMeeting>,season:strin
  const a=league?teamAnalysis(club,league,reports,season,getTeamPlayers(club)??[]):null;
  const lost=a?-a.lateSwings.reduce((t,s)=>t+Math.min(0,s.pointsChange),0):0;
  const late=a&&a.totalConceded>=6&&a.lateConceded*2>=a.totalConceded?{late:a.lateConceded,total:a.totalConceded,lost}:null;
- if(!late&&!cards?.suspended.length&&!cards?.atRisk.length)return null;
+ if(!late&&!cards?.suspended.length&&!cards?.atRisk.length&&!cards?.reds.length)return null;
  return {cards,late};
 }
 type Brief=ReturnType<typeof briefData>;
@@ -164,6 +166,7 @@ export function MatchBriefCard({b}:{b:Brief}){
     <b className="mb-ours-k">{tr('Our side')}</b>
     {b.ours.cards?.suspended.length?<span><b className="mb-ban">{tr('Suspended')}</b> {b.ours.cards.suspended.map(who).join(', ')}</span>:null}
     {b.ours.cards?.atRisk.length?<span><b>{tr('One card from a ban')}</b> {b.ours.cards.atRisk.map(who).join(', ')}</span>:null}
+    {b.ours.cards?.reds.length?<span><b className="mb-ban">{tr('Sent off recently')}</b> {b.ours.cards.reds.map(p=>`${who(p)} (${p.second?tr('second yellow {d}',{d:day(p.date)}):day(p.date)})`).join(', ')} · {tr('ban length not in the official data')}</span>:null}
     {b.ours.late&&<span>{tr(b.scope==='league'?'Conceded {c} of {t} after the 75th minute ({p} points lost) · league matches':'Conceded {c} of {t} after the 75th minute ({p} points lost) · all competitions',{c:b.ours.late.late,t:b.ours.late.total,p:b.ours.late.lost})}</span>}
    </section>}
    <div className="mb-two">
@@ -202,7 +205,7 @@ export function MatchBriefCard({b}:{b:Brief}){
     </section>
    </div>
   </div>
-  <footer className="mb-foot"><span className="mb-maker">{MAKER} · © 2026</span><span>{tr('Official Thai League data and official highlights')}</span></footer>
+  <footer className="mb-foot"><span className="mb-maker">{tr('Demo by {maker} · not an official club document',{maker:MAKER})} · © 2026</span><span>{tr('Official Thai League data and official highlights')}</span></footer>
  </article>;
 }
 

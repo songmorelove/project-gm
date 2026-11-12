@@ -76,3 +76,6 @@ html:has(.mdm),body:has(.mdm){background:var(--mdm-bg)}
  .mdm{padding-top:0;gap:14px}
  .mdm-top{margin:0;border-radius:0 0 16px 16px}
 }
+.mdm-line small{font-size:13px;opacity:.8;margin-top:2px}
+/* Says it is a demo on a shared link (12 Nov 2026). */
+.mdm-demo{margin:-4px 0 0;font-size:12px;color:#6b7684;text-align:center}

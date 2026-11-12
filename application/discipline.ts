@@ -35,9 +35,16 @@ export type DisciplineEntry={number:number;name:string;nameTh:string|null;yellow
  /** Dates of league matches where he was sent off for a second yellow. Those two yellows are not added to the
   *  running count (they bring a red-card ban instead); the league's season stats count both (12 Nov 2026: #23 at
   *  Police Tero, official 6, counted 4). Lets the card table say why the two numbers differ. */
- secondYellowDates?:string[]};
+ secondYellowDates?:string[];
+ /** Every league sending-off this season, oldest first (12 Nov 2026, testers: our top scorer's straight red was on the
+  *  match report but nowhere in the card table or availability). The ban's real length is not in the official data. */
+ sentOff?:SendingOff[]};
+export type SendingOff={date:string;minute:string;/** true = second yellow; false = straight red. */ second:boolean};
 export type ClubDiscipline={club:string;nextMatch:{date:string|null;opponent:string;home:boolean}|null;
  suspended:DisciplineEntry[];atRisk:DisciplineEntry[];
+ /** Sendings-off in the club's last {@link RECENT} finished league matches, newest first: shown next to availability even
+  *  when the minimum ban is already counted as served, because a longer ban would not be in the data. */
+ recentSendingsOff:(DisciplineEntry&SendingOff)[];
  /** Every player with a card this season, closest to a ban first (11 Nov 2026, tester: "a team table of yellow cards,
   *  and how many more until a ban"). `toBan` = yellows still to come before the next ban; null without a yellow rule. */
  cards:(DisciplineEntry&{toBan:number|null})[];
@@ -54,6 +61,8 @@ export function tableZones(kind:string|null|undefined,teams:number):ZoneRule[]{
  return (leagueRules(kind)?.zones??[]).map(z=>({...z,from:at(z.from),to:at(z.to)})).filter(z=>z.from>=1&&z.to<=teams&&z.from<=z.to);
 }
 
+/** How many of the club's latest league matches count as "recent" for sendings-off. */
+export const RECENT=3;
 const key=(n:string)=>n.toUpperCase().replace(/\s+/g,' ').trim();
 const order=(m:number|string)=>{const [a,b]=String(m).split('+');return Number(a)+Number(b??0)/100;};
 
@@ -64,7 +73,7 @@ export function clubDiscipline(club:string,league:PublicDataset,kind:string,repo
  // The club's finished league matches, in date order: each one after a card serves one match of a ban.
  const finished=league.matches.filter(m=>(m.home===club||m.away===club)&&m.homeScore!==null&&m.awayScore!==null&&m.date).map(m=>m.date!).sort();
  const next=league.matches.filter(m=>(m.home===club||m.away===club)&&m.homeScore===null&&m.date&&m.eventStatus!=='CANCELLED').sort((a,b)=>a.date!.localeCompare(b.date!))[0]??null;
- const players=new Map<number,DisciplineEntry&{bans:{date:string;matches:number;reason:'yellow'|'red'}[];second:string[]}>();
+ const players=new Map<number,DisciplineEntry&{bans:{date:string;matches:number;reason:'yellow'|'red'}[];second:string[];sent:SendingOff[]}>();
  for(const r of mine){
   const side=key(r.home)===key(club)?'home':'away';
   const events=r.events.filter(e=>e.side===side).sort((a,b)=>order(a.minute)-order(b.minute));
@@ -72,8 +81,9 @@ export function clubDiscipline(club:string,league:PublicDataset,kind:string,repo
   for(const e of events){
    if(e.type!=='yellow'&&e.type!=='red_card'&&e.type!=='second_yellow')continue;
    const who=r.lineups[side].find(p=>p.number===e.player);
-   const row=players.get(e.player)??{number:e.player,name:who?.name??`#${e.player}`,nameTh:who?.nameTh??null,yellows:0,matchesLeft:0,reason:null,cardDate:null,bans:[],second:[]};
+   const row=players.get(e.player)??{number:e.player,name:who?.name??`#${e.player}`,nameTh:who?.nameTh??null,yellows:0,matchesLeft:0,reason:null,cardDate:null,bans:[],second:[],sent:[]};
    if(e.type==='second_yellow')row.second.push(r.date);
+   if(e.type!=='yellow')row.sent.push({date:r.date,minute:String(e.minute),second:e.type==='second_yellow'});
    if(e.type==='yellow'&&!sentOff.has(e.player)){
     row.yellows++;
     const ban=cardRules.yellowBans.find(b=>b.at===row.yellows);
@@ -96,18 +106,28 @@ export function clubDiscipline(club:string,league:PublicDataset,kind:string,repo
    if(ban.matches>served){left+=ban.matches-served;last=ban;}
   }
   out.push({number:row.number,name:row.name,nameTh:row.nameTh,yellows:row.yellows,matchesLeft:left,reason:last?.reason??null,cardDate:last?.date??null,
-   ...(row.second.length?{secondYellowDates:row.second}:{})});
+   ...(row.second.length?{secondYellowDates:row.second}:{}),...(row.sent.length?{sentOff:row.sent}:{})});
  }
  const atThreshold=(y:number)=>cardRules.yellowBans.some(b=>b.at===y+1);
  const nextAt=(y:number)=>cardRules.yellowBans.map(b=>b.at).filter(at=>at>y).sort((a,b)=>a-b)[0]??null;
- const cards=out.filter(p=>p.yellows>0||p.matchesLeft>0).map(p=>{const at=nextAt(p.yellows);return {...p,toBan:at===null?null:at-p.yellows}})
+ const cards=out.filter(p=>p.yellows>0||p.matchesLeft>0||!!p.sentOff?.length).map(p=>{const at=nextAt(p.yellows);return {...p,toBan:at===null?null:at-p.yellows}})
   .sort((a,b)=>(b.matchesLeft>0?1:0)-(a.matchesLeft>0?1:0)||(a.toBan??99)-(b.toBan??99)||b.yellows-a.yellows||a.number-b.number);
  return {club,
   nextMatch:next?{date:next.date,opponent:next.home===club?next.away:next.home,home:next.home===club}:null,
   suspended:out.filter(p=>p.matchesLeft>0).sort((a,b)=>a.number-b.number),
+  recentSendingsOff:recentOf(out,finished.slice(-RECENT),mine,club),
   atRisk:out.filter(p=>p.matchesLeft===0&&atThreshold(p.yellows)).sort((a,b)=>b.yellows-a.yellows||a.number-b.number),
   cards,
   rules:cardRules,reportsRead:mine.length,tournament:league.tournament,yellowRule:cardRules.yellowBans.length>0};
+}
+
+/** A sending-off still matters for availability only while the player has not been on a league team sheet since: a
+ *  suspended player cannot be named, so a later sheet with his number means the ban is over (12 Nov 2026: #23 was sent
+ *  off on 1 Nov and named on 7 Nov). */
+function recentOf(rows:readonly DisciplineEntry[],dates:readonly string[],reports:readonly MatchReport[],club:string):(DisciplineEntry&SendingOff)[]{
+ const recent=new Set(dates);
+ const namedAfter=(n:number,date:string)=>reports.some(r=>r.date>date&&r.lineups[key(r.home)===key(club)?'home':'away'].some(p=>p.number===n));
+ return rows.flatMap(p=>(p.sentOff??[]).filter(s=>recent.has(s.date)&&!namedAfter(p.number,s.date)).map(s=>({...p,...s}))).sort((a,b)=>b.date.localeCompare(a.date)||a.number-b.number);
 }
 
 /** Card watch for the club's next fixture in any competition (cards count within that competition). */

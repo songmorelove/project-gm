@@ -100,6 +100,7 @@ function MatchdayMode(){
 
  const shell=(body:React.ReactNode)=><main className="mdm" lang={locale}>
   <header className="mdm-top"><a className="mdm-back" href={href('/home')}><ArrowLeft size={18} aria-hidden/>{locale==='en'?t('Home'):t('Home (section)')}</a><strong>{t('Matchday mode')}</strong><LanguageSwitch/></header>
+  <p className="mdm-demo">{t('Demo by WingZab · not an official site')}</p>
   {body}
  </main>;
  if(!context?.ready)return shell(<p className="mdm-note" role="status">{t('Loading…')}</p>);
@@ -138,6 +139,10 @@ function MatchdayMode(){
    <h2><ShieldAlert size={20} aria-hidden/>{t('Our players: suspensions')}</h2>
    {d?<>
     <p className="mdm-line" data-level="out"><UserX size={18} aria-hidden/><span><b>{t('Suspended')}</b>{d.suspended.length?d.suspended.map(p=>`${who(p)} (${p.reason==='red'?t('red card'):t('{n} yellows',{n:p.yellows})})`).join(', '):t('None')}</span></p>
+    {/* Recent sendings-off (12 Nov 2026, tester coach: our top scorer's red card was nowhere on this card). */}
+    {(()=>{const reds=d.recentSendingsOff.filter((p,i,all)=>!d.suspended.some(s=>s.number===p.number)&&all.findIndex(x=>x.number===p.number)===i);
+     const short=(x:string)=>new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z'));
+     return reds.length?<p className="mdm-line" data-level="out"><UserX size={18} aria-hidden/><span><b>{t('Sent off recently')}</b>{reds.map(p=>`${who(p)} (${p.second?t('second yellow {d}',{d:short(p.date)}):short(p.date)})`).join(', ')}<small>{t('a sending-off bans at least {n} match; the actual length is not in the official data',{n:d.rules.redCardMinimumBan})}</small></span></p>:null;})()}
     {d.yellowRule?<p className="mdm-line" data-level="risk"><ShieldAlert size={18} aria-hidden/><span><b>{t('One card from a ban')}</b>{d.atRisk.length?d.atRisk.map(p=>`${who(p)} (${t('{n} yellows',{n:p.yellows})})`).join(', '):t('None')}</span></p>
      :<p className="mdm-sub">{t('Sending-offs only · this competition’s yellow-card rule is not recorded')}</p>}
     <p className="mdm-sub">{t('{comp} · counted from {n} official match reports',{comp:view.comp?t(competitionShort(view.comp)):'',n:d.reportsRead})}{d.rules.status!=='confirmed'&&d.yellowRule?` · ${t('card rule as reported, not yet confirmed')}`:''}</p>

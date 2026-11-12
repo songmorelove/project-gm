@@ -237,7 +237,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  const panel=route?.panel??'briefing';
  const players=opponent?getTeamPlayers(opponent):null;
  const nextOpponents=useMemo(()=>availableSeason?catalog.games.filter(g=>(g.home===mainClub||g.away===mainClub)&&g.date&&g.date>=asOf&&g.homeScore===null).sort((a,b)=>(a.date??'').localeCompare(b.date??'')).slice(0,6).map(g=>({name:g.home===mainClub?g.away:g.home,date:dateLabel(g.date,{day:'numeric',month:'short'})})):[],[availableSeason,catalog.games,mainClub,asOf]);
- const subsLine=substitutionLine(useSubstitutionHabits(availableSeason?opponent:null));
+ const subsLine=substitutionLine(useSubstitutionHabits(availableSeason?opponent:null,true));
  // Form (strip and Recent form) follows the league / all-competitions switch like the rest of the summary (12 Nov 2026).
  const scope=useReportScope(),opponentLeague=opponent?leagueOf(opponent)?.tournament??null:null;
  const formModel=useMemo(()=>scope==='league'&&opponent&&opponentLeague!==null&&availableSeason?buildOppositionReport({mainClub,selectedOpponent:opponent,matches:catalog.games.filter(g=>g.tournament===opponentLeague),asOf}):model,[scope,opponent,opponentLeague,availableSeason,mainClub,catalog.games,asOf,model]);
@@ -289,7 +289,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     <a className="or-brief-link" href={briefUrl(typeof window==='undefined'?null:location.href,opponent)} title={tr('One page for the coaches: send it on LINE as an image, or save it as a PDF.')}><Share2 size={15} aria-hidden/><span>{tr('Send as image / PDF')}</span></a>
     <button className="or-refresh or-subbar-refresh" type="button" aria-label="Refresh opposition report" title={tr('Refresh')} disabled={catalog.status==='loading'} onClick={()=>{setAsOf(today());catalog.retry();}}><RefreshCw size={15}/><span>{catalog.status==='loading'?tr('Checking…'):tr('Update')}</span></button></div>
    <div className="or-content" ref={region}>
-    {(panel==='briefing'||panel==='goals')&&<ScopeSwitch/>}
+    {(panel==='briefing'||panel==='goals'||panel==='subs')&&<ScopeSwitch/>}
     {panel==='briefing'?<><div className="or-brief">
      <Takeaways club={opponent} season={season} players={players}/>
      <GoalsByPeriod club={opponent} season={season}/>

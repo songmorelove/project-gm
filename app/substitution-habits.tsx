@@ -8,14 +8,17 @@ import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-sta
 import {substitutionHabits,type ScoreState,type SubstitutionHabits} from '../application/substitution-habits';
 import {ClubCrest} from './club-crest';
 import {tr,teamTr,personTr,callName} from './i18n';
+import {reportsInScope,useReportScope} from './opposition-briefing';
 import './substitution-habits.css';
 
 const titleCase=(s:string)=>s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,c=>c.toUpperCase());
 const round=(x:number|null)=>x===null?'—':String(Math.round(x));
 
-export function useSubstitutionHabits(club:string|null):SubstitutionHabits|null{
- const season=seasonData().seasonLabel;
- return useMemo(()=>club?substitutionHabits(club,archivedMatchReports,season):null,[club,season]);
+/** `scoped` (12 Nov 2026, testers: the summary said "first change 52′" from league matches and "around 54 · 4 of 12
+ *  matches" from every competition, side by side): the opposition report reads the league / all-competitions switch. */
+export function useSubstitutionHabits(club:string|null,scoped=false):SubstitutionHabits|null{
+ const season=seasonData().seasonLabel,scope=useReportScope();
+ return useMemo(()=>club?substitutionHabits(club,scoped?reportsInScope(club,scope):archivedMatchReports,season):null,[club,season,scoped,scope]);
 }
 
 /** One line for the briefing: when the first change comes and what they do when behind. */
@@ -43,7 +46,7 @@ function habitIn(x:SubstitutionHabits['byState'][ScoreState]):{what:string;detai
  *  not data people"): four plain statements, when the changes come, what happens when they are ahead / level / behind,
  *  who usually comes off and on; every match's changes are one click away. */
 export function SubstitutionHabitsView({club}:{club:string}){
- const h=useSubstitutionHabits(club);
+ const h=useSubstitutionHabits(club,true),scope=useReportScope();
  if(!h||!h.matches.length)return <div className="or-empty"><h2>{tr('No substitutions read yet')}</h2><p>{tr('Substitutions appear when the official match reports of this club are read.')}</p></div>;
  const name=(p:{name:string;nameTh:string|null})=>callName(personTr(p.name,p.nameTh));
  const maxWin=Math.max(1,...h.windows.map(w=>w.count));
@@ -51,7 +54,7 @@ export function SubstitutionHabitsView({club}:{club:string}){
  const N=h.matches.length;
  return <div className="sh sh2">
   <section className="sh2-top">
-   <div className="sh2-coach"><small>{tr('Head coach')}</small><b>{h.coach?titleCase(h.coach):'—'}</b><span>{tr('From their last {n} matches',{n:N})}</span></div>
+   <div className="sh2-coach"><small>{tr('Head coach')}</small><b>{h.coach?titleCase(h.coach):'—'}</b><span>{tr('From their last {n} matches',{n:N})} · {scope==='league'?tr('League matches'):tr('All competitions')}</span></div>
    <div className="sh2-fact"><small>{tr('First change')}</small><b>{tr('Around minute {m}',{m:round(h.firstSub.avg)})}</b><span>{h.firstSub.halfTimeMatches?tr('At half-time in {n} of {of} matches',{n:h.firstSub.halfTimeMatches,of:N}):tr('Earliest {a}′ · latest {b}′',{a:round(h.firstSub.earliest),b:round(h.firstSub.latest)})}</span></div>
    <div className="sh2-fact"><small>{tr('Changes most often')}</small><b>{busiest&&busiest.count?tr(WINDOW_WORD[busiest.label]):'—'}</b><span>{busiest?tr('{n} of {of} changes',{n:busiest.count,of:h.totalSubs}):''}</span></div>
    <div className="sh2-fact"><small>{tr('Players changed per match')}</small><b>{tr('{n} players',{n:Math.round(h.avgSubs)})}</b><span>{tr('All five used in {n} of {of} matches',{n:h.usedAll,of:N})}</span></div>
