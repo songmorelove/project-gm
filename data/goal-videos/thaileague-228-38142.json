@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38142,
+  "date": "2026-11-11",
+  "home": "THE EASTERN UNIVERSITY OF MANAGEMENT AND TECHNOLOGY",
+  "away": "PITCHAYA BUNDIT COLLEGE",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] ม. การจัดการและเทคโนโลยีอีสเทิร์น พบ วิทยาลัยพิชญบัณฑิต | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=MffQREG7Sb4",
+    "youtubeId": "MffQREG7Sb4",
+    "viewedAt": "2026-11-12T21:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "home",
+      "scorer": 17,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary doesn't name a pass before he carried the ball inside.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุผู้จ่ายก่อนที่เขาจะลากบอลเข้ามา",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Carries the ball inside, right-footed shot",
+      "patternTh": "ลากบอลเข้าด้านใน ยิงด้วยขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 47.5,
+        "goal": 52.0,
+        "replay": 55.2
+      },
+      "how": "#17 Phongphat carries the ball inside and strikes it with his right foot from a little way out for 1-0.",
+      "howTh": "#17 พงษ์พัฒน์ ลากบอลเข้ามาด้านในแล้วยิงด้วยขวาจากระยะค่อนข้างไกล 1-0"
+    },
+    {
+      "id": "g23",
+      "minute": "23",
+      "team": "away",
+      "scorer": 55,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The crosser isn't named in the commentary.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อผู้เปิดบอล",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Surge forward, right-footed cross, slide-in finish",
+      "patternTh": "เลื้อยขึ้นไป เปิดด้วยขวา เสียบเข้าประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 80.9,
+        "goal": 85.0,
+        "replay": 89.9
+      },
+      "how": "A Pitchaya player surges forward and crosses with his right foot; the ball bounces and #55 David Caleb slides in to finish for 1-1.",
+      "howTh": "ผู้เล่นวิทยาลัยพิชญบัณฑิตเลื้อยขึ้นไปแล้วเปิดด้วยขวา บอลกระเด้งลงพื้น #55 เดวิด เคเลบ เสียบเข้าไป 1-1"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "After #31 Ratthaphum's misplaced pass, #77 Nutthikorn was involved, but who gave the final ball isn't clear.",
+      "assistNoteTh": "หลังรัฐภูมิ #31 ออกบอลพลาด #77 ณัฐธิกร มีส่วนในจังหวะนี้ แต่ไม่ชัดว่าใครเป็นผู้จ่ายสุดท้าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Misplaced pass out from the back punished, left-footed finish",
+      "patternTh": "ฉวยจังหวะคู่แข่งออกบอลพลาด ยิงด้วยซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186.0,
+        "goal": 194.2,
+        "replay": 200.2
+      },
+      "how": "#31 Ratthaphum gives the ball away playing out from the back and #10 Setthapong punishes it, placing a left-footed shot out of the keeper's reach for 2-1.",
+      "howTh": "#31 รัฐภูมิ ออกบอลพลาด #10 เศรษฐพงษ์ ลงโทษด้วยการยิงด้วยซ้ายกะน้ำหนักหนีมือผู้รักษาประตู 2-1"
+    }
+  ]
+}

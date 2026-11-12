@@ -3,7 +3,7 @@
   "kind": "highlight-video-index",
   "tournament": 228,
   "season": "2026/27",
-  "foundAt": "2026-11-03T00:50:00+07:00",
+  "foundAt": "2026-11-12T21:30:00+07:00",
   "method": "YouTube search results read in the browser (youtube.com/results), one query per finished match with goals; the official league channel (Thai League Official) first, the broadcaster's channel (AIS PLAY) where the league channel had none. Matches ending 0-0 have no goals to link.",
   "matches": {
     "37961": {
@@ -2717,6 +2717,42 @@
       "title": "ไฮไลต์ ภูเก็ต อันดามัน เอฟซี พบ ระนอง พีเจ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 8-11-2569",
       "publisher": "Thai League Official (YouTube)",
       "length": "5:05"
+    },
+    "38143": {
+      "date": "2026-11-11",
+      "round": 9,
+      "home": "อุดร ยูไนเต็ด",
+      "away": "อุดร บ้านจั่น ยูไนเต็ด",
+      "score": "1-1",
+      "youtubeId": "WTUubo8g-zc",
+      "url": "https://www.youtube.com/watch?v=WTUubo8g-zc",
+      "title": "[ไฮไลต์] อุดร ยูไนเต็ด พบ อุดร-บ้านจั่น ยูไนเต็ด | ไทยลีก 3 ภาคอีสาน",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:09"
+    },
+    "39322": {
+      "date": "2026-11-11",
+      "round": "MD7 (ตกค้าง)",
+      "home": "ปลวกแดง ยูไนเต็ด",
+      "away": "บีเอฟบี พัทยา ซิตี้",
+      "score": "2-4",
+      "youtubeId": "al1LvPmnVbg",
+      "url": "https://www.youtube.com/watch?v=al1LvPmnVbg",
+      "title": "[ไฮไลต์] ปลวกแดง ยูไนเต็ด พบ บีเอฟบี พัทยา ซิตี้ | ไทยลีก 3 ภาคตะวันออก",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:09"
+    },
+    "38142": {
+      "date": "2026-11-11",
+      "round": 9,
+      "home": "มหาวิทยาลัยการจัดการและเทคโนโลยีอีสเทิร์น",
+      "away": "วิทยาลัยพิชญบัณฑิต",
+      "score": "2-1",
+      "youtubeId": "MffQREG7Sb4",
+      "url": "https://www.youtube.com/watch?v=MffQREG7Sb4",
+      "title": "[ไฮไลต์] ม. การจัดการและเทคโนโลยีอีสเทิร์น พบ วิทยาลัยพิชญบัณฑิต | ไทยลีก 3 ภาคอีสาน",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "4:43"
     }
   }
 }
