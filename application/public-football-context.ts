@@ -83,7 +83,7 @@ export function readPublicFootballContext(currentUrl:string|URL):PublicFootballC
   return {mainClubId,club,season,available:error===null,error,key:JSON.stringify([mainClubId,season])};
 }
 
-const nestedParameters=['opponent','opponentPlayer','reportTab','reportMatch','team','player','lineUp','board','match','matchday'];
+export const nestedParameters=['opponent','opponentPlayer','reportTab','reportMatch','team','player','lineUp','board','match','matchday'];
 
 /** Public context only: does not read or mutate membership, cookies or headers. */
 export function publicFootballUrl(currentUrl:string|URL,update:PublicFootballContextUpdate):URL {

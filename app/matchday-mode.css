@@ -79,3 +79,8 @@ html:has(.mdm),body:has(.mdm){background:var(--mdm-bg)}
 .mdm-line small{font-size:13px;opacity:.8;margin-top:2px}
 /* Says it is a demo on a shared link (12 Nov 2026). */
 .mdm-demo{margin:-4px 0 0;font-size:12px;color:#6b7684;text-align:center}
+/* The opponent's suspensions, and banned players marked in each last XI (12 Nov 2026). */
+.mdm-line[data-level=info]{background:#eef3fb;color:#1e3a6e}
+.mdm-player[data-banned]{background:#fdecef;box-shadow:inset 0 0 0 1.5px #B5122F;color:#7f1026}
+.mdm-player[data-banned]>b{background:#B5122F}
+.mdm-player .mdm-ban{margin-left:4px;padding:1px 5px;border-radius:5px;background:#B5122F;color:#fff;font-size:11px;font-style:normal;font-weight:800}

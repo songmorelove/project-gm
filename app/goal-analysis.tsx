@@ -7,6 +7,7 @@
  * Unknown readings are counted as "not seen", never guessed. Used by Squad › Goals and Opposition › Goals.
  */
 import {useMemo,useState} from 'react';
+import {periodPeak} from '../application/period-peak';
 import {FileText,Play,X} from 'lucide-react';
 import {goalVideosFor,type ClubGoalVideo,type GoalSituation} from '@/application/goal-videos';
 import {allMatches,leagueOf,seasonData} from '@/application/football-store';
@@ -78,8 +79,9 @@ function AllGoals({club,onReport,scoped}:{club:string;onReport:(g:ClubGoalVideo)
  const maxP=Math.max(1,...periods.map(p=>p.n));
  // A period or a side is called out only when it clearly leads (11 Nov 2026, testers: "most often 31–45" on a 3-3-3
  // tie, "mostly down the right" from 1 of 2): one leader, 3+ goals in it, 6+ goals in all; sides from 3+ seen goals.
- const pTotal=periods.reduce((a,p)=>a+p.n,0),pMax=Math.max(...periods.map(p=>p.n)),pTop=periods.filter(p=>p.n===pMax);
- const topP=pTotal>=6&&pMax>=3&&pTop.length===1?pTop[0]:null;
+ // Same rule as the summaries (application/period-peak.ts): one leader or two level leaders are named.
+ const peak=periodPeak(periods.map(p=>p.n)),pTotal=peak.total;
+ const leaders=peak.kind==='one'||peak.kind==='tie'?peak.at.map(i=>periods[i]):[],topP=leaders[0]??null;
 
  // Goals grouped by match, newest first.
  const byMatch=[...shown.reduce((m,g)=>m.set(g.match.providerMatchId,[...(m.get(g.match.providerMatchId)??[]),g]),new Map<number,ClubGoalVideo[]>()).values()];
@@ -112,7 +114,7 @@ function AllGoals({club,onReport,scoped}:{club:string;onReport:(g:ClubGoalVideo)
   <div className="ga2-facts">
    <div><small>{side==='for'?t(flankMajority||!topFlank?'Most of their goals come down':'Their goals come down most often'):t(flankMajority||!topFlank?'Most goals against them come down':'Goals against them come down most often')}</small><b>{topFlank?sideName(topFlank[0] as 'left'):'—'}</b><span>{topFlank?t('{n} of {t} goals',{n:topFlank[1],t:seenFlank}):seenFlank?flankSpread:t('Not seen in the clip')}</span></div>
    <div><small>{side==='for'?t('Goals from set pieces'):t('Conceded from set pieces')}</small><b>{t('{n} of {t}',{n:setPieces,t:total})}</b><span>{[['corner','Corners'],['free-kick','Free kicks'],['throw-in','Throw-ins'],['penalty','Penalties']].filter(([k])=>sit.get(k as GoalSituation)).map(([k,l])=>`${t(l)} ${sit.get(k as GoalSituation)}`).join(' · ')||t('None')}</span></div>
-   <div><small>{side==='for'?t('They score most in'):t('They concede most in')}</small><b>{topP?t('Minutes {p}',{p:topP.label}):'—'}</b><span>{topP?t('{n} goals',{n:topP.n}):pTotal?t('No period stands out yet'):''}</span></div>
+   <div><small>{side==='for'?t('They score most in'):t('They concede most in')}</small><b>{topP?t('Minutes {p}',{p:leaders.map(p=>p.label).join(', ')}):'—'}</b><span>{topP?t(leaders.length>1?'{n} goals in each':'{n} goals',{n:topP.n}):pTotal?t('No period stands out yet'):''}</span></div>
    <div><small>{t('Shot from inside the box')}</small><b>{seenZone?t('{n} of {t}',{n:inBox,t:seenZone}):'—'}</b><span>{seenZone?t('Outside the box {n}',{n:zone.get('outside')}):''}</span></div>
   </div>
 
@@ -131,7 +133,7 @@ function AllGoals({club,onReport,scoped}:{club:string;onReport:(g:ClubGoalVideo)
    </article>
    <article className="ga-card ga2-when">
     <h3>{side==='for'?t('When do they score?'):t('When do they concede?')}</h3>
-    <ol>{periods.map(p=><li key={p.label} data-top={p===topP&&p.n>0||undefined}><b>{p.n}</b><i><s style={{height:`${Math.max(3,p.n/maxP*100)}%`}}/></i><small>{p.label}′</small></li>)}</ol>
+    <ol>{periods.map(p=><li key={p.label} data-top={leaders.includes(p)&&p.n>0||undefined}><b>{p.n}</b><i><s style={{height:`${Math.max(3,p.n/maxP*100)}%`}}/></i><small>{p.label}′</small></li>)}</ol>
     <p className="ga2-note">{t('Goals in each 15 minutes of the match')} · {t(scope==='league'?'League · {n} official match reports':'All competitions · {n} official match reports',{n:reports.eventMatches})}</p>
    </article>
   </div>

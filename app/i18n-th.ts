@@ -1404,4 +1404,13 @@ export const th:Record<string,string>={
  'Demo by WingZab':'เว็บเดโมโดย WingZab',
  'Demo by WingZab · not an official site':'เว็บเดโมโดย WingZab · ไม่ใช่เว็บทางการ',
  'Demo by {maker} · not an official club document':'เดโมโดย {maker} · ไม่ใช่เอกสารทางการของสโมสร',
+ '{t} goals conceded · no period stands out':'เสีย {t} ลูก · ยังไม่มีช่วงไหนเด่นชัด',
+ '{t} goals scored · no period stands out':'ยิง {t} ลูก · ยังไม่มีช่วงไหนเด่นชัด',
+ 'Suspended for this match':'ติดโทษแบนนัดนี้',
+ '{team} suspended':'{team} ติดโทษแบน',
+ 'What this site records about visits':'เว็บนี้บันทึกอะไรเกี่ยวกับการเข้าชม',
+ 'Pages opened, buttons pressed and time on each page; the kind of device, screen width, browser and language; and the approximate city and country your connection comes from. Each browser gets a random code, not your name.':'หน้าที่เปิด ปุ่มที่กด และเวลาที่อยู่ในแต่ละหน้า ชนิดอุปกรณ์ ความกว้างจอ เบราว์เซอร์และภาษา และเมืองกับประเทศโดยประมาณจากการเชื่อมต่อ แต่ละเบราว์เซอร์ได้รหัสสุ่ม ไม่ใช่ชื่อของคุณ',
+ 'If you opened the site through a personal link from the maker, your visits show under the name given to that link. The maker may get a notification when someone opens the site. Records are kept for 180 days, are used only to improve this demo, and are not sold or shared.':'ถ้าเปิดเว็บผ่านลิงก์ส่วนตัวที่ผู้จัดทำส่งให้ การเข้าชมจะแสดงตามชื่อที่ตั้งให้ลิงก์นั้น ผู้จัดทำอาจได้รับแจ้งเตือนเมื่อมีคนเปิดเว็บ ข้อมูลเก็บไว้ 180 วัน ใช้เพื่อปรับปรุงเดโมนี้เท่านั้น ไม่ขายหรือส่งต่อ',
+ '{m} of {t} matches have no report yet: a card from them is not counted':'อีก {m} จาก {t} นัดยังไม่มีรายงาน ใบที่ได้ในนัดนั้นยังไม่ถูกนับ',
+ '{n} goals in each':'ช่วงละ {n} ลูก',
 };

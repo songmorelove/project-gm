@@ -71,6 +71,17 @@ jobs:
           path: data-raw/thaileague
           key: tl-pdfs-${{ github.run_id }}
 
+      # Publish gate (12 Nov 2026, developer review: "checks only advise and never stop a publish"). Broken new data
+      # stops the run here: nothing is committed, the site keeps the previous data, and GitHub emails the owner.
+      - name: Check the new data before publishing
+        run: node scripts/tl-sync/publish-gate.mjs
+
+      - name: Run the data tests
+        run: >-
+          node --test tests/publish-gate.test.mjs tests/tl-build-public.test.mjs tests/tl-crests.test.mjs
+          tests/tl-match-events.test.mjs tests/tl-people.test.mjs tests/tl-starting-list.test.mjs tests/tl-sync.test.mjs
+          tests/goal-videos.test.mjs tests/formations.test.mjs tests/video-assists.test.mjs tests/discipline.test.mjs
+
       - name: Commit and push new data
         run: |
           git config user.name "project-gm-data-bot"

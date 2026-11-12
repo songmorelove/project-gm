@@ -1,0 +1,31 @@
+name: Data freshness
+
+# Raises an alarm when the official data stops updating (12 Nov 2026, developer review: "no staleness alarm"). The
+# nightly sync runs twice a day; if the published data on the live branch is older than 36 hours this run fails and
+# GitHub emails the owner. Read-only: it changes nothing.
+on:
+  schedule:
+    - cron: "23 6 * * *" # 13:23 Bangkok
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the live branch
+        uses: actions/checkout@v4
+        with:
+          ref: claude-workspace-20261014
+
+      - name: How old is the published data?
+        run: |
+          node -e '
+            const ix=require("./data/public/index.json");
+            const age=(Date.now()-Date.parse(ix.generatedAt))/3600000;
+            console.log(`Official data generated ${ix.generatedAt} (${age.toFixed(1)} hours ago).`);
+            if(!(age<=36)){console.error("::error::The official data has not updated for more than 36 hours. Check the \"Update official data\" runs.");process.exit(1);}
+          '

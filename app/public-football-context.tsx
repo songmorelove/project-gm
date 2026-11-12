@@ -3,7 +3,7 @@
 import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import {observeWorkspaceLocation} from '../application/workspace-location';
 import {useCoachingConfirm} from './coaching-confirm';
-import {publicClubs,publicSeasons,readPublicFootballContext,publicFootballUrl,publicFootballHref,DEFAULT_PUBLIC_CLUB_ID,DEFAULT_PUBLIC_SEASON} from '../application/public-football-context';
+import {publicClubs,publicSeasons,readPublicFootballContext,publicFootballUrl,publicFootballHref,nestedParameters,DEFAULT_PUBLIC_CLUB_ID,DEFAULT_PUBLIC_SEASON} from '../application/public-football-context';
 import './public-football-context.css';
 import {useI18n} from './i18n';
 
@@ -22,12 +22,33 @@ export const usePublicFootballContext=()=>useContext(Context);
 // rendering a 'loading' frame first.
 let hydrated=false;
 const here=()=>window.location.pathname+window.location.search+window.location.hash;
+// The chosen club is remembered in this browser (12 Nov 2026, testers: "every visit starts on another club's squad,
+// bans and opponent"). Only a plain landing takes it: an address that names a club, or a shared deep link (a match, an
+// opponent, a player…) keeps meaning what its sender saw. Storage may be unavailable; then the default club shows.
+const SAVED_CLUB='gm-main-club';
+function restoreSavedClub(){
+ try{
+  const url=new URL(window.location.href);
+  if(url.searchParams.has('mainClub')||nestedParameters.some(p=>url.searchParams.has(p)))return;
+  const id=localStorage.getItem(SAVED_CLUB);
+  if(!id||id===DEFAULT_PUBLIC_CLUB_ID||!publicClubs.some(c=>c.id===id))return;
+  url.searchParams.set('mainClub',id);
+  // The bare address opens Home (project-gm-client.tsx); with a remembered club it opens that club's Home.
+  if(url.pathname==='/'&&!url.hash){url.pathname='/home';window.location.replace(url.toString());return;}
+  history.replaceState(history.state,'',url);
+ }catch{/* private window or blocked storage */}
+}
+function saveClub(location:string){
+ try{const id=new URL(location,'http://public-context.local').searchParams.get('mainClub');if(id&&publicClubs.some(c=>c.id===id))localStorage.setItem(SAVED_CLUB,id);}catch{/* ignore */}
+}
 export function PublicFootballProvider({children}:{children:ReactNode}){
  const [location,setLocation]=useState<string|null>(()=>hydrated?here():null);
  const {confirm,cancel,dialog}=useCoachingConfirm({temporary:true,title:'Switch team or season?',confirmLabel:'Switch and start again',cancelLabel:'Keep this practice'});
  const changeRequest=useRef(0),mounted=useRef(false);
  useEffect(()=>{
-  mounted.current=true;hydrated=true;
+  mounted.current=true;
+  if(!hydrated)restoreSavedClub();
+  hydrated=true;
   let previous:string|null=null;
   const stop=observeWorkspaceLocation(next=>{
    if(next!==previous){previous=next;changeRequest.current++;cancel();}
@@ -35,6 +56,7 @@ export function PublicFootballProvider({children}:{children:ReactNode}){
   });
   return()=>{mounted.current=false;cancel();stop();};
  },[cancel]);
+ useEffect(()=>{if(location!==null)saveClub(location);},[location]);
  const selection=useMemo(()=>readPublicFootballContext(new URL(location??'/','http://public-context.local')),[location]);
  const href=useCallback((target:string)=>publicFootballHref(target,new URL(location??'/','http://public-context.local')),[location]);
  const change=useCallback(async(update:{clubId?:string;season?:string})=>{
