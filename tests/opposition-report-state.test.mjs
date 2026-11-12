@@ -99,7 +99,7 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
     if(name.endsWith('football-store'))return {...footballStore,seasonLoadState:()=>'loaded',clubNames:()=>snapshot.standings.map(r=>String(r[1]))};
     if(name.endsWith('opponent-patterns-card'))return {OpponentPatternsCard:'OpponentPatternsCard'};
     if(name.endsWith('application/discipline'))return {clubDiscipline:()=>null};
-    if(name.endsWith('opposition-briefing'))return {Takeaways:'Takeaways',TaleOfTheTape:'TaleOfTheTape',countdownLabel:()=>null,daysUntil:()=>null,standingOf:()=>null,FormChips:'FormChips',headCoachOf:()=>null};
+    if(name.endsWith('opposition-briefing'))return {Takeaways:'Takeaways',TaleOfTheTape:'TaleOfTheTape',countdownLabel:()=>null,daysUntil:()=>null,standingOf:()=>null,FormChips:'FormChips',headCoachOf:()=>null,useReportScope:()=>'all'};
     if(name.endsWith('app-links'))return {TeamLink:'TeamLink',SheetPlayerLink:'SheetPlayerLink',CompetitionLink:'CompetitionLink',MatchLink:'MatchLink',PlayerLink:'PlayerLink',CoachLink:'CoachLink',CoachesLink:'CoachesLink',fixtureKeyOf:()=>null,sheetPlayer:()=>null};
     if(name.endsWith('nav-trail'))return {goBack:()=>{},useCanGoBack:()=>false,navigate:()=>{}};if(name.endsWith('coaches-page'))return {CoachesSideBySide:'CoachesSideBySide',ClubCoaches:'ClubCoaches',CoachLine:'CoachLine',CoachMoves:'CoachMoves'};if(name.endsWith('team-tabs'))return {TeamTabs:'TeamTabs',OppositionTabLink:'OppositionTabLink',TeamTabLink:'TeamTabLink'};if(name.endsWith('scroll-row'))return {ScrollRow:'ScrollRow'};
     if(name.endsWith('club-crest'))return {ClubCrest:'ClubCrest'};
@@ -114,6 +114,8 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
       if(name.endsWith('football-store'))return {leagueOf:()=>null,competitionShort:()=>'',seasonData:()=>({seasonLabel:'2026/27',lineups:[]})};
       if(name.endsWith('squad-involvement'))return {recentInvolvement:()=>({matches:[],roles:{}})};
       if(name.endsWith('squad-side-panel'))return {SquadSidePanel:'SquadSidePanel'};
+      if(name.endsWith('opposition-briefing'))return {useReportScope:()=>'league'};
+      if(name.endsWith('application/report-scope'))return {setReportScope:()=>{}};
       throw Error(name);
     },browser)}};
 }

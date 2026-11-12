@@ -86,12 +86,15 @@ function MatchdayMode(){
   const comp=competitionById(next.tournament)??leagueOf(club);
   const discipline=comp?clubDiscipline(club,comp,competitionKind(comp),archivedMatchReports,season):null;
   const xi=(team:string)=>{const x=lastXI(team,archivedMatchReports,season,next.date!);const f=x?formationFor({tournament:x.tournament,date:x.date,home:x.home,away:x.away},team):null;return x?{x,formation:f?.formation??null,drawn:f?.drawn??null,rows:xiRows(x.starters,f?.lines)}:null};
-  const patterns=opponentPatterns(opponent,archivedMatchReports,season);
+  // A league match is read from league matches throughout: tips, first change and form (12 Nov 2026: form and first
+  // change still counted cup ties).
+  const leagueId=comp&&competitionKind(comp)==='cup'?null:leagueOf(opponent)?.tournament??null;
+  const patterns=opponentPatterns(opponent,leagueId===null?archivedMatchReports:archivedMatchReports.filter(r=>r.tournament===leagueId),season);
   const sp=setPieceReport({club:opponent,finished:allMatches(),goals:goalVideosFor(opponent),reports:archivedMatchReports,season});
   return {comp,discipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:averageMinute(patterns.firstSubMinutes),
    // A league match is read from league matches (11 Nov 2026: cup goals against lower-league sides made the tips).
    tips:takeaways(opponent,season,getTeamPlayers(opponent),comp&&competitionKind(comp)==='cup'?'all':'league'),sp,spFor:setPieceLine(sp.scored),spAgainst:setPieceLine(sp.conceded),
-   form:allMatches().filter(m=>(m.home===opponent||m.away===opponent)&&m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.date).sort((a,b)=>b.date!.localeCompare(a.date!)).slice(0,5).reverse()
+   form:allMatches().filter(m=>(m.home===opponent||m.away===opponent)&&(leagueId===null||m.tournament===leagueId)&&m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.date).sort((a,b)=>b.date!.localeCompare(a.date!)).slice(0,5).reverse()
     .map(m=>{const f=m.home===opponent?m.homeScore!:m.awayScore!,a=m.home===opponent?m.awayScore!:m.homeScore!;return {key:m.providerMatchId,r:f>a?'W':f<a?'L':'D',label:`${teamName(m.home===opponent?m.away:m.home)} ${f}–${a}`}})};
  },[next,club,opponent,season,teamName]);
 

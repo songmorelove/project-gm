@@ -27,7 +27,7 @@ import {ScrollRow} from './scroll-row';
 import {CoachLine} from './coaches-page';
 import {TeamPlayers} from './team-players';
 import {PublishedMatchReport} from './published-match-report';
-import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,ScopeSwitch,headCoachOf,countdownLabel,daysUntil} from './opposition-briefing';
+import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,ScopeSwitch,headCoachOf,countdownLabel,daysUntil,useReportScope} from './opposition-briefing';
 import {clubDiscipline} from '../application/discipline';
 import {archivedMatchReports} from '../application/match-report';
 import {leagueOf,competitionKind as kindOfLeague} from '@/application/football-store';
@@ -238,6 +238,10 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  const players=opponent?getTeamPlayers(opponent):null;
  const nextOpponents=useMemo(()=>availableSeason?catalog.games.filter(g=>(g.home===mainClub||g.away===mainClub)&&g.date&&g.date>=asOf&&g.homeScore===null).sort((a,b)=>(a.date??'').localeCompare(b.date??'')).slice(0,6).map(g=>({name:g.home===mainClub?g.away:g.home,date:dateLabel(g.date,{day:'numeric',month:'short'})})):[],[availableSeason,catalog.games,mainClub,asOf]);
  const subsLine=substitutionLine(useSubstitutionHabits(availableSeason?opponent:null));
+ // Form (strip and Recent form) follows the league / all-competitions switch like the rest of the summary (12 Nov 2026).
+ const scope=useReportScope(),opponentLeague=opponent?leagueOf(opponent)?.tournament??null:null;
+ const formModel=useMemo(()=>scope==='league'&&opponent&&opponentLeague!==null&&availableSeason?buildOppositionReport({mainClub,selectedOpponent:opponent,matches:catalog.games.filter(g=>g.tournament===opponentLeague),asOf}):model,[scope,opponent,opponentLeague,availableSeason,mainClub,catalog.games,asOf,model]);
+ const formScope=formModel===model?tr('all competitions'):tr('league matches');
  const allResults=useMemo(()=>buildOppositionReport({mainClub,selectedOpponent:opponent??'',matches:availableSeason?catalog.games:[],asOf,recentLimit:catalog.games.length}).recentResults,[mainClub,opponent,availableSeason,catalog.games,asOf]);
  const requestedMatch=route?.matchKey?allResults.find(match=>match.fixtureKey===route.matchKey):null;
  const latest=model.latestResult;
@@ -278,7 +282,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     <TeamTabs club={opponent} active="opposition" bare/>
     <div className="or-band">{fixture&&countdownLabel(daysUntil(fixture.date))&&<span className="or-countdown">{countdownLabel(daysUntil(fixture.date))}</span>}
      <div className="or-fixture-meta">{fixture?<><strong>{tr('Plays us')} · {[competitionName,`${dateLabel(fixture.date,{weekday:'short',day:'numeric',month:'short'})} ${/^\d{2}:\d{2}$/.test(fixture.kickoffAsDisplayed)?fixture.kickoffAsDisplayed:tr('Kick-off to be confirmed')}`].filter(Boolean).join(' · ')}</strong><span>{fixture.home===mainClub?tr('We are at home'):tr('We are away')} · {venueTr(fixture.venue)??tr('Venue to be confirmed')}</span></>:<span>{tr('No match against us scheduled · their recent matches and players.')}</span>}</div>
-     {model.recentResults.length>0&&<div className="or-strip-form"><small>{tr('Form')} · {tr('all competitions')}</small><FormChips matches={model.recentResults} club={opponent}/></div>}
+     {formModel.recentResults.length>0&&<div className="or-strip-form"><small>{tr('Form')} · {formScope}</small><FormChips matches={formModel.recentResults} club={opponent}/></div>}
     </div>
    </article>
    <div className="or-subbar"><nav className="or-tabs" aria-label="Opposition report sections">{(Object.entries(panels()) as [OppositionPanel,string][]).filter(([key])=>SECTIONS.includes(key)||key===panel).map(([key,label])=><button type="button" key={key} aria-current={panel===key?'page':undefined} onClick={()=>change({panel:key,matchKey:null})}>{label}</button>)}</nav>
@@ -289,8 +293,8 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     {panel==='briefing'?<><div className="or-brief">
      <Takeaways club={opponent} season={season} players={players}/>
      <GoalsByPeriod club={opponent} season={season}/>
-     <article className="or-card or-form-card"><header><h2>{tr('Recent form')}</h2><dl className="or-stats"><div><dt>{tr('W-D-L')}</dt><dd>{model.form.played?`${model.form.won}-${model.form.drawn}-${model.form.lost}`:'—'}</dd></div><div><dt>{tr('Goals')}</dt><dd>{model.form.played?`${model.form.scored}–${model.form.conceded}`:'—'}</dd></div></dl></header>
-      {model.recentResults.length?<ol className="or-form-list">{model.recentResults.map(match=>{const score=teamScore(match,opponent)!;const other=match.home===opponent?match.away:match.home;return <li key={match.fixtureKey??[match.date,match.home,match.away].join('|')}><button type="button" onClick={()=>openMatch(match)} aria-label={`${tr('Match report')}: ${teamTr(match.home)} ${tr('vs')} ${teamTr(match.away)}, ${match.date}`}><span className="or-result" data-result={score.result}>{tr(score.result)}</span><span className="or-form-date">{dateLabel(match.date,{day:'numeric',month:'short'})}</span><span className="or-form-ha">{match.home===opponent?tr('Home'):tr('Away')}</span><span className="or-form-opp">{teamTr(other)}{match.tournament&&competitionKind(competitionById(match.tournament))==='cup'&&<small className="or-comp-tag">{cupLabel(match.tournament)}</small>}</span><strong>{score.scored}–{score.conceded}</strong></button></li>;})}</ol>:<p className="or-tape-note">{tr('No completed matches available for this opponent.')}</p>}
+     <article className="or-card or-form-card"><header><h2>{tr('Recent form')}</h2><dl className="or-stats"><div><dt>{tr('W-D-L')}</dt><dd>{formModel.form.played?`${formModel.form.won}-${formModel.form.drawn}-${formModel.form.lost}`:'—'}</dd></div><div><dt>{tr('Goals')}</dt><dd>{formModel.form.played?`${formModel.form.scored}–${formModel.form.conceded}`:'—'}</dd></div></dl></header>
+      {formModel.recentResults.length?<ol className="or-form-list">{formModel.recentResults.map(match=>{const score=teamScore(match,opponent)!;const other=match.home===opponent?match.away:match.home;return <li key={match.fixtureKey??[match.date,match.home,match.away].join('|')}><button type="button" onClick={()=>openMatch(match)} aria-label={`${tr('Match report')}: ${teamTr(match.home)} ${tr('vs')} ${teamTr(match.away)}, ${match.date}`}><span className="or-result" data-result={score.result}>{tr(score.result)}</span><span className="or-form-date">{dateLabel(match.date,{day:'numeric',month:'short'})}</span><span className="or-form-ha">{match.home===opponent?tr('Home'):tr('Away')}</span><span className="or-form-opp">{teamTr(other)}{match.tournament&&competitionKind(competitionById(match.tournament))==='cup'&&<small className="or-comp-tag">{cupLabel(match.tournament)}</small>}</span><strong>{score.scored}–{score.conceded}</strong></button></li>;})}</ol>:<p className="or-tape-note">{tr('No completed matches available for this opponent.')}</p>}
       <MatchFacts club={opponent} season={season}/>
      </article>
      <article className="or-card or-side-card"><header><h2>{tr('Side by side')}</h2><span>{tr('League this season')}</span></header>

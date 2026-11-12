@@ -53,7 +53,9 @@ export function TeamOverviewMain({name,model,table,league,players,onOpen,onTeam}
  const split=(home:boolean)=>{const l=leagueResults.filter(m=>(m.home===name)===home).map(m=>teamScore(m,name)!);return {w:l.filter(s=>s.result==='W').length,d:l.filter(s=>s.result==='D').length,l:l.filter(s=>s.result==='L').length,n:l.length}};
  const home=split(true),away=split(false);
  const cleanSheets=leagueResults.filter(m=>teamScore(m,name)!.conceded===0).length;
- const form=model.results.slice(0,5);
+ // League matches only (12 Nov 2026): the strip around it is the league table row; cups stay in the results list.
+ // Shown oldest → newest, latest on the right, like Home and the opposition report.
+ const form=(league?model.results.filter(m=>m.tournament===league.tournament):model.results).slice(0,5);
  const next=model.upcoming[0]??null,after=model.upcoming.slice(1,4);
  const rowOf=(club:string)=>table.find(r=>r[1]===club)??null;
  const nextOpp=next?(next.home===name?next.away:next.home):null,oppRow=nextOpp?rowOf(nextOpp):null;
@@ -74,7 +76,7 @@ export function TeamOverviewMain({name,model,table,league,players,onOpen,onTeam}
     <div><dt>{tr('Away')}</dt><dd>{away.n?`${away.w}-${away.d}-${away.l}`:'—'}</dd></div>
     <div><dt>{tr('Clean sheets')}</dt><dd>{cleanSheets}</dd></div>
    </dl>
-   <div className="tom-form"><small>{tr('Last 5 · all competitions')}</small><span>{form.map(m=>{const s=teamScore(m,name)!;return <MatchLink key={matchKey(m)} fixtureKey={m.fixtureKey??null} className="tom-form-link" title={`${date(m.date)} · ${teamTr(m.home===name?m.away:m.home)} ${s.scored}–${s.conceded}`}><i data-result={s.result}>{tr(s.result)}</i></MatchLink>})}</span></div>
+   <div className="tom-form"><small>{tr(league?'Last 5 · league matches':'Last 5 · all competitions')}</small><span>{[...form].reverse().map(m=>{const s=teamScore(m,name)!;return <MatchLink key={matchKey(m)} fixtureKey={m.fixtureKey??null} className="tom-form-link" title={`${date(m.date)} · ${teamTr(m.home===name?m.away:m.home)} ${s.scored}–${s.conceded}`}><i data-result={s.result}>{tr(s.result)}</i></MatchLink>})}</span></div>
   </section>
   <div className="tom-grid">
    <article className="to-panel tom-card"><header><h2>{tr('League position by matchday')}</h2><small>{tr('Rebuilt from official results')}</small></header>
