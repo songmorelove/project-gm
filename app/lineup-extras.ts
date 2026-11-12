@@ -34,7 +34,9 @@ function squadOption(player:TeamPlayer):SquadPlayer{
   salary:null,appearances:null,substituteAppearances:null,goals:null,assists:null,averageRating:null,recentForm:[]} as SquadPlayer;
 }
 
-export function lineupExtras(club:string,sheet:readonly SquadPlayer[]):{extra:SquadPlayer[];info:Record<string,LineupInfo>}{
+/** `scope` (12 Nov 2026, testers: "11 apps here, 9 on the Team page, and nothing says which"): league matches (the league's
+ *  official stats) by default, every competition when the shared switch says so — the same numbers as Squad. */
+export function lineupExtras(club:string,sheet:readonly SquadPlayer[],scope:'league'|'all'='league'):{extra:SquadPlayer[];info:Record<string,LineupInfo>}{
  const team=getTeamPlayers(club)??[];
  if(!team.length)return {extra:[],info:{}};
  const recent=recentInvolvement(club,team,seasonData().lineups??[]);
@@ -54,7 +56,7 @@ export function lineupExtras(club:string,sheet:readonly SquadPlayer[]):{extra:Sq
  const card=(n:number|null):CardStatus|null=>{if(n===null||!watch)return null;
   const s=watch.suspended.find(p=>p.number===n);if(s)return {state:'suspended',yellows:s.yellows,matchesLeft:s.matchesLeft,reason:s.reason,cardDate:s.cardDate};
   const r=watch.atRisk.find(p=>p.number===n);return r?{state:'risk',yellows:r.yellows,matchesLeft:0,reason:null,cardDate:null}:null;};
- const describe=(player:TeamPlayer):LineupInfo=>{const s=player.seasonTotals??player.stats;
+ const describe=(player:TeamPlayer):LineupInfo=>{const s=scope==='all'?player.seasonTotals??player.stats:player.stats;
   return {appearances:s.appearances??null,minutes:s.minutes??null,goals:s.goals??null,yellowCards:s.yellowCards??null,roles:recent.roles[player.rowKey]??[],card:card(player.shirtNumber)};};
  for(const [id,player] of linked)info[id]=describe(player);
  const extra=team.filter(p=>!used.has(p.rowKey)).map(p=>{const option=squadOption(p);info[option.id]=describe(p);return option;});

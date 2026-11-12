@@ -47,7 +47,11 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
  const byNumber=(n:number)=>players.find(p=>p.shirtNumber===n);
  const pname=(n:number,fallback:string)=>{const p=byNumber(n);return `#${n} ${p?personTr(p.name,p.nameTh):fallback}`;};
  // One line per player: a player already flagged for cards carries his "not in the squad" note on that line.
- const flagged=new Set([...(next?.suspended??[]),...(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[])].map(p=>p.number));
+ // Sendings-off in the last league matches (12 Nov 2026, testers: our top scorer's red card was on the match report but the
+ // availability said "reason not in the data"). The minimum ban may already be served; a longer one would not be in the data.
+ const reds=(leagueWatch?.recentSendingsOff??[]).filter((p,i,all)=>!next?.suspended.some(s=>s.number===p.number)&&all.findIndex(x=>x.number===p.number)===i);
+ const flagged=new Set([...(next?.suspended??[]),...(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]),...reds].map(p=>p.number));
+ const sentText=(s:{date:string;second:boolean})=>{const d=dateLabel(s.date,{day:'numeric',month:'short'});return s.second?tr('sent off for a second yellow {d}',{d}):tr('sent off {d}',{d});};
  const absentText=(n:number)=>n===1?tr('not in the last matchday squad'):tr('not in the last {n} matchday squads',{n});
  const alsoAbsent=(n:number)=>{const x=absent.find(y=>y.player.shirtNumber===n);return x?` · ${absentText(x.outLast)}`:''};
  // Players missing from recent squads, one row per run length (e.g. all who missed only the last match), with that match.
@@ -94,17 +98,19 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
     <ul className="ta-avail">
      {next?.suspended.map(p=><li key={'s'+p.number} data-k="out"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {p.reason==='red'?tr('suspended · red card'):tr('suspended · {n} yellows',{n:p.yellows})}{alsoAbsent(p.number)}</li>)}
      {(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).map(p=><li key={'r'+p.number} data-k="risk"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {tr('{n} yellows · one more = ban',{n:p.yellows})}{next&&!next.yellowRule?` (${tr('league')})`:''}{alsoAbsent(p.number)}</li>)}
+     {reds.map((p,i)=><li key={'x'+p.number} data-k="out"><b>{pname(p.number,personTr(p.name,p.nameTh))}</b> {sentText(p)}{alsoAbsent(p.number)}{i===reds.length-1&&<small className="ta-why">{tr('a sending-off bans at least {n} match; the actual length is not in the official data',{n:leagueWatch?.rules.redCardMinimumBan??1})}</small>}</li>)}
      {absentGroups.map(([n,list])=><li key={'a'+n} data-k="absent"><b>{absentText(n)}</b>{lastMatch&&n===1?<small> ({dateLabel(lastMatch.date,{day:'numeric',month:'short'})} · {tr('vs {team}',{team:teamTr(lastMatch.opponent)})}{lastComp?` · ${tr(competitionShort(lastComp))}`:''})</small>:null}
       <span className="ta-names">{list.map(x=><i key={x.player.rowKey}>#{x.player.shirtNumber} {callName(personTr(x.player.name,x.player.nameTh))}</i>)}</span><small className="ta-why">{tr('reason not in the data')}</small></li>)}
-     {!next?.suspended.length&&!(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).length&&!absent.length&&<li>{tr('No availability flags from the official data.')}</li>}
+     {!next?.suspended.length&&!(next?.yellowRule?next.atRisk:leagueWatch?.atRisk??[]).length&&!absent.length&&!reds.length&&<li>{tr('No availability flags from the official data.')}</li>}
     </ul>
    </article>
    {/* Every player's league cards and how many more until a ban (11 Nov 2026, tester: "a team table of yellow cards"). */}
    {leagueWatch&&leagueWatch.cards.length>0&&<article className="ta-card ta-cards" id="ta-cards">
     <header><h2>{tr('Cards this season')}</h2><span>{tr(competitionShort(league))} · {tr('{n} official match reports',{n:leagueWatch.reportsRead})}</span></header>
-    <div className="ta-cards-scroll"><table className="ta-cards-table"><thead><tr><th scope="col">{tr('Player')}</th><th scope="col">{tr('Yellows')}</th><th scope="col">{tr('Until a ban')}</th></tr></thead>
+    <div className="ta-cards-scroll"><table className="ta-cards-table"><thead><tr><th scope="col">{tr('Player')}</th><th scope="col">{tr('Yellows')}</th><th scope="col">{tr('Red cards')}</th><th scope="col">{tr('Until a ban')}</th></tr></thead>
      <tbody>{leagueWatch.cards.map(p=><tr key={p.number} data-k={p.matchesLeft>0?'out':p.toBan===1?'risk':undefined}>
       <th scope="row">{pname(p.number,personTr(p.name,p.nameTh))}</th><td>{p.yellows}{officialDiff(p)&&<sup className="ta-diff">*</sup>}</td>
+      <td className="ta-red">{p.sentOff?.length?p.sentOff.map(x=>dateLabel(x.date,{day:'numeric',month:'short'})).join(', '):''}</td>
       <td>{p.matchesLeft>0?(p.reason==='red'?tr('suspended · red card'):tr('suspended next match')):p.toBan===null?'—':p.toBan===1?tr('one more = ban'):tr('{n} more',{n:p.toBan})}</td></tr>)}</tbody></table>
     {/* Official season stats first (12 Nov 2026, owner): when they count a different number, say it and why. */}
     {leagueWatch.cards.filter(officialDiff).map(p=>{const d=officialDiff(p)!;return <p key={'d'+p.number} className="ta-foot ta-diff-note">* {d.second?tr('#{n}: the league’s season stats count {o} yellows, including the 2 of his sending-off for a second yellow ({d}); the table counts {c} towards a ban.',{n:p.number,o:d.official,d:d.second,c:p.yellows}):tr('#{n}: the league’s season stats count {o} yellows; {c} are read from the match reports.',{n:p.number,o:d.official,c:p.yellows})}</p>})}

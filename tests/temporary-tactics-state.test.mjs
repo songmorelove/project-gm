@@ -70,6 +70,8 @@ function fixture(exportName='TemporaryTacticsWorkspace'){
     // Season numbers and the rest of the registered squad are presentation extras with their own data source.
     if(name.endsWith('/tactic-shapes'))return shapes;
     if(name==='./lineup-extras')return {lineupExtras:()=>({extra:[],info:{}})};
+    // League / all-competitions switch for the season numbers (12 Nov 2026).
+    if(name==='./opposition-briefing')return {ScopeSwitch:'ScopeSwitch',useReportScope:()=>'league'};
     if(name==='./coaching-confirm')return {useCoachingConfirm:options=>{
       state.confirmOptions=options;return {dialog:null,confirm:async message=>{confirmations.push(message);return state.confirmResult;}};
     }};

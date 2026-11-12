@@ -27,7 +27,10 @@ test("anonymous HTML requests fail closed without rendering Squad data", async (
     /^text\/html\b/i,
   );
   const html = await response.text();
-  assert.match(html, /<title>Project GM — Football Department<\/title>/);
+  assert.match(html, /<title>Project GM · ข้อมูลฟุตบอลพร้อมวิเคราะห์<\/title>/);
+  // A shared link previews in Thai, with a picture, and says it is a demo (12 Nov 2026).
+  assert.match(html, /<meta property="og:image" content="[^"]*\/og-project-gm\.jpg"/);
+  assert.match(html, /เว็บเดโมโดย WingZab/);
   // Stable access boundary, independent of the approved marketing copy.
   assert.match(html, /id="project-gm-access-denied"/);
   assert.match(html, /href="\/login"/);

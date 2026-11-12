@@ -1,7 +1,7 @@
 "use client";
 import {useState,type RefObject} from 'react';
 import {PlayerMatchHistory} from './player-match-history';
-import {ageOn,countryShort,type TeamPlayer} from '@/application/team-players';
+import {ageOn,clipAssistsOf,countryShort,type TeamPlayer} from '@/application/team-players';
 import {getPublishedRosterIdentity} from '@/application/published-roster-identities.mjs';
 import './player-profile-review.css';
 import {useI18n} from './i18n';
@@ -32,7 +32,8 @@ export function OpponentPlayerProfile({player,club,titleRef,youth=false}:{player
  const age=ageOn(born,new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date()));
  const bornText=born?new Intl.DateTimeFormat(displayLocale(),{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(born+'T12:00:00Z')):null;
  const other=player.nameTh&&/[฀-๿]/.test(player.nameTh)?(personName(player.name,player.nameTh)===player.name?player.nameTh:player.name):null;
- const stats=player.seasonTotals??player.stats;
+ const clipAst=youth?null:clipAssistsOf(club,player);
+ const stats={...(player.seasonTotals??player.stats),...(clipAst!==null?{assists:clipAst}:{})};
  const code=countryShort(player.countryCode??known?.nationalityCode);
  return <div className="player-dossier opponent-dossier pp" data-position={player.position}>
   <header className="dossier-hero pp-hero">
@@ -43,8 +44,8 @@ export function OpponentPlayerProfile({player,club,titleRef,youth=false}:{player
     <ul className="pp-chips"><li className="pp-pos" data-position={player.position}>{player.position}</li>{country!=='—'&&<li title={t(country)}>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}
      {age!==null&&<li>{t('{n} yrs',{n:age})}{bornText?` · ${bornText}`:''}</li>}{age===null&&bornText&&<li className="pp-bad-dob" title={t('The official record gives this birth date, which cannot be right for a league player.')}>{t('Age —')} · {t('official birth date {d} looks wrong',{d:bornText})}</li>}{height?<li>{height} cm</li>:null}</ul>
     {!youth&&<CompareFromProfile player={player}/>}</div>
-   <div className="pp-kpis"><dl>{KPIS.map(([k,label])=><div key={k}><dd data-zero={stats[k]===0||undefined}>{stats[k]??'—'}</dd><dt>{t(label)}</dt></div>)}</dl>
-    <p>{season} · {youth?t('U-21 League'):player.seasonTotals?t('All competitions'):t('This competition')}</p></div>
+   <div className="pp-kpis"><dl>{KPIS.map(([k,label])=><div key={k}><dd data-zero={stats[k]===0||undefined}>{stats[k]??'—'}{k==='assists'&&clipAst!==null?<sup>*</sup>:null}</dd><dt>{t(label)}</dt></div>)}</dl>
+    <p>{season} · {youth?t('U-21 League'):player.seasonTotals?t('All competitions'):t('This competition')}{clipAst!==null?<> · * {t('assists: league matches, read from the official highlights')}</>:null}</p></div>
   </header>
   <div className="pp-body">
    <div className="pp-col pp-left"><PlayerCareer player={player} club={club} state={career} part="tables"/><PlayerTeamSplit club={club} state={career}/><PlayerGoalVideos club={club} player={{providerPersonId:player.providerPersonId,name:player.name}}/></div>

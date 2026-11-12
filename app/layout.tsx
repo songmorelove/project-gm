@@ -8,10 +8,20 @@ import { premiumFeature } from "@/application/member-premium.mjs";
 // mistaken for the live site the club uses.
 const isDev = process.env.VERCEL_ENV === "preview";
 
+// A shared link says what this is, in Thai, and that it is a demo (12 Nov 2026, testers: the LINE preview read
+// "Project GM — Football Department / A source-traceable football department workspace." with no picture).
+const SITE_TITLE = "Project GM · ข้อมูลฟุตบอลพร้อมวิเคราะห์";
+const SITE_DESCRIPTION = "ข้อมูลไทยลีก 1–3 ถ้วย และ U-21 จากบันทึกแมตช์ทางการ พร้อมคลิปประตูและเครื่องมือเตรียมเกม · เว็บเดโมโดย WingZab ไม่ใช่เว็บทางการของสโมสร";
+const siteUrl = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}`
+  : process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: (isDev ? "[DEV] " : "") + "Project GM — Football Department",
-  description:
-    "A source-traceable football department workspace.",
+  metadataBase: new URL(siteUrl),
+  title: (isDev ? "[DEV] " : "") + SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: { type: "website", locale: "th_TH", siteName: "Project GM", title: SITE_TITLE, description: SITE_DESCRIPTION,
+    images: [{ url: "/og-project-gm.jpg", width: 1200, height: 630, alt: "Project GM · ข้อมูลพร้อมวิเคราะห์ · เว็บเดโมโดย WingZab" }] },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: ["/og-project-gm.jpg"] },
   icons: {icon:'/favicon.svg'},
   // Owner, 4 Nov 2026: reserved work — not for indexing, copying, data mining or AI training (see /llms.txt).
   robots: "noindex, nofollow, noarchive, noai, noimageai",

@@ -61,6 +61,13 @@ export function videoAssistRows(club:string):VideoAssistRows|null{
  const counts=new Map<string,number>();for(const [p,n] of info.byPlayer)counts.set(toTeamPlayer(p).rowKey,n);
  return {counts,info,league:d.competition?.name??null,unknown:info.unknownByTeam.get(club)??0};
 }
+/** One player's league assists read from the goal videos, when that is what the squad table shows (official assists
+ *  hidden, every league highlight read); null otherwise. Lets the profile show the same number as the table (12 Nov
+ *  2026, testers: "— on his profile, 1 in the squad table"). */
+export function clipAssistsOf(club:string,player:TeamPlayer):number|null{
+ if(player.stats.assists!==null||(player.seasonTotals?.assists??null)!==null)return null;
+ const v=videoAssistRows(club);return v?v.counts.get(player.rowKey)??0:null;
+}
 /** Fills hidden (null) assist counts from the goal videos; a player with none read gets 0. */
 export function withVideoAssists(players:TeamPlayer[],v:VideoAssistRows|null):TeamPlayer[]{
  return v?players.map(p=>p.stats.assists===null?{...p,stats:{...p.stats,assists:v.counts.get(p.rowKey)??0}}:p):players;

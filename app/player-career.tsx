@@ -7,7 +7,7 @@ import React,{useEffect,useRef,useState} from 'react';
 import {ChevronLeft,ChevronRight} from 'lucide-react';
 import {careerSections,loadPerson,matchLog,type CareerEntry,type CareerStats,type Person} from '@/application/player-career';
 import {seasonData,allMatches} from '@/application/football-store';
-import type {TeamPlayer} from '@/application/team-players';
+import {clipAssistsOf,type TeamPlayer} from '@/application/team-players';
 import {displayLocale} from '../application/display-locale.mjs';
 import {useI18n} from './i18n';
 import './player-career.css';
@@ -82,7 +82,13 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
  useEffect(()=>{if(!hasYouth||part==='tables')return;let live=true;loadYouthLineups(seasonLabel).then(l=>{if(live)setYouthLineups(l)},()=>{});return()=>{live=false};},[hasYouth,seasonLabel,part]);
  if(state.status==='loading')return part==='log'?null:<section className="pc-block" aria-busy="true"><p className="pc-note">{t('Loading career…')}</p></section>;
  if(!person)return null;
- const {now,youth,total,career}=careerSections(person,seasonLabel,club);
+ const sections=careerSections(person,seasonLabel,club),{youth,career}=sections;
+ // Assists the league does not record: its row and the total show the count read from the highlights, as in the squad
+ // table (12 Nov 2026), with a note. Cup assists stay unknown.
+ const clipAst=clipAssistsOf(club,player);
+ const leagueRow=clipAst===null?-1:sections.now.findIndex(e=>e.kind!=='cup'&&e.kind!=='U21'&&e.stats?.assists==null);
+ const now=leagueRow<0?sections.now:sections.now.map((e,i)=>i===leagueRow&&e.stats?{...e,stats:{...e.stats,assists:clipAst}}:e);
+ const total=leagueRow<0||!sections.total?sections.total:{...sections.total,assists:sections.total.assists??clipAst};
  const log=matchLog(person,seasonLabel,club,youthLineups?[...lineups,youthLineups]:lineups);
  // The league's minutes can differ from the match log (11 Nov 2026, tester: 305′ official, 262′ adding up the log; the
  // match where he was sent off at 47′ counts 90 in the official total). The official figure stays; a note says so when
@@ -110,6 +116,7 @@ export function PlayerCareer({player,club,state,part='all'}:{player:TeamPlayer;c
     <tbody>{now.map(e=><StatsRow key={e.tournament} label={<CompetitionLink tournament={e.tournament}>{t(competitionLabel(e))}</CompetitionLink>} sub={e.shirtNumber!==null?`#${e.shirtNumber}`:undefined} stats={e.stats}/>)}
      {now.length>1&&<StatsRow label={t('All competitions')} stats={total} strong/>}
      {youth.map(e=><StatsRow key={e.tournament} label={<a className="gm-link gm-competition-link" href={youthHref}>{t('U-21 League')}</a>} sub={[teamName(e.team),e.shirtNumber!==null?`#${e.shirtNumber}`:null,now.length?t('not in the total'):null].filter(Boolean).join(' · ')} stats={e.stats}/>)}</tbody></table></div>
+   {leagueRow>=0&&<p className="pc-note">{t('Assists in {league} are read from the official highlights (the league does not record them); cup assists are not known.',{league:t(competitionLabel(sections.now[leagueRow]))})}</p>}
    {minutesGap&&<p className="pc-note">{t('Minutes are the league’s official figures ({o}′); the match log adds up to {l}′. The official count can differ, for example a player sent off may be counted for the whole match.',{o:officialMin!,l:logMin!})}</p>}
   </section>}
   {part!=='log'&&<section className="pc-block pc-careerblock"><h2>{t('Other seasons and clubs')}<Pager page={cp} pages={careerPages} onPage={setCareerPage} label={t('Other seasons and clubs')}/></h2>

@@ -108,3 +108,5 @@
 .ta-diff{color:#B45309;font-weight:700;margin-left:1px}
 .ta-diff-note{color:#8a5a12}
 .ta-cards>header h2{white-space:nowrap}
+/* Sendings-off in the card table (12 Nov 2026): the match date, in red. */
+.ta-cards-table td.ta-red{color:#B5122F;font-size:12px;font-weight:600;white-space:nowrap;width:1%}

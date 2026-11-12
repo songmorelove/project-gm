@@ -15,6 +15,7 @@ import {getTeamPlayers} from '@/application/team-players';
 import type {SquadPlayer} from '../application/contracts';
 import {TacticalBoard} from './tactical-board';
 import {lineupExtras} from './lineup-extras';
+import {ScopeSwitch,useReportScope} from './opposition-briefing';
 import {useCoachingConfirm} from './coaching-confirm';
 import {useUnsavedChanges} from './coaching-library';
 import './temporary-tactics.css';
@@ -107,7 +108,8 @@ export function TemporaryTacticsEditor({seed,onReset,opponentXI=null,choices=[],
  // Coach-dragged standing positions for the current formation (reset when the formation changes).
  const [positions,setPositions]=useState<Record<string,{x:number;y:number}>>({});
  // The rest of the registered squad joins as "Not selected" options; official numbers sit beside every name.
- const extras=useMemo(()=>lineupExtras(seed.club,seed.squad),[seed]);
+ const scope=useReportScope();
+ const extras=useMemo(()=>lineupExtras(seed.club,seed.squad,scope),[seed,scope]);
  const squad=useMemo(()=>[...seed.squad,...extras.extra],[seed,extras]);
  const dirty=boardDirty||JSON.stringify(tactic)!==JSON.stringify(seed.tactic)||Object.keys(positions).length>0;
  // The demo cannot save, so leaving or switching page never asks (owner, 27 Oct).
@@ -122,7 +124,7 @@ export function TemporaryTacticsEditor({seed,onReset,opponentXI=null,choices=[],
   <header className="practice-heading"><h1 className="practice-title">{tr(tab==='board'?'Tactical Board':'Line Up')}</h1>
    {tab==='lineup'&&<label className="practice-formation"><span>{tr('Formation')}</span><select aria-label={tr('Formation')} value={tactic.phaseFormations[phase]} onChange={e=>edit({type:'formation',formation:e.target.value as FormationName,phase})}>{formationNames.map(f=><option key={f}>{f}</option>)}</select></label>}
    {/* Phones: the top menu is folded away, so the two views stay one tap apart here. */}
-   <nav className="practice-views" aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>show('lineup')}>{tr('Line Up')}</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>show('board')}>{tr('Tactical Board')}</button></nav>
+   {tab==='lineup'&&<ScopeSwitch/>}<nav className="practice-views" aria-label="Tactics views"><button aria-current={tab==='lineup'?'page':undefined} onClick={()=>show('lineup')}>{tr('Line Up')}</button><button aria-current={tab==='board'?'page':undefined} onClick={()=>show('board')}>{tr('Tactical Board')}</button></nav>
    <button onClick={onReset}>{tr('Reset to latest XI')}</button>{context}</header>
   {tab==='lineup'&&<TacticSelectionBoard onProfile={pl=>openSquadProfile(seed.club,pl)} temporary benchLimit={seed.benchLimit} squad={squad} info={extras.info} positions={positions} onMove={(slot,x,y)=>setPositions(current=>({...current,[slot]:{x,y}}))} onResetPositions={()=>setPositions({})} name={tactic.name} phase={phase} formation={tactic.phaseFormations[phase]} places={tactic.placements[phase]} xi={tactic.xiPlayerIds} bench={tactic.benchPlayerIds} selected={selected} disabled={false} status={tr('Experimental layout · Whole squad')} error="" onName={()=>{}} onPhase={()=>{}} onFormation={formation=>edit({type:'formation',formation,phase})} onSelect={id=>setSelected(current=>current===id?null:id)} onPlace={(player,slot)=>edit({type:'place',player,slot,phase})} onBench={player=>edit({type:'bench',player})} onRemove={player=>edit({type:'remove',player})} onSave={()=>{}} library={null}/>}
   {boardOpened&&<TacticalBoard temporary opponentXI={opponentXI} opponentOptions={opponentOptions} nextOpponent={nextOpponent} opponentChoice={opponentChoice} onOpponentChange={onOpponentChange} onDirtyChange={setBoardDirty} squad={squad} places={tactic.placements[phase]} positions={positions} formation={tactic.phaseFormations[phase]} name={tactic.name} canLoadXI={true} visible={tab==='board'}/>}

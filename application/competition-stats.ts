@@ -47,7 +47,9 @@ export function competitionTotals(d:PublicDataset,reports:readonly MatchReport[]
  return {played:done.length,scheduled:d.matches.length,goals,goalsPerMatch:done.length?goals/done.length:null,
   homeWins:done.filter(m=>m.homeScore!>m.awayScore!).length,draws:done.filter(m=>m.homeScore===m.awayScore).length,awayWins:done.filter(m=>m.homeScore!<m.awayScore!).length,
   attendance,eventMatches:read.length,
-  yellow:read.length?events.filter(e=>e.type==='yellow').length:null,
+  // A second yellow counts as a yellow too, as in the league's player stats (12 Nov 2026: the team showed 24 while its
+  // players' yellows added up to 25 — #23's second yellow on 1 Nov).
+  yellow:read.length?events.filter(e=>e.type==='yellow'||e.type==='second_yellow').length:null,
   red:read.length?events.filter(e=>e.type==='red_card'||e.type==='second_yellow').length:null};
 }
 
@@ -88,7 +90,7 @@ export function teamStats(d:PublicDataset,reports:readonly MatchReport[],season:
    const firstGoal=[...scoring].sort((a,b)=>mins(a.minute)-mins(b.minute))[0];
    if(firstGoal&&credit(firstGoal)===side){first++;const f=side==='home'?rep.homeScore:rep.awayScore,a=side==='home'?rep.awayScore:rep.homeScore;if(f>a)firstWon++;}
    for(const e of scoring)if(credit(e)===side&&periodIndex(e.minute)===5)late++;
-   for(const e of rep.events)if(e.side===side){if(e.type==='yellow')y++;if(e.type==='red_card'||e.type==='second_yellow')r++;}
+   for(const e of rep.events)if(e.side===side){if(e.type==='yellow'||e.type==='second_yellow')y++;if(e.type==='red_card'||e.type==='second_yellow')r++;}
   }
   const p=mine.length,ev=rs.length;
   return {team:t.name,played:p,goalsFor:gf,goalsAgainst:ga,goalsForPerMatch:p?gf/p:null,goalsAgainstPerMatch:p?ga/p:null,cleanSheets:cs,failedToScore:fts,homePoints:hp,awayPoints:ap,
