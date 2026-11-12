@@ -187,6 +187,8 @@
  :root .gm-product-shell .tp-panel .tp-table-scroll :is(th,td):nth-child(1){left:0;width:40px!important;min-width:40px;max-width:40px}
  :root .gm-product-shell .tp-panel .tp-table-scroll :is(th,td):nth-child(2){left:40px;width:136px!important;min-width:136px;max-width:136px;box-shadow:6px 0 6px -6px rgba(15,34,57,.3)}
  :root .gm-product-shell .tp-panel .tp-table-scroll td:nth-child(2)>*{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+ /* "Left · now <club>" wraps instead of being cut on a phone (12 Nov 2026). */
+ :root .gm-product-shell .tp-panel .tp-table-scroll td:nth-child(2)>.tp-departed{white-space:normal;width:fit-content;margin:3px 0 0;line-height:1.35}
  :root .gm-product-shell .tp-panel .tp-table-scroll :is(th,td):nth-child(n+3){white-space:nowrap}
  /* Line Up: last five, apps, minutes and yellow cards back; the position menu sits right after the name. */
  :root .gm-product-shell .selection-tactics .selection-tables :is(th,td):is(.sel-last,:nth-child(n+5)){display:table-cell!important}

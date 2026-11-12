@@ -1413,4 +1413,11 @@ export const th:Record<string,string>={
  'If you opened the site through a personal link from the maker, your visits show under the name given to that link. The maker may get a notification when someone opens the site. Records are kept for 180 days, are used only to improve this demo, and are not sold or shared.':'ถ้าเปิดเว็บผ่านลิงก์ส่วนตัวที่ผู้จัดทำส่งให้ การเข้าชมจะแสดงตามชื่อที่ตั้งให้ลิงก์นั้น ผู้จัดทำอาจได้รับแจ้งเตือนเมื่อมีคนเปิดเว็บ ข้อมูลเก็บไว้ 180 วัน ใช้เพื่อปรับปรุงเดโมนี้เท่านั้น ไม่ขายหรือส่งต่อ',
  '{m} of {t} matches have no report yet: a card from them is not counted':'อีก {m} จาก {t} นัดยังไม่มีรายงาน ใบที่ได้ในนัดนั้นยังไม่ถูกนับ',
  '{n} goals in each':'ช่วงละ {n} ลูก',
+ 'Played for this club this season but is not in its official squad list; numbers from the official match reports':'ลงเล่นให้ทีมนี้ในฤดูกาลนี้ แต่ไม่อยู่ในรายชื่อทีมทางการ ตัวเลขนับจากรายงานแมตช์ทางการ',
+ 'Left · now {team}':'ย้ายออก · ตอนนี้อยู่ {team}',
+ 'Not in the squad list':'ไม่อยู่ในรายชื่อทีม',
+ '{n} not in the squad list':'ไม่อยู่ในรายชื่อ {n} คน',
+ 'played this season, {n} of them not in the squad list':'ลงเล่นฤดูกาลนี้ รวม {n} คนที่ไม่อยู่ในรายชื่อทีม',
+ 'Shape and places as drawn on the line-up graphic of the official highlight, as in match day mode':'แผนและตำแหน่งตามกราฟิกตัวจริงในไฮไลต์ทางการ เหมือนโหมดวันแข่ง',
+ 'Shape from the official line-up graphic':'แผนตามกราฟิกไฮไลต์ทางการ',
 };

@@ -280,3 +280,6 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 
 /* Shown on phones only (app/phone-polish.css): the table slides sideways there. */
 .tp-swipe{display:none}
+/* Players who left the club this season (12 Nov 2026): a small tag under the name. */
+.tp-panel .tp-departed{display:block;width:fit-content;max-width:100%;margin:3px 0 0;padding:1px 6px;border-radius:5px;background:#eef1f5;color:#4b5563;font-size:11px;font-weight:600;line-height:1.35;white-space:normal}
+.tp-panel .tp-departed-to{white-space:nowrap}

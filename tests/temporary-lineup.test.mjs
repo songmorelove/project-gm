@@ -18,6 +18,7 @@ const {editPracticeLineup}=load('application/temporary-lineup.ts',name=>{
 });
 const {buildTemporaryTacticsSeed}=load('application/temporary-tactics.ts',name=>{
   if(name==='./tactic-shapes')return shapes;
+  if(name==='./formation-slots')return load('application/formation-slots.ts');
   if(name==='./match-report-read.mjs')return reportRead;
   throw Error(name);
 });

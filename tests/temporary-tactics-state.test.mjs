@@ -16,7 +16,7 @@ function load(path,imports=()=>{throw Error('Unexpected import');}){
 const shapes=load('application/tactic-shapes.ts');
 const links=load('application/linked-shapes.ts',()=>shapes);
 const edits=load('application/temporary-lineup.ts',name=>name==='./tactic-shapes'?shapes:links);
-const seeds=load('application/temporary-tactics.ts',name=>name==='./tactic-shapes'?shapes:reportRead);
+const seeds=load('application/temporary-tactics.ts',name=>name==='./tactic-shapes'?shapes:name==='./formation-slots'?load('application/formation-slots.ts',()=>{throw Error('no imports')}):reportRead);
 const opposition=load('application/opposition-report.ts',()=>fixtureState);
 const report=json('data-staging/thai-league-2/2026-27/match-29/report.json');
 const reference=r=>JSON.stringify(['thaileague',r.season,r.tournament,r.sourceMatchNumber]);
@@ -72,6 +72,8 @@ function fixture(exportName='TemporaryTacticsWorkspace'){
     if(name==='./lineup-extras')return {lineupExtras:()=>({extra:[],info:{}})};
     // League / all-competitions switch for the season numbers (12 Nov 2026).
     if(name==='./opposition-briefing')return {ScopeSwitch:'ScopeSwitch',useReportScope:()=>'league'};
+    // Line-up graphic readings (12 Nov 2026): none in this harness, so the default placement applies.
+    if(name==='../application/formations')return {formationFor:()=>null};
     if(name==='./coaching-confirm')return {useCoachingConfirm:options=>{
       state.confirmOptions=options;return {dialog:null,confirm:async message=>{confirmations.push(message);return state.confirmResult;}};
     }};

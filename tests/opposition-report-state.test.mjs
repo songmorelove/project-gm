@@ -116,6 +116,9 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
       if(name.endsWith('squad-side-panel'))return {SquadSidePanel:'SquadSidePanel'};
       if(name.endsWith('opposition-briefing'))return {useReportScope:()=>'league'};
       if(name.endsWith('application/report-scope'))return {setReportScope:()=>{}};
+      if(name.endsWith('application/departed-players'))return {departedFor:()=>[],isDeparted:()=>false};
+      if(name.endsWith('app-links'))return {playerTarget:()=>null};
+      if(name.endsWith('nav-trail'))return {navigate:()=>{}};
       throw Error(name);
     },browser)}};
 }

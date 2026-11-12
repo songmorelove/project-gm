@@ -11,8 +11,10 @@ function load(path,require=()=>{throw Error('Unexpected import');}){
   const exports={};new Function('require','exports',code)(require,exports);return exports;
 }
 const shapes=load('application/tactic-shapes.ts');
+const formationSlots=load('application/formation-slots.ts');
 const {buildTemporaryTacticsSeed}=load('application/temporary-tactics.ts',name=>{
   if(name==='./tactic-shapes')return shapes;
+  if(name==='./formation-slots')return formationSlots;
   if(name==='./match-report-read.mjs')return reportRead;
   throw Error('Unexpected import: '+name);
 });
@@ -148,4 +150,32 @@ test('building and editing a temporary seed never mutates report facts, shared s
   assert.deepEqual(r,before);assert.deepEqual(shapes.defaultPhaseFormations,phaseBefore);
   const fresh=available(build(r));assert.equal(fresh.tactic.xiPlayerIds.length,11);assert.equal(fresh.tactic.benchPlayerIds.length,10);
   assert.notEqual(fresh.squad[0].name,'Temporary edit');assert.ok(fresh.tactic.placements.formation.gk);
+});
+
+// 12 Nov 2026 (tester: Line Up put the latest XI in a default 4-3-3 while match day mode showed 4-3-1-2).
+test('the match line-up graphic sets the shape and places every starter as match day mode does',()=>{
+  const r=report(),starters=r.lineups.away.filter(p=>p.starter);
+  const gk=starters.find(p=>p.position==='GK'),out=starters.filter(p=>p!==gk).map(p=>p.number);
+  // Keeper, four at the back, three in midfield, one behind two strikers — as the graphic draws them.
+  const lines=[[gk.number],out.slice(0,4),out.slice(4,7),[out[7]],out.slice(8,10)];
+  const seed=available(buildTemporaryTacticsSeed({club:'Police Tero FC',season:'2026/27',report:r,formation:{formation:'4-3-3',drawn:'4-3-1-2',lines}}));
+  assert.equal(seed.tactic.baseFormation,'4-3-1-2','the shape as drawn wins over its label');
+  assert.equal(seed.formationSource,'graphic');
+  assert.deepEqual(new Set(Object.values(seed.tactic.phaseFormations)),new Set(['4-3-1-2']),'the formation menu and the pitch use the drawn shape in every phase');
+  const at=slot=>seed.squad.find(p=>p.id===seed.tactic.placements.formation[slot]).shirtNumber;
+  assert.equal(at('gk'),gk.number);
+  assert.deepEqual(['lb','lcb','rcb','rb'].map(at),out.slice(0,4),'back line left to right');
+  assert.deepEqual(['lcm','dm','rcm'].map(at),out.slice(4,7));
+  assert.equal(at('am'),out[7],'the player drawn behind the strikers plays there');
+  assert.deepEqual(['lst','rst'].map(at),out.slice(8,10));
+  assert.ok(Object.values(seed.tactic.placements).every(p=>JSON.stringify(p)===JSON.stringify(seed.tactic.placements.formation)));
+});
+
+test('a graphic that does not fit its shape, or misses a starter, keeps the default placement',()=>{
+  const r=report(),starters=r.lineups.away.filter(p=>p.starter),nums=starters.map(p=>p.number);
+  const wrongSizes=buildTemporaryTacticsSeed({club:'Police Tero FC',season:'2026/27',report:r,formation:{formation:'4-4-2',lines:[[nums[0]],nums.slice(1,4),nums.slice(4,8),nums.slice(8,11)]}});
+  assert.equal(available(wrongSizes).tactic.baseFormation,'4-3-3');assert.equal(wrongSizes.formationSource,'default');
+  const unknownShape=buildTemporaryTacticsSeed({club:'Police Tero FC',season:'2026/27',report:r,formation:{formation:'4-6-0',lines:[]}});
+  assert.equal(available(unknownShape).formationSource,'default');
+  assert.equal(available(build(r)).formationSource,'default','no graphic read');
 });
