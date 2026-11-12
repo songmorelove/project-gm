@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38143,
+  "date": "2026-11-11",
+  "home": "UDON UNITED",
+  "away": "UDON BANJAN UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] อุดร ยูไนเต็ด พบ อุดร-บ้านจั่น ยูไนเต็ด | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WTUubo8g-zc",
+    "youtubeId": "WTUubo8g-zc",
+    "viewedAt": "2026-11-12T21:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "home",
+      "scorer": 38,
+      "score": "1-0",
+      "assist": 71,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": null,
+      "pattern": "Ball through the channel, cut-back from the byline, dummy, near-post finish",
+      "patternTh": "แทงช่อง ถึงเส้นหลังเปิดคืน ปล่อยผ่าน แปเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 204.8,
+        "goal": 211.0,
+        "replay": 227.0
+      },
+      "how": "A ball through the channel sends #71 Ademola Sodiq to the byline; he cuts it back, #18 Chatri lets it run and #38 Amporn side-foots it in at the near post for 1-0.",
+      "howTh": "บอลแทงตามช่องถึง #71 อเดโมลา โซดิก ที่เส้นหลัง เปิดคืนเข้ามา #18 ชาตรี ปล่อยผ่าน #38 อัมพร แปเบียดเสาแรกเข้าไป 1-0"
+    },
+    {
+      "id": "g90+3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 41,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "#6 Naruebet's curling ball reached him, but the commentator couldn't tell whether it was a shot or a cross.",
+      "assistNoteTh": "บอลโค้งของ #6 นฤเบศ มาถึงเขา แต่ผู้บรรยายบอกไม่ได้ว่าตั้งใจยิงหรือเปิด",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Ball worked to the middle, curling ball, unmarked header",
+      "patternTh": "เล่นตรงกลาง บอลโค้งลอยมา โหม่งแบบไม่มีตัวประกบ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 261.1,
+        "goal": 265.5,
+        "replay": 268.3
+      },
+      "how": "The ball is worked into the middle via #7 Lursan and #52 Thammayut; #6 Naruebet curls it in and #41 Phanthakan, on the pitch for barely a minute, heads in unmarked for 1-1 in stoppage time.",
+      "howTh": "บอลมาตรงกลางผ่าน #7 เลอสันต์ และ #52 ธัมมยศ #6 นฤเบศ ปั่นบอลโค้งเข้ามา #41 พันธกานต์ ที่เพิ่งลงสนามไม่ถึงนาที วิ่งเข้ามาโล่งๆ โขกเข้าไป 1-1 ในช่วงทดเจ็บ"
+    }
+  ]
+}
