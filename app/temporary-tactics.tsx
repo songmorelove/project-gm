@@ -6,6 +6,7 @@ import {buildTemporaryTacticsSeed} from '../application/temporary-tactics';
 import {editPracticeLineup,type PracticeAction} from '../application/temporary-lineup';
 import {buildOppositionReport} from '../application/opposition-report';
 import {getArchivedReportByReference,archivedMatchReports,type MatchReport} from '../application/match-report';
+import {formationFor} from '../application/formations';
 import {latestOpponentXI,type OpponentXI} from '../application/opponent-board';
 import {fixtureDateLabel} from '../application/matchday-fixture-state.mjs';
 import {useFixtureCatalog} from './use-fixture-catalog';
@@ -35,7 +36,8 @@ function localiseSeed<T extends ReturnType<typeof buildTemporaryTacticsSeed>>(se
 
 /** This bridge receives validated reports only. Editable state never lives under a revision-keyed report. */
 export function PracticeSeedCandidate({report,club,season,refreshing,onReady}:{report:MatchReport;club:string;season:string;refreshing:boolean;onReady:(seed:Seed)=>void}){
- const seed=useMemo(()=>localiseSeed(buildTemporaryTacticsSeed({report,club,season}),report),[report,club,season]);
+ // The XI is placed as the match's line-up graphic draws it, like match day mode (12 Nov 2026).
+ const seed=useMemo(()=>localiseSeed(buildTemporaryTacticsSeed({report,club,season,formation:formationFor({tournament:report.tournament,date:report.date,home:report.home,away:report.away},club)}),report),[report,club,season]);
  useEffect(()=>{if(!refreshing&&seed.status==='available')onReady(seed);},[seed,refreshing,onReady]);
  return <p role="status">{seed.status==='available'?tr('Preparing the recorded XI…'):tr('A complete starting XI is not available for this match. Choose another match.')}</p>;
 }
@@ -119,7 +121,7 @@ export function TemporaryTacticsEditor({seed,onReset,opponentXI=null,choices=[],
   if(typeof history!=='undefined'&&typeof location!=='undefined'){const url=new URL(location.href);if(next==='board')url.searchParams.set('view','board');else url.searchParams.delete('view');history.pushState(null,'',url.pathname+url.search+url.hash);dispatchEvent(new Event('gm-navigation'));}};
  // Which match the XI comes from (26 Oct): the coach can start from another recent match, e.g. the latest league match
  // when the latest result was a rotated cup side.
- const context=<div className="practice-context">{choices.length>1&&onPick?<label className="practice-xi-from"><small>{tr('XI from')}</small><select aria-label={tr('XI from')} value={current??''} onChange={e=>onPick(e.target.value)}>{choices.map(c=><option key={c.key} value={c.key}>{c.label}</option>)}</select></label>:<p><small>{tr('XI from')}</small> {seed.matchLabel}</p>}<span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>;
+ const context=<div className="practice-context">{choices.length>1&&onPick?<label className="practice-xi-from"><small>{tr('XI from')}</small><select aria-label={tr('XI from')} value={current??''} onChange={e=>onPick(e.target.value)}>{choices.map(c=><option key={c.key} value={c.key}>{c.label}</option>)}</select></label>:<p><small>{tr('XI from')}</small> {seed.matchLabel}</p>}{seed.formationSource==='graphic'&&<span title={tr('Shape and places as drawn on the line-up graphic of the official highlight, as in match day mode')}>{tr('Shape from the official line-up graphic')}</span>}<span title={tr('Kept only while this Tactics page is open. Leaving or reloading starts again.')}>{tr('Temporary practice · Not saved')}</span></div>;
  return <>
   <header className="practice-heading"><h1 className="practice-title">{tr(tab==='board'?'Tactical Board':'Line Up')}</h1>
    {tab==='lineup'&&<label className="practice-formation"><span>{tr('Formation')}</span><select aria-label={tr('Formation')} value={tactic.phaseFormations[phase]} onChange={e=>edit({type:'formation',formation:e.target.value as FormationName,phase})}>{formationNames.map(f=><option key={f}>{f}</option>)}</select></label>}

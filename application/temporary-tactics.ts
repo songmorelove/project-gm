@@ -2,7 +2,18 @@ import {referenceOf} from './match-report-read.mjs';
 import type {SquadPlayer,Tactic,TacticPlacements} from './contracts';
 import type {MatchReport} from './match-report';
 import {validReportShape} from './match-report-read.mjs';
-import {defaultPhaseFormations,formations,tacticalPhases} from './tactic-shapes';
+import {defaultPhaseFormations,formationNames,formations,tacticalPhases} from './tactic-shapes';
+import {placeStarters} from './formation-slots';
+import type {FormationName} from './contracts';
+
+/** The line-up graphic of the match's official highlight (data/formations): shape and lines, keeper outward, left to right. */
+export type DrawnFormation={formation:string;drawn?:string;lines:readonly (readonly (number|null)[])[]};
+/** A formation's slots in rows from the keeper outward, each row left to right (the template's heights separate rows). */
+function slotRows(name:FormationName){
+  const sizes=[1,...name.split('-').map(Number)],slots=[...formations[name]].sort((a,b)=>b.y-a.y),rows=[];let i=0;
+  for(const n of sizes){rows.push(slots.slice(i,i+n).sort((a,b)=>a.x-b.x));i+=n;}
+  return rows;
+}
 
 export type TemporaryTacticsUnavailableReason =
   | 'wrong-club' | 'wrong-season' | 'invalid-report' | 'invalid-lineup'
@@ -19,6 +30,8 @@ export type TemporaryTacticsSeed = {
   matchReference:string;
   benchLimit:number;
   formationBasis:'experimental';
+  /** Where the starting shape came from: the match's line-up graphic (as match day mode shows it) or the default. */
+  formationSource:'graphic'|'default';
   source:{
     dataCategory:'PublicFact';
     kind:'match-lineup';
@@ -63,7 +76,7 @@ function observedPlayer(player:Participant,id:string):SquadPlayer {
  * match and supplies its validated report; this function does not establish that
  * it is the latest match or fetch a newer report.
  */
-export function buildTemporaryTacticsSeed({club,season,report}:{club:string;season:string;report:MatchReport}):TemporaryTacticsResult {
+export function buildTemporaryTacticsSeed({club,season,report,formation}:{club:string;season:string;report:MatchReport;formation?:DrawnFormation|null}):TemporaryTacticsResult {
   if(!report||typeof report!=='object')return unavailable('invalid-report');
   if(report.season!==season)return unavailable('wrong-season');
   if(!text(club)||(club!==report.home&&club!==report.away))return unavailable('wrong-club');
@@ -93,10 +106,26 @@ export function buildTemporaryTacticsSeed({club,season,report}:{club:string;seas
   const groupOrder=['GK','DF','MF','FW'];
   const order=(player:Participant)=>{const rank=groupOrder.indexOf(player.position??'');return rank<0?groupOrder.length:rank;};
   const orderedStarters=starters.map((player,index)=>({player,index})).sort((a,b)=>order(a.player)-order(b.player)||a.index-b.index).map(row=>row.player);
-  const baseFormation='4-3-3' as const;
-  const places=Object.fromEntries(formations[baseFormation].map((slot,index)=>[slot.id,playerId(orderedStarters[index])]));
+  let baseFormation:FormationName='4-3-3';
+  let places:Record<string,string>=Object.fromEntries(formations[baseFormation].map((slot,index)=>[slot.id,playerId(orderedStarters[index])]));
+  let formationSource:'graphic'|'default'='default';
+  // The match's line-up graphic, when read, places the XI as match day mode shows it (12 Nov 2026, tester: Line Up put
+  // the latest XI in a default 4-3-3 — the top scorer as a holding midfielder — while match day showed 4-3-1-2). The
+  // shape as drawn wins over its label; it is used only when every drawn line fits the shape and all eleven are placed.
+  const shape=[formation?.drawn,formation?.formation].find((f):f is FormationName=>!!f&&(formationNames as string[]).includes(f));
+  if(formation&&shape){
+    const rows=slotRows(shape);
+    if(formation.lines.length===rows.length&&formation.lines.every((line,i)=>line.length===rows[i].length)){
+      const {lines,rest}=placeStarters(formation.lines,starters);
+      if(!rest.length&&lines.every(line=>line.every(Boolean))){
+        baseFormation=shape;formationSource='graphic';
+        places=Object.fromEntries(rows.flatMap((row,i)=>row.map((slot,j)=>[slot.id,playerId(lines[i][j]!.player)])));
+      }
+    }
+  }
   const tactic:Tactic={
-    version:1,name:'Temporary practice',baseFormation,phaseFormations:{...defaultPhaseFormations},
+    // Every phase starts from the same shape, as the default does (4-3-3 in each).
+    version:1,name:'Temporary practice',baseFormation,phaseFormations:Object.fromEntries(Object.keys(defaultPhaseFormations).map(phase=>[phase,baseFormation])) as Tactic['phaseFormations'],
     placements:Object.fromEntries(tacticalPhases.map(phase=>[phase.id,{...places}])) as TacticPlacements,
     xiPlayerIds:starters.map(playerId),benchPlayerIds:bench.map(playerId),lastEdited:'',
   };
@@ -105,7 +134,7 @@ export function buildTemporaryTacticsSeed({club,season,report}:{club:string;seas
     matchLabel:`${report.date} · ${report.home} ${report.homeScore}–${report.awayScore} ${report.away}`,
     // Nine is the editor's existing default, not a football eligibility rule.
     // Reports may contain more; every recorded substitute remains selected.
-    benchLimit:Math.max(9,bench.length),formationBasis:'experimental',
+    benchLimit:Math.max(9,bench.length),formationBasis:'experimental',formationSource,
     source:{dataCategory:'PublicFact',kind:'match-lineup',reference:matchReference,side,date:report.date,home:report.home,away:report.away},
   };
 }

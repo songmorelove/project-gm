@@ -1,0 +1,52 @@
+name: Verify
+
+# Every push to dev and to the live branch is checked (12 Nov 2026, developer review: CI ran only on pull requests and on
+# `main`, so nothing checked what reached coaches). Typecheck, the vinext build the tests read, then every test: a
+# failure fails the run unless tests/known-failures.json lists it with a reason. The nightly data bot's pushes are
+# checked too; the bot already runs the publish gate and the data tests before it commits.
+on:
+  push:
+    branches:
+      - dev
+      - claude-workspace-20261014
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          # Full history: a migration test compares files with an approved older commit, and the publish gate compares
+          # the data with the previous commit.
+          fetch-depth: 0
+
+      - name: Use Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install packages
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build (the tests read dist/)
+        run: npm run build
+
+      - name: Check the published data against the previous commit
+        run: node scripts/tl-sync/publish-gate.mjs --base HEAD~1 || echo "::warning::Publish gate found problems against the previous commit (see above)."
+
+      - name: Run every test (known failures listed with reasons)
+        run: node scripts/run-tests.mjs

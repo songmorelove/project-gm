@@ -7,6 +7,7 @@
  * card itself; the PDF is the browser's print of the same card.
  */
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
+import {PEAK_MIN_GOALS,PEAK_MIN_IN_PERIOD} from '../application/period-peak';
 import {createPortal} from 'react-dom';
 import {Printer,Share2,ZoomIn,ZoomOut} from 'lucide-react';
 import {toBlob} from 'html-to-image';
@@ -108,7 +109,8 @@ function GoalBox({b,kind}:{b:Brief;kind:'scored'|'conceded'}){
  // A "most" is said only for one clear period with 3+ goals out of 6+ (11 Nov 2026, testers: a 3-3-3 tie and a peak of
  // 2 read as patterns). Sides are shown only when the clips showed at least one (0/0/0 read as "broken").
  const rawPeak=b.periods?peakPeriods(b.periods,kind):null;
- const peak=rawPeak&&rawPeak.labels.length===1&&rawPeak.n>=3&&rawPeak.total>=6?rawPeak:null;
+ // Same rule as every page (application/period-peak.ts, 12 Nov 2026): one leader, or two level leaders together.
+ const peak=rawPeak&&rawPeak.labels.length<=2&&rawPeak.n>=PEAK_MIN_IN_PERIOD&&rawPeak.total>=PEAK_MIN_GOALS?rawPeak:null;
  const flankSeen=s.total-s.flankUnseen;
  const max=b.periods?Math.max(1,...b.periods.map(p=>p[kind])):1;
  // Lanes are the opponent's own left / centre / right in both boxes: for goals they conceded, the scorers came down

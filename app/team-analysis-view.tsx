@@ -4,6 +4,7 @@
  * takeaways, goals by period, late goals that changed results, depth by position and availability signals.
  */
 import {useEffect,useMemo} from 'react';
+import {periodPeak} from '../application/period-peak';
 import {TrendingDown,TrendingUp,Repeat2,UserX} from 'lucide-react';
 import {archivedMatchReports} from '../application/match-report';
 import {teamAnalysis} from '../application/team-analysis';
@@ -39,9 +40,8 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
  const bestScore=scored.indexOf(Math.max(...scored)),worstConcede=conceded.indexOf(Math.max(...conceded));
  // A period is "most" only when it leads alone with 3+ of 6+ goals, as in the opposition report (11 Nov testers:
  // "most 31–45" when it was 3-3-3). Ties name every leading period; too few goals say so instead of a pattern.
- const peakOf=(v:number[],total:number)=>{const m=Math.max(...v),at=v.map((x,i)=>x===m?i:-1).filter(i=>i>=0);
-  return total<6||m<3?{kind:'few' as const,n:m,at}:{kind:at.length===1?'one' as const:'tie' as const,n:m,at}};
- const scorePeak=peakOf(scored,a.totalScored),concedePeak=peakOf(conceded,a.totalConceded);
+ // One rule on every page (application/period-peak.ts, 12 Nov 2026): three or more level periods are a spread.
+ const scorePeak=periodPeak(scored),concedePeak=periodPeak(conceded);
  const periodList=(at:number[])=>at.map(i=>a.patterns.periods[i].label+'′').join(', ');
  const max=Math.max(1,...scored,...conceded);
  const byNumber=(n:number)=>players.find(p=>p.shirtNumber===n);
@@ -64,11 +64,11 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
   const sy=p.secondYellowDates??[];return {official:o,second:sy.length&&o===p.yellows+2*sy.length?sy.map(x=>dateLabel(x,{day:'numeric',month:'short'})).join(', '):null};};
  const nextComp=next?competitionById(next.tournament):null;
  const takeaways=[
-  a.totalConceded?{kind:'weak',icon:TrendingDown,label:tr('Biggest weakness'),title:concedePeak.kind==='one'?tr('{c} of {t} goals conceded in {p}′',{c:conceded[worstConcede],t:a.totalConceded,p:a.patterns.periods[worstConcede].label}):concedePeak.kind==='tie'?tr('Conceded most, {n} in each of: {p}',{n:concedePeak.n,p:periodList(concedePeak.at)}):tr('{t} goals conceded · too few to see a pattern',{t:a.totalConceded}),
+  a.totalConceded?{kind:'weak',icon:TrendingDown,label:tr('Biggest weakness'),title:concedePeak.kind==='one'?tr('{c} of {t} goals conceded in {p}′',{c:conceded[worstConcede],t:a.totalConceded,p:a.patterns.periods[worstConcede].label}):concedePeak.kind==='tie'?tr('Conceded most, {n} in each of: {p}',{n:concedePeak.n,p:periodList(concedePeak.at)}):tr(concedePeak.kind==='spread'?'{t} goals conceded · no period stands out':'{t} goals conceded · too few to see a pattern',{t:a.totalConceded}),
    body:lost?tr('Goals after the 75th minute cost {n} points this season.',{n:-lost}):tr('From {m} official match reports.',{m:a.patterns.eventMatches})}:null,
   a.subs.matches?{kind:'subs',icon:Repeat2,label:tr('After the first change'),title:tr('Conceded {a} after the first substitution, {b} before',{a:a.subs.after.conceded,b:a.subs.before.conceded}),
    body:tr('Scored {a} after, {b} before · first change usually around {m}′',{a:a.subs.after.scored,b:a.subs.before.scored,m:a.firstSub??'—'})}:null,
-  a.totalScored?{kind:'strong',icon:TrendingUp,label:tr('Strength'),title:scorePeak.kind==='one'?tr('Most goals scored: {p}′',{p:a.patterns.periods[bestScore].label}):scorePeak.kind==='tie'?tr('Scored most, {n} in each of: {p}',{n:scorePeak.n,p:periodList(scorePeak.at)}):tr('{t} goals scored · too few to see a pattern',{t:a.totalScored}),
+  a.totalScored?{kind:'strong',icon:TrendingUp,label:tr('Strength'),title:scorePeak.kind==='one'?tr('Most goals scored: {p}′',{p:a.patterns.periods[bestScore].label}):scorePeak.kind==='tie'?tr('Scored most, {n} in each of: {p}',{n:scorePeak.n,p:periodList(scorePeak.at)}):tr(scorePeak.kind==='spread'?'{t} goals scored · no period stands out':'{t} goals scored · too few to see a pattern',{t:a.totalScored}),
    body:scorePeak.kind==='one'?tr('{s} of {t} goals scored · home {h} pts, away {w} pts',{s:scored[bestScore],t:a.totalScored,h:a.home.points,w:a.away.points}):tr('{t} goals scored · home {h} pts, away {w} pts',{t:a.totalScored,h:a.home.points,w:a.away.points})}:null,
  ].filter(Boolean) as {kind:string;icon:typeof TrendingUp;label:string;title:string;body:string}[];
  return <section className="ta" aria-label={tr('Our team')}>
@@ -106,7 +106,7 @@ export function TeamAnalysisView({club,season,players}:{club:string;season:strin
    </article>
    {/* Every player's league cards and how many more until a ban (11 Nov 2026, tester: "a team table of yellow cards"). */}
    {leagueWatch&&leagueWatch.cards.length>0&&<article className="ta-card ta-cards" id="ta-cards">
-    <header><h2>{tr('Cards this season')}</h2><span>{tr(competitionShort(league))} · {tr('{n} official match reports',{n:leagueWatch.reportsRead})}</span></header>
+    <header><h2>{tr('Cards this season')}</h2><span>{tr(competitionShort(league))} · {tr('{n} official match reports',{n:leagueWatch.reportsRead})}{leagueWatch.reportsRead<leagueWatch.finishedMatches?` · ${tr('{m} of {t} matches have no report yet: a card from them is not counted',{m:leagueWatch.finishedMatches-leagueWatch.reportsRead,t:leagueWatch.finishedMatches})}`:''}</span></header>
     <div className="ta-cards-scroll"><table className="ta-cards-table"><thead><tr><th scope="col">{tr('Player')}</th><th scope="col">{tr('Yellows')}</th><th scope="col">{tr('Red cards')}</th><th scope="col">{tr('Until a ban')}</th></tr></thead>
      <tbody>{leagueWatch.cards.map(p=><tr key={p.number} data-k={p.matchesLeft>0?'out':p.toBan===1?'risk':undefined}>
       <th scope="row">{pname(p.number,personTr(p.name,p.nameTh))}</th><td>{p.yellows}{officialDiff(p)&&<sup className="ta-diff">*</sup>}</td>

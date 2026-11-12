@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ChevronLeft,ChevronRight,Search,X} from 'lucide-react';
 import {ageOn,availableMinutes,countryShort,filterTeamPlayers,getTeamPlayer,teamPlayerUrl,videoAssistRows,withScope,withVideoAssists,type StatScope,type TeamPlayer} from '@/application/team-players';
 import {leagueOf,seasonData} from '@/application/football-store';
@@ -10,6 +10,9 @@ import {OpponentPlayerProfile} from './opponent-player-profile';
 import {useI18n,personFull} from './i18n';
 import {useReportScope} from './opposition-briefing';
 import {setReportScope} from '@/application/report-scope';
+import {departedFor,isDeparted} from '@/application/departed-players';
+import {playerTarget} from '@/application/app-links';
+import {navigate} from './nav-trail';
 
 export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel='Opponent player profile',initialView='table',paged=true}:{players:TeamPlayer[];club:string;backLabel?:string;profileLabel?:string;initialView?:'cards'|'table';
  /** false: the whole squad in one list that scrolls (own Squad page, owner 21 Oct); true: rows that fit + ‹ › pager. */
@@ -22,6 +25,8 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
   // When the whole page scrolls (short windows), open the profile at its top, not where the table was.
   const shell=title?.closest?.('.tp-profile-shell');const top=shell?.getBoundingClientRect?.().top;if(top!==undefined&&top<0)window.scrollTo({top:Math.max(0,window.scrollY+top-80)});}else if(returnFocus.current){{const box=scroller();if(box)box.scrollTop=savedScroll.current;}returnFocus.current.focus({preventScroll:true})}},[reference]);
  function openPlayer(player:TeamPlayer,button:HTMLButtonElement){
+  // A player who left has no profile here: open him at his new club when we know it (12 Nov 2026).
+  if(isDeparted(player)){if(player.departed.to&&player.departed.toRowKey)navigate(playerTarget(player.departed.to,player.departed.toRowKey));return;}
   returnFocus.current=button;savedScroll.current=scroller()?.scrollTop??0;
   const url=teamPlayerUrl(location.href,club,player),value=url.searchParams.get('opponentPlayer')!;
   // Let the framework retain its own history state and synchronize this URL.
@@ -53,7 +58,11 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  // Official assists are hidden (too few recorded); the league's assists read from the highlights stand in when complete.
  const officialAst=players.some(p=>p.stats.assists!==null||(p.seasonTotals?.assists??null)!==null);
  const videoAst=officialAst?null:videoAssistRows(club);
- const rows=filterTeamPlayers(withVideoAssists(withScope(players,multi?scope:'competition'),videoAst),query,position,sort);
+ // Players who played for the club this season and have left it are listed too, flagged, so the club's totals add up
+ // (12 Nov 2026, tester at Buriram: three September starters had no row).
+ const departed=useMemo(()=>departedFor(club,players,!multi||scope==='competition'),[club,players,multi,scope]);
+ const rows=filterTeamPlayers([...withVideoAssists(withScope(players,multi?scope:'competition'),videoAst),...departed],query,position,sort);
+ const profileRows=rows.filter(p=>!isDeparted(p));
  // Player cards were removed (owner, 19 Oct 2026): the table is the only view. (Tried again on phones on 10 Nov; the
  // owner asked for the table back the same night.)
  const [view]=useState<'cards'|'table'>(initialView);
@@ -77,7 +86,7 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  useEffect(()=>setPage(0),[query,position,sort,scope]);
  const pages=perPage?Math.max(1,Math.ceil(rows.length/perPage)):1,pg=Math.min(page,pages-1);
  const shown=perPage?rows.slice(pg*perPage,pg*perPage+perPage):rows;
- const current=rows.find(p=>p.rowKey===selected)??shown[0]??null;
+ const current=profileRows.find(p=>p.rowKey===selected)??shown.find(p=>!isDeparted(p))??null;
  // Assists are hidden when the official data doesn't record them for most goals (withHonestAssists): no column of "—".
  const hasAst=rows.some(p=>p.stats.assists!==null);
  const ageOf=(p:TeamPlayer)=>ageOn(p.dateOfBirth,today);
@@ -85,7 +94,7 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  const ROLE:Record<Involvement,string>={started:'Started',sub:'Came on',unused:'Unused substitute',bench:'On the bench',out:'Not in the matchday squad'};
  const sortHead=(key:string,label:string,title:string,cls='tp-num')=><th scope="col" className={cls} aria-sort={sort===key?(key==='number'||key==='name'?'ascending':'descending'):undefined}><button type="button" className="tp-sort" title={t(title)} onClick={()=>chooseSort(key)}>{t(label)}</button></th>;
  return <><article className="to-panel tp-panel" aria-label="Team players" style={reference!==null?{display:'none'}:undefined}>
-  <header><h2 className="tp-title">{t('Players')} <small aria-live="polite">{rows.length===players.length?players.length:rows.length+' / '+players.length}</small></h2>
+  <header><h2 className="tp-title">{t('Players')} <small aria-live="polite">{profileRows.length===players.length?players.length:profileRows.length+' / '+players.length}{rows.length>profileRows.length?` · ${t('{n} not in the squad list',{n:rows.length-profileRows.length})}`:''}</small></h2>
    <div className="tp-posbar" role="group" aria-label={t('Position')}>{(['All','GK','DF','MF','FW'] as const).map(code=><button key={code} type="button" aria-pressed={position===code} onClick={()=>setPosition(code)}>{code==='All'?t('All'):code}<em>{code==='All'?players.length:players.filter(p=>p.position===code).length}</em></button>)}</div>
    <div className="tp-controls"><label className="tp-search"><Search size={16}/><input aria-label="Search team players" placeholder={t('Name or number')} value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button aria-label="Clear player search" onClick={()=>setQuery('')}><X size={14}/></button>}</label>
     <select className="tp-pos-select" aria-label="Player position" value={position} onChange={e=>setPosition(e.target.value)}><option value="All">{t('All positions')}</option>{['GK','DF','MF','FW'].map(p=><option key={p}>{p}</option>)}</select>
@@ -108,7 +117,7 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
     <tbody>{shown.map(p=>{const share=shareOf(p),age=ageOf(p),roles=recent.roles[p.rowKey]??[];return <tr key={p.rowKey} data-position={p.position} aria-selected={current?.rowKey===p.rowKey} onClick={e=>{
       // Phones and tablets have no side panel (≤979px): a tap anywhere on the row opens the player (10 Nov 2026).
       if(typeof matchMedia==='function'&&matchMedia('(max-width: 979px)').matches&&!(e.target as Element).closest('button,a,label,input,select')){const b=e.currentTarget.querySelector<HTMLButtonElement>('.tp-player-link');if(b){openPlayer(p,b);return}}
-      setSelected(p.rowKey)}}><td>{p.shirtNumber??'—'}</td><td><button className="tp-player-link" title={personName(p.name,p.nameTh)} onClick={e=>openPlayer(p,e.currentTarget)}>{personName(p.name,p.nameTh)}</button>{p.nameTh&&/[\u0E00-\u0E7F]/.test(p.nameTh)&&<small className="tp-name-th tp-name-alt" lang={locale==='th'?'en':'th'}>{locale==='th'?personFull(p.name):p.nameTh}</small>}</td><td><span className="tp-position" data-position={p.position}>{p.position}</span></td><td className="tp-nat" title={t(p.country)}>{countryShort(p.countryCode)??t(p.country)}</td><td className="tp-num">{age??'—'}</td>
+      setSelected(p.rowKey)}}><td>{p.shirtNumber??'—'}</td><td><button className="tp-player-link" title={personName(p.name,p.nameTh)} onClick={e=>openPlayer(p,e.currentTarget)}>{personName(p.name,p.nameTh)}</button>{p.nameTh&&/[\u0E00-\u0E7F]/.test(p.nameTh)&&<small className="tp-name-th tp-name-alt" lang={locale==='th'?'en':'th'}>{locale==='th'?personFull(p.name):p.nameTh}</small>}{isDeparted(p)&&<small className="tp-departed" title={t('Played for this club this season but is not in its official squad list; numbers from the official match reports')}>{p.departed.to?(()=>{const [before,after]=t('Left · now {team}',{team:'\u0001'}).split('\u0001');return <>{before}<span className="tp-departed-to">{teamName(p.departed.to)}</span>{after}</>;})():t('Not in the squad list')}</small>}</td><td><span className="tp-position" data-position={p.position}>{p.position}</span></td><td className="tp-nat" title={t(p.country)}>{countryShort(p.countryCode)??t(p.country)}</td><td className="tp-num">{age??'—'}</td>
      <td><span className="tp-last" role="img" aria-label={roles.map((r,i)=>`${teamName(recent.matches[i].opponent)}: ${t(ROLE[r])}`).join(', ')}>{roles.map((r,i)=><i key={i} data-role={r} title={`${teamName(recent.matches[i].opponent)} · ${t(ROLE[r])}`}/>)}</span></td>
      {(['appearances','starts'] as const).map(k=><td key={k} className="tp-num" data-zero={p.stats[k]===0||undefined}>{p.stats[k]??'—'}</td>)}
      <td className="tp-num tp-min" data-zero={p.stats.minutes===0||undefined}><span><b>{p.stats.minutes??'—'}</b></span>{share!==null&&<i aria-hidden><s style={{width:`${share*100}%`}}/></i>}</td>
@@ -121,9 +130,9 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  </article>{reference!==null&&<article className="to-panel tp-profile-shell" aria-label={profileLabel}>
   <div className="tp-profile-bar"><button className="to-back" onClick={back}><ArrowLeft size={16}/>{backLabel}</button>
    {player&&<span className="tp-crumb">{t('Squad')} › {personName(player.name,player.nameTh)}</span>}
-   {player&&(()=>{const i=rows.findIndex(p=>p.rowKey===player.rowKey);const prev=i>0?rows[i-1]:null,next=i>=0&&i<rows.length-1?rows[i+1]:null;
+   {player&&(()=>{const i=profileRows.findIndex(p=>p.rowKey===player.rowKey);const prev=i>0?profileRows[i-1]:null,next=i>=0&&i<profileRows.length-1?profileRows[i+1]:null;
     return <nav className="tp-step" aria-label={t('Players')}><button type="button" disabled={!prev} onClick={()=>prev&&stepTo(prev)} title={prev?personName(prev.name,prev.nameTh):undefined}><ChevronLeft size={16} aria-hidden/>{t('Previous player')}</button>
-     <span>{i+1} / {rows.length}</span><button type="button" disabled={!next} onClick={()=>next&&stepTo(next)} title={next?personName(next.name,next.nameTh):undefined}>{t('Next player')}<ChevronRight size={16} aria-hidden/></button></nav>;})()}
+     <span>{i+1} / {profileRows.length}</span><button type="button" disabled={!next} onClick={()=>next&&stepTo(next)} title={next?personName(next.name,next.nameTh):undefined}>{t('Next player')}<ChevronRight size={16} aria-hidden/></button></nav>;})()}
   </div>
   {player?<OpponentPlayerProfile player={player} club={club} titleRef={detailTitle}/>:<h2 ref={detailTitle} tabIndex={-1}>{t('Player unavailable')}</h2>}
  </article>}</>;

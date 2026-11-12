@@ -57,12 +57,14 @@ function Countdown({kickoff,date}:{kickoff:number|null;date:string|null}){
 
 type XIData={x:LastXI;formation:string|null;drawn:string|null;rows:(LastXI['starters'][number]&{fromSheet?:true})[][]}|null;
 /** One team's last starting XI in rows, the front line on top (attack is up), with the match it was from. */
-function XI({title,data}:{title:string;data:XIData}){
+// Players banned for this match are marked in their side's last XI (12 Nov 2026, tester: the opponent's suspended #17
+// stood in their XI with no marker while the report and the brief named him).
+function XI({title,data,banned}:{title:string;data:XIData;banned?:ReadonlySet<number>}){
  const {t,teamName,personName,locale}=useI18n();
  const v=data;
  return <div className="mdm-xi-team"><h3>{title}{v?.formation&&<b className="mdm-shape">{v.drawn??v.formation}</b>}</h3>
   {v?<><p className="mdm-sub">{t('{date} vs {team}',{date:new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(v.x.date+'T12:00:00Z')),team:teamName(v.x.opponent)})} · {v.x.side==='home'?`${v.x.homeScore}–${v.x.awayScore}`:`${v.x.awayScore}–${v.x.homeScore}`}{!v.formation&&` · ${t('formation not read')}`}</p>
-   <ol className="mdm-rows">{[...v.rows].reverse().map((row,i)=><li key={i}>{row.map(p=><span key={p.number} className="mdm-player" data-sheet={p.fromSheet||undefined} title={p.fromSheet?t('Placed from the official starting list'):undefined}><b>{p.number}</b>{callName(personName(p.name,p.nameTh))}{p.captain&&<i title={t('Captain')}>C</i>}</span>)}</li>)}</ol>
+   <ol className="mdm-rows">{[...v.rows].reverse().map((row,i)=><li key={i}>{row.map(p=><span key={p.number} className="mdm-player" data-sheet={p.fromSheet||undefined} data-banned={banned?.has(p.number)||undefined} title={banned?.has(p.number)?t('Suspended for this match'):p.fromSheet?t('Placed from the official starting list'):undefined}><b>{p.number}</b>{callName(personName(p.name,p.nameTh))}{p.captain&&<i title={t('Captain')}>C</i>}{banned?.has(p.number)&&<i className="mdm-ban">{t('Banned')}</i>}</span>)}</li>)}</ol>
    {v.drawn&&v.formation&&<p className="mdm-sub mdm-xi-note">{t('The graphic labels it {label} but draws the players as {drawn}.',{label:v.formation,drawn:v.drawn})}</p>}
    {v.rows.some(r=>r.some(p=>p.fromSheet))&&<p className="mdm-sub mdm-xi-note">{t('Dashed: the graphic showed a wrong number in that place; the player is taken from the official starting list.')}</p>}</>
   :<p className="mdm-sub">—</p>}
@@ -85,13 +87,14 @@ function MatchdayMode(){
   if(!next||!club||!opponent)return null;
   const comp=competitionById(next.tournament)??leagueOf(club);
   const discipline=comp?clubDiscipline(club,comp,competitionKind(comp),archivedMatchReports,season):null;
+  const theirDiscipline=comp?clubDiscipline(opponent,comp,competitionKind(comp),archivedMatchReports,season):null;
   const xi=(team:string)=>{const x=lastXI(team,archivedMatchReports,season,next.date!);const f=x?formationFor({tournament:x.tournament,date:x.date,home:x.home,away:x.away},team):null;return x?{x,formation:f?.formation??null,drawn:f?.drawn??null,rows:xiRows(x.starters,f?.lines)}:null};
   // A league match is read from league matches throughout: tips, first change and form (12 Nov 2026: form and first
   // change still counted cup ties).
   const leagueId=comp&&competitionKind(comp)==='cup'?null:leagueOf(opponent)?.tournament??null;
   const patterns=opponentPatterns(opponent,leagueId===null?archivedMatchReports:archivedMatchReports.filter(r=>r.tournament===leagueId),season);
   const sp=setPieceReport({club:opponent,finished:allMatches(),goals:goalVideosFor(opponent),reports:archivedMatchReports,season});
-  return {comp,discipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:averageMinute(patterns.firstSubMinutes),
+  return {comp,discipline,theirDiscipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:averageMinute(patterns.firstSubMinutes),
    // A league match is read from league matches (11 Nov 2026: cup goals against lower-league sides made the tips).
    tips:takeaways(opponent,season,getTeamPlayers(opponent),comp&&competitionKind(comp)==='cup'?'all':'league'),sp,spFor:setPieceLine(sp.scored),spAgainst:setPieceLine(sp.conceded),
    form:allMatches().filter(m=>(m.home===opponent||m.away===opponent)&&(leagueId===null||m.tournament===leagueId)&&m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.date).sort((a,b)=>b.date!.localeCompare(a.date!)).slice(0,5).reverse()
@@ -139,13 +142,14 @@ function MatchdayMode(){
    <h2><ShieldAlert size={20} aria-hidden/>{t('Our players: suspensions')}</h2>
    {d?<>
     <p className="mdm-line" data-level="out"><UserX size={18} aria-hidden/><span><b>{t('Suspended')}</b>{d.suspended.length?d.suspended.map(p=>`${who(p)} (${p.reason==='red'?t('red card'):t('{n} yellows',{n:p.yellows})})`).join(', '):t('None')}</span></p>
+    {view.theirDiscipline?.suspended.length?<p className="mdm-line" data-level="info"><UserX size={18} aria-hidden/><span><b>{t('{team} suspended',{team:teamName(opponent)})}</b>{view.theirDiscipline.suspended.map(p=>`${who(p)} (${p.reason==='red'?t('red card'):t('{n} yellows',{n:p.yellows})})`).join(', ')}</span></p>:null}
     {/* Recent sendings-off (12 Nov 2026, tester coach: our top scorer's red card was nowhere on this card). */}
     {(()=>{const reds=d.recentSendingsOff.filter((p,i,all)=>!d.suspended.some(s=>s.number===p.number)&&all.findIndex(x=>x.number===p.number)===i);
      const short=(x:string)=>new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z'));
      return reds.length?<p className="mdm-line" data-level="out"><UserX size={18} aria-hidden/><span><b>{t('Sent off recently')}</b>{reds.map(p=>`${who(p)} (${p.second?t('second yellow {d}',{d:short(p.date)}):short(p.date)})`).join(', ')}<small>{t('a sending-off bans at least {n} match; the actual length is not in the official data',{n:d.rules.redCardMinimumBan})}</small></span></p>:null;})()}
     {d.yellowRule?<p className="mdm-line" data-level="risk"><ShieldAlert size={18} aria-hidden/><span><b>{t('One card from a ban')}</b>{d.atRisk.length?d.atRisk.map(p=>`${who(p)} (${t('{n} yellows',{n:p.yellows})})`).join(', '):t('None')}</span></p>
      :<p className="mdm-sub">{t('Sending-offs only · this competition’s yellow-card rule is not recorded')}</p>}
-    <p className="mdm-sub">{t('{comp} · counted from {n} official match reports',{comp:view.comp?t(competitionShort(view.comp)):'',n:d.reportsRead})}{d.rules.status!=='confirmed'&&d.yellowRule?` · ${t('card rule as reported, not yet confirmed')}`:''}</p>
+    <p className="mdm-sub">{t('{comp} · counted from {n} official match reports',{comp:view.comp?t(competitionShort(view.comp)):'',n:d.reportsRead})}{d.reportsRead<d.finishedMatches?` · ${t('{m} of {t} matches have no report yet: a card from them is not counted',{m:d.finishedMatches-d.reportsRead,t:d.finishedMatches})}`:''}{d.rules.status!=='confirmed'&&d.yellowRule?` · ${t('card rule as reported, not yet confirmed')}`:''}</p>
    </>:<p className="mdm-sub">—</p>}
   </section>
 
@@ -156,8 +160,8 @@ function MatchdayMode(){
 
   <section className="mdm-card mdm-xi" aria-label={t('Last starting XI')}>
    <h2><Shirt size={20} aria-hidden/>{t('Last starting XI')}</h2>
-   <XI title={teamName(opponent)} data={view.theirs}/>
-   <XI title={teamName(club)} data={view.ours}/>
+   <XI title={teamName(opponent)} data={view.theirs} banned={new Set(view.theirDiscipline?.suspended.map(p=>p.number)??[])}/>
+   <XI title={teamName(club)} data={view.ours} banned={new Set(d?.suspended.map(p=>p.number)??[])}/>
    <p className="mdm-sub">{t('Official starting lists; formation read from the match highlight’s line-up graphic. Attack is up.')}</p>
   </section>
 
