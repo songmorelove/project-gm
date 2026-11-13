@@ -134,6 +134,13 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const publicPage=['home','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member'].includes(current);
  const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??t('Choose a club'):t('Loading club…'):workspace.clubName;
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
+ // The browser tab and shared links name the section and the club in the viewer's language (QC 14 Nov 2026: several
+ // pages kept the site-wide title, the others an English one).
+ useEffect(()=>{const m=productModules.find(x=>x.id===current);if(!m)return;
+  const dev=document.title.startsWith('[DEV] ')?'[DEV] ':'';
+  document.title=`${dev}${t(m.label)} — Project GM · ${teamName(displayedClub)}`;
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[current,displayedClub,locale]);
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
  const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck};
  const group=navigationGroupForModule(current);

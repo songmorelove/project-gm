@@ -651,9 +651,7 @@ function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWri
     };
   }, [readLocation]);
 
-  useEffect(() => {
-    document.title = `${viewLabels[activeView]} — Project GM · ${clubName}`;
-  }, [activeView,clubName]);
+  // The page title is set by the workspace shell (club-workspace.tsx), in the viewer's language.
 
   function handleSort(key: SortKey) {
     if (key === sortKey) {

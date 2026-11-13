@@ -1421,6 +1421,8 @@ export const th:Record<string,string>={
  'Shape and places as drawn on the line-up graphic of the official highlight, as in match day mode':'แผนและตำแหน่งตามกราฟิกตัวจริงในไฮไลต์ทางการ เหมือนโหมดวันแข่ง',
  'Shape from the official line-up graphic':'แผนตามกราฟิกไฮไลต์ทางการ',
  // Playing time, nation flag (13 Nov 2026)
+ 'Display recommendation':'คำแนะนำการแสดงผล','Turn the screen sideways to see more of the pitch and the data.':'หมุนจอแนวนอนเพื่อดูสนามและข้อมูลได้เต็มขึ้น','It still works upright.':'ยังใช้งานแนวตั้งได้ตามปกติ','Dismiss landscape recommendation':'ปิดคำแนะนำนี้',
+ 'Page not found':'ไม่พบหน้านี้','This page does not exist. Check the link, or go back to the home page.':'ไม่มีหน้านี้ ลองตรวจลิงก์อีกครั้ง หรือกลับไปหน้าหลัก','Back to the home page':'กลับหน้าหลัก','Project GM is temporarily unavailable':'Project GM ใช้งานไม่ได้ชั่วคราว','The data could not be loaded. Please try again in a moment.':'โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่',
  'Playing time':'การลงเล่น',
  'How the club has used him this season, from the official match reports':'สโมสรใช้งานผู้เล่นคนนี้อย่างไรในฤดูกาลนี้ จากรายงานการแข่งขันทางการ',
  'First-choice keeper':'มือหนึ่ง','Almost always starts':'ตัวจริงเกือบทุกนัด','Starts most matches':'ตัวจริงเป็นส่วนใหญ่',

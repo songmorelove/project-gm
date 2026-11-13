@@ -1,5 +1,9 @@
 "use client";
 import Link from 'next/link';
-export default function ErrorBoundary({reset}:{error:Error;reset:()=>void}){
- return <main className="gm-message"><h1>Project GM is temporarily unavailable</h1><p>No data could be loaded. Please retry or sign in again. Do not repeat a save until you have checked its saved state.</p><button onClick={reset}>Try again</button> <Link href="/login">Sign in</Link> <Link href="/">Return to Squad</Link></main>;
+import {LocaleProvider,useI18n} from './i18n';
+// In the viewer's language (QC 14 Nov 2026).
+export default function ErrorBoundary({reset}:{error:Error;reset:()=>void}){return <LocaleProvider><ErrorBody reset={reset}/></LocaleProvider>;}
+function ErrorBody({reset}:{reset:()=>void}){
+ const {t}=useI18n();
+ return <main className="gm-message"><h1>{t('Project GM is temporarily unavailable')}</h1><p>{t('The data could not be loaded. Please try again in a moment.')}</p><button onClick={reset}>{t('Try again')}</button> <Link href="/home">{t('Back to the home page')}</Link></main>;
 }
