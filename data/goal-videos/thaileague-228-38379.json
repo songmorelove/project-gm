@@ -14,7 +14,7 @@
     "youtubeId": "XYZoN6rG1EM",
     "viewedAt": "2026-11-09T20:30+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty. Passers added on 13 Nov 2026 from a second, frame-by-frame look at this highlight: an assist is set only where the passer's shirt number is read on screen and the ball goes from him straight to the scorer.",
   "goals": [
     {
       "id": "g32",
@@ -98,14 +98,13 @@
       "team": "away",
       "scorer": 8,
       "score": "0-4",
-      "assist": null,
-      "assistNote": "The pass before the goal can't be identified in the clip.",
-      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
-      "assistStatus": "unknown",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "short-pass",
       "shotZone": null,
       "pattern": "Short combination on the right, onto the left foot, finish",
       "patternTh": "ทำชิ่งสั้นทางขวา เข้าซ้าย จบสกอร์",
@@ -115,8 +114,8 @@
         "goal": 269.0,
         "replay": 273.4
       },
-      "how": "In stoppage time #15 Kaishu Kuroi and #8 Chawanwit combine on the right; Chawanwit works it onto his left and scores his fourth.",
-      "howTh": "ช่วงทดเจ็บ #15 ไคชู คุโรอิ เล่นสั้นกับ #8 ชวัลวิทย์ ทางขวา ชวัลวิทย์เข้าซ้ายแล้วยิงเป็นประตูที่สี่ของเขา"
+      "how": "In stoppage time #15 Kaishu Kuroi and #8 Chawanwit combine on the right; the ball comes back to #7 Jiranat Sopaanan, whose pass finds Chawanwit at the edge of the box, and he works it onto his left and scores his fourth.",
+      "howTh": "ช่วงทดเจ็บ #15 ไคชู คุโรอิ เล่นสั้นกับ #8 ชวัลวิทย์ ทางขวา บอลกลับมาที่ #7 จิระณัฏฐ์ ที่จ่ายให้ชวัลวิทย์หน้ากรอบเขตโทษ ชวัลวิทย์เข้าซ้ายแล้วยิงเป็นประตูที่สี่ของเขา"
     }
   ]
 }
