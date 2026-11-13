@@ -1,7 +1,12 @@
 "use client";
-import {useState,type RefObject} from 'react';
+import {useMemo,useState,type RefObject} from 'react';
 import {PlayerMatchHistory} from './player-match-history';
-import {ageOn,clipAssistsOf,countryShort,type TeamPlayer} from '@/application/team-players';
+import {ageOn,clipAssistsOf,countryShort,getTeamPlayers,type TeamPlayer} from '@/application/team-players';
+import {squadRoles} from '@/application/squad-roles';
+import {positionCounts} from '@/application/player-positions';
+import {positionGroup} from '@/application/formation-slots';
+import {PLAYING_TIME_LABEL} from '@/application/playing-time';
+import {Flag} from './flag';
 import {getPublishedRosterIdentity} from '@/application/published-roster-identities.mjs';
 import './player-profile-review.css';
 import {useI18n} from './i18n';
@@ -35,13 +40,16 @@ export function OpponentPlayerProfile({player,club,titleRef,youth=false}:{player
  const clipAst=youth?null:clipAssistsOf(club,player);
  const stats={...(player.seasonTotals??player.stats),...(clipAst!==null?{assists:clipAst}:{})};
  const code=countryShort(player.countryCode??known?.nationalityCode);
+ // Detailed position (line-up graphics of the official highlights) and playing time (official reports), 13 Nov 2026.
+ const roles=useMemo(()=>youth?null:squadRoles(club,getTeamPlayers(club)??[player],'all'),[club,player,youth]);
+ const pos=roles?.positions.get(player.rowKey)??null,pt=roles?.playingTime.get(player.rowKey)??null;
  return <div className="player-dossier opponent-dossier pp" data-position={player.position}>
   <header className="dossier-hero pp-hero">
    <span className="pp-photo" data-position={player.position}>{photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" referrerPolicy="no-referrer" onError={()=>setFailed(photo)}/></>:<svg viewBox="0 0 40 40" aria-hidden><circle cx="20" cy="14" r="8"/><path d="M5 38c2-9 8-13 15-13s13 4 15 13z"/></svg>}
     <b aria-label={player.shirtNumber!==null?`${t('Shirt number')} ${player.shirtNumber}`:undefined}>{player.shirtNumber??'—'}</b></span>
    <div className="pp-who"><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>
     <p>{other?<>{other} · </>:null}<TeamLink name={club}>{teamName(club)}</TeamLink>{youth?' U-21':''}</p>
-    <ul className="pp-chips"><li className="pp-pos" data-position={player.position}>{player.position}</li>{country!=='—'&&<li title={t(country)}>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}
+    <ul className="pp-chips"><li className="pp-pos" data-position={pos?positionGroup(pos.main):player.position} title={pos?t('Position on the line-up graphics of the official highlights: {counts} ({n} starts read). Listed on the official sheet as {pos}.',{counts:positionCounts(pos),n:pos.read,pos:player.position}):undefined}>{pos?[pos.main,...pos.others].join(' · '):player.position}</li>{country!=='—'&&<li title={t(country)} className="pp-nation"><Flag code={player.countryCode??known?.nationalityCode}/>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}{pt&&<li className="pp-pt" data-pt={pt.label} title={t('{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ (official match reports).',{label:t(PLAYING_TIME_LABEL[pt.label]),s:pt.starts,n:pt.matches,a:pt.appearances,m:pt.minutes??'—'})}>{t(PLAYING_TIME_LABEL[pt.label])}</li>}
      {age!==null&&<li>{t('{n} yrs',{n:age})}{bornText?` · ${bornText}`:''}</li>}{age===null&&bornText&&<li className="pp-bad-dob" title={t('The official record gives this birth date, which cannot be right for a league player.')}>{t('Age —')} · {t('official birth date {d} looks wrong',{d:bornText})}</li>}{height?<li>{height} cm</li>:null}</ul>
     {!youth&&<CompareFromProfile player={player}/>}</div>
    <div className="pp-kpis"><dl>{KPIS.map(([k,label])=><div key={k}><dd data-zero={stats[k]===0||undefined}>{stats[k]??'—'}{k==='assists'&&clipAst!==null?<sup>*</sup>:null}</dd><dt>{t(label)}</dt></div>)}</dl>

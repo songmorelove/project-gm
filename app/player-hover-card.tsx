@@ -6,6 +6,7 @@
  */
 import {useEffect,useRef,useState} from 'react';
 import {ArrowRight} from 'lucide-react';
+import {Flag} from './flag';
 import {ageOn,countryShort} from '@/application/team-players';
 import {seasonData} from '@/application/football-store';
 import {squadFor} from './app-links';
@@ -59,7 +60,7 @@ export function PlayerHoverCard(){
  return <div className="gm-pcard" ref={card} role="dialog" aria-label={personName(player.name,player.nameTh)} style={{top,left}}>
   <div className="gm-pcard-who"><span className="gm-pcard-photo">{photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" referrerPolicy="no-referrer" onError={()=>setFailed(photo)}/></>:(player.shirtNumber??'—')}{photo&&player.shirtNumber!==null&&<b>{player.shirtNumber}</b>}</span>
    <span style={{minWidth:0}}><strong>{personName(player.name,player.nameTh)}</strong>{other&&<small>{other}</small>}</span></div>
-  <ul className="gm-pcard-chips">{player.position!=='—'&&<li className="pos">{player.position}</li>}{age!==null&&<li>{t('{n} yrs',{n:age})}</li>}{player.heightCm?<li>{player.heightCm} cm</li>:null}{code&&<li>{code}</li>}</ul>
+  <ul className="gm-pcard-chips">{player.position!=='—'&&<li className="pos">{player.position}</li>}{age!==null&&<li>{t('{n} yrs',{n:age})}</li>}{player.heightCm?<li>{player.heightCm} cm</li>:null}{code&&<li className="gm-pcard-nation"><Flag code={player.countryCode}/>{code}</li>}</ul>
   <div className="gm-pcard-club">{teamName(shown.club)} · {seasonData().seasonLabel}</div>
   <dl className="gm-pcard-stats">{([['appearances','Apps'],['starts','Starts'],['goals','Goals'],['minutes','Min']] as const).map(([k,label])=><div key={k}><dd>{stats[k]??'—'}</dd><dt>{t(label)}</dt></div>)}</dl>
   <a className="gm-pcard-open" href={shown.href}>{t('Open full profile')}<ArrowRight size={15} aria-hidden/></a>

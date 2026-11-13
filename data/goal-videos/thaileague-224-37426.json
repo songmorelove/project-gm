@@ -14,7 +14,7 @@
     "youtubeId": "NlkZzKbjvbM",
     "viewedAt": "2026-10-28T22:50+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty. Passers added on 13 Nov 2026 from a second, frame-by-frame look at this highlight: an assist is set only where the passer is identified on screen (the number on his shirt or shorts, or the captain's armband checked against the official line-up), he is on the pitch at that minute, and the ball goes from him straight to the scorer.",
   "goals": [
     {
       "id": "g14",
@@ -74,10 +74,9 @@
       "team": "home",
       "scorer": 14,
       "score": "2-1",
-      "assist": null,
-      "assistNote": "Pull-back from a team-mate; the passer can't be identified in the clip",
-      "assistNoteTh": "บอลไหลย้อนจากเพื่อนร่วมทีม ในคลิประบุตัวผู้จ่ายไม่ได้",
-      "assistStatus": "unknown",
+      "assist": 12,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": "long-ball",
       "flank": "left",
@@ -91,8 +90,8 @@
         "goal": 230.0,
         "replay": 232.0
       },
-      "how": "Port switch it with a long ball from right to left; the receiver looks up and pulls it back for substitute #14 Teerasak, who sweeps it in with his left.",
-      "howTh": "การท่าเรือเปิดบอลยาวเปลี่ยนฝั่งจากขวาไปซ้าย ผู้รับบอลมองหาเพื่อนแล้วดึงกลับให้ตัวสำรอง #14 ธีรศักดิ์ แปะด้วยเท้าซ้ายสวนเข้าไป"
+      "how": "Port switch it with a long ball from right to left; #12 Francisco Clailson receives it on the touchline, looks up and pulls it back for substitute #14 Teerasak, who sweeps it in with his left.",
+      "howTh": "การท่าเรือเปิดบอลยาวเปลี่ยนฝั่งจากขวาไปซ้าย #12 Francisco Clailson รับบอลที่ข้างสนาม มองหาเพื่อนแล้วดึงกลับให้ตัวสำรอง #14 ธีรศักดิ์ แปะด้วยเท้าซ้ายสวนเข้าไป"
     }
   ]
 }

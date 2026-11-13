@@ -42,3 +42,4 @@
 
 /* Club names break only between words (clubWords). */
 .gm-words{white-space:nowrap}
+.gm-pcard-chips li.gm-pcard-nation{display:inline-flex;align-items:center;gap:5px}

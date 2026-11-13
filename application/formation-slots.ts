@@ -45,3 +45,31 @@ export function placeStarters<S extends {number:number;position?:string|null}>(l
  for(const o of waiting){if(o.group==='GK')continue;const p=left.find(s=>s.position!=='GK');if(p)fill(o,p);}
  return {lines:placed,rest:left};
 }
+
+/** Position code of a slot on the drawn line-up, in the short form football games use (13 Nov 2026, owner: "ใคร st rw lw
+ *  cm"). Read only from the shape of the drawing — which line, how many players in it, left/right end — never from the
+ *  player: back line LB/CB/RB (five across: LWB/RWB at the ends), front line ST (three or more: LW/RW at the ends);
+ *  one middle line CM, with LM/RM at the ends of four or more (LWB/RWB behind a back three); several middle lines: the
+ *  deepest of one or two is DM, the most advanced of one or two is AM and of three is LW/AM/RW, a line of four or more
+ *  is LM/CM/RM (LWB/RWB behind a back three). */
+export type PositionCode='GK'|'LB'|'CB'|'RB'|'LWB'|'RWB'|'DM'|'CM'|'LM'|'RM'|'AM'|'LW'|'RW'|'ST';
+export const POSITION_CODES:readonly PositionCode[]=['GK','LB','CB','RB','LWB','RWB','DM','CM','LM','RM','AM','LW','RW','ST'];
+export function slotPosition(lines:readonly (readonly unknown[])[],line:number,index:number):PositionCode{
+ if(line===0)return 'GK';
+ const n=lines[line].length,last=lines.length-1,back=lines[1]?.length??4;
+ const end=n>1&&index===0?'left':n>1&&index===n-1?'right':null;
+ const wide=(l:PositionCode,r:PositionCode,inner:PositionCode)=>end==='left'?l:end==='right'?r:inner;
+ if(line===1)return n>=5?wide('LWB','RWB','CB'):n===4?wide('LB','RB','CB'):'CB';
+ if(line===last)return n>=3?wide('LW','RW','ST'):'ST';
+ const flank=(inner:PositionCode)=>back<=3?wide('LWB','RWB',inner):wide('LM','RM',inner);
+ const middles=last-2,k=line-2;// middle lines are 2..last-1
+ if(middles===1)return n>=4?flank('CM'):'CM';
+ if(n>=4)return flank('CM');
+ if(k===0)return n<=2?'DM':'CM';
+ if(k===middles-1)return n===3?wide('LW','RW','AM'):'AM';
+ return 'CM';
+}
+/** The listed-position group (GK/DF/MF/FW) a position code belongs to. */
+export function positionGroup(code:PositionCode):'GK'|'DF'|'MF'|'FW'{
+ return code==='GK'?'GK':['LB','CB','RB','LWB','RWB'].includes(code)?'DF':['LW','RW','ST'].includes(code)?'FW':'MF';
+}

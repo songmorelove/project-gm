@@ -14,7 +14,7 @@
     "youtubeId": "iknxS9oL7PQ",
     "viewedAt": "2026-10-28T23:37+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty. Passers added on 13 Nov 2026 from a second, frame-by-frame look at this highlight: an assist is set only where the passer is identified on screen (the number on his shirt or shorts, or the captain's armband checked against the official line-up), he is on the pitch at that minute, and the ball goes from him straight to the scorer.",
   "goals": [
     {
       "id": "g62",
@@ -47,10 +47,9 @@
       "team": "home",
       "scorer": 44,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "The delivery came from a player the commentary names in a way that doesn't match the line-up, so the passer isn't recorded.",
-      "assistNoteTh": "ผู้บรรยายเรียกชื่อคนเปิดบอลไม่ตรงกับรายชื่อผู้เล่น จึงไม่ระบุผู้จ่าย",
-      "assistStatus": "unknown",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": null,
       "origin": "set-piece",
       "flank": null,
@@ -64,8 +63,8 @@
         "goal": 212.0,
         "replay": 223.1
       },
-      "how": "A set piece is curled to the near post, the keeper comes and misses it and #44 Chalermpong, arriving ahead of the defence, smashes it in.",
-      "howTh": "ลูกนิ่งเปิดโค้งมาเสาแรก ผู้รักษาประตูออกไม่เจอบอล #44 เฉลิมพงษ์ โฉบมาถึงก่อนแนวรับแล้วซัดเข้าไป"
+      "how": "Captain #8 Phanuwat Jinta curls a set piece to the near post, the keeper comes and misses it and #44 Chalermpong, arriving ahead of the defence, smashes it in.",
+      "howTh": "กัปตัน #8 ภานุวัฒน์ จินตะ เปิดลูกนิ่งโค้งมาเสาแรก ผู้รักษาประตูออกไม่เจอบอล #44 เฉลิมพงษ์ โฉบมาถึงก่อนแนวรับแล้วซัดเข้าไป"
     },
     {
       "id": "g76",

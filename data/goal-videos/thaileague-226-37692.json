@@ -14,7 +14,7 @@
     "youtubeId": "ffhGObMMMp0",
     "viewedAt": "2026-10-25T08:55+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions).",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read by eye from the official highlight video, frame by frame in the browser (no download). An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen is left empty. Read with the broadcast commentary (YouTube Thai auto-captions). Passers added on 13 Nov 2026 from a second, frame-by-frame look at this highlight: an assist is set only where the passer is identified on screen (the number on his shirt or shorts, or the captain's armband checked against the official line-up), he is on the pitch at that minute, and the ball goes from him straight to the scorer.",
   "goals": [
     {
       "id": "g65",
@@ -47,10 +47,9 @@
       "team": "home",
       "scorer": 10,
       "score": "2-0",
-      "assist": null,
-      "assistNote": "A pass in behind on the counter; the passer is not named",
-      "assistNoteTh": "จ่ายตัดหลังในจังหวะสวน ไม่ได้ระบุคนจ่าย",
-      "assistStatus": "unknown",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": "counter",
       "flank": "centre",
@@ -63,8 +62,8 @@
         "from": 263.0,
         "goal": 269.5
       },
-      "how": "In stoppage time #10 runs clear from halfway, goes round the keeper at the edge of the box and rolls it into the empty net.",
-      "howTh": "ช่วงทดเวลา #10 หลุดจากกลางสนาม เลี้ยงผ่านผู้รักษาประตูที่ออกมาหน้ากรอบ แล้วแตะเข้าประตูที่ว่าง"
+      "how": "In stoppage time #18 Natdanai Sangta plays a ball in behind from midfield; #10 runs clear from halfway, goes round the keeper at the edge of the box and rolls it into the empty net.",
+      "howTh": "ช่วงทดเวลา #18 ณัฐดนัย แสงทา ส่งบอลทะลุช่องจากกลางสนาม #10 หลุดจากกลางสนาม เลี้ยงผ่านผู้รักษาประตูที่ออกมาหน้ากรอบ แล้วแตะเข้าประตูที่ว่าง"
     }
   ]
 }

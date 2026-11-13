@@ -47,9 +47,13 @@ test('formations from the highlight graphics: counted, most used first; matches 
   const f=formations.find(x=>x.date===m.date&&x.home===m.home&&x.away===m.away);const side=f?(f.home===THEM?f.sides.home:f.sides.away):null;
   return {date:m.date,formation:side?.formation??null};});
  const s=B.formationSummary(games);
- assert.equal(s.matches,9);assert.equal(s.read,8);
- assert.deepEqual(s.uses.map(u=>[u.formation,u.n]),[['4-3-3',4],['4-4-2',2],['3-4-3',1],['4-2-3-1',1]]);
- assert.deepEqual(s.latest,{date:'2026-10-24',formation:'3-4-3'});
+ // 13 Nov 2026: the graphic of their 1 Nov match (Chiangmai United 1-1 Uttaradit, 4-3-3) was read, so all 9 are.
+ assert.equal(s.matches,9);assert.equal(s.read,9);
+ assert.deepEqual(s.uses.map(u=>[u.formation,u.n]),[['4-3-3',5],['4-4-2',2],['3-4-3',1],['4-2-3-1',1]]);
+ assert.deepEqual(s.latest,{date:'2026-11-01',formation:'4-3-3'});
+ // A match whose highlight showed no graphic is counted as played, not guessed.
+ const unread=B.formationSummary([...games,{date:'2026-11-20',formation:null}]);
+ assert.deepEqual([unread.matches,unread.read,unread.latest],[10,9,{date:'2026-11-01',formation:'4-3-3'}]);
  assert.deepEqual(B.formationSummary([]),{uses:[],read:0,matches:0,latest:null});
 });
 

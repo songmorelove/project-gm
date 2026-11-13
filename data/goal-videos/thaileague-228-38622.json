@@ -14,7 +14,7 @@
     "youtubeId": "x-SGzlIZtBQ",
     "viewedAt": "2026-10-29T00:01+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty. Passers added on 13 Nov 2026 from a second, frame-by-frame look at this highlight: an assist is set only where the passer is identified on screen (the number on his shirt or shorts, or the captain's armband checked against the official line-up), he is on the pitch at that minute, and the ball goes from him straight to the scorer.",
   "goals": [
     {
       "id": "g9",
@@ -47,25 +47,24 @@
       "team": "away",
       "scorer": 15,
       "score": "0-2",
-      "assist": null,
-      "assistNote": "The commentary doesn't name who crossed the ball, so the passer isn't recorded.",
-      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
-      "assistStatus": "unknown",
-      "situation": "open-play",
-      "origin": null,
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
       "flank": null,
-      "finalAction": "cross",
+      "finalAction": "set-piece-delivery",
       "shotZone": "box",
-      "pattern": "Cross, free header",
-      "patternTh": "เปิด โขก",
+      "pattern": "Corner, free header",
+      "patternTh": "เตะมุม โขก",
       "bodyPart": "head",
       "clip": {
         "from": 200.0,
         "goal": 203.0,
         "replay": null
       },
-      "how": "A cross into the box finds #15 Lucas Daubermann completely unmarked and he heads it in.",
-      "howTh": "บอลเปิดเข้ามา #15 ลูคัส เดาเบอร์มันน์ ไม่มีใครประกบโขกเข้าไป"
+      "how": "#10 Cristian Ivanobski takes a corner and finds #15 Lucas Daubermann completely unmarked; he heads it in.",
+      "howTh": "#10 Cristian Ivanobski เปิดเตะมุมเข้ามา #15 ลูคัส เดาเบอร์มันน์ ไม่มีใครประกบโขกเข้าไป"
     }
   ]
 }

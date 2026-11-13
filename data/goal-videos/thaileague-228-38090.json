@@ -14,7 +14,7 @@
     "youtubeId": "qLRAY9bM7nY",
     "viewedAt": "2026-10-28T23:07+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty. Passers added on 13 Nov 2026 from a second, frame-by-frame look at this highlight: an assist is set only where the passer is identified on screen (the number on his shirt or shorts, or the captain's armband checked against the official line-up), he is on the pitch at that minute, and the ball goes from him straight to the scorer.",
   "goals": [
     {
       "id": "g7",
@@ -48,14 +48,13 @@
       "team": "home",
       "scorer": 7,
       "score": "1-1",
-      "assist": null,
-      "assistNote": "The pass before the goal can't be identified in the clip.",
-      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
-      "assistStatus": "unknown",
+      "assist": 28,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
-      "finalAction": null,
+      "finalAction": "through-ball",
       "shotZone": null,
       "pattern": "Patient build-up, finish",
       "patternTh": "ค่อยๆ เจาะ จบสกอร์",
@@ -65,8 +64,8 @@
         "goal": 241.8,
         "replay": 254.4
       },
-      "how": "Yasothon probe patiently through #88 Sitichok and #28 Peemmawat before young #7 Ratthaphum scores the equaliser.",
-      "howTh": "ยโสธรค่อยๆ เจาะผ่าน #88 สิทธิโชค และ #28 ภีมวัจน์ ก่อนที่ดาวรุ่ง #7 รัฐภูมิ ยิงประตูตีเสมอ"
+      "how": "Yasothon probe patiently through #88 Sitichok; #28 Peemmawat takes a ball on his chest in midfield and flicks it on into space, and young #7 Ratthaphum runs onto it and slots the equaliser past the keeper.",
+      "howTh": "ยโสธรค่อยๆ เจาะผ่าน #88 สิทธิโชค #28 ภีมวัจน์ รับบอลด้วยหน้าอกกลางสนามแล้วเขี่ยต่อไปข้างหน้า ดาวรุ่ง #7 รัฐภูมิ วิ่งรับแล้วแปะผ่านผู้รักษาประตูตีเสมอ"
     },
     {
       "id": "g88",

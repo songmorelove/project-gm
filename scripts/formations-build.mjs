@@ -32,6 +32,7 @@ const NOTES={
  '38103:home':['The graphic prints the formation as 4-3-4; the players are drawn as 3-4-3.','กราฟิกพิมพ์แผนเป็น 4-3-4 แต่วางผู้เล่นแบบ 3-4-3'],
  '38635:away':['The graphic shows #1 in goal; the official XI has #20. That slot is left empty.','กราฟิกใส่ #1 เป็นผู้รักษาประตู แต่ใบทางการเป็น #20 จึงเว้นช่องนั้นไว้'],
  '38468:away':['The graphic shows #18 in goal; the official XI has #1. That slot is left empty.','กราฟิกใส่ #18 เป็นผู้รักษาประตู แต่ใบทางการเป็น #1 จึงเว้นช่องนั้นไว้'],
+ '38257:away':['The graphic shows #10 twice and leaves out #11 (in the official XI); those two slots are left empty.','กราฟิกใส่ #10 ซ้ำสองช่องและไม่มี #11 (ตัวจริงตามใบทางการ) จึงเว้นสองช่องนั้นไว้'],
 };
 // Printed labels that cannot be right (they do not add up to ten outfield players): the drawn shape is used.
 const LABEL_TYPO=new Set(['38469:home','38103:home']);
@@ -48,7 +49,10 @@ const parseLines=s=>s.split(';').map(line=>line.trim().split(/\s+/).map(x=>x==='
 const drawnShape=lines=>lines.slice(1).map(l=>l.length).join('-');
 
 const errors=[],out=Object.fromEntries(TOURNAMENTS.map(t=>[t,[]]));
+// A comment line "# viewed YYYY-MM-DD" sets the viewing date of the readings below it (default VIEWED).
+let viewed=VIEWED;
 for(const raw of read('data/formations/readings-2026-27.txt').split('\n')){
+ const mark=raw.match(/^# viewed (\d{4}-\d{2}-\d{2})/);if(mark){viewed=mark[1];continue;}
  if(!raw.trim()||raw.startsWith('#'))continue;
  const [mid,design,hF,hL,aF,aL,note='']=raw.split('|');
  const t=tournamentOf(mid,design);const L=t&&lineups[t][mid],H=t&&highlights[t][mid];
@@ -76,7 +80,7 @@ for(const raw of read('data/formations/readings-2026-27.txt').split('\n')){
  const home=side('home',hF,hL,th),away=side('away',aF,aL,ta);
  if(!home&&!away)continue;
  out[t].push({providerMatchId:Number(mid),date:L.date,home:L.home,away:L.away,
-  video:{publisher:H.publisher,url:H.url,youtubeId:H.youtubeId,viewedAt:VIEWED},
+  video:{publisher:H.publisher,url:H.url,youtubeId:H.youtubeId,viewedAt:viewed},
   sides:{home,away}});
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1);}

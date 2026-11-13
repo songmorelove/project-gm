@@ -9,7 +9,7 @@ import {ArrowLeft,ArrowRight,ChevronLeft,ChevronRight,Search,SlidersHorizontal,X
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
 import {AGE_RANGE,HEIGHT_RANGE,QUOTA_LABEL,activeChips,defaultFilters,filterRows,searchRows,sortRows,type LeagueKind,type Quota,type SearchFilters,type SearchRow,type SearchSort} from '@/application/player-search';
 import {usePerson} from './player-career';
-import {countryShort} from '@/application/team-players';
+import {Nation} from './flag';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
 import {ClubCrest} from './club-crest';
 import {MatchdayViewport} from './matchday-hub';
@@ -184,7 +184,7 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
     <header><Photo row={pick} size="l"/><div><h2>{personName(pick.player.name,pick.player.nameTh)}</h2>
      <small><span className="psx-team"><ClubCrest name={pick.club}/><span className="psx-team-n"><TeamLink name={pick.club}>{teamName(pick.club)}</TeamLink></span></span></small>
      <small>{leagueLine(pick)}</small>
-     <small><span className="tp-position" data-position={pick.player.position}>{pick.player.position}</span> · {pick.player.shirtNumber!==null?`#${pick.player.shirtNumber} · `:''}{countryShort(pick.player.countryCode)??t(pick.player.country)}{pick.quota&&pick.quota!=='TH'?' · '+t(QUOTA_LABEL[pick.quota]):''}</small></div></header>
+     <small><span className="tp-position" data-position={pick.player.position}>{pick.player.position}</span> · {pick.player.shirtNumber!==null?`#${pick.player.shirtNumber} · `:''}<Nation code={pick.player.countryCode} name={t(pick.player.country)}/>{pick.quota&&pick.quota!=='TH'?' · '+t(QUOTA_LABEL[pick.quota]):''}</small></div></header>
     <dl className="psx-kv">{([['Age',pick.age],['Height',pick.height],['Weight',pick.weight],['Apps',pick.apps],['Min',pick.minutes],['Goals',pick.goals]] as const).map(([k,v])=><div key={k}><dd>{v??'—'}</dd><dt>{t(k)}</dt></div>)}</dl>
     <ul className="psx-facts">
      {pick.age===null&&pick.player.dateOfBirth&&<li className="psx-warn"><span>{t('Birth date in official record')}</span><b>{pick.player.dateOfBirth} ⚠</b></li>}
