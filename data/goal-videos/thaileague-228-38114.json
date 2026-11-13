@@ -14,7 +14,7 @@
     "youtubeId": "DzrfI0C_erQ",
     "viewedAt": "2026-10-29T00:06+07:00"
   },
-  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — frame by frame, and from the commentary (YouTube's Thai auto-captions of the broadcast), which names the players in the move; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty. Passers added on 13 Nov 2026 from a second, frame-by-frame look at this highlight: an assist is set only where the passer is identified on screen (the number on his shirt or shorts, or the captain's armband checked against the official line-up), he is on the pitch at that minute, and the ball goes from him straight to the scorer.",
   "goals": [
     {
       "id": "g7",
@@ -22,10 +22,9 @@
       "team": "home",
       "scorer": 9,
       "score": "1-0",
-      "assist": null,
-      "assistNote": "The commentary doesn't name who crossed the ball, so the passer isn't recorded.",
-      "assistNoteTh": "ผู้บรรยายไม่ได้ระบุชื่อคนเปิดบอล จึงไม่ระบุผู้จ่าย",
-      "assistStatus": "unknown",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
       "situation": "open-play",
       "origin": null,
       "flank": null,
@@ -39,8 +38,8 @@
         "goal": 50.0,
         "replay": 68.2
       },
-      "how": "Yasothon break clear and the ball is played across for #9 Aroldo Arruda, who smashes it in first time.",
-      "howTh": "ยโสธรหลุดขึ้นมาแล้วเปิดให้ #9 อโรลโด้ อาร์รูด้า ซัดเต็มข้อเข้าไป"
+      "how": "Yasothon break clear; #7 Ratthaphum Sophasing gets to the right of the box and plays it back across for #9 Aroldo Arruda, who smashes it in first time.",
+      "howTh": "ยโสธรหลุดขึ้นมา #7 รัฐภูมิ โสพสิงห์ เข้าไปทางขวาของกรอบเขตโทษแล้วเปิดย้อนกลับให้ #9 อโรลโด้ อาร์รูด้า ซัดเต็มข้อเข้าไป"
     },
     {
       "id": "g12",
