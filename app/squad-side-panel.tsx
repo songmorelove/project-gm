@@ -13,15 +13,14 @@ import {usePerson} from './player-career';
 import {useI18n} from './i18n';
 import {PlayerGoalVideos} from './goal-videos';
 import {TeamLink,MatchLink,fixtureKeyOf} from './app-links';
-import type {PositionReading} from '@/application/player-positions';
 import type {PlayingTimeReading} from '@/application/playing-time';
-import {PositionChip,PlayingTimeTag} from './position-chip';
+import {PlayingTimeTag} from './playing-time-tag';
 import {Nation} from './flag';
 
 const STATS=[['appearances','Apps'],['starts','Starts'],['minutes','Min'],['goals','Goals'],['assists','Ast'],['yellowCards','YC']] as const;
 
-export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,onOpen,position=null,playingTime=null}:{player:TeamPlayer;club:string;age:number|null;share:number|null;
- position?:PositionReading|null;playingTime?:PlayingTimeReading|null;
+export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,onOpen,playingTime=null}:{player:TeamPlayer;club:string;age:number|null;share:number|null;
+ playingTime?:PlayingTimeReading|null;
  recent:RecentMatch[];roles:Involvement[];roleLabels:Record<Involvement,string>;onOpen:(e:MouseEvent<HTMLButtonElement>)=>void}){
  const {t,personName,teamName}=useI18n();
  const state=usePerson(player.personKey);
@@ -33,7 +32,7 @@ export function SquadSidePanel({player,club,age,share,recent,roles,roleLabels,on
  const other=player.nameTh&&/[\u0E00-\u0E7F]/.test(player.nameTh)?(personName(player.name,player.nameTh)===player.name?player.nameTh:player.name):null;
  return <aside className="tp-side" aria-label={t('Selected player')}>
   <header>{photo?<span className="tp-side-photo" data-position={player.position}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={()=>setPhotoFailed(photo)}/><b>{player.shirtNumber??'—'}</b></span>:<span className="tp-side-no" data-position={player.position}>{player.shirtNumber??'—'}</span>}
-   <div><h3>{personName(player.name,player.nameTh)}</h3><small>{other?<>{other} · </>:null}<PositionChip player={player} reading={position} full/> · <span className="tp-side-club"><TeamLink name={club}>{teamName(club)}</TeamLink></span></small></div></header>
+   <div><h3>{personName(player.name,player.nameTh)}</h3><small>{other?<>{other} · </>:null}<span className="tp-position" data-position={player.position}>{player.position}</span> · <span className="tp-side-club"><TeamLink name={club}>{teamName(club)}</TeamLink></span></small></div></header>
   <div className="tp-side-body">
   <dl className="tp-side-facts">{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
   {playingTime&&<p className="tp-side-pt"><span>{t('Playing time')}</span><PlayingTimeTag reading={playingTime}/></p>}

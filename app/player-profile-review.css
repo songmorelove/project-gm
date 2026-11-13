@@ -175,7 +175,6 @@
 .gm-product-shell .pc-pager button{min-height:0!important;height:22px!important;width:22px!important;padding:0!important;display:grid!important;place-items:center}
 /* 13 Nov 2026: flag beside the nationality, playing-time chip */
 .pp-chips .pp-nation{display:inline-flex;align-items:center;gap:6px}
-.pp-chips .pp-pos[title]{cursor:help}
 .pp-chips .pp-pt{display:inline-flex;align-items:center;gap:6px;font-weight:600;cursor:help}
 .pp-chips .pp-pt::before{content:"";width:7px;height:7px;border-radius:50%;background:#8796a8}
 .pp-chips .pp-pt:is([data-pt=first-choice-goalkeeper],[data-pt=important-player])::before{background:#1f7a4d}

@@ -117,12 +117,12 @@ function fixture({href=baseUrl,status='available',catalogGames=games,season='202
       if(name.endsWith('opposition-briefing'))return {useReportScope:()=>'league'};
       if(name.endsWith('application/report-scope'))return {setReportScope:()=>{}};
       if(name.endsWith('application/departed-players'))return {departedFor:()=>[],isDeparted:()=>false};
-      // Detailed position and playing time (13 Nov 2026) are tested in tests/player-positions.test.mjs.
-      if(name.endsWith('application/player-positions'))return {clubSheets:()=>({positions:new Map(),named:new Map()})};
-      if(name.endsWith('application/squad-roles'))return {squadRoles:()=>({positions:new Map(),playingTime:new Map()})};
+      // Playing time (13 Nov 2026) is tested in tests/playing-time.test.mjs.
+      if(name.endsWith('application/team-sheets'))return {clubSheets:()=>({named:new Map()})};
+      if(name.endsWith('application/squad-roles'))return {squadRoles:()=>({playingTime:new Map()})};
       if(name.endsWith('application/playing-time'))return {PLAYING_TIME_ORDER:[]};
       if(name==='./flag')return {Nation:'Nation'};
-      if(name==='./position-chip')return {PositionChip:'PositionChip',PlayingTimeTag:'PlayingTimeTag'};
+      if(name==='./playing-time-tag')return {PlayingTimeTag:'PlayingTimeTag'};
       if(name.endsWith('app-links'))return {playerTarget:()=>null};
       if(name.endsWith('nav-trail'))return {navigate:()=>{}};
       throw Error(name);
