@@ -13,7 +13,6 @@ import {setReportScope} from '@/application/report-scope';
 import {departedFor,isDeparted} from '@/application/departed-players';
 import {playerTarget} from '@/application/app-links';
 import {navigate} from './nav-trail';
-import {clubSheets} from '@/application/team-sheets';
 import {squadRoles} from '@/application/squad-roles';
 import {PLAYING_TIME_ORDER} from '@/application/playing-time';
 import {Nation} from './flag';
@@ -66,9 +65,8 @@ export function TeamPlayers({players,club,backLabel='Back to Squad',profileLabel
  // Players who played for the club this season and have left it are listed too, flagged, so the club's totals add up
  // (12 Nov 2026, tester at Buriram: three September starters had no row).
  const departed=useMemo(()=>departedFor(club,players,!multi||scope==='competition'),[club,players,multi,scope]);
- // Playing time from the official reports and team sheets (13 Nov 2026).
- const sheets=useMemo(()=>clubSheets(club,[...players,...departed]),[club,players,departed]);
- const info=useMemo(()=>squadRoles(club,players,scope,sheets),[club,players,scope,sheets]);
+ // Playing time from the official match reports (13 Nov 2026).
+ const info=useMemo(()=>squadRoles(club,players,scope),[club,players,scope]);
  const filtered=filterTeamPlayers([...withVideoAssists(withScope(players,multi?scope:'competition'),videoAst),...departed],query,position,sort);
  // Playing time sorts most used first (FM's order), then by minutes; rows without a label go last.
  const ptRank=(p:TeamPlayer)=>{const r=info.playingTime.get(p.rowKey);return r&&!isDeparted(p)?PLAYING_TIME_ORDER.indexOf(r.label):99;};

@@ -1423,8 +1423,8 @@ export const th:Record<string,string>={
  // Playing time, nation flag (13 Nov 2026)
  'Playing time':'การลงเล่น',
  'How the club has used him this season, from the official match reports':'สโมสรใช้งานผู้เล่นคนนี้อย่างไรในฤดูกาลนี้ จากรายงานการแข่งขันทางการ',
- 'First-Choice Goalkeeper':'ผู้รักษาประตูมือหนึ่ง','Backup':'ตัวสำรอง','Emergency Backup':'สำรองฉุกเฉิน','Important Player':'ผู้เล่นคนสำคัญ',
- 'Regular Starter':'ตัวจริงประจำ','Impact Sub':'ตัวสำรองลงบ่อย','Squad Player':'ตัวหมุนเวียน','Fringe Player':'ตัวเสริม',
+ 'First-choice keeper':'มือหนึ่ง','Almost always starts':'ตัวจริงเกือบทุกนัด','Starts most matches':'ตัวจริงเป็นส่วนใหญ่',
+ 'Mostly comes on as a sub':'ลงเป็นตัวเปลี่ยนเป็นหลัก','Some matches':'ได้ลงบางนัด','Few minutes':'ได้ลงน้อย','Not played yet':'ยังไม่ได้ลงเล่น',
  'Not enough matches or official numbers yet':'ยังมีนัดหรือตัวเลขทางการไม่พอ',
  '{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ (official match reports).':'{label}: ตัวจริง {s} จาก {n} นัดของทีม · ลงสนาม {a} นัด · {m} นาที (รายงานการแข่งขันทางการ)',
 };
