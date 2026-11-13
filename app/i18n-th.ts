@@ -160,7 +160,7 @@ export const th:Record<string,string>={
 '#{n} in the table':'อันดับ {n}','Leave this page? Unsaved changes will be lost.':'ออกจากหน้านี้? สิ่งที่แก้ไว้และยังไม่บันทึกจะหายไป','#{n} in {league}':'อันดับ {n} {league}','#{a} in {la} · #{b} in {lb} (different leagues)':'อันดับ {a} {la} · อันดับ {b} {lb} (คนละลีก)','{n} pts':'{n} คะแนน','Weakness':'จุดอ่อน','Danger':'อันตราย','Watch':'จับตา','Three things to know':'สามเรื่องที่ต้องรู้',
 'No goal in the first 30 minutes yet':'ยังไม่เคยยิงได้ใน 30 นาทีแรก','But {c} conceded in that time, from {m} matches this season.':'แต่เสียไปแล้ว {c} ประตูในช่วงนั้น จาก {m} นัดในฤดูกาลนี้',
 'Most goals conceded: {p}′':'เสียประตูมากที่สุดช่วง {p}′','{c} of {t} goals conceded, from {m} matches this season.':'เสีย {c} จาก {t} ประตู จาก {m} นัดในฤดูกาลนี้',
-'Their first change usually comes around {m}′.':'มักเปลี่ยนตัวแรกราวนาทีที่ {m}','{l} of {t} goals came after the 60th minute':'{l} ใน {t} ประตูมาหลังนาทีที่ 60',
+'Their first change usually comes around {m}′.':'มักเปลี่ยนตัวแรกราวนาทีที่ {m}','Under the current head coach ({n} matches), their first change usually comes around {m}′.':'ตั้งแต่โค้ชคนปัจจุบันคุม ({n} นัด) มักเปลี่ยนตัวแรกราวนาทีที่ {m}','current head coach · {n} matches':'เฉพาะโค้ชคนปัจจุบัน · {n} นัด','{n} matches under earlier coaches left out':'ไม่นับ {n} นัดของโค้ชคนก่อน','{l} of {t} goals came after the 60th minute':'{l} ใน {t} ประตูมาหลังนาทีที่ 60',
 'The end of the match is when they score most.':'ช่วงท้ายเกมคือช่วงที่พวกเขายิงได้มากที่สุด','Most goals scored: {p}′':'ยิงได้มากที่สุดช่วง {p}′','{s} of {t} goals scored.':'ยิงได้ {s} จาก {t} ประตู',
 '{g} of the team’s {t} goals':'ยิง {g} จาก {t} ประตูของทีม','{n} goal':'{n} ประตู','{n} goals':'{n} ประตู','{n} starts':'ตัวจริง {n} นัด','{n} minutes':'{n} นาที','all competitions':'ทุกรายการ',
 'Goalkeeper':'ผู้รักษาประตู','Defender':'กองหลัง','Midfielder':'กองกลาง','Forward':'กองหน้า',
@@ -969,7 +969,7 @@ export const th:Record<string,string>={
  'Left and right are their own left and right, attacking upwards.':'ซ้าย-ขวา คือซ้าย-ขวาของทีมนั้นตอนบุกขึ้นไป',
  'Named from our side: their left is our right.':'บอกจากฝั่งเรา: ฝั่งซ้ายของเขาคือฝั่งขวาของเรา',
  'How did the goals come?':'ประตูมาจากจังหวะไหน?',
- 'Most common last pass':'จังหวะสุดท้ายที่เจอบ่อย',
+ 'Most common final action':'จังหวะสุดท้ายที่เจอบ่อย',
  'When do they score?':'ยิงได้ช่วงไหนของเกม?',
  'When do they concede?':'เสียประตูช่วงไหนของเกม?',
  'Goals in each 15 minutes of the match':'จำนวนประตูในแต่ละช่วง 15 นาที',
@@ -1376,7 +1376,7 @@ export const th:Record<string,string>={
  'Minutes are the league’s official figures ({o}′); the match log adds up to {l}′. The official count can differ, for example a player sent off may be counted for the whole match.':'นาทีในตารางเป็นตัวเลขทางการของลีก ({o}′) ส่วนบันทึกรายนัดรวมได้ {l}′ ตัวเลขทางการอาจนับต่างกัน เช่น นัดที่โดนไล่ออกอาจถูกนับเต็มเกม',
  // Cards table (11 Nov 2026)
  'Cards this season':'ใบเหลือง-แดงฤดูกาลนี้','Yellows':'ใบเหลือง','Until a ban':'ถึงโดนแบน','one more = ban':'อีก 1 ใบโดนแบน','{n} more':'อีก {n} ใบ',
- 'suspended next match':'ติดแบนนัดหน้า','A ban at {list} yellows ({source}).':'โดนแบนเมื่อสะสมครบ {list} ใบ ({source})','league regulations':'ตามระเบียบลีก',
+ 'suspended next match':'ติดแบนนัดหน้า','A ban at {list} yellows ({source}).':'โดนแบนเมื่อสะสมครบ {list} ใบ ({source})','league regulations':'ตามระเบียบลีก','FA Thailand disciplinary regulation, 12th amendment (July 2025)':'ตามระเบียบวินัย มารยาท ส.บอล แก้ไขครั้งที่ 12 ก.ค. 2568',
  'as reported: {t}':'ตามที่สื่อรายงาน: {t}','This league’s yellow-card rule is not in our records: only sending-offs are counted.':'ยังไม่มีกฎสะสมใบเหลืองของลีกนี้ในข้อมูล นับเฉพาะใบแดง',
  'A red card bans at least the next match.':'ใบแดงโดนแบนอย่างน้อย 1 นัด','{n} official match reports':'รายงานแมตช์ทางการ {n} นัด',
  // Current run (11 Nov 2026)

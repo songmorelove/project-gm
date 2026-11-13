@@ -57,13 +57,18 @@ function briefData(opponent:string,mainClub:string,season:string,today:string){
  const xi=lastStartingXI(archivedMatchReports,opponent,season);
  const plan=xi?formationFor({tournament:xi.tournament??undefined,date:xi.date,home:xi.report.home,away:xi.report.away},opponent):null;
  const players=getTeamPlayers(opponent);
+ const sheetPosition=new Map<number,string>();
+ for(const r of [...archivedMatchReports].filter(r=>r.season===season&&(up(r.home)===up(opponent)||up(r.away)===up(opponent))).sort((a,b)=>a.date.localeCompare(b.date)))
+  for(const p of r.lineups[up(r.home)===up(opponent)?'home':'away'])if(p.position&&/^(GK|DF|MF|FW)$/.test(p.position))sheetPosition.set(p.number,p.position);
  return {opponent,mainClub,season,fixture,scope,standing:standingOf(opponent),coach:headCoachOf(opponent),form:recentForm(matches,opponent,5),formations,
   /** Finished matches the goal boxes cover (this season; league only for a league fixture). */ played:finished.length,
   scored:goalSide(goals,true),conceded:goalSide(goals,false),officialFor,officialAgainst,
   periods:patterns.eventMatches?patterns.periods:null,eventMatches:patterns.eventMatches,
   xi:xi?{...xi,formation:plan?.formation??null,drawn:plan?.drawn??null,lines:xiLines(xi.starters,plan?.lines??null)}:null,
   subs:subsSummary(substitutionHabits(opponent,reports,season)),
-  players:players?keyPlayerRows(withScope(players,scope==='league'?'competition':'all'),4):null,
+  // Position as on the club's latest team sheet, as the report's line-up table shows it (13 Nov 2026, tester: the image
+  // said "#14 Rikuto DF" from the registration list; his team sheets and the report say MF).
+  players:players?keyPlayerRows(withScope(players,scope==='league'?'competition':'all'),4).map(r=>({...r,player:{...r.player,position:sheetPosition.get(r.player.shirtNumber??-1)??r.player.position}})):null,
   cards:cardWatch(opponent,fixture,season),
   ours:ourSide(mainClub,fixture,season,scope==='league'),
   generatedAt:seasonData().generatedAt??null};

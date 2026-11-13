@@ -80,10 +80,6 @@
   {
    "test": "tests/supplement-person-write.test.mjs",
    "reason": "2025/26 historical-pipeline replay: the committed artifacts' bytes and checksums no longer match the fixtures (re-baselining needed). Not used by the live site."
-  },
-  {
-   "test": "a U-21 club page reads its two official records",
-   "reason": "tests/youth-league.test.mjs: official U-21 standings list Suphanburi FC twice (5 + 2 played) against 6 results — a quirk in the source data, not in the site."
   }
  ]
 }

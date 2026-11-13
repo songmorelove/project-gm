@@ -278,3 +278,6 @@
 .or-subs-line svg{vertical-align:-2px;display:inline-block!important;margin-left:2px}
 /* League matches / all competitions (testers, 11 Nov 2026) */
 /* .or-scope (league / all competitions switch) moved to scope-switch.css on 12 Nov 2026: Squad uses it too. */
+
+/* "current head coach · n matches" under the first-change figure (13 Nov 2026). */
+.or-facts dt small,.or-mini-stats dt small{display:block;margin-top:1px;font-size:10px;font-weight:500;color:var(--gm-muted,#6b7280);line-height:1.25}

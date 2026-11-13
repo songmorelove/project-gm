@@ -182,16 +182,27 @@ function MatchdayContent({mode,clubName='Police Tero FC'}:{mode:'calendar'|'fixt
   const byDate=useMemo(()=>{const out:{date:string|null;zone:string|null;games:Game[]}[]=[];for(const m of listed){const z=zone==='all'?zoneOfGame(m):null;const last=out[out.length-1];if(last&&last.date===m.date&&last.zone===z)last.games.push(m);else out.push({date:m.date,zone:z,games:[m]});}return out;},[listed,zone,zoneOfGame]);
   // One screen (21 Oct): a long list (one club's season, a status filter) pages with ‹ › instead of scrolling.
   const listBox=useRef<HTMLDivElement>(null);
-  const rowScorers=(m:Game)=>{if(!m.date)return null;const r=getMatchReport({date:m.date,home:m.home,away:m.away,homeScore:m.homeScore,awayScore:m.awayScore},seasonData().seasonLabel);
+  const reportOf=(m:Game)=>m.date?getMatchReport({date:m.date,home:m.home,away:m.away,homeScore:m.homeScore,awayScore:m.awayScore},seasonData().seasonLabel):null;
+  // Two different players with the same short name in the list (13 Nov 2026, tester: "Willian 38′" for Uthai Thani and
+  // "Willian 32′, 63′" for True Bangkok) are written with their second name too.
+  type Sheet=NonNullable<ReturnType<typeof reportOf>>['lineups']['home'][number];
+  const shortOf=(p:Sheet)=>callName(personTr(p.name,p.nameTh??null));
+  const rowScorers=(m:Game,clash:ReadonlySet<string>=new Set())=>{const r=reportOf(m);if(!r)return null;
    if(!r||r.eventsAvailable===false)return null;
    const out:{home:Map<string,string[]>;away:Map<string,string[]>}={home:new Map(),away:new Map()};
    for(const e of r.events){const goal=e.type==='goal'||e.type==='penalty_goal',own=e.type==='own_goal',red=e.type==='red_card'||e.type==='second_yellow';if(!goal&&!own&&!red)continue;
     const side=(own?(e.side==='home'?'away':'home'):e.side) as 'home'|'away';const p=r.lineups[e.side as 'home'|'away'].find(x=>x.number===e.player);
-    const n=(red?'\u0000':'')+(p?callName(personTr(p.name,p.nameTh??null)):`#${e.player}`)+(own?'\u0001OG':e.type==='penalty_goal'?'\u0001P':'');
+    const n=(red?'\u0000':'')+(p?(clash.has(shortOf(p))?personTr(p.name,p.nameTh??null).split(/\s+/).slice(0,2).join(' '):shortOf(p)):`#${e.player}`)+(own?'\u0001OG':e.type==='penalty_goal'?'\u0001P':'');
     const map=red?out[e.side as 'home'|'away']:out[side];map.set(n,[...(map.get(n)??[]),`${e.minute}′`]);}
    const fmt=(mp:Map<string,string[]>)=>[...mp.entries()].map(([n,ms])=>{const [name,tag]=n.replace('\u0000','').split('\u0001');return {red:n.startsWith('\u0000'),text:`${name} ${ms.join(', ')}`,tag:tag??''}});
    return {home:fmt(out.home),away:fmt(out.away)};};
-  const scMap=useMemo(()=>{const mp=new Map<string,NonNullable<ReturnType<typeof rowScorers>>>();for(const m of listed){if(!played(m))continue;const sc=rowScorers(m);if(sc&&(sc.home.length||sc.away.length))mp.set(keyOf(m),sc)}return mp},[listed]);
+  const scMap=useMemo(()=>{const mp=new Map<string,NonNullable<ReturnType<typeof rowScorers>>>();
+   const people=new Map<string,Set<string>>();
+   for(const m of listed){if(!played(m))continue;const r=reportOf(m);if(!r||r.eventsAvailable===false)continue;
+    for(const e of r.events){if(!['goal','penalty_goal','own_goal','red_card','second_yellow'].includes(e.type))continue;const p=r.lineups[e.side as 'home'|'away'].find(x=>x.number===e.player);
+     if(p)people.set(shortOf(p),(people.get(shortOf(p))??new Set()).add(personTr(p.name,p.nameTh??null)));}}
+   const clash=new Set([...people].filter(([,full])=>full.size>1).map(([k])=>k));
+   for(const m of listed){if(!played(m))continue;const sc=rowScorers(m,clash);if(sc&&(sc.home.length||sc.away.length))mp.set(keyOf(m),sc)}return mp},[listed]);
   const [fit,setFit]=useState<{box:number;h3:number;btn:number}|null>(null);
   const [listPage,setListPage]=useState<number|null>(null);
   useEffect(()=>setListPage(null),[club,status,competition,roundMode,round]);
