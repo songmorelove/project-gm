@@ -292,7 +292,6 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 .tp-pt-tag::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:#b9c4d0}
 .tp-pt-tag:is([data-pt=first-choice-keeper],[data-pt=almost-every-match])::before{background:#1f7a4d}
 .tp-pt-tag[data-pt=most-matches]::before{background:#4caf7d}
-.tp-pt-tag[data-pt=mostly-sub]::before{background:#3b7fc4}
 .tp-pt-tag[data-pt=some-matches]::before{background:#8796a8}
 .tp-pt-tag[data-pt=few-minutes]::before{background:#c9d2dc}
 .tp-pt-tag[data-pt=not-played]{color:var(--gm-muted);font-weight:500}
