@@ -179,5 +179,4 @@
 .pp-chips .pp-pt::before{content:"";width:7px;height:7px;border-radius:50%;background:#8796a8}
 .pp-chips .pp-pt:is([data-pt=first-choice-keeper],[data-pt=almost-every-match])::before{background:#1f7a4d}
 .pp-chips .pp-pt[data-pt=most-matches]::before{background:#4caf7d}
-.pp-chips .pp-pt[data-pt=mostly-sub]::before{background:#3b7fc4}
 .pp-chips .pp-pt:is([data-pt=few-minutes],[data-pt=not-played])::before{background:#c9d2dc}
