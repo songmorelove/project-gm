@@ -1420,4 +1420,13 @@ export const th:Record<string,string>={
  'played this season, {n} of them not in the squad list':'ลงเล่นฤดูกาลนี้ รวม {n} คนที่ไม่อยู่ในรายชื่อทีม',
  'Shape and places as drawn on the line-up graphic of the official highlight, as in match day mode':'แผนและตำแหน่งตามกราฟิกตัวจริงในไฮไลต์ทางการ เหมือนโหมดวันแข่ง',
  'Shape from the official line-up graphic':'แผนตามกราฟิกไฮไลต์ทางการ',
+ // Detailed position, playing time, nation flag (13 Nov 2026)
+ 'Playing time':'การลงเล่น',
+ 'How the club has used him this season, from the official match reports':'สโมสรใช้งานผู้เล่นคนนี้อย่างไรในฤดูกาลนี้ จากรายงานการแข่งขันทางการ',
+ 'First-Choice Goalkeeper':'ผู้รักษาประตูมือหนึ่ง','Backup':'ตัวสำรอง','Emergency Backup':'สำรองฉุกเฉิน','Important Player':'ผู้เล่นคนสำคัญ',
+ 'Regular Starter':'ตัวจริงประจำ','Impact Sub':'ตัวเปลี่ยนเกม','Squad Player':'ตัวหมุนเวียน','Fringe Player':'ตัวเสริม',
+ 'Position on the line-up graphics of the official highlights: {counts} ({n} starts read). Listed on the official sheet as {pos}.':'ตำแหน่งตามกราฟิกไลน์อัพในไฮไลต์ทางการ: {counts} (อ่านได้ {n} นัดที่เป็นตัวจริง) · ใบรายชื่อทางการระบุ {pos}',
+ 'Listed position on the official team sheet. No line-up graphic read so far shows him in a starting XI.':'ตำแหน่งตามใบรายชื่อทางการ ยังไม่มีกราฟิกไลน์อัพที่อ่านแล้วซึ่งมีผู้เล่นคนนี้เป็นตัวจริง',
+ 'Not enough matches or official numbers yet':'ยังมีนัดหรือตัวเลขทางการไม่พอ',
+ '{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ (official match reports).':'{label}: ตัวจริง {s} จาก {n} นัดของทีม · ลงสนาม {a} นัด · {m} นาที (รายงานการแข่งขันทางการ)',
 };

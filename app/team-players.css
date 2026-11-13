@@ -31,7 +31,7 @@
 /* Phone: number, player, position, apps and goals; the rest is in the player profile. */
 @media(max-width:600px){
  .tp-panel table{min-width:0!important;width:100%}
- .tp-panel :is(th,td):is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(8),:nth-child(9),:nth-child(11),:nth-child(12)){display:none}
+ .tp-panel :is(th,td):is(:nth-child(4),:nth-child(5),:nth-child(6),:nth-child(7),:nth-child(9),:nth-child(10),:nth-child(12),:nth-child(13)){display:none}
  .gm-product-shell .tp-scroll th.tp-c-no{width:44px}.gm-product-shell .tp-scroll th.tp-c-pos{width:48px}.gm-product-shell .tp-scroll th.tp-num{width:48px}.gm-product-shell .tp-scroll th.tp-c-name{width:auto}
  .tp-panel th,.tp-panel td{padding-left:6px!important;padding-right:6px!important}
  .tp-search,.tp-search input{width:100%}
@@ -283,3 +283,30 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 /* Players who left the club this season (12 Nov 2026): a small tag under the name. */
 .tp-panel .tp-departed{display:block;width:fit-content;max-width:100%;margin:3px 0 0;padding:1px 6px;border-radius:5px;background:#eef1f5;color:#4b5563;font-size:11px;font-weight:600;line-height:1.35;white-space:normal}
 .tp-panel .tp-departed-to{white-space:nowrap}
+
+/* ---- Detailed position, playing time and nation flag (13 Nov 2026, owner: FM-style "Playing Time" and "Nation") ---- */
+.tp-scroll th.tp-c-pos{width:84px!important}
+.tp-scroll th.tp-c-nat{width:76px!important}
+.tp-scroll th.tp-c-pt{width:142px}
+.tp-pos-detail{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;max-width:100%;cursor:help}
+.tp-pos-more{font-size:10.5px;font-weight:600;color:var(--gm-muted);overflow:hidden;text-overflow:ellipsis}
+.tp-position[data-read]{min-width:34px}
+.tp-scroll td.tp-pt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tp-pt-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--gm-text);cursor:help;white-space:nowrap}
+.tp-pt-tag::before{content:"";width:7px;height:7px;border-radius:50%;flex:none;background:#b9c4d0}
+.tp-pt-tag:is([data-pt=first-choice-goalkeeper],[data-pt=important-player])::before{background:#1f7a4d}
+.tp-pt-tag[data-pt=regular-starter]::before{background:#4caf7d}
+.tp-pt-tag[data-pt=impact-sub]::before{background:#3b7fc4}
+.tp-pt-tag:is([data-pt=squad-player],[data-pt=backup])::before{background:#8796a8}
+.tp-pt-tag[data-pt=fringe-player]::before{background:#c9d2dc}
+.tp-pt-tag[data-pt=emergency-backup]{color:var(--gm-muted);font-weight:500}
+.tp-pt-tag[data-pt=emergency-backup]::before{background:none;box-shadow:inset 0 0 0 1.5px #b9c4d0}
+.tp-pt-none{color:var(--gm-muted)}
+.tp-scroll td.tp-nat .gm-nation{gap:5px}
+.tp-side-pt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;font-size:12px;color:var(--gm-muted)}
+.tp-side>header .tp-pos-detail .tp-position{padding:1px 6px;min-width:0;font-size:10px}
+.tp-side>header .tp-pos-more{font-size:10px}
+/* Room for the new columns: the last-5 squares give way first (they stay in the side panel). */
+@media(max-width:1400px){.tp-scroll th.tp-c-last,.tp-scroll td.tp-last-cell{display:none}.tp-scroll th.tp-c-pt{width:122px}
+ .tp-scroll td .tp-pos-more{display:none}.tp-scroll th.tp-c-pos{width:66px!important}}
+@media(max-width:1100px){.tp-scroll th.tp-c-pt{width:112px}.tp-pt-tag{font-size:11px}.tp-scroll th.tp-c-pos{width:58px!important}}
