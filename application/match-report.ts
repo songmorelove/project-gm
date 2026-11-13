@@ -95,7 +95,12 @@ export function buildArchive(lineupFiles:readonly Record<string,unknown>[],squad
   const shared=(uses.get(numberKey(value))??0)>1&&/^\d+$/.test(id);
   const lineup:MatchReport=shared?{...value,providerMatchId:Number(id)}:value;
   const clash=out.some(r=>sameMatch(r,lineup)||(!shared&&r.season===lineup.season&&r.tournament===lineup.tournament&&r.sourceMatchNumber===lineup.sourceMatchNumber));
-  if(!clash)out.push(link(lineup));
+  if(!clash){out.push(link(lineup));continue;}
+  // A reviewed report of the same match keeps its own data but takes the head coaches the official sheet names
+  // (13 Nov 2026: Pattaya's "first change under the current coach" counted four reviewed reports that named nobody).
+  const coaches=(lineup as MatchReport&{headCoaches?:unknown}).headCoaches;
+  const i=out.findIndex(r=>sameMatch(r,lineup));
+  if(coaches&&i>=0&&!(out[i] as MatchReport&{headCoaches?:unknown}).headCoaches)out[i]={...out[i],headCoaches:coaches} as MatchReport;
  }
  return out;
 }

@@ -215,3 +215,9 @@
  :root .gm-product-shell .ab-counts>div{flex:1 1 0;min-width:0;padding:0 6px}
  :root .gm-product-shell .ab-counts dt{white-space:normal}
 }
+
+/* Phone header (13 Nov 2026): the language button and the tappable club name, over the generic header-button rule. */
+:root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-lang-toggle{min-width:44px;min-height:34px;height:34px;padding:0 11px;border:1.5px solid currentColor;border-radius:17px;background:transparent;color:inherit;font-size:13px;font-weight:700;line-height:1;display:grid;place-items:center;flex:none;margin:0 0 0 4px}
+:root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-lang-toggle:hover{background:rgba(255,255,255,.16)}
+:root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-mobile-identity{display:block;flex:1 1 auto;min-width:0;min-height:0;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:0}
+:root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-mobile-identity:hover{background:none}

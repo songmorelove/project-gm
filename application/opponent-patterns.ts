@@ -8,7 +8,11 @@ export type GoalPeriod = { label: string; scored: number; conceded: number };
 export type UsualStarter = { number: number; name: string; nameTh: string | null; position: string | null; starts: number };
 export type OpponentPatterns = {
   eventMatches: number; lineupMatches: number; periods: GoalPeriod[];
-  yellow: number; sentOff: number; firstSubMinutes: number[]; usualStarters: UsualStarter[];
+  yellow: number; sentOff: number; usualStarters: UsualStarter[];
+  /** First substitution of each match under the current head coach only (13 Nov 2026, tester round 4: Pattaya's
+   *  "first change" mixed three coaches' matches under the new coach's name). The coach is the one on the latest team
+   *  sheet; a sheet naming nobody counts. `firstSubOtherCoach` = matches left out because another coach was named. */
+  firstSubMinutes: number[]; firstSubCoach: string | null; firstSubOtherCoach: number;
 };
 
 export const PERIODS = ['1–15', '16–30', '31–45+', '46–60', '61–75', '76–90+'] as const;
@@ -22,6 +26,11 @@ export function periodIndex(minute: number | string): number {
 
 export function opponentPatterns(club: string, reports: readonly MatchReport[], season: string): OpponentPatterns {
   const mine = reports.filter(r => r.season === season && (r.home === club || r.away === club));
+  const norm = (n: string) => n.toUpperCase().replace(/\s+/g, ' ').trim();
+  const coachOf = (r: MatchReport) => (r as MatchReport & { headCoaches?: Partial<Record<'home' | 'away', string | null>> }).headCoaches?.[r.home === club ? 'home' : 'away'] ?? null;
+  const latestNamed = [...mine].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? '')).find(r => coachOf(r));
+  const coach = latestNamed ? coachOf(latestNamed) : null;
+  let firstSubOtherCoach = 0;
   const periods: GoalPeriod[] = PERIODS.map(label => ({ label, scored: 0, conceded: 0 }));
   let yellow = 0, sentOff = 0, eventMatches = 0;
   const firstSubMinutes: number[] = [];
@@ -43,11 +52,23 @@ export function opponentPatterns(club: string, reports: readonly MatchReport[], 
       if (e.type === 'yellow') yellow++;
       if (e.type === 'second_yellow' || e.type === 'red_card') sentOff++;
     }
+    const named = coachOf(r);
+    if (coach && named && norm(named) !== norm(coach)) { firstSubOtherCoach++; continue; }
     const firstSub = r.events.find(e => e.side === side && e.type === 'substitution');
     if (firstSub) firstSubMinutes.push(minuteOf(firstSub.minute));
   }
   const usualStarters = [...starts.values()].sort((a, b) => b.starts - a.starts || a.number - b.number).slice(0, 11);
-  return { eventMatches, lineupMatches: mine.length, periods, yellow, sentOff, firstSubMinutes, usualStarters };
+  return { eventMatches, lineupMatches: mine.length, periods, yellow, sentOff, firstSubMinutes, firstSubCoach: coach, firstSubOtherCoach, usualStarters };
+}
+
+type Translate = (key: string, values?: Record<string, string | number>) => string;
+/** "Their first change usually comes around 58′" — with the number of matches when earlier coaches' matches were left out. */
+export function firstChangeLine(p: Pick<OpponentPatterns, 'firstSubMinutes' | 'firstSubOtherCoach'>, t: Translate): string | null {
+  const m = averageMinute(p.firstSubMinutes);
+  if (m === null) return null;
+  return p.firstSubOtherCoach > 0
+    ? t('Under the current head coach ({n} matches), their first change usually comes around {m}′.', { n: p.firstSubMinutes.length, m })
+    : t('Their first change usually comes around {m}′.', { m });
 }
 
 /** Rounded mean. The first change is said as the average minute everywhere (QC 4–5 Nov: the briefing said the median,

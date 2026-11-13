@@ -87,7 +87,7 @@ export function MatchReportView({report:r,context,shareUrl,backHref}:{report:Mat
   if(A.decisive&&base(A.decisive.minute)>=80)story.push(tr('Winner in the {m}′',{m:String(A.decisive.minute)}));
   const late=A.goals.filter(e=>base(e.minute)>=75).length;if(late>=2)story.push(tr('{n} goals from the 75th minute',{n:late}));
   const subGoals=A.goals.filter(e=>e.type!=='own_goal'&&A.mins.get(A.key(e.side as Side,e.player))?.in!==undefined);
-  if(subGoals.length)story.push(tr('Substitutes scored {n}: {names}',{n:subGoals.length,names:subGoals.map(e=>callName(person(e.side as Side,e.player))).join(', ')}));
+  if(subGoals.length)story.push(tr('Substitutes scored {n}: {names}',{n:subGoals.length,names:subGoals.map(e=>{const who=person(e.side as Side,e.player);return `${who.startsWith('#')?who:`#${e.player} ${callName(who)}`} (${teamTr(r[e.side as Side])})`;}).join(', ')}));
  }
  const count=(s:Side,types:string[])=>A.events.filter(e=>e.side===s&&types.includes(e.type)).length;
  const avgAge=(s:Side)=>{const ages=r.lineups[s].filter(p=>p.starter).map(p=>age((p as Player).dateOfBirth,r.date)).filter((x):x is number=>x!==null);return ages.length>=8?(ages.reduce((n,x)=>n+x,0)/ages.length).toFixed(1):'—'};

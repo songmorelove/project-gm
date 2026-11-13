@@ -41,7 +41,39 @@
           "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AFC_Champions_League_Elite",
           "retrievedAt": "2026-10-26T17:45:00+07:00"
         }
-      ]
+      ],
+      "cards": {
+        "status": "confirmed",
+        "statusNote": "Latest published amendment of the FA Thailand disciplinary regulation (B.E. 2559, 12th amendment, July 2025); no later amendment for football was listed on the FA download pages for 2025 and 2026 (checked 13 Nov 2026). It is not season-specific. Every further 4 yellows after the 16th is also a 3-match ban. Counted per league, as the match reports of that league are read.",
+        "yellowBans": [
+          {
+            "at": 4,
+            "matches": 1
+          },
+          {
+            "at": 8,
+            "matches": 1
+          },
+          {
+            "at": 12,
+            "matches": 2
+          },
+          {
+            "at": 16,
+            "matches": 3
+          }
+        ],
+        "redCardMinimumBan": 1,
+        "sources": [
+          {
+            "title": "FA Thailand disciplinary regulation, 12th amendment (July 2025)",
+            "url": "https://fathailand.org.122.155.17.109.no-domain.name/uploads/download/58274c170d03c3688b28009011bf11ff.pdf",
+            "retrievedAt": "2026-11-13T13:20:00+07:00",
+            "listedAt": "https://fathailand.org/download/2025?language=en",
+            "clause": "Chapter 3, part 2, 1.1.1: 4 yellow cards = suspended for the next match; 1st time 1 match, 2nd 1, 3rd 2, 4th and every later time 3 (fines: T1 full rate, T2 two-thirds, T3 one-quarter). Cards count across both legs. Applies to the professional leagues and the association's other competitions."
+          }
+        ]
+      }
     },
     "T2": {
       "status": "reported",
@@ -73,7 +105,8 @@
         }
       ],
       "cards": {
-        "status": "reported",
+        "status": "confirmed",
+        "statusNote": "Latest published amendment of the FA Thailand disciplinary regulation (B.E. 2559, 12th amendment, July 2025); no later amendment for football was listed on the FA download pages for 2025 and 2026 (checked 13 Nov 2026). It is not season-specific. Every further 4 yellows after the 16th is also a 3-match ban. Counted per league, as the match reports of that league are read.",
         "yellowBans": [
           {
             "at": 4,
@@ -95,7 +128,14 @@
         "redCardMinimumBan": 1,
         "sources": [
           {
-            "title": "Daily News — new-season Thai League rules (yellow cards: 4 → 1 match, 8 → 1, 12 → 2, 16 → 3)",
+            "title": "FA Thailand disciplinary regulation, 12th amendment (July 2025)",
+            "url": "https://fathailand.org.122.155.17.109.no-domain.name/uploads/download/58274c170d03c3688b28009011bf11ff.pdf",
+            "retrievedAt": "2026-11-13T13:20:00+07:00",
+            "listedAt": "https://fathailand.org/download/2025?language=en",
+            "clause": "Chapter 3, part 2, 1.1.1: 4 yellow cards = suspended for the next match; 1st time 1 match, 2nd 1, 3rd 2, 4th and every later time 3 (fines: T1 full rate, T2 two-thirds, T3 one-quarter). Cards count across both legs. Applies to the professional leagues and the association's other competitions."
+          },
+          {
+            "title": "Daily News — new-season Thai League rules (yellow cards: 4 → 1 match, 8 → 1, 12 → 2, 16 → 3), 19 Aug 2025",
             "url": "https://www.dailynews.co.th/articles/5030111/",
             "retrievedAt": "2026-10-19T22:50:00+07:00"
           }
@@ -242,7 +282,39 @@
           "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Thai_League_3_National_Championship",
           "retrievedAt": "2026-11-04T02:10:00+07:00"
         }
-      ]
+      ],
+      "cards": {
+        "status": "confirmed",
+        "statusNote": "Latest published amendment of the FA Thailand disciplinary regulation (B.E. 2559, 12th amendment, July 2025); no later amendment for football was listed on the FA download pages for 2025 and 2026 (checked 13 Nov 2026). It is not season-specific. Every further 4 yellows after the 16th is also a 3-match ban. Counted per league, as the match reports of that league are read.",
+        "yellowBans": [
+          {
+            "at": 4,
+            "matches": 1
+          },
+          {
+            "at": 8,
+            "matches": 1
+          },
+          {
+            "at": 12,
+            "matches": 2
+          },
+          {
+            "at": 16,
+            "matches": 3
+          }
+        ],
+        "redCardMinimumBan": 1,
+        "sources": [
+          {
+            "title": "FA Thailand disciplinary regulation, 12th amendment (July 2025)",
+            "url": "https://fathailand.org.122.155.17.109.no-domain.name/uploads/download/58274c170d03c3688b28009011bf11ff.pdf",
+            "retrievedAt": "2026-11-13T13:20:00+07:00",
+            "listedAt": "https://fathailand.org/download/2025?language=en",
+            "clause": "Chapter 3, part 2, 1.1.1: 4 yellow cards = suspended for the next match; 1st time 1 match, 2nd 1, 3rd 2, 4th and every later time 3 (fines: T1 full rate, T2 two-thirds, T3 one-quarter). Cards count across both legs. Applies to the professional leagues and the association's other competitions."
+          }
+        ]
+      }
     }
   }
 }

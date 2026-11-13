@@ -54,10 +54,10 @@ export function SubstitutionHabitsView({club}:{club:string}){
  const N=h.matches.length;
  return <div className="sh sh2">
   <section className="sh2-top">
-   <div className="sh2-coach"><small>{tr('Head coach')}</small><b>{h.coach?titleCase(h.coach):'—'}</b><span>{tr('From their last {n} matches',{n:N})} · {scope==='league'?tr('League matches'):tr('All competitions')}</span></div>
+   <div className="sh2-coach"><small>{tr('Head coach')}</small><b>{h.coach?titleCase(h.coach):'—'}</b><span>{tr('From their last {n} matches',{n:N})} · {scope==='league'?tr('League matches'):tr('All competitions')}{h.skippedOtherCoach?` · ${tr('{n} matches under earlier coaches left out',{n:h.skippedOtherCoach})}`:''}</span></div>
    <div className="sh2-fact"><small>{tr('First change')}</small><b>{tr('Around minute {m}',{m:round(h.firstSub.avg)})}</b><span>{h.firstSub.halfTimeMatches?tr('At half-time in {n} of {of} matches',{n:h.firstSub.halfTimeMatches,of:N}):tr('Earliest {a}′ · latest {b}′',{a:round(h.firstSub.earliest),b:round(h.firstSub.latest)})}</span></div>
    <div className="sh2-fact"><small>{tr('Changes most often')}</small><b>{busiest&&busiest.count?tr(WINDOW_WORD[busiest.label]):'—'}</b><span>{busiest?tr('{n} of {of} changes',{n:busiest.count,of:h.totalSubs}):''}</span></div>
-   <div className="sh2-fact"><small>{tr('Players changed per match')}</small><b>{tr('{n} players',{n:Math.round(h.avgSubs)})}</b><span>{tr('All five used in {n} of {of} matches',{n:h.usedAll,of:N})}</span></div>
+   <div className="sh2-fact"><small>{tr('Players changed per match')}</small><b>{tr('{n} players',{n:Math.round(h.avgSubs*10)/10})}</b><span>{tr('All five used in {n} of {of} matches',{n:h.usedAll,of:N})}</span></div>
    <div className="sh2-fact" data-good={h.subGoals.length>0||undefined}><small>{tr('Goals by substitutes')}</small><b>{h.subGoals.length?tr('{n} goals',{n:h.subGoals.length}):tr('None yet')}</b><span>{h.subGoals.slice(0,2).map(g=>`${name(g)} ${g.minute}′`).join(' · ')}</span></div>
   </section>
   <div className="sh2-grid">

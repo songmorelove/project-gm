@@ -33,3 +33,21 @@ test('own goals count for the other side; cards and changes only for the club; l
   assert.equal(p.yellow, 1); assert.equal(p.sentOff, 1); assert.deepEqual(p.firstSubMinutes, [58]);
   assert.equal(p.usualStarters.length, 11);
 });
+
+test('first change: only the current head coach\'s matches (the coach on the latest sheet); a sheet naming nobody counts', async () => {
+  const { firstChangeLine } = await import('data:text/javascript;base64,' + Buffer.from(js).toString('base64'));
+  const coached = (date, home, away, coaches, minute) => ({ ...report(home, away, [{ minute, side: home === 'P' ? 'home' : 'away', type: 'substitution', player: 20, out: 4 }]), date, headCoaches: coaches });
+  const p = opponentPatterns('P', [
+    coached('2026-09-05', 'X', 'P', { away: 'PIPOB ON-MO' }, 46),
+    coached('2026-10-10', 'P', 'X', { home: 'ARTHIT ONKHAM' }, 50),
+    coached('2026-11-01', 'P', 'X', { home: 'THITISAK KARUNKRON' }, 60),
+    coached('2026-11-04', 'X', 'P', {}, 64),
+    coached('2026-11-07', 'X', 'P', { away: 'Thitisak  Karunkron' }, 68),
+  ], '2026/27');
+  assert.equal(p.firstSubCoach, 'Thitisak  Karunkron');
+  assert.deepEqual(p.firstSubMinutes, [60, 64, 68]); assert.equal(p.firstSubOtherCoach, 2);
+  assert.equal(p.eventMatches, 5, 'goals and cards still count every match');
+  const t = (k, v) => k.replace(/\{(\w+)\}/g, (_, x) => v[x]);
+  assert.equal(firstChangeLine(p, t), 'Under the current head coach (3 matches), their first change usually comes around 64′.');
+  assert.equal(firstChangeLine({ firstSubMinutes: [58], firstSubOtherCoach: 0 }, t), 'Their first change usually comes around 58′.');
+});

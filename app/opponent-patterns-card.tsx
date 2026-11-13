@@ -34,7 +34,7 @@ export function OpponentPatternsCard({club,season}:{club:string;season:string}){
     <dl className="or-mini-stats">
      <div><dt>{tr('Yellow cards')}</dt><dd>{p.eventMatches?p.yellow:'—'}</dd></div>
      <div><dt>{tr('Sent off')}</dt><dd>{p.eventMatches?p.sentOff:'—'}</dd></div>
-     <div><dt>{tr('First change (average)')}</dt><dd>{firstSub!==null?`${firstSub}′`:'—'}</dd></div>
+     <div><dt>{tr('First change (average)')}{firstSub!==null&&p.firstSubOtherCoach>0&&<small>{tr('current head coach · {n} matches',{n:p.firstSubMinutes.length})}</small>}</dt><dd>{firstSub!==null?`${firstSub}′`:'—'}</dd></div>
     </dl>
    </section>
    <section aria-label={tr('Most used starters')}>

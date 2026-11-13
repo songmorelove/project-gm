@@ -13,7 +13,7 @@ import {allMatches,competitionById,competitionKind,competitionShort,leagueOf,sea
 import {archivedMatchReports} from '@/application/match-report';
 import {clubDiscipline} from '@/application/discipline';
 import {formationFor} from '@/application/formations';
-import {opponentPatterns,averageMinute} from '@/application/opponent-patterns';
+import {opponentPatterns,averageMinute,firstChangeLine} from '@/application/opponent-patterns';
 import {getTeamPlayers} from '@/application/team-players';
 import {goalVideosFor} from '@/application/goal-videos';
 import {currentSpell,coachDisplay} from '@/application/coaches';
@@ -94,7 +94,7 @@ function MatchdayMode(){
   const leagueId=comp&&competitionKind(comp)==='cup'?null:leagueOf(opponent)?.tournament??null;
   const patterns=opponentPatterns(opponent,leagueId===null?archivedMatchReports:archivedMatchReports.filter(r=>r.tournament===leagueId),season);
   const sp=setPieceReport({club:opponent,finished:allMatches(),goals:goalVideosFor(opponent),reports:archivedMatchReports,season});
-  return {comp,discipline,theirDiscipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:averageMinute(patterns.firstSubMinutes),
+  return {comp,discipline,theirDiscipline,ours:xi(club),theirs:xi(opponent),standing:standingOf(opponent),firstSub:averageMinute(patterns.firstSubMinutes),firstSubFrom:patterns,
    // A league match is read from league matches (11 Nov 2026: cup goals against lower-league sides made the tips).
    tips:takeaways(opponent,season,getTeamPlayers(opponent),comp&&competitionKind(comp)==='cup'?'all':'league'),sp,spFor:setPieceLine(sp.scored),spAgainst:setPieceLine(sp.conceded),
    form:allMatches().filter(m=>(m.home===opponent||m.away===opponent)&&(leagueId===null||m.tournament===leagueId)&&m.eventStatus==='FINISHED'&&m.homeScore!==null&&m.date).sort((a,b)=>b.date!.localeCompare(a.date!)).slice(0,5).reverse()
@@ -124,9 +124,9 @@ function MatchdayMode(){
  facts.push({key:'table',title:<>{st?.rank!=null?t('Rank {n}',{n:st.rank}):'—'}{st?.points!=null?` · ${st.points} ${t('Pts')}`:''}{view.form.length>0&&<span className="mdm-form" aria-label={view.form.map(f=>f.label).join(', ')}>{view.form.map(f=><i key={f.key} data-result={f.r} title={f.label}>{t(f.r)}</i>)}</span>}</>,body:st?.table??undefined});
  view.tips.forEach((k,i)=>facts.push({key:k.kind+i,title:k.title,body:k.body}));
  if(view.spFor||view.spAgainst)facts.push({key:'sp',title:[view.spFor?t('Set pieces: scored {n} of {t} goals whose start the clip shows',{n:view.spFor.n,t:view.spFor.of})+(view.spFor.top&&view.spFor.n?` (${t('most: {k}',{k:t(SET_PIECE_LABEL[view.spFor.top])})})`:''):null,view.spAgainst?t('conceded {n} of {t}',{n:view.spAgainst.n,t:view.spAgainst.of}):null].filter(Boolean).join(' · '),
-  body:t('Clips read: {n} of {m} matches',{n:view.sp.read,m:view.sp.matches})});
+  body:t('Clips read: {n} of {m} matches',{n:view.sp.read,m:view.sp.matches})+(view.sp.goalless>0?' · '+t('including {n} goalless (no clip needed)',{n:view.sp.goalless}):'')});
  // The scoring takeaway already ends with the first-change line when it is shown (QC 5 Nov: it was said twice).
- const subLine=view.firstSub!==null?t('Their first change usually comes around {m}′.',{m:view.firstSub}):null;
+ const subLine=firstChangeLine(view.firstSubFrom,t);
  if(subLine&&!view.tips.some(k=>k.body?.includes(subLine)))facts.push({key:'sub',title:subLine});
 
  return shell(<>

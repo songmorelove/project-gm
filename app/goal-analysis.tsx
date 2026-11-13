@@ -129,7 +129,7 @@ function AllGoals({club,onReport,scoped}:{club:string;onReport:(g:ClubGoalVideo)
     <h3>{t('How did the goals come?')}</h3>
     <ul>{SIT_ORDER.filter(s=>sit.get(s)).map(s=><li key={s}><button type="button" data-on={on('situation',s)||undefined} onClick={()=>toggle('situation',s)}><span>{t(SITUATION[s])}</span><i><s data-s={s} style={{width:`${sit.get(s)/maxSit*100}%`}}/></i><b>{sit.get(s)}</b></button></li>)}
      {sit.unseen>0&&<li className="ga2-unseen"><span>{t('Not seen in the clip')}</span><b>{sit.unseen}</b></li>}</ul>
-    {commonFinal&&<p className="ga2-note">{t('Most common last pass')}: {commonFinal}</p>}
+    {commonFinal&&<p className="ga2-note">{t('Most common final action')}: {commonFinal}</p>}
    </article>
    <article className="ga-card ga2-when">
     <h3>{side==='for'?t('When do they score?'):t('When do they concede?')}</h3>
