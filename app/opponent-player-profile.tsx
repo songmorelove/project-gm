@@ -1,9 +1,10 @@
 "use client";
-import {useMemo,useState,type RefObject} from 'react';
+import {useMemo,useState,useSyncExternalStore,type RefObject} from 'react';
 import {PlayerMatchHistory} from './player-match-history';
 import {ageOn,clipAssistsOf,countryShort,getTeamPlayers,type TeamPlayer} from '@/application/team-players';
 import {squadRoles} from '@/application/squad-roles';
 import {PLAYING_TIME_LABEL} from '@/application/playing-time';
+import {onReportScope,reportScope} from '@/application/report-scope';
 import {Flag} from './flag';
 import {getPublishedRosterIdentity} from '@/application/published-roster-identities.mjs';
 import './player-profile-review.css';
@@ -39,7 +40,12 @@ export function OpponentPlayerProfile({player,club,titleRef,youth=false}:{player
  const stats={...(player.seasonTotals??player.stats),...(clipAst!==null?{assists:clipAst}:{})};
  const code=countryShort(player.countryCode??known?.nationalityCode);
  // Playing time from the official reports (13 Nov 2026).
- const roles=useMemo(()=>youth?null:squadRoles(club,getTeamPlayers(club)??[player],'all'),[club,player,youth]);
+ // Same matches as the squad table's choice (league only by default), so the label agrees with the row the coach
+ // came from (QC 14 Nov 2026: the profile counted every competition while the table counted the league).
+ const scopeChoice=useSyncExternalStore(onReportScope,reportScope,()=>'league' as const);
+ const squadRows=getTeamPlayers(club)??[player];
+ const multiComp=squadRows.some(p=>p.seasonCompetitions.length>1);
+ const roles=useMemo(()=>youth?null:squadRoles(club,squadRows,scopeChoice==='league'?'competition':'all'),[club,squadRows,youth,scopeChoice]);
  const pt=roles?.playingTime.get(player.rowKey)??null;
  return <div className="player-dossier opponent-dossier pp" data-position={player.position}>
   <header className="dossier-hero pp-hero">
@@ -47,7 +53,7 @@ export function OpponentPlayerProfile({player,club,titleRef,youth=false}:{player
     <b aria-label={player.shirtNumber!==null?`${t('Shirt number')} ${player.shirtNumber}`:undefined}>{player.shirtNumber??'—'}</b></span>
    <div className="pp-who"><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>
     <p>{other?<>{other} · </>:null}<TeamLink name={club}>{teamName(club)}</TeamLink>{youth?' U-21':''}</p>
-    <ul className="pp-chips"><li className="pp-pos" data-position={player.position}>{player.position}</li>{country!=='—'&&<li title={t(country)} className="pp-nation"><Flag code={player.countryCode??known?.nationalityCode}/>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}{pt&&<li className="pp-pt" data-pt={pt.label} title={t('{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ = {p}% of the club’s minutes (official match reports).',{label:t(PLAYING_TIME_LABEL[pt.label]),s:pt.starts??'—',n:pt.matches,a:pt.appearances,m:pt.minutes??'—',p:pt.minutes===null?'—':Math.round(100*pt.minutes/(pt.matches*90))})}>{t(PLAYING_TIME_LABEL[pt.label])}</li>}
+    <ul className="pp-chips"><li className="pp-pos" data-position={player.position}>{player.position}</li>{country!=='—'&&<li title={t(country)} className="pp-nation"><Flag code={player.countryCode??known?.nationalityCode}/>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}{pt&&<li className="pp-pt" data-pt={pt.label} title={t('{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ = {p}% of the club’s minutes (official match reports).',{label:t(PLAYING_TIME_LABEL[pt.label]),s:pt.starts??'—',n:pt.matches,a:pt.appearances,m:pt.minutes??'—',p:pt.minutes===null?'—':Math.round(100*pt.minutes/(pt.matches*90))})}>{t(PLAYING_TIME_LABEL[pt.label])}{multiComp?<small> · {t(scopeChoice==='league'?'League only':'All competitions')}</small>:null}</li>}
      {age!==null&&<li>{t('{n} yrs',{n:age})}{bornText?` · ${bornText}`:''}</li>}{age===null&&bornText&&<li className="pp-bad-dob" title={t('The official record gives this birth date, which cannot be right for a league player.')}>{t('Age —')} · {t('official birth date {d} looks wrong',{d:bornText})}</li>}{height?<li>{height} cm</li>:null}</ul>
     {!youth&&<CompareFromProfile player={player}/>}</div>
    <div className="pp-kpis"><dl>{KPIS.map(([k,label])=><div key={k}><dd data-zero={stats[k]===0||undefined}>{stats[k]??'—'}{k==='assists'&&clipAst!==null?<sup>*</sup>:null}</dd><dt>{t(label)}</dt></div>)}</dl>

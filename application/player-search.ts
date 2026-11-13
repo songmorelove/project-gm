@@ -3,6 +3,7 @@
 import {competitions,competitionKind,standingsGroups} from './football-store';
 import {ageOn,toTeamPlayer,type TeamPlayer} from './team-players';
 import type {PublicDataset} from './public-dataset';
+import {isNationalStage} from './league-zones';
 
 export type LeagueKind='T1'|'T2'|'T3';
 export type SearchRow={
@@ -37,7 +38,8 @@ export function searchRows(today:string,youth:PublicDataset|null=null):SearchRow
  for(const d of competitions()){
   const kind=competitionKind(d);if(kind==='cup')continue;
   const groupOf=new Map<string,string|null>();
-  for(const g of standingsGroups(d))for(const r of g.rows)groupOf.set(r[1],g.group);
+  // A club's region, not the national stage it went on to (2025/26: "CHAMPIONS LEAGUE GROUP A" overwrote the zone; QC 14 Nov).
+  for(const g of standingsGroups(d))if(!isNationalStage(g.group))for(const r of g.rows)groupOf.set(r[1],g.group);
   const played=finishedByClub(d);
   for(const team of d.teams){
    const squad=d.squads[String(team.id)];if(!squad?.length)continue;
