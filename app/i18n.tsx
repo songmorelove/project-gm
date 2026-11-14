@@ -95,7 +95,15 @@ const DEFAULT_LOCALE:Locale='th';
 let knownLocale:Locale|null=null;
 export function LocaleProvider({children}:{children:ReactNode}){
  const [locale,setState]=useState<Locale>(()=>knownLocale??DEFAULT_LOCALE);
- useEffect(()=>{try{const saved=localStorage.getItem(STORAGE_KEY);if(saved==='th'||saved==='en'){knownLocale=saved;setState(saved);}else knownLocale=DEFAULT_LOCALE;}catch{knownLocale=DEFAULT_LOCALE}},[]);
+ // A link can choose the language (14 Nov 2026, owner sending the site to Police Tero's new Japanese head coach in
+ // English): ?lang=en or ?lang=th wins over the saved choice and becomes the saved choice, so the rest of the visit
+ // stays in it. Without it, the saved choice, then Thai.
+ useEffect(()=>{
+  let pick:Locale|null=null;
+  try{const q=new URLSearchParams(window.location.search).get('lang');if(q==='th'||q==='en')pick=q;}catch{}
+  try{if(pick)localStorage.setItem(STORAGE_KEY,pick);else{const saved=localStorage.getItem(STORAGE_KEY);if(saved==='th'||saved==='en')pick=saved;}}catch{}
+  knownLocale=pick??DEFAULT_LOCALE;if(pick)setState(pick);
+ },[]);
  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
  const setLocale=useCallback((l:Locale)=>{knownLocale=l;setState(l);try{localStorage.setItem(STORAGE_KEY,l);}catch{}},[]);
  const value=useMemo<I18n>(()=>({
