@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-14T10:12:21.209Z",
+ "generatedAt": "2026-11-15T10:46:40.540Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "40062752c6f2f679704b44a53f6bf01eb77b5a63c9bfb0a508b3bef317ca3879"
+     "sha256": "30d6fa389315847331b6346431a118892a093d491b1c76aa574e8f81738a1df0"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "3b28b2e49732d15d27753b029bee241502baebf1fdd35ec88909b3da4feb4e0d"
+     "sha256": "dc9e47526e7da47bf7b223a293ce125c2714dde6ef8c923b3c5f9a0d5229d0f6"
     }
    ]
   },
@@ -163,21 +163,21 @@
    "nameTh": "บีวายดี ดอลฟิน ลีกสาม 2026/27",
    "file": "thaileague-228.json",
    "lineupsFile": "thaileague-228-lineups.json",
-   "latestResultDate": "2026-11-12",
+   "latestResultDate": "2026-11-14",
    "matches": 729,
-   "finished": 258,
+   "finished": 270,
    "teams": 69,
    "players": 2262,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "258 finished"
+     "detail": "270 finished"
     },
     {
      "name": "Player goals never exceed team goals",
      "ok": false,
-     "detail": "ROYAL THAI ARMY FC 6>5"
+     "detail": "ROYAL THAI ARMY FC 8>7"
     },
     {
      "name": "Player appearances never exceed team games",
@@ -198,7 +198,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "a2b2349012db4a2b3ae02be60dd47dd4d7b64aa6f99de56566d48390dc72cafc"
+     "sha256": "75befefdf33b29d093dd209acaf62f0d8f5c200a58db5c566608d4e82d59f4eb"
     },
     {
      "file": "teams.json",
@@ -206,15 +206,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "bf1595f72ee40368d465ff3f67b71ec9b7a35564b3f72cb37a0a128e984ab05c"
+     "sha256": "c23f3f3e47b063dc94fcbcafea4aba31c0e7f76d8169ffe92beae7fdd01640ba"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "35f1209819698b02fdf7dbf76443da1d2bb3de3f1e253db307159e76d35e90fe"
+     "sha256": "1f600e673753acd148463886bb6aaa5f6affef4827e96ae0cab46dc6f4681503"
     },
     {
      "file": "players.json",
-     "sha256": "49110cadd5e0f81abf55de72d984ef8c14a1614d08461fd5c6e1ab88da584a27"
+     "sha256": "f1277505b10eefbadea0ec10b43e9e1dfd4a8819ed5f4e47232c68179d86a358"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "5b87963df01369bf60824c7ee9f4de63a040b76371c8e8a3d8041740402edda5"
+     "sha256": "f73a749577ff54779cb09448151d2b496009d96dbb42d4a8b2b64f81c0e44b26"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "8b64ece206bbde3a869cadacca6dc21eb8d87b19c0fdca6d82d152b7463d5bec"
+     "sha256": "d99848aff2b750acb17d1dc7624bbf5ca8488a7470446c7642ab7f1b5ed52247"
     }
    ]
   },
@@ -406,7 +406,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "a4f915a0296e482786c2dea741ca61ed0ac39b7a21e32208c1edc5d291bdf2de"
+     "sha256": "8a19fb73732992dee99bbf497a0cc5fd90856a7e6b51d764f40dbf9e1cce0cac"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "29c7a0708afe77745ba8be6fe63fea238929bd33cf38284461effc032d71894f"
+     "sha256": "349a05d94a6e7112e1ff397f87e31405d64289833b2c1b47ec1668841f3e8745"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "b469322002ab07f3e27a1b021c289a88f7ae5401d8c68afbeb608a8ba0fd070d"
+     "sha256": "813c91d90da8be12caf433ee601db4717112440924a62f72540ce191bb0cee3f"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "6c84fd4e3ac6089d4e08bbfd90b528941a3d2baeff5c782a1c96962749c9c46b"
+     "sha256": "d565638b899a8c8354cfcf7a26e790e4feb35c07e8dbfa50c040017b6d1a87d9"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "0666a0e4410194909cc854abf9157c05397422aa792c01031f2f36d677f21646"
+     "sha256": "76c3dbd42c2bbd41ac5f4d0280c3d21244e993e30939d1e1114e61b404e999f2"
     }
    ]
   },
@@ -736,7 +736,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "965febeb748dc54aaf460e409064cea44571e46de8759a3634f278fa0258386b"
+     "sha256": "4a6edb83d829110f56108cd8831fcef2fa55075135a6565d846a9cb7554e6cef"
     }
    ]
   },
@@ -800,7 +800,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "44cd563412e59d3d05c0cbadeeff6ac33fc275f95edf021b4198e1fc1ebdeed6"
+     "sha256": "a207e603e7d18b712aef0b5cca4d7a531894c05f364990622b7d39b635406671"
     }
    ]
   }
