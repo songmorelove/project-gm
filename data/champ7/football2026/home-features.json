@@ -1,0 +1,1092 @@
+{
+ "goldenBoot": [
+  {
+   "contentType": "feature",
+   "contentId": 0,
+   "sportEventId": 4,
+   "contentName": "อันดับดาวซัลโว",
+   "visibilityMode": "manual",
+   "isVisible": true,
+   "visibleFrom": "2026-09-21 09:03:00+00:00",
+   "visibleTo": null,
+   "recurrencePattern": null,
+   "visibilityRules": {
+    "slug": "home",
+    "phase": 1,
+    "reason": "OPEN",
+    "web": {
+     "title": "อันดับดาวซัลโว"
+    },
+    "goldenBootPlayers": [
+     {
+      "id": "gb-1",
+      "playerName": "ธนพล ขอยึดกลาง",
+      "schoolName": "กีฬาเทศบาลนครนครราชสีมา",
+      "goals": 5
+     },
+     {
+      "id": "gb-2",
+      "playerName": "ภควัฒน์ สุ่มมาตย์",
+      "schoolName": "ยอแซฟอุปถัมภ์ สามพราน",
+      "goals": 5
+     },
+     {
+      "id": "gb-3",
+      "playerName": "แสนหอม วงศ์ไตย",
+      "schoolName": "วชิราลัย",
+      "goals": 5
+     },
+     {
+      "id": "gb-4",
+      "playerName": "ฮัซนัน ศรีสุริยาวัฒน์",
+      "schoolName": "อนุราชประสิทธิ์",
+      "goals": 5
+     },
+     {
+      "id": "gb-5",
+      "playerName": "ทัศฏาภรณ์ พึ่งกุศล",
+      "schoolName": "วัดสุทธิวราราม",
+      "goals": 5
+     },
+     {
+      "id": "gb-6",
+      "playerName": "ภัทรพล แก้วอารีย์",
+      "schoolName": "ชุมชนวัดหนองค้อ",
+      "goals": 5
+     },
+     {
+      "id": "gb-7",
+      "playerName": "เกียรติศักดิ์ แก้วน้อย",
+      "schoolName": "วชิราลัย",
+      "goals": 4
+     },
+     {
+      "id": "gb-8",
+      "playerName": "ธีรศักดิ์ รอดห้วย",
+      "schoolName": "กีฬาเทศบาลนครนครราชสีมา",
+      "goals": 4
+     },
+     {
+      "id": "gb-9",
+      "playerName": "ภานุวิชญ์ เจยาคม",
+      "schoolName": "ภัทรบพิตร",
+      "goals": 4
+     },
+     {
+      "id": "gb-10",
+      "playerName": "ธาวิน วงศ์สุขดี",
+      "schoolName": "บางปะอิน",
+      "goals": 4
+     },
+     {
+      "id": "gb-11",
+      "playerName": "ชลชิต ศิริวรรณ์",
+      "schoolName": "ดรุณาราชบุรี",
+      "goals": 4
+     },
+     {
+      "id": "gb-12",
+      "playerName": "รัฐศาสตร์ ขันดี",
+      "schoolName": "ราชวินิตบางเขน",
+      "goals": 4
+     },
+     {
+      "id": "gb-13",
+      "playerName": "ธีรวัฒน์ เส็งสาลี",
+      "schoolName": "ดรุณาราชบุรี",
+      "goals": 4
+     },
+     {
+      "id": "gb-14",
+      "playerName": "อัชวาน เจ๊ะโวะ",
+      "schoolName": "พีระยานาวิน คลองหินวิทยา",
+      "goals": 4
+     },
+     {
+      "id": "gb-15",
+      "playerName": "กิตติ เอี่ยมสำอางค์",
+      "schoolName": "กีฬาจังหวัดศรีสะเกษ",
+      "goals": 4
+     },
+     {
+      "id": "gb-16",
+      "playerName": "ภูตะวัน คงยอด",
+      "schoolName": "มหาวชิราวุธจังหวัดสงขลา",
+      "goals": 4
+     },
+     {
+      "id": "gb-17",
+      "playerName": "วีรภัทร อินขำ",
+      "schoolName": "เฉลิมพระเกียรติฯ สมุทรสาคร",
+      "goals": 4
+     },
+     {
+      "id": "gb-18",
+      "playerName": "วิศกร ฤทธิ์ฤาทัย",
+      "schoolName": "ร่มเกล้า สกลนคร",
+      "goals": 4
+     },
+     {
+      "id": "gb-19",
+      "playerName": "วีรวิชญ์ ตั้งจันทร์สุข",
+      "schoolName": "สาธิต มรภ.วไลยอลงกรณ์",
+      "goals": 4
+     }
+    ]
+   },
+   "isExclusive": false,
+   "priority": 0,
+   "createdBy": 1,
+   "createdAt": "2026-09-21 09:03:00+00:00",
+   "updatedBy": 1,
+   "updatedAt": "2026-09-21 09:03:00+00:00"
+  }
+ ],
+ "achievements": [
+  {
+   "id": 210,
+   "title": "องค์การบริหารส่วนจ.ชัยนาท ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2025",
+   "roundTitle": "2025",
+   "eventTitle": "องค์การบริหารส่วนจ.ชัยนาท ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2025",
+   "eventTitlePrimaryText": "องค์การบริหารส่วนจ.ชัยนาท ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2025",
+   "eventTitleSecondaryText": "",
+   "schoolName": "องค์การบริหารส่วนจังหวัดชัยนาท",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/1.png",
+   "highlights": [
+    {
+     "key": "210:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "พายัก สีพะนม (องค์การบริหารส่วนจังหวัดชัยนาท)",
+     "displayOrder": 1
+    },
+    {
+     "key": "210:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "รชฏ ประชาศิลป์ (หัวหินวิทยาคม) จำนวน 11 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "210:card:1:0",
+     "title": "",
+     "schoolName": "องค์การบริหารส่วนจังหวัดชัยนาท",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/1.png",
+     "highlights": "$7d:props:achievements:0:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://champ7hd-static-prod.ch7.com/files/achievements/football2026/ผลการแข่งขันฟุตบอลนักเรียน_7_คน_แชมป์กีฬา_7HD_แชมเปียน_คัพ_2025.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 21,
+   "description": "แชมป์กีฬา 7HD ฟุตบอลเยาวชนหญิง แชมเปียน คัพ 2025",
+   "year": 2025
+  },
+  {
+   "id": 209,
+   "title": "ภัทรบพิตร ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2024",
+   "roundTitle": "2024",
+   "eventTitle": "ภัทรบพิตร ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2024",
+   "eventTitlePrimaryText": "ภัทรบพิตร ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2024",
+   "eventTitleSecondaryText": "",
+   "schoolName": "ภัทรบพิตร",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ภัทรบพิตร.png",
+   "highlights": [
+    {
+     "key": "209:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "จิระพงษ์ พึ่งวีระวงค์ (ภัทรบพิตร)",
+     "displayOrder": 1
+    },
+    {
+     "key": "209:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ธนากร กวีกมลชาติ (ภัทรบพิตร) จำนวน 11 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "209:card:1:0",
+     "title": "",
+     "schoolName": "ภัทรบพิตร",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ภัทรบพิตร.png",
+     "highlights": "$7d:props:achievements:1:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://cdni-cf.ch7.com/mf_files/2024/11/07/672c592face669.82214188.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 20,
+   "description": "แชมป์กีฬา 7HD ฟุตบอลเยาวชนหญิง แชมเปียน คัพ 2024",
+   "year": 2024
+  },
+  {
+   "id": 208,
+   "title": "กันทรารมณ์ ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2023",
+   "roundTitle": "2023",
+   "eventTitle": "กันทรารมณ์ ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2023",
+   "eventTitlePrimaryText": "กันทรารมณ์ ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2023",
+   "eventTitleSecondaryText": "",
+   "schoolName": "กันทรารมณ์",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/กันทรารมณ์.png",
+   "highlights": [
+    {
+     "key": "208:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ทนงศักดิ์ ครุฑทะสาร",
+     "displayOrder": 1
+    },
+    {
+     "key": "208:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ศาสตราวุธ อุปชัย (กีฬาเทศบาลนครนครสวรรค์) , ภควัฒน์ สัพโส <br /> (หมอนทองวิทยา) จำนวน 14 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "208:card:1:0",
+     "title": "",
+     "schoolName": "กันทรารมณ์",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/กันทรารมณ์.png",
+     "highlights": "$7d:props:achievements:2:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://cdni-cf.ch7.com/mf_files/2023/11/09/654c811d24cb22.71355143.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 19,
+   "description": "แชมป์กีฬา 7HD ฟุตบอลเยาวชนหญิง แชมเปียน คัพ 2019",
+   "year": 2023
+  },
+  {
+   "id": 207,
+   "title": "เทพศิรินทร์ ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2022",
+   "roundTitle": "2022",
+   "eventTitle": "เทพศิรินทร์ ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2022",
+   "eventTitlePrimaryText": "เทพศิรินทร์ ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2022",
+   "eventTitleSecondaryText": "",
+   "schoolName": "เทพศิรินทร์",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/เทพศิรินทร์.png",
+   "highlights": [
+    {
+     "key": "207:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "อิคลาศ สันหรน (เทพศิรินทร์)",
+     "displayOrder": 1
+    },
+    {
+     "key": "207:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "นนทวัชษ์ อ้นสืบสาย <br class='sm:block md:hidden' /> (โพธินิมิตวิทยาคม) จำนวน 9 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "207:card:1:0",
+     "title": "",
+     "schoolName": "เทพศิรินทร์",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/เทพศิรินทร์.png",
+     "highlights": "$7d:props:achievements:3:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://cdni-cf.ch7.com/mf_files/2023/08/23/64e5e767d00267.83775098.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 18,
+   "description": "แชมป์กีฬา 7HD ฟุตบอล อุดมศึกษา 2018",
+   "year": 2022
+  },
+  {
+   "id": 206,
+   "title": "ราชวินิตบางเขน ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2019",
+   "roundTitle": "2019",
+   "eventTitle": "ราชวินิตบางเขน ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2019",
+   "eventTitlePrimaryText": "ราชวินิตบางเขน ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 HD 2019",
+   "eventTitleSecondaryText": "",
+   "schoolName": "ราชวินิตบางเขน",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางเขน.png",
+   "highlights": [
+    {
+     "key": "206:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "อาทิตย์ หนองใด (ราชวินิตบางเขน)",
+     "displayOrder": 1
+    },
+    {
+     "key": "206:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ธีรศักดิ์ เผยพิมาย (สุรศักดิ์มนตรี) จำนวน 13 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "206:card:1:0",
+     "title": "",
+     "schoolName": "ราชวินิตบางเขน",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางเขน.png",
+     "highlights": "$7d:props:achievements:4:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/c/6/f/42result_football_champ7hd_2019.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 17,
+   "description": "แชมป์กีฬา 7HD ฟุตบอล อุดมศึกษา 2017",
+   "year": 2019
+  },
+  {
+   "id": 205,
+   "title": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2018",
+   "roundTitle": "2018",
+   "eventTitle": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2018",
+   "eventTitlePrimaryText": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2018",
+   "eventTitleSecondaryText": "",
+   "schoolName": "สุรศักดิ์มนตรี",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
+   "highlights": [
+    {
+     "key": "205:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ศราวุฒิ ถานะ <br class='block md:hidden' /> (สุรศักดิ์มนตรี)",
+     "displayOrder": 1
+    },
+    {
+     "key": "205:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "พีรพล จิตรสิงห์  (ราชวินิตบางเขน) จำนวน 11 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "205:card:1:0",
+     "title": "",
+     "schoolName": "สุรศักดิ์มนตรี",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
+     "highlights": "$7d:props:achievements:5:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/6/e/4/45program2018-%E0%B8%A3%E0%B8%A7%E0%B8%A1.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 16,
+   "description": "แชมป์กีฬา 7HD ฟุตบอล อุดมศึกษา 2016",
+   "year": 2018
+  },
+  {
+   "id": 204,
+   "title": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2017",
+   "roundTitle": "2017",
+   "eventTitle": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2017",
+   "eventTitlePrimaryText": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2017",
+   "eventTitleSecondaryText": "",
+   "schoolName": "สุรศักดิ์มนตรี",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
+   "highlights": [
+    {
+     "key": "204:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "นันทวุฒิ อ่อนลมูล (สุรศักดิ์มนตรี)",
+     "displayOrder": 1
+    },
+    {
+     "key": "204:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ศราวุฒิ ถานะ  (สุรศักดิ์มนตรี) จำนวน 16 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "204:card:1:0",
+     "title": "",
+     "schoolName": "สุรศักดิ์มนตรี",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
+     "highlights": "$7d:props:achievements:6:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/a/c/2/857hd2017.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 15,
+   "description": "แชมป์กีฬา 7HD ฟุตบอล อุดมศึกษา 2015",
+   "year": 2017
+  },
+  {
+   "id": 203,
+   "title": "โพธินิมิตวิทยาคม ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2016",
+   "roundTitle": "2016",
+   "eventTitle": "โพธินิมิตวิทยาคม ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2016",
+   "eventTitlePrimaryText": "โพธินิมิตวิทยาคม ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2016",
+   "eventTitleSecondaryText": "",
+   "schoolName": "โพธินิมิตวิทยาคม",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/โพธินิมิตวิทยาคม.png",
+   "highlights": [
+    {
+     "key": "203:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ปรเมศย์ อาจวิไล <br class='block md:hidden' /> (โพธินิมิตวิทยาคม)",
+     "displayOrder": 1
+    },
+    {
+     "key": "203:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ชนายุทธ ศรีสวัสดิ์ <br class='block md:hidden' /> (ราชวินิตบางแก้ว) จำนวน 16 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "203:card:1:0",
+     "title": "",
+     "schoolName": "โพธินิมิตวิทยาคม",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/โพธินิมิตวิทยาคม.png",
+     "highlights": "$7d:props:achievements:7:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://cdni-cf.ch7.com/mf_files/2020/11/11/5fab9d58d3d4e0.53087259.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 14,
+   "description": "แชมป์กีฬา 7HD ฟุตบอล อุดมศึกษา 2014",
+   "year": 2016
+  },
+  {
+   "id": 211,
+   "title": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2015",
+   "roundTitle": "2015",
+   "eventTitle": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2015",
+   "eventTitlePrimaryText": "สุรศักดิ์มนตรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2015",
+   "eventTitleSecondaryText": "",
+   "schoolName": "สุรศักดิ์มนตรี",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
+   "highlights": [
+    {
+     "key": "211:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ประกายเกียรติ สุขคง (สุรศักดิ์มนตรี)",
+     "displayOrder": 1
+    },
+    {
+     "key": "211:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "เจษฎากร ขาวงาม (สุรศักดิ์มนตรี) จำนวน 17 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "211:card:1:0",
+     "title": "",
+     "schoolName": "สุรศักดิ์มนตรี",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
+     "highlights": "$7d:props:achievements:8:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://cdni-cf.ch7.com/mf_files/2020/11/11/5fab9aea4a0d75.08127104.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 13,
+   "description": null,
+   "year": 2015
+  },
+  {
+   "id": 212,
+   "title": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2014",
+   "roundTitle": "2014",
+   "eventTitle": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2014",
+   "eventTitlePrimaryText": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา 7 สี 2014",
+   "eventTitleSecondaryText": "",
+   "schoolName": "อัสสัมชัญธนบุรี",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
+   "highlights": [
+    {
+     "key": "212:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "วิริทธิ์พล ชนกกวินกุล (อัสสัมชัญธนบุรี)",
+     "displayOrder": 1
+    },
+    {
+     "key": "212:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "วิศรุต อิ่มอุระ  (สุรศักดิ์มนตรี) จำนวน 17 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "212:card:1:0",
+     "title": "",
+     "schoolName": "อัสสัมชัญธนบุรี",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
+     "highlights": "$7d:props:achievements:9:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://cdni-cf.ch7.com/mf_files/2020/11/11/5fab99d67bfa63.15676326.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 12,
+   "description": null,
+   "year": 2014
+  },
+  {
+   "id": 213,
+   "title": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2013",
+   "roundTitle": "2013",
+   "eventTitle": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2013",
+   "eventTitlePrimaryText": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2013",
+   "eventTitleSecondaryText": "",
+   "schoolName": "อัสสัมชัญธนบุรี",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
+   "highlights": [
+    {
+     "key": "213:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ปฏิภาณ ปิ่นเสริมสูตรศรี (อัสสัมชัญธนบุรี)",
+     "displayOrder": 1
+    },
+    {
+     "key": "213:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ณัฐวุฒิ นามทิพย์ (วัดสุทธิวราราม) และ เกรียรติศักดิ์ ธูปขุนทด (ราชวินิตบางแก้ว) <br /> จำนวน 12 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "213:card:1:0",
+     "title": "",
+     "schoolName": "อัสสัมชัญธนบุรี",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
+     "highlights": "$7d:props:achievements:10:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/a/6/b/43football_times11.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 11,
+   "description": null,
+   "year": 2013
+  },
+  {
+   "id": 214,
+   "title": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2012",
+   "roundTitle": "2012",
+   "eventTitle": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2012",
+   "eventTitlePrimaryText": "อัสสัมชัญธนบุรี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2012",
+   "eventTitleSecondaryText": "",
+   "schoolName": "อัสสัมชัญธนบุรี",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
+   "highlights": [
+    {
+     "key": "214:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ก้องภพ ลวดทรง <br class='sm:block md:hidden' /> (อัสสัมชัญธนบุรี)",
+     "displayOrder": 1
+    },
+    {
+     "key": "214:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "อภิพัฒน์ สอิงทอง <br class='block md:hidden' /> (กีฬา จ.ขอนแก่น) และ วิทูร สุขจิตร (สารวิทยา) <br class='hidden md:block' /> จำนวน 11 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "214:card:1:0",
+     "title": "",
+     "schoolName": "อัสสัมชัญธนบุรี",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
+     "highlights": "$7d:props:achievements:11:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/e/b/8/35football_times10.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 10,
+   "description": null,
+   "year": 2012
+  },
+  {
+   "id": 215,
+   "title": "สวนกุหลาบวิทยาลัย ปทุมธานี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2011",
+   "roundTitle": "2011",
+   "eventTitle": "สวนกุหลาบวิทยาลัย ปทุมธานี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2011",
+   "eventTitlePrimaryText": "สวนกุหลาบวิทยาลัย ปทุมธานี ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2011",
+   "eventTitleSecondaryText": "",
+   "schoolName": "สวนกุหลาบวิทยาลัย ปทุมธานี",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สวนกุหลาบวิทยาลัย_ปทุมธานี.png",
+   "highlights": [
+    {
+     "key": "215:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "อนุพงษ์ กิจพิบูลย์ (สวนกุหลาบฯ ปทุมธานี)",
+     "displayOrder": 1
+    },
+    {
+     "key": "215:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "จาตุรงณ์ พิมพ์คูณ <br class='sm:block md:hidden' /> (กีฬากรุงเทพมหานคร) จำนวน 22 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "215:card:1:0",
+     "title": "",
+     "schoolName": "สวนกุหลาบวิทยาลัย ปทุมธานี",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สวนกุหลาบวิทยาลัย_ปทุมธานี.png",
+     "highlights": "$7d:props:achievements:12:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/c/2/4/49footballcamp7seechampions2011.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 9,
+   "description": null,
+   "year": 2011
+  },
+  {
+   "id": 216,
+   "title": "อัสสัมชัญศรีราชา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2010",
+   "roundTitle": "2010",
+   "eventTitle": "อัสสัมชัญศรีราชา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2010",
+   "eventTitlePrimaryText": "อัสสัมชัญศรีราชา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2010",
+   "eventTitleSecondaryText": "",
+   "schoolName": "อัสสัมชัญศรีราชา",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญศรีราชา.png",
+   "highlights": [
+    {
+     "key": "216:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "วานิช ใจแสน <br class='block md:hidden' /> (อัสสัมชัญศรีราชา)",
+     "displayOrder": 1
+    },
+    {
+     "key": "216:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ธวัชชัย บุพศิริ (ราชวินิตบางแก้ว) จำนวน 20 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "216:card:1:0",
+     "title": "",
+     "schoolName": "อัสสัมชัญศรีราชา",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญศรีราชา.png",
+     "highlights": "$7d:props:achievements:13:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/5/b/c/18football_times8.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 8,
+   "description": null,
+   "year": 2010
+  },
+  {
+   "id": 217,
+   "title": "อัสสัมชัญศรีราชา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2009",
+   "roundTitle": "2009",
+   "eventTitle": "อัสสัมชัญศรีราชา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2009",
+   "eventTitlePrimaryText": "อัสสัมชัญศรีราชา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2009",
+   "eventTitleSecondaryText": "",
+   "schoolName": "อัสสัมชัญศรีราชา",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญศรีราชา.png",
+   "highlights": [
+    {
+     "key": "217:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "อนุวัฒน์ นาคเกษม <br class='block md:hidden' /> (อัสสัมชัญศรีราชา)",
+     "displayOrder": 1
+    },
+    {
+     "key": "217:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "อนุวัฒน์ นาคเกษม <br class='block md:hidden' /> (อัสสัมชัญศรีราชา) จำนวน 13 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "217:card:1:0",
+     "title": "",
+     "schoolName": "อัสสัมชัญศรีราชา",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญศรีราชา.png",
+     "highlights": "$7d:props:achievements:14:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/d/9/d/7football_times7.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 7,
+   "description": null,
+   "year": 2009
+  },
+  {
+   "id": 218,
+   "title": "สารวิทยา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2008",
+   "roundTitle": "2008",
+   "eventTitle": "สารวิทยา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2008",
+   "eventTitlePrimaryText": "สารวิทยา ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2008",
+   "eventTitleSecondaryText": "",
+   "schoolName": "สารวิทยา",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สารวิทยา.png",
+   "highlights": [
+    {
+     "key": "218:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "จิราวุฒิ สารนันท์ <br class='block md:hidden' /> (สารวิทยา)",
+     "displayOrder": 1
+    },
+    {
+     "key": "218:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "จิราวุฒิ สารนันท์ (สารวิทยา) จำนวน 16 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "218:card:1:0",
+     "title": "",
+     "schoolName": "สารวิทยา",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สารวิทยา.png",
+     "highlights": "$7d:props:achievements:15:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/5/6/1/55football_times6.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 6,
+   "description": null,
+   "year": 2008
+  },
+  {
+   "id": 219,
+   "title": "ราชวินิตบางแก้ว ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2007",
+   "roundTitle": "2007",
+   "eventTitle": "ราชวินิตบางแก้ว ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2007",
+   "eventTitlePrimaryText": "ราชวินิตบางแก้ว ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2007",
+   "eventTitleSecondaryText": "",
+   "schoolName": "ราชวินิตบางแก้ว",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางแก้ว.png",
+   "highlights": [
+    {
+     "key": "219:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ปิยะชาติ ศรีมะเรือง (ราชวินิตบางแก้ว)",
+     "displayOrder": 1
+    },
+    {
+     "key": "219:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "สุรศักดิ์ คุ้มกัน (ราชวินิตบางแก้ว) จำนวน 12 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "219:card:1:0",
+     "title": "",
+     "schoolName": "ราชวินิตบางแก้ว",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางแก้ว.png",
+     "highlights": "$7d:props:achievements:16:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/9/8/c/82football_times5.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 5,
+   "description": null,
+   "year": 2007
+  },
+  {
+   "id": 220,
+   "title": "จุฬาภรณราชวิทยาลัย ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2006",
+   "roundTitle": "2006",
+   "eventTitle": "จุฬาภรณราชวิทยาลัย ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2006",
+   "eventTitlePrimaryText": "จุฬาภรณราชวิทยาลัย ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2006",
+   "eventTitleSecondaryText": "",
+   "schoolName": "จุฬาภรณราชวิทยาลัย",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/จุฬาภรณราชวิทยาลัย.png",
+   "highlights": [
+    {
+     "key": "220:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ประสาน อนันตชัยสิทธิ์ (จุฬาภรณราชวิทยาลัย)",
+     "displayOrder": 1
+    },
+    {
+     "key": "220:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ฉัตรชัย นาควิจิตร (ราชวินิตบางแก้ว) และ จีรยุทธ มณีโคตร (อัสสัมชัญศรีราชา) <br class='hidden md:block' /> จำนวน 16 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "220:card:1:0",
+     "title": "",
+     "schoolName": "จุฬาภรณราชวิทยาลัย",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/จุฬาภรณราชวิทยาลัย.png",
+     "highlights": "$7d:props:achievements:17:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/8/6/1/8football_times4.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 4,
+   "description": null,
+   "year": 2006
+  },
+  {
+   "id": 221,
+   "title": "ราชวินิตบางแก้ว ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2005",
+   "roundTitle": "2005",
+   "eventTitle": "ราชวินิตบางแก้ว ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2005",
+   "eventTitlePrimaryText": "ราชวินิตบางแก้ว ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2005",
+   "eventTitleSecondaryText": "",
+   "schoolName": "ราชวินิตบางแก้ว",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางแก้ว.png",
+   "highlights": [
+    {
+     "key": "221:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "สมรชัย พลายงาม <br class='block md:hidden' /> (ราชวินิตบางแก้ว)",
+     "displayOrder": 1
+    },
+    {
+     "key": "221:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ฉัตรชัย นาควิจิตร <br class='block md:hidden' /> (ราชวินิตบางแก้ว) จำนวน 18 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "221:card:1:0",
+     "title": "",
+     "schoolName": "ราชวินิตบางแก้ว",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางแก้ว.png",
+     "highlights": "$7d:props:achievements:18:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "https://dyaahcxeshpub.cloudfront.net/mf_files/mig/b/5/d/6football_times3.pdf",
+    "enable": true,
+    "visible": true
+   },
+   "displayOrder": 3,
+   "description": null,
+   "year": 2005
+  },
+  {
+   "id": 222,
+   "title": "พณิชยการราชดำเนิน ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2004",
+   "roundTitle": "2004",
+   "eventTitle": "พณิชยการราชดำเนิน ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2004",
+   "eventTitlePrimaryText": "พณิชยการราชดำเนิน ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2004",
+   "eventTitleSecondaryText": "",
+   "schoolName": "พณิชยการราชดำเนิน",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/พณิชยการราชดำเนิน.png",
+   "highlights": [
+    {
+     "key": "222:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "วุฒิศักดิ์ มณีสุข (พณิชยการราชดำเนิน)",
+     "displayOrder": 1
+    },
+    {
+     "key": "222:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "ปิยะชาติ ถามะพันธ์ <br class='sm:block md:hidden' /> (กรุงเทพคริสเตียนฯ) จำนวน 13 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "222:card:1:0",
+     "title": "",
+     "schoolName": "พณิชยการราชดำเนิน",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/พณิชยการราชดำเนิน.png",
+     "highlights": "$7d:props:achievements:19:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "#",
+    "enable": false,
+    "visible": true
+   },
+   "displayOrder": 2,
+   "description": null,
+   "year": 2004
+  },
+  {
+   "id": 223,
+   "title": "กรุงเทพคริสเตียนวิทยาลัย ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2003",
+   "roundTitle": "2003",
+   "eventTitle": "กรุงเทพคริสเตียนวิทยาลัย ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2003",
+   "eventTitlePrimaryText": "กรุงเทพคริสเตียนวิทยาลัย ทีมแชมป์ฟุตบอลแชมป์กีฬา7สี 2003",
+   "eventTitleSecondaryText": "",
+   "schoolName": "กรุงเทพคริสเตียนวิทยาลัย",
+   "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/กรุงเทพคริสเตียนวิทยาลัย.png",
+   "highlights": [
+    {
+     "key": "223:card:1:0:highlight:1:0",
+     "label": "นักฟุตบอลยอดเยี่ยม",
+     "value": "ปิยะชาติ ถามะพันธ์ (กรุงเทพคริสเตียนฯ)",
+     "displayOrder": 1
+    },
+    {
+     "key": "223:card:1:0:highlight:2:1",
+     "label": "ดาวซัลโว",
+     "value": "เอกพงษ์ สุรัตน์สว่าง (ปทุมคงคา) จำนวน 11 ประตู",
+     "displayOrder": 2
+    }
+   ],
+   "cards": [
+    {
+     "key": "223:card:1:0",
+     "title": "",
+     "schoolName": "กรุงเทพคริสเตียนวิทยาลัย",
+     "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/กรุงเทพคริสเตียนวิทยาลัย.png",
+     "highlights": "$7d:props:achievements:20:highlights",
+     "homeHighlights": [],
+     "displayOrder": 1
+    }
+   ],
+   "isCardsBased": false,
+   "actionButton": {
+    "label": "ผลการแข่งขันทั้งหมด",
+    "url": "#",
+    "enable": false,
+    "visible": true
+   },
+   "displayOrder": 1,
+   "description": null,
+   "year": 2003
+  }
+ ]
+}

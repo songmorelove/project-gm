@@ -1,0 +1,1238 @@
+{
+ "statusCode": 200,
+ "message": "Success",
+ "data": {
+  "id": 4,
+  "createdAt": "2026-01-01 00:00:00+00:00",
+  "updatedAt": "2026-01-01 00:00:00+00:00",
+  "sportId": 4,
+  "name": "ฟุตบอลนักเรียน",
+  "year": 2026,
+  "slug": "football2026",
+  "themeConfig": {
+   "primaryColor": "#163AA4",
+   "secondaryColor": "#002650",
+   "heroImageUrl": "https://champ7hd.com/images/basketball-hero-2026.jpg",
+   "logoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/football-logo.png",
+   "app": {
+    "subCard": "แชมป์กีฬา 7HD 2026",
+    "dateText": "เริ่มแข่งขัน วันที่\n 22 ต.ค. - 06 ธ.ค. 2569",
+    "bannerUrl": "https://champ7hd-static-prod.ch7.com/images/poster-football.jpg",
+    "posterUrl": "https://champ7hd-static-prod.ch7.com/images/poster-football.jpg",
+    "heroImageUrlMobile": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-football-2026.jpg",
+    "minisiteUrlMobile": "https://champ7hd-static-prod.ch7.com/images/football2026/bf-hero-mobile-2026.jpg",
+    "minisiteUrlTablet": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-hero-tablet-2026.jpg",
+    "phase": "1",
+    "redirectPath": "sepaktakraw_page.dart",
+    "defaultUrl": "https://www.ch7on.com/champ7hd/football2026"
+   },
+   "web": {
+    "backgroundUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-football.png",
+    "videoBackgroundUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/bg_football2026.mp4",
+    "heroBackgroundImages": {
+     "mobile": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-hero-mobile.png",
+     "tablet": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-hero-tablet.png",
+     "desktop": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-hero-desktop.png"
+    },
+    "heroBackgroundVideos": {
+     "mobile": "https://champ7hd-static-prod.ch7.com/images/football2026/bg_football2026_mobile.mp4",
+     "tablet": "https://champ7hd-static-prod.ch7.com/images/football2026/bg_football2026_tablet.mp4",
+     "desktop": "https://champ7hd-static-prod.ch7.com/images/football2026/bg_football2026_desktop.mp4"
+    },
+    "headerBackgroundImages": {
+     "mobile": "",
+     "tablet": "",
+     "desktop": ""
+    },
+    "homeBackgroundImages": {
+     "mobile": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-football.png",
+     "tablet": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-football.png",
+     "desktop": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-football.png"
+    },
+    "homeHeaderBackgroundImages": {
+     "mobile": "https://champ7hd-static-prod.ch7.com/images/football2026/home-header-hero-mobile.png",
+     "tablet": "https://champ7hd-static-prod.ch7.com/images/football2026/home-header-hero-tablet.png",
+     "desktop": "https://champ7hd-static-prod.ch7.com/images/football2026/home-header-hero-desktop.png"
+    },
+    "posterUrl": "https://champ7hd-static-prod.ch7.com/images/poster-football.png",
+    "cardSubtitle": "แชมป์กีฬา 7HD 2026",
+    "cardBg": "#1a1a2e",
+    "phase": 1,
+    "embedBackgroundImages": {
+     "mobile": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-embed-mobile.png",
+     "tablet": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-embed-tablet.png",
+     "desktop": "https://champ7hd-static-prod.ch7.com/images/football2026/bg-embed-desktop.png"
+    },
+    "embedBackgroundVideos": {
+     "desktop": ""
+    }
+   },
+   "banner": [
+    {
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/banner/banner_behind_the_game_1600X200.jpg",
+     "mobileImageUrl": "https://champ7hd-static-prod.ch7.com/images/banner/banner_behind_the_game_16X9.jpg",
+     "href": "https://www.ch7on.com/champ7hd/behindthegame",
+     "alt": "Behind the Game : ชีวิตนอกสนาม แชมป์กีฬา 7HD 2026",
+     "openInNewTab": true,
+     "enable": true
+    }
+   ],
+   "externalApi": {
+    "programKey": "footballchamp7hd2026",
+    "tags": "ฟุตบอลแชมป์7HD"
+   }
+  },
+  "registrationEnabled": true,
+  "startDate": "2026-10-22",
+  "endDate": "2026-12-06",
+  "awards": {
+   "hallOfFameConfig": {
+    "sections": [
+     {
+      "name": "สรุปรางวัลชาย",
+      "order": 1
+     }
+    ]
+   }
+  },
+  "hallOfFameData": {},
+  "seoPages": {
+   "default": {
+    "metadataBase": "https://ch7.com",
+    "authors": [
+     {
+      "name": "BBTV"
+     }
+    ],
+    "applicationName": "CHAMP7HD",
+    "referrer": "origin-when-cross-origin",
+    "icons": {
+     "icon": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/football-logo.png",
+       "sizes": "any"
+      },
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/football-logo.png",
+       "type": "image/png",
+       "sizes": "32x32"
+      }
+     ]
+    },
+    "other": {
+     "apple-mobile-web-app-capable": "yes",
+     "content-type": "text/html; charset=UTF-8",
+     "googlebot": "all",
+     "robots": "index,follow",
+     "x-ua-compatible": "IE=edge"
+    }
+   },
+   "home": {
+    "title": "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026",
+    "description": "การแข่งขันฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026 ติดตามโปรแกรมการแข่งขัน ตารางถ่ายทอดสด และ Live สด ได้ที่นี่",
+    "keywords": [
+     "แชมป์กีฬา 7HD",
+     "ฟุตบอลแชมป์ 7สี",
+     "คลิปฟุตบอล",
+     "ฟุตบอล 7 คน",
+     "ช่อง 7HD",
+     "แชมป์กีฬา 7สี",
+     "ฟุตบอล ช่อง 7"
+    ],
+    "openGraph": {
+     "title": "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026",
+     "description": "การแข่งขันฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026 ติดตามโปรแกรมการแข่งขัน ตารางถ่ายทอดสด และ Live สด ได้ที่นี่",
+     "url": "https://www.ch7.com/champ7hd/football2026",
+     "siteName": "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026",
+     "description": "การแข่งขันฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026 ติดตามโปรแกรมการแข่งขัน ตารางถ่ายทอดสด และ Live สด ได้ที่นี่",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "regulations": {
+    "title": "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+    "description": "การแข่งขันฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026 รายละเอียดคุณสมบัติผู้เข้าแข่งขัน กฎการแข่งขัน และเงื่อนไขต่างๆ ครบถ้วน",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "การแข่งขันฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026 รายละเอียดคุณสมบัติผู้เข้าแข่งขัน กฎการแข่งขัน และเงื่อนไขต่างๆ ครบถ้วน",
+     "url": "https://www.ch7.com/champ7hd/football2026/regulations",
+     "siteName": "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "การแข่งขันฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026 รายละเอียดคุณสมบัติผู้เข้าแข่งขัน กฎการแข่งขัน และเงื่อนไขต่างๆ ครบถ้วน",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/regulations"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "announcement": {
+    "title": "ประกาศรายชื่อโรงเรียนที่มีสิทธิ์เข้าแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+    "description": "ประกาศและข้อมูลสำคัญการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามประกาศผล รายชื่อผู้เข้าแข่งขัน และข้อมูลสำคัญได้ที่นี่",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "ประกาศรายชื่อโรงเรียนที่มีสิทธิ์เข้าแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "ประกาศและข้อมูลสำคัญการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามประกาศผล รายชื่อผู้เข้าแข่งขัน และข้อมูลสำคัญได้ที่นี่",
+     "url": "https://www.ch7.com/champ7hd/football2026/announcement",
+     "siteName": "ประกาศรายชื่อโรงเรียนที่มีสิทธิ์เข้าแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ประกาศรายชื่อโรงเรียนที่มีสิทธิ์เข้าแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ประกาศรายชื่อโรงเรียนที่มีสิทธิ์เข้าแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "ประกาศและข้อมูลสำคัญการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามประกาศผล รายชื่อผู้เข้าแข่งขัน และข้อมูลสำคัญได้ที่นี่",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/announcement"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ประกาศรายชื่อโรงเรียนที่มีสิทธิ์เข้าแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "schedule": {
+    "title": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+    "description": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามโปรแกรมการแข่งขันทั้งหมดได้ที่นี่",
+    "keywords": [
+     "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลชาย",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา 7HD",
+     "แชมป์กีฬา 7HD 2026",
+     "ผลการแข่งขันฟุตบอล แชมป์กีฬา 7HD",
+     "ตารางคะแนนฟุตบอล แชมป์กีฬา 7HD",
+     "โปรแกรมถ่ายทอดสดฟุตบอล แชมป์กีฬา 7HD",
+     "ลิงก์ถ่ายทอดสดฟุตบอล แชมป์กีฬา 7HD",
+     "ช่อง 7HD",
+     "Ch7HD"
+    ],
+    "openGraph": {
+     "title": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "description": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามโปรแกรมการแข่งขันทั้งหมดได้ที่นี่",
+     "url": "https://www.ch7.com/champ7hd/football2026/schedule",
+     "siteName": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "description": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามโปรแกรมการแข่งขันทั้งหมดได้ที่นี่",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/schedule"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "โปรแกรมฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "standings": {
+    "title": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+    "description": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามการสรุปผลตารางคะแนนทั้งหมดได้ที่นี่",
+    "keywords": [
+     "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลชาย",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา 7HD",
+     "แชมป์กีฬา 7HD 2026",
+     "ผลการแข่งขันฟุตบอลแชมป์กีฬา 7HD",
+     "ตารางคะแนนฟุตบอล แชมป์กีฬา 7HD",
+     "โปรแกรมถ่ายทอดสดฟุตบอล แชมป์กีฬา 7HD",
+     "ลิงก์ถ่ายทอดสดฟุตบอล แชมป์กีฬา 7HD",
+     "ช่อง 7HD",
+     "Ch7HD"
+    ],
+    "openGraph": {
+     "title": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "description": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามการสรุปผลตารางคะแนนทั้งหมดได้ที่นี่",
+     "url": "https://www.ch7.com/champ7hd/football2026/standings",
+     "siteName": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "description": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามการสรุปผลตารางคะแนนทั้งหมดได้ที่นี่",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/standings"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ตารางคะแนนฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "live": {
+    "title": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+    "description": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามช่องทางการถ่ายทอดสดทั้งหมดได้ที่นี่",
+    "keywords": [
+     "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลชาย",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา 7HD",
+     "แชมป์กีฬา 7HD 2026",
+     "ผลการแข่งขันฟุตบอล แชมป์กีฬา 7HD",
+     "ตารางคะแนนฟุตบอล แชมป์กีฬา 7HD",
+     "โปรแกรมถ่ายทอดสดฟุตบอล แชมป์กีฬา 7HD",
+     "ลิงก์ถ่ายทอดสดฟุตบอล แชมป์กีฬา 7HD",
+     "ช่อง 7HD",
+     "Ch7HD"
+    ],
+    "openGraph": {
+     "title": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "description": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามช่องทางการถ่ายทอดสดทั้งหมดได้ที่นี่",
+     "url": "https://www.ch7.com/champ7hd/football2026/live",
+     "siteName": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026",
+     "description": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 ติดตามช่องทางการถ่ายทอดสดทั้งหมดได้ที่นี่",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/live"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ถ่ายทอดสดฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "awards": {
+    "title": "รางวัล ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+    "description": "รางวัลและเกียรติยศ การแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามรายชื่อผู้ได้รับรางวัล ดาวซัล และรางวัลพิเศษประจำทัวร์นament",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "รางวัล ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "รางวัลและเกียรติยศ การแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามรายชื่อผู้ได้รับรางวัล ดาวซัล และรางวัลพิเศษประจำทัวร์นament",
+     "url": "https://www.ch7.com/champ7hd/football2026/awards",
+     "siteName": "รางวัล ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "รางวัล ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "รางวัล ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "รางวัลและเกียรติยศ การแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามรายชื่อผู้ได้รับรางวัล ดาวซัล และรางวัลพิเศษประจำทัวร์นament",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/awards"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "รางวัล ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "champion-hall": {
+    "title": "หอเกียรติยศ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+    "description": "หอเกียรติยศฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ย้อนชมประวัติแชมป์เก่า ความสำเร็จ และเรื่องราวของโรงเรียนที่สร้างตำนานในการแข่งขัน",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "หอเกียรติยศ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "หอเกียรติยศฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ย้อนชมประวัติแชมป์เก่า ความสำเร็จ และเรื่องราวของโรงเรียนที่สร้างตำนานในการแข่งขัน",
+     "url": "https://www.ch7.com/champ7hd/football2026/champion-hall",
+     "siteName": "หอเกียรติยศ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "หอเกียรติยศ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "หอเกียรติยศ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "หอเกียรติยศฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ย้อนชมประวัติแชมป์เก่า ความสำเร็จ และเรื่องราวของโรงเรียนที่สร้างตำนานในการแข่งขัน",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/champion-hall"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "หอเกียรติยศ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "news": {
+    "title": "ข่าวฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+    "description": "ข่าวสารและไฮไลท์การแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามข่าวการแข่งขัน ไฮไลท์ และช่วงเวลาสำคัญได้ที่นี่",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "ข่าวฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "ข่าวสารและไฮไลท์การแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามข่าวการแข่งขัน ไฮไลท์ และช่วงเวลาสำคัญได้ที่นี่",
+     "url": "https://www.ch7.com/champ7hd/news/football2026",
+     "siteName": "ข่าวฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ข่าวฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ข่าวฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "ข่าวสารและไฮไลท์การแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ติดตามข่าวการแข่งขัน ไฮไลท์ และช่วงเวลาสำคัญได้ที่นี่",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/news/football2026"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ข่าวฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "albums": {
+    "title": "อัลบั้มภาพ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+    "description": "อัลบั้มภาพการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 รวมภาพบรรยากาศ ไฮไลท์ และช่วงเวลาสำคัญจากสนามแข่งขัน",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "อัลบั้มภาพ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "อัลบั้มภาพการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 รวมภาพบรรยากาศ ไฮไลท์ และช่วงเวลาสำคัญจากสนามแข่งขัน",
+     "url": "https://www.ch7.com/champ7hd/albums/football2026",
+     "siteName": "อัลบั้มภาพ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "อัลบั้มภาพ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "อัลบั้มภาพ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "อัลบั้มภาพการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 รวมภาพบรรยากาศ ไฮไลท์ และช่วงเวลาสำคัญจากสนามแข่งขัน",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/albums/football2026"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "อัลบั้มภาพ ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   },
+   "login": {
+    "title": "เข้าสู่ระบบฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+    "description": "เข้าสู่ระบบเพื่อจัดการทีมและข้อมูลนักกีฬาในการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "เข้าสู่ระบบฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "เข้าสู่ระบบเพื่อจัดการทีมและข้อมูลนักกีฬาในการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "url": "https://www.ch7.com/champ7hd/football2026/login",
+     "siteName": "เข้าสู่ระบบฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "เข้าสู่ระบบฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "เข้าสู่ระบบฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "เข้าสู่ระบบเพื่อจัดการทีมและข้อมูลนักกีฬาในการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/login"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "เข้าสู่ระบบฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": false,
+     "date": true,
+     "address": true,
+     "email": true
+    },
+    "robots": {
+     "index": false,
+     "follow": false
+    }
+   },
+   "register": {
+    "title": "ลงทะเบียนฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+    "description": "ลงทะเบียนเข้าร่วมการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 กรอกข้อมูลทีมและนักกีฬาเพื่อเข้าร่วมการแข่งขัน",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "ลงทะเบียนฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "ลงทะเบียนเข้าร่วมการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 กรอกข้อมูลทีมและนักกีฬาเพื่อเข้าร่วมการแข่งขัน",
+     "url": "https://www.ch7.com/champ7hd/football2026/register",
+     "siteName": "ลงทะเบียนฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ลงทะเบียนฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ลงทะเบียนฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "ลงทะเบียนเข้าร่วมการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 กรอกข้อมูลทีมและนักกีฬาเพื่อเข้าร่วมการแข่งขัน",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/register"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ลงทะเบียนฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": false,
+     "date": true,
+     "address": true,
+     "email": true
+    },
+    "robots": {
+     "index": false,
+     "follow": false
+    }
+   },
+   "registerSuccess": {
+    "title": "ขอบคุณสำหรับการสมัคร - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+    "description": "คุณได้ลงทะเบียนเข้าร่วมการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 เรียบร้อยแล้ว",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "ขอบคุณสำหรับการสมัคร - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "คุณได้ลงทะเบียนเข้าร่วมการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 เรียบร้อยแล้ว",
+     "url": "https://www.ch7.com/champ7hd/football2026/register/success",
+     "siteName": "ขอบคุณสำหรับการสมัคร - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ขอบคุณสำหรับการสมัคร - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ขอบคุณสำหรับการสมัคร - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "คุณได้ลงทะเบียนเข้าร่วมการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 เรียบร้อยแล้ว",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/register/success"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ขอบคุณสำหรับการสมัคร - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": false,
+     "date": true,
+     "address": true,
+     "email": true
+    },
+    "robots": {
+     "index": false,
+     "follow": false
+    }
+   },
+   "payment": {
+    "title": "ชำระเงินประกันทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+    "description": "ชำระเงินประกันทีมฟุตบอลฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ชำระออนไลน์ปลอดภัยและสะดวกรวดเร็ว",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "ชำระเงินประกันทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "ชำระเงินประกันทีมฟุตบอลฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ชำระออนไลน์ปลอดภัยและสะดวกรวดเร็ว",
+     "url": "https://www.ch7.com/champ7hd/football2026/payment",
+     "siteName": "ชำระเงินประกันทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ชำระเงินประกันทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ชำระเงินประกันทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "ชำระเงินประกันทีมฟุตบอลฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 ชำระออนไลน์ปลอดภัยและสะดวกรวดเร็ว",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/payment"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ชำระเงินประกันทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": false,
+     "date": true,
+     "address": true,
+     "email": true
+    },
+    "robots": {
+     "index": false,
+     "follow": false
+    }
+   },
+   "paymentSuccess": {
+    "title": "ขอบคุณข้อมูลการชำระเงินประกันทีม - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+    "description": "การชำระเงินประกันทีมสำหรับการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 เสร็จสมบูรณ์แล้ว ขอให้โชคดีกับการแข่งขัน",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "ขอบคุณข้อมูลการชำระเงินประกันทีม - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "การชำระเงินประกันทีมสำหรับการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 เสร็จสมบูรณ์แล้ว ขอให้โชคดีกับการแข่งขัน",
+     "url": "https://www.ch7.com/champ7hd/football2026/payment/success",
+     "siteName": "ขอบคุณข้อมูลการชำระเงินประกันทีม - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ขอบคุณข้อมูลการชำระเงินประกันทีม - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ขอบคุณข้อมูลการชำระเงินประกันทีม - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "description": "การชำระเงินประกันทีมสำหรับการแข่งขันฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 เสร็จสมบูรณ์แล้ว ขอให้โชคดีกับการแข่งขัน",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/payment/success"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ขอบคุณข้อมูลการชำระเงินประกันทีม - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": false,
+     "date": true,
+     "address": true,
+     "email": true
+    },
+    "robots": {
+     "index": false,
+     "follow": false
+    }
+   },
+   "forgotPassword": {
+    "title": "ลืมรหัสผ่าน ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+    "description": "ลืมรหัสผ่านสำหรับผู้จัดการทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 รีเซ็ตรหัสผ่านผ่านอีเมลที่ลงทะเบียนไว้",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "ลืมรหัสผ่าน ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "ลืมรหัสผ่านสำหรับผู้จัดการทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 รีเซ็ตรหัสผ่านผ่านอีเมลที่ลงทะเบียนไว้",
+     "url": "https://www.ch7.com/champ7hd/football2026/forgot-password",
+     "siteName": "ลืมรหัสผ่าน ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "ลืมรหัสผ่าน ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "ลืมรหัสผ่าน ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "ลืมรหัสผ่านสำหรับผู้จัดการทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 รีเซ็ตรหัสผ่านผ่านอีเมลที่ลงทะเบียนไว้",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/forgot-password"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "ลืมรหัสผ่าน ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+    },
+    "formatDetection": {
+     "telephone": false,
+     "date": true,
+     "address": true,
+     "email": true
+    },
+    "robots": {
+     "index": false,
+     "follow": false
+    }
+   },
+   "forgotPasswordSuccess": {
+    "title": "รีเซ็ตรหัสผ่านสำเร็จ - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+    "description": "รีเซ็ตรหัสผ่านสำเร็จสำหรับผู้จัดการทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 กรุณาตรวจสอบอีเมลเพื่อตั้งรหัสผ่านใหม่",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "รีเซ็ตรหัสผ่านสำเร็จ - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "รีเซ็ตรหัสผ่านสำเร็จสำหรับผู้จัดการทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 กรุณาตรวจสอบอีเมลเพื่อตั้งรหัสผ่านใหม่",
+     "url": "https://www.ch7.com/champ7hd/football2026/forgot-password/success",
+     "siteName": "รีเซ็ตรหัสผ่านสำเร็จ - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "รีเซ็ตรหัสผ่านสำเร็จ - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "รีเซ็ตรหัสผ่านสำเร็จ - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "รีเซ็ตรหัสผ่านสำเร็จสำหรับผู้จัดการทีมฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 กรุณาตรวจสอบอีเมลเพื่อตั้งรหัสผ่านใหม่",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/forgot-password/success"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "รีเซ็ตรหัสผ่านสำเร็จ - ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026 | ช่อง 7HD"
+    },
+    "formatDetection": {
+     "telephone": false,
+     "date": true,
+     "address": true,
+     "email": true
+    },
+    "robots": {
+     "index": false,
+     "follow": false
+    }
+   },
+   "competition-line": {
+    "title": "สายการแข่งขัน ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+    "description": "สายการแข่งขันฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026 ผลการจับสลากแบ่งสาย รายชื่อโรงเรียนในแต่ละสาย และผังการแข่งขันทุกรอบ",
+    "keywords": [
+     "ฟุตบอลนักเรียน แชมป์กีฬา 7HD 2026",
+     "แชมป์กีฬา 7HD 2026",
+     "ฟุตบอลนักเรียนชาย แชมป์กีฬา 7HD 2026",
+     "สายการแข่งขันฟุตบอลนักเรียน",
+     "จับสลากแบ่งสาย ฟุตบอลนักเรียน",
+     "ฟุตบอล",
+     "ฟุตบอลนักเรียน",
+     "ฟุตบอลแชมป์กีฬา7HD",
+     "ฟุตบอลแชมป์7สี",
+     "แชมป์กีฬา7HD",
+     "แชมป์7สี",
+     "ฟุตบอลชาย",
+     "ฟุตบอลหญิง"
+    ],
+    "openGraph": {
+     "title": "สายการแข่งขัน ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "สายการแข่งขันฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026 ผลการจับสลากแบ่งสาย รายชื่อโรงเรียนในแต่ละสาย และผังการแข่งขันทุกรอบ",
+     "url": "https://www.ch7.com/champ7hd/football2026/competition-line",
+     "siteName": "สายการแข่งขัน ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "images": [
+      {
+       "url": "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg",
+       "width": 1920,
+       "height": 1080,
+       "alt": "สายการแข่งขัน ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026"
+      }
+     ],
+     "locale": "th_TH",
+     "type": "website"
+    },
+    "twitter": {
+     "card": "summary_large_image",
+     "title": "สายการแข่งขัน ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026 | ช่อง 7HD",
+     "description": "สายการแข่งขันฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD แชมเปียน คัพ 2026 ผลการจับสลากแบ่งสาย รายชื่อโรงเรียนในแต่ละสาย และผังการแข่งขันทุกรอบ",
+     "images": [
+      "https://champ7hd-static-prod.ch7.com/images/football2026/banner/HL_Banner-16X9-CH7HD-Volleyball-No-Button.jpg"
+     ]
+    },
+    "alternates": {
+     "canonical": "https://www.ch7.com/champ7hd/football2026/competition-line"
+    },
+    "appleWebApp": {
+     "capable": true,
+     "title": "สายการแข่งขัน ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD 2026"
+    },
+    "formatDetection": {
+     "telephone": true,
+     "date": true,
+     "address": true,
+     "email": true
+    }
+   }
+  },
+  "isVisibleFront": true,
+  "isVisibleBof": true,
+  "sportsId": 38,
+  "sponsorships": 0,
+  "rules": {
+   "type": "PER_TEAM",
+   "registration": {
+    "maxTeams": 1,
+    "fields": [
+     {
+      "key": "applicationFile",
+      "bffKey": "registrationDocUrls",
+      "label": "เอกสารใบสมัคร",
+      "sublabel": "",
+      "description": "(รองรับไฟล์ PDF หรือ jpg.png ขนาดไฟล์ไม่เกิน 40 mb เท่านั้น)",
+      "accept": ".pdf,.jpg,.jpeg,.png",
+      "required": true,
+      "showDownload": true,
+      "sampleHref": "https://champ7hd-static-prod.ch7.com/files/football2026/%E0%B9%83%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%8C%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%202026.pdf",
+      "downloadHref": "https://champ7hd-static-prod.ch7.com/files/football2026/%E0%B9%83%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%8C%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%202026.zip"
+     },
+     {
+      "key": "athletePhotoPanel",
+      "bffKey": "athletePhotoPanelUrls",
+      "label": "เอกสารใบทะเบียนรูป",
+      "sublabel": "",
+      "description": "(รองรับไฟล์ PDF หรือ jpg.png ขนาดไฟล์ไม่เกิน 40 mb เท่านั้น)",
+      "accept": ".pdf,.jpg,.jpeg,.png",
+      "required": true,
+      "showDownload": true,
+      "sampleHref": "https://champ7hd-static-prod.ch7.com/files/football2026/%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%8C%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%202026.pdf",
+      "downloadHref": "https://champ7hd-static-prod.ch7.com/files/football2026/%E0%B8%97%E0%B8%B0%E0%B9%80%E0%B8%9A%E0%B8%B5%E0%B8%A2%E0%B8%99%E0%B8%A3%E0%B8%B9%E0%B8%9B%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%8C%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%202026.zip"
+     },
+     {
+      "key": "registerNameList",
+      "bffKey": "registerNameListUrls",
+      "label": "ใบส่งรายชื่อนักกีฬา",
+      "sublabel": "",
+      "description": "",
+      "required": true,
+      "showDownload": true,
+      "sampleHref": "https://champ7hd-static-prod.ch7.com/files/football2026/%E0%B9%83%E0%B8%9A%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%20%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%8C%202026.pdf",
+      "downloadHref": "https://champ7hd-static-prod.ch7.com/files/football2026/%E0%B9%83%E0%B8%9A%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%8A%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%20%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%8C%202026.zip",
+      "slots": [
+       {
+        "accept": ".xlsx,.xls",
+        "required": true,
+        "description": "ไฟล์ Excel ขนาดไฟล์ไม่เกิน 40 mb เท่านั้น"
+       },
+       {
+        "accept": ".pdf",
+        "required": true,
+        "description": "ไฟล์ PDF ขนาดไฟล์ไม่เกิน 40 mb เท่านั้น"
+       }
+      ],
+      "accept": ".xlsx,.xls,.pdf"
+     },
+     {
+      "key": "idCardFile",
+      "bffKey": "playerIdCardUrls",
+      "label": "สำเนาบัตรประชาชนนักกีฬา",
+      "sublabel": "",
+      "description": "(รองรับไฟล์ PDF หรือ jpg.png ขนาดไฟล์ไม่เกิน 40 mb เท่านั้น)",
+      "accept": ".pdf,.jpg,.jpeg,.png",
+      "required": true,
+      "showDownload": false,
+      "sampleHref": "#",
+      "downloadHref": "#"
+     },
+     {
+      "key": "logoFile",
+      "bffKey": "schoolLogoUrls",
+      "label": "ไฟล์โลโก้โรงเรียน",
+      "sublabel": "",
+      "description": "(รองรับไฟล์ png, psd หรือ ai เท่านั้น)",
+      "accept": ".png,.psd,.ai",
+      "required": true,
+      "showDownload": false,
+      "sampleHref": "#",
+      "downloadHref": "#"
+     },
+     {
+      "key": "teamUniformOrderFormUrls",
+      "bffKey": "teamUniformOrderFormUrls",
+      "label": "ข้อมูลสำหรับทำชุดแข่งฟุตบอล",
+      "sublabel": "สำหรับทีมที่ผ่านเข้าสู่รอบ 8 ทีมสุดท้าย ซึ่งโรงเรียนต้องเตรียมชุดแข่งมาเอง ในรอบคัดเลือก - รอบ 16 ทีม",
+      "description": "(ไฟล์ Excel ขนาดไฟล์ไม่เกิน 40 mb เท่านั้น)",
+      "accept": ".xlsx,.xls",
+      "required": true,
+      "showDownload": true,
+      "sampleHref": "https://champ7hd-static-prod.ch7.com/files/football2026/%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B9%81%E0%B8%82%E0%B9%88%E0%B8%87%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%20%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%8C%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%207HD%202026.pdf",
+      "downloadHref": "https://champ7hd-static-prod.ch7.com/files/football2026/%E0%B8%8A%E0%B8%B8%E0%B8%94%E0%B9%81%E0%B8%82%E0%B9%88%E0%B8%87%E0%B8%9F%E0%B8%B8%E0%B8%95%E0%B8%9A%E0%B8%AD%E0%B8%A5%20%E0%B9%81%E0%B8%8A%E0%B8%A1%E0%B8%9B%E0%B9%8C%E0%B8%81%E0%B8%B5%E0%B8%AC%E0%B8%B2%207HD%202026.zip"
+     }
+    ]
+   }
+  },
+  "sports": {
+   "id": 38,
+   "name": "Football"
+  },
+  "sport": {
+   "name": "Badminton",
+   "slug": "badminton",
+   "type": "INDIVIDUAL"
+  }
+ }
+}

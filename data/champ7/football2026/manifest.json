@@ -1,0 +1,38 @@
+{
+ "event": "football2026",
+ "sportEventId": 4,
+ "source": "https://www.ch7.com/champ7hd/api/bff",
+ "files": [
+  {
+   "file": "data/champ7/football2026/event.json",
+   "url": "https://www.ch7.com/champ7hd/api/bff/sport-events/slug/football2026",
+   "retrievedAt": "2026-11-15T20:25:21.052Z",
+   "sha256": "925c08159f694c888cd858efa3fd2081ee76c06f47563c61251a03bc7ea236f5"
+  },
+  {
+   "file": "data/champ7/football2026/competitions.json",
+   "url": "https://www.ch7.com/champ7hd/api/bff/competitions?sportEventId=4&showLastMatch=true&limit=1000&page=1",
+   "retrievedAt": "2026-11-15T20:25:21.774Z",
+   "sha256": "a60402e2119f9971ee3d0bde6ea446c4612b7cf3257df16ec9cee28cbe7f6861"
+  },
+  {
+   "file": "data/champ7/football2026/venues.json",
+   "url": "https://www.ch7.com/champ7hd/api/bff/venues?isActive=true&limit=1000&sort=name&order=asc&page=1",
+   "retrievedAt": "2026-11-15T20:25:21.982Z",
+   "sha256": "a74407b8e7bda54394f51ebed59fdc5baa1b69fc52c18f33d12b5601ffd8138f"
+  },
+  {
+   "file": "data/champ7/football2026/matches.json",
+   "url": "https://www.ch7.com/champ7hd/api/bff/matches?sportEventId=4&limit=1000&sort=startTime&order=asc&upcoming=false&page=1",
+   "retrievedAt": "2026-11-15T20:25:23.153Z",
+   "sha256": "358629ed5746df15cd041654d3ea92fe0337c864f843596ca72dd9c721563afb"
+  },
+  {
+   "file": "data/champ7/football2026/home-features.json",
+   "url": "https://www.ch7.com/champ7hd/football2026/home",
+   "retrievedAt": "2026-11-15T20:25:24.230Z",
+   "sha256": "1e674e6222288ae13eb17511f6cb23be6553e06822eddf8f73baa18293eedc1d",
+   "pageSha256": "bb6890d7728d4ea7b8d65922db0050cddc1eec88936c7f00cac4e5286945fce8"
+  }
+ ]
+}
