@@ -1,0 +1,65 @@
+name: Update บอล 7 สี data
+
+# Downloads the Channel 7HD schools 7-a-side competition (ฟุตบอลนักเรียน 7 คน แชมป์กีฬา 7HD) from the site's own public
+# endpoints (read-only HTTP GETs, no credentials, no database), rebuilds the published file and commits it when
+# something changed. Owner, 16 Nov 2026: "บอล 7 สี … แยกออกมาเป็นอีกปุ่ม". Matches are played most days from morning
+# to evening until the final, so the job runs every two hours in the day (Bangkok).
+on:
+  schedule:
+    - cron: "50 2-14/2 * * *" # 09:50, 11:50 … 21:50 Bangkok
+  workflow_dispatch: {}
+  # A change to the download itself is tried on the branch it is pushed to (dev first).
+  push:
+    branches:
+      - dev
+    paths:
+      - scripts/champ7-sync/**
+      - .github/workflows/update-champ7.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-champ7-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Scheduled runs update the live branch; a manual run or a push updates its own branch.
+      BRANCH: ${{ github.event_name == 'schedule' && 'claude-workspace-20261014' || github.ref_name }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - name: Use Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      # No packages needed: the download and the build use Node's own modules only.
+      - name: Download and build
+        run: node scripts/champ7-sync/sync.mjs
+
+      - name: Run the data tests
+        run: node --test tests/champ7-sync.test.mjs
+
+      - name: Commit and push new data
+        run: |
+          git config user.name "project-gm-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/champ7 data/public/champ7-*.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git commit -q -m "Data: บอล 7 สี sync $(TZ=Asia/Bangkok date '+%Y-%m-%d %H:%M') (automatic)"
+          for attempt in 1 2 3; do
+            git pull --rebase -q origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && exit 0
+            sleep 10
+          done
+          echo "Push failed after 3 attempts." && exit 1

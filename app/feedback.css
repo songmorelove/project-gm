@@ -1,0 +1,39 @@
+/* "แจ้งปัญหา / เสนอแนะ" (16 Nov 2026): the button and its form. */
+.gm-feedback-overlay{position:fixed;inset:0;z-index:80;background:rgba(15,23,42,.5);animation:gm-fb-fade .15s ease-out}
+.gm-feedback{--fb-ink:#16233a;--fb-muted:#64748b;--fb-line:#dbe3ec;--fb-accent:#B5122F;position:fixed;z-index:81;top:50%;left:50%;transform:translate(-50%,-50%);
+ display:flex;flex-direction:column;gap:10px;width:calc(100% - 32px);max-width:480px;max-height:calc(100dvh - 32px);overflow-y:auto;box-sizing:border-box;
+ padding:20px 20px 18px;background:#fff;color:var(--fb-ink);font-family:var(--gm-font,'Anuphan',system-ui,sans-serif);font-size:14px;border-radius:14px;
+ box-shadow:0 24px 60px rgba(15,23,42,.28);outline:0;animation:gm-fb-in .16s ease-out}
+@keyframes gm-fb-fade{from{opacity:0}}
+@keyframes gm-fb-in{from{opacity:0;transform:translate(-50%,-48%)}}
+@media(prefers-reduced-motion:reduce){.gm-feedback,.gm-feedback-overlay{animation:none}}
+.gm-feedback-title{margin:0;padding-right:32px;font-size:18px;font-weight:800;line-height:1.3}
+.gm-feedback-desc{margin:-4px 0 0;font-size:13px;color:var(--fb-muted);line-height:1.45}
+.gm-feedback form{display:flex;flex-direction:column;gap:12px}
+.gm-feedback button{font:inherit;cursor:pointer}
+.gm-feedback-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--fb-muted)}
+.gm-feedback-close:hover{background:#f1f5f9;color:var(--fb-ink)}
+.gm-feedback-kind{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;background:#eef2f7;border-radius:11px}
+.gm-feedback-kind button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:#475569;font-size:13.5px;font-weight:600}
+.gm-feedback-kind button[aria-checked=true]{background:#fff;color:var(--fb-ink);box-shadow:0 1px 3px rgba(15,23,42,.14)}
+.gm-feedback-kind button[aria-checked=true] svg{color:var(--fb-accent)}
+.gm-feedback-field{display:flex;flex-direction:column;gap:5px;position:relative}
+.gm-feedback-field>span{font-size:13px;font-weight:600}
+.gm-feedback-field textarea,.gm-feedback-field input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--fb-line);border-radius:10px;background:#fff;color:var(--fb-ink);font:inherit;font-size:14px;line-height:1.45}
+.gm-feedback-field textarea{resize:vertical;min-height:110px}
+.gm-feedback-field textarea:focus,.gm-feedback-field input:focus{outline:2px solid color-mix(in srgb,var(--fb-accent) 40%,transparent);outline-offset:0;border-color:var(--fb-accent)}
+.gm-feedback-field small{align-self:flex-end;font-size:11px;color:var(--fb-muted);font-variant-numeric:tabular-nums}
+.gm-feedback-note{margin:0;font-size:11.5px;color:var(--fb-muted);line-height:1.45;overflow-wrap:anywhere}
+.gm-feedback-error{margin:0;padding:8px 10px;border-radius:9px;background:#fef2f2;color:#991b1b;font-size:12.5px}
+.gm-feedback-actions{display:flex;justify-content:flex-end;gap:8px}
+.gm-feedback-primary,.gm-feedback-secondary{min-height:40px;padding:0 18px;border-radius:10px;font-size:14px;font-weight:700}
+.gm-feedback-primary{border:1px solid var(--fb-accent);background:var(--fb-accent);color:#fff}
+.gm-feedback-primary:disabled{opacity:.45;cursor:not-allowed}
+.gm-feedback-secondary{border:1px solid var(--fb-line);background:#fff;color:var(--fb-ink)}
+.gm-feedback-sent{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px 2px;text-align:center}
+.gm-feedback-sent>span{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#dcfce7;color:#15803d}
+.gm-feedback-sent strong{font-size:15px}
+.gm-feedback-sent p{margin:0 0 6px;font-size:13px;color:var(--fb-muted);line-height:1.45}
+/* Phone: the form rises from the bottom, full width. */
+@media(max-width:560px){.gm-feedback{top:auto;bottom:0;left:0;transform:none;width:100%;max-width:none;max-height:92dvh;border-radius:16px 16px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));animation-name:gm-fb-up}
+ @keyframes gm-fb-up{from{transform:translateY(24px);opacity:0}}}

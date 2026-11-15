@@ -8,9 +8,10 @@ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNe
 const {productModules,navigationGroups,activeProductModule,navigationGroupForModule,usesMatchdayHubNavigation}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 test('presentation menu has Home and the four coach pages (Data status and the 90-day plan live in the back office), with working module targets',()=>{
- // Coaches tab added by the owner on 3 Nov 2026.
- assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Player search','Coaches','Transfers']);
- assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/#players','/coaches','/transfers']);
+ // Coaches tab added by the owner on 3 Nov 2026; บอล 7 สี last in the row on 16 Nov 2026 ("เอามาอยู่ bar เหมือนอันอื่น").
+ assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Player search','Coaches','Transfers','Schools 7-a-side']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/#players','/coaches','/transfers','/champ7']);
+ assert.equal(activeProductModule('/champ7?tab=schools&school=x'),'champ7');
  assert.equal(new Set(navigationGroups.flatMap(g=>g.members)).size,navigationGroups.flatMap(g=>g.members).length);
 });
 

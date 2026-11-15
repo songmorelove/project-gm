@@ -1,0 +1,1865 @@
+{
+ "statusCode": 200,
+ "message": "Success",
+ "data": [
+  {
+   "id": 968,
+   "sportEventId": 4,
+   "name": "รอบสาม (64 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-17",
+   "endDate": "2026-11-17",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-15 11:58:53+00:00",
+   "updatedAt": "2026-11-15 11:58:53+00:00"
+  },
+  {
+   "id": 967,
+   "sportEventId": 4,
+   "name": "รอบสาม (64 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-17",
+   "endDate": "2026-11-17",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-15 11:58:32+00:00",
+   "updatedAt": "2026-11-15 11:58:32+00:00"
+  },
+  {
+   "id": 935,
+   "sportEventId": 4,
+   "name": "รอบสาม (64 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-16",
+   "endDate": "2026-11-16",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-13 11:03:19+00:00",
+   "updatedAt": "2026-11-15 11:58:14+00:00"
+  },
+  {
+   "id": 934,
+   "sportEventId": 4,
+   "name": "รอบสาม (64 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-16",
+   "endDate": "2026-11-16",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-13 11:02:59+00:00",
+   "updatedAt": "2026-11-13 11:02:59+00:00"
+  },
+  {
+   "id": 903,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-15",
+   "endDate": "2026-11-15",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-11 09:47:38+00:00",
+   "updatedAt": "2026-11-15 11:57:37+00:00"
+  },
+  {
+   "id": 901,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-15",
+   "endDate": "2026-11-15",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-11 09:46:56+00:00",
+   "updatedAt": "2026-11-11 09:46:56+00:00"
+  },
+  {
+   "id": 869,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-14",
+   "endDate": "2026-11-14",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-11 09:32:53+00:00",
+   "updatedAt": "2026-11-11 09:32:53+00:00"
+  },
+  {
+   "id": 868,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-14",
+   "endDate": "2026-11-14",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-11 09:32:32+00:00",
+   "updatedAt": "2026-11-11 09:32:32+00:00"
+  },
+  {
+   "id": 836,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-14",
+   "endDate": "2026-11-14",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-08 09:42:52+00:00",
+   "updatedAt": "2026-11-11 09:46:52+00:00"
+  },
+  {
+   "id": 835,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-13",
+   "endDate": "2026-11-13",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-08 09:42:32+00:00",
+   "updatedAt": "2026-11-08 09:42:32+00:00"
+  },
+  {
+   "id": 803,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-12",
+   "endDate": "2026-11-12",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-05 10:16:45+00:00",
+   "updatedAt": "2026-11-08 09:42:14+00:00"
+  },
+  {
+   "id": 802,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-12",
+   "endDate": "2026-11-12",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-05 10:16:25+00:00",
+   "updatedAt": "2026-11-05 10:16:25+00:00"
+  },
+  {
+   "id": 772,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-11",
+   "endDate": "2026-11-11",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-02 13:03:55+00:00",
+   "updatedAt": "2026-11-11 10:38:45+00:00"
+  },
+  {
+   "id": 771,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-11",
+   "endDate": "2026-11-11",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-02 13:03:06+00:00",
+   "updatedAt": "2026-11-02 13:03:06+00:00"
+  },
+  {
+   "id": 770,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-11",
+   "endDate": "2026-11-11",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-02 13:02:31+00:00",
+   "updatedAt": "2026-11-02 13:02:31+00:00"
+  },
+  {
+   "id": 769,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-10",
+   "endDate": "2026-11-10",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-02 13:02:06+00:00",
+   "updatedAt": "2026-11-02 13:02:06+00:00"
+  },
+  {
+   "id": 737,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-09",
+   "endDate": "2026-11-09",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-01 06:57:24+00:00",
+   "updatedAt": "2026-11-01 10:21:38+00:00"
+  },
+  {
+   "id": 736,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-09",
+   "endDate": "2026-11-09",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-01 06:56:47+00:00",
+   "updatedAt": "2026-11-01 06:56:47+00:00"
+  },
+  {
+   "id": 704,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-12",
+   "endDate": "2026-11-12",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-31 10:01:59+00:00",
+   "updatedAt": "2026-11-05 10:17:46+00:00"
+  },
+  {
+   "id": 703,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-08",
+   "endDate": "2026-11-08",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-31 10:00:30+00:00",
+   "updatedAt": "2026-10-31 10:00:30+00:00"
+  },
+  {
+   "id": 671,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-08",
+   "endDate": "2026-11-08",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-30 12:05:06+00:00",
+   "updatedAt": "2026-10-31 10:01:25+00:00"
+  },
+  {
+   "id": 670,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-07",
+   "endDate": "2026-11-07",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-30 12:04:35+00:00",
+   "updatedAt": "2026-10-30 12:04:35+00:00"
+  },
+  {
+   "id": 638,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-05",
+   "endDate": "2026-11-05",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-29 17:43:47+00:00",
+   "updatedAt": "2026-10-29 17:43:47+00:00"
+  },
+  {
+   "id": 637,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-05",
+   "endDate": "2026-11-05",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-29 17:43:20+00:00",
+   "updatedAt": "2026-10-29 17:43:20+00:00"
+  },
+  {
+   "id": 605,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-04",
+   "endDate": "2026-11-04",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-28 15:42:49+00:00",
+   "updatedAt": "2026-10-28 15:42:49+00:00"
+  },
+  {
+   "id": 604,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-04",
+   "endDate": "2026-11-04",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-28 15:42:19+00:00",
+   "updatedAt": "2026-10-28 15:42:19+00:00"
+  },
+  {
+   "id": 572,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-02",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-28 15:30:06+00:00",
+   "updatedAt": "2026-11-02 10:13:36+00:00"
+  },
+  {
+   "id": 571,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-02",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-28 15:29:50+00:00",
+   "updatedAt": "2026-10-28 15:29:50+00:00"
+  },
+  {
+   "id": 539,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-02",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-27 17:14:08+00:00",
+   "updatedAt": "2026-10-28 15:42:00+00:00"
+  },
+  {
+   "id": 538,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-01",
+   "endDate": "2026-11-01",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-27 17:13:36+00:00",
+   "updatedAt": "2026-10-27 17:13:36+00:00"
+  },
+  {
+   "id": 506,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-31",
+   "endDate": "2026-10-31",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-26 14:17:08+00:00",
+   "updatedAt": "2026-10-27 11:13:23+00:00"
+  },
+  {
+   "id": 505,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-31",
+   "endDate": "2026-10-31",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-26 14:16:31+00:00",
+   "updatedAt": "2026-10-26 14:16:31+00:00"
+  },
+  {
+   "id": 473,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-30",
+   "endDate": "2026-10-30",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-26 10:06:29+00:00",
+   "updatedAt": "2026-10-26 11:04:20+00:00"
+  },
+  {
+   "id": 472,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-30",
+   "endDate": "2026-10-30",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-26 10:05:54+00:00",
+   "updatedAt": "2026-10-26 10:05:54+00:00"
+  },
+  {
+   "id": 439,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-30",
+   "endDate": "2026-10-30",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 06:25:06+00:00",
+   "updatedAt": "2026-10-26 10:08:14+00:00"
+  },
+  {
+   "id": 406,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 06:22:33+00:00",
+   "updatedAt": "2026-10-25 06:22:33+00:00"
+  },
+  {
+   "id": 373,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 06:13:33+00:00",
+   "updatedAt": "2026-10-25 06:13:33+00:00"
+  },
+  {
+   "id": 351,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:41:51+00:00",
+   "updatedAt": "2026-10-25 06:22:14+00:00"
+  },
+  {
+   "id": 350,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:41:33+00:00",
+   "updatedAt": "2026-10-25 03:41:33+00:00"
+  },
+  {
+   "id": 349,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:39:16+00:00",
+   "updatedAt": "2026-10-25 03:39:16+00:00"
+  },
+  {
+   "id": 348,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:38:57+00:00",
+   "updatedAt": "2026-10-25 03:38:57+00:00"
+  },
+  {
+   "id": 347,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:27:17+00:00",
+   "updatedAt": "2026-10-25 03:27:17+00:00"
+  },
+  {
+   "id": 346,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:26:58+00:00",
+   "updatedAt": "2026-10-25 03:26:58+00:00"
+  },
+  {
+   "id": 345,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:24:38+00:00",
+   "updatedAt": "2026-10-25 03:24:38+00:00"
+  },
+  {
+   "id": 344,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:24:19+00:00",
+   "updatedAt": "2026-10-25 03:24:19+00:00"
+  },
+  {
+   "id": 343,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:23:30+00:00",
+   "updatedAt": "2026-10-25 03:23:30+00:00"
+  },
+  {
+   "id": 342,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:23:11+00:00",
+   "updatedAt": "2026-10-25 03:23:11+00:00"
+  },
+  {
+   "id": 341,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:22:38+00:00",
+   "updatedAt": "2026-10-25 03:22:38+00:00"
+  },
+  {
+   "id": 340,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-29",
+   "endDate": "2026-10-29",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-25 03:22:19+00:00",
+   "updatedAt": "2026-10-25 03:22:19+00:00"
+  },
+  {
+   "id": 308,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-28",
+   "endDate": "2026-10-28",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-23 10:15:33+00:00",
+   "updatedAt": "2026-10-28 14:06:24+00:00"
+  },
+  {
+   "id": 307,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-28",
+   "endDate": "2026-10-28",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-23 10:14:59+00:00",
+   "updatedAt": "2026-10-23 10:14:59+00:00"
+  },
+  {
+   "id": 225,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-28",
+   "endDate": "2026-10-28",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:17:43+00:00",
+   "updatedAt": "2026-10-23 10:14:40+00:00"
+  },
+  {
+   "id": 224,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-27",
+   "endDate": "2026-10-27",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:17:24+00:00",
+   "updatedAt": "2026-10-16 08:01:29+00:00"
+  },
+  {
+   "id": 223,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-27",
+   "endDate": "2026-10-27",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:17:05+00:00",
+   "updatedAt": "2026-10-16 08:01:29+00:00"
+  },
+  {
+   "id": 222,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-26",
+   "endDate": "2026-10-26",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:16:47+00:00",
+   "updatedAt": "2026-10-16 08:01:29+00:00"
+  },
+  {
+   "id": 221,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-26",
+   "endDate": "2026-10-26",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:16:28+00:00",
+   "updatedAt": "2026-10-16 08:01:30+00:00"
+  },
+  {
+   "id": 220,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-26",
+   "endDate": "2026-10-26",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:16:10+00:00",
+   "updatedAt": "2026-10-16 08:01:30+00:00"
+  },
+  {
+   "id": 219,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-25",
+   "endDate": "2026-10-25",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:15:51+00:00",
+   "updatedAt": "2026-10-16 08:01:30+00:00"
+  },
+  {
+   "id": 218,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-25",
+   "endDate": "2026-10-25",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:15:33+00:00",
+   "updatedAt": "2026-10-16 08:01:31+00:00"
+  },
+  {
+   "id": 217,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-25",
+   "endDate": "2026-10-25",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:15:14+00:00",
+   "updatedAt": "2026-10-16 08:01:31+00:00"
+  },
+  {
+   "id": 216,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-24",
+   "endDate": "2026-10-24",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:14:55+00:00",
+   "updatedAt": "2026-10-16 08:01:31+00:00"
+  },
+  {
+   "id": 215,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-24",
+   "endDate": "2026-10-24",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:14:37+00:00",
+   "updatedAt": "2026-10-16 08:01:32+00:00"
+  },
+  {
+   "id": 214,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-24",
+   "endDate": "2026-10-24",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:14:19+00:00",
+   "updatedAt": "2026-10-16 08:01:32+00:00"
+  },
+  {
+   "id": 213,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-23",
+   "endDate": "2026-10-23",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:14:00+00:00",
+   "updatedAt": "2026-10-16 08:01:32+00:00"
+  },
+  {
+   "id": 212,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-23",
+   "endDate": "2026-10-23",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:13:42+00:00",
+   "updatedAt": "2026-10-16 08:01:33+00:00"
+  },
+  {
+   "id": 211,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-23",
+   "endDate": "2026-10-23",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:13:23+00:00",
+   "updatedAt": "2026-10-16 08:01:33+00:00"
+  },
+  {
+   "id": 210,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-22",
+   "endDate": "2026-10-22",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:13:05+00:00",
+   "updatedAt": "2026-10-16 08:01:33+00:00"
+  },
+  {
+   "id": 209,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-22",
+   "endDate": "2026-10-22",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:12:46+00:00",
+   "updatedAt": "2026-10-16 08:01:34+00:00"
+  },
+  {
+   "id": 208,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 1",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-22",
+   "endDate": "2026-10-22",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "venues": [
+      {
+       "label": "สนาม 1.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 1)",
+       "mapUrl": "https://maps.app.goo.gl/QccpuC6G2n4fUzuQ9?g_st=ic"
+      },
+      {
+       "label": "สนาม 1.2",
+       "name": "สนามกีฬากลาง มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/w8vcnjVw32EZeR1b7?g_st=ic"
+      },
+      {
+       "label": "สนาม 2",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 2 - หญ้าเทียม)",
+       "mapUrl": "https://maps.app.goo.gl/cCJCuAkUgMrU2mhr6?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.1",
+       "name": "สนามกีฬาเฉลิมพระเกียรติฯ คลอง 6 (สนาม 3)",
+       "mapUrl": "https://maps.app.goo.gl/MmqZcqD1ERNKBHah7?g_st=ic"
+      },
+      {
+       "label": "สนาม 3.2",
+       "name": "สนามฟุตบอล 3 มทร.ธัญบุรี",
+       "mapUrl": "https://maps.app.goo.gl/kezrWorwq8LafL848?g_st=ic"
+      }
+     ],
+     "title": "สนามแข่งขันรอบคัดเลือก",
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/venues/สนามแข่ง_รอบคัดเลือก.jpg"
+    }
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-10-16 03:12:28+00:00",
+   "updatedAt": "2026-10-16 08:01:34+00:00"
+  },
+  {
+   "id": 274,
+   "sportEventId": 4,
+   "name": "รอบคัดเลือก 2",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-10-28",
+   "endDate": "2026-10-28",
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 1,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:40:00+00:00",
+   "updatedAt": "2026-10-23 17:19:30+00:00"
+  },
+  {
+   "id": 97,
+   "sportEventId": 4,
+   "name": "รอบรองชนะเลิศ",
+   "competitionGroup": "รอบรองชนะเลิศ",
+   "type": "NATIONAL",
+   "startDate": null,
+   "endDate": null,
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 10,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:40:00+00:00",
+   "updatedAt": "2026-10-05 08:47:00+00:00"
+  },
+  {
+   "id": 99,
+   "sportEventId": 4,
+   "name": "รอบชิงชนะเลิศ และชิงอันดับที่ 3",
+   "competitionGroup": "รอบชิงชนะเลิศ และชิงอันดับที่ 3",
+   "type": "NATIONAL",
+   "startDate": null,
+   "endDate": null,
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 11,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:40:00+00:00",
+   "updatedAt": "2026-10-05 08:56:00+00:00"
+  },
+  {
+   "id": 96,
+   "sportEventId": 4,
+   "name": "รอบ 8 ทีม",
+   "competitionGroup": "รอบ 8 ทีม",
+   "type": "NATIONAL",
+   "startDate": null,
+   "endDate": null,
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 9,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:39:00+00:00",
+   "updatedAt": "2026-10-05 08:47:00+00:00"
+  },
+  {
+   "id": 94,
+   "sportEventId": 4,
+   "name": "รอบ 16 ทีม",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": null,
+   "endDate": null,
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 8,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:35:00+00:00",
+   "updatedAt": "2026-10-05 07:03:00+00:00"
+  },
+  {
+   "id": 91,
+   "sportEventId": 4,
+   "name": "รอบสาม (64 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": null,
+   "endDate": null,
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 6,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:34:00+00:00",
+   "updatedAt": "2026-10-05 08:45:00+00:00"
+  },
+  {
+   "id": 92,
+   "sportEventId": 4,
+   "name": "รอบสี่ (32 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": null,
+   "endDate": null,
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 7,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:34:00+00:00",
+   "updatedAt": "2026-10-05 07:03:00+00:00"
+  },
+  {
+   "id": 89,
+   "sportEventId": 4,
+   "name": "รอบสอง (128 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": null,
+   "endDate": null,
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 5,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:33:00+00:00",
+   "updatedAt": "2026-10-05 08:45:00+00:00"
+  },
+  {
+   "id": 81,
+   "sportEventId": 4,
+   "name": "รอบแรก (256 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": null,
+   "endDate": null,
+   "bracketUrl": null,
+   "competitionData": {
+    "venueGuide": {
+     "title": "",
+     "imageUrl": "",
+     "venues": [
+      {
+       "label": "",
+       "name": "",
+       "mapUrl": ""
+      }
+     ]
+    }
+   },
+   "displayOrder": 4,
+   "isFeatured": false,
+   "createdAt": "2026-09-24 09:25:00+00:00",
+   "updatedAt": "2026-10-05 07:02:00+00:00"
+  }
+ ],
+ "pagination": {
+  "total": 78,
+  "limit": 1000,
+  "page": 1
+ }
+}

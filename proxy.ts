@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { DEMO_ACCESS_PATH, DEMO_COOKIE, demoToken, sameText } from "./application/demo-gate";
+import { DEMO_ACCESS_PATH, DEMO_COOKIE, demoToken, openDevLink, safeNext, sameText } from "./application/demo-gate";
 import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminGateMode, adminToken, isAdminPath } from "./application/admin-gate";
 
 /**
@@ -50,6 +50,12 @@ async function adminGate(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
+  // The dev link (16 Nov 2026, owner): no demo password; the sign-in page just sends the visitor on.
+  if (openDevLink(process.env)) {
+    if (request.nextUrl.pathname === DEMO_ACCESS_PATH)
+      return withNoIndex(NextResponse.redirect(new URL(safeNext(request.nextUrl.searchParams.get("next")), request.nextUrl.origin)));
+    return adminGate(request);
+  }
   const password = process.env.DEMO_PASSWORD;
   if (!password) {
     // On the host a missing password must not silently publish the site.
