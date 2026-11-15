@@ -1529,4 +1529,5 @@ export const th:Record<string,string>={
  'Handled {t}':'จัดการแล้ว {t}',
  'Not handled':'ยังไม่จัดการ',
  'Mark handled':'จัดการแล้ว',
+ 'Site':'เว็บ','Live site':'เว็บจริง (live)','Dev link':'ลิงก์ dev',
 };

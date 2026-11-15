@@ -30,9 +30,9 @@ export function cleanFeedback(x:unknown):Omit<Feedback,'id'|'at'>|null{
 }
 
 /** The push to the owner's phone: the kind, the start of the message and the page. Never the contact details. */
-export function feedbackAlert(f:Pick<Feedback,'kind'|'message'|'page'|'device'>,origin:string){
+export function feedbackAlert(f:Pick<Feedback,'kind'|'message'|'page'|'device'>,click:string,dev=false){
  const short=f.message.replace(/\s+/g,' ');
- return {title:f.kind==='problem'?'มีคนแจ้งปัญหาใน Project GM':'มีคนเสนอแนะ Project GM',
+ return {title:(dev?'[DEV] ':'')+(f.kind==='problem'?'มีคนแจ้งปัญหาใน Project GM':'มีคนเสนอแนะ Project GM'),
   message:[short.length>160?short.slice(0,157)+'…':short,`หน้า ${f.page}${f.device?` · ${f.device.mobile?'มือถือ':'คอม'}`:''}`].join('\n'),
-  click:`${origin}/admin/feedback`};
+  click};
 }

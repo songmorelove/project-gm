@@ -7,7 +7,7 @@ import { AdminHeader } from "./admin-shell";
 import { useI18n } from "./i18n";
 import type { FeedbackRow } from "@/application/feedback-store.server";
 
-export function AdminFeedbackView({ initial, store, error }: { initial: FeedbackRow[] | null; store: "store" | "memory" | null; error: string | null }) {
+export function AdminFeedbackView({ initial, store, error, space, spaces }: { initial: FeedbackRow[] | null; store: "store" | "memory" | null; error: string | null; space: string; spaces: string[] }) {
   const { t, locale } = useI18n();
   const [rows, setRows] = useState(initial);
   const [filter, setFilter] = useState<"open" | "all">("open");
@@ -15,7 +15,7 @@ export function AdminFeedbackView({ initial, store, error }: { initial: Feedback
   const when = (ms: number) => new Intl.DateTimeFormat(locale === "th" ? "th-TH" : "en-GB", { timeZone: "Asia/Bangkok", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(ms);
   const mark = async (id: string, done: boolean) => {
     setBusy(id); setProblem(null);
-    const r = await fetch("/api/admin/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, done }) }).catch(() => null);
+    const r = await fetch("/api/admin/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, done, space }) }).catch(() => null);
     const data = r ? await r.json().catch(() => null) as { ok?: boolean; rows?: FeedbackRow[] } | null : null;
     setBusy(null);
     if (!data?.ok || !data.rows) { setProblem(t("Couldn't save. Try again in a moment.")); return; }
@@ -27,6 +27,7 @@ export function AdminFeedbackView({ initial, store, error }: { initial: Feedback
   const open = rows.filter(r => !r.done), shown = filter === "open" ? open : rows;
   return <div className="adm-page adm-feedback">{head}
     <div className="adm-fb-bar">
+      {spaces.length > 1 && <nav className="adm-fb-filter" aria-label={t("Site")}>{spaces.map(s => <a key={s} href={`/admin/feedback?space=${s}`} aria-current={s === space ? "page" : undefined}>{t(s === "production" ? "Live site" : s === "preview" ? "Dev link" : s)}</a>)}</nav>}
       <div className="adm-fb-filter" role="group" aria-label={t("Show")}>
         <button type="button" aria-pressed={filter === "open"} onClick={() => setFilter("open")}>{t("To handle")} <b>{open.length}</b></button>
         <button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{t("All")} <b>{rows.length}</b></button>

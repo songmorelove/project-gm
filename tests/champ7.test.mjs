@@ -108,7 +108,8 @@ test('feedback: only a usable message is kept, trimmed; contact details never go
  assert.equal(fb.cleanFeedback({kind:'idea',message:'x'.repeat(5000)}).message.length,fb.MESSAGE_MAX);
  assert.equal(fb.cleanFeedback({kind:'idea',message:'hello',page:'/admin/usage'}).page,'/','no back-office pages');
  assert.equal(fb.cleanFeedback({kind:'idea',message:'hello',visitor:'<script>'}).visitor,null);
- const push=fb.feedbackAlert({kind:'problem',message:'x'.repeat(300),page:'/home',device:null},'https://example.test');
- assert.ok(push.message.length<200);assert.equal(push.click,'https://example.test/admin/feedback');
- assert.doesNotMatch(JSON.stringify(fb.feedbackAlert({...ok},'https://e.test')),/abc 123/,'the contact is not in the push');
+ const push=fb.feedbackAlert({kind:'problem',message:'x'.repeat(300),page:'/home',device:null},'https://example.test/admin/feedback');
+ assert.ok(push.message.length<200);assert.equal(push.click,'https://example.test/admin/feedback');assert.doesNotMatch(push.title,/DEV/);
+ assert.match(fb.feedbackAlert({kind:'idea',message:'hello',page:'/home',device:null},'x',true).title,/^\[DEV\] /,'a message from the dev link says so');
+ assert.doesNotMatch(JSON.stringify(fb.feedbackAlert({...ok},'https://e.test/admin/feedback')),/abc 123/,'the contact is not in the push');
 });
