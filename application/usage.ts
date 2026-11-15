@@ -23,7 +23,7 @@ export const countsUsage=(env:Record<string,string|undefined>)=>env.VERCEL_ENV==
 const ID=/^[a-z0-9-]{8,40}$/i;
 const clip=(s:unknown,n:number)=>typeof s==='string'?s.replace(/\s+/g,' ').trim().slice(0,n):'';
 /** Query parameters that say what is on screen (team, opponent, tab…); everything else is dropped. */
-export const KEPT_PARAMS=['team','opponent','reportTab','view','match','opponentPlayer','dbPlayer','from'] as const;
+export const KEPT_PARAMS=['team','opponent','reportTab','view','match','opponentPlayer','dbPlayer','from','tab','school','line','date'] as const;
 
 export function keyPath(href:string):string{
  const u=new URL(href,'http://local.invalid');const q=new URLSearchParams();
@@ -50,6 +50,7 @@ export function cleanEvent(x:unknown,now:number):UsageEvent|null{
 export const bangkokDay=(ms:number)=>new Date(ms+7*3600000).toISOString().slice(0,10);
 
 const SECTION:[RegExp|((u:URL)=>boolean),string][]=[
+ [u=>u.pathname==='/champ7','Schools 7-a-side'],
  [u=>u.pathname==='/match-report','Match report'],
  [u=>u.pathname==='/about','About'],
  [u=>u.pathname==='/transfers','Transfers'],
@@ -77,6 +78,8 @@ export function describePage(path:string):{section:string;detail:string|null}{
  if(tab)bits.push(TAB[tab]??tab);
  if(u.searchParams.has('opponentPlayer')||u.searchParams.has('dbPlayer'))bits.push('player profile');
  if(u.searchParams.get('match'))bits.push(u.searchParams.get('match')!);
+ // บอล 7 สี (16 Nov 2026): the school or the view that was open.
+ if(section==='Schools 7-a-side'){const school=u.searchParams.get('school'),tab=u.searchParams.get('tab');if(school)bits.push(school);else if(tab)bits.push(tab);}
  return {section,detail:bits.length?bits.join(' · '):null};
 }
 

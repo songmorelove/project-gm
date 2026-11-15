@@ -17,7 +17,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
-const clean = s => typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : '';
+// Text as published, with any markup the site's editor left in it ("<br class='block md:hidden' />") taken out.
+const clean = s => typeof s === 'string' ? s.replace(/<br\s*[^>]*>/gi, ' ').replace(/<\/?[a-z][^>]*>/gi, '').replace(/\s+/g, ' ').trim() : '';
 /** A published score: "3" → 3; blank (not played yet) → null. */
 export const score = s => { const t = clean(String(s ?? '')); return /^\d{1,2}$/.test(t) ? Number(t) : null; };
 const url = s => typeof s === 'string' && /^https:\/\/[^\s"]+$/.test(s) ? s : null;
@@ -38,7 +39,9 @@ export function gameOf(g, session) {
   const sa = score(g.teamA?.score), sb = score(g.teamB?.score);
   const shootout = (Array.isArray(g.penaltyKicks) ? g.penaltyKicks : []).find(p => p?.status === true);
   const pa = shootout ? score(shootout.scoreA) : null, pb = shootout ? score(shootout.scoreB) : null;
-  const time = /^\d{2}:\d{2}$/.test(clean(g.time)) ? clean(g.time) : null;
+  // The site writes "08:30" in some rounds and "08.55" in others.
+  const hm = clean(g.time).match(/^(\d{1,2})[.:](\d{2})(?:\s*น\.)?$/);
+  const time = hm && Number(hm[1]) < 24 && Number(hm[2]) < 60 ? `${hm[1].padStart(2, '0')}:${hm[2]}` : null;
   const out = { no, round: clean(g.round) || clean(g.phase) || session.round, ...lineOf(g.group), date: session.date, time,
     session: session.id, venue: session.venue, a, b, sa: sa !== null && sb !== null ? sa : null, sb: sa !== null && sb !== null ? sb : null };
   if (pa !== null && pb !== null && out.sa !== null && out.sa === out.sb) { out.pa = pa; out.pb = pb; }

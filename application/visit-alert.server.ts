@@ -11,7 +11,7 @@ import {storePipeline} from './usage-store.server';
 
 const SECTION_TH:Record<string,string>={'Home':'หน้าหลัก','Squad':'ทีม','Line Up':'จัดตัวผู้เล่น','Tactical Board':'กระดานแทคติก','Opposition Report':'รายงานคู่แข่ง',
  'Match calendar':'ตารางแข่ง','Match results':'ผลการแข่งขัน','League & Stats':'ลีก & สถิติ','Player search':'ค้นหานักเตะ','Coaches':'โค้ช','Transfers':'ตลาดซื้อขาย',
- 'Team page':'หน้าทีม','About':'เกี่ยวกับ','Match report':'รายงานแมตช์'};
+ 'Team page':'หน้าทีม','About':'เกี่ยวกับ','Match report':'รายงานแมตช์','Schools 7-a-side':'บอล 7 สี'};
 const ALERT_SECONDS=12*3600;
 
 export function alertTopic(env:Record<string,string|undefined>=process.env){

@@ -29,7 +29,7 @@ const flight = [
     visibilityRules: { goldenBootPlayers: [{ id: 'gb-1', playerName: 'ก ข', schoolName: 'โรงเรียน ก', goals: 5 }, { id: 'gb-2', playerName: 'ค ง', schoolName: 'โรงเรียน ข', goals: 4 },
       { id: 'gb-3', playerName: 'จ ฉ', schoolName: 'โรงเรียน ค', goals: 5 }] } }] })}\n`,
   `3:["$","$L82",null,${JSON.stringify({ title: 'ทำเนียบแชมป์', achievements: [
-    { id: 1, roundTitle: '2024', year: 2024, schoolName: 'ภัทรบพิตร', highlights: [{ label: 'ดาวซัลโว', value: 'ช ซ (ภัทรบพิตร) จำนวน 9 ประตู', displayOrder: 2 }, { label: 'นักฟุตบอลยอดเยี่ยม', value: 'ฌ ญ (ภัทรบพิตร)', displayOrder: 1 }],
+    { id: 1, roundTitle: '2024', year: 2024, schoolName: 'ภัทรบพิตร', highlights: [{ label: 'ดาวซัลโว', value: "ช ซ <br class='block md:hidden' /> (ภัทรบพิตร) จำนวน 9 ประตู", displayOrder: 2 }, { label: 'นักฟุตบอลยอดเยี่ยม', value: 'ฌ ญ (ภัทรบพิตร)', displayOrder: 1 }],
       actionButton: { url: 'https://champ7hd-static-prod.ch7.com/files/achievements/2024.pdf', enable: true, visible: true } },
     { id: 2, roundTitle: '2025', year: 2025, schoolName: 'องค์การบริหารส่วนจังหวัดชัยนาท', highlights: '$7d:props', actionButton: { url: 'javascript:alert(1)', enable: true } }] })}]\n`,
 ].join('');
@@ -64,6 +64,9 @@ test('scores and lines are read as published; blanks stay blank', () => {
   const s = { id: 1, round: 'R', venue: 2, date: '2026-11-12' };
   assert.equal(gameOf({ matchNo: '', teamA: { team: 'a' }, teamB: { team: 'b' } }, s), null, 'no number, no row');
   assert.deepEqual(gameOf(game(1, 'สาย 3', '08:30', 'ก', '1', 'ข', ''), s).sa, null, 'one side blank → both blank');
+  assert.equal(gameOf(game(3, 'สาย 3', '08.55', 'ก', '1', 'ข', '0'), s).time, '08:55', 'both ways of writing the time');
+  assert.equal(gameOf(game(4, 'สาย 3', '9:05 น.', 'ก', '1', 'ข', '0'), s).time, '09:05');
+  assert.equal(gameOf(game(5, 'สาย 3', 'TBC', 'ก', '1', 'ข', '0'), s).time, null);
   const shootoutWithoutDraw = gameOf(game(2, 'สาย 3', '08:30', 'ก', '2', 'ข', '1', [4, 3]), s);
   assert.equal('pa' in shootoutWithoutDraw, false, 'a shoot-out is only kept after a draw');
 });
@@ -77,6 +80,7 @@ test('flight data, top scorers and past champions are read from the home page', 
   const champs = championsOf(f);
   assert.deepEqual(champs.map(c => c.year), [2025, 2024]);
   assert.deepEqual(champs[1].highlights.map(h => h.label), ['นักฟุตบอลยอดเยี่ยม', 'ดาวซัลโว'], 'highlights in the site\'s order');
+  assert.equal(champs[1].highlights[1].value, 'ช ซ (ภัทรบพิตร) จำนวน 9 ประตู', 'markup left by the site\'s editor is taken out');
   assert.equal(champs[0].results, null, 'only https links are kept');
   assert.deepEqual(champs[0].highlights, [], 'an unresolved reference is not shown');
 });

@@ -24,6 +24,9 @@ export const productModules = [
  {id:'about',label:'About',href:'/about'},
  // Membership (9 Nov 2026, dev only): account, free trial and passes. Not in the menus; the club-bar chip opens it.
  {id:'member',label:'Membership',href:'/member'},
+ // บอล 7 สี (16 Nov 2026, owner: "อันนี้จะเป็นอีกปุ่มแยกมาเลย"): the schools competition, a button of its own in the club
+ // bar (and in the phone's "More" sheet), not one of the Thai League sections.
+ {id:'champ7',label:'Schools 7-a-side',href:'/champ7'},
 ] as const;
 export type ProductModuleId=typeof productModules[number]['id'];
 type NavigationGroup={label:string;/** Short label for the phone tab bar. */short?:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
@@ -47,6 +50,7 @@ const parkedNavigationGroups:readonly NavigationGroup[]=[
  {label:'90-day plan',primary:'plan',members:['plan']},
  {label:'About',primary:'about',members:['about']},
  {label:'Membership',primary:'member',members:['member']},
+ {label:'Schools 7-a-side',primary:'champ7',members:['champ7']},
  {label:'Recruitment',primary:'recruitment',members:['planner','scouting','recruitment']},
  {label:'Performance',primary:'training',members:['training','medical','development']},
  {label:'Club',primary:'staff',members:['staff','finances']},

@@ -224,3 +224,27 @@ html:has(.adm),html:has(.adm) body{height:100%;overflow:hidden;margin:0;backgrou
 .adm-m-actions .adm-btn{height:28px;padding:0 8px;font-size:12px}
 .adm-m-pay{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
 .adm-m-pay li{display:flex;flex-wrap:wrap;gap:4px 12px;padding:4px 0;border-top:1px solid #eef2f6}
+/* Feedback (16 Nov 2026): messages from "แจ้งปัญหา / เสนอแนะ". */
+.adm-fb-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.adm-fb-bar small{font-size:12px;color:var(--adm-muted)}
+.adm-fb-filter{display:flex;gap:3px;padding:3px;background:#eaf0f6;border-radius:10px}
+.adm-fb-filter button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border:0;border-radius:8px;background:transparent;font:inherit;font-weight:600;color:#475569;cursor:pointer}
+.adm-fb-filter button[aria-pressed=true]{background:#fff;color:var(--adm-ink,#16233a);box-shadow:0 1px 2px rgba(15,23,42,.12)}
+.adm-fb-filter b{font-variant-numeric:tabular-nums}
+.adm-fb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.adm-fb-list li[data-done]{opacity:.7}
+.adm-fb-list header{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;font-size:12px;color:var(--adm-muted)}
+.adm-fb-kind{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12px}
+.adm-fb-kind[data-kind=problem]{background:#fee2e2;color:#991b1b}
+.adm-fb-kind[data-kind=idea]{background:#fef3c7;color:#92400e}
+.adm-fb-who{padding:2px 8px;border-radius:6px;background:#eef2ff;color:#3730a3;font-weight:600}
+.adm-fb-device{display:inline-flex;align-items:center;gap:4px}
+.adm-fb-msg{margin:0;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-fb-meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:12.5px}
+.adm-fb-meta div{display:flex;gap:6px;min-width:0}
+.adm-fb-meta dt{color:var(--adm-muted)}
+.adm-fb-meta dd{margin:0;overflow-wrap:anywhere}
+.adm-fb-list footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adm-fb-list footer button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 12px;border:1px solid var(--adm-line);border-radius:8px;background:#fff;font:inherit;font-weight:600;cursor:pointer}
+.adm-fb-list footer button.adm-fb-primary{background:#15803d;border-color:#15803d;color:#fff}
+.adm-fb-done{display:inline-flex;align-items:center;gap:5px;color:#15803d;font-weight:600;font-size:12.5px}
