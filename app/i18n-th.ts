@@ -1470,7 +1470,7 @@ export const th:Record<string,string>={
  'Still in':'ยังอยู่',
  'No school of this line is still in.':'ไม่มีโรงเรียนในสายนี้ที่ยังอยู่',
  'Next: match {n} · {round} · {date} {time} · {venue} · v {opp}':'นัดต่อไป: คู่ที่ {n} · {round} · {date} {time} · {venue} · พบ {opp}',
- 'Out in {round}: lost {score} to {opp}':'ตกรอบ ({round}): แพ้ {opp} {score}',
+ 'Out in {round}: lost {score} to {opp}':'ตก{round}: แพ้ {opp} {score}',
  'Through to {round} · fixtures not published yet':'ผ่านเข้า{round} · รอโปรแกรม',
  'Won its last match; this name does not appear in {round} on the site (it may be written differently there)':'ชนะนัดล่าสุด แต่ไม่พบชื่อนี้ใน{round}บนเว็บไซต์รายการ (อาจสะกดต่างกัน)',
  'Won its last match':'ชนะนัดล่าสุด',
