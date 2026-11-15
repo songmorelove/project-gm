@@ -68,3 +68,21 @@ test('after admin sign-in only admin paths are followed',()=>{
  assert.equal(admin.safeAdminNext('/admin/plan'),'/admin/plan');
  for(const bad of ['/home','https://evil.test','//admin','/administrator','',null])assert.equal(admin.safeAdminNext(bad),'/admin');
 });
+
+// The dev link (owner, 16 Nov 2026: "ยกเลิกใส่รหัสที่ dev"): only the preview built from the dev branch opens without the
+// password; the live site and other branches' previews keep it; noindex and the back-office password stay.
+test('the dev link opens without the demo password; live and other previews keep it',async()=>{
+ const dev={VERCEL:'1',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'dev',DEMO_PASSWORD:'s3cret'};
+ const open=loadA(dev);
+ const r=await open(reqA('/champ7?school=x'));
+ assert.equal(r.status,200);assert.match(r.headers.get('X-Robots-Tag'),/noindex/);assert.equal(r.headers.get('tdm-reservation'),'1');
+ assert.equal((await open(reqA('/api/public-data'))).status,200);
+ const back=await open(reqA('/demo-access?next=%2Fchamp7%3Ftab%3Dschools'));
+ assert.equal(back.status,307);assert.equal(new URL(back.location).pathname+new URL(back.location).search,'/champ7?tab=schools');
+ assert.equal(new URL((await open(reqA('/demo-access?next=https://evil.test'))).location).host,'demo.test','no open redirect');
+ assert.equal((await loadA({...dev,DEMO_PASSWORD:undefined})(reqA('/home'))).status,200,'no 503 on the dev link without a password');
+ assert.equal((await open(reqA('/admin'))).status,307,'the back office stays locked (no ADMIN_PASSWORD on the preview)');
+ assert.equal((await open(reqA('/api/admin/feedback'))).status,401);
+ for(const env of [{...dev,VERCEL_ENV:'production'},{...dev,VERCEL_GIT_COMMIT_REF:'eng-018-data'},{...dev,VERCEL_GIT_COMMIT_REF:'claude-workspace-20261014'}])
+  assert.equal((await loadA(env)(reqA('/home'))).status,307,JSON.stringify(env));
+});

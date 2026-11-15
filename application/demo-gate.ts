@@ -23,3 +23,12 @@ export function sameText(a: string, b: string): boolean {
 export function safeNext(value: string | null | undefined): string {
   return value && value.startsWith("/") && !value.startsWith("//") && !value.startsWith("/\\") ? value : "/home";
 }
+
+/**
+ * The dev link opens without the password (owner, 16 Nov 2026: "ยกเลิกใส่รหัสที่ dev"): only the Vercel preview built
+ * from the `dev` branch. The live site (production) and previews of any other branch keep the password; every response
+ * still says noindex, and the back office keeps its own password.
+ */
+export function openDevLink(env: Record<string, string | undefined>): boolean {
+  return env.VERCEL_ENV === "preview" && env.VERCEL_GIT_COMMIT_REF === "dev";
+}
