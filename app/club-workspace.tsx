@@ -144,7 +144,8 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  // pages kept the site-wide title, the others an English one).
  useEffect(()=>{const m=productModules.find(x=>x.id===current);if(!m)return;
   const dev=document.title.startsWith('[DEV] ')?'[DEV] ':'';
-  document.title=`${dev}${t(m.label)} — Project GM · ${teamName(displayedClub)}`;
+  // บอล 7 สี is not about a club: no club name in its title.
+  document.title=`${dev}${t(m.label)} — Project GM${champ7?'':` · ${teamName(displayedClub)}`}`;
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[current,displayedClub,locale]);
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
