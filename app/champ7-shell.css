@@ -13,6 +13,10 @@
 .gm-more-extra button.gm-more-feedback svg{flex:none;color:var(--gm-accent,#971c3d)}
 /* Side menu */
 button.gm-account-feedback{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}
-/* With บอล 7 สี the main menu has twelve items: a little less padding on wide screens keeps them all in view at 1440. */
-@media(min-width:1251px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 10px}}
-@media(min-width:1251px) and (max-width:1300px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 8px}}
+/* Thirteen main-menu items since บอล 7 สี and ทีมในฝัน (16 Nov 2026): a little less padding per width keeps every item in
+   view (the owner's screen is 1280 px wide; checked 1024–1440 in Thai and English). */
+@media(min-width:1461px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 10px}}
+@media(min-width:1401px) and (max-width:1460px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 8px}}
+@media(min-width:1301px) and (max-width:1400px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 7px}}
+@media(min-width:1251px) and (max-width:1300px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 5px;gap:5px}}
+@media(min-width:761px) and (max-width:1250px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 4px;gap:4px;font-size:13px}.gm-product-shell.gm-shell nav.gm-topnav a svg{width:15px;height:15px}}

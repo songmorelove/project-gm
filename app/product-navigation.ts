@@ -27,6 +27,8 @@ export const productModules = [
  // บอล 7 สี (16 Nov 2026): the schools competition. First a button of its own in the club bar ("อีกปุ่มแยกมาเลย"),
  // then in the main menu like the other sections (owner 04:32: "เอามาอยู่ bar เหมือนอันอื่น"), last in the row.
  {id:'champ7',label:'Schools 7-a-side',href:'/champ7'},
+ // สร้างทีมในฝัน (16 Nov 2026, owner: "ปุ่มเพิ่ม … กดไปเป็นสร้างทีมในฝัน … คอนเทนต์เสิร์ฟแฟนบอล"): last in the menu.
+ {id:'dream',label:'Dream team',href:'/dream-team'},
 ] as const;
 export type ProductModuleId=typeof productModules[number]['id'];
 type NavigationGroup={label:string;/** Short label for the phone tab bar. */short?:string;primary:ProductModuleId;members:readonly ProductModuleId[]};
@@ -45,6 +47,7 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Coaches',short:'Coaches',primary:'coaches',members:['coaches']},
  {label:'Transfers',short:'Transfers',primary:'transfers',members:['transfers']},
  {label:'Schools 7-a-side',short:'School 7s',primary:'champ7',members:['champ7']},
+ {label:'Dream team',short:'Dream XI',primary:'dream',members:['dream']},
 ];
 const parkedNavigationGroups:readonly NavigationGroup[]=[
  {label:'Data status',primary:'data',members:['data']},

@@ -51,6 +51,7 @@ export const bangkokDay=(ms:number)=>new Date(ms+7*3600000).toISOString().slice(
 
 const SECTION:[RegExp|((u:URL)=>boolean),string][]=[
  [u=>u.pathname==='/champ7','Schools 7-a-side'],
+ [u=>u.pathname==='/dream-team','Dream team'],
  [u=>u.pathname==='/match-report','Match report'],
  [u=>u.pathname==='/about','About'],
  [u=>u.pathname==='/transfers','Transfers'],
