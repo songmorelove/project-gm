@@ -28413,7 +28413,7 @@
   {
    "id": 1783,
    "createdAt": "2026-11-13 18:03:00+07:00",
-   "updatedAt": "2026-11-15 18:58:03+07:00",
+   "updatedAt": "2026-11-16 12:39:13+07:00",
    "sportEventId": 4,
    "competitionId": null,
    "bracketId": null,
@@ -28431,7 +28431,7 @@
     "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
     "sportMatchId": "14f0a9fb-e957-444b-bbba-801936202603",
     "liveStream": {
-     "liveStatus": "false",
+     "liveStatus": "true",
      "thumbnail": {
       "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
       "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
@@ -28537,12 +28537,12 @@
        "teamA": {
         "school": "ร่มไทรวิทยา",
         "team": "ร่มไทรวิทยา",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "ยอแซฟอุปถัมภ์ สามพราน",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -28588,12 +28588,12 @@
        "teamA": {
         "school": "ขัติยะวงษา",
         "team": "ขัติยะวงษา",
-        "score": ""
+        "score": "3"
        },
        "teamB": {
         "school": "",
         "team": "บ้านหลวงวิทยา",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -28634,25 +28634,25 @@
        "phase": "รอบสาม (64 ทีม)",
        "time": "09:50",
        "summaryScore": null,
-       "penaltyKick": "",
+       "penaltyKick": "9-10",
        "rowNumber": 700,
        "teamA": {
         "school": "ประเทืองทิพย์วิทยา",
         "team": "ประเทืองทิพย์วิทยา",
-        "score": ""
+        "score": "1"
        },
        "teamB": {
         "school": "",
         "team": "ทหารอากาศอนุสรณ์",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
         {
          "name": "Penalty",
-         "status": false,
-         "scoreA": "",
-         "scoreB": ""
+         "status": true,
+         "scoreA": "9",
+         "scoreB": "10"
         }
        ],
        "livePlatform": {
@@ -28690,12 +28690,12 @@
        "teamA": {
         "school": "กีฬาจังหวัดนครพนม",
         "team": "กีฬาจังหวัดนครพนม",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "กีฬาจังหวัดสุพรรณบุรี",
-        "score": ""
+        "score": "5"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -28839,7 +28839,7 @@
   {
    "id": 1816,
    "createdAt": "2026-11-13 18:03:20+07:00",
-   "updatedAt": "2026-11-15 18:58:21+07:00",
+   "updatedAt": "2026-11-16 12:39:31+07:00",
    "sportEventId": 4,
    "competitionId": null,
    "bracketId": null,
@@ -28857,7 +28857,7 @@
     "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
     "sportMatchId": "76088bba-f28b-4b08-8aba-7d893bbaaf18",
     "liveStream": {
-     "liveStatus": "false",
+     "liveStatus": "true",
      "thumbnail": {
       "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
       "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
@@ -28963,12 +28963,12 @@
        "teamA": {
         "school": "อัสสัมชัญธนบุรี",
         "team": "อัสสัมชัญธนบุรี",
-        "score": ""
+        "score": "8"
        },
        "teamB": {
         "school": "",
         "team": "มาบยางพรวิทยาคม",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -29014,12 +29014,12 @@
        "teamA": {
         "school": "อัสสัมชัญ",
         "team": "อัสสัมชัญ",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "เมืองพัทยา7 (บ้านหนองพังแค)",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -29065,12 +29065,12 @@
        "teamA": {
         "school": "ภัทรบพิตร",
         "team": "ภัทรบพิตร",
-        "score": ""
+        "score": "6"
        },
        "teamB": {
         "school": "",
         "team": "สวนกุหลาบวิทยาลัย เพชรบูรณ์",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -29111,25 +29111,25 @@
        "phase": "รอบสาม (64 ทีม)",
        "time": "10:30",
        "summaryScore": null,
-       "penaltyKick": "",
+       "penaltyKick": "4-5",
        "rowNumber": 691,
        "teamA": {
         "school": "ธนาคารออมสิน",
         "team": "ธนาคารออมสิน",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "กีฬาเทศบาลนครนครปฐม",
-        "score": ""
+        "score": "2"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
         {
          "name": "Penalty",
-         "status": false,
-         "scoreA": "",
-         "scoreB": ""
+         "status": true,
+         "scoreA": "4",
+         "scoreB": "5"
         }
        ],
        "livePlatform": {
@@ -29167,12 +29167,12 @@
        "teamA": {
         "school": "ราชวินิตบางแก้ว",
         "team": "ราชวินิตบางแก้ว",
-        "score": ""
+        "score": "0"
        },
        "teamB": {
         "school": "",
         "team": "ปทุมคงคา",
-        "score": ""
+        "score": "4"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
