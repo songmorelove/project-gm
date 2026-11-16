@@ -32,3 +32,12 @@ export function safeNext(value: string | null | undefined): string {
 export function openDevLink(env: Record<string, string | undefined>): boolean {
   return env.VERCEL_ENV === "preview" && env.VERCEL_GIT_COMMIT_REF === "dev";
 }
+
+/**
+ * The demo password is off on every host since 16 Nov 2026 (owner: "ลบรหัสออกให้หมดเลยครับที่ต้องมีใส่ … ยกเว้นหน้า admin"):
+ * the site opens without it, still noindex; the back office keeps its own password. Setting DEMO_GATE=on on the host
+ * (with DEMO_PASSWORD) brings the password back without a code change.
+ */
+export function demoGateOn(env: Record<string, string | undefined>): boolean {
+  return env.DEMO_GATE === "on";
+}

@@ -1,5 +1,6 @@
 "use client";
-// Back office › Personal links (owner, 5 Nov 2026): one sign-in link per person instead of the shared password.
+// Back office › Personal links (owner, 5 Nov 2026): one link per person, so Usage and the phone alert know who it is.
+// (Since 16 Nov 2026 the site has no demo password, so the link no longer stands in for one.)
 // Whoever opens their link is signed in for 30 days and named in Usage and in the phone alert.
 import { useState } from "react";
 import { Link2, Copy, Check, Share2, Ban, RotateCcw, Trash2, Plus } from "lucide-react";
@@ -41,10 +42,10 @@ export function AdminLinksView({ kind, initial, error }: { kind: "store" | "memo
   const share = () => { if (made) void navigator.share?.({ title: "Project GM", text: t("Project GM demo for {name}", { name: made.name }), url: made.url }).catch(() => {}); };
   const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
-  const head = <AdminHeader title="Personal links" note={t("One link per person instead of the shared password. Whoever opens it is signed in and named in Usage and in the phone alert.")} />;
+  const head = <AdminHeader title="Personal links" note={t("One link per person. Whoever opens it is named in Usage and in the phone alert (the site has needed no password since 16 Nov 2026).")} />;
   if (!kind) return <div className="adm-page">{head}
     <section className="adm-card"><h2>{t("Personal links need the usage store")}</h2>
-      <p className="adm-foot">{t("Connect the usage store (Back office › Usage shows how). Until then, send the shared password as before.")}</p></section></div>;
+      <p className="adm-foot">{t("Connect the usage store (Back office › Usage shows how) to make links.")}</p></section></div>;
 
   return <div className="adm-page adm-links">{head}
     {kind === "memory" && <p className="adm-u-dev-note">{t("Local trial: links are kept in this server's memory and are lost when it restarts.")}</p>}
@@ -66,9 +67,9 @@ export function AdminLinksView({ kind, initial, error }: { kind: "store" | "memo
       <section className="adm-card adm-k-how"><h2>{t("How it works")}</h2>
         <ol>
           <li>{t("Create a link with the person's name and send it to them (LINE, e-mail).")}</li>
-          <li>{t("Opening it signs them in for 30 days, no password needed.")}</li>
+          <li>{t("Opening it marks that browser as theirs for 30 days.")}</li>
           <li>{t("Usage and the phone alert show their name: “Someone opened Project GM: {name}”.", { name: t("Khun Kan") })}</li>
-          <li>{t("Revoke a link any time; the shared password keeps working.")}</li>
+          <li>{t("Revoke a link any time.")}</li>
         </ol></section>
     </div>
     <section className="adm-card adm-k-list-card"><h2>{t("Links")} <small>{t("{n} active", { n: links.filter(l => !l.revokedAt).length })}</small></h2>
