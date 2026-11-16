@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38521,
+  "date": "2026-11-14",
+  "home": "THAPLUANG UNITED",
+  "away": "HUAHIN CITY",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ ทัพหลวง ยูไนเต็ด พบ หัวหิน ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8mqPehB91vQ",
+    "youtubeId": "8mqPehB91vQ",
+    "viewedAt": "2026-11-17T01:27+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 7,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass inside, left-foot shot in a tight space",
+      "patternTh": "ไหลให้ ยิงซ้ายในพื้นที่แคบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 83.1,
+        "goal": 86.3,
+        "replay": 91.0
+      },
+      "how": "#7 Erik slides the ball to #10 Siwa, who, with little space, fires a sharp left-footer past #24 Watcharapol.",
+      "howTh": "#7 เอริค ไหลบอลให้ #10 ศิวา ที่มีพื้นที่ไม่มาก ยิงด้วยซ้ายคมๆ รอดมือ #24 วัชรพล เข้าไป"
+    },
+    {
+      "id": "g45-4",
+      "minute": "45+4",
+      "team": "home",
+      "scorer": 15,
+      "score": "2-0",
+      "assist": 7,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Counter, cut-back, touch past the defender, finish",
+      "patternTh": "สวนกลับ คัตแบ็ก แตะหนีแล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 154.7,
+        "goal": 159.9,
+        "replay": 172.0
+      },
+      "how": "Thapluang break on the counter; #7 Erik pulls it back to #15 Suksan, who flicks it past his marker and scores.",
+      "howTh": "ทัพหลวงเล่นเกมสวน #7 เอริค จ่ายคัตแบ็กมาให้ #15 สุขสันต์ แตะหนีคนประกบสวยแล้วยิงเข้าไป"
+    }
+  ]
+}

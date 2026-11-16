@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38520,
+  "date": "2026-11-14",
+  "home": "PHETCHABURI PBRU FC",
+  "away": "THONBURI UNITED",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ เพชรบุรี พีบีอาร์ยู เอฟซี พบ ธนบุรี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Rgy-3UpgunA",
+    "youtubeId": "Rgy-3UpgunA",
+    "viewedAt": "2026-11-17T01:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "home",
+      "scorer": 99,
+      "score": "1-0",
+      "assist": 33,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Switch to the left, cross, shrugs off his marker, placed finish to the far post",
+      "patternTh": "เปลี่ยนฝั่งซ้าย เปิดเข้ากลาง สลัดตัวประกบ แปเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 54.0,
+        "goal": 65.7,
+        "replay": 76.1
+      },
+      "how": "#99 Chayaphon switches play to the left, #33 Aekkaphod crosses from that side and #99 Chayaphon, having shaken off his marker, places it back across towards the far post.",
+      "howTh": "#99 ชัยพล เปลี่ยนบอลไปด้านซ้าย #33 เอกภพ เปิดเข้ามา #99 ชัยพล สลัดตัวประกบแล้วแปย้อนไปเสาไกล"
+    }
+  ]
+}

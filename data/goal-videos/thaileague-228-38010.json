@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38010,
+  "date": "2026-11-14",
+  "home": "Thailand National Sports University Lampang Campus",
+  "away": "KHELANG UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ มกช.วิทยาเขตลำปาง พบ เขลางค์ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=tz6t6SCs2b4",
+    "youtubeId": "tz6t6SCs2b4",
+    "viewedAt": "2026-11-17T01:21+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": null,
+      "pattern": "Ball won, counter down the right, foul in the box, penalty",
+      "patternTh": "แย่งบอลได้ สวนกลับทางขวา โดนชนในกรอบ จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 31.7,
+        "goal": 56.7,
+        "replay": 70.7
+      },
+      "how": "Khelang lose the ball to #80 Kondanai, who breaks down the right; #7 Aphilak arrives to poke at it and is knocked over in the box, then gets up to score the penalty himself.",
+      "howTh": "เขลางค์เสียบอลให้ #80 กรดนัย สวนขึ้นทางขวา #7 อภิรักษ์ เติมเข้ามาจิ้มแล้วโดนชนในกรอบ ได้จุดโทษ และลุกขึ้นมายิงเองไม่พลาด"
+    },
+    {
+      "id": "g22",
+      "minute": "22",
+      "team": "away",
+      "scorer": 70,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball aimed into the middle of the goalmouth is not credited to a named player in the commentary and the passer can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้เปิดบอลเข้ากลางประตู และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball into the middle of the goal, free header",
+      "patternTh": "เปิดเข้ากลางประตู โหม่งโล่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 93.2,
+        "goal": 100.6,
+        "replay": 110.0
+      },
+      "how": "A ball is aimed into the middle of the goalmouth, #36 Suwannapat can't reach it and it drops onto the head of #70 Yuri, unmarked, to equalise.",
+      "howTh": "บอลถูกเปิดเข้ามากลางประตู #36 สุวรรณภัทร์ ขึ้นไม่ถึง บอลตกใส่หัว #70 ยูริ ที่ยืนโล่งอยู่คนเดียว โหม่งตีเสมอ"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "away",
+      "scorer": 70,
+      "score": "1-2",
+      "assist": 29,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball out to the right, cross to the far post, diving header",
+      "patternTh": "ส่งออกขวา หยอดเสาสอง พุ่งโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 190.6,
+        "goal": 196.9,
+        "replay": 206.1
+      },
+      "how": "#10 Kitsarin plays it out to the right, #29 Punsa has time to pick out the far post and #70 Yuri, unmarked, throws himself at it to head the winner.",
+      "howTh": "#10 กฤษรินทร์ ส่งออกไปทางขวา #29 พรรษา มีพื้นที่มีเวลาหยอดไปเสาสอง #70 ยูริ ที่ยืนโล่งพุ่งโหม่งแซงนำ"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38518,
+  "date": "2026-11-15",
+  "home": "ASSUMPTION UNITED",
+  "away": "Suphanburi FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ อัสสัมชัญ ยูไนเต็ด พบ สุพรรณบุรี เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 15-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=tgiXDPOEBU4",
+    "youtubeId": "tgiXDPOEBU4",
+    "viewedAt": "2026-11-17T01:36+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "home",
+      "scorer": 28,
+      "score": "1-0",
+      "assist": 71,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Corner from the left, keeper misses it, header",
+      "patternTh": "เตะมุมฝั่งซ้าย ผู้รักษาประตูออกมาไม่ถึง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 178.5,
+        "goal": 190.2,
+        "replay": 200.6
+      },
+      "how": "Substitute #71 Kongthaweep, just on, swings in a corner from the left; #25 Supawat comes for it and misses, and #28 Louis heads into the empty goal.",
+      "howTh": "#71 ก้องทวีป ที่เพิ่งลงมาเปิดเตะมุมจากฝั่งซ้าย #25 ศุภวัฒน์ ออกมาไม่ถึงบอล #28 หลุยส์ โขกเข้าไป"
+    },
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "home",
+      "scorer": 90,
+      "score": "2-0",
+      "assist": 71,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "One-two at the edge of the box, shields, cuts left, curler",
+      "patternTh": "ทำชิ่งหน้ากรอบ เอาตัวบัง เข้าซ้าย ปั่นเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 213.1,
+        "goal": 222.6,
+        "replay": 237.5
+      },
+      "how": "Suphanburi lose the ball; #71 Kongthaweep plays a one-two with #90 Arizio at the edge of the box, who shields it, cuts onto his left and curls it in.",
+      "howTh": "สุพรรณบุรีเสียบอล #71 ก้องทวีป ทำชิ่งกับ #90 อาริซิโอ หน้ากรอบเขตโทษ อาริซิโอเอาตัวบังแล้วเข้าซ้าย ปั่นเข้าไป"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 4,
+      "score": "2-1",
+      "assist": 21,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Short corner, left-foot delivery, shot through a crowd",
+      "patternTh": "เตะมุมสั้น เปิดซ้าย ยิงยัดผ่านคนสี่คน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 246.6,
+        "goal": 253.2,
+        "replay": 262.5
+      },
+      "how": "Substitute #10 Keder plays the corner short to #21 Niwes, whose left-footed ball runs on to #4 Kittipong, left free, and he drills it through four defenders.",
+      "howTh": "#10 เคเดอร์ ตัวสำรองเล่นเตะมุมสั้นกับ #21 นิเวศ เปิดด้วยซ้ายเข้ามา #4 กิตติพงษ์ ที่ยืนโล่งเก็บได้แล้วยิงยัดผ่านกองหลังสี่คนเข้าไป"
+    }
+  ]
+}

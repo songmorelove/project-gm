@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38006,
+  "date": "2026-11-15",
+  "home": "SINGHA CHIANGRAI CITY",
+  "away": "PAKNAMPHO FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ สิงห์ เชียงราย ซิตี้ พบ ปากน้ำโพ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 15-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=fi0QrUwSeLM",
+    "youtubeId": "fi0QrUwSeLM",
+    "viewedAt": "2026-11-17T01:33+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "home",
+      "scorer": 31,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": null,
+      "pattern": "Cross, challenge in the box, penalty with a stutter run-up",
+      "patternTh": "เปิดเข้ากรอบ โดนกระแทก จุดโทษซอยเท้ายิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 155.2,
+        "goal": 183.6,
+        "replay": null
+      },
+      "how": "#88 Wachirawit crosses, substitute #39 Veerayut is crowded out and knocked over in the box, and #31 Suriphat stutters in his run-up and drives the penalty past #44 Pratchaya.",
+      "howTh": "#88 วชิรวิทย์ เปิดเข้ามา #39 วีรยุทธ ตัวสำรองโดนรุมแล้วโดนกระแทกในกรอบ ได้จุดโทษ #31 สุริพัฒน์ ซอยเท้าวิ่งมาซัดผ่าน #44 ปรัชญา เข้าไป"
+    }
+  ]
+}

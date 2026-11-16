@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38516,
+  "date": "2026-11-15",
+  "home": "BANGKOK FC",
+  "away": "SAMUTSONGKHRAM CITY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ บางกอก เอฟซี พบ สมุทรสงคราม ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 15-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=YfEVAtmNY9U",
+    "youtubeId": "YfEVAtmNY9U",
+    "viewedAt": "2026-11-17T01:34+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "home",
+      "scorer": 65,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The corner taker is not named in the commentary and can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้เปิดเตะมุม และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Near-post corner, flicked header to the far post",
+      "patternTh": "เตะมุมเสาแรก โขกเช็ดไปเสาสอง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 180.9,
+        "goal": 189.3,
+        "replay": 197.0
+      },
+      "how": "A corner is swung to the near post and right back #65 Thitawee gets there first to glance a header across into the far corner.",
+      "howTh": "เตะมุมเปิดมาเสาแรก #65 ฐิตะวีร์ แบ็กขวาวิ่งมาถึงก่อนโขกเช็ดไปเสาสอง"
+    },
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "away",
+      "scorer": 40,
+      "score": "1-1",
+      "assist": 9,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Switch to the left, run, cross, header",
+      "patternTh": "เปลี่ยนไปซ้าย ลากบอล เปิดหน้าประตู โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 218.1,
+        "goal": 231.1,
+        "replay": 240.3
+      },
+      "how": "#39 Weerapat switches the ball back to the left for #9 Isariyapol, who carries it on and crosses in front of goal for #40 Gafar to head the equaliser.",
+      "howTh": "#39 วีรพัฒน์ เปิดกลับไปทางซ้ายให้ #9 อิสริยพล ลากบอลมาแล้วเปิดหน้าประตู #40 กาฟาร์ โหม่งตีเสมอ"
+    },
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Overlap, lay-off, ball into the box, placed finish",
+      "patternTh": "อ้อมหลัง เคาะให้ บอลเข้ากรอบ แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 256.8,
+        "goal": 263.7,
+        "replay": 278.6
+      },
+      "how": "Substitute #2 Jetjinn overlaps and knocks it on, Bangkok FC keep the ball in the box and #10 Wichaya, in the right place, cuts it back inside and places in the winner.",
+      "howTh": "#2 เจตจินต์ ตัวสำรองวิ่งอ้อมหลังแล้วเคาะต่อ บางกอก เอฟซี ต่อบอลในกรอบ #10 วิชยะ ที่ยืนอยู่ตรงนั้นพอดีหักเข้ามาแล้วแปประตูชัย"
+    }
+  ]
+}

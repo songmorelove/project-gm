@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38140,
+  "date": "2026-11-12",
+  "home": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "away": "KORAT CITY",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] ขอนแก่นมอดินแดง ฟุตบอลคลับ พบ โคราช ซิตี้ | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=vAF_Xu_nFAI",
+    "youtubeId": "vAF_Xu_nFAI",
+    "viewedAt": "2026-11-17T01:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g23",
+      "minute": "23",
+      "team": "home",
+      "scorer": 39,
+      "score": "1-0",
+      "assist": 20,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Free kick, half-shot half-pass, poked in at the near post",
+      "patternTh": "ฟรีคิกกึ่งยิงกึ่งผ่าน จิ้มเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 77.0,
+        "goal": 79.0,
+        "replay": 99.8
+      },
+      "how": "#20 Phatcharaphon's free kick, half shot and half pass, is poked in at the near post by #39 Supawat with the last touch.",
+      "howTh": "#20 พัชรพล ยิงฟรีคิกกึ่งยิงกึ่งผ่านเข้ามา #39 ศุภวัฒน์ จิ้มเข้าที่เสาแรกในจังหวะสุดท้าย"
+    },
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "home",
+      "scorer": 16,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The cross was knocked about in a scramble before dropping to the scorer, so there is no assist.",
+      "assistNoteTh": "บอลที่เปิดเข้าไปขลุกขลิกกันก่อนตกมาให้ผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": null,
+      "pattern": "Cross to the far post, scramble, controlled and smashed in",
+      "patternTh": "เปิดเสาสอง ขลุกขลิก แต่งแล้วซัดเต็มข้อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 111.6,
+        "goal": 122.5,
+        "replay": 141.9
+      },
+      "how": "A ball to the far post causes trouble, #66 Sirawit battles for it and the loose ball drops to #16 Phooripat, who sets himself and smashes it in.",
+      "howTh": "บอลเปิดไปกดดันเสาสอง #66 ศิรวิชญ์ บู๊แย่งบอล บอลขลุกขลิกแล้วตกมาที่ #16 ภูริพัฒน์ แต่งแล้วซัดเต็มข้อเข้าไป"
+    }
+  ]
+}

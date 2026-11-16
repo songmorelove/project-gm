@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38270,
+  "date": "2026-11-14",
+  "home": "NAVY FC",
+  "away": "MARINES FC",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ ราชนาวี พบ นาวิกโยธิน เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=N6syi9zIh5o",
+    "youtubeId": "N6syi9zIh5o",
+    "viewedAt": "2026-11-17T01:17+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "home",
+      "scorer": 38,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#31 Nurul's corner was punched weakly by the goalkeeper and dropped to the scorer, so there is no assist.",
+      "assistNoteTh": "#31 นูรูล เปิดเตะมุม ผู้รักษาประตูชกไม่ขาด บอลตกลงมาให้ผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Corner, weak punch by the keeper, finish from the loose ball",
+      "patternTh": "เตะมุม ผู้รักษาประตูชกไม่ขาด เก็บตกเข้าไป",
+      "bodyPart": null,
+      "clip": {
+        "from": 58.2,
+        "goal": 64.3,
+        "replay": 68.4
+      },
+      "how": "#31 Nurul's corner is punched only a short way by #20 Wutthiphong and the ball drops to #38 Heman, in the right place to score.",
+      "howTh": "#31 นูรูล เปิดเตะมุมเข้ามา #20 วุฒิพงษ์ ชกได้ไม่ไกล บอลตกลงมาตรงที่ #38 เหมันต์ ยืนอยู่พอดี ซัดเข้าไป"
+    },
+    {
+      "id": "g23",
+      "minute": "23",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "#31 Nurul's corner was punched out by the goalkeeper to the scorer, so there is no assist.",
+      "assistNoteTh": "#31 นูรูล เปิดเตะมุม ผู้รักษาประตูชกออกมาเข้าทางผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Corner, punched clear, left-foot shot under the bar",
+      "patternTh": "เตะมุม ผู้รักษาประตูชกออก ซัดซ้ายเสียบใต้คาน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 86.6,
+        "goal": 96.9,
+        "replay": 104.8
+      },
+      "how": "#31 Nurul's corner is punched out by #20 Wutthiphong straight to #19 Akarawin, who smashes it in under the bar with his left foot.",
+      "howTh": "#31 นูรูล เปิดเตะมุม #20 วุฒิพงษ์ ชกออกมาเข้าทาง #19 อัครวินท์ ตะบันด้วยซ้ายเสียบใต้คาน"
+    },
+    {
+      "id": "g45-3",
+      "minute": "45+3",
+      "team": "home",
+      "scorer": 8,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "#27 Bruno's free kick came back off the post to the scorer, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกของ #27 บรูโน่ ชนเสากระดอนมาให้ผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Free kick off the post, follow-up",
+      "patternTh": "ฟรีคิกชนเสา ซัดซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 139.1,
+        "goal": 148.7,
+        "replay": 153.0
+      },
+      "how": "#27 Bruno Garcia's left-foot free kick beats #20 Wutthiphong but hits the post, and #8 Phutchapong drives in the rebound for 3-0 just before half-time.",
+      "howTh": "#27 บรูโน่ การ์เซีย ยิงฟรีคิกด้วยซ้าย บอลหนีมือ #20 วุฒิพงษ์ ไปชนเสา กระดอนมาให้ #8 พุฒิพงศ์ ซัดซ้ำเป็น 3-0 ก่อนหมดครึ่งแรก"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "home",
+      "scorer": 19,
+      "score": "4-0",
+      "assist": 27,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball over the top, break down the right, pass back to the edge of the box, near-post finish",
+      "patternTh": "ตักบอลข้ามไปทางขวา หลุดเดี่ยว ส่งกลับหน้ากรอบ กดเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 236.9,
+        "goal": 248.0,
+        "replay": 254.5
+      },
+      "how": "The ball is chipped over to the right for #27 Bruno Garcia, who breaks clear, waits for support and plays it to #19 Akarawin at the edge of the box; he takes a touch and drives a left-footer in at the near post.",
+      "howTh": "บอลถูกตักไปทางขวาให้ #27 บรูโน่ การ์เซีย หลุดขึ้นไป รอเพื่อนแล้วส่งให้ #19 อัครวินท์ ที่รออยู่หน้ากรอบเขตโทษ แต่งหนึ่งจังหวะแล้วกดซ้ายเบียดเสาแรก"
+    }
+  ]
+}

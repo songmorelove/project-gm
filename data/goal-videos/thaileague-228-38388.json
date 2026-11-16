@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38388,
+  "date": "2026-11-14",
+  "home": "PATHUMTHANI UNIVERSITY",
+  "away": "ANGTHONG FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ มหาวิทยาลัยปทุมธานี พบ อ่างทอง เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=BbsLsJwSgf4",
+    "youtubeId": "BbsLsJwSgf4",
+    "viewedAt": "2026-11-17T01:29+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 80,
+      "score": "0-1",
+      "assist": 36,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Long ball, header knocked down, cross, header",
+      "patternTh": "บอลยาว โขกตั้ง เปิดเข้ากลาง โขก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 91.2,
+        "goal": 98.3,
+        "replay": 112.4
+      },
+      "how": "#49 Sarawut plays it long, #91 Marko heads it down for #36 Chanasorn, who crosses with his right foot and #80 Kroekphon darts in to head it home.",
+      "howTh": "#49 ศราวุธ ทิ้งบอลยาว #91 มาร์โก้ โขกตั้งให้ #36 ชนะศร เปิดด้วยขวาเข้ามา #80 เกริกพล โฉบโขกเน้นๆ เข้าไป"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "home",
+      "scorer": 96,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "#22 Anooruk's free kick hit the wall and the scorer followed up, so there is no assist.",
+      "assistNoteTh": "#22 อนุรักษ์ ยิงฟรีคิกติดกำแพง แล้วผู้ทำประตูซ้ำเข้าไป จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Free kick blocked by the wall, close-range follow-up",
+      "patternTh": "ฟรีคิกติดกำแพง ซ้ำจ่อๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 234.6,
+        "goal": 240.3,
+        "replay": 253.3
+      },
+      "how": "Substitute #22 Anooruk's free kick strikes the wall and #96 Emerson, on hand in the right place, follows up from close range to equalise.",
+      "howTh": "#22 อนุรักษ์ ตัวสำรองยิงฟรีคิกไปติดกำแพง #96 เอเมอร์สัน ที่อยู่ตรงนั้นพอดีซ้ำจ่อๆ ตีเสมอ"
+    }
+  ]
+}

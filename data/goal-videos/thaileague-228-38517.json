@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38517,
+  "date": "2026-11-15",
+  "home": "RAJPRACHA",
+  "away": "VRN MUANGNONT  FC",
+  "score": "3-3",
+  "video": {
+    "title": "ไฮไลต์ สโมสรฟุตบอลราชประชา พบ วีอาร์เอ็น เมืองนนท์ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 15-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=NGa9JHTqUdQ",
+    "youtubeId": "NGa9JHTqUdQ",
+    "viewedAt": "2026-11-17T01:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g29",
+      "minute": "29",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball was headed at the near post and came back to the scorer, so there is no clear passer.",
+      "assistNoteTh": "บอลถูกโขกที่เสาแรกแล้วย้อนมาให้ผู้ทำประตู จึงไม่มีผู้จ่ายที่ชัดเจน",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Ball to the near post, header, loose ball, low right-foot shot inside the post",
+      "patternTh": "เปิดเสาแรก โขก บอลย้อนมา ยิงเรียดขวาเสียบเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 37.9,
+        "goal": 46.4,
+        "replay": 56.8
+      },
+      "how": "#8 Yuthapichai signals for the ball to the near post, it is headed and comes back to #7 Monchit, who fires a low right-footer in off the post.",
+      "howTh": "#8 ยุทธพิชัย ให้สัญญาณเปิดเสาแรก บอลถูกโขกแล้วย้อนมาให้ #7 มนชิด ยิงด้วยขวาเรียดเสียบเสาเข้าไป"
+    },
+    {
+      "id": "g36",
+      "minute": "36",
+      "team": "away",
+      "scorer": 14,
+      "score": "1-1",
+      "assist": 6,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Short corner, ball back, cross, glancing header inside the near post",
+      "patternTh": "เตะมุมสั้น ย้อนกลับ เปิดเข้ามา โขกเสียบเสาแรก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 68.5,
+        "goal": 84.6,
+        "replay": 94.1
+      },
+      "how": "#6 Wongsapat plays the corner short to #21 Sedtawut, gets it back and crosses; #14 Panupong heads it down inside the near post.",
+      "howTh": "#6 วงศ์สพัฒ เล่นเตะมุมสั้นให้ #21 เศรษฐวุฒิ ย้อนกลับมาแล้วเปิดเข้าไป #14 ภาณุพงษ์ โขกบอลตกเสียบเสาแรก"
+    },
+    {
+      "id": "g44",
+      "minute": "44",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-2",
+      "assist": 5,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": null,
+      "pattern": "Long ball, touch inside onto the right, full-blooded shot",
+      "patternTh": "บอลยาว แตะเข้าขวา ใส่เต็มข้อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 110.0,
+        "goal": 118.0,
+        "replay": 133.5
+      },
+      "how": "#5 Nathan plays a long ball, #10 Phanu gets to it with his pace, touches it inside onto his right and drives it past #69 Prapat.",
+      "howTh": "#5 นาธาน วางบอลยาวมา #10 ภาณุ ใช้ความเร็วเก็บได้ แตะเข้าขวาแล้วใส่เต็มข้อผ่าน #69 ประพัฒน์"
+    },
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "home",
+      "scorer": 8,
+      "score": "2-2",
+      "assist": 10,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball inside, cuts past two defenders, right-foot finish",
+      "patternTh": "ส่งให้ ตัดหลบสองคน ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 169.1,
+        "goal": 181.3,
+        "replay": 193.8
+      },
+      "how": "#10 Srithai holds it up on the right and passes to #8 Yuthapichai, who cuts left and then right past two defenders and finishes with his right.",
+      "howTh": "#10 ศรีไทย ล็อคบอลทางขวาแล้วส่งให้ #8 ยุทธพิชัย เข้าซ้ายแล้วเข้าขวาหลอกแนวรับสองคน ยิงด้วยขวาเข้าไป"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "away",
+      "scorer": 14,
+      "score": "2-3",
+      "assist": 10,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Ball driven across, turned in at close range",
+      "patternTh": "เปิดยัดเข้ามา บอลไปโดนเข้าประตู",
+      "bodyPart": null,
+      "clip": {
+        "from": 201.6,
+        "goal": 208.7,
+        "replay": 220.5
+      },
+      "how": "#10 Phanu drives the ball across and it goes in off #14 Panupong at close range.",
+      "howTh": "#10 ภาณุ เปิดยัดเข้ามา บอลไปโดน #14 ภาณุพงษ์ เข้าประตู"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "home",
+      "scorer": 54,
+      "score": "3-3",
+      "assist": 14,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Long ball, cross, near-post header ahead of the keeper",
+      "patternTh": "เปิดยาว เปิดเข้ากลาง โฉบโขกตัดหน้าผู้รักษาประตู",
+      "bodyPart": "head",
+      "clip": {
+        "from": 235.6,
+        "goal": 241.9,
+        "replay": 255.1
+      },
+      "how": "A long ball drops for substitute #14 Edem, who crosses; #13 Jarudet comes out but substitute #54 Nattawut darts in front of him to head the equaliser.",
+      "howTh": "บอลยาวตกให้ #14 อีเดม ตัวสำรอง เปิดเข้ามา #13 จารุเดช ออกมาตัด แต่ #54 ณัฐวุฒิ ตัวสำรองโฉบตัดหน้าโขกตีเสมอ 3-3"
+    }
+  ]
+}
