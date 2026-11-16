@@ -1430,6 +1430,11 @@ export const th:Record<string,string>={
  'Not enough matches or official numbers yet':'ยังมีนัดหรือตัวเลขทางการไม่พอ',
  '{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ = {p}% of the club’s minutes (official match reports).':'{label}: ตัวจริง {s} จาก {n} นัดของทีม · ลงสนาม {a} นัด · {m} นาที = {p}% ของนาทีทั้งหมดของทีม (รายงานการแข่งขันทางการ)',
  // สร้างทีมในฝัน (16 Nov 2026)
+ 'Back four':'แผงหลัง 4 ตัว',
+ 'Back three':'แผงหลัง 3 ตัว',
+ 'Back five':'แผงหลัง 5 ตัว',
+ 'Tap a player to change him · drag to move him · drop on another player to swap':'แตะเพื่อเปลี่ยนนักเตะ · ลากเพื่อย้ายตำแหน่ง · ลากไปทับอีกคนเพื่อสลับกัน',
+ 'Back to the formation':'กลับตำแหน่งตามแผน',
  'Dream team':'ทีมในฝัน',
  'Thai League 1–3 players · for fans':'นักเตะไทยลีก 1–3 · สำหรับแฟนบอล',
  'Loading this season’s squads…':'กำลังโหลดรายชื่อนักเตะฤดูกาลนี้…',

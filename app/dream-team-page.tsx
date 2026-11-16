@@ -6,11 +6,11 @@
  * built. The picture is drawn here from names, shirt numbers and clubs only (no official photos or crests in it).
  */
 import {useEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';
-import {Check,Copy,Download,Link2,RotateCcw,Search,Share2,Star,Trash2,X} from 'lucide-react';
+import {Check,Copy,Download,Link2,Move,RotateCcw,Search,Share2,Star,Trash2,X} from 'lucide-react';
 import {dataVersion,onSeasonData,seasonData,seasonLoadState} from '@/application/football-store';
 import {isThai,searchRows,type SearchRow} from '@/application/player-search';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
-import {DEFAULT_FORMATION,FORMATIONS,FORMATION_NAMES,TEAM_NAME_MAX,decodeTeam,emptyTeam,encodeTeam,place,teamFacts,type DreamTeam,type Role} from '@/application/dream-team';
+import {FORMATION_GROUPS,TEAM_NAME_MAX,decodeTeam,dropTarget,emptyTeam,encodeTeam,moveSpot,place,placesOf,swapPlayers,teamFacts,withFormation,type DreamTeam,type Role,type Spot} from '@/application/dream-team';
 import {usePublicFootballContext} from './public-football-context';
 import {ClubCrest} from './club-crest';
 import {useI18n} from './i18n';
@@ -43,30 +43,62 @@ export function DreamTeamRoute(){
  },[]);
  useEffect(()=>{if(!started)return;const qs=encodeTeam(team);try{localStorage.setItem(STORE,qs)}catch{/* private mode */}
   history.replaceState(history.state,'','/dream-team?'+qs)},[team,started]);
- const slots=FORMATIONS[team.formation]??FORMATIONS[DEFAULT_FORMATION];
+ const slots=placesOf(team);
  const picked=team.picks.map(id=>id?byId.get(id)??null:null);
  const name=(r:SearchRow)=>personName(r.player.name,r.player.nameTh);
  const facts=teamFacts(picked.filter((r):r is SearchRow=>!!r).map(r=>({id:idOf(r),club:r.club,league:r.league,nationalityThai:isThai(r.player),age:r.age,goals:r.goals,minutes:r.minutes})));
  const choose=(id:string|null)=>{if(active===null)return;setTeam(x=>place(x,active,id));setActive(null)};
+ // Dragging (owner, 16 Nov 2026: "ลากตำแหน่งได้ด้วย"): press and move a player to put him anywhere on the pitch; drop
+ // him on another player and the two swap. A press without moving still opens the player list. Arrow keys move the
+ // focused player (Shift: further).
+ const pitch=useRef<HTMLDivElement>(null);
+ const drag=useRef<{i:number;x0:number;y0:number;moved:boolean;pointer:number}|null>(null);
+ // After a drag the browser may or may not send a click; any click in the next moment is the end of that drag.
+ const skipClickUntil=useRef(0);
+ const [dragAt,setDragAt]=useState<{i:number;at:Spot}|null>(null);
+ const spotOf=(e:{clientX:number;clientY:number}):Spot=>{const r=pitch.current!.getBoundingClientRect();
+  return {x:Math.min(97,Math.max(3,(e.clientX-r.left)/r.width*100)),y:Math.min(97,Math.max(3,(e.clientY-r.top)/r.height*100))}};
+ const onDown=(i:number)=>(e:React.PointerEvent<HTMLButtonElement>)=>{if(e.button!==0)return;
+  drag.current={i,x0:e.clientX,y0:e.clientY,moved:false,pointer:e.pointerId};try{e.currentTarget.setPointerCapture(e.pointerId)}catch{/* old browser */}};
+ const onMove=(e:React.PointerEvent<HTMLButtonElement>)=>{const d=drag.current;if(!d||d.pointer!==e.pointerId)return;
+  if(!d.moved&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<6)return;
+  if(!d.moved){d.moved=true;setActive(null)}
+  setDragAt({i:d.i,at:spotOf(e)})};
+ const onUp=(e:React.PointerEvent<HTMLButtonElement>)=>{const d=drag.current;drag.current=null;if(!d||!d.moved)return;
+  skipClickUntil.current=Date.now()+350;const at=spotOf(e);const target=dropTarget(slots,d.i,at);
+  setTeam(x=>target!==null?swapPlayers(x,d.i,target):moveSpot(x,d.i,at));setDragAt(null)};
+ const onCancel=()=>{drag.current=null;setDragAt(null)};
+ const onKey=(i:number)=>(e:React.KeyboardEvent<HTMLButtonElement>)=>{const step=e.shiftKey?5:2;
+  const d={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];if(!d)return;
+  e.preventDefault();setTeam(x=>moveSpot(x,i,{x:slots[i].x+d[0],y:slots[i].y+d[1]}))};
+ const hover=dragAt?dropTarget(slots,dragAt.i,dragAt.at):null;
+ const moved=team.spots.some(Boolean);
  if(!loaded)return <section className="dt"><Head/><div className="dt-loading" role="status" aria-busy="true">{t('Loading this season’s squads…')}</div></section>;
  return <section className="dt" aria-labelledby="dt-title">
   <Head/>
   <div className="dt-layout">
    <div className="dt-main">
     <div className="dt-tools">
-     <div className="dt-formations" role="radiogroup" aria-label={t('Formation')}>{FORMATION_NAMES.map(f=><button key={f} type="button" role="radio" aria-checked={team.formation===f} onClick={()=>setTeam(x=>({...x,formation:f}))}>{f}</button>)}</div>
+     <label className="dt-formation"><span>{t('Formation')}</span>
+      <select value={team.formation} onChange={e=>{const f=e.target.value;setTeam(x=>withFormation(x,f))}}>
+       {FORMATION_GROUPS.map(g=><optgroup key={g.label} label={t(g.label)}>{g.names.map(f=><option key={f} value={f}>{f}</option>)}</optgroup>)}
+      </select></label>
      <label className="dt-name"><span className="sr-only">{t('Team name')}</span>
       <input value={team.name} maxLength={TEAM_NAME_MAX} onChange={e=>{const v=e.target.value;setTeam(x=>({...x,name:v}))}} placeholder={t('Name your team')}/></label>
     </div>
-    <div className="dt-pitch" aria-label={t('Pitch: tap a place to choose a player')}>
+    <div className="dt-pitch" ref={pitch} aria-label={t('Pitch: tap a place to choose a player')}>
      <div className="dt-lines" aria-hidden><i className="dt-half"/><i className="dt-circle"/><i className="dt-box dt-box-top"/><i className="dt-box dt-box-bottom"/></div>
-     {slots.map((s,i)=>{const r=picked[i];return <button key={i} type="button" className="dt-slot" data-role={s.role} data-filled={r?'':undefined} aria-pressed={active===i}
-      style={{left:`${s.x}%`,top:`${s.y}%`}} onClick={()=>setActive(active===i?null:i)}
+     {slots.map((s,i)=>{const r=picked[i],at=dragAt?.i===i?dragAt.at:s;return <button key={i} type="button" className="dt-slot" data-role={s.role} data-filled={r?'':undefined}
+      data-dragging={dragAt?.i===i?'':undefined} data-drop={hover===i?'':undefined} aria-pressed={active===i}
+      style={{left:`${at.x}%`,top:`${at.y}%`}} onPointerDown={onDown(i)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} onKeyDown={onKey(i)}
+      onClick={()=>{if(Date.now()<skipClickUntil.current)return;setActive(active===i?null:i)}}
       aria-label={r?`${t(ROLE_LABEL[s.role])}: ${name(r)}, ${teamName(r.club)}`:t('Choose a {role}',{role:t(ROLE_LABEL[s.role]).toLowerCase()})}>
-      <span className="dt-dot">{r?.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer"/></>:r?<b>{r.player.shirtNumber??s.role}</b>:<em>+</em>}</span>
+      <span className="dt-dot">{r?.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer" draggable={false}/></>:r?<b>{r.player.shirtNumber??s.role}</b>:<em>+</em>}</span>
       <span className="dt-label"><b>{r?name(r):s.role}</b>{r&&<small>{teamName(r.club)}</small>}</span>
      </button>})}
     </div>
+    <p className="dt-tip"><Move size={13} aria-hidden/>{t('Tap a player to change him · drag to move him · drop on another player to swap')}
+     {moved&&<button type="button" onClick={()=>setTeam(x=>withFormation(x,x.formation))}><RotateCcw size={12} aria-hidden/>{t('Back to the formation')}</button>}</p>
    </div>
    <aside className="dt-side">
     {active!==null?<Picker slot={slots[active]} current={team.picks[active]} rows={rows} picks={team.picks} onChoose={choose} onClose={()=>setActive(null)}/>
@@ -127,7 +159,7 @@ function Summary({team,facts,picked,season,onReset}:{team:DreamTeam;facts:Return
  const copy=async()=>{try{await navigator.clipboard.writeText(link());setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{setNote(link())}};
  const picture=async(share:boolean)=>{setBusy(true);setNote(null);
   try{
-   const slots=FORMATIONS[team.formation]??FORMATIONS[DEFAULT_FORMATION];
+   const slots=placesOf(team);
    const blob=await drawTeam({title:team.name||t('My dream team'),subtitle:`${team.formation} · ${t('Thai League {season}',{season})}`,
     footer:`${t('Built on Project GM')} · ${location.host}`,
     players:slots.map((s,i)=>{const r=picked[i];return {x:s.x,y:s.y,role:s.role,number:r?.player.shirtNumber??null,name:r?personName(r.player.name,r.player.nameTh):null,club:r?teamName(r.club):null}})});
@@ -150,7 +182,7 @@ function Summary({team,facts,picked,season,onReset}:{team:DreamTeam;facts:Return
     <div><dt>{t('League goals this season')}</dt><dd>{facts.goals}</dd></div>
     <div><dt>{t('From')}</dt><dd>{LEAGUES.filter(l=>facts.leagues[l]).map(l=>`${l} ${facts.leagues[l]}`).join(' · ')||'—'}</dd></div>
    </dl>
-   <ol className="dt-xi">{picked.map((r,i)=>r&&<li key={i}><span>{(FORMATIONS[team.formation]??FORMATIONS[DEFAULT_FORMATION])[i].role}</span><b>{personName(r.player.name,r.player.nameTh)}</b><small>{teamName(r.club)}</small></li>)}</ol>
+   <ol className="dt-xi">{picked.map((r,i)=>r&&<li key={i}><span>{placesOf(team)[i].role}</span><b>{personName(r.player.name,r.player.nameTh)}</b><small>{teamName(r.club)}</small></li>)}</ol>
   </>}
   <div className="dt-actions">
    {canShare&&<button type="button" className="dt-primary" disabled={busy||filled===0} onClick={()=>picture(true)}><Share2 size={15} aria-hidden/>{t('Share picture')}</button>}
