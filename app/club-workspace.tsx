@@ -30,7 +30,7 @@ import {crestSrc} from '@/application/club-crests';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
 import {startTrail,setNavigator,useCanGoBack,goBack} from './nav-trail';
 import {PlayerHoverCard} from './player-hover-card';
-import {ArrowLeft,BadgeCheck} from 'lucide-react';
+import {ArrowLeft,BadgeCheck,School} from 'lucide-react';
 import {MemberGate,MemberChip} from './membership';
 import {FeedbackButton,FeedbackDialog} from './feedback';
 import './champ7-shell.css';
@@ -48,8 +48,6 @@ import '@fontsource/anuphan/700.css';
 import './a2-theme.css';
 import './a3-pages.css';
 import './a4-fit.css';
-/** บอล 7 สี's mark in the menus: a dot of seven colours (no broadcaster logo). Sized like the menu icons. */
-function SevenColourIcon({size=18}:{size?:number|string;'aria-hidden'?:boolean}){return <span className="gm-c7-dot gm-c7-icon" style={{width:size,height:size}} aria-hidden/>}
 const WorkspaceContext=createContext<ClubWorkspace|null>(null);
 export const useClubWorkspace=()=>useContext(WorkspaceContext);
 export function useWorkspaceHeaders(): Record<string,string> {
@@ -151,7 +149,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[current,displayedClub,locale]);
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
- const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:SevenColourIcon};
+ const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School};
  const group=navigationGroupForModule(current);
  const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={e=>{setOpen(false);switchTacticsView(e);}} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
  const crest=displayedBadge?<Image className="gm-team-crest" src={displayedBadge} alt={displayedClub+' crest'} width={40} height={44} unoptimized/>:<span className="gm-team-crest-fallback">{displayedClub.slice(0,2)}</span>;
@@ -168,7 +166,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const clubBar=<header className="gm-clubbar">{backButton}<a className="gm-site" href={viewing?.href('/home')??'/home'} aria-label="Project GM — Home"><span className="gm-site-mark" aria-hidden>GM</span><span className="gm-site-name" title={t('A demo by WingZab, not the club’s official site · data from Thai League’s official records')}><strong>Project GM</strong><small>{t('Demo by WingZab')}</small></span></a>
   <span className="gm-site-sep" aria-hidden/>
   {/* บอล 7 สี is not about a Thai League club: the bar names the competition there instead of the club picker. */}
-  {champ7?<div className="gm-clubbar-id gm-clubbar-c7"><span className="gm-c7-mark" aria-hidden>7</span><span><strong>{t('Schools 7-a-side')}</strong><small>{t('Channel 7HD schools competition')}</small></span></div>
+  {champ7?<div className="gm-clubbar-id gm-clubbar-c7"><span className="gm-c7-mark" aria-hidden><School size={18}/></span><span><strong>{t('Schools 7-a-side')}</strong><small>{t('Channel 7HD schools competition')}</small></span></div>
    :publicPage?<ClubPicker subtitle={clubLine}/>:<div className="gm-clubbar-id">{crest}<span><strong>{teamName(displayedClub)}</strong><small>{clubLine}</small></span></div>}
   {fresh&&!champ7&&<span className="gm-clubbar-fresh" title={t('Source: official Thai League data')}><CheckIcon size={18} aria-hidden/><span title={fresh.day}><strong>{t('Official data {time}',{time:`${fresh.date} ${fresh.time}`})}</strong></span></span>}
   {/* Owner, 16 Nov 2026: "แจ้งปัญหา / เสนอแนะ" in the club bar, always with its words (บอล 7 สี moved to the main menu). */}
