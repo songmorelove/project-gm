@@ -3,6 +3,21 @@
  "message": "Success",
  "data": [
   {
+   "id": 1000,
+   "sportEventId": 4,
+   "name": "รอบสี่ (32 ทีม)",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-18",
+   "endDate": "2026-11-18",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-16 15:23:40+00:00",
+   "updatedAt": "2026-11-16 15:23:40+00:00"
+  },
+  {
    "id": 968,
    "sportEventId": 4,
    "name": "รอบสาม (64 ทีม)",
@@ -1858,7 +1873,7 @@
   }
  ],
  "pagination": {
-  "total": 78,
+  "total": 79,
   "limit": 1000,
   "page": 1
  }

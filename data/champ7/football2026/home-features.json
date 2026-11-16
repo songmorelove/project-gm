@@ -20,117 +20,75 @@
     "goldenBootPlayers": [
      {
       "id": "gb-1",
+      "playerName": "แสนหอม วงศ์ไตย",
+      "schoolName": "วชิราลัย",
+      "goals": 6
+     },
+     {
+      "id": "gb-2",
       "playerName": "ธนพล ขอยึดกลาง",
       "schoolName": "กีฬาเทศบาลนครนครราชสีมา",
       "goals": 5
      },
      {
-      "id": "gb-2",
-      "playerName": "ภควัฒน์ สุ่มมาตย์",
-      "schoolName": "ยอแซฟอุปถัมภ์ สามพราน",
-      "goals": 5
-     },
-     {
       "id": "gb-3",
-      "playerName": "แสนหอม วงศ์ไตย",
-      "schoolName": "วชิราลัย",
-      "goals": 5
-     },
-     {
-      "id": "gb-4",
       "playerName": "ฮัซนัน ศรีสุริยาวัฒน์",
       "schoolName": "อนุราชประสิทธิ์",
       "goals": 5
      },
      {
-      "id": "gb-5",
+      "id": "gb-4",
       "playerName": "ทัศฏาภรณ์ พึ่งกุศล",
       "schoolName": "วัดสุทธิวราราม",
       "goals": 5
      },
      {
+      "id": "gb-5",
+      "playerName": "เกียรติศักดิ์ แก้วน้อย",
+      "schoolName": "วชิราลัย",
+      "goals": 5
+     },
+     {
       "id": "gb-6",
-      "playerName": "ภัทรพล แก้วอารีย์",
-      "schoolName": "ชุมชนวัดหนองค้อ",
+      "playerName": "ภานุวิชญ์ เจยาคม",
+      "schoolName": "ภัทรบพิตร",
       "goals": 5
      },
      {
       "id": "gb-7",
-      "playerName": "เกียรติศักดิ์ แก้วน้อย",
-      "schoolName": "วชิราลัย",
-      "goals": 4
+      "playerName": "รัฐศาสตร์ ขันดี",
+      "schoolName": "ราชวินิตบางเขน",
+      "goals": 5
      },
      {
       "id": "gb-8",
-      "playerName": "ธีรศักดิ์ รอดห้วย",
-      "schoolName": "กีฬาเทศบาลนครนครราชสีมา",
-      "goals": 4
+      "playerName": "ศุภณัฐ คำภูษา",
+      "schoolName": "ร่มไทรวิทยา",
+      "goals": 5
      },
      {
       "id": "gb-9",
-      "playerName": "ภานุวิชญ์ เจยาคม",
-      "schoolName": "ภัทรบพิตร",
-      "goals": 4
+      "playerName": "ภควัฒน์ สุ่มมาตย์",
+      "schoolName": "ยอแซฟอุปถัมภ์ สามพราน",
+      "goals": 5
      },
      {
       "id": "gb-10",
       "playerName": "ธาวิน วงศ์สุขดี",
       "schoolName": "บางปะอิน",
-      "goals": 4
+      "goals": 5
      },
      {
       "id": "gb-11",
-      "playerName": "ชลชิต ศิริวรรณ์",
+      "playerName": "ธีรวัฒน์ เส็งสาลี",
       "schoolName": "ดรุณาราชบุรี",
-      "goals": 4
+      "goals": 5
      },
      {
       "id": "gb-12",
-      "playerName": "รัฐศาสตร์ ขันดี",
-      "schoolName": "ราชวินิตบางเขน",
-      "goals": 4
-     },
-     {
-      "id": "gb-13",
-      "playerName": "ธีรวัฒน์ เส็งสาลี",
-      "schoolName": "ดรุณาราชบุรี",
-      "goals": 4
-     },
-     {
-      "id": "gb-14",
-      "playerName": "อัชวาน เจ๊ะโวะ",
-      "schoolName": "พีระยานาวิน คลองหินวิทยา",
-      "goals": 4
-     },
-     {
-      "id": "gb-15",
-      "playerName": "กิตติ เอี่ยมสำอางค์",
-      "schoolName": "กีฬาจังหวัดศรีสะเกษ",
-      "goals": 4
-     },
-     {
-      "id": "gb-16",
-      "playerName": "ภูตะวัน คงยอด",
-      "schoolName": "มหาวชิราวุธจังหวัดสงขลา",
-      "goals": 4
-     },
-     {
-      "id": "gb-17",
-      "playerName": "วีรภัทร อินขำ",
-      "schoolName": "เฉลิมพระเกียรติฯ สมุทรสาคร",
-      "goals": 4
-     },
-     {
-      "id": "gb-18",
-      "playerName": "วิศกร ฤทธิ์ฤาทัย",
-      "schoolName": "ร่มเกล้า สกลนคร",
-      "goals": 4
-     },
-     {
-      "id": "gb-19",
-      "playerName": "วีรวิชญ์ ตั้งจันทร์สุข",
-      "schoolName": "สาธิต มรภ.วไลยอลงกรณ์",
-      "goals": 4
+      "playerName": "ภัทรพล แก้วอารีย์",
+      "schoolName": "ชุมชนวัดหนองค้อ",
+      "goals": 5
      }
     ]
    },
@@ -172,7 +130,7 @@
      "title": "",
      "schoolName": "องค์การบริหารส่วนจังหวัดชัยนาท",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/1.png",
-     "highlights": "$5f:props:achievements:0:highlights",
+     "highlights": "$7d:props:achievements:0:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -217,7 +175,7 @@
      "title": "",
      "schoolName": "ภัทรบพิตร",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ภัทรบพิตร.png",
-     "highlights": "$5f:props:achievements:1:highlights",
+     "highlights": "$7d:props:achievements:1:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -262,7 +220,7 @@
      "title": "",
      "schoolName": "กันทรารมณ์",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/กันทรารมณ์.png",
-     "highlights": "$5f:props:achievements:2:highlights",
+     "highlights": "$7d:props:achievements:2:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -307,7 +265,7 @@
      "title": "",
      "schoolName": "เทพศิรินทร์",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/เทพศิรินทร์.png",
-     "highlights": "$5f:props:achievements:3:highlights",
+     "highlights": "$7d:props:achievements:3:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -352,7 +310,7 @@
      "title": "",
      "schoolName": "ราชวินิตบางเขน",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางเขน.png",
-     "highlights": "$5f:props:achievements:4:highlights",
+     "highlights": "$7d:props:achievements:4:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -397,7 +355,7 @@
      "title": "",
      "schoolName": "สุรศักดิ์มนตรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
-     "highlights": "$5f:props:achievements:5:highlights",
+     "highlights": "$7d:props:achievements:5:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -442,7 +400,7 @@
      "title": "",
      "schoolName": "สุรศักดิ์มนตรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
-     "highlights": "$5f:props:achievements:6:highlights",
+     "highlights": "$7d:props:achievements:6:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -487,7 +445,7 @@
      "title": "",
      "schoolName": "โพธินิมิตวิทยาคม",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/โพธินิมิตวิทยาคม.png",
-     "highlights": "$5f:props:achievements:7:highlights",
+     "highlights": "$7d:props:achievements:7:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -532,7 +490,7 @@
      "title": "",
      "schoolName": "สุรศักดิ์มนตรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
-     "highlights": "$5f:props:achievements:8:highlights",
+     "highlights": "$7d:props:achievements:8:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -577,7 +535,7 @@
      "title": "",
      "schoolName": "อัสสัมชัญธนบุรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
-     "highlights": "$5f:props:achievements:9:highlights",
+     "highlights": "$7d:props:achievements:9:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -622,7 +580,7 @@
      "title": "",
      "schoolName": "อัสสัมชัญธนบุรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
-     "highlights": "$5f:props:achievements:10:highlights",
+     "highlights": "$7d:props:achievements:10:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -667,7 +625,7 @@
      "title": "",
      "schoolName": "อัสสัมชัญธนบุรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
-     "highlights": "$5f:props:achievements:11:highlights",
+     "highlights": "$7d:props:achievements:11:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -712,7 +670,7 @@
      "title": "",
      "schoolName": "สวนกุหลาบวิทยาลัย ปทุมธานี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สวนกุหลาบวิทยาลัย_ปทุมธานี.png",
-     "highlights": "$5f:props:achievements:12:highlights",
+     "highlights": "$7d:props:achievements:12:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -757,7 +715,7 @@
      "title": "",
      "schoolName": "อัสสัมชัญศรีราชา",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญศรีราชา.png",
-     "highlights": "$5f:props:achievements:13:highlights",
+     "highlights": "$7d:props:achievements:13:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -802,7 +760,7 @@
      "title": "",
      "schoolName": "อัสสัมชัญศรีราชา",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญศรีราชา.png",
-     "highlights": "$5f:props:achievements:14:highlights",
+     "highlights": "$7d:props:achievements:14:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -847,7 +805,7 @@
      "title": "",
      "schoolName": "สารวิทยา",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สารวิทยา.png",
-     "highlights": "$5f:props:achievements:15:highlights",
+     "highlights": "$7d:props:achievements:15:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -892,7 +850,7 @@
      "title": "",
      "schoolName": "ราชวินิตบางแก้ว",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางแก้ว.png",
-     "highlights": "$5f:props:achievements:16:highlights",
+     "highlights": "$7d:props:achievements:16:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -937,7 +895,7 @@
      "title": "",
      "schoolName": "จุฬาภรณราชวิทยาลัย",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/จุฬาภรณราชวิทยาลัย.png",
-     "highlights": "$5f:props:achievements:17:highlights",
+     "highlights": "$7d:props:achievements:17:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -982,7 +940,7 @@
      "title": "",
      "schoolName": "ราชวินิตบางแก้ว",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางแก้ว.png",
-     "highlights": "$5f:props:achievements:18:highlights",
+     "highlights": "$7d:props:achievements:18:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -1027,7 +985,7 @@
      "title": "",
      "schoolName": "พณิชยการราชดำเนิน",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/พณิชยการราชดำเนิน.png",
-     "highlights": "$5f:props:achievements:19:highlights",
+     "highlights": "$7d:props:achievements:19:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -1072,7 +1030,7 @@
      "title": "",
      "schoolName": "กรุงเทพคริสเตียนวิทยาลัย",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/กรุงเทพคริสเตียนวิทยาลัย.png",
-     "highlights": "$5f:props:achievements:20:highlights",
+     "highlights": "$7d:props:achievements:20:highlights",
      "homeHighlights": [],
      "displayOrder": 1
     }

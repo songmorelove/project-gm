@@ -30185,10 +30185,370 @@
     }
    },
    "isFeatured": false
+  },
+  {
+   "id": 1882,
+   "createdAt": "2026-11-16 22:23:41+07:00",
+   "updatedAt": "2026-11-16 22:23:41+07:00",
+   "sportEventId": 4,
+   "competitionId": 1000,
+   "bracketId": null,
+   "matchCode": null,
+   "matchType": null,
+   "roundName": "รอบสี่ (32 ทีม)",
+   "roundOrder": null,
+   "venueId": 144,
+   "startTime": "2026-11-18 08:30:00+07:00",
+   "endTime": "2026-11-18 22:00:00+07:00",
+   "status": "SCHEDULED",
+   "matchConfig": {},
+   "liveSportId": "",
+   "matchDetail": {
+    "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
+    "sportMatchId": "",
+    "liveStream": {
+     "liveStatus": "false",
+     "thumbnail": {
+      "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
+      "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
+      "path": "images/2026/10/7/",
+      "name": [
+       {
+        "lang": "th-TH",
+        "value": "429598_0.jpg"
+       }
+      ],
+      "urlResized": {
+       "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ2Nl9sbWV0dW4xMXQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+       "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ2Nl9sbWV0dW4xMXQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+       "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ2Nl9sbWV0dW4xMXQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+       "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ2Nl9sbWV0dW4xMXQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+      }
+     },
+     "verticalThumbnail": {
+      "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604421_8vzogpa36.jpeg",
+      "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604421_8vzogpa36.jpeg",
+      "path": "images/2026/10/7/",
+      "name": [
+       {
+        "lang": "th-TH",
+        "value": "429595_0.jpg"
+       }
+      ],
+      "urlResized": {
+       "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+       "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+       "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+       "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+      }
+     },
+     "horizontalThumbnail": {
+      "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604452_nzis4uam7.jpeg",
+      "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604452_nzis4uam7.jpeg",
+      "path": "images/2026/10/7/",
+      "name": [
+       {
+        "lang": "th-TH",
+        "value": "429597_0.jpg"
+       }
+      ],
+      "urlResized": {
+       "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ1Ml9uemlzNHVhbTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+       "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ1Ml9uemlzNHVhbTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+       "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ1Ml9uemlzNHVhbTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+       "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ1Ml9uemlzNHVhbTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+      }
+     },
+     "squareThumbnail": {
+      "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604421_8vzogpa36.jpeg",
+      "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604421_8vzogpa36.jpeg",
+      "path": "images/2026/10/7/",
+      "name": [
+       {
+        "lang": "th-TH",
+        "value": "429595_0.jpg"
+       }
+      ],
+      "urlResized": {
+       "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+       "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+       "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+       "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+      }
+     },
+     "social": [
+      {
+       "platform": "ch7on",
+       "url": "https://www.ch7.com/th/livestream/football2026/1794842617767/"
+      },
+      {
+       "platform": "youtube",
+       "url": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+      },
+      {
+       "platform": "facebook",
+       "url": "https://www.facebook.com/Ch7HDSports"
+      },
+      {
+       "platform": "tiktok",
+       "url": "https://www.tiktok.com/@ch7hdsports"
+      }
+     ],
+     "url": "https://www.ch7.com/th/livestream/football2026/1794842617767/",
+     "name": "วันที่ 18 พ.ย. 69 รอบสาม (32 ทีม) สนามกีฬาจุฬาลงกรณ์"
+    },
+    "matchResult": {
+     "format": "SCORE",
+     "phase": "รอบสี่ (32 ทีม)",
+     "matches": [
+      {
+       "nocoId": "",
+       "matchNo": "719",
+       "round": "รอบสี่ (32 ทีม)",
+       "group": "สาย 1",
+       "phase": "รอบสี่ (32 ทีม)",
+       "time": "08:30",
+       "rowNumber": 720,
+       "summaryScore": null,
+       "teamA": {
+        "school": "อัสสัมชัญธนบุรี",
+        "team": "อัสสัมชัญธนบุรี",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "ร่มไทรวิทยา",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "719"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "720",
+       "round": "รอบสี่ (32 ทีม)",
+       "group": "สาย 2",
+       "phase": "รอบสี่ (32 ทีม)",
+       "time": "09:35",
+       "rowNumber": 721,
+       "summaryScore": null,
+       "teamA": {
+        "school": "ขัติยะวงษา",
+        "team": "ขัติยะวงษา",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "ทหารอากาศอนุสรณ์",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "720"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "721",
+       "round": "รอบสี่ (32 ทีม)",
+       "group": "สาย 3",
+       "phase": "รอบสี่ (32 ทีม)",
+       "time": "10:40",
+       "rowNumber": 722,
+       "summaryScore": null,
+       "teamA": {
+        "school": "อัสสัมชัญ",
+        "team": "อัสสัมชัญ",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "กีฬาจังหวัดสุพรรณบุรี",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "721"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "722",
+       "round": "รอบสี่ (32 ทีม)",
+       "group": "สาย 4",
+       "phase": "รอบสี่ (32 ทีม)",
+       "time": "11:45",
+       "rowNumber": 723,
+       "summaryScore": null,
+       "teamA": {
+        "school": "ภัทรบพิตร",
+        "team": "ภัทรบพิตร",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "กีฬาเทศบาลนครนครปฐม",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "722"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "723",
+       "round": "รอบสี่ (32 ทีม)",
+       "group": "สาย 5",
+       "phase": "รอบสี่ (32 ทีม)",
+       "time": "12:50",
+       "rowNumber": 724,
+       "summaryScore": null,
+       "teamA": {
+        "school": "ปทุมคงคา",
+        "team": "ปทุมคงคา",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "ท่าข้ามพิทยาคม",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "723"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "724",
+       "round": "รอบสี่ (32 ทีม)",
+       "group": "สาย 6",
+       "phase": "รอบสี่ (32 ทีม)",
+       "time": "13:55",
+       "rowNumber": 725,
+       "summaryScore": null,
+       "teamA": {
+        "school": "สวนป่าเขาชะอางค์",
+        "team": "สวนป่าเขาชะอางค์",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "กรุงเทพคริสเตียนวิทยาลัย",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "724"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "725",
+       "round": "รอบสี่ (32 ทีม)",
+       "group": "สาย 7",
+       "phase": "รอบสี่ (32 ทีม)",
+       "time": "15:00",
+       "rowNumber": 726,
+       "summaryScore": null,
+       "teamA": {
+        "school": "อัสสัมชัญศรีราชา",
+        "team": "อัสสัมชัญศรีราชา",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "ราชวินิตบางเขน",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "725"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "726",
+       "round": "รอบสี่ (32 ทีม)",
+       "group": "สาย 8",
+       "phase": "รอบสี่ (32 ทีม)",
+       "time": "16:05",
+       "rowNumber": 727,
+       "summaryScore": null,
+       "teamA": {
+        "school": "โพธิ์ธาตุประชาสรรค์",
+        "team": "โพธิ์ธาตุประชาสรรค์",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "วชิราลัย",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "726"
+      }
+     ]
+    }
+   },
+   "isFeatured": false
   }
  ],
  "pagination": {
-  "total": 58,
+  "total": 59,
   "limit": 1000,
   "page": 1
  }
