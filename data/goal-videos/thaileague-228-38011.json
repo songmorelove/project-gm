@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38011,
+  "date": "2026-11-14",
+  "home": "MAEJO UNITED",
+  "away": "CHATTRAKAN CITY",
+  "score": "5-0",
+  "video": {
+    "title": "ไฮไลต์ แม่โจ้ ยูไนเต็ด พบ ชาติตระการ ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=4_zFU6diw08",
+    "youtubeId": "4_zFU6diw08",
+    "viewedAt": "2026-11-17T01:26+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g25",
+      "minute": "25",
+      "team": "home",
+      "scorer": 27,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#58 Bancha's shot was blocked by #30 Ittipol and the scorer followed up, so there is no assist.",
+      "assistNoteTh": "#58 บัญชา ยิงไปโดน #30 อิทธิพล สกัด แล้วผู้ทำประตูซ้ำเข้าไป จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Cross, blocked shot, close-range follow-up",
+      "patternTh": "เปิดเข้ามา ยิงโดนสกัด ซ้ำจ่อๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 72.8,
+        "goal": 78.4,
+        "replay": 86.3
+      },
+      "how": "#9 Lucas Machado carries it forward and crosses, #58 Bancha turns and shoots but #30 Ittipol blocks, and #27 Diego follows up from close range past #27 Narukit.",
+      "howTh": "#9 ลูกัส มาเชโด้ พาบอลขึ้นมาแล้วเปิดเข้ามา #58 บัญชา พลิกแล้วยิงไปโดน #30 อิทธิพล สกัด #27 ดิเอโก้ ซ้ำจ่อๆ ผ่านมือ #27 นฤกิจ เข้าไป"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "home",
+      "scorer": 25,
+      "score": "2-0",
+      "assist": 43,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Corner, free header down into the ground",
+      "patternTh": "เตะมุม ขึ้นโหม่งคนเดียวกดพื้น",
+      "bodyPart": "head",
+      "clip": {
+        "from": 145.0,
+        "goal": 151.3,
+        "replay": 158.5
+      },
+      "how": "#43 Saran signals and swings in a corner; #25 Juan rises alone and heads it down into the ground and in.",
+      "howTh": "#43 ศรัณย์ ให้สัญญาณแล้วเปิดเตะมุมเข้ามา #25 ฮวน ขึ้นโหม่งคนเดียวกดพื้นเข้าไป"
+    },
+    {
+      "id": "g57",
+      "minute": "57",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Attack down the left, to the byline, ball lifted across, close-range finish",
+      "patternTh": "ขึ้นทางซ้าย ล็อคไปมุม ยกเข้ามา จ่อๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 173.1,
+        "goal": 180.6,
+        "replay": 199.2
+      },
+      "how": "Maejo attack down the left with #27 Diego in support; the ball is taken towards the corner of the box and lifted across, and #9 Lucas Machado finishes from close range.",
+      "howTh": "แม่โจ้ขึ้นมาทางซ้ายโดยมี #27 ดิเอโก้ วิ่งประคอง บอลถูกล็อคไปทางมุมแล้วยกเข้ามา #9 ลูกัส มาเชโด้ ชาร์จจ่อๆ เข้าไป"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "home",
+      "scorer": 9,
+      "score": "4-0",
+      "assist": 27,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Cross cleared, ball kept, flick on, volley",
+      "patternTh": "เปิดโดนเคลียร์ เก็บบอลได้ ดีดให้ วอลเลย์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 221.4,
+        "goal": 233.0,
+        "replay": 237.5
+      },
+      "how": "A cross is cleared, Maejo win it back and #27 Diego flicks it on for #9 Lucas Machado, onside, who volleys it in.",
+      "howTh": "บอลที่เปิดเข้าไปโดนเคลียร์ แม่โจ้ยังเก็บได้ #27 ดิเอโก้ ดีดให้ #9 ลูกัส มาเชโด้ ที่ไม่ล้ำหน้า วอลเลย์เข้าไป"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 26,
+      "score": "5-0",
+      "assist": 9,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Poked through, one on one, placed finish",
+      "patternTh": "จิ้มทะลุ ดวลผู้รักษาประตู แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 251.1,
+        "goal": 255.3,
+        "replay": 263.5
+      },
+      "how": "After a pass is cut out, #9 Lucas Machado pokes the ball through and substitute #26 Natithorn goes one on one with #27 Narukit and places it in.",
+      "howTh": "หลังบอลจ่ายไปไม่ผ่าน #9 ลูกัส มาเชโด้ จิ้มบอลทะลุให้ #26 เนติธร ตัวสำรอง ดวลกับ #27 นฤกิจ แล้วแปเน้นๆ เข้าไป"
+    }
+  ]
+}

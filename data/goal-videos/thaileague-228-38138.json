@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38138,
+  "date": "2026-11-12",
+  "home": "ESAN FIGHTER  FC",
+  "away": "YASOTHON FC",
+  "score": "1-3",
+  "video": {
+    "title": "[ไฮไลต์] อีสาน ไฟท์เตอร์ เอฟซี พบ ยโสธร เอฟซี | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=xFpkyc3Qq6E",
+    "youtubeId": "xFpkyc3Qq6E",
+    "viewedAt": "2026-11-17T01:37+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "His ball in from the left went straight in, so there is no assist.",
+      "assistNoteTh": "บอลที่เขาเปิดจากด้านซ้ายเข้าประตูไปเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Ball from the left dips in at the far post under the bar",
+      "patternTh": "เปิดจากซ้าย บอลฮุกลงมุดเสาสองใต้คาน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 45.6,
+        "goal": 49.3,
+        "replay": 58.8
+      },
+      "how": "#8 Silawit's ball in from the left hooks down and dips in at the far post under the bar, beyond #67 Peeraphat.",
+      "howTh": "#8 ศิรวิชญ์ เปิดจากด้านซ้าย บอลฮุกลงมุดเสาสองใต้คานไป #67 พีรพัฒน์ ปัดไม่ทัน"
+    },
+    {
+      "id": "g36",
+      "minute": "36",
+      "team": "away",
+      "scorer": 13,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "#8 Silawit's corner was headed and then cleared badly by a defender to the scorer, so there is no assist.",
+      "assistNoteTh": "#8 ศิรวิชญ์ เปิดเตะมุม บอลถูกโหม่งแล้วกองหลังสกัดไม่ดีมาเข้าทางผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Corner, poor headed clearance, left-foot finish",
+      "patternTh": "เตะมุม โหม่งสกัดไม่ดี ใส่ซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 96.7,
+        "goal": 108.3,
+        "replay": 124.3
+      },
+      "how": "#8 Silawit's corner is headed, Esan's #9 Bright only half-clears it and #13 Arinchai drives it in with his left.",
+      "howTh": "#8 ศิรวิชญ์ เปิดเตะมุม บอลถูกโหม่ง #9 ไบรท์ ฝั่งอีสานสกัดได้ไม่ดี #13 อารินชัย ใส่ด้วยซ้ายเข้าไป"
+    },
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-3",
+      "assist": 9,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball won, pass wide, cross, unmarked header",
+      "patternTh": "ตัดบอลได้ ส่งให้ ยกเข้ามา โขกนิ่งๆ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 133.5,
+        "goal": 140.5,
+        "replay": 143.7
+      },
+      "how": "An Esan player slips and the ball is taken off him; #13 Arinchai passes to substitute #9 Aroldo, whose cross is headed calmly into the corner by #7 Ratthaphum, unmarked.",
+      "howTh": "ผู้เล่นอีสานลื่นโดนตัดบอล #13 อารินชัย ส่งให้ #9 อารอลโด้ ตัวสำรองยกเข้ามา #7 รัฐภูมิ ที่ไม่มีคนประกบขึ้นโขกนิ่งๆ เลือกมุมได้"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 3,
+      "score": "1-3",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Overlap, cross, ball worked across, close-range finish",
+      "patternTh": "เติมขึ้นมา ครอส ต่อบอลในกรอบ จ่อๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 255.3,
+        "goal": 262.5,
+        "replay": 272.4
+      },
+      "how": "Substitute #88 Adisak overlaps and crosses, the ball is worked across the box and #3 Mbongo'O finishes from close range for a late consolation.",
+      "howTh": "#88 อดิศักดิ์ ตัวสำรองเติมขึ้นมาแล้วครอส บอลถูกต่อกันในกรอบ #3 เอ็มบองโก้ ได้จ่อๆ ยิงไล่มาช่วงท้าย"
+    }
+  ]
+}

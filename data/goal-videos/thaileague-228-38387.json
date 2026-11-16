@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38387,
+  "date": "2026-11-14",
+  "home": "PRIME BANGKOK",
+  "away": "ROYAL THAI AIR FORCE FC",
+  "score": "2-3",
+  "video": {
+    "title": "ไฮไลต์ ไพรม์ แบงค็อก พบ ทหารอากาศ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=CuvSu-McvBU",
+    "youtubeId": "CuvSu-McvBU",
+    "viewedAt": "2026-11-17T01:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": 71,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the right, unmarked close-range left-foot finish",
+      "patternTh": "เปิดจากขวา ชาร์จจ่อๆ ด้วยซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 37.8,
+        "goal": 40.8,
+        "replay": 50.3
+      },
+      "how": "#71 Abraao crosses with his right foot from the right and #11 Tanakit, left unmarked, slides in to finish with his left from close range.",
+      "howTh": "#71 อับราอัม เปิดด้วยขวามาจากฝั่งขวา #11 ธนกฤต ที่ไม่มีใครประกบชาร์จจ่อๆ ด้วยซ้ายเข้าไป"
+    },
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-1",
+      "assist": 16,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Shot off the post, second phase, cross, header",
+      "patternTh": "ยิงชนเสา บอลจังหวะสอง เปิดเข้ามา โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 99.4,
+        "goal": 108.4,
+        "replay": 114.2
+      },
+      "how": "#8 Chawanwit hits the post, Prime keep the ball and #16 Wachirawit crosses with his right foot for #8 Chawanwit, unmarked through the middle, to head in.",
+      "howTh": "#8 ชวัญวิชญ์ ยิงชนเสา ไพรม์ยังได้บอลจังหวะสอง #16 วชิรวิชญ์ เปิดด้วยขวามา #8 ชวัญวิชญ์ ที่สอดขึ้นมาตรงกลางโดยไม่มีใครประกบโหม่งเข้าไป"
+    },
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "#71 Abraao's run into the box ended with the ball deflecting to the scorer, so there is no assist.",
+      "assistNoteTh": "#71 อับราอัม เลื้อยเข้ากรอบแล้วบอลแฉลบมาให้ผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Dribble into the box, deflection, shot through the keeper's legs",
+      "patternTh": "เลื้อยเข้ากรอบ บอลแฉลบ ยิงลอดขา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 171.8,
+        "goal": 176.5,
+        "replay": 182.8
+      },
+      "how": "#71 Abraao weaves into the box, the ball deflects and #11 Tanakit shoots through the legs of #1 Phijak.",
+      "howTh": "#71 อับราอัม เลื้อยเข้ากรอบ บอลแฉลบ #11 ธนกฤต ได้ยิงลอดขา #1 พิจักขณ์ เข้าไป"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 71,
+      "score": "1-3",
+      "assist": 10,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Back-heel lay-off, left-foot finish",
+      "patternTh": "ตอกส้นให้ ดีดซ้ายเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 193.2,
+        "goal": 204.1,
+        "replay": 212.9
+      },
+      "how": "The ball is won and worked to substitute #10 Brayan, who, with #4 Anecha on his back, back-heels it to #71 Abraao to score with his left.",
+      "howTh": "ทหารอากาศเก็บบอลได้แล้วส่งถึง #10 บรายาน ตัวสำรอง ที่มี #4 อเนชา ตามอยู่ ตอกส้นให้ #71 อับราอัม ดีดด้วยซ้ายเข้าไป"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-3",
+      "assist": null,
+      "assistNote": "#8 Chawanwit's ball took a deflection before reaching the scorer, so there is no assist.",
+      "assistNoteTh": "บอลที่ #8 ชวัญวิชญ์ เปิดมาไปโดนผู้เล่นก่อนเข้าทางผู้ทำประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Cross deflected into the scorer's path",
+      "patternTh": "เปิดเข้ามาแฉลบเข้าทาง",
+      "bodyPart": null,
+      "clip": {
+        "from": 265.3,
+        "goal": 267.7,
+        "replay": 270.5
+      },
+      "how": "In stoppage time #8 Chawanwit's delivery is deflected into the path of #17 Noppakhun, who pulls one back to make it 2-3.",
+      "howTh": "ช่วงทดเวลา #8 ชวัญวิชญ์ เปิดมาแล้วบอลไปโดนผู้เล่นก่อนเข้าทาง #17 นพคุณ ยิงไล่มาเป็น 2-3"
+    }
+  ]
+}

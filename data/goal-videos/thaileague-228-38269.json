@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38269,
+  "date": "2026-11-14",
+  "home": "FLEET UNITED",
+  "away": "PADRIEW CITY",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ สโมสรฟุตบอลกองเรือรบ พบ แปดริ้ว ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=yAh0rJ-o5kY",
+    "youtubeId": "yAh0rJ-o5kY",
+    "viewedAt": "2026-11-17T01:16+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 44,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#67 Panuwat's corner was flicked on at the near post before the finish; whose head it came off can't be seen, so the passer is not known.",
+      "assistNoteTh": "#67 ภาณุวัฒน์ เปิดเตะมุมแล้วบอลติดหัวที่เสาแรกก่อนถึงผู้ยิง ดูไม่ออกว่าติดหัวใคร จึงไม่ทราบผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Near-post corner, flick-on, hooked finish",
+      "patternTh": "เตะมุมเสาแรก บอลติดหัว ตวัดยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 42.7,
+        "goal": 47.3,
+        "replay": 51.1
+      },
+      "how": "#67 Panuwat runs over to take a corner to the near post, it is flicked on and #44 Pakkaphon hooks it in.",
+      "howTh": "#67 ภาณุวัฒน์ วิ่งมาเปิดเตะมุมเสาแรก บอลติดหัวเลยไป #44 ภัคพล ตวัดยิงเข้าไป"
+    },
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "away",
+      "scorer": 77,
+      "score": "1-1",
+      "assist": 39,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, first-time left-foot finish",
+      "patternTh": "เปิดเข้ากลาง ตวัดซ้ายจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 79.8,
+        "goal": 85.4,
+        "replay": 88.7
+      },
+      "how": "#10 Atip feeds #39 Kongpon, whose cross is met first time with the left foot by #77 Pipattanapong to equalise straight away.",
+      "howTh": "#10 อาทิตย์ ไหลบอลให้ #39 ก้องภพ เปิดเข้ามา #77 พิพัฒนพงษ์ ตวัดยิงด้วยซ้ายจังหวะเดียว ตีเสมอทันควัน"
+    },
+    {
+      "id": "g43",
+      "minute": "43",
+      "team": "away",
+      "scorer": 3,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Second ball kept alive, cross to the penalty spot, header",
+      "patternTh": "เก็บบอลจังหวะสอง เปิดมาจุดโทษ โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 120.8,
+        "goal": 136.0,
+        "replay": 143.5
+      },
+      "how": "Fleet fail to clear a ball into the box, Padriew keep it alive and a cross to the penalty spot is headed in by #3 Bernard Owusu Oibo, who had come up from the back.",
+      "howTh": "กองเรือรบเคลียร์ไม่ขาด แปดริ้วเก็บบอลต่อแล้วเปิดมาตรงจุดโทษ #3 เบอร์นาร์ด โอวูซู โออิโบ้ ที่สอดขึ้นมาโหม่งเต็มหัวเข้าไป"
+    }
+  ]
+}

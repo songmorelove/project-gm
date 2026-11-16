@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38008,
+  "date": "2026-11-15",
+  "home": "Chiangmai FC",
+  "away": "KAMPHAENGPHET FC",
+  "score": "3-0",
+  "video": {
+    "title": "[ไฮไลต์] เชียงใหม่ เอฟซี พบ กำแพงเพชร เอฟซี | ไทยลีก 3 ภาคเหนือ",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=rW71zKf0wUg",
+    "youtubeId": "rW71zKf0wUg",
+    "viewedAt": "2026-11-17T01:43+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 23,
+      "score": "1-0",
+      "assist": 51,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Curling cross, glancing header in off the inside of the post",
+      "patternTh": "เปิดโค้ง โหม่งเฉี่ยวเช็ดเสาใน",
+      "bodyPart": "head",
+      "clip": {
+        "from": 76.8,
+        "goal": 79.2,
+        "replay": 90.0
+      },
+      "how": "#51 Kongphob curls in a cross and #23 Alisson just gets a touch with his head, enough to send it in off the inside of the post.",
+      "howTh": "#51 ก้องภพ เปิดโค้งเข้ามา #23 อลิสัน โหม่งโดนบางๆ แต่พอให้บอลเช็ดเสาในเข้าไป"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-0",
+      "assist": 23,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, through ball, run into the box, finish",
+      "patternTh": "สวนกลับ แทงทะลุ ลากเข้าไป ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 158.9,
+        "goal": 165.6,
+        "replay": 175.0
+      },
+      "how": "On the counter with Kamphaengphet pushed up, #23 Alisson slides a perfectly weighted pass through for substitute #19 Kueanun, onside, who carries it on and scores.",
+      "howTh": "จังหวะสวนกลับที่กำแพงเพชรดันขึ้นสูง #23 อลิสัน แทงบอลน้ำหนักพอดีให้ #19 เกื้อหนุน ตัวสำรองที่ไม่ล้ำหน้า ลากเข้าไปแล้วยิง"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 19,
+      "score": "3-0",
+      "assist": 23,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass, first-time shot from a tight angle",
+      "patternTh": "จ่ายให้ ซัดไม่จับมุมแคบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 211.2,
+        "goal": 217.8,
+        "replay": 227.3
+      },
+      "how": "#23 Alisson sets up substitute #19 Kueanun again, who hits it first time from close in at a tight angle for his second.",
+      "howTh": "#23 อลิสัน จ่ายให้ #19 เกื้อหนุน อีกครั้ง ซัดไม่จับในระยะใกล้มุมแคบเข้าไปเป็นลูกที่สองของเขา"
+    }
+  ]
+}

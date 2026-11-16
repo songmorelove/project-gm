@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38139,
+  "date": "2026-11-12",
+  "home": "SURIN CITY",
+  "away": "UBON KRUANAPAT FC",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] สุรินทร์ ซิตี้ พบ อุบล ครัวนภัส เอฟซี | ไทยลีก 3 ภาคอีสาน",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ALp9DAymrKo",
+    "youtubeId": "ALp9DAymrKo",
+    "viewedAt": "2026-11-17T01:39+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "home",
+      "scorer": 67,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "#21 Nattawut's ball into the box reached the scorer with some luck, so it can't be confirmed as a pass straight to him.",
+      "assistNoteTh": "บอลที่ #21 ณัฐวุฒิ เปิดเข้ามาไปถึงผู้ทำประตูแบบมีโชคช่วย จึงยืนยันไม่ได้ว่าเป็นการส่งถึงโดยตรง",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Long ball, run into the box, ball across, shot through a crowd into the corner",
+      "patternTh": "ทิ้งยาว สอดเข้ากรอบ เปิดเข้ามา ยิงผ่านบล็อกเสียบมุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 177.7,
+        "goal": 187.6,
+        "replay": 194.7
+      },
+      "how": "A long ball sends #21 Nattawut racing into the box; he waits for support and plays it across, it runs kindly to defender #67 Thanakorn, who fires through the blockers into a tight corner.",
+      "howTh": "บอลยาวทิ้งขึ้นมา #21 ณัฐวุฒิ ใช้ความเร็วเข้าไปในกรอบเขตโทษ ดึงจังหวะรอเพื่อนแล้วเปิดเข้ามา บอลเป็นใจไปเข้าทาง #67 ธนากร ยิงผ่านบล็อกเสียบมุมแคบเข้าไป"
+    }
+  ]
+}

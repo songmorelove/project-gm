@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38386,
+  "date": "2026-11-15",
+  "home": "CHAMCHURI UNITED",
+  "away": "BANGKAPI FC",
+  "score": "3-0",
+  "video": {
+    "title": "[ไฮไลต์] จามจุรี ยูไนเต็ด พบ บางกะปิ เอฟซี | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=KOkGm-Z3i2w",
+    "youtubeId": "KOkGm-Z3i2w",
+    "viewedAt": "2026-11-17T01:44+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "home",
+      "scorer": 12,
+      "score": "1-0",
+      "assist": 11,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the touchline, free header",
+      "patternTh": "ครอสจากริมเส้น โขกโล่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 46.5,
+        "goal": 50.4,
+        "replay": 56.3
+      },
+      "how": "#11 Watcharapong looks up and crosses from near the touchline, and #12 Pannathorn, completely unmarked, heads in.",
+      "howTh": "#11 วัชรพงษ์ มองแล้ววางบอลจากริมเส้นเข้ามา #12 ปั้นธร ยืนโขกโล่งๆ คนเดียวเข้าไป"
+    },
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "home",
+      "scorer": 6,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The goalkeeper dropped the cross and the scorer poked in the loose ball, so there is no assist.",
+      "assistNoteTh": "ผู้รักษาประตูรับบอลหลุดมือ แล้วผู้ทำประตูจิ้มเข้าไป จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Cross, keeper fumbles in the rain, poked in",
+      "patternTh": "เปิดยัดเข้ามา ผู้รักษาประตูรับหลุด จิ้มเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 86.8,
+        "goal": 91.4,
+        "replay": 103.9
+      },
+      "how": "The ball goes back to #8 Natee, #87 Natchanon drives a cross in, #40 Ruangyot drops it on the wet pitch and #6 Kunakorn pokes it in.",
+      "howTh": "บอลกลับไปที่ #8 นัทธี #87 ณัฐชนน เปิดยัดเข้ามา #40 เรืองยศ รับบอลหลุดมือในสนามเปียก #6 คุณากร จิ้มเข้าไป"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 11,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Long ball, header on, run into the box, one on one, poked in",
+      "patternTh": "เปิดยาว โหม่งชง ลากเข้ากรอบ ดวลหนึ่งต่อหนึ่ง จิ้มเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 137.6,
+        "goal": 145.4,
+        "replay": 157.8
+      },
+      "how": "A long ball is headed on, #11 Watcharapong carries it into the box, goes one on one with #40 Ruangyot and pokes it in.",
+      "howTh": "บอลยาวถูกโหม่งชงต่อ #11 วัชรพงษ์ ลากเข้าไปในกรอบเขตโทษ ดวลหนึ่งต่อหนึ่งกับ #40 เรืองยศ แล้วจิ้มเข้าไป"
+    }
+  ]
+}

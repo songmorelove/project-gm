@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38389,
+  "date": "2026-11-14",
+  "home": "LOPBURI POMA FC",
+  "away": "AYUTTHAYA PK FC",
+  "score": "0-5",
+  "video": {
+    "title": "ไฮไลต์ ลพบุรี โพม่า เอฟซี พบ อยุธยา พีเค เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 14-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ok4UCXaCFNQ",
+    "youtubeId": "ok4UCXaCFNQ",
+    "viewedAt": "2026-11-17T01:23+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": 10,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Three against two, cut in from the right, ball to the far post, finish",
+      "patternTh": "สามต่อสอง ตัดเข้าจากขวา ปาดเสาไกล จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 46.0,
+        "goal": 56.6,
+        "replay": 70.6
+      },
+      "how": "Ayutthaya break three against two; #45 Suksan goes right, #10 Narathip cuts in from the right corner of the box and whips it to the far post, where #11 Anucha finishes first time.",
+      "howTh": "อยุธยาขึ้นมาสามต่อสอง #45 สุขสันต์ เลือกทางขวา #10 นราธิป เข้าเหลี่ยมขวาแล้วปาดมาเสาไกล #11 อนุชา แปะทีเดียวเข้าไป"
+    },
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-2",
+      "assist": 63,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball won at the edge of the box, cut inside, pass, left-foot finish",
+      "patternTh": "ตัดบอลได้หน้ากรอบ ดึงเข้าซ้าย ส่งต่อ จบซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 82.3,
+        "goal": 85.0,
+        "replay": 92.7
+      },
+      "how": "Lopburi give the ball away near their own box; #63 Phurewat cuts inside and slips it to #10 Narathip, who is left completely free, takes one touch and scores with his left.",
+      "howTh": "ลพบุรีผิดพลาดกันเองหน้ากรอบเขตโทษ #63 ภูริวัฒน์ ดึงเข้าซ้ายไหลต่อให้ #10 นราธิป ที่ว่างโล่ง แต่งทีเดียวแล้วจบด้วยซ้าย"
+    },
+    {
+      "id": "g58",
+      "minute": "58",
+      "team": "away",
+      "scorer": 20,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "He intercepted a short pass himself and scored, so there is no assist.",
+      "assistNoteTh": "ดักบอลที่ส่งสั้นเกินไปได้เองแล้วยิง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Interception of a short pass, quick lob over the keeper",
+      "patternTh": "ดักบอลที่ส่งสั้น หยอดข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 174.6,
+        "goal": 183.0,
+        "replay": 189.2
+      },
+      "how": "A Lopburi pass is played too short, #20 Kulawat steps in to intercept and, thinking quickly, lofts it over #36 Natthawut.",
+      "howTh": "ลพบุรีส่งบอลสั้นเกินไป #20 กุลวัฒน์ ดักได้แล้วคิดเร็วทำเร็ว หยอดให้บอลหนีมือ #36 ณัฐวุฒิ เข้าไป"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "away",
+      "scorer": 42,
+      "score": "0-4",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Ball worked back, lofted out to the right, touch and drive into the middle of the goal",
+      "patternTh": "ดึงกลับ หยอดออกขวา แต่งแล้วซัดเสียบกลางประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 208.3,
+        "goal": 213.3,
+        "replay": 224.9
+      },
+      "how": "Ayutthaya work it back and loft it out to the right for substitute #42 Apiwat, who takes a touch past #23 Kanokpon and drives it in with his laces.",
+      "howTh": "อยุธยาดึงบอลกลับมาก่อนแล้วหยอดออกทางขวาให้ #42 อภิวัฒน์ ตัวสำรอง แต่งหนึ่งทีผ่าน #23 กนกพล แล้วซัดเต็มหลังเท้าเสียบเข้าไป"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 45,
+      "score": "0-5",
+      "assist": 42,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross, hard first-time finish",
+      "patternTh": "ปาดเข้ามา ยัดแรงจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 239.7,
+        "goal": 242.2,
+        "replay": 249.3
+      },
+      "how": "#42 Apiwat whips the ball across and #45 Suksan charges in to smash it home.",
+      "howTh": "#42 อภิวัฒน์ ปาดบอลเข้ามา #45 สุขสันต์ ชาร์จเข้าไปปาดยัดแรงๆ เข้าประตู"
+    }
+  ]
+}
