@@ -8,10 +8,11 @@ Stack and data-source reference: [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md).
 ## Hard rules
 
 1. **Secrets** — never open, print, copy or commit `.env*` files, keys, tokens or passwords.
-2. **Hosting** — the demo is hosted on Vercel (owner approved 16 Oct 2026), **password-protected and not indexed**
-   (`proxy.ts`, `DEMO_PASSWORD` set by the owner in Vercel, sign-in page `/demo-access` with an HttpOnly cookie; `public/robots.txt`). Since 16 Nov 2026 (owner) the dev link — the
-   preview of the `dev` branch only — opens without the password (`openDevLink`), still noindex. The owner creates and signs in to
-   host accounts himself. Any other public host, removing the password, or any **production database** work still
+2. **Hosting** — the demo is hosted on Vercel (owner approved 16 Oct 2026), **not indexed** (`public/robots.txt`, noindex
+   and reserved headers from `proxy.ts`). It had a demo password (`DEMO_PASSWORD`, sign-in page `/demo-access`); on
+   16 Nov 2026 the owner had it removed — first on the dev link, then everywhere ("ลบรหัสออกให้หมด … ยกเว้นหน้า admin").
+   `DEMO_GATE=on` on the host brings it back (`demoGateOn`); turn it on only when the owner asks. The owner creates and signs in to
+   host accounts himself. Any other public host, removing the back-office password, or any **production database** work still
    needs the owner to ask for that exact action. The back office (`/admin`: data checks, database inventory, update
    history, 90-day plan; owner asked 18 Oct 2026) has a second password, `ADMIN_PASSWORD`, set by the owner in Vercel
    (sign-in `/admin-access`); hosted without it the back office stays locked. It only reads committed files.

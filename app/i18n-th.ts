@@ -1430,6 +1430,10 @@ export const th:Record<string,string>={
  'Not enough matches or official numbers yet':'ยังมีนัดหรือตัวเลขทางการไม่พอ',
  '{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ = {p}% of the club’s minutes (official match reports).':'{label}: ตัวจริง {s} จาก {n} นัดของทีม · ลงสนาม {a} นัด · {m} นาที = {p}% ของนาทีทั้งหมดของทีม (รายงานการแข่งขันทางการ)',
  // บอล 7 สี and แจ้งปัญหา / เสนอแนะ (16 Nov 2026)
+ 'One link per person. Whoever opens it is named in Usage and in the phone alert (the site has needed no password since 16 Nov 2026).':'ลิงก์เฉพาะของแต่ละคน ใครเปิดจะขึ้นชื่อในการใช้งานและในแจ้งเตือนมือถือ (เว็บไม่ต้องใช้รหัสผ่านแล้วตั้งแต่ 16 พ.ย. 2026)',
+ 'Connect the usage store (Back office › Usage shows how) to make links.':'เชื่อมที่เก็บข้อมูลการใช้งานก่อน จึงจะสร้างลิงก์ได้ (ดูวิธีในหลังบ้าน › การใช้งาน)',
+ 'Opening it marks that browser as theirs for 30 days.':'เปิดลิงก์แล้ว เบราว์เซอร์นั้นจะถูกจำว่าเป็นของคนนั้น 30 วัน',
+ 'Revoke a link any time.':'ยกเลิกลิงก์ได้ทุกเมื่อ',
  'Schools 7-a-side':'บอล 7 สี',
  'Channel 7HD schools competition':'ฟุตบอลนักเรียน 7 คน ช่อง 7HD',
  'Feedback':'แจ้งปัญหา / เสนอแนะ',

@@ -7,7 +7,7 @@ import ts from 'typescript';
 const t=p=>ts.transpileModule(readFileSync(new URL('../'+p,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const gate={};new Function('require','exports',t('application/demo-gate.ts'))(()=>({}),gate);
 class Res{constructor(body,init={}){this.body=body;this.status=init.status??200;this.headers=new Map(Object.entries(init.headers??{}));}static next(){return new Res(null);}static redirect(url){const r=new Res(null,{status:307});r.location=String(url);return r;}}
-const load=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env});return exports.proxy;};
+const load=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
 const req=(path,cookie)=>{const u=new URL('https://demo.test'+path);return {nextUrl:Object.assign(u,{clone:()=>new URL(u)}),cookies:{get:k=>k==='gm_demo'&&cookie?{value:cookie}:undefined}};};
 
 test('without the cookie a page goes to the sign-in page and keeps where it was going',async()=>{
@@ -46,7 +46,7 @@ test('after sign-in only same-site paths are followed',()=>{
 
 // Back office: its own password (ADMIN_PASSWORD), checked after the demo gate; locked on the host without it.
 const admin={};new Function('require','exports',t('application/admin-gate.ts'))(()=>({}),admin);
-const loadA=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env});return exports.proxy;};
+const loadA=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
 const reqA=(path,cookies={})=>{const u=new URL('https://demo.test'+path);return {nextUrl:Object.assign(u,{clone:()=>new URL(u)}),cookies:{get:k=>cookies[k]?{value:cookies[k]}:undefined}};};
 test('admin pages need the admin cookie on top of the demo cookie',async()=>{
  const proxy=loadA({DEMO_PASSWORD:'s3cret',ADMIN_PASSWORD:'b0ss',VERCEL:'1'});
@@ -85,4 +85,20 @@ test('the dev link opens without the demo password; live and other previews keep
  assert.equal((await open(reqA('/api/admin/feedback'))).status,401);
  for(const env of [{...dev,VERCEL_ENV:'production'},{...dev,VERCEL_GIT_COMMIT_REF:'eng-018-data'},{...dev,VERCEL_GIT_COMMIT_REF:'claude-workspace-20261014'}])
   assert.equal((await loadA(env)(reqA('/home'))).status,307,JSON.stringify(env));
+});
+
+// Owner, 16 Nov 2026: "ลบรหัสออกให้หมดเลยครับที่ต้องมีใส่" … "ยกเว้นหน้า admin". Unless DEMO_GATE=on, no host asks for the
+// demo password; noindex stays, the back office keeps its password, personal links still work.
+test('no demo password anywhere unless DEMO_GATE=on; the back office keeps its password',async()=>{
+ for(const env of [{VERCEL:'1',VERCEL_ENV:'production',DEMO_PASSWORD:'s3cret',ADMIN_PASSWORD:'b0ss'},{VERCEL:'1',VERCEL_ENV:'production',ADMIN_PASSWORD:'b0ss'},{VERCEL:'1',VERCEL_ENV:'preview',VERCEL_GIT_COMMIT_REF:'eng-018'}]){
+  const proxy=loadA({...env,DEMO_GATE:undefined});
+  const r=await proxy(reqA('/champ7'));
+  assert.equal(r.status,200,JSON.stringify(env));assert.match(r.headers.get('X-Robots-Tag'),/noindex/);
+  assert.equal((await proxy(reqA('/api/public-data'))).status,200);
+  assert.equal((await proxy(reqA('/k/AbC_-12345678901234567'))).status,200,'personal links still work');
+  const back=await proxy(reqA('/demo-access?next=%2Fhome'));assert.equal(back.status,307);assert.equal(new URL(back.location).pathname,'/home');
+  assert.equal((await proxy(reqA('/admin'))).status,307,'the back office still asks for its password');
+  assert.equal((await proxy(reqA('/api/admin/feedback'))).status,401);
+ }
+ assert.equal((await loadA({VERCEL:'1',DEMO_PASSWORD:'s3cret',DEMO_GATE:'on'})(reqA('/home'))).status,307,'DEMO_GATE=on brings it back');
 });
