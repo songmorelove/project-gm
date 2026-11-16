@@ -73,9 +73,9 @@ export function DreamTeamRoute(){
   e.preventDefault();setTeam(x=>moveSpot(x,i,{x:slots[i].x+d[0],y:slots[i].y+d[1]}))};
  const hover=dragAt?dropTarget(slots,dragAt.i,dragAt.at):null;
  const moved=team.spots.some(Boolean);
- if(!loaded)return <section className="dt"><Head/><div className="dt-loading" role="status" aria-busy="true">{t('Loading this season’s squads…')}</div></section>;
+ if(!loaded)return <section className="dt"><Head season={season}/><div className="dt-loading" role="status" aria-busy="true">{t('Loading the {season} squads…',{season})}</div></section>;
  return <section className="dt" aria-labelledby="dt-title">
-  <Head/>
+  <Head season={season}/>
   <div className="dt-layout">
    <div className="dt-main">
     <div className="dt-tools">
@@ -105,14 +105,15 @@ export function DreamTeamRoute(){
      :<Summary team={team} facts={facts} picked={picked} season={season} onReset={()=>setTeam(emptyTeam(team.formation))}/>}
    </aside>
   </div>
-  <p className="dt-foot">{t('Players and figures: this season’s official Thai League 1–3 data (league matches). Your team is kept in this browser and in the link you share.')}</p>
+  <p className="dt-foot">{t('Players and figures: official Thai League 1–3 data, season {season} (league matches). Your team is kept in this browser and in the link you share.',{season})}</p>
  </section>;
 }
 
-function Head(){
+// The season is the one chosen on the site (this season unless the visitor picked an earlier one).
+function Head({season}:{season:string}){
  const {t}=useI18n();
  return <header className="dt-head"><p className="dt-kicker"><Star size={13} aria-hidden/>{t('For fans')}</p><h1 id="dt-title">{t('Build your dream team')}</h1>
-  <p>{t('Pick a formation and eleven players from this season’s Thai League 1–3, then share it.')}</p></header>;
+  <p>{t('Pick a formation and eleven players from Thai League 1–3, season {season}, then share it.',{season})}</p></header>;
 }
 
 function Picker({slot,current,rows,picks,onChoose,onClose}:{slot:{role:Role};current:string|null;rows:SearchRow[];picks:(string|null)[];onChoose:(id:string|null)=>void;onClose:()=>void}){
@@ -179,7 +180,7 @@ function Summary({team,facts,picked,season,onReset}:{team:DreamTeam;facts:Return
     <div><dt>{t('Average age')}</dt><dd>{facts.averageAge??'—'}</dd></div>
     <div><dt>{t('Thai / foreign')}</dt><dd>{facts.thai} / {facts.foreign}</dd></div>
     <div><dt>{t('Clubs')}</dt><dd>{facts.clubs}</dd></div>
-    <div><dt>{t('League goals this season')}</dt><dd>{facts.goals}</dd></div>
+    <div><dt>{t('League goals {season}',{season})}</dt><dd>{facts.goals}</dd></div>
     <div><dt>{t('From')}</dt><dd>{LEAGUES.filter(l=>facts.leagues[l]).map(l=>`${l} ${facts.leagues[l]}`).join(' · ')||'—'}</dd></div>
    </dl>
    <ol className="dt-xi">{picked.map((r,i)=>r&&<li key={i}><span>{placesOf(team)[i].role}</span><b>{personName(r.player.name,r.player.nameTh)}</b><small>{teamName(r.club)}</small></li>)}</ol>

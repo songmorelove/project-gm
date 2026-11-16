@@ -1430,6 +1430,10 @@ export const th:Record<string,string>={
  'Not enough matches or official numbers yet':'ยังมีนัดหรือตัวเลขทางการไม่พอ',
  '{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ = {p}% of the club’s minutes (official match reports).':'{label}: ตัวจริง {s} จาก {n} นัดของทีม · ลงสนาม {a} นัด · {m} นาที = {p}% ของนาทีทั้งหมดของทีม (รายงานการแข่งขันทางการ)',
  // สร้างทีมในฝัน (16 Nov 2026)
+ 'Loading the {season} squads…':'กำลังโหลดรายชื่อนักเตะฤดูกาล {season}…',
+ 'Players and figures: official Thai League 1–3 data, season {season} (league matches). Your team is kept in this browser and in the link you share.':'รายชื่อและตัวเลขจากข้อมูลทางการของไทยลีก 1–3 ฤดูกาล {season} (เฉพาะเกมลีก) ทีมของคุณเก็บไว้ในเบราว์เซอร์นี้และในลิงก์ที่แชร์เท่านั้น',
+ 'Pick a formation and eleven players from Thai League 1–3, season {season}, then share it.':'เลือกแผนการเล่นและนักเตะ 11 คนจากไทยลีก 1–3 ฤดูกาล {season} แล้วแชร์ให้เพื่อนดู',
+ 'League goals {season}':'ประตูในลีก {season}',
  'Back four':'แผงหลัง 4 ตัว',
  'Back three':'แผงหลัง 3 ตัว',
  'Back five':'แผงหลัง 5 ตัว',
