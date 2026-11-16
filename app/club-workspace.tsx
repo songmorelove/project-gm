@@ -30,7 +30,7 @@ import {crestSrc} from '@/application/club-crests';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
 import {startTrail,setNavigator,useCanGoBack,goBack} from './nav-trail';
 import {PlayerHoverCard} from './player-hover-card';
-import {ArrowLeft,BadgeCheck,School} from 'lucide-react';
+import {ArrowLeft,BadgeCheck,School,Star} from 'lucide-react';
 import {MemberGate,MemberChip} from './membership';
 import {FeedbackButton,FeedbackDialog} from './feedback';
 import './champ7-shell.css';
@@ -136,8 +136,10 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const backButton=<button type="button" className="gm-back" hidden={!canGoBack} onClick={()=>goBack('/home')} title={t('Back to the previous page')} aria-label={t('Back to the previous page')}><ArrowLeft size={17} aria-hidden/><span>{t('Back')}</span></button>;
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
- const publicPage=['home','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member','champ7'].includes(current);
+ const publicPage=['home','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member','champ7','dream'].includes(current);
  const champ7=current==='champ7';
+ // Fan pages are not about one Thai League club: the bar names the page instead of the club picker.
+ const fanPage=champ7?{icon:School,title:'Schools 7-a-side',line:'Channel 7HD schools competition'}:current==='dream'?{icon:Star,title:'Dream team',line:'Thai League 1–3 players · for fans'}:null;
  const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??t('Choose a club'):t('Loading club…'):workspace.clubName;
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
  // The browser tab and shared links name the section and the club in the viewer's language (QC 14 Nov 2026: several
@@ -145,11 +147,11 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  useEffect(()=>{const m=productModules.find(x=>x.id===current);if(!m)return;
   const dev=document.title.startsWith('[DEV] ')?'[DEV] ':'';
   // บอล 7 สี is not about a club: no club name in its title.
-  document.title=`${dev}${t(m.label)} — Project GM${champ7?'':` · ${teamName(displayedClub)}`}`;
+  document.title=`${dev}${t(m.label)} — Project GM${fanPage?'':` · ${teamName(displayedClub)}`}`;
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[current,displayedClub,locale]);
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
- const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School};
+ const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School,dream:Star};
  const group=navigationGroupForModule(current);
  const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={e=>{setOpen(false);switchTacticsView(e);}} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
  const crest=displayedBadge?<Image className="gm-team-crest" src={displayedBadge} alt={displayedClub+' crest'} width={40} height={44} unoptimized/>:<span className="gm-team-crest-fallback">{displayedClub.slice(0,2)}</span>;
@@ -166,7 +168,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const clubBar=<header className="gm-clubbar">{backButton}<a className="gm-site" href={viewing?.href('/home')??'/home'} aria-label="Project GM — Home"><span className="gm-site-mark" aria-hidden>GM</span><span className="gm-site-name" title={t('A demo by WingZab, not the club’s official site · data from Thai League’s official records')}><strong>Project GM</strong><small>{t('Demo by WingZab')}</small></span></a>
   <span className="gm-site-sep" aria-hidden/>
   {/* บอล 7 สี is not about a Thai League club: the bar names the competition there instead of the club picker. */}
-  {champ7?<div className="gm-clubbar-id gm-clubbar-c7"><span className="gm-c7-mark" aria-hidden><School size={18}/></span><span><strong>{t('Schools 7-a-side')}</strong><small>{t('Channel 7HD schools competition')}</small></span></div>
+  {fanPage?<div className="gm-clubbar-id gm-clubbar-c7"><span className="gm-c7-mark" aria-hidden><fanPage.icon size={18}/></span><span><strong>{t(fanPage.title)}</strong><small>{t(fanPage.line)}</small></span></div>
    :publicPage?<ClubPicker subtitle={clubLine}/>:<div className="gm-clubbar-id">{crest}<span><strong>{teamName(displayedClub)}</strong><small>{clubLine}</small></span></div>}
   {fresh&&!champ7&&<span className="gm-clubbar-fresh" title={t('Source: official Thai League data')}><CheckIcon size={18} aria-hidden/><span title={fresh.day}><strong>{t('Official data {time}',{time:`${fresh.date} ${fresh.time}`})}</strong></span></span>}
   {/* Owner, 16 Nov 2026: "แจ้งปัญหา / เสนอแนะ" in the club bar, always with its words (บอล 7 สี moved to the main menu). */}
@@ -178,7 +180,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  {['squad','planner','tactics'].includes(current)&&<TabletOrientationHint/>}
  <aside className="gm-sidebar"><button ref={railTrigger} className="gm-rail-expand gm-crest-trigger" aria-expanded={open} aria-haspopup="dialog" aria-label="Expand navigation" title="Expand navigation" onClick={()=>setOpen(true)}>{crest}</button>{content}<NavigationScrollHint/></aside>
  <header className="gm-mobile-bar">{canGoBack&&backButton}<Sheet open={open} onOpenChange={setOpen}><SheetTrigger ref={navTrigger} className="gm-crest-trigger" title="Open navigation" aria-label="Open navigation"><MenuIcon size={18} aria-hidden/>{crest}</SheetTrigger><SheetContent side="left" closeLabel={tr('Close')} className="gm-mobile-drawer" onCloseAutoFocus={event=>{event.preventDefault();(railTrigger.current?.getBoundingClientRect().width?railTrigger.current:navTrigger.current)?.focus();}}><SheetTitle className="sr-only">Project GM navigation</SheetTitle><SheetDescription className="sr-only">Football department modules and workspace account</SheetDescription>{content}<NavigationScrollHint/></SheetContent></Sheet>{/* 13 Nov 2026 (tester on a phone: "tapping the club name in the header does nothing"; English was hard to find): the
-     name opens the menu with the club picker, and the other language is one tap away. */}<button type="button" className="gm-mobile-identity" onClick={()=>setOpen(true)} title={t('Change club or season')}><span className="gm-mobile-identity-text"><strong>{champ7?t('Schools 7-a-side'):teamName(displayedClub)}</strong><small>{champ7?t('Channel 7HD schools competition'):[viewedLeague?t(competitionShort(viewedLeague)):'PROJECT GM',displayedSeason].join(' · ')}</small>{/* Every page says it is a demo (12 Nov 2026, testers: a shared link showed only the club's crest and name). */}<small className="gm-demo-tag">{t('Demo by WingZab · not an official site')}</small></span></button><LanguageToggle/><MemberChip compact/><div id="workspace-top-controls"/></header>
+     name opens the menu with the club picker, and the other language is one tap away. */}<button type="button" className="gm-mobile-identity" onClick={()=>setOpen(true)} title={t('Change club or season')}><span className="gm-mobile-identity-text"><strong>{fanPage?t(fanPage.title):teamName(displayedClub)}</strong><small>{fanPage?t(fanPage.line):[viewedLeague?t(competitionShort(viewedLeague)):'PROJECT GM',displayedSeason].join(' · ')}</small>{/* Every page says it is a demo (12 Nov 2026, testers: a shared link showed only the club's crest and name). */}<small className="gm-demo-tag">{t('Demo by WingZab · not an official site')}</small></span></button><LanguageToggle/><MemberChip compact/><div id="workspace-top-controls"/></header>
  <nav className="gm-tabbar" aria-label="Main sections">{navigationGroups.filter(g=>TAB_BAR.includes(g.primary)).map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} aria-current={active?'page':undefined}><Icon aria-hidden/><span>{t(g.short??g.label)}</span></a>;})}<button type="button" aria-haspopup="dialog" aria-expanded={more} onClick={()=>setMore(true)}><MenuIcon aria-hidden/><span>{t('More')}</span></button></nav>
  {/* Phone review (9 Nov 2026): "More" opens every section at once as a grid from the bottom (it used to open the long
      side menu with the club pickers first; the first club visitor on a phone pressed it five times). */}

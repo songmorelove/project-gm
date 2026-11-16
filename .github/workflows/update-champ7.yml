@@ -6,7 +6,8 @@ name: Update บอล 7 สี data
 # to evening until the final, so the job runs every two hours in the day (Bangkok).
 on:
   schedule:
-    - cron: "50 2-14/2 * * *" # 09:50, 11:50 … 21:50 Bangkok
+    # Written out hour by hour (16 Nov 2026: the range-with-step form had not fired by noon on its first day).
+    - cron: "50 2,4,6,8,10,12,14 * * *" # 09:50, 11:50 … 21:50 Bangkok
   workflow_dispatch: {}
   # A change to the download itself is tried on the branch it is pushed to (dev first).
   push:
