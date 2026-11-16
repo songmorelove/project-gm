@@ -28413,7 +28413,7 @@
   {
    "id": 1783,
    "createdAt": "2026-11-13 18:03:00+07:00",
-   "updatedAt": "2026-11-16 12:39:13+07:00",
+   "updatedAt": "2026-11-16 16:44:50+07:00",
    "sportEventId": 4,
    "competitionId": null,
    "bracketId": null,
@@ -28431,7 +28431,7 @@
     "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
     "sportMatchId": "14f0a9fb-e957-444b-bbba-801936202603",
     "liveStream": {
-     "liveStatus": "true",
+     "liveStatus": "false",
      "thumbnail": {
       "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
       "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
@@ -28741,12 +28741,12 @@
        "teamA": {
         "school": "สวนป่าเขาชะอางค์",
         "team": "สวนป่าเขาชะอางค์",
-        "score": ""
+        "score": "6"
        },
        "teamB": {
         "school": "",
         "team": "บางปะอิน",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -28792,12 +28792,12 @@
        "teamA": {
         "school": "ชุมพลวิทยาสรรค์",
         "team": "ชุมพลวิทยาสรรค์",
-        "score": ""
+        "score": "1"
        },
        "teamB": {
         "school": "",
         "team": "ราชวินิตบางเขน",
-        "score": ""
+        "score": "5"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -28839,7 +28839,7 @@
   {
    "id": 1816,
    "createdAt": "2026-11-13 18:03:20+07:00",
-   "updatedAt": "2026-11-16 12:39:31+07:00",
+   "updatedAt": "2026-11-16 16:45:06+07:00",
    "sportEventId": 4,
    "competitionId": null,
    "bracketId": null,
@@ -28857,7 +28857,7 @@
     "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
     "sportMatchId": "76088bba-f28b-4b08-8aba-7d893bbaaf18",
     "liveStream": {
-     "liveStatus": "true",
+     "liveStatus": "false",
      "thumbnail": {
       "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
       "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
@@ -29218,12 +29218,12 @@
        "teamA": {
         "school": "ท่าข้ามพิทยาคม",
         "team": "ท่าข้ามพิทยาคม",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "ด่านเกวียนวิทยา",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -29264,25 +29264,25 @@
        "phase": "รอบสาม (64 ทีม)",
        "time": "13:40",
        "summaryScore": null,
-       "penaltyKick": "",
+       "penaltyKick": "3-2",
        "rowNumber": 694,
        "teamA": {
         "school": "กรุงเทพคริสเตียนวิทยาลัย",
         "team": "กรุงเทพคริสเตียนวิทยาลัย",
-        "score": ""
+        "score": "0"
        },
        "teamB": {
         "school": "",
         "team": "นาดูนประชาสรรพ์",
-        "score": ""
+        "score": "0"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
         {
          "name": "Penalty",
-         "status": false,
-         "scoreA": "",
-         "scoreB": ""
+         "status": true,
+         "scoreA": "3",
+         "scoreB": "2"
         }
        ],
        "livePlatform": {
@@ -29320,12 +29320,12 @@
        "teamA": {
         "school": "อัสสัมชัญศรีราชา",
         "team": "อัสสัมชัญศรีราชา",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "ดรุณาราชบุรี",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -29371,12 +29371,12 @@
        "teamA": {
         "school": "โพธิ์ธาตุประชาสรรค์",
         "team": "โพธิ์ธาตุประชาสรรค์",
-        "score": ""
+        "score": "1"
        },
        "teamB": {
         "school": "",
         "team": "เชียงคาน",
-        "score": ""
+        "score": "0"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
@@ -29422,12 +29422,12 @@
        "teamA": {
         "school": "วชิราลัย",
         "team": "วชิราลัย",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "พันท้ายนรสิงห์วิทยา",
-        "score": ""
+        "score": "0"
        },
        "round": "รอบสาม (64 ทีม)",
        "penaltyKicks": [
