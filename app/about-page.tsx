@@ -112,11 +112,12 @@ export function AboutPage(){
    <p>{t('No copying, adapting, reproducing or rebuilding this site or its data — by hand, by bots or with AI — and no use of it to train or build other systems, without written permission.')}</p>
   </section>
   {/* 12 Nov 2026 (developer review: the notice said "anonymous" while a visit can carry the name of a personal link and
-      the city): what the usage log really keeps, in plain words, where every visitor can read it. */}
-  <section className="ab-card ab-rights" aria-labelledby="ab-usage">
-   <h2 id="ab-usage">{t('What this site records about visits')}</h2>
+      the city): what the usage log really keeps, in plain words, where every visitor can read it. 16 Nov 2026 (owner
+      asked to take it off the page; he chose to keep it as one line that opens on tap, since visits are still recorded). */}
+  <details className="ab-usage">
+   <summary><span id="ab-usage">{t('This site keeps a record of visits, used only to improve the demo.')}</span> <b>{t('Read more')}</b></summary>
    <p>{t('Pages opened, buttons pressed and time on each page; the kind of device, screen width, browser and language; and the approximate city and country your connection comes from. Each browser gets a random code, not your name.')}</p>
    <p>{t('If you opened the site through a personal link from the maker, your visits show under the name given to that link. The maker may get a notification when someone opens the site. Records are kept for 180 days, are used only to improve this demo, and are not sold or shared.')}</p>
-  </section>
+  </details>
  </div>;
 }
