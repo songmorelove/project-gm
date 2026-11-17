@@ -5,7 +5,10 @@
  *
  *   gm:member:<space>:members   HASH  member id → member JSON (email, name, trial used, pass)
  *   gm:member:<space>:payments  LIST  payment JSON, newest first (pretend payments and owner grants), at most 5,000
+ *   gm:member:<space>:data:<id> STRING what the person keeps (application/member-data.ts: dream teams, club, schools)
+ *   gm:member:<space>:rate:<id> STRING changes this minute (60 s expiry)
  */
+import { emptyData, parseData, type MemberData } from "./member-data";
 import { memberSpace, parseMember, type Member, type Payment } from "./membership";
 import { storePipeline, usageStore, usageReady } from "./usage-store.server";
 
@@ -49,4 +52,23 @@ export async function listPayments(memberId?: string): Promise<Payment[]> {
     try { const p = JSON.parse(s) as Payment; if (!memberId || p.member === memberId) out.push(p); } catch { /* skip a damaged line */ }
   }
   return out;
+}
+
+// ---- What a signed-in person keeps (free mode) ----
+
+export async function getData(id: string): Promise<MemberData> {
+  const [json] = await storePipeline([["GET", key(`data:${id}`)]]);
+  return json ? parseData(json) : emptyData();
+}
+export async function saveData(id: string, data: MemberData) {
+  await storePipeline([["SET", key(`data:${id}`), JSON.stringify(data)]]);
+}
+/** Changes this minute for one person (counted before the change); the caller refuses above its limit. */
+export async function countChange(id: string): Promise<number> {
+  const [n] = await storePipeline([["INCR", key(`rate:${id}`)], ["EXPIRE", key(`rate:${id}`), 60]]);
+  return Number(n) || 0;
+}
+/** The account and everything kept on it, gone (the person's own request, or the owner's on their behalf). */
+export async function deleteMember(id: string) {
+  await storePipeline([["HDEL", key("members"), id], ["DEL", key(`data:${id}`)], ["DEL", key(`rate:${id}`)]]);
 }

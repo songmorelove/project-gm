@@ -37,7 +37,8 @@ test('off unless the host says MEMBERSHIP=on; trial length fixed on a host', ()=
  assert.equal(M.memberSpace({VERCEL:'1',VERCEL_ENV:'preview'}),'preview');
  assert.equal(M.memberSpace({}),'local');
  assert.equal(M.mockPayments({VERCEL:'1',VERCEL_ENV:'production'}),false);
- assert.equal(M.mockPayments({VERCEL:'1',VERCEL_ENV:'preview'}),true);
+ assert.equal(M.mockPayments({VERCEL:'1',VERCEL_ENV:'preview',MEMBERSHIP:'on'}),true);
+ assert.equal(M.mockPayments({VERCEL:'1',VERCEL_ENV:'preview',MEMBERSHIP:'free'}),false,'no payments in free mode');
  assert.equal(M.testSignIn({MEMBERSHIP:'on'}),true);
  assert.equal(M.testSignIn({MEMBERSHIP:'on',VERCEL:'1'}),false);
  assert.equal(M.sessionSecret({VERCEL:'1'}),null);
@@ -119,4 +120,17 @@ test('stored members are read back safely', ()=>{
  assert.equal(M.parseMember('{'),null);
  assert.equal(M.parseMember(JSON.stringify({id:1})),null);
  assert.equal(M.parseMember(JSON.stringify({...m,plan:'1y'})).plan,null);
+});
+
+test('free mode (launch 1 Dec 2026): everything open, signed in or not, no trial and no payments', ()=>{
+ assert.equal(M.membershipMode({}),'off');assert.equal(M.membershipMode({MEMBERSHIP:'on'}),'paid');assert.equal(M.membershipMode({MEMBERSHIP:'free'}),'free');
+ assert.equal(M.membershipEnabled({MEMBERSHIP:'free'}),true);
+ const guest=M.statusOf({env:{MEMBERSHIP:'free'},member:null,vip:null,now:T0,signIn:true});
+ assert.equal(guest.mode,'free');assert.equal(guest.state,'guest');
+ const m=M.newMember({id:'g_123456789',provider:'google',email:'a@b.co',name:'A',now:T0});
+ const used={...m,trialUsedMs:10*3600_000};
+ assert.equal(M.statusOf({env:{MEMBERSHIP:'free'},member:used,vip:null,now:T0,signIn:true}).state,'member','a used-up trial means nothing in free mode');
+ assert.equal(M.statusOf({env:{MEMBERSHIP:'free'},member:null,vip:{kind:'owner',name:null},now:T0,signIn:true}).state,'guest');
+ assert.equal(M.statusOf({env:{MEMBERSHIP:'on'},member:used,vip:null,now:T0,signIn:true}).state,'expired','paid mode unchanged');
+ assert.equal(M.testSignIn({MEMBERSHIP:'free'}),true);assert.equal(M.testSignIn({MEMBERSHIP:'free',VERCEL:'1'}),false);
 });

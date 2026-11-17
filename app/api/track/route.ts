@@ -26,6 +26,7 @@ export async function POST(request: Request) {
   // owner already named them), before the push below reads the name: "มีคนเปิด Project GM: คุณกัน".
   await labelFromLinkCookie(request.headers.get("cookie"), events);
   // A push to the owner's phone for a new visit (only when NTFY_TOPIC is set on the host).
-  await alertNewVisits(events, new URL(request.url).origin);
+  // Only a batch that starts a visit can bring a new-visit push (fewer store calls once the site is public).
+  if ((body as { fresh?: unknown }).fresh === true) await alertNewVisits(events, new URL(request.url).origin);
   return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 }

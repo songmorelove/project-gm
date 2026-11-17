@@ -30,7 +30,8 @@ function restoreSavedClub(){
  try{
   const url=new URL(window.location.href);
   if(url.searchParams.has('mainClub')||nestedParameters.some(p=>url.searchParams.has(p)))return;
-  const id=localStorage.getItem(SAVED_CLUB);
+  // A signed-in person's own club (member-account.tsx keeps it here as gm-fav-club) comes before the last one viewed.
+  const id=localStorage.getItem('gm-fav-club')||localStorage.getItem(SAVED_CLUB);
   if(!id||id===DEFAULT_PUBLIC_CLUB_ID||!publicClubs.some(c=>c.id===id))return;
   url.searchParams.set('mainClub',id);
   // The bare address opens Home (project-gm-client.tsx); with a remembered club it opens that club's Home.

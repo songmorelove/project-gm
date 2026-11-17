@@ -54,6 +54,8 @@ export type Vip = { kind: "owner" | "link"; name: string | null };
 
 export type MemberStatus = {
   enabled: boolean;
+  /** "free" (launch, 1 Dec 2026): everything open, signing in only keeps a person's things; "paid": trial and passes. */
+  mode: MembershipMode;
   state: MemberState;
   /** Google sign-in is set up on this host. */
   signIn: boolean;
@@ -73,7 +75,14 @@ export type MemberStatus = {
 
 type Env = Record<string, string | undefined>;
 
-export const membershipEnabled = (env: Env = process.env) => env.MEMBERSHIP === "on";
+/**
+ * MEMBERSHIP=free (owner, 17 Nov 2026: "เปิดให้ใช้ฟรีเลย … login google อย่างเดียว … ไม่ login ก็สามารถใช้งานได้"):
+ * every page open to everyone, Google sign-in optional and only keeps a person's dream teams, favourite club and
+ * followed schools (application/member-data.ts). MEMBERSHIP=on is the earlier paid plan (trial, passes), kept for later.
+ */
+export type MembershipMode = "off" | "free" | "paid";
+export const membershipMode = (env: Env = process.env): MembershipMode => env.MEMBERSHIP === "on" ? "paid" : env.MEMBERSHIP === "free" ? "free" : "off";
+export const membershipEnabled = (env: Env = process.env) => membershipMode(env) !== "off";
 /** Where member records live: one space per host environment (production, preview) or "local" on a laptop. */
 export const memberSpace = (env: Env = process.env) => (env.VERCEL ? env.VERCEL_ENV || "unknown" : "local");
 /** The trial length in seconds; a laptop may shorten it (MEMBER_TRIAL_SECONDS) to try the end of the trial. */
@@ -93,7 +102,7 @@ export function sessionSecret(env: Env = process.env): string | null {
   return env.VERCEL ? null : "local-laptop-only";
 }
 /** Pretend payments: phase 1 everywhere except a production host. */
-export const mockPayments = (env: Env = process.env) => env.VERCEL_ENV !== "production";
+export const mockPayments = (env: Env = process.env) => env.VERCEL_ENV !== "production" && membershipMode(env) === "paid";
 /** Test sign-in by email: only on a laptop (never on any host). */
 export const testSignIn = (env: Env = process.env) => !env.VERCEL && membershipEnabled(env);
 
@@ -115,11 +124,14 @@ export function stateOf(member: Member | null, vip: Vip | null, now: number, lim
 export const mayOpen = (state: MemberState) => state === "off" || state === "vip" || state === "member" || state === "trial";
 
 export function statusOf(input: { env?: Env; member: Member | null; vip: Vip | null; now: number; signIn: boolean }): MemberStatus {
-  const env = input.env ?? process.env, enabled = membershipEnabled(env), limit = trialSeconds(env);
+  const env = input.env ?? process.env, mode = membershipMode(env), enabled = mode !== "off", limit = trialSeconds(env);
   const used = Math.min(limit, Math.floor((input.member?.trialUsedMs ?? 0) / 1000));
+  // Free: nothing is locked, so there is only signed in (member) or not (guest).
+  const state: MemberState = mode === "off" ? "off" : mode === "free" ? (input.member ? "member" : "guest") : stateOf(input.member, input.vip, input.now, limit);
   return {
     enabled,
-    state: enabled ? stateOf(input.member, input.vip, input.now, limit) : "off",
+    mode,
+    state,
     signIn: input.signIn,
     testSignIn: testSignIn(env),
     mockPayments: mockPayments(env),

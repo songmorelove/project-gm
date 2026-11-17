@@ -109,3 +109,9 @@
  .dt-dot{width:44px;height:44px}
  .dt-label b{font-size:11px}.dt-label small{font-size:9.5px}
 }
+/* Keep the team on the account (free mode, launch 1 Dec 2026) */
+.dt-account{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 0;font-size:13px}
+.dt-account button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--gm-accent,#971c3d);border-radius:8px;background:#fff;color:var(--gm-accent,#971c3d);font:inherit;font-weight:700;cursor:pointer}
+.dt-account button:disabled{opacity:.6;cursor:default}
+.dt-account a{display:inline-flex;align-items:center;gap:5px;color:var(--gm-accent,#971c3d);font-weight:600}
+.dt-account small{flex-basis:100%;color:#b42318}

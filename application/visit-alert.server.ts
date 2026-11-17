@@ -6,12 +6,12 @@
  * (it sends no usage events), nor are dev links (countsUsage). The push says who (the label the owner gave that
  * visitor in Back office › Usage, else "new visitor" / "returning visitor"), the first page, device, city and time.
  */
-import {describePage,type UsageEvent} from './usage';
+import {bangkokDay,describePage,type UsageEvent} from './usage';
 import {storePipeline} from './usage-store.server';
 
 const SECTION_TH:Record<string,string>={'Home':'หน้าหลัก','Squad':'ทีม','Line Up':'จัดตัวผู้เล่น','Tactical Board':'กระดานแทคติก','Opposition Report':'รายงานคู่แข่ง',
  'Match calendar':'ตารางแข่ง','Match results':'ผลการแข่งขัน','League & Stats':'ลีก & สถิติ','Player search':'ค้นหานักเตะ','Coaches':'โค้ช','Transfers':'ตลาดซื้อขาย',
- 'Team page':'หน้าทีม','About':'เกี่ยวกับ','Match report':'รายงานแมตช์','Schools 7-a-side':'บอล 7 สี','Dream team':'ทีมในฝัน'};
+ 'Team page':'หน้าทีม','About':'เกี่ยวกับ','Match report':'รายงานแมตช์','Schools 7-a-side':'บอล 7 สี','Dream team':'ทีมในฝัน','Privacy policy':'นโยบายความเป็นส่วนตัว','Terms of use':'ข้อตกลงการใช้งาน','Account':'บัญชีของฉัน'};
 const ALERT_SECONDS=12*3600;
 
 export function alertTopic(env:Record<string,string|undefined>=process.env){
@@ -20,7 +20,7 @@ export function alertTopic(env:Record<string,string|undefined>=process.env){
 }
 
 // The usage store (or, on a laptop, its in-memory stand-in); nothing when neither is there.
-async function redis(commands:(string|number)[][]):Promise<unknown[]>{
+export async function redis(commands:(string|number)[][]):Promise<unknown[]>{
  try{return await storePipeline(commands)}catch{return []}
 }
 
@@ -34,6 +34,15 @@ export function alertText(first:UsageEvent,label:string|null,returning:boolean,o
  return {title:`มีคนเปิด Project GM: ${who}`,message:[`เปิดหน้า ${where}`,[device,first.city,time].filter(Boolean).join(' · ')].join('\n'),click:`${origin}/admin/usage?days=1`};
 }
 
+/**
+ * Public launch (1 Dec 2026): a push for every visit would never stop once the site is shared. So: a visitor the
+ * owner named (or who came through a personal link) always gives a push; anyone else does only for the first
+ * DAILY_PUSHES new visits of the Bangkok day, and the last of those says so. Everything is in the daily summary
+ * (dailySummary below) the next morning.
+ */
+export const DAILY_PUSHES=20;
+export function shouldPush(named:boolean,todayCount:number){return named||todayCount<=DAILY_PUSHES}
+
 /** Called after usage events are saved; never throws (a failed push must not lose the visit). */
 export async function alertNewVisits(events:readonly UsageEvent[],origin:string){
  const target=alertTopic();if(!target)return;
@@ -43,9 +52,25 @@ export async function alertNewVisits(events:readonly UsageEvent[],origin:string)
   for(const first of [...firsts.values()].slice(0,5)){
    const [isNew,label,seen]=await redis([['SET',`gm:alert:s:${first.s}`,'1','NX','EX',ALERT_SECONDS],['HGET','gm:usage:labels',first.v],['SET',`gm:alert:v:${first.v}`,'1','NX','EX',180*86400]]);
    if(isNew!=='OK')continue;
-   const text=alertText(first,typeof label==='string'&&label?label:null,seen!=='OK',origin);
+   const named=typeof label==='string'&&!!label;
+   let count=0;
+   if(!named){const [n]=await redis([['INCR',`gm:alert:day:${bangkokDay(Date.now())}`],['EXPIRE',`gm:alert:day:${bangkokDay(Date.now())}`,2*86400]]);count=Number(n)||0}
+   if(!shouldPush(named,count))continue;
+   const text=alertText(first,named?label as string:null,seen!=='OK',origin);
+   if(!named&&count===DAILY_PUSHES)text.message+=`\nครบ ${DAILY_PUSHES} คนของวันนี้แล้ว คนต่อไปดูในสรุปพรุ่งนี้เช้า`;
    await fetch(target.server,{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(5000),
     body:JSON.stringify({topic:target.topic,title:text.title,message:text.message,click:text.click,tags:['soccer'],priority:4})}).catch(()=>null);
   }
  }catch{/* the visit is already saved */}
 }
+
+
+/** The morning summary's text (pure, for tests). */
+export function summaryText(day:string,s:{visitors:number;sessions:number;views:number;top:{section:string;views:number}[];newMembers:number;members:number},origin:string){
+ const top=s.top.slice(0,3).map(x=>`${SECTION_TH[x.section]??x.section} ${x.views}`).join(' · ');
+ const d=new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',timeZone:'Asia/Bangkok'}).format(new Date(`${day}T12:00:00+07:00`));
+ return {title:`สรุป Project GM ${d}: ${s.visitors} คน`,
+  message:[`ผู้เข้าชม ${s.visitors} คน · ${s.sessions} ครั้ง · เปิด ${s.views} หน้า`,top?`หน้ายอดนิยม: ${top}`:null,`สมาชิกใหม่ ${s.newMembers} คน (รวม ${s.members})`].filter(Boolean).join('\n'),
+  click:`${origin}/admin/usage?days=1`};
+}
+

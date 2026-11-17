@@ -7,8 +7,9 @@
  * Players are school students: only the names the competition site itself publishes appear, with no profiles.
  */
 import {useEffect,useMemo,useState} from 'react';
-import {CalendarDays,ExternalLink,GitBranch,Medal,Route,School,Search,Trophy,Tv,X,ChevronLeft} from 'lucide-react';
+import {CalendarDays,ExternalLink,GitBranch,Medal,Route,School,Search,Star,Trophy,Tv,X,ChevronLeft} from 'lucide-react';
 import {useI18n} from './i18n';
+import {changeError,changeMemberData,signInHref,useMemberData} from './member-account';
 import {ScrollRow} from './scroll-row';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {type Champ7Data,type Champ7Match,type SchoolPath,type SchoolStatus,currentRound,hasShootout,isPlayed,linesOf,matchDays,resultFor,
@@ -205,7 +206,7 @@ function SchoolsTab({data,paths,stillIn,school,fmt,venueName,onBack}:{data:Champ
   return <div className="c7-tab">
    <button type="button" className="c7-back" onClick={onBack}><ChevronLeft size={15} aria-hidden/>{t('All schools')}</button>
    <section className="c7-card c7-school-card">
-    <header><h2>{path.school}</h2>{titles.length>0&&<span className="c7-badge"><Trophy size={13} aria-hidden/>{t('Champions {years}',{years:titles.join(', ')})}</span>}</header>
+    <header><h2>{path.school}</h2><FollowSchool school={path.school}/>{titles.length>0&&<span className="c7-badge"><Trophy size={13} aria-hidden/>{t('Champions {years}',{years:titles.join(', ')})}</span>}</header>
     <p className="c7-status" data-tone={st.tone}>{st.text}</p>
     <dl className="c7-kpis">
      <div><dt>{t('Played')}</dt><dd>{path.played}</dd></div><div><dt>{t('Won')}</dt><dd>{path.won}</dd></div><div><dt>{t('Lost')}</dt><dd>{path.lost}</dd></div>
@@ -233,6 +234,7 @@ function SchoolsTab({data,paths,stillIn,school,fmt,venueName,onBack}:{data:Champ
   {school&&!path&&<p className="c7-empty" role="status">{t('No school named “{name}” in this competition’s data.',{name:school})}</p>}
   <label className="c7-search"><Search size={15} aria-hidden/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={t('Find a school ({n})',{n:paths.size})} aria-label={t('Find a school')}/>
    {q&&<button type="button" onClick={()=>setQ('')} aria-label={t('Clear')}><X size={13}/></button>}</label>
+  {!results&&<Followed paths={paths} Row={Row}/>}
   {results?<section className="c7-card"><header><h2>{t('{n} schools found',{n:results.length})}</h2></header>
    {results.length?<ul className="c7-schools">{results.map(p=><Row key={p.school} p={p}/>)}</ul>:<p className="c7-empty">{t('No school matches “{q}”.',{q})}</p>}</section>
   :<section className="c7-card"><header><h2>{t('Still in · {n} schools',{n:still.length})}</h2><small>{t('with their next match')}</small></header>
@@ -277,4 +279,26 @@ function ChampionsTab({data,byKey}:{data:Champ7Data;byKey:Map<string,string>}){
   {c.highlights.length>0&&<dl>{c.highlights.map(h=><div key={h.label}><dt>{locale==='en'?HIGHLIGHT_EN[h.label]??h.label:h.label}</dt><dd>{h.value}</dd></div>)}</dl>}
   {c.results&&<a className="c7-watch" href={c.results} target="_blank" rel="noopener noreferrer">{t('All results (PDF)')}<ExternalLink size={12} aria-hidden/></a>}
  </li>})}</ol></div>;
+}
+
+/** Follow a school (free mode, signed in; kept on the account). Signed out: the way to sign in, back to this school. */
+function FollowSchool({school}:{school:string}){
+ const {t}=useI18n();
+ const {free,signedIn,data}=useMemberData();
+ const [busy,setBusy]=useState(false),[problem,setProblem]=useState<string|null>(null);
+ if(!free)return null;
+ if(!signedIn)return <a className="c7-follow" href={signInHref(schoolHref(school))} title={t('Sign in to follow this school')}><Star size={14} aria-hidden/>{t('Follow')}</a>;
+ const on=!!data?.schools.includes(school);
+ const flip=async()=>{setBusy(true);setProblem(null);const r=await changeMemberData({action:'school',school,follow:!on});setBusy(false);if(!r.ok)setProblem(t(changeError(r.error)))};
+ return <><button type="button" className="c7-follow" data-on={on||undefined} aria-pressed={on} disabled={busy||!data} onClick={()=>void flip()}><Star size={14} aria-hidden fill={on?'currentColor':'none'}/>{on?t('Following'):t('Follow')}</button>
+  {problem&&<small className="c7-follow-problem" role="alert">{problem}</small>}</>;
+}
+/** The schools this person follows, first on the schools tab (signed in only). */
+function Followed({paths,Row}:{paths:Map<string,SchoolPath>;Row:(props:{p:SchoolPath})=>React.ReactNode}){
+ const {t}=useI18n();
+ const {signedIn,data}=useMemberData();
+ if(!signedIn||!data?.schools.length)return null;
+ const mine=data.schools.map(s=>paths.get(s)).filter((p):p is SchoolPath=>!!p);
+ if(!mine.length)return null;
+ return <section className="c7-card"><header><h2><Star size={15} aria-hidden fill="currentColor"/> {t('Schools I follow')}</h2></header><ul className="c7-schools">{mine.map(p=><Row key={p.school} p={p}/>)}</ul></section>;
 }

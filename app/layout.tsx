@@ -39,9 +39,10 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const membership = process.env.MEMBERSHIP === "on";
+  // MEMBERSHIP=free (launch, 1 Dec 2026): marked so the pages ask who is signed in, but nothing is ever hidden.
+  const membership = process.env.MEMBERSHIP === "on", free = process.env.MEMBERSHIP === "free";
   return (
-    <html lang="th" suppressHydrationWarning data-membership={membership ? "on" : undefined}>
+    <html lang="th" suppressHydrationWarning data-membership={membership || free ? "on" : undefined}>
       <body>{membership && <><style>{"html[data-member-hide] body{visibility:hidden}"}</style><script dangerouslySetInnerHTML={{ __html: membershipScript }} /></>}{children}{isDev && <div className="gm-dev-badge" role="note" aria-label="Dev link">DEV · ไม่ใช่เว็บจริง · not counted</div>}</body>
     </html>
   );

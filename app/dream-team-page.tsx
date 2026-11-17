@@ -6,12 +6,13 @@
  * built. The picture is drawn here from names, shirt numbers and clubs only (no official photos or crests in it).
  */
 import {useEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';
-import {Check,Copy,Download,Link2,Move,RotateCcw,Search,Share2,Star,Trash2,X} from 'lucide-react';
+import {Bookmark,Check,Copy,Download,Link2,LogIn,Move,RotateCcw,Search,Share2,Star,Trash2,X} from 'lucide-react';
 import {dataVersion,onSeasonData,seasonData,seasonLoadState} from '@/application/football-store';
 import {isThai,searchRows,type SearchRow} from '@/application/player-search';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
 import {FORMATION_GROUPS,TEAM_NAME_MAX,decodeTeam,dropTarget,emptyTeam,encodeTeam,moveSpot,place,placesOf,swapPlayers,teamFacts,withFormation,type DreamTeam,type Role,type Spot} from '@/application/dream-team';
 import {usePublicFootballContext} from './public-football-context';
+import {changeError,changeMemberData,newTeamId,signInHref,useMemberData} from './member-account';
 import {ClubCrest} from './club-crest';
 import {useI18n} from './i18n';
 import './dream-team-page.css';
@@ -34,15 +35,18 @@ export function DreamTeamRoute(){
  const byId=useMemo(()=>{const m=new Map<string,SearchRow>();for(const r of rows){const id=idOf(r),o=m.get(id);if(!o||(r.minutes??0)>(o.minutes??0))m.set(id,r)}return m},[rows]);
  const [team,setTeam]=useState<DreamTeam>(()=>emptyTeam());
  const [started,setStarted]=useState(false);
+ // The saved team being edited (signed in, free mode): saving again replaces it on the account (member-account.tsx).
+ const [savedId,setSavedId]=useState<string|null>(null);
  const [active,setActive]=useState<number|null>(null);
  // A shared link opens that team; otherwise the team this browser built last time (kept only in this browser).
  useEffect(()=>{
   const q=new URLSearchParams(location.search);let next:DreamTeam|null=q.has('f')||q.has('p')?decodeTeam(location.search):null;
+  const kept=q.get('t');if(next&&kept&&/^[A-Za-z0-9_-]{6,32}$/.test(kept))setSavedId(kept);
   if(!next){try{const s=localStorage.getItem(STORE);if(s)next=decodeTeam(s)}catch{/* private mode */}}
   if(next)setTeam(next);setStarted(true);
  },[]);
  useEffect(()=>{if(!started)return;const qs=encodeTeam(team);try{localStorage.setItem(STORE,qs)}catch{/* private mode */}
-  history.replaceState(history.state,'','/dream-team?'+qs)},[team,started]);
+  history.replaceState(history.state,'','/dream-team?'+qs+(savedId?`&t=${savedId}`:''))},[team,started,savedId]);
  const slots=placesOf(team);
  const picked=team.picks.map(id=>id?byId.get(id)??null:null);
  const name=(r:SearchRow)=>personName(r.player.name,r.player.nameTh);
@@ -102,7 +106,7 @@ export function DreamTeamRoute(){
    </div>
    <aside className="dt-side">
     {active!==null?<Picker slot={slots[active]} current={team.picks[active]} rows={rows} picks={team.picks} onChoose={choose} onClose={()=>setActive(null)}/>
-     :<Summary team={team} facts={facts} picked={picked} season={season} onReset={()=>setTeam(emptyTeam(team.formation))}/>}
+     :<Summary team={team} facts={facts} picked={picked} season={season} savedId={savedId} onSaved={setSavedId} onReset={()=>{setSavedId(null);setTeam(emptyTeam(team.formation))}}/>}
    </aside>
   </div>
   <p className="dt-foot">{t('Players and figures: official Thai League 1–3 data, season {season} (league matches). Your team is kept in this browser and in the link you share.',{season})}</p>
@@ -153,7 +157,7 @@ function Picker({slot,current,rows,picks,onChoose,onClose}:{slot:{role:Role};cur
  </div>;
 }
 
-function Summary({team,facts,picked,season,onReset}:{team:DreamTeam;facts:ReturnType<typeof teamFacts>;picked:(SearchRow|null)[];season:string;onReset:()=>void}){
+function Summary({team,facts,picked,season,savedId,onSaved,onReset}:{team:DreamTeam;facts:ReturnType<typeof teamFacts>;picked:(SearchRow|null)[];season:string;savedId:string|null;onSaved:(id:string)=>void;onReset:()=>void}){
  const {t,teamName,personName}=useI18n();
  const [copied,setCopied]=useState(false),[busy,setBusy]=useState(false),[note,setNote]=useState<string|null>(null);
  const link=()=>`${location.origin}/dream-team?${encodeTeam(team)}`;
@@ -191,6 +195,7 @@ function Summary({team,facts,picked,season,onReset}:{team:DreamTeam;facts:Return
    <button type="button" disabled={filled===0} onClick={copy}>{copied?<Check size={15} aria-hidden/>:<Link2 size={15} aria-hidden/>}{copied?t('Link copied'):t('Copy link')}</button>
    <button type="button" disabled={filled===0} onClick={onReset}><RotateCcw size={15} aria-hidden/>{t('Start again')}</button>
   </div>
+  <SaveToAccount team={team} filled={filled} savedId={savedId} onSaved={onSaved}/>
   {note&&<p className="dt-note" role="status">{note.startsWith('http')?<><Copy size={13} aria-hidden/>{note}</>:note}</p>}
  </div>;
 }
@@ -226,4 +231,24 @@ async function drawTeam({title,subtitle,footer,players}:{title:string;subtitle:s
  }
  g.fillStyle='#b9dcc9';g.font=font(600,22);g.fillText(footer,W/2,H-28);
  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error('blob')),'image/png'));
+}
+
+/** Keep the team on the account (free mode). Signed out: a way to sign in that comes back to this team. */
+function SaveToAccount({team,filled,savedId,onSaved}:{team:DreamTeam;filled:number;savedId:string|null;onSaved:(id:string)=>void}){
+ const {t}=useI18n();
+ const {free,signedIn,data}=useMemberData();
+ const [state,setState]=useState<'idle'|'busy'|'saved'>('idle'),[problem,setProblem]=useState<string|null>(null);
+ const q=encodeTeam(team);
+ const stored=savedId?data?.teams.find(x=>x.id===savedId)??null:null;
+ const unchanged=!!stored&&stored.q===q&&stored.name===team.name.trim();
+ if(!free)return null;
+ if(!signedIn)return <p className="dt-account"><a href={signInHref(`/dream-team?${q}`)}><LogIn size={14} aria-hidden/>{t('Sign in to keep this team on your account')}</a></p>;
+ const save=async()=>{setState('busy');setProblem(null);const id=savedId??newTeamId();
+  const r=await changeMemberData({action:'save-team',id,name:team.name,q});
+  if(r.ok){onSaved(id);setState('saved');setTimeout(()=>setState('idle'),2500)}else{setState('idle');setProblem(t(changeError(r.error)))}};
+ return <div className="dt-account">
+  <button type="button" disabled={filled===0||state==='busy'||unchanged} onClick={()=>void save()}>{unchanged||state==='saved'?<Check size={15} aria-hidden/>:<Bookmark size={15} aria-hidden/>}{unchanged||state==='saved'?t('Saved in my account'):savedId&&stored?t('Save changes'):t('Save to my account')}</button>
+  <a href="/member">{t('My teams')}</a>
+  {problem&&<small role="alert">{problem}</small>}
+ </div>;
 }

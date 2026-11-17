@@ -45,7 +45,8 @@ export function memoryCommand(c:(string|number)[],now=Date.now()):unknown{
   case 'LPUSH':{const l=m.lists.get(key)??[];l.unshift(...a.reverse());m.lists.set(key,l);return l.length}
   case 'LTRIM':{const l=m.lists.get(key)??[];m.lists.set(key,l.slice(Number(a[0]),Number(a[1])+1));return 'OK'}
   case 'LRANGE':{const l=m.lists.get(key)??[];return Number(a[1])<0?l.slice(Number(a[0])):l.slice(Number(a[0]),Number(a[1])+1)}
-  case 'EXPIRE':return 1;
+  case 'EXPIRE':{const x=value();if(x)x.until=now+Number(a[0])*1000;return 1}
+  case 'DEL':{let n=0;for(const k of [key,...a]){if(m.values.delete(k))n++;if(m.hashes.delete(k))n++;if(m.lists.delete(k))n++}return n}
   default:throw new Error(`USAGE_STORE: ${cmd} is not in the local stand-in`);
  }
 }

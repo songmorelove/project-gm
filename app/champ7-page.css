@@ -194,3 +194,9 @@
  .c7-path-round{grid-area:round}.c7-path-opp{grid-area:opp}.c7-path-score{grid-area:score}.c7-path-res{grid-area:res}.c7-path-when{grid-area:when;flex-direction:row!important;gap:6px;font-size:12px;color:var(--c7-muted)}
  .c7-champs{grid-template-columns:minmax(0,1fr)}
 }
+/* Follow a school (free mode, launch 1 Dec 2026) */
+.c7-follow{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:1px solid var(--c7-line);border-radius:999px;background:#fff;color:var(--c7-ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.c7-follow[data-on]{background:#fff7e0;border-color:#f5c451;color:#7a5200}
+.c7-follow:disabled{opacity:.6;cursor:default}
+.c7-follow-problem{color:#b42318;font-size:12px}
+.c7-school-card>header .c7-follow{margin-right:auto}

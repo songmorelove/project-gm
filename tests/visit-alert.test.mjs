@@ -29,3 +29,13 @@ test('the push names the visitor, the first page in Thai, device, city and time,
  assert.equal(A.alertText(e,null,true,'https://x.test').title,'มีคนเปิด Project GM: ผู้เข้าชมที่เคยมาแล้ว');
  assert.match(A.alertText({...e,path:'/coaches?view=find'},null,true,'https://x.test').message,/^เปิดหน้า โค้ช/);
 });
+
+test('public launch: named visitors always push, others only for the first 20 new visits of the day; one summary a day', ()=>{
+ assert.equal(A.DAILY_PUSHES,20);
+ assert.equal(A.shouldPush(true,999),true);
+ assert.equal(A.shouldPush(false,1),true);assert.equal(A.shouldPush(false,20),true);assert.equal(A.shouldPush(false,21),false);
+ const s=A.summaryText('2026-12-01',{visitors:340,sessions:410,views:2100,top:[{section:'Dream team',views:900},{section:'Schools 7-a-side',views:700},{section:'Home',views:300},{section:'About',views:5}],newMembers:12,members:40},'https://example.test');
+ assert.equal(s.title,'สรุป Project GM 1 ธ.ค.: 340 คน');
+ assert.match(s.message,/^ผู้เข้าชม 340 คน · 410 ครั้ง · เปิด 2100 หน้า\nหน้ายอดนิยม: ทีมในฝัน 900 · บอล 7 สี 700 · หน้าหลัก 300\nสมาชิกใหม่ 12 คน \(รวม 40\)$/);
+ assert.equal(s.click,'https://example.test/admin/usage?days=1');
+});

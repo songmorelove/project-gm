@@ -6,6 +6,7 @@ import {Lock,Check,ArrowLeft} from 'lucide-react';
 import {PREMIUM_FEATURES,FREE_FEATURES} from '@/application/member-premium.mjs';
 import type {MemberStatus,Payment} from '@/application/membership';
 import {loadMemberStatus,setMemberStatus,useMemberStatus,useTrialLeft,SignIn,membershipOnPage} from './membership';
+import {AccountPage} from './member-account';
 import {useI18n} from './i18n';
 import './membership.css';
 
@@ -43,6 +44,8 @@ export function MemberRoute(){
  const head=<header><h1>{t('Membership')}</h1><p>{t('The free views stay free. A pass opens the members-only views: opposition reports, match briefs, matchday mode, player comparison, the U-21 league and coaches.')}</p></header>;
  if(!onPage||(st&&!st.enabled))return <div className="mbr-page">{head}<p className="mbr-flash">{t('Membership is not switched on for this site.')}</p></div>;
  if(!st)return <div className="mbr-page">{head}<p className="mbr-note">{t('Loading…')}</p></div>;
+ // Free mode (launch, 1 Dec 2026): the account page; no trial and no passes.
+ if(st.mode==='free')return <AccountPage st={st} next={safe} problem={signin&&SIGNIN_PROBLEM[signin]?t(SIGNIN_PROBLEM[signin]):null}/>;
 
  const stateLine:Record<string,string>={vip:st.vip?.kind==='owner'?t('Owner: everything is open'):t('Personal link: everything is open'),member:t('Pass active until {d}',{d:st.paidUntil?when(st.paidUntil,true):'—'}),trial:t('Free trial: {m} min left',{m:Math.ceil(left/60)}),expired:t('Free trial used'),guest:t('Not signed in')};
  const usedPct=st.trial.limit?Math.min(100,Math.round(st.trial.used/st.trial.limit*100)):0;

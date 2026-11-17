@@ -18,7 +18,7 @@ const subscribe=(l:()=>void)=>{listeners.add(l);return()=>{listeners.delete(l)}}
 export function setMemberStatus(s:MemberStatus){status=s;received=Date.now();listeners.forEach(l=>l())}
 /** The layout marks the page when MEMBERSHIP is on for this host. */
 export const membershipOnPage=()=>typeof document!=='undefined'&&document.documentElement.dataset.membership==='on';
-const OPEN:MemberStatus={enabled:false,state:'off',signIn:false,testSignIn:false,mockPayments:false,email:null,name:null,trial:{limit:0,used:0,left:0},paidUntil:null,plan:null,vip:null,plans:[],now:0};
+const OPEN:MemberStatus={enabled:false,mode:'off',state:'off',signIn:false,testSignIn:false,mockPayments:false,email:null,name:null,trial:{limit:0,used:0,left:0},paidUntil:null,plan:null,vip:null,plans:[],now:0};
 export function loadMemberStatus(force=false):Promise<void>{
  if(!membershipOnPage())return Promise.resolve();
  if(loading&&!force)return loading;
@@ -56,7 +56,7 @@ export function useTrialLeft(st:MemberStatus|null,running:boolean){
 let clockRunning=false;
 function useTrialBeats(st:MemberStatus|null,feature:string|null){
  const visible=useVisible();
- const active=!!st&&st.enabled&&st.state==='trial'&&!!feature&&visible;
+ const active=!!st&&st.enabled&&st.mode==='paid'&&st.state==='trial'&&!!feature&&visible;
  useEffect(()=>{if(!active)return;clockRunning=true;void sendBeat();const id=setInterval(sendBeat,BEAT_MS);
   // Leaving the view (or hiding the tab) counts the last stretch.
   return()=>{clockRunning=false;clearInterval(id);void sendBeat()}},[active]);
@@ -73,7 +73,7 @@ export function MemberGate({children}:{children:ReactNode}){
  // The layout hid a members-only page before it painted; once the status is known the page or the card shows.
  useEffect(()=>{if(st)document.documentElement.removeAttribute('data-member-hide')},[st]);
  useTrialBeats(st,feature);
- if(!st||!st.enabled||!feature||mayOpen(st.state))return <>{children}</>;
+ if(!st||!st.enabled||st.mode!=='paid'||!feature||mayOpen(st.state))return <>{children}</>;
  return <LockCard feature={feature} st={st} href={href}/>;
 }
 
@@ -129,7 +129,8 @@ export function MemberChip({compact=false}:{compact?:boolean}){
  const st=useMemberStatus();
  useEffect(()=>{void loadMemberStatus()},[]);
  const left=useTrialLeft(st,clockRunning&&st?.state==='trial');
- if(!st||!st.enabled)return null;
+ // Free mode has its own chip (member-account.tsx AccountChip).
+ if(!st||!st.enabled||st.mode!=='paid')return null;
  const day=(ms:number)=>new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{day:'numeric',month:'short',timeZone:'Asia/Bangkok'}).format(ms);
  const here=typeof location!=='undefined'?location.pathname+location.search+location.hash:'/home';
  const chip=(icon:ReactNode,text:string,title:string,kind:string)=><a className={'mbr-chip'+(compact?' mbr-chip-compact':'')} data-kind={kind} href={memberHref(here)} title={title}>{icon}<span>{text}</span></a>;
