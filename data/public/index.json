@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-17T11:46:57.992Z",
+ "generatedAt": "2026-11-17T23:42:15.120Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "7b589e7faae7307b709b371c61d858bc4487c239a48bd14c0673bd004a4fae77"
+     "sha256": "db9deef46450d56f860934e06854260c207335495999c987e22961d76845f8db"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "edc100cadaba8baad09155c2aac6c7a420097ce7a6bc6df416b3f3ef9c934207"
+     "sha256": "9f7c775d331afa21ba7e9e4dd43a4676aef67cd0cfbe0d6d4716f05d0774b3ac"
     }
    ]
   },
@@ -165,14 +165,14 @@
    "lineupsFile": "thaileague-228-lineups.json",
    "latestResultDate": "2026-11-17",
    "matches": 729,
-   "finished": 285,
+   "finished": 286,
    "teams": 69,
    "players": 2262,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "285 finished"
+     "detail": "286 finished"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -198,7 +198,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "a1b1e322b6ee29ac43fd6259923ca6285c494be140a7c0b77975b5f831507aee"
+     "sha256": "bbda365e615ce49c695db285cc453adf44f5c6ad18d936431a97ebe354366a03"
     },
     {
      "file": "teams.json",
@@ -206,7 +206,7 @@
     },
     {
      "file": "standings.json",
-     "sha256": "85e8cdd11de403bc4fdaf0ded91aeb5774690265ea02c16bc727d1eefd1d8166"
+     "sha256": "37f9d9cf1114521872b304ad8619999b91f31adfadb77470cdd8965f0a057e42"
     },
     {
      "file": "top-scorers.json",
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "1a4009b486d9bf97ae31acea3216dc1572875c87564f0a1b066ccdfa1bcbe191"
+     "sha256": "2ce87eb8f274a33f9bd83c399c51da8db144430b9cb58fc6323fedc54074da0f"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "bbf0c8fd760658346ca0dbe8b6a59b6a4bd193471175ddd0692e6d189522a9d9"
+     "sha256": "ad58599424640ab5fae9b5d5528f214db17807bccde8133acec208c03f0b11ad"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "70da1fddec22e7c1fede6b89f05e32ead1382e2d1e36f663b61aed17c475b2e5"
+     "sha256": "3bc48606d5394cb1d60d4d19f828568145a1f88274d6e273a035745eab8f5cf5"
     }
    ]
   },
@@ -406,7 +406,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "a1cb95eb49e84d6903a7ea5d3dfb303a2f2c196eb1cdda14f4503eab78cc0a5e"
+     "sha256": "c2e50d2dad93f791877fba4adb317db92342bd1919dc8023fa5a8e2423620a74"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "a779bdb598b4a24386ab40579b9be313a356db8cee6d119b4af9013d329bafa7"
+     "sha256": "665c266b01d6bb6ad8b94e3d68454ffb7176a34b2e1c6fa516b63c7557511a28"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "332b6409a380a0eda442689991b18cd30b343ac2ff181afe1d03c408f4bbc772"
+     "sha256": "c66a7078c2350ea4b1b9d0af572d2dd6528f086f3e3cb4daa99bd4bb03e64d90"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "99b7338ae6d4228df9d5e0bb6b702d3ee0dfb859898109391cb9b3b2cbabdfdb"
+     "sha256": "fe80395d97b26dcdbb6d6bfa00c5a5d7256757ba077d775663b8a5b846e696b5"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "e96ab11696900b6f9b5414e82780ae28d86429d1fba0e21642736392eeba51f6"
+     "sha256": "19d5d4505ef5f4d0fe4aafef6d1499a68009c0c86f24a86059eec7610a93f9b6"
     }
    ]
   },
@@ -736,7 +736,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "b62796256069973756521c161a3ecf306d8a6e64799a97c3a62ad4c54f67effe"
+     "sha256": "2eba9b18e8c7e32528744ea0ea1e030960d4b03572fd7bd705390f15e860e481"
     }
    ]
   },
@@ -800,7 +800,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "01cbee2d4084e1d2658d83cba62e99b72d05d18c9faeaca6bef64f282035ab7f"
+     "sha256": "ee738a0de8b420ed43cc32dc63c10b393cdc7ee2fc1224b2bf01b545cd87ba2c"
     }
    ]
   }

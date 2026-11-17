@@ -4870,6 +4870,17 @@
   "tournament_team_hide_score": false,
   "last_match_result": [
    {
+    "date": "2026-11-17",
+    "time": "16:30",
+    "result": "L",
+    "home_team": "คัสตอม ยูไนเต็ด",
+    "home_team_en": "CUSTOMS UNITED",
+    "home_team_id": 7190,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-8ac14470-24b4-4408-a0f2-a683f2257731.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 1
+   },
+   {
     "date": "2026-11-14",
     "time": "15:30",
     "result": "L",
@@ -4948,17 +4959,17 @@
    }
   ],
   "next_match": {
-   "id": 38231,
-   "home_team": 7190,
-   "home_team_name": "คัสตอม ยูไนเต็ด",
-   "home_team_name_en": "CUSTOMS UNITED",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-8ac14470-24b4-4408-a0f2-a683f2257731.jpg",
+   "id": 38274,
+   "home_team": 7187,
+   "home_team_name": "ปลวกแดง ยูไนเต็ด",
+   "home_team_name_en": "PLUAKDAENG UNITED",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-98d1056f-34df-4782-ba3f-b7a52f142308.jpg",
    "away_team": 7193,
    "away_team_name": "สโมสรฟุตบอลกองเรือรบ",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-208d7ae8-2e4d-4cdc-b357-75fc7890b20d.jpg",
    "away_team_name_en": "FLEET UNITED",
-   "start_date": "2026-11-17",
-   "start_time": "16:30:00"
+   "start_date": "2026-11-21",
+   "start_time": "15:30:00"
   },
   "detail": {
    "id": 7262,
@@ -4974,16 +4985,16 @@
   "previous_rank": null,
   "match_play": 8,
   "win": 3,
-  "draw": 2,
-  "lose": 3,
+  "draw": 1,
+  "lose": 4,
   "goal_for": 13,
-  "goal_against": 10,
-  "goal_difference": 3,
-  "point": 11,
+  "goal_against": 11,
+  "goal_difference": 2,
+  "point": 10,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 13,
+  "yellow_card": 14,
   "red_card": 1,
   "match_result": {},
   "home_matches_results": {
@@ -4995,7 +5006,7 @@
   },
   "away_matches_results": {
    "MARINES FC": "2-2",
-   "CUSTOMS UNITED": "0-0",
+   "CUSTOMS UNITED": "1-0",
    "BFB PATTAYA CITY": "1-0"
   },
   "organizer": 2,
@@ -5167,6 +5178,17 @@
   "tournament_team_hide_score": false,
   "last_match_result": [
    {
+    "date": "2026-11-17",
+    "time": "16:30",
+    "result": "W",
+    "away_team": "สโมสรฟุตบอลกองเรือรบ",
+    "away_team_en": "FLEET UNITED",
+    "away_team_id": 7193,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-208d7ae8-2e4d-4cdc-b357-75fc7890b20d.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 1
+   },
+   {
     "date": "2026-11-14",
     "time": "16:30",
     "result": "L",
@@ -5245,17 +5267,17 @@
    }
   ],
   "next_match": {
-   "id": 38231,
-   "home_team": 7190,
-   "home_team_name": "คัสตอม ยูไนเต็ด",
-   "home_team_name_en": "CUSTOMS UNITED",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-8ac14470-24b4-4408-a0f2-a683f2257731.jpg",
-   "away_team": 7193,
-   "away_team_name": "สโมสรฟุตบอลกองเรือรบ",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-208d7ae8-2e4d-4cdc-b357-75fc7890b20d.jpg",
-   "away_team_name_en": "FLEET UNITED",
-   "start_date": "2026-11-17",
-   "start_time": "16:30:00"
+   "id": 38272,
+   "home_team": 7184,
+   "home_team_name": "บีเอฟบี พัทยา ซิตี้",
+   "home_team_name_en": "BFB PATTAYA CITY",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-75d2f60b-cb5a-416f-a13d-7edd3a929927.jpg",
+   "away_team": 7190,
+   "away_team_name": "คัสตอม ยูไนเต็ด",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104908-8ac14470-24b4-4408-a0f2-a683f2257731.jpg",
+   "away_team_name_en": "CUSTOMS UNITED",
+   "start_date": "2026-11-22",
+   "start_time": "18:00:00"
   },
   "detail": {
    "id": 7264,
@@ -5270,22 +5292,22 @@
   "current_rank": 9,
   "previous_rank": null,
   "match_play": 8,
-  "win": 2,
-  "draw": 1,
+  "win": 3,
+  "draw": 0,
   "lose": 5,
-  "goal_for": 12,
+  "goal_for": 13,
   "goal_against": 18,
-  "goal_difference": -6,
-  "point": 7,
+  "goal_difference": -5,
+  "point": 9,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 9,
+  "yellow_card": 11,
   "red_card": 2,
   "match_result": {},
   "home_matches_results": {
    "MARINES FC": "2-1",
-   "FLEET UNITED": "0-0",
+   "FLEET UNITED": "1-0",
    "PLUAKDAENG UNITED": "0-1",
    "CHACHOENGSAO HI-TEK FC": "2-3"
   },
@@ -7849,7 +7871,7 @@
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-e71f0521-4ee4-4bc1-8743-ff99166f284c.jpg",
    "away_team_name_en": "SAMUTSONGKHRAM CITY",
    "start_date": "2026-11-18",
-   "start_time": "15:30:00"
+   "start_time": "19:00:00"
   },
   "detail": {
    "id": 7281,
@@ -9105,7 +9127,7 @@
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-e71f0521-4ee4-4bc1-8743-ff99166f284c.jpg",
    "away_team_name_en": "SAMUTSONGKHRAM CITY",
    "start_date": "2026-11-18",
-   "start_time": "15:30:00"
+   "start_time": "19:00:00"
   },
   "detail": {
    "id": 7289,
