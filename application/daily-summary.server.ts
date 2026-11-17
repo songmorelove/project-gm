@@ -6,6 +6,7 @@
 import {bangkokDay,summarizeUsage} from './usage';
 import {loadUsage} from './usage-store.server';
 import {listMembers,deleteMember} from './membership-store.server';
+import {memberSpace} from './membership';
 import {alertTopic,redis,summaryText} from './visit-alert.server';
 
 const DAY_MS=86_400_000;
@@ -16,7 +17,8 @@ export const inactive=(m:{lastSeen:number;createdAt:number},now:number)=>now-Mat
 /** Yesterday's visitors, pages and new members in one push, and accounts unused for 24 months deleted. */
 export async function dailySummary(origin:string,now=Date.now()):Promise<{sent:boolean;day:string;deleted:number}>{
  const day=bangkokDay(now-DAY_MS);
- const [first]=await redis([['SET',`gm:summary:${day}`,'1','NX','EX',3*86400]]);
+ // One per host environment, so a call on the dev link never uses up the live site's summary.
+ const [first]=await redis([['SET',`gm:summary:${memberSpace()}:${day}`,'1','NX','EX',3*86400]]);
  if(first!=='OK')return {sent:false,day,deleted:0};
  let deleted=0,members=0,newMembers=0;
  try{
