@@ -153,6 +153,17 @@
 .c7-champs dd{margin:0;font-weight:600;line-height:1.4}
 .c7-champs .c7-watch{align-self:flex-start;margin:0 12px 12px}
 
+.c7-ko-note{margin:0;font-size:12.5px;color:var(--c7-muted);line-height:1.5}
+.c7-ko{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(238px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px;align-items:start}
+.c7-ko-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.c7-ko-col>header{position:sticky;top:0;display:flex;flex-direction:column;gap:1px;padding:8px 10px;border-radius:10px;background:var(--c7-ink);color:#fff;z-index:1}
+.c7-ko-col h2{margin:0;font-size:14px;font-weight:800}
+.c7-ko-col header small{font-size:11px;color:#cbd5e1}
+.c7-ko-col>ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.c7-ko-card{background:#fff;border:1px solid var(--c7-line);border-radius:10px;overflow:hidden}
+.c7-ko-card .c7-m{grid-template-columns:minmax(0,1fr) 58px minmax(0,1fr);grid-template-areas:"meta meta meta" "a s b";row-gap:4px;padding:7px 10px}
+.c7-ko-card .c7-m-meta{grid-area:meta}.c7-ko-card .c7-m-a{grid-area:a}.c7-ko-card .c7-m-score{grid-area:s}.c7-ko-card .c7-m-b{grid-area:b}
+.c7-ko-tbd{display:grid;place-items:center;min-height:62px;border-style:dashed;background:var(--c7-soft);color:var(--c7-muted);font-size:12px;font-weight:600}
 .c7-foot{margin:4px 0 0;font-size:11.5px;color:var(--c7-muted);line-height:1.5}
 
 @media(max-width:1250px){
@@ -162,6 +173,7 @@
 }
 @media(max-width:760px){
  .c7{gap:10px}
+ .c7-ko{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:minmax(0,1fr);overflow:visible}
  .c7-head h1{font-size:18px}
  .c7-site{height:30px;font-size:12px}
  /* Phone: the tabs come right after the title, and the numbers sit on one compact band. */

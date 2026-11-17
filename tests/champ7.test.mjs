@@ -113,3 +113,15 @@ test('feedback: only a usable message is kept, trimmed; contact details never go
  assert.match(fb.feedbackAlert({kind:'idea',message:'hello',page:'/home',device:null},'x',true).title,/^\[DEV\] /,'a message from the dev link says so');
  assert.doesNotMatch(JSON.stringify(fb.feedbackAlert({...ok},'https://e.test/admin/feedback')),/abc 123/,'the contact is not in the push');
 });
+
+test('road to the final: rounds from the last 32 on, match counts from the round names, no invented pairings',()=>{
+ assert.equal(c.expectedMatches('รอบสี่ (32 ทีม)'),16);assert.equal(c.expectedMatches('รอบ 16 ทีม'),8);assert.equal(c.expectedMatches('รอบ 8 ทีม'),4);
+ assert.equal(c.expectedMatches('รอบรองชนะเลิศ'),2);assert.equal(c.expectedMatches('รอบชิงชนะเลิศ และชิงอันดับที่ 3'),2);assert.equal(c.expectedMatches('รอบชิงชนะเลิศ'),1);
+ assert.equal(c.expectedMatches('รอบคัดเลือก 1'),null);
+ const rs=['รอบคัดเลือก 1','รอบสาม (64 ทีม)','รอบสี่ (32 ทีม)','รอบ 16 ทีม','รอบ 8 ทีม','รอบรองชนะเลิศ','รอบชิงชนะเลิศ และชิงอันดับที่ 3'].map(name=>({name,stage:null,first:null,last:null,matches:0,played:0}));
+ const ko=c.knockoutRounds({rounds:rs,matches:[m(1,'รอบสี่ (32 ทีม)',2,'2026-11-18','A',null,'B',null),m(2,'รอบสี่ (32 ทีม)',1,'2026-11-18','C',null,'D',null),m(3,'รอบสาม (64 ทีม)',1,'2026-11-16','E',1,'F',0)]});
+ assert.deepEqual(ko.map(k=>k.round.name),['รอบสี่ (32 ทีม)','รอบ 16 ทีม','รอบ 8 ทีม','รอบรองชนะเลิศ','รอบชิงชนะเลิศ และชิงอันดับที่ 3']);
+ assert.deepEqual(ko.map(k=>k.expected),[16,8,4,2,2]);
+ assert.deepEqual(ko[0].matches.map(x=>x.line),[1,2],'by line');
+ assert.deepEqual(c.knockoutRounds({rounds:rs.slice(0,2),matches:[]}),[],'no knockout rounds yet');
+});

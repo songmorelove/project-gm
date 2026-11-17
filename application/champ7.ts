@@ -121,3 +121,22 @@ export function totals(matches:readonly Champ7Match[]):Champ7Totals{
  return {matches:matches.length,played:played.length,goals,shootouts:played.filter(hasShootout).length,
   biggest:maxMargin>0?played.filter(m=>margin(m)===maxMargin).sort(byTime):[],mostGoals:maxSum>0?played.filter(m=>sum(m)===maxSum).sort(byTime):[]};
 }
+
+/**
+ * The road to the final (owner, 17 Nov 2026): the rounds from the last 32 on, each with its published matches and how
+ * many matches the round has. That number comes from the round's own name ("รอบ 16 ทีม" → 8 matches, semi-finals → 2,
+ * "final and third place" → 2); places not yet drawn are shown as such, never filled in.
+ */
+export function expectedMatches(round:string):number|null{
+ const n=round.match(/\((\d+)\s*ทีม\)|^รอบ\s*(\d+)\s*ทีม$/);if(n)return Number(n[1]??n[2])/2;
+ if(round==='รอบรองชนะเลิศ')return 2;
+ if(/^รอบชิงชนะเลิศ/.test(round))return /อันดับที่\s*3/.test(round)?2:1;
+ return null;
+}
+export type KnockoutRound={round:Champ7Round;matches:Champ7Match[];expected:number|null};
+export function knockoutRounds(data:Pick<Champ7Data,'matches'|'rounds'>,fromTeams=32):KnockoutRound[]{
+ const start=data.rounds.findIndex(r=>{const e=expectedMatches(r.name);return e!==null&&e*2<=fromTeams});
+ if(start<0)return [];
+ return data.rounds.slice(start).map(round=>({round,expected:expectedMatches(round.name),
+  matches:data.matches.filter(m=>m.round===round.name).sort((a,b)=>(a.line??99)-(b.line??99)||a.date.localeCompare(b.date)||(a.time??'').localeCompare(b.time??'')||a.no-b.no)}));
+}

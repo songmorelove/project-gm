@@ -7,17 +7,18 @@
  * Players are school students: only the names the competition site itself publishes appear, with no profiles.
  */
 import {useEffect,useMemo,useState} from 'react';
-import {CalendarDays,ExternalLink,GitBranch,Medal,School,Search,Trophy,Tv,X,ChevronLeft} from 'lucide-react';
+import {CalendarDays,ExternalLink,GitBranch,Medal,Route,School,Search,Trophy,Tv,X,ChevronLeft} from 'lucide-react';
 import {useI18n} from './i18n';
 import {ScrollRow} from './scroll-row';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {type Champ7Data,type Champ7Match,type SchoolPath,type SchoolStatus,currentRound,hasShootout,isPlayed,linesOf,matchDays,resultFor,
- roundLabel,schoolPaths,schoolsStillIn,searchKey,sideOf,totals,winnerOf} from '@/application/champ7';
+ roundLabel,schoolPaths,schoolsStillIn,searchKey,sideOf,totals,winnerOf,knockoutRounds} from '@/application/champ7';
 import './champ7-page.css';
 
-type Tab='matches'|'lines'|'schools'|'scorers'|'champions';
+type Tab='matches'|'knockout'|'lines'|'schools'|'scorers'|'champions';
 const TABS:{id:Tab;label:string;icon:typeof Trophy}[]=[
  {id:'matches',label:'Matches & results',icon:CalendarDays},
+ {id:'knockout',label:'Road to the final',icon:Route},
  {id:'lines',label:'Lines of the draw',icon:GitBranch},
  {id:'schools',label:'Schools',icon:School},
  {id:'scorers',label:'Top scorers',icon:Medal},
@@ -108,6 +109,7 @@ export function Champ7Page(){
   <nav className="c7-tabs" aria-label={t('Schools 7-a-side')}>{TABS.map(x=>{const Icon=x.icon;return <button key={x.id} type="button" aria-pressed={view.tab===x.id} onClick={()=>go({tab:x.id,school:null})}><Icon size={15} aria-hidden/><span>{t(x.label)}</span></button>})}</nav>
 
   {view.tab==='matches'&&<MatchesTab data={data} date={view.date} today={today} fmt={fmt} venueName={venueName} onDate={d=>go({date:d},false)}/>}
+  {view.tab==='knockout'&&<KnockoutTab data={data} fmt={fmt} venueName={venueName}/>}
   {view.tab==='lines'&&<LinesTab data={data} lines={derived.lines} line={view.line} stillIn={stillIn} fmt={fmt} venueName={venueName} onLine={l=>go({line:l},false)}/>}
   {view.tab==='schools'&&<SchoolsTab data={data} paths={derived.paths} stillIn={stillIn} school={view.school} fmt={fmt} venueName={venueName} onBack={()=>go({school:null})}/>}
   {view.tab==='scorers'&&<ScorersTab data={data} byKey={derived.byKey}/>}
@@ -251,6 +253,22 @@ function ScorersTab({data,byKey}:{data:Champ7Data;byKey:Map<string,string>}){
 }
 
 const HIGHLIGHT_EN:Record<string,string>={'นักฟุตบอลยอดเยี่ยม':'Best player','ดาวซัลโว':'Top scorer'};
+/** Road to the final (17 Nov 2026): the last 32 onward, one column per round; places not yet drawn say so. */
+function KnockoutTab({data,fmt,venueName}:{data:Champ7Data;fmt:Fmt;venueName:(id:number|null)=>string}){
+ const {t,locale}=useI18n();const L=locale==='th'?'th':'en';
+ const rounds=knockoutRounds(data);
+ if(!rounds.length)return <div className="c7-empty">{t('The knockout rounds have not been published yet.')}</div>;
+ return <div className="c7-tab">
+  <p className="c7-ko-note">{t('Each match is knockout: the winner goes on to the next round. Places not drawn yet are shown as such; the site has not published how the lines meet after the last 16.')}</p>
+  <div className="c7-ko">{rounds.map(({round,matches,expected})=>{const left=expected!==null?Math.max(0,expected-matches.length):0;
+   return <section key={round.name} className="c7-ko-col" aria-label={roundLabel(round.name,L)}>
+    <header><h2>{roundLabel(round.name,L)}</h2><small>{round.first?(round.first===round.last?fmt(round.first):`${fmt(round.first)} – ${fmt(round.last!)}`):t('dates to come')}{expected!==null?` · ${t('{n} matches',{n:expected})}`:''}</small></header>
+    <ol>{matches.map(m=><li key={m.no} className="c7-ko-card"><ol className="c7-list"><MatchRow m={m} extra={<span className="c7-m-where">{fmt(m.date)} · {venueName(m.venue)}</span>}/></ol></li>)}
+     {Array.from({length:left},(_,i)=><li key={'tbd'+i} className="c7-ko-card c7-ko-tbd">{t('To be drawn')}</li>)}</ol>
+   </section>})}</div>
+ </div>;
+}
+
 function ChampionsTab({data,byKey}:{data:Champ7Data;byKey:Map<string,string>}){
  const {t,locale}=useI18n();
  if(!data.champions.length)return <div className="c7-empty">{t('No past champions published.')}</div>;
