@@ -63,6 +63,10 @@ const WEIGHTS=[2,3,4,6,8],OPACITIES=[1,.75,.5,.25];
 /** Where "+" puts a player who is not on the pitch yet: the first free spot of a plain 4-3-3, ours left, theirs right. */
 const HOME_SPOTS:[number,number][]=[[70,320],[210,110],[190,250],[190,390],[210,530],[340,180],[320,320],[340,460],[450,130],[440,320],[450,510]];
 const AWAY_SPOTS=HOME_SPOTS.map(([x,y])=>[1000-x,y] as [number,number]);
+/** Our XI starts in our own half, the mirror of how the opponent's XI is laid out (owner 18 Nov 2026: "อีกทีมเป็น full
+    สนาม แต่อีกทีมเป็น half" — ours spread over the whole pitch while theirs stood in their half, so our forwards landed
+    among their defenders). Line Up depth y (90 = keeper, about 15 = striker) maps to x 70–440, as theirs runs 930–560. */
+const ownHalfX=(y:number)=>Math.round(Math.max(40,Math.min(470,70+(90-y)*370/75)));
 type OpponentPlayer={number:number;name:string;nameTh:string|null;position:string|null};
 const ease=(u:number)=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
 const HOME='#c8102e',AWAY='#1d4ed8';
@@ -79,7 +83,7 @@ function wave(x1:number,y1:number,x2:number,y2:number){
 
 type TacticalBoardProps={teamName?:string|null;opponentSquad?:readonly OpponentPlayer[]|null;opponentXI?:OpponentXI|null;squad:readonly SquadPlayer[];places:Record<string,string|null>;positions?:Record<string,{x:number;y:number}>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void;opponentOptions?:readonly {name:string;league:boolean}[];nextOpponent?:string|null;opponentChoice?:string|null;onOpponentChange?:(name:string)=>void};
 function useBoardState({squad,places,positions,formation,name,source=null}:TacticalBoardProps){
- const seed=():Board=>({name:(name+' · Board').slice(0,120),source,items:formations[formation].map(slot=>({...slot,...positions?.[slot.id]})).flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:(100-slot.y)*10,y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
+ const seed=():Board=>({name:(name+' · Board').slice(0,120),source,items:formations[formation].map(slot=>({...slot,...positions?.[slot.id]})).flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:ownHalfX(slot.y),y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
  const [board,setBoard]=useState<Board>(seed),[past,setPast]=useState<Board[]>([]),[future,setFuture]=useState<Board[]>([]),[tool,setTool]=useState<Tool>('select'),[selected,setSelected]=useState<string|null>(null),[half,setHalf]=useState(false),[colour,setColour]=useState<Colour>('black'),[message,setMessage]=useState(''),[frame,setFrame]=useState(0);
  const [initial]=useState(()=>JSON.stringify({...board,half}));
  return {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,frame,setFrame,initial};

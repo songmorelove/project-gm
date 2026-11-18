@@ -225,3 +225,15 @@ test('v7 board: a loaded opponent XI keeps clear of our players, names included,
  for(const t of theirs)for(const o of ours)assert.ok(!opponentBoard.overlaps(t,o),`${t.label} at ${t.x},${t.y} touches ours at ${o.x},${o.y}`);
  const moved=piece(labelled(tree,'opponent: Rival Player 3'));assert.notDeepEqual([moved.x,moved.y],[800,256],'the clashing defender moved');
 });
+
+test('v7 board: our XI starts in our own half, the mirror of how the opponent XI is laid out',async()=>{
+ const q=fixture();let tree=q.render();
+ const players=['GK','DF','DF','DF','DF','MF','MF','MF','FW','FW','FW'].map((position,i)=>({number:i+2,name:`Rival Player ${i+1}`,position,nameTh:null}));
+ tree=q.render({opponentXI:{opponent:'RIVAL FC',date:'2026-10-11',home:'RIVAL FC',away:'X',homeScore:1,awayScore:4,players}});
+ await button(tree,'Load opponent XI').props.onClick();tree=q.render();
+ const xs=kind=>objects(tree).filter(n=>n.props['aria-label'].startsWith(kind+':')).map(n=>flatten(n).find(x=>x.tag==='circle').props.cx);
+ const ours=xs('player'),theirs=xs('opponent');
+ assert.ok(ours.length>0&&ours.every(x=>x<=470),`ours ${ours}`);
+ assert.ok(theirs.every(x=>x>=530),`theirs ${theirs}`);
+ assert.equal(Math.min(...ours),1000-Math.max(...theirs),'our keeper mirrors theirs');
+});
