@@ -121,14 +121,16 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  const dockDrag=useRef<{kind:Place;player?:string;x:number;y:number;moved:boolean;suppressClick:boolean}|null>(null);
  const [ghost,setGhost]=useState<{kind:Place;player?:string;x:number;y:number}|null>(null);
  const height=640,width=half?500:1000;
- const [portrait,setPortrait]=useState(false),[top,setTop]=useState(100);
+ const [portrait,setPortrait]=useState(false),[top,setTop]=useState(100),[svgPx,setSvgPx]=useState(0);
  const stage=useRef<HTMLDivElement>(null),edit=useRef<HTMLInputElement>(null);
  const current=board.items.find(i=>i.id===selected) as Item|undefined;
  useEffect(()=>{if(!visible)return;const update=()=>{if(root.current)setTop(Math.max(0,root.current.getBoundingClientRect().top+window.scrollY));
   // v7: the svg fills the pitch box between the team panels and keeps its shape (viewBox, meet).
-  const box=svg.current??stage.current;if(box){const r=box.getBoundingClientRect();setPortrait(half||(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 760px)').matches)||r.height>r.width*1.15);}};update();const observer=new ResizeObserver(update);if(stage.current)observer.observe(stage.current);window.addEventListener('resize',update);return()=>{observer.disconnect();window.removeEventListener('resize',update);};},[visible,half]);
+  const box=svg.current??stage.current;if(box){const r=box.getBoundingClientRect();setSvgPx(Math.round(r.width));setPortrait(half||(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 760px)').matches)||r.height>r.width*1.15);}};update();const observer=new ResizeObserver(update);if(stage.current)observer.observe(stage.current);window.addEventListener('resize',update);return()=>{observer.disconnect();window.removeEventListener('resize',update);};},[visible,half]);
 
  const displayWidth=portrait?height:width,displayHeight=portrait?width:height;
+ /** Pieces grow when the pitch is drawn small (a phone): numbers and names stay readable and players easy to tap. */
+ const k=svgPx>0&&svgPx<520?1.4:1;
  const items=board.items as Item[];
  /** Where a piece stands in frame k: the last frame up to k that moved it, else its base position. */
  const at=(i:Item,k:number,list:Frame[]=frames):Item=>{if(!MOVABLE.includes(i.kind)||k<=0)return i;let x=i.x,y=i.y;for(let f=0;f<k&&f<list.length;f++){const p=list[f][i.id];if(p){x=p[0];y=p[1];}}return {...i,x,y};};
@@ -185,7 +187,9 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  async function loadOpponent(){
   if(disabled||!opponentXI)return;
   if(items.some(i=>i.kind==='opponent')&&!await confirmation.confirm(tr('Replace the opponents on the board with their latest XI? You can undo this.')))return;
-  const placed=opponentPlacement(opponentXI.players).map(p=>({id:crypto.randomUUID(),kind:'opponent' as const,x:p.x,y:p.y,label:personTr(p.name,p.nameTh).slice(0,80),...(p.number>=0&&p.number<=99?{number:p.number}:{})}));
+  // Their players stand goal-side of ours instead of exactly on top of them (owner 18 Nov: the phone view looked odd).
+  const taken=board.items.filter(i=>i.kind!=='opponent'&&MOVABLE.includes(i.kind)).map(i=>at(i as Item,0));
+  const placed=opponentPlacement(opponentXI.players).map(p=>{let x=p.x,y=p.y;for(let n=0;n<8&&taken.some(t=>Math.hypot(t.x-x,t.y-y)<80);n++){if(x+45<=975)x+=45;else y=y+45<=615?y+45:y-45;}taken.push({x,y} as Item);return {...p,x,y};}).map(p=>({id:crypto.randomUUID(),kind:'opponent' as const,x:p.x,y:p.y,label:personTr(p.name,p.nameTh).slice(0,80),...(p.number>=0&&p.number<=99?{number:p.number}:{})}));
   const kept=board.items.filter(i=>i.kind!=='opponent');
   if(kept.length+placed.length>200){setMessage(tr('This board has reached 200 objects. Remove an object before adding another.'));return;}
   commit({...board,items:[...kept,...placed],...(board.frames?{frames:board.frames.map(f=>Object.fromEntries(Object.entries(f).filter(([id])=>kept.some(i=>i.id===id))))}:{})});setHalf(false);setSelected(null);
@@ -337,10 +341,10 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
 :i.kind==='rect'?<><rect x={Math.min(i.x,x2)} y={Math.min(i.y,y2)} width={Math.abs(x2-i.x)} height={Math.abs(y2-i.y)} fill="none" stroke="transparent" strokeWidth="18"/><rect x={Math.min(i.x,x2)} y={Math.min(i.y,y2)} width={Math.abs(x2-i.x)} height={Math.abs(y2-i.y)} rx="4" fill="none" stroke={c} strokeWidth={w} strokeDasharray={lineDash(i)}/></>
 :i.kind==='circle'?<><circle cx={i.x} cy={i.y} r={Math.hypot(x2-i.x,y2-i.y)} fill="none" stroke="transparent" strokeWidth="18"/><circle cx={i.x} cy={i.y} r={Math.hypot(x2-i.x,y2-i.y)} fill="none" stroke={c} strokeWidth={w} strokeDasharray={lineDash(i)}/></>
 :i.kind==='text'?<text className="tb-note" textAnchor={portrait&&i.x>displayWidth/2?'end':'start'} x={i.x} y={i.y} fill={c} fontSize="24" fontWeight="700">{i.label}</text>
-:i.kind==='ball'?<><circle cx={i.x} cy={i.y} r="16" fill="transparent"/><Football cx={i.x} cy={i.y} r={11}/></>
-:i.kind==='cone'?<><circle cx={i.x} cy={i.y} r="16" fill="transparent"/><path d={`M${i.x} ${i.y-13}L${i.x+11} ${i.y+9}H${i.x-11}Z`} fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></>
-:<><circle cx={i.x} cy={i.y} r="17" fill={i.kind==='opponent'?AWAY:HOME} stroke="#fff" strokeWidth="2.5"/>{showNumbers&&<text className="tb-num" x={i.x} y={i.y+6} textAnchor="middle" fill="#fff" fontSize={i.kind==='player'&&i.number===undefined?13:16} fontWeight="700">{i.kind==='player'?(i.number??i.label.split(' ').map(w=>w[0]).slice(0,2).join('')):(i.number??i.label)}</text>}{showNames&&(i.kind==='player'||i.number!==undefined)&&i.label&&<><text className="tb-label" x={i.x} y={i.y+38} textAnchor="middle" fill="#111827" fontSize="16" fontWeight="700">{shortName(i.label)}</text><title>{i.label}</title></>}</>}
- {selected===i.id&&tool==='select'&&(DRAWN.includes(i.kind)?<g data-selection="true"><circle data-endpoint="start" cx={i.x} cy={i.y} r="9" fill="#fff" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/><circle data-endpoint="end" cx={x2} cy={y2} r="9" fill="#fde68a" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/></g>:<circle data-selection="true" cx={i.x} cy={i.y} r="24" fill="none" stroke="#f59e0b" strokeWidth="3" pointerEvents="none"/>)}</g>;})}
+:i.kind==='ball'?<><circle cx={i.x} cy={i.y} r={16*k} fill="transparent"/><Football cx={i.x} cy={i.y} r={11*k}/></>
+:i.kind==='cone'?<><circle cx={i.x} cy={i.y} r={16*k} fill="transparent"/><path d={`M${i.x} ${i.y-13*k}L${i.x+11*k} ${i.y+9*k}H${i.x-11*k}Z`} fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></>
+:<><circle cx={i.x} cy={i.y} r={17*k} fill={i.kind==='opponent'?AWAY:HOME} stroke="#fff" strokeWidth="2.5"/>{showNumbers&&<text className="tb-num" x={i.x} y={i.y+6*k} textAnchor="middle" fill="#fff" fontSize={(i.kind==='player'&&i.number===undefined?13:16)*k} fontWeight="700">{i.kind==='player'?(i.number??i.label.split(' ').map(w=>w[0]).slice(0,2).join('')):(i.number??i.label)}</text>}{showNames&&(i.kind==='player'||i.number!==undefined)&&i.label&&<><text className="tb-label" x={i.x} y={i.y+38*k} textAnchor="middle" fill="#111827" fontSize={16*k} fontWeight="700">{shortName(i.label)}</text><title>{i.label}</title></>}</>}
+ {selected===i.id&&tool==='select'&&(DRAWN.includes(i.kind)?<g data-selection="true"><circle data-endpoint="start" cx={i.x} cy={i.y} r="9" fill="#fff" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/><circle data-endpoint="end" cx={x2} cy={y2} r="9" fill="#fde68a" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/></g>:<circle data-selection="true" cx={i.x} cy={i.y} r={24*k} fill="none" stroke="#f59e0b" strokeWidth="3" pointerEvents="none"/>)}</g>;})}
    </svg>
    {!library?.loading&&!board.items.some(i=>i.kind==='player'||i.kind==='opponent')&&<div className="tb-empty">{disabled?tr('No XI on this board.'):tr('Put players on with + in the team panels, drag them in, or use “Load current XI”.')}</div>}
    {current&&tool==='select'&&<div className="tb-inspector"><strong>{current.kind==='player'?(current.label||`#${current.number??''}`):tr(({arrow:'Run',pass:'Pass',dribble:'Dribble',zone:'Zone',text:'Text',opponent:'Opponent',cone:'Cone',ball:'Ball',line:'Straight line',curve:'Curve',circle:'Circle',rect:'Box',ellipse:'Area'} as Record<string,string>)[current.kind]??current.kind)}</strong>

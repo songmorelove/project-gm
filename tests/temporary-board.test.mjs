@@ -209,3 +209,18 @@ test('v7 board: picking the next colour with a drawing tool leaves the line just
  labelled(tree,'Green').props.onClick();tree=q.render();
  assert.equal(stroke(),'#15803d','a selected run takes the new colour');
 });
+
+test('v7 board: a loaded opponent XI stands goal-side of our players, never on top of them',async()=>{
+ const q=fixture();let tree=q.render();const pitch=()=>labelled(tree,'Interactive tactical pitch');
+ const players=['GK','DF','DF','DF','DF','MF','MF','MF','FW','FW','FW'].map((position,i)=>({number:i+2,name:`Rival Player ${i+1}`,position,nameTh:null}));
+ tree=q.render({opponentXI:{opponent:'RIVAL FC',date:'2026-10-11',home:'RIVAL FC',away:'X',homeScore:1,awayScore:4,players}});
+ // our player exactly where their second defender is listed (x 800, y 640*2/5 = 256)
+ labelled(tree,'● Our player').props.onClick();tree=q.render();pitch().props.onPointerDown(pointer(800,256));tree=q.render();
+ await button(tree,'Load opponent XI').props.onClick();tree=q.render();
+ const at=n=>{const c=flatten(n).find(x=>x.tag==='circle');return [c.props.cx,c.props.cy];};
+ const ours=objects(tree).filter(n=>n.props['aria-label'].startsWith('player:')).map(at);
+ const theirs=objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).map(at);
+ assert.equal(theirs.length,11);
+ for(const [x,y] of theirs)for(const [a,b] of ours)assert.ok(Math.hypot(x-a,y-b)>=80,`opponent at ${x},${y} sits on our player at ${a},${b}`);
+ const [dx]=at(labelled(tree,'opponent: Rival Player 3'));assert.ok(dx>800,'the clashing defender stepped goal-side');
+});

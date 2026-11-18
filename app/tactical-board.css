@@ -30,7 +30,7 @@
 .tb-toolbar{position:relative;flex:none;display:flex;align-items:center;gap:6px;padding:5px 8px;background:#fff;border:1px solid var(--tb-line);border-radius:12px;overflow-x:auto;scrollbar-width:thin}
 .tb-group{flex:none;display:flex;align-items:center;gap:2px;padding-right:6px;border-right:1px solid var(--tb-line)}
 .tb-tool{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;height:46px;padding:0 4px;border:0;border-radius:8px;background:transparent;color:#334155;font-size:10.5px;font-weight:600;line-height:1.1}
-.tb-tool:hover:not(:disabled){background:var(--tb-soft);color:var(--tb-ink)}
+@media(hover:hover){.tb-tool:hover:not(:disabled){background:var(--tb-soft);color:var(--tb-ink)}}
 .tb-tool[aria-pressed=true]{background:var(--tb-accent-soft);color:var(--tb-accent);box-shadow:inset 0 0 0 1.5px var(--tb-accent)}
 .tb-tool svg{flex:none}
 .tb-tool-label{display:block;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -69,7 +69,7 @@
 .tb-side-opp .tb-roster li[data-on]{background:var(--tb-away-soft)}
 .tb-row{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:36px;padding:2px 4px 2px 5px;border:0;border-radius:9px;background:transparent;text-align:left;font-size:12.5px;font-weight:600;touch-action:none;cursor:grab}
 li[data-on] .tb-row{cursor:pointer;touch-action:auto}
-.tb-row:hover:not(:disabled){background:#0f172a0d}
+@media(hover:hover){.tb-row:hover:not(:disabled){background:#0f172a0d}}
 .tb-row[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f59e0b}
 .tb-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb-row small{flex:none;display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--tb-muted)}
@@ -77,11 +77,11 @@ li[data-on] .tb-row{cursor:pointer;touch-action:auto}
 .tb-badge{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--tb-c);background:#fff;color:var(--tb-c);font-size:11px;font-weight:700;box-sizing:border-box}
 .tb-badge[data-on]{background:var(--tb-c);color:#fff}
 .tb-row-act{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--tb-line);border-radius:8px;background:#fff;color:#334155}
-.tb-row-act:hover:not(:disabled){border-color:var(--tb-ink);color:var(--tb-ink)}
+@media(hover:hover){.tb-row-act:hover:not(:disabled){border-color:var(--tb-ink);color:var(--tb-ink)}}
 li[data-on] .tb-row-act{color:#9f1239}
 .tb-side-foot{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--tb-line)}
 .tb-chip{display:flex;align-items:center;gap:7px;height:36px;padding:0 10px 0 5px;border:1px dashed #b8c2cf;border-radius:9px;background:transparent;font-size:12.5px;font-weight:600;cursor:grab;touch-action:none;white-space:nowrap}
-.tb-chip:hover:not(:disabled){background:var(--tb-soft)}
+@media(hover:hover){.tb-chip:hover:not(:disabled){background:var(--tb-soft)}}
 .tb-chip[aria-pressed=true]{border-style:solid;border-color:var(--tb-accent);background:var(--tb-accent-soft)}
 .tb-opp-pick select{width:100%;height:36px;padding:0 8px;border:1.5px solid var(--tb-away);border-radius:9px;background:var(--tb-away-soft);color:var(--tb-ink);font-size:12.5px;font-weight:700;cursor:pointer}
 .tb-opp-note{margin:0;font-size:11px;line-height:1.4;color:var(--tb-muted)}
@@ -145,9 +145,17 @@ li[data-on] .tb-row-act{color:#9f1239}
 /* Phones: the toolbar slides sideways, the (portrait) pitch comes first, the moves under it, then the two teams. */
 @media(max-width:760px){
  .gm-tactical-board,.gm-product-shell .gm-tactical-board.tb-v7{height:auto!important;min-height:0!important}
- .tb-toolbar{flex-wrap:nowrap;padding:4px 6px}
+ /* Every tool in sight (owner 18 Nov: the sliding toolbar hid half of them): the tools wrap onto two rows, then undo
+    and the colours, then the line settings. Full screen is left out: iPhones can't show a page section full screen. */
+ .tb-toolbar{flex-wrap:wrap;gap:4px 6px;padding:5px 6px;overflow:visible}
+ .tb-group{flex-wrap:wrap;border-right:0;padding-right:0;gap:2px}
+ .tb-group:first-child{width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+ .tb-group:first-child .tb-tool{width:auto}
  .tb-toolbar .tb-tool-label{display:none}
- .tb-tool{min-width:40px;height:40px}
+ .tb-tool{min-width:38px;width:38px;height:38px;padding:0}
+ .tb-style{display:contents}
+ .tb-colours{flex:none;margin-left:6px}
+ .tb-full{display:none}
  .tb-style-label,.tb-select>span:not(.tb-sr){display:none}
  .tb-body{display:contents}
  .tb-libbar{order:0}.tb-toolbar{order:1}
