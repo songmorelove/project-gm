@@ -53,6 +53,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 19 Nov 02:24 — owner: "ขึ้น live". dev (with the night's data syncs merged in) went live as 7cf6b78; checked on the
+  live site: new robots.txt, launch wording, footer links, one main landmark, knockout tab. Found there: บอล 7 สี
+  said "now: round of 16 · 8 schools still in" because the source had already published four round-of-16 ties
+  from the first day's winners while eight round-of-32 ties were still to play. Fixed on dev: "now" is the first
+  round from the latest result that still has a tie without a winner; still in = every unbeaten school from that
+  round on (today: round of 32, 24 schools). Waiting for the owner before live. Also seen: the U-21 table already
+  counts Suphanburi's 18 Nov cross-group match whose score is not in the official results yet (data timing; the
+  youth-league test flags it until the next sync fills it).
 - 18 Nov (late night, launch plan "code for the new domain") — **Ready for projectgmdata.com (dev).** Share images and
   links already follow the live domain (Vercel's production-URL setting), so nothing is hard-coded. New: one switch,
   SITE_INDEXING=on in Vercel, lets search engines list the live site (never the dev link) — robots.txt opens to them

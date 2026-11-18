@@ -125,3 +125,19 @@ test('road to the final: rounds from the last 32 on, match counts from the round
  assert.deepEqual(ko[0].matches.map(x=>x.line),[1,2],'by line');
  assert.deepEqual(c.knockoutRounds({rounds:rs.slice(0,2),matches:[]}),[],'no knockout rounds yet');
 });
+
+test('the next round published before this one ends: "now" stays on this round and every unbeaten school is still in (live 19 Nov 2026)',()=>{
+ const live={rounds,matches:[
+  m(1,'R1',1,'2026-11-18','A',3,'B',0),m(2,'R1',2,'2026-11-18','C',2,'D',1),
+  m(3,'R1',3,'2026-11-19','E',null,'F',null),m(4,'R1',4,'2026-11-19','G',null,'H',null),
+  m(5,'R2',1,'2026-11-20','A',null,'C',null)]};
+ assert.equal(c.currentRound(live).name,'R1');
+ assert.deepEqual(c.schoolsStillIn(live).sort(),['A','C','E','F','G','H']);
+ // once R1 is done, "now" moves on to R2
+ const done={rounds,matches:live.matches.map(x=>x.round==='R1'&&x.sa===null?{...x,sa:1,sb:0}:x)};
+ assert.equal(c.currentRound(done).name,'R2');
+ assert.deepEqual(c.schoolsStillIn(done).sort(),['A','C']);
+ // a score missing in an early round does not hold "now" there
+ const gap={rounds,matches:[m(1,'R1',1,'2026-11-04','A',null,'B',null),m(2,'R2',1,'2026-11-12','C',2,'D',0),m(3,'R3',1,'2026-11-16','C',null,'E',null)]};
+ assert.equal(c.currentRound(gap).name,'R3');
+});

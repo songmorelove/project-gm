@@ -70,17 +70,28 @@ export function schoolPaths(data:Pick<Champ7Data,'matches'|'rounds'>):Map<string
  return out;
 }
 
-/** The latest round that has matches (the one being played or just finished). */
+/**
+ * The round being played now: from the latest round with a result, the first one that still has a match without a
+ * winner, else the latest round with matches. (Live 19 Nov 2026: the source had already published four round-of-16
+ * ties from the first day's winners while eight round-of-32 ties were still to be played, and the page said "now:
+ * round of 16" with 8 schools still in instead of 24.) Starting from the latest result keeps a missing score in an
+ * early round from holding the page there.
+ */
 export function currentRound(data:Pick<Champ7Data,'matches'|'rounds'>):Champ7Round|null{
  const withMatches=data.rounds.filter(r=>data.matches.some(m=>m.round===r.name));
- return withMatches.at(-1)??null;
+ const decided=withMatches.map(r=>data.matches.some(m=>m.round===r.name&&winnerOf(m)!==null));
+ const from=Math.max(0,decided.lastIndexOf(true));
+ const open=withMatches.slice(from).find(r=>data.matches.some(m=>m.round===r.name&&winnerOf(m)===null));
+ return open??withMatches.at(-1)??null;
 }
-/** Schools still in: in the latest round and not beaten there (yet). */
+/** Schools still in: every school in the current round or a later one that has not lost a match. */
 export function schoolsStillIn(data:Pick<Champ7Data,'matches'|'rounds'>):string[]{
  const r=currentRound(data);if(!r)return [];
+ const order=data.rounds.map(x=>x.name),at=order.indexOf(r.name);
+ const lost=new Set<string>();
+ for(const m of data.matches){const w=winnerOf(m);if(w)lost.add(w==='a'?m.b:m.a);}
  const out:string[]=[];
- for(const m of data.matches.filter(x=>x.round===r.name).sort(byTime)){const w=winnerOf(m);
-  if(!w){out.push(m.a,m.b)}else out.push(w==='a'?m.a:m.b)}
+ for(const m of data.matches.filter(x=>order.indexOf(x.round)>=at).sort(byTime))for(const s of [m.a,m.b])if(s&&!lost.has(s))out.push(s);
  return [...new Set(out)];
 }
 
