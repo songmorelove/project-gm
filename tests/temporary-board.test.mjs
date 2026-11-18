@@ -210,17 +210,18 @@ test('v7 board: picking the next colour with a drawing tool leaves the line just
  assert.equal(stroke(),'#15803d','a selected run takes the new colour');
 });
 
-test('v7 board: a loaded opponent XI stands goal-side of our players, never on top of them',async()=>{
+test('v7 board: a loaded opponent XI keeps clear of our players, names included, on the computer and on a phone',async()=>{
  const q=fixture();let tree=q.render();const pitch=()=>labelled(tree,'Interactive tactical pitch');
  const players=['GK','DF','DF','DF','DF','MF','MF','MF','FW','FW','FW'].map((position,i)=>({number:i+2,name:`Rival Player ${i+1}`,position,nameTh:null}));
  tree=q.render({opponentXI:{opponent:'RIVAL FC',date:'2026-10-11',home:'RIVAL FC',away:'X',homeScore:1,awayScore:4,players}});
- // our player exactly where their second defender is listed (x 800, y 640*2/5 = 256)
+ // our player exactly where their second defender is listed (x 800, y 640*2/5 = 256), and another just in front of the third
  labelled(tree,'● Our player').props.onClick();tree=q.render();pitch().props.onPointerDown(pointer(800,256));tree=q.render();
+ labelled(tree,'● Our player').props.onClick();tree=q.render();pitch().props.onPointerDown(pointer(760,384));tree=q.render();
  await button(tree,'Load opponent XI').props.onClick();tree=q.render();
- const at=n=>{const c=flatten(n).find(x=>x.tag==='circle');return [c.props.cx,c.props.cy];};
- const ours=objects(tree).filter(n=>n.props['aria-label'].startsWith('player:')).map(at);
- const theirs=objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).map(at);
- assert.equal(theirs.length,11);
- for(const [x,y] of theirs)for(const [a,b] of ours)assert.ok(Math.hypot(x-a,y-b)>=80,`opponent at ${x},${y} sits on our player at ${a},${b}`);
- const [dx]=at(labelled(tree,'opponent: Rival Player 3'));assert.ok(dx>800,'the clashing defender stepped goal-side');
+ const piece=n=>{const c=flatten(n).find(x=>x.tag==='circle');const name=flatten(n).find(x=>x.props?.className==='tb-label');return {x:c.props.cx,y:c.props.cy,label:name?text(name):''};};
+ const ours=objects(tree).filter(n=>n.props['aria-label'].startsWith('player:')).map(piece);
+ const theirs=objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).map(piece);
+ assert.equal(theirs.length,11);assert.equal(ours.length,3);
+ for(const t of theirs)for(const o of ours)assert.ok(!opponentBoard.overlaps(t,o),`${t.label} at ${t.x},${t.y} touches ours at ${o.x},${o.y}`);
+ const moved=piece(labelled(tree,'opponent: Rival Player 3'));assert.notDeepEqual([moved.x,moved.y],[800,256],'the clashing defender moved');
 });

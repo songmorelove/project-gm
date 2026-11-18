@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 const code=ts.transpileModule(readFileSync(new URL('../application/opponent-board.ts',import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const {latestOpponentXI,opponentPlacement}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
+const {latestOpponentXI,opponentPlacement,overlaps,clearSpot}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 const xi=(prefix,positions)=>positions.map((position,i)=>({number:i+1,name:`${prefix} ${i+1}`,position,starter:true}));
 const shape=['GK','DF','DF','DF','DF','MF','MF','MF','FW','FW','FW'];
@@ -23,4 +23,23 @@ test('placement puts one line per listed position on the right half; unknown pos
  assert.equal(byName['P 1'].x,930);assert.equal(byName['P 2'].x,800);assert.equal(byName['P 5'].x,670);assert.equal(byName['P 6'].x,560);
  assert.ok(placed.every(p=>p.x>500&&p.y>0&&p.y<640));
  assert.deepEqual([byName['P 2'].y,byName['P 3'].y],[213,427]);
+});
+
+test('overlaps counts the name under a piece, on the wide pitch and on the upright phone pitch', ()=>{
+ // computer: a long name runs into the player standing just below and to the side
+ assert.equal(overlaps({x:500,y:300,label:'Amirhossein'},{x:540,y:340}),true);
+ assert.equal(overlaps({x:500,y:300,label:'Amirhossein'},{x:700,y:300,label:'Vander'}),false);
+ // phone only: 100 apart along the touchline is clear on a computer, but the upright pitch writes the name that way
+ assert.equal(overlaps({x:500,y:300,label:'Amirhossein'},{x:500,y:400}),true);
+ // Thai vowel and tone marks take no width: ธัญพิสิษฐ์ is six letters wide, not ten
+ assert.equal(overlaps({x:500,y:300,label:'ธัญพิสิษฐ์'},{x:560,y:350}),false);
+ assert.equal(overlaps({x:500,y:300,label:'ธัญพิสิษฐ์xxxx'},{x:560,y:350}),true);
+});
+
+test('clearSpot keeps a clear spot, and moves a blocked one goal-side to a spot that touches nobody', ()=>{
+ const ours=[{x:800,y:256,label:'Kei'},{x:830,y:330,label:'ธัญพิสิษฐ์'}];
+ assert.deepEqual(clearSpot({x:560,y:128,label:'Vander'},ours),{x:560,y:128});
+ const spot=clearSpot({x:800,y:256,label:'อับดุลฮาฟิส'},ours);
+ assert.ok(ours.every(o=>!overlaps({...spot,label:'อับดุลฮาฟิส'},o)));
+ assert.ok(spot.x>=800,'goal-side, not back toward our goal');
 });

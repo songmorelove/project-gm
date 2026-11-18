@@ -9,7 +9,7 @@ import './tactical-board.css';
 import {Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,Play,Pause,Plus,Minus,Repeat,Eraser,Search,ChevronLeft,ChevronRight} from 'lucide-react';
 import {crestSrc} from '@/application/club-crests';
 import {tr,teamTr,personTr} from './i18n';
-import {opponentPlacement,type OpponentXI} from '@/application/opponent-board';
+import {clearSpot,opponentPlacement,overlaps,type BoardPiece,type OpponentXI} from '@/application/opponent-board';
 import {fixtureDateLabel} from '@/application/matchday-fixture-state.mjs';
 import {Users} from 'lucide-react';
 
@@ -187,9 +187,9 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  async function loadOpponent(){
   if(disabled||!opponentXI)return;
   if(items.some(i=>i.kind==='opponent')&&!await confirmation.confirm(tr('Replace the opponents on the board with their latest XI? You can undo this.')))return;
-  // Their players stand goal-side of ours instead of exactly on top of them (owner 18 Nov: the phone view looked odd).
-  const taken=board.items.filter(i=>i.kind!=='opponent'&&MOVABLE.includes(i.kind)).map(i=>at(i as Item,0));
-  const placed=opponentPlacement(opponentXI.players).map(p=>{let x=p.x,y=p.y;for(let n=0;n<8&&taken.some(t=>Math.hypot(t.x-x,t.y-y)<80);n++){if(x+45<=975)x+=45;else y=y+45<=615?y+45:y-45;}taken.push({x,y} as Item);return {...p,x,y};}).map(p=>({id:crypto.randomUUID(),kind:'opponent' as const,x:p.x,y:p.y,label:personTr(p.name,p.nameTh).slice(0,80),...(p.number>=0&&p.number<=99?{number:p.number}:{})}));
+  // Their players keep clear of ours, names included, stepping goal-side where they would touch (owner 18 Nov).
+  const taken:BoardPiece[]=board.items.filter(i=>i.kind!=='opponent'&&MOVABLE.includes(i.kind)).map(i=>pieceAt(i as Item,0));
+  const placed=opponentPlacement(opponentXI.players).map(p=>{const label=shortName(personTr(p.name,p.nameTh));const spot=clearSpot({x:p.x,y:p.y,label},taken,1);taken.push({...spot,label});return {...p,...spot};}).map(p=>({id:crypto.randomUUID(),kind:'opponent' as const,x:p.x,y:p.y,label:personTr(p.name,p.nameTh).slice(0,80),...(p.number>=0&&p.number<=99?{number:p.number}:{})}));
   const kept=board.items.filter(i=>i.kind!=='opponent');
   if(kept.length+placed.length>200){setMessage(tr('This board has reached 200 objects. Remove an object before adding another.'));return;}
   commit({...board,items:[...kept,...placed],...(board.frames?{frames:board.frames.map(f=>Object.fromEntries(Object.entries(f).filter(([id])=>kept.some(i=>i.id===id))))}:{})});setHalf(false);setSelected(null);
@@ -235,8 +235,12 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  /** A toolbar style change also restyles the selected drawing, like the colours do. */
  function restyle(change:Partial<Pick<Item,'w'|'o'|'dash'>>){if(tool!=='select'||!current||!DRAWN.includes(current.kind))return;commit({...board,items:board.items.map(i=>{if(i.id!==current.id)return i;const next={...i,...change} as Item;if(next.w===4)delete next.w;if(next.o===1)delete next.o;return next;})});}
  /** The first free spot for a new player of this side in the frame being edited. */
- function freeSpot(kind:'home'|'opponent'){const spots=kind==='opponent'?AWAY_SPOTS:HOME_SPOTS;const taken=items.filter(i=>MOVABLE.includes(i.kind)).map(i=>at(i,frame));
-  for(const [x,y] of spots)if(!taken.some(t=>Math.hypot(t.x-x,t.y-y)<38))return {x,y};return kind==='opponent'?{x:700,y:320}:{x:300,y:320};}
+ /** Where + puts a player: the first formation spot where he and his name touch nobody, else the clearest spot nearby. */
+ function freeSpot(kind:'home'|'opponent',name=''){const spots=kind==='opponent'?AWAY_SPOTS:HOME_SPOTS;const taken=items.filter(i=>MOVABLE.includes(i.kind)).map(i=>pieceAt(i,frame));const label=shortName(name);
+  for(const [x,y] of spots)if(!taken.some(t=>overlaps({x,y,label},t)))return {x,y};
+  const [x,y]=spots.find(([x,y])=>!taken.some(t=>Math.hypot(t.x-x,t.y-y)<40))??spots[0];return clearSpot({x,y,label},taken,kind==='opponent'?1:-1);}
+ /** A piece where it stands in a frame, with the name the board writes under it. */
+ function pieceAt(i:Item,f:number):BoardPiece{const p=at(i,f);return {x:p.x,y:p.y,label:(i.kind==='player'||i.number!==undefined)&&i.label?shortName(i.label):''};}
  function takeOff(ids:string[],note?:string){if(disabled||!ids.length)return;let next=board;for(const id of ids)next=without(next,id);commit(next);if(selected&&ids.includes(selected))setSelected(null);if(note)setMessage(note);}
 
  function download(blob:Blob,file:string){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -316,9 +320,9 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
     {ours.map(p=>{const on=onBoard.has(p.id);return <li key={p.id} data-on={on||undefined}>
      <button className="tb-row" disabled={disabled&&!on} aria-pressed={on&&selected===p.id} title={on?p.name:`${p.name} · ${tr('drag onto the pitch, or click then click the pitch')}`}
       onPointerDown={on?undefined:e=>dockDown('home',e,p.id)}
-      onClick={()=>{if(on){setTool('select');setSelected(p.id);return;}if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('home',freeSpot('home'),p.id)))setTool('select');}}>
+      onClick={()=>{if(on){setTool('select');setSelected(p.id);return;}if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('home',freeSpot('home',p.name),p.id)))setTool('select');}}>
       {badge(p.shirtNumber,HOME,on)}<span>{shortName(p.name)}</span><small>{p.positionCode??''}</small></button>
-     <button className="tb-row-act" disabled={disabled} aria-label={on?tr('Take {name} off the pitch',{name:p.name}):tr('Put {name} on the pitch',{name:p.name})} onClick={()=>on?takeOff([p.id]):(add(placed('home',freeSpot('home'),p.id))&&setTool('select'))}>{on?<Minus size={14}/>:<Plus size={14}/>}</button></li>;})}
+     <button className="tb-row-act" disabled={disabled} aria-label={on?tr('Take {name} off the pitch',{name:p.name}):tr('Put {name} on the pitch',{name:p.name})} onClick={()=>on?takeOff([p.id]):(add(placed('home',freeSpot('home',p.name),p.id))&&setTool('select'))}>{on?<Minus size={14}/>:<Plus size={14}/>}</button></li>;})}
    </ul>
    <div className="tb-side-foot">{dockButton('home','● Our player','Our player')}
     {oursOn>0&&<button className="tb-load tb-clear" disabled={disabled} onClick={()=>takeOff(items.filter(i=>i.kind==='player').map(i=>i.id),tr('Our players cleared. Undo brings them back.'))}><Eraser size={14}/><span>{tr('Clear our team')}</span></button>}</div>
@@ -362,9 +366,9 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
    {oppPeople.length>0?<ul className="tb-roster" aria-label={tr('Opponent squad')}>{theirs.map(p=>{const on=oppItem(p.number),name=personTr(p.name,p.nameTh);return <li key={p.number} data-on={on?'true':undefined}>
      <button className="tb-row" disabled={disabled&&!on} aria-pressed={!!on&&selected===on.id} title={on?name:`${name} · ${tr('drag onto the pitch, or click then click the pitch')}`}
       onPointerDown={on?undefined:e=>dockDown('opponent',e,`opp:${p.number}`)}
-      onClick={()=>{if(on){setTool('select');setSelected(on.id);return;}if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('opponent',freeSpot('opponent'),`opp:${p.number}`)))setTool('select');}}>
+      onClick={()=>{if(on){setTool('select');setSelected(on.id);return;}if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;if(add(placed('opponent',freeSpot('opponent',name),`opp:${p.number}`)))setTool('select');}}>
       {badge(p.number,AWAY,!!on)}<span>{shortName(name)}</span><small>{xiNumbers.has(p.number)&&opponentSquad?.length?<i className="tb-xi" title={tr('Started their latest match')}>XI</i>:null}{p.position??''}</small></button>
-     <button className="tb-row-act" disabled={disabled} aria-label={on?tr('Take {name} off the pitch',{name}):tr('Put {name} on the pitch',{name})} onClick={()=>on?takeOff([on.id]):(add(placed('opponent',freeSpot('opponent'),`opp:${p.number}`))&&setTool('select'))}>{on?<Minus size={14}/>:<Plus size={14}/>}</button></li>;})}</ul>
+     <button className="tb-row-act" disabled={disabled} aria-label={on?tr('Take {name} off the pitch',{name}):tr('Put {name} on the pitch',{name})} onClick={()=>on?takeOff([on.id]):(add(placed('opponent',freeSpot('opponent',name),`opp:${p.number}`))&&setTool('select'))}>{on?<Minus size={14}/>:<Plus size={14}/>}</button></li>;})}</ul>
     :<p className="tb-opp-note">{opponentChoice?tr('No official squad for this team yet.'):tr('Choose a team, or place opponents by hand.')}</p>}
    {opponentXI&&<p className="tb-opp-note">{tr('Starting XI from {date} · {score}',{date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'}),score:`${teamTr(opponentXI.home)} ${opponentXI.homeScore}–${opponentXI.awayScore} ${teamTr(opponentXI.away)}`})}</p>}
    <div className="tb-side-foot">{dockButton('opponent','● Opponent','Opponent')}
