@@ -48,7 +48,7 @@
 }
 @media (min-width:761px) and (min-height:480px){
   /* Generic page wrappers fill the content area. */
-  .gm-product-shell .gm-content>main.app-shell,.gm-product-shell .gm-content .workspace,.gm-product-shell .gm-content .workspace-body{height:100%;min-height:0!important;display:flex;flex-direction:column}
+  .gm-product-shell .gm-content>.app-shell,.gm-product-shell .gm-content .workspace,.gm-product-shell .gm-content .workspace-body{height:100%;min-height:0!important;display:flex;flex-direction:column}
   .gm-product-shell .gm-content .workspace-body>*,.gm-product-shell .gm-content .workspace>*:last-child{flex:1 1 auto;min-height:0}
 
   /* Squad: title + stat strip on one line, the table takes the rest and scrolls inside. */

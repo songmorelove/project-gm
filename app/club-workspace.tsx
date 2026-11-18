@@ -146,8 +146,12 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
  // The browser tab and shared links name the section and the club in the viewer's language (QC 14 Nov 2026: several
  // pages kept the site-wide title, the others an English one).
- useEffect(()=>{const m=productModules.find(x=>x.id===current);if(!m)return;
-  const dev=document.title.startsWith('[DEV] ')?'[DEV] ':'';
+ useEffect(()=>{const dev=document.title.startsWith('[DEV] ')?'[DEV] ':'';
+  // The privacy and terms pages are not a section of the menu: their tab says what they are (QC 18 Nov 2026: it said "ทีม").
+  const path=new URL(location||'/','http://local.invalid').pathname;
+  const legal=path==='/privacy'?(locale==='en'?'Privacy policy':'นโยบายความเป็นส่วนตัว'):path==='/terms'?(locale==='en'?'Terms of use':'ข้อตกลงการใช้งาน'):null;
+  if(legal){document.title=`${dev}${legal} — Project GM`;return;}
+  const m=productModules.find(x=>x.id===current);if(!m)return;
   // บอล 7 สี is not about a club: no club name in its title.
   document.title=`${dev}${t(m.label)} — Project GM${fanPage?'':` · ${teamName(displayedClub)}`}`;
  // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -193,7 +197,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
   <div className="gm-more-foot"><button type="button" className="gm-more-club" onClick={()=>{setMore(false);setTimeout(()=>setOpen(true),220);}}>{crest}<span><small>{t('Change club or season')}</small><strong>{teamName(displayedClub)}</strong></span></button><LanguageSwitch/></div>
  </SheetContent></Sheet>
  <FeedbackDialog open={feedback} onOpenChange={setFeedback}/>
- <PlayerHoverCard/><WorkspaceSkipLink/><div className="gm-content" id="gm-main-content" tabIndex={-1}>{group.members.length>1&&group.primary!=='schedule'&&<div className="gm-schedule-context"><p>{group.label}</p><nav aria-label={`${group.label} sections`}>{group.members.map(id=>{const m=productModules.find(m=>m.id===id)!;return <a key={id} href={m.href} aria-current={current===id?'page':undefined}>{id==='recruitment'?'Pipeline':m.label}{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav></div>}{current==='schedule'&&!usesMatchdayHubNavigation(location)&&<ScheduleNavigation location={location}/>} <MemberGate>{children}</MemberGate><SiteFooter/></div></div></WorkspaceContext.Provider>;
+ <PlayerHoverCard/><WorkspaceSkipLink/><div className="gm-content" role="main" id="gm-main-content" tabIndex={-1}>{group.members.length>1&&group.primary!=='schedule'&&<div className="gm-schedule-context"><p>{group.label}</p><nav aria-label={`${group.label} sections`}>{group.members.map(id=>{const m=productModules.find(m=>m.id===id)!;return <a key={id} href={m.href} aria-current={current===id?'page':undefined}>{id==='recruitment'?'Pipeline':m.label}{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav></div>}{current==='schedule'&&!usesMatchdayHubNavigation(location)&&<ScheduleNavigation location={location}/>} <MemberGate>{children}</MemberGate><SiteFooter/></div></div></WorkspaceContext.Provider>;
 }
 const TAB_BAR:readonly string[]=['home','squad','opposition','schedule'];
 export function ScheduleNavigation({location}:{location:string}){

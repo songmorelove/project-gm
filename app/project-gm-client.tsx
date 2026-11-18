@@ -732,7 +732,7 @@ function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWri
   }
 
   return (
-    <main className="app-shell">
+    <div className="app-shell">
       {!workspace && <aside className="sidebar">
         <div className="brand-lockup">
           <ClubCrest />
@@ -869,6 +869,6 @@ function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWri
         <details className="dossier-sources"><summary>Data sources · Season reference date {squadSeason.cutoff}</summary><p>Squad: {selectedPlayer.squadSourceName??"Unknown"} {selectedPlayer.squadSourceUrl&&<a href={selectedPlayer.squadSourceUrl} target="_blank" rel="noreferrer">View source</a>}</p><p>Contract: {selectedPlayer.contractSourceName??"Unknown"} {selectedPlayer.contractSourceUrl&&<a href={selectedPlayer.contractSourceUrl} target="_blank" rel="noreferrer">View source</a>}</p></details>
         </div></div>
       </section>}
-    </main>
+    </div>
   );
 }

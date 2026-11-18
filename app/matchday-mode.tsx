@@ -101,8 +101,10 @@ function MatchdayMode(){
     .map(m=>{const f=m.home===opponent?m.homeScore!:m.awayScore!,a=m.home===opponent?m.awayScore!:m.homeScore!;return {key:m.providerMatchId,r:f>a?'W':f<a?'L':'D',label:`${teamName(m.home===opponent?m.away:m.home)} ${f}–${a}`}})};
  },[next,club,opponent,season,teamName]);
 
+ // The tab says which page this is (QC 18 Nov 2026: it kept the site-wide title).
+ useEffect(()=>{const dev=document.title.startsWith('[DEV] ')?'[DEV] ':'';document.title=`${dev}${t('Matchday mode')} — Project GM${club?` · ${teamName(club)}`:''}`;},[locale,club,t,teamName]);
  const shell=(body:React.ReactNode)=><main className="mdm" lang={locale}>
-  <header className="mdm-top"><a className="mdm-back" href={href('/home')}><ArrowLeft size={18} aria-hidden/>{locale==='en'?t('Home'):t('Home (section)')}</a><strong>{t('Matchday mode')}</strong><LanguageSwitch/></header>
+  <header className="mdm-top"><a className="mdm-back" href={href('/home')}><ArrowLeft size={18} aria-hidden/>{locale==='en'?t('Home'):t('Home (section)')}</a><h1 className="mdm-title">{t('Matchday mode')}</h1><LanguageSwitch/></header>
   <p className="mdm-demo">{t('By WingZab · not an official site')}</p>
   {body}
  </main>;

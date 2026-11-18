@@ -53,6 +53,17 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 18 Nov (night, owner 22:54: "QC ชุดใหญ่ก่อน") — **Big QC before launch (dev).** Local production build, free mode:
+  crawl of 88 pages + in-page tabs in Thai and English on a computer (1440) and an iPhone 13 (no sideways scroll, no
+  "undefined/NaN", no unlabelled buttons or images without alt); 42 visitor journeys on phone and computer all pass
+  (first-visit club prompt, language switch, search, table, dream-team link, knockout tab, member page, footer
+  links, 404, feedback form, Tactical Board draw + move, match report, coaches, transfers); every current league
+  table matches its own results; 50 simultaneous visitors per page: no errors, p95 under 0.7 s on one local
+  process; no memory growth clicking through the menu. Fixed: one main landmark on every page (most had none); the
+  privacy, terms and match-day tabs had the wrong title; match-day mode had no page heading; the daily-summary
+  link turns strangers away once a CRON_SECRET setting exists in Vercel. Left as known: romanised names where the
+  official data has no Thai name, local-only 404s for the บอล 7 สี files, player photos the test machine can't
+  reach, first visit downloads about 2 MB compressed (the whole season's data).
 - 18 Nov (afternoon, owner: "ผมชอบอันนี้อ่ะครับ ออกแบบของเราให้ทีครับผม", a screenshot of a light coach's tactics board) —
   **Tactical Board v7 (dev).** Same board, new look in that style, Project GM colours and data (no other site's name or
   logo): one toolbar across the top (move, straight line, run, pass, curve, dribble, circle, box, zone, area, text,

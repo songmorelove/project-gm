@@ -6,7 +6,7 @@ html:has(.mdm),body:has(.mdm){background:var(--mdm-bg)}
 .mdm *,.mdm *::before,.mdm *::after{box-sizing:border-box}
 .mdm a{color:inherit}
 .mdm-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;margin:0 -12px;padding:10px 12px;background:var(--mdm-red);color:#fff}
-.mdm-top strong{flex:1;font-size:18px;text-align:center}
+.mdm-top .mdm-title{flex:1;margin:0;font-size:18px;font-weight:700;line-height:1.3;text-align:center}
 .mdm-back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 10px 0 4px;border-radius:10px;color:#fff!important;text-decoration:none;font-size:15px;font-weight:600}
 .mdm-back:hover{background:#ffffff1f}
 .mdm .gm-language{display:flex;gap:2px;padding:3px;border-radius:10px;background:#ffffff26}
