@@ -29,6 +29,7 @@ function fixture(temporary=true){
   if(name==='@/application/tactic-shapes')return shapes;
   if(name==='@/application/opponent-board')return opponentBoard;
   if(name==='@/application/matchday-fixture-state.mjs')return {fixtureDateLabel:d=>d};
+  if(name==='@/application/club-crests')return {crestSrc:()=>null};
   if(name==='@/application/coaching-documents')return {boardSchema:{parse:value=>value}};
   if(name==='./coaching-confirm')return {useCoachingConfirm:options=>({dialog:null,confirm:async message=>{confirmations.push({message,options});return accept;}})};
   if(name==='./coaching-library')return {useCoachingLibrary:()=>{libraryCalls++;return {blocked:false,loading:false,busy:false,dirty:false,error:'',fresh(){}};},CoachingLibraryControls:()=>h('div',{'aria-label':'board library'},'Plans','Save')};
@@ -126,7 +127,7 @@ test('pitch-first tools: dribble draws a wavy arrow, a tap draws nothing, chips 
  labelled(tree,'Yellow').props.onClick();tree=q.render();
  pitch().props.onPointerDown(pointer(300,300));tree=q.render();pitch().props.onPointerMove(pointer(520,360));tree=q.render();pitch().props.onPointerUp();tree=q.render();
  const dribble=labelled(tree,'dribble: dribble');assert.ok(dribble);
- const path=flatten(dribble).find(node=>node.tag==='path');assert.ok(path.props.d.split('L').length>20,'wavy path');assert.equal(path.props.stroke,'#fde047');
+ const path=flatten(dribble).find(node=>node.tag==='path');assert.ok(path.props.d.split('L').length>20,'wavy path');assert.equal(path.props.stroke,'#ca8a04');
  assert.equal(path.props.markerEnd,'url(#tb-arrow-yellow)');
  labelled(tree,'● Our player').props.onClick();tree=q.render();
  pitch().props.onPointerDown(pointer(600,200));tree=q.render();pitch().props.onPointerDown(pointer(650,250));tree=q.render();
@@ -170,4 +171,41 @@ test('Load opponent XI places their latest starters with numbers and names, repl
  assert.equal(objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).length,0);assert.equal(button(tree,'Clear opponents'),undefined);
  labelled(tree,'↶ Undo').props.onClick();tree=q.render();
  assert.equal(objects(tree).filter(n=>n.props['aria-label'].startsWith('opponent:')).length,1);q.assertNoPersistence();
+});
+
+test('v7 board: + and – put squad players on and off, the eraser removes, new shapes keep weight, opacity and line style',()=>{
+ const q=fixture();let tree=q.render();const pitch=()=>labelled(tree,'Interactive tactical pitch');
+ assert.equal(tree.props['data-board-version'],'v7-light');
+ labelled(tree,'Put Blake Forward on the pitch').props.onClick();tree=q.render();
+ assert.equal(objects(tree).filter(n=>n.props['aria-label'].startsWith('player:')).length,2,'+ adds the bench player');
+ assert.ok(labelled(tree,'Take Blake Forward off the pitch'),'his row now offers –');
+ labelled(tree,'Take Blake Forward off the pitch').props.onClick();tree=q.render();
+ assert.equal(objects(tree).filter(n=>n.props['aria-label'].startsWith('player:')).length,1,'– takes him off');
+ labelled(tree,'Line weight').props.onChange({target:{value:'8'}});labelled(tree,'Opacity').props.onChange({target:{value:'0.5'}});
+ labelled(tree,'Line style').props.onChange({target:{value:'dashed'}});tree=q.render();
+ labelled(tree,'○ Circle').props.onClick();tree=q.render();
+ pitch().props.onPointerDown(pointer(500,320));tree=q.render();pitch().props.onPointerMove(pointer(560,320));tree=q.render();pitch().props.onPointerUp();tree=q.render();
+ const ring=labelled(tree,'circle: circle');assert.ok(ring);assert.equal(ring.props.opacity,.5);
+ const drawn=flatten(ring).filter(n=>n.tag==='circle'&&n.props.stroke!=='transparent')[0];
+ assert.equal(drawn.props.r,60);assert.equal(drawn.props.strokeWidth,8);assert.equal(drawn.props.strokeDasharray,'20.8 16');
+ labelled(tree,'／ Line').props.onClick();tree=q.render();
+ pitch().props.onPointerDown(pointer(200,200));tree=q.render();pitch().props.onPointerMove(pointer(320,260));tree=q.render();pitch().props.onPointerUp();tree=q.render();
+ const line=flatten(labelled(tree,'line: line')).filter(n=>n.tag==='line'&&n.props.stroke!=='transparent')[0];assert.equal(line.props.markerEnd,undefined,'a plain line has no arrowhead');
+ labelled(tree,'⌫ Eraser').props.onClick();tree=q.render();
+ const target=labelled(tree,'circle: circle');pitch().props.onPointerDown({...pointer(560,320),target:{closest:()=>({getAttribute:()=>target.props['data-board-item']})}});tree=q.render();
+ assert.equal(labelled(tree,'circle: circle'),undefined,'the eraser removed the circle');
+ q.assertNoPersistence();
+});
+
+test('v7 board: picking the next colour with a drawing tool leaves the line just drawn alone; with Move it recolours the selection',()=>{
+ const q=fixture();let tree=q.render();const pitch=()=>labelled(tree,'Interactive tactical pitch');
+ const stroke=()=>flatten(labelled(tree,'arrow: arrow')).filter(n=>n.tag==='line'&&n.props.stroke!=='transparent')[0].props.stroke;
+ labelled(tree,'Red').props.onClick();labelled(tree,'↗ Run').props.onClick();tree=q.render();
+ pitch().props.onPointerDown(pointer(200,200));tree=q.render();pitch().props.onPointerMove(pointer(360,260));tree=q.render();pitch().props.onPointerUp();tree=q.render();
+ assert.equal(stroke(),'#dc2626');
+ labelled(tree,'Blue').props.onClick();tree=q.render();
+ assert.equal(stroke(),'#dc2626','the run keeps its red');
+ labelled(tree,'↖ Move').props.onClick();tree=q.render();labelled(tree,'arrow: arrow').props.onFocus();tree=q.render();
+ labelled(tree,'Green').props.onClick();tree=q.render();
+ assert.equal(stroke(),'#15803d','a selected run takes the new colour');
 });

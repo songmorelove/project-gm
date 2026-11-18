@@ -5,11 +5,15 @@ import type {FormationName} from './contracts';
 const playerId=z.string().regex(/^PLY_\d{6}$/);
 const name=z.string().trim().min(1).max(120);
 const source=z.object({id:z.string().max(80),name,revision:z.number().int().positive().nullable()}).strict().nullable().optional();
+// Board v7 (owner, 18 Nov 2026: "ผมชอบอันนี้ ออกแบบของเราให้ที"): more drawing tools (plain line, curved arrow, circle,
+// box, area) and per-object style (colour incl. black and green, weight, opacity, line style). All optional, so boards
+// saved before keep their meaning.
 export const boardItemSchema=z.object({
- id:z.string().min(1).max(80),kind:z.enum(['player','opponent','ball','cone','arrow','pass','dribble','zone','text']),
+ id:z.string().min(1).max(80),kind:z.enum(['player','opponent','ball','cone','arrow','pass','dribble','zone','text','line','curve','circle','rect','ellipse']),
  x:z.number().finite().min(0).max(1000),y:z.number().finite().min(0).max(640),
  x2:z.number().finite().min(0).max(1000).optional(),y2:z.number().finite().min(0).max(640).optional(),label:z.string().max(160),
- number:z.number().int().min(0).max(99).optional(),color:z.enum(['white','yellow','red','blue']).optional(),
+ number:z.number().int().min(0).max(99).optional(),color:z.enum(['white','yellow','red','blue','black','green']).optional(),
+ w:z.number().int().min(1).max(10).optional(),o:z.number().min(.1).max(1).optional(),dash:z.enum(['solid','dashed','dotted']).optional(),
 }).strict().refine(i=>(i.x2===undefined)===(i.y2===undefined),'Both endpoints are required');
 // Animation frames after the first: where each moved piece stands in that frame (unlisted pieces stay put).
 const boardFrame=z.record(z.string().min(1).max(80),z.tuple([z.number().finite().min(0).max(1000),z.number().finite().min(0).max(640)]));

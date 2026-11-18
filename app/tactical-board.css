@@ -1,287 +1,168 @@
-/* Tactical Board v4 — full pitch (Film chose design B, 18 Oct): the pitch fills the board; a floating tool rail
-   on the left and a floating panel on the right (teams, bench, objects, frames, save) sit beside it, never on it. */
-.gm-tactical-board{--tb-line:#d9e1ea;--tb-ink:#193047;--tb-muted:#5f7186;--tb-accent:#971334;--tb-glass:#0c2619eb;--tb-glass-line:#ffffff1f;--tb-soft:#ffffff1a;--tb-text:#e5f1ea;--tb-dim:#b9d3c4;
-  display:flex;flex-direction:column;gap:8px;height:calc(100dvh - var(--tb-top,100px) - 12px);min-height:420px;color:var(--tb-ink)}
+/* Tactical Board v7 (18 Nov 2026, owner: "ผมชอบอันนี้อ่ะครับ ออกแบบของเราให้ทีครับผม", a light coach's board he liked).
+   One toolbar across the top (drawing tools, undo, colour, weight, opacity, line style), then our team on the left,
+   the light pitch in the middle and the opponent on the right; a bar underneath for the pitch view, names / shirt
+   numbers and the moves. Earlier versions (v4 to v6: a dark green pitch with a tool rail) were replaced, not layered. */
+.gm-tactical-board{--tb-line:#dde3ea;--tb-soft:#f3f5f8;--tb-ink:#14213d;--tb-muted:#5b6778;--tb-accent:#b5122f;--tb-accent-soft:#fdeef1;--tb-away:#1d4ed8;--tb-away-soft:#eef3ff;
+  display:flex;flex-direction:column;gap:8px;height:max(560px,calc(100dvh - var(--tb-top,100px) - 12px));min-height:520px;color:var(--tb-ink);font-size:13px}
 .gm-tactical-board[hidden]{display:none}
-.gm-tactical-board:fullscreen{height:100dvh;padding:10px;background:#0f2a1c}
+.gm-tactical-board:fullscreen{height:100dvh;padding:10px;box-sizing:border-box;background:#eef1f5}
 .gm-tactical-board :is(button,select,input,summary){font:inherit;color:inherit}
-.gm-tactical-board :is(button,input,select,summary):focus-visible,.tb-open:focus-within{outline:3px solid #e5a937;outline-offset:2px}
+.gm-tactical-board :is(button,input,select,summary):focus-visible,.tb-open:focus-within{outline:3px solid #e5a937;outline-offset:1px}
 .gm-tactical-board button{cursor:pointer}
-.gm-tactical-board button:disabled{opacity:.35;cursor:not-allowed}
-.tb-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gm-tactical-board button:disabled{opacity:.38;cursor:not-allowed}
+.tb-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;padding:0!important;border:0!important}
 
-/* Saved boards only: name + file + plans */
+/* Saved boards only: name, file menu, plans */
 .tb-libbar{flex:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .tb-libbar .tb-name{flex:0 1 280px;height:34px;padding:0 10px;border:1px solid var(--tb-line);border-radius:9px;background:#fff;font-weight:650}
 .tb-libbar .coaching-library-compact{margin:0 0 0 auto;gap:6px}
 .tb-library-error{flex-basis:100%;margin:0;font-size:12px;color:#a01537}
-.tb-file{position:relative}.tb-file summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--tb-line);border-radius:9px;background:#fff;font-size:13px;font-weight:600;cursor:pointer}.tb-file summary::-webkit-details-marker{display:none}
+.tb-file{position:relative}
+.tb-file summary{list-style:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--tb-line);border-radius:9px;background:#fff;font-size:13px;font-weight:600;cursor:pointer}
+.tb-file summary::-webkit-details-marker{display:none}
 .tb-file-menu{position:absolute;left:0;top:40px;width:220px;display:grid;gap:8px;padding:12px;background:#fff;border:1px solid var(--tb-line);border-radius:12px;box-shadow:0 12px 35px #10203026;z-index:20}
 .tb-file-menu button,.tb-open{min-height:34px;padding:6px 10px;border:1px solid var(--tb-line);border-radius:8px;background:#fff;font-size:13px}
-.tb-file-menu small{font-size:11px;line-height:1.5;opacity:.7}
-.tb-open{position:relative;overflow:hidden;text-align:center}.tb-open input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.tb-open{position:relative;overflow:hidden;text-align:center}
+.tb-open input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
 
-/* Stage: the pitch fills it between the rail (left) and the panel (right). */
-.tb-stage{--rail:60px;--tray:196px;position:relative;flex:1 1 auto;min-height:0;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at center,#1f5a3b 0%,#122f21 100%)}
-.tb-stage>svg{position:absolute;top:8px;bottom:8px;left:calc(var(--rail) + 14px);right:calc(var(--tray) + 16px);width:calc(100% - var(--rail) - var(--tray) - 30px);height:calc(100% - 16px);touch-action:none;user-select:none;font-family:inherit}
-.tb-stage[data-tool=arrow] svg,.tb-stage[data-tool=pass] svg,.tb-stage[data-tool=dribble] svg,.tb-stage[data-tool=zone] svg,.tb-stage[data-tool=text] svg,.tb-stage[data-tool=home] svg,.tb-stage[data-tool=opponent] svg,.tb-stage[data-tool=ball] svg,.tb-stage[data-tool=cone] svg{cursor:crosshair}
-.tb-stage [data-board-item]:focus-visible{outline:none;filter:drop-shadow(0 0 3px #ffe298)}
-.tb-stage [data-board-item] text{paint-order:stroke fill;stroke:#0c2619;stroke-width:3px;stroke-linejoin:round}
-.tb-stage [data-board-item][aria-label^="text:"] text{stroke-width:5px}
+/* Toolbar */
+/* position:relative keeps the hidden screen-reader labels inside the sliding toolbar (they widened the phone page). */
+.tb-toolbar{position:relative;flex:none;display:flex;align-items:center;gap:6px;padding:5px 8px;background:#fff;border:1px solid var(--tb-line);border-radius:12px;overflow-x:auto;scrollbar-width:thin}
+.tb-group{flex:none;display:flex;align-items:center;gap:2px;padding-right:6px;border-right:1px solid var(--tb-line)}
+.tb-tool{flex:none;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:44px;height:46px;padding:0 4px;border:0;border-radius:8px;background:transparent;color:#334155;font-size:10.5px;font-weight:600;line-height:1.1}
+.tb-tool:hover:not(:disabled){background:var(--tb-soft);color:var(--tb-ink)}
+.tb-tool[aria-pressed=true]{background:var(--tb-accent-soft);color:var(--tb-accent);box-shadow:inset 0 0 0 1.5px var(--tb-accent)}
+.tb-tool svg{flex:none}
+.tb-tool-label{display:block;max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-group-edit .tb-tool{min-width:36px}
+.tb-style{gap:8px;border-right:0}
+.tb-style-label{font-size:11.5px;font-weight:600;color:var(--tb-muted)}
+.tb-colours{display:flex;gap:3px}
+.tb-colours button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent}
+.tb-colours i{display:block;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.tb-colours button[aria-checked=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--tb-ink)}
+.tb-select{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--tb-muted);white-space:nowrap}
+.gm-tactical-board .tb-select select{height:32px;padding:0 6px;border:1px solid var(--tb-line);border-radius:8px;background:#fff;color:var(--tb-ink);font-size:12.5px;font-weight:600}
+.tb-full{margin-left:auto;min-width:40px}
 
-/* Floating tool rail */
-.tb-rail{position:absolute;left:8px;top:50%;transform:translateY(-50%);width:var(--rail);max-height:calc(100% - 16px);overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;background:var(--tb-glass);border:1px solid var(--tb-glass-line);border-radius:14px;box-shadow:0 8px 24px #0005;z-index:4}
-.tb-rail>button{flex:none;display:grid;place-items:center;width:40px;height:31px;border:0;border-radius:9px;background:transparent;color:#cfe2d7}
-.tb-rail>button:hover:not(:disabled){background:var(--tb-soft);color:#fff}
-.tb-rail>button[aria-pressed=true]{background:#fff;color:var(--tb-accent)}
-.tb-rail hr{flex:none;width:28px;border:0;border-top:1px solid var(--tb-glass-line);margin:3px 0}
-.tb-colours{display:flex;flex-direction:column;gap:2px}
-.tb-colours button{display:grid;place-items:center;width:40px;height:25px;border:0;border-radius:8px;background:transparent}
-.tb-colours i{display:block;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #0004}
-.tb-colours button[aria-checked=true] i{outline:2px solid #fde047;outline-offset:2px}
-
-/* Floating panel */
-.tb-tray{position:absolute;right:8px;top:8px;bottom:8px;width:var(--tray);display:flex;flex-direction:column;gap:6px;padding:9px;background:var(--tb-glass);border:1px solid var(--tb-glass-line);border-radius:14px;box-shadow:0 8px 24px #0005;color:var(--tb-text);overflow-y:auto;scrollbar-width:thin;z-index:4}
-.tb-tray>*{flex:none}
-.tb-tray{overflow-y:hidden}
-.gm-tactical-board .tb-tray .tb-name{width:100%;height:30px;padding:0 8px;border:1px solid transparent;border-radius:8px;background:var(--tb-soft);color:#fff;font-size:12.5px;font-weight:650;text-overflow:ellipsis}
-.tb-tray .tb-name:focus{border-color:#ffffff55;background:#ffffff26}
-.tb-tray-top{display:flex;flex-direction:column;gap:6px}
-.tb-tray-tools{display:flex;gap:6px}
-.gm-tactical-board .tb-tray select{flex:1;min-width:0;height:30px;padding:0 6px;border:1px solid var(--tb-glass-line);border-radius:8px;background:#163a29;color:#fff;font-size:12px;font-weight:600}
-.tb-icon{display:inline-grid;place-items:center;width:32px;height:30px;flex:none;border:0;border-radius:8px;background:var(--tb-soft);color:#e5f1ea}
-.tb-icon:hover:not(:disabled){background:#ffffff2e}
-.tb-icon[aria-pressed=true]{background:#fff;color:var(--tb-accent)}
-.tb-team{display:flex;flex-direction:column;gap:5px}
-.tb-tray>.tb-team:first-of-type{flex:1 1 auto;min-height:96px}
-.tb-team h3{display:flex;align-items:center;gap:6px;margin:0;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-team h3 i{flex:none;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 2px #ffffff40}
-.gm-tactical-board .tb-load{display:flex;align-items:center;justify-content:center;gap:6px;height:28px;border:0;border-radius:8px;background:#fff;color:var(--tb-ink);font-size:12px;font-weight:700;white-space:nowrap}
-.gm-tactical-board .tb-load:hover:not(:disabled){background:#fdeef2}
-.tb-bench{display:flex;flex-direction:column;gap:3px;min-height:30px;flex:1 1 0;overflow-y:auto;scrollbar-width:thin}
-.tb-bench-player{display:flex;align-items:center;gap:6px;min-height:30px;padding:2px 6px 2px 3px;border:0;border-radius:8px;background:var(--tb-soft);color:#fff;font-size:12px;font-weight:600;text-align:left;cursor:grab;touch-action:none}
-.tb-bench-player:hover:not(:disabled){background:#ffffff2e}
-.tb-bench-player span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tb-bench-player small{font-size:10px;color:var(--tb-dim)}
-.tb-chip{display:flex;align-items:center;gap:6px;height:32px;padding:0 8px 0 3px;border:1px dashed #ffffff40;border-radius:9px;background:transparent;color:#e5f1ea;font-size:12px;font-weight:600;cursor:grab;touch-action:none;white-space:nowrap}
+/* Body: our team · pitch · opponent */
+.tb-body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(200px,236px) minmax(0,1fr) minmax(200px,236px);gap:8px}
+.tb-side{position:relative;min-height:0;display:flex;flex-direction:column;gap:8px;padding:10px;background:#fff;border:1px solid var(--tb-line);border-radius:12px;overflow:hidden}
+.tb-side>*{flex:none}
+.tb-side-head{display:flex;align-items:center;gap:9px;min-width:0}
+.tb-side-head>div{display:flex;flex-direction:column;min-width:0}
+.tb-side-head strong{font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-side-head small{font-size:11.5px;color:var(--tb-muted)}
+.tb-crest{flex:none;width:30px;height:30px;object-fit:contain}
+.tb-crest-none{border-radius:50%;background:var(--tb-soft);box-shadow:inset 0 0 0 1px var(--tb-line)}
+.gm-tactical-board .tb-load{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--tb-line);border-radius:9px;background:#fff;color:var(--tb-ink);font-size:12.5px;font-weight:700;white-space:nowrap}
+.gm-tactical-board .tb-load:hover:not(:disabled){border-color:var(--tb-accent);background:var(--tb-accent-soft)}
+.gm-tactical-board .tb-side-opp .tb-load:hover:not(:disabled){border-color:var(--tb-away);background:var(--tb-away-soft)}
+.gm-tactical-board .tb-clear{color:#9f1239;font-weight:600}
+.tb-search{display:flex;align-items:center;gap:6px;height:34px;padding:0 9px;border:1px solid var(--tb-line);border-radius:9px;background:var(--tb-soft);color:var(--tb-muted)}
+.tb-search input{flex:1;min-width:0;height:100%;border:0;background:transparent;color:var(--tb-ink);font-size:12.5px}
+.tb-search input:focus{outline:none}
+.tb-search:focus-within{border-color:#94a3b8;background:#fff}
+.tb-roster{flex:1 1 0!important;min-height:60px;margin:0;padding:0 2px 0 0;list-style:none;display:flex;flex-direction:column;gap:2px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.tb-roster li{display:flex;align-items:center;gap:4px;border-radius:9px}
+.tb-side-ours .tb-roster li[data-on]{background:var(--tb-accent-soft)}
+.tb-side-opp .tb-roster li[data-on]{background:var(--tb-away-soft)}
+.tb-row{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:36px;padding:2px 4px 2px 5px;border:0;border-radius:9px;background:transparent;text-align:left;font-size:12.5px;font-weight:600;touch-action:none;cursor:grab}
+li[data-on] .tb-row{cursor:pointer;touch-action:auto}
+.tb-row:hover:not(:disabled){background:#0f172a0d}
+.tb-row[aria-pressed=true]{box-shadow:inset 0 0 0 2px #f59e0b}
+.tb-row span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-row small{flex:none;display:flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;color:var(--tb-muted)}
+.tb-xi{font-style:normal;padding:0 4px;border-radius:4px;background:#e2e8f0;color:#334155;font-size:9.5px;font-weight:700}
+.tb-badge{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:2px solid var(--tb-c);background:#fff;color:var(--tb-c);font-size:11px;font-weight:700;box-sizing:border-box}
+.tb-badge[data-on]{background:var(--tb-c);color:#fff}
+.tb-row-act{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0;border:1px solid var(--tb-line);border-radius:8px;background:#fff;color:#334155}
+.tb-row-act:hover:not(:disabled){border-color:var(--tb-ink);color:var(--tb-ink)}
+li[data-on] .tb-row-act{color:#9f1239}
+.tb-side-foot{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--tb-line)}
+.tb-chip{display:flex;align-items:center;gap:7px;height:36px;padding:0 10px 0 5px;border:1px dashed #b8c2cf;border-radius:9px;background:transparent;font-size:12.5px;font-weight:600;cursor:grab;touch-action:none;white-space:nowrap}
 .tb-chip:hover:not(:disabled){background:var(--tb-soft)}
-.tb-chip[aria-pressed=true]{border-style:solid;border-color:#fde047}
-.tb-objects{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.tb-objects .tb-chip{justify-content:center;padding:0;height:32px}
-.tb-objects .tb-chip span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.tb-anim{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--tb-glass-line)}
-.tb-anim-head{display:flex;align-items:center;gap:6px}
-.tb-anim-head>span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tb-dim)}
-.tb-frames{display:flex;gap:3px;overflow-x:auto;scrollbar-width:none}
-.tb-frames button{flex:none;display:grid;place-items:center;width:26px;height:26px;border:0;border-radius:7px;background:var(--tb-soft);color:#e5f1ea;font-size:12px;font-weight:700}
-.tb-frames button[aria-pressed=true]{background:#fff;color:var(--tb-accent)}
-.tb-anim-row{display:flex;align-items:center;gap:4px}
-.gm-tactical-board .tb-anim-head select{flex:0 0 52px;width:52px;margin-left:auto;height:26px!important}
-.tb-anim-row .tb-icon{width:28px}
-.tb-play{display:inline-grid;place-items:center;flex:1;height:30px;border:0;border-radius:8px;background:var(--tb-accent);color:#fff}
-.tb-play:hover:not(:disabled){background:#b51a43}
-.tb-save{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.tb-save button{display:flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 4px;border:1px solid var(--tb-glass-line);border-radius:8px;background:transparent;color:#e5f1ea;font-size:11.5px;font-weight:600;white-space:nowrap}
-.tb-save button:hover:not(:disabled){background:var(--tb-soft)}
+.tb-chip[aria-pressed=true]{border-style:solid;border-color:var(--tb-accent);background:var(--tb-accent-soft)}
+.tb-opp-pick select{width:100%;height:36px;padding:0 8px;border:1.5px solid var(--tb-away);border-radius:9px;background:var(--tb-away-soft);color:var(--tb-ink);font-size:12.5px;font-weight:700;cursor:pointer}
+.tb-opp-note{margin:0;font-size:11px;line-height:1.4;color:var(--tb-muted)}
 
-/* Status (what the tool does, last message) lives in the panel so nothing covers the pitch. */
-.tb-status{display:flex;flex-direction:column;gap:4px;padding:7px 8px;border-radius:9px;background:#00000033;font-size:11.5px;line-height:1.4}
-.tb-mode{color:var(--tb-text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tb-feedback{margin:0;color:#fde68a;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media (min-width:761px) and (max-height:720px){.tb-status:has(.tb-feedback) .tb-mode{display:none}.tb-feedback{-webkit-line-clamp:2}}
-/* Empty state and the selection inspector */
-
-
-.tb-empty{position:absolute;top:50%;left:calc((100% - var(--tray) + var(--rail)) / 2);transform:translate(-50%,-50%);z-index:2;width:max-content;max-width:60%;padding:10px 16px;border-radius:10px;background:#0c2619e0;color:#e5f1ea;font-size:13px;text-align:center;pointer-events:none}
-.tb-inspector{position:absolute;left:calc((100% - var(--tray) + var(--rail)) / 2);bottom:12px;transform:translateX(-50%);z-index:5;max-width:calc(100% - var(--tray) - var(--rail) - 40px);display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 10px;background:#fff;border:1px solid var(--tb-line);border-radius:12px;box-shadow:0 8px 24px #0004;font-size:12px}
+/* The pitch */
+.tb-stage{position:relative;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px;background:#fff;border:1px solid var(--tb-line);border-radius:12px;overflow:hidden}
+.tb-stage>svg{display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;font-family:inherit}
+.tb-stage:not([data-tool=select])>svg{cursor:crosshair}
+.tb-stage[data-tool=eraser]>svg [data-board-item]{cursor:not-allowed}
+.tb-stage [data-board-item]{cursor:grab}
+.tb-stage [data-board-item]:focus-visible{outline:none;filter:drop-shadow(0 0 3px #f59e0b)}
+.tb-stage .tb-label,.tb-stage .tb-note{paint-order:stroke fill;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.tb-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:max-content;max-width:min(80%,420px);padding:10px 16px;border:1px solid var(--tb-line);border-radius:10px;background:#ffffffeb;color:var(--tb-ink);font-size:13px;text-align:center;pointer-events:none;box-shadow:0 6px 18px #0f172a14}
+.tb-inspector{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;max-width:calc(100% - 24px);display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:7px 10px;background:#fff;border:1px solid var(--tb-line);border-radius:12px;box-shadow:0 8px 24px #0f172a29;font-size:12px}
 .tb-inspector strong{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb-inspector input{height:30px;padding:0 8px;border:1px solid var(--tb-line);border-radius:7px;min-width:60px;max-width:170px}
 .tb-inspector input[type=number]{width:56px;min-width:0}
 .tb-inspector label{display:flex;align-items:center;gap:5px;color:var(--tb-muted);font-weight:600}
 .tb-inspector button{display:inline-flex;align-items:center;justify-content:center;height:30px;min-width:30px;padding:0 10px;border:1px solid var(--tb-line);border-radius:7px;background:#fff}
-.tb-ghost{position:fixed;z-index:1000;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 6px 10px #0005)}
+.tb-ghost{position:fixed;z-index:1000;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 6px 10px #0004)}
 
-/* Wide screens: a roomier panel. */
-@media(min-width:1500px){.tb-stage{--tray:220px}}
-/* Phones: tools on top, pitch (portrait) in the middle, panel underneath; the page scrolls. */
-@media(max-width:760px){
- .gm-tactical-board{height:auto!important;min-height:0}
- .tb-stage{display:flex;flex-direction:column;gap:8px;overflow:visible;background:none;border-radius:0}
- .tb-stage>svg{position:static;width:100%;height:auto;border-radius:12px;background:#163a29;order:2}
- .tb-rail{position:static;transform:none;order:1;width:100%;max-height:none;flex-direction:row;flex-wrap:wrap;justify-content:center;padding:4px}
- .tb-rail hr{width:auto;height:24px;border-top:0;border-left:1px solid var(--tb-glass-line);margin:0 4px}
- .tb-colours{flex-direction:row}
- .tb-tray{position:static;order:3;width:100%;overflow:visible}
- .tb-bench{flex:none;max-height:200px}
- .tb-tray>.tb-team:first-of-type{flex:none}
- .tb-empty{position:static;transform:none;order:0;max-width:none}
- .tb-inspector{position:fixed;left:50%;bottom:76px;max-width:calc(100% - 24px)}
+/* Bottom bar: pitch view, names / numbers, what the tool does, the moves */
+.tb-bottom{position:relative;flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:6px 10px;background:#fff;border:1px solid var(--tb-line);border-radius:12px}
+.tb-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap;cursor:pointer}
+.tb-check input{width:16px;height:16px;margin:0;accent-color:var(--tb-accent)}
+.tb-bottom-gap{display:none}
+.tb-status{order:1;flex:1 1 200px;min-width:0;margin:0;font-size:12px;color:var(--tb-muted);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-timeline{order:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tb-play{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:var(--tb-accent);color:#fff}
+.tb-play:hover:not(:disabled){background:#971334}
+.tb-timeline-label{font-size:12px;font-weight:700}
+.tb-frames{display:flex;gap:4px;max-width:260px;overflow-x:auto;scrollbar-width:none}
+.tb-frames button{flex:none;display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border:1px solid var(--tb-line);border-radius:8px;background:#fff;font-size:12.5px;font-weight:600}
+.tb-frames button[aria-pressed=true]{border:2px solid var(--tb-accent);background:var(--tb-accent-soft);color:#971334;font-weight:700}
+.tb-icon{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--tb-line);border-radius:8px;background:#fff;color:#475569}
+.tb-icon[aria-pressed=true]{background:var(--tb-ink);border-color:var(--tb-ink);color:#fff}
+.tb-add-frame{flex:none;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;border:1px dashed #94a3b8;border-radius:8px;background:transparent;color:#475569;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tb-add-frame:hover:not(:disabled){border-color:var(--tb-accent);color:var(--tb-accent)}
+
+/* Narrower desktops: icons only in the toolbar, slimmer team panels. */
+@media(max-width:1380px){
+ .tb-toolbar .tb-tool-label{display:none}
+ .tb-tool{min-width:36px;height:38px}
+ .tb-style-label{display:none}
 }
-@media(pointer:coarse){.tb-rail>button{height:40px}.tb-icon,.tb-load,.tb-play,.tb-save button,.gm-tactical-board .tb-tray select{height:38px}}
-@media(prefers-reduced-motion:reduce){.tb-rail>button{transition:none}}
+@media(min-width:761px) and (max-width:1100px){
+ .tb-body{grid-template-columns:minmax(180px,200px) minmax(0,1fr) minmax(180px,200px)}
+ .tb-select>span:not(.tb-sr){display:none}
+}
+/* Tablets held upright: the pitch across the top at its full size, our team and the opponent side by side under it
+   (their lists scroll in the space left on the screen). */
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){
+ .tb-body{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .tb-stage{grid-column:1/-1;grid-row:1}
+ .tb-stage>svg{height:auto}
+ .tb-side{grid-row:2;min-height:220px}
+}
+/* The practice page shell sets a fixed height; v7 sizes itself on desktop and grows with its content on phones. */
+@media(min-width:761px){.gm-product-shell .gm-tactical-board.tb-v7{min-height:520px!important}}
+
+/* Phones: the toolbar slides sideways, the (portrait) pitch comes first, the moves under it, then the two teams. */
+@media(max-width:760px){
+ .gm-tactical-board,.gm-product-shell .gm-tactical-board.tb-v7{height:auto!important;min-height:0!important}
+ .tb-toolbar{flex-wrap:nowrap;padding:4px 6px}
+ .tb-toolbar .tb-tool-label{display:none}
+ .tb-tool{min-width:40px;height:40px}
+ .tb-style-label,.tb-select>span:not(.tb-sr){display:none}
+ .tb-body{display:contents}
+ .tb-libbar{order:0}.tb-toolbar{order:1}
+ .tb-stage{order:2;padding:4px}
+ .tb-bottom{order:3}
+ .tb-stage>svg{height:auto}
+ .tb-side-ours{order:4}
+ .tb-side-opp{order:5}
+ .tb-roster{flex:none!important;max-height:280px}
+ .tb-empty{position:static;transform:none;max-width:none;margin:0 0 6px;order:-1}
+ .tb-stage:has(.tb-empty){flex-direction:column}
+ .tb-inspector{position:fixed;left:50%;bottom:76px;max-width:calc(100% - 24px)}
+ .tb-status{order:3;flex-basis:100%;text-align:left;white-space:normal}
+ .tb-timeline{flex-basis:100%}
+}
+@media(pointer:coarse){.tb-row-act,.tb-icon,.tb-frames button{width:36px;min-width:36px;height:36px}.tb-row{min-height:40px}}
 
 .tactic-view-tabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;border-bottom:1px solid #d5deea;padding-bottom:6px;flex-wrap:wrap}.tactic-view-tabs button{padding:8px 14px;border:0;border-radius:7px;font:inherit;font-size:13px;font-weight:600;background:transparent;color:#53667c}.tactic-view-tabs button[aria-current=page]{background:#971334;color:white}
-
-/* ---- Tactical Board v5 (19 Oct, Film chose design A): one toolbar across the top (tools, colours, undo, pitch view,
-   frames, play, save, full screen), the pitch fills the space below, one slim panel on the right. ---- */
-.tb-stage{--tray:210px;display:grid;grid-template-columns:minmax(0,1fr) var(--tray);grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px;background:#0f2a1c}
-.tb-stage>svg{position:static!important;grid-column:1;grid-row:2;width:100%!important;height:100%!important;min-height:0;background:#2a7349;border-radius:10px}
-.tb-rail{position:static!important;transform:none!important;grid-column:1/-1;grid-row:1;width:auto!important;max-height:none!important;flex-direction:row!important;align-items:center;flex-wrap:nowrap;gap:3px!important;padding:5px 8px!important;border-radius:11px!important;overflow-x:auto;overflow-y:hidden;box-shadow:none!important;background:#173826!important}
-.tb-rail>button{width:auto!important;min-width:34px;height:32px!important;padding:0 8px!important;display:inline-flex!important;align-items:center;gap:5px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.tb-tool-label{display:none}
-@media(min-width:1180px){.tb-tool-label{display:inline}}
-.tb-rail hr{flex:none;width:1px!important;height:22px;border:0!important;border-left:1px solid var(--tb-glass-line)!important;margin:0 4px!important}
-.tb-rail .tb-colours{flex-direction:row;gap:2px}
-.tb-rail .tb-colours button{width:26px;height:30px}
-.tb-rail-gap{flex:1 1 auto;min-width:6px}
-.tb-top-view{display:flex;align-items:center;gap:4px;flex:none}
-.gm-tactical-board .tb-top-view select{height:30px;padding:0 6px;border:1px solid var(--tb-glass-line);border-radius:8px;background:#0f2a1c;color:#fff;font-size:12px;font-weight:600}
-.tb-top-anim{flex:none;flex-direction:row!important;align-items:center;gap:6px!important;padding:0 0 0 8px!important;margin-left:4px;border-top:0!important;border-left:1px solid var(--tb-glass-line)}
-.tb-top-anim .tb-anim-head,.tb-top-anim .tb-anim-row{display:flex;align-items:center;gap:4px}
-.gm-tactical-board .tb-top-anim .tb-anim-head select{flex:none;width:54px;margin:0;height:30px!important;border:1px solid var(--tb-glass-line);border-radius:8px;background:#0f2a1c;color:#fff;font-size:12px}
-.tb-top-anim .tb-play{flex:none;width:auto;min-width:44px;padding:0 10px;height:30px}
-.tb-top-anim .tb-frames{max-width:200px}
-.tb-tray{position:static!important;grid-column:2;grid-row:2;width:auto!important;min-height:0;top:auto;right:auto;bottom:auto;box-shadow:none!important;background:#173826!important;border-radius:11px!important}
-.tb-status[data-quiet]{display:none}
-.tb-objects .tb-chip{height:38px!important}
-.tb-empty{left:calc((100% - var(--tray)) / 2)!important;top:calc(50% + 20px)!important}
-.tb-inspector{left:calc((100% - var(--tray)) / 2)!important;max-width:calc(100% - var(--tray) - 40px)!important}
-@media(min-width:1500px){.tb-stage{--tray:230px}}
-@media(max-width:760px){
- .tb-stage{display:flex!important;flex-direction:column;padding:0;background:none}
- .tb-rail{flex-wrap:wrap!important;justify-content:center;overflow:visible}
- .tb-rail-gap{flex-basis:100%;height:0}
- .tb-top-anim{border-left:0;padding:0!important;margin:0}
- .tb-stage>svg{height:auto!important}
- .tb-empty,.tb-inspector{left:50%!important}
-}
-.gm-tactical-board .tb-rail{color:#e5f1ea}
-.gm-tactical-board .tb-rail .tb-icon{color:#e5f1ea}
-.gm-tactical-board .tb-rail .tb-icon[aria-pressed=true]{color:var(--tb-accent)}
-.gm-tactical-board .tb-rail .tb-anim-head>span{color:#b9d3c4}
-
-/* ---- v5.1 (19 Oct, Film: too much empty grass): the pitch is as tall as the board allows and sits in the middle;
-   our team (load XI + substitutes) fills the space on the left, pieces and the opponent on the right. ---- */
-@media(min-width:761px){
- .tb-stage{grid-template-columns:minmax(190px,1fr) var(--pw,minmax(0,2fr)) minmax(190px,1fr)!important;background:#0f2a1c}
- .tb-stage>svg{grid-column:2!important;grid-row:2;background:transparent!important}
- .tb-stage>.tb-tray-ours{grid-column:1!important;grid-row:2}
- .tb-stage>.tb-tray:not(.tb-tray-ours){grid-column:3!important;grid-row:2}
- .tb-stage>.tb-tray{width:auto!important;max-width:320px;justify-self:stretch}
- .tb-stage>.tb-tray-ours{justify-self:end;width:100%!important}
- .tb-tray-ours>.tb-team{flex:1 1 auto!important;min-height:0}
- .tb-tray-ours .tb-bench{flex:1 1 0}
- .tb-empty,.tb-inspector{left:50%!important}
- .tb-inspector{max-width:var(--pw,60%)!important}
-}
-/* Opponent's latest XI, draggable one by one (26 Oct). */
-.tb-tray>.tb-team:last-child{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-.tb-bench-opp{flex:1 1 0;min-height:60px}
-.tb-opp-note{margin:2px 0 0;font-size:10.5px;color:var(--tb-dim,#cbd5e1);line-height:1.35}
-
-/* ---- Tactical Board v6 (27 Oct, Film chose design A): vertical tool rail (left) · pitch · tabbed team panel (right);
-   the moves (frames) sit in a white strip under the pitch. Overrides the v5 rules above. ---- */
-.gm-tactical-board .tb-stage{display:grid!important;grid-template-columns:68px minmax(0,1fr) minmax(260px,300px)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:10px!important;padding:0!important;background:transparent!important;border-radius:0;overflow:visible}
-.gm-tactical-board .tb-stage>svg{grid-column:2!important;grid-row:1!important;width:100%!important;height:100%!important;background:transparent!important;border-radius:12px}
-.gm-tactical-board .tb-rail{grid-column:1!important;grid-row:1/3!important;flex-direction:column!important;align-items:center;gap:3px!important;padding:8px 0!important;width:auto!important;border-radius:14px!important;background:#0f2a1c!important;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
-.gm-tactical-board .tb-rail>button{flex:none;width:56px!important;min-width:0;height:48px!important;padding:0!important;display:flex!important;flex-direction:column;justify-content:center;gap:2px;border-radius:10px;font-size:10.5px;font-weight:600;color:#e5f1ea}
-.gm-tactical-board .tb-rail>button[aria-pressed=true]{background:#fff;color:#0f2a1c}
-.gm-tactical-board .tb-rail .tb-tool-label{display:block;line-height:1.1;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gm-tactical-board .tb-rail hr{width:36px!important;height:0;border:0!important;border-top:1px solid #2c4a39!important;margin:4px 0!important}
-.gm-tactical-board .tb-rail .tb-colours{display:grid;grid-template-columns:repeat(2,26px);gap:4px}
-.gm-tactical-board .tb-rail .tb-colours button{width:26px;height:26px}
-.gm-tactical-board .tb-edit{display:flex;flex-direction:column;align-items:center;gap:2px}
-.gm-tactical-board .tb-edit button{display:grid;place-items:center;width:44px;height:32px;border:0;border-radius:8px;background:transparent;color:#b9d3c4}
-.gm-tactical-board .tb-edit button:hover:not(:disabled){background:#ffffff1a;color:#fff}
-.gm-tactical-board .tb-rail-gap{flex:1 1 auto;min-height:6px}
-.gm-tactical-board .tb-rail>.tb-rail-full{height:36px!important;background:#173826}
-.gm-tactical-board .tb-rail>.tb-rail-view[aria-pressed=true]{background:#fde047;color:#0f2a1c}
-
-.tb-timeline{grid-column:2;grid-row:2;display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;box-sizing:border-box;border-radius:12px;background:#fff;border:1px solid var(--tb-line);color:var(--tb-ink)}
-.tb-timeline .tb-play{flex:none;width:38px;height:38px;border-radius:50%;background:#B5122F}
-.tb-timeline .tb-play:hover:not(:disabled){background:#971334}
-.tb-timeline-label{flex:none;font-size:12.5px;font-weight:700}
-.tb-timeline .tb-frames{display:flex;gap:6px;max-width:none;overflow-x:auto;scrollbar-width:none}
-.gm-tactical-board .tb-timeline .tb-frames button{width:auto;height:32px;padding:0 12px;border:1px solid #cfd8e3;border-radius:8px;background:#fff;color:var(--tb-ink);font-size:12.5px;font-weight:600;white-space:nowrap}
-.gm-tactical-board .tb-timeline .tb-frames button[aria-pressed=true]{border:2px solid #B5122F;background:#fdeef2;color:#971334;font-weight:700}
-.tb-add-frame{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border:1px dashed #94a3b8;border-radius:8px;background:transparent;color:#475569;font-size:12.5px;font-weight:600;white-space:nowrap}
-.tb-add-frame:hover:not(:disabled){border-color:#B5122F;color:#B5122F}
-.gm-tactical-board .tb-timeline .tb-icon{width:32px;height:32px;background:#fff;border:1px solid #cfd8e3;color:#475569}
-.gm-tactical-board .tb-timeline .tb-icon[aria-pressed=true]{background:#16233a;border-color:#16233a;color:#fff}
-.tb-timeline-hint{flex:1 1 auto;min-width:0;font-size:11.5px;color:#64748b;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb-speed{flex:none;display:flex;align-items:center;gap:6px;font-size:12px;color:#475569}
-.gm-tactical-board .tb-speed select{height:32px;padding:0 6px;border:1px solid #cfd8e3;border-radius:7px;background:#fff;color:var(--tb-ink);font-size:12px;font-weight:600}
-
-.tb-panel{grid-column:3;grid-row:1/3;min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px;box-sizing:border-box;border-radius:14px;background:#fff;border:1px solid var(--tb-line);color:var(--tb-ink);overflow:hidden}
-.tb-tabs{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:10px;background:#eef2f5}
-.gm-tactical-board .tb-tabs button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:34px;border:0;border-radius:8px;background:transparent;color:#475569;font-size:12.5px;font-weight:600}
-.gm-tactical-board .tb-tabs button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gm-tactical-board .tb-tabs button[aria-selected=true]{background:#fff;color:var(--tb-ink);font-weight:700;box-shadow:0 1px 2px #0f172a1f}
-.tb-tabs i{flex:none;width:9px;height:9px;border-radius:50%}
-.tb-panel .tb-team{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:7px}
-.tb-panel .tb-team[hidden]{display:none}
-.tb-panel h4{display:flex;align-items:baseline;justify-content:space-between;gap:6px;margin:2px 0 0;font-size:12.5px;font-weight:700}
-.tb-panel h4 small{font-size:10.5px;font-weight:500;color:#64748b;white-space:nowrap}
-.gm-tactical-board .tb-panel .tb-load{flex:none;height:34px;border:1px solid #cfd8e3;background:#fff;color:var(--tb-ink)}
-.gm-tactical-board .tb-panel .tb-load:hover:not(:disabled){border-color:#B5122F;background:#fdeef2}
-.tb-onpitch{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-.gm-tactical-board .tb-onpitch button{display:flex;align-items:center;gap:6px;min-width:0;height:30px;padding:0 7px;border:1px solid #e2e8f0;border-radius:8px;background:#fff;color:var(--tb-ink);font-size:12px;font-weight:600;text-align:left}
-.gm-tactical-board .tb-onpitch button[aria-pressed=true]{border-color:#B5122F;background:#fdeef2}
-.tb-onpitch b{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;color:#fff;font-size:10px}
-.tb-onpitch span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tb-panel .tb-bench{flex:1 1 0;min-height:40px;display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-start;gap:5px;overflow-y:auto}
-.gm-tactical-board .tb-panel .tb-bench-player{flex:none;max-width:100%;min-height:28px;padding:0 9px 0 3px;border:1px dashed #94a3b8;border-radius:999px;background:#f8fafc;color:var(--tb-ink);font-size:11.5px}
-.gm-tactical-board .tb-panel .tb-bench-player:hover:not(:disabled){border-color:#B5122F;background:#fdeef2}
-.tb-panel .tb-bench-player small{color:#64748b}
-.tb-panel .tb-opp-note{color:#64748b;font-size:11px}
-.tb-panel .tb-objects{flex:none;padding-top:8px;border-top:1px solid #e2e8f0}
-.gm-tactical-board .tb-panel .tb-chip{border-color:#cbd5e1;color:var(--tb-ink);height:36px!important}
-.gm-tactical-board .tb-panel .tb-chip:hover:not(:disabled){background:#f1f5f9}
-.gm-tactical-board .tb-panel .tb-chip[aria-pressed=true]{border-color:#B5122F;border-style:solid}
-.tb-panel .tb-status{flex:none;background:#fff7e0;color:#78350f}
-.tb-panel .tb-feedback{color:#92400e}
-.tb-panel .tb-name{display:none}
-.gm-tactical-board .tb-empty,.gm-tactical-board .tb-inspector{left:calc(68px + 10px + (100% - 68px - 300px - 20px) / 2)!important}
-.gm-tactical-board .tb-empty{top:calc(50% - 30px)!important}
-.gm-tactical-board .tb-inspector{bottom:74px;max-width:60%!important}
-.gm-tactical-board:fullscreen{background:#eef2f5}
-@media(max-width:1100px){.gm-tactical-board .tb-stage{grid-template-columns:64px minmax(0,1fr) 240px!important}.tb-timeline-hint{display:none}.gm-tactical-board .tb-empty,.gm-tactical-board .tb-inspector{left:50%!important}}
-@media(max-width:760px){
- .gm-tactical-board .tb-stage{display:flex!important;flex-direction:column}
- .gm-tactical-board .tb-rail{order:1;flex-direction:row!important;flex-wrap:wrap;justify-content:center;padding:6px!important}
- .gm-tactical-board .tb-rail hr{width:0!important;height:28px;border-top:0!important;border-left:1px solid #2c4a39!important;margin:0 4px!important}
- .gm-tactical-board .tb-edit{flex-direction:row}
- .gm-tactical-board .tb-rail-gap{display:none}
- .gm-tactical-board .tb-stage>svg{order:2;height:auto!important}
- .tb-timeline{order:3;flex-wrap:wrap}
- .tb-panel{order:4;overflow:visible}
- .tb-panel .tb-bench{flex:none;max-height:220px}
- .gm-tactical-board .tb-empty,.gm-tactical-board .tb-inspector{left:50%!important}
-}
-/* v6 rail: compact edit buttons in pairs; short screens drop the tool labels so every control fits. */
-.gm-tactical-board .tb-edit{display:grid!important;grid-template-columns:repeat(2,28px);gap:4px;justify-content:center}
-.gm-tactical-board .tb-edit button{width:28px!important;height:28px!important;padding:0!important;border-radius:7px}
-.gm-tactical-board .tb-rail-end button{display:grid;place-items:center;border:0;background:#173826;color:#e5f1ea}
-.gm-tactical-board .tb-rail-end .tb-rail-view[aria-pressed=true]{background:#fde047;color:#0f2a1c}
-.gm-tactical-board .tb-rail-end .tb-tool-label{display:none!important}
-.gm-tactical-board .tb-rail>button{height:44px!important}
-@media(min-width:761px) and (max-height:820px){
- .gm-tactical-board .tb-rail>button{height:34px!important;width:44px!important}
- .gm-tactical-board .tb-rail .tb-tool-label{display:none!important}
- .gm-tactical-board .tb-rail .tb-colours{grid-template-columns:repeat(2,22px);gap:3px}
- .gm-tactical-board .tb-rail .tb-colours button{width:22px;height:22px}
- .gm-tactical-board .tb-rail hr{margin:2px 0!important}
-}
-@media(max-width:760px){.gm-tactical-board .tb-edit{display:flex!important}}
-/* v6 fix (27 Oct, Film: "can't scroll to the substitutes"): on short screens the bench was squeezed under the pieces
-   bar. Now the whole tab (load button, on the pitch, bench) scrolls as one list. */
-.tb-panel .tb-team{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
-.tb-panel .tb-bench,.tb-panel .tb-bench-opp{flex:none!important;min-height:0!important;max-height:none!important;overflow:visible!important}
-/* Opponent tab: pick any club; clear them off the pitch (27 Oct). */
-.tb-opp-pick{flex:none;display:flex;flex-direction:column;gap:4px;font-size:11px;font-weight:600;color:#64748b}
-.gm-tactical-board .tb-opp-pick select{height:34px;padding:0 8px;border:1px solid #cfd8e3;border-radius:8px;background:#f8fafc;color:var(--tb-ink);font-size:12.5px;font-weight:600}
-.gm-tactical-board .tb-panel .tb-clear{color:#9f1239}
-.gm-tactical-board .tb-panel .tb-clear:hover:not(:disabled){border-color:#9f1239}
-/* Make the team picker obvious (27 Oct, Film looked for it). */
-.tb-opp-pick{font-size:12px;color:var(--tb-ink)}
-.gm-tactical-board .tb-opp-pick select{height:38px;border:2px solid #1d4ed8;background:#eff6ff;font-size:13px;font-weight:700;cursor:pointer}

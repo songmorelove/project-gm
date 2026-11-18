@@ -28,9 +28,11 @@ test("anonymous HTML requests fail closed without rendering Squad data", async (
   );
   const html = await response.text();
   assert.match(html, /<title>Project GM · ข้อมูลฟุตบอลพร้อมวิเคราะห์<\/title>/);
-  // A shared link previews in Thai, with a picture, and says it is a demo (12 Nov 2026).
+  // A shared link previews in Thai, with a picture, and says who made it and that it is not official
+  // (12 Nov 2026; the word "demo" was dropped for the free public launch, 18 Nov 2026).
   assert.match(html, /<meta property="og:image" content="[^"]*\/og-project-gm\.jpg"/);
-  assert.match(html, /เว็บเดโมโดย WingZab/);
+  assert.match(html, /โดย WingZab ไม่ใช่เว็บไซต์ทางการ/);
+  assert.doesNotMatch(html, /เดโม/);
   // Stable access boundary, independent of the approved marketing copy.
   assert.match(html, /id="project-gm-access-denied"/);
   assert.match(html, /href="\/login"/);

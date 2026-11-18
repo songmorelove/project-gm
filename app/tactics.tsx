@@ -411,7 +411,7 @@ export function TacticsView({ squad, fixturePersistence }: { squad: readonly Squ
       <button aria-current={editorView==='tactics'?'page':undefined} onClick={()=>setEditorView('tactics')}>Line Up</button>
       <button aria-current={editorView==='board'?'page':undefined} onClick={()=>{setBoardOpened(true);setEditorView('board');}}>Tactical Board</button>
     </nav>
-    {isHydrated&&boardOpened&&<TacticalBoard squad={squad} places={activePlacements} formation={activeFormation} name={tacticName} source={selectedTactic?{id:selectedTactic.id,name:tacticName,revision:lineUpDirty?null:selectedTactic.revision}:null} canLoadXI={libraryLoaded&&!busy} visible={editorView==='board'}/>}
+    {isHydrated&&boardOpened&&<TacticalBoard teamName={workspace?.clubName??null} squad={squad} places={activePlacements} formation={activeFormation} name={tacticName} source={selectedTactic?{id:selectedTactic.id,name:tacticName,revision:lineUpDirty?null:selectedTactic.revision}:null} canLoadXI={libraryLoaded&&!busy} visible={editorView==='board'}/>}
     {editorView==='tactics'&&<TacticSelectionBoard
       squad={squad} name={tacticName} phase={activePhase} formation={activeFormation} places={activePlacements}
       xi={xiPlayerIds} bench={benchPlayerIds} selected={selectedPlayerId} disabled={!canWrite||busy||!isHydrated}
