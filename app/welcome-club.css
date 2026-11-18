@@ -1,0 +1,21 @@
+/* "Which club do you support?" on Home, first visit only (welcome-club.tsx; launch 1 Dec 2026) */
+.wc{background:#fff;border:1px solid var(--gm-line,#d4dee9);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:12px;margin:0 0 14px}
+.wc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.wc-head h2{margin:0;font-size:17px;color:var(--gm-text,#172840)}
+.wc-head p{margin:3px 0 0;font-size:13px;color:var(--gm-muted,#51637a);max-width:62ch}
+.wc-skip{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border:1px solid var(--gm-line,#d4dee9);border-radius:8px;background:#fff;color:var(--gm-muted,#51637a);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.wc-skip:hover{color:var(--gm-text,#172840)}
+.wc-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wc-search{flex:1 1 220px;display:flex;align-items:center;gap:8px;height:38px;padding:0 10px;border:1px solid var(--gm-line,#d4dee9);border-radius:8px;color:var(--gm-muted,#51637a)}
+.wc-search input{flex:1;min-width:0;border:0;outline:0;font:inherit;font-size:14px;background:transparent;color:var(--gm-text,#172840)}
+.wc-search:focus-within{border-color:var(--gm-accent,#971c3d)}
+.wc-leagues{display:flex;gap:6px;flex-wrap:wrap}
+.wc-leagues button{min-height:34px;padding:0 12px;border:1px solid var(--gm-line,#d4dee9);border-radius:999px;background:#fff;font:inherit;font-size:13px;cursor:pointer;color:var(--gm-text,#172840)}
+.wc-leagues button[aria-pressed=true]{background:var(--gm-text,#172840);border-color:var(--gm-text,#172840);color:#fff;font-weight:700}
+.wc-clubs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;max-height:320px;overflow:auto}
+.wc-clubs button{width:100%;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 10px;border:1px solid var(--gm-line,#d4dee9);border-radius:10px;background:#fff;font:inherit;font-size:13.5px;text-align:left;cursor:pointer;color:var(--gm-text,#172840)}
+.wc-clubs button:hover,.wc-clubs button:focus-visible{border-color:var(--gm-accent,#971c3d);outline:none}
+.wc-clubs img{width:28px;height:28px;object-fit:contain;flex:none}
+.wc-crest{width:28px;height:28px;border-radius:14px;background:#eef2f7;display:grid;place-items:center;font-size:11px;font-weight:700;flex:none}
+.wc-empty{color:var(--gm-muted,#51637a);font-size:13px;padding:6px 2px}
+@media(max-width:760px){.wc{padding:12px}.wc-head{flex-direction:column}.wc-skip{align-self:flex-end;margin-top:-4px}.wc-clubs{grid-template-columns:repeat(2,minmax(0,1fr));max-height:300px}}

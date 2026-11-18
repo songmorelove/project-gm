@@ -2,9 +2,11 @@
 /**
  * About (26 Oct, owner: "staff opening the site on their own can't tell who made it"): who built Project GM, what it
  * is for, where the data comes from and how to get in touch. Name and contact details as given by the owner.
+ * 18 Nov 2026 (owner, free public launch on 1 Dec): no longer a demo for one club; written for fans and analysts, and
+ * the phone number is off the page (LINE and "Report a problem / suggestion" stay).
  */
 import {useState} from 'react';
-import {ArrowUpRight,CalendarDays,Check,Copy,FileSearch,ListOrdered,MessageCircle,Phone,Shirt,Trophy,UserSearch} from 'lucide-react';
+import {ArrowUpRight,CalendarDays,Check,Copy,FileSearch,ListOrdered,MessageCircle,School,Shirt,Star,Trophy,UserSearch} from 'lucide-react';
 import {clubNames,seasonData,seasonLoadState} from '@/application/football-store';
 import {usePublicFootballContext} from './public-football-context';
 import {displayLocale,useI18n} from './i18n';
@@ -14,8 +16,6 @@ const MAKER='WingZab';
 // The site names its maker as the brand only (owner, 11 Nov 2026: "เว็บเดโมโดย WingZab ใช้ชื่อนี้ทุกที่ในเว็บ"; until then
 // the real name stood beside it, 4 Nov 2026).
 const LINE_ID='poohmeee';
-const PHONE='094-141-6482';
-const PHONE_LINK='tel:+66941416482';
 const LINE_LINK=`https://line.me/ti/p/~${LINE_ID}`;
 
 function CopyButton({value,label}:{value:string;label:string}){
@@ -38,11 +38,13 @@ export function AboutPage(){
  const built=data.generatedAt?new Date(data.generatedAt):null;
  const updated=built&&!Number.isNaN(built.getTime())?new Intl.DateTimeFormat(displayLocale(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(built):null;
  const features=[
+  {icon:Trophy,label:'League & Stats',note:'Table, leaders and team stats',to:'/#competitions'},
+  {icon:ListOrdered,label:'Match results',note:'Post-match reports with highlights',to:'/#fixtures'},
+  {icon:UserSearch,label:'Players & transfers',note:'Every player and every move',to:'/#players'},
+  {icon:School,label:'Schools 7-a-side',note:'The Channel 7 schools competition, round by round',to:'/champ7'},
+  {icon:Star,label:'Dream team',note:'Pick your XI from this season’s players and share it',to:'/dream-team'},
   {icon:FileSearch,label:'Opposition Report',note:'How the next opponent plays',to:'/#opposition'},
   {icon:Shirt,label:'Line Up & Tactical Board',note:'Plan the starting XI and the shape',to:'/tactics'},
-  {icon:ListOrdered,label:'Match results',note:'Post-match reports with highlights',to:'/#fixtures'},
-  {icon:Trophy,label:'League & Stats',note:'Table, leaders and team stats',to:'/#competitions'},
-  {icon:UserSearch,label:'Players & transfers',note:'Every player and every move',to:'/#players'},
   {icon:CalendarDays,label:'Match calendar',note:'League and cup in one calendar',to:'/#calendar'},
  ];
  const counts=[
@@ -56,7 +58,7 @@ export function AboutPage(){
    <div className="ab-hero-text">
     <p className="ab-eyebrow">{t('About this site')}</p>
     <h1>Project GM</h1>
-    <p className="ab-lead">{t('A football-department workspace built on official Thai League data — made as a working demo for Police Tero FC.')}</p>
+    <p className="ab-lead">{t('Thai football data from the official Thai League records, free for everyone: fans, coaches and analysts.')}</p>
    </div>
    <div className="ab-maker" aria-label={t('Made by {name}',{name:MAKER})}>
     <span className="ab-avatar" aria-hidden>WZ</span>
@@ -69,29 +71,23 @@ export function AboutPage(){
     <h2 id="ab-who">{t('Who made it')}</h2>
     <div className="ab-person"><span className="ab-avatar ab-avatar-lg" aria-hidden>WZ</span><div><strong>{MAKER}</strong><small>{t('Data engineer · football data')}</small></div></div>
     <p>{t('I work with data and want to bring that work into professional football. I developed this site from collecting the data and analysing it to designing the pages, to show what a football department can do with the data that already exists.')}</p>
-    <p className="ab-note">{t('An independent demo: not an official site of the club or of Thai League.')}</p>
+    <p className="ab-note">{t('An independent site: not an official site of Thai League or of any club.')}</p>
    </section>
 
    <section className="ab-card ab-why" aria-labelledby="ab-why">
     <h2 id="ab-why">{t('What it is for')}</h2>
-    <p>{t('To give coaches and staff the numbers before and after every match, in one place:')}</p>
+    <p>{t('The numbers before and after every match, in one place:')}</p>
     <ul className="ab-features">{features.map(f=>{const Icon=f.icon;return <li key={f.label}><a href={href(f.to)} title={t(f.note)}><Icon size={16} aria-hidden/><span><b>{t(f.label)}</b><small>{t(f.note)}</small></span><ArrowUpRight size={14} aria-hidden className="ab-go"/></a></li>})}</ul>
    </section>
 
    <section className="ab-card ab-contact" aria-labelledby="ab-contact">
     <h2 id="ab-contact">{t('Contact')}</h2>
-    <p>{t('Questions, feedback, or a full walkthrough of the demo — get in touch any time.')}</p>
+    <p>{t('Questions, feedback or a correction: add me on LINE, or press “Report a problem / suggestion” on any page.')}</p>
     <div className="ab-channel">
      <span className="ab-ch-icon ab-line" aria-hidden><MessageCircle size={18}/></span>
      <span className="ab-ch-text"><small>LINE ID</small><strong>{LINE_ID}</strong></span>
      <a className="ab-act" href={LINE_LINK} target="_blank" rel="noopener noreferrer">{t('Add on LINE')}</a>
      <CopyButton value={LINE_ID} label="LINE ID"/>
-    </div>
-    <div className="ab-channel">
-     <span className="ab-ch-icon" aria-hidden><Phone size={17}/></span>
-     <span className="ab-ch-text"><small>{t('Phone')}</small><strong>{PHONE}</strong></span>
-     <a className="ab-act" href={PHONE_LINK}>{t('Call')}</a>
-     <CopyButton value={PHONE} label={t('phone number')}/>
     </div>
     <p className="ab-sign">— {MAKER}</p>
    </section>
@@ -115,9 +111,9 @@ export function AboutPage(){
       the city): what the usage log really keeps, in plain words, where every visitor can read it. 16 Nov 2026 (owner
       asked to take it off the page; he chose to keep it as one line that opens on tap, since visits are still recorded). */}
   <details className="ab-usage">
-   <summary><span id="ab-usage">{t('This site keeps a record of visits, used only to improve the demo.')}</span> <b>{t('Read more')}</b></summary>
+   <summary><span id="ab-usage">{t('This site keeps a record of visits, used only to improve the site.')}</span> <b>{t('Read more')}</b></summary>
    <p>{t('Pages opened, buttons pressed and time on each page; the kind of device, screen width, browser and language; and the approximate city and country your connection comes from. Each browser gets a random code, not your name.')}</p>
-   <p>{t('If you opened the site through a personal link from the maker, your visits show under the name given to that link. The maker may get a notification when someone opens the site. Records are kept for 180 days, are used only to improve this demo, and are not sold or shared.')}</p>
+   <p>{t('If you opened the site through a personal link from the maker, your visits show under the name given to that link. The maker may get a notification when someone opens the site. Records are kept for 180 days, are used only to improve this site, and are not sold or shared.')} <a href="/privacy">{t('Privacy policy')}</a></p>
   </details>
  </div>;
 }

@@ -212,7 +212,7 @@ export function MatchBriefCard({b}:{b:Brief}){
     </section>
    </div>
   </div>
-  <footer className="mb-foot"><span className="mb-maker">{tr('Demo by {maker} · not an official club document',{maker:MAKER})} · © 2026</span><span>{tr('Official Thai League data and official highlights')}</span></footer>
+  <footer className="mb-foot"><span className="mb-maker">{tr('Made by {maker} · not an official club document',{maker:MAKER})} · © 2026</span><span>{tr('Official Thai League data and official highlights')}</span></footer>
  </article>;
 }
 

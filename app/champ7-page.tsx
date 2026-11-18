@@ -266,7 +266,9 @@ function KnockoutTab({data,fmt,venueName}:{data:Champ7Data;fmt:Fmt;venueName:(id
    return <section key={round.name} className="c7-ko-col" aria-label={roundLabel(round.name,L)}>
     <header><h2>{roundLabel(round.name,L)}</h2><small>{round.first?(round.first===round.last?fmt(round.first):`${fmt(round.first)} – ${fmt(round.last!)}`):t('dates to come')}{expected!==null?` · ${t('{n} matches',{n:expected})}`:''}</small></header>
     <ol>{matches.map(m=><li key={m.no} className="c7-ko-card"><ol className="c7-list"><MatchRow m={m} extra={<span className="c7-m-where">{fmt(m.date)} · {venueName(m.venue)}</span>}/></ol></li>)}
-     {Array.from({length:left},(_,i)=><li key={'tbd'+i} className="c7-ko-card c7-ko-tbd">{t('To be drawn')}</li>)}</ol>
+     {Array.from({length:left},(_,i)=><li key={'tbd'+i} className="c7-ko-card c7-ko-tbd">{t('To be drawn')}</li>)}
+     {/* Phones (owner, 18 Nov 2026): one line for the places not drawn yet instead of a long run of empty cards. */}
+     {left>0&&<li className="c7-ko-card c7-ko-tbd c7-ko-tbd-sum">{matches.length?t('{n} more matches to be drawn',{n:left}):t('{n} matches to be drawn',{n:left})}</li>}</ol>
    </section>})}</div>
  </div>;
 }

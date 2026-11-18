@@ -103,7 +103,7 @@ function MatchdayMode(){
 
  const shell=(body:React.ReactNode)=><main className="mdm" lang={locale}>
   <header className="mdm-top"><a className="mdm-back" href={href('/home')}><ArrowLeft size={18} aria-hidden/>{locale==='en'?t('Home'):t('Home (section)')}</a><strong>{t('Matchday mode')}</strong><LanguageSwitch/></header>
-  <p className="mdm-demo">{t('Demo by WingZab · not an official site')}</p>
+  <p className="mdm-demo">{t('By WingZab · not an official site')}</p>
   {body}
  </main>;
  if(!context?.ready)return shell(<p className="mdm-note" role="status">{t('Loading…')}</p>);
