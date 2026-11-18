@@ -6,8 +6,9 @@ import ts from 'typescript';
 // The hosted demo asks for a password on its own page (cookie), never indexes, and stays open locally.
 const t=p=>ts.transpileModule(readFileSync(new URL('../'+p,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const gate={};new Function('require','exports',t('application/demo-gate.ts'))(()=>({}),gate);
+const indexing={};new Function('require','exports',t('application/site-indexing.ts'))(()=>({}),indexing);
 class Res{constructor(body,init={}){this.body=body;this.status=init.status??200;this.headers=new Map(Object.entries(init.headers??{}));}static next(){return new Res(null);}static redirect(url){const r=new Res(null,{status:307});r.location=String(url);return r;}}
-const load=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
+const load=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('site-indexing')?indexing:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
 const req=(path,cookie)=>{const u=new URL('https://demo.test'+path);return {nextUrl:Object.assign(u,{clone:()=>new URL(u)}),cookies:{get:k=>k==='gm_demo'&&cookie?{value:cookie}:undefined}};};
 
 test('without the cookie a page goes to the sign-in page and keeps where it was going',async()=>{
@@ -46,7 +47,7 @@ test('after sign-in only same-site paths are followed',()=>{
 
 // Back office: its own password (ADMIN_PASSWORD), checked after the demo gate; locked on the host without it.
 const admin={};new Function('require','exports',t('application/admin-gate.ts'))(()=>({}),admin);
-const loadA=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
+const loadA=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('site-indexing')?indexing:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
 const reqA=(path,cookies={})=>{const u=new URL('https://demo.test'+path);return {nextUrl:Object.assign(u,{clone:()=>new URL(u)}),cookies:{get:k=>cookies[k]?{value:cookies[k]}:undefined}};};
 test('admin pages need the admin cookie on top of the demo cookie',async()=>{
  const proxy=loadA({DEMO_PASSWORD:'s3cret',ADMIN_PASSWORD:'b0ss',VERCEL:'1'});
@@ -101,4 +102,26 @@ test('no demo password anywhere unless DEMO_GATE=on; the back office keeps its p
   assert.equal((await proxy(reqA('/api/admin/feedback'))).status,401);
  }
  assert.equal((await loadA({VERCEL:'1',DEMO_PASSWORD:'s3cret',DEMO_GATE:'on'})(reqA('/home'))).status,307,'DEMO_GATE=on brings it back');
+});
+
+test('search engines stay out until SITE_INDEXING=on on the live site; the dev link never opens to them',async()=>{
+ const page=async env=>(await load(env)(req('/home'))).headers.get('X-Robots-Tag');
+ assert.match(await page({}),/^noindex/);
+ assert.match(await page({SITE_INDEXING:'on',VERCEL_ENV:'preview'}),/^noindex/);
+ const open=await page({SITE_INDEXING:'on',VERCEL_ENV:'production'});
+ assert.match(open,/^index, follow/);assert.match(open,/noai/);assert.match(open,/noarchive/);
+});
+test('robots.txt: AI crawlers always blocked, link-preview bots always let in, everyone else only once indexing is on',()=>{
+ const closed=indexing.robotsTxt({},'https://projectgmdata.com');
+ const block=(txt,bot)=>txt.split(/\n\n+/).find(x=>x.split('\n').some(l=>l===`User-agent: ${bot}`));
+ assert.match(block(closed,'GPTBot'),/Disallow: \/$/m);assert.match(block(closed,'ClaudeBot'),/Disallow: \/$/m);
+ assert.match(block(closed,'facebookexternalhit'),/Allow: \//);assert.match(block(closed,'Twitterbot'),/Allow: \//);
+ assert.match(block(closed,'*'),/^Disallow: \/$/m);assert.doesNotMatch(closed,/Sitemap:/);
+ const open=indexing.robotsTxt({SITE_INDEXING:'on',VERCEL_ENV:'production'},'https://projectgmdata.com');
+ assert.match(block(open,'*'),/^Allow: \/$/m);assert.match(block(open,'*'),/Disallow: \/admin$/m);assert.match(block(open,'*'),/Disallow: \/api\/$/m);
+ assert.match(open,/Sitemap: https:\/\/projectgmdata\.com\/sitemap\.xml/);assert.match(block(open,'GPTBot'),/Disallow: \/$/m);
+ assert.equal(indexing.robotsTxt({SITE_INDEXING:'on',VERCEL_ENV:'preview'},'x'),indexing.robotsTxt({},'x'),'dev link stays closed');
+ const map=indexing.sitemapXml('https://projectgmdata.com','2026-12-01');
+ assert.match(map,/<loc>https:\/\/projectgmdata\.com\/champ7<\/loc>/);assert.doesNotMatch(map,/admin|api/);
+ assert.equal(indexing.siteOrigin({VERCEL_ENV:'production',VERCEL_PROJECT_PRODUCTION_URL:'projectgmdata.com'},'https://project-gm-eight.vercel.app'),'https://projectgmdata.com');
 });

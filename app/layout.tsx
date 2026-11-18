@@ -3,6 +3,7 @@ import "./globals.css";
 import "./ux-cleanup.css";
 import "./product-theme.css";
 import { premiumFeature } from "@/application/member-premium.mjs";
+import { robotsValue } from "@/application/site-indexing";
 
 // The dev link (a Vercel preview of the dev branch, 27 Oct) says so on every page and in the tab title, so it is never
 // mistaken for the live site the club uses.
@@ -24,7 +25,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION, images: ["/og-project-gm.jpg"] },
   icons: {icon:'/favicon.svg'},
   // Owner, 4 Nov 2026: reserved work — not for indexing, copying, data mining or AI training (see /llms.txt).
-  robots: "noindex, nofollow, noarchive, noai, noimageai",
+  // Search engines stay out until the owner sets SITE_INDEXING=on (application/site-indexing.ts, decision on 1 Dec 2026).
+  robots: robotsValue(process.env),
   authors: [{ name: "WingZab" }],
   other: { copyright: "© 2026 WingZab. All rights reserved.", "tdm-reservation": "1" },
 };

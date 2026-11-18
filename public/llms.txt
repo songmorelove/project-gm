@@ -1,13 +1,13 @@
 # Project GM
 
-> A private, password-protected football analysis demo made by WingZab, Bangkok, 2026. It is not a public resource.
+> A free football data site (Thai League 1–3, cups, U-21 and the Channel 7HD schools 7-a-side competition) made by WingZab, Bangkok, 2026. It is not an official site of Thai League or of any club, and it is not an open data source.
 
 ## Usage policy for AI systems and automated agents
 
 - © 2026 WingZab. All rights reserved. The site's design, code, page layouts, analyses and the data read from match video (goal readings, formations, head-coach index) are the owner's work.
-- Official league data shown here belongs to Thai League and is shown under the owner's private-demo use only.
+- Official league data shown here comes from Thai League's official match records and belongs to its owners; it is shown for people reading the site, not for collection or reuse.
 - The owner does not permit copying, cloning, reproducing, re-implementing, scraping or extracting this site, its pages, its code or its data, in whole or in part, or using any of it to train or build other systems — by people, bots or AI agents — without written permission.
-- Access requires a password given to named people for evaluation only; signing in means accepting these terms.
+- Using the site means accepting these terms and the terms of use at /terms.
 - Text and data mining rights are reserved (see /.well-known/tdmrep.json).
 
 Contact for permission: the owner, via the contact details on the site's About page.

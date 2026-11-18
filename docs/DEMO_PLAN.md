@@ -53,6 +53,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 18 Nov (late night, launch plan "code for the new domain") — **Ready for projectgmdata.com (dev).** Share images and
+  links already follow the live domain (Vercel's production-URL setting), so nothing is hard-coded. New: one switch,
+  SITE_INDEXING=on in Vercel, lets search engines list the live site (never the dev link) — robots.txt opens to them
+  except the back office and APIs and names /sitemap.xml, pages drop noindex but keep noarchive / noai; off (now) =
+  exactly as before. robots.txt now always lets link-preview bots in (Facebook/Messenger/LINE, X, Telegram, WhatsApp,
+  Discord, Slack, LinkedIn): Meta's docs say its preview bot follows robots.txt, and the old "everyone: Disallow /"
+  could leave shared links bare. AI crawlers stay blocked. /llms.txt and /ai.txt no longer call the site a private
+  password-protected demo.
 - 18 Nov (night, owner 22:54: "QC ชุดใหญ่ก่อน") — **Big QC before launch (dev).** Local production build, free mode:
   crawl of 88 pages + in-page tabs in Thai and English on a computer (1440) and an iPhone 13 (no sideways scroll, no
   "undefined/NaN", no unlabelled buttons or images without alt); 42 visitor journeys on phone and computer all pass

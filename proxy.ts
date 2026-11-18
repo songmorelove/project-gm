@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { robotsValue } from "./application/site-indexing";
 import { DEMO_ACCESS_PATH, DEMO_COOKIE, demoGateOn, demoToken, openDevLink, safeNext, sameText } from "./application/demo-gate";
 import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminGateMode, adminToken, isAdminPath } from "./application/admin-gate";
 
@@ -7,17 +8,19 @@ import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminGateMode, adminToken, isAdminPath
  * variable DEMO_PASSWORD, set by the owner; it is never committed. Visitors sign in once on /demo-access
  * (cookie). Every response asks search engines not to index the site, because the official data, crests
  * and photos are not cleared for public redistribution. Local development without DEMO_PASSWORD stays open.
+ * (18 Nov 2026: for the 1 Dec launch the owner decides whether search engines may list the site; SITE_INDEXING=on in
+ * Vercel lifts noindex on the live site only — application/site-indexing.ts. The reason above still applies to that call.)
  *
  * The back office (/admin/*) has a second gate with its own password (ADMIN_PASSWORD, also set by the owner),
  * so demo visitors never see it. Hosted without ADMIN_PASSWORD, the back office stays locked.
  */
-const NO_INDEX = "noindex, nofollow, noarchive, noai, noimageai";
 const DETECTOR_PATH = "/tools/detect.html";
 const LINK_PATH = /^\/k\/[A-Za-z0-9_-]{1,64}$/;
 /** Owner, 4 Nov 2026: say on every response — pages and data files alike — that the work is reserved and may not be
  *  mined, copied or used to train AI (robots, TDM reservation protocol, a copyright header). Invisible to visitors. */
 const RESERVED: Record<string, string> = {
-  "X-Robots-Tag": NO_INDEX,
+  // noindex until the owner sets SITE_INDEXING=on (application/site-indexing.ts); noai / noarchive always.
+  "X-Robots-Tag": robotsValue(process.env),
   "tdm-reservation": "1",
   "X-Copyright": "(c) 2026 WingZab. All rights reserved. No copying, scraping or AI training. See /llms.txt",
 };
@@ -76,4 +79,4 @@ export async function proxy(request: NextRequest) {
   return toSignIn(request, DEMO_ACCESS_PATH);
 }
 
-export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|favicon.svg|robots.txt).*)"] };
+export const config = { matcher: ["/((?!_next/static|_next/image|favicon.ico|favicon.svg|robots.txt|sitemap.xml).*)"] };
