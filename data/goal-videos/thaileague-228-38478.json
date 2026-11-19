@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38478,
+  "date": "2026-11-18",
+  "home": "ASSUMPTION UNITED",
+  "away": "SAMUTSONGKHRAM CITY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ อัสสัมชัญ ยูไนเต็ด พบ สมุทรสงคราม ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=B91lJY0bw5E",
+    "youtubeId": "B91lJY0bw5E",
+    "viewedAt": "2026-11-20T01:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 90,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": null,
+      "pattern": "Shirt pulled in the box, penalty",
+      "patternTh": "ถูกดึงในกรอบ จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 124.1,
+        "goal": 142.5,
+        "replay": 153.1
+      },
+      "how": "#7 Thanachart is held by #19 Teeraton in the box; #90 Arizio sends the keeper the wrong way from the spot.",
+      "howTh": "#7 ธนชาติ ถูก #19 ธีรธร ดึงในกรอบ #90 อาริซิโอ ยิงจุดโทษหลอกผู้รักษาประตูคนละทาง"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "He played a one-two; the commentary does not name the team-mate who returned it.",
+      "assistNoteTh": "ทำชิ่ง 1-2 แต่ผู้บรรยายไม่ได้บอกชื่อคนที่ชิ่งคืน",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "One-two into the box, finish",
+      "patternTh": "ทำชิ่งเข้ากรอบ ยิงเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 175.4,
+        "goal": 180.4,
+        "replay": 191.7
+      },
+      "how": "#17 Phongpech plays a one-two into the box and finishes on his own.",
+      "howTh": "#17 พงษ์เพชร ทำชิ่งเข้าไปในกรอบแล้วจบเองเรียบร้อย"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 40,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Long ball, cushioned with the left, finish",
+      "patternTh": "บอลยาว เกี่ยวลงด้วยซ้าย ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 214.3,
+        "goal": 219.7,
+        "replay": 230.3
+      },
+      "how": "A long ball is brought down by #40 Gafar with his left and he finishes past the keeper.",
+      "howTh": "บอลยาวมา #40 กาฟาร์ ดูโรซินมี เกี่ยวลงด้วยซ้ายแล้วยิงผ่านผู้รักษาประตูเข้าไป"
+    }
+  ]
+}

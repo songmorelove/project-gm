@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38231,
+  "date": "2026-11-17",
+  "home": "CUSTOMS UNITED",
+  "away": "FLEET UNITED",
+  "score": "1-0",
+  "video": {
+    "title": "[ไฮไลต์] คัสตอม ยูไนเต็ด พบ สโมสรฟุตบอลกองเรือรบ | ไทยลีก 3 ภาคตะวันออก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=1TTWI9ZD_DE",
+    "youtubeId": "1TTWI9ZD_DE",
+    "viewedAt": "2026-11-20T01:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g14",
+      "minute": "14",
+      "team": "home",
+      "scorer": 30,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross from the left, finish",
+      "patternTh": "เปิดจากซ้าย ซัดเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 72.4,
+        "goal": 82.0,
+        "replay": 91.2
+      },
+      "how": "Customs get in down Fleet's right, the ball is crossed over and #30 Naoki Uemoto puts it in for 1-0.",
+      "howTh": "คัสตอมเจาะทางฝั่งขวาของกองเรือรบ บอลเปิดข้ามมา #30 นาโอกิ อุเอโมโตะ ซัดเข้าไป 1-0"
+    }
+  ]
+}

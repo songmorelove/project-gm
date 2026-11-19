@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38233,
+  "date": "2026-11-19",
+  "home": "NAVY FC",
+  "away": "BANBUENG FOOTBALL CLUB",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ ราชนาวี พบ บ้านบึง เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=g3I0ejFEZPQ",
+    "youtubeId": "g3I0ejFEZPQ",
+    "viewedAt": "2026-11-20T01:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45-2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": 7,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Switch of play, control, far-post cross, header",
+      "patternTh": "เปิดสวิตช์ เอาบอลลง เปิดเสาไกล โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 87.2,
+        "goal": 95.4,
+        "replay": 112.2
+      },
+      "how": "#8 Phutchapong switches play from left to right, #7 Pongpan brings it down and crosses to the far post for #19 Akarawin to head in.",
+      "howTh": "#8 พุชพงษ์ เปิดสวิตช์จากซ้ายไปขวา #7 พงษ์พัน เอาบอลลงแล้วเปิดเสาไกล #19 อัครวิน สวัสดี โหม่งเต็มหัว"
+    },
+    {
+      "id": "g85",
+      "minute": "85",
+      "team": "home",
+      "scorer": 27,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "He beat his man on his own before shooting, so there is no assist.",
+      "assistNoteTh": "เลี้ยงผ่านคู่แข่งเองก่อนยิง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "right",
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Counter down the right, beat the defender, cut inside, shot",
+      "patternTh": "โต้กลับทางขวา เอาชนะกองหลัง พลิกเข้าซ้าย ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 175.9,
+        "goal": 187.0,
+        "replay": 197.5
+      },
+      "how": "Navy counter down the right, #27 Bruno Garcia takes on his man, cuts inside onto his left and scores.",
+      "howTh": "ราชนาวีโต้กลับทางขวา #27 บรูโน่ การ์เซีย ดวลกับกองหลังแล้วพลิกเข้าซ้ายยิงเข้าไป"
+    },
+    {
+      "id": "g90-2",
+      "minute": "90+2",
+      "team": "home",
+      "scorer": 10,
+      "score": "3-0",
+      "assist": 31,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Lay-off, cut-back, finish",
+      "patternTh": "ไหลบอล คัตแบ็ก แปรเท้ายิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 222.9,
+        "goal": 229.0,
+        "replay": 245.0
+      },
+      "how": "#27 Bruno Garcia slips it to substitute #31 Nurul, who cuts it back for #10 Nattawut to drive in the third.",
+      "howTh": "#27 บรูโน่ การ์เซีย ไหลให้ #31 นูรูล คัตแบ็กมาให้ #10 ณัฐวุฒิ สมบัติโยธา แปรเท้ายิงเข้าไป"
+    }
+  ]
+}
