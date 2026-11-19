@@ -31053,9 +31053,9 @@
   {
    "id": 1915,
    "createdAt": "2026-11-17 17:34:54+07:00",
-   "updatedAt": "2026-11-17 20:12:46+07:00",
+   "updatedAt": "2026-11-19 17:33:49+07:00",
    "sportEventId": 4,
-   "competitionId": null,
+   "competitionId": 1033,
    "bracketId": null,
    "matchCode": null,
    "matchType": null,
@@ -31177,12 +31177,12 @@
        "teamA": {
         "school": "องค์การบริหารส่วนจังหวัดชัยนาท",
         "team": "องค์การบริหารส่วนจังหวัดชัยนาท",
-        "score": ""
+        "score": "3"
        },
        "teamB": {
         "school": "",
         "team": "วัดสุทธิวราราม",
-        "score": ""
+        "score": "10"
        },
        "round": "รอบสี่ (32 ทีม)",
        "penaltyKicks": [
@@ -31228,12 +31228,12 @@
        "teamA": {
         "school": "วิชูทิศ",
         "team": "วิชูทิศ",
-        "score": ""
+        "score": "9"
        },
        "teamB": {
         "school": "",
         "team": "สวนกุหลาบวิทยาลัย",
-        "score": ""
+        "score": "2"
        },
        "round": "รอบสี่ (32 ทีม)",
        "penaltyKicks": [
@@ -31279,12 +31279,12 @@
        "teamA": {
         "school": "เทพศิรินทร์",
         "team": "เทพศิรินทร์",
-        "score": ""
+        "score": "7"
        },
        "teamB": {
         "school": "",
         "team": "หัวถนนวิทยา",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสี่ (32 ทีม)",
        "penaltyKicks": [
@@ -31330,12 +31330,12 @@
        "teamA": {
         "school": "พุทธิรังสีพิบูล",
         "team": "พุทธิรังสีพิบูล",
-        "score": ""
+        "score": "5"
        },
        "teamB": {
         "school": "",
         "team": "ศีขรภูมิพิสัย",
-        "score": ""
+        "score": "8"
        },
        "round": "รอบสี่ (32 ทีม)",
        "penaltyKicks": [
@@ -31376,25 +31376,25 @@
        "phase": "รอบสี่ (32 ทีม)",
        "time": "14:35",
        "summaryScore": null,
-       "penaltyKick": "",
+       "penaltyKick": "7-6",
        "rowNumber": 732,
        "teamA": {
         "school": "พระแม่มารีสาทร",
         "team": "พระแม่มารีสาทร",
-        "score": ""
+        "score": "4"
        },
        "teamB": {
         "school": "",
         "team": "สุรวิทยาคาร",
-        "score": ""
+        "score": "4"
        },
        "round": "รอบสี่ (32 ทีม)",
        "penaltyKicks": [
         {
          "name": "Penalty",
-         "status": false,
-         "scoreA": "",
-         "scoreB": ""
+         "status": true,
+         "scoreA": "7",
+         "scoreB": "6"
         }
        ],
        "livePlatform": {
@@ -31432,12 +31432,12 @@
        "teamA": {
         "school": "เฉลิมพระเกียรติสมเด็จพระศรีนครินทร์ สมุทรสาคร",
         "team": "เฉลิมพระเกียรติสมเด็จพระศรีนครินทร์ สมุทรสาคร",
-        "score": ""
+        "score": "0"
        },
        "teamB": {
         "school": "",
         "team": "กันทรารมณ์",
-        "score": ""
+        "score": "8"
        },
        "round": "รอบสี่ (32 ทีม)",
        "penaltyKicks": [
@@ -31479,7 +31479,7 @@
   {
    "id": 1948,
    "createdAt": "2026-11-17 20:28:57+07:00",
-   "updatedAt": "2026-11-17 20:29:53+07:00",
+   "updatedAt": "2026-11-19 17:34:07+07:00",
    "sportEventId": 4,
    "competitionId": 1066,
    "bracketId": null,
@@ -31598,25 +31598,25 @@
        "phase": "รอบสี่ (32 ทีม)",
        "time": "09:30",
        "summaryScore": null,
-       "penaltyKick": "",
+       "penaltyKick": "4-3",
        "rowNumber": 734,
        "teamA": {
         "school": "บางลายพิทยาคม",
         "team": "บางลายพิทยาคม",
-        "score": ""
+        "score": "1"
        },
        "teamB": {
         "school": "",
         "team": "สุรศักดิ์มนตรี",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบสี่ (32 ทีม)",
        "penaltyKicks": [
         {
          "name": "Penalty",
-         "status": false,
-         "scoreA": "",
-         "scoreB": ""
+         "status": true,
+         "scoreA": "4",
+         "scoreB": "3"
         }
        ],
        "livePlatform": {
@@ -31649,25 +31649,25 @@
        "phase": "รอบสี่ (32 ทีม)",
        "time": "10:35",
        "summaryScore": null,
-       "penaltyKick": "",
+       "penaltyKick": "3-5",
        "rowNumber": 735,
        "teamA": {
         "school": "กีฬาเทศบาลนครนครสวรรค์",
         "team": "กีฬาเทศบาลนครนครสวรรค์",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "มหาวชิราวุธ จังหวัดสงขลา",
-        "score": ""
+        "score": "2"
        },
        "round": "รอบสี่ (32 ทีม)",
        "penaltyKicks": [
         {
          "name": "Penalty",
-         "status": false,
-         "scoreA": "",
-         "scoreB": ""
+         "status": true,
+         "scoreA": "3",
+         "scoreB": "5"
         }
        ],
        "livePlatform": {
@@ -31701,7 +31701,7 @@
   {
    "id": 1981,
    "createdAt": "2026-11-18 20:40:25+07:00",
-   "updatedAt": "2026-11-18 20:40:25+07:00",
+   "updatedAt": "2026-11-19 17:34:26+07:00",
    "sportEventId": 4,
    "competitionId": 1099,
    "bracketId": null,
@@ -31717,7 +31717,7 @@
    "liveSportId": "",
    "matchDetail": {
     "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
-    "sportMatchId": "",
+    "sportMatchId": "79d7ea0d-d2fc-4a53-85dc-e9a0f0b2c792",
     "liveStream": {
      "liveStatus": "false",
      "thumbnail": {
@@ -31814,14 +31814,14 @@
      "phase": "รอบ 16 ทีม",
      "matches": [
       {
-       "nocoId": "",
+       "nocoId": "1981",
        "matchNo": "735",
-       "round": "รอบ 16 ทีม",
        "group": "",
        "phase": "รอบ 16 ทีม",
        "time": "09:30",
-       "rowNumber": 736,
        "summaryScore": null,
+       "penaltyKick": "",
+       "rowNumber": 736,
        "teamA": {
         "school": "อัสสัมชัญธนบุรี",
         "team": "อัสสัมชัญธนบุรี",
@@ -31832,6 +31832,7 @@
         "team": "ขัติยะวงษา",
         "score": ""
        },
+       "round": "รอบ 16 ทีม",
        "penaltyKicks": [
         {
          "name": "Penalty",
@@ -31840,18 +31841,38 @@
          "scoreB": ""
         }
        ],
-       "livePlatform": null,
+       "livePlatform": {
+        "enabled": false,
+        "platforms": [
+         {
+          "name": "ch7on",
+          "linkUrl": "https://www.ch7.com/th/livestream/football2026/1795009221214/"
+         },
+         {
+          "name": "youtube",
+          "linkUrl": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+         },
+         {
+          "name": "facebook",
+          "linkUrl": "https://www.facebook.com/Ch7HDSports"
+         },
+         {
+          "name": "tiktok",
+          "linkUrl": "https://www.tiktok.com/@ch7hdsports"
+         }
+        ]
+       },
        "matchLabel": "735"
       },
       {
-       "nocoId": "",
+       "nocoId": "1981",
        "matchNo": "736",
-       "round": "รอบ 16 ทีม",
        "group": "",
        "phase": "รอบ 16 ทีม",
        "time": "10:35",
-       "rowNumber": 737,
        "summaryScore": null,
+       "penaltyKick": "",
+       "rowNumber": 737,
        "teamA": {
         "school": "อัสสัมชัญศรีราชา",
         "team": "อัสสัมชัญศรีราชา",
@@ -31862,6 +31883,7 @@
         "team": "วชิราลัย",
         "score": ""
        },
+       "round": "รอบ 16 ทีม",
        "penaltyKicks": [
         {
          "name": "Penalty",
@@ -31870,18 +31892,38 @@
          "scoreB": ""
         }
        ],
-       "livePlatform": null,
+       "livePlatform": {
+        "enabled": false,
+        "platforms": [
+         {
+          "name": "ch7on",
+          "linkUrl": "https://www.ch7.com/th/livestream/football2026/1795009221214/"
+         },
+         {
+          "name": "youtube",
+          "linkUrl": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+         },
+         {
+          "name": "facebook",
+          "linkUrl": "https://www.facebook.com/Ch7HDSports"
+         },
+         {
+          "name": "tiktok",
+          "linkUrl": "https://www.tiktok.com/@ch7hdsports"
+         }
+        ]
+       },
        "matchLabel": "736"
       },
       {
-       "nocoId": "",
+       "nocoId": "1981",
        "matchNo": "737",
-       "round": "รอบ 16 ทีม",
        "group": "",
        "phase": "รอบ 16 ทีม",
        "time": "13:00",
-       "rowNumber": 738,
        "summaryScore": null,
+       "penaltyKick": "",
+       "rowNumber": 738,
        "teamA": {
         "school": "ท่าข้ามพิทยาคม",
         "team": "ท่าข้ามพิทยาคม",
@@ -31892,6 +31934,7 @@
         "team": "กรุงเทพคริสเตียนวิทยาลัย",
         "score": ""
        },
+       "round": "รอบ 16 ทีม",
        "penaltyKicks": [
         {
          "name": "Penalty",
@@ -31900,18 +31943,38 @@
          "scoreB": ""
         }
        ],
-       "livePlatform": null,
+       "livePlatform": {
+        "enabled": false,
+        "platforms": [
+         {
+          "name": "ch7on",
+          "linkUrl": "https://www.ch7.com/th/livestream/football2026/1795009221214/"
+         },
+         {
+          "name": "youtube",
+          "linkUrl": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+         },
+         {
+          "name": "facebook",
+          "linkUrl": "https://www.facebook.com/Ch7HDSports"
+         },
+         {
+          "name": "tiktok",
+          "linkUrl": "https://www.tiktok.com/@ch7hdsports"
+         }
+        ]
+       },
        "matchLabel": "737"
       },
       {
-       "nocoId": "",
+       "nocoId": "1981",
        "matchNo": "738",
-       "round": "รอบ 16 ทีม",
        "group": "",
        "phase": "รอบ 16 ทีม",
        "time": "14:05",
-       "rowNumber": 739,
        "summaryScore": null,
+       "penaltyKick": "",
+       "rowNumber": 739,
        "teamA": {
         "school": "อัสสัมชัญ",
         "team": "อัสสัมชัญ",
@@ -31922,6 +31985,177 @@
         "team": "ภัทรบพิตร",
         "score": ""
        },
+       "round": "รอบ 16 ทีม",
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": {
+        "enabled": false,
+        "platforms": [
+         {
+          "name": "ch7on",
+          "linkUrl": "https://www.ch7.com/th/livestream/football2026/1795009221214/"
+         },
+         {
+          "name": "youtube",
+          "linkUrl": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+         },
+         {
+          "name": "facebook",
+          "linkUrl": "https://www.facebook.com/Ch7HDSports"
+         },
+         {
+          "name": "tiktok",
+          "linkUrl": "https://www.tiktok.com/@ch7hdsports"
+         }
+        ]
+       },
+       "matchLabel": "738"
+      }
+     ]
+    }
+   },
+   "isFeatured": false
+  },
+  {
+   "id": 2014,
+   "createdAt": "2026-11-19 17:34:38+07:00",
+   "updatedAt": "2026-11-19 17:34:38+07:00",
+   "sportEventId": 4,
+   "competitionId": 1132,
+   "bracketId": null,
+   "matchCode": null,
+   "matchType": null,
+   "roundName": "รอบ 16 ทีม",
+   "roundOrder": null,
+   "venueId": 144,
+   "startTime": "2026-11-21 09:30:00+07:00",
+   "endTime": "2026-11-21 22:00:00+07:00",
+   "status": "SCHEDULED",
+   "matchConfig": {},
+   "liveSportId": "",
+   "matchDetail": {
+    "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
+    "sportMatchId": "",
+    "liveStream": {
+     "liveStatus": "false",
+     "thumbnail": {
+      "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
+      "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
+      "path": "images/2026/10/7/",
+      "name": [
+       {
+        "lang": "th-TH",
+        "value": "429598_0.jpg"
+       }
+      ],
+      "urlResized": {
+       "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ2Nl9sbWV0dW4xMXQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+       "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ2Nl9sbWV0dW4xMXQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+       "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ2Nl9sbWV0dW4xMXQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+       "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ2Nl9sbWV0dW4xMXQuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+      }
+     },
+     "verticalThumbnail": {
+      "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604421_8vzogpa36.jpeg",
+      "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604421_8vzogpa36.jpeg",
+      "path": "images/2026/10/7/",
+      "name": [
+       {
+        "lang": "th-TH",
+        "value": "429595_0.jpg"
+       }
+      ],
+      "urlResized": {
+       "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+       "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+       "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+       "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+      }
+     },
+     "horizontalThumbnail": {
+      "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604452_nzis4uam7.jpeg",
+      "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604452_nzis4uam7.jpeg",
+      "path": "images/2026/10/7/",
+      "name": [
+       {
+        "lang": "th-TH",
+        "value": "429597_0.jpg"
+       }
+      ],
+      "urlResized": {
+       "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ1Ml9uemlzNHVhbTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+       "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ1Ml9uemlzNHVhbTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+       "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ1Ml9uemlzNHVhbTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+       "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQ1Ml9uemlzNHVhbTcuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+      }
+     },
+     "squareThumbnail": {
+      "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604421_8vzogpa36.jpeg",
+      "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604421_8vzogpa36.jpeg",
+      "path": "images/2026/10/7/",
+      "name": [
+       {
+        "lang": "th-TH",
+        "value": "429595_0.jpg"
+       }
+      ],
+      "urlResized": {
+       "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+       "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+       "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+       "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiaW1hZ2VzLzIwMjYvMTAvNy9pbWdfMTc5MTM3OTYwNDQyMV84dnpvZ3BhMzYuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+      }
+     },
+     "social": [
+      {
+       "platform": "ch7on",
+       "url": "https://www.ch7.com/th/livestream/football2026/1795084475440/"
+      },
+      {
+       "platform": "youtube",
+       "url": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+      },
+      {
+       "platform": "facebook",
+       "url": "https://www.facebook.com/Ch7HDSports"
+      },
+      {
+       "platform": "tiktok",
+       "url": "https://www.tiktok.com/@ch7hdsports"
+      }
+     ],
+     "url": "https://www.ch7.com/th/livestream/football2026/1795084475440/",
+     "name": "วันที่ 21 พ.ย. 69 รอบสาม (16 ทีม) สนามกีฬาจุฬาลงกรณ์"
+    },
+    "matchResult": {
+     "format": "SCORE",
+     "phase": "รอบ 16 ทีม",
+     "matches": [
+      {
+       "nocoId": "",
+       "matchNo": "739",
+       "round": "รอบ 16 ทีม",
+       "group": "",
+       "phase": "รอบ 16 ทีม",
+       "time": "09:30",
+       "rowNumber": 740,
+       "summaryScore": null,
+       "teamA": {
+        "school": "",
+        "team": "",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "",
+        "score": ""
+       },
        "penaltyKicks": [
         {
          "name": "Penalty",
@@ -31931,7 +32165,97 @@
         }
        ],
        "livePlatform": null,
-       "matchLabel": "738"
+       "matchLabel": "739"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "740",
+       "round": "รอบ 16 ทีม",
+       "group": "",
+       "phase": "รอบ 16 ทีม",
+       "time": "10:35",
+       "rowNumber": 741,
+       "summaryScore": null,
+       "teamA": {
+        "school": "",
+        "team": "",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "740"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "741",
+       "round": "รอบ 16 ทีม",
+       "group": "",
+       "phase": "รอบ 16 ทีม",
+       "time": "13:00",
+       "rowNumber": 742,
+       "summaryScore": null,
+       "teamA": {
+        "school": "",
+        "team": "",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "741"
+      },
+      {
+       "nocoId": "",
+       "matchNo": "742",
+       "round": "รอบ 16 ทีม",
+       "group": "",
+       "phase": "รอบ 16 ทีม",
+       "time": "14:05",
+       "rowNumber": 743,
+       "summaryScore": null,
+       "teamA": {
+        "school": "",
+        "team": "",
+        "score": ""
+       },
+       "teamB": {
+        "school": "",
+        "team": "",
+        "score": ""
+       },
+       "penaltyKicks": [
+        {
+         "name": "Penalty",
+         "status": false,
+         "scoreA": "",
+         "scoreB": ""
+        }
+       ],
+       "livePlatform": null,
+       "matchLabel": "742"
       }
      ]
     }
@@ -31940,7 +32264,7 @@
   }
  ],
  "pagination": {
-  "total": 62,
+  "total": 63,
   "limit": 1000,
   "page": 1
  }
