@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38342,
+  "date": "2026-11-17",
+  "home": "PRIME BANGKOK",
+  "away": "PATHUMTHANI UNIVERSITY",
+  "score": "3-0",
+  "video": {
+    "title": "[ไฮไลต์] พราม แบงค็อก พบ ม. ปทุมธานี | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=CsZJGwf8RR0",
+    "youtubeId": "CsZJGwf8RR0",
+    "viewedAt": "2026-11-20T01:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g20",
+      "minute": "20",
+      "team": "home",
+      "scorer": 46,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Switch of play, shot from outside, rebound tapped in",
+      "patternTh": "เปลี่ยนแกน ยิงนอกกรอบ บอลทะลักมา จ่อซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 66.7,
+        "goal": 74.4,
+        "replay": 86.1
+      },
+      "how": "#5 Konrawich switches play to #69 Noppaklao on the left; #8 Chawanwit shoots from outside the box with his left, the ball spills out and #46 Ismaila Diallo turns it in from close range.",
+      "howTh": "#5 กรวิชญ์ เปลี่ยนแกนไปทางซ้ายให้ #69 นพเกล้า #8 ชวันวิทย์ แซ่เล้า ยิงซ้ายจากนอกกรอบ บอลทะลักมาเข้าทาง #46 อิสไมล่า ดิยัลโล่ จ่อซ้ำเข้าไป"
+    },
+    {
+      "id": "g83",
+      "minute": "83",
+      "team": "home",
+      "scorer": 8,
+      "score": "2-0",
+      "assist": 15,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball to the left, through ball, round the keeper",
+      "patternTh": "จ่ายซ้าย ไคชูแทงทะลุ แตะหนีผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 219.7,
+        "goal": 229.7,
+        "replay": 238.3
+      },
+      "how": "#15 Kaishu picks up speed down the left and slips #8 Chawanwit through; he takes it round the keeper and rolls it in with his left.",
+      "howTh": "#15 ไคชู ได้สปีดขึ้นมาทางซ้ายแล้วให้ช่อง #8 ชวันวิทย์ แซ่เล้า แตะหนีผู้รักษาประตูแล้วยิงซ้ายเบาๆ ไหลเข้าไป"
+    },
+    {
+      "id": "g90-8",
+      "minute": "90+8",
+      "team": "home",
+      "scorer": 31,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Cross from the left, header saved, follow-up",
+      "patternTh": "ยกจากซ้าย โหม่งติดเซฟ ซ้ำเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 252.9,
+        "goal": 264.4,
+        "replay": 276.2
+      },
+      "how": "#17 Noppakhun crosses from the left, #8 Chawanwit's header is saved by the keeper and #31 Sarankrit puts the loose ball in.",
+      "howTh": "#17 นพคุณ ยกกลับมาจากซ้าย #8 ชวันวิทย์ โหม่งติดเซฟผู้รักษาประตู แล้ว #31 สรัณกฤษณ์ ซ้ำเข้าไป"
+    }
+  ]
+}

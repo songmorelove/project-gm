@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38345,
+  "date": "2026-11-19",
+  "home": "NORTH BANGKOK UNIVERSITY",
+  "away": "BANGKAPI FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ มหาวิทยาลัยนอร์ทกรุงเทพ พบ บางกะปิ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 19-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=5lJJYnltOmc",
+    "youtubeId": "5lJJYnltOmc",
+    "viewedAt": "2026-11-20T01:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 12,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The corner was flicked at the near post and dropped to the scorer; who touched it last can't be told.",
+      "assistNoteTh": "ลูกเตะมุมถูกสะกิดที่เสาแรกแล้วตกมาเข้าทางผู้ยิง ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Left-foot corner to the near post, ball drops, right-foot shot",
+      "patternTh": "เตะมุมซ้ายเสาแรก บอลตกเข้าทาง ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 192.0,
+        "goal": 194.9,
+        "replay": 221.6
+      },
+      "how": "A left-footed corner to the near post drops for #12 Phatiphan, who drives it in with his right through bodies.",
+      "howTh": "เตะมุมด้วยซ้ายมาเสาแรก บอลตกเข้าทาง #12 ปฏิภาณ เจริญศรี วัดด้วยขวาทะลุบล็อกเข้าไป"
+    }
+  ]
+}

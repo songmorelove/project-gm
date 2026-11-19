@@ -33,6 +33,7 @@ const NOTES={
  '38635:away':['The graphic shows #1 in goal; the official XI has #20. That slot is left empty.','กราฟิกใส่ #1 เป็นผู้รักษาประตู แต่ใบทางการเป็น #20 จึงเว้นช่องนั้นไว้'],
  '38468:away':['The graphic shows #18 in goal; the official XI has #1. That slot is left empty.','กราฟิกใส่ #18 เป็นผู้รักษาประตู แต่ใบทางการเป็น #1 จึงเว้นช่องนั้นไว้'],
  '38257:away':['The graphic shows #10 twice and leaves out #11 (in the official XI); those two slots are left empty.','กราฟิกใส่ #10 ซ้ำสองช่องและไม่มี #11 (ตัวจริงตามใบทางการ) จึงเว้นสองช่องนั้นไว้'],
+ '38476:away':['The graphic shows #14 twice and leaves out #33 (in the official XI); those two slots are left empty.','กราฟิกใส่ #14 ซ้ำสองช่องและไม่มี #33 (ตัวจริงตามใบทางการ) จึงเว้นสองช่องนั้นไว้'],
 };
 // Printed labels that cannot be right (they do not add up to ten outfield players): the drawn shape is used.
 const LABEL_TYPO=new Set(['38469:home','38103:home']);

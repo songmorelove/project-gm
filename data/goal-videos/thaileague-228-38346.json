@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38346,
+  "date": "2026-11-18",
+  "home": "CHAMCHURI UNITED",
+  "away": "KASEMBUNDIT UNIVERSITY FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ จามจุรี ยูไนเต็ด พบ มหาวิทยาลัยเกษมบัณฑิต เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 18-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=B_T_kj0TPSU",
+    "youtubeId": "B_T_kj0TPSU",
+    "viewedAt": "2026-11-20T01:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "away",
+      "scorer": 89,
+      "score": "0-1",
+      "assist": 17,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Lay-off, first-time cross, header",
+      "patternTh": "จ่ายให้ ครอสจังหวะเดียว โขก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 47.7,
+        "goal": 55.0,
+        "replay": 65.5
+      },
+      "how": "#27 Amad finds #17 Pakkapol, whose first-time cross is headed in by #89 Wanit.",
+      "howTh": "#27 อามัด ให้ #17 พัชรพล ครอสจังหวะเดียวเข้าไป #89 วานิช ใจแสน โขกเข้าประตู"
+    }
+  ]
+}
