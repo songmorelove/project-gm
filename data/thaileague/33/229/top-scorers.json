@@ -36,21 +36,21 @@
   "goal_for": 5
  },
  {
-  "person_id": 61549,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260910-175209-c33134b6-f497-4a3e-8a50-4668c71f03ee.png",
-  "first_name": "แทนคุณ",
-  "last_name": "มานะงาน",
-  "first_name_en": "thaenkhun",
-  "last_name_en": "manangan",
-  "goal_for": 5
- },
- {
   "person_id": 40186,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260907-100729-f1479058-08e3-4ec9-8ac6-a51b43970f10.png",
   "first_name": "กนกพล ",
   "last_name": " เชิดโกทา",
   "first_name_en": "Kanokpon",
   "last_name_en": "Cherkota",
+  "goal_for": 5
+ },
+ {
+  "person_id": 61549,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260910-175209-c33134b6-f497-4a3e-8a50-4668c71f03ee.png",
+  "first_name": "แทนคุณ",
+  "last_name": "มานะงาน",
+  "first_name_en": "thaenkhun",
+  "last_name_en": "manangan",
   "goal_for": 5
  },
  {
@@ -63,21 +63,21 @@
   "goal_for": 4
  },
  {
-  "person_id": 61377,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260907-104901-5704f6fd-8542-4897-ad67-84310b635a61",
-  "first_name": "ภานุพงศ์",
-  "last_name": "เจยาคม",
-  "first_name_en": "PHANUPHONG",
-  "last_name_en": "JEYAKOM",
-  "goal_for": 4
- },
- {
   "person_id": 71239,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-204523-d040fe13-634b-4b1e-abaa-4c77abcd1ef1.png",
   "first_name": "ชาคริต",
   "last_name": "จักขุจันทร์",
   "first_name_en": "Chakhrit",
   "last_name_en": "Jakkhujan",
+  "goal_for": 4
+ },
+ {
+  "person_id": 61377,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260907-104901-5704f6fd-8542-4897-ad67-84310b635a61",
+  "first_name": "ภานุพงศ์",
+  "last_name": "เจยาคม",
+  "first_name_en": "PHANUPHONG",
+  "last_name_en": "JEYAKOM",
   "goal_for": 4
  },
  {

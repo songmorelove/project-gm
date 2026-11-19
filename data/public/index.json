@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-19T11:33:24.140Z",
+ "generatedAt": "2026-11-19T23:16:04.370Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "ff0c3c5a4c71605818843e34aade4e192994aed2adda2318a77830f18bd90d4d"
+     "sha256": "9d3043458b290194431538bfce9ff02b2f3c9c18f32fbbbb8fded524f2803093"
     }
    ]
   },
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "e30e46848d3f76b8e6b98c7be92f32742578b4cc96d7800af4599b40b845d368"
+     "sha256": "b45c27695595fe99c187e7cb24f2f2e6d4562a0cf66df688fbfbb3e933a87760"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "72b1aa5b1318a139e02546692704035b3b9e7e1fc4ed08c9db5e40b0273701e1"
+     "sha256": "d6d11f9056e4b12c2d9620e0522d08dc7890907f4bc7c85b2fe07d5d158ba8fc"
     }
    ]
   },
@@ -229,14 +229,14 @@
    "lineupsFile": "thaileague-229-lineups.json",
    "latestResultDate": "2026-11-19",
    "matches": 176,
-   "finished": 57,
+   "finished": 60,
    "teams": 16,
    "players": 821,
    "checks": [
     {
      "name": "Every finished match has a score",
      "ok": true,
-     "detail": "57 finished"
+     "detail": "60 finished"
     },
     {
      "name": "Player goals never exceed team goals",
@@ -262,7 +262,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "9a2260fce896acb4f9345dd1e5c4f10ca35bd28ff6b4e888df05ff81efac8506"
+     "sha256": "fd1fca247d77fa855e2408fe6a785376f0352d794ccb1872af456df0fbc86f82"
     },
     {
      "file": "teams.json",
@@ -270,15 +270,15 @@
     },
     {
      "file": "standings.json",
-     "sha256": "5dc12517c774dfa22aa89c8321e4fee87f1d4bb4b5c2b7eb042e85173e796b34"
+     "sha256": "d3150458aa48efeaee202a6732a4b62a3ecba48314beb8cf714c607787ea459c"
     },
     {
      "file": "top-scorers.json",
-     "sha256": "411b47529ba321ebe20cfe5c8490e32936cb8857bd05df0f316491cef043c222"
+     "sha256": "543f2d267587e5b9d1066bfbcf18ae80a7d7fff058ae2d598c7e5b2ce7882d03"
     },
     {
      "file": "players.json",
-     "sha256": "129da2bb3fc6167b9c858bf48034544312d83bc72b121b5784f92f2631def421"
+     "sha256": "c9566b4607da463097a5d34457e47270bc7faeb0ca660a35799db7dff4cb36f4"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "fbf45a350201d933b07ffe2307e6119682dff1aa9726c6a53df87fb1957fc3bf"
+     "sha256": "cd31457378c7101b17fc32c6ab8a26967f1be5176de4528ff5d21cd868c64c0b"
     }
    ]
   },
@@ -406,7 +406,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "e0b1a84a457d4ad837a9e298a6a84de6fc5c97a08d3a90ddbdbd670460a1d181"
+     "sha256": "5a76d8f5f0e55abe7d66b09b6dde2e220486ae663046a9cfbe3837888a8fab96"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "9f1f1aac4ed7b58787e88059d136242aa40a434a322faaf026c722451a8d109d"
+     "sha256": "8660c70842bc51d9a5b1f3b440667ad35fc9413268dfb1c8da63a61d212b4f17"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "ec7419fbc162c705142bb40636cf29446e9f8383a2cd3c8d0b93eadf61d1a4fe"
+     "sha256": "e9f19c7136c899f8247979ee81d955f6cffc1481c66455be708ba173d9eb9b4a"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "e311db733a9e832df0dec4e93055d49926b2a33ecff321cb2d39723694bd7fb4"
+     "sha256": "4716293d2bcd106ba4a8e324a944c105d64d8cf027c7243165ed283ffb092f11"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "6084c774a0c6d30238209666b9f71944ffe9175b935b18e5ddcc684215402fb6"
+     "sha256": "b1da9269b921d9fdc02e5438f6060a31d5976c8c136559c7206a31a3b293f495"
     }
    ]
   },
@@ -736,7 +736,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "7d44a7f5ddfb539772d71c160e034964c880d91381f31c0eec0f6d6159e75643"
+     "sha256": "ecf8fdf28d2d5afd6d41228ab480a75d1683fcda5a1468aa3e50f8e405d0b887"
     }
    ]
   },
@@ -800,7 +800,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "a250e4384970652a2a23add8f9c52a4432e62322bca80ae0e12603ef8bdd12f9"
+     "sha256": "ec568db80a9f0d8b15cbf002fe476b63805ca470fcee568d21e525e4e40a57a8"
     }
    ]
   }
