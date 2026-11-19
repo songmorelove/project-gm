@@ -53,6 +53,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
 
 ## Status log
 
+- 20 Nov 00:30 — บอล 7 สี "still in", second case: the round of 32 had finished (16 winners) but the source had drawn
+  only four round-of-16 ties, so both the live page and the 19 Nov fix said 8. Still in now counts every unbeaten
+  school from the round with the latest result on (today: 16). On dev, waiting for the owner. U-21 data timing again
+  (official source): BG Pathum United 0–0 Rayong FC on 19 Nov has no shoot-out yet, and Chainat Hornbill's table counts
+  a match whose score is not in the results yet; the youth-league tests flag both until the next syncs.
 - 19 Nov 02:24 — owner: "ขึ้น live". dev (with the night's data syncs merged in) went live as 7cf6b78; checked on the
   live site: new robots.txt, launch wording, footer links, one main landmark, knockout tab. Found there: บอล 7 สี
   said "now: round of 16 · 8 schools still in" because the source had already published four round-of-16 ties

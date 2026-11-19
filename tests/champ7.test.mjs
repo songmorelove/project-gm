@@ -136,7 +136,12 @@ test('the next round published before this one ends: "now" stays on this round a
  // once R1 is done, "now" moves on to R2
  const done={rounds,matches:live.matches.map(x=>x.round==='R1'&&x.sa===null?{...x,sa:1,sb:0}:x)};
  assert.equal(c.currentRound(done).name,'R2');
- assert.deepEqual(c.schoolsStillIn(done).sort(),['A','C']);
+ assert.deepEqual(c.schoolsStillIn(done).sort(),['A','C','E','G'],'E and G won R1 too: still in though not drawn in R2 yet');
+ // the round is done but only some of the next ties are drawn: the winners not drawn yet are still in (live 20 Nov 2026)
+ const part={rounds,matches:[...done.matches.filter(x=>x.round==='R1')]};
+ assert.equal(c.currentRound(part).name,'R1');assert.deepEqual(c.schoolsStillIn(part).sort(),['A','C','E','G']);
+ const partNext={rounds,matches:[...part.matches,m(5,'R2',1,'2026-11-20','A',null,'C',null)]};
+ assert.equal(c.currentRound(partNext).name,'R2');assert.deepEqual(c.schoolsStillIn(partNext).sort(),['A','C','E','G']);
  // a score missing in an early round does not hold "now" there
  const gap={rounds,matches:[m(1,'R1',1,'2026-11-04','A',null,'B',null),m(2,'R2',1,'2026-11-12','C',2,'D',0),m(3,'R3',1,'2026-11-16','C',null,'E',null)]};
  assert.equal(c.currentRound(gap).name,'R3');
