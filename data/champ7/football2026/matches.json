@@ -31053,7 +31053,7 @@
   {
    "id": 1915,
    "createdAt": "2026-11-17 17:34:54+07:00",
-   "updatedAt": "2026-11-19 17:33:49+07:00",
+   "updatedAt": "2026-11-19 18:26:44+07:00",
    "sportEventId": 4,
    "competitionId": 1033,
    "bracketId": null,
@@ -31479,7 +31479,7 @@
   {
    "id": 1948,
    "createdAt": "2026-11-17 20:28:57+07:00",
-   "updatedAt": "2026-11-19 17:34:07+07:00",
+   "updatedAt": "2026-11-19 18:27:01+07:00",
    "sportEventId": 4,
    "competitionId": 1066,
    "bracketId": null,
@@ -31701,7 +31701,7 @@
   {
    "id": 1981,
    "createdAt": "2026-11-18 20:40:25+07:00",
-   "updatedAt": "2026-11-19 17:34:26+07:00",
+   "updatedAt": "2026-11-19 18:27:19+07:00",
    "sportEventId": 4,
    "competitionId": 1099,
    "bracketId": null,
@@ -32025,7 +32025,7 @@
   {
    "id": 2014,
    "createdAt": "2026-11-19 17:34:38+07:00",
-   "updatedAt": "2026-11-19 17:34:38+07:00",
+   "updatedAt": "2026-11-19 18:27:36+07:00",
    "sportEventId": 4,
    "competitionId": 1132,
    "bracketId": null,
@@ -32041,7 +32041,7 @@
    "liveSportId": "",
    "matchDetail": {
     "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
-    "sportMatchId": "",
+    "sportMatchId": "bad5e630-9eb3-4c5c-ab3e-b76659b7181f",
     "liveStream": {
      "liveStatus": "false",
      "thumbnail": {
@@ -32138,24 +32138,25 @@
      "phase": "รอบ 16 ทีม",
      "matches": [
       {
-       "nocoId": "",
+       "nocoId": "2014",
        "matchNo": "739",
-       "round": "รอบ 16 ทีม",
        "group": "",
        "phase": "รอบ 16 ทีม",
        "time": "09:30",
-       "rowNumber": 740,
        "summaryScore": null,
+       "penaltyKick": "",
+       "rowNumber": 740,
        "teamA": {
-        "school": "",
-        "team": "",
+        "school": "บางลายพิทยาคม",
+        "team": "บางลายพิทยาคม",
         "score": ""
        },
        "teamB": {
         "school": "",
-        "team": "",
+        "team": "วัดสุทธิวราราม",
         "score": ""
        },
+       "round": "รอบ 16 ทีม",
        "penaltyKicks": [
         {
          "name": "Penalty",
@@ -32164,28 +32165,49 @@
          "scoreB": ""
         }
        ],
-       "livePlatform": null,
+       "livePlatform": {
+        "enabled": false,
+        "platforms": [
+         {
+          "name": "ch7on",
+          "linkUrl": "https://www.ch7.com/th/livestream/football2026/1795084475440/"
+         },
+         {
+          "name": "youtube",
+          "linkUrl": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+         },
+         {
+          "name": "facebook",
+          "linkUrl": "https://www.facebook.com/Ch7HDSports"
+         },
+         {
+          "name": "tiktok",
+          "linkUrl": "https://www.tiktok.com/@ch7hdsports"
+         }
+        ]
+       },
        "matchLabel": "739"
       },
       {
-       "nocoId": "",
+       "nocoId": "2014",
        "matchNo": "740",
-       "round": "รอบ 16 ทีม",
        "group": "",
        "phase": "รอบ 16 ทีม",
        "time": "10:35",
-       "rowNumber": 741,
        "summaryScore": null,
+       "penaltyKick": "",
+       "rowNumber": 741,
        "teamA": {
-        "school": "",
-        "team": "",
+        "school": "วิชูทิศ",
+        "team": "วิชูทิศ",
         "score": ""
        },
        "teamB": {
         "school": "",
-        "team": "",
+        "team": "พระแม่มารีสาทร",
         "score": ""
        },
+       "round": "รอบ 16 ทีม",
        "penaltyKicks": [
         {
          "name": "Penalty",
@@ -32194,28 +32216,49 @@
          "scoreB": ""
         }
        ],
-       "livePlatform": null,
+       "livePlatform": {
+        "enabled": false,
+        "platforms": [
+         {
+          "name": "ch7on",
+          "linkUrl": "https://www.ch7.com/th/livestream/football2026/1795084475440/"
+         },
+         {
+          "name": "youtube",
+          "linkUrl": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+         },
+         {
+          "name": "facebook",
+          "linkUrl": "https://www.facebook.com/Ch7HDSports"
+         },
+         {
+          "name": "tiktok",
+          "linkUrl": "https://www.tiktok.com/@ch7hdsports"
+         }
+        ]
+       },
        "matchLabel": "740"
       },
       {
-       "nocoId": "",
+       "nocoId": "2014",
        "matchNo": "741",
-       "round": "รอบ 16 ทีม",
        "group": "",
        "phase": "รอบ 16 ทีม",
        "time": "13:00",
-       "rowNumber": 742,
        "summaryScore": null,
+       "penaltyKick": "",
+       "rowNumber": 742,
        "teamA": {
-        "school": "",
-        "team": "",
+        "school": "เทพศิรินทร์",
+        "team": "เทพศิรินทร์",
         "score": ""
        },
        "teamB": {
         "school": "",
-        "team": "",
+        "team": "มหาวชิราวุธ จังหวัดสงขลา",
         "score": ""
        },
+       "round": "รอบ 16 ทีม",
        "penaltyKicks": [
         {
          "name": "Penalty",
@@ -32224,28 +32267,49 @@
          "scoreB": ""
         }
        ],
-       "livePlatform": null,
+       "livePlatform": {
+        "enabled": false,
+        "platforms": [
+         {
+          "name": "ch7on",
+          "linkUrl": "https://www.ch7.com/th/livestream/football2026/1795084475440/"
+         },
+         {
+          "name": "youtube",
+          "linkUrl": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+         },
+         {
+          "name": "facebook",
+          "linkUrl": "https://www.facebook.com/Ch7HDSports"
+         },
+         {
+          "name": "tiktok",
+          "linkUrl": "https://www.tiktok.com/@ch7hdsports"
+         }
+        ]
+       },
        "matchLabel": "741"
       },
       {
-       "nocoId": "",
+       "nocoId": "2014",
        "matchNo": "742",
-       "round": "รอบ 16 ทีม",
        "group": "",
        "phase": "รอบ 16 ทีม",
        "time": "14:05",
-       "rowNumber": 743,
        "summaryScore": null,
+       "penaltyKick": "",
+       "rowNumber": 743,
        "teamA": {
         "school": "",
-        "team": "",
+        "team": "ศีขรภูมิพิสัย",
         "score": ""
        },
        "teamB": {
         "school": "",
-        "team": "",
+        "team": "กันทรารมณ์",
         "score": ""
        },
+       "round": "รอบ 16 ทีม",
        "penaltyKicks": [
         {
          "name": "Penalty",
@@ -32254,7 +32318,27 @@
          "scoreB": ""
         }
        ],
-       "livePlatform": null,
+       "livePlatform": {
+        "enabled": false,
+        "platforms": [
+         {
+          "name": "ch7on",
+          "linkUrl": "https://www.ch7.com/th/livestream/football2026/1795084475440/"
+         },
+         {
+          "name": "youtube",
+          "linkUrl": "https://www.youtube.com/c/ch7hd?sub_confirmation=1"
+         },
+         {
+          "name": "facebook",
+          "linkUrl": "https://www.facebook.com/Ch7HDSports"
+         },
+         {
+          "name": "tiktok",
+          "linkUrl": "https://www.tiktok.com/@ch7hdsports"
+         }
+        ]
+       },
        "matchLabel": "742"
       }
      ]
