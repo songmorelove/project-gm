@@ -3,6 +3,39 @@
  "message": "Success",
  "data": [
   {
+   "id": 1132,
+   "sportEventId": 4,
+   "name": "รอบ 16 ทีม",
+   "competitionGroup": "รอบคัดเลือก - รอบ 16 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-21",
+   "endDate": "2026-11-21",
+   "bracketUrl": null,
+   "competitionData": {
+    "brackets": [
+     {
+      "gender": "ALL",
+      "bracketUrls": [
+       {
+        "displayOrder": 1,
+        "bracketUrl": "https://image-sapp-prod.bugaboo.tv/champ7hd/football2026/competition/Final-Nov19.jpg ",
+        "bracketUrlResized": {
+         "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+         "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+         "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+         "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-19 10:34:37+00:00",
+   "updatedAt": "2026-11-19 10:47:12+00:00"
+  },
+  {
    "id": 1099,
    "sportEventId": 4,
    "name": "รอบ 16 ทีม",
@@ -11,11 +44,29 @@
    "startDate": "2026-11-20",
    "endDate": "2026-11-20",
    "bracketUrl": null,
-   "competitionData": null,
+   "competitionData": {
+    "brackets": [
+     {
+      "gender": "ALL",
+      "bracketUrls": [
+       {
+        "displayOrder": 1,
+        "bracketUrl": "https://image-sapp-prod.bugaboo.tv/champ7hd/football2026/competition/Final-Nov19.jpg ",
+        "bracketUrlResized": {
+         "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+         "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+         "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+         "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+        }
+       }
+      ]
+     }
+    ]
+   },
    "displayOrder": 0,
    "isFeatured": false,
    "createdAt": "2026-11-18 13:40:23+00:00",
-   "updatedAt": "2026-11-18 13:40:23+00:00"
+   "updatedAt": "2026-11-19 10:47:12+00:00"
   },
   {
    "id": 1066,
@@ -30,7 +81,7 @@
    "displayOrder": 0,
    "isFeatured": false,
    "createdAt": "2026-11-17 11:10:20+00:00",
-   "updatedAt": "2026-11-17 13:29:45+00:00"
+   "updatedAt": "2026-11-19 10:33:59+00:00"
   },
   {
    "id": 1033,
@@ -45,7 +96,7 @@
    "displayOrder": 0,
    "isFeatured": false,
    "createdAt": "2026-11-17 10:34:52+00:00",
-   "updatedAt": "2026-11-17 11:17:19+00:00"
+   "updatedAt": "2026-11-19 10:33:41+00:00"
   },
   {
    "id": 1000,
@@ -1791,22 +1842,28 @@
    "endDate": null,
    "bracketUrl": null,
    "competitionData": {
-    "venueGuide": {
-     "title": "",
-     "imageUrl": "",
-     "venues": [
-      {
-       "label": "",
-       "name": "",
-       "mapUrl": ""
-      }
-     ]
-    }
+    "brackets": [
+     {
+      "gender": "ALL",
+      "bracketUrls": [
+       {
+        "displayOrder": 1,
+        "bracketUrl": "https://image-sapp-prod.bugaboo.tv/champ7hd/football2026/competition/Final-Nov19.jpg ",
+        "bracketUrlResized": {
+         "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MjAwLCJmaXQiOiJpbnNpZGUifX19",
+         "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6NTAwLCJmaXQiOiJpbnNpZGUifX19",
+         "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiZml0IjoiaW5zaWRlIn19fQ==",
+         "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLU5vdjE5LmpwZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJmaXQiOiJpbnNpZGUifX19"
+        }
+       }
+      ]
+     }
+    ]
    },
    "displayOrder": 8,
    "isFeatured": false,
    "createdAt": "2026-09-24 09:35:00+00:00",
-   "updatedAt": "2026-10-05 07:03:00+00:00"
+   "updatedAt": "2026-11-19 10:47:12+00:00"
   },
   {
    "id": 91,
@@ -1918,7 +1975,7 @@
   }
  ],
  "pagination": {
-  "total": 82,
+  "total": 83,
   "limit": 1000,
   "page": 1
  }
