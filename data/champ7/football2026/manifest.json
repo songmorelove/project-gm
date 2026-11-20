@@ -12,8 +12,8 @@
   {
    "file": "data/champ7/football2026/competitions.json",
    "url": "https://www.ch7.com/champ7hd/api/bff/competitions?sportEventId=4&showLastMatch=true&limit=1000&page=1",
-   "retrievedAt": "2026-11-19T19:12:47.018Z",
-   "sha256": "cf2750accd8754212d3dad91d5571488c2f43f19f3bd37be22dcfb0a323c8642"
+   "retrievedAt": "2026-11-20T10:36:13.193Z",
+   "sha256": "f14cee11794bf7751554d609f1b173a36dc2531df164a50a6fad465dc154bbf8"
   },
   {
    "file": "data/champ7/football2026/venues.json",
@@ -24,15 +24,15 @@
   {
    "file": "data/champ7/football2026/matches.json",
    "url": "https://www.ch7.com/champ7hd/api/bff/matches?sportEventId=4&limit=1000&sort=startTime&order=asc&upcoming=false&page=1",
-   "retrievedAt": "2026-11-19T19:12:49.910Z",
-   "sha256": "cdcc19362db88b4eeaefc49bbcd9fe7dd50ab417b2cd9c74029f4363f694c964"
+   "retrievedAt": "2026-11-20T10:36:14.828Z",
+   "sha256": "22843934b60ba29b827005c677405d5c198bc7fbcec56a7dc6ff5327c2df316d"
   },
   {
    "file": "data/champ7/football2026/home-features.json",
    "url": "https://www.ch7.com/champ7hd/football2026/home",
-   "retrievedAt": "2026-11-19T19:12:51.264Z",
-   "sha256": "bd022da9a7ab56d8d61da81319039aaf2b6d60305f214092b270ac638974c19c",
-   "pageSha256": "d8a0a5d59731e296c29d0c0f5a33791f2a112a0772e799c01f063378542c1f6d"
+   "retrievedAt": "2026-11-20T10:36:15.989Z",
+   "sha256": "1581e2ad237bdcb75ff99a27b8765cfb2cf60a904ebfa0b5694ba4078b6fdcc7",
+   "pageSha256": "56082f2aaab7b51fe3dcaf8ac5d37ca703dda45445328bf45580e3f8c27f1afc"
   }
  ]
 }
