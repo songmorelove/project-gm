@@ -2966,7 +2966,7 @@
   "match_day_name": "8",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665701",
   "opta_competition_id": "660"
  },
  {
@@ -3020,7 +3020,7 @@
   "match_day_name": "8",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665702",
   "opta_competition_id": "660"
  },
  {
@@ -3074,7 +3074,7 @@
   "match_day_name": "8",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665703",
   "opta_competition_id": "660"
  },
  {
@@ -3128,7 +3128,7 @@
   "match_day_name": "8",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665704",
   "opta_competition_id": "660"
  },
  {
@@ -3182,7 +3182,7 @@
   "match_day_name": "8",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665705",
   "opta_competition_id": "660"
  },
  {
@@ -3236,7 +3236,7 @@
   "match_day_name": "8",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665706",
   "opta_competition_id": "660"
  },
  {
@@ -3290,7 +3290,7 @@
   "match_day_name": "8",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665707",
   "opta_competition_id": "660"
  },
  {
@@ -3344,7 +3344,7 @@
   "match_day_name": "8",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665708",
   "opta_competition_id": "660"
  },
  {
@@ -3398,7 +3398,7 @@
   "match_day_name": "9",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665709",
   "opta_competition_id": "660"
  },
  {
@@ -3452,7 +3452,7 @@
   "match_day_name": "9",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665710",
   "opta_competition_id": "660"
  },
  {
@@ -3506,7 +3506,7 @@
   "match_day_name": "9",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665712",
   "opta_competition_id": "660"
  },
  {
@@ -3560,7 +3560,7 @@
   "match_day_name": "9",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665714",
   "opta_competition_id": "660"
  },
  {
@@ -3614,7 +3614,7 @@
   "match_day_name": "9",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665715",
   "opta_competition_id": "660"
  },
  {
@@ -3668,7 +3668,7 @@
   "match_day_name": "9",
   "is_cancel": false,
   "cancel_reason": null,
-  "opta_match_id": null,
+  "opta_match_id": "2665716",
   "opta_competition_id": "660"
  },
  {
@@ -5142,55 +5142,6 @@
   "opta_competition_id": "660"
  },
  {
-  "id": 37492,
-  "number_match": null,
-  "start_date": "2026-12-20",
-  "start_time": "19:00",
-  "match_status": 0,
-  "home_goal_count": 0,
-  "away_goal_count": 0,
-  "home_penalty_goal_count": 0,
-  "away_penalty_goal_count": 0,
-  "is_ca_approve": false,
-  "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-666dc28d-b48b-4e9f-b5b7-0967056c6fb3.jpg",
-  "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-cbef7069-37d1-43e8-a4a0-bdeeebcb8343.jpg",
-  "home_team": 7113,
-  "home_team_name": "บีจี ปทุม ยูไนเต็ด",
-  "away_team": 7114,
-  "away_team_name": "การท่าเรือ เอฟซี",
-  "home_team_name_en": "BG Pathum United",
-  "away_team_name_en": "Port FC",
-  "stadium": 11,
-  "stadium_name": "ทรู บีจี สเตเดียม",
-  "stadium_name_en": "True BG Stadium",
-  "home_team_alias": "BGPU",
-  "away_team_alias": "PORT",
-  "tournament_id": 224,
-  "tournament_name": "บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง 2026/27",
-  "tournament_name_en": "BYD SEALION 6 LEAGUE I 2026/27",
-  "match_no": 104,
-  "live": null,
-  "channel_info": null,
-  "channel_url": "",
-  "live_info": null,
-  "url": null,
-  "highlight_url": null,
-  "show_channel_on_public_website": false,
-  "attendance_number": 0,
-  "total_sale_ticket": 0,
-  "total_sale_souvenir": 0,
-  "stage_id": 1202,
-  "stage_name": "BYD SEALION 6 LEAGUE I 2026/27",
-  "stage_name_en": "BYD SEALION 6 LEAGUE I 2026/27",
-  "match_day_id": 7456,
-  "match_day_start_date": "2026-12-19",
-  "match_day_name": "13",
-  "is_cancel": false,
-  "cancel_reason": null,
-  "opta_match_id": null,
-  "opta_competition_id": "660"
- },
- {
   "id": 37507,
   "number_match": null,
   "start_date": "2026-12-22",
@@ -6165,6 +6116,55 @@
   "match_day_id": 7687,
   "match_day_start_date": "2027-01-10",
   "match_day_name": "9 (ตกค้าง)",
+  "is_cancel": false,
+  "cancel_reason": null,
+  "opta_match_id": null,
+  "opta_competition_id": "660"
+ },
+ {
+  "id": 37492,
+  "number_match": null,
+  "start_date": "2027-01-17",
+  "start_time": "18:00",
+  "match_status": 0,
+  "home_goal_count": 0,
+  "away_goal_count": 0,
+  "home_penalty_goal_count": 0,
+  "away_penalty_goal_count": 0,
+  "is_ca_approve": false,
+  "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-666dc28d-b48b-4e9f-b5b7-0967056c6fb3.jpg",
+  "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260714-111624-cbef7069-37d1-43e8-a4a0-bdeeebcb8343.jpg",
+  "home_team": 7113,
+  "home_team_name": "บีจี ปทุม ยูไนเต็ด",
+  "away_team": 7114,
+  "away_team_name": "การท่าเรือ เอฟซี",
+  "home_team_name_en": "BG Pathum United",
+  "away_team_name_en": "Port FC",
+  "stadium": 11,
+  "stadium_name": "ทรู บีจี สเตเดียม",
+  "stadium_name_en": "True BG Stadium",
+  "home_team_alias": "BGPU",
+  "away_team_alias": "PORT",
+  "tournament_id": 224,
+  "tournament_name": "บีวายดี ซีไลออน ซิกส์ ลีกหนึ่ง 2026/27",
+  "tournament_name_en": "BYD SEALION 6 LEAGUE I 2026/27",
+  "match_no": 104,
+  "live": null,
+  "channel_info": null,
+  "channel_url": "",
+  "live_info": null,
+  "url": null,
+  "highlight_url": "",
+  "show_channel_on_public_website": false,
+  "attendance_number": 0,
+  "total_sale_ticket": 0,
+  "total_sale_souvenir": 0,
+  "stage_id": 1202,
+  "stage_name": "BYD SEALION 6 LEAGUE I 2026/27",
+  "stage_name_en": "BYD SEALION 6 LEAGUE I 2026/27",
+  "match_day_id": 7758,
+  "match_day_start_date": "2027-01-17",
+  "match_day_name": "13 (ตกค้าง)",
   "is_cancel": false,
   "cancel_reason": null,
   "opta_match_id": null,
