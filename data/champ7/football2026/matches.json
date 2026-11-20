@@ -31701,7 +31701,7 @@
   {
    "id": 1981,
    "createdAt": "2026-11-18 20:40:25+07:00",
-   "updatedAt": "2026-11-19 18:27:19+07:00",
+   "updatedAt": "2026-11-20 16:12:53+07:00",
    "sportEventId": 4,
    "competitionId": 1099,
    "bracketId": null,
@@ -31825,12 +31825,12 @@
        "teamA": {
         "school": "อัสสัมชัญธนบุรี",
         "team": "อัสสัมชัญธนบุรี",
-        "score": ""
+        "score": "4"
        },
        "teamB": {
         "school": "",
         "team": "ขัติยะวงษา",
-        "score": ""
+        "score": "2"
        },
        "round": "รอบ 16 ทีม",
        "penaltyKicks": [
@@ -31876,12 +31876,12 @@
        "teamA": {
         "school": "อัสสัมชัญศรีราชา",
         "team": "อัสสัมชัญศรีราชา",
-        "score": ""
+        "score": "5"
        },
        "teamB": {
         "school": "",
         "team": "วชิราลัย",
-        "score": ""
+        "score": "2"
        },
        "round": "รอบ 16 ทีม",
        "penaltyKicks": [
@@ -31927,12 +31927,12 @@
        "teamA": {
         "school": "ท่าข้ามพิทยาคม",
         "team": "ท่าข้ามพิทยาคม",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "กรุงเทพคริสเตียนวิทยาลัย",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบ 16 ทีม",
        "penaltyKicks": [
@@ -31973,25 +31973,25 @@
        "phase": "รอบ 16 ทีม",
        "time": "14:05",
        "summaryScore": null,
-       "penaltyKick": "",
+       "penaltyKick": "6-5",
        "rowNumber": 739,
        "teamA": {
         "school": "อัสสัมชัญ",
         "team": "อัสสัมชัญ",
-        "score": ""
+        "score": "3"
        },
        "teamB": {
         "school": "",
         "team": "ภัทรบพิตร",
-        "score": ""
+        "score": "3"
        },
        "round": "รอบ 16 ทีม",
        "penaltyKicks": [
         {
          "name": "Penalty",
-         "status": false,
-         "scoreA": "",
-         "scoreB": ""
+         "status": true,
+         "scoreA": "6",
+         "scoreB": "5"
         }
        ],
        "livePlatform": {
