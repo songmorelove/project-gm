@@ -7,6 +7,7 @@ import {PLAYING_TIME_LABEL} from '@/application/playing-time';
 import {onReportScope,reportScope} from '@/application/report-scope';
 import {Flag} from './flag';
 import {getPublishedRosterIdentity} from '@/application/published-roster-identities.mjs';
+import {Champ7Badge} from './champ7-alumni-tab';
 import './player-profile-review.css';
 import {useI18n} from './i18n';
 import {displayLocale} from '../application/display-locale.mjs';
@@ -54,7 +55,7 @@ export function OpponentPlayerProfile({player,club,titleRef,youth=false}:{player
    <div className="pp-who"><h1 ref={titleRef} tabIndex={-1}>{personName(player.name,player.nameTh)}</h1>
     <p>{other?<>{other} · </>:null}<TeamLink name={club}>{teamName(club)}</TeamLink>{youth?' U-21':''}</p>
     <ul className="pp-chips"><li className="pp-pos" data-position={player.position}>{player.position}</li>{country!=='—'&&<li title={t(country)} className="pp-nation"><Flag code={player.countryCode??known?.nationalityCode}/>{t(country)}{code&&code!==t(country)?<small> {code}</small>:null}</li>}{pt&&<li className="pp-pt" data-pt={pt.label} title={t('{label}: started {s} of the club’s {n} matches, {a} appearances, {m}′ = {p}% of the club’s minutes (official match reports).',{label:t(PLAYING_TIME_LABEL[pt.label]),s:pt.starts??'—',n:pt.matches,a:pt.appearances,m:pt.minutes??'—',p:pt.minutes===null?'—':Math.round(100*pt.minutes/(pt.matches*90))})}>{t(PLAYING_TIME_LABEL[pt.label])}{multiComp?<small> · {t(scopeChoice==='league'?'League only':'All competitions')}</small>:null}</li>}
-     {age!==null&&<li>{t('{n} yrs',{n:age})}{bornText?` · ${bornText}`:''}</li>}{age===null&&bornText&&<li className="pp-bad-dob" title={t('The official record gives this birth date, which cannot be right for a league player.')}>{t('Age —')} · {t('official birth date {d} looks wrong',{d:bornText})}</li>}{height?<li>{height} cm</li>:null}</ul>
+     {age!==null&&<li>{t('{n} yrs',{n:age})}{bornText?` · ${bornText}`:''}</li>}{age===null&&bornText&&<li className="pp-bad-dob" title={t('The official record gives this birth date, which cannot be right for a league player.')}>{t('Age —')} · {t('official birth date {d} looks wrong',{d:bornText})}</li>}{height?<li>{height} cm</li>:null}<Champ7Badge nameTh={player.nameTh??known?.nameTh??null} dateOfBirth={born}/></ul>
     {!youth&&<CompareFromProfile player={player}/>}</div>
    <div className="pp-kpis"><dl>{KPIS.map(([k,label])=><div key={k}><dd data-zero={stats[k]===0||undefined}>{stats[k]??'—'}{k==='assists'&&clipAst!==null?<sup>*</sup>:null}</dd><dt>{t(label)}</dt></div>)}</dl>
     <p>{season} · {youth?t('U-21 League'):player.seasonTotals?t('All competitions'):t('This competition')}{clipAst!==null?<> · * {t('assists: league matches, read from the official highlights')}</>:null}</p></div>

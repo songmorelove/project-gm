@@ -5,18 +5,22 @@
  * published file (scripts/champ7-sync): the day's matches by venue with the broadcast link, the lines of the draw,
  * each school's path, the site's top-scorer table and the hall of champions. Counts are plain sums of those rows.
  * Players are school students: only the names the competition site itself publishes appear, with no profiles.
+ * One exception, adults only (20 Nov 2026): past award winners now registered in the Thai League link to their
+ * Thai League profile (app/champ7-alumni-tab.tsx).
  */
 import {useEffect,useMemo,useState} from 'react';
-import {CalendarDays,ExternalLink,GitBranch,Medal,Route,School,Search,Star,Trophy,Tv,X,ChevronLeft} from 'lucide-react';
+import {CalendarDays,ExternalLink,GitBranch,GraduationCap,Medal,Route,School,Search,Star,Trophy,Tv,X,ChevronLeft} from 'lucide-react';
 import {useI18n} from './i18n';
 import {changeError,changeMemberData,signInHref,useMemberData} from './member-account';
 import {ScrollRow} from './scroll-row';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {type Champ7Data,type Champ7Match,type SchoolPath,type SchoolStatus,currentRound,hasShootout,isPlayed,linesOf,matchDays,resultFor,
  roundLabel,schoolPaths,schoolsStillIn,searchKey,sideOf,totals,winnerOf,knockoutRounds} from '@/application/champ7';
+import {loadChamp7 as loadShared} from './champ7-data';
+import {Champ7Alumni} from './champ7-alumni-tab';
 import './champ7-page.css';
 
-type Tab='matches'|'knockout'|'lines'|'schools'|'scorers'|'champions';
+type Tab='matches'|'knockout'|'lines'|'schools'|'scorers'|'champions'|'alumni';
 const TABS:{id:Tab;label:string;icon:typeof Trophy}[]=[
  {id:'matches',label:'Matches & results',icon:CalendarDays},
  {id:'knockout',label:'Road to the final',icon:Route},
@@ -24,19 +28,12 @@ const TABS:{id:Tab;label:string;icon:typeof Trophy}[]=[
  {id:'schools',label:'Schools',icon:School},
  {id:'scorers',label:'Top scorers',icon:Medal},
  {id:'champions',label:'Past champions',icon:Trophy},
+ {id:'alumni',label:'Now in the Thai League',icon:GraduationCap},
 ];
 type View={tab:Tab;date:string|null;line:number|null;school:string|null};
 
-let cache:Promise<Champ7Data>|null=null,loaded:Champ7Data|null=null;
-async function fetchJson<T>(file:string):Promise<T>{
- for(const url of [`/data/${file}`,`/api/public-data?file=${encodeURIComponent(file)}`]){try{const r=await fetch(url,{cache:'no-cache'});if(r.ok)return await r.json() as T}catch{/* next */}}
- throw new Error('load');
-}
-function loadChamp7():Promise<Champ7Data>{
- if(!cache)cache=(async()=>{const index=await fetchJson<{events:{file:string}[]}>('champ7-index.json');const first=index.events?.[0];
-  if(!first)throw new Error('none');return fetchJson<Champ7Data>(first.file)})().then(d=>(loaded=d),e=>{cache=null;throw e});
- return cache;
-}
+let loaded:Champ7Data|null=null;
+const loadChamp7=()=>loadShared().then(d=>(loaded=d));
 const bangkokDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
 const TABS_IDS=TABS.map(t=>t.id) as string[];
 function readView():View{
@@ -115,6 +112,7 @@ export function Champ7Page(){
   {view.tab==='schools'&&<SchoolsTab data={data} paths={derived.paths} stillIn={stillIn} school={view.school} fmt={fmt} venueName={venueName} onBack={()=>go({school:null})}/>}
   {view.tab==='scorers'&&<ScorersTab data={data} byKey={derived.byKey}/>}
   {view.tab==='champions'&&<ChampionsTab data={data} byKey={derived.byKey}/>}
+  {view.tab==='alumni'&&<Champ7Alumni data={data}/>}
 
   <p className="c7-foot">{t('Results, lines and the top-scorer table as the Channel 7HD competition site publishes them. Players are school students: only the names the site publishes are shown.')}</p>
  </section>;

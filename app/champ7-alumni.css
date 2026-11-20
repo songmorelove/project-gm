@@ -1,0 +1,23 @@
+/* บอล 7 สี alumni now in the Thai League (20 Nov 2026), inside the บอล 7 สี page (.c7 tokens), and the profile badge. */
+.c7a{display:flex;flex-direction:column;gap:10px}
+.c7a-head{display:flex;flex-direction:column;gap:4px;padding:12px 14px;background:#fff;border:1px solid var(--c7-line,#e2e8f0);border-radius:12px}
+.c7a-head h2{display:flex;align-items:center;gap:7px;margin:0;font-size:16px;font-weight:700;color:var(--c7-ink,#16233a)}
+.c7a-head h2 svg{color:var(--c7-accent,#B5122F)}
+.c7a-count{margin:0;font-size:13.5px;font-weight:600}
+.c7a-how{margin:0;font-size:12px;line-height:1.5;color:var(--c7-muted,#5b6b80)}
+.c7a-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:8px;margin:0;padding:0;list-style:none}
+.c7a-row{display:flex;flex-direction:column;gap:8px;padding:11px 13px}
+.c7a-who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.c7a-name{font-size:15px;font-weight:700;color:var(--c7-ink,#16233a)}
+.gm-product-shell .c7 a.c7a-name{color:var(--c7-ink,#16233a);text-decoration:none}
+.gm-product-shell .c7 a.c7a-name:hover{color:var(--c7-accent,#B5122F);text-decoration:underline}
+.c7a-awards{font-size:12px;color:var(--c7-muted,#5b6b80);line-height:1.4}
+.c7a-clubs{display:flex;flex-direction:column;gap:4px;margin:0;padding:8px 0 0;border-top:1px solid #eef2f6;list-style:none}
+.c7a-clubs li{display:flex;align-items:center;gap:7px;min-width:0;font-size:13px;font-weight:600}
+.c7a-clubs li>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.c7a-clubs img,.c7a-clubs .club-crest{flex:none;width:22px;height:22px;object-fit:contain}
+.c7a-clubs small{flex:none;padding:1px 7px;border-radius:999px;background:var(--c7-soft,#f6f8fb);border:1px solid var(--c7-line,#e2e8f0);font-size:11px;font-weight:700;color:var(--c7-muted,#5b6b80)}
+.c7a-clubs small[data-level=T1]{background:#fdeef1;border-color:#f3c3cd;color:#9f1239}
+.pp-chips li.pp-c7{padding:0;background:none;border:0}
+.pp-chips li.pp-c7 a{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:#fff7e6;border:1px solid #f2d39b;color:#7a4b00;font-size:12px;font-weight:600;text-decoration:none}
+.pp-chips li.pp-c7 a:hover{border-color:#d9a441}
