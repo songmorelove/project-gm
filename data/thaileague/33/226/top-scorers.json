@@ -9,12 +9,12 @@
   "goal_for": 8
  },
  {
-  "person_id": 1228,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250811-185630-c39b0fcc-ae35-4afa-806b-952cf234b812.png",
-  "first_name": "CAIO",
-  "last_name": "RODRIGUES DA CRUZ",
-  "first_name_en": "CAIO",
-  "last_name_en": "RODRIGUES DA CRUZ",
+  "person_id": 94724,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
+  "first_name": "SAMUEL",
+  "last_name": "GOMES DA MATA",
+  "first_name_en": "SAMUEL",
+  "last_name_en": "GOMES DA MATA",
   "goal_for": 6
  },
  {
@@ -27,13 +27,22 @@
   "goal_for": 6
  },
  {
-  "person_id": 94724,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
-  "first_name": "SAMUEL",
-  "last_name": "GOMES DA MATA",
-  "first_name_en": "SAMUEL",
-  "last_name_en": "GOMES DA MATA",
+  "person_id": 1228,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250811-185630-c39b0fcc-ae35-4afa-806b-952cf234b812.png",
+  "first_name": "CAIO",
+  "last_name": "RODRIGUES DA CRUZ",
+  "first_name_en": "CAIO",
+  "last_name_en": "RODRIGUES DA CRUZ",
   "goal_for": 6
+ },
+ {
+  "person_id": 20921,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155329-a1395523-015d-4e10-81b4-feca22426e37.png",
+  "first_name": "ปิยณัฐ",
+  "last_name": "ทอดสนิท",
+  "first_name_en": "PAYANAT",
+  "last_name_en": "THODSANID",
+  "goal_for": 5
  },
  {
   "person_id": 5632,
@@ -54,12 +63,12 @@
   "goal_for": 5
  },
  {
-  "person_id": 795,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-194101-f68f5675-1e90-4cbd-8058-c059460753b3.png",
-  "first_name": "TIAGO",
-  "last_name": "OLIVEIRA DE SOUZA",
-  "first_name_en": "TIAGO",
-  "last_name_en": "OLIVEIRA DE SOUZA",
+  "person_id": 64041,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-185543-0899eeaf-b9d9-443a-9257-ded44fb76406",
+  "first_name": "PEDRO HENRIQUE CORTES OLIVEIRA",
+  "last_name": "GOIS",
+  "first_name_en": "PEDRO HENRIQUE CORTES OLIVEIRA",
+  "last_name_en": "GOIS",
   "goal_for": 5
  },
  {
@@ -72,21 +81,12 @@
   "goal_for": 5
  },
  {
-  "person_id": 20921,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155329-a1395523-015d-4e10-81b4-feca22426e37.png",
-  "first_name": "ปิยณัฐ",
-  "last_name": "ทอดสนิท",
-  "first_name_en": "PAYANAT",
-  "last_name_en": "THODSANID",
+  "person_id": 795,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-194101-f68f5675-1e90-4cbd-8058-c059460753b3.png",
+  "first_name": "TIAGO",
+  "last_name": "OLIVEIRA DE SOUZA",
+  "first_name_en": "TIAGO",
+  "last_name_en": "OLIVEIRA DE SOUZA",
   "goal_for": 5
- },
- {
-  "person_id": 67998,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-212055-a35f6b24-4074-441a-a83f-756e72309605.png",
-  "first_name": "THIAGO",
-  "last_name": "RODRIGUES DA SILVA",
-  "first_name_en": "THIAGO",
-  "last_name_en": "RODRIGUES DA SILVA",
-  "goal_for": 4
  }
 ]
