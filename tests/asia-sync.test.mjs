@@ -135,3 +135,15 @@ test('the published Asia file is consistent', { skip: !existsSync(published) }, 
     for (const m of c.matches) for (const t of [m.home, m.away]) if (t.country === 'THA') assert.ok(t.club, `${c.id}: Thai club without our name: ${t.name}`);
   }
 });
+
+// QC on dev (22 Nov 2026): the page could not load its file on Vercel because the build's copy step only knew the older
+// file names. Both the copy step and the data route must accept the Asia files.
+test('the hosted build copies the Asia files and the data route serves them', () => {
+  const copy = readFileSync(new URL('../scripts/copy-public-data.mjs', import.meta.url), 'utf8');
+  const route = readFileSync(new URL('../app/api/public-data/route.ts', import.meta.url), 'utf8');
+  const pattern = src => new RegExp(/\/(\^\(index[^/]*\$)\//.exec(src)[1]);
+  for (const f of [`asia-${SEASON.slug}.json`, 'asia-index.json']) {
+    assert.ok(pattern(copy).test(f), `copy step: ${f}`);
+    assert.ok(pattern(route).test(f), `data route: ${f}`);
+  }
+});

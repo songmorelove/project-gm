@@ -5,5 +5,5 @@ import {mkdirSync,readdirSync,copyFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 const from=join(process.cwd(),'data','public'),to=join(process.cwd(),'public','data');
 rmSync(to,{recursive:true,force:true});mkdirSync(to,{recursive:true});
-let n=0;for(const f of readdirSync(from))if(/^(index|transfers|coaches|thaileague-\d{1,6}(-lineups)?|people-\d{2}|champ7-[a-z0-9-]{3,40})\.json$/.test(f)){copyFileSync(join(from,f),join(to,f));n++;}
+let n=0;for(const f of readdirSync(from))if(/^(index|transfers|coaches|thaileague-\d{1,6}(-lineups)?|people-\d{2}|champ7-[a-z0-9-]{3,40}|asia-[a-z0-9-]{3,40})\.json$/.test(f)){copyFileSync(join(from,f),join(to,f));n++;}
 console.log(`copied ${n} public data files to public/data`);
