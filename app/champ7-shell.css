@@ -20,3 +20,9 @@ button.gm-account-feedback{width:100%;border:0;background:transparent;text-align
 @media(min-width:1301px) and (max-width:1400px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 7px}}
 @media(min-width:1251px) and (max-width:1300px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 5px;gap:5px}}
 @media(min-width:761px) and (max-width:1250px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 4px;gap:4px;font-size:13px}.gm-product-shell.gm-shell nav.gm-topnav a svg{width:15px;height:15px}}
+/* Fourteen items since Asia (22 Nov 2026): one pixel less each side above 1250 px, and text only (no icons) from 761 to
+   1250 px, so every item stays in view in Thai and English (checked 1024–1920). */
+@media(min-width:1401px) and (max-width:1460px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 7px}}
+@media(min-width:1301px) and (max-width:1400px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 6px}}
+@media(min-width:1251px) and (max-width:1300px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 4px;gap:4px}}
+@media(min-width:761px) and (max-width:1250px){.gm-product-shell.gm-shell nav.gm-topnav a svg{display:none}.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 6px}}

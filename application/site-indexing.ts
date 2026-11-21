@@ -34,7 +34,7 @@ export const PREVIEW_BOTS = ["facebookexternalhit", "Facebot", "Twitterbot", "Te
   "Slackbot-LinkExpanding", "Slackbot", "LinkedInBot", "Pinterestbot"];
 
 /** Public pages listed in the sitemap (sections inside a page share its address). */
-export const SITEMAP_PATHS = ["/home", "/champ7", "/dream-team", "/coaches", "/transfers", "/tactics", "/matchday", "/about", "/privacy", "/terms"];
+export const SITEMAP_PATHS = ["/home", "/champ7", "/asia", "/dream-team", "/coaches", "/transfers", "/tactics", "/matchday", "/about", "/privacy", "/terms"];
 
 export function robotsTxt(env: Env, origin: string): string {
   const open = indexingOn(env);

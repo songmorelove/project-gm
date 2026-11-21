@@ -30,7 +30,7 @@ import {crestSrc} from '@/application/club-crests';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
 import {startTrail,setNavigator,useCanGoBack,goBack} from './nav-trail';
 import {PlayerHoverCard} from './player-hover-card';
-import {ArrowLeft,BadgeCheck,School,Star} from 'lucide-react';
+import {ArrowLeft,BadgeCheck,Globe2,School,Star} from 'lucide-react';
 import {MemberGate,MemberChip} from './membership';
 import {AccountChip} from './member-account';
 import {SiteFooter} from './legal-page';
@@ -138,10 +138,12 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const backButton=<button type="button" className="gm-back" hidden={!canGoBack} onClick={()=>goBack('/home')} title={t('Back to the previous page')} aria-label={t('Back to the previous page')}><ArrowLeft size={17} aria-hidden/><span>{t('Back')}</span></button>;
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
- const publicPage=['home','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member','champ7','dream'].includes(current);
+ const publicPage=['home','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member','champ7','asia','dream'].includes(current);
  const champ7=current==='champ7';
+ // Thai clubs in Asia is not about one club either (22 Nov 2026); its data is the AFC's and AFF's, not the Thai League's.
+ const asia=current==='asia';
  // Fan pages are not about one Thai League club: the bar names the page instead of the club picker.
- const fanPage=champ7?{icon:School,title:'Schools 7-a-side',line:'Channel 7HD schools competition'}:current==='dream'?{icon:Star,title:'Dream team',line:'Thai League 1–3 players · for fans'}:null;
+ const fanPage=champ7?{icon:School,title:'Schools 7-a-side',line:'Channel 7HD schools competition'}:asia?{icon:Globe2,title:'Thai clubs in Asia',line:'ACL Elite · ACL Two · Shopee Cup'}:current==='dream'?{icon:Star,title:'Dream team',line:'Thai League 1–3 players · for fans'}:null;
  const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??t('Choose a club'):t('Loading club…'):workspace.clubName;
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
  // The browser tab and shared links name the section and the club in the viewer's language (QC 14 Nov 2026: several
@@ -157,7 +159,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[current,displayedClub,locale]);
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
- const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School,dream:Star};
+ const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School,asia:Globe2,dream:Star};
  const group=navigationGroupForModule(current);
  const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={e=>{setOpen(false);switchTacticsView(e);}} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
  const crest=displayedBadge?<Image className="gm-team-crest" src={displayedBadge} alt={displayedClub+' crest'} width={40} height={44} unoptimized/>:<span className="gm-team-crest-fallback">{displayedClub.slice(0,2)}</span>;
@@ -176,7 +178,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
   {/* บอล 7 สี is not about a Thai League club: the bar names the competition there instead of the club picker. */}
   {fanPage?<div className="gm-clubbar-id gm-clubbar-c7"><span className="gm-c7-mark" aria-hidden><fanPage.icon size={18}/></span><span><strong>{t(fanPage.title)}</strong><small>{t(fanPage.line)}</small></span></div>
    :publicPage?<ClubPicker subtitle={clubLine}/>:<div className="gm-clubbar-id">{crest}<span><strong>{teamName(displayedClub)}</strong><small>{clubLine}</small></span></div>}
-  {fresh&&!champ7&&<span className="gm-clubbar-fresh" title={t('Source: official Thai League data')}><CheckIcon size={18} aria-hidden/><span title={fresh.day}><strong>{t('Official data {time}',{time:`${fresh.date} ${fresh.time}`})}</strong></span></span>}
+  {fresh&&!champ7&&!asia&&<span className="gm-clubbar-fresh" title={t('Source: official Thai League data')}><CheckIcon size={18} aria-hidden/><span title={fresh.day}><strong>{t('Official data {time}',{time:`${fresh.date} ${fresh.time}`})}</strong></span></span>}
   {/* Owner, 16 Nov 2026: "แจ้งปัญหา / เสนอแนะ" in the club bar, always with its words (บอล 7 สี moved to the main menu). */}
   <div className="gm-clubbar-tools"><FeedbackButton className="gm-clubbar-feedback" onOpen={()=>openFeedback()}/><MemberChip/><AccountChip/><a className="gm-about-link" href={viewing?.href('/about')??'/about'} aria-current={current==='about'?'page':undefined} title={t('About this site · contact')}><Info size={15} aria-hidden/><span>{t('About')}</span></a><LanguageSwitch/></div></header>;
  // English labels are longer than Thai: the top menu uses the short names in English so all sections fit at 1280px (27 Oct).

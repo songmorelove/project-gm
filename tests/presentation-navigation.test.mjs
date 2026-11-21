@@ -8,11 +8,13 @@ const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNe
 const {productModules,navigationGroups,activeProductModule,navigationGroupForModule,usesMatchdayHubNavigation}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 
 test('presentation menu has Home and the four coach pages (Data status and the 90-day plan live in the back office), with working module targets',()=>{
- // Coaches tab added by the owner on 3 Nov 2026; บอล 7 สี last in the row on 16 Nov 2026 ("เอามาอยู่ bar เหมือนอันอื่น").
- assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Player search','Coaches','Transfers','Schools 7-a-side','Dream team']);
- assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/#players','/coaches','/transfers','/champ7','/dream-team']);
+ // Coaches tab added by the owner on 3 Nov 2026; บอล 7 สี last in the row on 16 Nov 2026 ("เอามาอยู่ bar เหมือนอันอื่น");
+ // Asia after League & Stats on 22 Nov 2026 ("เพิ่ม รายการ asia ที่ทีมไทยไปแข่ง").
+ assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Asia','Player search','Coaches','Transfers','Schools 7-a-side','Dream team']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/asia','/#players','/coaches','/transfers','/champ7','/dream-team']);
  assert.equal(activeProductModule('/champ7?tab=schools&school=x'),'champ7');
  assert.equal(activeProductModule('/dream-team?f=4-3-3&p=1~2'),'dream');
+ assert.equal(activeProductModule('/asia?tab=acl-two&show=all'),'asia');
  assert.equal(new Set(navigationGroups.flatMap(g=>g.members)).size,navigationGroups.flatMap(g=>g.members).length);
 });
 

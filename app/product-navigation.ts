@@ -12,6 +12,8 @@ export const productModules = [
  {id:'schedule',label:'Match calendar',href:'/#calendar'},
  {id:'fixtures',label:'Match results',href:'/#fixtures'},
  {id:'competitions',label:'League & Stats',href:'/#competitions'},
+ // Thai clubs in Asia (owner, 22 Nov 2026: "เพิ่ม รายการ asia ที่ทีมไทยไปแข่ง … พวก acl"): ACL Elite, ACL Two, Shopee Cup.
+ {id:'asia',label:'Asia',href:'/asia'},
  {id:'players',label:'Player search',href:'/#players'},
  {id:'coaches',label:'Coaches',href:'/coaches'},
  {id:'transfers',label:'Transfers',href:'/transfers'},
@@ -42,6 +44,7 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Match calendar',short:'Calendar',primary:'schedule',members:['schedule']},
  {label:'Match results',short:'Results',primary:'fixtures',members:['fixtures']},
  {label:'League & Stats',short:'League',primary:'competitions',members:['competitions']},
+ {label:'Asia',short:'Asia',primary:'asia',members:['asia']},
  {label:'Player search',short:'Players',primary:'players',members:['players']},
  // Owner, 3 Nov 2026: "โค้ชผมขอ tab ขึ้นมาเลย" — head coaches get their own tab.
  {label:'Coaches',short:'Coaches',primary:'coaches',members:['coaches']},

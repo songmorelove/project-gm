@@ -850,3 +850,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   that is not a form with a server error; it now goes back to the sign-in page like a wrong password (test added).
 - 22 Nov (QC round 2): the road-to-the-final note no longer says the competition site has not published the draw after the
   last 16 — the quarter-final pairs (30 Nov) are out. It now only says places not drawn yet are shown as such.
+
+- 22 Nov (owner at 02:50: "เพิ่ม รายการ asia ที่ทีมไทยไปแข่ง … พวก acl", then "ทำก่อนเปิดตัว"): Thai clubs in Asia.
+  A new page /asia ("เอเชีย" in the main menu, after League & Stats) with ACL Elite (Buriram, Port, Ratchaburi), ACL Two
+  (BG Pathum) and the Shopee Cup (Buriram, Port, Ratchaburi): next matches, a card per Thai club (place in each group,
+  last five results in Asia, next match), and per competition the source's group tables and the Thai clubs' fixtures
+  and results with scorers (every match of the group one tap away). A home card lists the next Asian matches, the
+  viewed club's first. Data: scripts/asia-sync reads the AFC's own fixtures and standings JSON and the AFF Shopee Cup
+  site's match list and standings pages every three hours (.github/workflows/update-asia.yml); a source that fails
+  keeps its last good copy. The top menu fits all fourteen items from 1024 to 1920 px in Thai and English (icons hidden
+  from 761 to 1250 px). Tests: tests/asia-sync.test.mjs, tests/asia.test.mjs (the file's results agree with the tables).

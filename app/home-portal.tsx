@@ -27,6 +27,7 @@ import {seasonGames} from './use-fixture-catalog';
 import './home-portal.css';
 import {TeamLink,MatchLink,CompetitionLink,SheetPlayerLink,fixtureKeyOf} from './app-links';
 import {CoachLine} from './coaches-page';
+import {AsiaHomeCard} from './asia-home';
 
 type LineupReport={tournament:number;date:string;home:string;away:string;homeScore:number;awayScore:number;
  lineups:{home:{number:number;name:string}[];away:{number:number;name:string}[]};events:{minute:number|string;side:'home'|'away';type:string;player:number}[];eventsAvailable:boolean};
@@ -185,6 +186,8 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
       <ClubCrest name={o}/><span className="hm-fx-text"><strong><TeamLink name={o}>{teamName(o)}</TeamLink></strong><small>{kickoff(m)?`${kickoff(m)} · `:''}<CompetitionLink tournament={m.tournament}>{compName(m.tournament)}</CompetitionLink></small></span>
       <span className="hm-fx-ha" data-home={m.home===club||undefined}>{m.home===club?t('Home'):t('Away')}</span></li>})}</ul>
     </section>}
+    {/* Thai clubs in Asia (22 Nov 2026): the next ACL Elite, ACL Two and Shopee Cup matches. */}
+    <AsiaHomeCard club={club}/>
    </aside>
   </div>
  </section>;
