@@ -36,31 +36,22 @@
   "goal_for": 9
  },
  {
-  "person_id": 95039,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260904-170535-ec45b21f-6b1f-4c9e-9747-5f4282d60b86.png",
-  "first_name": "YUTA",
-  "last_name": "YAMAGUCHI",
-  "first_name_en": "YUTA",
-  "last_name_en": "YAMAGUCHI",
-  "goal_for": 7
- },
- {
   "person_id": 5279,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-112841-f9ebfe9e-a7f5-4cdc-9358-57e6038d3bf8.png",
   "first_name": "สมศักดิ์",
   "last_name": "มุสิกะพันธ์",
   "first_name_en": "SOMSAK",
   "last_name_en": "MUSIKAPHAN",
-  "goal_for": 7
+  "goal_for": 8
  },
  {
-  "person_id": 94982,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-143442-5ab053d5-a15f-41f6-ad48-1b7ceda9e68f.png",
-  "first_name": "LUCAS",
-  "last_name": "DE AZEVEDO MACEDO",
-  "first_name_en": "LUCAS",
-  "last_name_en": "DE AZEVEDO MACEDO",
-  "goal_for": 7
+  "person_id": 75477,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-213912-307efc64-c3e3-49b3-8c4c-a9b73ad62ef5.png",
+  "first_name": "YUTO",
+  "last_name": "YOSHIJIMA",
+  "first_name_en": "YUTO",
+  "last_name_en": "YOSHIJIMA",
+  "goal_for": 8
  },
  {
   "person_id": 74892,
@@ -69,7 +60,7 @@
   "last_name": "THOMAS",
   "first_name_en": "CHINONSO KINGSLEY",
   "last_name_en": "THOMAS",
-  "goal_for": 7
+  "goal_for": 8
  },
  {
   "person_id": 904,
@@ -78,6 +69,15 @@
   "last_name": "ตรงกระโทก",
   "first_name_en": "WARUT",
   "last_name_en": "TRONGKRATOK",
+  "goal_for": 7
+ },
+ {
+  "person_id": 95039,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260904-170535-ec45b21f-6b1f-4c9e-9747-5f4282d60b86.png",
+  "first_name": "YUTA",
+  "last_name": "YAMAGUCHI",
+  "first_name_en": "YUTA",
+  "last_name_en": "YAMAGUCHI",
   "goal_for": 7
  },
  {
