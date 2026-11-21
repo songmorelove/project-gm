@@ -259,7 +259,8 @@ function KnockoutTab({data,fmt,venueName}:{data:Champ7Data;fmt:Fmt;venueName:(id
  const rounds=knockoutRounds(data);
  if(!rounds.length)return <div className="c7-empty">{t('The knockout rounds have not been published yet.')}</div>;
  return <div className="c7-tab">
-  <p className="c7-ko-note">{t('Each match is knockout: the winner goes on to the next round. Places not drawn yet are shown as such; the site has not published how the lines meet after the last 16.')}</p>
+  {/* QC 22 Nov 2026: the quarter-final pairs are now published, so the note no longer says the draw after the last 16 is unknown. */}
+  <p className="c7-ko-note">{t('Each match is knockout: the winner goes on to the next round. Places not drawn yet are shown as such.')}</p>
   <div className="c7-ko">{rounds.map(({round,matches,expected})=>{const left=expected!==null?Math.max(0,expected-matches.length):0;
    return <section key={round.name} className="c7-ko-col" aria-label={roundLabel(round.name,L)}>
     <header><h2>{roundLabel(round.name,L)}</h2><small>{round.first?(round.first===round.last?fmt(round.first):`${fmt(round.first)} – ${fmt(round.last!)}`):t('dates to come')}{expected!==null?` · ${t('{n} matches',{n:expected})}`:''}</small></header>

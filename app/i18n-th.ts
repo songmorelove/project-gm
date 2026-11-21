@@ -1485,7 +1485,7 @@ export const th:Record<string,string>={
  // บอล 7 สี and แจ้งปัญหา / เสนอแนะ (16 Nov 2026)
  'Road to the final':'เส้นทางสู่นัดชิง',
  'The knockout rounds have not been published yet.':'ยังไม่ประกาศรอบน็อกเอาต์',
- 'Each match is knockout: the winner goes on to the next round. Places not drawn yet are shown as such; the site has not published how the lines meet after the last 16.':'ทุกคู่แพ้คัดออก ผู้ชนะผ่านเข้ารอบถัดไป คู่ที่ยังไม่จับสลากจะขึ้นว่ารอประกาศ (เว็บไซต์รายการยังไม่ประกาศว่าหลังรอบ 16 ทีม สายไหนจะเจอสายไหน)',
+ 'Each match is knockout: the winner goes on to the next round. Places not drawn yet are shown as such.':'ทุกคู่แพ้คัดออก ผู้ชนะผ่านเข้ารอบถัดไป คู่ที่ยังไม่จับสลากจะขึ้นว่ารอประกาศ',
  'To be drawn':'รอประกาศคู่',
  'Read more':'อ่านเพิ่ม',
  'This site keeps a record of visits, used only to improve the demo.':'เว็บนี้บันทึกการเข้าชม เพื่อใช้ปรับปรุงเดโมเท่านั้น',

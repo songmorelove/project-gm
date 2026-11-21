@@ -848,3 +848,5 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   adults only), the schools 7-a-side numbers against the data, tables recomputed from results, 50 visitors at once,
   memory over 4 rounds of the menus, and the APIs without signing in. One fix: the back-office sign-in answered a post
   that is not a form with a server error; it now goes back to the sign-in page like a wrong password (test added).
+- 22 Nov (QC round 2): the road-to-the-final note no longer says the competition site has not published the draw after the
+  last 16 — the quarter-final pairs (30 Nov) are out. It now only says places not drawn yet are shown as such.
