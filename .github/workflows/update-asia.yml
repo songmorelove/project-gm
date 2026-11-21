@@ -1,0 +1,64 @@
+name: Update Asia data
+
+# Thai clubs in the Asian club competitions (owner, 22 Nov 2026: "เพิ่ม รายการ asia ที่ทีมไทยไปแข่ง … พวก acl"):
+# ACL Elite and ACL Two from the AFC's public fixtures JSON, the Shopee Cup from the AFF competition site's pages.
+# Read-only HTTP GETs, no credentials. Commits only when something changed. Matches are mostly in the Bangkok
+# evening, so the job runs every three hours (Bangkok 07:25, 10:25 … 04:25).
+on:
+  schedule:
+    - cron: "25 0,3,6,9,12,15,18,21 * * *"
+  workflow_dispatch: {}
+  # A change to the download itself is tried on the branch it is pushed to (dev first).
+  push:
+    branches:
+      - dev
+    paths:
+      - scripts/asia-sync/**
+      - .github/workflows/update-asia.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-asia-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Scheduled runs update the live branch; a manual run or a push updates its own branch.
+      BRANCH: ${{ github.event_name == 'schedule' && 'claude-workspace-20261014' || github.ref_name }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - name: Use Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Download and build
+        run: node scripts/asia-sync/sync.mjs
+
+      - name: Run the data tests
+        run: node --test tests/asia-sync.test.mjs
+
+      - name: Commit and push new data
+        run: |
+          git config user.name "project-gm-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public/asia-*.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git commit -q -m "Data: Asia sync $(TZ=Asia/Bangkok date '+%Y-%m-%d %H:%M') (automatic)"
+          for attempt in 1 2 3; do
+            git pull --rebase -q origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && exit 0
+            sleep 10
+          done
+          echo "Push failed after 3 attempts." && exit 1
