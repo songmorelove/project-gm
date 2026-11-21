@@ -7,7 +7,8 @@ export const dynamic = "force-dynamic";
 // Back-office sign-in: compares the form password with ADMIN_PASSWORD and sets the admin cookie.
 // The same form posts intent=signout to clear it.
 export async function POST(request: NextRequest) {
-  const form = await request.formData();
+  // A body that is not a form (QC 22 Nov 2026: a JSON post gave a 500) goes back to the sign-in page like a wrong password.
+  const form = await request.formData().catch(() => new FormData());
   if (String(form.get("intent") ?? "") === "signout") {
     const out = NextResponse.redirect(new URL("/home", request.url), 303);
     out.cookies.set(ADMIN_COOKIE, "", { httpOnly: true, secure: request.nextUrl.protocol === "https:", sameSite: "lax", path: "/", maxAge: 0 });

@@ -842,3 +842,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   `build-goal.mjs` (export + small goal spec → goal entry: rotation to the scoring direction, players held when out
   of shot, ball interpolation, pass/shot distance, players in the shooting lane). `README.md` has the steps;
   `examples/g11.json` rebuilds the measured 11′ goal exactly (pass now computed as 22 m).
+
+- 22 Nov (owner at 01:03: "qc ได้เลยครับ"): QC round 2 on the latest live code and data. Every page in Thai and English on
+  desktop and iPhone, 42 visitor journeys, the new alumni tab and profile badge against an independent recount (16 of 41,
+  adults only), the schools 7-a-side numbers against the data, tables recomputed from results, 50 visitors at once,
+  memory over 4 rounds of the menus, and the APIs without signing in. One fix: the back-office sign-in answered a post
+  that is not a form with a server error; it now goes back to the sign-in page like a wrong password (test added).
