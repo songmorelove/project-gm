@@ -32025,7 +32025,7 @@
   {
    "id": 2014,
    "createdAt": "2026-11-19 17:34:38+07:00",
-   "updatedAt": "2026-11-19 18:27:36+07:00",
+   "updatedAt": "2026-11-21 16:16:22+07:00",
    "sportEventId": 4,
    "competitionId": 1132,
    "bracketId": null,
@@ -32131,7 +32131,7 @@
       }
      ],
      "url": "https://www.ch7.com/th/livestream/football2026/1795084475440/",
-     "name": "วันที่ 21 พ.ย. 69 รอบสาม (16 ทีม) สนามกีฬาจุฬาลงกรณ์"
+     "name": "วันที่ 21 พ.ย. 69 รอบ 16 ทีม สนามกีฬาจุฬาลงกรณ์"
     },
     "matchResult": {
      "format": "SCORE",
@@ -32149,12 +32149,12 @@
        "teamA": {
         "school": "บางลายพิทยาคม",
         "team": "บางลายพิทยาคม",
-        "score": ""
+        "score": "1"
        },
        "teamB": {
         "school": "",
         "team": "วัดสุทธิวราราม",
-        "score": ""
+        "score": "8"
        },
        "round": "รอบ 16 ทีม",
        "penaltyKicks": [
@@ -32200,12 +32200,12 @@
        "teamA": {
         "school": "วิชูทิศ",
         "team": "วิชูทิศ",
-        "score": ""
+        "score": "4"
        },
        "teamB": {
         "school": "",
         "team": "พระแม่มารีสาทร",
-        "score": ""
+        "score": "2"
        },
        "round": "รอบ 16 ทีม",
        "penaltyKicks": [
@@ -32251,12 +32251,12 @@
        "teamA": {
         "school": "เทพศิรินทร์",
         "team": "เทพศิรินทร์",
-        "score": ""
+        "score": "9"
        },
        "teamB": {
         "school": "",
         "team": "มหาวชิราวุธ จังหวัดสงขลา",
-        "score": ""
+        "score": "1"
        },
        "round": "รอบ 16 ทีม",
        "penaltyKicks": [
@@ -32302,12 +32302,12 @@
        "teamA": {
         "school": "",
         "team": "ศีขรภูมิพิสัย",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "กันทรารมณ์",
-        "score": ""
+        "score": "7"
        },
        "round": "รอบ 16 ทีม",
        "penaltyKicks": [
