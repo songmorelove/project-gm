@@ -3,6 +3,21 @@
  "message": "Success",
  "data": [
   {
+   "id": 1165,
+   "sportEventId": 4,
+   "name": "รอบ 8 ทีม",
+   "competitionGroup": "รอบ 8 ทีม",
+   "type": "NATIONAL",
+   "startDate": "2026-11-30",
+   "endDate": "2026-11-30",
+   "bracketUrl": null,
+   "competitionData": null,
+   "displayOrder": 0,
+   "isFeatured": false,
+   "createdAt": "2026-11-21 14:16:28+00:00",
+   "updatedAt": "2026-11-21 17:29:29+00:00"
+  },
+  {
    "id": 1132,
    "sportEventId": 4,
    "name": "รอบ 16 ทีม",
@@ -1975,7 +1990,7 @@
   }
  ],
  "pagination": {
-  "total": 83,
+  "total": 84,
   "limit": 1000,
   "page": 1
  }

@@ -22,25 +22,25 @@
       "id": "gb-1",
       "playerName": "ทัศฏาภรณ์ พึ่งกุศล",
       "schoolName": "วัดสุทธิวราราม",
-      "goals": 11
+      "goals": 12
      },
      {
       "id": "gb-2",
-      "playerName": "ภานุวิชญ์ เจยาคม",
-      "schoolName": "ภัทรบพิตร",
+      "playerName": "เกียรติศักดิ์ แก้วน้อย",
+      "schoolName": "วชิราลัย",
       "goals": 11
      },
      {
       "id": "gb-3",
-      "playerName": "เกียรติศักดิ์ แก้วน้อย",
-      "schoolName": "วชิราลัย",
+      "playerName": "ภานุวิชญ์ เจยาคม",
+      "schoolName": "ภัทรบพิตร",
       "goals": 11
      },
      {
       "id": "gb-4",
       "playerName": "ราชฤทธิ์ ช่วงกลาง",
       "schoolName": "กันทรารมณ์",
-      "goals": 9
+      "goals": 11
      },
      {
       "id": "gb-5",
@@ -62,45 +62,15 @@
      },
      {
       "id": "gb-8",
-      "playerName": "พศุตม์ โนมะยา",
-      "schoolName": "ขัติยะวงษา",
-      "goals": 6
+      "playerName": "ธนชัย ยอดใส",
+      "schoolName": "ศีขรภูมิพิสัย",
+      "goals": 7
      },
      {
       "id": "gb-9",
-      "playerName": "รัฐศาสตร์ ขันดี",
-      "schoolName": "ราชวินิตบางเขน",
-      "goals": 6
-     },
-     {
-      "id": "gb-10",
       "playerName": "วิภาวัส มหาสาร",
       "schoolName": "วิชูทิศ",
-      "goals": 6
-     },
-     {
-      "id": "gb-11",
-      "playerName": "อิฏฐพงษ์ สว่างไสว",
-      "schoolName": "ศรีขรภูมิพิสัย",
-      "goals": 6
-     },
-     {
-      "id": "gb-12",
-      "playerName": "ธนชัย ยอดใส",
-      "schoolName": "ศีขรภูมิพิสัย",
-      "goals": 6
-     },
-     {
-      "id": "gb-13",
-      "playerName": "ธีรเทพ ระถาพล",
-      "schoolName": "สวนกุหลาบวิทยาลัย",
-      "goals": 6
-     },
-     {
-      "id": "gb-14",
-      "playerName": "บูรพา สว่างศรี",
-      "schoolName": "อัสสัมชัญ",
-      "goals": 6
+      "goals": 7
      }
     ]
    },
