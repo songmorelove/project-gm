@@ -8,7 +8,7 @@
  */
 import {useEffect,useMemo,useState} from 'react';
 import {ThemeProvider} from 'next-themes';
-import {ArrowLeft,ArrowRight,MapPin,ShieldAlert,Shirt,UserX} from 'lucide-react';
+import {ArrowLeft,ArrowRight,Globe2,MapPin,ShieldAlert,Shirt,UserX} from 'lucide-react';
 import {allMatches,competitionById,competitionKind,competitionShort,leagueOf,seasonData,seasonLoadState} from '@/application/football-store';
 import {archivedMatchReports} from '@/application/match-report';
 import {clubDiscipline} from '@/application/discipline';
@@ -31,6 +31,8 @@ import '@fontsource/anuphan/600.css';
 import '@fontsource/anuphan/700.css';
 import './matchday-mode.css';
 import {MemberGate} from './membership';
+import {loadAsia} from './asia-data';
+import {sideOfClub,upcoming,type AsiaData} from '@/application/asia';
 
 const bangkokDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
 
@@ -81,6 +83,10 @@ function MatchdayMode(){
  const loaded=!!club&&seasonData().seasonLabel===season&&seasonLoadState()!=='pending';
  const today=bangkokDay();
  const next=useMemo(()=>loaded&&club?nextMatchOf(club,allMatches(),today):null,[loaded,club,today]);
+ // Thai clubs in Asia (owner 22 Nov 2026, "โหมดวันแข่ง ต้องปรับป่าว"): an Asian match before this one is said up front
+ // (Buriram, Port, Ratchaburi and BG Pathum play in Asia between league rounds).
+ const [asia,setAsia]=useState<AsiaData|null>(null);
+ useEffect(()=>{let live=true;loadAsia().then(d=>{if(live)setAsia(d)},()=>{});return()=>{live=false}},[]);
  const opponent=next&&club?(next.home===club?next.away:next.home):null;
 
  const view=useMemo(()=>{
@@ -131,6 +137,9 @@ function MatchdayMode(){
  const subLine=firstChangeLine(view.firstSubFrom,t);
  if(subLine&&!view.tips.some(k=>k.body?.includes(subLine)))facts.push({key:'sub',title:subLine});
 
+ const asiaFirst=asia?upcoming(asia.competitions.flatMap(c=>c.matches.filter(m=>sideOfClub(m,club))),today).filter(m=>!!m.date&&m.date<=next.date!):[];
+ const shortDate=(x:string)=>new Intl.DateTimeFormat(locale==='th'?'th-TH':'en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z'));
+
  return shell(<>
   <section className="mdm-hero" aria-label={t('Next match')}>
    <p className="mdm-comp">{view.comp?t(competitionShort(view.comp)):''}{typeof next.round==='number'?` · ${t('Matchweek {n}',{n:next.round})}`:''}</p>
@@ -139,6 +148,13 @@ function MatchdayMode(){
    <p className="mdm-when">{day} · {kick??t('Kick-off to be confirmed')}</p>
    <p className="mdm-venue"><MapPin size={18} aria-hidden/><span>{venueTr(next.venue)??t('Venue to be confirmed')}<small>{next.home===club?t('We are at home'):t('We are away')}</small></span></p>
   </section>
+
+  {asia&&asiaFirst.length>0&&<section className="mdm-card mdm-facts mdm-asia" aria-label={t('An Asian match comes first')}>
+   <h2><Globe2 size={20} aria-hidden/>{t('An Asian match comes first')}</h2>
+   <ul>{asiaFirst.map(m=>{const home=m.home.club===club,other=home?m.away:m.home,comp=asia.competitions.find(c=>c.id===m.competition);
+    return <li key={m.id}><strong>{shortDate(m.date!)}{m.time?` · ${m.time}`:''} · {comp?.short??''}</strong><small>{home?t('Home to {team}',{team:teamName(other.club??other.name)}):t('Away at {team}',{team:teamName(other.club??other.name)})}{m.venue?` · ${m.venue}`:''}</small></li>})}</ul>
+   <p className="mdm-sub"><a href={href('/asia')}>{t('Thai clubs in Asia')} →</a> · {t('This page is about the league match below; its suspensions count league cards only.')}</p>
+  </section>}
 
   <section className="mdm-card mdm-risk" aria-label={t('Our players: suspensions')}>
    <h2><ShieldAlert size={20} aria-hidden/>{t('Our players: suspensions')}</h2>

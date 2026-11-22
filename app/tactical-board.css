@@ -174,3 +174,31 @@ li[data-on] .tb-row-act{color:#9f1239}
 @media(pointer:coarse){.tb-row-act,.tb-icon,.tb-frames button{width:36px;min-width:36px;height:36px}.tb-row{min-height:40px}}
 
 .tactic-view-tabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;border-bottom:1px solid #d5deea;padding-bottom:6px;flex-wrap:wrap}.tactic-view-tabs button{padding:8px 14px;border:0;border-radius:7px;font:inherit;font-size:13px;font-weight:600;background:transparent;color:#53667c}.tactic-view-tabs button[aria-current=page]{background:#971334;color:white}
+
+/* Two modes (22 Nov 2026, owner: "โหมดแค่ทีมเรา ไว้โค้ชอาจไว้ทำแบบฝึกซ้อม และก็โหมดนี้"): Match (both teams) and Training
+   (our team only, drill equipment, bibs). Training gives the pitch the opponent panel's room. */
+.tb-modes{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gm-tactical-board .tb-modes button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px solid var(--tb-line);border-radius:10px;background:#fff;color:var(--tb-muted);font-weight:700}
+.gm-tactical-board .tb-modes button small{font-size:11px;font-weight:600;opacity:.75}
+.gm-tactical-board .tb-modes button[aria-pressed=true]{background:var(--tb-ink);border-color:var(--tb-ink);color:#fff}
+.gm-tactical-board .tb-modes button[aria-pressed=true] small{opacity:.8}
+.gm-tactical-board[data-mode=training] .tb-modes button[aria-pressed=true]{background:#0f766e;border-color:#0f766e}
+.gm-tactical-board .tb-modes .tb-new-drill{margin-left:auto;border-style:dashed;color:var(--tb-ink)}
+.tb-v7[data-mode=training] .tb-body{grid-template-columns:minmax(200px,236px) minmax(0,1fr)}
+.tb-group-drill .tb-tool[aria-pressed=true]{background:#ecfdf5;color:#0f766e;box-shadow:inset 0 0 0 1.5px #0f766e}
+.tb-bibs{gap:3px}
+.tb-bibs button,.tb-bib-pick button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent}
+.tb-bibs i,.tb-bib-pick i{display:block;width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #0003}
+.tb-bibs button[aria-checked=true],.tb-bib-pick button[aria-checked=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #0f766e}
+.tb-bib-pick{display:inline-flex;gap:2px}
+@media(min-width:761px) and (max-width:1100px){.tb-v7[data-mode=training] .tb-body{grid-template-columns:minmax(180px,200px) minmax(0,1fr)}}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){.tb-v7[data-mode=training] .tb-body{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .tb-modes{order:0}
+ .gm-tactical-board .tb-modes button{flex:1 1 0;justify-content:center;padding:0 8px}
+ .gm-tactical-board .tb-modes button small{display:none}
+ .gm-tactical-board .tb-modes .tb-new-drill{flex-basis:100%;margin-left:0}
+ .tb-group-drill,.tb-bibs{width:100%}
+}
+/* Training adds two tool groups: the toolbar wraps onto a second row instead of hiding tools off the edge. */
+@media(min-width:761px){.tb-v7[data-mode=training] .tb-toolbar{flex-wrap:wrap;overflow-x:visible;row-gap:4px}}

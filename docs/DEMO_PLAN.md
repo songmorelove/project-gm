@@ -872,3 +872,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   their own saved team is not overwritten. Visits from a shared link show as "opened from a shared team" in the back
   office. Drawing: application/dream-team-picture.ts (SVG) rendered with resvg 2.6 and the Anuphan font (assets/fonts,
   OFL) so Thai marks sit right. Tests: tests/dream-team.test.mjs, tests/dream-team-picture.test.mjs.
+
+- 22 Nov (owner at 14:19: "กระดานแทคติก ขอเพิ่ม 2 โหมด — โหมดแค่ทีมเรา ไว้โค้ชอาจไว้ทำแบบฝึกซ้อม และก็โหมดนี้"; "โหมดวันแข่ง ต้อง
+  ปรับป่าว"): the tactical board has two modes, Match (as before, both teams) and Training (our team only). Training
+  sets the opponents and their panel aside (kept for Match, never deleted), adds drill equipment (flat markers, poles,
+  mannequins, mini goals and agility ladders drawn by dragging, the coach), training bibs in six colours (pick a colour,
+  tap players), "New drill" (clears the pitch, undoable) and a pitch view without markings (both modes). The mode is
+  part of the board (saved boards keep it) and of the address (/tactics?view=board&mode=training). Match day mode: a
+  card says when the club plays in Asia before this league match (24 Nov for Buriram, Port, Ratchaburi; 26 Nov BG
+  Pathum), with a link to the Asia page. Tests: tests/temporary-board.test.mjs, tests/coaching-documents.test.mjs.

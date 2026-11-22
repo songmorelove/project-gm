@@ -237,3 +237,38 @@ test('v7 board: our XI starts in our own half, the mirror of how the opponent XI
  assert.ok(theirs.every(x=>x>=530),`theirs ${theirs}`);
  assert.equal(Math.min(...ours),1000-Math.max(...theirs),'our keeper mirrors theirs');
 });
+
+test('two modes (22 Nov 2026): Training shows our team only with drill equipment and bibs; Match brings the opponents back',async()=>{
+ const q=fixture();let tree=q.render();const pitch=()=>labelled(tree,'Interactive tactical pitch');
+ labelled(tree,'● Opponent').props.onClick();tree=q.render();pitch().props.onPointerDown(pointer(800,300));tree=q.render();
+ assert.ok(labelled(tree,'opponent: 1'));assert.ok(flatten(tree).some(n=>n.tag==='aside'&&n.props['aria-label']==='Opponent'));
+ const mode=label=>flatten(tree).find(n=>n.tag==='button'&&text(n).includes(label)&&'aria-pressed' in n.props);
+ assert.equal(mode('Match board').props['aria-pressed'],true,'a board starts in match mode');
+ mode('Training board').props.onClick();tree=q.render();
+ assert.equal(tree.props['data-mode'],'training');assert.equal(mode('Training board').props['aria-pressed'],true);
+ assert.equal(labelled(tree,'opponent: 1'),undefined,'opponents step aside in training');
+ assert.ok(!flatten(tree).some(n=>n.tag==='aside'&&n.props['aria-label']==='Opponent'),'no opponent panel');
+ // Equipment: a marker by click, a mini goal by dragging.
+ labelled(tree,'◍ Marker').props.onClick();tree=q.render();pitch().props.onPointerDown(pointer(300,300));tree=q.render();
+ assert.ok(labelled(tree,'disc: disc'));
+ labelled(tree,'⊓ Mini goal').props.onClick();tree=q.render();
+ pitch().props.onPointerDown(pointer(900,280));tree=q.render();pitch().props.onPointerMove(pointer(900,360));tree=q.render();pitch().props.onPointerUp();tree=q.render();
+ assert.ok(labelled(tree,'goal: goal'),'a mini goal is drawn between the two points');
+ // Bibs: pick yellow, tap our player; tap again takes it off.
+ const player=objects(tree).find(n=>n.props['aria-label'].startsWith('player:'));const id=player.props['data-board-item'];
+ const tap=()=>{pitch().props.onPointerDown({...pointer(100,100),target:{closest:()=>({getAttribute:()=>id})}});tree=q.render();};
+ labelled(tree,'Yellow bib').props.onClick();tree=q.render();tap();
+ const fill=()=>flatten(objects(tree).find(n=>n.props['data-board-item']===id)).find(n=>n.tag==='circle'&&n.props.stroke!=='transparent'&&n.props.fill!=='transparent').props.fill;
+ assert.equal(fill(),'#facc15','the player wears the yellow bib');
+ tap();assert.equal(fill(),'#c8102e','tapping again takes it off');
+ // The pitch can drop its markings.
+ labelled(tree,'Pitch view').props.onChange({target:{value:'plain'}});tree=q.render();
+ assert.equal(labelled(tree,'Pitch view').props.value,'plain');
+ // New drill clears the pitch (undoable); Match brings the opponent back.
+ q.allow(true);await button(tree,'New drill').props.onClick();tree=q.render();
+ assert.equal(objects(tree).length,0,'a clean pitch for the next drill');
+ labelled(tree,'↶ Undo').props.onClick();tree=q.render();assert.ok(labelled(tree,'disc: disc'),'undo brings the drill back');
+ mode('Match board').props.onClick();tree=q.render();
+ assert.ok(labelled(tree,'opponent: 1'),'match mode shows the opponents again');assert.equal(tree.props['data-mode'],'match');
+ q.assertNoPersistence();
+});

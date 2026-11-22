@@ -11,7 +11,7 @@ import {crestSrc} from '@/application/club-crests';
 import {tr,teamTr,personTr} from './i18n';
 import {clearSpot,opponentPlacement,overlaps,type BoardPiece,type OpponentXI} from '@/application/opponent-board';
 import {fixtureDateLabel} from '@/application/matchday-fixture-state.mjs';
-import {Users} from 'lucide-react';
+import {Users,Swords,Dumbbell,Sparkles} from 'lucide-react';
 
 /*
  * Tactical Board v7 (owner, 18 Nov 2026, from a board he liked: "ผมชอบอันนี้ ออกแบบของเราให้ที"): a light pitch with one
@@ -19,16 +19,22 @@ import {Users} from 'lucide-react';
  * opacity and line style), our team in a panel on the left and the opponent on the right (each player in or out with
  * +/–), and a bar below for the pitch view, names / shirt numbers and the moves (frames). Board edits never change
  * Line Up. Earlier: v6 (27 Oct, Film chose design A) had a dark green pitch, a tool rail and one tabbed panel.
+ * Two modes (owner, 22 Nov 2026: "ขอเพิ่ม 2 โหมด — โหมดแค่ทีมเรา ไว้โค้ชอาจไว้ทำแบบฝึกซ้อม และก็โหมดนี้"): Match (this board,
+ * both teams) and Training (our team only): the opponent panel and opponents step aside (kept, not deleted), drill
+ * equipment joins the toolbar (flat markers, poles, mannequins, mini goals, agility ladders, the coach), players can wear
+ * training bibs to split into groups, and the pitch can be shown without markings. The mode is saved with the board.
  */
-type Kind='player'|'opponent'|'ball'|'cone'|'arrow'|'pass'|'dribble'|'zone'|'text'|'line'|'curve'|'circle'|'rect'|'ellipse';
+type Kind='player'|'opponent'|'ball'|'cone'|'arrow'|'pass'|'dribble'|'zone'|'text'|'line'|'curve'|'circle'|'rect'|'ellipse'|'coach'|'disc'|'pole'|'mannequin'|'goal'|'ladder';
+type Bib='yellow'|'orange'|'green'|'blue'|'white'|'black';
 // 'white' is the colour boards saved before v7 used for lines on the green pitch; on the light pitch it draws as ink.
 type Colour='black'|'red'|'blue'|'yellow'|'green'|'white';
 type Dash='solid'|'dashed'|'dotted';
-type Item={id:string;kind:Kind;x:number;y:number;x2?:number;y2?:number;label:string;number?:number;color?:Colour;w?:number;o?:number;dash?:Dash};
+type Item={id:string;kind:Kind;x:number;y:number;x2?:number;y2?:number;label:string;number?:number;color?:Colour;w?:number;o?:number;dash?:Dash;bib?:Bib};
 type Board=CoachingBoard;
-type Tool='select'|'home'|'opponent'|'ball'|'cone'|'arrow'|'pass'|'dribble'|'zone'|'text'|'line'|'curve'|'circle'|'rect'|'ellipse'|'eraser';
-type Place='home'|'opponent'|'ball'|'cone';
-type DrawTool=Exclude<Tool,'select'|'home'|'opponent'|'ball'|'cone'|'eraser'|'text'>;
+type Tool='select'|'home'|'opponent'|'ball'|'cone'|'arrow'|'pass'|'dribble'|'zone'|'text'|'line'|'curve'|'circle'|'rect'|'ellipse'|'eraser'|'coach'|'disc'|'pole'|'mannequin'|'goal'|'ladder'|'bib';
+type Place='home'|'opponent'|'ball'|'cone'|'coach'|'disc'|'pole'|'mannequin';
+type DrawTool=Exclude<Tool,Place|'select'|'eraser'|'text'|'bib'>;
+const PLACES:Place[]=['home','opponent','ball','cone','coach','disc','pole','mannequin'];
 // aria-labels keep their symbols (stable names for tests and screen readers); visible text is translated.
 const tools:[Exclude<Tool,Place>,string,string,string][]=[['select','↖ Move','Move','V'],['line','／ Line','Straight line','L'],['arrow','↗ Run','Run','R'],['pass','⇢ Pass','Pass','P'],['curve','⤴ Curve','Curve','U'],['dribble','〰 Dribble','Dribble','D'],['circle','○ Circle','Circle','O'],['rect','□ Box','Box','X'],['zone','▧ Zone','Zone','Z'],['ellipse','⬭ Area','Area','A'],['text','T Text','Text','T']];
 /** The toolbar's own small pictures, drawn like the lines they make. */
@@ -47,6 +53,8 @@ function ToolIcon({tool}:{tool:Tool}){
   case 'ellipse':return <svg {...p}><ellipse cx="12" cy="12" rx="8.5" ry="6" fill="currentColor" fillOpacity=".3"/></svg>;
   case 'text':return <svg {...p}><path d="M6 6h12M12 6v13"/></svg>;
   case 'eraser':return <svg {...p}><path d="M7 20h11M5.5 14.5l7-7a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8L12 18H8.5z"/><path d="M9 11l5 5"/></svg>;
+  case 'goal':return <svg {...p}><path d="M4 17V8h16v9"/><path d="M4 8l3 4h10l3-4M7 12v5M12 12v5M17 12v5" strokeWidth="1.3"/></svg>;
+  case 'ladder':return <svg {...p}><path d="M8 3v18M16 3v18M8 7h8M8 11h8M8 15h8M8 19h8" strokeWidth="1.7"/></svg>;
   default:return null;
  }
 }
@@ -55,9 +63,22 @@ const PICK:Colour[]=['black','red','blue','yellow','green'];
 const colourNames:Record<Colour,string>={black:'Black',red:'Red',blue:'Blue',yellow:'Yellow',green:'Green',white:'Black'};
 const LINES:Kind[]=['arrow','pass','dribble','line','curve'];
 const AREAS:Kind[]=['zone','ellipse'];
-const DRAWN:Kind[]=[...LINES,'circle','rect',...AREAS];
+const EQUIPMENT_LINES:Kind[]=['goal','ladder'];
+const DRAWN:Kind[]=[...LINES,'circle','rect',...AREAS,...EQUIPMENT_LINES];
 /** Pieces that move between animation frames; lines, zones and notes stay as drawn. */
-const MOVABLE:Kind[]=['player','opponent','ball','cone'];
+const MOVABLE:Kind[]=['player','opponent','ball','cone','coach'];
+/** Training bibs: the shirt colour and the number colour on it. */
+const BIBS:Record<Bib,{fill:string;text:string;name:string}>={yellow:{fill:'#facc15',text:'#1f2937',name:'Yellow bib'},orange:{fill:'#f97316',text:'#fff',name:'Orange bib'},green:{fill:'#16a34a',text:'#fff',name:'Green bib'},blue:{fill:'#2563eb',text:'#fff',name:'Blue bib'},white:{fill:'#ffffff',text:'#1f2937',name:'White bib'},black:{fill:'#1f2937',text:'#fff',name:'Black bib'}};
+const BIB_ORDER:Bib[]=['yellow','orange','green','blue','white','black'];
+/** A training board opened from a link (/tactics?view=board&mode=training). */
+const linkMode=()=>{try{return typeof window!=='undefined'&&new URLSearchParams(window.location?.search??'').get('mode')==='training'?'training' as const:undefined;}catch{return undefined;}};
+/** Mini goal: the mouth between the two ends, the net behind it (to the left of the direction drawn). */
+function goalShape(x1:number,y1:number,x2:number,y2:number){const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,nx=dy/len*16,ny=-dx/len*16;
+ return {net:`M${x1} ${y1}L${x1+nx} ${y1+ny}L${x2+nx} ${y2+ny}L${x2} ${y2}`,mouth:`M${x1} ${y1}L${x2} ${y2}`,mesh:Array.from({length:Math.max(1,Math.floor(len/12))},(_,k)=>{const t=(k+1)/(Math.floor(len/12)+1),px=x1+dx*t,py=y1+dy*t;return `M${px.toFixed(1)} ${py.toFixed(1)}l${nx.toFixed(1)} ${ny.toFixed(1)}`;}).join('')};}
+/** Agility ladder along the line drawn: two rails and a rung every 18 units. */
+function ladderShape(x1:number,y1:number,x2:number,y2:number){const dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,nx=-dy/len*13,ny=dx/len*13;
+ const rails=`M${x1+nx} ${y1+ny}L${x2+nx} ${y2+ny}M${x1-nx} ${y1-ny}L${x2-nx} ${y2-ny}`;const n=Math.max(1,Math.floor(len/18));
+ return {rails,rungs:Array.from({length:n+1},(_,k)=>{const t=k/n,px=x1+dx*t,py=y1+dy*t;return `M${(px+nx).toFixed(1)} ${(py+ny).toFixed(1)}L${(px-nx).toFixed(1)} ${(py-ny).toFixed(1)}`;}).join('')};}
 type Frame=Record<string,[number,number]>;
 const WEIGHTS=[2,3,4,6,8],OPACITIES=[1,.75,.5,.25];
 /** Where "+" puts a player who is not on the pitch yet: the first free spot of a plain 4-3-3, ours left, theirs right. */
@@ -83,7 +104,7 @@ function wave(x1:number,y1:number,x2:number,y2:number){
 
 type TacticalBoardProps={teamName?:string|null;opponentSquad?:readonly OpponentPlayer[]|null;opponentXI?:OpponentXI|null;squad:readonly SquadPlayer[];places:Record<string,string|null>;positions?:Record<string,{x:number;y:number}>;formation:FormationName;name:string;canLoadXI:boolean;visible:boolean;source?:CoachingBoard['source'];temporary?:boolean;onDirtyChange?:(dirty:boolean)=>void;opponentOptions?:readonly {name:string;league:boolean}[];nextOpponent?:string|null;opponentChoice?:string|null;onOpponentChange?:(name:string)=>void};
 function useBoardState({squad,places,positions,formation,name,source=null}:TacticalBoardProps){
- const seed=():Board=>({name:(name+' · Board').slice(0,120),source,items:formations[formation].map(slot=>({...slot,...positions?.[slot.id]})).flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:ownHalfX(slot.y),y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
+ const seed=():Board=>({name:(name+' · Board').slice(0,120),source,...(linkMode()?{mode:'training' as const}:{}),items:formations[formation].map(slot=>({...slot,...positions?.[slot.id]})).flatMap(slot=>{const player=squad.find(p=>p.id===places[slot.id]);const n=player?.shirtNumber;return player?[{id:player.id,kind:'player' as const,x:ownHalfX(slot.y),y:slot.x*6.4,label:player.name,...(typeof n==='number'&&n>=0&&n<=99?{number:n}:{})}]:[]})});
  const [board,setBoard]=useState<Board>(seed),[past,setPast]=useState<Board[]>([]),[future,setFuture]=useState<Board[]>([]),[tool,setTool]=useState<Tool>('select'),[selected,setSelected]=useState<string|null>(null),[half,setHalf]=useState(false),[colour,setColour]=useState<Colour>('black'),[message,setMessage]=useState(''),[frame,setFrame]=useState(0);
  const [initial]=useState(()=>JSON.stringify({...board,half}));
  return {seed,board,setBoard,past,setPast,future,setFuture,tool,setTool,selected,setSelected,half,setHalf,colour,setColour,message,setMessage,frame,setFrame,initial};
@@ -118,7 +139,7 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  const disabled=library?.blocked??false;
  const confirmation=useCoachingConfirm({temporary});
  // v7 style and view settings (not saved with the board).
- const [weight,setWeight]=useState(4),[opacity,setOpacity]=useState(1),[dash,setDash]=useState<Dash|'auto'>('auto'),[showNames,setShowNames]=useState(true),[showNumbers,setShowNumbers]=useState(true),[oursQuery,setOursQuery]=useState(''),[oppQuery,setOppQuery]=useState('');
+ const [weight,setWeight]=useState(4),[opacity,setOpacity]=useState(1),[dash,setDash]=useState<Dash|'auto'>('auto'),[showNames,setShowNames]=useState(true),[showNumbers,setShowNumbers]=useState(true),[oursQuery,setOursQuery]=useState(''),[oppQuery,setOppQuery]=useState(''),[bib,setBib]=useState<Bib>('yellow');
  const dirty=library?.dirty??JSON.stringify({...board,half})!==initial;
  useEffect(()=>{onDirtyChange?.(dirty);},[dirty,onDirtyChange]);
  const svg=useRef<SVGSVGElement>(null),root=useRef<HTMLElement>(null),drag=useRef<{before:Board;id:string;start:{x:number;y:number};drawing:boolean;endpoint?:'start'|'end'}|null>(null);
@@ -128,6 +149,8 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  const [portrait,setPortrait]=useState(false),[top,setTop]=useState(100),[svgPx,setSvgPx]=useState(0);
  const stage=useRef<HTMLDivElement>(null),edit=useRef<HTMLInputElement>(null);
  const current=board.items.find(i=>i.id===selected) as Item|undefined;
+ // Training mode (22 Nov 2026): our team only; opponents step aside (kept for match mode, never deleted).
+ const training=board.mode==='training',plain=!!board.plain;
  useEffect(()=>{if(!visible)return;const update=()=>{if(root.current)setTop(Math.max(0,root.current.getBoundingClientRect().top+window.scrollY));
   // v7: the svg fills the pitch box between the team panels and keeps its shape (viewBox, meet).
   const box=svg.current??stage.current;if(box){const r=box.getBoundingClientRect();setSvgPx(Math.round(r.width));setPortrait(half||(typeof window.matchMedia==='function'&&window.matchMedia('(max-width: 760px)').matches)||r.height>r.width*1.15);}};update();const observer=new ResizeObserver(update);if(stage.current)observer.observe(stage.current);window.addEventListener('resize',update);return()=>{observer.disconnect();window.removeEventListener('resize',update);};},[visible,half]);
@@ -140,9 +163,9 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  const at=(i:Item,k:number,list:Frame[]=frames):Item=>{if(!MOVABLE.includes(i.kind)||k<=0)return i;let x=i.x,y=i.y;for(let f=0;f<k&&f<list.length;f++){const p=list[f][i.id];if(p){x=p[0];y=p[1];}}return {...i,x,y};};
  const posAt=(i:Item,t:number)=>{const s=Math.min(Math.floor(t),frameCount-1),u=ease(Math.min(1,t-s)),a=at(i,s),b=at(i,Math.min(s+1,frameCount-1));return {...i,x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u};};
  const shown=items.map(i=>playT!==null&&MOVABLE.includes(i.kind)?posAt(i,playT):at(i,frame));
- const trails=playT===null&&frame>0?items.filter(i=>MOVABLE.includes(i.kind)).map(i=>({id:i.id,from:at(i,frame-1),to:at(i,frame)})).filter(t=>Math.hypot(t.to.x-t.from.x,t.to.y-t.from.y)>2):[];
+ const trails=playT===null&&frame>0?items.filter(i=>MOVABLE.includes(i.kind)&&!(training&&i.kind==='opponent')).map(i=>({id:i.id,from:at(i,frame-1),to:at(i,frame)})).filter(t=>Math.hypot(t.to.x-t.from.x,t.to.y-t.from.y)>2):[];
  const rot=(i:{x:number;y:number;x2?:number;y2?:number})=>portrait?{...i,x:i.y,y:width-i.x,x2:i.y2,y2:i.x2===undefined?undefined:width-i.x2}:i;
- const renderItems=shown.map(i=>rot(i) as Item);
+ const renderItems=shown.filter(i=>!(training&&i.kind==='opponent')).map(i=>rot(i) as Item);
  function commit(next:Board){if(disabled)return;setPast(p=>[...p.slice(-49),board]);setFuture([]);setBoard(next);setMessage('');}
  function undo(){if(disabled||!past.length)return;setFuture(f=>[board,...f]);setBoard(past[past.length-1]);setPast(p=>p.slice(0,-1));setSelected(null);}
  function redo(){if(disabled||!future.length)return;setPast(p=>[...p,board]);setBoard(future[0]);setFuture(f=>f.slice(1));}
@@ -166,7 +189,9 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  function down(e:ReactPointerEvent<SVGSVGElement>){if(disabled||e.button!==0||playT!==null)return;const p=toBoard(e.clientX,e.clientY),id=(e.target as Element).closest('[data-board-item]')?.getAttribute('data-board-item');
   if(tool==='eraser'){if(id){commit(without(board,id));setSelected(null);}return;}
   if(tool==='select'){setSelected(id??null);if(id){const endpoint=(e.target as Element).getAttribute('data-endpoint');drag.current={before:board,id,start:p,drawing:false,endpoint:endpoint==='start'||endpoint==='end'?endpoint:undefined};e.currentTarget.setPointerCapture(e.pointerId);}return;}
-  if(tool==='home'||tool==='opponent'||tool==='ball'||tool==='cone'){add(placed(tool,p));return;}
+  // Bibs (training): tap a player to put on the chosen colour, tap again to take it off.
+  if(tool==='bib'){const it=id?board.items.find(i=>i.id===id) as Item|undefined:undefined;if(it?.kind==='player')commit({...board,items:board.items.map(i=>{if(i.id!==it.id)return i;const n={...i} as Item;if(n.bib===bib)delete n.bib;else n.bib=bib;return n;})});return;}
+  if(PLACES.includes(tool as Place)){add(placed(tool as Place,p));return;}
   if(board.items.length>=200){setMessage(tr('This board has reached 200 objects. Remove an object before adding another.'));return;}
   if(tool==='text'){const item:Item={id:crypto.randomUUID(),kind:'text',...p,label:tr('Note'),color:colour};commit({...board,items:[...board.items,item]});setSelected(item.id);setTool('select');requestAnimationFrame(()=>{edit.current?.focus();edit.current?.select();});return;}
   const item:Item={id:crypto.randomUUID(),kind:tool as DrawTool,...p,label:'',x2:p.x,y2:p.y,color:AREAS.includes(tool as Kind)&&colour==='black'?'yellow':colour,...styleFields()};
@@ -259,17 +284,30 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   if((e.key==='Delete'||e.key==='Backspace')&&selected&&!(e.target as Element).closest?.('[data-board-item]')){e.preventDefault();remove();return;}
   const map:Record<string,Tool>={v:'select',m:'select',r:'arrow',p:'pass',d:'dribble',z:'zone',t:'text',o:'opponent',b:'ball',c:'cone',h:'home',l:'line',u:'curve',x:'rect',a:'ellipse',e:'eraser'};
-  if(map[k]){setTool(map[k]);setSelected(null);}
+  if(map[k]){if(training&&map[k]==='opponent')return;setTool(map[k]);setSelected(null);}
  }
  const nextOpponent=firstFree(items.filter(i=>i.kind==='opponent').map(i=>i.number??Number(i.label)).filter(Number.isFinite));
  const nextHome=firstFree(items.filter(i=>i.kind==='player'&&typeof i.number==='number').map(i=>i.number!));
- const chip=(kind:Place,size=34)=>kind==='ball'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><Football cx={20} cy={20} r={14}/></svg>:kind==='cone'?<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><path d="M20 8l11 22H9z" fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></svg>:<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill={kind==='home'?HOME:AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{kind==='home'?nextHome:nextOpponent}</text></svg>;
+ const chip=(kind:Place,size=34)=>{const box={width:size,height:size,viewBox:'0 0 40 40','aria-hidden':true};
+  if(kind==='ball')return <svg {...box}><Football cx={20} cy={20} r={14}/></svg>;
+  if(kind==='cone')return <svg {...box}><path d="M20 8l11 22H9z" fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></svg>;
+  if(kind==='disc')return <svg {...box}><ellipse cx="20" cy="22" rx="13" ry="7" fill="#fbbf24" stroke="#b45309" strokeWidth="1.5"/><ellipse cx="20" cy="21" rx="4.5" ry="2.4" fill="#fff"/></svg>;
+  if(kind==='pole')return <svg {...box}><rect x="17" y="5" width="6" height="30" rx="2" fill="#facc15" stroke="#1f2937"/><path d="M17 13h6M17 21h6M17 29h6" stroke="#1f2937" strokeWidth="3"/></svg>;
+  if(kind==='mannequin')return <svg {...box}><circle cx="20" cy="10" r="5" fill="#0ea5e9" stroke="#0c4a6e"/><path d="M12 34L14 18Q20 13 26 18L28 34Z" fill="#0ea5e9" stroke="#0c4a6e" strokeLinejoin="round"/></svg>;
+  if(kind==='coach')return <svg {...box}><circle cx="20" cy="20" r="15" fill="#111827" stroke="#facc15" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#facc15" fontSize="15" fontWeight="700" fontFamily="Arial">C</text></svg>;
+  return <svg {...box}><circle cx="20" cy="20" r="15" fill={kind==='home'?HOME:AWAY} stroke="#fff" strokeWidth="2.5"/><text x="20" y="25.5" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700" fontFamily="Arial">{kind==='home'?nextHome:nextOpponent}</text></svg>;};
  const onBoard=new Set(items.filter(i=>i.kind==='player').map(i=>i.id));
  const badge=(n:number|null|undefined,fill:string,on:boolean)=><b className="tb-badge" data-on={on||undefined} style={{'--tb-c':fill} as CSSProperties}>{n??''}</b>;
- const loadXI=async()=>{if(board.items.length&&!await confirmation.confirm(tr('Replace the board with the current Line Up XI? You can undo this.')))return;commit(seed());setHalf(false);setSelected(null);setFrame(0);};
+ const loadXI=async()=>{if(board.items.length&&!await confirmation.confirm(tr('Replace the board with the current Line Up XI? You can undo this.')))return;const next=seed();delete next.mode;commit({...next,...(training?{mode:'training' as const}:{}),...(plain?{plain:true}:{})});setHalf(false);setSelected(null);setFrame(0);};
+ /** Match (both teams) or Training (our team only); undoable, and the address remembers it (?mode=training). */
+ function switchMode(m:'match'|'training'){if(disabled||m===(training?'training':'match'))return;stopPlay();const next={...board};if(m==='training')next.mode='training';else delete next.mode;commit(next);setTool('select');setSelected(null);
+  setMessage(m==='training'?tr('Training mode: our team only. Opponents are set aside, not deleted.'):tr('Match mode: both teams.'));
+  try{const u=new URL(window.location.href);if(m==='training')u.searchParams.set('mode','training');else u.searchParams.delete('mode');window.history.replaceState(window.history.state,'',u);}catch{/* no address bar */}}
+ /** A clean pitch for the next drill (training), keeping the board's name and view; undo brings the last one back. */
+ async function newDrill(){if(disabled)return;if(board.items.length&&!await confirmation.confirm(tr('Start a new drill? The pitch is cleared; you can undo this.')))return;stopPlay();const next={...board,items:[]};delete next.frames;commit(next);setFrame(0);setSelected(null);setTool('select');}
  const fullScreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.current?.requestFullscreen();}catch{setMessage(tr('Full screen is not supported in this browser.'));}};
  const dockButton=(kind:Place,label:string,text:string,className='tb-chip')=><button key={kind} className={className} disabled={disabled} aria-label={label} aria-pressed={tool===kind} title={`${tr(text)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown(kind,e)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;setTool(kind);setSelected(null);}}>{chip(kind,className==='tb-tool'?20:26)}<span className={className==='tb-tool'?'tb-tool-label':undefined}>{tr(text)}</span></button>;
- const hint=playT!==null?(recording?tr('Recording video…'):tr('Playing')+` · ${tr('Frame')} ${Math.min(frameCount,Math.floor(playT)+1)}/${frameCount}`):frame>0&&tool==='select'?tr('Frame {n}: drag players to where they move.',{n:frame+1}):tool==='select'?tr('Drag to move · double-click to edit · Delete removes'):tool==='eraser'?tr('Click an object to remove it'):DRAWN.includes(tool as Kind)?tr('Drag on the pitch to draw'):tool==='text'?tr('Click the pitch to add a note'):tr('Click the pitch to place');
+ const hint=tool==='bib'&&playT===null?tr('Tap a player to put on the {colour}; tap again to take it off',{colour:tr(BIBS[bib].name).toLowerCase()}):playT!==null?(recording?tr('Recording video…'):tr('Playing')+` · ${tr('Frame')} ${Math.min(frameCount,Math.floor(playT)+1)}/${frameCount}`):frame>0&&tool==='select'?tr('Frame {n}: drag players to where they move.',{n:frame+1}):tool==='select'?tr('Drag to move · double-click to edit · Delete removes'):tool==='eraser'?tr('Click an object to remove it'):DRAWN.includes(tool as Kind)?tr('Drag on the pitch to draw'):tool==='text'?tr('Click the pitch to add a note'):tr('Click the pitch to place');
  const q=(s:string)=>s.toLowerCase().replace(/\s+/g,'');
  // Our team: everyone in the squad, those on the pitch first; + puts a player on, – takes him off.
  const ours=[...squad].sort((a,b)=>Number(onBoard.has(b.id))-Number(onBoard.has(a.id))||(a.shirtNumber??999)-(b.shirtNumber??999)).filter(p=>!oursQuery||q(p.name).includes(q(oursQuery))||String(p.shirtNumber??'')===oursQuery.trim());
@@ -287,7 +325,7 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
   return src?<img className="tb-crest" src={src} alt="" width={30} height={30}/>:<span className="tb-crest tb-crest-none" aria-hidden="true"/>;};
  const lineDash=(i:Item)=>{const w=i.w??4,d=i.dash??(i.kind==='pass'?undefined:'solid');if(i.dash===undefined&&i.kind==='pass')return '10 8';return d==='dashed'?`${w*2.6} ${w*2}`:d==='dotted'?`0.1 ${w*2.4}`:undefined;};
  const curvePath=(i:Item)=>{const x2=i.x2??i.x,y2=i.y2??i.y,mx=(i.x+x2)/2,my=(i.y+y2)/2,dx=x2-i.x,dy=y2-i.y,len=Math.hypot(dx,dy)||1;return `M${i.x} ${i.y}Q${(mx-dy/len*len*.28).toFixed(1)} ${(my+dx/len*len*.28).toFixed(1)} ${x2} ${y2}`;};
- return <section ref={root} hidden={!visible} className="gm-tactical-board tb-v7" style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="v7-light" aria-label="Tactical Board">
+ return <section ref={root} hidden={!visible} className="gm-tactical-board tb-v7" data-mode={training?'training':'match'} style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="v7-light" aria-label="Tactical Board">
 {confirmation.dialog}
  {library&&<header className="tb-libbar">
   <input className="tb-name" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>
@@ -296,10 +334,22 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
   {library.error&&<p className="tb-library-error" role="alert">{library.error}</p>}
  </header>}
  {!library&&<input className="tb-name tb-sr" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>}
+ <div className="tb-modes" role="group" aria-label={tr('Board mode')}>
+  <button type="button" aria-pressed={!training} disabled={disabled} onClick={()=>switchMode('match')}><Swords size={15} aria-hidden="true"/><span>{tr('Match board')}</span><small>{tr('both teams')}</small></button>
+  <button type="button" aria-pressed={training} disabled={disabled} onClick={()=>switchMode('training')}><Dumbbell size={15} aria-hidden="true"/><span>{tr('Training board')}</span><small>{tr('our team only')}</small></button>
+  {training&&<button type="button" className="tb-new-drill" disabled={disabled} onClick={()=>void newDrill()}><Sparkles size={14} aria-hidden="true"/>{tr('New drill')}</button>}
+ </div>
  <div className="tb-toolbar" role="toolbar" aria-label="Board tools">
   <div className="tb-group">{tools.map(([id,label,text,key])=><button key={id} className="tb-tool" disabled={disabled} aria-label={label} title={`${tr(text)} (${key})`} aria-pressed={tool===id} onClick={()=>{setTool(id);setSelected(null);}}><ToolIcon tool={id}/><span className="tb-tool-label">{tr(text)}</span></button>)}
    {dockButton('ball','⚽ Ball','Ball','tb-tool')}{dockButton('cone','▲ Cone','Cone','tb-tool')}
    <button className="tb-tool" disabled={disabled} aria-label="⌫ Eraser" title={`${tr('Eraser')} (E)`} aria-pressed={tool==='eraser'} onClick={()=>{setTool('eraser');setSelected(null);}}><ToolIcon tool="eraser"/><span className="tb-tool-label">{tr('Eraser')}</span></button></div>
+  {training&&<div className="tb-group tb-group-drill" role="group" aria-label={tr('Training equipment')}>
+   {dockButton('disc','◍ Marker','Marker','tb-tool')}{dockButton('pole','| Pole','Pole','tb-tool')}{dockButton('mannequin','♟ Mannequin','Mannequin','tb-tool')}
+   {(['goal','ladder'] as const).map(id=><button key={id} className="tb-tool" disabled={disabled} aria-label={id==='goal'?'⊓ Mini goal':'☰ Ladder'} title={`${tr(id==='goal'?'Mini goal':'Agility ladder')} · ${tr('drag on the pitch to draw')}`} aria-pressed={tool===id} onClick={()=>{setTool(id);setSelected(null);}}><ToolIcon tool={id}/><span className="tb-tool-label">{tr(id==='goal'?'Mini goal':'Ladder')}</span></button>)}
+   {dockButton('coach','C Coach','Coach','tb-tool')}
+  </div>}
+  {training&&<div className="tb-group tb-bibs" role="radiogroup" aria-label={tr('Training bibs')}><span className="tb-style-label">{tr('Bibs')}</span>
+   {BIB_ORDER.map(b=><button key={b} type="button" role="radio" aria-checked={tool==='bib'&&bib===b} aria-label={tr(BIBS[b].name)} title={`${tr(BIBS[b].name)} · ${tr('tap players to put it on')}`} disabled={disabled} onClick={()=>{setBib(b);setTool('bib');setSelected(null);}}><i style={{background:BIBS[b].fill}}/></button>)}</div>}
   <div className="tb-group tb-group-edit">
    <button className="tb-tool" disabled={disabled||!past.length} onClick={undo} aria-label={tr('↶ Undo')} title={tr('Undo')+' (Ctrl+Z)'}><Undo2 size={17} aria-hidden="true"/></button>
    <button className="tb-tool" disabled={disabled||!future.length} onClick={redo} aria-label={tr('↷ Redo')} title={tr('Redo')+' (Ctrl+Y)'}><Redo2 size={17} aria-hidden="true"/></button>
@@ -335,9 +385,10 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
    <svg ref={svg} viewBox={`0 0 ${displayWidth} ${displayHeight}`} aria-label="Interactive tactical pitch" onPointerDown={down} onPointerMove={move} onPointerUp={()=>finish()} onPointerCancel={()=>finish(true)}>
    <defs>{(Object.keys(COLOURS) as Colour[]).map(c=><marker key={c} id={`tb-arrow-${c}`} markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L8,3 z" fill={COLOURS[c]}/></marker>)}</defs>
    <g transform={portrait?`translate(0 ${width}) rotate(-90)`:undefined}><rect width="1000" height="640" fill="#f6f5f0"/>
+   {plain?<rect x="24" y="24" width="952" height="592" fill="none" stroke="#dfe2e6" strokeWidth="2" strokeDasharray="6 8"/>:<>
    <g fill="none" stroke="#c3c7cc" strokeWidth="2"><rect x="24" y="24" width="952" height="592"/><path d="M500 24V616 M24 168H186V472H24 M976 168H814V472H976 M24 254H78V386H24 M976 254H922V386H976"/><circle cx="500" cy="320" r="76"/><path d="M186 262A76 76 0 0 1 186 378 M814 262A76 76 0 0 0 814 378"/><path d="M24 34A10 10 0 0 0 34 24 M966 24A10 10 0 0 0 976 34 M24 606A10 10 0 0 1 34 616 M976 606A10 10 0 0 0 966 616"/></g>
    <g fill="#b3b8be"><circle cx="500" cy="320" r="4"/><circle cx="132" cy="320" r="4"/><circle cx="868" cy="320" r="4"/></g>
-   <g fill="none" stroke="#c3c7cc" strokeWidth="2"><rect x="10" y="284" width="14" height="72"/><rect x="976" y="284" width="14" height="72"/></g>
+   <g fill="none" stroke="#c3c7cc" strokeWidth="2"><rect x="10" y="284" width="14" height="72"/><rect x="976" y="284" width="14" height="72"/></g></>}
    </g>
    {trails.map(t=>{const a=rot(t.from),b=rot(t.to);return <g key={'trail-'+t.id} className="tb-trail" pointerEvents="none"><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="4 6" strokeLinecap="round"/><circle cx={a.x} cy={a.y} r="15" fill="none" stroke="#94a3b8" strokeWidth="2" strokeDasharray="3 4"/></g>;})}
    {renderItems.map(i=>{const key=i.color??(AREAS.includes(i.kind)?'yellow':'black'),c=COLOURS[key],w=i.w??4,x2=i.x2??i.x,y2=i.y2??i.y;return <g key={i.id} data-board-item={i.id} role="button" aria-label={`${i.kind}: ${i.label||i.kind}`} tabIndex={disabled?-1:0} opacity={i.o} onFocus={()=>setSelected(i.id)} onDoubleClick={()=>{setTool('select');setSelected(i.id);requestAnimationFrame(()=>edit.current?.focus());}} onKeyDown={e=>{if(disabled)return;const offsets:Record<string,[number,number]>={ArrowLeft:[-10,0],ArrowRight:[10,0],ArrowUp:[0,-10],ArrowDown:[0,10]};if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();e.stopPropagation();commit(without(board,i.id));setSelected(null);return;}const delta=offsets[e.key];if(!delta)return;e.preventDefault();const base=board.items.find(v=>v.id===i.id)! as Item,original=at(base,frame);const x=clamp(original.x+(portrait?-delta[1]:delta[0]),1000),y=clamp(original.y+(portrait?delta[0]:delta[1]),640);if(frame>0&&MOVABLE.includes(base.kind)){commit(placeAt(board,i.id,x,y));return;}const dx=x-original.x,dy=y-original.y;commit({...board,items:board.items.map(v=>v.id===i.id?{...v,x,y,...(v.x2!==undefined?{x2:clamp(v.x2+dx,1000),y2:clamp((v.y2??v.y)+dy,640)}:{})}:v)});}}>
@@ -351,18 +402,25 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
 :i.kind==='text'?<text className="tb-note" textAnchor={portrait&&i.x>displayWidth/2?'end':'start'} x={i.x} y={i.y} fill={c} fontSize="24" fontWeight="700">{i.label}</text>
 :i.kind==='ball'?<><circle cx={i.x} cy={i.y} r={16*k} fill="transparent"/><Football cx={i.x} cy={i.y} r={11*k}/></>
 :i.kind==='cone'?<><circle cx={i.x} cy={i.y} r={16*k} fill="transparent"/><path d={`M${i.x} ${i.y-13*k}L${i.x+11*k} ${i.y+9*k}H${i.x-11*k}Z`} fill="#f97316" stroke="#fff" strokeWidth="2" strokeLinejoin="round"/></>
-:<><circle cx={i.x} cy={i.y} r={17*k} fill={i.kind==='opponent'?AWAY:HOME} stroke="#fff" strokeWidth="2.5"/>{showNumbers&&<text className="tb-num" x={i.x} y={i.y+6*k} textAnchor="middle" fill="#fff" fontSize={(i.kind==='player'&&i.number===undefined?13:16)*k} fontWeight="700">{i.kind==='player'?(i.number??i.label.split(' ').map(w=>w[0]).slice(0,2).join('')):(i.number??i.label)}</text>}{showNames&&(i.kind==='player'||i.number!==undefined)&&i.label&&<><text className="tb-label" x={i.x} y={i.y+38*k} textAnchor="middle" fill="#111827" fontSize={16*k} fontWeight="700">{shortName(i.label)}</text><title>{i.label}</title></>}</>}
+:i.kind==='goal'?(()=>{const g=goalShape(i.x,i.y,x2,y2);return <><path d={g.mouth} stroke="transparent" strokeWidth="22"/><path d={g.net} fill="#e2e8f0" fillOpacity=".8" stroke="#64748b" strokeWidth="2" strokeLinejoin="round"/><path d={g.mesh} stroke="#94a3b8" strokeWidth="1"/><path d={g.mouth} stroke="#1f2937" strokeWidth="4" strokeLinecap="round"/></>;})()
+:i.kind==='ladder'?(()=>{const l=ladderShape(i.x,i.y,x2,y2);return <><path d={`M${i.x} ${i.y}L${x2} ${y2}`} stroke="transparent" strokeWidth="30"/><path d={l.rails} stroke="#ca8a04" strokeWidth="3" strokeLinecap="round"/><path d={l.rungs} stroke="#eab308" strokeWidth="3" strokeLinecap="round"/></>;})()
+:i.kind==='disc'?<><circle cx={i.x} cy={i.y} r={14*k} fill="transparent"/><ellipse cx={i.x} cy={i.y} rx={10*k} ry={6*k} fill="#fbbf24" stroke="#b45309" strokeWidth="1.5"/><ellipse cx={i.x} cy={i.y-k} rx={3.5*k} ry={2*k} fill="#f6f5f0"/></>
+:i.kind==='pole'?<><circle cx={i.x} cy={i.y} r={16*k} fill="transparent"/><ellipse cx={i.x} cy={i.y+13*k} rx={6*k} ry={2.5*k} fill="rgba(0,0,0,.2)"/><rect x={i.x-2.5*k} y={i.y-17*k} width={5*k} height={30*k} rx={2*k} fill="#facc15" stroke="#1f2937" strokeWidth="1"/><path d={`M${i.x-2.5*k} ${i.y-9*k}h${5*k}M${i.x-2.5*k} ${i.y-k}h${5*k}M${i.x-2.5*k} ${i.y+7*k}h${5*k}`} stroke="#1f2937" strokeWidth={3*k}/></>
+:i.kind==='mannequin'?<><circle cx={i.x} cy={i.y} r={18*k} fill="transparent"/><ellipse cx={i.x} cy={i.y+16*k} rx={9*k} ry={3*k} fill="rgba(0,0,0,.2)"/><circle cx={i.x} cy={i.y-12*k} r={5*k} fill="#0ea5e9" stroke="#0c4a6e" strokeWidth="1.2"/><path d={`M${i.x-8*k} ${i.y+15*k}L${i.x-6*k} ${i.y-5*k}Q${i.x} ${i.y-8*k} ${i.x+6*k} ${i.y-5*k}L${i.x+8*k} ${i.y+15*k}Z`} fill="#0ea5e9" stroke="#0c4a6e" strokeWidth="1.2" strokeLinejoin="round"/></>
+:i.kind==='coach'?<><circle cx={i.x} cy={i.y} r={16*k} fill="#111827" stroke="#facc15" strokeWidth="2.5"/><text x={i.x} y={i.y+6*k} textAnchor="middle" fill="#facc15" fontSize={16*k} fontWeight="700">C</text>{showNames&&<text className="tb-label" x={i.x} y={i.y+36*k} textAnchor="middle" fill="#111827" fontSize={14*k} fontWeight="700">{i.label||tr('Coach')}</text>}</>
+:<><circle cx={i.x} cy={i.y} r={17*k} fill={i.kind==='opponent'?AWAY:i.bib?BIBS[i.bib].fill:HOME} stroke={i.bib==='white'||i.bib==='yellow'?'#1f2937':'#fff'} strokeWidth="2.5"/>{showNumbers&&<text className="tb-num" x={i.x} y={i.y+6*k} textAnchor="middle" fill={i.kind!=='opponent'&&i.bib?BIBS[i.bib].text:'#fff'} fontSize={(i.kind==='player'&&i.number===undefined?13:16)*k} fontWeight="700">{i.kind==='player'?(i.number??i.label.split(' ').map(w=>w[0]).slice(0,2).join('')):(i.number??i.label)}</text>}{showNames&&(i.kind==='player'||i.number!==undefined)&&i.label&&<><text className="tb-label" x={i.x} y={i.y+38*k} textAnchor="middle" fill="#111827" fontSize={16*k} fontWeight="700">{shortName(i.label)}</text><title>{i.label}</title></>}</>}
  {selected===i.id&&tool==='select'&&(DRAWN.includes(i.kind)?<g data-selection="true"><circle data-endpoint="start" cx={i.x} cy={i.y} r="9" fill="#fff" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/><circle data-endpoint="end" cx={x2} cy={y2} r="9" fill="#fde68a" stroke="#b45309" strokeWidth="3" style={{cursor:'crosshair'}}/></g>:<circle data-selection="true" cx={i.x} cy={i.y} r={24*k} fill="none" stroke="#f59e0b" strokeWidth="3" pointerEvents="none"/>)}</g>;})}
    </svg>
-   {!library?.loading&&!board.items.some(i=>i.kind==='player'||i.kind==='opponent')&&<div className="tb-empty">{disabled?tr('No XI on this board.'):tr('Put players on with + in the team panels, drag them in, or use “Load current XI”.')}</div>}
-   {current&&tool==='select'&&<div className="tb-inspector"><strong>{current.kind==='player'?(current.label||`#${current.number??''}`):tr(({arrow:'Run',pass:'Pass',dribble:'Dribble',zone:'Zone',text:'Text',opponent:'Opponent',cone:'Cone',ball:'Ball',line:'Straight line',curve:'Curve',circle:'Circle',rect:'Box',ellipse:'Area'} as Record<string,string>)[current.kind]??current.kind)}</strong>
+   {!library?.loading&&!board.items.some(i=>i.kind==='player'||(!training&&i.kind==='opponent')||(training&&i.kind!=='opponent'))&&<div className="tb-empty">{disabled?tr('No XI on this board.'):training?tr('Training: put our players on from the left panel, add markers, poles and mini goals from the toolbar, then add moves to show the drill.'):tr('Put players on with + in the team panels, drag them in, or use “Load current XI”.')}</div>}
+   {current&&tool==='select'&&<div className="tb-inspector"><strong>{current.kind==='player'?(current.label||`#${current.number??''}`):tr(({arrow:'Run',pass:'Pass',dribble:'Dribble',zone:'Zone',text:'Text',opponent:'Opponent',cone:'Cone',ball:'Ball',line:'Straight line',curve:'Curve',circle:'Circle',rect:'Box',ellipse:'Area',coach:'Coach',disc:'Marker',pole:'Pole',mannequin:'Mannequin',goal:'Mini goal',ladder:'Agility ladder'} as Record<string,string>)[current.kind]??current.kind)}</strong>
     {(current.kind==='player')&&<label>{tr('No.')}<input aria-label={tr('Shirt number')} type="number" min="0" max="99" value={current.number??''} disabled={disabled} onChange={e=>{const v=e.target.value===''?undefined:Math.max(0,Math.min(99,Math.round(Number(e.target.value))));commit({...board,items:board.items.map(i=>i.id===current.id?{...i,number:v}:i)});}}/></label>}
-    {(['text','opponent'].includes(current.kind)||(current.kind==='player'&&!current.label))&&<input ref={edit} aria-label="Edit selected text" maxLength={80} value={current.label} placeholder={tr('Name')} disabled={disabled} onChange={e=>commit({...board,items:board.items.map(i=>i.id===current.id?{...i,label:e.target.value}:i)})}/>}
+    {current.kind==='player'&&training&&<span className="tb-bib-pick" role="radiogroup" aria-label={tr('Bib')}>{([undefined,...BIB_ORDER] as (Bib|undefined)[]).map(b=><button key={b??'none'} type="button" role="radio" aria-checked={current.bib===b} aria-label={b?tr(BIBS[b].name):tr('No bib')} title={b?tr(BIBS[b].name):tr('No bib')} disabled={disabled} onClick={()=>commit({...board,items:board.items.map(i=>{if(i.id!==current.id)return i;const n={...i} as Item;if(b)n.bib=b;else delete n.bib;return n;})})}><i style={{background:b?BIBS[b].fill:HOME}}/></button>)}</span>}
+    {(['text','opponent','coach'].includes(current.kind)||(current.kind==='player'&&!current.label))&&<input ref={edit} aria-label="Edit selected text" maxLength={80} value={current.label} placeholder={tr('Name')} disabled={disabled} onChange={e=>commit({...board,items:board.items.map(i=>i.id===current.id?{...i,label:e.target.value}:i)})}/>}
     {current.kind!=='player'&&<button disabled={disabled} title={tr('Duplicate selected')} aria-label={tr('Duplicate selected')} onClick={()=>{const copy={...current,id:crypto.randomUUID(),x:clamp(current.x+30,1000),y:clamp(current.y+30,640),...(current.x2!==undefined?{x2:clamp(current.x2+30,1000),y2:clamp((current.y2??current.y)+30,640)}:{})};commit({...board,items:[...board.items,copy]});setSelected(copy.id);}}><Copy size={15}/></button>}
     <button disabled={disabled} onClick={remove} aria-label={tr('Delete')} title={tr('Delete')}><Trash2 size={15}/></button>
     <button onClick={()=>setSelected(null)}>{tr('Done')}</button></div>}
   </div>
-  <aside className="tb-side tb-side-opp" aria-label={tr('Opponent')}>
+  {!training&&<aside className="tb-side tb-side-opp" aria-label={tr('Opponent')}>
    <header className="tb-side-head">{crest(oppName)}<div><strong>{oppName?teamTr(oppName):tr('Opponent')}</strong><small>{tr('{n} on the pitch',{n:oppOn})}</small></div></header>
    {!!opponentOptions?.length&&<label className="tb-opp-pick"><span className="tb-sr">{tr('Opponent team')}</span><select aria-label={tr('Opponent team')} disabled={disabled} value={opponentChoice??''} onChange={e=>onOpponentChange?.(e.target.value)}>{!opponentChoice&&<option value="">{tr('Choose a team')}</option>}{[true,false].map(league=>{const list=opponentOptions.filter(o=>o.league===league);return list.length?<optgroup key={String(league)} label={league?tr('Our league'):tr('Cup draw · other leagues')}>{list.map(({name:n})=><option key={n} value={n}>{teamTr(n)}{n===nextMatchOpponent?` · ${tr('next match')}`:''}</option>)}</optgroup>:null;})}</select></label>}
    {opponentXI&&<button className="tb-load" disabled={disabled} onClick={loadOpponent} title={tr('{team}: starting XI from their latest match ({date})',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})})}><Users size={14}/><span>{tr('Load opponent XI')}</span></button>}
@@ -377,10 +435,10 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
    {opponentXI&&<p className="tb-opp-note">{tr('Starting XI from {date} · {score}',{date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'}),score:`${teamTr(opponentXI.home)} ${opponentXI.homeScore}–${opponentXI.awayScore} ${teamTr(opponentXI.away)}`})}</p>}
    <div className="tb-side-foot">{dockButton('opponent','● Opponent','Opponent')}
     {items.some(i=>i.kind==='opponent')&&<button className="tb-load tb-clear" disabled={disabled} onClick={clearOpponents}><Eraser size={14}/><span>{tr('Clear opponents')}</span></button>}</div>
-  </aside>
+  </aside>}
  </div>
  <div className="tb-bottom" role="group" aria-label={tr('Animation')}>
-  <label className="tb-select"><span className="tb-sr">{tr('Pitch view')}</span><select aria-label={tr('Pitch view')} disabled={disabled} value={half?'half':'full'} onChange={e=>setHalf(e.target.value==='half')}><option value="full">{tr('Full pitch')}</option><option value="half">{tr('Left half pitch')}</option></select></label>
+  <label className="tb-select"><span className="tb-sr">{tr('Pitch view')}</span><select aria-label={tr('Pitch view')} disabled={disabled} value={plain?'plain':half?'half':'full'} onChange={e=>{const v=e.target.value;setHalf(v==='half');if((v==='plain')!==plain){const next={...board};if(v==='plain')next.plain=true;else delete next.plain;commit(next);}}}><option value="full">{tr('Full pitch')}</option><option value="half">{tr('Left half pitch')}</option><option value="plain">{tr('No pitch markings')}</option></select></label>
   <label className="tb-check"><input type="checkbox" checked={showNames} onChange={e=>setShowNames(e.target.checked)}/>{tr('Names')}</label>
   <label className="tb-check"><input type="checkbox" checked={showNumbers} onChange={e=>setShowNumbers(e.target.checked)}/>{tr('Shirt numbers')}</label>
   <span className="tb-bottom-gap" aria-hidden="true"/>
