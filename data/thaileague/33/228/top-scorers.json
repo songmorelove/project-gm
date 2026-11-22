@@ -18,21 +18,21 @@
   "goal_for": 10
  },
  {
-  "person_id": 88037,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
-  "first_name": "MARCELO",
-  "last_name": "DE SOUSA SILVA",
-  "first_name_en": "MARCELO",
-  "last_name_en": "DE SOUSA SILVA",
-  "goal_for": 9
- },
- {
   "person_id": 68204,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260901-141213-7822bc4e-a3a3-42a0-83c6-539279b3abcb.png",
   "first_name": "ERIC",
   "last_name": "KUMI",
   "first_name_en": "ERIC",
   "last_name_en": "KUMI",
+  "goal_for": 10
+ },
+ {
+  "person_id": 88037,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-160914-5aefd3e8-bb22-410d-a590-eafd5c50d1c0.png",
+  "first_name": "MARCELO",
+  "last_name": "DE SOUSA SILVA",
+  "first_name_en": "MARCELO",
+  "last_name_en": "DE SOUSA SILVA",
   "goal_for": 9
  },
  {
@@ -45,15 +45,6 @@
   "goal_for": 8
  },
  {
-  "person_id": 75477,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-213912-307efc64-c3e3-49b3-8c4c-a9b73ad62ef5.png",
-  "first_name": "YUTO",
-  "last_name": "YOSHIJIMA",
-  "first_name_en": "YUTO",
-  "last_name_en": "YOSHIJIMA",
-  "goal_for": 8
- },
- {
   "person_id": 74892,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260829-115822-8f9de319-534a-49df-9998-2b9a0ea6343c.png",
   "first_name": "CHINONSO KINGSLEY",
@@ -63,13 +54,22 @@
   "goal_for": 8
  },
  {
-  "person_id": 904,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260817-103039-0bb33b39-91f1-405a-b915-84c3d15a7450.png",
-  "first_name": "วรุต",
-  "last_name": "ตรงกระโทก",
-  "first_name_en": "WARUT",
-  "last_name_en": "TRONGKRATOK",
-  "goal_for": 7
+  "person_id": 21707,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260911-120528-fb4f0a9e-ae37-4212-9354-76a43ceaa5eb.png",
+  "first_name": "YOO",
+  "last_name": "BYUNGSOO",
+  "first_name_en": "YOO",
+  "last_name_en": "BYUNGSOO",
+  "goal_for": 8
+ },
+ {
+  "person_id": 75477,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-213912-307efc64-c3e3-49b3-8c4c-a9b73ad62ef5.png",
+  "first_name": "YUTO",
+  "last_name": "YOSHIJIMA",
+  "first_name_en": "YUTO",
+  "last_name_en": "YOSHIJIMA",
+  "goal_for": 8
  },
  {
   "person_id": 95039,
@@ -81,12 +81,12 @@
   "goal_for": 7
  },
  {
-  "person_id": 21707,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260911-120528-fb4f0a9e-ae37-4212-9354-76a43ceaa5eb.png",
-  "first_name": "YOO",
-  "last_name": "BYUNGSOO",
-  "first_name_en": "YOO",
-  "last_name_en": "BYUNGSOO",
+  "person_id": 904,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260817-103039-0bb33b39-91f1-405a-b915-84c3d15a7450.png",
+  "first_name": "วรุต",
+  "last_name": "ตรงกระโทก",
+  "first_name_en": "WARUT",
+  "last_name_en": "TRONGKRATOK",
   "goal_for": 7
  }
 ]
