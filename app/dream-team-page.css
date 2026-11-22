@@ -196,7 +196,7 @@
 .dt-sheet-actions{display:flex;flex-direction:column;gap:6px}
 .gm-product-shell .dt-sheet-actions button{min-height:42px!important;font-size:14px}
 .dt-social{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.dt-social a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;border-radius:10px;color:#fff;font-weight:700;text-decoration:none}
+.dt-social a,.gm-product-shell .dt-social a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:38px;border-radius:10px;color:#fff!important;font-weight:700;text-decoration:none}
 .dt-social a[data-net=facebook]{background:#1877f2}.dt-social a[data-net=line]{background:#06c755}.dt-social a[data-net=x]{background:#0f1419}
 .dt-tip-box{margin:0;padding:8px 10px;border-radius:9px;background:#eff6ff;color:#1e3a8a;font-size:12px}
 
