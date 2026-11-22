@@ -27,6 +27,7 @@ test('incoming events are checked and trimmed; admin pages and bad ids are refus
 test('pages are named the way the owner reads them',()=>{
  assert.deepEqual(describePage('/?opponent=Nongbua+Pitchaya+FC&reportTab=subs#opposition'),{section:'Opposition Report',detail:'Nongbua Pitchaya FC · Substitutions'});
  assert.deepEqual(describePage('/?team=Police+Tero+FC&opponentPlayer=tl-1#competitions'),{section:'Team page',detail:'Police Tero FC · player profile'});
+ assert.deepEqual(describePage(keyPath('https://x.test/dream-team?f=4-3-3&p=1~2&from=share')),{section:'Dream team',detail:'opened from a shared team'},'visits that came from a shared team (22 Nov 2026)');
  assert.equal(describePage('/tactics?view=board').section,'Tactical Board');
  assert.equal(describePage('/#calendar').section,'Match calendar');
 });

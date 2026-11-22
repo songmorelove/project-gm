@@ -860,3 +860,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   site's match list and standings pages every three hours (.github/workflows/update-asia.yml); a source that fails
   keeps its last good copy. The top menu fits all fourteen items from 1024 to 1920 px in Thai and English (icons hidden
   from 761 to 1250 px). Tests: tests/asia-sync.test.mjs, tests/asia.test.mjs (the file's results agree with the tables).
+
+- 22 Nov (owner at 13:09: "ทำทีมในฝันให้ดีกว่านี้ทีครับ ในทุกด้าน … มีปุ่มแชร์สร้างรูปให้เค้าไปแชร์ต่อแล้วเรียกคนมาใช้เว็บ"): the dream
+  team as a loop that brings people in. Build fast: random team or the most-used players into the empty places (T1, T2,
+  T3 or all; Thai players only), and choosing for an empty place opens the next one. Make it yours: captain (armband),
+  your name and a shirt colour, all carried in the link (c=, by=, k=). Share: a sheet with the picture drawn on the
+  server (app/dream-team/og/route.ts — post 1080×1350 or story 1080×1920, shirts with official numbers, names and clubs,
+  average age, Thai/foreign, league goals, clubs, and the address to build your own; no official photos or crests), the
+  phone's share sheet, save, copy link, Facebook / LINE / X. A team's link previews as that team (og:image is the same
+  drawing at 1200×630). A friend who opens it sees "<name>'s dream team" with "Build my own team" / "Edit this team";
+  their own saved team is not overwritten. Visits from a shared link show as "opened from a shared team" in the back
+  office. Drawing: application/dream-team-picture.ts (SVG) rendered with resvg 2.6 and the Anuphan font (assets/fonts,
+  OFL) so Thai marks sit right. Tests: tests/dream-team.test.mjs, tests/dream-team-picture.test.mjs.

@@ -4,6 +4,9 @@
  * may drag any player to another spot on the pitch, names the team and shares it as a link or a picture. Pure
  * functions only: the formations (where each place sits), the link that carries a team, moving and swapping, and
  * plain sums over the eleven chosen players from the official season data.
+ * 22 Nov 2026 (owner: "ทำทีมในฝันให้ดีกว่านี้ … ในทุกด้าน เพราะเป็นฟีเจอร์ที่ให้คนมากด และมีปุ่มแชร์สร้างรูปให้เค้าไปแชร์ต่อแล้ว
+ * เรียกคนมาใช้เว็บ"): the link also carries a captain, the fan's own name ("by") and a shirt colour for the picture, and
+ * a team can be filled in one tap (the most-used players of each position, or a random team of regulars).
  */
 export type Role='GK'|'DF'|'MF'|'FW';
 export type Slot={role:Role;x:number;y:number};
@@ -47,26 +50,55 @@ export const FORMATIONS:Record<string,Slot[]>={
 export const FORMATION_NAMES=FORMATION_GROUPS.flatMap(g=>g.names);
 export const DEFAULT_FORMATION='4-3-3';
 export const TEAM_NAME_MAX=30;
+/** The fan's own name on the picture ("โดย …"). */
+export const CREATOR_MAX=24;
 const SPOT_MIN=3,SPOT_MAX=97;
+
+/** Shirt colours for the picture and the pitch markers; the goalkeeper wears a colour that stands apart. */
+export type Kit={id:string;label:string;shirt:string;trim:string;text:string};
+export const KITS:Kit[]=[
+ {id:'red',label:'Red',shirt:'#C8102E',trim:'#7F0A1D',text:'#FFFFFF'},
+ {id:'blue',label:'Royal blue',shirt:'#1D4ED8',trim:'#172F7A',text:'#FFFFFF'},
+ {id:'sky',label:'Sky blue',shirt:'#38BDF8',trim:'#0B5C86',text:'#0B1B33'},
+ {id:'white',label:'White',shirt:'#F8FAFC',trim:'#8A99AD',text:'#0F172A'},
+ {id:'black',label:'Black',shirt:'#161B26',trim:'#525C6E',text:'#FFFFFF'},
+ {id:'yellow',label:'Yellow',shirt:'#FACC15',trim:'#946200',text:'#0F172A'},
+ {id:'orange',label:'Orange',shirt:'#F97316',trim:'#A33A08',text:'#FFFFFF'},
+ {id:'green',label:'Green',shirt:'#16A34A',trim:'#0E4D27',text:'#FFFFFF'},
+ {id:'purple',label:'Purple',shirt:'#7C3AED',trim:'#45188F',text:'#FFFFFF'},
+];
+export const DEFAULT_KIT='red';
+export const kitOf=(id:string|null|undefined):Kit=>KITS.find(k=>k.id===id)??KITS[0];
+/** Yellow, or black when the team itself wears yellow or orange. */
+export const keeperKit=(kit:Kit):Kit=>kit.id==='yellow'||kit.id==='orange'?{...KITS[4],id:'gk'}:{...KITS[5],id:'gk'};
 
 /**
  * A team as the link carries it: formation, eleven player ids (null = empty place), where the fan dragged each place
- * (null = where the formation puts it) and the fan's team name.
+ * (null = where the formation puts it), the team name, the captain (a player id in the team), the fan's own name and
+ * the shirt colour.
  */
-export type DreamTeam={formation:string;picks:(string|null)[];spots:(Spot|null)[];name:string};
-export const emptyTeam=(formation=DEFAULT_FORMATION):DreamTeam=>({formation,picks:Array(11).fill(null),spots:Array(11).fill(null),name:''});
+export type DreamTeam={formation:string;picks:(string|null)[];spots:(Spot|null)[];name:string;captain:string|null;by:string;kit:string};
+export const emptyTeam=(formation=DEFAULT_FORMATION,keep?:Pick<DreamTeam,'by'|'kit'>):DreamTeam=>({formation,picks:Array(11).fill(null),spots:Array(11).fill(null),name:'',
+ captain:null,by:keep?.by??'',kit:KITS.some(k=>k.id===keep?.kit)?keep!.kit:DEFAULT_KIT});
 
 const ID=/^[A-Za-z0-9_-]{1,60}$/;
-const cleanName=(v:unknown)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,TEAM_NAME_MAX):'';
+const clean=(v:unknown,max:number)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,max).trim():'';
+const cleanName=(v:unknown)=>clean(v,TEAM_NAME_MAX);
+/** A captain only while he is in the team. */
+const withCaptain=(team:DreamTeam):DreamTeam=>team.captain&&!team.picks.includes(team.captain)?{...team,captain:null}:team;
 const clamp=(n:number)=>Math.min(SPOT_MAX,Math.max(SPOT_MIN,Math.round(n)));
 
-/** Query string of a team (?f=4-3-3&p=id~id~…&xy=x.y~…&n=name); empty or unmoved places are blank between the ~. */
+/** Query string of a team (?f=4-3-3&p=id~id~…&xy=x.y~…&n=name&c=id&by=name&k=kit); empty or unmoved places are blank
+ *  between the ~; a captain who is not in the team, an empty name and the default colour are left out. */
 export function encodeTeam(team:DreamTeam):string{
  const q=new URLSearchParams();
  q.set('f',team.formation);
  if(team.picks.some(Boolean))q.set('p',team.picks.map(p=>p&&ID.test(p)?p:'').join('~'));
  if((team.spots??[]).some(Boolean))q.set('xy',Array.from({length:11},(_,i)=>{const sp=team.spots?.[i];return sp?`${clamp(sp.x)}.${clamp(sp.y)}`:''}).join('~'));
  const name=cleanName(team.name);if(name)q.set('n',name);
+ if(team.captain&&ID.test(team.captain)&&team.picks.includes(team.captain))q.set('c',team.captain);
+ const by=clean(team.by,CREATOR_MAX);if(by)q.set('by',by);
+ if(team.kit&&team.kit!==DEFAULT_KIT&&KITS.some(k=>k.id===team.kit))q.set('k',team.kit);
  return q.toString();
 }
 /** The team in a link; anything unknown or malformed is left out (an unknown formation becomes the default). */
@@ -79,11 +111,15 @@ export function decodeTeam(search:string):DreamTeam{
  const xy=(q.get('xy')??'').split('~').slice(0,11);
  const spots=Array.from({length:11},(_,i)=>{const m=(xy[i]??'').match(/^(\d{1,3})\.(\d{1,3})$/);if(!m)return null;
   const x=Number(m[1]),y=Number(m[2]);return x<=100&&y<=100?{x:clamp(x),y:clamp(y)}:null;});
- return {formation,picks,spots,name:cleanName(q.get('n'))};
+ const c=q.get('c');const k=q.get('k');
+ return {formation,picks,spots,name:cleanName(q.get('n')),captain:c&&ID.test(c)&&picks.includes(c)?c:null,by:clean(q.get('by'),CREATOR_MAX),
+  kit:k&&KITS.some(x=>x.id===k)?k:DEFAULT_KIT};
 }
 
 /** A new formation: players keep their order (goalkeeper first), dragged spots go back to the formation's places. */
 export const withFormation=(team:DreamTeam,formation:string):DreamTeam=>FORMATIONS[formation]?{...team,formation,spots:Array(11).fill(null)}:team;
+/** The armband: a player in the team, or nobody (the same player again takes it off). */
+export const setCaptain=(team:DreamTeam,id:string|null):DreamTeam=>withCaptain({...team,captain:id&&team.captain!==id?id:null});
 /** Where each place is drawn: the fan's spot if dragged, else the formation's. */
 export function placesOf(team:DreamTeam):Slot[]{
  const base=FORMATIONS[team.formation]??FORMATIONS[DEFAULT_FORMATION];
@@ -97,7 +133,7 @@ export function place(team:DreamTeam,index:number,id:string|null):DreamTeam{
  const from=id?picks.indexOf(id):-1;
  if(from>=0&&from!==index)picks[from]=picks[index];
  picks[index]=id;
- return {...team,picks};
+ return withCaptain({...team,picks});
 }
 /** Two places swap their players (dragging one onto the other); the places stay where they are. */
 export function swapPlayers(team:DreamTeam,a:number,b:number):DreamTeam{
@@ -128,4 +164,33 @@ export function teamFacts(players:readonly PickedPlayer[]):TeamFacts{
  return {players:players.length,averageAge:ages.length?Math.round(ages.reduce((sum,a)=>sum+a,0)/ages.length*10)/10:null,
   thai:players.filter(p=>p.nationalityThai).length,foreign:players.filter(p=>!p.nationalityThai).length,
   clubs:new Set(players.map(p=>p.club)).size,goals:players.reduce((sum,p)=>sum+(p.goals??0),0),leagues};
+}
+
+/** A player the quick fill may choose: his position, league minutes this season, whether he is Thai and his league. */
+export type Candidate={id:string;role:Role;minutes:number;thai:boolean;league:string};
+export type FillOptions={leagues?:readonly string[];thaiOnly?:boolean;random?:()=>number};
+/** How many of each position count as "regulars" for a random team: enough for variety, few enough that fans know them. */
+const REGULARS:Record<Role,number>={GK:16,DF:48,MF:48,FW:32};
+/**
+ * Fill a team in one tap (22 Nov 2026). 'top': every empty place gets the player of that position with the most league
+ * minutes not already in the team. 'random': a new team (every place) drawn from the regulars of each position, kept
+ * where they were dragged. Only the chosen leagues (default all) and, if asked, Thai players. Never the same player twice.
+ */
+export function fillTeam(team:DreamTeam,candidates:readonly Candidate[],mode:'top'|'random',opts:FillOptions={}):DreamTeam{
+ const rnd=opts.random??Math.random;
+ const ok=candidates.filter(c=>(!opts.leagues||opts.leagues.includes(c.league))&&(!opts.thaiOnly||c.thai)&&ID.test(c.id));
+ const byRole=(role:Role)=>{const seen=new Set<string>();return ok.filter(c=>c.role===role&&!seen.has(c.id)&&seen.add(c.id)).sort((a,b)=>b.minutes-a.minutes||a.id.localeCompare(b.id))};
+ const picks:(string|null)[]=mode==='random'?Array(11).fill(null):[...team.picks];
+ const used=new Set(picks.filter((p):p is string=>!!p));
+ const slots=placesOf(team);
+ const pools:Partial<Record<Role,Candidate[]>>={};
+ slots.forEach((slot,i)=>{
+  if(picks[i])return;
+  const pool=(pools[slot.role]??=byRole(slot.role)).filter(c=>!used.has(c.id));
+  let pick:Candidate|undefined;
+  if(mode==='top')pick=pool[0];
+  else{const regulars=pool.slice(0,REGULARS[slot.role]);pick=regulars[Math.floor(rnd()*regulars.length)%regulars.length]}
+  if(pick){picks[i]=pick.id;used.add(pick.id)}
+ });
+ return withCaptain({...team,picks});
 }

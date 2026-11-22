@@ -85,6 +85,8 @@ export function describePage(path:string):{section:string;detail:string|null}{
  if(u.searchParams.get('match'))bits.push(u.searchParams.get('match')!);
  // บอล 7 สี (16 Nov 2026): the school or the view that was open.
  if(section==='Schools 7-a-side'){const school=u.searchParams.get('school'),tab=u.searchParams.get('tab');if(school)bits.push(school);else if(tab)bits.push(tab);}
+ // ทีมในฝัน (22 Nov 2026): a visit that came from a team someone shared (the link carries from=share).
+ if(section==='Dream team'&&u.searchParams.get('from')==='share')bits.push('opened from a shared team');
  return {section,detail:bits.length?bits.join(' · '):null};
 }
 
