@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38391,
+  "date": "2026-11-22",
+  "home": "AYUTTHAYA PK FC",
+  "away": "PRIME BANGKOK",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ อยุธยา พีเค เอฟซี พบ พราม แบงค็อก | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qCnq3YcjZyE",
+    "youtubeId": "qCnq3YcjZyE",
+    "viewedAt": "2026-11-23T23:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g58",
+      "minute": "58",
+      "team": "away",
+      "scorer": 8,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Ball lifted over a defender, first-time left-foot shot",
+      "patternTh": "ยกบอลข้ามกองหลัง ยิงซ้ายทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 187.8,
+        "goal": 193.0,
+        "replay": 196.0
+      },
+      "how": "A ball is lifted over a dozing defence and #8 Chawanwit, on the left, hits it first time without controlling it.",
+      "howTh": "บอลถูกงัดข้ามกองหลังที่เหม่อ #8 ชวันวิทย์ แซ่เล้า เข้าซ้ายแล้วยิงทันทีไม่ต้องจับ"
+    },
+    {
+      "id": "g69",
+      "minute": "69",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Holds off a challenge, pass out right and back, right-foot shot at the near post",
+      "patternTh": "ฝ่าการดึง ออกขวาแล้วคืนมา ยิงขวาเสียบเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 228.7,
+        "goal": 238.0,
+        "replay": 242.4
+      },
+      "how": "Substitute #7 Manop rides a tug, gives it right to #10 Narathip and gets it back to fire in at the near post with his right.",
+      "howTh": "ตัวสำรอง #7 มานพ โดนดึงแต่ยังไปต่อ ฝากออกขวาให้ #10 นราธิป แล้วได้คืนมายิงด้วยขวาเสียบเสาแรก"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "away",
+      "scorer": 17,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Scramble poorly cleared, second-ball shot deflected in",
+      "patternTh": "ขลุกขลิกหน้าประตู เคลียร์ไม่ดี ยิงจังหวะสองแฉลบเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 255.2,
+        "goal": 265.6,
+        "replay": 274.6
+      },
+      "how": "After a scramble in the Ayutthaya box the clearance is poor and #17 Noppakhun, cutting onto his right, sees his shot deflect in for the winner.",
+      "howTh": "หลังขลุกขลิกหน้าประตูอยุธยา บอลถูกเคลียร์ออกมาไม่ดี #17 นพคุณ เข้าขวายิงแฉลบเข้าไปเป็นประตูชัย"
+    }
+  ]
+}

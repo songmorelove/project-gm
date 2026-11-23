@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37742,
+  "date": "2026-11-22",
+  "home": "Phrae United",
+  "away": "Nongbua Pitchaya FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ แพร่ ยูไนเต็ด พบ หนองบัว พิชญ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=v79O1A5cS8w",
+    "youtubeId": "v79O1A5cS8w",
+    "viewedAt": "2026-11-23T22:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the right, chest down, swivelling half-volley",
+      "patternTh": "เปิดจากขวา พักอก เอี้ยวตัวฮาล์ฟวอลเลย์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 94.0,
+        "goal": 101.0,
+        "replay": 107.4
+      },
+      "how": "The ball is worked out to the right, #14 Decha crosses, Nongbua's #27 Wutthichai misjudges it and #9 Kaina Nunes chests it down and swivels to half-volley in.",
+      "howTh": "เซ็ตบอลออกขวา #14 เดชา เปิดเข้ามา #27 วุฒิชัย ของหนองบัวกะบอลพลาด #9 ไคนา นูเนส พักอกแล้วเอี้ยวตัวฮาล์ฟวอลเลย์เข้าไป"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 6,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Overlap on the left, accurate cross, diving header",
+      "patternTh": "เติมทางซ้าย เปิดแม่น โฉบโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 173.8,
+        "goal": 182.0,
+        "replay": 190.3
+      },
+      "how": "#6 Teerapong overlaps on the left and crosses precisely; #9 Lucas Lima darts in to head it past the keeper, who comes out and misses it.",
+      "howTh": "#6 ธีรพงษ์ พาลชม เติมขึ้นมาทางซ้ายแล้วเปิดแม่น #9 ลูคัส ลิมา โฉบเข้ามาโหม่ง ผู้รักษาประตูออกมาผิดจังหวะ"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Lofted ball forward, a shot saved, follow-up",
+      "patternTh": "ลูกกระดกขึ้นหน้า ยิงติดเซฟ ซ้ำเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 219.3,
+        "goal": 225.5,
+        "replay": 236.0
+      },
+      "how": "#10 Taku Ito lofts it forward, #9 Kaina battles for it and substitute #19 Artit, through on goal, scores at the second attempt after a save.",
+      "howTh": "#10 ทาคุ อิโตะ กระดกบอลขึ้นไป #9 ไคนา เบียดแย่ง ตัวสำรอง #19 อาทิตย์ หลุดเข้าไป ยิงติดเซฟแล้วได้ซ้ำเข้าไป"
+    }
+  ]
+}

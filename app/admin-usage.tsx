@@ -38,7 +38,7 @@ export function AdminUsageView({ live = true, connected, range, data, meter, err
         <li>{t("Connect it to the project-gm project for Production (and Preview if you like). Vercel adds KV_REST_API_URL and KV_REST_API_TOKEN by itself.")}</li>
         <li>{t("Redeploy (Deployments → … → Redeploy). Visits are recorded from then on and appear here.")}</li></ol>
       <p className="adm-foot">{t("Until then the site works as before and nothing is recorded.")}</p></section>{self}</div>;
-  if (error || !data) return <div className="adm-page">{head}<section className="adm-card"><h2>{t("Couldn't read the usage store")}</h2><p className="adm-foot">{error}</p></section><Quota meter={meter} />{self}</div>;
+  if (error || !data) return <div className="adm-page">{head}<section className="adm-card"><h2>{t("Couldn't read the usage store")}</h2><p className="adm-foot">{error}</p></section><Quota meter={meter} usageBytes={null} />{self}</div>;
 
   const s = data.overview, many = range > 1, maxDay = Math.max(1, ...s.days.map(d => d.visitors));
   const phone = s.visitorDays ? Math.round(s.mobile / s.visitorDays * 100) : null;
@@ -67,22 +67,24 @@ export function AdminUsageView({ live = true, connected, range, data, meter, err
       {data.people.length ? data.people.map(v => <Visitor key={v.id} v={v} when={when} dur={dur} page={page} fmt={fmt} />) : <p className="adm-empty">{t("No visits yet.")}</p>}
       <p className="adm-foot">{t("Each visitor's own record is kept 30 days (privacy policy); after that only the day's totals stay.")}</p>
     </section>
-    <Quota meter={meter} />
+    <Quota meter={meter} usageBytes={data.usageBytes} />
     {self}
   </div>;
 }
 
 /** How much of Upstash's free plan the site uses: this month's commands (the site's own count) and the store's size. */
-function Quota({ meter }: { meter: StoreMeter | null }) {
+function Quota({ meter, usageBytes }: { meter: StoreMeter | null; usageBytes: number | null }) {
   const { t, locale } = useI18n();
-  const q = meter ? quotaShare(meter) : null;
-  const mb = (b: number) => `${(b / 1e6).toLocaleString("en", { maximumFractionDigits: b < 1e7 ? 1 : 0 })} MB`;
+  // Upstash's own size when it gives one, else the usage records' size (most of what the store holds; 23 Nov 2026).
+  const bytes = meter?.bytes ?? usageBytes, estimated = meter?.bytes == null && usageBytes != null;
+  const q = meter || bytes != null ? quotaShare({ commands: meter?.commands ?? null, bytes: bytes ?? null }) : null;
+  const mb = (b: number) => `${(b / 1e6).toLocaleString("en", { maximumFractionDigits: b < 1e6 ? 2 : b < 1e7 ? 1 : 0 })} MB`;
   const since = meter?.since ? new Intl.DateTimeFormat(locale === "th" ? "th-TH" : "en-GB", { timeZone: "Asia/Bangkok", day: "numeric", month: "short" }).format(meter.since) : null;
   const bar = (pct: number | null) => <span className="adm-q-bar" data-warn={pct !== null && pct >= QUOTA_WARN ? "" : undefined}><i style={{ width: `${Math.min(100, Math.max(pct ?? 0, pct ? 2 : 0))}%` }} /></span>;
   return <section className="adm-card adm-q"><h2>{t("Free database (Upstash)")} <small>{t("members, saved teams, feedback and usage all live here")}</small></h2>
     <div className="adm-q-rows">
       <div><span>{t("Commands this month")}</span>{bar(q?.commands ?? null)}<b>{meter?.commands != null ? `${meter.commands.toLocaleString("en")} / ${FREE_PLAN.commands.toLocaleString("en")} · ${q?.commands}%` : "—"}</b></div>
-      <div><span>{t("Space used")}</span>{bar(q?.bytes ?? null)}<b>{meter?.bytes != null ? `${mb(meter.bytes)} / ${mb(FREE_PLAN.bytes)} · ${q?.bytes}%` : "—"}</b></div>
+      <div><span>{estimated ? t("Space used (usage records)") : t("Space used")}</span>{bar(q?.bytes ?? null)}<b>{bytes != null ? `${mb(bytes)} / ${mb(FREE_PLAN.bytes)} · ${q?.bytes}%` : "—"}</b></div>
     </div>
     <p className="adm-foot">{since ? t("Counted by the site itself since {d}, so a little below Upstash's own figure. The morning summary warns from {p}%. Exact numbers: console.upstash.com.", { d: since, p: QUOTA_WARN }) : t("Counted by the site itself, so a little below Upstash's own figure. The morning summary warns from {p}%. Exact numbers: console.upstash.com.", { p: QUOTA_WARN })}</p>
   </section>;

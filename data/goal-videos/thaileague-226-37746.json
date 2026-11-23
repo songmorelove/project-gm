@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37746,
+  "date": "2026-11-21",
+  "home": "PATTAYA UNITED",
+  "away": "Kasetsart FC",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] พัทยา ยูไนเต็ด พบ เกษตรศาสตร์ เอฟซี | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=oUGijlgpbmw",
+    "youtubeId": "oUGijlgpbmw",
+    "viewedAt": "2026-11-23T22:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "home",
+      "scorer": 23,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty for a trip on the striker, right foot to the keeper's left",
+      "patternTh": "จุดโทษจากการทำฟาวล์กองหน้า ยิงขวาเข้ามุมซ้ายผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 36.3,
+        "goal": 66.0,
+        "replay": 73.9
+      },
+      "how": "#77 Andre Luis is played through and brought down in the box; #23 Somkid waits and sends the keeper the wrong way with his right foot.",
+      "howTh": "#77 อังเดร หลุยส์ ได้บอลทะลุช่องแล้วถูกทำฟาวล์ในกรอบเขตโทษ #23 สมคิด ชำนาญศิลป์ ดึงจังหวะแล้วยิงด้วยขวา ผู้รักษาประตูพุ่งผิดทาง"
+    },
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "home",
+      "scorer": 4,
+      "score": "2-0",
+      "assist": 23,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Dummy, cross, defender misses his header, finish",
+      "patternTh": "ข้ามหลอก เปิด กองหลังโหม่งสกัดไม่ถึง ยิงเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 93.1,
+        "goal": 102.0,
+        "replay": 108.3
+      },
+      "how": "#20 Jirapong dummies, #23 Somkid delivers, Kasetsart's #5 Teeradon misses his clearing header and the ball drops for #4 Pharanyu to score.",
+      "howTh": "#20 จิรพงษ์ ข้ามหลอก #23 สมคิด เปิดเข้ามา #5 ธีรดล ของเกษตรศาสตร์โหม่งสกัดไม่ถึง บอลตกเข้าเท้า #4 ภรัณยู ยิงเข้าไป"
+    }
+  ]
+}

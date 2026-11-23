@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37749,
+  "date": "2026-11-21",
+  "home": "MAHASARAKHAM CC FC",
+  "away": "PT SATUN FC",
+  "score": "3-0",
+  "video": {
+    "title": "[ไฮไลต์] มหาสารคาม ซีซี เอฟซี พบ พีที สตูล เอฟซี | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=MpPTNmd4-RA",
+    "youtubeId": "MpPTNmd4-RA",
+    "viewedAt": "2026-11-23T22:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "home",
+      "scorer": 23,
+      "score": "1-0",
+      "assist": 42,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Curling cross, leaping header inside the post",
+      "patternTh": "เปิดโค้ง กระโดดโหม่งเสียบเสา",
+      "bodyPart": "head",
+      "clip": {
+        "from": 148.1,
+        "goal": 152.0,
+        "replay": 155.9
+      },
+      "how": "Substitute #42 Richard curls in an accurate cross and #23 Chitchanok leaps to head it in off the inside of the post.",
+      "howTh": "ตัวสำรอง #42 ริชาร์ด เปิดโค้งแม่นยำ #23 ชิตชนก กระโดดโหม่งเสียบเสาเข้าไป"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "home",
+      "scorer": 66,
+      "score": "2-0",
+      "playerSide": "away",
+      "assist": null,
+      "assistNote": "Own goal",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Low cross from the right, turned into his own net",
+      "patternTh": "เปิดเรียดจากขวา สกัดเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 168.3,
+        "goal": 172.0,
+        "replay": 177.1
+      },
+      "how": "#42 Richard goes down the right again and drives a low cross in; #23 Chitchanok can't reach it but Satun's #66 Chanchon turns it into his own net.",
+      "howTh": "#42 ริชาร์ด ขึ้นทางขวาอีกครั้งแล้วเปิดเรียดเข้ามา #23 ชิตชนก เข้าไม่ถึงบอล แต่บอลไปโดน #66 ชาญชล ของสตูลเข้าประตูตัวเอง"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "home",
+      "scorer": 14,
+      "score": "3-0",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball won, patient build-up, square pass, first-time right-foot finish",
+      "patternTh": "แย่งบอลได้ ต่อบอลใจเย็น ไหลให้ ยิงขวาจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 199.5,
+        "goal": 211.0,
+        "replay": 214.8
+      },
+      "how": "Chanchon loses the ball, #23 Chitchanok carries it wide and back to #91 Abib-Ali, on to #9 Gildo, who slides it to #14 Punnawat to finish first time with his right.",
+      "howTh": "ชาญชลเสียบอล #23 ชิตชนก พาไปพื้นที่กว้างแล้วคืนให้ #91 อาบิบ อาลี ต่อไปที่ #9 กิลโด้ ไหลให้ #14 ปุณณวัฒน์ ยิงด้วยขวาจังหวะเดียว"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38148,
+  "date": "2026-11-21",
+  "home": "KHON KAEN FC",
+  "away": "THE EASTERN UNIVERSITY OF MANAGEMENT AND TECHNOLOGY",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่น เอฟซี พบ ม.การจัดการและเทคโนโลยีอีสเทิร์น | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=6Vl-p4SVdM0",
+    "youtubeId": "6Vl-p4SVdM0",
+    "viewedAt": "2026-11-23T22:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": 47,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Run from his own half, to the by-line, cut-back, finish",
+      "patternTh": "พาบอลจากแดนตัวเอง ถึงเส้นหลัง ตัดกลับ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 126.2,
+        "goal": 135.0,
+        "replay": 142.3
+      },
+      "how": "#47 Yuttajak carries the ball from his own half down the line and cuts it back for substitute #11 Riku to finish.",
+      "howTh": "#47 ยุทธจักร พาบอลขึ้นมาตั้งแต่ริมเส้นในแดนตัวเอง แล้วยกหักคัทแบ็คกลับมาให้ตัวสำรอง #11 ริคุ ยิงเข้าไป"
+    },
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": 93,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball won, cross in front of goal, tap-in",
+      "patternTh": "แย่งบอลได้ เปิดหน้าประตู แปะเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 181.0,
+        "goal": 187.0,
+        "replay": 195.2
+      },
+      "how": "#93 Punyachot wins the ball and crosses in front of goal, where substitute #9 Charin taps it in.",
+      "howTh": "#93 ปุณยโชติ แย่งบอลได้แล้วเปิดมาหน้าประตู ตัวสำรอง #9 ชรินทร์ บุตรหาด แปะเข้าไป"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 11,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Long ball, defender misses his header, chest down, lob over the keeper",
+      "patternTh": "บอลยาว กองหลังโหม่งพลาด พักอก ยกข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 215.8,
+        "goal": 223.0,
+        "replay": 228.0
+      },
+      "how": "Eastern lose the ball, #10 Jakkrit plays it long, a defender misses his header and #11 Riku chests it down and lifts it over the keeper.",
+      "howTh": "อีสเทิร์นเสียบอล #10 จักรกฤษณ์ วางบอลยาว กองหลังโหม่งพลาด #11 ริคุ พักอกแล้วยกข้ามผู้รักษาประตู"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "away",
+      "scorer": 87,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty for handball",
+      "patternTh": "จุดโทษจากแฮนด์บอล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 250.1,
+        "goal": 267.1,
+        "replay": null
+      },
+      "how": "A cross from #10 Setthapong hits a Khon Kaen arm; #87 Ratthasat runs up and scores the penalty for a late consolation.",
+      "howTh": "ลูกเปิดของ #10 เศรษฐพงษ์ ไปโดนแขนผู้เล่นขอนแก่น #87 รัฐศาสตร์ ยิงจุดโทษตีไข่แตก"
+    }
+  ]
+}

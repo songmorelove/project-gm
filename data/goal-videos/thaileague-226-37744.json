@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37744,
+  "date": "2026-11-22",
+  "home": "SONGKHLA FC",
+  "away": "KANCHANABURI POWER FC",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ สงขลา เอฟซี พบ พลังกาญจน์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=YjLBCs4FiB8",
+    "youtubeId": "YjLBCs4FiB8",
+    "viewedAt": "2026-11-23T22:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": 70,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass out to the left, shot deflected in off a defender",
+      "patternTh": "จ่ายออกซ้าย ยิงแฉลบกองหลังเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 112.0,
+        "goal": 121.0,
+        "replay": 133.5
+      },
+      "how": "#70 Duarte gets there first, carries it left and gives it to #10 Baggio, whose shot deflects off a Songkhla defender and past the keeper.",
+      "howTh": "#70 ดูอาร์เต้ ถึงบอลก่อน พามาทางซ้ายแล้วให้ #10 บาจโจ้ ยิงไปแฉลบกองหลังสงขลาเข้าประตู"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "away",
+      "scorer": 91,
+      "score": "0-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross to the far post, controlled and finished",
+      "patternTh": "เปิดไปเสาไกล จับแล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 177.0,
+        "goal": 185.0,
+        "replay": 193.9
+      },
+      "how": "#10 Baggio crosses to the far post, #7 Jean screens the defender and substitute #91 Aphichat controls and finishes.",
+      "howTh": "#10 บาจโจ้ เปิดไปเสาไกล #7 ฌอง บังกองหลังไว้ ตัวสำรอง #91 อภิชาติ จับบอลแล้วยิงเข้าไป"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-3",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Shuffles right, curling cross, free header",
+      "patternTh": "โยกออกขวา เปิดโค้ง โหม่งโล่งๆ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 241.8,
+        "goal": 252.0,
+        "replay": 261.7
+      },
+      "how": "#10 Baggio shifts it to the right twice and curls a cross onto the head of #7 Jean, who heads in unmarked.",
+      "howTh": "#10 บาจโจ้ โยกออกขวาสองจังหวะแล้วเปิดโค้งเข้าหัว #7 ฌอง โหม่งโล่งๆ เข้าไป"
+    }
+  ]
+}

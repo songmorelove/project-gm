@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38394,
+  "date": "2026-11-21",
+  "home": "ROYAL THAI AIR FORCE FC",
+  "away": "PATHUMTHANI UNIVERSITY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ทหารอากาศ เอฟซี พบ ม.ปทุมธานี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=o0Gb6wzDnfk",
+    "youtubeId": "o0Gb6wzDnfk",
+    "viewedAt": "2026-11-23T23:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Burst of pace, wins the duel, lay-back, finish",
+      "patternTh": "เร่งสปีด ชนะการเบียด ตบกลับให้ ยิงเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 62.8,
+        "goal": 72.0,
+        "replay": 77.6
+      },
+      "how": "#17 Saengthong speeds forward, is knocked down by #96 Emerson but gets straight up and lays it back to #10 Brayan, who finishes.",
+      "howTh": "#17 แสงทอง เร่งสปีดขึ้นมา เบียดกับ #96 เอเมอร์สัน ล้มลงแต่ลุกขึ้นเร็วแล้วตบกลับให้ #10 ไบรอัน ยิงเข้าไป"
+    },
+    {
+      "id": "g44",
+      "minute": "44",
+      "team": "home",
+      "scorer": 71,
+      "score": "2-0",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball won, pass, low left-foot shot past the keeper",
+      "patternTh": "ตัดบอลได้ จ่ายให้ ยิงซ้ายเรียดหนีมือผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 119.2,
+        "goal": 124.0,
+        "replay": 128.1
+      },
+      "how": "Air Force win the ball, #14 Rikuto feeds #71 Abraao de Sousa and his low left-foot shot beats keeper #30 Kititad.",
+      "howTh": "ทหารอากาศตัดบอลได้ #14 ริคุโตะ ให้ #71 อับราเอา เดอ โซซ่า ยิงด้วยซ้ายเรียดหนีมือ #30 กิตติทัต เข้าไป"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "away",
+      "scorer": 7,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Direct free kick",
+      "assistNoteTh": "ฟรีคิกโดยตรง",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Right-foot free kick from outside the box, past the wall",
+      "patternTh": "ฟรีคิกนอกกรอบ ยิงขวาข้างกำแพง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 175.8,
+        "goal": 186.5,
+        "replay": 200.9
+      },
+      "how": "Substitute #7 Thitiwut curls a right-foot free kick from outside the box round the wall; keeper #86 Rattanasak can't get there.",
+      "howTh": "ตัวสำรอง #7 ฐิติวุฒิ ยิงฟรีคิกนอกกรอบด้วยขวาข้างกำแพง #86 รัตนศักดิ์ ไปไม่ทัน"
+    }
+  ]
+}

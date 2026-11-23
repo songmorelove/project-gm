@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38524,
+  "date": "2026-11-22",
+  "home": "THONBURI UNITED",
+  "away": "THAPLUANG UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ธนบุรี ยูไนเต็ด พบ ทัพหลวง ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=eB19KA9Vm4s",
+    "youtubeId": "eB19KA9Vm4s",
+    "viewedAt": "2026-11-23T23:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Direct free kick",
+      "assistNoteTh": "ฟรีคิกโดยตรง",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Left-foot free kick curled round the wall",
+      "patternTh": "ฟรีคิกเท้าซ้ายปั่นอ้อมกำแพง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 113.1,
+        "goal": 120.0,
+        "replay": 129.1
+      },
+      "how": "Two minutes into the second half #7 Suradech curls a left-foot free kick round the wall into the far side.",
+      "howTh": "ต้นครึ่งหลัง #7 สุรเดช ปั่นฟรีคิกด้วยซ้ายอ้อมกำแพงเข้าเสาไกล ผู้รักษาประตูหมดสิทธิ์"
+    },
+    {
+      "id": "g80",
+      "minute": "80",
+      "team": "away",
+      "scorer": 77,
+      "score": "1-1",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Change of pace, ball across, left-foot finish at the far post",
+      "patternTh": "เปลี่ยนสปีด ปาดเข้ามา ตวัดซ้ายเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 195.1,
+        "goal": 205.8,
+        "replay": 211.2
+      },
+      "how": "Substitute #17 Thawin changes pace and plays it across to fellow substitute #77 Natthaphon, unmarked, who sweeps it in with his left at the far post.",
+      "howTh": "ตัวสำรอง #17 ทาวิน เปลี่ยนสปีดแล้วปาดมาให้ตัวสำรองอีกคน #77 ณัฐพล ที่ยืนโล่ง ตวัดด้วยซ้ายเสาไกลเข้าไป"
+    },
+    {
+      "id": "g90-1",
+      "minute": "90+1",
+      "team": "home",
+      "scorer": 88,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Drag-back, left-foot shot into the near top corner",
+      "patternTh": "เหยียบไหลหลัง กดซ้ายเสียบสามเหลี่ยมเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 233.2,
+        "goal": 240.6,
+        "replay": 247.9
+      },
+      "how": "In stoppage time substitute #88 Phakhawat drags the ball back and drives it with his left into the near top corner.",
+      "howTh": "ทดเวลา ตัวสำรอง #88 ภาควัฒน์ เหยียบบอลไหลหลังแล้วกดด้วยซ้ายเสียบสามเหลี่ยมเสาแรก"
+    }
+  ]
+}

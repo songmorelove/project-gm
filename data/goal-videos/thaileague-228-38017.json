@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38017,
+  "date": "2026-11-21",
+  "home": "CHIANGRAI  TSC  FC",
+  "away": "MAEJO UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ เชียงราย ทีเอสซี เอฟซี พบ แม่โจ้ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=9LxUEem8VHA",
+    "youtubeId": "9LxUEem8VHA",
+    "viewedAt": "2026-11-23T22:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": 27,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Shoulder-to-shoulder win, pass, free shot",
+      "patternTh": "ใช้ไหล่เบียดได้บอล จ่ายให้ ยิงแบบว่างๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 75.0,
+        "goal": 83.8,
+        "replay": 93.6
+      },
+      "how": "#9 Macedo shoulders his man off the ball, #27 Diego Reis plays it on and substitute #11 Kitti, completely free, shoots past the keeper.",
+      "howTh": "#9 มาเซโด ใช้ไหล่เบียดได้บอล #27 ดีเอโก้ เรส จ่ายต่อ ตัวสำรอง #11 กิตติ ที่ว่างอยู่ยิงเข้าไป"
+    },
+    {
+      "id": "g44",
+      "minute": "44",
+      "team": "away",
+      "scorer": 27,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a short pass is cut out, sent in with a feint",
+      "patternTh": "จุดโทษหลังจ่ายสั้นถูกตัด ยึกยักแล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 122.4,
+        "goal": 154.2,
+        "replay": 159.4
+      },
+      "how": "A short pass from #45 Thanaphum is cut out by #20 Pongphan, who is then kicked in the box; #27 Diego Reis checks once and rolls the penalty in.",
+      "howTh": "#45 ธนภูมิ จ่ายสั้นแล้วถูก #20 พงศ์พันธ์ ฉกบอลไป ก่อนโดนเตะในกรอบ #27 ดีเอโก้ เรส ยึกยักหนึ่งจังหวะแล้วยิงเข้าไป"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Long throw, keeper comes and misses, finished",
+      "patternTh": "ทุ่มไกล ผู้รักษาประตูออกมาแล้วไม่ได้บอล ยิงเข้าไป",
+      "bodyPart": null,
+      "clip": {
+        "from": 229.7,
+        "goal": 236.0,
+        "replay": 244.6
+      },
+      "how": "#99 Tanawit throws it long, keeper #45 Suppawat comes and misses it and veteran #9 Chatchai puts it in.",
+      "howTh": "#99 ธนวิชญ์ ทุ่มไกลเข้ามา #45 ศุภวัฒน์ ผู้รักษาประตูออกมาแล้วไม่ได้บอล #9 ชัชชัย กองหน้าวัย 38 ปีเจาะตาข่ายได้"
+    }
+  ]
+}

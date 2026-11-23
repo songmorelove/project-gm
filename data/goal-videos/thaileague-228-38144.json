@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38144,
+  "date": "2026-11-22",
+  "home": "KORAT CITY",
+  "away": "ESAN FIGHTER  FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ โคราช ซิตี้ พบ อีสาน ไฟท์เตอร์ เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=5UPWHf_nSJg",
+    "youtubeId": "5UPWHf_nSJg",
+    "viewedAt": "2026-11-23T22:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "home",
+      "scorer": 90,
+      "score": "1-0",
+      "assist": 71,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Run from deep, slipped pass, right-foot finish at the near post",
+      "patternTh": "สอดขึ้นมา จ่ายยัด แปขวาเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 57.8,
+        "goal": 66.0,
+        "replay": 73.2
+      },
+      "how": "#71 Nattaphat steps up and slips the ball through; #90 Tengemo carries it into the box and side-foots it in with his right at the near post.",
+      "howTh": "#71 ณัฐพัฒน์ เติมขึ้นมาจ่ายยัด #90 เทงเกโม พาบอลเข้าพื้นที่สุดท้ายแล้วแปรยัดด้วยขวาที่เสาแรก"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "away",
+      "scorer": 14,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Direct free kick",
+      "assistNoteTh": "ฟรีคิกโดยตรง",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick curled into the top corner",
+      "patternTh": "ฟรีคิกโดยตรง ปั่นเข้าสามเหลี่ยม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 84.8,
+        "goal": 96.0,
+        "replay": 104.9
+      },
+      "how": "#14 Satrayu curls the free kick into the top corner; the keeper can only watch.",
+      "howTh": "#14 สตรายุ ปั่นฟรีคิกมุดเข้าสามเหลี่ยม ผู้รักษาประตูได้แต่มอง"
+    }
+  ]
+}

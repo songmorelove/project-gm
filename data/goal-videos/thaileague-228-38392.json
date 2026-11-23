@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38392,
+  "date": "2026-11-22",
+  "home": "ANGTHONG FC",
+  "away": "NORTH BANGKOK UNIVERSITY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ อ่างทอง เอฟซี พบ มหาวิทยาลัยนอร์ทกรุงเทพ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=r2PcojTU4O8",
+    "youtubeId": "r2PcojTU4O8",
+    "viewedAt": "2026-11-23T23:25+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g4",
+      "minute": "4",
+      "team": "home",
+      "scorer": 31,
+      "score": "1-0",
+      "assist": 91,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "From the by-line, ball floated to the far post, finished",
+      "patternTh": "จากเส้นหลัง หยอดไปเสาไกล ยิงเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 30.8,
+        "goal": 43.0,
+        "replay": 46.9
+      },
+      "how": "#91 Marko gets to the by-line and floats it across; North Bangkok's #25 Kajbandit misjudges it and #31 Tanatee finishes at the far post.",
+      "howTh": "#91 มาร์โก้ ไปถึงสุดเส้นหลังแล้วหยอดข้ามไป #25 กาจบัณฑิต ของนอร์ทกรุงเทพกะจังหวะพลาด #31 ธนธีร์ ชาร์จเข้าไปที่เสาไกล"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": 37,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Accurate ball to the penalty spot, unmarked run, finish",
+      "patternTh": "เปิดแม่นแถวจุดโทษ วิ่งตัวเปล่า ยิงเข้าไป",
+      "bodyPart": null,
+      "clip": {
+        "from": 88.2,
+        "goal": 99.7,
+        "replay": 106.2
+      },
+      "how": "#37 Nithikorn delivers an accurate ball to around the penalty spot and #7 Yoo Byungsoo, running in unmarked from the edge of the box, finishes.",
+      "howTh": "#37 นิธิกร เปิดมาแม่นแถวจุดโทษ #7 ยู บยองซู วิ่งตัวเปล่ามาจากหน้ากรอบเขตโทษแล้วจบได้"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "home",
+      "scorer": 30,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "A scramble in the box; no clean pass to the scorer.",
+      "assistNoteTh": "บอลชุลมุนหน้าประตู ไม่มีการจ่ายถึงผู้ยิงโดยตรง",
+      "assistStatus": "none",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Set piece to the near post, scramble, side-foot finish",
+      "patternTh": "ลูกตั้งเตะเปิดเสาแรก ขลุกขลิก แปเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 166.8,
+        "goal": 176.0,
+        "replay": 185.2
+      },
+      "how": "From a set piece #21 Suphawit crosses to the near post, the ball is not cleared and 38-year-old captain #30 Kamol side-foots it in.",
+      "howTh": "จากลูกตั้งเตะ #21 สุภวิชญ์ เปิดเสาแรก สกัดไม่ขาด กัปตันวัย 38 ปี #30 กมล โพธิ์ทอง ตั้งเท้าแปเข้าไป"
+    }
+  ]
+}

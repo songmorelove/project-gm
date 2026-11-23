@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37743,
+  "date": "2026-11-22",
+  "home": "MUANG LOEI UNITED",
+  "away": "UTTARADIT FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ อุตรดิตถ์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=YxxGmHtMaR4",
+    "youtubeId": "YxxGmHtMaR4",
+    "viewedAt": "2026-11-23T22:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g7",
+      "minute": "7",
+      "team": "away",
+      "scorer": 43,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Right-foot cross into the box, headed in",
+      "patternTh": "เปิดโค้งด้วยขวาเข้ากรอบ โหม่งเข้าไป",
+      "bodyPart": null,
+      "clip": {
+        "from": 31.7,
+        "goal": 36.0,
+        "replay": 46.8
+      },
+      "how": "#5 Nattawat curls a right-foot cross into the box, there is a header and #43 Brendon, onside, gets the goal.",
+      "howTh": "#5 ณัฐวัฒน์ เปิดโค้งด้วยขวาเข้ากรอบ มีจังหวะโหม่ง #43 เบรนดอน ไม่ล้ำหน้า ได้ประตู"
+    },
+    {
+      "id": "g33",
+      "minute": "33",
+      "team": "home",
+      "scorer": 28,
+      "score": "1-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Right-foot cross into the box, towering header",
+      "patternTh": "เปิดโค้งด้วยขวาเข้ากรอบ ลอยตัวโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 76.4,
+        "goal": 79.0,
+        "replay": 82.0
+      },
+      "how": "#7 Seungwon Lee whips a right-foot cross into the box and #28 Ruan Santos rises above everyone to head the equaliser.",
+      "howTh": "#7 อี ซึงวอน เปิดโค้งด้วยขวาเข้ากรอบ #28 รวน ซานโตส เทคตัวสูงกว่าใครโหม่งตีเสมอ"
+    },
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "home",
+      "scorer": 28,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": "left",
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Long ball to the left, controls, cuts onto his right and shoots through a defender's legs",
+      "patternTh": "บอลยาวออกซ้าย เอาบอลลง ตัดเข้าขวา ยิงลอดขา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 96.3,
+        "goal": 104.0,
+        "replay": 108.8
+      },
+      "how": "A long ball to the left finds #28 Ruan Santos, onside; he brings it down, cuts onto his right and shoots through a defender's legs.",
+      "howTh": "บอลยาวออกซ้ายถึง #28 รวน ซานโตส ไม่ล้ำหน้า เอาบอลลงได้สวย ตัดเข้าขวาแล้วยิงลอดขากองหลังเข้าไป"
+    }
+  ]
+}

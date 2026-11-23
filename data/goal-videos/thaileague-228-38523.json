@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38523,
+  "date": "2026-11-22",
+  "home": "VRN MUANGNONT  FC",
+  "away": "ROYAL THAI ARMY FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ วีอาร์เอ็น เมืองนนท์ เอฟซี พบ ทหารบก เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=5-iNyJbDh70",
+    "youtubeId": "5-iNyJbDh70",
+    "viewedAt": "2026-11-23T23:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-0",
+      "assist": 20,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "First touch, burst, left-foot cross past the striker, finish",
+      "patternTh": "สัมผัสแรก กระชาก เปิดซ้ายเลยกองหน้า ยิงเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 175.6,
+        "goal": 182.7,
+        "replay": 187.9
+      },
+      "how": "Substitute #20 Karikari, with his first touch, bursts forward and crosses with his left; it runs past #80 Leslie to #14 Panupong, who scores.",
+      "howTh": "ตัวสำรอง #20 คาริคารี่ ได้บอลครั้งแรกกระชากมา ล็อกหนึ่งทีแล้วเปิดด้วยซ้าย บอลเลย #80 เลสลี่ ไปถึง #14 พานุพงษ์ ยิงเข้าไป"
+    },
+    {
+      "id": "g58",
+      "minute": "58",
+      "team": "away",
+      "scorer": 26,
+      "score": "1-1",
+      "assist": 28,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Press wins it back, turn in the box, cross, diving header",
+      "patternTh": "เพรสแย่งบอลคืน พลิกในกรอบ เปิด พุ่งโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 235.8,
+        "goal": 246.0,
+        "replay": 251.0
+      },
+      "how": "Army press two or three men and win it back; #28 Phinit turns in the box and crosses for #26 Phiphat to dive and head in.",
+      "howTh": "ทหารบกบีบสองสามคนแย่งบอลคืนมาได้ #28 พินิจ พลิกในกรอบเขตโทษแล้วเปิด #26 พิพัฒน์ พุ่งโหม่งเข้าไป"
+    }
+  ]
+}

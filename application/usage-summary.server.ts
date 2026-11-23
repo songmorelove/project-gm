@@ -10,7 +10,7 @@
  * still there); today is worked out from its raw events on each visit to the page. The visitor list shows the newest
  * visitors only. Raw events older than 30 days are deleted (privacy policy), including lists kept 180 days before.
  */
-import {bangkokDay,bucketHash,combineDays,daySummary,summarizeUsage,usageBuckets,type DaySummary,type UsageEvent,type UsageOverview,type UsageVisitor} from './usage';
+import {EVENT_BYTES,bangkokDay,bucketHash,combineDays,daySummary,summarizeUsage,usageBuckets,type DaySummary,type UsageEvent,type UsageOverview,type UsageVisitor} from './usage';
 import {RAW_DAYS,dayKey,droppedKey,loadDay,loadLabels,storePipeline} from './usage-store.server';
 
 const DAY_MS=86_400_000;
@@ -52,7 +52,25 @@ export async function sweepOldRaw(now=Date.now()){
  await storePipeline([['DEL',...old.flatMap(d=>[dayKey(d),droppedKey(d)])]]);
 }
 
+/**
+ * The usage records' size in the store: the raw events kept (the last 31 days), from each day's summary (its `bytes`,
+ * or its event count for older summaries; a day not summarised yet counts its list's length). They are most of what the
+ * store holds; Upstash's own size figure was not usable (23 Nov 2026). `known` saves reading summaries already in hand.
+ */
+export async function storedUsageBytes(now=Date.now(),known:ReadonlyMap<string,DaySummary|null>=new Map()):Promise<number>{
+ const days=daysBack(now,RAW_DAYS+1);
+ const want=days.filter(d=>!known.has(d));
+ const got=want.length?await storePipeline(want.map(d=>['GET',sumKey(d)])):[];
+ const all=new Map(known);want.forEach((d,i)=>all.set(d,parse(got[i])));
+ // A day not summarised yet: its raw list's length at the usual event size.
+ const bare=days.filter(d=>!all.get(d));
+ const lens=bare.length?await storePipeline(bare.map(d=>['LLEN',dayKey(d)])):[];
+ const fromLists=bare.reduce((n,_,i)=>n+(Number(lens[i])||0)*EVENT_BYTES,0);
+ return fromLists+days.reduce((n,d)=>{const s=all.get(d);return n+(s?s.bytes??s.events*EVENT_BYTES:0)},0);
+}
+
 export type UsagePageData={range:number;overview:UsageOverview;people:UsagePerson[];peopleTotal:number;
+ /** the usage records' size in the store (storedUsageBytes) */ usageBytes:number|null;
  /** the oldest event the visitor list was made from */ peopleFrom:number|null};
 
 /** Everything the Usage page shows for the last `range` days (today first). */
@@ -85,7 +103,8 @@ export async function usagePage(range:number,now=Date.now()):Promise<UsagePageDa
  const s=summarizeUsage(events,labels,used);
  const people:UsagePerson[]=s.visitors.slice(0,PEOPLE_MAX).map(({sessions,...v})=>({...v,visits:sessions.length}));
  const first=events.reduce<number|null>((m,e)=>{const t=e.at??e.t;return m===null||t<m?t:m},null);
- return {range,overview,people,peopleTotal:s.visitors.length,peopleFrom:first};
+ const usageBytes=await storedUsageBytes(now,sums).catch(()=>null);
+ return {range,overview,people,peopleTotal:s.visitors.length,peopleFrom:first,usageBytes};
 }
 
 /** One visitor's visits between two times (at most DETAIL_DAYS days, newest first), for Back office › Usage. */

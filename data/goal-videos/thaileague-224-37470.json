@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37470,
+  "date": "2026-11-22",
+  "home": "True Bangkok United",
+  "away": "AYUTTHAYA UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ทรู แบงค็อก ยูไนเต็ด พบ อยุธยา ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=J2IpkEbPgZE",
+    "youtubeId": "J2IpkEbPgZE",
+    "viewedAt": "2026-11-23T21:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "away",
+      "scorer": 6,
+      "score": "0-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick into the box, glancing header",
+      "patternTh": "ฟรีคิกเปิดเข้ากรอบ โหม่งเช็ด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 56.0,
+        "goal": 60.0,
+        "replay": 64.7
+      },
+      "how": "#7 Lucas delivers the free kick and #6 Ewerton climbs to glance a header in.",
+      "howTh": "#7 ลูคัส เปิดฟรีคิกเข้ามา #6 เอเวอร์ตัน กระโดดโหม่งเช็ดเข้าไป"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "home",
+      "scorer": 4,
+      "score": "1-1",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Right-foot cross to the far post, header in off the keeper and post",
+      "patternTh": "เปิดขวาไปเสาสอง โหม่งโดนมือผู้รักษาประตูชนเสาเข้าไป",
+      "bodyPart": "head",
+      "clip": {
+        "from": 126.3,
+        "goal": 131.0,
+        "replay": 141.4
+      },
+      "how": "#19 Popp shifts the ball and crosses right-footed to the far post; #4 Weerathep heads it in via the keeper's hand and the post.",
+      "howTh": "#19 ป๊อป โยกแล้วเปิดด้วยขวาไปเสาสอง #4 วีรเทพ ป้อมพันธุ์ โหม่ง บอลโดนมือผู้รักษาประตูชนเสาเข้าไป"
+    },
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "home",
+      "scorer": 11,
+      "score": "2-1",
+      "assist": 4,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "centre",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "One-twos through the middle, lay-off, shot",
+      "patternTh": "ทำชิ่งผ่านกลาง จ่ายให้ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 198.1,
+        "goal": 210.4,
+        "replay": 215.9
+      },
+      "how": "Bangkok United combine through the middle; #4 Weerathep could turn and shoot but lays it to #11 Muhsen, who scores.",
+      "howTh": "แบงค็อกทำชิ่งกันผ่านตรงกลาง #4 วีรเทพ เลือกจ่ายให้ #11 มูห์เซน ยิงเข้าไป"
+    }
+  ]
+}

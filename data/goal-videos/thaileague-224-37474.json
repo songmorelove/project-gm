@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37474,
+  "date": "2026-11-21",
+  "home": "Chonburi FC",
+  "away": "Uthai Thani FC",
+  "score": "1-2",
+  "video": {
+    "title": "[ไฮไลต์] ชลบุรี เอฟซี พบ อุทัยธานี เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=FBkBRmpmFfc",
+    "youtubeId": "FBkBRmpmFfc",
+    "viewedAt": "2026-11-23T21:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Corner half-cleared, chested down, right-foot volley",
+      "patternTh": "เตะมุมเคลียร์ไม่ขาด รับอก วอลเลย์ขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 49.6,
+        "goal": 55.9,
+        "replay": 61.7
+      },
+      "how": "From a corner Uthai Thani can't clear; the ball drops off #25 Ratthanakorn to #9 Dennis Murillo, who chests it and volleys in with his right.",
+      "howTh": "จากลูกเตะมุม อุทัยธานีเคลียร์ไม่ขาด บอลจาก #25 รัชนาท ตกมาถึง #9 เดนนิส มูริลโล รับอกแล้ววอลเลย์ขวาเข้าไป"
+    },
+    {
+      "id": "g45-3",
+      "minute": "45+3",
+      "team": "away",
+      "scorer": 99,
+      "score": "1-1",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ball into the box, keeper spills, header flicked on, shot",
+      "patternTh": "เปิดเข้ากรอบ ผู้รักษาประตูรับหลุด โหม่งเช็ดต่อ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 98.6,
+        "goal": 109.2,
+        "replay": 118.1
+      },
+      "how": "A ball into the Chonburi box is spilled, headed back in, #17 Jakkit glances it on and #99 Willian Lira, against his old club, scores.",
+      "howTh": "บอลเปิดเข้ากรอบชลบุรี รับหลุด โหม่งกลับเข้ามา #17 จักรกริช โหม่งเช็ดต่อ #99 วิลเลียน ลีรา ยิงประตูทีมเก่าตีเสมอ"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-2",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Loose ball picked up, carried into the box, cut back, swept in",
+      "patternTh": "เก็บบอลหลุด พาเข้ากรอบ ตัดกลับ ตวัดยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 159.0,
+        "goal": 169.1,
+        "replay": 179.6
+      },
+      "how": "A Chonburi mix-up leaves the ball to #17 Jakkit, who carries it into the box and cuts it back for #10 Benjamin Davis to sweep it into the top corner.",
+      "howTh": "ชลบุรีไม่เข้าใจกัน #17 จักรกริช เก็บบอลได้ พาเข้ากรอบเขตโทษแล้วหักกลับมาให้ #10 เบนจามิน เดวิส ตวัดยิงเข้าหน้าต่าง"
+    }
+  ]
+}

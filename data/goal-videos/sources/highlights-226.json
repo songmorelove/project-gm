@@ -3,7 +3,7 @@
   "kind": "highlight-video-index",
   "tournament": 226,
   "season": "2026/27",
-  "foundAt": "2026-11-03T00:50:00+07:00",
+  "foundAt": "2026-11-23T21:00:00+07:00",
   "method": "YouTube search results read in the browser (youtube.com/results), one query per finished match with goals; the official league channel (Thai League Official) first, the broadcaster's channel (AIS PLAY) where the league channel had none. Matches ending 0-0 have no goals to link.",
   "matches": {
     "37659": {
@@ -965,6 +965,102 @@
       "title": "ไฮไลต์ นครปฐม ยูไนเต็ด พบ มหาสารคาม ซีซี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 8-11-2569",
       "publisher": "Thai League Official (YouTube)",
       "length": "5:30"
+    },
+    "37750": {
+      "date": "2026-11-20",
+      "round": 11,
+      "home": "โปลิศ เทโร เอฟซี",
+      "away": "จันทบุรี เอฟซี",
+      "score": "1-0",
+      "youtubeId": "KqSEhypfZUQ",
+      "url": "https://www.youtube.com/watch?v=KqSEhypfZUQ",
+      "title": "ไฮไลต์ โปลิศ เทโร เอฟซี พบ จันทบุรี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 20-11-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:09"
+    },
+    "37749": {
+      "date": "2026-11-21",
+      "round": 11,
+      "home": "มหาสารคาม ซีซี เอฟซี",
+      "away": "พีที สตูล เอฟซี",
+      "score": "3-0",
+      "youtubeId": "MpPTNmd4-RA",
+      "url": "https://www.youtube.com/watch?v=MpPTNmd4-RA",
+      "title": "[ไฮไลต์] มหาสารคาม ซีซี เอฟซี พบ พีที สตูล เอฟซี | ไทยลีก 2",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:00"
+    },
+    "37748": {
+      "date": "2026-11-21",
+      "round": 11,
+      "home": "เชียงใหม่ ยูไนเต็ด",
+      "away": "นครปฐม ยูไนเต็ด",
+      "score": "2-5",
+      "youtubeId": "pUgeS_0KFSk",
+      "url": "https://www.youtube.com/watch?v=pUgeS_0KFSk",
+      "title": "[ไฮไลต์] เชียงใหม่ ยูไนเต็ด พบ นครปฐม ยูไนเต็ด | ไทยลีก 2",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:30"
+    },
+    "37747": {
+      "date": "2026-11-21",
+      "round": 11,
+      "home": "ชัยนาท ฮอร์นบิล",
+      "away": "เมืองทอง ยูไนเต็ด",
+      "score": "2-3",
+      "youtubeId": "EsK_Ey0eVuM",
+      "url": "https://www.youtube.com/watch?v=EsK_Ey0eVuM",
+      "title": "[ไฮไลต์] ชัยนาท ฮอร์นบิล พบ เมืองทอง ยูไนเต็ด | ไทยลีก 2",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "4:54"
+    },
+    "37746": {
+      "date": "2026-11-21",
+      "round": 11,
+      "home": "พัทยา ยูไนเต็ด",
+      "away": "เกษตรศาสตร์ เอฟซี",
+      "score": "2-0",
+      "youtubeId": "oUGijlgpbmw",
+      "url": "https://www.youtube.com/watch?v=oUGijlgpbmw",
+      "title": "[ไฮไลต์] พัทยา ยูไนเต็ด พบ เกษตรศาสตร์ เอฟซี | ไทยลีก 2",
+      "publisher": "AIS PLAY (YouTube)",
+      "length": "5:10"
+    },
+    "37744": {
+      "date": "2026-11-22",
+      "round": 11,
+      "home": "สงขลา เอฟซี",
+      "away": "พลังกาญจน์ เอฟซี",
+      "score": "0-3",
+      "youtubeId": "YjLBCs4FiB8",
+      "url": "https://www.youtube.com/watch?v=YjLBCs4FiB8",
+      "title": "ไฮไลต์ สงขลา เอฟซี พบ พลังกาญจน์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 22-11-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:28"
+    },
+    "37743": {
+      "date": "2026-11-22",
+      "round": 11,
+      "home": "เมืองเลย ยูไนเต็ด",
+      "away": "อุตรดิตถ์ เอฟซี",
+      "score": "2-1",
+      "youtubeId": "YxxGmHtMaR4",
+      "url": "https://www.youtube.com/watch?v=YxxGmHtMaR4",
+      "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ อุตรดิตถ์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 22-11-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "4:15"
+    },
+    "37742": {
+      "date": "2026-11-22",
+      "round": 11,
+      "home": "แพร่ ยูไนเต็ด",
+      "away": "หนองบัว พิชญ เอฟซี",
+      "score": "2-1",
+      "youtubeId": "v79O1A5cS8w",
+      "url": "https://www.youtube.com/watch?v=v79O1A5cS8w",
+      "title": "ไฮไลต์ แพร่ ยูไนเต็ด พบ หนองบัว พิชญ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 22-11-2569",
+      "publisher": "Thai League Official (YouTube)",
+      "length": "5:12"
     }
   }
 }

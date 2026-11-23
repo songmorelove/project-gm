@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38642,
+  "date": "2026-11-22",
+  "home": "PSU SURATTHANI CITY",
+  "away": "Samui United",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ พีเอสยู สุราษฎร์ธานี ซิตี้ พบ สมุย ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=3fY5IKx43nw",
+    "youtubeId": "3fY5IKx43nw",
+    "viewedAt": "2026-11-24T00:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g3",
+      "minute": "3",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Ball lifted into the box, header off the post, goal given",
+      "patternTh": "ยกบอลเข้ากรอบ โหม่งชนเสา ผู้ตัดสินให้ประตู",
+      "bodyPart": null,
+      "clip": {
+        "from": 61.1,
+        "goal": 66.6,
+        "replay": 74.4
+      },
+      "how": "#24 Kunkawee lifts the ball into the box, there is a header off the post and the referee gives the goal to #8 Osvaldo.",
+      "howTh": "#24 กันต์กวี ยกบอลเข้ากรอบ มีจังหวะโหม่งชนเสา ผู้ตัดสินให้เป็นประตูของ #8 ออสวัลโด้"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Aimed left-foot shot into the top corner",
+      "patternTh": "เล็งแล้วยกซ้ายเสียบสามเหลี่ยม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 154.2,
+        "goal": 161.1,
+        "replay": 166.2
+      },
+      "how": "Early in the second half the ball reaches substitute #10 Natthawut, who takes aim and curls a left-foot shot into the top corner.",
+      "howTh": "ต้นครึ่งหลังบอลมาถึงตัวสำรอง #10 ณัฐวุฒิ เอี่ยมจันทร์ เล็งแล้วยกด้วยซ้ายเสียบสามเหลี่ยม"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 19,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Right-foot shot in off the bar",
+      "patternTh": "ยิงขวาเสียบคานเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 179.4,
+        "goal": 186.0,
+        "replay": 196.7
+      },
+      "how": "The ball is laid off to #19 Jhonatan, who strikes it with his right in off the crossbar.",
+      "howTh": "บอลถูกฝากไปที่ #19 โจนาธาน ยิงด้วยขวาเสียบคานเข้าไป"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "home",
+      "scorer": 19,
+      "score": "4-0",
+      "assist": 8,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball, clean through, time to pick his spot",
+      "patternTh": "จ่ายทะลุช่อง หลุดเดี่ยว มีเวลาเล็ง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 236.4,
+        "goal": 241.0,
+        "replay": 246.2
+      },
+      "how": "#8 Osvaldo Neto threads it through, #19 Jhonatan is clean through with time to aim and scores his second.",
+      "howTh": "#8 ออสวัลโด้ เนโต้ จ่ายทะลุช่อง #19 โจนาธาน หลุดเดี่ยว มีพื้นที่มีเวลาเล็งแล้วยิงเข้าไปเป็นลูกที่สอง"
+    }
+  ]
+}

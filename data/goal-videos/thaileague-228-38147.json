@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38147,
+  "date": "2026-11-21",
+  "home": "YASOTHON FC",
+  "away": "UDON UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ยโสธร เอฟซี พบ อุดร ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=LJwBPx1rNoo",
+    "youtubeId": "LJwBPx1rNoo",
+    "viewedAt": "2026-11-23T22:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The scorer won or carried the ball himself; no pass to him.",
+      "assistNoteTh": "ผู้ยิงได้บอลหรือพาบอลมาเอง ไม่มีการจ่ายถึง",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Defender dawdles before crossing, ball nicked, finish",
+      "patternTh": "กองหลังเล่นช้าก่อนเปิด ถูกโฉบบอล ยิงเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 47.9,
+        "goal": 52.6,
+        "replay": 59.6
+      },
+      "how": "A Yasothon defender takes too long setting up a right-foot cross and #14 Pitipong nips in to take it and score.",
+      "howTh": "กองหลังยโสธรพักบอลจะเปิดด้วยขวา #14 ปิติพงษ์ เข้ามาโฉบบอลได้ก่อนแล้วยิงเข้าไป"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "home",
+      "scorer": 48,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Ball into the box headed out, volley into the corner",
+      "patternTh": "เปิดเข้ากรอบถูกโหม่งออก วอลเลย์เสียบมุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183.9,
+        "goal": 194.6,
+        "replay": 203.6
+      },
+      "how": "Yasothon's ball into the box is headed out but not cleared and #48 Karin volleys it into the corner.",
+      "howTh": "ยโสธรเปิดเข้าไป บอลถูกโหม่งออกมาแต่ไม่พ้น #48 กะริน วอลเลย์เสียบมุมเข้าไป"
+    },
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "away",
+      "scorer": 93,
+      "score": "1-2",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Throw-in half-cleared, cross back in, header",
+      "patternTh": "ทุ่มเข้ามาถูกสกัดออก เปิดกลับเข้าไป โขก",
+      "bodyPart": "head",
+      "clip": {
+        "from": 243.0,
+        "goal": 253.9,
+        "replay": 259.6
+      },
+      "how": "From a throw the ball is cleared out to #11 Pattaraburin, who crosses it back in for #93 Cristian Alex to head in.",
+      "howTh": "จากลูกทุ่ม บอลถูกสกัดออกมาถึง #11 ภัทรบุรินทร์ เปิดกลับเข้าไป #93 คริสเตียน อเล็กซ์ โขกเข้าไป"
+    }
+  ]
+}

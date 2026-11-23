@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38393,
+  "date": "2026-11-21",
+  "home": "KASEMBUNDIT UNIVERSITY FC",
+  "away": "LOPBURI POMA FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ ม.เกษมบัณฑิต เอฟซี พบ ลพบุรี โพม่า เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=BGV5VCUrbtU",
+    "youtubeId": "BGV5VCUrbtU",
+    "viewedAt": "2026-11-23T23:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "home",
+      "scorer": 37,
+      "score": "1-0",
+      "assist": 90,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Through ball, one-two, cuts onto his right and shoots",
+      "patternTh": "แทงทะลุ ทำชิ่ง ตัดเข้าขวายิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 176.0,
+        "goal": 186.0,
+        "replay": 200.8
+      },
+      "how": "After an hour of pressure the ball is played through to #90 Coutinho, who exchanges passes with substitute #37 Lafatra; Lafatra cuts onto his right and scores.",
+      "howTh": "หลังกดดันมาเกือบชั่วโมง บอลแทงทะลุให้ #90 คูตินโญ่ ทำชิ่งกับตัวสำรอง #37 ลาฟาตรา ที่ตัดเข้าขวาแล้วซัดเข้าไป"
+    }
+  ]
+}

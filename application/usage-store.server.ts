@@ -73,23 +73,25 @@ export function memoryCommand(c:(string|number)[],now=Date.now()):unknown{
 
 /** This month's command count (Bangkok calendar month), kept 400 days. */
 export const meterKey=(ms:number)=>`gm:meter:${bangkokDay(ms).slice(0,7)}`;
-const METER_FLUSH=40;
-let unmetered=0;
+const METER_FLUSH=40,METER_EVERY=10*60_000;
+let unmetered=0,lastFlush=Date.now();
 /**
  * Commands sent by this server instance and not yet added to the month's count. They ride along with the next pipeline
  * once there are METER_FLUSH of them (3 commands more for every 40 or so); an instance that stops loses fewer than 40.
  */
-function metered(commands:(string|number)[][],now:number):(string|number)[][]{
+// Also every 10 minutes when there is anything to add (23 Nov 2026: on a quiet day an instance never reached 40 and the
+// back office showed no count at all), and whenever the back office asks (storeMeter).
+function metered(commands:(string|number)[][],now:number,force=false):(string|number)[][]{
  unmetered+=commands.length;
- if(unmetered<METER_FLUSH)return commands;
- const k=meterKey(now),n=unmetered+3;unmetered=0;
+ if(!force&&unmetered<METER_FLUSH&&!(unmetered>0&&now-lastFlush>=METER_EVERY))return commands;
+ const k=meterKey(now),n=unmetered+3;unmetered=0;lastFlush=now;
  return [...commands,['HINCRBY',k,'cmds',n],['HSETNX',k,'since',String(now)],['EXPIRE',k,400*86400]];
 }
 
 /** Run commands on the connected store, or on the local in-memory stand-in (never on Vercel). */
-export async function storePipeline(commands:(string|number)[][],env:Record<string,string|undefined>=process.env):Promise<unknown[]>{
+export async function storePipeline(commands:(string|number)[][],env:Record<string,string|undefined>=process.env,opts:{flushMeter?:boolean}={}):Promise<unknown[]>{
  if(!usageStore(env)&&!memoryStoreAllowed(env))throw new Error('USAGE_STORE_NOT_CONNECTED');
- const sent=metered(commands,Date.now());
+ const sent=metered(commands,Date.now(),opts.flushMeter);
  const out=usageStore(env)?await pipeline(sent,env,commands.length):sent.map(c=>memoryCommand(c));
  return out.slice(0,commands.length);
 }
@@ -98,11 +100,14 @@ export async function storePipeline(commands:(string|number)[][],env:Record<stri
 export type StoreMeter={month:string;commands:number|null;since:number|null;bytes:number|null;keys:number|null};
 export async function storeMeter(now=Date.now(),env:Record<string,string|undefined>=process.env):Promise<StoreMeter>{
  const month=bangkokDay(now).slice(0,7);
+ // This instance's commands counted first, so the figure includes them.
+ await storePipeline([],env,{flushMeter:true}).catch(()=>[]);
  const [flat,keys]=await storePipeline([['HGETALL',meterKey(now)],['DBSIZE']],env);
  const h=new Map<string,string>();const list=Array.isArray(flat)?flat.map(String):[];for(let i=0;i+1<list.length;i+=2)h.set(list[i],list[i+1]);
- // INFO memory reports used_memory on Upstash; a store that answers otherwise just shows no size.
+ // Upstash's INFO memory answered 0 on the live store (23 Nov 2026), so a size of 0 counts as unknown; the back office
+ // then shows the usage records' own size (application/usage-summary.server.ts storedUsageBytes).
  let bytes:number|null=null;
- try{const [info]=await storePipeline([['INFO','memory']],env);const m=/used_memory:(\d+)/.exec(String(info??''));bytes=m?Number(m[1]):null}catch{/* size unknown */}
+ try{const [info]=await storePipeline([['INFO','memory']],env);const m=/used_memory:(\d+)/.exec(String(info??''));bytes=m&&Number(m[1])>0?Number(m[1]):null}catch{/* size unknown */}
  return {month,commands:h.has('cmds')?Number(h.get('cmds'))+unmetered:null,since:h.has('since')?Number(h.get('since')):null,bytes,keys:typeof keys==='number'?keys:Number(keys)||null};
 }
 

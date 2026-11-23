@@ -102,6 +102,22 @@ test('the meter counts every command the site sends, month by month',async()=>{
  const m=await St.storeMeter(Date.now());
  assert.ok(m.commands>=50,`${m.commands}`);assert.equal(m.month,U.bangkokDay(Date.now()).slice(0,7));assert.ok(m.since>0);
  assert.deepEqual(U.quotaShare({commands:350000,bytes:25000000}),{commands:70,bytes:10});
+ // a quiet instance: the back office's own read counts what it has not added yet (23 Nov 2026: the live page showed "—")
+ await St.storePipeline([['GET','y']]);const before=(await St.storeMeter(Date.now())).commands;
+ await St.storePipeline([['GET','y']],undefined);const after=(await St.storeMeter(Date.now())).commands;
+ assert.ok(after>before,`${before} -> ${after}`);
+ assert.equal(m.bytes,null,'no size from the store counts as unknown, not 0');
+ assert.match(readFileSync(new URL('../application/usage-store.server.ts',import.meta.url),'utf8'),/now-lastFlush>=METER_EVERY/);
+});
+
+test('the store size falls back to the usage records kept (summaries, else list lengths)',async()=>{
+ const T=Date.parse('2027-03-10T05:00:00Z'),d0=U.bangkokDay(T),d1=U.bangkokDay(T-DAY),d2=U.bangkokDay(T-2*DAY);
+ await St.saveUsageEvents([ev('s','s1',T-DAY-60000),ev('s','s1',T-DAY-50000)]);
+ await St.saveUsageEvents([ev('t','t1',T-2*DAY-60000)]);
+ const sum=await Sum.finalizeDay(d1);
+ assert.equal(sum.bytes,(await St.loadDay(d1)).events.reduce((n,e)=>n+JSON.stringify(e).length,0));
+ const bytes=await Sum.storedUsageBytes(T,new Map([[d0,null]]));
+ assert.equal(bytes,sum.bytes+1*U.EVENT_BYTES,'yesterday from its summary, the day before from its list length');
 });
 
 test('five wrong back-office passwords from one connection, then a wait; the right one clears the count',async()=>{

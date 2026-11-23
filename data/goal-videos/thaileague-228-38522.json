@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38522,
+  "date": "2026-11-22",
+  "home": "HUAHIN CITY",
+  "away": "ASSUMPTION UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ หัวหิน ซิตี้ พบ อัสสัมชัญ ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=IgLqYbyKSVM",
+    "youtubeId": "IgLqYbyKSVM",
+    "viewedAt": "2026-11-23T23:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "away",
+      "scorer": 20,
+      "score": "0-1",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": null,
+      "pattern": "Pass into the channel, cuts onto his left, shot into the corner",
+      "patternTh": "ให้ตามช่อง เข้าซ้าย ยิงเสียบมุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 99.3,
+        "goal": 104.4,
+        "replay": 116.4
+      },
+      "how": "#17 Phongpech plays it into the channel as Hua Hin's defence drops off, and #20 Lim Inkyu cuts onto his left and shoots into the corner.",
+      "howTh": "#17 พงษ์เพชร ให้ตามช่อง แนวรับหัวหินถอยเยอะ #20 ลิม อินกยู เข้าซ้ายแล้วยิงเสียบมุม"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "home",
+      "scorer": 99,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came loose off a block or tackle, so there is no assist.",
+      "assistNoteTh": "บอลกระดอนมาจากการบล็อกหรือการเข้าสกัด จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Ball into the box half-cleared, shot deflected, finished",
+      "patternTh": "เปิดเข้ากรอบสกัดไม่พ้น ยิงแฉลบ ยิงซ้ำเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 232.1,
+        "goal": 248.5,
+        "replay": 262.6
+      },
+      "how": "A weighted ball into the box is only half-cleared by #38 Narathorn; #15 David's first-time shot deflects into the path of #99 Suttipart, who equalises.",
+      "howTh": "บอลวางมาน้ำหนักดี #38 ณราธร สกัดไม่พ้น #15 ดาวิด ยิงจังหวะแรกแฉลบมาเข้าทาง #99 สุทธิพัฒน์ ยิงตีเสมอ"
+    }
+  ]
+}

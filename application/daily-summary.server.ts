@@ -5,7 +5,7 @@
  */
 import {bangkokDay,type DaySummary} from './usage';
 import {storeMeter} from './usage-store.server';
-import {finalizeDay,sweepOldRaw} from './usage-summary.server';
+import {finalizeDay,storedUsageBytes,sweepOldRaw} from './usage-summary.server';
 import {listMembers,deleteMember} from './membership-store.server';
 import {memberSpace} from './membership';
 import {alertTopic,redis,summaryText} from './visit-alert.server';
@@ -38,6 +38,8 @@ export async function dailySummary(origin:string,now=Date.now()):Promise<{sent:b
  const target=alertTopic();
  if(!target||!sum)return {sent:false,day,deleted};
  const meter=await storeMeter(now).catch(()=>null);
+ // The store's size: Upstash's own figure when it gives one, else the usage records' (most of what it holds).
+ if(meter&&meter.bytes==null)meter.bytes=await storedUsageBytes(now).catch(()=>null);
  try{
   const text=summaryText(day,{visitors:sum.visitors,sessions:sum.sessions,views:sum.views,top:sum.pages.map(p=>({section:p.section,views:p.views})),newMembers,members},origin,meter);
   await fetch(target.server,{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(5000),

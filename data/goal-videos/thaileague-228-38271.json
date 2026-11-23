@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38271,
+  "date": "2026-11-22",
+  "home": "BANBUENG FOOTBALL CLUB",
+  "away": "CHACHOENGSAO HI-TEK FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ บ้านบึง เอฟซี พบ ฉะเชิงเทรา ไฮเทค เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=IdzXjiBin3g",
+    "youtubeId": "IdzXjiBin3g",
+    "viewedAt": "2026-11-23T23:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "away",
+      "scorer": 32,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Defenders pressed, attempted cross blocked, first-time strike",
+      "patternTh": "เพรสกองหลัง ลูกเปิดติดตัว ยิงจังหวะเดียว",
+      "bodyPart": null,
+      "clip": {
+        "from": 139.1,
+        "goal": 163.9,
+        "replay": 168.6
+      },
+      "how": "Banbueng's #90 Tissanu and #44 Chalermpong are pressed; Tissanu's attempted cross hits substitute #32 Tammapet, who strikes it in first time.",
+      "howTh": "#90 ทิษณุ กับ #44 เฉลิมพงษ์ ของบ้านบึงถูกไล่บี้ ทิษณุพยายามเปิดแต่บอลมาติดตัวสำรอง #32 ธรรมเพชร ที่ยิงจังหวะเดียวเข้าประตู"
+    }
+  ]
+}
