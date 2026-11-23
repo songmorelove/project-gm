@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38273,
+  "date": "2026-11-22",
+  "home": "PADRIEW CITY",
+  "away": "NAVY FC",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ แปดริ้ว ซิตี้ พบ ราชนาวี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=YO3an0rYt-s",
+    "youtubeId": "YO3an0rYt-s",
+    "viewedAt": "2026-11-23T23:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g4",
+      "minute": "4",
+      "team": "home",
+      "scorer": 20,
+      "score": "1-0",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Accurate ball in, one touch, firm left-foot finish",
+      "patternTh": "เปิดแม่น จับหนึ่งจังหวะ กดซ้ายเต็มข้อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 45.7,
+        "goal": 51.0,
+        "replay": 57.7
+      },
+      "how": "#22 Jumnong escapes pressure and puts an accurate ball in; #20 Karikari takes one touch and drives it in with his left.",
+      "howTh": "#22 จำนง เอาตัวรอดได้แล้วเปิดมาแม่น #20 คาริคารี่ จับบอลหนึ่งจังหวะแล้วกดซ้ายเต็มข้อ"
+    },
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "home",
+      "scorer": 90,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross misses the keeper, ball worked back, finished after a scramble",
+      "patternTh": "ลูกเปิดผู้รักษาประตูออกไม่โดน บอลวนกลับ ยิงหลังจังหวะตุกติก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 82.3,
+        "goal": 103.4,
+        "replay": 107.8
+      },
+      "how": "#90 Godspower gives it to #68 Teetuth, whose cross beats the keeper; after a stop-start few seconds Godspower gets the shot away and scores.",
+      "howTh": "#90 ก็อดส์เพาเวอร์ ให้ #68 ทีทัศน์ เปิดมา ผู้รักษาประตูออกไปไม่โดนบอล บอลตุกติกอยู่พักหนึ่งก่อนก็อดส์เพาเวอร์ยิงเข้าไป"
+    },
+    {
+      "id": "g46",
+      "minute": "46",
+      "team": "away",
+      "scorer": 19,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Cuts inside and shoots past a defender",
+      "patternTh": "ปาดเข้าในแล้วยิงผ่านกองหลัง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183.0,
+        "goal": 188.0,
+        "replay": 194.2
+      },
+      "how": "Straight after the break #19 Akarawin cuts inside and drives a shot past #38 Nattawoot.",
+      "howTh": "ต้นครึ่งหลัง #19 อัครวิน ปาดเข้าในแล้วยิงผ่าน #38 ณัฐวุฒิ เข้าไป"
+    },
+    {
+      "id": "g90-4",
+      "minute": "90+4",
+      "team": "home",
+      "scorer": 10,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Through ball, counter, scooped finish",
+      "patternTh": "แทงทะลุ สวนกลับ ตักเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 245.0,
+        "goal": 258.0,
+        "replay": 268.0
+      },
+      "how": "#36 Kittichai plays it through to #11 Achirawat on the break, the ball is worked inside and substitute #10 Atip scoops it in.",
+      "howTh": "#36 กิตติชัย แทงให้ #11 อชิรวัฒน์ หลุดไปในจังหวะสวน บอลเข้ากลาง ตัวสำรอง #10 อธิป วัฒนา ตักเข้าไป"
+    }
+  ]
+}

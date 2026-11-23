@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38146,
+  "date": "2026-11-22",
+  "home": "PITCHAYA BUNDIT COLLEGE",
+  "away": "SURIN CITY",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ วิทยาลัยพิชญบัณฑิต พบ สุรินทร์ ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=eFh3lWzNiyw",
+    "youtubeId": "eFh3lWzNiyw",
+    "viewedAt": "2026-11-23T22:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g2",
+      "minute": "2",
+      "team": "home",
+      "scorer": 17,
+      "score": "1-0",
+      "assist": 25,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball over the defence, first-time shot after one bounce",
+      "patternTh": "บอลยาวข้ามแนวรับ ยิงทันทีหลังบอลกระดอนครั้งเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 46.8,
+        "goal": 51.0,
+        "replay": 59.9
+      },
+      "how": "#25 Chayamon's accurate long ball drops over the Surin defence and #17 Korawit, through, shoots first time after one bounce with his first attempt.",
+      "howTh": "#25 ชยามร เปิดยาวแม่นยำข้ามศีรษะกองหลังสุรินทร์ #17 กรวิทย์ หลุดเข้าไป บอลกระดอนครั้งเดียวแล้วยิงทันที"
+    },
+    {
+      "id": "g90-3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball in, near-post glancing header under the bar",
+      "patternTh": "เปิดเข้ามา โฉบตัดหน้าโหม่งเสยใต้คาน",
+      "bodyPart": "head",
+      "clip": {
+        "from": 225.0,
+        "goal": 231.3,
+        "replay": 238.9
+      },
+      "how": "In the last minute #21 Nattawut Wutthiya sends it in and substitute #9 Anuluk darts in front of #4 Pawornpat to glance a header in under the bar.",
+      "howTh": "นาทีสุดท้าย #21 ณัฐวุฒิ วุฒิยา เปิดเข้ามา ตัวสำรอง #9 อนุรักษ์ โฉบตัดหน้า #4 ปวรปัฐ โหม่งเสยใต้คานเข้าไป"
+    }
+  ]
+}

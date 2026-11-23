@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38016,
+  "date": "2026-11-21",
+  "home": "PHICHIT UNITED 2025",
+  "away": "PHITSANULOK FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ พิจิตร ยูไนเต็ด 2025 พบ พิษณุโลก เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=TAji_qAAfrw",
+    "youtubeId": "TAji_qAAfrw",
+    "viewedAt": "2026-11-23T22:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g16",
+      "minute": "16",
+      "team": "home",
+      "scorer": 98,
+      "score": "1-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": "right",
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Quick ball out to the right, burst to the by-line, pull-back, finish",
+      "patternTh": "ส่งบอลเร็วออกขวา กระชากถึงเส้นหลัง เปิดกลับ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 56.9,
+        "goal": 64.0,
+        "replay": 74.7
+      },
+      "how": "#28 Suntiparp releases it quickly to #10 Arinze on the right; three against three, he bursts to the by-line and pulls it back for #98 Parinya to score.",
+      "howTh": "#28 สันติภาพ ส่งบอลเร็วให้ #10 อารินเซ่ ทางขวา สามต่อสาม กระชากถึงเส้นหลังแล้วเปิดกลับให้ #98 ปริญญา ขัตติยะ ยิงเข้าไป"
+    },
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "away",
+      "scorer": 41,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The shot before it was saved; the scorer followed up, so there is no assist.",
+      "assistNoteTh": "ลูกยิงก่อนหน้าถูกเซฟ ผู้ยิงตามซ้ำ จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Defender loses the ball, shot saved, follow-up",
+      "patternTh": "กองหลังเสียบอล ยิงติดเซฟ ซ้ำเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 109.8,
+        "goal": 124.0,
+        "replay": 138.7
+      },
+      "how": "Phichit's #2 Ranyapakorn gives the ball away to #17 Parinya Nusong; the first shot is saved and #41 Worapart scores at the second attempt.",
+      "howTh": "#2 รัญญากร ของพิจิตรพลาดเสียบอลให้ #17 ปริญญา หนูส่ง ลูกยิงแรกติดเซฟ #41 วรภาส ยิงซ้ำเข้าไป"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37468,
+  "date": "2026-11-22",
+  "home": "Rayong FC",
+  "away": "RASISALAI UNITED",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ ระยอง เอฟซี พบ ราษีไศล ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=49KPDdUh-Cc",
+    "youtubeId": "49KPDdUh-Cc",
+    "viewedAt": "2026-11-23T21:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g62",
+      "minute": "62",
+      "team": "home",
+      "scorer": 77,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came loose off a block or tackle, so there is no assist.",
+      "assistNoteTh": "บอลกระดอนมาจากการบล็อกหรือการเข้าสกัด จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Long ball, run stopped by a tackle, loose ball finished unmarked",
+      "patternTh": "บอลยาว ถูกเข้าสกัดระหว่างเลี้ยง บอลหลุดมาเข้าทาง ยิงแบบไม่มีคนประกบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 138.8,
+        "goal": 145.0,
+        "replay": 158.1
+      },
+      "how": "#37 Mayron hits it long; #98 Felipe's run is stopped by #5 Ramon, the ball runs loose to #77 Honggyu Yeo, unmarked, who finishes from close in.",
+      "howTh": "#37 ไมรอน เปิดบอลยาวขึ้นไป #98 เฟลิเป้ เลี้ยงไปติด #5 ราโมน บอลหลุดมาเข้าทาง #77 ฮงกยู ยอ ที่ไม่มีตัวประกบ จ่อยิงเข้าไป"
+    }
+  ]
+}

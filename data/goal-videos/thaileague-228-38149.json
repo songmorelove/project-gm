@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38149,
+  "date": "2026-11-21",
+  "home": "UBON KRUANAPAT FC",
+  "away": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ อุบล ครัวนภัส เอฟซี พบ ขอนแก่นมอดินแดง ฟุตบอลคลับ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ntYGSNWtsd4",
+    "youtubeId": "ntYGSNWtsd4",
+    "viewedAt": "2026-11-23T22:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g7",
+      "minute": "7",
+      "team": "home",
+      "scorer": 6,
+      "score": "1-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Counter, pace down the flank, cross inside, finish",
+      "patternTh": "สวนกลับ ใช้ความเร็ว เปิดตัดเข้าใน ยิง",
+      "bodyPart": null,
+      "clip": {
+        "from": 33.9,
+        "goal": 41.3,
+        "replay": 50.6
+      },
+      "how": "Ubon counter: #11 Serry Issa uses his pace and sends it inside for #6 Wanchaiya to score his first.",
+      "howTh": "อุบลสวนกลับ #11 เชอร์รี่ อิสซา ใช้ความเร็วแล้วเปิดตัดเข้าในให้ #6 วันชัยยา เจริญรอย ยิงประตูแรกของตัวเอง"
+    },
+    {
+      "id": "g32",
+      "minute": "32",
+      "team": "away",
+      "scorer": 66,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball into the middle, unchallenged header",
+      "patternTh": "เปิดเข้ากลาง โหม่งโดยไม่มีคนขึ้นแย่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 116.8,
+        "goal": 120.0,
+        "replay": 125.2
+      },
+      "how": "Khon Kaen send it into the middle; nobody from Ubon goes up and #66 Sirawit rises to head it in.",
+      "howTh": "ขอนแก่นเปิดเข้ากลาง ไม่มีผู้เล่นอุบลขึ้นแย่ง #66 ศิรวิชญ์ เทคตัวขึ้นโหม่งเข้าไป"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The shot before it was saved; the scorer followed up, so there is no assist.",
+      "assistNoteTh": "ลูกยิงก่อนหน้าถูกเซฟ ผู้ยิงตามซ้ำ จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Shot parried, left-foot follow-up",
+      "patternTh": "ยิงติดปัด ซ้ำด้วยซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 181.6,
+        "goal": 189.4,
+        "replay": 209.5
+      },
+      "how": "#7 Phongchana feeds #8 Kamin, whose right-foot shot is parried, and #9 Thakdanai follows up with his left.",
+      "howTh": "#7 พงษ์ชนะ ให้ #8 คามิน ยิงด้วยขวาติดปัด #9 ทักษ์ดนัย ซ้ำด้วยเท้าซ้ายเข้าไป"
+    },
+    {
+      "id": "g90-5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 5,
+      "score": "3-1",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Keeper punches clear, counter, ball across to an empty net",
+      "patternTh": "ผู้รักษาประตูชกออก สวนกลับ เปิดให้ยิงประตูว่าง",
+      "bodyPart": null,
+      "clip": {
+        "from": 252.1,
+        "goal": 268.1,
+        "replay": 272.7
+      },
+      "how": "Khon Kaen's #20 Phatcharaphon crosses, keeper #18 Paphawin punches clear and #11 Serry Issa breaks and plays it across for #5 Chatchawan to finish into an empty net.",
+      "howTh": "#20 พัชรพล ของขอนแก่นเปิดเข้ามา #18 ประภาวิน ชกออก #11 เชอร์รี่ อิสซา พาสวนแล้วเปิดให้ #5 ชัชวาล ยิงเข้าประตูที่ไม่มีผู้รักษาประตู"
+    }
+  ]
+}

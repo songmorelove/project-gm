@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37472,
+  "date": "2026-11-21",
+  "home": "Ratchaburi FC",
+  "away": "PT Prachuap FC",
+  "score": "0-1",
+  "video": {
+    "title": "[ไฮไลต์] ราชบุรี เอฟซี พบ พีที ประจวบ เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=JkS_hh5ZkLc",
+    "youtubeId": "JkS_hh5ZkLc",
+    "viewedAt": "2026-11-23T21:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "away",
+      "scorer": 62,
+      "score": "0-1",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Free kick swung into the middle, flicked header",
+      "patternTh": "ฟรีคิกเปิดเข้ากลาง สะบัดโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 76.7,
+        "goal": 82.0,
+        "replay": 92.2
+      },
+      "how": "Prachuap's free kick: #70 Prasid steps over and #21 Tailson swings it into the middle, over Ratchaburi's #92 Njiva, and #62 Lucas Grossi flicks a header in.",
+      "howTh": "ฟรีคิกของประจวบ #70 ประสิทธิ์ หลอกข้าม #21 ไทสัน เปิดเข้ากลาง ข้ามศีรษะ #92 เอ็นจิวา ของราชบุรี #62 ลูคัส กรอสซี สะบัดโหม่งเข้าไป"
+    }
+  ]
+}

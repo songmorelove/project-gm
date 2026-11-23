@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38527,
+  "date": "2026-11-21",
+  "home": "Suphanburi FC",
+  "away": "BANGKOK FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ สุพรรณบุรี เอฟซี พบ บางกอก เอฟซี | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=kDgOTddNNok",
+    "youtubeId": "kDgOTddNNok",
+    "viewedAt": "2026-11-24T00:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Move through #99 Jardel, one right-foot strike past the keeper",
+      "patternTh": "บุกผ่าน #99 จาร์เดล ขวาเปรี้ยงเดียวผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 78.0,
+        "goal": 88.0,
+        "replay": 97.0
+      },
+      "how": "Just before the break Bangkok FC work it through #99 Jardel and #11 Padungsak hits one right-foot shot past keeper #1 Thanongsak.",
+      "howTh": "ก่อนหมดครึ่งแรก บางกอก เอฟซี ต่อบอลผ่าน #99 จาร์เดล #11 ผดุงศักดิ์ ขวาเปรี้ยงเดียวผ่านมือ #1 ทนงศักดิ์"
+    },
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "home",
+      "scorer": 31,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The shot before it was saved; the scorer followed up, so there is no assist.",
+      "assistNoteTh": "ลูกยิงก่อนหน้าถูกเซฟ ผู้ยิงตามซ้ำ จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Shots parried twice, loose ball, first-time right-foot shot under the bar",
+      "patternTh": "ยิงติดเซฟสองครั้ง บอลทะลักมา ขวาจังหวะเดียวเสียบใต้คาน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 190.8,
+        "goal": 213.0,
+        "replay": 223.8
+      },
+      "how": "Suphanburi pile on: #21 Niwes and #77 Pathomphon are denied by keeper #45 Yannasit, the loose ball spills out and substitute #31 Anuwat hits it first time with his right under the bar.",
+      "howTh": "สุพรรณบุรีบุกต่อเนื่อง #21 นิเวศ และ #77 ปฐมพร ยิงติดเซฟ #45 ญาณสิทธิ์ บอลทะลักมาถึงตัวสำรอง #31 อนุวัฒน์ ขวาเปรี้ยงเดียวเสียบใต้คาน"
+    }
+  ]
+}

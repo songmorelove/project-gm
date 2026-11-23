@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38012,
+  "date": "2026-11-22",
+  "home": "KAMPHAENGPHET FC",
+  "away": "SINGHA CHIANGRAI CITY",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ กำแพงเพชร เอฟซี พบ สิงห์ เชียงราย ซิตี้ | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=A-5OWJR4VG0",
+    "youtubeId": "A-5OWJR4VG0",
+    "viewedAt": "2026-11-23T22:30+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 95,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball won, through ball, drive at goal, square to the far post, left-foot finish",
+      "patternTh": "ตัดบอลได้ แทงทะลุ จี้เข้าไป ไหลให้เสาสอง แปซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 59.8,
+        "goal": 69.0,
+        "replay": 80.4
+      },
+      "how": "#80 Jerry Akose intercepts, #23 Yuta Yamaguchi plays it through, #95 Chanachai drives at goal and slides it across to #10 Steve Mbarga, who side-foots in with his left at the far post.",
+      "howTh": "#80 เจอร์รี่ อาโกเซ่ ตัดบอลได้ #23 ยูตะ ยามากูจิ แทงทะลุ #95 ชนะชัย จี้เข้าไปแล้วไหลให้ #10 สตีฟ เอ็มบาก้า แปด้วยซ้ายที่เสาสอง"
+    },
+    {
+      "id": "g36",
+      "minute": "36",
+      "team": "home",
+      "scorer": 95,
+      "score": "2-0",
+      "assist": 81,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Cross-field pass intercepted, square ball, right-foot finish",
+      "patternTh": "ตัดบอลขวางสนามได้ ไหลต่อ ยิงขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 147.8,
+        "goal": 155.0,
+        "replay": 163.4
+      },
+      "how": "A Chiangrai City pass across the pitch is poorly weighted and Kamphaengphet win it; #81 Worrachai slides it on and #95 Chanachai finishes with his right himself.",
+      "howTh": "สิงห์ เชียงราย ซิตี้ เล่นบอลขวางสนามน้ำหนักไม่ดี กำแพงเพชรได้บอล #81 วรชัย ไหลต่อให้ #95 ชนะชัย ยิงด้วยขวาปิดสกอร์เอง"
+    },
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "away",
+      "scorer": 14,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Penalty",
+      "assistNoteTh": "จุดโทษ",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty placed to his right",
+      "patternTh": "จุดโทษ แปไปทางขวาของตัวเอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 223.4,
+        "goal": 230.0,
+        "replay": 236.2
+      },
+      "how": "#14 Noh Jinyong takes the penalty and places it to his right as the keeper goes the other way.",
+      "howTh": "#14 โน จินยง สังหารจุดโทษ แปไปทางขวาของตัวเอง ผู้รักษาประตูอ่านไม่ถูก"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "away",
+      "scorer": 22,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Ball into the box, half-cleared, shot deflected in",
+      "patternTh": "เปิดเข้ากรอบ สกัดไม่ขาด ยิงแฉลบเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 245.2,
+        "goal": 252.0,
+        "replay": 260.1
+      },
+      "how": "#23 Phichaya sends it into the box, it is only half-cleared and substitute #22 Wichakorn's shot goes in off Kamphaengphet's #95 Chanachai.",
+      "howTh": "#23 พิชญะ เปิดเข้ากรอบ สกัดไม่ขาด ตัวสำรอง #22 วิชากร ยิงไปแฉลบ #95 ชนะชัย ของกำแพงเพชรเข้าไป"
+    }
+  ]
+}

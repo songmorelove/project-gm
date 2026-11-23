@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38145,
+  "date": "2026-11-22",
+  "home": "UDON BANJAN UNITED",
+  "away": "ROI-ET PB UNITED",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ อุดร-บ้านจั่น ยูไนเต็ด พบ ร้อยเอ็ด พีบี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 22-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=2zfgKkywiJY",
+    "youtubeId": "2zfgKkywiJY",
+    "viewedAt": "2026-11-23T22:40+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "away",
+      "scorer": 32,
+      "score": "0-1",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross into the box, header in off the underside of the bar",
+      "patternTh": "เปิดเข้ากรอบ โหม่งเช็ดใต้คานเข้าไป",
+      "bodyPart": "head",
+      "clip": {
+        "from": 121.1,
+        "goal": 128.0,
+        "replay": 140.2
+      },
+      "how": "Roi-Et push men into the box, #7 Jakkapan crosses and #32 Ramiro heads it in off the underside of the bar.",
+      "howTh": "ร้อยเอ็ดขึ้นมาในกรอบเขตโทษ #7 จักรพันธ์ เปิดเข้ามา #32 รามิโร โขกเช็ดใต้คานข้ามเส้นเข้าไป"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "away",
+      "scorer": 99,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": "box",
+      "pattern": "Counter after a blocked shot, drags it onto his left, placed past the keeper",
+      "patternTh": "สวนหลังลูกยิงติดบล็อก ดึงเข้าซ้าย แปสวนผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 165.2,
+        "goal": 180.0,
+        "replay": 186.7
+      },
+      "how": "After #10 Aliu's shot is blocked, Roi-Et break; substitute #99 Saichon uses his pace, drags it onto his left and slides it past the keeper.",
+      "howTh": "หลังลูกยิงของ #10 อาลิอู ติดบล็อก ร้อยเอ็ดสวนกลับ ตัวสำรอง #99 สายชล ใช้ความเร็ว ดึงจังหวะเข้าซ้ายแล้วแปสวนผู้รักษาประตูเข้าไป"
+    }
+  ]
+}

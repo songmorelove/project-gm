@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38643,
+  "date": "2026-11-21",
+  "home": "MUANG TRANG UNITED",
+  "away": "FC YALA",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ เมืองตรัง ยูไนเต็ด พบ เอฟซี ยะลา | บีวายดี ดอลฟิน ลีกสาม 26/27 | 21-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=JHwJ2G1_yCE",
+    "youtubeId": "JHwJ2G1_yCE",
+    "viewedAt": "2026-11-24T00:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "home",
+      "scorer": 20,
+      "score": "1-0",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Combination, lay-off, shot from distance against his old club",
+      "patternTh": "ต่อบอล ดีดให้ ยิงจากระยะไกลใส่ทีมเก่า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 70.1,
+        "goal": 80.5,
+        "replay": 89.7
+      },
+      "how": "#10 Ivanobski finds #9 Nattapoom, who flicks it to #20 Anwa; he shoots from distance against his old club.",
+      "howTh": "#10 อิวานอฟสกี้ จ่ายให้ #9 ณัฐภูมิ มายา ดีดให้ #20 อันวา ยิงจากระยะไกลใส่ทีมเก่า"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "away",
+      "scorer": 6,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be told from the frames.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อคนจ่าย และดูจากภาพไม่ออก",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Long ball forward, finish late on",
+      "patternTh": "บอลยาวขึ้นหน้า ยิงช่วงท้ายเกม",
+      "bodyPart": null,
+      "clip": {
+        "from": 226.3,
+        "goal": 233.8,
+        "replay": 244.1
+      },
+      "how": "Against ten men late on, FC Yala go long and #6 Gafaiti gets the equaliser.",
+      "howTh": "ช่วงท้ายเกมที่เมืองตรังเหลือสิบคน เอฟซี ยะลา ยกบอลยาวขึ้นมาแล้ว #6 กาฟาอิตี ยิงตีเสมอ"
+    }
+  ]
+}
