@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-22T22:03:19.947Z",
+ "generatedAt": "2026-11-23T12:19:15.039Z",
  "season": 33,
  "seasons": [
   33,
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "44a09fa39fb59dd2d07b84d988aaa5cd22193088198b461c6b42146c55ab8e94"
+     "sha256": "6f99f06ae19de4241d5cbc517fc8d86779ff1aa737b1d88b88e0a732aa29ec6e"
     }
    ]
   },
@@ -134,7 +134,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "b78b322463ef146aa65e43e00e90c68ea3cb5b643fe3f88a839f9a921177606e"
+     "sha256": "cc1dcf7a0def5a6504f6bcc7d89bffe0e09fcd0f2608458044f0542eedc759fe"
     },
     {
      "file": "teams.json",
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "553ee3d5620efc589adbfb7983b5269e662b26f3d87124d21a118211cb1a7d44"
+     "sha256": "d76b10799c97bd50423953d3394f3c6fbe66652f90aaa48a1c8703b4c7d67636"
     }
    ]
   },
@@ -198,7 +198,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "f6706a5170a919ee2a644876cfa2b555e8263b9caf0522172d2313761bda0899"
+     "sha256": "85ab7a19001d132b3330925b5d14e57ce5ce2168255e328a0f48aabc85b941be"
     },
     {
      "file": "teams.json",
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "c16e7337f771c1446db96e6538bd80c105bd1353d4ca24880fc64f081324b7fe"
+     "sha256": "6660985b9cc89b25e59ad43cf6b67dc57b48898fac62fac16e9b76fe1e2061ac"
     }
    ]
   },
@@ -262,7 +262,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "fd1fca247d77fa855e2408fe6a785376f0352d794ccb1872af456df0fbc86f82"
+     "sha256": "d54b8798f61edcb509a317eac8b79eb04264ad9fa61284459cb5e61f18ab7d96"
     },
     {
      "file": "teams.json",
@@ -270,7 +270,7 @@
     },
     {
      "file": "standings.json",
-     "sha256": "d3150458aa48efeaee202a6732a4b62a3ecba48314beb8cf714c607787ea459c"
+     "sha256": "f92c7748e37d4dfdc18df12c38608b8a306ad738d507a2af5e01d948344f1684"
     },
     {
      "file": "top-scorers.json",
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "80ef82374c2287c63d3a9caae240791dc3fadc2e89a58430e938d6e619e847ca"
+     "sha256": "1fbffb32ff80810461a14fb97eeda1838d940f247f43b890e2f5ed5807150a43"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "4d8d47fe3285f19fe1d1464cb1f775b9b3a396c30d233ecf6ec842b00ed13d91"
+     "sha256": "cb9b87ee5d4ff1ffcdd62618154d3bb13f2c13c307b331eb58f42319aafddea3"
     }
    ]
   },
@@ -406,7 +406,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "52047b663b76847011cafd6b78d822ee1f6501665eefd8f2557a311e3a0c4527"
+     "sha256": "7e11136267d1a192715a015e80c741236dc65032f9b410557200e0ed6afb0bc6"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "68cb0ae842d2c37dbb114428054980190c9f934f8060f6f3ed5dc62d39edaca5"
+     "sha256": "3c5c1f9730104796cad66c64db93349a1847b2426b0b55cc2eb22cead37ac303"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "689b512d222e13aa3a3cb05c80da81cc0984f9c1dc4b718b6b184dd24a736717"
+     "sha256": "d5b98dfd84b0d4394e349038e5737f0ab432d2551c3d1b2a117b3baa82eea8de"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "307f324c7214c413710225c3b415af244d8647c089b7a4a679c152abdde31d80"
+     "sha256": "10b67995aa7a6cf1c52217084470b923f0757b123b5a726b849d380c83c558a0"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "82b551af93f4962784bffa57ed628e0c0e30f67f7c72ce4ac7c0d3f2a7dbd463"
+     "sha256": "d85e1eb52bceebb06b8017b007c39dae0b556a9ee5e63af2245114b9e340edd8"
     }
    ]
   },
@@ -736,7 +736,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "450f83deacef73577c388dc489ff63817c9c3725fa941e88bd9139800c5b5d14"
+     "sha256": "4abb8906fe2bcca7e365a9b6dc219e70f5563713eeab99f36902eb96482fdac9"
     }
    ]
   },
@@ -800,7 +800,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "04179fe6b8421c499ebce1089326f575e994e3b2c352f2447511d03a5aa6b977"
+     "sha256": "7d4e1e04109fb7ce3ab95056fe693e987279c822721c5075e06eb9d1c05a1052"
     }
    ]
   }
