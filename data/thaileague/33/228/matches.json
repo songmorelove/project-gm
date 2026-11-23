@@ -16169,7 +16169,7 @@
    "id": 149,
    "name": "T3  PLAY SPORTS 661",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144631-1d6d35d6-6535-42af-980e-21ecef80d59c.png",
-   "match_day_count": 2
+   "match_day_count": 3
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -16223,7 +16223,7 @@
    "id": 150,
    "name": "T3  PLAY SPORTS 662",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144638-239a77c6-2348-47ac-8ced-d59618c04687.png",
-   "match_day_count": 2
+   "match_day_count": 3
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -16331,7 +16331,7 @@
    "id": 151,
    "name": "T3  PLAY SPORTS 663",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144646-7cbc4e27-385f-4790-a497-de7f7dd1f18a.png",
-   "match_day_count": 2
+   "match_day_count": 3
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -16910,7 +16910,7 @@
    "id": 149,
    "name": "T3  PLAY SPORTS 661",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144631-1d6d35d6-6535-42af-980e-21ecef80d59c.png",
-   "match_day_count": 2
+   "match_day_count": 3
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -16964,7 +16964,7 @@
    "id": 150,
    "name": "T3  PLAY SPORTS 662",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144638-239a77c6-2348-47ac-8ced-d59618c04687.png",
-   "match_day_count": 2
+   "match_day_count": 3
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -17018,7 +17018,7 @@
    "id": 151,
    "name": "T3  PLAY SPORTS 663",
    "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144646-7cbc4e27-385f-4790-a497-de7f7dd1f18a.png",
-   "match_day_count": 2
+   "match_day_count": 3
   },
   "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
@@ -17946,8 +17946,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 13,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 149,
+   "name": "T3  PLAY SPORTS 661",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144631-1d6d35d6-6535-42af-980e-21ecef80d59c.png",
+   "match_day_count": 3
+  },
+  "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -17995,8 +18000,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 14,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 150,
+   "name": "T3  PLAY SPORTS 662",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144638-239a77c6-2348-47ac-8ced-d59618c04687.png",
+   "match_day_count": 3
+  },
+  "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
   "url": null,
   "highlight_url": "",
@@ -18034,9 +18044,9 @@
   "away_team_name": "จามจุรี ยูไนเต็ด",
   "home_team_name_en": "PATHUMTHANI UNIVERSITY",
   "away_team_name_en": "CHAMCHURI UNITED",
-  "stadium": 168,
-  "stadium_name": "สนามกีฬามหาวิทยาลัยกรุงเทพ",
-  "stadium_name_en": "Bangkok University Stadium",
+  "stadium": 7,
+  "stadium_name": "สนามกีฬามหาวิทยาลัยนอร์ทกรุงเทพ วิทยาเขตรังสิต",
+  "stadium_name_en": "North bangkok university Stadium",
   "home_team_alias": "PTU",
   "away_team_alias": "CUUD",
   "tournament_id": 228,
@@ -18044,8 +18054,13 @@
   "tournament_name_en": "BYD DOLPHIN LEAGUE III 2026/27",
   "match_no": 17,
   "live": null,
-  "channel_info": null,
-  "channel_url": "",
+  "channel_info": {
+   "id": 151,
+   "name": "T3  PLAY SPORTS 663",
+   "logo": "https://competition.tl.prod.c0d1um.io/media/channel/logos/20261119-144646-7cbc4e27-385f-4790-a497-de7f7dd1f18a.png",
+   "match_day_count": 3
+  },
+  "channel_url": "https://aisplay.ais.th/",
   "live_info": null,
   "url": null,
   "highlight_url": "",
