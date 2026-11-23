@@ -1787,4 +1787,5 @@ export const th:Record<string,string>={
  'People can delete their own account any time on “Your account”. Accounts unused for 24 months are deleted by themselves (privacy policy).':'แต่ละคนลบบัญชีเองได้ทุกเมื่อที่หน้า “บัญชีของฉัน” ส่วนบัญชีที่ไม่ได้ใช้ 24 เดือนจะถูกลบเองตามนโยบายความเป็นส่วนตัว',
  'Delete this message for good?':'ลบข้อความนี้ถาวร?',
  'Home page':'หน้าหลัก',
+ 'Space used (usage records)':'พื้นที่ที่ใช้ (บันทึกการใช้งาน)',
 };

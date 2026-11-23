@@ -911,3 +911,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   (next.config.mjs turbopackChunking). Data files kept 5 minutes by the browser instead of 1. Look: screenshots of 20 pages
   at 1440 and 390 match the previous build except the font's anti-aliasing and a few crest pixels; the match report
   header crests keep their size inside the club link (match-report-page.css); the back office now shows Anuphan too.
+
+- 23 Nov (owner at 19:18, opening Back office › Usage on the live site): the page worked (11 visitors today), but the free
+  database card showed no command count ("—": no server instance had reached 40 commands since the release) and 0 MB
+  (Upstash's INFO memory answers 0). The count is now also added every 10 minutes and whenever the back office reads
+  it; the size shows Upstash's own figure when it is above 0, else the usage records kept (each day's summary now keeps
+  its raw size; a day not summarised yet counts its list length × 160 bytes), and the morning summary warns from it.

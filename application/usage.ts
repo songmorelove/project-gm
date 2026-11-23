@@ -142,8 +142,11 @@ export type DaySummary={v:1;day:string;visitors:number;sessions:number;views:num
  /** sum of visit lengths (seconds) */ seconds:number;mobile:number;
  pages:{section:string;views:number;visitors:number;secs:number;secsN:number}[];
  actions:{label:string;section:string;count:number;visitors:number}[];
- events:number;dropped:number};
+ events:number;dropped:number;
+ /** the day's raw events as stored (bytes), for the store's size; older summaries lack it */ bytes?:number};
 export const ACTIONS_KEPT=50;
+/** A stored event's usual size, for summaries made before `bytes` was kept and for dropped events. */
+export const EVENT_BYTES=160;
 
 export function daySummary(events:readonly UsageEvent[],day:string,dropped=0):DaySummary{
  const s=summarizeUsage(events.filter(e=>bangkokDay(e.at??e.t)===day),{},[day]);
@@ -159,7 +162,8 @@ export function daySummary(events:readonly UsageEvent[],day:string,dropped=0):Da
   mobile:s.visitors.filter(v=>v.device?.mobile).length,
   pages:[...pages].filter(([,p])=>p.views||p.secsN).map(([section,p])=>({section,views:p.views,visitors:p.vs.size,secs:p.secs,secsN:p.secsN})).sort((a,b)=>b.views-a.views),
   actions:[...actions.values()].map(a=>({label:a.label,section:a.section,count:a.count,visitors:a.vs.size})).sort((a,b)=>b.count-a.count).slice(0,ACTIONS_KEPT),
-  events:s.events,dropped};
+  events:s.events,dropped,
+  bytes:events.reduce((n,e)=>bangkokDay(e.at??e.t)===day?n+JSON.stringify(e).length:n,0)};
 }
 
 /** Who was in each count of a day ('all', and each page section): kept as HyperLogLog sketches, never as a list. */
