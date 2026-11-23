@@ -18,7 +18,6 @@ import {ClubCrest as Crest} from './club-crest';
 import {tr,teamTr,personTr,useI18n} from './i18n';
 import {MatchLink,fixtureKeyOf} from './app-links';
 import {roundText} from './round-label';
-import './league-stats.css';
 
 const ZONE_SHORT:Record<string,string>={champion:'Champion',asia:'ACL Elite',asia2:'ACL Two',promotion:'Promoted',playoff:'Play-off',qualify:'Champions League stage',relegation:'Relegated'};
 /** The national stage of a zoned league (Thai League 3's Champions League stage), picked like a zone. */

@@ -5,8 +5,6 @@ import {ArrowUpRight,ChevronLeft,ChevronRight,FileText,MapPin,Play,ShieldCheck,T
 import type {PublicMatch,PublicDataset,StandingsRow} from '@/application/public-dataset';
 import {competitions,competitionById,competitionKind,competitionShort,leagueOf,standingsGroups,seasonData} from '@/application/football-store';
 import {seasonGames} from './use-fixture-catalog';
-import './matchday-hub.css';
-import './matchday-v2.css';
 import {ClubCrest as Crest} from './club-crest';
 import {roundText} from './round-label';
 import {TeamOverview,openTeamPage,useTeamRoute} from './team-overview';

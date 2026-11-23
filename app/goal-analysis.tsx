@@ -16,7 +16,6 @@ import {reportsInScope,useReportScope} from './opposition-briefing';
 import {GoalVideoLightbox,goalKey,SITUATION,FINAL,FLANK,ZONE,BODY} from './goal-videos';
 import {SetPieceGoals} from './set-piece-goals';
 import {useI18n,callName} from './i18n';
-import './goal-analysis.css';
 
 type Dim='situation'|'finalAction'|'flank'|'shotZone'|'bodyPart';
 type Filter={dim:Dim;value:string}|null;

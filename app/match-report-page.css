@@ -10,7 +10,9 @@
 .ms-score{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px;padding:14px 20px 12px;background:linear-gradient(180deg,#f8fafc,#fff);border-bottom:1px solid var(--ms-line)}
 .ms-team{display:flex;align-items:flex-start;gap:12px;min-width:0}
 .ms-team.home{grid-column:1;flex-direction:row-reverse;text-align:right}.ms-team.away{grid-column:3}
-.ms-team>.md-crest{width:52px!important;height:56px!important;flex:none}
+/* The crest sits inside the club link too (23 Nov 2026: with every stylesheet in one file the shared 28 px crest size
+   reached this page, which had shown the image at 48 px by itself). */
+.ms-team>.md-crest,.ms-team>.gm-link>.md-crest{width:52px!important;height:56px!important;flex:none}
 .ms-team h2{margin:2px 0 1px;font-size:19px;line-height:1.2;font-weight:600}.ms-team[data-won] h2{font-weight:800}
 .ms-team small{display:block;color:var(--ms-muted);font-size:11px;min-height:14px}
 .ms-scorers{list-style:none;margin:6px 0 0;padding:0;font-size:12px;color:#334155;line-height:1.45}
@@ -83,7 +85,7 @@
 .mr-back:hover{background:rgba(255,255,255,.18)}
 .mr-hero{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--ms-line)}
 .mr-left{min-width:0;display:flex;flex-direction:column}.mr-left .ms-score{flex:1;border-bottom:1px solid var(--ms-line)}.mr-left .ms-strip{border-bottom:0}
-.mr-left .ms-score{gap:14px;padding:16px 16px 12px}.mr-left .ms-team h2{font-size:17px}.mr-left .ms-team>.md-crest{width:46px!important;height:50px!important}
+.mr-left .ms-score{gap:14px;padding:16px 16px 12px}.mr-left .ms-team h2{font-size:17px}.mr-left .ms-team>.md-crest,.mr-left .ms-team>.gm-link>.md-crest{width:46px!important;height:50px!important}
 .mr-video{min-width:0;padding:12px 14px;background:#0f172a;color:#cbd5e1;display:flex;flex-direction:column;gap:8px}
 .mr-player{position:relative;width:100%;aspect-ratio:16/9;border-radius:9px;overflow:hidden;background:#000}
 .mr-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}

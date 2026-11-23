@@ -6,7 +6,6 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {ChevronLeft,ChevronRight} from 'lucide-react';
 import {tr} from './i18n';
-import './scroll-row.css';
 
 export function ScrollRow({className,label,children}:{className?:string;label:string;children:ReactNode}){
  const box=useRef<HTMLDivElement>(null);

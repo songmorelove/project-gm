@@ -5,7 +5,6 @@ import {allMatches,competitionShort,leagueOf,standingsGroups,seasonData} from '@
 import {tr,teamTr,useI18n} from './i18n';
 import {isResult,matchKey,teamOverview,teamScore,type TeamMatch} from '@/application/team-overview';
 import {ClubCrest} from './club-crest';
-import './team-overview.css';
 import {getTeamPlayers} from '@/application/team-players';
 import {TeamPlayers} from './team-players';
 import {TeamOverviewMain,TeamFixturesView} from './team-overview-main';

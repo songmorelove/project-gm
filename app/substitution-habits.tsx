@@ -9,7 +9,6 @@ import {substitutionHabits,type ScoreState,type SubstitutionHabits} from '../app
 import {ClubCrest} from './club-crest';
 import {tr,teamTr,personTr,callName} from './i18n';
 import {reportsInScope,useReportScope} from './opposition-briefing';
-import './substitution-habits.css';
 
 const titleCase=(s:string)=>s.toLowerCase().replace(/(^|[\s'-])\p{L}/gu,c=>c.toUpperCase());
 const round=(x:number|null)=>x===null?'—':String(Math.round(x));

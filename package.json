@@ -24,6 +24,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
+    "@fontsource-variable/anuphan": "5.3.0",
     "@fontsource/anuphan": "^5.3.0",
     "@hookform/resolvers": "^5.7.1",
     "@resvg/resvg-wasm": "2.6.2",

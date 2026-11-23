@@ -11,7 +11,6 @@ import {PublicContextUnavailable,usePublicFootballContext} from './public-footba
 import {GoalAnalysis} from './goal-analysis';
 import type {ClubGoalVideo} from '@/application/goal-videos';
 import {seasonGames} from './use-fixture-catalog';
-import './team-overview.css';
 import {useI18n} from './i18n';
 
 /** Long names (e.g. "Pedro Henrique Cortes Oliveira Gois") use the shirt name and number so the header isn't cut with "…". */

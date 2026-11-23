@@ -14,7 +14,6 @@ import type {TeamMatch} from '../application/team-overview';
 import {withScope,type TeamPlayer} from '../application/team-players';
 import {tr,teamTr,personTr,callName} from './i18n';
 import {inScope,onReportScope,reportScope,setReportScope,type ReportScope} from '../application/report-scope';
-import './scope-switch.css';
 
 /** The report's scope (league / all competitions), shared by the summary and the goals tab. */
 export function useReportScope():ReportScope{return useSyncExternalStore(onReportScope,reportScope,()=>'league');}

@@ -21,7 +21,6 @@ import {usePublicFootballContext} from './public-football-context';
 import {changeError,changeMemberData,newTeamId,signInHref,useMemberData} from './member-account';
 import {ClubCrest} from './club-crest';
 import {useI18n} from './i18n';
-import './dream-team-page.css';
 
 const STORE='gm-dream-team';
 /** The id a player keeps in links: the official person id (one person may have rows at two clubs). */

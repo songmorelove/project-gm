@@ -9,7 +9,6 @@ import {Lock,LogIn,Timer,BadgeCheck,Sparkles,ChevronRight} from 'lucide-react';
 import {premiumFeature,PREMIUM_FEATURES,FREE_FEATURES} from '@/application/member-premium.mjs';
 import {BEAT_MS,mayOpen,type MemberStatus} from '@/application/membership';
 import {useI18n} from './i18n';
-import './membership.css';
 
 // ---- One status for the whole tab ----
 let status:MemberStatus|null=null,received=0,loading:Promise<void>|null=null;
@@ -22,6 +21,8 @@ const OPEN:MemberStatus={enabled:false,mode:'off',state:'off',signIn:false,testS
 export function loadMemberStatus(force=false):Promise<void>{
  if(!membershipOnPage())return Promise.resolve();
  if(loading&&!force)return loading;
+ // Read a minute ago: the same answer (public launch, 23 Nov 2026: three parts of a page each asked again on load).
+ if(!force&&status&&Date.now()-received<60_000)return Promise.resolve();
  // If the status cannot be read, the pages stay open rather than locking everyone out.
  loading=fetch('/api/member/me',{cache:'no-store'}).then(r=>r.ok?r.json():null).then((s:MemberStatus|null)=>setMemberStatus(s??OPEN)).catch(()=>setMemberStatus(OPEN)).finally(()=>{loading=null});
  return loading;

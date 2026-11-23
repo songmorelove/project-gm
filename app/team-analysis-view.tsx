@@ -17,7 +17,6 @@ import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-sta
 import {ClubCrest} from './club-crest';
 import {tr,teamTr,personTr,callName} from './i18n';
 import {reportsInScope,useReportScope} from './opposition-briefing';
-import './team-analysis.css';
 
 const POS:Record<string,string>={GK:'Goalkeepers',DF:'Defenders',MF:'Midfielders',FW:'Forwards'};
 const today=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());

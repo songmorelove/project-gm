@@ -12,7 +12,6 @@ import {crestSrc} from '@/application/club-crests';
 import {usePublicFootballContext} from './public-football-context';
 import {tr,teamTr,personTr,useI18n} from './i18n';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
-import './transfers-page.css';
 
 type Club={name:string;nameTh:string|null;alias:string|null;logo:string|null};
 type Move={dir:'in'|'out';type:string;playerId:number|null;name:string;nameTh:string|null;pos:string|null;age:number|null;nat:string|null;shirt:number|null;contractStart:string|null;contractEnd:string|null;from:Club|null;to:Club|null;origin:{kind:'stayed'|'inferred'|'abroad'|'unknown';team?:string}|null};

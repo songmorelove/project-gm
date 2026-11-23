@@ -20,7 +20,7 @@ import {substitutionHabits} from '@/application/substitution-habits';
 import {formationFor} from '@/application/formations';
 import {goalVideosFor} from '@/application/goal-videos';
 import {getTeamPlayers,withScope} from '@/application/team-players';
-import {crestSrc} from '@/application/club-crests';
+import {crestThumb} from '@/application/club-crests';
 import {briefFileName,defendingSide,formationSummary,goalSide,keyPlayerRows,lastStartingXI,nextMeeting,peakPeriods,recentForm,subsSummary,upcomingOpponents,xiLines,type Flank,type GoalSide} from '@/application/match-brief';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
 import {standingOf,headCoachOf} from './opposition-briefing';
@@ -143,7 +143,8 @@ export function MatchBriefCard({b}:{b:Brief}){
  const tableName=st?.table??null;
  const venue=f?venueTr(f.venue)??f.venueTh??f.venue:null;
  const asOf=b.generatedAt?new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(b.generatedAt)):null;
- const crest=crestSrc(b.opponent),ours=crestSrc(b.mainClub);
+ // 92 px on the card: the 256 px copies, not the small ones from the crest pack (23 Nov 2026).
+ const crest=crestThumb(b.opponent),ours=crestThumb(b.mainClub);
  return <article className="mb-card" aria-label={`${tr('Match brief')}: ${teamTr(b.opponent)}`}>
   <header className="mb-head">
    <div className="mb-id">

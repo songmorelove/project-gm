@@ -13,7 +13,6 @@ import {DEFAULT_PUBLIC_SEASON,publicClubs} from '@/application/public-football-c
 import {loadMemberStatus,useMemberStatus,SignIn} from './membership';
 import {clubGroups} from './public-football-context';
 import {useI18n} from './i18n';
-import './membership.css';
 
 // ---- One copy of the kept things for the whole tab ----
 let data:MemberData|null=null,loadedFor:string|null=null,loading:Promise<void>|null=null;

@@ -14,7 +14,6 @@ import {dataVersion,seasonData,teamsByName} from '@/application/football-store';
 import {publicClubs,publicSeasons} from '@/application/public-football-context';
 import {seasonGames} from './use-fixture-catalog';
 import {teamTr} from './i18n';
-import './app-links.css';
 
 const cx=(...names:(string|false|null|undefined)[])=>names.filter(Boolean).join(' ');
 /** A same-site address that keeps the viewer's main club, and their season unless another is given. */

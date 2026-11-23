@@ -10,7 +10,6 @@ import {useLinkHref} from './app-links';
 import {teamTarget} from '@/application/app-links';
 import {ClubCrest} from './club-crest';
 import {useI18n} from './i18n';
-import './team-tabs.css';
 
 export type TeamTab='overview'|'fixtures'|'squad'|'opposition';
 /** Team page addresses per tab (Overview has no view parameter). */

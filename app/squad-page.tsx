@@ -9,7 +9,6 @@ import {
 import { PROJECT_GM_ACCESS_TOKEN_COOKIE } from "@/application/session";
 import { cookies } from "next/headers";
 import { ArrowUpRight, LockKeyhole, ShieldCheck } from 'lucide-react';
-import './access-screen.css';
 import { isPublicDemo, DEMO_WORKSPACE } from '@/application/demo-mode';
 import { projectGmQueries } from '@/application/static-application';
 

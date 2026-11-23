@@ -5,7 +5,6 @@ import {ageOn,availableMinutes,filterTeamPlayers,getTeamPlayer,teamPlayerUrl,vid
 import {leagueOf,seasonData} from '@/application/football-store';
 import {recentInvolvement,type Involvement} from '@/application/squad-involvement';
 import {SquadSidePanel} from './squad-side-panel';
-import './team-players.css';
 import {OpponentPlayerProfile} from './opponent-player-profile';
 import {useI18n,personFull} from './i18n';
 import {useReportScope} from './opposition-briefing';

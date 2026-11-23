@@ -2,7 +2,6 @@
  *  football games show it (13 Nov 2026, owner). Nothing is drawn when the official data has no nationality code. */
 import {FLAG_CODES} from './flag-codes';
 import {countryShort} from '@/application/team-players';
-import './flag.css';
 
 export function Flag({code,title}:{code:string|null|undefined;title?:string}){
  const c=code?.toUpperCase();

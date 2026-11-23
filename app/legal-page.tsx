@@ -4,7 +4,6 @@
    says matches what the code does (application/usage.ts, member-data.ts, membership.ts, feedback.ts). Thai first;
    English for the English site. Contact as on the About page (LINE) until the site has its own email. */
 import {useI18n} from './i18n';
-import './legal-page.css';
 
 export const LEGAL_UPDATED='2026-11-18';
 const LINE_ID='poohmeee';

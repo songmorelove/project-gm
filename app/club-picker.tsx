@@ -11,7 +11,6 @@ import {publicSeasons} from '@/application/public-football-context';
 import {crestSrc} from '@/application/club-crests';
 import {teamThai} from '@/application/football-store';
 import {useI18n} from './i18n';
-import './club-picker.css';
 
 const RECENT_KEY='gm-recent-clubs';
 const readRecent=():string[]=>{try{const v=JSON.parse(localStorage.getItem(RECENT_KEY)??'[]');return Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,6):[]}catch{return []}};

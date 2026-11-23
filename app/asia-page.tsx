@@ -13,7 +13,6 @@ import {displayLocale} from '@/application/display-locale.mjs';
 import {teamTarget} from '@/application/app-links';
 import {type AsiaCompetition,type AsiaData,type AsiaMatch,type AsiaTeam,clubMatches,clubRow,finalScore,isPlayed,isThaiMatch,outcome,results,thaiClubs,upcoming} from '@/application/asia';
 import {loadAsia} from './asia-data';
-import './asia-page.css';
 
 let loaded:AsiaData|null=null;
 /** Full names for the headings (the shared translation of "AFC Champions League Elite" means "to the …", for the

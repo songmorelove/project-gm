@@ -2,7 +2,6 @@
 import {useState} from 'react';
 import {RotateCw,X} from 'lucide-react';
 import {useI18n} from './i18n';
-import './tablet-orientation-hint.css';
 
 /** Shown on a tablet held upright (CSS decides when); in the viewer's language (QC 14 Nov 2026: it was Thai only). */
 export function TabletOrientationHint(){

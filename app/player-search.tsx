@@ -19,8 +19,6 @@ import {readCompare,withCompare,resolveRows} from '@/application/player-compare'
 import {useI18n} from './i18n';
 import {loadYouthLeague} from '@/application/youth-league';
 import type {PublicDataset} from '@/application/public-dataset';
-import './team-players.css';
-import './player-search.css';
 
 const LEAGUES:LeagueKind[]=['T1','T2','T3'];
 const leagueName=(k:LeagueKind)=>`Thai League ${k.slice(1)}`;

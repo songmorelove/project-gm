@@ -897,3 +897,17 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   connection, then 15 minutes (a one-way code of the address, made with the password, kept 15 minutes; in the privacy
   policy). Feedback: delete a message; at most 30 pushes a day. The 90-day plan is off the back-office menu
   (/admin/plan still opens). Tests: tests/usage-scale.test.mjs.
+
+- 23 Nov (owner at 15:25: "เว็บเรารองรับกี่คนครับ"; at 17:36 "ลุยได้เลยครับผม" to cutting requests): Vercel's free plan
+  allows 1 million requests a month, and a first visit made 88 (Home, then three more pages) to 114 (a club page,
+  then two more). Now 38 and 40, with about the same bytes, measured on a local `next build` in a fresh browser
+  (tests/request-budget.test.mjs). One stylesheet for the public pages (app/site.css, every file in the order the pages
+  stacked them; components no longer import their own; admin, sign-in and rarely visited pages keep theirs). Anuphan as one
+  variable font file per script (app/anuphan.css, @fontsource-variable/anuphan). The season in one file
+  (public/data/season-<season>.json, written by scripts/copy-public-data.mjs; app/football-data.tsx falls back to single
+  files). Every small crest in one file (public/assets/crest-pack.json, 64 px data URLs, ~340 KB; application/club-crests.ts):
+  crests under 30 px use it once the season is in, a small crest drawn before it arrives waits up to 4 s, crests of 30 px
+  and up keep the 256 px copy; crests are lazy-loaded. Member status read once a minute. Script chunks merged a little
+  (next.config.mjs turbopackChunking). Data files kept 5 minutes by the browser instead of 1. Look: screenshots of 20 pages
+  at 1440 and 390 match the previous build except the font's anti-aliasing and a few crest pixels; the match report
+  header crests keep their size inside the club link (match-report-page.css); the back office now shows Anuphan too.

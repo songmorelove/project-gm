@@ -13,7 +13,6 @@ import type {Champ7Data} from '@/application/champ7';
 import {loadChamp7} from './champ7-data';
 import {ClubCrest} from './club-crest';
 import {useI18n} from './i18n';
-import './champ7-alumni.css';
 
 const bangkokDay=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
 

@@ -7,7 +7,6 @@ import type {CSSProperties} from 'react';
 import type {MatchReport} from '../application/match-report';
 import {matchFormation,type FormationSide} from '../application/formations';
 import {tr,teamTr,personTr,callName,currentLocale} from './i18n';
-import './match-formation.css';
 
 type Side='home'|'away';
 type Ev=MatchReport['events'][number];

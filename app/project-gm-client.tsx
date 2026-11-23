@@ -7,7 +7,6 @@ import {usePublicFootballContext,PublicContextUnavailable} from './public-footba
 import {PublicSquad} from './public-squad';
 import {PresentationTactics} from './presentation-tactics';
 import {PlayerMatchHistory} from './player-match-history';
-import './player-profile-review.css';
 import {WorkspaceTopControls} from './workspace-top-controls';
 import {positionGroup} from "./squad-filters";
 import { TrainingCalendarAgenda } from './training-calendar';
@@ -53,7 +52,6 @@ import type {
 } from "@/application/contracts";
 import { SquadPlanner } from "./squad-planner";
 import { PlayerSearch } from "./player-search";
-import "./ux001.css";
 
 const positionOrder = ["GK", "RB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"];
 const policeTeroCrestUrl = "/assets/clubs/police-tero.png";

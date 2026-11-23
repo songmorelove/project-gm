@@ -11,7 +11,6 @@ import {ChevronLeft,ChevronRight,ExternalLink,FileText,Goal,Play,RotateCcw,X} fr
 import {goalVideosFor,playerGoalVideos,clipTime,situationCounts,assistState,type ClubGoalVideo,type GoalSituation,type Person} from '@/application/goal-videos';
 import {useI18n,callName} from './i18n';
 import {allMatches} from '@/application/football-store';
-import './goal-videos.css';
 
 export const SITUATION:Record<GoalSituation,string>={'open-play':'Open play',corner:'Corner','free-kick':'Free kick',penalty:'Penalty','throw-in':'Throw-in','own-goal':'Own goal'};
 export const BODY={foot:'Foot',head:'Header',other:'Other'} as const;

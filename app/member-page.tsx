@@ -8,7 +8,6 @@ import type {MemberStatus,Payment} from '@/application/membership';
 import {loadMemberStatus,setMemberStatus,useMemberStatus,useTrialLeft,SignIn,membershipOnPage} from './membership';
 import {AccountPage} from './member-account';
 import {useI18n} from './i18n';
-import './membership.css';
 
 const SIGNIN_PROBLEM:Record<string,string>={
  off:'Membership is not switched on for this site.',

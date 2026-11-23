@@ -18,7 +18,6 @@ import {type Champ7Data,type Champ7Match,type SchoolPath,type SchoolStatus,curre
  roundLabel,schoolPaths,schoolsStillIn,searchKey,sideOf,totals,winnerOf,knockoutRounds} from '@/application/champ7';
 import {loadChamp7 as loadShared} from './champ7-data';
 import {Champ7Alumni} from './champ7-alumni-tab';
-import './champ7-page.css';
 
 type Tab='matches'|'knockout'|'lines'|'schools'|'scorers'|'champions'|'alumni';
 const TABS:{id:Tab;label:string;icon:typeof Trophy}[]=[

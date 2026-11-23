@@ -4,7 +4,6 @@ import {createContext,useCallback,useContext,useEffect,useMemo,useRef,useState,t
 import {observeWorkspaceLocation} from '../application/workspace-location';
 import {useCoachingConfirm} from './coaching-confirm';
 import {publicClubs,publicSeasons,readPublicFootballContext,publicFootballUrl,publicFootballHref,nestedParameters,DEFAULT_PUBLIC_CLUB_ID,DEFAULT_PUBLIC_SEASON} from '../application/public-football-context';
-import './public-football-context.css';
 import {useI18n} from './i18n';
 
 type ViewingContext={

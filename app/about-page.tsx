@@ -10,7 +10,6 @@ import {ArrowUpRight,CalendarDays,Check,Copy,FileSearch,ListOrdered,MessageCircl
 import {clubNames,seasonData,seasonLoadState} from '@/application/football-store';
 import {usePublicFootballContext} from './public-football-context';
 import {displayLocale,useI18n} from './i18n';
-import './about-page.css';
 
 const MAKER='WingZab';
 // The site names its maker as the brand only (owner, 11 Nov 2026: "เว็บเดโมโดย WingZab ใช้ชื่อนี้ทุกที่ในเว็บ"; until then

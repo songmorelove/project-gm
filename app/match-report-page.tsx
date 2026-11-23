@@ -18,7 +18,6 @@ import {ClubCrest} from './club-crest';
 import {MatchFormation} from './match-formation';
 import {SituationChip,FINAL,FLANK,BODY,goalKey,useYouTube} from './goal-videos';
 import {tr,teamTr,personTr,callName,venueTr} from './i18n';
-import './match-report-page.css';
 import {TeamLink,SheetPlayerLink,CompetitionLink,CoachLink} from './app-links';
 import {useCanGoBack} from './nav-trail';
 

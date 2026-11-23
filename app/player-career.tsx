@@ -10,7 +10,6 @@ import {seasonData,allMatches} from '@/application/football-store';
 import {clipAssistsOf,type TeamPlayer} from '@/application/team-players';
 import {displayLocale} from '../application/display-locale.mjs';
 import {useI18n} from './i18n';
-import './player-career.css';
 import {TeamLink,MatchLink,CompetitionLink,fixtureKeyOf,useLinkHref} from './app-links';
 import {loadYouthLineups} from '@/application/youth-league';
 

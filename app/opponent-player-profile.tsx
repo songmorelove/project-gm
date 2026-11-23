@@ -8,7 +8,6 @@ import {onReportScope,reportScope} from '@/application/report-scope';
 import {Flag} from './flag';
 import {getPublishedRosterIdentity} from '@/application/published-roster-identities.mjs';
 import {Champ7Badge} from './champ7-alumni-tab';
-import './player-profile-review.css';
 import {useI18n} from './i18n';
 import {displayLocale} from '../application/display-locale.mjs';
 import {seasonData} from '../application/football-store';

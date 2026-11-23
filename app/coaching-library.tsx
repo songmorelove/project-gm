@@ -4,7 +4,6 @@ import {boundedFetch} from '@/application/request';
 import {planLoadFailure,planSaveFailure} from '@/application/plan-feedback';
 import {parseDocument,type CoachingDocument,type DocumentKind,type PlannerDocument,type CoachingBoard} from '@/application/coaching-documents';
 import {useWorkspaceHeaders} from './club-workspace';
-import './coaching-library.css';
 import {useCoachingConfirm} from './coaching-confirm';
 import {tr} from './i18n';
 import {PlanLibraryMenu} from './plan-library-menu';

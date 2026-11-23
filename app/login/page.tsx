@@ -1,7 +1,6 @@
 "use client";
 import {useEffect,useState} from 'react';
 import {ArrowLeft,ArrowUpRight,LockKeyhole,ShieldCheck} from 'lucide-react';
-import '../access-screen.css';
 import './login.css';
 export default function Login(){
  const [busy,setBusy]=useState(false),[message,setMessage]=useState('');

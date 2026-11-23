@@ -17,7 +17,6 @@ import {MAX_COMPARE,compareId,togglePick,withCompare,bestOf,assistValue,roleHist
 import {usePublicFootballContext} from './public-football-context';
 import {ClubCrest} from './club-crest';
 import {useI18n} from './i18n';
-import './player-compare.css';
 
 // ---- Picks waiting in the compare bar: kept for this tab (a profile opened in between keeps them). ----
 const KEY='gm-compare-picks';

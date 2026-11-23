@@ -10,7 +10,6 @@ import {crestSrc} from '@/application/club-crests';
 import {DEFAULT_PUBLIC_CLUB_ID} from '@/application/public-football-context';
 import {clubGroups,usePublicFootballContext} from './public-football-context';
 import {useI18n} from './i18n';
-import './welcome-club.css';
 
 const ASKED='gm-club-asked';
 const norm=(s:string)=>s.toLowerCase().replace(/[\s.'’()-]/g,'');

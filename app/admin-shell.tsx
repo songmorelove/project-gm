@@ -2,7 +2,6 @@
 import { usePathname } from "next/navigation";
 import { LayoutDashboard, Database, ShieldCheck, History, ExternalLink, LogOut, Users, Link2, BadgeCheck, MessageSquareText } from "lucide-react";
 import { LocaleProvider, LanguageSwitch, useI18n } from "./i18n";
-import "./a4-fit.css";
 import "./admin.css";
 
 // Back-office frame (owner only): a slim sidebar and one working area. Separate from the club pages users see.

@@ -19,7 +19,6 @@ import {lineupExtras} from './lineup-extras';
 import {ScopeSwitch,useReportScope} from './opposition-briefing';
 import {useCoachingConfirm} from './coaching-confirm';
 import {useUnsavedChanges} from './coaching-library';
-import './temporary-tactics.css';
 import {tr,teamTr,personTr} from './i18n';
 import {competitionById,competitionKind,competitionShort} from '@/application/football-store';
 

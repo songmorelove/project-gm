@@ -17,9 +17,6 @@ import {ClubCrest as Crest} from './club-crest';
 import {tr,teamTr,personTr,useI18n} from './i18n';
 import {roundText} from './round-label';
 import {OpponentPlayerProfile} from './opponent-player-profile';
-import './team-players.css';
-import './league-stats.css';
-import './youth-league.css';
 
 type Tab='table'|'results'|'players'|'chances';
 const urlParam=(k:string)=>typeof window==='undefined'?null:new URLSearchParams(window.location?.search??'').get(k);

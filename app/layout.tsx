@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import "./ux-cleanup.css";
-import "./product-theme.css";
+// Every stylesheet of the public pages in one file (app/site.css; public launch, 23 Nov 2026).
+import "./site.css";
 import { premiumFeature } from "@/application/member-premium.mjs";
 import { robotsValue } from "@/application/site-indexing";
 

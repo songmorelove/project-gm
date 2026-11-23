@@ -13,7 +13,6 @@ import {archivedMatchReports} from '@/application/match-report';
 import {setPieceReport,SET_PIECE_KINDS,SET_PIECE_LABEL,PERIODS,goalKind,type SideSummary,type SetPieceKind} from '@/application/set-piece-goals';
 import {GoalVideoLightbox,goalKey,FINAL} from './goal-videos';
 import {useI18n,callName} from './i18n';
-import './set-piece-goals.css';
 
 /** Always listed, even at 0 (a real count in the matches read); the others only when they occur. */
 const CORE:SetPieceKind[]=['corner','free-kick-direct','free-kick-played','penalty','throw-in'];

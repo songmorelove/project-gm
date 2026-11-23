@@ -5,9 +5,6 @@ import {formations,formationNames} from '@/application/tactic-shapes';
 import {Sheet,SheetContent,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import {useCoachingLibrary,CoachingLibraryControls} from './coaching-library';
 import type {PlannerDocument} from '@/application/coaching-documents';
-import './squad-planner.css';
-import './planner-approved.css';
-import './planner-refresh.css';
 
 // Presentation bands only. The shared formation catalogue and tactical data stay unchanged.
 const bandsKnown:Partial<Record<FormationName,string[][]>>={

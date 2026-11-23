@@ -6,7 +6,6 @@
 import Image from 'next/image';
 import {useRouter,usePathname} from 'next/navigation';
 import {TabletOrientationHint} from './tablet-orientation-hint';
-import './squad-review.css';
 import {boundedFetch as fetch} from '@/application/request';
 import {createContext,useContext,useState,useMemo,useEffect,useLayoutEffect,useRef} from 'react';
 import {ArrowLeftRight,Shirt,UsersRound,CalendarDays,ListOrdered,Trophy,Presentation,Dumbbell,ClipboardList,Search,UserSearch,Home,BriefcaseBusiness,HeartPulse,Wallet,GraduationCap,UserRound,Target,FileSearch,DatabaseZap,Milestone,Info,Menu as MenuIcon} from 'lucide-react';
@@ -14,8 +13,6 @@ import {workspaceKey,type ClubWorkspace} from '@/application/club-context';
 import {isDemoWorkspace} from '@/application/demo-mode';
 import {LocaleProvider,LanguageSwitch,LanguageToggle,useI18n,tr} from './i18n';
 import {FootballDataProvider} from './football-data';
-import './ux-cleanup.css';
-import './ux001.css';
 import {Sheet,SheetContent,SheetTrigger,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import {ThemeProvider} from 'next-themes';
 import {WorkspaceSkipLink} from './workspace-skip-link';
@@ -35,21 +32,8 @@ import {MemberGate,MemberChip} from './membership';
 import {AccountChip} from './member-account';
 import {SiteFooter} from './legal-page';
 import {FeedbackButton,FeedbackDialog} from './feedback';
-import './champ7-shell.css';
-import './phone-polish.css';
 // The Back button needs every page change of this tab, from the first one.
 if(typeof window!=='undefined')startTrail();
-import './product-theme.css';
-import './responsive-layout.css';
-import './founder-workspace-review.css';
-import './fm-workspace.css';
-import '@fontsource/anuphan/400.css';
-import '@fontsource/anuphan/500.css';
-import '@fontsource/anuphan/600.css';
-import '@fontsource/anuphan/700.css';
-import './a2-theme.css';
-import './a3-pages.css';
-import './a4-fit.css';
 const WorkspaceContext=createContext<ClubWorkspace|null>(null);
 export const useClubWorkspace=()=>useContext(WorkspaceContext);
 export function useWorkspaceHeaders(): Record<string,string> {

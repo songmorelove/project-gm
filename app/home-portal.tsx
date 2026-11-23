@@ -24,7 +24,6 @@ import {ClubLatestGoals} from './goal-videos';
 import {goalVideosFor} from '@/application/goal-videos';
 import {ClubCrest} from './club-crest';
 import {seasonGames} from './use-fixture-catalog';
-import './home-portal.css';
 import {TeamLink,MatchLink,CompetitionLink,SheetPlayerLink,fixtureKeyOf} from './app-links';
 import {CoachLine} from './coaches-page';
 import {AsiaHomeCard} from './asia-home';

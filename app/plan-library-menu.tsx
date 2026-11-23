@@ -3,7 +3,6 @@
 import {useId, useRef, useState, type ReactNode} from 'react';
 import {Popover} from 'radix-ui';
 import {ChevronDown, FolderOpen, X} from 'lucide-react';
-import './plan-library-menu.css';
 
 export type PlanMenuRecord = {id:string; name:string; revision:number};
 type Props = {

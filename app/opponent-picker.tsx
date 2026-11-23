@@ -9,7 +9,6 @@ import {Check,ChevronDown,Search,X} from 'lucide-react';
 import {competitionShort,leagueOf,standingsGroups,teamThai} from '@/application/football-store';
 import {crestSrc} from '@/application/club-crests';
 import {useI18n} from './i18n';
-import './club-picker.css';
 
 const norm=(s:string)=>s.normalize('NFKD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[\s.\-']/g,'');
 function Crest({name}:{name:string}){

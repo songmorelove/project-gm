@@ -4,7 +4,6 @@ import {Shirt} from 'lucide-react';
 import {Sheet,SheetContent,SheetTitle,SheetDescription} from '@/components/ui/sheet';
 import type {FormationName,SquadPlayer,TacticPhase} from '@/application/contracts';
 import {formations,formationNames} from '@/application/tactic-shapes';
-import './tactic-selection-board.css';
 import {tr,teamTr,personTr} from './i18n';
 import type {LineupInfo} from './lineup-extras';
 

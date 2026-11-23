@@ -5,7 +5,6 @@ import {formations} from '@/application/tactic-shapes';
 import {useCoachingLibrary,CoachingLibraryControls} from './coaching-library';
 import {boardSchema,type CoachingBoard} from '@/application/coaching-documents';
 import {useCoachingConfirm} from './coaching-confirm';
-import './tactical-board.css';
 import {Undo2,Redo2,Trash2,Copy,Maximize2,FolderOpen,RefreshCw,Play,Pause,Plus,Minus,Repeat,Eraser,Search,ChevronLeft,ChevronRight} from 'lucide-react';
 import {crestSrc} from '@/application/club-crests';
 import {tr,teamTr,personTr} from './i18n';

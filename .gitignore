@@ -62,3 +62,5 @@ scripts/video-replay/dist/
 
 # official data copied for static serving at build time (scripts/copy-public-data.mjs)
 /public/data/
+# all small club crests in one file, made at build time (scripts/copy-public-data.mjs)
+/public/assets/crest-pack.json

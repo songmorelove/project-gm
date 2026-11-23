@@ -10,7 +10,6 @@ import {Dialog as D} from 'radix-ui';
 import {useI18n} from './i18n';
 import {keyPath} from '@/application/usage';
 import {CONTACT_MAX,MESSAGE_MAX,MESSAGE_MIN,type FeedbackKind} from '@/application/feedback';
-import './feedback.css';
 
 function deviceInfo(){
  const ua=navigator.userAgent;

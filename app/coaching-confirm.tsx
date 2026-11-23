@@ -2,7 +2,6 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {tr} from './i18n';
 import {AlertDialog,AlertDialogContent,AlertDialogTitle,AlertDialogDescription,AlertDialogFooter,AlertDialogCancel,AlertDialogAction} from '@/components/ui/alert-dialog';
-import './coaching-confirm.css';
 
 export function useCoachingConfirm({temporary=false,title,confirmLabel='Continue',cancelLabel='Keep editing'}:{temporary?:boolean;title?:string;confirmLabel?:string;cancelLabel?:string}={}){
  const [message,setMessage]=useState('');

@@ -28,7 +28,6 @@ import {TeamLink,MatchLink,CompetitionLink,PlayerLink,CoachLink,fixtureKeyOf,squ
 import {ClubCrest} from './club-crest';
 import {useI18n} from './i18n';
 import {displayLocale} from '../application/display-locale.mjs';
-import './coaches-page.css';
 
 export type Coaches={file:CoachIndexFile;games:CoachGame[];spells:Spell[];oneOffs:OneOff[];bySlug:Map<string,string>};
 let store:{status:'idle'|'loading'|'ready'|'failed';data:Coaches|null}={status:'idle',data:null};

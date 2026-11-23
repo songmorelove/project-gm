@@ -1,0 +1,72 @@
+/*
+ * Every stylesheet of the public pages, in the order the pages used to stack them (public launch, 23 Nov 2026).
+ * Imported by each component, they came as 12–30 files per page, and Vercel's plan counts every request (1 million a
+ * month); bundled here they are one file the browser downloads once and keeps. The order is the one the club pages
+ * (the most stylesheets) used, with each page's own file after the shared ones. Admin, sign-in and rarely visited
+ * pages keep importing theirs (admin.css, data-status.css, plan-view.css, login.css, …).
+ */
+@import "./anuphan.css";
+@import "./globals.css";
+@import "./ux-cleanup.css";
+@import "./product-theme.css";
+@import "./tablet-orientation-hint.css";
+@import "./squad-review.css";
+@import "./coaching-confirm.css";
+@import "./public-football-context.css";
+@import "./football-data.css";
+@import "./ux001.css";
+@import "./club-picker.css";
+@import "./flag.css";
+@import "./app-links.css";
+@import "./membership.css";
+@import "./legal-page.css";
+@import "./feedback.css";
+@import "./champ7-shell.css";
+@import "./phone-polish.css";
+@import "./responsive-layout.css";
+@import "./founder-workspace-review.css";
+@import "./fm-workspace.css";
+@import "./a2-theme.css";
+@import "./a3-pages.css";
+@import "./a4-fit.css";
+@import "./welcome-club.css";
+@import "./matchday-hub.css";
+@import "./matchday-v2.css";
+@import "./team-overview.css";
+@import "./player-career.css";
+@import "./goal-videos.css";
+@import "./team-players.css";
+@import "./champ7-alumni.css";
+@import "./player-profile-review.css";
+@import "./player-compare.css";
+@import "./scope-switch.css";
+@import "./home-portal.css";
+@import "./coaches-page.css";
+@import "./team-analysis.css";
+@import "./set-piece-goals.css";
+@import "./goal-analysis.css";
+@import "./team-tabs.css";
+@import "./league-stats.css";
+@import "./youth-league.css";
+@import "./substitution-habits.css";
+@import "./scroll-row.css";
+@import "./opposition-report.css";
+@import "./opposition-a5.css";
+@import "./tactic-selection-board.css";
+@import "./coaching-library.css";
+@import "./plan-library-menu.css";
+@import "./tactical-board.css";
+@import "./temporary-tactics.css";
+@import "./squad-planner.css";
+@import "./planner-approved.css";
+@import "./planner-refresh.css";
+@import "./player-search.css";
+@import "./access-screen.css";
+@import "./dream-team-page.css";
+@import "./asia-page.css";
+@import "./champ7-page.css";
+@import "./matchday-mode.css";
+@import "./about-page.css";
+@import "./transfers-page.css";
+@import "./match-formation.css";
+@import "./match-report-page.css";

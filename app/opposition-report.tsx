@@ -32,10 +32,6 @@ import {clubDiscipline} from '../application/discipline';
 import {archivedMatchReports} from '../application/match-report';
 import {leagueOf,competitionKind as kindOfLeague} from '@/application/football-store';
 import {useFixtureCatalog,type CatalogFixture} from './use-fixture-catalog';
-import './matchday-hub.css';
-import './team-overview.css';
-import './opposition-report.css';
-import './opposition-a5.css';
 import {tr,teamTr,personTr,useI18n,currentLocale,callName,venueTr} from './i18n';
 
 /** Sections shown as tabs; Players and Matches live on the team page (Squad, Fixtures & results) since 3 Nov. */
