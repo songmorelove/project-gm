@@ -881,3 +881,19 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   part of the board (saved boards keep it) and of the address (/tactics?view=board&mode=training). Match day mode: a
   card says when the club plays in Asia before this league match (24 Nov for Buriram, Port, Ratchaburi; 26 Nov BG
   Pathum), with a link to the Asia page. Tests: tests/temporary-board.test.mjs, tests/coaching-documents.test.mjs.
+
+- 23 Nov (owner at 14:16: "หน้า admin ต้องทำอะไรอีกป่าวครับ ถ้าเราจะเปิดเว็บ", then "ดำเนินการได้เลยครับผม"): the back office
+  ready for public traffic. Usage read every event of every day (300 visitors a day made a 15 MB page, past Vercel's
+  4.5 MB) and the free Upstash database (250 MB, 500,000 commands a month) also keeps members, saved teams and feedback.
+  Now: one LPUSH per usage batch (expiry once per day, trim only past 30,000 events a day; batches every minute instead
+  of 15 s; city/country once per visit; the new-visit push check costs two commands after the day's 20 pushes); raw
+  events kept 30 days (privacy policy changed from 180) and swept by the morning cron; each day kept as a summary
+  without ids (application/usage-summary.server.ts, 400 days) plus HyperLogLog sketches so a range counts a visitor
+  once (±1%); the Usage page reads summaries, summarises a missing day while its raw events are there, and lists the
+  newest 200 visitors without their events (a visitor's visits load when opened, /api/admin/usage-visitor). Every store
+  command is counted (gm:meter:<month>, application/usage-store.server.ts storeMeter) and shown with the store's size on
+  Usage; the morning summary warns from 70%. Members on MEMBERSHIP=free: email, signed up, last seen, favourite club,
+  dream teams, schools followed, and delete account (second click). Back-office sign-in: 5 wrong passwords from one
+  connection, then 15 minutes (a one-way code of the address, made with the password, kept 15 minutes; in the privacy
+  policy). Feedback: delete a message; at most 30 pushes a day. The 90-day plan is off the back-office menu
+  (/admin/plan still opens). Tests: tests/usage-scale.test.mjs.

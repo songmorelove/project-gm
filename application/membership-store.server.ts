@@ -60,6 +60,12 @@ export async function getData(id: string): Promise<MemberData> {
   const [json] = await storePipeline([["GET", key(`data:${id}`)]]);
   return json ? parseData(json) : emptyData();
 }
+/** What several people keep, in one round trip (Back office › Members). */
+export async function getDataMany(ids: readonly string[]): Promise<MemberData[]> {
+  if (!ids.length) return [];
+  const list = await storePipeline(ids.map(id => ["GET", key(`data:${id}`)]));
+  return list.map(json => json ? parseData(json) : emptyData());
+}
 export async function saveData(id: string, data: MemberData) {
   await storePipeline([["SET", key(`data:${id}`), JSON.stringify(data)]]);
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { currentSpace, feedbackSpaces, feedbackStoreKind, listFeedback, markFeedback } from "@/application/feedback-store.server";
+import { currentSpace, deleteFeedback, feedbackSpaces, feedbackStoreKind, listFeedback, markFeedback } from "@/application/feedback-store.server";
 
 export const dynamic = "force-dynamic";
 
@@ -14,11 +14,14 @@ export async function GET(request: Request) {
   try { return json({ ok: true, space, rows: await listFeedback(space) }); } catch { return json({ ok: false, error: "store" }, 503); }
 }
 
-/** { id, done: boolean, space? } */
+/** { id, done: boolean, space? } marks a message handled (or not); { id, delete: true, space? } deletes it. */
 export async function POST(request: Request) {
   if (!feedbackStoreKind()) return json({ ok: false, error: "store" }, 503);
-  const body = (await request.json().catch(() => null)) as { id?: unknown; done?: unknown; space?: unknown } | null;
-  if (typeof body?.id !== "string" || !/^[0-9a-f-]{36}$/.test(body.id) || typeof body.done !== "boolean") return json({ ok: false }, 400);
+  const body = (await request.json().catch(() => null)) as { id?: unknown; done?: unknown; delete?: unknown; space?: unknown } | null;
+  if (typeof body?.id !== "string" || !/^[0-9a-f-]{36}$/.test(body.id) || (typeof body.done !== "boolean" && body.delete !== true)) return json({ ok: false }, 400);
   const space = spaceOf(body.space);
-  try { await markFeedback(body.id, body.done, space); return json({ ok: true, space, rows: await listFeedback(space) }); } catch { return json({ ok: false, error: "store" }, 503); }
+  try {
+    if (body.delete === true) await deleteFeedback(body.id, space); else await markFeedback(body.id, body.done as boolean, space);
+    return json({ ok: true, space, rows: await listFeedback(space) });
+  } catch { return json({ ok: false, error: "store" }, 503); }
 }

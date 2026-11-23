@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Database, ShieldCheck, History, Milestone, ExternalLink, LogOut, Users, Link2, BadgeCheck, MessageSquareText } from "lucide-react";
+import { LayoutDashboard, Database, ShieldCheck, History, ExternalLink, LogOut, Users, Link2, BadgeCheck, MessageSquareText } from "lucide-react";
 import { LocaleProvider, LanguageSwitch, useI18n } from "./i18n";
 import "./a4-fit.css";
 import "./admin.css";
@@ -15,7 +15,7 @@ const NAV = [
   { href: "/admin/database", label: "Database", icon: Database },
   { href: "/admin/data", label: "Data checks", icon: ShieldCheck },
   { href: "/admin/updates", label: "Update history", icon: History },
-  { href: "/admin/plan", label: "90-day plan", icon: Milestone },
+  // The 90-day plan (from the job-application days) is off the menu since the free launch (23 Nov 2026); /admin/plan still opens it.
 ] as const;
 
 export function AdminShell({ signOut, children }: { signOut: boolean; children: React.ReactNode }) {

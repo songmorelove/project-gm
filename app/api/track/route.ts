@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { cleanEvent, countsUsage } from "@/application/usage";
+import { cleanEvent, countsUsage, type UsageEvent } from "@/application/usage";
 import { saveUsageEvents, usageReady } from "@/application/usage-store.server";
 import { labelFromLinkCookie } from "@/application/personal-links-store.server";
 import { alertNewVisits } from "@/application/visit-alert.server";
@@ -19,7 +19,15 @@ export async function POST(request: Request) {
   const clean = list.map(e => cleanEvent(e, now)).filter(e => e !== null);
   // Server time for each event, keeping the order and gaps the browser saw (its clock may be off).
   const skew = now - Math.max(...clean.map(e => e.t));
-  const events = clean.map(e => ({ ...e, at: e.t + skew, city: city ? decodeURIComponent(city).slice(0, 60) : null, country: country?.slice(0, 4) ?? null }));
+  // Kept small (public launch, 23 Nov 2026): the server time replaces the browser's, and the city and country go on a
+  // visit's first event in the batch only (the back office reads them from any event of the visitor).
+  const place = { city: city ? decodeURIComponent(city).slice(0, 60) : null, country: country?.slice(0, 4) ?? null };
+  const placed = new Set<string>();
+  const events: UsageEvent[] = clean.map(e => {
+    const out: UsageEvent = { ...e, t: e.t + skew };
+    if (!placed.has(e.s)) { placed.add(e.s); if (place.city) out.city = place.city; if (place.country) out.country = place.country; }
+    return out;
+  });
   if (!events.length) return new NextResponse(null, { status: 204 });
   try { await saveUsageEvents(events); } catch { return new NextResponse(null, { status: 503 }); }
   // Personal links (5 Nov 2026): a visitor who came in through someone's link is named after it in Usage (unless the

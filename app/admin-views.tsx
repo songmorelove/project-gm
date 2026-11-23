@@ -72,7 +72,7 @@ export function AdminOverview({ summary, updates, db }: { summary: PipelineSumma
         <h2><Link2 size={18} aria-hidden />{t("Shortcuts")}</h2>
         <ul className="adm-short">
           <li><a href="/home">{t("Home")}</a></li><li><a href="/#squad">{t("Squad")}</a></li><li><a href="/tactics">{t("Tactics")}</a></li>
-          <li><a href="/#opposition">{t("Opposition Report")}</a></li><li><a href="/#calendar">{t("Matchday")}</a></li><li><a href="/admin/plan">{t("90-day plan")}</a></li>
+          <li><a href="/#opposition">{t("Opposition Report")}</a></li><li><a href="/#calendar">{t("Matchday")}</a></li><li><a href="/dream-team">{t("Dream team")}</a></li>
         </ul>
       </section>
     </div>

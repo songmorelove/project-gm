@@ -12,7 +12,7 @@ type Block={h:string;p?:string[];li?:string[]};
 type Doc={title:string;lead:string;updated:string;blocks:Block[]};
 
 const PRIVACY:Record<'th'|'en',Doc>={
- th:{title:'นโยบายความเป็นส่วนตัว',updated:'ปรับปรุงล่าสุด 18 พ.ย. 2569',
+ th:{title:'นโยบายความเป็นส่วนตัว',updated:'ปรับปรุงล่าสุด 23 พ.ย. 2569',
   lead:'Project GM ใช้ได้ฟรีทุกหน้าโดยไม่ต้องสมัคร หน้านี้บอกว่าเราเก็บข้อมูลอะไร เพื่ออะไร เก็บนานแค่ไหน และคุณทำอะไรกับข้อมูลของคุณได้บ้าง ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)',
   blocks:[
    {h:'1. ใครดูแลข้อมูล',p:[`Project GM จัดทำโดย WingZab ซึ่งเป็นผู้ควบคุมข้อมูลส่วนบุคคลตามหน้านี้ ติดต่อได้ทาง LINE ID ${LINE_ID} หรือปุ่ม “แจ้งปัญหา / เสนอแนะ” ที่มีทุกหน้า`]},
@@ -21,6 +21,7 @@ const PRIVACY:Record<'th'|'en',Doc>={
     'ถ้าคุณเลือกเข้าสู่ระบบด้วย Google: รหัสบัญชี Google อีเมล ชื่อที่แสดง วันที่สมัครและใช้งานล่าสุด และสิ่งที่คุณบันทึกเอง (ทีมในฝัน ทีมโปรด โรงเรียนที่ติดตาม) เราไม่ได้รับรหัสผ่าน และไม่ขอเข้าถึงข้อมูลอื่นในบัญชี Google ของคุณ',
     'ถ้าคุณส่ง “แจ้งปัญหา / เสนอแนะ”: ข้อความ ช่องทางติดต่อ (ถ้าคุณใส่) หน้าที่คุณอยู่ และชนิดอุปกรณ์',
     'ถ้าคุณเข้าเว็บผ่านลิงก์ส่วนตัวที่ผู้จัดทำส่งให้ การเข้าชมจะแสดงภายใต้ชื่อที่ตั้งให้ลิงก์นั้น',
+    'เพื่อความปลอดภัย เมื่อมีคนใส่รหัสหน้าหลังบ้านผิด เราจดรหัสที่แปลงจากหมายเลข IP แบบย้อนกลับไม่ได้ไว้ 15 นาที เพื่อจำกัดการเดารหัส',
    ]},
    {h:'3. คุกกี้และข้อมูลในเบราว์เซอร์',p:['เราใช้คุกกี้เท่าที่จำเป็น: คุกกี้เข้าสู่ระบบ (เมื่อคุณเข้าสู่ระบบ อายุ 30 วัน) และค่าที่จำไว้ในเบราว์เซอร์ของคุณเอง เช่น ทีมที่เลือก ทีมในฝันที่กำลังสร้าง และภาษา เราไม่ใช้คุกกี้โฆษณา และไม่มีตัวติดตามของบริษัทอื่น','รูปนักเตะโหลดจากระบบของไทยลีกโดยตรง และคลิปไฮไลต์ฝังจาก YouTube แบบโหมดลดการเก็บข้อมูล (youtube-nocookie) เว็บเหล่านั้นเห็นการเชื่อมต่อของคุณตามนโยบายของเขาเอง']},
    {h:'4. ใช้ข้อมูลเพื่ออะไร',li:[
@@ -31,7 +32,7 @@ const PRIVACY:Record<'th'|'en',Doc>={
    ]},
    {h:'5. ใครประมวลผลข้อมูลแทนเรา',p:['ผู้ให้บริการเหล่านี้ทำงานแทนเราเท่านั้น: Vercel (โฮสต์เว็บ), Upstash (ฐานข้อมูล), Google (เข้าสู่ระบบ) และ ntfy (ส่งแจ้งเตือนถึงผู้จัดทำ เช่น มีคนเข้าเว็บ หรือมีข้อความแจ้งปัญหา โดยไม่มีอีเมลหรือช่องทางติดต่อของคุณ) ข้อมูลอาจถูกเก็บบนเซิร์ฟเวอร์นอกประเทศไทย ซึ่งผู้ให้บริการเหล่านี้มีมาตรการคุ้มครองข้อมูลตามมาตรฐานสากล']},
    {h:'6. เก็บนานแค่ไหน',li:[
-    'บันทึกการเข้าชม: 180 วัน แล้วลบอัตโนมัติ',
+    'บันทึกการเข้าชมรายคน: 30 วัน แล้วลบอัตโนมัติ หลังจากนั้นเหลือแค่ตัวเลขสรุปรายวันที่ไม่ระบุว่าเป็นใคร เช่น จำนวนคนและจำนวนครั้งที่เปิดแต่ละหน้า',
     'บัญชีและสิ่งที่บันทึก: จนกว่าคุณจะลบบัญชี หรือเมื่อไม่ได้ใช้งานต่อเนื่อง 24 เดือน',
     'ข้อความแจ้งปัญหา: เก็บไว้ไม่เกิน 2,000 ข้อความล่าสุด และลบให้เมื่อคุณขอ',
    ]},
@@ -39,7 +40,7 @@ const PRIVACY:Record<'th'|'en',Doc>={
    {h:'8. ผู้ใช้อายุน้อย',p:['ถ้าคุณอายุต่ำกว่า 20 ปี โปรดให้ผู้ปกครองรับทราบก่อนเข้าสู่ระบบ ส่วนการใช้เว็บโดยไม่เข้าสู่ระบบไม่ต้องให้ข้อมูลส่วนตัวใดๆ']},
    {h:'9. การเปลี่ยนแปลง',p:['ถ้าเราแก้นโยบายนี้ จะแจ้งบนหน้านี้พร้อมวันที่ปรับปรุง']},
   ]},
- en:{title:'Privacy policy',updated:'Last updated 18 Nov 2026',
+ en:{title:'Privacy policy',updated:'Last updated 23 Nov 2026',
   lead:'Project GM is free to use without an account. This page says what we keep, why, for how long, and what you can do about it, under Thailand’s Personal Data Protection Act 2019 (PDPA).',
   blocks:[
    {h:'1. Who looks after the data',p:[`Project GM is made by WingZab, the data controller for what this page describes. Contact: LINE ID ${LINE_ID}, or “Report a problem / suggestion” on any page.`]},
@@ -48,11 +49,12 @@ const PRIVACY:Record<'th'|'en',Doc>={
     'If you choose to sign in with Google: your Google account id, email, display name, when you joined and last used the site, and what you save (dream teams, favourite club, followed schools). We never get your password and ask for nothing else in your Google account.',
     'If you send “Report a problem / suggestion”: the message, a contact if you give one, the page you were on and the kind of device.',
     'If you came through a personal link from the maker, your visits show under the name given to that link.',
+    'For security, when someone enters a wrong back-office password we keep a one-way code made from the IP address for 15 minutes, to limit guessing.',
    ]},
    {h:'3. Cookies and browser storage',p:['Only what the site needs: a sign-in cookie (when signed in, 30 days) and settings kept in your own browser, such as the club you picked, the dream team in progress and the language. No advertising cookies and no third-party trackers.','Player photos load straight from Thai League’s system, and highlight clips are embedded from YouTube in its privacy-enhanced mode (youtube-nocookie). Those sites see your connection under their own policies.']},
    {h:'4. Why',li:['To do what you ask, such as keeping your dream teams on your account (performing your request).','To see which pages are used or broken, improve the site and prevent misuse (legitimate interest).','To answer what you report.','We do not sell data, use it for advertising or send marketing email.']},
    {h:'5. Who processes it for us',p:['Vercel (hosting), Upstash (database), Google (sign-in) and ntfy (notifications to the maker, such as a visit or a new problem report, never your email or contact). Data may be stored on servers outside Thailand, with these providers’ standard safeguards.']},
-   {h:'6. How long',li:['Visit records: 180 days, then deleted automatically.','Account and what you saved: until you delete the account, or after 24 months without use.','Problem reports: the latest 2,000 at most; deleted on request.']},
+   {h:'6. How long',li:['Visit records of each browser: 30 days, then deleted automatically. After that only daily totals stay, which say nothing about who, such as how many people opened each page.','Account and what you saved: until you delete the account, or after 24 months without use.','Problem reports: the latest 2,000 at most; deleted on request.']},
    {h:'7. Your rights',p:['You may ask to see or get a copy of your data, correct it, delete it, object to or restrict its use. You can delete your account yourself at any time on “Your account”. For anything else contact us; we answer within 30 days. You may also complain to Thailand’s Personal Data Protection Committee office (PDPC).']},
    {h:'8. Younger users',p:['If you are under 20, please let a parent or guardian know before you sign in. Using the site without signing in needs no personal details.']},
    {h:'9. Changes',p:['If this policy changes, this page says so with the date.']},
@@ -60,7 +62,7 @@ const PRIVACY:Record<'th'|'en',Doc>={
 };
 
 const TERMS:Record<'th'|'en',Doc>={
- th:{title:'ข้อตกลงการใช้งาน',updated:'ปรับปรุงล่าสุด 18 พ.ย. 2569',
+ th:{title:'ข้อตกลงการใช้งาน',updated:'ปรับปรุงล่าสุด 23 พ.ย. 2569',
   lead:'การใช้ Project GM ถือว่าคุณยอมรับข้อตกลงนี้',
   blocks:[
    {h:'1. Project GM คืออะไร',p:['เว็บรวมข้อมูลและวิเคราะห์ฟุตบอลไทย จัดทำโดย WingZab ใช้ได้ฟรี การเข้าสู่ระบบเป็นทางเลือก','Project GM ไม่ใช่เว็บไซต์ทางการ และไม่เกี่ยวข้องกับหรือได้รับการรับรองจากบริษัท ไทยลีก จำกัด สมาคมกีฬาฟุตบอลแห่งประเทศไทยฯ สถานีโทรทัศน์ช่อง 7HD หรือสโมสรใด']},
@@ -72,7 +74,7 @@ const TERMS:Record<'th'|'en',Doc>={
    {h:'7. กฎหมายที่ใช้',p:['ข้อตกลงนี้ใช้กฎหมายไทย']},
    {h:'8. ติดต่อ',p:[`LINE ID ${LINE_ID} (ดูหน้า “เกี่ยวกับ”)`]},
   ]},
- en:{title:'Terms of use',updated:'Last updated 18 Nov 2026',
+ en:{title:'Terms of use',updated:'Last updated 23 Nov 2026',
   lead:'By using Project GM you accept these terms.',
   blocks:[
    {h:'1. What Project GM is',p:['A Thai football data and analysis site made by WingZab, free to use; signing in is optional.','Project GM is not an official site and is not part of or endorsed by Thai League Co., Ltd., the Football Association of Thailand, Channel 7HD or any club.']},

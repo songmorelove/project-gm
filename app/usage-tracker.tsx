@@ -38,12 +38,13 @@ export function UsageTracker(){
   const session=()=>{const now=Date.now(),last=Number(store('session','gm-slast')||0);let s=store('session','gm-sid');
    if(!s||now-last>IDLE){s=rid();fresh=true;try{sessionStorage.setItem('gm-sid',s)}catch{}}try{sessionStorage.setItem('gm-slast',String(now))}catch{}return s};
   // fresh: this batch starts a visit (the server checks for a new-visit push only then; public launch, 1 Dec 2026).
+  // Later events wait up to a minute (or 30 events, or the tab being hidden or closed): fewer store writes per visit.
   const queue:Ev[]=[];let fresh=false,sentDevice=false,current='',since=Date.now(),timer:ReturnType<typeof setTimeout>|null=null;
   const send=(beacon:boolean)=>{if(!queue.length)return;const body=JSON.stringify({events:queue.splice(0,60),...(fresh?{fresh:true}:{})});fresh=false;
    try{if(beacon&&navigator.sendBeacon?.('/api/track',new Blob([body],{type:'application/json'})))return;
     void fetch('/api/track',{method:'POST',body,headers:{'content-type':'application/json'},keepalive:true}).catch(()=>{})}catch{/* never break the page */}};
   const push=(e:Omit<Ev,'t'|'v'|'s'>)=>{const ev:Ev={...e,t:Date.now(),v,s:session()};if(!sentDevice){ev.dev=device();sentDevice=true}queue.push(ev);
-   if(queue.length>=30)send(false);else if(!timer)timer=setTimeout(()=>{timer=null;send(false)},fresh?3000:15000)};
+   if(queue.length>=30)send(false);else if(!timer)timer=setTimeout(()=>{timer=null;send(false)},fresh?3000:60000)};
   const leave=()=>{if(current){const dur=(Date.now()-since)/1000;if(dur>=1)push({type:'leave',path:current,dur})}};
   const look=()=>{const p=keyPath(location.href);if(p===current||/^\/admin/.test(location.pathname))return;leave();current=p;since=Date.now();push({type:'view',path:p})};
   const onClick=(e:MouseEvent)=>{const el=(e.target as Element|null)?.closest?.('button,a[href],[role=tab],[role=link],[role=button],summary');if(!el)return;

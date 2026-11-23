@@ -132,3 +132,86 @@ export function summarizeUsage(events:readonly UsageEvent[],labels:Record<string
   pages:[...pageMap.entries()].filter(([,p])=>p.views).map(([section,p])=>({section,views:p.views,visitors:p.vs.size,avgSeconds:p.secs.length?Math.round(p.secs.reduce((a,b)=>a+b,0)/p.secs.length):null})).sort((a,b)=>b.views-a.views),
   actions:[...actMap.values()].map(a=>({label:a.label,section:a.section,count:a.count,visitors:a.vs.size})).sort((a,b)=>b.count-a.count).slice(0,30)};
 }
+
+/**
+ * One day in numbers, with nobody's id in it (public launch, 23 Nov 2026). Raw events are kept 30 days (privacy
+ * policy); a day's summary is kept after that so the back office can still show weeks and months, and reading a range
+ * means reading a few small summaries instead of every event.
+ */
+export type DaySummary={v:1;day:string;visitors:number;sessions:number;views:number;clicks:number;
+ /** sum of visit lengths (seconds) */ seconds:number;mobile:number;
+ pages:{section:string;views:number;visitors:number;secs:number;secsN:number}[];
+ actions:{label:string;section:string;count:number;visitors:number}[];
+ events:number;dropped:number};
+export const ACTIONS_KEPT=50;
+
+export function daySummary(events:readonly UsageEvent[],day:string,dropped=0):DaySummary{
+ const s=summarizeUsage(events.filter(e=>bangkokDay(e.at??e.t)===day),{},[day]);
+ const pages=new Map<string,{views:number;vs:Set<string>;secs:number;secsN:number}>();
+ for(const e of events){if(e.type!=='view'&&e.type!=='leave')continue;if(bangkokDay(e.at??e.t)!==day)continue;
+  const sec=describePage(e.path).section,p=pages.get(sec)??{views:0,vs:new Set(),secs:0,secsN:0};
+  if(e.type==='view'){p.views++;p.vs.add(e.v)}else if(e.dur!=null){p.secs+=e.dur;p.secsN++}pages.set(sec,p)}
+ const actions=new Map<string,{label:string;section:string;count:number;vs:Set<string>}>();
+ for(const e of events){if(e.type!=='click'||!e.label||bangkokDay(e.at??e.t)!==day)continue;const section=describePage(e.path).section,k=section+'|'+e.label;
+  const a=actions.get(k)??{label:e.label,section,count:0,vs:new Set()};a.count++;a.vs.add(e.v);actions.set(k,a)}
+ const sessions=s.visitors.flatMap(v=>v.sessions);
+ return {v:1,day,visitors:s.visitors.length,sessions:sessions.length,views:s.views,clicks:s.clicks,seconds:sessions.reduce((n,x)=>n+x.seconds,0),
+  mobile:s.visitors.filter(v=>v.device?.mobile).length,
+  pages:[...pages].filter(([,p])=>p.views||p.secsN).map(([section,p])=>({section,views:p.views,visitors:p.vs.size,secs:p.secs,secsN:p.secsN})).sort((a,b)=>b.views-a.views),
+  actions:[...actions.values()].map(a=>({label:a.label,section:a.section,count:a.count,visitors:a.vs.size})).sort((a,b)=>b.count-a.count).slice(0,ACTIONS_KEPT),
+  events:s.events,dropped};
+}
+
+/** Who was in each count of a day ('all', and each page section): kept as HyperLogLog sketches, never as a list. */
+export function usageBuckets(events:readonly UsageEvent[],day:string):Map<string,Set<string>>{
+ const out=new Map<string,Set<string>>();const add=(b:string,v:string)=>{const s=out.get(b)??new Set();s.add(v);out.set(b,s)};
+ for(const e of events){if(bangkokDay(e.at??e.t)!==day)continue;add('all',e.v);if(e.type==='view')add('p:'+describePage(e.path).section,e.v)}
+ return out;
+}
+/** A short, stable name for a bucket in a store key (FNV-1a). */
+export function bucketHash(name:string):string{
+ let h=0x811c9dc5;for(const c of new TextEncoder().encode(name)){h^=c;h=Math.imul(h,0x01000193)>>>0}
+ return h.toString(36);
+}
+
+/** What the Usage page shows for a range of days. */
+export type UsageOverview={from:string;to:string;days:{day:string;visitors:number;views:number}[];
+ visitors:number;sessions:number;views:number;clicks:number;avgSessionSeconds:number;
+ /** visitors counted per day and added up, and how many of those were on a phone */ visitorDays:number;mobile:number;
+ pages:{section:string;views:number;visitors:number;avgSeconds:number|null}[];
+ actions:{label:string;section:string;count:number;visitors:number}[];
+ /** visitors counted across days (HyperLogLog, within about 1%) rather than exactly */ estimated:boolean;
+ /** past days whose numbers could not be made (raw events already gone) */ missing:string[];
+ /** days with more events than the store keeps */ capped:string[]};
+
+/**
+ * Days (newest first) into one overview. `unique` holds the visitors counted once across the range ('all' and
+ * 'p:<section>'); without it (one day, or the store could not count) the days' own figures are added up.
+ */
+export function combineDays(days:readonly string[],sums:ReadonlyMap<string,DaySummary|null>,unique:ReadonlyMap<string,number>|null,missing:readonly string[]=[]):UsageOverview{
+ const list=days.map(d=>sums.get(d)).filter((x):x is DaySummary=>!!x);
+ const total=(f:(s:DaySummary)=>number)=>list.reduce((n,s)=>n+f(s),0);
+ const one=list.length<=1;
+ const pages=new Map<string,{views:number;visitors:number;secs:number;secsN:number}>();
+ for(const s of list)for(const p of s.pages){const x=pages.get(p.section)??{views:0,visitors:0,secs:0,secsN:0};x.views+=p.views;x.visitors+=p.visitors;x.secs+=p.secs;x.secsN+=p.secsN;pages.set(p.section,x)}
+ const actions=new Map<string,{label:string;section:string;count:number;visitors:number}>();
+ for(const s of list)for(const a of s.actions){const k=a.section+'|'+a.label,x=actions.get(k)??{label:a.label,section:a.section,count:0,visitors:0};x.count+=a.count;x.visitors+=a.visitors;actions.set(k,x)}
+ const sessions=total(s=>s.sessions);
+ const uniq=(b:string,fallback:number)=>one||!unique||!unique.has(b)?fallback:Math.min(fallback,unique.get(b)!);
+ return {from:days[days.length-1]??'',to:days[0]??'',
+  days:[...days].reverse().map(d=>{const s=sums.get(d);return {day:d,visitors:s?.visitors??0,views:s?.views??0}}),
+  visitors:uniq('all',total(s=>s.visitors)),sessions,views:total(s=>s.views),clicks:total(s=>s.clicks),
+  avgSessionSeconds:sessions?Math.round(total(s=>s.seconds)/sessions):0,visitorDays:total(s=>s.visitors),mobile:total(s=>s.mobile),
+  pages:[...pages].filter(([,p])=>p.views).map(([section,p])=>({section,views:p.views,visitors:uniq('p:'+section,p.visitors),avgSeconds:p.secsN?Math.round(p.secs/p.secsN):null})).sort((a,b)=>b.views-a.views),
+  actions:[...actions.values()].sort((a,b)=>b.count-a.count).slice(0,30),
+  estimated:!one&&!!unique,missing:[...missing],capped:list.filter(s=>s.dropped>0).map(s=>s.day)};
+}
+
+/** Upstash free plan (upstash.com/pricing/redis, checked 23 Nov 2026): commands a month and data size. */
+export const FREE_PLAN={commands:500_000,bytes:250_000_000};
+/** From this share on, the morning summary warns and the back office card turns amber. */
+export const QUOTA_WARN=70;
+/** Share of the free plan used (commands this month, size now), in whole percent; null when unknown. */
+export function quotaShare(m:{commands:number|null;bytes:number|null}){
+ return {commands:m.commands==null?null:Math.round(m.commands/FREE_PLAN.commands*100),bytes:m.bytes==null?null:Math.round(m.bytes/FREE_PLAN.bytes*100)};
+}

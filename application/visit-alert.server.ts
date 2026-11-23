@@ -6,7 +6,7 @@
  * (it sends no usage events), nor are dev links (countsUsage). The push says who (the label the owner gave that
  * visitor in Back office › Usage, else "new visitor" / "returning visitor"), the first page, device, city and time.
  */
-import {bangkokDay,describePage,type UsageEvent} from './usage';
+import {QUOTA_WARN,bangkokDay,describePage,quotaShare,type UsageEvent} from './usage';
 import {storePipeline} from './usage-store.server';
 
 const SECTION_TH:Record<string,string>={'Home':'หน้าหลัก','Squad':'ทีม','Line Up':'จัดตัวผู้เล่น','Tactical Board':'กระดานแทคติก','Opposition Report':'รายงานคู่แข่ง',
@@ -50,12 +50,15 @@ export async function alertNewVisits(events:readonly UsageEvent[],origin:string)
   const firsts=new Map<string,UsageEvent>();
   for(const e of events)if(e.type==='view'&&!firsts.has(e.s))firsts.set(e.s,e);
   for(const first of [...firsts.values()].slice(0,5)){
-   const [isNew,label,seen]=await redis([['SET',`gm:alert:s:${first.s}`,'1','NX','EX',ALERT_SECONDS],['HGET','gm:usage:labels',first.v],['SET',`gm:alert:v:${first.v}`,'1','NX','EX',180*86400]]);
-   if(isNew!=='OK')continue;
+   // Two commands for a visit that gets no push (the day's 20 are used up); more only for the ones that do.
+   const [label]=await redis([['HGET','gm:usage:labels',first.v]]);
    const named=typeof label==='string'&&!!label;
    let count=0;
-   if(!named){const [n]=await redis([['INCR',`gm:alert:day:${bangkokDay(Date.now())}`],['EXPIRE',`gm:alert:day:${bangkokDay(Date.now())}`,2*86400]]);count=Number(n)||0}
+   if(!named){const day=`gm:alert:day:${bangkokDay(Date.now())}`;const [n]=await redis([['INCR',day]]);count=Number(n)||0;if(count===1)await redis([['EXPIRE',day,2*86400]])}
    if(!shouldPush(named,count))continue;
+   // A returning browser is remembered 30 days, like the raw visit records (privacy policy).
+   const [isNew,seen]=await redis([['SET',`gm:alert:s:${first.s}`,'1','NX','EX',ALERT_SECONDS],['SET',`gm:alert:v:${first.v}`,'1','NX','EX',30*86400]]);
+   if(isNew!=='OK')continue;
    const text=alertText(first,named?label as string:null,seen!=='OK',origin);
    if(!named&&count===DAILY_PUSHES)text.message+=`\nครบ ${DAILY_PUSHES} คนของวันนี้แล้ว คนต่อไปดูในสรุปพรุ่งนี้เช้า`;
    await fetch(target.server,{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(5000),
@@ -66,11 +69,14 @@ export async function alertNewVisits(events:readonly UsageEvent[],origin:string)
 
 
 /** The morning summary's text (pure, for tests). */
-export function summaryText(day:string,s:{visitors:number;sessions:number;views:number;top:{section:string;views:number}[];newMembers:number;members:number},origin:string){
+export function summaryText(day:string,s:{visitors:number;sessions:number;views:number;top:{section:string;views:number}[];newMembers:number;members:number},origin:string,quota?:{commands:number|null;bytes:number|null}|null){
  const top=s.top.slice(0,3).map(x=>`${SECTION_TH[x.section]??x.section} ${x.views}`).join(' · ');
  const d=new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',timeZone:'Asia/Bangkok'}).format(new Date(`${day}T12:00:00+07:00`));
+ // Public launch (23 Nov 2026): a line when the free database is getting full, so it never surprises the owner.
+ const q=quota?quotaShare(quota):null;
+ const warn=q&&((q.commands??0)>=QUOTA_WARN||(q.bytes??0)>=QUOTA_WARN)?`เตือน: ฐานข้อมูลฟรี (Upstash) ใช้คำสั่งเดือนนี้ไป ${q.commands??'—'}% · พื้นที่ ${q.bytes??'—'}%`:null;
  return {title:`สรุป Project GM ${d}: ${s.visitors} คน`,
-  message:[`ผู้เข้าชม ${s.visitors} คน · ${s.sessions} ครั้ง · เปิด ${s.views} หน้า`,top?`หน้ายอดนิยม: ${top}`:null,`สมาชิกใหม่ ${s.newMembers} คน (รวม ${s.members})`].filter(Boolean).join('\n'),
+  message:[`ผู้เข้าชม ${s.visitors} คน · ${s.sessions} ครั้ง · เปิด ${s.views} หน้า`,top?`หน้ายอดนิยม: ${top}`:null,`สมาชิกใหม่ ${s.newMembers} คน (รวม ${s.members})`,warn].filter(Boolean).join('\n'),
   click:`${origin}/admin/usage?days=1`};
 }
 

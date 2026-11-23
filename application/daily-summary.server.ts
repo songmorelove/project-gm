@@ -3,8 +3,9 @@
  * cron (vercel.json → /api/cron/daily-summary); does its work at most once per Bangkok day however often it is called,
  * so the open route cannot be used to send pushes.
  */
-import {bangkokDay,summarizeUsage} from './usage';
-import {loadUsage} from './usage-store.server';
+import {bangkokDay,type DaySummary} from './usage';
+import {storeMeter} from './usage-store.server';
+import {finalizeDay,sweepOldRaw} from './usage-summary.server';
 import {listMembers,deleteMember} from './membership-store.server';
 import {memberSpace} from './membership';
 import {alertTopic,redis,summaryText} from './visit-alert.server';
@@ -14,7 +15,11 @@ const DAY_MS=86_400_000;
 export const INACTIVE_MS=730*DAY_MS;
 export const inactive=(m:{lastSeen:number;createdAt:number},now:number)=>now-Math.max(m.lastSeen,m.createdAt)>INACTIVE_MS;
 
-/** Yesterday's visitors, pages and new members in one push, and accounts unused for 24 months deleted. */
+/**
+ * Yesterday's numbers kept (Back office › Usage reads them after its raw events are gone), raw events older than 30
+ * days deleted, accounts unused for 24 months deleted, and yesterday in one push with a warning when the free database
+ * is getting full.
+ */
 export async function dailySummary(origin:string,now=Date.now()):Promise<{sent:boolean;day:string;deleted:number}>{
  const day=bangkokDay(now-DAY_MS);
  // One per host environment, so a call on the dev link never uses up the live site's summary.
@@ -27,12 +32,14 @@ export async function dailySummary(origin:string,now=Date.now()):Promise<{sent:b
   const kept=all.filter(m=>!inactive(m,now));
   members=kept.length;newMembers=kept.filter(m=>bangkokDay(m.createdAt)===day).length;
  }catch{/* no member store: counts stay 0 */}
+ let sum:DaySummary|null=null;
+ try{sum=await finalizeDay(day)}catch{/* the Usage page makes it later */}
+ try{await sweepOldRaw(now)}catch{/* tomorrow */}
  const target=alertTopic();
- if(!target)return {sent:false,day,deleted};
+ if(!target||!sum)return {sent:false,day,deleted};
+ const meter=await storeMeter(now).catch(()=>null);
  try{
-  const {events,labels}=await loadUsage([day]);
-  const sum=summarizeUsage(events,labels,[day]);
-  const text=summaryText(day,{visitors:sum.visitors.length,sessions:sum.sessions,views:sum.views,top:[...sum.pages].sort((a,b)=>b.views-a.views),newMembers,members},origin);
+  const text=summaryText(day,{visitors:sum.visitors,sessions:sum.sessions,views:sum.views,top:sum.pages.map(p=>({section:p.section,views:p.views})),newMembers,members},origin,meter);
   await fetch(target.server,{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(5000),
    body:JSON.stringify({topic:target.topic,title:text.title,message:text.message,click:text.click,tags:['bar_chart'],priority:3})});
   return {sent:true,day,deleted};

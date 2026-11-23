@@ -7,12 +7,25 @@
  * Local trial only (5 Nov 2026): when no store is connected and the code is not running on Vercel, commands go to a
  * small in-memory stand-in instead (lost on restart), so usage and personal links can be tried on a laptop. On
  * Vercel without a store nothing changes: nothing is recorded and the back office says how to connect it.
+ *
+ * Public launch (owner, 23 Nov 2026: "ดำเนินการได้เลย"): the store is Upstash's free plan (250 MB, 500,000 commands a
+ * month) and also keeps members, their saved teams and feedback, so usage must never fill it. Raw events are kept 30
+ * days (privacy policy), one LPUSH per batch (the expiry is set once, when a day's list is created; trimming only past
+ * the cap); application/usage-summary.server.ts keeps each day's numbers after that. Every command this site sends
+ * is counted (storeMeter) so the back office can show how much of the month's allowance is used.
  */
 import {bangkokDay,type UsageEvent} from './usage';
 
-const KEEP_SECONDS=180*86400,MAX_PER_DAY=20000;
-const dayKey=(d:string)=>`gm:usage:ev:${d}`;
+/** Raw events: 30 days (privacy policy), kept one day longer from the day's first event so its last ones get 30 days. */
+export const RAW_DAYS=30;
+const RAW_SECONDS=(RAW_DAYS+1)*86400;
+/** At most this many events a day (about 4–5 MB; 30 days of it leave room for members and feedback in 250 MB). */
+export const MAX_PER_DAY=30000;
+export const dayKey=(d:string)=>`gm:usage:ev:${d}`;
+/** Events dropped on a day past MAX_PER_DAY (the day's numbers say they are incomplete). */
+export const droppedKey=(d:string)=>`gm:usage:dropped:${d}`;
 const LABELS='gm:usage:labels';
+
 
 export function usageStore(env:Record<string,string|undefined>=process.env){
  const url=env.KV_REST_API_URL??env.UPSTASH_REDIS_REST_URL,token=env.KV_REST_API_TOKEN??env.UPSTASH_REDIS_REST_TOKEN;
@@ -24,8 +37,8 @@ export function memoryStoreAllowed(env:Record<string,string|undefined>=process.e
 /** Something can be stored: a connected store, or the local in-memory stand-in. */
 export function usageReady(env:Record<string,string|undefined>=process.env){return Boolean(usageStore(env))||memoryStoreAllowed(env)}
 
-type Memory={hashes:Map<string,Map<string,string>>;lists:Map<string,string[]>;values:Map<string,{v:string;until:number}>};
-const memory=():Memory=>{const g=globalThis as {__gmMemoryStore?:Memory};return g.__gmMemoryStore??={hashes:new Map(),lists:new Map(),values:new Map()}};
+type Memory={hashes:Map<string,Map<string,string>>;lists:Map<string,string[]>;values:Map<string,{v:string;until:number}>;sets:Map<string,Set<string>>};
+const memory=():Memory=>{const g=globalThis as {__gmMemoryStore?:Memory};const m=g.__gmMemoryStore??={hashes:new Map(),lists:new Map(),values:new Map(),sets:new Map()};m.sets??=new Map();return m};
 /** The few Redis commands this site uses, with Redis's replies (local trial only). */
 export function memoryCommand(c:(string|number)[],now=Date.now()):unknown{
  const m=memory(),[cmd,key,...a]=[String(c[0]).toUpperCase(),String(c[1]),...c.slice(2).map(String)];
@@ -41,38 +54,95 @@ export function memoryCommand(c:(string|number)[],now=Date.now()):unknown{
   case 'GET':return value()?.v??null;
   case 'SET':{const nx=a.some(x=>x.toUpperCase()==='NX'),ex=a.findIndex(x=>x.toUpperCase()==='EX');
    if(nx&&value())return null;m.values.set(key,{v:a[0],until:ex>=0?now+Number(a[ex+1])*1000:0});return 'OK'}
-  case 'INCR':{const x=value(),n=(Number(x?.v)||0)+1;m.values.set(key,{v:String(n),until:x?.until??0});return n}
+  case 'INCR':case 'INCRBY':{const x=value(),n=(Number(x?.v)||0)+(cmd==='INCR'?1:Number(a[0]));m.values.set(key,{v:String(n),until:x?.until??0});return n}
+  case 'LLEN':return m.lists.get(key)?.length??0;
+  case 'LREM':{const l=m.lists.get(key)??[];let left=Number(a[0])||l.length,n=0;m.lists.set(key,l.filter(x=>{if(left>0&&x===a[1]){left--;n++;return false}return true}));return n}
+  // HyperLogLog: exact sets on a laptop (Upstash estimates; within about 1%).
+  case 'PFADD':{let st=m.sets.get(key);const made=!st;st??=new Set();m.sets.set(key,st);const before=st.size;for(const x of a)st.add(x);return made||st.size>before?1:0}
+  case 'PFCOUNT':{const all=new Set<string>();for(const k of [key,...a])for(const x of m.sets.get(k)??[])all.add(x);return all.size}
+  case 'DBSIZE':return m.hashes.size+m.lists.size+m.values.size+m.sets.size;
+  case 'INFO':return '';
   case 'LPUSH':{const l=m.lists.get(key)??[];l.unshift(...a.reverse());m.lists.set(key,l);return l.length}
   case 'LTRIM':{const l=m.lists.get(key)??[];m.lists.set(key,l.slice(Number(a[0]),Number(a[1])+1));return 'OK'}
   case 'LRANGE':{const l=m.lists.get(key)??[];return Number(a[1])<0?l.slice(Number(a[0])):l.slice(Number(a[0]),Number(a[1])+1)}
   case 'EXPIRE':{const x=value();if(x)x.until=now+Number(a[0])*1000;return 1}
-  case 'DEL':{let n=0;for(const k of [key,...a]){if(m.values.delete(k))n++;if(m.hashes.delete(k))n++;if(m.lists.delete(k))n++}return n}
+  case 'DEL':{let n=0;for(const k of [key,...a]){if(m.values.delete(k))n++;if(m.hashes.delete(k))n++;if(m.lists.delete(k))n++;if(m.sets.delete(k))n++}return n}
   default:throw new Error(`USAGE_STORE: ${cmd} is not in the local stand-in`);
  }
 }
 
-/** Run commands on the connected store, or on the local in-memory stand-in (never on Vercel). */
-export async function storePipeline(commands:(string|number)[][],env:Record<string,string|undefined>=process.env):Promise<unknown[]>{
- if(usageStore(env))return pipeline(commands,env);
- if(memoryStoreAllowed(env))return commands.map(c=>memoryCommand(c));
- throw new Error('USAGE_STORE_NOT_CONNECTED');
+/** This month's command count (Bangkok calendar month), kept 400 days. */
+export const meterKey=(ms:number)=>`gm:meter:${bangkokDay(ms).slice(0,7)}`;
+const METER_FLUSH=40;
+let unmetered=0;
+/**
+ * Commands sent by this server instance and not yet added to the month's count. They ride along with the next pipeline
+ * once there are METER_FLUSH of them (3 commands more for every 40 or so); an instance that stops loses fewer than 40.
+ */
+function metered(commands:(string|number)[][],now:number):(string|number)[][]{
+ unmetered+=commands.length;
+ if(unmetered<METER_FLUSH)return commands;
+ const k=meterKey(now),n=unmetered+3;unmetered=0;
+ return [...commands,['HINCRBY',k,'cmds',n],['HSETNX',k,'since',String(now)],['EXPIRE',k,400*86400]];
 }
 
-async function pipeline(commands:(string|number)[][],env?:Record<string,string|undefined>):Promise<unknown[]>{
+/** Run commands on the connected store, or on the local in-memory stand-in (never on Vercel). */
+export async function storePipeline(commands:(string|number)[][],env:Record<string,string|undefined>=process.env):Promise<unknown[]>{
+ if(!usageStore(env)&&!memoryStoreAllowed(env))throw new Error('USAGE_STORE_NOT_CONNECTED');
+ const sent=metered(commands,Date.now());
+ const out=usageStore(env)?await pipeline(sent,env,commands.length):sent.map(c=>memoryCommand(c));
+ return out.slice(0,commands.length);
+}
+
+/** The month so far (this site's own count) and the store's size, for the back office and the morning summary. */
+export type StoreMeter={month:string;commands:number|null;since:number|null;bytes:number|null;keys:number|null};
+export async function storeMeter(now=Date.now(),env:Record<string,string|undefined>=process.env):Promise<StoreMeter>{
+ const month=bangkokDay(now).slice(0,7);
+ const [flat,keys]=await storePipeline([['HGETALL',meterKey(now)],['DBSIZE']],env);
+ const h=new Map<string,string>();const list=Array.isArray(flat)?flat.map(String):[];for(let i=0;i+1<list.length;i+=2)h.set(list[i],list[i+1]);
+ // INFO memory reports used_memory on Upstash; a store that answers otherwise just shows no size.
+ let bytes:number|null=null;
+ try{const [info]=await storePipeline([['INFO','memory']],env);const m=/used_memory:(\d+)/.exec(String(info??''));bytes=m?Number(m[1]):null}catch{/* size unknown */}
+ return {month,commands:h.has('cmds')?Number(h.get('cmds'))+unmetered:null,since:h.has('since')?Number(h.get('since')):null,bytes,keys:typeof keys==='number'?keys:Number(keys)||null};
+}
+
+/** `check`: how many of the commands must succeed (the meter's own commands riding along may fail quietly). */
+async function pipeline(commands:(string|number)[][],env?:Record<string,string|undefined>,check=commands.length):Promise<unknown[]>{
  const store=usageStore(env);if(!store)throw new Error('USAGE_STORE_NOT_CONNECTED');
  const res=await fetch(`${store.url}/pipeline`,{method:'POST',headers:{authorization:`Bearer ${store.token}`,'content-type':'application/json'},body:JSON.stringify(commands),cache:'no-store',signal:AbortSignal.timeout(8000)});
  if(!res.ok)throw new Error(`USAGE_STORE_${res.status}`);
  const out=await res.json() as {result?:unknown;error?:string}[];
- const failed=out.find(x=>x.error);if(failed)throw new Error(`USAGE_STORE: ${failed.error}`);
+ const failed=out.slice(0,check).find(x=>x.error);if(failed)throw new Error(`USAGE_STORE: ${failed.error}`);
  return out.map(x=>x.result);
 }
 
+/** One LPUSH per day in the batch; the expiry only when that made a new list; a trim only past the day's cap. */
 export async function saveUsageEvents(events:readonly UsageEvent[]){
  const byDay=new Map<string,string[]>();
  for(const e of events){const d=bangkokDay(e.at??e.t);const l=byDay.get(d)??[];l.push(JSON.stringify(e));byDay.set(d,l)}
- const cmds:(string|number)[][]=[];
- for(const [d,list] of byDay){const k=dayKey(d);cmds.push(['LPUSH',k,...list],['LTRIM',k,0,MAX_PER_DAY-1],['EXPIRE',k,KEEP_SECONDS])}
- if(cmds.length)await storePipeline(cmds);
+ const days=[...byDay];if(!days.length)return;
+ const lengths=await storePipeline(days.map(([d,list])=>['LPUSH',dayKey(d),...list]));
+ const more:(string|number)[][]=[];
+ days.forEach(([d,list],i)=>{const n=Number(lengths[i])||0;
+  if(n===list.length)more.push(['EXPIRE',dayKey(d),RAW_SECONDS]);
+  if(n>MAX_PER_DAY)more.push(['LTRIM',dayKey(d),0,MAX_PER_DAY-1],['INCRBY',droppedKey(d),n-MAX_PER_DAY],['EXPIRE',droppedKey(d),RAW_SECONDS])});
+ if(more.length)await storePipeline(more);
+}
+
+/** The newest events of one day (all of them by default), newest first. */
+export async function loadDay(day:string,limit=0):Promise<{events:UsageEvent[];dropped:number}>{
+ const [list,dropped]=await storePipeline([['LRANGE',dayKey(day),0,limit>0?limit-1:-1],['GET',droppedKey(day)]]);
+ const events:UsageEvent[]=[];
+ for(const s of (list as string[]|null)??[]){try{events.push(JSON.parse(s))}catch{/* skip a damaged line */}}
+ return {events,dropped:Number(dropped)||0};
+}
+
+/** The owner's names for visitors (Back office › Usage, personal links). */
+export async function loadLabels():Promise<Record<string,string>>{
+ const [flat]=await storePipeline([['HGETALL',LABELS]]);
+ const list=Array.isArray(flat)?flat.map(String):[],labels:Record<string,string>={};
+ for(let i=0;i+1<list.length;i+=2)labels[list[i]]=list[i+1];
+ return labels;
 }
 
 /** The events of the given days (newest day first) and the owner's labels for visitors. */

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminToken, safeAdminNext } from "@/application/admin-gate";
 import { sameText } from "@/application/demo-gate";
+import { adminLocked, clearWrongPasswords, clientAddress, noteWrongPassword } from "@/application/admin-limit.server";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +20,18 @@ export async function POST(request: NextRequest) {
   const password = process.env.ADMIN_PASSWORD;
   const back = new URL(ADMIN_ACCESS_PATH, request.url);
   back.searchParams.set("next", next);
+  // Public launch (23 Nov 2026): 5 wrong tries from one connection, then 15 minutes' wait (application/admin-limit.server.ts).
+  const address = clientAddress(request.headers);
+  if (password && await adminLocked(address, password)) {
+    back.searchParams.set("error", "wait");
+    return NextResponse.redirect(back, 303);
+  }
   if (!password || !given || !sameText(await adminToken(given), await adminToken(password))) {
+    if (password && given) await noteWrongPassword(address, password);
     back.searchParams.set("error", password ? "1" : "unset");
     return NextResponse.redirect(back, 303);
   }
+  await clearWrongPasswords(address, password);
   const response = NextResponse.redirect(new URL(next, request.url), 303);
   response.cookies.set(ADMIN_COOKIE, await adminToken(password), {
     httpOnly: true, secure: request.nextUrl.protocol === "https:", sameSite: "strict", path: "/", maxAge: 60 * 60 * 12,

@@ -125,10 +125,12 @@ test('robots.txt: AI crawlers always blocked, link-preview bots always let in, e
  assert.match(map,/<loc>https:\/\/projectgmdata\.com\/champ7<\/loc>/);assert.doesNotMatch(map,/admin|api/);
  assert.equal(indexing.siteOrigin({VERCEL_ENV:'production',VERCEL_PROJECT_PRODUCTION_URL:'projectgmdata.com'},'https://project-gm-eight.vercel.app'),'https://projectgmdata.com');
 });
+// Wrong tries counted per connection (23 Nov 2026); here a stand-in that never locks.
+const limit={clientAddress:()=>'test',adminLocked:async()=>false,noteWrongPassword:async()=>{},clearWrongPasswords:async()=>{}};
 test('the back-office sign-in answers a post that is not a form like a wrong password, not with an error (QC 22 Nov 2026)',async()=>{
  const adminGate={};new Function('require','exports',t('application/admin-gate.ts'))(n=>n.endsWith('demo-gate')?gate:{},adminGate);
  class R{constructor(){this.cookies={set(){}};}static redirect(url,status){const r=new R();r.status=status;r.location=String(url);return r;}}
- const route={};new Function('require','exports','process',t('app/api/admin-access/route.ts'))(n=>n==='next/server'?{NextResponse:R}:n.endsWith('admin-gate')?adminGate:n.endsWith('demo-gate')?gate:(()=>{throw Error(n)})(),route,{env:{ADMIN_PASSWORD:'adm1n'}});
+ const route={};new Function('require','exports','process',t('app/api/admin-access/route.ts'))(n=>n==='next/server'?{NextResponse:R}:n.endsWith('admin-gate')?adminGate:n.endsWith('demo-gate')?gate:n.endsWith('admin-limit.server')?limit:(()=>{throw Error(n)})(),route,{env:{ADMIN_PASSWORD:'adm1n'}});
  const r=await route.POST({url:'https://demo.test/api/admin-access',formData:async()=>{throw new TypeError('not a form')}});
  assert.equal(r.status,303);const u=new URL(r.location);assert.equal(u.pathname,'/admin-access');assert.equal(u.searchParams.get('error'),'1');
 });

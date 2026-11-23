@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { addPass, endPass, isMemberId, planOf, randomToken, resetTrial } from "@/application/membership";
-import { getMember, memberStoreKind, saveMember, savePayment } from "@/application/membership-store.server";
+import { deleteMember, getMember, memberStoreKind, saveMember, savePayment } from "@/application/membership-store.server";
 import { membersReport } from "@/application/member-report.server";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +12,7 @@ export async function GET() {
   try { return json({ ok: true, report: await membersReport() }); } catch { return json({ ok: false, error: "store" }, 503); }
 }
 
-/** { id, action: "grant", plan } | { id, action: "end" } | { id, action: "reset-trial" } */
+/** { id, action: "grant", plan } | { id, action: "end" } | { id, action: "reset-trial" } | { id, action: "delete" } */
 export async function POST(request: Request) {
   if (!memberStoreKind()) return json({ ok: false, error: "store" }, 503);
   const body = (await request.json().catch(() => null)) as { id?: unknown; action?: unknown; plan?: unknown } | null;
@@ -28,6 +28,8 @@ export async function POST(request: Request) {
       await savePayment(next, payment);
     } else if (body.action === "end") await saveMember(endPass(member));
     else if (body.action === "reset-trial") await saveMember(resetTrial(member));
+    // The account and what it keeps, gone (someone asked by email, or an account that misuses the site; 23 Nov 2026).
+    else if (body.action === "delete") await deleteMember(member.id);
     else return json({ ok: false }, 400);
     return json({ ok: true, report: await membersReport(now) });
   } catch { return json({ ok: false, error: "store" }, 503); }
