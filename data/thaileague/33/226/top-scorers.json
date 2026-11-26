@@ -18,31 +18,22 @@
   "goal_for": 9
  },
  {
-  "person_id": 8510,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-193705-b6e4e580-2138-4caf-98b6-45829ae9364e.png",
-  "first_name": "ชิดชนก",
-  "last_name": "ไชยแสนสุรินธร",
-  "first_name_en": "CHITCHANOK",
-  "last_name_en": "XAYSENSOURINTHONE",
-  "goal_for": 6
- },
- {
-  "person_id": 22072,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-170521-f5a470c2-c4fe-4520-984a-dc091c5ac52e",
-  "first_name": "CAIO DA",
-  "last_name": "CONCEICAO SILVA",
-  "first_name_en": "CAIO DA",
-  "last_name_en": "CONCEICAO SILVA",
-  "goal_for": 6
- },
- {
   "person_id": 94724,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
   "first_name": "SAMUEL",
   "last_name": "GOMES DA MATA",
   "first_name_en": "SAMUEL",
   "last_name_en": "GOMES DA MATA",
-  "goal_for": 6
+  "goal_for": 7
+ },
+ {
+  "person_id": 8510,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-193705-b6e4e580-2138-4caf-98b6-45829ae9364e.png",
+  "first_name": "ชิดชนก",
+  "last_name": "ไชยแสนสุรินธร",
+  "first_name_en": "CHITCHANOK",
+  "last_name_en": "XAYSENSOURINTHONE",
+  "goal_for": 7
  },
  {
   "person_id": 1228,
@@ -54,13 +45,13 @@
   "goal_for": 6
  },
  {
-  "person_id": 94735,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115514-9482d998-82da-41bf-a94b-c6500fdfcdf9.png",
-  "first_name": "LUCAS",
-  "last_name": "DE LIMA MAXIMO",
-  "first_name_en": "LUCAS",
-  "last_name_en": "DE LIMA MAXIMO",
-  "goal_for": 5
+  "person_id": 22072,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-170521-f5a470c2-c4fe-4520-984a-dc091c5ac52e",
+  "first_name": "CAIO DA",
+  "last_name": "CONCEICAO SILVA",
+  "first_name_en": "CAIO DA",
+  "last_name_en": "CONCEICAO SILVA",
+  "goal_for": 6
  },
  {
   "person_id": 64041,
@@ -87,6 +78,15 @@
   "last_name": "RAKOTONOMENJANAHARY",
   "first_name_en": "JOHN BAGGIO MARTIAL",
   "last_name_en": "RAKOTONOMENJANAHARY",
+  "goal_for": 5
+ },
+ {
+  "person_id": 94735,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115514-9482d998-82da-41bf-a94b-c6500fdfcdf9.png",
+  "first_name": "LUCAS",
+  "last_name": "DE LIMA MAXIMO",
+  "first_name_en": "LUCAS",
+  "last_name_en": "DE LIMA MAXIMO",
   "goal_for": 5
  }
 ]

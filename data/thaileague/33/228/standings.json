@@ -8256,6 +8256,17 @@
   "tournament_team_hide_score": false,
   "last_match_result": [
    {
+    "date": "2026-11-25",
+    "time": "18:30",
+    "result": "D",
+    "home_team": "บางกอก เอฟซี",
+    "home_team_en": "BANGKOK FC",
+    "home_team_id": 7196,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-d40fe87d-63fe-44bd-8ddf-e7046d98291d.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 1
+   },
+   {
     "date": "2026-11-21",
     "time": "15:30",
     "result": "W",
@@ -8356,17 +8367,17 @@
    }
   ],
   "next_match": {
-   "id": 38479,
-   "home_team": 7196,
-   "home_team_name": "บางกอก เอฟซี",
-   "home_team_name_en": "BANGKOK FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-d40fe87d-63fe-44bd-8ddf-e7046d98291d.jpg",
+   "id": 38530,
+   "home_team": 7200,
+   "home_team_name": "อัสสัมชัญ ยูไนเต็ด",
+   "home_team_name_en": "ASSUMPTION UNITED",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-9ce1e204-3830-47a6-bdb1-8acb7f487765.jpg",
    "away_team": 7197,
    "away_team_name": "สมุทรสาคร ซิตี้",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-4f7a0b0d-66f2-4a2d-8687-a1e9e46fcfc1.jpg",
    "away_team_name_en": "SAMUTSAKHON CITY",
-   "start_date": "2026-11-25",
-   "start_time": "18:30:00"
+   "start_date": "2026-11-29",
+   "start_time": "15:30:00"
   },
   "detail": {
    "id": 7279,
@@ -8384,14 +8395,14 @@
   "win": 7,
   "draw": 2,
   "lose": 1,
-  "goal_for": 22,
-  "goal_against": 12,
+  "goal_for": 23,
+  "goal_against": 13,
   "goal_difference": 10,
   "point": 23,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 18,
+  "yellow_card": 21,
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
@@ -8402,7 +8413,7 @@
    "PHETCHABURI PBRU FC": "3-2"
   },
   "away_matches_results": {
-   "BANGKOK FC": "0-0",
+   "BANGKOK FC": "1-1",
    "Suphanburi FC": "2-2",
    "THAPLUANG UNITED": "2-0",
    "ROYAL THAI ARMY FC": "2-3",
@@ -8422,6 +8433,17 @@
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-d40fe87d-63fe-44bd-8ddf-e7046d98291d.jpg",
   "tournament_team_hide_score": false,
   "last_match_result": [
+   {
+    "date": "2026-11-25",
+    "time": "18:30",
+    "result": "D",
+    "away_team": "สมุทรสาคร ซิตี้",
+    "away_team_en": "SAMUTSAKHON CITY",
+    "away_team_id": 7197,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-4f7a0b0d-66f2-4a2d-8687-a1e9e46fcfc1.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 1
+   },
    {
     "date": "2026-11-21",
     "time": "18:00",
@@ -8523,16 +8545,16 @@
    }
   ],
   "next_match": {
-   "id": 38479,
+   "id": 38529,
    "home_team": 7196,
    "home_team_name": "บางกอก เอฟซี",
    "home_team_name_en": "BANGKOK FC",
    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-d40fe87d-63fe-44bd-8ddf-e7046d98291d.jpg",
-   "away_team": 7197,
-   "away_team_name": "สมุทรสาคร ซิตี้",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-4f7a0b0d-66f2-4a2d-8687-a1e9e46fcfc1.jpg",
-   "away_team_name_en": "SAMUTSAKHON CITY",
-   "start_date": "2026-11-25",
+   "away_team": 7205,
+   "away_team_name": "วีอาร์เอ็น เมืองนนท์ เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-105136-b2bf57ab-abbb-466f-8208-1cb2f48dfa4f.jpg",
+   "away_team_name_en": "VRN MUANGNONT  FC",
+   "start_date": "2026-11-29",
    "start_time": "18:30:00"
   },
   "detail": {
@@ -8551,19 +8573,19 @@
   "win": 5,
   "draw": 4,
   "lose": 1,
-  "goal_for": 16,
-  "goal_against": 10,
+  "goal_for": 17,
+  "goal_against": 11,
   "goal_difference": 6,
   "point": 19,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 23,
+  "yellow_card": 25,
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
    "RAJPRACHA": "3-0",
-   "SAMUTSAKHON CITY": "0-0",
+   "SAMUTSAKHON CITY": "1-1",
    "THAPLUANG UNITED": "0-0",
    "ASSUMPTION UNITED": "2-2",
    "SAMUTSONGKHRAM CITY": "2-1"
