@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-26T00:42:17.596Z",
+ "generatedAt": "2026-11-26T12:19:21.912Z",
  "source": "Official team records (logo) from the Thai League competition API",
  "usage": "Shown next to club names in Project GM. Redistribution rights not verified; do not publish outside the demo without permission.",
  "clubs": [
@@ -205,10 +205,10 @@
    "name": "CHIANGRAI  TSC  FC",
    "nameTh": "เชียงราย ทีเอสซี เอฟซี",
    "clubId": 521,
-   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-103831-e0ac29d7-4bfc-4dd0-9bfa-775b3f073f6d.jpg",
-   "src": "/assets/clubs/tl/club-521.jpg",
-   "retrievedAt": "2026-10-16T18:42:22.082Z",
-   "sha256": "1532c7bc639cd35e480082dece1ac0208a3e6cead0d51dba5743006150d2e273"
+   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261126-142347-8540767f-b820-4f1f-b7b6-48718d1a5ff3.png",
+   "src": "/assets/clubs/tl/club-521.png",
+   "retrievedAt": "2026-11-26T12:19:21.756Z",
+   "sha256": "1d2234aba83938587213953dc1816188a85235dd989f9628d73911b97b4ad0d9"
   },
   {
    "name": "Chonburi FC",
@@ -304,10 +304,10 @@
    "name": "FUTERA UNITED",
    "nameTh": "ฟูเทร่า ยูไนเต็ด",
    "clubId": 885,
-   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104449-efbf00eb-c065-4103-8cc5-7dd7663e96af.jpg",
-   "src": "/assets/clubs/tl/club-885.jpg",
-   "retrievedAt": "2026-10-16T18:42:17.505Z",
-   "sha256": "28e47cb36999f9d2d88378987316424946bfa88e8e6e3f0d8d39cfb23c239514"
+   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261126-142617-1371573a-c08f-4538-9844-0fa454900b84.png",
+   "src": "/assets/clubs/tl/club-885.png",
+   "retrievedAt": "2026-11-26T12:19:20.905Z",
+   "sha256": "ab2714f5ca33872de7c9482addd425063de5c07e0afcffccd424fef486f89e75"
   },
   {
    "name": "HUAHIN CITY",

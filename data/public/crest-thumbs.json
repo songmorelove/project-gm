@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-26T00:42:17.714Z",
+ "generatedAt": "2026-11-26T12:19:22.040Z",
  "size": 256,
  "note": "256 px WebP copies of the club crests for the pages; originals unchanged.",
  "thumbs": {
@@ -483,9 +483,9 @@
    "thumb": "/assets/clubs/tl/sm/tl-club-51-jpg.webp",
    "sha256": "7824097e59b7b7b27922180933ffcb83bf472e3fcdf3101ede741796609a1e24"
   },
-  "/assets/clubs/tl/club-521.jpg": {
-   "thumb": "/assets/clubs/tl/sm/tl-club-521-jpg.webp",
-   "sha256": "1532c7bc639cd35e480082dece1ac0208a3e6cead0d51dba5743006150d2e273"
+  "/assets/clubs/tl/club-521.png": {
+   "thumb": "/assets/clubs/tl/sm/tl-club-521-png.webp",
+   "sha256": "1d2234aba83938587213953dc1816188a85235dd989f9628d73911b97b4ad0d9"
   },
   "/assets/clubs/tl/club-53.jpg": {
    "thumb": "/assets/clubs/tl/sm/tl-club-53-jpg.webp",
@@ -599,9 +599,9 @@
    "thumb": "/assets/clubs/tl/sm/tl-club-88-jpg.webp",
    "sha256": "9497da6c6fbaadd655274cf262b867a47560af8024fe5dee3dad114039b6943f"
   },
-  "/assets/clubs/tl/club-885.jpg": {
-   "thumb": "/assets/clubs/tl/sm/tl-club-885-jpg.webp",
-   "sha256": "28e47cb36999f9d2d88378987316424946bfa88e8e6e3f0d8d39cfb23c239514"
+  "/assets/clubs/tl/club-885.png": {
+   "thumb": "/assets/clubs/tl/sm/tl-club-885-png.webp",
+   "sha256": "ab2714f5ca33872de7c9482addd425063de5c07e0afcffccd424fef486f89e75"
   },
   "/assets/clubs/tl/club-889.jpg": {
    "thumb": "/assets/clubs/tl/sm/tl-club-889-jpg.webp",
