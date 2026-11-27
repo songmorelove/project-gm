@@ -18,6 +18,15 @@
   "goal_for": 7
  },
  {
+  "person_id": 40186,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260907-100729-f1479058-08e3-4ec9-8ac6-a51b43970f10.png",
+  "first_name": "กนกพล ",
+  "last_name": " เชิดโกทา",
+  "first_name_en": "Kanokpon",
+  "last_name_en": "Cherkota",
+  "goal_for": 6
+ },
+ {
   "person_id": 94699,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260825-165443-1723cac0-4e91-4365-812a-b5e90fc65f8f.png",
   "first_name": "ALEXANDRU",
@@ -36,13 +45,13 @@
   "goal_for": 6
  },
  {
-  "person_id": 40186,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260907-100729-f1479058-08e3-4ec9-8ac6-a51b43970f10.png",
-  "first_name": "กนกพล ",
-  "last_name": " เชิดโกทา",
-  "first_name_en": "Kanokpon",
-  "last_name_en": "Cherkota",
-  "goal_for": 6
+  "person_id": 73188,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250917-104352-e23251ce-ca4b-4d74-a87f-41db17cb68d6.png",
+  "first_name": "พลพิทักษ์",
+  "last_name": "รุ่งเรือง",
+  "first_name_en": "PHONPHITHAK",
+  "last_name_en": "RUNGRUEANG",
+  "goal_for": 5
  },
  {
   "person_id": 61549,
@@ -54,12 +63,12 @@
   "goal_for": 5
  },
  {
-  "person_id": 73188,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250917-104352-e23251ce-ca4b-4d74-a87f-41db17cb68d6.png",
-  "first_name": "พลพิทักษ์",
-  "last_name": "รุ่งเรือง",
-  "first_name_en": "PHONPHITHAK",
-  "last_name_en": "RUNGRUEANG",
+  "person_id": 71065,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260909-082533-ccc0d976-9967-46ec-987e-cb312dcf6c8e.png",
+  "first_name": "วิทวัส",
+  "last_name": "ประสม",
+  "first_name_en": "WITTHAWAT",
+  "last_name_en": "PRASOM",
   "goal_for": 5
  },
  {
@@ -78,15 +87,6 @@
   "last_name": "จักขุจันทร์",
   "first_name_en": "Chakhrit",
   "last_name_en": "Jakkhujan",
-  "goal_for": 4
- },
- {
-  "person_id": 50904,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260825-121520-78cf1f16-9f72-4158-8eb2-b103b05c21c9.png",
-  "first_name": "ชิษณุพงศ์",
-  "last_name": "พิมพ์สังข์",
-  "first_name_en": "CHITSANUPHONG",
-  "last_name_en": "PHIMPSANG",
   "goal_for": 4
  }
 ]
