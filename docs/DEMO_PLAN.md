@@ -935,4 +935,6 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Google sign-in is not on for the host the first step is left out; a signed-in visitor whose account already has a
   club skips the club. The first-visit box on Home ("เชียร์ทีมไหนอยู่?", 18 Nov) is gone; the account page no longer
   lists what signing in adds. A first draft opened on an introduction to the site; the owner had it taken out.
+  QC on the dev link found the sign-in step waiting forever where membership is off (no status is ever read there):
+  fixed — it moves on to the club at once; the dev link keeps the step (Google button off, a note) to try the design.
   Tests: `tests/welcome-flow.test.mjs` (the redirect run in a sandbox, the flow, Thai text).

@@ -29,6 +29,7 @@
 .wf-guest{border:1px solid #ffffff59;background:transparent;color:#fff}
 .wf-guest:hover{background:#ffffff14}
 .wf-google:focus-visible,.wf-guest:focus-visible{outline:2px solid var(--wf-gold);outline-offset:3px}
+.wf-start-note{margin-top:14px!important;padding:8px 12px;border-radius:10px;background:#ffc93c1a;color:#ffd98a;font-size:13.5px}
 .wf-start-small{margin-top:18px!important;max-width:36ch;font-size:13px;line-height:1.6;color:var(--wf-muted)}
 .wf-start-small a{color:#fff!important}
 

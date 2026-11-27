@@ -18,6 +18,7 @@ import {ClubCrest} from './club-crest';
 import {LanguageToggle,LocaleProvider,useI18n} from './i18n';
 import {UsageTracker} from './usage-tracker';
 import {changeMemberData,useMemberData} from './member-account';
+import {membershipOnPage} from './membership';
 
 type Step='start'|'club';
 /** Kept in this browser once the visitor has been through (or out of) the welcome: the layout never sends them here again. */
@@ -34,14 +35,20 @@ function loadCrests(){
  fetch('/assets/crest-pack.json').then(r=>r.ok?r.json() as Promise<Record<string,string>>:null).then(p=>setCrestPack(p)).catch(()=>setCrestPack(null));
 }
 
-export function WelcomeFlow(){
- return <LocaleProvider><UsageTracker/><Flow/></LocaleProvider>;
+/** preview: the dev link, where the sign-in step is shown even before Google sign-in is switched on, to try the design. */
+export function WelcomeFlow({preview=false}:{preview?:boolean}){
+ return <LocaleProvider><UsageTracker/><Flow preview={preview}/></LocaleProvider>;
 }
 
-function Flow(){
+function Flow({preview}:{preview:boolean}){
  const [step,setStep]=useState<Step|null>(null);
  const {status,free,signedIn,data}=useMemberData();
  const canSignIn=!!status&&free&&!!status.signIn;
+ // Membership off for the host: no status is ever read, so the answer is known at once (no sign-in).
+ const [marked,setMarked]=useState<boolean|null>(null);
+ useEffect(()=>{setMarked(membershipOnPage())},[]);
+ const ready=marked===false||!!status;
+ const showStart=canSignIn||preview;
  useEffect(()=>{const on=()=>{setStep(readStep());window.scrollTo(0,0)};on();addEventListener('popstate',on);return()=>removeEventListener('popstate',on)},[]);
  const go=(next:Step,replace=false)=>{
   const u=new URL(location.href);if(next==='start')u.searchParams.delete('step');else u.searchParams.set('step',next);
@@ -54,9 +61,9 @@ function Flow(){
   location.assign(clubId?`/home?mainClub=${encodeURIComponent(clubId)}`:'/home');
  };
  if(!step)return <div className="wf"/>;
- if(step==='start')return <Start ready={!!status} canSignIn={canSignIn} signedIn={signedIn} onSkip={()=>go('club',true)} onGuest={()=>go('club')}/>;
+ if(step==='start')return <Start ready={ready} canSignIn={canSignIn} preview={preview} signedIn={signedIn} onSkip={()=>go('club',true)} onGuest={()=>go('club')}/>;
  return <ClubStep signedIn={signedIn} name={status?.name||status?.email||null} accountClub={signedIn?data?.club??null:null} accountLoaded={!signedIn||!!data}
-  withStart={canSignIn} onBack={canSignIn?()=>go('start'):null} onDone={finish}/>;
+  withStart={showStart} onBack={showStart?()=>go('start'):null} onDone={finish}/>;
 }
 
 function Brand(){
@@ -77,10 +84,10 @@ function Foot(){
 }
 
 // ---- 1. Sign in with Google, or carry on without ----
-function Start({ready,canSignIn,signedIn,onSkip,onGuest}:{ready:boolean;canSignIn:boolean;signedIn:boolean;onSkip:()=>void;onGuest:()=>void}){
+function Start({ready,canSignIn,preview,signedIn,onSkip,onGuest}:{ready:boolean;canSignIn:boolean;preview:boolean;signedIn:boolean;onSkip:()=>void;onGuest:()=>void}){
  const {t}=useI18n();
- // No Google sign-in on this host (or already signed in): straight on to the club.
- useEffect(()=>{if(ready&&(!canSignIn||signedIn))onSkip()},[ready,canSignIn,signedIn]);// eslint-disable-line react-hooks/exhaustive-deps
+ // No Google sign-in on this host (or already signed in): straight on to the club. The dev link keeps the page to try it.
+ useEffect(()=>{if(ready&&(signedIn||(!canSignIn&&!preview)))onSkip()},[ready,canSignIn,preview,signedIn]);// eslint-disable-line react-hooks/exhaustive-deps
  const google=ready&&canSignIn;
  return <div className="wf wf-start">
   <div className="wf-start-top"><LanguageToggle/></div>
@@ -92,6 +99,7 @@ function Start({ready,canSignIn,signedIn,onSkip,onGuest}:{ready:boolean;canSignI
     <a className={'wf-google'+(google?'':' is-off')} aria-disabled={!google} href={google?`/api/member/google?next=${encodeURIComponent('/welcome?step=club')}`:undefined}><GoogleMark/>{t('Sign in with Google')}</a>
     <button type="button" className="wf-guest" onClick={onGuest}>{t('Continue without signing in')}<ArrowRight size={17} aria-hidden/></button>
    </div>
+   {ready&&!canSignIn&&preview&&<p className="wf-start-note" role="note">{t('Google sign-in is not switched on for this link yet.')}</p>}
    <p className="wf-start-small">{t('We keep only your email and name from Google. No password.')} <a href="/privacy">{t('Privacy policy')}</a></p>
   </main>
   <Foot/>

@@ -38,6 +38,9 @@ test('the welcome: no introduction, Google or not with nothing compared, then th
  assert.match(flow,/location\.assign\(clubId\?`\/home\?mainClub=\$\{encodeURIComponent\(clubId\)\}`:'\/home'\)/);
  assert.doesNotMatch(flow,/Save up to|dream teams and open them|Follow schools/,'no list of what signing in adds');
  assert.match(read('app/welcome/page.tsx'),/export const dynamic = "force-dynamic"/,'the layout marks per visit whether sign-in is on');
+ assert.match(flow,/const ready=marked===false\|\|!!status;/,'membership off for the host: no status is ever read, the step moves on at once');
+ assert.match(flow,/signedIn\|\|\(!canSignIn&&!preview\)/,'no sign-in: the club next, except on the dev link');
+ assert.match(read('app/welcome/page.tsx'),/preview=\{process\.env\.VERCEL_ENV === "preview"\}/);
  assert.doesNotMatch(read('app/home-portal.tsx'),/WelcomeClub/);
  const account=read('app/member-account.tsx');
  assert.doesNotMatch(account,/className="acc-gets"/,'the account page lists no differences during the beta');

@@ -8,5 +8,5 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: (process.env.VERCEL_ENV === "preview" ? "[DEV] " : "") + "ยินดีต้อนรับ · Project GM" };
 
 export default function Welcome() {
-  return <WelcomeFlow />;
+  return <WelcomeFlow preview={process.env.VERCEL_ENV === "preview"} />;
 }
