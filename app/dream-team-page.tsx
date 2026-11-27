@@ -9,13 +9,15 @@
  * empty place opens by itself), make it yours (captain, your name, shirt colour), share a picture worth posting (post or
  * story, drawn on the server: app/dream-team/og/route.ts) or the link (whose preview is the team itself), and a friend
  * who opens the link sees the team with a way to build their own — without losing a team they built before.
+ * 28 Nov 2026 (owner: "หน้าทีมในฝันทีมชาติผมอยากให้ผู้ใช้เค้าจัดเต็มทีม 23 คนเลย"): Thailand mode picks a whole squad of 23,
+ * the eleven on the pitch and twelve substitutes on the bench under it.
  */
 import {useEffect,useMemo,useRef,useState,useSyncExternalStore} from 'react';
 import {Bookmark,Check,Copy,Download,ExternalLink,Link2,LogIn,Move,RotateCcw,Search,Share2,Shuffle,Sparkles,Star,Trash2,UserRound,Wand2,X} from 'lucide-react';
 import {dataVersion,onSeasonData,seasonData,seasonLoadState} from '@/application/football-store';
 import {isThai,searchRows,type SearchRow} from '@/application/player-search';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
-import {CREATOR_MAX,FORMATION_GROUPS,KITS,TEAM_NAME_MAX,decodeTeam,dropTarget,emptyTeam,encodeTeam,fillTeam,keeperKit,kitOf,moveSpot,place,placesOf,setCaptain,swapPlayers,teamFacts,withFormation,
+import {BENCH_SIZE,CREATOR_MAX,FORMATION_GROUPS,KITS,TEAM_NAME_MAX,benchOf,decodeTeam,sizeOf,dropTarget,emptyTeam,encodeTeam,fillTeam,keeperKit,kitOf,moveSpot,place,placesOf,setCaptain,swapPlayers,teamFacts,withFormation,
  type Candidate,type DreamMode,type DreamTeam,type Role,type Spot} from '@/application/dream-team';
 import type {NtData} from '@/application/thailand';
 import {loadThailand} from './thailand-data';
@@ -55,7 +57,14 @@ const profileHref=(r:SearchRow)=>r.key.startsWith('nt-abroad:')?`/thailand?playe
 const pictureSrc=(team:DreamTeam,size:'post'|'story',locale:string)=>`/dream-team/og?${encodeTeam(team)}&size=${size}${locale==='en'?'&lang=en':''}`;
 /** The link a fan shares: the team, marked as shared so the back office can count who came from one. */
 const shareLink=(team:DreamTeam)=>`${location.origin}/dream-team?${encodeTeam(team)}&from=share`;
-const filledOf=(team:DreamTeam)=>team.picks.filter(Boolean).length;
+/** Every place in order: the eleven, then (Thailand mode) the substitutes. */
+const idsOf=(team:DreamTeam)=>[...team.picks,...benchOf(team)];
+const filledOf=(team:DreamTeam)=>idsOf(team).filter(Boolean).length;
+/** The latest national squad's mix of positions (three goalkeepers, …), for filling the substitutes. */
+function squadShape(nt:NtData|null):Partial<Record<Role,number>>|undefined{
+ const sq=nt?.teams.find(x=>x.id==='senior')?.squad;if(!sq)return undefined;
+ const out:Partial<Record<Role,number>>={};for(const p of sq.players)out[p.pos]=(out[p.pos]??0)+1;return out;
+}
 
 export function DreamTeamRoute(){
  useSyncExternalStore(onSeasonData,dataVersion,dataVersion);
@@ -70,6 +79,7 @@ export function DreamTeamRoute(){
  useEffect(()=>{loadThailand().then(setNt,()=>{/* Thailand mode then lists Thai League players only */})},[]);
  const abroad=useMemo(()=>abroadRows(nt),[nt]);
  const priority=useMemo(()=>squadPriority(nt),[nt]);
+ const shape=useMemo(()=>squadShape(nt),[nt]);
  const byId=useMemo(()=>{const m=new Map<string,SearchRow>();for(const r of [...rows,...abroad]){const id=idOf(r),o=m.get(id);if(!o||(r.minutes??0)>(o.minutes??0))m.set(id,r)}return m},[rows,abroad]);
  const candidates=useMemo<Candidate[]>(()=>[...byId.entries()].filter(([,r])=>ROLES.includes(r.player.position as Role))
   .map(([id,r])=>({id,role:r.player.position as Role,minutes:r.minutes??0,thai:isThai(r.player),league:r.league})),[byId]);
@@ -102,23 +112,25 @@ export function DreamTeamRoute(){
   history.replaceState(history.state,'','/dream-team?'+qs+(savedId?`&t=${savedId}`:'')+(viewing&&fromShare?'&from=share':''))},[team,started,savedId,viewing,fromShare]);
  // Any change to a friend's team makes it the visitor's own (their name, not the friend's, goes on it).
  const edit=(f:(x:DreamTeam)=>DreamTeam)=>{if(viewingRef.current){viewingRef.current=false;setViewing(null);setTeam(x=>f({...x,by:''}))}else setTeam(f)};
- const filled=filledOf(team);
+ const filled=filledOf(team),size=sizeOf(team);
  const prevFilled=useRef<number|null>(null);
  useEffect(()=>{if(!started)return;const before=prevFilled.current;prevFilled.current=filled;
-  if(before!==null&&before<11&&filled===11&&!viewing)setJustFull(true);else if(filled<11)setJustFull(false)},[filled,started,viewing]);
+  if(before!==null&&before<size&&filled===size&&!viewing)setJustFull(true);else if(filled<size)setJustFull(false)},[filled,size,started,viewing]);
  const slots=placesOf(team);
  const picked=team.picks.map(id=>id?byId.get(id)??null:null);
+ const bench=benchOf(team).map(id=>id?byId.get(id)??null:null);
  const name=(r:SearchRow)=>personName(r.player.name,r.player.nameTh);
- const facts=teamFacts(picked.filter((r):r is SearchRow=>!!r).map(r=>({id:idOf(r),club:r.club,league:r.league,nationalityThai:isThai(r.player),age:r.age,goals:r.goals,minutes:r.minutes})));
+ // Thailand mode counts the whole squad of 23.
+ const facts=teamFacts([...picked,...bench].filter((r):r is SearchRow=>!!r).map(r=>({id:idOf(r),club:r.club,league:r.league,nationalityThai:isThai(r.player),age:r.age,goals:r.goals,minutes:r.minutes})));
  const kit=kitOf(team.kit),keeper=keeperKit(kit);
  // Choosing for an empty place opens the next empty place (fast building); replacing a player closes the list.
- const choose=(id:string|null)=>{if(active===null)return;const wasEmpty=!team.picks[active];const next=place(team,active,id);edit(()=>next);
-  if(id&&wasEmpty){const after=[...Array(11).keys()].map(k=>(active+1+k)%11).find(i=>!next.picks[i]);setActive(after??null)}else setActive(null)};
+ const choose=(id:string|null)=>{if(active===null)return;const wasEmpty=!idsOf(team)[active];const next=place(team,active,id);edit(()=>next);
+  if(id&&wasEmpty){const n=sizeOf(next),all=idsOf(next);const after=[...Array(n).keys()].map(k=>(active+1+k)%n).find(i=>!all[i]);setActive(after??null)}else setActive(null)};
  const th=team.mode==='th';
  // Thailand mode: Thai players of every league and the players abroad, the latest national squad first.
  const quick=(how:'top'|'random')=>{setActive(null);
   const pool=th?candidates.filter(c=>c.thai).map(c=>({...c,priority:priority.get(c.id)??0})):candidates.filter(c=>c.league!==ABROAD);
-  edit(x=>fillTeam(x,pool,how,th?{}:{leagues:fillLeague==='all'?undefined:[fillLeague],thaiOnly}))};
+  edit(x=>fillTeam(x,pool,how,th?{shape}:{leagues:fillLeague==='all'?undefined:[fillLeague],thaiOnly}))};
  // The other mode keeps its own team (each mode has its own in this browser).
  const switchMode=(m:DreamMode)=>{if(team.mode===m)return;setActive(null);setViewing(null);viewingRef.current=false;setFromShare(false);setSavedId(null);
   let mine:DreamTeam|null=null;try{const s=localStorage.getItem(storeKey(m));if(s)mine=decodeTeam(s)}catch{/* private mode */}
@@ -150,7 +162,7 @@ export function DreamTeamRoute(){
  const hover=dragAt?dropTarget(slots,dragAt.i,dragAt.at):null;
  const moved=team.spots.some(Boolean);
  const ownTeam=()=>{let mine:DreamTeam|null=null;try{const s=localStorage.getItem(storeKey(team.mode));if(s)mine=decodeTeam(s)}catch{/* private mode */}
-  viewingRef.current=false;setViewing(null);setFromShare(false);setActive(null);setTeam(mine??emptyTeam(team.formation,{by:'',kit:team.kit}))};
+  viewingRef.current=false;setViewing(null);setFromShare(false);setActive(null);setTeam(mine??emptyTeam(team.formation,{by:'',kit:team.kit,mode:team.mode}))};
  if(!loaded)return <section className="dt"><Head season={season} mode={team.mode} onMode={switchMode}/><div className="dt-loading" role="status" aria-busy="true">{t('Loading the {season} squads…',{season})}</div></section>;
  return <section className="dt" aria-labelledby="dt-title" data-kit={team.kit}>
   <Head season={season} mode={team.mode} onMode={switchMode}/>
@@ -176,7 +188,7 @@ export function DreamTeamRoute(){
     <div className="dt-quick" role="group" aria-label={t('Quick start')}>
      <span className="dt-quick-label">{t('Quick start')}</span>
      <button type="button" onClick={()=>quick('random')}><Shuffle size={14} aria-hidden/>{t('Random team')}</button>
-     <button type="button" disabled={filled===11} onClick={()=>quick('top')}><Wand2 size={14} aria-hidden/>{filled?t('Fill the empty places'):t('Most-used players')}</button>
+     <button type="button" disabled={filled===size} onClick={()=>quick('top')}><Wand2 size={14} aria-hidden/>{filled?t('Fill the empty places'):t('Most-used players')}</button>
      {!th&&<><select value={fillLeague} onChange={e=>setFillLeague(e.target.value as typeof fillLeague)} aria-label={t('League for quick start')}>
       {LEAGUES.map(l=><option key={l} value={l}>{l}</option>)}<option value="all">{t('T1–T3')}</option></select>
      <button type="button" className="dt-chip" aria-pressed={thaiOnly} onClick={()=>setThaiOnly(v=>!v)}>{thaiOnly&&<Check size={13} aria-hidden/>}{t('Thai players only')}</button></>}
@@ -199,19 +211,27 @@ export function DreamTeamRoute(){
     </div>
     <p className="dt-tip"><Move size={13} aria-hidden/>{t('Tap a player to change him · drag to move him · drop on another player to swap')}
      {moved&&<button type="button" onClick={()=>edit(x=>withFormation(x,x.formation))}><RotateCcw size={12} aria-hidden/>{t('Back to the formation')}</button>}</p>
+    {th&&<section className="dt-bench" aria-labelledby="dt-bench-title">
+     <h2 id="dt-bench-title">{t('Substitutes')} <small>{bench.filter(Boolean).length}/{BENCH_SIZE}</small></h2>
+     <ol>{bench.map((r,j)=>{const i=11+j;return <li key={i}><button type="button" className="dt-sub" data-filled={r?'':undefined} aria-pressed={active===i} onClick={()=>setActive(active===i?null:i)}
+      aria-label={r?`${t('Substitute {n}',{n:j+1})}: ${name(r)}, ${clubOf(r,teamName,locale)}`:t('Choose substitute {n}',{n:j+1})}>
+      <span className="dt-sub-pos" data-role={r?.player.position}>{r?r.player.position:'+'}</span>
+      <span className="dt-sub-who"><b>{r?name(r):t('Substitute {n}',{n:j+1})}</b>{r&&<small>{clubOf(r,teamName,locale)}</small>}</span></button></li>})}</ol>
+     <p className="dt-bench-note">{t('A squad of 23, as tournaments register it: eleven on the pitch and twelve substitutes. Choosing a player already in the squad swaps the two places.')}</p>
+    </section>}
    </div>
    <aside className="dt-side">
-    {active!==null?<Picker slot={slots[active]} current={team.picks[active]} captain={team.captain} rows={pickRows} picks={team.picks} empty={11-filled} th={th} priority={priority}
+    {active!==null?<Picker at={active} slot={active<11?slots[active]:{role:null}} current={idsOf(team)[active]} captain={team.captain} rows={pickRows} picks={idsOf(team)} empty={size-filled} th={th} priority={priority}
       onChoose={choose} onCaptain={id=>edit(x=>setCaptain(x,id))} onClose={()=>setActive(null)}/>
-     :<Summary team={team} facts={facts} picked={picked} season={season} savedId={savedId} justFull={justFull} viewing={!!viewing}
-       inSquad={team.picks.filter(id=>id&&priority.has(id)).length}
+     :<Summary team={team} facts={facts} picked={picked} bench={bench} season={season} savedId={savedId} justFull={justFull} viewing={!!viewing}
+       inSquad={idsOf(team).filter(id=>id&&priority.has(id)).length}
        onSaved={setSavedId} onShare={()=>{setJustFull(false);setSharing(true)}} onCaptain={id=>edit(x=>setCaptain(x,id))}
-       onReset={()=>{setSavedId(null);setActive(null);edit(x=>emptyTeam(x.formation,{by:x.by,kit:x.kit}))}}/>}
+       onReset={()=>{setSavedId(null);setActive(null);edit(x=>emptyTeam(x.formation,{by:x.by,kit:x.kit,mode:x.mode}))}}/>}
    </aside>
   </div>
   <p className="dt-foot">{t('Players and figures: official Thai League 1–3 data, season {season} (league matches). Your team is kept in this browser and in the link you share.',{season})}</p>
   {active===null&&!sharing&&<div className="dt-bar">
-   <span className="dt-bar-count"><b>{filled}/11</b><small>{filled===11?t('Team complete'):t('players chosen')}</small></span>
+   <span className="dt-bar-count"><b>{filled}/{size}</b><small>{filled===size?t('Team complete'):t('players chosen')}</small></span>
    <button type="button" className="dt-primary" disabled={filled===0} onClick={()=>{setJustFull(false);setSharing(true)}}><Share2 size={16} aria-hidden/>{t('Share team')}</button>
   </div>}
   {sharing&&<ShareSheet team={team} mine={!viewing} onKit={k=>edit(x=>({...x,kit:k}))} onBy={v=>edit(x=>({...x,by:v}))} onClose={()=>setSharing(false)}/>}
@@ -227,9 +247,9 @@ function Head({season,mode,onMode}:{season:string;mode:DreamMode;onMode:(m:Dream
    <button type="button" aria-pressed={mode==='th'} onClick={()=>onMode('th')}><span className="dt-th-flag" aria-hidden/>{t('Thailand national team')}</button>
   </div>
   <h1 id="dt-title">{mode==='th'?t('Build your Thailand dream team'):t('Build your dream team')}</h1>
-  <p>{mode==='th'?t('Pick eleven Thai players, from Thai League 1–3 ({season}) and the players abroad in the latest national squad, then share it.',{season})
+  <p>{mode==='th'?t('Pick a squad of 23 Thai players — eleven on the pitch and twelve substitutes — from Thai League 1–3 ({season}) and the players abroad in the latest national squad, then share it.',{season})
    :t('Pick a formation and eleven players from Thai League 1–3, season {season}, then share it.',{season})}</p>
-  <ol className="dt-steps"><li>{t('Pick a formation')}</li><li>{t('Choose 11 players')}</li><li>{t('Share the picture')}</li></ol></header>;
+  <ol className="dt-steps"><li>{t('Pick a formation')}</li><li>{mode==='th'?t('Choose 23 players'):t('Choose 11 players')}</li><li>{t('Share the picture')}</li></ol></header>;
 }
 
 /** Shirt colours for the picture and the pitch. */
@@ -241,24 +261,28 @@ function KitPicker({value,onChange}:{value:string;onChange:(id:string)=>void}){
  </div>;
 }
 
-function Picker({slot,current,captain,rows,picks,empty,th=false,priority,onChoose,onCaptain,onClose}:{slot:{role:Role};current:string|null;captain:string|null;rows:SearchRow[];picks:(string|null)[];empty:number;
+function Picker({at,slot,current,captain,rows,picks,empty,th=false,priority,onChoose,onCaptain,onClose}:{at:number;
+ /** role null: a substitute's place (Thailand mode), any position, with a position filter. */ slot:{role:Role|null};current:string|null;captain:string|null;rows:SearchRow[];picks:(string|null)[];empty:number;
  th?:boolean;priority?:ReadonlyMap<string,number>;onChoose:(id:string|null)=>void;onCaptain:(id:string)=>void;onClose:()=>void}){
  const {t,teamName,personName,locale}=useI18n();
  // Thai League 1 first (the names fans know best); T2 and T3 are one tap away. Thailand mode: every league and the
  // players abroad, the latest national squad first.
  const [q,setQ]=useState(''),[leagues,setLeagues]=useState<string[]>(th?[...LEAGUES,ABROAD]:['T1']),[anyRole,setAnyRole]=useState(false),[thai,setThai]=useState(false),[club,setClub]=useState('all'),[shown,setShown]=useState(40);
+ const sub=slot.role===null;
+ const [role,setRole]=useState<Role|'all'>('all');
  const input=useRef<HTMLInputElement>(null);
  const list0=useRef<HTMLUListElement>(null);
- useEffect(()=>{setShown(40);list0.current?.scrollTo?.({top:0});if(matchMedia('(min-width: 861px)').matches)input.current?.focus()},[slot]);
+ useEffect(()=>{setShown(40);setRole('all');list0.current?.scrollTo?.({top:0});if(matchMedia('(min-width: 861px)').matches)input.current?.focus()},[at]);
  const clubs=useMemo(()=>[...new Set(rows.filter(r=>leagues.includes(r.league)).map(r=>r.club))].sort((a,b)=>teamName(a).localeCompare(teamName(b),'th')),[rows,leagues,teamName]);
  const key=q.trim().normalize('NFC').toLocaleLowerCase();
  const seen=new Set<string>();
  const prio=(r:SearchRow)=>th?priority?.get(idOf(r))??0:0;
- const list=rows.filter(r=>leagues.includes(r.league)&&(anyRole||r.player.position===slot.role)&&(club==='all'||r.club===club)&&(!thai||isThai(r.player))
+ const fits=(r:SearchRow)=>sub?role==='all'||r.player.position===role:anyRole||r.player.position===slot.role;
+ const list=rows.filter(r=>leagues.includes(r.league)&&fits(r)&&(club==='all'||r.club===club)&&(!thai||isThai(r.player))
   &&(!key||r.player.name.normalize('NFC').toLocaleLowerCase().includes(key)||(r.player.nameTh??'').normalize('NFC').toLocaleLowerCase().includes(key)||teamName(r.club).toLocaleLowerCase().includes(key)))
   .sort((a,b)=>prio(b)-prio(a)||(b.minutes??-1)-(a.minutes??-1)||a.player.name.localeCompare(b.player.name))
   .filter(r=>{const id=idOf(r);if(seen.has(id))return false;seen.add(id);return true});
- const title=t('Choose a {role}',{role:t(ROLE_LABEL[slot.role]).toLowerCase()});
+ const title=slot.role===null?t('Choose a substitute'):t('Choose a {role}',{role:t(ROLE_LABEL[slot.role]).toLowerCase()});
  return <div className="dt-picker" role="dialog" aria-label={title}>
   <header><h2>{title}{!current&&empty>1&&<small>{t('{n} places still empty',{n:empty})}</small>}</h2><button type="button" className="dt-icon" onClick={onClose} aria-label={t('Close')}><X size={18}/></button></header>
   <label className="dt-search"><Search size={15} aria-hidden/><input ref={input} value={q} onChange={e=>{setQ(e.target.value);setShown(40)}} placeholder={t('Player or club')} aria-label={t('Search players')}/>
@@ -266,11 +290,12 @@ function Picker({slot,current,captain,rows,picks,empty,th=false,priority,onChoos
   <div className="dt-filters">
    {[...LEAGUES,...(th?[ABROAD]:[])].map(l=><button key={l} type="button" aria-pressed={leagues.includes(l)} onClick={()=>{setLeagues(x=>x.includes(l)?(x.length>1?x.filter(y=>y!==l):x):[...x,l]);setClub('all')}}>{l===ABROAD?t('Abroad'):l}</button>)}
    {!th&&<button type="button" aria-pressed={thai} onClick={()=>setThai(v=>!v)}>{t('Thai only')}</button>}
-   <button type="button" aria-pressed={anyRole} onClick={()=>setAnyRole(v=>!v)}>{t('Any position')}</button>
+   {sub?<span className="dt-roles" role="group" aria-label={t('Position')}>{(['all',...ROLES] as const).map(r=><button key={r} type="button" aria-pressed={role===r} onClick={()=>setRole(r)}>{r==='all'?t('All positions'):r}</button>)}</span>
+    :<button type="button" aria-pressed={anyRole} onClick={()=>setAnyRole(v=>!v)}>{t('Any position')}</button>}
    <select value={club} onChange={e=>setClub(e.target.value)} aria-label={t('Club')}><option value="all">{t('All clubs')}</option>{clubs.map(c=><option key={c} value={c}>{teamName(c)}</option>)}</select>
   </div>
   {current&&<div className="dt-current">
-   <button type="button" className="dt-cap-btn" aria-pressed={captain===current} onClick={()=>onCaptain(current)}><span aria-hidden>C</span>{captain===current?t('Captain'):t('Make captain')}</button>
+   {!sub&&<button type="button" className="dt-cap-btn" aria-pressed={captain===current} onClick={()=>onCaptain(current)}><span aria-hidden>C</span>{captain===current?t('Captain'):t('Make captain')}</button>}
    <button type="button" className="dt-remove" onClick={()=>onChoose(null)}><Trash2 size={14} aria-hidden/>{t('Leave this place empty')}</button>
   </div>}
   <p className="dt-count">{t('{n} players · most league minutes first',{n:list.length})}</p>
@@ -287,20 +312,22 @@ function Picker({slot,current,captain,rows,picks,empty,th=false,priority,onChoos
  </div>;
 }
 
-function Summary({team,facts,picked,season,savedId,justFull,viewing,inSquad,onSaved,onShare,onCaptain,onReset}:{team:DreamTeam;facts:ReturnType<typeof teamFacts>;picked:(SearchRow|null)[];season:string;savedId:string|null;
+function Summary({team,facts,picked,bench,season,savedId,justFull,viewing,inSquad,onSaved,onShare,onCaptain,onReset}:{team:DreamTeam;facts:ReturnType<typeof teamFacts>;picked:(SearchRow|null)[];
+ /** Thailand mode's substitutes (empty otherwise). */ bench:(SearchRow|null)[];season:string;savedId:string|null;
  justFull:boolean;viewing:boolean;inSquad:number;onSaved:(id:string)=>void;onShare:()=>void;onCaptain:(id:string)=>void;onReset:()=>void}){
  const {t,teamName,personName,locale}=useI18n();
  const [copied,setCopied]=useState(false),[note,setNote]=useState<string|null>(null);
  const copy=async()=>{const link=shareLink(team);try{await navigator.clipboard.writeText(link);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{setNote(link)}};
- const filled=picked.filter(Boolean).length;
+ const filled=[...picked,...bench].filter(Boolean).length,size=sizeOf(team);
  const places=placesOf(team);
+ const th=team.mode==='th';
  return <div className="dt-summary">
   <header><h2>{team.name||(team.mode==='th'?t('My Thailand dream team'):t('My dream team'))}</h2><span>{team.formation}</span></header>
-  <div className="dt-progress" aria-label={t('{n} of 11 players chosen',{n:filled})}><i style={{width:`${filled/11*100}%`}}/></div>
-  {justFull&&<div className="dt-full" role="status"><b>{t('Eleven chosen!')}</b><span>{t('Share it and see whose team your friends think is better.')}</span></div>}
+  <div className="dt-progress" aria-label={t('{n} of {size} players chosen',{n:filled,size})}><i style={{width:`${filled/size*100}%`}}/></div>
+  {justFull&&<div className="dt-full" role="status"><b>{th?t('Squad of 23 complete!'):t('Eleven chosen!')}</b><span>{t('Share it and see whose team your friends think is better.')}</span></div>}
   {filled===0?<p className="dt-hint">{t('Tap a place on the pitch to choose a player, or use Quick start above.')}</p>:<>
    <dl className="dt-facts">
-    <div><dt>{t('Players')}</dt><dd>{filled}/11</dd></div>
+    <div><dt>{t('Players')}</dt><dd>{filled}/{size}</dd></div>
     <div><dt>{t('Average age')}</dt><dd>{facts.averageAge??'—'}</dd></div>
     {team.mode==='th'?<div><dt>{t('In the latest national squad')}</dt><dd>{inSquad}</dd></div>:<div><dt>{t('Thai / foreign')}</dt><dd>{facts.thai} / {facts.foreign}</dd></div>}
     <div><dt>{t('Clubs')}</dt><dd>{facts.clubs}</dd></div>
@@ -310,6 +337,8 @@ function Summary({team,facts,picked,season,savedId,justFull,viewing,inSquad,onSa
    <ol className="dt-xi">{picked.map((r,i)=>{if(!r)return null;const id=team.picks[i]!,cap=team.captain===id;return <li key={i}>
     <span>{places[i].role}</span><a href={profileHref(r)}><b>{personName(r.player.name,r.player.nameTh)}</b><small>{clubOf(r,teamName,locale)}</small></a>
     <button type="button" className="dt-cap-btn dt-cap-mini" aria-pressed={cap} onClick={()=>onCaptain(id)} aria-label={cap?t('Captain'):t('Make {name} captain',{name:personName(r.player.name,r.player.nameTh)})} title={cap?t('Captain'):t('Make captain')}>C</button></li>})}</ol>
+   {bench.some(Boolean)&&<><h3 className="dt-xi-h">{t('Substitutes')}</h3><ol className="dt-xi dt-xi-bench">{bench.map((r,j)=>r?<li key={j}>
+    <span>{r.player.position}</span><a href={profileHref(r)}><b>{personName(r.player.name,r.player.nameTh)}</b><small>{clubOf(r,teamName,locale)}</small></a></li>:null)}</ol></>}
    {!team.captain&&<p className="dt-cap-hint">{t('Tap C to give a player the armband — it shows on the picture.')}</p>}
   </>}
   <div className="dt-actions">

@@ -5,9 +5,10 @@
  * colour with official shirt numbers, names and clubs from the official season data, the captain's armband, plain sums
  * (average age, Thai / foreign, league goals, clubs) and the address where anyone can build their own. No official
  * photos or crests (they are not cleared for redistribution). Pure functions only.
+ * 28 Nov 2026: Thailand mode's squad of 23 — the twelve substitutes under the pitch on the post and the story.
  */
 import {ANUPHAN_WIDTHS} from './anuphan-widths';
-import {FORMATION_NAMES,keeperKit,kitOf,placesOf,type DreamTeam,type Kit,type Role} from './dream-team';
+import {FORMATION_NAMES,benchOf,keeperKit,kitOf,placesOf,type DreamTeam,type Kit,type Role} from './dream-team';
 import {callName,cleanName,clubCase,personCase} from './person-names';
 
 export type PictureSize='og'|'post'|'story';
@@ -79,21 +80,21 @@ export function ageOn(dateOfBirth:string|null,day:string):number|null{
 // ---- words ----
 const WORDS={
  th:{brand:'PROJECT GM · ทีมในฝัน',mine:'ทีมในฝันของฉัน',build:'สร้างทีมในฝันไทยลีก',buildLine:'เลือก 11 คนจากนักเตะไทยลีก 1–3 แล้วแชร์ให้เพื่อน',
-  by:'โดย {by}',season:'ไทยลีก {season}',age:'อายุเฉลี่ย',years:'{n} ปี',thai:'ไทย / ต่างชาติ',goals:'ประตูในลีก',clubs:'มาจาก',clubsN:'{n} สโมสร',
+  by:'โดย {by}',season:'ไทยลีก {season}',bench:'ตัวสำรอง',age:'อายุเฉลี่ย',years:'{n} ปี',thai:'ไทย / ต่างชาติ',goals:'ประตูในลีก',clubs:'มาจาก',clubsN:'{n} สโมสร',
   points:['เลือกได้ {n} แผนการเล่น','นักเตะไทยลีก 1–3 ฤดูกาล {season}','ได้รูปทีมไว้แชร์ทันที'],
   cta:'จัดทีมในฝันของคุณได้ที่',footer:'ข้อมูลทางการไทยลีก 1–3 ฤดูกาล {season} · Project GM โดย WingZab · ไม่ใช่เว็บไซต์ทางการ'},
  en:{brand:'PROJECT GM · DREAM TEAM',mine:'My dream team',build:'Build your Thai League dream team',buildLine:'Pick eleven from Thai League 1–3 and share it',
-  by:'by {by}',season:'Thai League {season}',age:'Average age',years:'{n}',thai:'Thai / foreign',goals:'League goals',clubs:'From',clubsN:'{n} clubs',
+  by:'by {by}',season:'Thai League {season}',bench:'Substitutes',age:'Average age',years:'{n}',thai:'Thai / foreign',goals:'League goals',clubs:'From',clubsN:'{n} clubs',
   points:['{n} formations to choose from','Thai League 1–3 players, season {season}','A picture of your team to share'],
   cta:'Build your own at',footer:'Official Thai League 1–3 data, season {season} · Project GM by WingZab · not an official site'},
 };
 /** Thailand mode (28 Nov 2026): the national team's words; what is not here is as above. */
 const WORDS_TH_MODE={
- th:{brand:'PROJECT GM · ทีมชาติไทยในฝัน',mine:'ทีมชาติไทยในฝันของฉัน',build:'สร้างทีมชาติไทยในฝัน',buildLine:'เลือก 11 คนจากนักเตะไทยทุกคน แล้วแชร์ให้เพื่อน',
+ th:{brand:'PROJECT GM · ทีมชาติไทยในฝัน',mine:'ทีมชาติไทยในฝันของฉัน',build:'สร้างทีมชาติไทยในฝัน',buildLine:'จัดเต็มชุด 23 คนจากนักเตะไทยทุกคน แล้วแชร์ให้เพื่อน',
   season:'นักเตะไทย · ไทยลีก {season} และต่างแดน',thai:'ติดทีมชาติชุดล่าสุด',goals:'ประตูในไทยลีก',
   points:['เลือกได้ {n} แผนการเล่น','นักเตะไทยในไทยลีก 1–3 และต่างแดน','ได้รูปทีมไว้แชร์ทันที'],
   footer:'ข้อมูลทางการไทยลีก 1–3 ฤดูกาล {season} และรายชื่อทีมชาติไทยชุดล่าสุด · Project GM โดย WingZab · ไม่ใช่เว็บไซต์ทางการ'},
- en:{brand:'PROJECT GM · THAILAND DREAM TEAM',mine:'My Thailand dream team',build:'Build your Thailand dream team',buildLine:'Pick eleven Thai players and share it',
+ en:{brand:'PROJECT GM · THAILAND DREAM TEAM',mine:'My Thailand dream team',build:'Build your Thailand dream team',buildLine:'Pick a squad of 23 Thai players and share it',
   season:'Thai players · Thai League {season} and abroad',thai:'In the latest squad',goals:'Thai League goals',
   points:['{n} formations to choose from','Thai players in Thai League 1–3 and abroad','A picture of your team to share'],
   footer:'Official Thai League 1–3 data, season {season}, and the latest Thailand squad · Project GM by WingZab · not an official site'},
@@ -103,7 +104,8 @@ const fill=(s:string,v:Record<string,string|number>)=>s.replace(/\{(\w+)\}/g,(_,
 export type PictureSlot={x:number;y:number;role:Role;number:number|null;name:string|null;club:string|null;captain:boolean;
  /** Dragged by the fan (drawn where he put it); the goalkeeper in his own place is drawn on his goal line. */ moved:boolean};
 export type PictureModel={size:PictureSize;kit:Kit;keeper:Kit;brand:string;formation:string;title:string;byline:string;
- facts:{label:string;value:string}[];points:string[];cta:string;url:string;footer:string;slots:PictureSlot[];empty:boolean};
+ facts:{label:string;value:string}[];points:string[];cta:string;url:string;footer:string;slots:PictureSlot[];empty:boolean;
+ /** Thailand mode: the substitutes chosen (in their order on the bench) and the heading over them. */ bench:{role:string;name:string}[];benchTitle:string};
 
 /** Everything the picture says, from the team in the link and the official data. Players not found are left empty. */
 export function pictureModel(team:DreamTeam,people:ReadonlyMap<string,PicturePerson>,o:{size:PictureSize;lang:PictureLang;host:string;season:string;today:string;
@@ -111,7 +113,9 @@ export function pictureModel(team:DreamTeam,people:ReadonlyMap<string,PicturePer
  const th=team.mode==='th';
  const w={...WORDS[o.lang],...(th?WORDS_TH_MODE[o.lang]:{})};
  const chosen=team.picks.map(id=>id?people.get(id)??null:null);
- const found=chosen.filter((p):p is PicturePerson=>!!p);
+ const subs=benchOf(team).map(id=>id?people.get(id)??null:null).filter((p):p is PicturePerson=>!!p);
+ // The numbers count the whole squad in Thailand mode (the eleven and the substitutes).
+ const found=[...chosen,...subs].filter((p):p is PicturePerson=>!!p);
  const slots=placesOf(team).map((s,i)=>{const p=chosen[i];
   return {x:s.x,y:s.y,role:s.role,number:p?.number??null,name:p?(o.size==='og'?callName(personLabel(p,o.lang)):personLabel(p,o.lang)):null,
    club:p?clubLabel(p,o.lang):null,captain:!!p&&team.captain===p.id,moved:!!team.spots[i]}});
@@ -128,7 +132,8 @@ export function pictureModel(team:DreamTeam,people:ReadonlyMap<string,PicturePer
  return {size:o.size,kit,keeper:keeperKit(kit),brand:w.brand,formation:team.formation,
   title:drawable(team.name)||(found.length?w.mine:w.build),
   byline:found.length?[by?fill(w.by,{by}):'',fill(w.season,{season:o.season})].filter(Boolean).join(' · '):w.buildLine,
-  facts,points:w.points.map(x=>fill(x,{n:FORMATION_NAMES.length,season:o.season})),cta:w.cta,url:`${o.host.replace(/^www\./,'')}/dream-team`,footer:fill(w.footer,{season:o.season}),slots,empty:!found.length};
+  facts,points:w.points.map(x=>fill(x,{n:FORMATION_NAMES.length,season:o.season})),cta:w.cta,url:`${o.host.replace(/^www\./,'')}/dream-team`,footer:fill(w.footer,{season:o.season}),slots,empty:!found.length,
+  bench:subs.map(p=>({role:p.role,name:personLabel(p,o.lang)})),benchTitle:w.bench};
 }
 
 // ---- drawing ----
@@ -177,6 +182,17 @@ function facts(m:PictureModel,x:number,y:number,w:number,cols:number,tileH:numbe
   return `<rect x="${r(cx)}" y="${r(cy)}" width="${r(tw)}" height="${tileH}" rx="16" fill="#15243C" stroke="#243A5C" stroke-width="1.5"/>`+
    txt(cx+18,cy+tileH*0.38,label.text,label.size,500,'#8FA3BF')+txt(cx+18,cy+tileH*0.8,value.text,value.size,700,'#FFFFFF')}).join('');
 }
+const ROLE_TAG:Record<string,string>={GK:'#86D9AE',DF:'#F2C66D',MF:'#9DBCE6',FW:'#F2A1B6'};
+/** The substitutes: a heading, then tiles with the position and the name, `cols` to a row. */
+function benchTiles(m:PictureModel,x:number,y:number,w:number,cols:number,rowH:number,gap:number){
+ const tw=(w-gap*(cols-1))/cols,top=y+40;
+ return txt(x,y+24,`${m.benchTitle} · ${m.bench.length}`,24,700,'#A9BAD1')+m.bench.map((p,i)=>{const cx=x+(i%cols)*(tw+gap),cy=top+Math.floor(i/cols)*(rowH+gap);
+  const name=fitText(p.name,tw-82,21,14,700);
+  return `<rect x="${r(cx)}" y="${r(cy)}" width="${r(tw)}" height="${rowH}" rx="12" fill="#15243C" stroke="#243A5C" stroke-width="1.5"/>`+
+   `<rect x="${r(cx+10)}" y="${r(cy+(rowH-28)/2)}" width="52" height="28" rx="7" fill="${ROLE_TAG[p.role]??'#CBD5E1'}"/>`+txt(cx+36,cy+rowH/2+7,p.role||'—',16,700,'#0B1424','middle')+
+   txt(cx+74,cy+rowH/2+8,name.text,name.size,700,'#FFFFFF')}).join('');
+}
+const benchHeight=(n:number,cols:number,rowH:number,gap:number)=>n?40+Math.ceil(n/cols)*(rowH+gap)-gap:0;
 function logo(x:number,y:number,size:number){
  return `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="${r(size*0.24)}" fill="#FFFFFF"/>`+txt(x+size/2,y+size*0.66,'GM',size*0.42,700,'#B5122F','middle');
 }
@@ -209,10 +225,12 @@ export function pictureSvg(m:PictureModel):string{
    (m.empty?m.points.map((x,i)=>`<circle cx="70" cy="${282+i*48}" r="7" fill="#C8102E"/>`+txt(92,291+i*48,fitText(x,500,26,18,500).text,fitText(x,500,26,18,500).size,500,'#DCE5F2')).join(''):facts(m,56,262,540,2,92,14))+
    cta(m,56,m.empty?430:478,540,100)+pitch(px,py,pw,ph)+players(m,px,py,pw,ph,0.62,true);
  }else{
-  const story=m.size==='story',top=story?220:48,pitchY=story?440:256,pitchH=story?1060:780,s=story?1.08:0.96;
-  const factsY=pitchY+pitchH+18,ctaY=factsY+(m.facts.length?108:0);
+  // A squad with substitutes: a shorter pitch (and smaller shirts on the post), the bench under it.
+  const story=m.size==='story',cols=story?3:4,rowH=story?54:46,gap=story?10:8,bh=benchHeight(m.bench.length,cols,rowH,gap);
+  const top=story?(bh?160:220):48,pitchY=story?(bh?370:440):256,pitchH=(story?1060:780)-(bh?(story?bh-60:bh+18):0),s=story?(bh?1:1.08):(bh?0.8:0.96);
+  const benchY=pitchY+pitchH+18,factsY=benchY+(bh?bh+18:0),ctaY=factsY+(m.facts.length?108:0);
   body=`<circle cx="${w-80}" cy="${top-60}" r="560" fill="url(#glow)"/>`+head(m,60,top,960,62)+pitch(60,pitchY,960,pitchH)+players(m,60,pitchY,960,pitchH,s,false)+
-   (m.facts.length?facts(m,60,factsY,960,4,92,16):'')+cta(m,60,ctaY,960,100)+txt(w/2,ctaY+100+(story?56:36),fitText(m.footer,960,17,13,500).text,fitText(m.footer,960,17,13,500).size,500,'#6F84A3','middle');
+   (bh?benchTiles(m,60,benchY,960,cols,rowH,gap):'')+(m.facts.length?facts(m,60,factsY,960,4,92,16):'')+cta(m,60,ctaY,960,100)+txt(w/2,ctaY+100+(story?56:36),fitText(m.footer,960,17,13,500).text,fitText(m.footer,960,17,13,500).size,500,'#6F84A3','middle');
  }
  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${defs}<rect width="${w}" height="${h}" fill="url(#bg)"/>${body}</svg>`;
 }

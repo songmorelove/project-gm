@@ -983,3 +983,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Siamsport reported it); Thai League players link to their profile, the four abroad get a profile on the page.
   Dream team: Thailand mode (m=th): Thai players of T1–T3 and the players abroad in the latest squad, the squad first,
   Thailand blue, its own picture words. Tests: thailand-sync, thailand-page, dream-team.
+- 28 Nov 2026 (later) — same data, same look (owner: "รายชื่อผมอยากให้เป็นตารางเหมือนหน้าผู้เล่น ใช้รูปแบบเดียวกันทั้งเว็บ …
+  หน้าแมตแข่งขันก็ให้มันเหมือนกัน", then "ช่วยลองดูหน้าอื่นด้วยนะครับ ให้ uxui ไปทิศทางเดียวกัน"). /thailand rebuilt from the
+  site's own pieces: League & Stats header, chips, navy numbers and group tables; Match results list by competition with
+  the match panel (events, Thailand's line-up; phones stacked as md-compact); the Squad table (sortable, last-five
+  squares from FIFA line-ups, player panel, phones slide sideways); the abroad profile as the player profile (hero,
+  match log). A 3–0 without published scorers says so instead of "no goals". /asia rebuilt the same way (Thai clubs as
+  a League & Stats table, matches by day with the match panel, groups as League & Stats tables). Coaches: league choice
+  as competition chips, views as section tabs. บอล 7 สี: section tabs and score boxes as elsewhere. Flags for every team
+  Thailand plays (scripts/flags-vendor.mjs now also reads application/thailand.ts). Dream team Thailand mode: a squad
+  of 23 (eleven + twelve substitutes, b= in the link; quick fill keeps the latest squad's mix of positions; the bench
+  is drawn on the post and story pictures). Tests: thailand-page, dream-team, dream-team-picture.

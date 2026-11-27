@@ -252,3 +252,15 @@ a.co-sq-link:hover .co-sq{outline:2px solid #0F2239;outline-offset:1px}
 .cf-sub{white-space:nowrap}
 .cf-filters>summary{min-height:24px}.cf-filters:not([open]){padding-bottom:14px}
 .cf-table th,.cf-table td{padding-left:6px!important;padding-right:6px!important}
+
+/* One look with the rest of the site (owner, 28 Nov 2026: "ให้ uxui ไปทิศทางเดียวกัน"): the league choice as League & Stats'
+   competition chips, the two views as its section tabs, the title at the same size. */
+.gm-product-shell .co-head h1{font-size:21px}
+.co-head p{font-size:12.5px}
+.co-tabs{display:inline-flex;gap:2px;padding:2px;border-radius:10px;background:var(--gm-raised,#e2e8f0);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.gm-product-shell .co-tabs button{min-height:30px!important;height:30px;padding:0 12px!important;border:0!important;border-radius:8px!important;background:none!important;color:var(--gm-muted,#5A6B80);font-size:12.5px!important;font-weight:500;white-space:nowrap;box-shadow:none}
+.gm-product-shell .co-tabs button[aria-pressed=true]{background:var(--gm-surface,#fff)!important;color:var(--gm-text,#0F2239);font-weight:700;box-shadow:0 1px 2px rgb(15 34 57/.12)}
+.co-views{background:none;padding:0;gap:4px}
+.co-scope{align-items:flex-start}
+.gm-product-shell .co-views a{min-height:32px;padding:0 12px;font-size:12.5px;font-weight:500;color:var(--gm-muted,#5A6B80)}
+.gm-product-shell .co-views a[aria-current=page]{background:#193047;color:#fff;font-weight:700;box-shadow:none}

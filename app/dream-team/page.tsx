@@ -22,7 +22,7 @@ export async function generateMetadata({ searchParams }: Search): Promise<Metada
   const q = new URLSearchParams();
   for (const [k, v] of Object.entries(sp)) if (typeof v === "string") q.set(k, v);
   const team = decodeTeam(q.toString());
-  const players = team.picks.filter(Boolean).length;
+  const players = [...team.picks, ...team.bench].filter(Boolean).length;
   const en = q.get("lang") === "en";
   const image = `/dream-team/og?${encodeTeam(team)}${en ? "&lang=en" : ""}`;
   // Thailand mode (28 Nov 2026): the national team's words.
@@ -33,8 +33,8 @@ export async function generateMetadata({ searchParams }: Search): Promise<Metada
     : th ? (en ? "Build your Thailand dream team · Project GM" : "สร้างทีมชาติไทยในฝัน · Project GM")
     : (en ? "Build your Thai League dream team · Project GM" : "สร้างทีมในฝันไทยลีก · Project GM");
   const description = th
-    ? (en ? "Pick eleven Thai players, from Thai League 1–3 and abroad, and share your Thailand team as a picture. Free."
-      : "เลือก 11 คนจากนักเตะไทยทุกคน ทั้งในไทยลีกและต่างแดน จัดทีมชาติไทยในฝันแล้วแชร์เป็นรูป ฟรี")
+    ? (en ? "Pick a squad of 23 Thai players, from Thai League 1–3 and abroad, and share your Thailand team as a picture. Free."
+      : "จัดทีมชาติไทยเต็มชุด 23 คนจากนักเตะไทยทุกคน ทั้งในไทยลีกและต่างแดน แล้วแชร์เป็นรูป ฟรี")
     : players
     ? (en ? "See this Thai League dream team, then build your own from Thai League 1–3 players. Free."
       : "ดูทีมในฝันไทยลีกทีมนี้ แล้วจัดทีมของคุณเองจากนักเตะไทยลีก 1–3 ฟรี")

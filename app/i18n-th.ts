@@ -201,6 +201,16 @@ export const th:Record<string,string>={
  // Thai clubs in Asia (22 Nov 2026)
  'Asia':'เอเชีย',
  // ทีมชาติไทย (28 Nov 2026)
+ 'Thailand national team sections':'ส่วนของหน้าทีมชาติไทย','In Asia':'อันดับในเอเชีย','{year}: won · drawn · lost':'ปี {year}: ชนะ · เสมอ · แพ้','Goals {year}':'ประตูได้–เสีย ปี {year}',
+ 'TBC':'รอยืนยัน','Thailand starting XI':'ตัวจริงทีมชาติไทย','C':'กัปตัน','FIFA has not published the line-ups of this match.':'FIFA ไม่ได้เผยแพร่รายชื่อผู้เล่นของนัดนี้','FIFA has not published the scorers of this match.':'FIFA ไม่ได้เผยแพร่ผู้ทำประตูของนัดนี้',
+ 'Kick-off {time}, Thailand time.':'เตะ {time} น. เวลาประเทศไทย','As the AFC publishes it':'ตามที่ AFC เผยแพร่','Search the squad':'ค้นหาในรายชื่อทีมชาติ','Name or club':'ชื่อหรือสโมสร',
+ 'Last {n}: Thailand’s latest matches with FIFA line-ups; latest on the right':'{n} นัดล่าสุดของทีมชาติที่ FIFA เผยแพร่รายชื่อ นัดล่าสุดอยู่ขวาสุด',
+ 'Apps, starts and goals: Thailand’s {n} matches with FIFA line-ups since {date}':'นัด ตัวจริง ประตู: นับจาก {n} นัดของทีมชาติที่ FIFA เผยแพร่รายชื่อ ตั้งแต่ {date}',
+ 'For Thailand':'กับทีมชาติ','The sources’ own tables':'ตารางตามที่ผู้จัดเผยแพร่','No scorers published for this match.':'ผู้จัดไม่ได้เผยแพร่ผู้ทำประตูของนัดนี้','As the {org} publishes it':'ตามที่ {org} เผยแพร่','From FIFA’s published line-ups.':'จากรายชื่อผู้เล่นที่ FIFA เผยแพร่','Last {n} matches for Thailand':'{n} นัดล่าสุดกับทีมชาติ','This season with his club':'ฤดูกาลนี้กับสโมสร',
+ 'Substitute {n}':'สำรอง {n}','Choose substitute {n}':'เลือกตัวสำรองคนที่ {n}','Choose a substitute':'เลือกตัวสำรอง','Choose 23 players':'เลือก 23 คน',
+ '{n} of {size} players chosen':'เลือกแล้ว {n} จาก {size} คน','Squad of 23 complete!':'ครบ 23 คนแล้ว!','{n}/{size} players':'{n}/{size} คน',
+ 'A squad of 23, as tournaments register it: eleven on the pitch and twelve substitutes. Choosing a player already in the squad swaps the two places.':'ทีมชุด 23 คนแบบที่ส่งรายชื่อลงแข่งจริง: ตัวจริง 11 คน ตัวสำรอง 12 คน ถ้าเลือกคนที่อยู่ในทีมแล้ว จะสลับที่กันให้',
+ 'Pick a squad of 23 Thai players — eleven on the pitch and twelve substitutes — from Thai League 1–3 ({season}) and the players abroad in the latest national squad, then share it.':'จัดทีมชาติไทยเต็มชุด 23 คน ตัวจริง 11 สำรอง 12 จากนักเตะไทยทุกคน ทั้งในไทยลีก 1–3 ({season}) และที่ค้าแข้งต่างแดนในชุดทีมชาติล่าสุด แล้วแชร์ให้เพื่อน',
  'My Thailand dream team':'ทีมชาติไทยในฝันของฉัน',
  'Thai players only · the latest national squad first':'เฉพาะนักเตะไทย · ชุดทีมชาติล่าสุดขึ้นก่อน',
  'Which team':'เลือกทีม',

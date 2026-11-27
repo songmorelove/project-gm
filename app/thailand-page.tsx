@@ -4,34 +4,45 @@
  * อันดับต่างๆถ้าแข่งอยู่ รูปแบบให้เหมือนๆกับเว็บเรา … และก็รายชื่อชุดทีมชาติล่าสุด ลิงค์ไปโปรไฟล์ได้ ถ้าเป็นเล่นต่างชาติก็
  * ออกแบบมา"; U23 too, as far as the data goes). Everything comes from the published file (scripts/thailand-sync): FIFA's
  * results, scorers, line-ups and world ranking, the AFC's Asian Cup feeds, and the squad the FA of Thailand announced.
- * Thai League players link to their profile; players at clubs abroad get a profile here (?player=<slug>).
+ *
+ * Same data, same look (owner, the same evening: "รายชื่อผมอยากให้เป็นตารางเหมือนหน้าผู้เล่น ใช้รูปแบบเดียวกันทั้งเว็บ …
+ * หน้าแมตแข่งขันก็ให้มันเหมือนกัน … คนใช้เว็บเค้าจะได้คุ้นเคย"): the header, the headline numbers and the group tables are
+ * those of League & Stats, the matches those of Match results (a list by competition and the match panel beside it), and
+ * the squad that of Squad (a sortable table with the player panel). Thai League players open their profile; players at
+ * clubs abroad get one here (?player=<slug>).
  */
-import {useEffect,useMemo,useState,useSyncExternalStore} from 'react';
-import {ArrowLeft,CalendarClock,CalendarDays,ExternalLink,Flag as FlagIcon,ListOrdered,Plane,Shirt,Star,Trophy,UsersRound} from 'lucide-react';
-import {useI18n} from './i18n';
+import {Fragment,useEffect,useMemo,useState,useSyncExternalStore} from 'react';
+import {ArrowLeft,ArrowRight,ExternalLink,MapPin,Plane,Search,Shirt,Star,X} from 'lucide-react';
+import {useI18n,callName} from './i18n';
 import {ClubCrest} from './club-crest';
 import {Flag} from './flag';
+import {FLAG_CODES} from './flag-codes';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {dataVersion,onSeasonData,seasonData,seasonLoadState} from '@/application/football-store';
 import {searchRows,type SearchRow} from '@/application/player-search';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
 import {teamTarget} from '@/application/app-links';
-import {type NtData,type NtMatch,type NtSquadPlayer,type NtTable,type NtTeam,type NtTeamData,aggregates,baseName,byCompetition,flagCode,isPlayed,opponent,outcome,
- playerMatches,postponed,record,results,thaiSide,upcoming} from '@/application/thailand';
+import {type NtData,type NtMatch,type NtSquadPlayer,type NtTeam,type NtTeamData,aggregates,baseName,byKickoff,flagCode,isPlayed,opponent,outcome,
+ playerMatches,postponed,record,results,squadTotals,thaiSide,upcoming} from '@/application/thailand';
 import {loadThailand} from './thailand-data';
 
 let loaded:NtData|null=null;
-type View={team:'senior'|'u23';player:string|null};
-function readView():View{const q=new URLSearchParams(typeof location==='undefined'?'':location.search);return {team:q.get('team')==='u23'?'u23':'senior',player:q.get('player')}}
-function hrefOf(v:View){const q=new URLSearchParams();if(v.team!=='senior')q.set('team',v.team);if(v.player)q.set('player',v.player);const s=q.toString();return '/thailand'+(s?'?'+s:'')}
+type Tab='matches'|'table'|'players';
+type View={team:'senior'|'u23';player:string|null;tab:Tab};
+type T=(s:string,v?:Record<string,string|number>)=>string;
+type Who=(english:string|null)=>{label:string;href:string|null};
+function readView():View{const q=new URLSearchParams(typeof location==='undefined'?'':location.search);const tab=q.get('tab');
+ return {team:q.get('team')==='u23'?'u23':'senior',player:q.get('player'),tab:tab==='table'||tab==='players'?tab:'matches'}}
+function hrefOf(v:View){const q=new URLSearchParams();if(v.team!=='senior')q.set('team',v.team);if(v.tab!=='matches')q.set('tab',v.tab);if(v.player)q.set('player',v.player);
+ const s=q.toString();return '/thailand'+(s?'?'+s:'')}
 const profileHref=(r:SearchRow)=>`/?dbPlayer=${encodeURIComponent(r.key)}#players`;
 const nameKey=(s:string|null|undefined)=>String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]+/g,' ').trim();
 const fmtDay=(d:string|null,o:Intl.DateTimeFormatOptions={day:'numeric',month:'short',year:'numeric'})=>d?new Intl.DateTimeFormat(displayLocale(),{...o,timeZone:'UTC'}).format(new Date(d+'T12:00:00Z')):'—';
-const POS_ORDER=['GK','DF','MF','FW'] as const;
-const POS_LABEL:Record<string,string>={GK:'Goalkeepers',DF:'Defenders',MF:'Midfielders',FW:'Forwards'};
+/** FIFA writes minutes with a straight quote (15'); the site writes 15′. */
+const minute=(m:string|null)=>m?m.replace(/'/g,'′'):'';
 
 /** A competition's name in the reader's language (the file keeps FIFA's and the AFC's English names). */
-function competitionLabel(id:string,fallback:string,t:(s:string,v?:Record<string,string|number>)=>string){
+function competitionLabel(id:string,fallback:string,t:T){
  const y=(/(20\d\d)/.exec(id)??[])[1]??'';
  if(/^asian-cup-\d+-q$/.test(id))return t('AFC Asian Cup {year} qualifiers',{year:y});
  if(/^asian-cup-/.test(id))return t('AFC Asian Cup {year}',{year:y});
@@ -42,12 +53,19 @@ function competitionLabel(id:string,fallback:string,t:(s:string,v?:Record<string
  if(/^friendlies-/.test(id))return t('International friendlies {year}',{year:y});
  return fallback;
 }
+function roundLabel(m:NtMatch,t:T){
+ return [m.stage,m.group].filter((x):x is string=>!!x).filter(x=>!/^(tournament|friendlies\b.*|group stage|fifa asean cup)$/i.test(x)).map(x=>
+  /^group\s+(\S+)$/i.test(x)?t('Group {g}',{g:x.replace(/^group\s+/i,'')}):/semi/i.test(x)?t('Semi-final'):/^finals?$/i.test(x)?t('Final'):/third|3rd/i.test(x)?t('Third place')
+  :/round three/i.test(x)?t('Round 3'):x).filter((x,i,a)=>a.indexOf(x)===i).join(' · ');
+}
+const teamLabel=(team:NtTeam,t:T)=>t(baseName(team.name));
+function TeamFlag({team}:{team:NtTeam}){const iso=flagCode(team.code);return iso&&FLAG_CODES.has(iso)?<Flag code={iso}/>:<span className="nt-cc" aria-hidden>{team.code}</span>}
 
 export function ThailandPage(){
  const {t,locale,personName}=useI18n();
  const [data,setData]=useState<NtData|null>(loaded);
  const [failed,setFailed]=useState(false);
- const [view,setView]=useState<View>({team:'senior',player:null});
+ const [view,setView]=useState<View>({team:'senior',player:null,tab:'matches'});
  useEffect(()=>{if(!loaded)loadThailand().then(d=>{loaded=d;setData(d)},()=>setFailed(true))},[]);
  useEffect(()=>{const read=()=>setView(readView());read();addEventListener('popstate',read);addEventListener('gm-navigation',read);
   return()=>{removeEventListener('popstate',read);removeEventListener('gm-navigation',read)}},[]);
@@ -64,16 +82,16 @@ export function ThailandPage(){
    const k=nameKey(r.player.name);if(k){const o=byName.get(k);byName.set(k,o===undefined||o?.player.providerPersonId===id?r:null)}}
   return {byId,byName}},[rows]);
 
- if(failed)return <section className="nt"><div className="nt-empty" role="alert">{t('Couldn’t load the national team data. Try again in a moment.')}</div></section>;
- if(!data)return <section className="nt"><div className="nt-loading" role="status" aria-busy="true">{t('Loading…')}</div></section>;
+ if(failed)return <section className="ls nt"><div className="nt-empty" role="alert">{t('Couldn’t load the national team data. Try again in a moment.')}</div></section>;
+ if(!data)return <section className="ls nt"><div className="nt-loading" role="status" aria-busy="true">{t('Loading…')}</div></section>;
  const team=data.teams.find(x=>x.id===view.team)??data.teams[0];
  const senior=data.teams.find(x=>x.id==='senior')??null;
  const squad=senior?.squad??null;
  /** How a player is named and linked: the squad list, else this season's Thai League data, else FIFA's spelling. */
- const who=(english:string|null):{label:string;href:string|null}=>{
+ const who:Who=english=>{
   const k=nameKey(english);
   const sp=squad?.players.find(p=>nameKey(p.en)===k||(p.fifaNames??[]).some(n=>nameKey(n)===k));
-  if(sp)return {label:locale==='th'?sp.th:sp.en,href:sp.abroad&&sp.slug?hrefOf({team:'senior',player:sp.slug}):sp.personId!==null&&people.byId.get(sp.personId)?profileHref(people.byId.get(sp.personId)!):null};
+  if(sp)return {label:locale==='th'?sp.th:sp.en,href:sp.abroad&&sp.slug?hrefOf({team:'senior',player:sp.slug,tab:'players'}):sp.personId!==null&&people.byId.get(sp.personId)?profileHref(people.byId.get(sp.personId)!):null};
   const r=people.byName.get(k);
   if(r)return {label:personName(r.player.name,r.player.nameTh),href:profileHref(r)};
   return {label:english??'',href:null};
@@ -81,204 +99,300 @@ export function ThailandPage(){
  const abroad=view.player&&squad?squad.players.find(p=>p.slug===view.player&&p.abroad)??null:null;
  const updated=new Intl.DateTimeFormat(displayLocale(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(new Date(data.generatedAt));
  const coach=team.id==='senior'?(squad?(locale==='th'?squad.coachTh:squad.coach):team.coach):null;
+ // The sections a team has: matches always; the table when it plays in a group; the squad when one is on the site.
+ const tabs:[Tab,string][]=[['matches','Fixtures & results'],...(team.tables.length?[['table','Table'] as [Tab,string]]:[]),...(team.squad?[['players','Players'] as [Tab,string]]:[])];
+ const tab:Tab=tabs.some(([k])=>k===view.tab)?view.tab:'matches';
 
- return <section className="nt" aria-labelledby="nt-title">
-  <header className="nt-head">
-   <div className="nt-head-text">
-    <p className="nt-kicker"><Flag code="TH"/>{t('Thailand national team')}</p>
-    <h1 id="nt-title">{team.id==='u23'?t('Thailand U-23'):t('Thailand (senior team)')}</h1>
-    <p className="nt-sub">{coach&&<>{t('Head coach {name}',{name:coach})} · </>}{t('Data from FIFA and the AFC · updated {t}',{t:updated})}{team.stale&&<> · <b className="nt-stale">{t('Latest update failed: showing the last good copy')}</b></>}</p>
-   </div>
-   <nav className="nt-teams" aria-label={t('Teams')}>{data.teams.map(x=><button key={x.id} type="button" aria-pressed={x.id===team.id&&!abroad} onClick={()=>go({team:x.id==='u23'?'u23':'senior',player:null},!!abroad)}>{x.id==='u23'?t('U-23'):t('Senior team')}</button>)}</nav>
+ return <section className="ls nt" data-nt-tab={tab} aria-labelledby="nt-title">
+  <header className="ls-head nt-head">
+   <h1 id="nt-title"><Flag code="TH"/>{t('Thailand national team')}</h1>
+   <div className="md-competitions ls-comps" role="group" aria-label={t('Teams')}>{data.teams.map(x=><button key={x.id} type="button" aria-pressed={x.id===team.id}
+    onClick={()=>go({team:x.id==='u23'?'u23':'senior',player:null},!!abroad)}>{x.id==='u23'?t('U-23'):t('Senior team')}</button>)}</div>
+   {!abroad&&<nav className="ls-tabs" aria-label={t('Thailand national team sections')}>{tabs.map(([k,l])=><button key={k} type="button" aria-pressed={tab===k} onClick={()=>go({tab:k})}>{t(l)}</button>)}</nav>}
   </header>
+  <p className="nt-sub">{coach&&<>{t('Head coach {name}',{name:coach})} · </>}{t('Data from FIFA and the AFC · updated {t}',{t:updated})}{team.stale&&<> · <b className="nt-stale">{t('Latest update failed: showing the last good copy')}</b></>}</p>
 
   {abroad?<AbroadProfile p={abroad} team={senior!} squadTitle={squad?(locale==='th'?squad.titleTh:squad.title):''} announced={squad?.announced??null} onBack={()=>history.length>1?history.back():go({player:null})}/>
-   :team.id==='senior'?<Senior team={team} who={who} people={people.byId} onAbroad={slug=>go({player:slug},true)}/>
-   :<U23 team={team} who={who}/>}
+   :<>
+    <Kpis team={team}/>
+    {tab==='table'?<Tables team={team}/>
+     :tab==='players'?<SquadTable team={team} people={people.byId} onAbroad={slug=>go({player:slug},true)}/>
+     :<Matches key={team.id} team={team} who={who}/>}
+    {team.id==='u23'&&<p className="nt-note">{t('The U-23 squad list is not on the site yet.')}</p>}
+   </>}
 
   <p className="nt-foot">{t('Results, scorers and line-ups as FIFA publishes them; the Asian Cup feeds of the AFC; the squad as the Football Association of Thailand announced it. Kick-off times are Thailand time.')}</p>
  </section>;
 }
 
-type Who=(english:string|null)=>{label:string;href:string|null};
-
-function TeamLabel({team,mark}:{team:NtTeam;mark?:'win'|'lose'}){
- const {t}=useI18n();const iso=flagCode(team.code);
- return <span className="nt-team" data-thai={team.code==='THA'||undefined} data-mark={mark}>{iso?<Flag code={iso}/>:<span className="nt-cc" aria-hidden>{team.code}</span>}<span>{t(baseName(team.name))}</span></span>;
-}
-
-function roundLabel(m:NtMatch,t:(s:string,v?:Record<string,string|number>)=>string){
- return [m.stage,m.group].filter((x):x is string=>!!x).filter(x=>!/^(tournament|friendlies\b.*|group stage|fifa asean cup)$/i.test(x)).map(x=>
-  /^group\s+(\S+)$/i.test(x)?t('Group {g}',{g:x.replace(/^group\s+/i,'')}):/semi/i.test(x)?t('Semi-final'):/^finals?$/i.test(x)?t('Final'):/third|3rd/i.test(x)?t('Third place')
-  :/round three/i.test(x)?t('Round 3'):x).filter((x,i,a)=>a.indexOf(x)===i).join(' · ');
-}
-
-function MatchRow({m,who,agg,showComp=false}:{m:NtMatch;who:Who;agg?:{thailand:number;opponent:number};showComp?:boolean}){
- const {t}=useI18n();
- const played=isPlayed(m),o=outcome(m),side=thaiSide(m);
- const mark=(s:'home'|'away')=>!played||o==='D'?undefined:(s===side)===(o==='W')?'win':'lose';
- const goals=(s:'home'|'away')=>m.goals.filter(g=>g.side===s);
- const round=roundLabel(m,t);
- return <li className="nt-m" data-o={o??undefined}>
-  <span className="nt-m-meta">{m.status==='postponed'?<b className="nt-postponed">{t('Postponed')}</b>:<>{fmtDay(m.date,{day:'numeric',month:'short'})}{m.time&&<> · {m.time}</>}</>}
-   {showComp&&<> · {competitionLabel(m.competition,m.competitionName,t)}</>}{round&&<> · {round}</>}</span>
-  <span className="nt-m-home"><TeamLabel team={m.home} mark={mark('home')}/></span>
-  <span className="nt-m-score" aria-label={played?`${m.score![0]}–${m.score![1]}`:t('To be played')}>{played?<span className="nt-sc">{m.score![0]}<i>–</i>{m.score![1]}</span>:<em>{t('vs')}</em>}
-   {m.penalties&&<small>{t('pens {a}–{b}',{a:m.penalties[0],b:m.penalties[1]})}</small>}
-   {agg&&<small>{t('Thailand {a}–{b} on aggregate',{a:agg.thailand,b:agg.opponent})}</small>}</span>
-  <span className="nt-m-away"><TeamLabel team={m.away} mark={mark('away')}/></span>
-  {played&&m.goals.length>0&&<span className="nt-m-goals">
-   <span>{goals('home').map((g,i)=><Goal key={i} g={g} who={who} thai={side==='home'}/>)}</span><span>{goals('away').map((g,i)=><Goal key={i} g={g} who={who} thai={side==='away'}/>)}</span></span>}
-  {m.venue&&<span className="nt-m-venue">{m.venue}{m.city&&<>, {m.city}</>}</span>}
- </li>;
-}
-function Goal({g,who,thai}:{g:NtMatch['goals'][number];who:Who;thai:boolean}){
- // Thai names for Thailand's players, also for an own goal one of them scored for the other side.
- const {t}=useI18n();const w=thai||g.ownGoal?who(g.player):{label:g.player??'',href:null};
- return <span className="nt-goal">{w.href?<a href={w.href}>{w.label}</a>:w.label} {g.minute}{g.ownGoal&&<> ({t('o.g.')})</>}</span>;
-}
-
-function GroupTable({tb}:{tb:NtTable}){
- const {t}=useI18n();
- return <div className="nt-scroll"><table className="nt-table">
-  <thead><tr><th scope="col">#</th><th scope="col">{t('Team')}</th><th scope="col" title={t('Played')}>{t('P')}</th><th scope="col">{t('W')}</th><th scope="col">{t('D')}</th><th scope="col">{t('L')}</th>
-   <th scope="col" className="nt-wide">{t('GF')}</th><th scope="col" className="nt-wide">{t('GA')}</th><th scope="col">{t('GD')}</th><th scope="col">{t('Pts')}</th></tr></thead>
-  <tbody>{tb.rows.map(r=><tr key={`${r.team.code}${r.team.name}`} data-thai={r.team.code==='THA'||undefined}>
-   <td>{r.rank}</td><td><TeamLabel team={r.team}/></td><td>{r.played}</td><td>{r.won}</td><td>{r.drawn}</td><td>{r.lost}</td>
-   <td className="nt-wide">{r.goalsFor}</td><td className="nt-wide">{r.goalsAgainst}</td><td>{r.goalsFor-r.goalsAgainst>0?'+':''}{r.goalsFor-r.goalsAgainst}</td><td><b>{r.points}</b></td></tr>)}</tbody>
- </table></div>;
-}
-
-function Form({ms}:{ms:NtMatch[]}){
- const {t}=useI18n();
- return <div className="nt-form" aria-label={t('Last {n} results',{n:ms.length})}>{ms.map(m=>{const o=outcome(m);const op=opponent(m);
-  return <span key={m.id} data-o={o} title={`${fmtDay(m.date)} · ${t(baseName(op.name))} ${thaiSide(m)==='home'?m.score!.join('–'):[m.score![1],m.score![0]].join('–')}`}>{o?t(o):'·'}</span>})}</div>;
-}
-
-function Senior({team,who,people,onAbroad}:{team:NtTeamData;who:Who;people:Map<number,SearchRow>;onAbroad:(slug:string)=>void}){
+/** The headline numbers, in the navy strip League & Stats shows above its table. */
+function Kpis({team}:{team:NtTeamData}){
  const {t}=useI18n();
  const today=bangkokToday();
  const done=results(team.matches),next=upcoming(team.matches,today),later=postponed(team.matches);
- const year=today.slice(0,4),thisYear=record(done.filter(m=>(m.date??'').startsWith(year)));
+ const year=today.slice(0,4),rec=record(done.filter(m=>(m.date??'').startsWith(year)));
  const yearLabel=new Intl.DateTimeFormat(displayLocale(),{year:'numeric',timeZone:'UTC'}).format(new Date(`${year}-07-01T12:00:00Z`));
- const agg=aggregates(team.matches);
- const current=later[0]??next[0]??null;
- const currentTables=current?team.tables.filter(tb=>tb.competition===current.competition):[];
- const r=team.ranking;
- return <>
-  <div className="nt-cards">
-   {r&&<article className="nt-card nt-rank">
-    <p className="nt-card-label"><Trophy size={14} aria-hidden/>{t('FIFA world ranking')}</p>
-    <p className="nt-big">{r.rank}<small>/{r.teams}</small></p>
-    <p className="nt-card-line">{t('{pts} points',{pts:r.points.toLocaleString(displayLocale(),{minimumFractionDigits:2,maximumFractionDigits:2})})}{r.asiaRank&&<> · {t('{n} in Asia',{n:r.asiaRank})}</>}</p>
-    {r.official.rank!==null&&r.official.date&&<p className="nt-card-note">{t('Last official ranking ({date}): {rank}',{date:fmtDay(r.official.date),rank:r.official.rank})}</p>}
-   </article>}
-   <article className="nt-card">
-    <p className="nt-card-label"><ListOrdered size={14} aria-hidden/>{t('Last {n} results',{n:Math.min(5,done.length)})}</p>
-    <Form ms={done.slice(0,5).reverse()}/>
-    <p className="nt-card-line">{t('{year}: played {p} · won {w} · drawn {d} · lost {l}',{year:yearLabel,p:thisYear.played,w:thisYear.won,d:thisYear.drawn,l:thisYear.lost})}</p>
-    <p className="nt-card-note">{t('Goals {f}–{a}',{f:thisYear.goalsFor,a:thisYear.goalsAgainst})}</p>
-   </article>
-   <article className="nt-card">
-    <p className="nt-card-label"><CalendarClock size={14} aria-hidden/>{t('Next')}</p>
-    {next[0]?<><p className="nt-card-strong">{competitionLabel(next[0].competition,next[0].competitionName,t)}</p>
-      <p className="nt-card-line">{fmtDay(next[0].date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}{next[0].time&&<> · {next[0].time}</>} · {t('vs {team}',{team:t(baseName(opponent(next[0]).name))})}</p></>
-     :later[0]?<><p className="nt-card-strong">{competitionLabel(later[0].competition,later[0].competitionName,t)}</p>
-      <p className="nt-card-line"><b className="nt-postponed">{t('Postponed')}</b> · {t('new dates to be confirmed')}</p></>
-     :<p className="nt-card-line">{t('No fixture announced yet.')}</p>}
-   </article>
-  </div>
-
-  {current&&<section className="nt-sec" aria-labelledby="nt-now">
-   <h2 id="nt-now" className="nt-h2"><CalendarDays size={16} aria-hidden/>{competitionLabel(current.competition,current.competitionName,t)}</h2>
-   {current.status==='postponed'&&<p className="nt-note">{t('The AFC postponed the tournament on 3 Nov 2026; the new dates are still to be confirmed. The group and matches below are as the AFC lists them now, without dates.')}</p>}
-   <div className="nt-now">
-    {currentTables.map(tb=><div key={tb.group} className="nt-now-table"><h3 className="nt-h3">{t('Group {g}',{g:String(tb.group).replace(/^group\s+/i,'')})}</h3><GroupTable tb={tb}/></div>)}
-    <div className="nt-now-list"><h3 className="nt-h3">{t('Thailand’s matches')}</h3>
-     <ol className="nt-ms">{team.matches.filter(m=>m.competition===current.competition).map(m=><MatchRow key={m.id} m={m} who={who}/>)}</ol></div>
-   </div>
-  </section>}
-
-  {team.squad&&<Squad team={team} people={people} onAbroad={onAbroad}/>}
-
-  <section className="nt-sec" aria-labelledby="nt-results">
-   <h2 id="nt-results" className="nt-h2"><ListOrdered size={16} aria-hidden/>{t('Results')}</h2>
-   {byCompetition(team.matches).map(c=><div key={c.id} className="nt-comp">
-    <h3 className="nt-h3">{competitionLabel(c.id,c.name,t)}</h3>
-    <ol className="nt-ms">{c.matches.map(m=><MatchRow key={m.id} m={m} who={who} agg={agg.get(m.id)}/>)}</ol>
-   </div>)}
-  </section>
- </>;
+ const form=done.slice(0,5).reverse();
+ const r=team.ranking,n=next[0]??null,p=later[0]??null;
+ const points=r?r.points.toLocaleString(displayLocale(),{minimumFractionDigits:2,maximumFractionDigits:2}):'';
+ return <dl className="ls-kpis nt-kpis">
+  {r&&<div title={r.official.rank!==null&&r.official.date?t('Last official ranking ({date}): {rank}',{date:fmtDay(r.official.date),rank:r.official.rank}):undefined}>
+   <dt>{t('FIFA world ranking')}</dt><dd>{r.rank}<small> / {r.teams} · {t('{pts} points',{pts:points})}</small></dd></div>}
+  {r?.asiaRank&&<div><dt>{t('In Asia')}</dt><dd>{r.asiaRank}</dd></div>}
+  <div><dt>{t('Last {n} results',{n:form.length})}</dt><dd><span className="ls-form">{form.map(m=>{const o=outcome(m)!;const s=thaiSide(m)==='home'?m.score!:[m.score![1],m.score![0]];
+   return <i key={m.id} data-result={o} title={`${fmtDay(m.date)} · ${teamLabel(opponent(m),t)} ${s[0]}–${s[1]}`}>{t(o)}</i>})}</span></dd></div>
+  <div><dt>{t('{year}: won · drawn · lost',{year:yearLabel})}</dt><dd>{rec.won} · {rec.drawn} · {rec.lost}<small> {t('{n} matches',{n:rec.played})}</small></dd></div>
+  <div><dt>{t('Goals {year}',{year:yearLabel})}</dt><dd>{rec.goalsFor}–{rec.goalsAgainst}</dd></div>
+  <div className="nt-kpi-next"><dt>{t('Next')}</dt><dd>{n?<>{t('vs {team}',{team:teamLabel(opponent(n),t)})}<small> {fmtDay(n.date,{day:'numeric',month:'short'})}{n.time&&<> · {n.time}</>}</small></>
+   :p?<>{competitionLabel(p.competition,p.competitionName,t)}<small> {t('Postponed')}</small></>:<small>{t('No fixture announced yet.')}</small>}</dd></div>
+ </dl>;
 }
 
-function Squad({team,people,onAbroad}:{team:NtTeamData;people:Map<number,SearchRow>;onAbroad:(slug:string)=>void}){
+/** Scorers under the names, as Match results writes them: the short name, then the minutes. */
+function scorers(m:NtMatch,who:Who){
+ const side=thaiSide(m);
+ const out={home:new Map<string,string[]>(),away:new Map<string,string[]>()};
+ for(const g of m.goals){const thai=(g.side===side)!==g.ownGoal;// a Thai player: for Thailand, or an own goal for the other side
+  const k=callName(thai?who(g.player).label:g.player??'')+(g.ownGoal?'\u0001OG':'');out[g.side].set(k,[...(out[g.side].get(k)??[]),minute(g.minute)])}
+ const fmt=(mp:Map<string,string[]>)=>[...mp.entries()].map(([k,ms])=>{const [name,tag]=k.split('\u0001');return {text:`${name} ${ms.join(', ')}`,og:!!tag}});
+ return {home:fmt(out.home),away:fmt(out.away)};
+}
+function Score({m}:{m:NtMatch}){
+ const {t}=useI18n();const played=isPlayed(m);
+ return <strong className={'md-score '+(played?'completed':m.status==='postponed'?'status':'')}>{played?`${m.score![0]} – ${m.score![1]}`:m.status==='postponed'?t('Postponed'):m.time??t('vs')}</strong>;
+}
+
+/** Fixtures and results the way Match results shows them: rows under each competition, the chosen match in the panel. */
+function Matches({team,who}:{team:NtTeamData;who:Who}){
+ const {t}=useI18n();
+ const agg=useMemo(()=>aggregates(team.matches),[team]);
+ // Competitions, the latest first; inside one, in the order they were played.
+ const groups=useMemo(()=>{const map=new Map<string,NtMatch[]>();for(const m of [...team.matches].sort(byKickoff))map.set(m.competition,[...(map.get(m.competition)??[]),m]);
+  const last=(ms:NtMatch[])=>ms.map(m=>m.date??'9999').sort().at(-1)!;
+  return [...map.entries()].map(([id,ms])=>({id,name:ms[0].competitionName,matches:ms})).sort((a,b)=>last(b.matches).localeCompare(last(a.matches)))},[team]);
+ const done=results(team.matches);
+ const [picked,setPicked]=useState<string|null>(null);
+ const selected=team.matches.find(m=>m.id===picked)??done[0]??team.matches[0]??null;
+ const goals=done.reduce((s,m)=>s+m.score![0]+m.score![1],0);
+ // Phones get Match results' stacked layout (md-compact): the list, then the match panel under it.
+ const [compact,setCompact]=useState(false);
+ useEffect(()=>{const q=matchMedia('(max-width: 759px)');const f=()=>setCompact(q.matches);f();q.addEventListener('change',f);return()=>q.removeEventListener('change',f)},[]);
+ const choose=(id:string)=>{setPicked(id);
+  // Phones show the panel under the list: bring it into view, as Match results does.
+  if(typeof window!=='undefined'&&window.innerWidth<=760)requestAnimationFrame(()=>document.querySelector('.nt-md .md-detail')?.scrollIntoView({behavior:'smooth',block:'start'}))};
+ const hub=<section className="md-hub md2 nt-md" data-mode="fixtures" aria-label={t('Fixtures & results')}>
+  <div className="md2-layout">
+   <article className="md-schedule-panel md2-list-panel">
+    <header><h2>{t('Fixtures & results')}</h2><span>{t('{n} matches',{n:team.matches.length})} · {t('{n} goals',{n:goals})}</span></header>
+    <div className="md-scroll" tabIndex={0} aria-label={t('Fixture list')}><div className="md-fixture-list md2-fixtures">
+     {groups.map(g=><section key={g.id}><h3>{competitionLabel(g.id,g.name,t)}{g.matches.every(m=>m.status==='postponed')&&<b className="nt-postponed">{t('Postponed')}</b>}</h3>
+      {g.matches.map(m=>{const played=isPlayed(m),sc=played&&m.goals.length?scorers(m,who):null,round=roundLabel(m,t);
+       const won=(s:'home'|'away')=>played&&(s==='home'?m.score![0]>m.score![1]:m.score![1]>m.score![0])||undefined;
+       return <button type="button" key={m.id} className={m.id===selected?.id?'selected':''} data-result={outcome(m)??undefined} data-sc={sc?'':undefined} onClick={()=>choose(m.id)}>
+        <time><b>{m.date?fmtDay(m.date,{day:'numeric',month:'short'}):t('TBC')}</b><small>{round||(m.date?fmtDay(m.date,{year:'numeric'}):'')}</small></time>
+        <span className="md-match-team" data-won={won('home')}><span className="md-team-link"><span>{teamLabel(m.home,t)}</span><TeamFlag team={m.home}/></span></span>
+        <Score m={m}/>
+        <span className="md-match-team away" data-won={won('away')}><span className="md-team-link"><TeamFlag team={m.away}/><span>{teamLabel(m.away,t)}</span></span></span>
+        <small className="md2-crowd">{m.penalties?t('pens {a}–{b}',{a:m.penalties[0],b:m.penalties[1]}):''}</small>
+        {sc&&<span className="md2-scorers">{(['home','away'] as const).map((s,i)=><Fragment key={s}>{i===1&&<span/>}<span>{sc[s].map((x,j)=><em key={j}>{x.text}{x.og&&<i title={t('Own goal')}>{t('og')}</i>}</em>)}</span></Fragment>)}</span>}
+       </button>;})}
+     </section>)}
+    </div></div>
+   </article>
+   {selected&&<MatchPanel key={selected.id} m={selected} who={who} agg={agg.get(selected.id)}/>}
+  </div>
+ </section>;
+ return compact?<div className="md-compact">{hub}</div>:hub;
+}
+
+function MatchPanel({m,who,agg}:{m:NtMatch;who:Who;agg?:{thailand:number;opponent:number}}){
+ const {t}=useI18n();
+ const [tab,setTab]=useState<'events'|'lineups'>('events');
+ const played=isPlayed(m),side=thaiSide(m),round=roundLabel(m,t);
+ const status=played?t('Result'):m.status==='postponed'?t('Postponed'):t('Upcoming');
+ const order=(x:string|null)=>{const [a,b]=String(x??'').replace(/'/g,'').split('+');return Number(a)+Number(b??0)/100};
+ const goals=[...m.goals].sort((a,b)=>order(a.minute)-order(b.minute));
+ // The side panel is narrow: very long names keep the first and last word, as on Match results.
+ const short=(s:string)=>{const w=s.split(/\s+/);return s.length>22&&w.length>2?`${w[0]} ${w[w.length-1]}`:s};
+ const person=(english:string|null,thai:boolean)=>{const w=thai?who(english):{label:english??'',href:null};const label=short(w.label);return w.href?<a href={w.href}>{label}</a>:label};
+ return <aside className="md-detail" aria-label={t('Selected match')}>
+  <div className="md-detail-kicker"><span>{competitionLabel(m.competition,m.competitionName,t)}{round&&<> · {round}</>}</span><span>{status.toUpperCase()}</span></div>
+  <div className="md-scoreboard">
+   {(['home','away'] as const).map((s,i)=><Fragment key={s}>{i===1&&<div><Score m={m}/><small>{m.date?fmtDay(m.date):t('Date to be confirmed')}{m.time&&m.status!=='postponed'&&played?<> · {m.time}</>:null}</small></div>}
+    <div><span className="md-sb-team"><TeamFlag team={m[s]}/><strong>{teamLabel(m[s],t)}</strong></span><small>{t(s==='home'?'HOME':'AWAY')}</small></div></Fragment>)}
+  </div>
+  {(m.venue||!played)&&<p className="md-venue"><MapPin size={14} aria-hidden/>{m.venue?<>{m.venue}{m.city&&<>, {m.city}</>}</>:t('Venue to be confirmed')}</p>}
+  <section className="md2-compact" aria-label={t('Match report')}>
+   {played?<>
+    <div className="md2-ctabs" role="group"><button type="button" aria-pressed={tab==='events'} onClick={()=>setTab('events')}>{t('Events')}</button><button type="button" aria-pressed={tab==='lineups'} onClick={()=>setTab('lineups')}>{t('Lineups')}</button></div>
+    <div className="md2-cbody">{tab==='events'?(goals.length?<ol className="md2-events">{goals.map((g,i)=>{const label=<>⚽ {person(g.player,(g.side===side)!==g.ownGoal)}{g.ownGoal?` (${t('OG')})`:''}</>;
+      return <li key={i}><span>{g.side==='home'?label:null}</span><b>{minute(g.minute)}</b><span>{g.side==='away'?label:null}</span></li>})}</ol>
+     // A score with goals but no scorers: FIFA did not publish them (King's Cup 2026), which is not "no goals".
+     :<p className="md-caption">{m.score![0]+m.score![1]>0?t('FIFA has not published the scorers of this match.'):t('No goals')}</p>)
+     :m.lineup?<div className="md2-xi nt-xi">{([['Thailand starting XI',m.lineup.starters],['Came on',m.lineup.cameOn]] as const).map(([h,list])=><div key={h}><h4>{t(h)}</h4>
+       <ol>{list.map(p=><li key={p.id}><b>{p.number??''}</b><span>{person(p.name,true)}{p.captain&&<> ({t('C')})</>}</span></li>)}</ol></div>)}</div>
+     :<p className="md-caption">{t('FIFA has not published the line-ups of this match.')}</p>}</div>
+    {(m.penalties||agg)&&<p className="md2-cfoot">{m.penalties&&<span>{t('pens {a}–{b}',{a:m.penalties[0],b:m.penalties[1]})}</span>}{agg&&<span>{t('Thailand {a}–{b} on aggregate',{a:agg.thailand,b:agg.opponent})}</span>}</p>}
+   </>:<p className="md-caption">{m.status==='postponed'?t('The AFC postponed the tournament on 3 Nov 2026; the new dates are still to be confirmed. The group and matches below are as the AFC lists them now, without dates.')
+    :t('Kick-off {time}, Thailand time.',{time:m.time??'—'})}</p>}
+  </section>
+ </aside>;
+}
+
+/** The groups the way League & Stats shows a table, with Thailand's matches in the round panel beside it. */
+function Tables({team}:{team:NtTeamData}){
+ const {t}=useI18n();
+ const comps=[...new Set(team.tables.map(tb=>tb.competition??''))];
+ return <>{comps.map(c=>{const tbs=team.tables.filter(tb=>(tb.competition??'')===c),ms=team.matches.filter(m=>m.competition===c).sort(byKickoff);
+  const name=ms[0]?.competitionName??c,waiting=ms.length>0&&ms.every(m=>m.status==='postponed');
+  return <div key={c} className="ls-table-layout nt-tl">
+   <article className="md-table-panel ls-card">
+    <header><h2>{competitionLabel(c,name,t)}</h2><span>{t('As the AFC publishes it')}</span></header>
+    {waiting&&<p className="nt-note">{t('The AFC postponed the tournament on 3 Nov 2026; the new dates are still to be confirmed. The group and matches below are as the AFC lists them now, without dates.')}</p>}
+    <div className="ls-scroll">{tbs.map(tb=><section key={tb.group}><h3>{t('Group {g}',{g:String(tb.group).replace(/^group\s+/i,'')})}</h3>
+     <table className="ls-table"><thead><tr>{['#','Team','P','W','D','L','GF','GA','GD','Pts'].map(h=><th key={h}>{t(h)}</th>)}</tr></thead>
+      <tbody>{tb.rows.map(r=>{const gd=r.goalsFor-r.goalsAgainst;return <tr key={`${r.team.code}${r.team.name}`} className={r.team.code==='THA'?'selected':''}>
+       <td>{r.rank}</td><td><span className="md-club-button"><TeamFlag team={r.team}/><span>{teamLabel(r.team,t)}</span></span></td>
+       <td>{r.played}</td><td>{r.won}</td><td>{r.drawn}</td><td>{r.lost}</td><td>{r.goalsFor}</td><td>{r.goalsAgainst}</td><td className={gd>0?'ls-plus':undefined}>{gd>0?'+':''}{gd}</td><td className="ls-pts">{r.points}</td></tr>})}</tbody></table></section>)}</div>
+   </article>
+   <article className="ls-card md-round-panel"><header><h2>{t('Thailand’s matches')}</h2></header>
+    <div className="md-scroll">{ms.map(m=>{const played=isPlayed(m);return <div className="md-mini-match" key={m.id}>
+     <small>{m.status==='postponed'?t('Postponed'):fmtDay(m.date)}{roundLabel(m,t)&&<> · {roundLabel(m,t)}</>}</small>
+     {(['home','away'] as const).map((s,i)=><span key={s}><span className="nt-mini-team"><TeamFlag team={m[s]}/>{teamLabel(m[s],t)}</span><b>{played?m.score![i]:'–'}</b></span>)}</div>})}</div>
+   </article>
+  </div>})}</>;
+}
+
+type Role='started'|'sub'|'unused'|'out';
+const ROLE:Record<Role,string>={started:'Started',sub:'Came on',unused:'Unused substitute',out:'Not in the matchday squad'};
+type Sort='list'|'name'|'age'|'apps'|'starts'|'goals';
+
+/** The latest squad the way Squad lists a club's players: a sortable table, the chosen player in the panel beside it. */
+function SquadTable({team,people,onAbroad}:{team:NtTeamData;people:Map<number,SearchRow>;onAbroad:(slug:string)=>void}){
  const {t,locale,teamName}=useI18n();
  const sq=team.squad!;
- const first=team.matches.filter(m=>m.lineup&&isPlayed(m)).map(m=>m.date).sort()[0]??null;
- return <section className="nt-sec" aria-labelledby="nt-squad">
-  <div className="nt-sec-head">
-   <h2 id="nt-squad" className="nt-h2"><UsersRound size={16} aria-hidden/>{t('Latest squad')}</h2>
-   <p className="nt-sub">{locale==='th'?sq.titleTh:sq.title} · {t('{n} players',{n:sq.players.length})} · {t('announced {date}',{date:fmtDay(sq.announced)})}</p>
-   <a className="nt-dream" href="/dream-team?m=th"><Star size={14} aria-hidden/>{t('Build your Thailand dream team')}</a>
-  </div>
-  <div className="nt-squad">{POS_ORDER.map(pos=>{const list=sq.players.filter(p=>p.pos===pos);if(!list.length)return null;
-   return <div key={pos} className="nt-pos"><h3 className="nt-h3">{t(POS_LABEL[pos])} <span className="nt-count">{list.length}</span></h3>
-    <ul className="nt-players">{list.map(p=>{const row=p.personId!==null&&!p.abroad?people.get(p.personId)??null:null;
-     const name=locale==='th'?p.th:p.en,other=locale==='th'?p.en:p.th;
-     const body=<><span className="nt-p-main"><b>{name}</b><small>{other}</small></span>
-      <span className="nt-p-club">{p.abroad?<><span className="nt-abroad"><Plane size={11} aria-hidden/>{t('Abroad')}</span>{p.country&&<Flag code={p.country}/>}<span>{locale==='th'?p.clubTh:p.club}</span></>
-       :<><ClubCrest name={p.club}/><span>{teamName(p.club)}</span></>}</span>
-      <span className="nt-p-stats" title={t('Matches for Thailand with FIFA line-ups since {date}',{date:fmtDay(first)})}>{p.apps===null?'—':<>{t('{n} apps',{n:p.apps})}{p.goals?<> · {t('{n} goals',{n:p.goals})}</>:null}</>}</span></>;
-     return <li key={p.th}>{p.abroad&&p.slug?<button type="button" className="nt-player" onClick={()=>onAbroad(p.slug!)}>{body}</button>
-      :row?<a className="nt-player" href={profileHref(row)}>{body}</a>:<span className="nt-player">{body}</span>}</li>})}</ul></div>})}</div>
-  <p className="nt-note">{t('Apps and goals count Thailand’s matches whose line-ups FIFA published ({n} matches since {date}); — means none of those line-ups has the player. Tap a player for his profile.',{n:sq.lineupMatches,date:fmtDay(first)})}</p>
-  <p className="nt-src">{t('Source')}: {sq.sources.map((s,i)=><a key={s} href={s} target="_blank" rel="noopener noreferrer">{i===0?'PPTV HD 36':'Siamsport'}<ExternalLink size={11} aria-hidden/></a>)} · {t('as the Football Association of Thailand announced it')}</p>
- </section>;
-}
-
-function AbroadProfile({p,team,squadTitle,announced,onBack}:{p:NtSquadPlayer;team:NtTeamData;squadTitle:string;announced:string|null;onBack:()=>void}){
- const {t,locale,teamName}=useI18n();
- const games=playerMatches(team.matches,[p.en,...(p.fifaNames??[])]);
- const first=team.matches.filter(m=>m.lineup&&isPlayed(m)).map(m=>m.date).sort()[0]??null;
- return <article className="nt-profile" aria-labelledby="nt-pname">
-  <button type="button" className="nt-back" onClick={onBack}><ArrowLeft size={15} aria-hidden/>{t('Back to the squad')}</button>
-  <header className="nt-p-head">
-   <span className="nt-p-mark" aria-hidden><Shirt size={26}/></span>
-   <div><p className="nt-kicker"><Flag code="TH"/>{t('Thailand national team')} · {t(POS_LABEL[p.pos].replace(/s$/,''))}</p>
-    <h2 id="nt-pname">{locale==='th'?p.th:p.en}</h2><p className="nt-sub">{locale==='th'?p.en:p.th}</p></div>
+ const [query,setQuery]=useState(''),[position,setPosition]=useState('All'),[sort,setSort]=useState<Sort>('list'),[selected,setSelected]=useState<string|null>(null);
+ // The last five matches with FIFA line-ups (oldest first, latest on the right, as on Squad).
+ const withLineups=results(team.matches).filter(m=>m.lineup);
+ const recent=withLineups.slice(0,5).reverse();
+ const first=withLineups.at(-1)?.date??null;
+ const roleIn=(m:NtMatch,p:NtSquadPlayer):Role=>{const ns=new Set([p.en,...(p.fifaNames??[])].map(nameKey));const has=(l:{name:string|null}[])=>l.some(x=>ns.has(nameKey(x.name)));
+  return has(m.lineup!.starters)?'started':has(m.lineup!.cameOn)?'sub':has(m.lineup!.bench)?'unused':'out'};
+ // Apps, starts and goals counted here from the same line-ups as the squares (his English name and FIFA's spellings).
+ const list=sq.players.map((p,i)=>{const row=p.personId!==null&&!p.abroad?people.get(p.personId)??null:null,n=squadTotals(team.matches,p);
+  return {p,i,row,age:row?.age??null,roles:recent.map(m=>roleIn(m,p)),apps:n?.apps??null,starts:n?.starts??null,goals:n?.goals??null}});
+ type Item=typeof list[number];
+ const name=(p:NtSquadPlayer)=>locale==='th'?p.th:p.en,other=(p:NtSquadPlayer)=>locale==='th'?p.en:p.th;
+ const club=(p:NtSquadPlayer)=>p.abroad?(locale==='th'?p.clubTh:p.club):teamName(p.club);
+ const q=query.trim().toLowerCase();
+ const desc=(f:(x:Item)=>number|null)=>(a:Item,b:Item)=>(f(b)??-1)-(f(a)??-1)||a.i-b.i;
+ const by:Record<Sort,(a:Item,b:Item)=>number>={list:(a,b)=>a.i-b.i,name:(a,b)=>name(a.p).localeCompare(name(b.p),locale),age:(a,b)=>(a.age??99)-(b.age??99)||a.i-b.i,
+  apps:desc(x=>x.apps),starts:desc(x=>x.starts),goals:desc(x=>x.goals)};
+ const rows=list.filter(x=>(position==='All'||x.p.pos===position)&&(!q||[x.p.th,x.p.en,x.p.club,x.p.clubTh,club(x.p)].some(s=>s.toLowerCase().includes(q)))).sort(by[sort]);
+ const current=rows.find(x=>x.p.en===selected)??rows[0]??null;
+ const open=(x:Item)=>{if(x.p.abroad&&x.p.slug)onAbroad(x.p.slug);else if(x.row)location.assign(profileHref(x.row))};
+ const sortHead=(key:Sort,label:string,cls='tp-num')=><th scope="col" className={cls} aria-sort={sort===key?(key==='list'||key==='name'||key==='age'?'ascending':'descending'):undefined}>
+  <button type="button" className="tp-sort" onClick={()=>setSort(key)}>{t(label)}</button></th>;
+ const nameCell=(x:Item)=>{const body=name(x.p);
+  return x.p.abroad&&x.p.slug?<button type="button" className="tp-player-link" title={body} onClick={()=>onAbroad(x.p.slug!)}>{body}</button>
+   :x.row?<a className="tp-player-link" href={profileHref(x.row)} title={body}>{body}</a>:<span className="tp-player-link">{body}</span>};
+ return <article className="to-panel tp-panel nt-sq" aria-label={t('Latest squad')}>
+  <header><h2 className="tp-title">{t('Players')} <small>{rows.length===list.length?list.length:`${rows.length} / ${list.length}`}</small></h2>
+   <div className="tp-posbar" role="group" aria-label={t('Position')}>{(['All','GK','DF','MF','FW'] as const).map(code=><button key={code} type="button" aria-pressed={position===code} onClick={()=>setPosition(code)}>{code==='All'?t('All'):code}<em>{code==='All'?list.length:list.filter(x=>x.p.pos===code).length}</em></button>)}</div>
+   <div className="tp-controls"><label className="tp-search"><Search size={16} aria-hidden/><input aria-label={t('Search the squad')} placeholder={t('Name or club')} value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button type="button" aria-label={t('Clear')} onClick={()=>setQuery('')}><X size={14}/></button>}</label>
+    <select className="tp-pos-select" aria-label={t('Position')} value={position} onChange={e=>setPosition(e.target.value)}><option value="All">{t('All positions')}</option>{['GK','DF','MF','FW'].map(p=><option key={p}>{p}</option>)}</select></div>
+   <p className="nt-sq-meta"><b>{locale==='th'?sq.titleTh:sq.title}</b> · {t('announced {date}',{date:fmtDay(sq.announced)})}<a className="nt-dream" href="/dream-team?m=th"><Star size={13} aria-hidden/>{t('Build your Thailand dream team')}</a></p>
   </header>
-  <dl className="nt-facts">
-   <div><dt>{t('Club')}</dt><dd>{p.country&&<Flag code={p.country}/>}{locale==='th'?p.clubTh:p.club}</dd></div>
-   <div><dt>{t('Club’s country')}</dt><dd>{p.country?t(p.country==='JP'?'Japan':p.country==='DE'?'Germany':p.country):'—'}</dd></div>
-   <div><dt>{t('Latest call-up')}</dt><dd>{squadTitle}{announced&&<> · {fmtDay(announced)}</>}</dd></div>
-   {p.formerClub&&<div><dt>{t('In Thai League')}</dt><dd><a href={teamTarget(p.formerClub)}><ClubCrest name={p.formerClub}/>{teamName(p.formerClub)}</a>{p.formerSeason&&<> ({p.formerSeason})</>}</dd></div>}
-  </dl>
-  <div className="nt-p-stats-row">
-   <div><b>{p.apps??'—'}</b><span>{t('Apps')}</span></div><div><b>{p.starts??'—'}</b><span>{t('Starts')}</span></div><div><b>{p.goals??'—'}</b><span>{t('Goals')}</span></div>
+  <div className="to-scroll tp-scroll">
+   <p className="tp-swipe">{t('Swipe the table sideways for more columns')} →</p>
+   <div className="tp-table-layout"><div className="tp-table-scroll"><table><thead><tr>{sortHead('list','#','tp-c-no')}{sortHead('name','Player','tp-c-name')}<th scope="col" className="tp-c-pos">{t('Pos')}</th><th scope="col" className="nt-c-club">{t('Club')}</th>
+    {sortHead('age','Age','tp-num tp-c-age')}<th scope="col" className="tp-c-last" title={t('Last {n}: Thailand’s latest matches with FIFA line-ups; latest on the right',{n:recent.length})}>{t('Last {n}',{n:recent.length||5})}</th>{sortHead('apps','Apps')}{sortHead('starts','Starts')}{sortHead('goals','Goals')}</tr></thead>
+    <tbody>{rows.map(x=><tr key={x.p.en} data-position={x.p.pos} aria-selected={current?.p.en===x.p.en} onClick={e=>{
+      // Phones and tablets have no side panel (≤979px): a tap on the row opens the player, as on Squad.
+      if(typeof matchMedia==='function'&&matchMedia('(max-width: 979px)').matches&&!(e.target as Element).closest('button,a')){open(x);return}
+      setSelected(x.p.en)}}>
+     <td>{x.i+1}</td>
+     <td>{nameCell(x)}<small className="tp-name-th tp-name-alt" lang={locale==='th'?'en':'th'}>{other(x.p)}</small></td>
+     <td><span className="tp-position" data-position={x.p.pos}>{x.p.pos}</span></td>
+     <td className="nt-club" title={club(x.p)}>{x.p.abroad?<><Flag code={x.p.country}/><span>{club(x.p)}</span></>:<><ClubCrest name={x.p.club}/><span>{club(x.p)}</span></>}</td>
+     <td className="tp-num">{x.age??'—'}</td>
+     <td className="tp-last-cell"><span className="tp-last" role="img" aria-label={x.roles.map((r,i)=>`${teamLabel(opponent(recent[i]),t)}: ${t(ROLE[r])}`).join(', ')}>{x.roles.map((r,i)=><i key={i} data-role={r} title={`${teamLabel(opponent(recent[i]),t)} · ${t(ROLE[r])}`}/>)}</span></td>
+     {(['apps','starts','goals'] as const).map(k=><td key={k} className="tp-num" data-zero={x[k]===0||undefined}>{x[k]??'—'}</td>)}
+    </tr>)}</tbody></table></div>
+    {current&&<SidePanel x={current} recent={recent} name={name(current.p)} other={other(current.p)} club={club(current.p)} onOpen={()=>open(current)}/>}</div>
+   {rows.length===0&&<div className="tp-empty"><p>{t('No players match these filters.')}</p><button type="button" className="to-back" onClick={()=>{setQuery('');setPosition('All')}}>{t('Reset filters')}</button></div>}
+   <p className="tp-legend tp-legend-foot">{(['started','sub','unused','out'] as const).map(r=><span key={r}><i data-role={r} aria-hidden/>{t(ROLE[r])}</span>)}
+    <span className="tp-legend-note">{t('Apps, starts and goals: Thailand’s {n} matches with FIFA line-ups since {date}',{n:withLineups.length,date:fmtDay(first)})}</span></p>
   </div>
-  <p className="nt-note">{t('For Thailand, in the matches whose line-ups FIFA published since {date}.',{date:fmtDay(first)})}</p>
-  <h3 className="nt-h3">{t('Matches for Thailand')}</h3>
-  {games.length?<ol className="nt-ms">{games.map(g=><li key={g.match.id} className="nt-pm">
-   <span className="nt-m-meta">{fmtDay(g.match.date,{day:'numeric',month:'short',year:'numeric'})} · {competitionLabel(g.match.competition,g.match.competitionName,t)}</span>
-   <span className="nt-pm-line"><TeamLabel team={g.match.home}/><b>{g.match.score!.join('–')}</b><TeamLabel team={g.match.away}/></span>
-   <span className="nt-pm-role" data-role={g.role}>{g.role==='started'?t('In the starting XI'):t('Came on')}{g.goals>0&&<> · {t('{n} goals',{n:g.goals})}</>}</span>
-  </li>)}</ol>:<p className="nt-empty">{t('None of FIFA’s published line-ups since {date} has him yet.',{date:fmtDay(first)})}</p>}
+  <p className="nt-src">{t('Source')}: {sq.sources.map((s,i)=><a key={s} href={s} target="_blank" rel="noopener noreferrer">{i===0?'PPTV HD 36':'Siamsport'}<ExternalLink size={11} aria-hidden/></a>)} · {t('as the Football Association of Thailand announced it')}</p>
  </article>;
 }
 
-function U23({team,who}:{team:NtTeamData;who:Who}){
+/** The player panel of Squad, with his numbers for Thailand and, for Thai League players, this season at his club. */
+function SidePanel({x,recent,name,other,club,onOpen}:{x:{p:NtSquadPlayer;row:SearchRow|null;age:number|null;roles:Role[];apps:number|null};recent:NtMatch[];name:string;other:string;club:string;onOpen:()=>void}){
  const {t}=useI18n();
- const today=bangkokToday();
- const next=upcoming(team.matches,today);
- return <>
-  {!next.length&&<p className="nt-note">{t('No U-23 fixture in the AFC’s feeds yet. Below: the latest AFC tournament.')}</p>}
-  {byCompetition(team.matches).map(c=><section key={c.id} className="nt-sec">
-   <h2 className="nt-h2"><FlagIcon size={16} aria-hidden/>{competitionLabel(c.id,c.name,t)}</h2>
-   <div className="nt-now">
-    {team.tables.filter(tb=>tb.competition===c.id).map(tb=><div key={tb.group} className="nt-now-table"><h3 className="nt-h3">{t('Group {g}',{g:String(tb.group).replace(/^group\s+/i,'')})}</h3><GroupTable tb={tb}/></div>)}
-    <div className="nt-now-list"><h3 className="nt-h3">{t('Results')}</h3><ol className="nt-ms">{c.matches.map(m=><MatchRow key={m.id} m={m} who={who}/>)}</ol></div>
+ const {p,row}=x;
+ const photo=row?.player.photo??null;
+ const [failed,setFailed]=useState<string|null>(null);
+ const canOpen=!!(p.abroad&&p.slug)||!!row;
+ return <aside className="tp-side nt-side" aria-label={t('Selected player')}>
+  <header>{photo&&failed!==photo?<span className="tp-side-photo" data-position={p.pos}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={photo} alt="" loading="lazy" referrerPolicy="no-referrer" onError={()=>setFailed(photo)}/><b>{p.pos}</b></span>
+   :<span className="tp-side-no" data-position={p.pos}><Shirt size={22} aria-hidden/></span>}
+   <div><h3>{name}</h3><small>{other} · <span className="tp-position" data-position={p.pos}>{p.pos}</span></small></div></header>
+  <div className="tp-side-body">
+   <dl className="tp-side-facts"><div><dt>{t('Age')}</dt><dd>{x.age??'—'}</dd></div>
+    <div><dt>{t('Club')}</dt><dd className="nt-side-club" title={club}>{p.abroad?<Flag code={p.country}/>:<ClubCrest name={p.club}/>}<span>{club}</span></dd></div>
+    <div><dt>{t('For Thailand')}</dt><dd>{t('{n} apps',{n:x.apps??'—'})}</dd></div></dl>
+   {p.abroad&&<p className="nt-side-abroad"><Plane size={12} aria-hidden/>{t('Abroad')}</p>}
+   {recent.length>0&&<section><h4>{t('Last {n} matches for Thailand',{n:recent.length})}</h4>
+    <ol className="tp-side-recent">{[...recent].reverse().map((m,i)=>{const r=x.roles[recent.length-1-i],o=outcome(m)!,s=thaiSide(m)==='home'?m.score!:[m.score![1],m.score![0]];
+     return <li key={m.id} title={`${teamLabel(opponent(m),t)} · ${t(ROLE[r])}`}><i data-role={r} aria-hidden/><span><strong className="nt-side-opp"><TeamFlag team={opponent(m)}/>{teamLabel(opponent(m),t)}</strong>
+      <small>{fmtDay(m.date,{day:'numeric',month:'short'})} · {t(ROLE[r])}</small></span><b data-result={o}>{s[0]}–{s[1]}</b></li>})}</ol></section>}
+   {row&&<section><h4>{t('This season with his club')}</h4><dl className="tp-side-stats"><div><dt>{t('Apps')}</dt><dd>{row.apps??'—'}</dd></div><div><dt>{t('Min')}</dt><dd>{row.minutes??'—'}</dd></div><div><dt>{t('Goals')}</dt><dd>{row.goals??'—'}</dd></div></dl></section>}
+  </div>
+  {canOpen&&<button type="button" className="tp-side-open" onClick={onOpen}>{t('Open full profile')}<ArrowRight size={16} aria-hidden/></button>}
+ </aside>;
+}
+
+/** A player at a club abroad, laid out like the site's player profile: the hero with his numbers, then his call-up and
+ *  his matches for Thailand as a match log. */
+function AbroadProfile({p,team,squadTitle,announced,onBack}:{p:NtSquadPlayer;team:NtTeamData;squadTitle:string;announced:string|null;onBack:()=>void}){
+ const {t,locale,teamName}=useI18n();
+ const games=playerMatches(team.matches,[p.en,...(p.fifaNames??[])]),n=squadTotals(team.matches,p);
+ const first=team.matches.filter(m=>m.lineup&&isPlayed(m)).map(m=>m.date).sort()[0]??null;
+ const name=locale==='th'?p.th:p.en,other=locale==='th'?p.en:p.th,club=locale==='th'?p.clubTh:p.club;
+ const country=p.country?t(p.country==='JP'?'Japan':p.country==='DE'?'Germany':p.country):'—';
+ return <article className="to-panel tp-profile-shell nt-profile" aria-labelledby="nt-pname">
+  <div className="tp-profile-bar"><button type="button" className="to-back" onClick={onBack}><ArrowLeft size={16} aria-hidden/>{t('Back to the squad')}</button>
+   <span className="tp-crumb">{t('Thailand national team')} › {name}</span></div>
+  <div className="player-dossier pp" data-position={p.pos}>
+   <header className="dossier-hero pp-hero">
+    <span className="pp-photo" data-position={p.pos}><svg viewBox="0 0 40 40" aria-hidden><circle cx="20" cy="14" r="8"/><path d="M5 38c2-9 8-13 15-13s13 4 15 13z"/></svg><b>{p.pos}</b></span>
+    <div className="pp-who"><h1 id="nt-pname">{name}</h1>
+     <p>{other} · {club}</p>
+     <ul className="pp-chips"><li className="pp-pos" data-position={p.pos}>{p.pos}</li><li className="pp-nation"><Flag code="TH"/>{t('Thailand')}</li>
+      <li className="nt-chip-abroad"><Plane size={12} aria-hidden/>{t('Abroad')} · {p.country&&<Flag code={p.country}/>}{country}</li></ul></div>
+    <div className="pp-kpis"><dl>{([['apps','Apps'],['starts','Starts'],['goals','Goals']] as const).map(([k,l])=><div key={k}><dd data-zero={n?.[k]===0||undefined}>{n?.[k]??'—'}</dd><dt>{t(l)}</dt></div>)}</dl>
+     <p>{t('For Thailand, in the matches whose line-ups FIFA published since {date}.',{date:fmtDay(first)})}</p></div>
+   </header>
+   <div className="pp-body">
+    <div className="pp-col pp-left"><section className="pc-block"><h2>{t('Latest call-up')}</h2>
+     <table className="pc-table nt-facts"><tbody>
+      <tr><th scope="row">{t('Latest call-up')}</th><td>{squadTitle}{announced&&<small>{t('announced {date}',{date:fmtDay(announced)})}</small>}</td></tr>
+      <tr><th scope="row">{t('Club')}</th><td>{p.country&&<Flag code={p.country}/>} {club}</td></tr>
+      <tr><th scope="row">{t('Club’s country')}</th><td>{country}</td></tr>
+      {p.formerClub&&<tr><th scope="row">{t('In Thai League')}</th><td><a href={teamTarget(p.formerClub)}><ClubCrest name={p.formerClub}/>{teamName(p.formerClub)}</a>{p.formerSeason&&<small>{p.formerSeason}</small>}</td></tr>}
+     </tbody></table></section></div>
+    <div className="pp-col pp-right"><section className="pc-block pc-logblock"><h2>{t('Matches for Thailand')}<small>{t('{n} matches',{n:games.length})} · {t('From FIFA’s published line-ups.')}</small></h2>
+     {games.length?<div className="pc-scroll"><table className="pc-table pc-log"><thead><tr><th scope="col">{t('Date')}</th><th scope="col">{t('Opponent')}</th><th scope="col">{t('Result')}</th><th scope="col">{t('Role')}</th><th scope="col">{t('Goals')}</th></tr></thead>
+      <tbody>{games.map(g=>{const m=g.match,o=outcome(m)!,s=thaiSide(m)==='home'?m.score!:[m.score![1],m.score![0]];const r:Role=g.role==='started'?'started':'sub';
+       return <tr key={m.id}><td>{fmtDay(m.date)}<small>{competitionLabel(m.competition,m.competitionName,t)}</small></td>
+        <td><span className="nt-side-opp"><TeamFlag team={opponent(m)}/>{teamLabel(opponent(m),t)}</span><small>{t(thaiSide(m)==='home'?'Home':'Away')}</small></td>
+        <td><span className="pc-score" data-result={o}>{s[0]}–{s[1]}</span></td><td><span className="pc-role" data-role={r}><i aria-hidden/>{t(ROLE[r])}</span></td>
+        <td data-zero={g.goals===0||undefined}>{g.goals?<>⚽ {g.goals}</>:0}</td></tr>})}</tbody></table></div>
+      :<p className="pc-note">{t('None of FIFA’s published line-ups since {date} has him yet.',{date:fmtDay(first)})}</p>}
+    </section></div>
    </div>
-  </section>)}
-  <p className="nt-note">{t('The U-23 squad list is not on the site yet.')}</p>
- </>;
+  </div>
+ </article>;
 }

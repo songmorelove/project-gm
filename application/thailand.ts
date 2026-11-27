@@ -82,6 +82,13 @@ export function playerMatches(ms:readonly NtMatch[],names:readonly string[]):{ma
  return out;
 }
 
+/** A squad player's apps, starts and goals for Thailand in the line-ups we have, by his English name and FIFA's
+ *  spellings of it; null when none of those line-ups has him (unknown, not zero). */
+export function squadTotals(ms:readonly NtMatch[],p:{en:string;fifaNames?:string[]}):{apps:number;starts:number;goals:number}|null{
+ const games=playerMatches(ms,[p.en,...(p.fifaNames??[])]);if(!games.length)return null;
+ return {apps:games.length,starts:games.filter(g=>g.role==='started').length,goals:games.reduce((s,g)=>s+g.goals,0)};
+}
+
 /** FIFA's country codes (they are not ISO's) → the two-letter codes of public/flags. */
 const FIFA_ISO2:Record<string,string>={THA:'TH',QAT:'QA',JPN:'JP',IDN:'ID',BRU:'BN',TJK:'TJ',PAK:'PK',TPE:'TW',SRI:'LK',TKM:'TM',SIN:'SG',SGP:'SG',KUW:'KW',KWT:'KW',
  CHN:'CN',LAO:'LA',MAS:'MY',MYS:'MY',PHI:'PH',PHL:'PH',MYA:'MM',MMR:'MM',VIE:'VN',VNM:'VN',IRQ:'IQ',AUS:'AU',OMA:'OM',OMN:'OM',BHR:'BH',KOR:'KR',KSA:'SA',SAU:'SA',

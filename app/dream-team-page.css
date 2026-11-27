@@ -238,3 +238,25 @@
  background:linear-gradient(#A51931 0 16.7%,#F4F5F8 16.7% 33.3%,#2D2A4A 33.3% 66.7%,#F4F5F8 66.7% 83.3%,#A51931 83.3%)}
 .dt-quick-note{font-size:12px;color:var(--dt-muted);font-weight:600}
 .dt-nt{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#eef3fc;color:#1d3f8f;font-size:10px;font-style:normal;font-weight:800;vertical-align:1px}
+
+/* Thailand mode: the twelve substitutes under the pitch (owner, 28 Nov 2026: "จัดเต็มทีม 23 คน"). Position tags in the
+   site's colours (as in the squad tables). */
+.dt-bench{display:flex;flex-direction:column;gap:8px;width:min(100%,560px);margin:0 auto;padding:12px;border:1px solid var(--dt-line);border-radius:14px;background:#fff;box-sizing:border-box}
+.gm-product-shell .dt-bench h2{display:flex;align-items:baseline;gap:6px;margin:0;font-size:14px;font-weight:800}
+.dt-bench h2 small{font-size:12px;font-weight:600;color:var(--dt-muted);font-variant-numeric:tabular-nums}
+.dt-bench ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gm-product-shell .dt-bench .dt-sub{display:flex;align-items:center;gap:7px;width:100%;min-height:44px!important;padding:5px 8px!important;border:1px dashed #cbd5e1!important;border-radius:10px!important;background:var(--dt-soft)!important;color:var(--dt-muted);text-align:left;font:inherit;cursor:pointer}
+.gm-product-shell .dt-bench .dt-sub[data-filled]{border-style:solid!important;border-color:var(--dt-line)!important;background:#fff!important;color:var(--dt-ink)}
+.gm-product-shell .dt-bench .dt-sub[aria-pressed=true]{border-color:var(--dt-ink)!important;box-shadow:0 0 0 1px var(--dt-ink)}
+.dt-sub-pos{flex:none;display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 4px;border-radius:5px;background:#e6edf5;color:#35597e;font-size:10.5px;font-weight:800}
+.dt-sub:not([data-filled]) .dt-sub-pos{background:#fff;border:1px dashed #cbd5e1;color:var(--dt-muted);font-size:14px}
+.dt-sub-pos[data-role=GK]{background:#dff2e9;color:#256647}.dt-sub-pos[data-role=DF]{background:#fff0cd;color:#85621f}.dt-sub-pos[data-role=FW]{background:#fae3eb;color:#96334f}
+.dt-sub-who{display:flex;flex-direction:column;min-width:0}
+.dt-sub-who b{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-sub:not([data-filled]) .dt-sub-who b{font-weight:600}
+.dt-sub-who small{font-size:11px;color:var(--dt-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-bench-note{margin:0;font-size:11.5px;color:var(--dt-muted);line-height:1.45}
+.dt-roles{display:inline-flex;gap:5px;flex-wrap:wrap}
+.gm-product-shell .dt-summary .dt-xi-h{margin:6px 0 0;font-size:12px;font-weight:700;color:var(--dt-muted)}
+.dt-xi-bench li{grid-template-columns:30px minmax(0,1fr)!important}
+@media(max-width:560px){.dt-bench ol{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -93,6 +93,9 @@ test('squad totals: counted under every spelling FIFA uses; a player FIFA does n
   assert.deepEqual([sq.players[0].apps, sq.players[0].starts, sq.players[0].goals], [2, 2, 1]);
   assert.equal(sq.players[1].apps, null);
   assert.deepEqual(sq.players[0].fifaNames, ['Kakana KHAMYOK'], 'the spellings stay, so the page can name scorers in Thai');
+  // His English name counts too (28 Nov 2026: Nicholas Mickelson is listed by FIFA under that name, no other spelling).
+  const by = squadWithTotals({ players: [{ en: 'Seksan Ratree', fifaNames: [] }, { en: 'Kakana Khamyok', fifaNames: ['Kakana KHAMYOK'] }] }, playerTotals(matches), 2);
+  assert.equal(by.players[0].apps, 1);assert.equal(by.players[1].apps, 2, 'one name written two ways is one player, counted once');
 });
 
 test('problems: a table row that does not add up, or a match without Thailand, is refused', () => {

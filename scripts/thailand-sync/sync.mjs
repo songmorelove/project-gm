@@ -255,7 +255,8 @@ export function squadWithTotals(squad, totals, matchesWithLineups) {
   if (!squad) return null;
   return { ...squad, lineupMatches: matchesWithLineups,
     players: (squad.players ?? []).map(p => {
-      const found = (p.fifaNames ?? []).map(n => totals.get(nameKey(n))).filter(Boolean);
+      // His English name and FIFA's spellings of it, each counted once (as the page counts them).
+      const found = [...new Set([p.en, ...(p.fifaNames ?? [])].map(nameKey))].map(k => totals.get(k)).filter(Boolean);
       const sum = k => found.reduce((s, t) => s + t[k], 0);
       return { ...p, apps: found.length ? sum('apps') : null, starts: found.length ? sum('starts') : null, goals: found.length ? sum('goals') : null };
     }) };
