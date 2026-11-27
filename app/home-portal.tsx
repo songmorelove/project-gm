@@ -12,7 +12,6 @@ import {allMatches,competitionById,competitionShort,competitionKind,leagueOf,sea
 import type {PublicMatch} from '@/application/public-dataset';
 import {displayLocale} from '@/application/display-locale.mjs';
 import {usePublicFootballContext,PublicContextUnavailable} from './public-football-context';
-import {WelcomeClub} from './welcome-club';
 import {useI18n} from './i18n';
 import {countdownLabel,daysUntil} from './opposition-briefing';
 import {getTeamPlayers} from '@/application/team-players';
@@ -124,7 +123,6 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
   <header className="hm-head"><h1 id="hm-title">{t('What you need to know today')}</h1><span>{date(today,{weekday:'long',day:'numeric',month:'long'})}</span></header>
   {/* Whose site this is, on the first screen (11 Nov 2026: 3 of 4 testers took it for the club's official app). */}
   <p className="hm-owner">{t('By WingZab, not an official site · data from Thai League’s official records')} · <a href="/about">{t('About')}</a></p>
-  <WelcomeClub/>
   <div className="hm-grid">
    <div className="hm-main">
     {next&&opponent?<><a className="hm-next" href={href('/#opposition')}>

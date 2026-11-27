@@ -91,7 +91,8 @@ html[data-member-hide] body{visibility:hidden}
 .acc-gets{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
 .acc-gets li{display:flex;gap:8px;align-items:flex-start;font-size:14px}
 .acc-gets svg{flex:none;margin-top:2px;color:var(--gm-accent,#971c3d)}
-.acc-small{margin:8px 0 0;font-size:12.5px;color:var(--gm-muted,#51637a);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.acc-small{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:var(--gm-muted,#51637a)}
+.acc-small>svg{display:inline-block;vertical-align:-2px;margin-right:6px}
 .acc-small a{color:inherit;text-decoration:underline}
 .acc-who h2{margin-bottom:2px}
 .acc-teams{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
