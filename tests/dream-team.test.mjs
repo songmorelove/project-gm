@@ -24,7 +24,7 @@ test('a team survives the link; bad parts are left out',()=>{
  const spots=Array(11).fill(null);spots[3]={x:40,y:60};
  const team={formation:'4-4-2',picks:['101',null,'202',...Array(8).fill(null)],spots,name:'  ทีมของ  ฉัน  ',captain:'202',by:' WingZab ',kit:'blue'};
  const back=d.decodeTeam('?'+d.encodeTeam(team));
- assert.deepEqual(back,{formation:'4-4-2',picks:team.picks,spots,name:'ทีมของ ฉัน',captain:'202',by:'WingZab',kit:'blue'});
+ assert.deepEqual(back,{formation:'4-4-2',picks:team.picks,spots,name:'ทีมของ ฉัน',captain:'202',by:'WingZab',kit:'blue',mode:'club'});
  assert.deepEqual(d.decodeTeam('?xy=999.5~1.200~x~50.50').spots.slice(0,4),[null,null,null,{x:50,y:50}],'positions off the pitch are dropped');
  assert.deepEqual(d.decodeTeam('?f=4-3-3').spots,Array(11).fill(null),'an old link without positions');
  assert.equal(d.decodeTeam('?f=9-9-9').formation,d.DEFAULT_FORMATION);
@@ -97,4 +97,17 @@ test('quick fill: most minutes per position into the empty places, or a random t
  assert.equal(r.picks.filter(Boolean).length,11);
  const roles=Object.fromEntries(cands.map(x=>[x.id,x.role]));assert.ok(d.placesOf(r).every((s,i)=>roles[r.picks[i]]===s.role),'each in his position');
  const few=d.fillTeam(d.emptyTeam(),[c('g1','GK',1)],'top');assert.deepEqual(few.picks.filter(Boolean),['g1'],'not enough players: the rest stay empty');
+});
+
+test('Thailand mode (28 Nov 2026): m=th in the link, Thailand blue by default, the latest squad first in a quick fill',()=>{
+ const th=d.emptyTeam(undefined,{mode:'th'});
+ assert.equal(th.mode,'th');assert.equal(th.kit,d.THAILAND_KIT);
+ const qs=d.encodeTeam({...th,picks:['x-supachok-sarachat',...Array(10).fill(null)]});
+ assert.match(qs,/^m=th&/);assert.doesNotMatch(qs,/k=/,'blue is Thailand mode’s own colour, not written');
+ const back=d.decodeTeam('?'+qs);assert.equal(back.mode,'th');assert.equal(back.kit,'blue');assert.equal(back.picks[0],'x-supachok-sarachat');
+ assert.equal(d.decodeTeam('?f=4-3-3').mode,'club','an old link is the Thai League dream team');
+ assert.match(d.encodeTeam({...th,kit:'red'}),/k=red/,'red in Thailand mode is written');
+ const c=(id,role,minutes,priority)=>({id,role,minutes,thai:true,league:'T1',priority});
+ const filled=d.fillTeam(d.emptyTeam('4-3-3',{mode:'th'}),[c('busy','GK',2000,0),c('squad','GK',100,1003)],'top');
+ assert.equal(filled.picks[0],'squad','a national squad keeper before a busier league keeper');
 });

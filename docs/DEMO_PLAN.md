@@ -972,3 +972,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   requests), the terms (section 8) and About now give LINE ID poohmeee and projectgm834@gmail.com, in Thai and English;
   About has an email row with a mail link and a copy button, the address shown whole (it may break after the @).
   Policy dates read 28 Nov 2026. Test: tests/contact-channels.test.mjs.
+- 28 Nov 2026 — ทีมชาติไทย (owner: "ขอหน้าทีมชาติไทยทีครับ … ตารางแข่ง ผลการแข่งขันล่าสุด อันดับต่างๆถ้าแข่งอยู่ … รายชื่อชุดทีมชาติ
+  ล่าสุด ลิงค์ไปโปรไฟล์ได้ … ถ้าเป็นเล่นต่างชาติก็ออกแบบมา", and "จัดทีมชาติไทย" in the dream team; U23 as far as the data goes;
+  before the 1 Dec launch). New page /thailand, a menu button after Asia (menu text only up to 1679 px so fifteen
+  items fit). Data: scripts/thailand-sync (GitHub Actions every 6 hours) from FIFA's calendar, match centre and ranking
+  (current table = last official ranking + points after each team's latest window match, as FIFA's page shows it:
+  90th, 1,257.91) and the AFC's Asian Cup 2027 (postponed by the AFC on 3 Nov 2026, shown without dates) and U23 Asian
+  Cup 2026 feeds; line-ups only when the whole XI is listed, scorers only when they add up to the score, shoot-out
+  kicks left out. Squad: data/thailand/squads.json, the King's Cup 2026 squad the FA announced on 3 Nov 2026 (as PPTV and
+  Siamsport reported it); Thai League players link to their profile, the four abroad get a profile on the page.
+  Dream team: Thailand mode (m=th): Thai players of T1–T3 and the players abroad in the latest squad, the squad first,
+  Thailand blue, its own picture words. Tests: thailand-sync, thailand-page, dream-team.

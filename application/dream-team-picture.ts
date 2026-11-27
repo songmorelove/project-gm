@@ -87,6 +87,17 @@ const WORDS={
   points:['{n} formations to choose from','Thai League 1–3 players, season {season}','A picture of your team to share'],
   cta:'Build your own at',footer:'Official Thai League 1–3 data, season {season} · Project GM by WingZab · not an official site'},
 };
+/** Thailand mode (28 Nov 2026): the national team's words; what is not here is as above. */
+const WORDS_TH_MODE={
+ th:{brand:'PROJECT GM · ทีมชาติไทยในฝัน',mine:'ทีมชาติไทยในฝันของฉัน',build:'สร้างทีมชาติไทยในฝัน',buildLine:'เลือก 11 คนจากนักเตะไทยทุกคน แล้วแชร์ให้เพื่อน',
+  season:'นักเตะไทย · ไทยลีก {season} และต่างแดน',thai:'ติดทีมชาติชุดล่าสุด',goals:'ประตูในไทยลีก',
+  points:['เลือกได้ {n} แผนการเล่น','นักเตะไทยในไทยลีก 1–3 และต่างแดน','ได้รูปทีมไว้แชร์ทันที'],
+  footer:'ข้อมูลทางการไทยลีก 1–3 ฤดูกาล {season} และรายชื่อทีมชาติไทยชุดล่าสุด · Project GM โดย WingZab · ไม่ใช่เว็บไซต์ทางการ'},
+ en:{brand:'PROJECT GM · THAILAND DREAM TEAM',mine:'My Thailand dream team',build:'Build your Thailand dream team',buildLine:'Pick eleven Thai players and share it',
+  season:'Thai players · Thai League {season} and abroad',thai:'In the latest squad',goals:'Thai League goals',
+  points:['{n} formations to choose from','Thai players in Thai League 1–3 and abroad','A picture of your team to share'],
+  footer:'Official Thai League 1–3 data, season {season}, and the latest Thailand squad · Project GM by WingZab · not an official site'},
+};
 const fill=(s:string,v:Record<string,string|number>)=>s.replace(/\{(\w+)\}/g,(_,k)=>String(v[k]??''));
 
 export type PictureSlot={x:number;y:number;role:Role;number:number|null;name:string|null;club:string|null;captain:boolean;
@@ -95,8 +106,10 @@ export type PictureModel={size:PictureSize;kit:Kit;keeper:Kit;brand:string;forma
  facts:{label:string;value:string}[];points:string[];cta:string;url:string;footer:string;slots:PictureSlot[];empty:boolean};
 
 /** Everything the picture says, from the team in the link and the official data. Players not found are left empty. */
-export function pictureModel(team:DreamTeam,people:ReadonlyMap<string,PicturePerson>,o:{size:PictureSize;lang:PictureLang;host:string;season:string;today:string}):PictureModel{
- const w=WORDS[o.lang];
+export function pictureModel(team:DreamTeam,people:ReadonlyMap<string,PicturePerson>,o:{size:PictureSize;lang:PictureLang;host:string;season:string;today:string;
+ /** Thailand mode: the ids of the latest national squad. */ squad?:ReadonlySet<string>}):PictureModel{
+ const th=team.mode==='th';
+ const w={...WORDS[o.lang],...(th?WORDS_TH_MODE[o.lang]:{})};
  const chosen=team.picks.map(id=>id?people.get(id)??null:null);
  const found=chosen.filter((p):p is PicturePerson=>!!p);
  const slots=placesOf(team).map((s,i)=>{const p=chosen[i];
@@ -106,7 +119,7 @@ export function pictureModel(team:DreamTeam,people:ReadonlyMap<string,PicturePer
  const thai=found.filter(p=>p.thai).length;
  const facts=found.length?[
   {label:w.age,value:ages.length?fill(w.years,{n:(Math.round(ages.reduce((a,b)=>a+b,0)/ages.length*10)/10).toFixed(1)}):'—'},
-  {label:w.thai,value:`${thai} / ${found.length-thai}`},
+  {label:w.thai,value:th?`${found.filter(p=>o.squad?.has(p.id)).length} / ${found.length}`:`${thai} / ${found.length-thai}`},
   {label:w.goals,value:String(found.reduce((s,p)=>s+(p.goals??0),0))},
   {label:w.clubs,value:fill(w.clubsN,{n:new Set(found.map(p=>p.club)).size})},
  ]:[];

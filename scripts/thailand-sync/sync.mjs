@@ -109,14 +109,17 @@ export function matchDetail(live, thaiSide) {
   const people = new Map();
   for (const s of ['home', 'away']) for (const p of teams[s]?.Players ?? []) people.set(String(p.IdPlayer), { side: s, name: personCase(en(p.PlayerName) ?? en(p.ShortName)) });
   const goals = [];
+  // Period 11 is the shoot-out: those kicks are not goals of the match (the penalties score says how it went).
   for (const s of ['home', 'away']) for (const g of teams[s]?.Goals ?? []) {
+    if (g.Period === 11) continue;
     const who = people.get(String(g.IdPlayer));
     goals.push({ minute: clean(g.Minute), player: who?.name ?? null, side: s, ownGoal: !!who && who.side !== s });
   }
   goals.sort((a, b) => (parseInt(a.minute, 10) || 0) - (parseInt(b.minute, 10) || 0));
   const t = teams[thaiSide];
   let lineup = null;
-  if (t?.Players?.length) {
+  // Some match centres list one player only: a line-up counts when it has the whole starting eleven.
+  if ((t?.Players ?? []).filter(p => p.Status === 1).length >= 11) {
     const on = new Set((t.Substitutions ?? []).map(s => String(s.IdPlayerOn)));
     const row = p => ({ id: String(p.IdPlayer), name: personCase(en(p.PlayerName) ?? en(p.ShortName)), number: num(p.ShirtNumber), position: num(p.Position), captain: !!p.Captain });
     lineup = {
@@ -126,7 +129,10 @@ export function matchDetail(live, thaiSide) {
       coach: personCase(en(t.Coaches?.find(c => c.Role === 0)?.Name ?? t.Coaches?.[0]?.Name)),
     };
   }
-  return { goals, lineup };
+  // Scorers only when they add up to the score (some match centres list none, or only some).
+  const score = [num(live?.HomeTeam?.Score), num(live?.AwayTeam?.Score)];
+  const adds = score.every(v => v !== null) && goals.filter(g => g.side === 'home').length === score[0] && goals.filter(g => g.side === 'away').length === score[1];
+  return { goals: adds ? goals : [], lineup };
 }
 
 /* ---------- FIFA ranking ---------- */
@@ -188,7 +194,7 @@ export function afcTables(standings, compId) {
     rows: (g.standings ?? []).map(s => ({ rank: num(s.rank), team: { name: clean(s.name), code: clean(s.teamCountryCode) },
       played: num(s.played), won: num(s.won), drawn: num(s.drawn), lost: num(s.lost), goalsFor: num(s.goalsFor), goalsAgainst: num(s.goalsAgainst),
       points: num(s.points) })).sort((a, b) => a.rank - b.rank),
-  })).filter(t => t.rows.some(r => r.team.code === 'THA'));
+  })).filter(t => /^group\s/i.test(t.group ?? '') && t.rows.some(r => r.team.code === 'THA'));
 }
 async function afc(code, season, opts) {
   const q = new URLSearchParams({ competitionCodes: code, season, dateFrom: '', dateTo: '', locale: 'en', source: 'opta', filterStages: '', excludeGroups: '', excludeStages: '' });
@@ -249,7 +255,7 @@ export function squadWithTotals(squad, totals, matchesWithLineups) {
     players: (squad.players ?? []).map(p => {
       const found = (p.fifaNames ?? []).map(n => totals.get(nameKey(n))).filter(Boolean);
       const sum = k => found.reduce((s, t) => s + t[k], 0);
-      return { ...p, fifaNames: undefined, apps: found.length ? sum('apps') : null, starts: found.length ? sum('starts') : null, goals: found.length ? sum('goals') : null };
+      return { ...p, apps: found.length ? sum('apps') : null, starts: found.length ? sum('starts') : null, goals: found.length ? sum('goals') : null };
     }) };
 }
 
@@ -291,7 +297,7 @@ async function senior(previous, opts, log) {
   for (const m of matches) {
     if (m.status !== 'played') continue;
     const old = before.get(m.id);
-    if (old?.lineup && old.status === 'played') { m.goals = old.goals; m.lineup = old.lineup; continue; }
+    if (old?.status === 'played' && (old.lineup?.starters?.length ?? 0) >= 11) { m.goals = old.goals; m.lineup = old.lineup; continue; }
     if (!m.ref) continue;
     try {
       const live = await get(`https://api.fifa.com/api/v3/live/football/${m.ref.competition}/${m.ref.season}/${m.ref.stage}/${m.ref.match}?language=en`, { ...opts, tries: 2 });

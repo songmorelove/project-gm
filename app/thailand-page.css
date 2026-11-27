@@ -1,0 +1,152 @@
+/* ทีมชาติไทย (28 Nov 2026). The same light look as the Asia and บอล 7 สี pages; works at 1440, 1180 and 390. The
+   accent is the national team's blue, the red of the flag marks Thailand's rows. */
+.nt{--nt-ink:#16233a;--nt-muted:#5b6b80;--nt-line:#e2e8f0;--nt-soft:#f6f8fb;--nt-blue:#1d3f8f;--nt-red:#B5122F;--nt-win:#15803d;--nt-loss:#b91c1c;
+ display:flex;flex-direction:column;gap:12px;min-width:0;padding-bottom:16px;color:var(--nt-ink);font-size:13px}
+.gm-product-shell .nt{flex:none}
+.nt>*{flex-shrink:0;min-width:0}
+.nt-loading{min-height:240px;border-radius:14px;background:linear-gradient(90deg,#f1f5f9,#e8eef5,#f1f5f9);background-size:200% 100%;animation:nt-pulse 1.4s ease-in-out infinite}
+@keyframes nt-pulse{50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.nt-loading{animation:none}}
+.nt-empty{margin:0;padding:14px;border:1px dashed var(--nt-line);border-radius:12px;background:#fff;color:var(--nt-muted);text-align:center}
+.nt .gm-flag{width:18px;height:12px;border-radius:2px;box-shadow:0 0 0 1px #0000001a;flex:none}
+
+.nt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nt-head-text{min-width:0}
+.nt-kicker{display:inline-flex;align-items:center;gap:6px;margin:0 0 3px;font-size:12px;font-weight:700;color:var(--nt-blue)}
+.nt-head h1{margin:0;font-size:22px;font-weight:800;line-height:1.25}
+.nt-sub{margin:4px 0 0;color:var(--nt-muted);font-size:12.5px;line-height:1.45}
+.nt-stale{color:var(--nt-loss)}
+.nt-teams{display:flex;gap:3px;padding:4px;background:#eaf0f6;border-radius:11px}
+.gm-product-shell .nt .nt-teams button{min-height:32px!important;padding:0 14px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--nt-muted);font-size:13px;font-weight:700;cursor:pointer}
+.gm-product-shell .nt .nt-teams button[aria-pressed=true]{background:#fff!important;color:var(--nt-ink);box-shadow:0 1px 3px #0f172a1f}
+.nt-h2{display:flex;align-items:center;gap:7px;margin:0;font-size:16px;font-weight:800}
+.nt-h3{display:flex;align-items:center;gap:6px;margin:4px 0 0;font-size:13.5px;font-weight:700}
+.nt-h2 svg,.nt-h3 svg{color:var(--nt-blue)}
+.nt-count{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 5px;border-radius:9px;background:#eaf0f6;color:var(--nt-muted);font-size:11px;font-weight:700}
+.nt-note{margin:0;padding:8px 11px;border-radius:10px;background:var(--nt-soft);color:var(--nt-muted);font-size:12px;line-height:1.5}
+.nt-src{margin:0;font-size:11.5px;color:var(--nt-muted)}
+.gm-product-shell .nt .nt-src a{display:inline-flex;align-items:center;gap:3px;margin-right:8px;color:var(--nt-blue)}
+.nt-foot{margin:4px 0 0;font-size:11.5px;color:var(--nt-muted);line-height:1.5}
+.nt-postponed{display:inline-block;padding:1px 7px;border-radius:999px;background:#fff4e5;color:#a24a00;font-size:11px;font-weight:800}
+
+/* The three cards: ranking, form, next. */
+.nt-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nt-card{display:flex;flex-direction:column;gap:5px;padding:12px 14px;border:1px solid var(--nt-line);border-radius:12px;background:#fff;min-width:0}
+.nt-card p{margin:0}
+.nt-card-label{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--nt-muted);text-transform:uppercase;letter-spacing:.03em}
+.nt-card-label svg{color:var(--nt-blue)}
+.nt-rank{background:linear-gradient(135deg,#fff 55%,#eef3fc)}
+.gm-product-shell .nt .nt-big{font-size:34px;font-weight:800;line-height:1.05;color:var(--nt-blue);font-variant-numeric:tabular-nums}
+.gm-product-shell .nt .nt-big small{font-size:13px;font-weight:600;color:var(--nt-muted);margin-left:3px}
+.nt-card-line{font-size:12.5px;line-height:1.45}
+.nt-card-strong{font-size:14px;font-weight:800}
+.nt-card-note{font-size:11.5px;color:var(--nt-muted)}
+.nt-form{display:flex;gap:4px;margin:2px 0}
+.nt-form span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#e2e8f0;color:#334155;font-size:12px;font-weight:800}
+.nt-form span[data-o=W]{background:var(--nt-win);color:#fff}
+.nt-form span[data-o=L]{background:var(--nt-loss);color:#fff}
+.nt-form span[data-o=D]{background:#94a3b8;color:#fff}
+
+/* Sections */
+.nt-sec{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--nt-line);border-radius:14px;background:#fff}
+.nt-sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nt-sec-head .nt-sub{margin:0}
+.nt-now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+.nt-now-table,.nt-now-list{display:flex;flex-direction:column;gap:6px;min-width:0}
+.nt-comp{display:flex;flex-direction:column;gap:4px}
+.nt-comp+.nt-comp{padding-top:6px;border-top:1px solid var(--nt-line)}
+
+/* Teams: a flag and the name; Thailand in bold. */
+.nt-team{display:inline-flex;align-items:center;gap:7px;min-width:0;font-weight:600}
+.nt-team>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-team[data-thai]{font-weight:800}
+.nt-team[data-mark=lose]{color:#64748b;font-weight:500}
+.nt-cc{flex:none;display:inline-grid;place-items:center;width:28px;height:16px;border-radius:4px;background:#eef2f7;color:#475569;font-size:9px;font-weight:700}
+
+/* Group table */
+.nt-scroll{overflow-x:auto;scrollbar-width:thin}
+.nt-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.nt-table th{padding:6px 6px;font-size:11px;font-weight:700;color:var(--nt-muted);text-align:center;border-bottom:1px solid var(--nt-line);white-space:nowrap}
+.nt-table th:nth-child(2){text-align:left}
+.nt-table td{padding:7px 6px;text-align:center;border-bottom:1px solid #eef2f7}
+.nt-table td:nth-child(2){text-align:left;max-width:180px}
+.nt-table tr[data-thai] td{background:#fdf2f4}
+.nt-table tr[data-thai] td:first-child{box-shadow:inset 3px 0 0 var(--nt-red)}
+
+/* Matches */
+.nt-ms{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.nt-m{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"meta meta meta" "home score away" "goals goals goals" "venue venue venue";
+ column-gap:10px;row-gap:3px;align-items:center;padding:9px 4px;border-bottom:1px solid #eef2f7}
+.nt-m:last-child{border-bottom:0}
+.nt-m-meta{grid-area:meta;font-size:11.5px;color:var(--nt-muted)}
+.nt-m-home{grid-area:home;display:flex;justify-content:flex-end;min-width:0}
+.nt-m-away{grid-area:away;display:flex;min-width:0}
+.nt-m-score{grid-area:score;display:flex;flex-direction:column;align-items:center;min-width:64px;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.nt-sc{display:flex;align-items:center;line-height:1.2}
+.nt-m-score i{font-style:normal;margin:0 3px;color:var(--nt-muted)}
+.nt-m-score em{font-style:normal;font-size:12px;font-weight:700;color:var(--nt-muted)}
+.nt-m-score small{font-size:10.5px;font-weight:600;color:var(--nt-muted);white-space:nowrap}
+.nt-m[data-o=W] .nt-m-score{color:var(--nt-win)}
+.nt-m[data-o=L] .nt-m-score{color:var(--nt-loss)}
+.nt-m-goals{grid-area:goals;display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:11.5px;color:var(--nt-muted)}
+.nt-m-goals>span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.nt-m-goals>span:first-child{text-align:right;align-items:flex-end}
+.nt-goal a{color:var(--nt-ink);font-weight:600}
+.nt-m-venue{grid-area:venue;font-size:11px;color:#94a3b8;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Squad */
+.nt-squad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.nt-pos{display:flex;flex-direction:column;gap:6px;min-width:0}
+.nt-players{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.nt-player{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;min-height:46px;padding:7px 10px;border:1px solid var(--nt-line);border-radius:10px;background:#fff;text-align:left;font:inherit;color:inherit}
+.gm-product-shell .nt a.nt-player{color:var(--nt-ink);text-decoration:none}
+.gm-product-shell .nt button.nt-player{min-height:46px!important;padding:7px 10px!important;border:1px solid var(--nt-line)!important;border-radius:10px!important;background:#fff!important;cursor:pointer}
+a.nt-player:hover,button.nt-player:hover{border-color:#b9c7dc;background:#fafcff}
+.gm-product-shell .nt button.nt-player:hover{border-color:#b9c7dc!important;background:#fafcff!important}
+.nt-p-main{display:flex;flex-direction:column;min-width:0}
+.nt-p-main b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-p-main small{font-size:11px;color:var(--nt-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-p-club{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:#334155}
+.nt-p-club>span:last-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-p-club .md-crest{width:20px;height:20px;flex:none}
+.nt-abroad{flex:none;display:inline-flex;align-items:center;gap:3px;padding:1px 6px;border-radius:999px;background:#eef3fc;color:var(--nt-blue);font-size:10.5px;font-weight:800}
+.nt-p-stats{font-size:11.5px;color:var(--nt-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* A player at a club abroad */
+.nt-profile{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--nt-line);border-radius:14px;background:#fff}
+.gm-product-shell .nt .nt-back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:32px!important;padding:0 10px!important;border:1px solid var(--nt-line)!important;border-radius:8px!important;background:#fff!important;color:var(--nt-ink);font-size:12.5px;font-weight:600;cursor:pointer}
+.nt-p-head{display:flex;align-items:center;gap:12px}
+.nt-p-head h2{margin:0;font-size:22px;font-weight:800}
+.nt-p-head .nt-sub{margin:0}
+.nt-p-mark{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:linear-gradient(160deg,var(--nt-blue),#132b63);color:#fff;flex:none}
+.nt-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.nt-facts>div{padding:9px 11px;border-radius:10px;background:var(--nt-soft);min-width:0}
+.nt-facts dt{font-size:11px;color:var(--nt-muted);font-weight:700}
+.nt-facts dd{display:flex;align-items:center;gap:6px;margin:3px 0 0;font-size:13px;font-weight:700;min-width:0}
+.nt-facts dd a{display:inline-flex;align-items:center;gap:6px;color:var(--nt-ink)}
+.nt-facts .md-crest{width:20px;height:20px}
+.nt-p-stats-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nt-p-stats-row>div{display:flex;flex-direction:column;align-items:center;padding:10px;border:1px solid var(--nt-line);border-radius:10px}
+.nt-p-stats-row b{font-size:24px;font-weight:800;color:var(--nt-blue);font-variant-numeric:tabular-nums}
+.nt-p-stats-row span{font-size:11.5px;color:var(--nt-muted)}
+.nt-pm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:8px 4px;border-bottom:1px solid #eef2f7}
+.nt-pm .nt-m-meta{flex-basis:100%}
+.nt-pm-line{display:inline-flex;align-items:center;gap:8px;min-width:0;font-variant-numeric:tabular-nums}
+.nt-pm-role{margin-left:auto;padding:1px 8px;border-radius:999px;background:#eef3fc;color:var(--nt-blue);font-size:11px;font-weight:800}
+.nt-pm-role[data-role="came on"]{background:#f1f5f9;color:#475569}
+
+@media(max-width:1100px){
+ .nt-squad{grid-template-columns:minmax(0,1fr)}
+ .nt-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .nt-cards{grid-template-columns:minmax(0,1fr)}
+ .nt-now{grid-template-columns:minmax(0,1fr)}
+ .nt-sec{padding:12px}
+ .nt-player{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main stats" "club club";row-gap:3px}
+ .nt-p-main{grid-area:main}.nt-p-club{grid-area:club}.nt-p-stats{grid-area:stats}
+ .nt-table .nt-wide{display:none}
+ .nt-facts{grid-template-columns:minmax(0,1fr)}
+}
+.gm-product-shell .nt a.nt-dream{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;background:var(--nt-blue);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.gm-product-shell .nt a.nt-dream:hover{background:#132b63}

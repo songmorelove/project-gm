@@ -31,15 +31,23 @@ test('FIFA calendar: Bangkok time, competition names, a score only once played, 
 test('FIFA match centre: scorers by name with own goals, Thailand line-up with who came on', () => {
   const p = (id, n, status, pos = 2) => ({ IdPlayer: id, PlayerName: tName(n), Status: status, Position: pos, ShirtNumber: 1, Captain: false });
   const live = {
-    HomeTeam: { Players: [p('9', 'Yousuf BUTT', 1, 0)], Goals: [{ IdPlayer: '1', Minute: "70'" }] },
-    AwayTeam: { Players: [p('1', 'Teerasak POEIPHIMAI', 1, 3), p('2', 'Seksan RATREE', 1), p('3', 'Supachok Sarachat', 2), p('4', 'Saranon ANUIN', 2, 0)],
+    HomeTeam: { Score: 1, Players: [p('9', 'Yousuf BUTT', 1, 0)], Goals: [{ IdPlayer: '1', Minute: "70'" }] },
+    AwayTeam: { Score: 2, Players: [p('1', 'Teerasak POEIPHIMAI', 1, 3), p('2', 'Seksan RATREE', 1), ...[...Array(9).keys()].map(i => p(`x${i}`, `Player ${i}`, 1)), p('3', 'Supachok Sarachat', 2), p('4', 'Saranon ANUIN', 2, 0)],
       Goals: [{ IdPlayer: '1', Minute: "31'" }, { IdPlayer: '9', Minute: "50'" }], Substitutions: [{ IdPlayerOff: '2', IdPlayerOn: '3' }],
       Coaches: [{ Name: tName('Anthony HUDSON'), Role: 0 }] },
   };
   const d = matchDetail(live, 'away');
   assert.deepEqual(d.goals.map(g => [g.minute, g.player, g.side, g.ownGoal]),
     [["31'", 'Teerasak Poeiphimai', 'away', false], ["50'", 'Yousuf Butt', 'away', true], ["70'", 'Teerasak Poeiphimai', 'home', true]]);
-  assert.deepEqual(d.lineup.starters.map(x => x.name), ['Teerasak Poeiphimai', 'Seksan Ratree']);
+  assert.deepEqual(d.lineup.starters.slice(0, 2).map(x => x.name), ['Teerasak Poeiphimai', 'Seksan Ratree']);
+  assert.equal(d.lineup.starters.length, 11);
+  // A match centre with one player listed, or scorers that do not add up to the score: no line-up, no scorers.
+  const thin = matchDetail({ HomeTeam: { Score: 0, Players: [], Goals: [] }, AwayTeam: { Score: 4, Players: [p('1', 'A B', 1)], Goals: [{ IdPlayer: '1', Minute: "9'" }] } }, 'away');
+  assert.equal(thin.lineup, null); assert.deepEqual(thin.goals, []);
+  // Shoot-out kicks (period 11) are left out, so a 2–2 decided on penalties keeps its two goals a side.
+  const pens = matchDetail({ HomeTeam: { Score: 1, Players: [p('9', 'Yousuf BUTT', 1, 0)], Goals: [{ IdPlayer: '9', Minute: "20'", Period: 3 }, { IdPlayer: '9', Minute: "120'+1'", Period: 11 }] },
+    AwayTeam: { Score: 0, Players: [], Goals: [{ IdPlayer: '9', Minute: "120'+2'", Period: 11 }] } }, 'away');
+  assert.deepEqual(pens.goals.map(g => g.minute), ["20'"]);
   assert.deepEqual(d.lineup.cameOn.map(x => x.name), ['Supachok Sarachat']);
   assert.deepEqual(d.lineup.bench.map(x => x.name), ['Saranon Anuin']);
   assert.equal(d.lineup.coach, 'Anthony Hudson');
@@ -82,7 +90,7 @@ test('squad totals: counted under every spelling FIFA uses; a player FIFA does n
   const sq = squadWithTotals({ players: [{ th: 'คคนะ คำยก', fifaNames: ['Kakana KHAMYOK'] }, { th: 'นิโคลัส มิคเกลสัน', fifaNames: [] }] }, playerTotals(matches), 2);
   assert.deepEqual([sq.players[0].apps, sq.players[0].starts, sq.players[0].goals], [2, 2, 1]);
   assert.equal(sq.players[1].apps, null);
-  assert.equal(sq.players[0].fifaNames, undefined, 'the spellings are not published');
+  assert.deepEqual(sq.players[0].fifaNames, ['Kakana KHAMYOK'], 'the spellings stay, so the page can name scorers in Thai');
 });
 
 test('problems: a table row that does not add up, or a match without Thailand, is refused', () => {

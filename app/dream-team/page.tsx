@@ -25,11 +25,17 @@ export async function generateMetadata({ searchParams }: Search): Promise<Metada
   const players = team.picks.filter(Boolean).length;
   const en = q.get("lang") === "en";
   const image = `/dream-team/og?${encodeTeam(team)}${en ? "&lang=en" : ""}`;
+  // Thailand mode (28 Nov 2026): the national team's words.
+  const th = team.mode === "th";
   const title = players
-    ? (en ? `${team.name || "Dream team"} (${team.formation})${team.by ? ` by ${team.by}` : ""} · Project GM`
-      : `${team.name || "ทีมในฝัน"} (${team.formation})${team.by ? ` โดย ${team.by}` : ""} · Project GM`)
+    ? (en ? `${team.name || (th ? "Thailand dream team" : "Dream team")} (${team.formation})${team.by ? ` by ${team.by}` : ""} · Project GM`
+      : `${team.name || (th ? "ทีมชาติไทยในฝัน" : "ทีมในฝัน")} (${team.formation})${team.by ? ` โดย ${team.by}` : ""} · Project GM`)
+    : th ? (en ? "Build your Thailand dream team · Project GM" : "สร้างทีมชาติไทยในฝัน · Project GM")
     : (en ? "Build your Thai League dream team · Project GM" : "สร้างทีมในฝันไทยลีก · Project GM");
-  const description = players
+  const description = th
+    ? (en ? "Pick eleven Thai players, from Thai League 1–3 and abroad, and share your Thailand team as a picture. Free."
+      : "เลือก 11 คนจากนักเตะไทยทุกคน ทั้งในไทยลีกและต่างแดน จัดทีมชาติไทยในฝันแล้วแชร์เป็นรูป ฟรี")
+    : players
     ? (en ? "See this Thai League dream team, then build your own from Thai League 1–3 players. Free."
       : "ดูทีมในฝันไทยลีกทีมนี้ แล้วจัดทีมของคุณเองจากนักเตะไทยลีก 1–3 ฟรี")
     : (en ? "Pick eleven Thai League 1–3 players, choose a formation, name your team and share it as a picture. Free."

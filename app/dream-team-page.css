@@ -229,3 +229,12 @@
  .dt-steps{font-size:11.5px}
  .dt-head>p:not(.dt-kicker){display:none}
 }
+
+/* Thailand mode (28 Nov 2026): which team, above the title; national squad players are marked in the list. */
+.dt-modes{display:inline-flex;gap:3px;margin:6px 0 2px;padding:4px;border-radius:11px;background:#eaf0f6;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.gm-product-shell .dt-modes button{display:inline-flex;align-items:center;gap:7px;min-height:34px!important;padding:0 14px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:var(--dt-muted);font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.gm-product-shell .dt-modes button[aria-pressed=true]{background:#fff!important;color:var(--dt-ink);box-shadow:0 1px 3px #0f172a1f}
+.dt-th-flag{flex:none;width:18px;height:12px;border-radius:2px;box-shadow:0 0 0 1px #0000001a;
+ background:linear-gradient(#A51931 0 16.7%,#F4F5F8 16.7% 33.3%,#2D2A4A 33.3% 66.7%,#F4F5F8 66.7% 83.3%,#A51931 83.3%)}
+.dt-quick-note{font-size:12px;color:var(--dt-muted);font-weight:600}
+.dt-nt{display:inline-block;margin-left:6px;padding:0 6px;border-radius:999px;background:#eef3fc;color:#1d3f8f;font-size:10px;font-style:normal;font-weight:800;vertical-align:1px}
