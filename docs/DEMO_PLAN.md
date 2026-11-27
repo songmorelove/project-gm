@@ -968,3 +968,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   back office, the APIs and private links, and points to /sitemap.xml; pages say "index, follow, noarchive, noai,
   noimageai"; AI crawlers stay blocked. The dev link never opens (`indexingOn` is false on a preview). Crawlers are
   never sent to the welcome (the redirect skips bot user agents).
+- 28 Nov 2026 — contact = LINE and email (owner: "ไลน์ กับเมล"). The privacy policy (section 1, and section 7 for
+  requests), the terms (section 8) and About now give LINE ID poohmeee and projectgm834@gmail.com, in Thai and English;
+  About has an email row with a mail link and a copy button, the address shown whole (it may break after the @).
+  Policy dates read 28 Nov 2026. Test: tests/contact-channels.test.mjs.

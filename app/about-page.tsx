@@ -4,12 +4,14 @@
  * is for, where the data comes from and how to get in touch. Name and contact details as given by the owner.
  * 18 Nov 2026 (owner, free public launch on 1 Dec): no longer a demo for one club; written for fans and analysts, and
  * the phone number is off the page (LINE and "Report a problem / suggestion" stay).
+ * 28 Nov 2026 (owner: "ไลน์ กับเมล"): the brand email beside LINE, the same address as on the privacy and terms pages.
  */
 import {useState} from 'react';
-import {ArrowUpRight,CalendarDays,Check,Copy,FileSearch,ListOrdered,MessageCircle,School,Shirt,Star,Trophy,UserSearch} from 'lucide-react';
+import {ArrowUpRight,CalendarDays,Check,Copy,FileSearch,ListOrdered,Mail,MessageCircle,School,Shirt,Star,Trophy,UserSearch} from 'lucide-react';
 import {clubNames,seasonData,seasonLoadState} from '@/application/football-store';
 import {usePublicFootballContext} from './public-football-context';
 import {displayLocale,useI18n} from './i18n';
+import {CONTACT_EMAIL} from './legal-page';
 
 const MAKER='WingZab';
 // The site names its maker as the brand only (owner, 11 Nov 2026: "เว็บเดโมโดย WingZab ใช้ชื่อนี้ทุกที่ในเว็บ"; until then
@@ -81,12 +83,18 @@ export function AboutPage(){
 
    <section className="ab-card ab-contact" aria-labelledby="ab-contact">
     <h2 id="ab-contact">{t('Contact')}</h2>
-    <p>{t('Questions, feedback or a correction: add me on LINE, or press “Report a problem / suggestion” on any page.')}</p>
+    <p>{t('Questions, feedback or a correction: add me on LINE or send an email, or press “Report a problem / suggestion” on any page.')}</p>
     <div className="ab-channel">
      <span className="ab-ch-icon ab-line" aria-hidden><MessageCircle size={18}/></span>
      <span className="ab-ch-text"><small>LINE ID</small><strong>{LINE_ID}</strong></span>
      <a className="ab-act" href={LINE_LINK} target="_blank" rel="noopener noreferrer">{t('Add on LINE')}</a>
      <CopyButton value={LINE_ID} label="LINE ID"/>
+    </div>
+    <div className="ab-channel">
+     <span className="ab-ch-icon ab-mail" aria-hidden><Mail size={18}/></span>
+     <span className="ab-ch-text"><small>{t('Email')}</small><strong className="ab-ch-mail">{CONTACT_EMAIL.split('@')[0]}@<wbr/>{CONTACT_EMAIL.split('@')[1]}</strong></span>
+     <a className="ab-act" href={`mailto:${CONTACT_EMAIL}`}>{t('Send email')}</a>
+     <CopyButton value={CONTACT_EMAIL} label={t('Email')}/>
     </div>
     <p className="ab-sign">— {MAKER}</p>
    </section>
