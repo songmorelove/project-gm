@@ -133,7 +133,8 @@ function MatchRow({m,who,agg,showComp=false}:{m:NtMatch;who:Who;agg?:{thailand:n
  </li>;
 }
 function Goal({g,who,thai}:{g:NtMatch['goals'][number];who:Who;thai:boolean}){
- const {t}=useI18n();const w=thai&&!g.ownGoal?who(g.player):{label:g.player??'',href:null};
+ // Thai names for Thailand's players, also for an own goal one of them scored for the other side.
+ const {t}=useI18n();const w=thai||g.ownGoal?who(g.player):{label:g.player??'',href:null};
  return <span className="nt-goal">{w.href?<a href={w.href}>{w.label}</a>:w.label} {g.minute}{g.ownGoal&&<> ({t('o.g.')})</>}</span>;
 }
 
