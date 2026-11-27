@@ -955,3 +955,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   and `GOOGLE_CLIENT_SECRET` (secret, pasted by the owner) on Production and Preview; `MEMBERSHIP=free` on **Preview
   only**, so the dev link shows sign-in first and the live site waits for the owner. No `MEMBER_SECRET`: sessions are
   signed with a key made from the Google secret.
+- 27 Nov 23:45 (owner: "login ได้แล้วครับผม"): **Google sign-in works on the dev link** — the owner signed in with
+  Google; the dev site answers signed in (free mode, name shown on the account page), so the client id, the secret the
+  owner pasted and the dev redirect URI are right. Checked on a laptop that a club picked on the welcome right after
+  signing in is kept on the account at any speed. Live still has no `MEMBERSHIP`; it waits for the owner.
