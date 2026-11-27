@@ -943,3 +943,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   BETA mark; `/home` carries the first-visit redirect; the account page has no sign-in list; Home, account, dream
   team, Asia, บอล 7 สี, about, privacy, the crest file and the season file answer 200. This production build also
   picked up the new domain: share previews now point at `https://projectgmdata.com/og-project-gm.jpg`.
+- 27 Nov (owner at 17:58 "จัดได้ครับผม", Google sign-in setup): **Google Cloud set up for sign-in**, in the brand account
+  projectgm834@gmail.com (the owner's own account is blocked by Google Cloud's 2-step rule, and users should see the brand
+  email, not a real name). The owner accepted the Google Cloud terms and the Google API Services User Data Policy himself.
+  Project "Project GM" (`project-gm-516011`); Google Auth Platform: app name Project GM, support and developer contact
+  projectgm834@gmail.com, home `https://projectgmdata.com`, privacy `/privacy`, terms `/terms`, authorized domain
+  projectgmdata.com, no logo (a logo needs brand verification); audience External, **In production** (only
+  openid/email/profile, no verification needed). Web client "Project GM website", redirect URIs
+  `https://projectgmdata.com/api/member/google/callback` and
+  `https://project-gm-git-dev-songmorelove.vercel.app/api/member/google/callback`. Vercel: `GOOGLE_CLIENT_ID` (config)
+  and `GOOGLE_CLIENT_SECRET` (secret, pasted by the owner) on Production and Preview; `MEMBERSHIP=free` on **Preview
+  only**, so the dev link shows sign-in first and the live site waits for the owner. No `MEMBER_SECRET`: sessions are
+  signed with a key made from the Google secret.
