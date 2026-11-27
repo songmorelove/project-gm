@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { afcFixture, bangkok, competitionOf, currentRanking, fifaMatch, matchDetail, mergeMatches, personCase, playerTotals, problems, squadWithTotals } from '../scripts/thailand-sync/sync.mjs';
+import { afcFixture, bangkok, competitionOf, currentRanking, fifaMatch, goalsAddUp, matchDetail, mergeMatches, personCase, playerTotals, problems, squadWithTotals } from '../scripts/thailand-sync/sync.mjs';
 
 const tName = d => [{ Locale: 'en-GB', Description: d }];
 const cal = (o = {}) => ({ IdCompetition: '10013', IdSeason: '293308', IdStage: '293309', IdMatch: '400022948', Date: '2026-09-29T12:30:00Z', MatchStatus: 0,
@@ -48,6 +48,8 @@ test('FIFA match centre: scorers by name with own goals, Thailand line-up with w
   const pens = matchDetail({ HomeTeam: { Score: 1, Players: [p('9', 'Yousuf BUTT', 1, 0)], Goals: [{ IdPlayer: '9', Minute: "20'", Period: 3 }, { IdPlayer: '9', Minute: "120'+1'", Period: 11 }] },
     AwayTeam: { Score: 0, Players: [], Goals: [{ IdPlayer: '9', Minute: "120'+2'", Period: 11 }] } }, 'away');
   assert.deepEqual(pens.goals.map(g => g.minute), ["20'"]);
+  assert.equal(goalsAddUp([{ side: 'home' }, { side: 'home' }, { side: 'away' }], [1, 1]), false, 'a saved copy with shoot-out kicks is read again');
+  assert.equal(goalsAddUp([], [0, 0]), true);
   assert.deepEqual(d.lineup.cameOn.map(x => x.name), ['Supachok Sarachat']);
   assert.deepEqual(d.lineup.bench.map(x => x.name), ['Saranon Anuin']);
   assert.equal(d.lineup.coach, 'Anthony Hudson');

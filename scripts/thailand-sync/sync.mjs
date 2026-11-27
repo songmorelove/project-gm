@@ -131,9 +131,11 @@ export function matchDetail(live, thaiSide) {
   }
   // Scorers only when they add up to the score (some match centres list none, or only some).
   const score = [num(live?.HomeTeam?.Score), num(live?.AwayTeam?.Score)];
-  const adds = score.every(v => v !== null) && goals.filter(g => g.side === 'home').length === score[0] && goals.filter(g => g.side === 'away').length === score[1];
-  return { goals: adds ? goals : [], lineup };
+  return { goals: goalsAddUp(goals, score) ? goals : [], lineup };
 }
+/** Scorers that add up to the score, side by side. */
+export const goalsAddUp = (goals, score) => Array.isArray(score) && score.every(v => Number.isInteger(v))
+  && goals.filter(g => g.side === 'home').length === score[0] && goals.filter(g => g.side === 'away').length === score[1];
 
 /* ---------- FIFA ranking ---------- */
 
@@ -297,7 +299,8 @@ async function senior(previous, opts, log) {
   for (const m of matches) {
     if (m.status !== 'played') continue;
     const old = before.get(m.id);
-    if (old?.status === 'played' && (old.lineup?.starters?.length ?? 0) >= 11) { m.goals = old.goals; m.lineup = old.lineup; continue; }
+    // A match already read keeps its details while they still hold (the whole XI, scorers that add up to the score).
+    if (old?.status === 'played' && (old.lineup?.starters?.length ?? 0) >= 11 && goalsAddUp(old.goals ?? [], m.score)) { m.goals = old.goals; m.lineup = old.lineup; continue; }
     if (!m.ref) continue;
     try {
       const live = await get(`https://api.fifa.com/api/v3/live/football/${m.ref.competition}/${m.ref.season}/${m.ref.stage}/${m.ref.match}?language=en`, { ...opts, tries: 2 });
