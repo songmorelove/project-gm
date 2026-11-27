@@ -19,7 +19,7 @@ WHO AND LANGUAGE
 
 REPO
 - songmorelove/project-gm (private).
-- Branches: `dev` (https://project-gm-git-dev-songmorelove.vercel.app) and `claude-workspace-20261014` (live: https://project-gm-eight.vercel.app).
+- Branches: `dev` (https://project-gm-git-dev-songmorelove.vercel.app) and `claude-workspace-20261014` (live: https://projectgmdata.com; the old https://project-gm-eight.vercel.app redirects there).
 - If the repo is not already cloned in this environment, attach it with push access (add_repo), clone it and register it.
 - Then: `git fetch origin`, check out `dev`, and merge `origin/claude-workspace-20261014` into it so dev has the latest automatic official-data syncs.
 - Read `docs/DEMO_PLAN.md` (newest first) for how earlier highlight readings were done, especially the 3 Nov, 27 Oct and 28 Oct entries. Read the `method` field of any file in `data/goal-videos/` and follow the same method and file format exactly.

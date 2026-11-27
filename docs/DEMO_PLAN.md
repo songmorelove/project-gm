@@ -918,3 +918,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   (Upstash's INFO memory answers 0). The count is now also added every 10 minutes and whenever the back office reads
   it; the size shows Upstash's own figure when it is above 0, else the usage records kept (each day's summary now keeps
   its raw size; a day not summarised yet counts its list length × 160 bytes), and the morning summary warns from it.
+- 27 Nov (owner at 13:01 "ผมพร้อมจ่ายค่าโดเมน", at 13:06 "เรียบร้อยครับผม ลุยต่อได้ครับ"): **own domain.** The owner
+  bought `projectgmdata.com` through Vercel himself (first year $6.99, then $12.03 a year). Connected in Vercel › project-gm ›
+  Domains: `projectgmdata.com` = Production (primary), `www.projectgmdata.com` → 308 → `projectgmdata.com`,
+  `project-gm-eight.vercel.app` → 308 → `projectgmdata.com`; SSL valid on all three. Production redeployed so
+  `VERCEL_PROJECT_PRODUCTION_URL` (share-preview links, site origin, feedback push links) is the new domain. No code change:
+  the code already reads the host from that variable. The back-office cookie belongs to the old host, so sign in again on
+  the new one. Next: Google sign-in is registered for this domain.
