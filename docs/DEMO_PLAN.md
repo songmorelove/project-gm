@@ -963,3 +963,8 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   for Production in Vercel; release b39a775 rebuilt production. Checked on projectgmdata.com: the site answers free mode
   with sign-in ready; a first visit opens on "ยินดีต้อนรับสู่ Project GM" with the Google button on (no dev note);
   the Google button reaches Google's account chooser "ไปยัง projectgmdata.com" (live redirect URI accepted).
+- 28 Nov ~00:35 (owner at 00:27 "ให้เจอได้เลยครับผม"): **search engines may list the live site.** `SITE_INDEXING=on` set for
+  Production in Vercel (the decision planned for 1 Dec, taken early). Live robots.txt lets search engines in except the
+  back office, the APIs and private links, and points to /sitemap.xml; pages say "index, follow, noarchive, noai,
+  noimageai"; AI crawlers stay blocked. The dev link never opens (`indexingOn` is false on a preview). Crawlers are
+  never sent to the welcome (the redirect skips bot user agents).
