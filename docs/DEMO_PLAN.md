@@ -918,3 +918,23 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   (Upstash's INFO memory answers 0). The count is now also added every 10 minutes and whenever the back office reads
   it; the size shows Upstash's own figure when it is above 0, else the usage records kept (each day's summary now keeps
   its raw size; a day not summarised yet counts its list length × 160 bytes), and the morning summary warns from it.
+- 27 Nov (owner at 13:01 "ผมพร้อมจ่ายค่าโดเมน", at 13:06 "เรียบร้อยครับผม ลุยต่อได้ครับ"): **own domain.** The owner
+  bought `projectgmdata.com` through Vercel himself (first year $6.99, then $12.03 a year). Connected in Vercel › project-gm ›
+  Domains: `projectgmdata.com` = Production (primary), `www.projectgmdata.com` → 308 → `projectgmdata.com`,
+  `project-gm-eight.vercel.app` → 308 → `projectgmdata.com`; SSL valid on all three. Share-preview links, the site origin
+  and feedback push links follow `VERCEL_PROJECT_PRODUCTION_URL`, which changes at the next production build (a manual
+  redeploy asks for an email code from the owner, so the next automatic data sync does it; until then the old host in
+  those links redirects). No code change: the code already reads the host from that variable. The back-office cookie belongs to the old host, so sign in again on
+  the new one. Next: Google sign-in is registered for this domain.
+- 27 Nov (owner at 14:41 "อยากได้ flow …", at 15:03 "ตัดหน้าแนะนำออกทั้งหมด … เปิดมาเจอหน้า login เลย … ความแตกต่างขอไม่มีเลย … beta
+  กันก่อน", at 15:10 "เอาออกครับผม และขึ้น dev และ qc ได้เลย"): **welcome for first-time visitors (dev).** A browser that
+  has never been here and opens `/` or `/home` goes to `/welcome` before anything is drawn (`app/layout.tsx`): sign in
+  with Google or carry on without (same buttons, nothing compared, BETA mark) → pick a club (search, Thai League 1/2/3,
+  T3 by region) → Home on that club. Any trace of an earlier visit (`gm-onboarded`, a club picked or remembered, the
+  visitor id, `gm-no-track`) goes straight in; shared links, a club in the address and crawlers never meet it. While
+  Google sign-in is not on for the host the first step is left out; a signed-in visitor whose account already has a
+  club skips the club. The first-visit box on Home ("เชียร์ทีมไหนอยู่?", 18 Nov) is gone; the account page no longer
+  lists what signing in adds. A first draft opened on an introduction to the site; the owner had it taken out.
+  QC on the dev link found the sign-in step waiting forever where membership is off (no status is ever read there):
+  fixed — it moves on to the club at once; the dev link keeps the step (Google button off, a note) to try the design.
+  Tests: `tests/welcome-flow.test.mjs` (the redirect run in a sandbox, the flow, Thai text).

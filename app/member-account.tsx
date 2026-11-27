@@ -4,7 +4,7 @@
    (application/member-data.ts) so they follow them to any device. Here: one copy of those for the whole tab, the
    changes, and the account page (/member) with sign-in, the kept things, sign out and delete account. */
 import {useEffect,useMemo,useState,useSyncExternalStore} from 'react';
-import {ArrowLeft,Check,LogIn,LogOut,Shield,Star,Trash2,Users,Heart,School,UserRound} from 'lucide-react';
+import {ArrowLeft,Check,LogIn,LogOut,Shield,Star,Trash2,UserRound} from 'lucide-react';
 import type {DataChange,MemberData} from '@/application/member-data';
 import {TEAMS_MAX} from '@/application/member-data';
 import {decodeTeam} from '@/application/dream-team';
@@ -75,16 +75,12 @@ export function AccountPage({st,next,problem}:{st:MemberStatus;next:string|null;
 
  return <div className="mbr-page acc-page">
   {next&&<a className="to-back" href={next}><ArrowLeft size={16} aria-hidden/>{t('Back')}</a>}
-  <header><h1>{t('Your account')}</h1><p>{t('Every page on Project GM is free to use without signing in. Sign in with Google only if you want your things kept on any device.')}</p></header>
+  {/* Beta (owner, 27 Nov 2026: "ความแตกต่างขอไม่มีเลย … เดี๋ยวเรา beta กันก่อน"): no list of what signing in adds. */}
+  <header><h1>{t('Your account')}</h1><p>{t('Free to use, signed in or not.')}</p></header>
   {problem&&<p className="mbr-flash" role="alert">{problem}</p>}
   {note&&<p className="mbr-flash" role="status">{note}</p>}
   {!signedIn?<section className="mbr-card acc-signin" aria-labelledby="acc-in">
    <h2 id="acc-in">{t('Sign in (optional)')}</h2>
-   <ul className="acc-gets">
-    <li><Users size={16} aria-hidden/><span>{t('Save up to {n} dream teams and open them on any device',{n:TEAMS_MAX})}</span></li>
-    <li><Heart size={16} aria-hidden/><span>{t('Pick your club: the site opens on it')}</span></li>
-    <li><School size={16} aria-hidden/><span>{t('Follow schools in บอล 7 สี')}</span></li>
-   </ul>
    <SignIn st={st} next={next??'/member'}/>
    <p className="acc-small"><Shield size={14} aria-hidden/>{t('We keep only your email and name from Google, and what you save here. No password.')} <a href="/privacy">{t('Privacy policy')}</a></p>
   </section>:<>
@@ -139,5 +135,5 @@ export function AccountChip({compact=false}:{compact?:boolean}){
  const first=(st.name||st.email||'').split(/[\s@]/)[0];
  return signedIn
   ?<a className={'mbr-chip'+(compact?' mbr-chip-compact':'')} data-kind="member" href={signInHref(here)} title={t('Your account')}><UserRound size={15} aria-hidden/><span>{compact?'':first}</span></a>
-  :<a className={'mbr-chip'+(compact?' mbr-chip-compact':'')} data-kind="guest" href={signInHref(here)} title={t('Sign in with Google (optional): keep your dream teams and club on any device')}><LogIn size={15} aria-hidden/><span>{compact?'':t('Sign in')}</span></a>;
+  :<a className={'mbr-chip'+(compact?' mbr-chip-compact':'')} data-kind="guest" href={signInHref(here)} title={t('Sign in with Google')}><LogIn size={15} aria-hidden/><span>{compact?'':t('Sign in')}</span></a>;
 }

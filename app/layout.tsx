@@ -35,6 +35,12 @@ export const metadata: Metadata = {
 // 6 s, so a failed script never leaves a blank page). Off = no mark, no script: the site is exactly as before.
 const membershipScript = `try{if((${premiumFeature.toString()})(location.pathname+location.search+location.hash)){var d=document.documentElement;d.setAttribute('data-member-hide','1');setTimeout(function(){d.removeAttribute('data-member-hide')},6000)}}catch(e){}`;
 
+// First visit (owner, 27 Nov 2026): a browser that has never been here and opens / or /home goes to the welcome
+// (introduction → sign in or not → pick a club, app/welcome-flow.tsx) before anything is drawn. Any trace of an earlier
+// visit (a club picked or remembered, the welcome done, the visitor id, the owner's no-tracking mark) goes straight in.
+// Shared links to other pages, a club in the address, and crawlers are never sent there.
+const welcomeScript = `try{var p=location.pathname,s=location.search;if((p==='/'&&!location.hash&&!s)||(p==='/home'&&!/[?&]mainClub=/.test(s))){var l=localStorage;if(!/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)&&!['gm-onboarded','gm-main-club','gm-fav-club','gm-club-asked','gm-vid','gm-no-track'].some(function(k){return l.getItem(k)})){var m=/[?&]lang=(en|th)\b/.exec(s);location.replace('/welcome'+(m?'?lang='+m[1]:''))}}}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,7 +50,7 @@ export default function RootLayout({
   const membership = process.env.MEMBERSHIP === "on", free = process.env.MEMBERSHIP === "free";
   return (
     <html lang="th" suppressHydrationWarning data-membership={membership || free ? "on" : undefined}>
-      <body>{membership && <><style>{"html[data-member-hide] body{visibility:hidden}"}</style><script dangerouslySetInnerHTML={{ __html: membershipScript }} /></>}{children}{isDev && <div className="gm-dev-badge" role="note" aria-label="Dev link">DEV · ไม่ใช่เว็บจริง · not counted</div>}</body>
+      <body><script dangerouslySetInnerHTML={{ __html: welcomeScript }} />{membership && <><style>{"html[data-member-hide] body{visibility:hidden}"}</style><script dangerouslySetInnerHTML={{ __html: membershipScript }} /></>}{children}{isDev && <div className="gm-dev-badge" role="note" aria-label="Dev link">DEV · ไม่ใช่เว็บจริง · not counted</div>}</body>
     </html>
   );
 }
