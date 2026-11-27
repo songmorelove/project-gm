@@ -926,3 +926,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   redeploy asks for an email code from the owner, so the next automatic data sync does it; until then the old host in
   those links redirects). No code change: the code already reads the host from that variable. The back-office cookie belongs to the old host, so sign in again on
   the new one. Next: Google sign-in is registered for this domain.
+- 27 Nov (owner at 14:41 "อยากได้ flow …", at 15:03 "ตัดหน้าแนะนำออกทั้งหมด … เปิดมาเจอหน้า login เลย … ความแตกต่างขอไม่มีเลย … beta
+  กันก่อน", at 15:10 "เอาออกครับผม และขึ้น dev และ qc ได้เลย"): **welcome for first-time visitors (dev).** A browser that
+  has never been here and opens `/` or `/home` goes to `/welcome` before anything is drawn (`app/layout.tsx`): sign in
+  with Google or carry on without (same buttons, nothing compared, BETA mark) → pick a club (search, Thai League 1/2/3,
+  T3 by region) → Home on that club. Any trace of an earlier visit (`gm-onboarded`, a club picked or remembered, the
+  visitor id, `gm-no-track`) goes straight in; shared links, a club in the address and crawlers never meet it. While
+  Google sign-in is not on for the host the first step is left out; a signed-in visitor whose account already has a
+  club skips the club. The first-visit box on Home ("เชียร์ทีมไหนอยู่?", 18 Nov) is gone; the account page no longer
+  lists what signing in adds. A first draft opened on an introduction to the site; the owner had it taken out.
+  Tests: `tests/welcome-flow.test.mjs` (the redirect run in a sandbox, the flow, Thai text).

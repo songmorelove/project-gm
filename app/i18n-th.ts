@@ -1627,6 +1627,7 @@ export const th:Record<string,string>={
  'Your account and everything kept on it have been deleted.':'ลบบัญชีและทุกอย่างที่บันทึกไว้เรียบร้อยแล้ว',
  'Every page on Project GM is free to use without signing in. Sign in with Google only if you want your things kept on any device.':'ทุกหน้าของ Project GM ใช้ได้ฟรีโดยไม่ต้องเข้าสู่ระบบ เข้าสู่ระบบด้วย Google เฉพาะเมื่ออยากเก็บของของคุณไว้เปิดได้ทุกเครื่อง',
  'Sign in (optional)':'เข้าสู่ระบบ (ไม่บังคับ)',
+ 'Free to use, signed in or not.':'ใช้ได้ฟรี จะ login หรือไม่ก็ได้',
  'Save up to {n} dream teams and open them on any device':'บันทึกทีมในฝันได้ถึง {n} ทีม เปิดได้ทุกเครื่อง',
  'Pick your club: the site opens on it':'เลือกทีมโปรด เปิดเว็บมาเจอทีมนี้ก่อน',
  'Follow schools in บอล 7 สี':'ติดตามโรงเรียนในบอล 7 สี',
