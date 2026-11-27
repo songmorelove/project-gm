@@ -938,3 +938,24 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   QC on the dev link found the sign-in step waiting forever where membership is off (no status is ever read there):
   fixed — it moves on to the club at once; the dev link keeps the step (Google button off, a note) to try the design.
   Tests: `tests/welcome-flow.test.mjs` (the redirect run in a sandbox, the flow, Thai text).
+- 27 Nov ~18:00 (owner at 17:51 "ขึ้นได้เลยครับ"): **welcome is live** (release 8b0490b). Checked on projectgmdata.com:
+  `/welcome` goes straight to "เชียร์ทีมไหนอยู่?" (Google sign-in not on yet, membership off), 16 Thai League 1 clubs,
+  BETA mark; `/home` carries the first-visit redirect; the account page has no sign-in list; Home, account, dream
+  team, Asia, บอล 7 สี, about, privacy, the crest file and the season file answer 200. This production build also
+  picked up the new domain: share previews now point at `https://projectgmdata.com/og-project-gm.jpg`.
+- 27 Nov (owner at 17:58 "จัดได้ครับผม", Google sign-in setup): **Google Cloud set up for sign-in**, in the brand account
+  projectgm834@gmail.com (the owner's own account is blocked by Google Cloud's 2-step rule, and users should see the brand
+  email, not a real name). The owner accepted the Google Cloud terms and the Google API Services User Data Policy himself.
+  Project "Project GM" (`project-gm-516011`); Google Auth Platform: app name Project GM, support and developer contact
+  projectgm834@gmail.com, home `https://projectgmdata.com`, privacy `/privacy`, terms `/terms`, authorized domain
+  projectgmdata.com, no logo (a logo needs brand verification); audience External, **In production** (only
+  openid/email/profile, no verification needed). Web client "Project GM website", redirect URIs
+  `https://projectgmdata.com/api/member/google/callback` and
+  `https://project-gm-git-dev-songmorelove.vercel.app/api/member/google/callback`. Vercel: `GOOGLE_CLIENT_ID` (config)
+  and `GOOGLE_CLIENT_SECRET` (secret, pasted by the owner) on Production and Preview; `MEMBERSHIP=free` on **Preview
+  only**, so the dev link shows sign-in first and the live site waits for the owner. No `MEMBER_SECRET`: sessions are
+  signed with a key made from the Google secret.
+- 27 Nov 23:45 (owner: "login ได้แล้วครับผม"): **Google sign-in works on the dev link** — the owner signed in with
+  Google; the dev site answers signed in (free mode, name shown on the account page), so the client id, the secret the
+  owner pasted and the dev redirect URI are right. Checked on a laptop that a club picked on the welcome right after
+  signing in is kept on the account at any speed. Live still has no `MEMBERSHIP`; it waits for the owner.
