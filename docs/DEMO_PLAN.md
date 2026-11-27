@@ -938,3 +938,8 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   QC on the dev link found the sign-in step waiting forever where membership is off (no status is ever read there):
   fixed — it moves on to the club at once; the dev link keeps the step (Google button off, a note) to try the design.
   Tests: `tests/welcome-flow.test.mjs` (the redirect run in a sandbox, the flow, Thai text).
+- 27 Nov ~18:00 (owner at 17:51 "ขึ้นได้เลยครับ"): **welcome is live** (release 8b0490b). Checked on projectgmdata.com:
+  `/welcome` goes straight to "เชียร์ทีมไหนอยู่?" (Google sign-in not on yet, membership off), 16 Thai League 1 clubs,
+  BETA mark; `/home` carries the first-visit redirect; the account page has no sign-in list; Home, account, dream
+  team, Asia, บอล 7 สี, about, privacy, the crest file and the season file answer 200. This production build also
+  picked up the new domain: share previews now point at `https://projectgmdata.com/og-project-gm.jpg`.
