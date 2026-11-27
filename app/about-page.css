@@ -32,6 +32,9 @@ html[lang=th] .ab-eyebrow{letter-spacing:0}
 .ab-channel{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid var(--ab-line);border-radius:10px}
 .ab-ch-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#eaf0f6;color:var(--ab-ink);flex:none}
 .ab-ch-icon.ab-line{background:#06C755;color:#fff}
+.ab-ch-icon.ab-mail{background:#16233a;color:#fff}
+/* the whole address, never cut: it may break after the @ on a narrow card */
+.ab-ch-text strong.ab-ch-mail{white-space:normal;overflow:visible;font-size:14px;line-height:1.25}
 .ab-ch-text{min-width:0;flex:1;display:flex;flex-direction:column}
 .ab-ch-text small{font-size:10.5px;color:var(--ab-muted);line-height:1.2}.ab-ch-text strong{font-size:15px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ab-act{flex:none;height:28px;display:inline-flex;align-items:center;padding:0 10px;border-radius:7px;background:var(--ab-ink);color:#fff!important;font-size:11.5px;font-weight:600;text-decoration:none;white-space:nowrap}
