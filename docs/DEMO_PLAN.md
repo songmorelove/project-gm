@@ -994,3 +994,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Thailand plays (scripts/flags-vendor.mjs now also reads application/thailand.ts). Dream team Thailand mode: a squad
   of 23 (eleven + twelve substitutes, b= in the link; quick fill keeps the latest squad's mix of positions; the bench
   is drawn on the post and story pictures). Tests: thailand-page, dream-team, dream-team-picture.
+
+- 28 Nov 2026 evening (owner moved the launch to Sun 29 Nov): final QC on a local build of live — every page from the
+  home menu plus deep pages (41 pages and 10 workspace sections × 1440/1180/390 Thai, 8 pages on an English phone): no
+  errors, no sideways overflow, no broken local images; tests 1,874 pass with the same 20 old failures; typecheck clean.
+  Live projectgmdata.com: pages, data files, sitemap and the dream-team share picture answer 200. One change on dev:
+  the site-wide share picture (public/og-project-gm.jpg) and description now match the new Facebook cover and name
+  ทีมชาติไทย and ทีมไทยในเอเชีย. Brand files for the Facebook page are under public/brand/ (dev only).
