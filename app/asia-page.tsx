@@ -178,10 +178,11 @@ function MatchPanel({m,c}:{m:AsiaMatch;c:AsiaCompetition}){
   {(m.venue||!s)&&<p className="md-venue"><MapPin size={14} aria-hidden/>{m.venue??t('Venue to be confirmed')}</p>}
   <section className="md2-compact" aria-label={t('Match report')}>
    {s?<>
-    <div className="md2-ctabs" role="group"><button type="button" aria-pressed>{t('Events')}</button></div>
+    {/* Events only when the source lists them (or it ended 0–0): no "not published" note (owner, 28 Nov 2026). */}
+    {(events.length>0||s[0]+s[1]===0)&&<><div className="md2-ctabs" role="group"><button type="button" aria-pressed>{t('Events')}</button></div>
     <div className="md2-cbody">{events.length?<ol className="md2-events">{events.map((e,i)=>{const label=<>{e.red?<i className="md2-rc"/>:'⚽'} {who(e.player)}{e.ownGoal?` (${t('OG')})`:e.penalty?` (${t('pen.')})`:''}</>;
       return <li key={i}><span>{e.side==='home'?label:null}</span><b>{minute(e.minute)}</b><span>{e.side==='away'?label:null}</span></li>})}</ol>
-     :<p className="md-caption">{s[0]+s[1]>0?(c.organiser==='AFF'?t('The Shopee Cup site publishes scorers on each match page, not in its match list: open the competition site for them.'):t('No scorers published for this match.')):t('No goals')}</p>}</div>
+     :<p className="md-caption">{t('No goals')}</p>}</div></>}
     {(m.extraTime||m.penalties||m.aggregate)&&<p className="md2-cfoot">{m.extraTime&&<span>{t('after extra time')}</span>}{m.penalties&&<span>{t('pens {a}–{b}',{a:m.penalties[0],b:m.penalties[1]})}</span>}{m.aggregate&&<span>{t('agg. {a}–{b}',{a:m.aggregate[0],b:m.aggregate[1]})}</span>}</p>}
    </>:<p className="md-caption">{t('Kick-off {time}, Thailand time.',{time:m.time??'—'})}</p>}
   </section>

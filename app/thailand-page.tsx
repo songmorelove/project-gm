@@ -207,8 +207,11 @@ function Matches({team,who}:{team:NtTeamData;who:Who}){
 
 function MatchPanel({m,who,agg}:{m:NtMatch;who:Who;agg?:{thailand:number;opponent:number}}){
  const {t}=useI18n();
- const [tab,setTab]=useState<'events'|'lineups'>('events');
  const played=isPlayed(m),side=thaiSide(m),round=roundLabel(m,t);
+ // Only what there is to show: events when FIFA lists the scorers (or it ended 0–0), the line-up when it lists one.
+ // A score without scorers shows no tab and no "not published" note (owner, 28 Nov 2026: "คำนี้เอาออก").
+ const hasEvents=played&&(m.goals.length>0||m.score![0]+m.score![1]===0),hasXi=played&&!!m.lineup;
+ const [tab,setTab]=useState<'events'|'lineups'>(hasEvents?'events':'lineups');
  const status=played?t('Result'):m.status==='postponed'?t('Postponed'):t('Upcoming');
  const order=(x:string|null)=>{const [a,b]=String(x??'').replace(/'/g,'').split('+');return Number(a)+Number(b??0)/100};
  const goals=[...m.goals].sort((a,b)=>order(a.minute)-order(b.minute));
@@ -224,14 +227,13 @@ function MatchPanel({m,who,agg}:{m:NtMatch;who:Who;agg?:{thailand:number;opponen
   {(m.venue||!played)&&<p className="md-venue"><MapPin size={14} aria-hidden/>{m.venue?<>{m.venue}{m.city&&<>, {m.city}</>}</>:t('Venue to be confirmed')}</p>}
   <section className="md2-compact" aria-label={t('Match report')}>
    {played?<>
-    <div className="md2-ctabs" role="group"><button type="button" aria-pressed={tab==='events'} onClick={()=>setTab('events')}>{t('Events')}</button><button type="button" aria-pressed={tab==='lineups'} onClick={()=>setTab('lineups')}>{t('Lineups')}</button></div>
-    <div className="md2-cbody">{tab==='events'?(goals.length?<ol className="md2-events">{goals.map((g,i)=>{const label=<>⚽ {person(g.player,(g.side===side)!==g.ownGoal)}{g.ownGoal?` (${t('OG')})`:''}</>;
+    {(hasEvents||hasXi)&&<div className="md2-ctabs" role="group">{hasEvents&&<button type="button" aria-pressed={tab==='events'} onClick={()=>setTab('events')}>{t('Events')}</button>}
+     {hasXi&&<button type="button" aria-pressed={tab==='lineups'} onClick={()=>setTab('lineups')}>{t('Lineups')}</button>}</div>}
+    {(hasEvents||hasXi)&&<div className="md2-cbody">{tab==='events'&&hasEvents?(goals.length?<ol className="md2-events">{goals.map((g,i)=>{const label=<>⚽ {person(g.player,(g.side===side)!==g.ownGoal)}{g.ownGoal?` (${t('OG')})`:''}</>;
       return <li key={i}><span>{g.side==='home'?label:null}</span><b>{minute(g.minute)}</b><span>{g.side==='away'?label:null}</span></li>})}</ol>
-     // A score with goals but no scorers: FIFA did not publish them (King's Cup 2026), which is not "no goals".
-     :<p className="md-caption">{m.score![0]+m.score![1]>0?t('FIFA has not published the scorers of this match.'):t('No goals')}</p>)
+     :<p className="md-caption">{t('No goals')}</p>)
      :m.lineup?<div className="md2-xi nt-xi">{([['Thailand starting XI',m.lineup.starters],['Came on',m.lineup.cameOn]] as const).map(([h,list])=><div key={h}><h4>{t(h)}</h4>
-       <ol>{list.map(p=><li key={p.id}><b>{p.number??''}</b><span>{person(p.name,true)}{p.captain&&<> ({t('C')})</>}</span></li>)}</ol></div>)}</div>
-     :<p className="md-caption">{t('FIFA has not published the line-ups of this match.')}</p>}</div>
+       <ol>{list.map(p=><li key={p.id}><b>{p.number??''}</b><span>{person(p.name,true)}{p.captain&&<> ({t('C')})</>}</span></li>)}</ol></div>)}</div>:null}</div>}
     {(m.penalties||agg)&&<p className="md2-cfoot">{m.penalties&&<span>{t('pens {a}–{b}',{a:m.penalties[0],b:m.penalties[1]})}</span>}{agg&&<span>{t('Thailand {a}–{b} on aggregate',{a:agg.thailand,b:agg.opponent})}</span>}</p>}
    </>:<p className="md-caption">{m.status==='postponed'?t('The AFC postponed the tournament on 3 Nov 2026; the new dates are still to be confirmed. The group and matches below are as the AFC lists them now, without dates.')
     :t('Kick-off {time}, Thailand time.',{time:m.time??'—'})}</p>}

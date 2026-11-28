@@ -27,7 +27,8 @@ test('the page: the same pieces as the rest of the site for the same kind of dat
  assert.match(page,/className="md-hub md2 nt-md" data-mode="fixtures"/);assert.match(page,/<div className="md-fixture-list md2-fixtures">/);
  assert.match(page,/<aside className="md-detail"/);assert.match(page,/<div className="md-scoreboard">/);assert.match(page,/className="md2-ctabs"/);assert.match(page,/<span className="md2-scorers">/);
  assert.match(page,/compact\?<div className="md-compact">\{hub\}<\/div>:hub/);
- assert.match(page,/t\('FIFA has not published the scorers of this match\.'\):t\('No goals'\)/,'a 3–0 without scorers is not "no goals"');
+ assert.doesNotMatch(page+read('app/asia-page.tsx'),/has not published the (scorers|line-ups)|No scorers published/,'no "not published" notes (owner, 28 Nov 2026: "คำนี้เอาออก")');
+ assert.match(page,/const hasEvents=played&&\(m\.goals\.length>0\|\|m\.score!\[0\]\+m\.score!\[1\]===0\)/,'a 3–0 without scorers shows no events tab, never "no goals"');
  // Squad: the sortable table with the player panel and the last-five squares.
  assert.match(page,/<article className="to-panel tp-panel nt-sq"/);assert.match(page,/className="tp-posbar"/);assert.match(page,/<div className="tp-table-layout">/);
  assert.match(page,/className="tp-sort"/);assert.match(page,/<aside className="tp-side nt-side"/);assert.match(page,/<span className="tp-last"/);
