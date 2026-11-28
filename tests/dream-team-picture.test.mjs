@@ -74,3 +74,13 @@ test('the picture route is wired: fonts and renderer shipped, data traced, not u
  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
  assert.equal(pkg.dependencies['@resvg/resvg-wasm'],'2.6.2','font loading needs 2.6');
 });
+
+test('Thailand mode’s squad of 23 (28 Nov 2026): the substitutes under the pitch, the numbers over the whole squad',()=>{
+ const people=P.peopleOf([set(1,'T1',[{id:10,name:'PORT FC',nameTh:'การท่าเรือ เอฟซี'}],{10:[raw(1,10,{position:'GK',nameTh:'กิตติพงษ์ พุทธเจริญ'}),raw(2,10,{position:'DF',nameTh:'สุพรรณ ทองสงค์'}),raw(3,10,{position:'FW'})]})]);
+ let team=D.place(D.emptyTeam('4-3-3',{mode:'th'}),0,'1');team=D.place(D.place(team,11,'2'),12,'3');
+ const m=P.pictureModel(team,people,{size:'post',lang:'th',host:'x.test',season:'2026/27',today:'2026-11-28',squad:new Set(['2'])});
+ assert.deepEqual(m.bench,[{role:'DF',name:'สุพรรณ ทองสงค์'},{role:'FW',name:'Player 3'}]);assert.equal(m.benchTitle,'ตัวสำรอง');
+ assert.equal(m.facts[1].value,'1 / 3','the eleven and the substitutes count');
+ for(const size of ['post','story']){const svg=P.pictureSvg({...m,size});assert.ok(svg.includes(P.forRender('ตัวสำรอง · 2')),'the heading, as the renderer needs Thai');assert.match(svg,/สุพรรณ ทองสงค์/);}
+ assert.doesNotMatch(P.pictureSvg(P.pictureModel(D.place(D.emptyTeam(),0,'1'),people,{size:'post',lang:'th',host:'x',season:'2026/27',today:'2026-11-28'})),new RegExp(P.forRender('ตัวสำรอง')),'no bench outside Thailand mode');
+});

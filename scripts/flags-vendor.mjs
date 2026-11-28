@@ -3,7 +3,7 @@
 //   npm pack country-flag-icons@1.5.19 && tar -xzf country-flag-icons-1.5.19.tgz
 //   node scripts/flags-vendor.mjs <path to the unpacked "package" folder>
 // Flags copied: every nationality code in the published data (data/public) plus every code the squad table knows
-// (ISO3 in application/team-players.ts). Also writes app/flag-codes.ts, the list the page checks before showing a flag.
+// (ISO3 in application/team-players.ts) and the national teams on the Thailand page. Also writes app/flag-codes.ts, the list the page checks before showing a flag.
 import {readFileSync,writeFileSync,readdirSync,mkdirSync,copyFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
 
@@ -16,6 +16,9 @@ for(const f of readdirSync(join(root,'data/public')).filter(f=>f.endsWith('.json
  for(const m of readFileSync(join(root,'data/public',f),'utf8').matchAll(/"nationalityCode":\s*"([A-Z]{2})"/g))codes.add(m[1]);
 const iso3=readFileSync(join(root,'application/team-players.ts'),'utf8').match(/const ISO3:Record<string,string>=\{([^}]*)\}/)[1];
 for(const m of iso3.matchAll(/([A-Z]{2}):'/g))codes.add(m[1]);
+// The national teams Thailand plays (28 Nov 2026): FIFA's codes mapped to ISO in application/thailand.ts.
+const fifa=readFileSync(join(root,'application/thailand.ts'),'utf8').match(/const FIFA_ISO2:Record<string,string>=\{([^}]*)\}/)[1];
+for(const m of fifa.matchAll(/:'([A-Z]{2})'/g))codes.add(m[1]);
 const out=join(root,'public/flags');mkdirSync(out,{recursive:true});
 const done=[];
 for(const c of [...codes].sort()){const src=join(pkg,'3x2',`${c}.svg`);if(!existsSync(src)){console.warn('no flag for',c);continue;}copyFileSync(src,join(out,`${c.toLowerCase()}.svg`));done.push(c);}

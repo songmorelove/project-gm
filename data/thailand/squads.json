@@ -1,0 +1,38 @@
+{
+  "senior": {
+    "title": "King's Cup 2026",
+    "titleTh": "คิงส์ คัพ ครั้งที่ 52",
+    "announced": "2026-11-03",
+    "coach": "Anthony Hudson",
+    "coachTh": "แอนโธนี ฮัดสัน",
+    "source": "The Football Association of Thailand's squad announcement of 3 Nov 2026, as PPTV HD 36 and Siamsport reported it",
+    "sources": ["https://www.pptvhd36.com/sport/news/286401", "https://www.siamsport.co.th/football-thailand/thai-national/111585/"],
+    "note": "Positions as PPTV HD 36 listed them (Siamsport lists Suphanat Mueanta among the midfielders). Clubs as announced. fifaNames: how FIFA's match centre spells the player, to count his appearances; a player FIFA's line-ups do not have is left without totals, never guessed.",
+    "players": [
+      { "th": "ปฏิวัติ คำไหม", "en": "Patiwat Khammai", "pos": "GK", "club": "True Bangkok United", "clubTh": "ทรู แบงค็อก ยูไนเต็ด", "personId": 1940, "fifaNames": ["Patiwat KHAMMAI"] },
+      { "th": "สรานนท์ อนุอินทร์", "en": "Saranon Anuin", "pos": "GK", "club": "BG Pathum United", "clubTh": "บีจี ปทุม ยูไนเต็ด", "personId": 4557, "fifaNames": ["Saranon ANUIN"] },
+      { "th": "ศรวัสย์ โพธิ์สมัน", "en": "Sorawat Phosaman", "pos": "GK", "club": "PATTANI FC", "clubTh": "ปัตตานี เอฟซี", "personId": 17691, "fifaNames": [] },
+      { "th": "เจมส์ เบอร์เรสฟอร์ด", "en": "James Beresford", "pos": "DF", "club": "True Bangkok United", "clubTh": "ทรู แบงค็อก ยูไนเต็ด", "personId": 55088, "fifaNames": [] },
+      { "th": "ณัฐพงษ์ สายริยา", "en": "Nattapong Sayriya", "pos": "DF", "club": "Chonburi FC", "clubTh": "ชลบุรี เอฟซี", "personId": 4851, "fifaNames": ["Nattapong SAYRIYA"] },
+      { "th": "นิโคลัส มิคเกลสัน", "en": "Nicholas Mickelson", "pos": "DF", "club": "SV Elversberg", "clubTh": "เอสวี เอลเวอร์สแบร์ก", "abroad": true, "country": "DE", "slug": "nicholas-mickelson", "personId": null, "fifaNames": [] },
+      { "th": "มานูเอล ทอม เบียรห์", "en": "Manuel Tom Bihr", "pos": "DF", "club": "Port FC", "clubTh": "การท่าเรือ เอฟซี", "personId": 4816, "fifaNames": ["Manuel BIHR"] },
+      { "th": "ศุภนันท์ บุรีรัตน์", "en": "Suphanan Bureerat", "pos": "DF", "club": "Port FC", "clubTh": "การท่าเรือ เอฟซี", "personId": 4359, "fifaNames": ["Suphanan BUREERAT"] },
+      { "th": "สุพรรณ ทองสงค์", "en": "Suphan Thongsong", "pos": "DF", "club": "True Bangkok United", "clubTh": "ทรู แบงค็อก ยูไนเต็ด", "personId": 3621, "fifaNames": [] },
+      { "th": "อูแซมมา เทียงคาม", "en": "Oussama Thiangkham", "pos": "DF", "club": "PT Prachuap FC", "clubTh": "พีที ประจวบ เอฟซี", "personId": 57096, "fifaNames": ["Oussama Thiangkham"] },
+      { "th": "คคนะ คำยก", "en": "Kakana Khamyok", "pos": "MF", "club": "True Bangkok United", "clubTh": "ทรู แบงค็อก ยูไนเต็ด", "personId": 17086, "fifaNames": ["Kakana KHAMYOK"] },
+      { "th": "ธีราทร บุญมาทัน", "en": "Theerathon Bunmathan", "pos": "MF", "club": "Buriram United", "clubTh": "บุรีรัมย์ ยูไนเต็ด", "personId": 40287, "fifaNames": ["Theerathon Bunmathan"] },
+      { "th": "ธนวัฒน์ ซึ้งจิตถาวร", "en": "Thanawat Suengchitthawon", "pos": "MF", "club": "Ratchaburi FC", "clubTh": "ราชบุรี เอฟซี", "personId": 55102, "fifaNames": ["Thanawat Suengchitthawon"] },
+      { "th": "ธีรภัทร ปรือทอง", "en": "Teerapat Pruetong", "pos": "MF", "club": "Hokkaido Consadole Sapporo", "clubTh": "ฮอกไกโด คอนซาโดเล่ ซัปโปโร", "abroad": true, "country": "JP", "slug": "teerapat-pruetong", "personId": null, "fifaNames": ["Teerapat PRUETONG"] },
+      { "th": "วีระเทพ ป้อมพันธุ์", "en": "Weerathep Pomphan", "pos": "MF", "club": "True Bangkok United", "clubTh": "ทรู แบงค็อก ยูไนเต็ด", "personId": 4371, "fifaNames": ["Weerathep POMPHUN"] },
+      { "th": "สารัช อยู่เย็น", "en": "Sarach Yooyen", "pos": "MF", "club": "BG Pathum United", "clubTh": "บีจี ปทุม ยูไนเต็ด", "personId": 4369, "fifaNames": ["Sarach Yooyen"] },
+      { "th": "เสกสรรค์ ราตรี", "en": "Seksan Ratree", "pos": "MF", "club": "Port FC", "clubTh": "การท่าเรือ เอฟซี", "personId": 31103, "fifaNames": ["Seksan RATREE"] },
+      { "th": "สุภโชค สารชาติ", "en": "Supachok Sarachat", "pos": "MF", "club": "Hokkaido Consadole Sapporo", "clubTh": "ฮอกไกโด คอนซาโดเล่ ซัปโปโร", "abroad": true, "country": "JP", "slug": "supachok-sarachat", "personId": null, "fifaNames": ["Supachok Sarachat"] },
+      { "th": "อนันต์ ยอดสังวาลย์", "en": "Anan Yodsangwal", "pos": "MF", "club": "Buriram United", "clubTh": "บุรีรัมย์ ยูไนเต็ด", "personId": 10311, "fifaNames": ["Anan YODSANGWAL"] },
+      { "th": "อิคลาส สันหรน", "en": "Iklas Sanron", "pos": "MF", "club": "Buriram United", "clubTh": "บุรีรัมย์ ยูไนเต็ด", "personId": 29479, "fifaNames": ["Iklas SANRON"] },
+      { "th": "จู๊ด ซุ่นทรัพย์-เบลล์", "en": "Jude Soonsup-Bell", "pos": "FW", "club": "Port FC", "clubTh": "การท่าเรือ เอฟซี", "personId": 62490, "fifaNames": ["Jude SOONSUP-BELL"] },
+      { "th": "ยศกร บูรพา", "en": "Yotsakon Burapha", "pos": "FW", "club": "Chonburi FC", "clubTh": "ชลบุรี เอฟซี", "personId": 19388, "fifaNames": ["Yotsakon Burapha"] },
+      { "th": "ศุภณัฏฐ์ เหมือนตา", "en": "Suphanat Mueanta", "pos": "FW", "club": "RB Omiya Ardija", "clubTh": "แอร์เบ โอมิยะ อาร์ดิจา", "abroad": true, "country": "JP", "slug": "suphanat-mueanta", "personId": 3703, "formerClub": "Buriram United", "formerSeason": "2025/26", "fifaNames": [] }
+    ]
+  },
+  "u23": null
+}

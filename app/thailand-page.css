@@ -1,0 +1,118 @@
+/* ทีมชาติไทย (28 Nov 2026). The page is built from the site's own pieces (owner, the same evening: "ใช้รูปแบบเดียวกัน
+   ทั้งเว็บ"): the header, headline numbers and group tables of League & Stats, the list and match panel of Match results,
+   the table and player panel of Squad. This file only fits them into a page that scrolls and adds the flags; it works at
+   1440, 1180 and 390. */
+.nt{--nt-ink:#16233a;--nt-muted:#5b6b80;--nt-line:#e2e8f0;--nt-soft:#f6f8fb;--nt-blue:#1d3f8f;--nt-red:#B5122F;color:var(--nt-ink);font-size:13px}
+.gm-product-shell .ls.nt{height:auto;min-height:0;flex:none;gap:10px;padding-bottom:16px;min-width:0}
+.nt>*{flex-shrink:0;min-width:0}
+.nt-loading{min-height:240px;border-radius:14px;background:linear-gradient(90deg,#f1f5f9,#e8eef5,#f1f5f9);background-size:200% 100%;animation:nt-pulse 1.4s ease-in-out infinite}
+@keyframes nt-pulse{50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.nt-loading{animation:none}}
+.nt-empty{margin:0;padding:14px;border:1px dashed var(--nt-line);border-radius:12px;background:#fff;color:var(--nt-muted);text-align:center}
+.nt .gm-flag{width:18px;height:12px;border-radius:2px;box-shadow:0 0 0 1px #0000001a;flex:none;object-fit:cover}
+.nt-cc{flex:none;display:inline-grid;place-items:center;width:24px;height:15px;border-radius:3px;background:#eef2f7;color:#475569;font-size:8.5px;font-weight:700}
+
+/* Header (League & Stats): the title, the team chips, the section tabs. */
+.gm-product-shell .nt .nt-head h1{display:flex;align-items:center;gap:8px}
+.nt-head h1 .gm-flag{width:24px;height:16px}
+.nt-sub{margin:-4px 0 0;color:var(--gm-muted,#5b6b80);font-size:12px;line-height:1.45}
+.nt-stale{color:#b91c1c}
+.nt-note{margin:0;padding:8px 11px;border-radius:10px;background:var(--nt-soft);color:var(--nt-muted);font-size:12px;line-height:1.5}
+.nt-src{margin:0;padding:8px 12px 10px;font-size:11.5px;color:var(--nt-muted)}
+.gm-product-shell .nt .nt-src a{display:inline-flex;align-items:center;gap:3px;margin-right:8px;color:var(--nt-blue)}
+.nt-foot{margin:4px 0 0;font-size:11.5px;color:var(--nt-muted);line-height:1.5}
+.nt-postponed{display:inline-block;padding:1px 7px;border-radius:999px;background:#fff4e5;color:#a24a00;font-size:10.5px;font-weight:800}
+.nt-h3{margin:4px 0 0;font-size:13.5px;font-weight:700}
+
+/* Headline numbers: the navy strip of League & Stats. */
+.nt-kpis>div{flex:1 1 auto}
+.nt-kpis .ls-form{vertical-align:2px}
+.nt-kpis .ls-form i{width:19px;height:19px;font-size:10.5px}
+.nt-kpis .nt-kpi-next{flex:1.6 1 auto}
+.nt-kpis .nt-kpi-next dd{overflow:hidden;text-overflow:ellipsis}
+
+/* Matches (Match results): the page scrolls, so the list shows whole and the match panel stays in view beside it. */
+.gm-product-shell .md-hub.md2.nt-md{height:auto!important;flex:none}
+.gm-product-shell .md-hub.md2.nt-md .md2-layout{align-items:start}
+.gm-product-shell .md-hub.md2.nt-md .md2-list-panel .md-scroll{overflow:visible!important}
+.gm-product-shell .md-hub.md2.nt-md .md2-fixtures h3{display:flex;align-items:center;gap:8px;margin-top:10px!important}
+.gm-product-shell .md-hub.md2.nt-md .md2-fixtures>section:first-child h3{margin-top:4px!important}
+.nt-md .md-team-link{cursor:inherit}
+/* The date over the round (a national team's list spans years and rounds), in a wider first column. */
+@media(min-width:761px) and (min-height:480px){.gm-product-shell .md-hub.md2.nt-md .md2-fixtures>section>button{grid-template-columns:118px minmax(0,1fr) 64px minmax(0,1fr) 56px!important}}
+.gm-product-shell .md-hub.md2.nt-md .md2-fixtures time{flex-direction:column!important;align-items:flex-start!important;gap:0!important;min-width:0;overflow:hidden}
+.gm-product-shell .md-hub.md2.nt-md .md2-fixtures time>*{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nt-md .md2-fixtures .gm-flag{width:21px;height:14px}
+.nt-md .md-scoreboard .gm-flag{width:46px;height:31px;border-radius:4px}
+.nt-md .md-scoreboard .nt-cc{width:46px;height:31px;font-size:11px}
+.gm-product-shell .md-hub.md2.nt-md .md-sb-team{cursor:default}
+.nt-md .md-sb-team:hover strong{text-decoration:none}
+.nt-md .md2-events a,.nt-xi a{color:inherit;text-decoration:none}
+.nt-md .md2-events a:hover,.nt-xi a:hover{text-decoration:underline;text-underline-offset:2px}
+.gm-product-shell .md-hub.md2.nt-md .md2-cbody{overflow:visible}
+.nt-md .md2-compact{height:auto}
+.nt-md .md2-compact .md-caption{margin:4px 0;font-size:12px;line-height:1.5;color:var(--md-muted)}
+.nt-md .md2-cfoot{flex-wrap:wrap}
+.nt-xi h4{margin:0 0 3px;font-size:11px;font-weight:600;color:var(--md-muted)}
+@media(min-width:761px){.gm-product-shell .md-hub.md2.nt-md .md-detail{position:sticky;top:64px;max-height:calc(100vh - 80px)}}
+/* Phones: stacked as on Match results (md-compact); the date column a little wider for the round under it. */
+.md-compact .md-hub.md2.nt-md .md2-fixtures>section>button{grid-template-columns:62px minmax(0,1fr) 52px minmax(0,1fr)!important}
+
+/* Group tables (League & Stats) with Thailand's matches beside them. */
+.gm-product-shell .nt .nt-tl{flex:none;align-items:start}
+.gm-product-shell .nt .nt-tl .ls-scroll,.gm-product-shell .nt .nt-tl .md-scroll{overflow:visible}
+.nt-tl .ls-card>.nt-note{margin:0 0 8px}
+.nt .ls-table .md-club-button .gm-flag{width:21px;height:14px}
+.nt .ls-table td{height:30px}
+.nt-mini-team{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.gm-product-shell .nt .nt-tl .md-mini-match{border-radius:0}
+
+/* Squad (Squad): the table and player panel; the page scrolls, the panel stays in view on laptops. */
+.gm-product-shell .nt .nt-sq{flex:none;overflow:visible}
+.gm-product-shell .nt .nt-sq.tp-panel>.tp-scroll,.gm-product-shell .nt .nt-sq.tp-panel>.tp-scroll:has(.tp-table-layout){display:block!important;overflow:visible!important;max-height:none;flex:none}
+.gm-product-shell .nt .nt-sq .tp-table-layout{align-items:start!important;min-height:0!important}
+@media(min-width:980px){.gm-product-shell .nt .nt-sq .tp-table-layout>.tp-table-scroll{overflow:visible!important}
+ .gm-product-shell .nt .nt-sq .tp-table-layout>.tp-side{position:sticky!important;top:64px;min-height:0!important;max-height:calc(100vh - 80px)!important;align-self:start}}
+.nt-sq>header{flex-wrap:wrap}
+.nt-sq-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 0 auto;font-size:12px;color:var(--gm-muted)}
+.nt-sq-meta b{color:var(--gm-text)}
+.gm-product-shell .nt a.nt-dream{display:inline-flex;align-items:center;gap:5px;margin-left:6px;min-height:28px;padding:0 11px;border-radius:999px;background:var(--nt-blue);color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.gm-product-shell .nt a.nt-dream:hover{background:#132b63}
+.nt-sq .tp-scroll th.nt-c-club{width:210px}
+.nt-sq .tp-scroll td.nt-club{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+.nt-sq td.nt-club .md-crest{width:18px;height:20px;vertical-align:middle;margin-right:6px}
+.nt-sq td.nt-club .gm-flag{display:inline-block;vertical-align:middle;margin-right:6px}
+.gm-product-shell .nt .nt-sq a.tp-player-link{color:inherit;text-decoration:none}.gm-product-shell .nt .nt-sq a.tp-player-link:hover{color:#a01039;text-decoration:underline}
+.nt-sq span.tp-player-link{cursor:default}.nt-sq span.tp-player-link:hover{color:inherit;text-decoration:none}
+.nt-side .tp-side-no svg{color:#fff}
+.nt-side-club{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.nt-side-club>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.nt-side-club .md-crest{width:16px;height:18px;flex:none}
+.nt-side-abroad{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin:0;padding:2px 8px;border-radius:999px;background:#eef3fc;color:var(--nt-blue);font-size:11px;font-weight:800;order:1}
+.nt-side-opp{display:flex!important;align-items:center;gap:6px}
+@media(max-width:1250px){.nt-sq .tp-scroll th.nt-c-club{width:150px}}
+/* Phones: every column, the table slides sideways with the number and name kept on the left, as on Squad. */
+@media(max-width:600px){
+ :root .gm-product-shell .nt .nt-sq .tp-table-scroll :is(th,td):is(:nth-child(4),:nth-child(7)){display:table-cell}
+ :root .gm-product-shell .nt .nt-sq .tp-table-scroll td.nt-club{max-width:150px}
+ .nt-sq-meta{margin:0}
+}
+
+/* A player at a club abroad: the site's player profile (hero, numbers, a match log) on a page that scrolls. */
+.gm-product-shell .nt .nt-profile{overflow:visible!important;flex:none;height:auto!important;padding:16px 18px!important}
+.gm-product-shell .nt .tp-profile-shell>.pp{flex:none;overflow:visible!important}
+.nt-chip-abroad{display:inline-flex;align-items:center;gap:5px}
+.nt-profile .nt-facts th{text-align:left;font-weight:600;color:var(--gm-muted)}
+.nt-profile .nt-facts td{text-align:left;white-space:normal}
+.nt-profile .nt-facts td a{display:inline-flex;align-items:center;gap:6px;color:inherit}
+.nt-profile .nt-facts .md-crest{width:18px;height:20px}
+.nt-profile .pc-log .gm-flag{display:inline-block}
+
+/* The squad on phones and tablets and the strip on phones. */
+@media(max-width:760px){
+ .nt-kpis{flex-wrap:wrap;row-gap:8px}
+ .nt-kpis>div{flex:1 1 40%!important;border-left:0!important}
+ .nt-kpis .nt-kpi-next dd{white-space:normal}
+ .gm-product-shell .nt .nt-tl{grid-template-columns:minmax(0,1fr)}
+ .gm-product-shell .nt .ls-tabs{margin-left:0}
+}

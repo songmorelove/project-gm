@@ -34,14 +34,35 @@ async function seasonPeople() {
 }
 const bangkokToday = () => new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
 
+type NtSquad = { players: { th: string; en: string; pos: string; club: string; clubTh: string; abroad?: boolean; slug?: string; personId: number | null }[] };
+let squadCache: { key: string; abroad: PicturePerson[]; ids: Set<string> } | null = null;
+/** Thailand mode (28 Nov 2026): the players abroad in the latest national squad (data/public/thailand.json, ids "x-<slug>"),
+ *  and the squad's ids for the picture's "in the latest squad". */
+async function nationalSquad() {
+  const file = join(root, "data", "public", "thailand.json");
+  try {
+    const key = String((await stat(file)).mtimeMs);
+    if (squadCache?.key === key) return squadCache;
+    const data = JSON.parse(await readFile(file, "utf8")) as { teams: { id: string; squad: NtSquad | null }[] };
+    const players = data.teams.find(t => t.id === "senior")?.squad?.players ?? [];
+    const abroad = players.filter(p => p.abroad && p.slug).map(p => ({ id: `x-${p.slug}`, name: p.en, nameTh: p.th, number: null, role: p.pos, club: p.club, clubTh: p.clubTh,
+      league: "ABROAD", minutes: null, goals: null, dateOfBirth: null, thai: true }));
+    const ids = new Set(players.map(p => (p.abroad && p.slug ? `x-${p.slug}` : p.personId !== null ? String(p.personId) : "")).filter(Boolean));
+    squadCache = { key, abroad, ids };
+    return squadCache;
+  } catch { return { key: "", abroad: [], ids: new Set<string>() }; }
+}
+
 export async function GET(request: NextRequest) {
   const q = request.nextUrl.searchParams;
   const size = isPictureSize(q.get("size")) ? q.get("size") as "og" | "post" | "story" : "og";
   const lang = q.get("lang") === "en" ? "en" : "th";
   try {
-    const [{ people, season }] = await Promise.all([seasonPeople(), ready()]);
+    const [{ people, season }, squad] = await Promise.all([seasonPeople(), nationalSquad(), ready()]);
     const host = request.headers.get("x-forwarded-host") ?? request.nextUrl.host;
-    const svg = pictureSvg(pictureModel(decodeTeam(request.nextUrl.search), people, { size, lang, host, season, today: bangkokToday() }));
+    const team = decodeTeam(request.nextUrl.search);
+    const all = team.mode === "th" ? new Map([...people, ...squad.abroad.map(p => [p.id, p] as const)]) : people;
+    const svg = pictureSvg(pictureModel(team, all, { size, lang, host, season, today: bangkokToday(), squad: squad.ids }));
     const png = new Resvg(svg, { font: { fontBuffers: await fontFiles(), loadSystemFonts: false, defaultFontFamily: "Anuphan" } }).render().asPng();
     return new Response(new Uint8Array(png), { headers: { "content-type": "image/png", "cache-control": "public, max-age=600, s-maxage=86400, stale-while-revalidate=604800" } });
   } catch (e) {

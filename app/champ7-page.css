@@ -203,3 +203,12 @@
 .c7-follow:disabled{opacity:.6;cursor:default}
 .c7-follow-problem{color:#b42318;font-size:12px}
 .c7-school-card>header .c7-follow{margin-right:auto}
+
+/* One look with the rest of the site (owner, 28 Nov 2026: "ให้ uxui ไปทิศทางเดียวกัน"): the sections as League & Stats'
+   section tabs (navy when chosen), a played score in the light box Match results uses. */
+.c7-tabs{background:none;padding:0}
+.gm-product-shell .c7-tabs button{min-height:34px!important;font-weight:500;color:var(--gm-muted,#5A6B80)}
+.gm-product-shell .c7-tabs button[aria-pressed=true]{background:#193047!important;color:#fff;font-weight:700;box-shadow:none}
+.gm-product-shell .c7-tabs button[aria-pressed=true] svg{color:#fff}
+.c7-m-score{background:#eef2f6}
+.c7-m[data-played] .c7-m-score{background:#e2e8f0;color:var(--c7-ink)}

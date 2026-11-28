@@ -7,7 +7,7 @@ import {useEffect,useMemo,useState,useSyncExternalStore} from 'react';
 import {ArrowLeft,Check,LogIn,LogOut,Shield,Star,Trash2,UserRound} from 'lucide-react';
 import type {DataChange,MemberData} from '@/application/member-data';
 import {TEAMS_MAX} from '@/application/member-data';
-import {decodeTeam} from '@/application/dream-team';
+import {decodeTeam,sizeOf} from '@/application/dream-team';
 import type {MemberStatus} from '@/application/membership';
 import {DEFAULT_PUBLIC_SEASON,publicClubs} from '@/application/public-football-context';
 import {loadMemberStatus,useMemberStatus,SignIn} from './membership';
@@ -92,8 +92,8 @@ export function AccountPage({st,next,problem}:{st:MemberStatus;next:string|null;
    <section className="mbr-card" aria-labelledby="acc-teams">
     <h2 id="acc-teams">{t('My dream teams')} <small>{kept?`${kept.teams.length}/${TEAMS_MAX}`:''}</small></h2>
     {!kept?<p className="mbr-note">{t('Loading…')}</p>:kept.teams.length===0?<p className="mbr-note">{t('No saved teams yet.')} <a href="/dream-team">{t('Build a dream team')}</a></p>:
-     <ul className="acc-teams">{kept.teams.map(x=>{const f=decodeTeam(x.q);const n=f.picks.filter(Boolean).length;
-      return <li key={x.id}><a href={`/dream-team?${x.q}&t=${x.id}`}><b>{x.name||t('My dream team')}</b><small>{f.formation} · {t('{n}/11 players',{n})} · {t('saved {d}',{d:when(x.savedAt)})}</small></a>
+     <ul className="acc-teams">{kept.teams.map(x=>{const f=decodeTeam(x.q);const n=[...f.picks,...f.bench].filter(Boolean).length;
+      return <li key={x.id}><a href={`/dream-team?${x.q}&t=${x.id}`}><b>{x.name||t('My dream team')}</b><small>{f.formation} · {t('{n}/{size} players',{n,size:sizeOf(f)})} · {t('saved {d}',{d:when(x.savedAt)})}</small></a>
        <button type="button" className="acc-icon" disabled={busy} onClick={()=>void run({action:'delete-team',id:x.id})} aria-label={t('Delete {name}',{name:x.name||t('My dream team')})}><Trash2 size={15} aria-hidden/></button></li>})}</ul>}
    </section>
    <section className="mbr-card" aria-labelledby="acc-club">

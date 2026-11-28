@@ -1,0 +1,65 @@
+name: Update Thailand national team data
+
+# The Thailand national teams (owner, 28 Nov 2026: "ขอหน้าทีมชาติไทยทีครับ"): FIFA's calendar, match centre and world
+# ranking, and the AFC's Asian Cup and U23 Asian Cup feeds (scripts/thailand-sync). Read-only HTTP GETs, no
+# credentials. Commits only when something changed. National teams play in FIFA windows, mostly in the Bangkok
+# evening: every six hours is enough (Bangkok 06:40, 12:40, 18:40, 00:40).
+on:
+  schedule:
+    - cron: "40 5,11,17,23 * * *"
+  workflow_dispatch: {}
+  # A change to the download itself, or to the squad file, is tried on the branch it is pushed to (dev first).
+  push:
+    branches:
+      - dev
+    paths:
+      - scripts/thailand-sync/**
+      - data/thailand/**
+      - .github/workflows/update-thailand.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-thailand-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Scheduled runs update the live branch; a manual run or a push updates its own branch.
+      BRANCH: ${{ github.event_name == 'schedule' && 'claude-workspace-20261014' || github.ref_name }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - name: Use Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Download and build
+        run: node scripts/thailand-sync/sync.mjs
+
+      - name: Run the data tests
+        run: node --test tests/thailand-sync.test.mjs
+
+      - name: Commit and push new data
+        run: |
+          git config user.name "project-gm-data-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/public/thailand.json
+          if git diff --cached --quiet; then
+            echo "No data changes."
+            exit 0
+          fi
+          git commit -q -m "Data: Thailand national teams $(TZ=Asia/Bangkok date '+%Y-%m-%d %H:%M') (automatic)"
+          for attempt in 1 2 3; do
+            git pull --rebase -q origin "$BRANCH" && git push -q origin "HEAD:$BRANCH" && exit 0
+            sleep 10
+          done
+          echo "Push failed after 3 attempts." && exit 1

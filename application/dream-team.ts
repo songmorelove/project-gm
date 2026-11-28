@@ -7,7 +7,12 @@
  * 22 Nov 2026 (owner: "ทำทีมในฝันให้ดีกว่านี้ … ในทุกด้าน เพราะเป็นฟีเจอร์ที่ให้คนมากด และมีปุ่มแชร์สร้างรูปให้เค้าไปแชร์ต่อแล้ว
  * เรียกคนมาใช้เว็บ"): the link also carries a captain, the fan's own name ("by") and a shirt colour for the picture, and
  * a team can be filled in one tap (the most-used players of each position, or a random team of regulars).
+ * 28 Nov 2026 (owner: "ขออีกฟีเจอร์นึงไว้อยู่ในทีมในฝันคือจัดทีมชาติไทย … นักเตะไทยทุกคน"): a Thailand mode (m=th in the link):
+ * Thai players only, from Thai League 1–3 and the players abroad in the latest national squad, in Thailand's blue.
+ * The same evening (owner: "หน้าทีมในฝันทีมชาติผมอยากให้ผู้ใช้เค้าจัดเต็มทีม 23 คนเลย"): a whole squad of 23 in Thailand
+ * mode — the eleven on the pitch and twelve substitutes (b= in the link).
  */
+export type DreamMode='club'|'th';
 export type Role='GK'|'DF'|'MF'|'FW';
 export type Slot={role:Role;x:number;y:number};
 export type Spot={x:number;y:number};
@@ -77,9 +82,24 @@ export const keeperKit=(kit:Kit):Kit=>kit.id==='yellow'||kit.id==='orange'?{...K
  * (null = where the formation puts it), the team name, the captain (a player id in the team), the fan's own name and
  * the shirt colour.
  */
-export type DreamTeam={formation:string;picks:(string|null)[];spots:(Spot|null)[];name:string;captain:string|null;by:string;kit:string};
-export const emptyTeam=(formation=DEFAULT_FORMATION,keep?:Pick<DreamTeam,'by'|'kit'>):DreamTeam=>({formation,picks:Array(11).fill(null),spots:Array(11).fill(null),name:'',
- captain:null,by:keep?.by??'',kit:KITS.some(k=>k.id===keep?.kit)?keep!.kit:DEFAULT_KIT});
+export type DreamTeam={formation:string;picks:(string|null)[];spots:(Spot|null)[];name:string;captain:string|null;by:string;kit:string;
+ /** 'th': the Thailand national team mode (28 Nov 2026). */ mode:DreamMode;
+ /** Thailand mode: the twelve substitutes (null = empty place); empty in the other mode. */ bench:(string|null)[]};
+/** Thailand's shirt in Thailand mode. */
+export const THAILAND_KIT='blue';
+/** Thailand mode picks a whole squad: the eleven and twelve substitutes (23, as tournaments register). */
+export const BENCH_SIZE=12;
+export const SQUAD_SIZE=11+BENCH_SIZE;
+/** How many places a team has: eleven, or a squad of 23 in Thailand mode. */
+export const sizeOf=(team:Pick<DreamTeam,'mode'>)=>team.mode==='th'?SQUAD_SIZE:11;
+/** The substitutes' places (none outside Thailand mode). */
+export const benchOf=(team:Pick<DreamTeam,'mode'|'bench'>)=>team.mode==='th'?Array.from({length:BENCH_SIZE},(_,i)=>team.bench?.[i]??null):[];
+/** Every place in order: the eleven, then the substitutes. */
+const allOf=(team:DreamTeam)=>[...team.picks,...benchOf(team)];
+const fromAll=(team:DreamTeam,all:(string|null)[]):DreamTeam=>({...team,picks:all.slice(0,11),bench:team.mode==='th'?all.slice(11,SQUAD_SIZE):[]});
+export const emptyTeam=(formation=DEFAULT_FORMATION,keep?:Partial<Pick<DreamTeam,'by'|'kit'|'mode'>>):DreamTeam=>{const mode:DreamMode=keep?.mode==='th'?'th':'club';
+ return {formation,picks:Array(11).fill(null),spots:Array(11).fill(null),name:'',captain:null,by:keep?.by??'',
+  kit:KITS.some(k=>k.id===keep?.kit)?keep!.kit!:mode==='th'?THAILAND_KIT:DEFAULT_KIT,mode,bench:mode==='th'?Array(BENCH_SIZE).fill(null):[]}};
 
 const ID=/^[A-Za-z0-9_-]{1,60}$/;
 const clean=(v:unknown,max:number)=>typeof v==='string'?v.replace(/[\u0000-\u001f\u007f<>]/g,'').replace(/\s+/g,' ').trim().slice(0,max).trim():'';
@@ -88,17 +108,20 @@ const cleanName=(v:unknown)=>clean(v,TEAM_NAME_MAX);
 const withCaptain=(team:DreamTeam):DreamTeam=>team.captain&&!team.picks.includes(team.captain)?{...team,captain:null}:team;
 const clamp=(n:number)=>Math.min(SPOT_MAX,Math.max(SPOT_MIN,Math.round(n)));
 
-/** Query string of a team (?f=4-3-3&p=id~id~…&xy=x.y~…&n=name&c=id&by=name&k=kit); empty or unmoved places are blank
- *  between the ~; a captain who is not in the team, an empty name and the default colour are left out. */
+/** Query string of a team (?m=th&f=4-3-3&p=id~id~…&b=id~…&xy=x.y~…&n=name&c=id&by=name&k=kit); empty or unmoved places
+ *  are blank between the ~; a captain who is not in the team, an empty name and the mode's own colour are left out.
+ *  b: Thailand mode's substitutes. */
 export function encodeTeam(team:DreamTeam):string{
  const q=new URLSearchParams();
+ if(team.mode==='th')q.set('m','th');
  q.set('f',team.formation);
  if(team.picks.some(Boolean))q.set('p',team.picks.map(p=>p&&ID.test(p)?p:'').join('~'));
+ const bench=benchOf(team);if(bench.some(Boolean))q.set('b',bench.map(p=>p&&ID.test(p)?p:'').join('~'));
  if((team.spots??[]).some(Boolean))q.set('xy',Array.from({length:11},(_,i)=>{const sp=team.spots?.[i];return sp?`${clamp(sp.x)}.${clamp(sp.y)}`:''}).join('~'));
  const name=cleanName(team.name);if(name)q.set('n',name);
  if(team.captain&&ID.test(team.captain)&&team.picks.includes(team.captain))q.set('c',team.captain);
  const by=clean(team.by,CREATOR_MAX);if(by)q.set('by',by);
- if(team.kit&&team.kit!==DEFAULT_KIT&&KITS.some(k=>k.id===team.kit))q.set('k',team.kit);
+ if(team.kit&&team.kit!==(team.mode==='th'?THAILAND_KIT:DEFAULT_KIT)&&KITS.some(k=>k.id===team.kit))q.set('k',team.kit);
  return q.toString();
 }
 /** The team in a link; anything unknown or malformed is left out (an unknown formation becomes the default). */
@@ -111,9 +134,12 @@ export function decodeTeam(search:string):DreamTeam{
  const xy=(q.get('xy')??'').split('~').slice(0,11);
  const spots=Array.from({length:11},(_,i)=>{const m=(xy[i]??'').match(/^(\d{1,3})\.(\d{1,3})$/);if(!m)return null;
   const x=Number(m[1]),y=Number(m[2]);return x<=100&&y<=100?{x:clamp(x),y:clamp(y)}:null;});
- const c=q.get('c');const k=q.get('k');
+ const c=q.get('c');const k=q.get('k');const mode:DreamMode=q.get('m')==='th'?'th':'club';
+ // Substitutes (Thailand mode only): never someone already in the eleven, never twice.
+ const rawBench=(q.get('b')??'').split('~').slice(0,BENCH_SIZE);
+ const bench=mode==='th'?Array.from({length:BENCH_SIZE},(_,i)=>{const id=rawBench[i]??'';if(!ID.test(id)||seen.has(id))return null;seen.add(id);return id;}):[];
  return {formation,picks,spots,name:cleanName(q.get('n')),captain:c&&ID.test(c)&&picks.includes(c)?c:null,by:clean(q.get('by'),CREATOR_MAX),
-  kit:k&&KITS.some(x=>x.id===k)?k:DEFAULT_KIT};
+  kit:k&&KITS.some(x=>x.id===k)?k:mode==='th'?THAILAND_KIT:DEFAULT_KIT,mode,bench};
 }
 
 /** A new formation: players keep their order (goalkeeper first), dragged spots go back to the formation's places. */
@@ -126,14 +152,15 @@ export function placesOf(team:DreamTeam):Slot[]{
  return base.map((slot,i)=>{const sp=team.spots?.[i];return sp?{...slot,x:sp.x,y:sp.y}:slot});
 }
 
-/** Put a player in a place. A player already elsewhere in the team moves (the two places swap their players). */
+/** Put a player in a place (0–10 on the pitch; 11–22 the substitutes in Thailand mode). A player already elsewhere in the
+ *  team moves (the two places swap their players), from the bench onto the pitch too. The armband stays on the pitch. */
 export function place(team:DreamTeam,index:number,id:string|null):DreamTeam{
- if(index<0||index>10)return team;
- const picks=[...team.picks];
- const from=id?picks.indexOf(id):-1;
- if(from>=0&&from!==index)picks[from]=picks[index];
- picks[index]=id;
- return withCaptain({...team,picks});
+ if(index<0||index>=sizeOf(team))return team;
+ const all=allOf(team);
+ const from=id?all.indexOf(id):-1;
+ if(from>=0&&from!==index)all[from]=all[index];
+ all[index]=id;
+ return withCaptain(fromAll(team,all));
 }
 /** Two places swap their players (dragging one onto the other); the places stay where they are. */
 export function swapPlayers(team:DreamTeam,a:number,b:number):DreamTeam{
@@ -166,9 +193,13 @@ export function teamFacts(players:readonly PickedPlayer[]):TeamFacts{
   clubs:new Set(players.map(p=>p.club)).size,goals:players.reduce((sum,p)=>sum+(p.goals??0),0),leagues};
 }
 
-/** A player the quick fill may choose: his position, league minutes this season, whether he is Thai and his league. */
-export type Candidate={id:string;role:Role;minutes:number;thai:boolean;league:string};
-export type FillOptions={leagues?:readonly string[];thaiOnly?:boolean;random?:()=>number};
+/** A player the quick fill may choose: his position, league minutes this season, whether he is Thai and his league;
+ *  `priority` goes before minutes (Thailand mode: the latest national squad first, by starts for Thailand). */
+export type Candidate={id:string;role:Role;minutes:number;thai:boolean;league:string;priority?:number};
+export type FillOptions={leagues?:readonly string[];thaiOnly?:boolean;random?:()=>number;
+ /** Thailand mode: how many of each position a squad of 23 should have (the latest national squad's mix). */ shape?:Partial<Record<Role,number>>};
+/** A squad of 23 as national teams usually pick it, when the latest squad is not at hand. */
+export const SQUAD_SHAPE:Record<Role,number>={GK:3,DF:8,MF:7,FW:5};
 /** How many of each position count as "regulars" for a random team: enough for variety, few enough that fans know them. */
 const REGULARS:Record<Role,number>={GK:16,DF:48,MF:48,FW:32};
 /**
@@ -179,18 +210,37 @@ const REGULARS:Record<Role,number>={GK:16,DF:48,MF:48,FW:32};
 export function fillTeam(team:DreamTeam,candidates:readonly Candidate[],mode:'top'|'random',opts:FillOptions={}):DreamTeam{
  const rnd=opts.random??Math.random;
  const ok=candidates.filter(c=>(!opts.leagues||opts.leagues.includes(c.league))&&(!opts.thaiOnly||c.thai)&&ID.test(c.id));
- const byRole=(role:Role)=>{const seen=new Set<string>();return ok.filter(c=>c.role===role&&!seen.has(c.id)&&seen.add(c.id)).sort((a,b)=>b.minutes-a.minutes||a.id.localeCompare(b.id))};
+ const byRole=(role:Role)=>{const seen=new Set<string>();return ok.filter(c=>c.role===role&&!seen.has(c.id)&&seen.add(c.id)).sort((a,b)=>(b.priority??0)-(a.priority??0)||b.minutes-a.minutes||a.id.localeCompare(b.id))};
  const picks:(string|null)[]=mode==='random'?Array(11).fill(null):[...team.picks];
- const used=new Set(picks.filter((p):p is string=>!!p));
+ const bench:(string|null)[]=mode==='random'?Array(benchOf(team).length).fill(null):benchOf(team);
+ const used=new Set([...picks,...bench].filter((p):p is string=>!!p));
  const slots=placesOf(team);
  const pools:Partial<Record<Role,Candidate[]>>={};
+ const draw=(role:Role)=>{const pool=(pools[role]??=byRole(role)).filter(c=>!used.has(c.id));
+  if(mode==='top')return pool[0];
+  const regulars=pool.slice(0,REGULARS[role]);return regulars[Math.floor(rnd()*regulars.length)%regulars.length]};
  slots.forEach((slot,i)=>{
   if(picks[i])return;
-  const pool=(pools[slot.role]??=byRole(slot.role)).filter(c=>!used.has(c.id));
-  let pick:Candidate|undefined;
-  if(mode==='top')pick=pool[0];
-  else{const regulars=pool.slice(0,REGULARS[slot.role]);pick=regulars[Math.floor(rnd()*regulars.length)%regulars.length]}
+  const pick=draw(slot.role);
   if(pick){picks[i]=pick.id;used.add(pick.id)}
  });
- return withCaptain({...team,picks});
+ // Thailand mode: the substitutes make the squad's mix (three goalkeepers, …), the positions still short first.
+ if(bench.length){
+  const shape={...SQUAD_SHAPE,...opts.shape};
+  const roleOf=new Map(ok.map(c=>[c.id,c.role]));
+  const have:Record<Role,number>={GK:0,DF:0,MF:0,FW:0};for(const id of [...picks,...bench])if(id&&roleOf.has(id))have[roleOf.get(id)!]++;
+  const fresh=bench.every(id=>!id);
+  bench.forEach((id,i)=>{
+   if(id)return;
+   const short=(['GK','DF','MF','FW'] as Role[]).filter(r=>have[r]<shape[r]).sort((a,b)=>(shape[b]-have[b])-(shape[a]-have[a]));
+   // Past the mix, the outfield position whose best player left ranks first.
+   const best=(r:Role)=>(pools[r]??=byRole(r)).find(c=>!used.has(c.id));
+   const rank=(c:Candidate|undefined)=>c?(c.priority??0)*1e6+c.minutes:-1;
+   const order:Role[]=short.length?short:(['DF','MF','FW'] as Role[]).sort((a,b)=>rank(best(b))-rank(best(a)));
+   for(const role of order){const pick=draw(role);if(pick){bench[i]=pick.id;used.add(pick.id);have[role]++;return}}
+  });
+  // A bench filled from empty reads like a squad list: goalkeepers, defenders, midfielders, forwards.
+  if(fresh){const order={GK:0,DF:1,MF:2,FW:3};const r=(id:string|null)=>id&&roleOf.has(id)?order[roleOf.get(id)!]:9;bench.sort((a,b)=>r(a)-r(b))}
+ }
+ return withCaptain({...team,picks,bench});
 }

@@ -26,3 +26,6 @@ button.gm-account-feedback{width:100%;border:0;background:transparent;text-align
 @media(min-width:1301px) and (max-width:1400px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 6px}}
 @media(min-width:1251px) and (max-width:1300px){.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 4px;gap:4px}}
 @media(min-width:761px) and (max-width:1250px){.gm-product-shell.gm-shell nav.gm-topnav a svg{display:none}.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 6px}}
+/* Fifteen items since ทีมชาติไทย (28 Nov 2026): text only (no icons) up to 1679 px, with the padding back to what the
+   fourteen had, so every item stays in view in Thai and English (checked 1024–1920). */
+@media(min-width:1251px) and (max-width:1679px){.gm-product-shell.gm-shell nav.gm-topnav a svg{display:none}.gm-product-shell.gm-shell nav.gm-topnav a{padding:0 9px}}

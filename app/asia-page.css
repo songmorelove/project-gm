@@ -1,122 +1,21 @@
-/* Thai clubs in Asia (22 Nov 2026). Same light look as the บอล 7 สี page; works at 1440, 1180 and 390. */
-.as{--as-ink:#16233a;--as-muted:#5b6b80;--as-line:#e2e8f0;--as-soft:#f6f8fb;--as-accent:#B5122F;--as-win:#15803d;--as-loss:#b91c1c;--as-draw:#64748b;
- display:flex;flex-direction:column;gap:12px;min-width:0;padding-bottom:16px;color:var(--as-ink);font-size:13px}
-.gm-product-shell .as{flex:none}
-.as>*{flex-shrink:0;min-width:0}
-.as-loading{min-height:240px;border-radius:14px;background:linear-gradient(90deg,#f1f5f9,#e8eef5,#f1f5f9);background-size:200% 100%;animation:as-pulse 1.4s ease-in-out infinite}
-@keyframes as-pulse{50%{background-position:100% 0}}
-@media(prefers-reduced-motion:reduce){.as-loading{animation:none}}
-.as-empty{margin:0;padding:18px;border:1px dashed var(--as-line);border-radius:12px;background:#fff;color:var(--as-muted);text-align:center}
-
-.as-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.as-kicker{display:inline-flex;align-items:center;gap:6px;margin:0 0 3px;font-size:12px;font-weight:700;color:var(--as-accent)}
-.as-head h1{margin:0;font-size:22px;font-weight:800;line-height:1.25}
-.as-sub{margin:4px 0 0;color:var(--as-muted);font-size:12.5px;line-height:1.45}
-.as-h2{display:flex;align-items:center;gap:7px;margin:0;font-size:16px;font-weight:800}
-.as-h3{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:13.5px;font-weight:700;color:var(--as-ink)}
-.as-h2 svg,.as-h3 svg{color:var(--as-accent)}
-
-/* Next matches: a row of cards that scrolls sideways. */
-.as-next-wrap{display:flex;flex-direction:column;gap:8px}
-.as-next{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px}
-.as-next::-webkit-scrollbar{display:none}
-.as-nc{flex:none;width:250px;display:flex;flex-direction:column;gap:5px;padding:10px 12px;border:1px solid var(--as-line);border-radius:12px;background:#fff}
-.as-nc p{margin:0}
-.as-nc-meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--as-muted)}
-.as-nc-meta b{color:var(--as-accent)}
-.as-nc-when{font-weight:700;font-size:13px}
-.as-nc-teams{display:flex;flex-direction:column;gap:3px}
-.as-nc-venue{font-size:11.5px;color:var(--as-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.as-vs{font-size:11px;color:var(--as-muted);padding-left:30px}
-
-/* Team names: Thai clubs with their crest and a link to the team page; others with the country code. */
-.as-team{display:inline-flex;align-items:center;gap:7px;min-width:0;font-weight:600}
-.as-team>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.as-team .md-crest{width:22px;height:22px;flex:none}
-.gm-product-shell .as a:not(.nav-item).as-team{color:var(--as-ink);text-decoration:none}
-.gm-product-shell .as a:not(.nav-item).as-team:hover span{text-decoration:underline}
-.as-team[data-mark=lose]{color:#64748b!important;font-weight:500}
-.as-cc{flex:none;display:inline-grid;place-items:center;width:30px;height:18px;border-radius:5px;background:#eef2f7;color:#475569;font-size:9.5px;font-weight:700;letter-spacing:.02em}
-
-/* Thai clubs */
-.as-clubs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.as-club{display:flex;flex-direction:column;gap:7px;padding:11px 12px;border:1px solid var(--as-line);border-radius:12px;background:#fff;min-width:0}
-.as-club-name{display:flex;align-items:center;gap:8px;text-decoration:none;min-width:0}
-.gm-product-shell .as a:not(.nav-item).as-club-name{color:var(--as-ink)}
-.as-club-name .md-crest{width:30px;height:30px;flex:none}
-.as-club-name strong{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.as-club-comps{display:flex;flex-direction:column;gap:4px;margin:0;padding:0;list-style:none}
-.as-club-comps li{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--as-muted)}
-.gm-product-shell .as .as-comp-chip{flex:none;min-height:24px!important;padding:0 8px!important;border:1px solid var(--as-line)!important;border-radius:999px!important;background:var(--as-soft)!important;color:var(--as-ink);font-size:11.5px;font-weight:700;cursor:pointer}
-.as-form{display:flex;gap:3px}
-.as-form span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e2e8f0;color:#334155;font-size:11px;font-weight:800}
-.as-form span[data-o=W]{background:var(--as-win);color:#fff}
-.as-form span[data-o=L]{background:var(--as-loss);color:#fff}
-.as-form span[data-o=D]{background:#94a3b8;color:#fff}
-.as-club-next{margin:0;font-size:12px;color:var(--as-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-/* Competition tabs */
-.as-tabs{display:flex;gap:3px;padding:4px;background:#eaf0f6;border-radius:11px;overflow-x:auto;scrollbar-width:none}
-.as-tabs::-webkit-scrollbar{display:none}
-.gm-product-shell .as-tabs button{flex:1 0 auto;min-height:36px!important;padding:0 14px!important;border:0!important;border-radius:8px!important;background:transparent!important;color:#475569;font-weight:700;white-space:nowrap;cursor:pointer}
-.gm-product-shell .as-tabs button[aria-pressed=true]{background:#fff!important;color:var(--as-ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
-
-.as-comp{display:flex;flex-direction:column;gap:8px;min-width:0}
-.as-comp-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.as-site{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid var(--as-line);border-radius:9px;background:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
-.gm-product-shell .as a:not(.nav-item).as-site{color:var(--as-ink)}
-.as-stale{color:#b45309}
-
-.as-table-wrap{display:flex;flex-direction:column;gap:6px}
-.as-scroll{overflow-x:auto;border:1px solid var(--as-line);border-radius:12px;background:#fff}
-.as-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.as-table th{position:sticky;top:0;background:#f8fafc;font-size:11px;font-weight:600;color:var(--as-muted);text-align:center;padding:7px 8px;border-bottom:1px solid var(--as-line);white-space:nowrap}
-.as-table th:nth-child(2){text-align:left}
-.as-table td{padding:6px 8px;border-bottom:1px solid #f1f5f9;text-align:center;white-space:nowrap}
-.as-table td:nth-child(2){text-align:left;max-width:260px}
-.as-table tr:last-child td{border-bottom:0}
-.as-table tr[data-thai] td{background:color-mix(in srgb,var(--as-accent) 6%,#fff)}
-.as-table tr[data-thai] td:first-child{box-shadow:inset 3px 0 0 var(--as-accent)}
-
-.as-filter{display:inline-flex;gap:3px;align-self:flex-start;padding:3px;border-radius:10px;background:#eaf0f6}
-.gm-product-shell .as-filter button{min-height:30px!important;padding:0 11px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#475569;font-size:12px;font-weight:600;cursor:pointer}
-.gm-product-shell .as-filter button[aria-pressed=true]{background:#fff!important;color:var(--as-ink);box-shadow:0 1px 2px rgba(15,23,42,.12)}
-
-/* Matches: date | home | score | away, scorers under the teams. */
-.as-ms{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none;border:1px solid var(--as-line);border-radius:12px;background:#fff;overflow:hidden}
-.as-m{display:grid;grid-template-columns:120px minmax(0,1fr) 92px minmax(0,1fr);align-items:center;gap:4px 10px;padding:8px 12px;border-top:1px solid #f1f5f9}
-.as-m:first-child{border-top:0}
-.as-m:not([data-thai]){background:#fbfcfd}
-.as-m-meta{font-size:11.5px;color:var(--as-muted)}
-/* Long names shorten with … instead of pushing past the row (QC: "Johor Darul Ta'zim" on a phone). */
-.as-m-home{min-width:0;display:flex;justify-content:flex-end;overflow:hidden}
-.as-m-away{min-width:0;display:flex;overflow:hidden}
-.as-m-home .as-team,.as-m-away .as-team{max-width:100%}
-.as-m-score{display:flex;flex-direction:column;align-items:center;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
-.as-m-score i{font-style:normal;margin:0 3px;color:var(--as-muted)}
-.as-m-score em{font-style:normal;font-size:12px;font-weight:600;color:var(--as-muted)}
-.as-m-score small{font-size:10.5px;font-weight:600;color:var(--as-muted);white-space:nowrap}
-.as-m-score{flex-direction:row;flex-wrap:wrap;justify-content:center}
-.as-m-score small{flex-basis:100%;text-align:center}
-.as-m-goals{grid-column:2/5;display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:10px;font-size:11.5px;color:var(--as-muted)}
-.as-m-goals>span{display:flex;flex-wrap:wrap;gap:2px 8px}
-.as-m-goals>span:first-child{justify-content:flex-end;text-align:right}
-.as-m-goals>span:last-child{grid-column:3}
-.as-goal{white-space:nowrap}
-.as-note,.as-foot{margin:0;font-size:12px;color:var(--as-muted);line-height:1.5}
-
-@media(max-width:620px){
- .as-head h1{font-size:19px}
- .as-wide{display:none}
- .as-m{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);padding:8px 10px}
- .as-m-meta{grid-column:1/4}
- /* Phone: only rank, team, played, goal difference and points; scorers in two columns that wrap. */
- .as-mid{display:none}
- .as-table td:nth-child(2){max-width:190px}
- .as-m-goals{grid-column:1/4;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 12px;font-size:11px}
- .as-m-goals>span:last-child{grid-column:2}
- .as-goal{white-space:normal}
- .as-team .md-crest{width:20px;height:20px}
- .as-cc{width:26px;font-size:9px}
- .as-nc{width:230px}
-}
+/* Thai clubs in Asia (22 Nov 2026; one look with the rest of the site since 28 Nov 2026, owner: "ให้ uxui ไปทิศทาง
+   เดียวกัน"). The page is built from the site's own pieces — League & Stats header, chips, tables; Match results list
+   and match panel — fitted to a page that scrolls by thailand-page.css (.nt). Only what is Asia's own is here. */
+.as-comp-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.gm-product-shell .as .as-comp-line h2{margin:0;font-size:15px;font-weight:800}
+.as-site{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border:1px solid var(--gm-line,#e2e8f0);border-radius:8px;background:#fff;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gm-product-shell .as a:not(.nav-item).as-site{color:var(--gm-text,#16233a)}
+.gm-product-shell .as .as-comp-chip{min-height:22px!important;padding:0 8px!important;border:1px solid var(--gm-line,#e2e8f0)!important;border-radius:999px!important;background:var(--gm-raised,#f1f5f9)!important;color:var(--gm-text,#16233a);font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.gm-product-shell .as .as-clubs{flex:none}
+.as-clubs .ls-table :is(th,td):nth-child(-n+2){text-align:left}
+.gm-product-shell .as .as-clubs .ls-scroll{overflow-x:auto;overflow-y:visible}
+.as .ls-table a.md-club-button{color:inherit;text-decoration:none}
+.as .ls-table a.md-club-button:hover span{text-decoration:underline}
+.as .ls-table td .md-crest,.as .md-fixture-list .md-crest{width:18px;height:20px}
+.as .ls-next span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.as .ls-next small{font-size:11px;color:var(--gm-muted)}
+.as .md2-list-panel>header .ls-seg button{min-height:26px}
+.as-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:8px;align-items:start}
+.gm-product-shell .as .as-tables .ls-scroll{overflow:visible}
+.nt-md a.md-sb-team{color:inherit;text-decoration:none}
+@media(max-width:760px){.as .ls-table th:nth-child(3),.as .ls-table td:nth-child(3){display:none}}

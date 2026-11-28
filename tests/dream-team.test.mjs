@@ -24,7 +24,7 @@ test('a team survives the link; bad parts are left out',()=>{
  const spots=Array(11).fill(null);spots[3]={x:40,y:60};
  const team={formation:'4-4-2',picks:['101',null,'202',...Array(8).fill(null)],spots,name:'  ทีมของ  ฉัน  ',captain:'202',by:' WingZab ',kit:'blue'};
  const back=d.decodeTeam('?'+d.encodeTeam(team));
- assert.deepEqual(back,{formation:'4-4-2',picks:team.picks,spots,name:'ทีมของ ฉัน',captain:'202',by:'WingZab',kit:'blue'});
+ assert.deepEqual(back,{formation:'4-4-2',picks:team.picks,spots,name:'ทีมของ ฉัน',captain:'202',by:'WingZab',kit:'blue',mode:'club',bench:[]});
  assert.deepEqual(d.decodeTeam('?xy=999.5~1.200~x~50.50').spots.slice(0,4),[null,null,null,{x:50,y:50}],'positions off the pitch are dropped');
  assert.deepEqual(d.decodeTeam('?f=4-3-3').spots,Array(11).fill(null),'an old link without positions');
  assert.equal(d.decodeTeam('?f=9-9-9').formation,d.DEFAULT_FORMATION);
@@ -97,4 +97,41 @@ test('quick fill: most minutes per position into the empty places, or a random t
  assert.equal(r.picks.filter(Boolean).length,11);
  const roles=Object.fromEntries(cands.map(x=>[x.id,x.role]));assert.ok(d.placesOf(r).every((s,i)=>roles[r.picks[i]]===s.role),'each in his position');
  const few=d.fillTeam(d.emptyTeam(),[c('g1','GK',1)],'top');assert.deepEqual(few.picks.filter(Boolean),['g1'],'not enough players: the rest stay empty');
+});
+
+test('Thailand mode (28 Nov 2026): m=th in the link, Thailand blue by default, the latest squad first in a quick fill',()=>{
+ const th=d.emptyTeam(undefined,{mode:'th'});
+ assert.equal(th.mode,'th');assert.equal(th.kit,d.THAILAND_KIT);
+ const qs=d.encodeTeam({...th,picks:['x-supachok-sarachat',...Array(10).fill(null)]});
+ assert.match(qs,/^m=th&/);assert.doesNotMatch(qs,/k=/,'blue is Thailand mode’s own colour, not written');
+ const back=d.decodeTeam('?'+qs);assert.equal(back.mode,'th');assert.equal(back.kit,'blue');assert.equal(back.picks[0],'x-supachok-sarachat');
+ assert.equal(d.decodeTeam('?f=4-3-3').mode,'club','an old link is the Thai League dream team');
+ assert.match(d.encodeTeam({...th,kit:'red'}),/k=red/,'red in Thailand mode is written');
+ const c=(id,role,minutes,priority)=>({id,role,minutes,thai:true,league:'T1',priority});
+ const filled=d.fillTeam(d.emptyTeam('4-3-3',{mode:'th'}),[c('busy','GK',2000,0),c('squad','GK',100,1003)],'top');
+ assert.equal(filled.picks[0],'squad','a national squad keeper before a busier league keeper');
+});
+
+test('Thailand mode picks a squad of 23 (owner, 28 Nov 2026: "จัดเต็มทีม 23 คน"): twelve substitutes in the link, moves between bench and pitch, a quick fill with the squad’s mix',()=>{
+ const th=d.emptyTeam('4-3-3',{mode:'th'});
+ assert.equal(d.sizeOf(th),23);assert.equal(d.sizeOf(d.emptyTeam()),11);assert.equal(th.bench.length,d.BENCH_SIZE);assert.deepEqual(d.emptyTeam().bench,[],'the Thai League dream team has no bench');
+ let t=d.place(th,0,'k1');t=d.place(t,11,'k2');t=d.place(t,22,'f9');
+ assert.deepEqual([t.picks[0],t.bench[0],t.bench[11]],['k1','k2','f9']);
+ const qs=d.encodeTeam(t);assert.match(qs,/&b=k2(%7E){11}f9/,'the substitutes ride in b=');
+ const back=d.decodeTeam('?'+qs);assert.deepEqual(back.bench,t.bench);assert.deepEqual(back.picks,t.picks);
+ assert.deepEqual(d.decodeTeam('?m=th&p=a&b=a~b~b~<x>~c').bench.slice(0,5),[null,'b',null,null,'c'],'never someone already in the eleven, never twice, no bad ids');
+ assert.deepEqual(d.decodeTeam('?f=4-3-3&p=a&b=b~c').bench,[],'no bench outside Thailand mode');
+ assert.doesNotMatch(d.encodeTeam(d.place(d.emptyTeam(),0,'a')),/b=/);
+ // A substitute chosen for the pitch swaps with the player there; the armband stays on the pitch.
+ t=d.setCaptain(t,'k1');t=d.place(t,11,'k1');assert.deepEqual([t.picks[0],t.bench[0],t.captain],['k2','k1',null]);
+ assert.equal(d.place(t,23,'x'),t,'no 24th place');assert.equal(d.place(d.emptyTeam(),11,'x').bench.length,0,'no bench place outside Thailand mode');
+ // Quick fill: the eleven, then a bench that brings the squad to the mix it is given (three keepers…), the squad first.
+ const c=(id,role,minutes,priority=0)=>({id,role,minutes,thai:true,league:'T1',priority});
+ const pool=[...['GK','DF','MF','FW'].flatMap(r=>Array.from({length:12},(_,i)=>c(`${r}${i}`,r,1000-i))),c('sq-mf','MF',10,1005)];
+ const full=d.fillTeam(d.emptyTeam('4-3-3',{mode:'th'}),pool,'top',{shape:{GK:3,DF:7,MF:10,FW:3}});
+ const all=[...full.picks,...full.bench];assert.equal(all.filter(Boolean).length,23);assert.equal(new Set(all).size,23,'never twice');
+ const n=r=>all.filter(id=>id.startsWith(r)).length;
+ assert.deepEqual([n('GK'),n('DF'),n('MF')+n('sq'),n('FW')],[3,7,10,3],'the squad’s mix');assert.ok(full.picks.includes('sq-mf'),'the national squad player starts');
+ const rnd=d.fillTeam(d.emptyTeam('4-4-2',{mode:'th'}),pool,'random',{random:()=>0.5});assert.equal([...rnd.picks,...rnd.bench].filter(Boolean).length,23);
+ assert.equal(new Set([...rnd.picks,...rnd.bench]).size,23);
 });
