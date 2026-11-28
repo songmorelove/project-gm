@@ -3,6 +3,8 @@
 // The official list shows "No Club" for most arrivals; the data step fills that from last season's official records
 // (scripts/tl-sync/transfers.mjs): same club = stayed (hidden unless asked), another club = shown and marked as ours,
 // nothing found = "not in Thai League records" (or "from abroad" for an Import).
+// Departures (28 Nov): the official list records few, so the data step adds, marked as ours, the players of a club's
+// league squad last season who are now at another Thai League club (*) or not registered in Thai League 1–3 at all.
 import {TeamLink,SheetPlayerLink} from './app-links';
 import {CoachMoves} from './coaches-page';
 import {useEffect,useMemo,useState} from 'react';
@@ -14,7 +16,7 @@ import {tr,teamTr,personTr,useI18n} from './i18n';
 import {fixtureDateLabel as dateLabel} from '../application/matchday-fixture-state.mjs';
 
 type Club={name:string;nameTh:string|null;alias:string|null;logo:string|null};
-type Move={dir:'in'|'out';type:string;playerId:number|null;name:string;nameTh:string|null;pos:string|null;age:number|null;nat:string|null;shirt:number|null;contractStart:string|null;contractEnd:string|null;from:Club|null;to:Club|null;origin:{kind:'stayed'|'inferred'|'abroad'|'unknown';team?:string}|null};
+type Move={dir:'in'|'out';type:string;playerId:number|null;name:string;nameTh:string|null;pos:string|null;age:number|null;nat:string|null;shirt:number|null;contractStart:string|null;contractEnd:string|null;from:Club|null;to:Club|null;origin:{kind:'stayed'|'inferred'|'abroad'|'unknown'|'arrival'|'left';team?:string}|null};
 type Team={teamId:number;name:string;nameTh:string|null;logo:string|null;in:Move[];out:Move[]};
 type League={tournament:number;kind:string;name:string;nameTh:string|null;seasonLabel:string;teams:Team[]};
 type TransfersFile={generatedAt:string;season:number;previousSeason:string|null;leagues:League[]};
@@ -64,8 +66,11 @@ export function TransfersPage(){
  const hit=(m:Move)=>!q||norm(m.name).includes(q)||norm(m.nameTh??'').includes(q)||norm(clubName(m.from)).includes(q)||norm(clubName(m.to)).includes(q)||norm(teamTr(canon(m.origin?.team??''))).includes(q);
  const counts=(t:Team)=>({in:t.in.filter(m=>m.origin?.kind!=='stayed').length,out:t.out.length,stayed:t.in.filter(m=>m.origin?.kind==='stayed').length});
  const scopeIn=(selected?selected.in:teams.flatMap(t=>t.in)),scopeOut=(selected?selected.out:[]);
- const sum={in:scopeIn.filter(m=>m.origin?.kind!=='stayed').length,loans:[...scopeIn,...scopeOut].filter(m=>m.type==='Loan').length,imports:scopeIn.filter(m=>m.type==='Import').length,stayed:scopeIn.filter(m=>m.origin?.kind==='stayed').length,out:selected?scopeOut.length:null,unknown:scopeIn.filter(m=>m.origin?.kind==='unknown').length};
- const typeChip=(m:Move)=><i className="tr-type" data-t={m.type}>{tr(m.type==='Loan'?'Loan':m.type==='Import'?'Import':'Transfer')}</i>;
+ const sum={in:scopeIn.filter(m=>m.origin?.kind!=='stayed').length,loans:[...scopeIn,...scopeOut].filter(m=>m.type==='Loan').length,imports:scopeIn.filter(m=>m.type==='Import').length,stayed:scopeIn.filter(m=>m.origin?.kind==='stayed').length,out:selected?scopeOut.length:null,left:selected?scopeOut.filter(m=>m.origin?.kind==='left').length:null,unknown:scopeIn.filter(m=>m.origin?.kind==='unknown').length};
+ const typeChip=(m:Move)=><i className="tr-type" data-t={m.type}>{tr(m.type==='Loan'?'Loan':m.type==='Import'?'Import':m.type==='Left'?'Left the club':'Transfer')}</i>;
+ const toCell=(m:Move)=>{if(m.origin?.kind==='left')return <span className="tr-muted" title={tr('The official list does not say where he went: released, abroad, a lower level or retired')}>{tr('Not registered in Thai League 1–3 this season')}</span>;
+  if(!m.to)return <span className="tr-muted">—</span>;
+  return <span className="tr-club" title={m.origin?.kind==='inferred'?tr('Not in the official departure list · from his club this season and last season’s official records'):undefined}><Crest name={m.to.name} logo={m.to.logo}/><TeamLink name={m.to.name}>{clubName(m.to)}</TeamLink>{m.origin?.kind==='inferred'&&<sup>*</sup>}</span>};
  const fromCell=(m:Move)=>{if(m.from)return <span className="tr-club"><Crest name={m.from.name} logo={m.from.logo}/><TeamLink name={m.from.name}>{clubName(m.from)}</TeamLink></span>;
   const o=m.origin;if(!o)return <span className="tr-muted">—</span>;
   if(o.kind==='stayed')return <span className="tr-muted">{tr('Same club last season')}</span>;
@@ -74,11 +79,11 @@ export function TransfersPage(){
   return <span className="tr-muted" title={tr('The official list gives no club and the player is not in last season’s Thai League records (youth, amateur or another country)')}>{tr('Not in Thai League records')}</span>};
  const row=(m:Move,i:number,team?:Team)=><tr key={i} data-stayed={m.origin?.kind==='stayed'||undefined}>
   <td className="tr-no">{m.shirt??''}</td>
-  <td className="tr-name"><b><SheetPlayerLink club={(m.dir==='in'?(team??selected)?.name:m.to?.name)??''} name={m.name} number={m.shirt}>{personTr(m.name,m.nameTh).replace(/\b[A-Z]{2,}\b/g,w=>w[0]+w.slice(1).toLowerCase())}</SheetPlayerLink></b>{m.nat&&m.nat!=='TH'&&<small>{m.nat}</small>}</td>
+  <td className="tr-name"><b><SheetPlayerLink club={(m.dir==='in'?(team??selected)?.name:(m.to?.name??m.from?.name))??''} name={m.name} number={m.shirt}>{personTr(m.name,m.nameTh).replace(/\b[A-Z]{2,}\b/g,w=>w[0]+w.slice(1).toLowerCase())}</SheetPlayerLink></b>{m.nat&&m.nat!=='TH'&&<small>{m.nat}</small>}</td>
   <td><span className="tr-pos" data-pos={m.pos??undefined}>{m.pos??'—'}</span></td>
   <td className="tr-num">{m.age??'—'}</td>
   {team?<td className="tr-cell"><span className="tr-club"><Crest name={team.name} logo={team.logo}/><TeamLink name={team.name}>{teamName(team)}</TeamLink></span></td>:null}
-  <td className="tr-cell">{m.dir==='in'?fromCell(m):<span className="tr-club">{m.to?<><Crest name={m.to.name} logo={m.to.logo}/><TeamLink name={m.to.name}>{clubName(m.to)}</TeamLink></>:'—'}</span>}</td>
+  <td className="tr-cell">{m.dir==='in'?fromCell(m):toCell(m)}</td>
   <td>{typeChip(m)}</td>
   <td className="tr-date">{m.contractStart?dateLabel(m.contractStart,{day:'numeric',month:'short'}):'—'}</td>
  </tr>;
@@ -104,10 +109,11 @@ export function TransfersPage(){
     <dl className="tr-sum">
      <div><dt>{tr('New arrivals')}</dt><dd>{sum.in}</dd></div>
      {sum.out!==null&&<div><dt>{tr('Departures')}</dt><dd>{sum.out}</dd></div>}
+     {sum.left!==null&&sum.left>0&&<div><dt>{tr('Not registered this season')}</dt><dd>{sum.left}</dd></div>}
      <div><dt>{tr('Loans')}</dt><dd>{sum.loans}</dd></div>
      <div><dt>{tr('Foreign imports')}</dt><dd>{sum.imports}</dd></div>
      <div><dt>{tr('Re-registered (same club)')}</dt><dd>{sum.stayed}</dd></div>
-     <p>{tr('“No Club” in the official list: most are players registered again at the same club (hidden here); for the rest we show last season’s club from official records, marked *.')}</p>
+     <p>{tr('“No Club” in the official list: most are players registered again at the same club (hidden here); for the rest we show last season’s club from official records, marked *.')} {tr('The official list records few departures: we add the players of last season’s squad who are now at another Thai League club (*) or not registered in Thai League 1–3 this season.')}</p>
     </dl>
     {!selected&&L&&<CoachMoves tournament={L.tournament}/>}
     {selected?<div className="tr-pair">
@@ -117,7 +123,7 @@ export function TransfersPage(){
        {!selected.in.filter(isMove).filter(hit).length&&<p className="tr-empty">{tr('No new arrivals.')}</p>}</div></article>
      <article className="tr-card"><header><h2><ArrowUpRight size={15}/>{tr('Departures')} · {teamName(selected)}</h2><small>{tr('{n} players',{n:selected.out.filter(hit).length})}</small></header>
       <div className="tr-scroll"><table className="tr-table"><thead><tr><th>#</th><th>{tr('Player')}</th><th>{tr('Pos.')}</th><th>{tr('Age')}</th><th>{tr('To')}</th><th>{tr('Type')}</th><th>{tr('Registered')}</th></tr></thead>
-       <tbody>{selected.out.filter(hit).sort((a,b)=>(b.contractStart??'').localeCompare(a.contractStart??'')).map((m,i)=>row(m,i))}</tbody></table>
+       <tbody>{selected.out.filter(hit).sort((a,b)=>Number(a.origin?.kind==='left')-Number(b.origin?.kind==='left')||(b.contractStart??'').localeCompare(a.contractStart??'')).map((m,i)=>row(m,i))}</tbody></table>
        {!selected.out.filter(hit).length&&<p className="tr-empty">{tr('No departures recorded.')}</p>}</div></article>
     </div>:<article className="tr-card tr-feed"><header><h2>{tr('All arrivals')} · {L?(competitionById(L.tournament)?tr(competitionShort(competitionById(L.tournament))):L.kind):''}</h2><small>{tr('{n} players',{n:leagueFeed.length})} · {tr('latest first')}</small></header>
      <div className="tr-scroll"><table className="tr-table"><thead><tr><th>#</th><th>{tr('Player')}</th><th>{tr('Pos.')}</th><th>{tr('Age')}</th><th>{tr('Club')}</th><th>{tr('From')}</th><th>{tr('Type')}</th><th>{tr('Registered')}</th></tr></thead>
