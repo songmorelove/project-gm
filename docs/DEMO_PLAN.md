@@ -1009,3 +1009,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Mahasarakham SBT → CC). A player with two clubs last season is taken from the one he played for last (line-ups).
   `node scripts/tl-sync/transfers.mjs --rederive` rebuilds these parts from the published file without the network.
   Thai League 2 departures 27 → 372; Police Tero 2 → 21. Test: transfers-departures.
+- 28 Nov 2026 night, safety against floods and pranks (owner: "ถ้ามีคนอยากแกล้งเรา … ลุยเลย"): Vercel Firewall rule
+  "Limit API and share pictures" (the free plan's one rate-limit rule): paths matching ^/(api/|dream-team/og), 120
+  requests per 60 s per IP + JA4, then 429 — checked on the live site (the 121st request of a minute got 429). Code:
+  feedback is also limited per connection (20 an hour, a hash of the address, never the address), the visit counter
+  drops more than 30 batches a minute from one connection before the store (application/request-limit.server.ts),
+  and every page sends X-Frame-Options SAMEORIGIN (not the goal-replay detector, which YouTube frames), nosniff and a
+  referrer policy (next.config.mjs). Incident steps: claude/security-runbook-2026-11-28.md in the project.
