@@ -3,6 +3,7 @@ import { cleanEvent, countsUsage, type UsageEvent } from "@/application/usage";
 import { saveUsageEvents, usageReady } from "@/application/usage-store.server";
 import { labelFromLinkCookie } from "@/application/personal-links-store.server";
 import { alertNewVisits } from "@/application/visit-alert.server";
+import { connectionKey, overLimit } from "@/application/request-limit.server";
 
 export const dynamic = "force-dynamic";
 
@@ -11,6 +12,9 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   // Dev / preview links are for checking changes: their visits are not counted.
   if (!usageReady() || !countsUsage(process.env)) return new NextResponse(null, { status: 204 });
+  // A page sends about one batch a minute; a connection sending many more is a script (28 Nov 2026): drop them here,
+  // before the store, so fake visits cannot use up the store's monthly allowance (Vercel's firewall also limits /api/).
+  if (overLimit("track", connectionKey(request.headers), 30, 60_000)) return new NextResponse(null, { status: 204 });
   let body: unknown;
   try { body = JSON.parse((await request.text()).slice(0, 64000)); } catch { return new NextResponse(null, { status: 400 }); }
   const list = Array.isArray((body as { events?: unknown })?.events) ? (body as { events: unknown[] }).events.slice(0, 60) : [];

@@ -23,6 +23,18 @@ const nextConfig = {
   typescript: {
     tsconfigPath: "tsconfig.conventional.json",
   },
+  // Safety headers (28 Nov 2026): other sites may not show our pages inside a frame (a visitor could be tricked into
+  // clicking), browsers do not guess file types, and links out do not carry our full addresses. The goal-replay
+  // detector page is the one page shown inside the YouTube watch page, so it may still be framed.
+  async headers() {
+    return [
+      { source: "/:path*", headers: [
+        { key: "X-Content-Type-Options", value: "nosniff" },
+        { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      ] },
+      { source: "/((?!tools/detect\\.html$).*)", headers: [{ key: "X-Frame-Options", value: "SAMEORIGIN" }] },
+    ];
+  },
 };
 
 export default nextConfig;

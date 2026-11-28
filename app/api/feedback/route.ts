@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cleanFeedback } from "@/application/feedback";
 import { alertFeedback, feedbackStoreKind, saveFeedback } from "@/application/feedback-store.server";
+import { connectionKey } from "@/application/request-limit.server";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +16,7 @@ export async function POST(request: Request) {
   const entry = cleanFeedback(body);
   if (!entry) return json({ ok: false, error: "invalid" }, 400);
   try {
-    const saved = await saveFeedback(entry);
+    const saved = await saveFeedback(entry, Date.now(), connectionKey(request.headers));
     if (!saved.ok) return json({ ok: false, error: "limited" }, 429);
     await alertFeedback(saved.feedback, new URL(request.url).origin);
     return json({ ok: true });

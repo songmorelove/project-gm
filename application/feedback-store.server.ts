@@ -6,6 +6,8 @@
  *   gm:feedback:<space>:list   LIST  message JSON, newest first, at most 2,000 (nothing is deleted below that)
  *   gm:feedback:<space>:done   HASH  message id → time the owner marked it handled
  *   gm:feedback:<space>:rate:<visitor>  counter, one hour: at most 8 messages an hour from one browser
+ *   gm:feedback:<space>:rate:ip:<hash>  counter, one hour: at most 20 messages an hour from one connection (28 Nov 2026:
+ *                                       the browser id is sent by the browser itself, so a script could change it each time)
  *   gm:feedback:<space>:pushes:<day>    counter, two days: pushes sent that Bangkok day (at most FEEDBACK_PUSHES)
  *
  * The owner can delete a message (privacy policy: "deleted on request"; 23 Nov 2026).
@@ -20,7 +22,7 @@ import { alertTopic } from "./visit-alert.server";
 import { feedbackAlert, type Feedback } from "./feedback";
 
 type Env = Record<string, string | undefined>;
-const MAX = 2000, PER_HOUR = 8;
+const MAX = 2000, PER_HOUR = 8, PER_HOUR_CONNECTION = 20;
 export type FeedbackSpace = "production" | "preview" | "local" | string;
 const key = (name: string, space: FeedbackSpace = memberSpace()) => `gm:feedback:${space}:${name}`;
 /** The spaces the back office may read here: the live site's and the dev link's on the host, the laptop's locally. */
@@ -32,11 +34,11 @@ export function feedbackStoreKind(env: Env = process.env): "store" | "memory" | 
   return usageStore(env) ? "store" : usageReady(env) ? "memory" : null;
 }
 
-/** Saves one message; "limited" when this browser already sent the hour's maximum. */
-export async function saveFeedback(entry: Omit<Feedback, "id" | "at">, now = Date.now()): Promise<{ ok: true; feedback: Feedback } | { ok: false; reason: "limited" }> {
-  const rate = key(`rate:${entry.visitor ?? "anon"}`);
-  const [count] = await storePipeline([["INCR", rate], ["EXPIRE", rate, 3600]]);
-  if (Number(count) > PER_HOUR) return { ok: false, reason: "limited" };
+/** Saves one message; "limited" when this browser, or this connection (a hash of its address), already sent the hour's maximum. */
+export async function saveFeedback(entry: Omit<Feedback, "id" | "at">, now = Date.now(), connection: string | null = null): Promise<{ ok: true; feedback: Feedback } | { ok: false; reason: "limited" }> {
+  const rate = key(`rate:${entry.visitor ?? "anon"}`), byConnection = connection ? key(`rate:ip:${connection}`) : null;
+  const counts = await storePipeline([["INCR", rate], ["EXPIRE", rate, 3600], ...(byConnection ? [["INCR", byConnection], ["EXPIRE", byConnection, 3600]] : [])]);
+  if (Number(counts[0]) > PER_HOUR || (byConnection && Number(counts[2]) > PER_HOUR_CONNECTION)) return { ok: false, reason: "limited" };
   const feedback: Feedback = { id: randomUUID(), at: now, ...entry };
   await storePipeline([["LPUSH", key("list"), JSON.stringify(feedback)], ["LTRIM", key("list"), 0, MAX - 1]]);
   return { ok: true, feedback };

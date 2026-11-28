@@ -152,3 +152,22 @@ test('back office: Members on the free plan can delete an account; the 90-day pl
  const legal=readFileSync(new URL('../app/legal-page.tsx',import.meta.url),'utf8');
  assert.match(legal,/บันทึกการเข้าชมรายคน: 30 วัน/);assert.match(legal,/Visit records of each browser: 30 days/);assert.doesNotMatch(legal,/180 วัน|180 days/);
 });
+
+// 28 Nov 2026 (owner: "ถ้ามีคนอยากแกล้งเรา"): the browser id is chosen by the browser, so feedback is also limited per
+// connection; the visit counter drops a flood from one connection before the store; safety headers on every page.
+test('feedback is limited per connection too; the visit counter drops floods; safety headers',async()=>{
+ const Rl=await import(url(tr('../application/request-limit.server.ts')));
+ const h=new Headers({'x-forwarded-for':'203.0.113.50, 10.0.0.1'});
+ const key=Rl.connectionKey(h);assert.match(key,/^[0-9a-f]{24}$/);assert.ok(!key.includes('203'));assert.equal(Rl.connectionKey(new Headers()),null);
+ let sent=0,limited=0;
+ for(let i=0;i<25;i++){const r=await Fb.saveFeedback({kind:'idea',message:'ข้อความทดสอบ '+i,page:'/home',contact:null,device:null,lang:'th',visitor:'visitor-x'+i},Date.now(),key);r.ok?sent++:limited++}
+ assert.equal(sent,20);assert.equal(limited,5);
+ assert.equal((await Fb.saveFeedback({kind:'idea',message:'อีกเครื่อง',page:'/home',contact:null,device:null,lang:'th',visitor:'visitor-y'},Date.now(),Rl.connectionKey(new Headers({'x-real-ip':'198.51.100.7'})))).ok,true);
+ const t0=1_000_000;let over=0;for(let i=0;i<35;i++)if(Rl.overLimit('track',key,30,60_000,t0+i))over++;
+ assert.equal(over,5);assert.equal(Rl.overLimit('track',key,30,60_000,t0+60_000),false,'a new minute starts again');
+ assert.equal(Rl.overLimit('track',null,30,60_000,t0),false);
+ assert.match(readFileSync(new URL('../app/api/track/route.ts',import.meta.url),'utf8'),/overLimit\("track", connectionKey\(request\.headers\), 30, 60_000\)/);
+ assert.match(readFileSync(new URL('../app/api/feedback/route.ts',import.meta.url),'utf8'),/saveFeedback\(entry, Date\.now\(\), connectionKey\(request\.headers\)\)/);
+ const cfg=readFileSync(new URL('../next.config.mjs',import.meta.url),'utf8');
+ assert.match(cfg,/X-Frame-Options", value: "SAMEORIGIN"/);assert.match(cfg,/tools\/detect/);assert.match(cfg,/nosniff/);
+});
