@@ -1001,3 +1001,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on Film's machine.
   Live projectgmdata.com: pages, data files, sitemap and the dream-team share picture answer 200. One change on dev:
   the site-wide share picture (public/og-project-gm.jpg) and description now match the new Facebook cover and name
   ทีมชาติไทย and ทีมไทยในเอเชีย. Brand files for the Facebook page are under public/brand/ (dev only).
+- 28 Nov 2026 evening, transfers (owner: "ตลาดนักเตะเราข้อมูลแปลกๆ ไม่ตรงกับ Transfermarkt"): the official list
+  records few departures (Thai League 2: 27 for 18 clubs; Police Tero 2). scripts/tl-sync/transfers.mjs now adds,
+  marked as ours, every player of a club's league squad last season who is now at another Thai League 1–3 club
+  (`arrival` when that club's official arrival names the source club, `inferred` otherwise, shown with *) or not
+  registered in Thai League 1–3 this season (`left`). Clubs match across seasons by the official club id (renamed
+  Mahasarakham SBT → CC). A player with two clubs last season is taken from the one he played for last (line-ups).
+  `node scripts/tl-sync/transfers.mjs --rederive` rebuilds these parts from the published file without the network.
+  Thai League 2 departures 27 → 372; Police Tero 2 → 21. Test: transfers-departures.
