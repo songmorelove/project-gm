@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37766,
+  "date": "2026-11-28",
+  "home": "Police Tero FC",
+  "away": "Nakhonpathom United",
+  "score": "0-3",
+  "video": {
+    "title": "ไฮไลต์ โปลิศ เทโร เอฟซี พบ นครปฐม ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=JExBwu3ocQQ",
+    "youtubeId": "JExBwu3ocQQ",
+    "viewedAt": "2026-11-29T15:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g2",
+      "minute": "2",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The ball was flicked on or deflected before the goal; the last touch can't be identified.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball flicked on, through one-on-one",
+      "patternTh": "บอลยาวถูกสะกิดต่อ หลุดเดี่ยว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 44,
+        "goal": 55,
+        "replay": 67
+      },
+      "how": "#64 Kasidit pumps the ball forward, #9 Elias flicks it on and #23 Thanachai's clearance does not settle it; #10 Douglas Tardin runs through one-on-one and finishes inside the second minute. The commentary names both the flick and the poor clearance, so the last touch is left open.",
+      "howTh": "#64 กษิดิศ ปั๊มบอลขึ้นหน้า #9 เอเลียส สะกิดต่อ และ #23 ธนชัย สกัดไม่เด็ดขาด #10 ดักลาส ทาดิน หลุดเดี่ยวยิงเข้าตั้งแต่นาทีที่ 2 ผู้บรรยายพูดถึงทั้งจังหวะสะกิดและจังหวะสกัดพลาด จึงไม่ระบุผู้สัมผัสบอลสุดท้าย"
+    },
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "away",
+      "scorer": 38,
+      "score": "0-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Hold-up and lay-off, finish from the box",
+      "patternTh": "ตั้งเสาแล้วส่งให้ยิงในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 112,
+        "goal": 118,
+        "replay": 131
+      },
+      "how": "Elias is bumped but the ball runs to #10 Douglas Tardin, who keeps it, cuts inside and rolls it to #38 Poomipat to finish.",
+      "howTh": "เอเลียสโดนชนแต่บอลไปถึง #10 ดักลาส ทาดิน ที่ใจเย็นเลี้ยงหลบแล้วไหลบอลให้ #38 ภูมิพัฒน์ ยิงเข้าไป"
+    },
+    {
+      "id": "g90+6",
+      "minute": "90+6",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-3",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a hold in the box",
+      "patternTh": "จุดโทษจากการรวบในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 257,
+        "goal": 286,
+        "replay": null
+      },
+      "how": "#9 Elias holds off #23 Thanachai, who wraps his arms round him in the box; #9 Elias takes the penalty himself in stoppage time.",
+      "howTh": "#9 เอเลียส ดวลกับ #23 ธนชัย ที่เข้าไปรวบตัวในกรอบ ผู้ตัดสินชี้จุดโทษ #9 เอเลียส สังหารเองในช่วงทดเวลา"
+    }
+  ]
+}

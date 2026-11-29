@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38399,
+  "date": "2026-11-28",
+  "home": "PRIME BANGKOK",
+  "away": "ANGTHONG FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ พราม แบงค็อก พบ อ่างทอง เอฟซี | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=5WQPNMF51F0",
+    "youtubeId": "5WQPNMF51F0",
+    "viewedAt": "2026-11-29T17:15+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "away",
+      "scorer": 33,
+      "score": "0-1",
+      "assist": 29,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Near-post corner header",
+      "patternTh": "เตะมุมเสาแรก โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 70,
+        "goal": 80,
+        "replay": 92
+      },
+      "how": "From Angthong's first corner #29 Kittisak swings it to the near post and #33 Marciano Odair rises to head in.",
+      "howTh": "จากลูกเตะมุมครั้งแรกของอ่างทอง #29 กิตติศักดิ์ เปิดเสาแรก #33 มาร์ซิอาโน โอแดร์ เทคตัวขึ้นโขกเข้าไป"
+    },
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "home",
+      "scorer": 46,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Free kick half-cleared, finish on the turn",
+      "patternTh": "ฟรีคิกสกัดไม่ขาด ยิงทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 110,
+        "goal": 118,
+        "replay": 129
+      },
+      "how": "#17 Noppakhun floats a free kick into the box, it is headed up and not cleared properly; #46 Ismaila Diallo takes it on his right and fires in with his left for 1-1.",
+      "howTh": "#17 นพคุณ หยอดฟรีคิกเข้ากรอบ บอลถูกโหม่งตั้งขึ้นและสกัดไม่ขาด #46 อิสมาอิลา ดิยาลโล จับด้วยขวาแล้วยิงด้วยซ้ายตีเสมอ 1-1"
+    },
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "A long throw bounced into the box; it can't be seen whether anyone touched it before the scorer, so the assist is left open.",
+      "assistNoteTh": "ทุ่มไกลแล้วบอลกระดอนในกรอบ ดูไม่ออกว่ามีใครแตะก่อนถึงผู้ยิงหรือไม่ จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Long throw, bounce, side-foot finish",
+      "patternTh": "ทุ่มไกล บอลกระดอน แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 252,
+        "goal": 258,
+        "replay": 270
+      },
+      "how": "#36 Chanasorn launches a long throw, the ball bounces once and runs to #10 Patiphan standing free, who side-foots it with his right into the far corner for 2-1.",
+      "howTh": "#36 ชนสรณ์ ทุ่มไกลเข้ามา บอลกระดอนหนึ่งทีแล้วเข้าทาง #10 ปฏิภาณ ที่ยืนว่าง แปด้วยขวาเสียบเสาไกลเป็น 2-1"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38155,
+  "date": "2026-11-28",
+  "home": "UBON KRUANAPAT FC",
+  "away": "YASOTHON FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ อุบล ครัวนภัส เอฟซี พบ ยโสธร เอฟซี | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=m2q_ch7tirM",
+    "youtubeId": "m2q_ch7tirM",
+    "viewedAt": "2026-11-29T17:08+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "away",
+      "scorer": 33,
+      "score": "0-1",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Deep ball over the defence, sliding left-foot finish",
+      "patternTh": "บอลลึกข้ามแนวรับ สไลด์ยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 222,
+        "goal": 228,
+        "replay": 235
+      },
+      "how": "#77 Pongsak puts a deep ball forward for #33 Wilker Rocha Santos, who gets past #17 Christian Mboyom and #4 Satja and slides it in with his left foot for the only goal.",
+      "howTh": "#77 พงษ์ศักดิ์ เปิดบอลลึกขึ้นมาหา #33 วิลเกร์ โรชา ซานโตส ที่ผ่าน #17 คริสเตียน มโบยอม และ #4 สัจจา แล้วสไลด์ยิงด้วยซ้าย เป็นประตูเดียวของเกม"
+    }
+  ]
+}

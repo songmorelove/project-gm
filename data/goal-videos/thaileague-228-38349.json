@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38349,
+  "date": "2026-11-25",
+  "home": "PATHUMTHANI UNIVERSITY",
+  "away": "CHAMCHURI UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ มหาวิทยาลัยปทุมธานี พบ จามจุรี ยูไนเต็ด | บีวายดี ดอลฟิน ลีกสาม 26/27 | 25-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=rywmI-nzIHg",
+    "youtubeId": "rywmI-nzIHg",
+    "viewedAt": "2026-11-29T16:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "away",
+      "scorer": 4,
+      "score": "0-1",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Corner to the far post, header",
+      "patternTh": "เตะมุมเสาไกล โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 214,
+        "goal": 220,
+        "replay": 226
+      },
+      "how": "#11 Watcharapong delivers the corner to the far post, where #4 Thammarat beats #88 Atiphon and heads it in firmly.",
+      "howTh": "#11 วัชรพงษ์ เปิดลูกเตะมุมไปเสาไกล #4 ธรรมรัฐ เอาชนะ #88 อติพล แล้วโขกเต็มหัวเข้าไป"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "home",
+      "scorer": 22,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick at the near post",
+      "patternTh": "ฟรีคิกโดยตรง เสียบเสาใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 244,
+        "goal": 251,
+        "replay": 256
+      },
+      "how": "Substitute #22 Anooruk shoots the free kick himself; it bounces in front of the keeper and goes in at the near post for 1-1.",
+      "howTh": "#22 อนุรักษ์ ตัวสำรอง ยิงฟรีคิกเอง บอลกระดอนหน้าผู้รักษาประตูแล้วเสียบโคนเสาฝั่งที่ผู้รักษาประตูยืน ตีเสมอ 1-1"
+    }
+  ]
+}

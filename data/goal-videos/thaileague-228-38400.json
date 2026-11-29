@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38400,
+  "date": "2026-11-28",
+  "home": "LOPBURI POMA FC",
+  "away": "BANGKAPI FC",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ ลพบุรี โพม่า เอฟซี พบ บางกะปิ เอฟซี | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=D-68SDJSqxQ",
+    "youtubeId": "D-68SDJSqxQ",
+    "viewedAt": "2026-11-29T17:33+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g56",
+      "minute": "56",
+      "team": "away",
+      "scorer": 14,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary itself is unsure whether the last pass counts as an assist, so it is left open.",
+      "assistNoteTh": "ผู้บรรยายเองไม่แน่ใจว่าบอลสุดท้ายนับเป็นแอสซิสต์หรือไม่ จึงยังไม่ระบุ",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Dribble past two on the right, ball inside, finish",
+      "patternTh": "เลี้ยงผ่านสองคนทางขวา จ่ายเข้าใน จบสกอร์",
+      "bodyPart": null,
+      "clip": {
+        "from": 84,
+        "goal": 95,
+        "replay": 103
+      },
+      "how": "Bangkapi go into the space on the right; #68 Tharatep, back from a yellow-card ban, wriggles past two defenders and cuts the ball inside, and after a second touch in the box #14 Jedsada scores. The commentator was not sure whether Tharatep's pass counts as the assist.",
+      "howTh": "บางกะปิเจาะพื้นที่ทางขวา #68 ธราเทพ ที่เพิ่งพ้นโทษแบนใบเหลือง ยึกยักแหวกผ่านสองคนแล้วหักข้อจ่ายเข้ามา มีการแตะอีกทีในกรอบก่อน #14 เจษฎา ทำประตู ผู้บรรยายไม่แน่ใจว่าบอลของธราเทพนับเป็นแอสซิสต์หรือไม่"
+    },
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "away",
+      "scorer": 21,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cut-back",
+      "shotZone": null,
+      "pattern": "Attack down the left, cut-back, finish",
+      "patternTh": "บุกทางซ้าย ตัดกลับ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 126,
+        "goal": 139,
+        "replay": 147
+      },
+      "how": "Bangkapi attack down the left past #2 Chanon, hold off a challenge and cut it back, and #21 Puvarit drives it in for 2-0 — on course for their first away win.",
+      "howTh": "บางกะปิเจาะทางซ้ายผ่าน #2 ชาญ์นนท์ เบียดผ่านแล้วย้อนบอลคืนมา #21 ภูวฤทธิ์ กดเข้าไปเป็น 2-0 ใกล้ได้ชัยชนะนัดเยือนนัดแรก"
+    }
+  ]
+}

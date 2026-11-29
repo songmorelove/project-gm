@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38533,
+  "date": "2026-11-28",
+  "home": "HUAHIN CITY",
+  "away": "SAMUTSONGKHRAM CITY",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ หัวหิน ซิตี้ พบ สมุทรสงคราม ซิตี้ | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Y4lfIs12Oes",
+    "youtubeId": "Y4lfIs12Oes",
+    "viewedAt": "2026-11-29T17:52+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g36",
+      "minute": "36",
+      "team": "away",
+      "scorer": 77,
+      "score": "0-1",
+      "assist": 27,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Run through midfield, through ball, low finish",
+      "patternTh": "พาบอลผ่านกลาง แทงทะลุ ยิงเรียด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 74,
+        "goal": 85,
+        "replay": 109
+      },
+      "how": "#27 Tanapat carries it through on his own and threads a pass through the gap; #77 Chayaphat runs into the box and drives it across #49 Chitsanupak.",
+      "howTh": "#27 ธนภัทร์ แหวกบอลเองแล้วแทงทะลุช่อง #77 ชยพัทร์ หลุดเข้ากรอบแล้วกดแสกหน้า #49 ชิษณุภัค เข้าไป"
+    },
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "away",
+      "scorer": 40,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a scramble",
+      "patternTh": "จุดโทษจากจังหวะชุลมุน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 153,
+        "goal": 179,
+        "replay": 184
+      },
+      "how": "#40 Durosinmi cuts onto his left and has a shot blocked; in the follow-up the referee points to the spot and #40 Durosinmi sends the keeper the other way for 2-0.",
+      "howTh": "#40 ดูโรซินมี ดึงเข้าซ้ายแล้วยิงติด ในจังหวะต่อเนื่องผู้ตัดสินชี้จุดโทษ #40 ดูโรซินมี ยิงคนละทางกับผู้รักษาประตู เป็น 2-0"
+    },
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 30,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty down the middle",
+      "patternTh": "จุดโทษยิงกลางประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 197,
+        "goal": 229,
+        "replay": 234
+      },
+      "how": "A ball lifted into the box is not cleared properly and Hua Hin win a penalty; #30 Apisit runs up and puts it straight down the middle for 1-2.",
+      "howTh": "บอลที่ยกเข้ากรอบถูกสกัดไม่ดี หัวหินได้จุดโทษ #30 อภิสิทธิ์ วิ่งมายิงตรงกลางประตู ไล่มาเป็น 1-2"
+    },
+    {
+      "id": "g66",
+      "minute": "66",
+      "team": "home",
+      "scorer": 30,
+      "score": "2-2",
+      "assist": 13,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Far-post cross, header ahead of the keeper",
+      "patternTh": "เปิดเสาไกล โหม่งตัดหน้าผู้รักษาประตู",
+      "bodyPart": "head",
+      "clip": {
+        "from": 238,
+        "goal": 245,
+        "replay": 258
+      },
+      "how": "Substitute #13 Sutin crosses to the far post and #30 Apisit gets there before #52 Patcharapol comes out, heading in for 2-2 and his second of the game.",
+      "howTh": "#13 สุทิน ตัวสำรอง เปิดไปเสาไกล #30 อภิสิทธิ์ โฉบถึงบอลก่อน #52 พัชรพล ที่ออกมา โหม่งตีเสมอ 2-2 เป็นประตูที่สองของเขาในเกมนี้"
+    }
+  ]
+}

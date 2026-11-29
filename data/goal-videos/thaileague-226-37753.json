@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37753,
+  "date": "2026-11-25",
+  "home": "Khon Kaen United",
+  "away": "KANCHANABURI POWER FC",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่น ยูไนเต็ด พบ พลังกาญจน์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 25-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=B3i1iaUFkIY",
+    "youtubeId": "B3i1iaUFkIY",
+    "viewedAt": "2026-11-29T16:28+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": 99,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Corner recycled, cross to the far post, tap-in",
+      "patternTh": "เตะมุมจังหวะต่อเนื่อง เปิดเสาไกล แตะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 67,
+        "goal": 85,
+        "replay": 95
+      },
+      "how": "From a #21 Pongsapark corner, #35 Sarut saves and a follow-up is blocked; #99 Jetsada keeps the ball, cuts in and crosses to the far post where #7 Veeraphong taps in — his fourth goal.",
+      "howTh": "จากลูกเตะมุมของ #21 พงศภัค #35 ศรุฒ เซฟได้และลูกซ้ำติดบล็อก #99 เจษฎา เก็บบอลต่อ ตัดเข้ามาแล้วเปิดเสาไกล #7 วีรพงศ์ แตะเข้าไป เป็นประตูที่ 4 ของเขา"
+    },
+    {
+      "id": "g36",
+      "minute": "36",
+      "team": "away",
+      "scorer": 70,
+      "score": "1-1",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Ball in behind, low cross, close-range finish",
+      "patternTh": "บอลหยอดหลังแนว เปิดเรียด จ่อเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 139,
+        "goal": 147,
+        "replay": 154
+      },
+      "how": "#39 Nethithorn slips #10 John Baggio in behind; he uses his pace and crosses back across, and #70 Robson Duarte, unmarked, finishes from close range — his fifth of the season and John Baggio's eighth assist.",
+      "howTh": "#39 เนติธร หยอดให้ #10 จอห์น บาจโจ ใช้ความเร็วหลุดไป แล้วเปิดตัดกลับเข้ามา #70 ร็อบสัน ดูอาร์เต ที่ว่างอยู่จ่อเข้าไป เป็นประตูที่ 5 ของเขาในฤดูกาล และเป็นแอสซิสต์ที่ 8 ของจอห์น บาจโจ"
+    },
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "away",
+      "scorer": 88,
+      "score": "1-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross from wide, volleyed in",
+      "patternTh": "เปิดจากริมเส้น ยิงกลางอากาศ",
+      "bodyPart": null,
+      "clip": {
+        "from": 206,
+        "goal": 213,
+        "replay": 220
+      },
+      "how": "#10 John Baggio goes wide into space and crosses; #88 Chayapipat jumps and hits it before it touches the ground to put Kanchanaburi 2-1 up.",
+      "howTh": "#10 จอห์น บาจโจ ฉีกออกริมแล้วเปิดเข้ามา #88 ชยพิพัฒน์ กระโดดแปะบอลกลางอากาศโดยไม่ให้บอลตกพื้น พลังกาญจน์ขึ้นนำ 2-1"
+    },
+    {
+      "id": "g90+6",
+      "minute": "90+6",
+      "team": "home",
+      "scorer": 91,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross from the right, jumping volley",
+      "patternTh": "เปิดจากขวา กระโดดตวัดยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 254,
+        "goal": 261,
+        "replay": 270
+      },
+      "how": "Deep in stoppage time Khon Kaen switch it right and the ball is crossed in; #91 Settawut adjusts and hooks a jumping volley in for 2-2.",
+      "howTh": "ช่วงทดเวลาท้ายเกม ขอนแก่นเปลี่ยนบอลไปทางขวาแล้วเปิดเข้ามา #91 เสฏฐวุฒิ ขยับตัวแล้วกระโดดตวัดยิงเข้าไปตีเสมอ 2-2"
+    }
+  ]
+}

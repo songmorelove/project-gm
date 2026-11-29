@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37752,
+  "date": "2026-11-26",
+  "home": "UTTARADIT FC",
+  "away": "SONGKHLA FC",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ อุตรดิตถ์ เอฟซี พบ สงขลา เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 26-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=bXGoc3kyctQ",
+    "youtubeId": "bXGoc3kyctQ",
+    "viewedAt": "2026-11-29T16:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "away",
+      "scorer": 6,
+      "score": "0-1",
+      "assist": 31,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Free kick, second ball, lay-off",
+      "patternTh": "ฟรีคิก บอลจังหวะสอง ไหลให้ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 44,
+        "goal": 59,
+        "replay": 68
+      },
+      "how": "#39 Waradorn lofts a free kick into the box; it is headed clear and back, #6 Nobparut's first shot is blocked, then #31 Sampan sees him free and rolls it to #6 Nobparut, who scores.",
+      "howTh": "#39 วราดร เปิดฟรีคิกโด่งเข้ากรอบ โหม่งสกัดไปมา #6 นพรุจ ยิงครั้งแรกติดบล็อก จากนั้น #31 สัมพันธ์ เห็นเพื่อนอยู่ในตำแหน่งที่ดีกว่าจึงไหลให้ #6 นพรุจ ยิงเข้าไป"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 32,
+      "score": "0-2",
+      "assist": 30,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "six-yard",
+      "pattern": "Long ball, control, pass for a close-range finish",
+      "patternTh": "บอลยาว เอาลงแล้วจ่ายให้ยิงระยะประชิด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183,
+        "goal": 190,
+        "replay": 206
+      },
+      "how": "A long ball forward; #30 Theppitak brings it down well and gives it to #32 Phuchakhen, who scores from about five yards for 2-0.",
+      "howTh": "บอลยาวขึ้นมาข้างหน้า #30 เทพพิทักษ์ เอาบอลลงได้ดีแล้วจ่ายให้ #32 ภุชเคนทร์ ยิงจากระยะราว 5 หลาเป็น 2-0"
+    }
+  ]
+}

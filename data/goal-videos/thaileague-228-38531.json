@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38531,
+  "date": "2026-11-28",
+  "home": "ROYAL THAI ARMY FC",
+  "away": "THONBURI UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ ทหารบก เอฟซี พบ ธนบุรี ยูไนเต็ด | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=w8PwAHLUGOU",
+    "youtubeId": "w8PwAHLUGOU",
+    "viewedAt": "2026-11-29T17:45+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "away",
+      "scorer": 77,
+      "score": "0-1",
+      "assist": 13,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross into the gap between centre-backs, header",
+      "patternTh": "เปิดเข้าช่องระหว่างเซ็นเตอร์ โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 69,
+        "goal": 77,
+        "replay": 83
+      },
+      "how": "#7 Suradech keeps the attack alive and #13 Wipoo works the ball onto his foot and crosses into the gap between #53 Ratchanawee and #33 Thanapat; #77 Ozobialu Kennedy runs in to head it home.",
+      "howTh": "#7 สุระเดช เก็บบอลต่อได้ #13 วิภู เลี่ยงจี้แล้วเปิดเข้าช่องว่างระหว่าง #53 ราชนาวี กับ #33 ธนพัฒน์ ที่ยืนห่างกัน #77 โอโซบิอาลู เคนเนดี วิ่งสอดเข้าไปโหม่ง"
+    },
+    {
+      "id": "g90+2",
+      "minute": "90+2",
+      "team": "home",
+      "scorer": 33,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Ball worked across the box, first-time drive",
+      "patternTh": "บอลข้ามหน้ากรอบ ตั้งบอลแล้วกดจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 175,
+        "goal": 186,
+        "replay": 192
+      },
+      "how": "In stoppage time Army play on through a challenge, work the ball across the edge of the box and #33 Thanapat hits it first time with his right foot, low and diagonally into the corner for 1-1.",
+      "howTh": "ช่วงทดเวลาทหารบกเล่นต่อหลังจังหวะปะทะ บอลข้ามไปหน้ากรอบ #33 ธนพัฒน์ ตั้งบอลแล้วกดด้วยขวาจังหวะเดียว บอลพุ่งทะแยงเสียบเสา ตีเสมอ 1-1"
+    },
+    {
+      "id": "g90+4",
+      "minute": "90+4",
+      "team": "away",
+      "scorer": 77,
+      "score": "1-2",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Cross, poke-on, turn and shoot",
+      "patternTh": "เปิด จิ้มต่อ พลิกตัวยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 213,
+        "goal": 222,
+        "replay": 236
+      },
+      "how": "Straight from the restart Thonburi cross into the box, #33 Kunanon stretches to poke the ball on and #77 Ozobialu Kennedy controls, turns and shoots in for the 2-1 winner.",
+      "howTh": "หลังเขี่ยเริ่มเกมใหม่ ธนบุรีเปิดเข้ากรอบ #33 คุณานนท์ ขืนตัวจิ้มบอลต่อ #77 โอโซบิอาลู เคนเนดี จับพลิกแล้วยิงเข้าไปเป็นประตูชัย 2-1"
+    }
+  ]
+}

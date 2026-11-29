@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37759,
+  "date": "2026-11-24",
+  "home": "CHANTHABURI FC",
+  "away": "PATTAYA UNITED",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ จันทบุรี เอฟซี พบ พัทยา ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 24-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qEKtfUdEE1I",
+    "youtubeId": "qEKtfUdEE1I",
+    "viewedAt": "2026-11-29T16:42+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g19",
+      "minute": "19",
+      "team": "home",
+      "scorer": 44,
+      "score": "1-0",
+      "assist": 90,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Corner, towering header",
+      "patternTh": "เตะมุม โหม่งกลางศีรษะ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 81,
+        "goal": 89,
+        "replay": 101
+      },
+      "how": "From the second of two corners in a row, #90 Vander Luis lofts the ball in and #44 Amirhossein Nemati uses his height to head it in — Chanthaburi's first league goal in five matches.",
+      "howTh": "จากลูกเตะมุมครั้งที่สองติดกัน #90 วันเดอร์ หลุยส์ เปิดโด่งเข้ามา #44 อามีร์ฮอสเซน เนมาติ ใช้ความสูงโขกเข้าไป เป็นประตูแรกของจันทบุรีในไทยลีก 2 ในรอบ 5 นัด"
+    },
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty won by a substitute",
+      "patternTh": "ตัวสำรองเรียกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 208,
+        "goal": 233,
+        "replay": 244
+      },
+      "how": "Substitute #22 Chinnawat gets to the ball first, breaks into the box and is pulled down; #9 Bruno Cunha beats #19 Thitikit from the spot for 2-0.",
+      "howTh": "#22 ชินวัตร ตัวสำรอง ถึงบอลก่อนแล้วแหวกเข้ากรอบ ถูกเหนี่ยวล้ม ผู้ตัดสินชี้จุดโทษ #9 บรูโน คุนญา ยิงผ่าน #19 ฐิติกิตต์ เป็น 2-0"
+    }
+  ]
+}

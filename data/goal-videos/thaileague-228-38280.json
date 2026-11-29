@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38280,
+  "date": "2026-11-28",
+  "home": "MARINES FC",
+  "away": "MNK SC",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ นาวิกโยธิน เอฟซี พบ เอ็มเอ็นเค เอสซี | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=jcBXgkwEJPc",
+    "youtubeId": "jcBXgkwEJPc",
+    "viewedAt": "2026-11-29T17:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "home",
+      "scorer": 18,
+      "score": "1-0",
+      "assist": 56,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Back-heel, byline cross, unselfish lay-off",
+      "patternTh": "ส้นเท้า เปิดจากสุดเส้น ไหลต่อให้ยิง",
+      "bodyPart": null,
+      "clip": {
+        "from": 55,
+        "goal": 68,
+        "replay": 75
+      },
+      "how": "#11 Patiphol back-heels it to #19 Artid, who goes to the byline and drives a left-footed cross that runs through to #56 Worachet; instead of shooting he slides it on to #18 Chonlapat, who scores.",
+      "howTh": "#11 ปฏิพล ตอกส้นให้ #19 อาทิตย์ ลากไปสุดเส้นแล้วเปิดด้วยซ้าย บอลเลยไปถึง #56 วรเชษฐ์ ที่ไม่ยิงเองแต่ไหลต่อให้ #18 ชลพัฒน์ ยิงเข้าไป"
+    },
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "home",
+      "scorer": 11,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a lunge",
+      "patternTh": "จุดโทษหลังโดนเสียบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 151,
+        "goal": 172,
+        "replay": 181
+      },
+      "how": "#11 Patiphol plays a one-two, gets the ball back and is caught by #41 Olatunde's challenge; he gets up to take the penalty himself and puts it to his left, #30 Methasit going the right way but not reaching it.",
+      "howTh": "#11 ปฏิพล เล่นหนึ่งสองแล้วได้บอลคืน โดน #41 โอลาตุนเด เสียบ ลุกขึ้นมายิงจุดโทษเอง ไปทางซ้ายมือตัวเอง #30 เมธาสิทธิ์ พุ่งถูกทางแต่ปัดไม่ถึง"
+    },
+    {
+      "id": "g57",
+      "minute": "57",
+      "team": "home",
+      "scorer": 11,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The ball was flicked on or deflected before the goal; the last touch can't be identified.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through the offside trap, rounds the keeper",
+      "patternTh": "หลุดกับดักล้ำหน้า เลี้ยงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186,
+        "goal": 196,
+        "replay": 206
+      },
+      "how": "The ball comes back off #29 Nutthawut and #11 Patiphol is through the offside trap on his own; he goes one-on-one with #30 Methasit, waits and walks it in for 3-0.",
+      "howTh": "บอลไปโดน #29 ณัฐวุฒิ แล้ว #11 ปฏิพล หลุดกับดักล้ำหน้าไปคนเดียว ดวลกับ #30 เมธาสิทธิ์ ดึงจังหวะแล้วเลี่ยงเข้าไปเป็น 3-0"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 13,
+      "score": "4-0",
+      "assist": 53,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": null,
+      "pattern": "Beat the full-back, byline cut-back",
+      "patternTh": "เอาชนะแบ็ค ลากสุดเส้นตัดกลับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 242,
+        "goal": 250,
+        "replay": 257
+      },
+      "how": "Substitute #53 Sitthiphon takes on #27 Chalathan, reaches the byline and cuts it back for fellow substitute #13 Didintle Dibetle to finish for 4-0.",
+      "howTh": "#53 สิทธิพล ตัวสำรอง ดวลกับ #27 ชลาธาร ลากไปสุดเส้นแล้วตัดกลับให้ #13 ดิดินท์เล ดิเบตเล ตัวสำรองอีกคน ยิงเป็น 4-0"
+    }
+  ]
+}
