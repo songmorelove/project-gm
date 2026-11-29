@@ -1531,6 +1531,7 @@ export const th:Record<string,string>={
  'Yellow 1 point · red 2':'เรียงตามแต้ม: เหลือง 1 แดง 2',
  'By WingZab':'โดย WingZab',
  'By WingZab · not an official site':'โดย WingZab · ไม่ใช่เว็บไซต์ทางการ',
+ 'Not an official site':'ไม่ใช่เว็บไซต์ทางการ',
  'Made by {maker} · not an official club document':'จัดทำโดย {maker} · ไม่ใช่เอกสารทางการของสโมสร',
  '{t} goals conceded · no period stands out':'เสีย {t} ลูก · ยังไม่มีช่วงไหนเด่นชัด',
  '{t} goals scored · no period stands out':'ยิง {t} ลูก · ยังไม่มีช่วงไหนเด่นชัด',

@@ -21,6 +21,11 @@ test('a browser that has never been here goes from / or /home to the welcome',()
  assert.equal(visit('/'),'/welcome');
  assert.equal(visit('/home'),'/welcome');
  assert.equal(visit('/home?lang=en'),'/welcome?lang=en');
+ // A link from a Facebook post (?fbclid=…) or with utm_* is still the bare address (29 Nov 2026).
+ assert.equal(visit('/?fbclid=IwAR0abc'),'/welcome');
+ assert.equal(visit('/home?utm_source=facebook&fbclid=x'),'/welcome');
+ assert.equal(visit('/?fbclid=x',{stored:{'gm-vid':'1'}}),null,'someone who has been here: the page itself opens Home');
+ assert.equal(visit('/?fbclid=x&mainClub=y'),null,'a club in the address still goes straight in');
 });
 
 test('anyone who has been here before, shared links, a club in the address and crawlers go straight in',()=>{
