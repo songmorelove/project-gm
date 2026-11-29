@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37751,
+  "date": "2026-11-26",
+  "home": "Nongbua Pitchaya FC",
+  "away": "MUANG LOEI UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ หนองบัว พิชญ เอฟซี พบ เมืองเลย ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 26-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=a0HTffJ6BJc",
+    "youtubeId": "a0HTffJ6BJc",
+    "viewedAt": "2026-11-29T16:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g1",
+      "minute": "1",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": 88,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "six-yard",
+      "pattern": "Dribble into the box, square ball, tap-in",
+      "patternTh": "เลี้ยงเข้ากรอบ จ่ายหน้าประตู แตะเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 44,
+        "goal": 50,
+        "replay": 57
+      },
+      "how": "Loei score inside about 28 seconds: #88 Worrarit drives at the box, shakes off his man and squares it across the goalmouth for #7 Seungwon Lee to tap in unmarked.",
+      "howTh": "เมืองเลยได้ประตูในราว 28 วินาที #88 วรฤทธิ์ พาบอลจี้เข้ากรอบ กระชากหลบแล้วจ่ายมาหน้าปากประตู #7 อี ซึงวอน แตะเข้าไปแบบไม่มีใครประกบ"
+    },
+    {
+      "id": "g59",
+      "minute": "59",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball reached the scorer off a team-mate's mis-hit shot, not a pass, so there is no assist.",
+      "assistNoteTh": "บอลมาถึงผู้ยิงจากลูกยิงที่ไม่เต็มเท้าของเพื่อนร่วมทีม ไม่ใช่การจ่าย จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Cross half-cleared, mis-hit shot falls kindly, half-volley",
+      "patternTh": "บอลเปิดสกัดไม่พ้น ลูกยิงพลาดกลายเป็นตั้งให้ วอลเลย์เข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 168,
+        "goal": 180,
+        "replay": 186
+      },
+      "how": "A Nongbua cross is headed out but stays in the box and is nodded back; #29 Chawin's first-time shot is miscued and sits up for #9 Lucas Lima, who turns and half-volleys the equaliser.",
+      "howTh": "บอลเปิดของหนองบัวถูกโหม่งสกัดแต่ยังอยู่ในกรอบเขตโทษ โดนโหม่งหนุนกลับมา #29 ชาวิน ยิงจังหวะแรกไม่เต็มเท้า บอลกลับตั้งให้ #9 ลูคัส ลิมา กลับตัวยิงแบบฮาล์ฟวอลเลย์ตีเสมอ"
+    },
+    {
+      "id": "g69",
+      "minute": "69",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross from the left, header down",
+      "patternTh": "เปิดจากซ้าย โหม่งกดพื้น",
+      "bodyPart": "head",
+      "clip": {
+        "from": 229,
+        "goal": 237,
+        "replay": 242
+      },
+      "how": "#11 Thanayut does not shoot and moves it left to #19 Apisit, who takes a touch and crosses; #9 Lucas Lima, unmarked, heads it down into the net for 2-1 and his second of the game.",
+      "howTh": "#11 ธนายุทธ ไม่ยิงแต่ออกซ้ายให้ #19 อภิสิทธิ์ จับหนึ่งทีแล้วเปิด #9 ลูคัส ลิมา ที่ไม่มีใครประกบโหม่งกดพื้นเข้าไปเป็น 2-1 ประตูที่สองของเขาในเกมนี้"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37756,
+  "date": "2026-11-25",
+  "home": "Kasetsart FC",
+  "away": "Phrae United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ เกษตรศาสตร์ เอฟซี พบ แพร่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 25-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=R7N8KEcwhjg",
+    "youtubeId": "R7N8KEcwhjg",
+    "viewedAt": "2026-11-29T16:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g21",
+      "minute": "21",
+      "team": "home",
+      "scorer": 16,
+      "score": "1-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": null,
+      "pattern": "Ball won high, run, through pass",
+      "patternTh": "แย่งบอลแดนหน้า พาบอล แทงทะลุ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 50,
+        "goal": 62,
+        "replay": 73
+      },
+      "how": "A loose Phrae pass is pounced on by #7 Ata Jesse Inia, who carries it past defenders, waits and slides #16 Siwakorn through; Siwakorn, who looked offside but was level, steers it in.",
+      "howTh": "แพร่จ่ายบอลคืนไม่แม่น #7 อาตา เจสซี อินิอา ฉกบอลได้ พาเลื้อยผ่านกองหลังแล้วดึงจังหวะแทงทะลุให้ #16 ศิวกร ที่ดูเหมือนล้ำหน้าแต่ยืนเท่าแนว แปบอลเข้าไป"
+    },
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Switch, patient build, cross headed in",
+      "patternTh": "เปลี่ยนข้าง ดึงจังหวะ เปิดให้โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 205,
+        "goal": 216,
+        "replay": 224
+      },
+      "how": "The ball is switched to substitute #19 Artit, who controls it, waits, turns his marker and crosses; captain #10 Taku Ito heads in for 1-1.",
+      "howTh": "บอลถูกเปลี่ยนข้างไปหา #19 อาทิตย์ ตัวสำรอง เอาบอลลงได้สวย ดึงจังหวะ ม้วนตัวหลอกคนประกบแล้วเปิด กัปตัน #10 ทาคุ อิโตะ โหม่งตีเสมอ 1-1"
+    }
+  ]
+}

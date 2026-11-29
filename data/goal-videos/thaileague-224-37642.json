@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37642,
+  "date": "2026-11-28",
+  "home": "LAMPHUN WARRIORS",
+  "away": "Chonburi FC",
+  "score": "3-0",
+  "video": {
+    "title": "[ไฮไลต์] ลำพูน วอริเออร์ พบ ชลบุรี เอฟซี | ไทยลีก 1",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=9U4f9EmGlJg",
+    "youtubeId": "9U4f9EmGlJg",
+    "viewedAt": "2026-11-29T18:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g68",
+      "minute": "68",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The pass before the goal can't be identified in the clip.",
+      "assistNoteTh": "ดูจากคลิปไม่ได้ว่าใครเป็นผู้จ่ายบอลก่อนประตู",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Follow-up at the end of a move",
+      "patternTh": "ซ้ำในจังหวะสุดท้าย",
+      "bodyPart": null,
+      "clip": {
+        "from": 181,
+        "goal": 188,
+        "replay": 192
+      },
+      "how": "Against ten men after #6 Wellington's early red card, Lamphun keep pressing and the ball is put into the box; #7 Dominik Schad follows up at the last moment to break the deadlock.",
+      "howTh": "ชลบุรีเหลือสิบคนตั้งแต่ #6 เวลลิงตัน โดนใบแดงช่วงต้นเกม ลำพูนกดดันต่อเนื่องและเปิดบอลเข้ากรอบ #7 โดมินิก ชาด ซ้ำในจังหวะสุดท้ายเข้าไป เปิดสกอร์ได้"
+    },
+    {
+      "id": "g90+3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 14,
+      "score": "2-0",
+      "assist": 47,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "six-yard",
+      "pattern": "Long ball, drive into the box, first-time cross, tap-in",
+      "patternTh": "บอลยาว จี้เข้ากรอบ เปิดจังหวะแรก ยิงจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 211,
+        "goal": 228,
+        "replay": 234
+      },
+      "how": "#17 Ralph Machado plays it long to substitute #47 Nuttasit, who drives into the box and crosses first time; #7 Dominik Schad misses it but #14 Mohammed Osman fires in from close range for 2-0.",
+      "howTh": "#17 ราล์ฟ มาชาโด เปิดยาวขึ้นมาหา #47 ณัฐสิทธิ์ ตัวสำรอง ที่กระชากจี้เข้ากรอบแล้วเปิดจังหวะแรก #7 โดมินิก ชาด ชาร์จไม่โดน #14 โมฮัมเหม็ด ออสมาน ซัดระยะประชิดเป็น 2-0"
+    },
+    {
+      "id": "g90+5",
+      "minute": "90+5",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": null,
+      "pattern": "Quick break, pass in behind, finish past the keeper",
+      "patternTh": "สวนกลับเร็ว บอลหลังแนว ยิงผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 252,
+        "goal": 264,
+        "replay": 271
+      },
+      "how": "#17 Ralph Machado slips #9 Anderson Chaves through from his own half, onside; #1 Kevin Mendoza comes a long way out and #9 Anderson Chaves shoots past him into the net for 3-0.",
+      "howTh": "#17 ราล์ฟ มาชาโด จ่ายให้ #9 แอนเดอร์สัน ชาเวส ที่ออกจากแดนตัวเองโดยไม่ล้ำหน้า #1 เควิน เมนโดซา ออกมาไกล #9 แอนเดอร์สัน ชาเวส ยิงตุงตาข่ายเป็น 3-0"
+    }
+  ]
+}

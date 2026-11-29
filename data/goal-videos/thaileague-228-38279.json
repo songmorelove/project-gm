@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38279,
+  "date": "2026-11-28",
+  "home": "CUSTOMS UNITED",
+  "away": "PADRIEW CITY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ คัสตอม ยูไนเต็ด พบ แปดริ้ว ซิตี้ | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=y8NRV2w6YZw",
+    "youtubeId": "y8NRV2w6YZw",
+    "viewedAt": "2026-11-29T17:52+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g6",
+      "minute": "6",
+      "team": "home",
+      "scorer": 28,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Cut inside from wide, shot",
+      "patternTh": "ตัดเข้าในจากริมเส้น ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 52,
+        "goal": 60,
+        "replay": 74
+      },
+      "how": "Customs attack down the flank and #28 Anumat cuts inside and curls in a fine shot after five minutes.",
+      "howTh": "คัสตอมขึ้นเกมทางริมเส้น #28 อนุมัติ ตัดเข้าในแล้วยิงสวยเข้าไปตั้งแต่นาทีที่ 5"
+    },
+    {
+      "id": "g49",
+      "minute": "49",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Left-foot cross, controlled and hooked in",
+      "patternTh": "เปิดด้วยซ้าย จับแล้วตวัดยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 147,
+        "goal": 158,
+        "replay": 163
+      },
+      "how": "Substitute #17 Siwa's first cross is blocked; he goes again and whips one in with his left foot, and #19 Songphon takes a touch and hooks it across the keeper for 2-0.",
+      "howTh": "#17 ศิวะ ตัวสำรอง เปิดครั้งแรกติดบล็อก จี้เข้าไปอีกครั้งแล้วสับเปิดด้วยซ้าย #19 ทรงพล จับหนึ่งทีแล้วตวัดยิงแสกหน้าเข้าไปเป็น 2-0"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "away",
+      "scorer": 90,
+      "score": "2-1",
+      "assist": 3,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Lofted ball, volley",
+      "patternTh": "บอลโด่ง ยิงกลางอากาศ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 212,
+        "goal": 222,
+        "replay": 230
+      },
+      "how": "#3 Bernard Owusu Mintah lofts the ball in and #90 Oibo Godspower meets it as it drops with a volley into the roof of the net — his seventh goal.",
+      "howTh": "#3 เบอร์นาร์ด โอวูซู มินตาห์ เปิดบอลเข้ามา #90 โออิโบ ก็อดส์พาวเวอร์ ถีบบอลกลางอากาศสวนเข้าไป เป็นประตูที่ 7 ของเขา"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37757,
+  "date": "2026-11-25",
+  "home": "Chiangmai United",
+  "away": "MAHASARAKHAM CC FC",
+  "score": "1-2",
+  "video": {
+    "title": "ไฮไลต์ เชียงใหม่ ยูไนเต็ด พบ มหาสารคาม ซีซี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 25-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=4DxaQx9P5JE",
+    "youtubeId": "4DxaQx9P5JE",
+    "viewedAt": "2026-11-29T16:35+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g11",
+      "minute": "11",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Loose pass intercepted, deflected shot",
+      "patternTh": "ตัดบอลที่จ่ายพลาด ลูกยิงแฉลบเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 58,
+        "goal": 68,
+        "replay": 73
+      },
+      "how": "A poor Mahasarakham pass goes to #7 Woogeun Jeong, who moves it on to #9 Worawut; his shot takes two deflections, off #28 Parinya and #4 Savio, and goes in off the post.",
+      "howTh": "มหาสารคามจ่ายบอลพลาดไปเข้าทาง #7 จอง อูกึน ส่งต่อให้ #9 วรวุฒิ ซัด บอลแฉลบสองเด้ง โดน #28 ปริญญา และ #4 ซาวิโอ แล้วเสียบเสาเข้าประตู"
+    },
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "away",
+      "scorer": 23,
+      "score": "1-1",
+      "assist": 14,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Interception, square pass, finish",
+      "patternTh": "ตัดบอล จ่ายขวาง จบสกอร์",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 113,
+        "goal": 121,
+        "replay": 125
+      },
+      "how": "Chiangmai give the ball away in their own half; #14 Punnawat intercepts and, with options either side, gives it to #23 Chitchanok, who sets himself and scores for 1-1.",
+      "howTh": "เชียงใหม่เสียบอลในแดนตัวเอง #14 ปัณณวัชร์ ตัดได้ มีตัวเลือกซ้ายขวาแล้วเลือกจ่ายให้ #23 ชิดชนก แต่งบอลแล้วยิงตีเสมอ 1-1"
+    },
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Keeper fumbles a cross, poked in",
+      "patternTh": "ผู้รักษาประตูรับบอลหลุด แหย่เข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186,
+        "goal": 196,
+        "replay": 203
+      },
+      "how": "A runner gets forward and crosses; #1 Phanuphong fumbles it and the ball drops in front of goal, where #9 Gildo pokes it in for 2-1.",
+      "howTh": "มีตัววิ่งสอดขึ้นมาเปิด #1 ภานุพงษ์ รับบอลหลุด บอลตกหน้าประตู #9 กิลโด สะกิดเข้าไปเป็น 2-1"
+    }
+  ]
+}

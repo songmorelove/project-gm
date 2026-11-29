@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38153,
+  "date": "2026-11-28",
+  "home": "ROI-ET PB UNITED",
+  "away": "PITCHAYA BUNDIT COLLEGE",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ร้อยเอ็ด พีบี ยูไนเต็ด พบ วิทยาลัยพิชญบัณฑิต | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=emIlbWMudcg",
+    "youtubeId": "emIlbWMudcg",
+    "viewedAt": "2026-11-29T18:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g25",
+      "minute": "25",
+      "team": "away",
+      "scorer": 7,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross bounces once, run-in finish",
+      "patternTh": "บอลเปิดตกพื้นหนึ่งจังหวะ พุ่งเข้าไปยิง",
+      "bodyPart": null,
+      "clip": {
+        "from": 30,
+        "goal": 36,
+        "replay": 43
+      },
+      "how": "A ball is crossed in, Roi-Et misjudge it and it bounces once; #7 Prasatporn charges in to finish.",
+      "howTh": "บอลถูกเปิดเข้ามา ร้อยเอ็ดพลาด บอลตกพื้นหนึ่งจังหวะ #7 ประสาตพร พุ่งเข้าไปชาร์จเข้าประตู"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Handball from a cross, penalty",
+      "patternTh": "บอลเปิดโดนมือ จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 69,
+        "goal": 86,
+        "replay": 95
+      },
+      "how": "#26 Worawaran crosses, the ball drops onto a defender's hand and the penalty is given; #7 Jakkapan side-foots it with his left to the left while the keeper dives the other way for 1-1.",
+      "howTh": "#26 วรวลัญช์ เปิด บอลตกลงมาโดนมือ ผู้ตัดสินให้จุดโทษ #7 จักรพันธ์ แปด้วยซ้ายไปทางซ้าย ผู้รักษาประตูพุ่งไปอีกทาง ตีเสมอ 1-1"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 13,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball was flicked on or deflected before the goal; the last touch can't be identified.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Rehearsed set piece, flick-on, header",
+      "patternTh": "ลูกสูตร สะกิดต่อ โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 116,
+        "goal": 121,
+        "replay": 131
+      },
+      "how": "A rehearsed set piece: #7 Jakkapan delivers, the ball is glanced on once and #13 Shunya Suganuma, the Japanese defender, heads in for 2-1.",
+      "howTh": "ลูกสูตร #7 จักรพันธ์ เปิดเข้ามา บอลถูกเช็ดต่อหนึ่งจังหวะ #13 ชุนยะ ซูกานูมะ กองหลังชาวญี่ปุ่นโขกเข้าไปเป็น 2-1"
+    }
+  ]
+}

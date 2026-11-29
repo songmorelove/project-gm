@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38023,
+  "date": "2026-11-28",
+  "home": "Chiangmai FC",
+  "away": "PHICHIT UNITED 2025",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ เชียงใหม่ เอฟซี พบ พิจิตร ยูไนเต็ด 2025 | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=x_0rOg3hqig",
+    "youtubeId": "x_0rOg3hqig",
+    "viewedAt": "2026-11-29T18:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "home",
+      "scorer": 37,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Loose pass intercepted, lob",
+      "patternTh": "ดักบอลที่จ่ายพลาด ยกข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 73,
+        "goal": 80,
+        "replay": 91
+      },
+      "how": "Pressed by #23 Alisson, #4 Anuyut plays a poor pass; #37 Veerapat reads it, runs through alone and lifts the ball over #28 Suntiparp, and it drops slowly into the net.",
+      "howTh": "#4 อนุยุต โดน #23 อลิสซอน บีบจนจ่ายบอลไม่ดี #37 วีรภัทร ดักไว้ หลุดเดี่ยวแล้วยกข้ามหัว #28 สันติภาพ บอลค่อยๆ ย้อยเข้าประตู"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 51,
+      "score": "2-0",
+      "assist": 23,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Switch, poor clearance, shield and left-foot finish",
+      "patternTh": "เปลี่ยนข้าง สกัดไม่ดี บังบอลแล้วกดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 155,
+        "goal": 166,
+        "replay": 175
+      },
+      "how": "#91 Jakrapon switches play to the right, Phichit do not clear and #23 Alisson plays a perfectly weighted ball to the left for #51 Kongphob, who holds off #16 Nirut with his arm and fires in off the bar with his left foot for 2-0.",
+      "howTh": "#91 จักรพล เปลี่ยนแกนไปทางขวา พิจิตรเคลียร์ไม่ดี #23 อลิสซอน ให้บอลน้ำหนักพอดีไปทางซ้าย #51 ก้องภพ ใช้แขนบัง #16 นิรุธ แล้วกดด้วยซ้ายเสยคานเข้าไปเป็น 2-0"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "away",
+      "scorer": 98,
+      "score": "2-1",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cut inside, ball over, left-foot finish",
+      "patternTh": "หักเข้าใน ข้ามมา กดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 211,
+        "goal": 222,
+        "replay": 231
+      },
+      "how": "#21 Kone keeps the ball in, cuts inside and sends it over; #34 Attaphon goes for a header and misses, and #98 Parinya drives it in with his left foot for 1-2.",
+      "howTh": "#21 โคเน เก็บบอลไว้ได้ หักเข้าในแล้วเปิดข้ามมา #34 อรรถพล พุ่งเข้าโหม่งทิ้งแต่ไม่โดน #98 ปริญญา กดด้วยซ้ายเข้าไป ไล่มาเป็น 1-2"
+    }
+  ]
+}

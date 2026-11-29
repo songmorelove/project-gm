@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37765,
+  "date": "2026-11-28",
+  "home": "KANCHANABURI POWER FC",
+  "away": "Chiangmai United",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ พลังกาญจน์ เอฟซี พบ เชียงใหม่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=mTUBcYEFSnQ",
+    "youtubeId": "mTUBcYEFSnQ",
+    "viewedAt": "2026-11-29T16:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g20",
+      "minute": "20",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross met first time",
+      "patternTh": "บอลเปิดแล้วยิงจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 45,
+        "goal": 56,
+        "replay": 74
+      },
+      "how": "A ball is crossed in and #14 Payanat hits it first time with his left foot; the replay shows he was level with the line, no flag.",
+      "howTh": "บอลถูกเปิดเข้ามา #14 ปิยณัฐ ซัดด้วยซ้ายจังหวะเดียว ภาพช้าเห็นว่าไม่ล้ำหน้า"
+    },
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Blocked shot, bad clearance, rebound",
+      "patternTh": "ยิงติดบล็อก สกัดไม่ขาด ซ้ำเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 214,
+        "goal": 229,
+        "replay": 234
+      },
+      "how": "#91 Aphichat wins the ball back, the move goes through #7 Jean Hebert to #10 John Baggio, whose first shot is blocked by #5 Thossaporn; Chiangmai fail to clear and #10 John Baggio follows up to make it 2-0.",
+      "howTh": "#91 อภิชาติ แย่งบอลคืนมาได้ บอลผ่าน #7 ฌอง เอแบร์ ไปถึง #10 จอห์น บาจโจ ยิงจังหวะแรกติด #5 ทศพร เชียงใหม่สกัดไม่ขาด #10 จอห์น บาจโจ ซ้ำเข้าไปเป็น 2-0"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "home",
+      "scorer": 91,
+      "score": "3-0",
+      "assist": 70,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross to an unmarked runner",
+      "patternTh": "บอลเปิดหาคนที่ไม่มีใครประกบ",
+      "bodyPart": null,
+      "clip": {
+        "from": 240,
+        "goal": 246,
+        "replay": 251
+      },
+      "how": "#70 Robson Duarte crosses and #91 Aphichat, a substitute, arrives unmarked to score; only two Chiangmai defenders were in the box.",
+      "howTh": "#70 ร็อบสัน ดูอาร์เต เปิดเข้ามา #91 อภิชาติ ตัวสำรองที่ไม่มีใครประกบหลุดเข้ามาทำประตู ตอนนั้นกองหลังเชียงใหม่อยู่ในกรอบแค่ 2 คน"
+    }
+  ]
+}

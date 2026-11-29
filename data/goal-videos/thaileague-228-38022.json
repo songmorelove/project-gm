@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38022,
+  "date": "2026-11-28",
+  "home": "Thailand National Sports University Lampang Campus",
+  "away": "KAMPHAENGPHET FC",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ ม การกีฬาแห่งชาติ วิทยาเขตลำปาง พบ กำแพงเพชร เอฟซี | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=2MVUxOesTMQ",
+    "youtubeId": "2MVUxOesTMQ",
+    "viewedAt": "2026-11-29T17:08+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "home",
+      "scorer": 30,
+      "score": "1-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball won in midfield, pass wide, cut in and shoot",
+      "patternTh": "แย่งบอลกลางสนาม จ่ายออกข้าง ตัดเข้าในแล้วยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 50,
+        "goal": 58,
+        "replay": 67
+      },
+      "how": "Kamphaengphet lose the ball in midfield; #11 Surathin plays it right to #30 Chatsada, who cuts onto his left on the left side of the box and beats #18 Jirasak at the near post.",
+      "howTh": "กำแพงเพชรเสียบอลกลางสนาม #11 สุรทิน จ่ายให้ #30 เจษฎา ที่ตัดเข้าซ้ายในกรอบเขตโทษแล้วยิงเสาแรกข้ามมือ #18 จิรศักดิ์"
+    },
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-0",
+      "assist": 30,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": "six-yard",
+      "pattern": "Ball up the right, flick on, close-range finish",
+      "patternTh": "บอลขึ้นทางขวา กระดกต่อ ยิงจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 123,
+        "goal": 132,
+        "replay": 139
+      },
+      "how": "Lampang go up the right and chip it in; #30 Chatsada flicks it on to #17 Ratthaphum, who brings it down, shifts left past #33 Khwanchai and finishes from close range for 2-0.",
+      "howTh": "ลำปางขึ้นทางขวาแล้วหยอดเข้ามา #30 เจษฎา กระดกต่อให้ #17 รัฐภูมิ จับลงแล้วเข้าซ้ายหลบ #33 ขวัญชัย ยิงระยะประชิดเป็น 2-0"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 23,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Low ball in, two saves, third-time finish",
+      "patternTh": "บอลเรียดเข้ามา เซฟสองครั้ง ซ้ำครั้งที่สาม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 186,
+        "goal": 198,
+        "replay": 213
+      },
+      "how": "#33 Khwanchai drives a low ball in, #23 Yuta Yamaguchi's poke is saved and #10 Mbarga's follow-up is saved too; #23 Yuta Yamaguchi scores at the third attempt.",
+      "howTh": "#33 ขวัญชัย จ่ายบอลเรียดเข้ามา #23 ยูตะ ยามากูจิ จิ้มติดเซฟ #10 เอ็มบาร์กา ซ้ำก็ติดเซฟ #23 ยูตะ ยามากูจิ ซ้ำเป็นครั้งที่สามจึงเข้าไป"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "home",
+      "scorer": 77,
+      "score": "3-1",
+      "assist": 30,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "One-touch lob, left-foot flick, keeper beaten",
+      "patternTh": "จ่ายจังหวะเดียว ดีดซ้าย ผู้รักษาประตูปัดไม่พ้น",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 221,
+        "goal": 230,
+        "replay": 241
+      },
+      "how": "#30 Chatsada plays a first-time ball over the top, #14 Sitthichok cannot reach it and #77 Jirayut flicks it with his left foot; #18 Jirasak gets a hand to it but it drops under the bar for 3-1.",
+      "howTh": "#30 เจษฎา ให้บอลจังหวะเดียว #14 สิทธิโชค ไม่ถึงบอล #77 จิรายุทธ ดีดด้วยซ้าย #18 จิรศักดิ์ ปัดโดนแต่บอลยังตกใต้คานเป็น 3-1"
+    }
+  ]
+}

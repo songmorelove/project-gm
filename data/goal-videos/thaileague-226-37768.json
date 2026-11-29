@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37768,
+  "date": "2026-11-28",
+  "home": "Chainat Hornbill",
+  "away": "CHANTHABURI FC",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ ชัยนาท ฮอร์นบิล เอฟซี พบ จันทบุรี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=abo-EasfTrM",
+    "youtubeId": "abo-EasfTrM",
+    "viewedAt": "2026-11-29T16:12+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "away",
+      "scorer": 90,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Keeper's failed clearance pounced on",
+      "patternTh": "ผู้รักษาประตูเคลียร์ไม่ได้ โดนฉกบอล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 147,
+        "goal": 153,
+        "replay": 158
+      },
+      "how": "#25 Pongsapat, the Chainat keeper, cannot clear under pressure; #90 Vander Luis takes the ball, works an angle and curls it into the far corner — his first goal for Chanthaburi.",
+      "howTh": "#25 พงศพัศ ผู้รักษาประตูชัยนาท เคลียร์บอลไม่ได้เมื่อโดนเพรสซิ่ง #90 วันเดอร์ หลุยส์ ได้บอล หาเหลี่ยมแล้วปั่นเข้าเสาไกล เป็นประตูแรกในสีเสื้อจันทบุรี"
+    },
+    {
+      "id": "g81",
+      "minute": "81",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 220,
+        "goal": 234,
+        "replay": 247
+      },
+      "how": "After a long consultation between the officials a penalty is given; #9 Bruno Cunha sends it to his right past #25 Pongsapat for 2-0.",
+      "howTh": "หลังกรรมการปรึกษากันนานจึงชี้จุดโทษ #9 บรูโน คุนญา ยิงไปทางขวามือตัวเอง ผ่าน #25 พงศพัศ เป็น 2-0"
+    }
+  ]
+}

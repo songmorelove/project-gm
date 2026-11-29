@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38479,
+  "date": "2026-11-25",
+  "home": "BANGKOK FC",
+  "away": "SAMUTSAKHON CITY",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] บางกอก เอฟซี พบ สมุทรสาคร ซิตี้ | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=DoTvClEdec4",
+    "youtubeId": "DoTvClEdec4",
+    "viewedAt": "2026-11-29T18:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g21",
+      "minute": "21",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Blocked shot, low left-foot follow-up",
+      "patternTh": "ยิงติดบล็อก ซ้ำเรียดด้วยซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 50,
+        "goal": 59,
+        "replay": 69
+      },
+      "how": "#11 Padungsak controls on his left, cuts onto his right and has his shot blocked; the ball falls back to #10 Wichaya, who shifts it onto his left and drills it low in for 1-0.",
+      "howTh": "#11 ผดุงศักดิ์ จับด้วยซ้ายตัดด้วยขวาแล้วซัดติดบล็อก บอลขลุกขลิกมาเข้าทาง #10 วิชญะ แต่งเข้าซ้ายแล้วยิงเรียดเป็น 1-0"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": 3,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Quick free kick, cross, glancing header",
+      "patternTh": "ฟรีคิกเล่นเร็ว เปิด โหม่งสะบัด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 166,
+        "goal": 172,
+        "replay": 191
+      },
+      "how": "Samut Sakhon take a free kick quickly out to the left and #3 Sirapop puts it in; #10 Phuwanet, unmarked, glances a looping header in for 1-1 — his eighth of the season.",
+      "howTh": "สมุทรสาครเล่นฟรีคิกเร็วออกซ้าย #3 สิรภพ วางบอลเข้ามา #10 ภูวเนตร ที่หลุดการประกบโหม่งสะบัดย้อยเข้าไปตีเสมอ 1-1 เป็นประตูที่ 8 ของเขาในฤดูกาล"
+    }
+  ]
+}

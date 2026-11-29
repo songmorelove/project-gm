@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38021,
+  "date": "2026-11-28",
+  "home": "NORTHERN NAKHONMAESOT UNITED",
+  "away": "CHIANGRAI  TSC  FC",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ นอร์ทเทิร์น นครแม่สอด ยูไนเต็ด พบ เชียงราย ทีเอสซี เอฟซี | บีวายดี ดอลฟินลีกสาม 26/27",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=onhUnZ90LKE",
+    "youtubeId": "onhUnZ90LKE",
+    "viewedAt": "2026-11-29T17:02+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45+1",
+      "minute": "45+1",
+      "team": "home",
+      "playerSide": "away",
+      "scorer": 18,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Shot from an unmarked runner turned in",
+      "patternTh": "ลูกยิงของคนที่ไม่มีใครตาม กลายเป็นเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 78,
+        "goal": 87,
+        "replay": 104
+      },
+      "how": "In first-half stoppage time #20 Songpon finds #10 Boonkerd, who feeds #82 Chatchai unmarked; his effort ends up in the net and the official report records an own goal by Chiangrai TSC keeper #18 Adisak.",
+      "howTh": "ช่วงทดเวลาครึ่งแรก #20 ทรงพล ให้ #10 บุญเกิด ที่จ่ายต่อให้ #82 ฉัตรชัย ซึ่งไม่มีใครตาม ลูกยิงจบลงในประตู รายงานทางการบันทึกเป็นการทำเข้าประตูตัวเองของ #18 อดิศักดิ์ ผู้รักษาประตูเชียงราย ทีเอสซี"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "home",
+      "scorer": 15,
+      "score": "2-0",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "build-up",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "One-two, through, shot in off the keeper",
+      "patternTh": "ตบหนึ่งสอง หลุดเข้าไป ยิงติดผู้รักษาประตูเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 126,
+        "goal": 136,
+        "replay": 145
+      },
+      "how": "#15 Sutthiphat moves it to #77 Sattrawut and gets it back through the middle; he beats #7 Sitthichok and his shot comes off #18 Adisak and bounces slowly in for 2-0.",
+      "howTh": "#15 สุทธิภัทร ป้ายให้ #77 ศาสตราวุธ แล้วได้บอลแทงช่องคืน เอาชนะ #7 สิทธิโชค แล้วยิงติด #18 อดิศักดิ์ บอลค่อยๆ เด้งเข้าประตูเป็น 2-0"
+    },
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "home",
+      "scorer": 11,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Interception, ball through, one-on-one",
+      "patternTh": "ตัดบอล แทงช่อง ดวลตัวต่อตัว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 211,
+        "goal": 218,
+        "replay": 231
+      },
+      "how": "Nakhonmaesot win the ball back, a pass is slipped into the gap and #11 Thanat runs on to it, goes one-on-one with #18 Adisak and slides it past him for 3-0.",
+      "howTh": "นครแม่สอดตัดบอลได้ บอลแทงช่องเข้ามา #11 ธเณศ ติดสปีดเข้าไปดวลกับ #18 อดิศักดิ์ แล้วแปผ่านเป็น 3-0"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38352,
+  "date": "2026-11-25",
+  "home": "ROYAL THAI AIR FORCE FC",
+  "away": "FUTERA UNITED",
+  "score": "1-2",
+  "video": {
+    "title": "[ไฮไลต์] ทหารอากาศ เอฟซี พบ ฟูเทร่า ยูไนเต็ด | ไทยลีก 3 ภาคกลาง",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=FUmJ4nNB57k",
+    "youtubeId": "FUmJ4nNB57k",
+    "viewedAt": "2026-11-29T18:20+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g45+1",
+      "minute": "45+1",
+      "team": "home",
+      "scorer": 17,
+      "score": "1-0",
+      "assist": 3,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Move down the left, ball across, run from the right",
+      "patternTh": "ขึ้นทางซ้าย บอลผ่านหน้า วิ่งหุบจากขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 102,
+        "goal": 114,
+        "replay": 118
+      },
+      "how": "#3 Sonthaya combines down the left, gets it back and sends it into the middle; #17 Saengthong cuts in from the right and shoots past #99 Padchaya for 1-0 at the end of the half.",
+      "howTh": "#3 สนธยา เล่นสองจังหวะทางซ้ายแล้วได้บอลคืน ส่งเข้ากลาง #17 แสงทอง หุบเข้ามาจากด้านขวาแล้วยิงผ่านมือ #99 ปรัชญา เป็น 1-0 ท้ายครึ่งแรก"
+    },
+    {
+      "id": "g54",
+      "minute": "54",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": null,
+      "pattern": "Cross, blocked pokes, scramble finish",
+      "patternTh": "เปิด จิ้มติด ชุลมุนแล้วเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 167,
+        "goal": 177,
+        "replay": 185
+      },
+      "how": "A right-footed cross causes a scramble: #17 James Oise pokes at it twice and is blocked, and the loose ball runs to #11 Puripat, who scores the equaliser.",
+      "howTh": "บอลเปิดด้วยขวาทำให้เกิดการชุลมุน #17 เจมส์ โออิเซ จิ้มสองครั้งแต่ติด บอลทะลักมาถึง #11 ภูริภัทร ยิงตีเสมอ"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "away",
+      "scorer": 17,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer and he can't be identified in the clip.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย และดูจากคลิปไม่ออกว่าเป็นใคร",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Pass through the gap, chip over the keeper",
+      "patternTh": "แทงช่อง ยกข้ามผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 201,
+        "goal": 208,
+        "replay": 214
+      },
+      "how": "Futera thread a pass through the gap and #17 James Oise lifts it over #99 Ponlagit for 2-1 — his fifth goal.",
+      "howTh": "ฟูเทร่าแทงช่องเข้ามา #17 เจมส์ โออิเซ ยกหนี #99 พลกฤต เข้าไปเป็น 2-1 ประตูที่ 5 ของเขา"
+    }
+  ]
+}

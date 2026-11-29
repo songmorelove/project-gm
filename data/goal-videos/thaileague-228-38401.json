@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38401,
+  "date": "2026-11-28",
+  "home": "FUTERA UNITED",
+  "away": "KASEMBUNDIT UNIVERSITY FC",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ ฟูเทร่า ยูไนเต็ด พบ มหาวิทยาลัยเกษมบัณฑิต เอฟซี | บีวายดี ดอลฟินลีกสาม 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=JIjxNpvAAAM",
+    "youtubeId": "JIjxNpvAAAM",
+    "viewedAt": "2026-11-29T17:28+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g5",
+      "minute": "5",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Counter, ball through, poked past the keeper",
+      "patternTh": "สวนกลับ แทงบอล จิ้มผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 43,
+        "goal": 57,
+        "replay": 70
+      },
+      "how": "Futera break two against three; #17 James Oise plays the ball through and #11 Puripat gets there just before #25 Chanon, poking it past him to roll slowly into the net.",
+      "howTh": "ฟูเทร่าสวนกลับสองต่อสาม #17 เจมส์ โออิเซ แทงบอลให้ #11 ภูริภัทร ที่ถึงบอลก่อน #25 ชานนท์ จิ้มผ่านไป บอลค่อยๆ กลิ้งเข้าประตู"
+    },
+    {
+      "id": "g13",
+      "minute": "13",
+      "team": "away",
+      "scorer": 90,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a second ball",
+      "patternTh": "จุดโทษจากบอลจังหวะสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 88,
+        "goal": 124,
+        "replay": 138
+      },
+      "how": "#7 Phithak's ball into the box is headed out but Kasembundit keep it; #90 Coutinho is brought down by #11 Puripat and the referee points to the spot at once. #90 Coutinho shuffles in and puts it to his left for 1-1.",
+      "howTh": "#7 พิทักษ์ โยนเข้ากรอบ ถูกโหม่งสกัดออกมาแต่ยังเป็นบอลของเกษมบัณฑิต #90 คูตินโญ โดน #11 ภูริภัทร สอยล้ม ผู้ตัดสินชี้จุดโทษทันที #90 คูตินโญ ซอยเท้าหลอกแล้วยิงไปทางซ้ายมือตัวเองตีเสมอ 1-1"
+    },
+    {
+      "id": "g84",
+      "minute": "84",
+      "team": "home",
+      "scorer": 17,
+      "score": "2-1",
+      "assist": 44,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Wide ball, chip past a defender, cross, finish",
+      "patternTh": "บอลออกริม กระดกหลบ เปิด ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 217,
+        "goal": 225,
+        "replay": 232
+      },
+      "how": "#88 Rachan sends it out wide, #44 Pharanyou brings it down, chips it past his man in the box and crosses with his right; #17 James Oise sets himself and shoots in for 2-1.",
+      "howTh": "#88 ราชันย์ วางบอลออกริมเส้น #44 ภรัณยู เอาบอลลงได้สวย กระดกหลบคนในกรอบแล้วเปิดด้วยขวา #17 เจมส์ โออิเซ ตั้งเท้ายิงเข้าไปเป็น 2-1"
+    },
+    {
+      "id": "g86",
+      "minute": "86",
+      "team": "away",
+      "scorer": 5,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "The ball was flicked on or deflected before the goal; the last touch can't be identified.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Header knocked down, first-time finish",
+      "patternTh": "โหม่งลงมา ยิงทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 263,
+        "goal": 268,
+        "replay": 278
+      },
+      "how": "Two minutes later the ball is headed down, bounces once and #5 Natthakorn hits it first time for 2-2.",
+      "howTh": "สองนาทีต่อมาบอลถูกโหม่งลงมา เด้งหนึ่งทีเข้าทาง #5 ณัฏฐากร วางเท้ายิงทันทีตีเสมอ 2-2"
+    }
+  ]
+}

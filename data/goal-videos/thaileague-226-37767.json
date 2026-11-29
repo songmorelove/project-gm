@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37767,
+  "date": "2026-11-28",
+  "home": "Khon Kaen United",
+  "away": "Kasetsart FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่น ยูไนเต็ด พบ เกษตรศาสตร์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 28-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Bl8DDqL92Xs",
+    "youtubeId": "Bl8DDqL92Xs",
+    "viewedAt": "2026-11-29T16:12+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video in the browser (no download) — from the commentary (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request), which names the players in the move, with frames checked where the commentary leaves it open; a name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What cannot be seen or heard is left empty.",
+  "goals": [
+    {
+      "id": "g21",
+      "minute": "21",
+      "team": "home",
+      "scorer": 91,
+      "score": "1-0",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Corner headed in by a late runner",
+      "patternTh": "เตะมุม วิ่งสอดเข้ามาโหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 44,
+        "goal": 53,
+        "replay": 64
+      },
+      "how": "#21 Pongsapark swings the corner in with his right foot and #91 Settawut, unmarked, runs in to head it home; the commentary calls it his fifth goal of the season.",
+      "howTh": "#21 พงศภัค เปิดลูกเตะมุมด้วยเท้าขวา #91 เสฏฐวุฒิ ที่ไม่มีใครประกบวิ่งสอดเข้ามาโหม่งเข้าไป ผู้บรรยายบอกว่าเป็นประตูที่ 5 ของเขาในฤดูกาลนี้"
+    },
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 22,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Counter, save, missed punch, ball in off a defender",
+      "patternTh": "สวนกลับ เซฟได้แต่ชกพลาด บอลเข้าประตู",
+      "bodyPart": null,
+      "clip": {
+        "from": 124,
+        "goal": 136,
+        "replay": 142
+      },
+      "how": "Kasetsart break: #11 Rungrat carries it and feeds #9 Nattachai, whose shot is saved; #36 Thanachai misses his punch and the ball drops into the net. The commentary thought it came off #11 Rungrat's head; the official report records an own goal by #22 Jiradet.",
+      "howTh": "เกษตรศาสตร์สวนกลับ #11 รุ่งรัฐ พาบอลขึ้นมาแล้วจ่ายให้ #9 ณัฐชัย ยิงติดเซฟ #36 ธณชัย ชกบอลพลาด บอลตกเข้าประตู ผู้บรรยายเห็นว่าบอลโดนศีรษะ #11 รุ่งรัฐ แต่รายงานทางการบันทึกเป็นการทำเข้าประตูตัวเองของ #22 จิระเดช"
+    },
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "home",
+      "scorer": 92,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Second ball from a corner, deflection, left-foot finish",
+      "patternTh": "บอลจังหวะสองจากเตะมุม บอลเปลี่ยนทาง ซัดซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 214,
+        "goal": 232,
+        "replay": 245
+      },
+      "how": "From Khon Kaen's tenth corner, #99 Jetsada's cross runs long, #19 Daehee Kwon keeps it alive, #5 Wasusiwakit chips it back in and it comes off #77 Sattawat to the substitute #92 Chitsanuphong, who drives it in with his left foot for 2-1.",
+      "howTh": "จากเตะมุมครั้งที่ 10 ของขอนแก่น บอลเปิดของ #99 เจษฎา ล้นไป #19 ควอน แดฮี ตามเก็บ #5 วสุศิวกิจ หยอดกลับเข้ามา บอลโดน #77 ศตวรรษ แล้วเข้าทาง #92 ชิษณุพงษ์ ตัวสำรอง กดด้วยซ้ายเป็น 2-1"
+    }
+  ]
+}
