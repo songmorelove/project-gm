@@ -1,14 +1,5 @@
 [
  {
-  "person_id": 87039,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-123122-211a22cc-a00e-4e6a-a33c-9f3b2c5219a0.png",
-  "first_name": "MUBARAK MOHAMMED",
-  "last_name": "AHMED",
-  "first_name_en": "MUBARAK MOHAMMED",
-  "last_name_en": "AHMED",
-  "goal_for": 10
- },
- {
   "person_id": 87015,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-201859-98fecefa-dfbb-4a02-b2e2-2beba9242093.png",
   "first_name": "Elias Emanuel",
@@ -18,13 +9,22 @@
   "goal_for": 10
  },
  {
+  "person_id": 87039,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-123122-211a22cc-a00e-4e6a-a33c-9f3b2c5219a0.png",
+  "first_name": "MUBARAK MOHAMMED",
+  "last_name": "AHMED",
+  "first_name_en": "MUBARAK MOHAMMED",
+  "last_name_en": "AHMED",
+  "goal_for": 10
+ },
+ {
   "person_id": 94724,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
   "first_name": "SAMUEL",
   "last_name": "GOMES DA MATA",
   "first_name_en": "SAMUEL",
   "last_name_en": "GOMES DA MATA",
-  "goal_for": 7
+  "goal_for": 8
  },
  {
   "person_id": 8510,
@@ -33,6 +33,24 @@
   "last_name": "ไชยแสนสุรินธร",
   "first_name_en": "CHITCHANOK",
   "last_name_en": "XAYSENSOURINTHONE",
+  "goal_for": 7
+ },
+ {
+  "person_id": 22072,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-170521-f5a470c2-c4fe-4520-984a-dc091c5ac52e",
+  "first_name": "CAIO DA",
+  "last_name": "CONCEICAO SILVA",
+  "first_name_en": "CAIO DA",
+  "last_name_en": "CONCEICAO SILVA",
+  "goal_for": 7
+ },
+ {
+  "person_id": 1228,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250811-185630-c39b0fcc-ae35-4afa-806b-952cf234b812.png",
+  "first_name": "CAIO",
+  "last_name": "RODRIGUES DA CRUZ",
+  "first_name_en": "CAIO",
+  "last_name_en": "RODRIGUES DA CRUZ",
   "goal_for": 7
  },
  {
@@ -45,24 +63,6 @@
   "goal_for": 7
  },
  {
-  "person_id": 20921,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155329-a1395523-015d-4e10-81b4-feca22426e37.png",
-  "first_name": "ปิยณัฐ",
-  "last_name": "ทอดสนิท",
-  "first_name_en": "PAYANAT",
-  "last_name_en": "THODSANID",
-  "goal_for": 6
- },
- {
-  "person_id": 1228,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250811-185630-c39b0fcc-ae35-4afa-806b-952cf234b812.png",
-  "first_name": "CAIO",
-  "last_name": "RODRIGUES DA CRUZ",
-  "first_name_en": "CAIO",
-  "last_name_en": "RODRIGUES DA CRUZ",
-  "goal_for": 6
- },
- {
   "person_id": 1910,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155150-2921ce34-8932-407d-b1ce-e7ee3c1262cd.png",
   "first_name": "JOHN BAGGIO MARTIAL",
@@ -72,21 +72,21 @@
   "goal_for": 6
  },
  {
-  "person_id": 22072,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-170521-f5a470c2-c4fe-4520-984a-dc091c5ac52e",
-  "first_name": "CAIO DA",
-  "last_name": "CONCEICAO SILVA",
-  "first_name_en": "CAIO DA",
-  "last_name_en": "CONCEICAO SILVA",
+  "person_id": 94987,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-162509-d4cb1805-d8b8-4325-ad4d-0e120ff62546.png",
+  "first_name": "KAINA",
+  "last_name": "NUNES  DA SILVA  AMARANTE",
+  "first_name_en": "KAINA",
+  "last_name_en": "NUNES  DA SILVA  AMARANTE",
   "goal_for": 6
  },
  {
-  "person_id": 2264,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-195456-3fa4c54a-faf1-4625-a2c1-5ad68ea49c4a.png",
-  "first_name": "เสฏฐวุฒิ",
-  "last_name": "วงค์สาย",
-  "first_name_en": "SETTAWUT",
-  "last_name_en": "WONGSAI",
-  "goal_for": 5
+  "person_id": 20921,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155329-a1395523-015d-4e10-81b4-feca22426e37.png",
+  "first_name": "ปิยณัฐ",
+  "last_name": "ทอดสนิท",
+  "first_name_en": "PAYANAT",
+  "last_name_en": "THODSANID",
+  "goal_for": 6
  }
 ]

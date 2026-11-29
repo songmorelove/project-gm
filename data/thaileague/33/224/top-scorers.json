@@ -15,7 +15,7 @@
   "last_name": "PROSCINSKI GIACCOMONI",
   "first_name_en": "JOAO FELIPE",
   "last_name_en": "PROSCINSKI GIACCOMONI",
-  "goal_for": 6
+  "goal_for": 7
  },
  {
   "person_id": 94991,
@@ -36,21 +36,21 @@
   "goal_for": 5
  },
  {
-  "person_id": 2241,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260923-211216-7b338488-21d7-4e0d-934e-90a5868dec15.png",
-  "first_name": "พีรดนย์",
-  "last_name": "ฉ่ำรัศมี",
-  "first_name_en": "PEERADOL",
-  "last_name_en": "CHAMRASAMEE",
-  "goal_for": 5
- },
- {
   "person_id": 88011,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260812-150013-0fe7857b-ff45-4f91-bd4f-422b9a4caf8d.png",
   "first_name": "EDGAR ANTONIO",
   "last_name": "MENDEZ ORTEGA",
   "first_name_en": "EDGAR ANTONIO",
   "last_name_en": "MENDEZ ORTEGA",
+  "goal_for": 5
+ },
+ {
+  "person_id": 2241,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260923-211216-7b338488-21d7-4e0d-934e-90a5868dec15.png",
+  "first_name": "พีรดนย์",
+  "last_name": "ฉ่ำรัศมี",
+  "first_name_en": "PEERADOL",
+  "last_name_en": "CHAMRASAMEE",
   "goal_for": 5
  },
  {
