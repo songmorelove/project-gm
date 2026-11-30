@@ -20,57 +20,45 @@
     "goldenBootPlayers": [
      {
       "id": "gb-1",
+      "playerName": "ราชฤทธิ์ ช่วงกลาง",
+      "schoolName": "กันทรารมณ์",
+      "goals": 13
+     },
+     {
+      "id": "gb-2",
       "playerName": "ทัศฏาภรณ์ พึ่งกุศล",
       "schoolName": "วัดสุทธิวราราม",
       "goals": 12
      },
      {
-      "id": "gb-2",
+      "id": "gb-3",
       "playerName": "เกียรติศักดิ์ แก้วน้อย",
       "schoolName": "วชิราลัย",
       "goals": 11
      },
      {
-      "id": "gb-3",
+      "id": "gb-4",
       "playerName": "ภานุวิชญ์ เจยาคม",
       "schoolName": "ภัทรบพิตร",
       "goals": 11
      },
      {
-      "id": "gb-4",
-      "playerName": "ราชฤทธิ์ ช่วงกลาง",
-      "schoolName": "กันทรารมณ์",
-      "goals": 11
-     },
-     {
       "id": "gb-5",
-      "playerName": "แสนหอม วงศ์ไตย",
-      "schoolName": "วชิราลัย",
-      "goals": 8
+      "playerName": "ธีรศิลป์ เกตุแก้วจินดาวงศ์",
+      "schoolName": "อัสสัมชัญธนบุรี",
+      "goals": 9
      },
      {
       "id": "gb-6",
-      "playerName": "อันโทนี่ ตังเปา",
-      "schoolName": "อัสสัมชัญธนบุรี",
-      "goals": 7
+      "playerName": "เศรษฐวิชญ์ ดำเพชร",
+      "schoolName": "วิชูทิศ",
+      "goals": 8
      },
      {
       "id": "gb-7",
-      "playerName": "ธีรศิลป์ เกตุแก้วจินดาวงศ์",
-      "schoolName": "อัสสัมชัญธนบุรี",
-      "goals": 7
-     },
-     {
-      "id": "gb-8",
-      "playerName": "ธนชัย ยอดใส",
-      "schoolName": "ศีขรภูมิพิสัย",
-      "goals": 7
-     },
-     {
-      "id": "gb-9",
-      "playerName": "วิภาวัส มหาสาร",
-      "schoolName": "วิชูทิศ",
-      "goals": 7
+      "playerName": "แสนหอม วงศ์ไตย",
+      "schoolName": "วชิราลัย",
+      "goals": 8
      }
     ]
    },
