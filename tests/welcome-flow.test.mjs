@@ -52,3 +52,10 @@ test('the welcome: no introduction, Google or not with nothing compared, then th
  const th=read('app/i18n-th.ts');
  for(const k of [...flow.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)].map(m=>m[1]))assert.ok(th.includes(`'${k}':`),`Thai for "${k}"`);
 });
+
+test('1 Dec 2026: the welcome opens on the club, not the sign-in screen (kept behind ?step=start)',()=>{
+ const flow=read('app/welcome-flow.tsx');
+ assert.match(flow,/const readStep=\(\):Step=>new URLSearchParams\(location\.search\)\.get\('step'\)==='start'\?'start':'club';/);
+ assert.match(flow,/const showStart=false;/,'no "step 2 of 2" and no back button on the club');
+ assert.match(flow,/function Start\(/,'the sign-in screen is kept');
+});

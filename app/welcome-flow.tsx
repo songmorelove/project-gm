@@ -25,7 +25,10 @@ type Step='start'|'club';
 export const ONBOARDED='gm-onboarded';
 const SEASON='2026/27';
 const norm=(s:string)=>s.toLowerCase().replace(/[\s.'’()-]/g,'');
-const readStep=():Step=>new URLSearchParams(location.search).get('step')==='club'?'club':'start';
+// 1 Dec 2026 (owner, 22:17 "ได้ครับผม"): on launch day 11 first-time visitors met the sign-in screen and only 2 carried on,
+// so the welcome now opens on the club. Signing in stays in the site (account page); the sign-in screen is kept and
+// opens only with ?step=start, so it can come back by changing this one line.
+const readStep=():Step=>new URLSearchParams(location.search).get('step')==='start'?'start':'club';
 function remember(){try{localStorage.setItem(ONBOARDED,'1');localStorage.setItem('gm-club-asked','1')}catch{/* private window */}}
 
 // Small crests from the one crest file (the same file the site uses), not one request per club.
@@ -48,7 +51,8 @@ function Flow({preview}:{preview:boolean}){
  const [marked,setMarked]=useState<boolean|null>(null);
  useEffect(()=>{setMarked(membershipOnPage())},[]);
  const ready=marked===false||!!status;
- const showStart=canSignIn||preview;
+ // The club step has no "step 2 of 2" and no back button any more: it is the first screen (see readStep).
+ const showStart=false;
  useEffect(()=>{const on=()=>{setStep(readStep());window.scrollTo(0,0)};on();addEventListener('popstate',on);return()=>removeEventListener('popstate',on)},[]);
  const go=(next:Step,replace=false)=>{
   const u=new URL(location.href);if(next==='start')u.searchParams.delete('step');else u.searchParams.set('step',next);
