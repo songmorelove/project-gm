@@ -24,15 +24,15 @@
   {
    "file": "data/champ7/football2026/matches.json",
    "url": "https://www.ch7.com/champ7hd/api/bff/matches?sportEventId=4&limit=1000&sort=startTime&order=asc&upcoming=false&page=1",
-   "retrievedAt": "2026-11-30T12:25:26.239Z",
-   "sha256": "519f9f9dd08007ab402f1bc8436866786d5f81fe75c2aeaa8441edf55c7f4c59"
+   "retrievedAt": "2026-12-01T03:15:52.461Z",
+   "sha256": "5aef06d1cd86ae73edf3174797cef590be67d7fc6f52a295650e81fec8e78ad1"
   },
   {
    "file": "data/champ7/football2026/home-features.json",
    "url": "https://www.ch7.com/champ7hd/football2026/home",
-   "retrievedAt": "2026-11-30T12:25:27.355Z",
-   "sha256": "5677bf89bb1ba47b58be1074a64ee6757f6cd1650a4a8e6c6bd85442eac208de",
-   "pageSha256": "f5a8c2e74f5859d59c957318fd1f3b4fded5b470c5d474cf3dbaa88b7061f26d"
+   "retrievedAt": "2026-12-01T03:15:53.534Z",
+   "sha256": "3e99d8821e4cd3aa15ac9be99aa449b4cdf89083eaa46ac13806712b6633b39e",
+   "pageSha256": "490681317096b494cbbf5a6479d3971ac13fedeb5f9c53219e84dd7db25da181"
   }
  ]
 }
