@@ -221,3 +221,9 @@
 :root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-lang-toggle:hover{background:rgba(255,255,255,.16)}
 :root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-mobile-identity{display:block;flex:1 1 auto;min-width:0;min-height:0;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:0}
 :root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-mobile-identity:hover{background:none}
+/* 29 Nov 2026 (launch walk-through): the club name and the two small lines were wider than the space between the
+   crest and EN; the button centred them, so they slid under the crest and the top line was cut off. They now keep to
+   their space, end in … when too long, and the three lines fit the 64px bar. */
+:root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-mobile-identity>.gm-mobile-identity-text{width:100%;max-width:100%}
+:root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-mobile-identity>.gm-mobile-identity-text>:is(strong,small){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+:root .gm-product-shell.gm-shell>.gm-mobile-bar button.gm-mobile-identity>.gm-mobile-identity-text>small{line-height:15px}
