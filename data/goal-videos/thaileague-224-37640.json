@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37640,
+  "date": "2026-11-29",
+  "home": "Port FC",
+  "away": "PT Prachuap FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ การท่าเรือ เอฟซี พบ พีที ประจวบ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 29-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=QQuzDf0byoc",
+    "youtubeId": "QQuzDf0byoc",
+    "viewedAt": "2026-12-01T13:57+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g45+1",
+      "minute": "45+1",
+      "team": "home",
+      "scorer": 25,
+      "score": "1-0",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "six-yard",
+      "pattern": "Throw-in worked down the line, cut back for a tap-in",
+      "patternTh": "ทุ่มแล้วไหลลงข้าง ปาดคืนให้แปะเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 70,
+        "goal": 76,
+        "replay": 86
+      },
+      "how": "From a throw-in #4 Suphanan plays a low ball in to #22 Worachit, who checks inside and waits for #25 Chaiyaphon Otton to arrive before cutting it back; Chaiyaphon taps in from close range in stoppage time of the first half.",
+      "howTh": "จังหวะทุ่ม #4 ศุภนันท์ เปิดเลียดให้ #22 วรชิต หักเข้ามาแล้วรอให้ #25 ชัยพล อดทน เติมขึ้นมาก่อนปาดคืน ชัยพลแปะเข้าระยะใกล้ในช่วงทดเวลาครึ่งแรก"
+    },
+    {
+      "id": "g65",
+      "minute": "65",
+      "team": "away",
+      "scorer": 5,
+      "score": "1-1",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross headed in",
+      "patternTh": "เปิดให้โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 189,
+        "goal": 193,
+        "replay": 205
+      },
+      "how": "#21 Tailson Pinto puts in an accurate cross and #5 Airton Tirabassi heads the equaliser — his first Thai League goal for Prachuap, Tailson's assist in a second game running.",
+      "howTh": "#21 ไทสัน ปินโต้ เปิดมาแม่น #5 แอร์ตัน ติราบาสซี่ โหม่งตีเสมอ เป็นประตูแรกในไทยลีกให้ประจวบ และเป็นแอสซิสต์เกมที่สองติดต่อกันของไทสัน"
+    }
+  ]
+}

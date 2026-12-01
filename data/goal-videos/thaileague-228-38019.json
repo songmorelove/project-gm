@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38019,
+  "date": "2026-11-29",
+  "home": "SINGHA CHIANGRAI CITY",
+  "away": "KHELANG UNITED",
+  "score": "1-3",
+  "video": {
+    "title": "ไฮไลต์ สิงห์ เชียงราย ซิตี้ พบ เขลางค์ ยูไนเต็ด | บีวายดี ดอลฟินลีกสาม 26/27 | 29-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=vQmuiz0n0Kw",
+    "youtubeId": "vQmuiz0n0Kw",
+    "viewedAt": "2026-12-01T14:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "home",
+      "scorer": 31,
+      "score": "1-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Flick-on, half-volley",
+      "patternTh": "ตวัดต่อ แล้วซัดหลังบอลกระดอน",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 47,
+        "goal": 54,
+        "replay": 66
+      },
+      "how": "#7 Wongwat flicks it on to #31 Suriphat Thaensopa, who lets it drop once, judges weight and direction and smashes it in — his third of the season, a contender for goal of the week.",
+      "howTh": "#7 วงศ์วรรธน์ ตวัดต่อให้ #31 สุริภัทร์ แทนโสภา ปล่อยบอลตกหนึ่งจังหวะ กะน้ำหนักและทิศทางแล้วซัดเข้าไป ประตูที่ 3 ของฤดูกาล ผู้บรรยายบอกว่าติดลูกยิงยอดเยี่ยมประจำสัปดาห์ได้"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "away",
+      "scorer": 70,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 154,
+        "goal": 176,
+        "replay": 193
+      },
+      "how": "#69 Sirachat gets into the box, gets away and goes down under #23 Phichaya's challenge; #70 Yuri Martins sends the keeper the wrong way for 1-1.",
+      "howTh": "#69 ศิรชัช เข้าเขตโทษได้ หนีมาแล้วโดน #23 พิชญะ ดักไว้จนล้มลง ผู้ตัดสินชี้จุดโทษ #70 ยูริ มาร์ตินส์ ยิงคนละมุมกับผู้รักษาประตู เสมอ 1-1"
+    },
+    {
+      "id": "g90+3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 21,
+      "score": "1-2",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross met first time by the substitute",
+      "patternTh": "เปิดแล้วตัวสำรองแปสวนทันที",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 199,
+        "goal": 203,
+        "replay": 218
+      },
+      "how": "#74 Saharat carries it up, #11 Kiattisak crosses and #21 Chatchanan, a first-half substitute, runs in and sweeps it in first time before #88 Wachirawit can close him — his first of the season, 2-1 in stoppage time.",
+      "howTh": "#74 สหรัฐ ลากขึ้นมา #11 เกียรติศักดิ์ เปิด #21 ชัชนันท์ ตัวสำรองที่ลงมาในครึ่งแรกสอดขึ้นมาแปสวนทันทีก่อนที่ #88 วชิรวิทย์ จะประกบทัน เป็นประตูแรกของฤดูกาล 2-1 ในช่วงทดเวลา"
+    },
+    {
+      "id": "g90+6",
+      "minute": "90+6",
+      "team": "away",
+      "scorer": 70,
+      "score": "1-3",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Counter, cross headed in",
+      "patternTh": "สวนกลับ เปิดให้โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 238,
+        "goal": 243,
+        "replay": 251
+      },
+      "how": "Chiangrai City lose the ball in midfield, Khelang counter and cross, and #70 Yuri Martins heads in to seal it 3-1 — his second two-goal game in a row.",
+      "howTh": "สิงห์ เชียงราย ซิตี้ เสียบอลตรงกลาง เขลางค์สวนกลับแล้วเปิด #70 ยูริ มาร์ตินส์ โหม่งปิดเกม 3-1 ยิงสองลูกต่อเกม"
+    }
+  ]
+}

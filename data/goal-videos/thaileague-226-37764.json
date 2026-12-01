@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37764,
+  "date": "2026-11-29",
+  "home": "Nakhonratchasima Mazda FC",
+  "away": "UTTARADIT FC",
+  "score": "3-1",
+  "video": {
+    "title": "[ไฮไลต์] นครราชสีมา มาสด้า เอฟซี พบ อุตรดิตถ์ เอฟซี | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Djao2HqOG6w",
+    "youtubeId": "Djao2HqOG6w",
+    "viewedAt": "2026-12-01T14:02+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g12",
+      "minute": "12",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": "outside",
+      "pattern": "Direct free kick after a dummy",
+      "patternTh": "ฟรีคิกโดยตรง มีคนข้ามหลอก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 91,
+        "goal": 93,
+        "replay": 102
+      },
+      "how": "#44 Alef runs over the ball as a dummy and #10 Samuel Gomes strikes the free kick hard with his laces into the net — no chance for the keeper.",
+      "howTh": "#44 เอเลฟ วิ่งข้ามบอลหลอก #10 ซามูเอล โกเมส วางเท้าเต็มหลังเท้า บอลพุ่งเข้าประตู ผู้รักษาประตูพุ่งไม่ทัน"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 11,
+      "score": "2-0",
+      "assist": 88,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the left turned in with the shoulder",
+      "patternTh": "เปิดจากซ้าย ใช้ไหล่ดันเข้า",
+      "bodyPart": "other",
+      "clip": {
+        "from": 119,
+        "goal": 125,
+        "replay": 133
+      },
+      "how": "#90 Piyaphong works it out left to #88 Patipan, who comes inside with time to look and crosses; #11 Anurak arrives unmarked, onside, and goes for a header but turns it in with his shoulder for 2-0.",
+      "howTh": "#90 ปิยะพงษ์ ออกซ้ายให้ #88 ปฏิภาณ ที่ตัดเข้าในมีเวลามองแล้วเปิด #11 อนุรักษ์ สอดมาไม่ล้ำหน้าและไม่มีใครประกบ ตั้งใจโหม่งแต่ใช้ไหล่ดันเข้า 2-0"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 91,
+      "score": "2-1",
+      "assist": 26,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Through ball, far-post cross, header down",
+      "patternTh": "แทงทะลุ เปิดเสาไกล โหม่งกดลง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 175,
+        "goal": 184,
+        "replay": 192
+      },
+      "how": "Uttaradit go down the left and a ball through the gap finds #26 Surachett, who crosses into the space at the far post; #91 Luan Santos heads it down into the ground past #27 Thanaphat to pull one back.",
+      "howTh": "อุตรดิตถ์ขึ้นเกมทางซ้าย บอลแทงทะลุช่องถึง #26 สุรเชษฐ์ เปิดหาพื้นที่ว่างเสาไกล #91 ลวน ซานโตส โหม่งกดลงพื้นผ่าน #27 ธนภัทร ไล่มา 1-2"
+    },
+    {
+      "id": "g90+3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 14,
+      "score": "3-1",
+      "assist": 90,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "outside",
+      "pattern": "Lay-off, long-range strike",
+      "patternTh": "เบาคืนให้ยิงไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 266,
+        "goal": 271,
+        "replay": 276
+      },
+      "how": "#90 Piyaphong lays it back to substitute #14 Aueangkool, who, with nobody blocking, hits it from a long way out into the corner for 3-1.",
+      "howTh": "#90 ปิยะพงษ์ เบาคืนให้ #14 เอื้ออังกูร ตัวสำรองที่ไม่มีใครบล็อก ยิงไกลมากเสียบมุมเข้าไป 3-1"
+    }
+  ]
+}

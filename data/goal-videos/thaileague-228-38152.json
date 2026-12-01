@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38152,
+  "date": "2026-11-29",
+  "home": "KHONKAEN MORDINDANG FOOTBALL CLUB",
+  "away": "KHON KAEN FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ ขอนแก่นมอดินแดง ฟุตบอลคลับ พบ ขอนแก่น เอฟซี | บีวายดี ดอลฟินลีกสาม 26/27 | 29-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=E8CPnrHCS5g",
+    "youtubeId": "E8CPnrHCS5g",
+    "viewedAt": "2026-12-01T14:06+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "away",
+      "scorer": 93,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The scorer won the ball or ran with it himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Ball won back, struck from about 30 yards",
+      "patternTh": "แย่งบอลคืนแล้วยิงไกลราว 30 หลา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 195,
+        "goal": 204,
+        "replay": 212
+      },
+      "how": "After #98 Aphiwat's shot is saved the ball returns to Mordindang's #88 Aekkawit; #93 Punyachot wins it back cleanly and hits it from around 30 yards into the net for the only goal.",
+      "howTh": "หลังลูกยิงของ #98 อภิวัฒน์ ติดมือผู้รักษาประตู บอลกลับมาที่ #88 เอกวิทย์ ของมอดินแดง #93 ปุญญาโชติ ตามมาแย่งคืนโดยไม่ฟาวล์ แล้วยิงไกลราว 30 หลาเข้าไป เป็นประตูเดียวของเกม"
+    }
+  ]
+}

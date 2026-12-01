@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38020,
+  "date": "2026-11-29",
+  "home": "CHATTRAKAN CITY",
+  "away": "PAKNAMPHO FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ชาติตระการ ซิตี้ พบ ปากน้ำโพ เอฟซี | บีวายดี ดอลฟินลีกสาม 26/27 | 29-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=v8MUY4hoR9s",
+    "youtubeId": "v8MUY4hoR9s",
+    "viewedAt": "2026-12-01T14:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g35",
+      "minute": "35",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Shot blocked by the keeper, rebound tucked in",
+      "patternTh": "ยิงติดผู้รักษาประตู ซ้ำเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 123,
+        "goal": 134,
+        "replay": 139
+      },
+      "how": "#7 Phatsakon beats the offside trap; #3 Eric Kumi's right-footed shot hits the leg of keeper #44 Pratchaya and Phatsakon follows up with his right to put Chattrakan ahead.",
+      "howTh": "#7 พัสกร หลุดกับดักล้ำหน้ามาได้ #3 อีริค คูมี่ กดขวาติดขา #44 ปรัชญา ผู้รักษาประตู พัสกรซ้ำด้วยขวา ชาติตระการขึ้นนำ"
+    },
+    {
+      "id": "g90+1",
+      "minute": "90+1",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball was flicked on or deflected before the goal; the last touch can't be identified.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross comes back off a touch, lifted over the keeper",
+      "patternTh": "เปิดแล้วบอลเบิ้ลกลับ ยกข้ามหัวผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 202,
+        "goal": 208,
+        "replay": 217
+      },
+      "how": "#18 Chirawat curls a cross in with his right; #34 Anucha cannot reach it, the ball comes back off a touch, and substitute #11 Permyot lifts it over keeper #63 Peradach with his left for a stoppage-time equaliser.",
+      "howTh": "#18 จีรวัฒน์ เปิดขวาโค้งมา #34 อนุชา เข้าไม่ถึง บอลเบิ้ลกลับมา #11 เพิ่มยศ ตัวสำรองใช้ซ้ายยกข้ามหัว #63 พีรเดช ตีเสมอในช่วงทดเวลา"
+    }
+  ]
+}

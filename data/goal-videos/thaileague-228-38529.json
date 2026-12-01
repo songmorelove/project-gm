@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38529,
+  "date": "2026-11-29",
+  "home": "BANGKOK FC",
+  "away": "VRN MUANGNONT  FC",
+  "score": "2-0",
+  "video": {
+    "title": "[ไฮไลต์] บางกอก เอฟซี พบ วีอาร์เอ็น เมืองนนท์ เอฟซี | ไทยลีก 3 ภาคตะวันตก",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=_rqqfrN5z2U",
+    "youtubeId": "_rqqfrN5z2U",
+    "viewedAt": "2026-12-01T14:11+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 65,
+      "score": "1-0",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Short routine, curled cross headed in",
+      "patternTh": "เล่นสั้น เปิดโค้งให้โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 173,
+        "goal": 178,
+        "replay": 189
+      },
+      "how": "Bangkok FC play it short, #19 Prachpeecha finds #2 Jetjinn, who curls in a perfectly weighted cross and #65 Thitawee Auksornsri heads it firmly in from close range.",
+      "howTh": "บางกอก เอฟซี เล่นสั้น #19 ปราชญ์ปรีชา ให้ #2 เจตน์จิณณ์ เปิดโค้งได้พอเหมาะ #65 ทิตาวีร์ อักษรศรี โหม่งเต็มหน้าผากเข้าไปในระยะประชิด"
+    },
+    {
+      "id": "g70",
+      "minute": "70",
+      "team": "home",
+      "scorer": 65,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": null,
+      "pattern": "Direct free kick curled over the wall",
+      "patternTh": "ฟรีคิกโดยตรง ปั่นข้ามกำแพง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 216,
+        "goal": 221,
+        "replay": 233
+      },
+      "how": "#2 Jetjinn steps away and #65 Thitawee counts his steps and curls the free kick over the wall for his second, 2-0.",
+      "howTh": "#2 เจตน์จิณณ์ ถอยออกไป #65 ทิตาวีร์ นับก้าวแล้วปั่นข้ามกำแพงเข้าไป เป็นประตูที่สองของเขา 2-0"
+    }
+  ]
+}

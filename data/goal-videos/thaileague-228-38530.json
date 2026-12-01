@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38530,
+  "date": "2026-11-29",
+  "home": "ASSUMPTION UNITED",
+  "away": "SAMUTSAKHON CITY",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ อัสสัมชัญ ยูไนเต็ด พบ สมุทรสาคร ซิตี้ | บีวายดี ดอลฟินลีกสาม 26/27 | 29-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=_2unRNOkbSE",
+    "youtubeId": "_2unRNOkbSE",
+    "viewedAt": "2026-12-01T14:11+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "away",
+      "scorer": 40,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary does not say who made the pass before the goal, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้บอกว่าใครจ่ายบอลก่อนประตู จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Loose cross won back, second attempt goes in",
+      "patternTh": "ได้บอลจากลูกเปิดที่พลาด ยิงครั้งที่สองเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 111,
+        "goal": 120,
+        "replay": 127
+      },
+      "how": "An Assumption cross goes astray, Samut Sakhon's #88 Attapon moves it on, a right-footed effort does not go in at first, and then #40 Yuto Yoshijima scores — his ninth of the season.",
+      "howTh": "อัสสัมชัญเปิดมาไม่ดี บอลเป็นของสมุทรสาคร #88 อัฏฐพล ส่งต่อมา จังหวะกดขวาครั้งแรกยังไม่เข้า แล้ว #40 ยูโตะ โยชิจิมะ ก็ทำประตูได้ เป็นประตูที่ 9 ของฤดูกาล"
+    }
+  ]
+}

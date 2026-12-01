@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37763,
+  "date": "2026-11-29",
+  "home": "Phrae United",
+  "away": "MAHASARAKHAM CC FC",
+  "score": "2-1",
+  "video": {
+    "title": "[ไฮไลต์] แพร่ ยูไนเต็ด พบ มหาสารคาม ซีซี เอฟซี | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=8vzaQQr9JYg",
+    "youtubeId": "8vzaQQr9JYg",
+    "viewedAt": "2026-12-01T14:02+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g27",
+      "minute": "27",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": "long-ball",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Long ball, beats two centre-backs, shot in off the post",
+      "patternTh": "บอลยาว หลอกเซ็นเตอร์สองคน ยิงเช็ดเสาเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 44,
+        "goal": 47,
+        "replay": 64
+      },
+      "how": "A long ball finds #9 Kaina Nunes, who shifts it to his right past centre-backs #28 Parinya and #22 Nathan James, sends keeper #15 Kittikoon the wrong way and shoots in off the post with his first attempt of the game.",
+      "howTh": "บอลยาวถึง #9 ไคน่า นูเนส แตะเข้าขวาหลอกเซ็นเตอร์ #28 ปริญญา และ #22 นาธาน เจมส์ แล้วหลอกให้ #15 กิตติคุณ ทิ้งตัวผิดทาง ยิงเช็ดเสาเข้าไปในการยิงครั้งแรกของเกม"
+    },
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "away",
+      "scorer": 29,
+      "score": "1-1",
+      "assist": 91,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Left-footed cross headed in",
+      "patternTh": "เปิดเท้าซ้ายให้โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 87,
+        "goal": 98,
+        "replay": 113
+      },
+      "how": "#7 Satsanapong cuts inside and flicks it on for #9 Gildo; a Phrae touch goes astray to #91 Abib Ali Sikder, who crosses with his left and #29 Teerapak Punboonchu, left unpressed, heads it in off the post for 1-1.",
+      "howTh": "#7 ศาสนพงษ์ เลี้ยงตัดเข้าในแล้วดีดให้ #9 กิลโด้ บอลจากการแตะของแพร่ไม่ดีไปเข้าทาง #91 อาบีบ อาลี ซิงคา เปิดด้วยซ้าย #29 ธีรภัค ปั้นบุญชู ที่ไม่มีใครกดดันโหม่งเบียดเสาเข้าไป เสมอ 1-1"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "home",
+      "scorer": 95,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Free kick, header on the line after a flick",
+      "patternTh": "ฟรีคิก บอลถูกโหม่งต่อแล้วโหม่งซ้ำหน้าประตู",
+      "bodyPart": "head",
+      "clip": {
+        "from": 193,
+        "goal": 200,
+        "replay": 212
+      },
+      "how": "#49 Chaiyasit swings in a free kick; Mahasarakham's #9 Gildo heads it on before keeper #15 Kittikoon can reach it, and centre-back #95 Victor Capinan, up for the set piece, heads it in from in front of goal for 2-1. #37 Ekkalarp, offside, stays out of it.",
+      "howTh": "#49 ชัยสิทธิ์ เปิดฟรีคิก #9 กิลโด้ ของมหาสารคามโหม่งตัดหน้าก่อน #15 กิตติคุณ จะออกมาถึง บอลไปถึงเซ็นเตอร์ #95 วิกเตอร์ คาปินัน ที่เติมขึ้นมาโหม่งเข้าหน้าประตู 2-1 #37 เอกลาภ ที่ล้ำหน้าไม่ได้เข้าไปเล่นบอล"
+    }
+  ]
+}

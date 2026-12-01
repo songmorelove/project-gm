@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37762,
+  "date": "2026-11-29",
+  "home": "MUANG LOEI UNITED",
+  "away": "PT SATUN FC",
+  "score": "1-1",
+  "video": {
+    "title": "[ไฮไลต์] เมืองเลย ยูไนเต็ด พบ พีที สตูล เอฟซี | ไทยลีก 2",
+    "publisher": "AIS PLAY (YouTube)",
+    "url": "https://www.youtube.com/watch?v=mAp744z2OPw",
+    "youtubeId": "mAp744z2OPw",
+    "viewedAt": "2026-12-01T14:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g43",
+      "minute": "43",
+      "team": "home",
+      "scorer": 28,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 54,
+        "goal": 87,
+        "replay": 105
+      },
+      "how": "#27 Yannarit gets a touch ahead of the Satun defender in the box and is brought down for a penalty; #28 Ruan Santos shapes to go right and rolls it to the left — his fifth of the season.",
+      "howTh": "#27 ญาณฤทธิ์ สะกิดบอลก่อนกองหลังสตูลในกรอบแล้วโดนทำฟาวล์ได้จุดโทษ #28 รวน ซานโตส ทำท่าจะยิงขวาแต่แปะไปทางซ้าย เป็นประตูที่ 5 ของฤดูกาล"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "away",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": 15,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the right headed in",
+      "patternTh": "เปิดจากขวาให้โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 223,
+        "goal": 227,
+        "replay": 230
+      },
+      "how": "Satun recycle possession; #15 Phattharaphon shifts the ball onto the right and crosses, and #9 Caio Da Conceicao rises unmarked to glance a header in off the post for 1-1.",
+      "howTh": "สตูลไหลบอลคืนมา #15 ภัทรพล แต่งเข้าขวาแล้วเปิด #9 ไคโอ ดา คอนไซเซา ขึ้นโหม่งคนเดียวไม่มีตัวประกบ บอลเช็ดเบียดเสาเข้าไป เสมอ 1-1"
+    }
+  ]
+}

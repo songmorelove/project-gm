@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38151,
+  "date": "2026-11-29",
+  "home": "ESAN FIGHTER  FC",
+  "away": "UDON BANJAN UNITED",
+  "score": "1-3",
+  "video": {
+    "title": "ไฮไลต์ อีสาน ไฟท์เตอร์ เอฟซี พบ อุดร บ้านจั่น ยูไนเต็ด | บีวายดี ดอลฟินลีกสาม 26/27 | 29-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=qp6DW3b919M",
+    "youtubeId": "qp6DW3b919M",
+    "viewedAt": "2026-12-01T14:06+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "home",
+      "scorer": 17,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The scorer won the ball or ran with it himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Carried up the left, shot himself",
+      "patternTh": "ลากขึ้นทางซ้ายแล้วยิงเอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 78,
+        "goal": 90,
+        "replay": 97
+      },
+      "how": "Esan Fighter win the ball back and #17 Dotsatorn Sukcharee carries it up the left, looks inside, decides against the pass and shoots in himself on 45 minutes.",
+      "howTh": "อีสาน ไฟท์เตอร์ ได้บอลคืน #17 พสธร สุขชารี ลากขึ้นหน้าทางซ้าย มองข้างในแล้วไม่จ่าย เลือกยิงเองเข้าไปในนาทีที่ 45"
+    },
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": 52,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Shot saved, ball recycled and squared",
+      "patternTh": "ยิงติดเซฟ แล้วหยุดบอลส่งให้ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 128,
+        "goal": 147,
+        "replay": 152
+      },
+      "how": "#7 Lursan plays it into the box for #10 Aliu Michael Abdul; a shot is saved, and #52 Thammayut Tonkham, rather than shoot, stops it and gives it to Michael, who scores the equaliser.",
+      "howTh": "#7 เลอสันต์ ให้บอลเข้ากรอบหา #10 อาลิว ไมเคิล อับดุล ลูกยิงติดเซฟ #52 ธรรมยุทธ ต้นคำ หยุดบอลแล้วใจกว้างส่งให้ไมเคิลยิงตีเสมอ"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Shot into the far corner",
+      "patternTh": "ยิงเสียบเสาสอง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 174,
+        "goal": 176,
+        "replay": 186
+      },
+      "how": "#7 Lursan Theemrat strikes it cleanly into the far corner to put Udon Banjan 2-1 up.",
+      "howTh": "#7 เลอสันต์ เทียมราช ยิงคมกริบเสียบเสาสอง อุดร บ้านจั่น แซงนำ 2-1"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "away",
+      "scorer": 7,
+      "score": "1-3",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Cross from the left, saved, rebound in",
+      "patternTh": "เปิดจากซ้าย ติดเซฟ แล้วซ้ำเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 241,
+        "goal": 250,
+        "replay": 253
+      },
+      "how": "Substitute #90 Natdanai beats #98 Thanaphat on the left and crosses from a tight angle; #7 Lursan's close-range shot is saved but he gets to it again and scores to make it 3-1. (An earlier 3-1 by #6 Naruebet was ruled offside.)",
+      "howTh": "#90 ณัฐดนัย ตัวสำรองดวลชนะ #98 ธนภัทร ทางซ้ายแล้วเปิดจากมุมแคบ #7 เลอสันต์ ยิงจ่อติดเซฟแต่ซ้ำได้อีกที 3-1 (ก่อนหน้านั้นลูกของ #6 นฤเบศ ถูกปรับล้ำหน้า)"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38278,
+  "date": "2026-11-29",
+  "home": "BURAPHA UNITED",
+  "away": "PLUAKDAENG UNITED",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ บูรพา ยูไนเต็ด พบ ปลวกแดง ยูไนเต็ด | บีวายดี ดอลฟินลีกสาม 26/27 | 29-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=0nN7AyXJCf8",
+    "youtubeId": "0nN7AyXJCf8",
+    "viewedAt": "2026-12-01T14:08+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g45+1",
+      "minute": "45+1",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": 41,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "six-yard",
+      "pattern": "Quick break, short pass in the box, tap-in",
+      "patternTh": "ออกบอลเร็ว จ่ายสั้นในกรอบ แปะจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 101,
+        "goal": 114,
+        "replay": 121
+      },
+      "how": "Burapha restart quickly through #9 Adisak; #7 Kunburus hooks it on in the box and picks the short option to #41 Kasidech, who sees Adisak's run and slides it into him — Adisak taps it in first time with his right from close range.",
+      "howTh": "บูรพาออกบอลเร็วผ่าน #9 อดิศักดิ์ #7 กุลบุรุษ เกี่ยวต่อในกรอบแล้วเลือกจ่ายใกล้ให้ #41 กษิดิ์เดช ที่เห็นอดิศักดิ์วิ่งเข้าช่อง หยอดให้ อดิศักดิ์ไม่ต้องจับ แปะขวาจ่อๆ เข้าไป"
+    },
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "away",
+      "scorer": 30,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 182,
+        "goal": 209,
+        "replay": 212
+      },
+      "how": "#16 Phubodin goes down in the box and the referee gives a penalty; #30 Chokchai Sukthed shuffles his feet and sends #99 Harid the wrong way — his fourth of the season, 1-1.",
+      "howTh": "#16 ภูบดินทร์ ล้มในเขตโทษ ผู้ตัดสินชี้จุดโทษ #30 โชคชัย สุขเทศ ซอยเท้าแล้วยิงคนละทางกับ #99 หฤษฎ์ ประตูที่ 4 ของฤดูกาล เสมอ 1-1"
+    },
+    {
+      "id": "g78",
+      "minute": "78",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-1",
+      "assist": 65,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pressing win, cut inside, left-footed finish",
+      "patternTh": "บีบแย่งบอล ล็อกหลบแล้วแปซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 223,
+        "goal": 230,
+        "replay": 232
+      },
+      "how": "Under pressure #19 Chiraphong loses the ball to substitute #65 Warayut, who scoops it on to #10 Chinonso Thomas; Thomas checks back past #99 Romran and slots it in with his left for 2-1.",
+      "howTh": "#19 จิระพงค์ โดนบีบจนเสียบอลให้ #65 วรายุทธ ตัวสำรองที่ตักบอลจ่ายให้ #10 ชินอนโซ โธมัส ล็อกหลบ #99 โรมรัน แล้วแปซ้ายเข้าไป 2-1"
+    },
+    {
+      "id": "g90+3",
+      "minute": "90+3",
+      "team": "home",
+      "scorer": 9,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "ลูกจุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 251,
+        "goal": 268,
+        "replay": 271
+      },
+      "how": "#9 Adisak Kraisorn is held by #19 Chiraphong for a penalty and sends it down the middle as #99 Romran dives to his right — his second of the game, 3-1.",
+      "howTh": "#9 อดิศักดิ์ ไกรษร โดน #19 จิระพงค์ เหนี่ยวได้จุดโทษ ยิงตรงกลางประตูขณะที่ #99 โรมรัน ทิ้งตัวไปทางขวา ประตูที่สองในเกม 3-1"
+    }
+  ]
+}

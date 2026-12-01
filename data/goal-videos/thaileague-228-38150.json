@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 228,
+  "providerMatchId": 38150,
+  "date": "2026-11-29",
+  "home": "SURIN CITY",
+  "away": "THE EASTERN UNIVERSITY OF MANAGEMENT AND TECHNOLOGY",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ สุรินทร์ ซิตี้ พบ ม. การจัดการและเทคโนโลยีอีสเทิร์น | บีวายดี ดอลฟินลีกสาม 26/27 | 29-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=na3yc6Aldgo",
+    "youtubeId": "na3yc6Aldgo",
+    "viewedAt": "2026-12-01T14:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-228-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g20",
+      "minute": "20",
+      "team": "away",
+      "scorer": 91,
+      "score": "0-1",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Midfield regain, lay-off, curled finish",
+      "patternTh": "แย่งบอลกลางสนาม ถวายให้ปั่นโค้ง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 49,
+        "goal": 57,
+        "replay": 73
+      },
+      "how": "Surin lose the ball in midfield; #39 Thanawat feeds #77 Nutthikorn on the right, who checks, holds it and slides it to #91 Nattapong Chaidee to curl into the corner.",
+      "howTh": "สุรินทร์เสียบอลแดนกลาง #39 ธนวัฒน์ ไหลให้ #77 ณัฏฐิกรณ์ ทางขวา สับหลอกดึงจังหวะแล้วไหลถวายให้ #91 ณัฐพงษ์ ไชยดี ปั่นโค้งเสียบมุม"
+    },
+    {
+      "id": "g31",
+      "minute": "31",
+      "team": "home",
+      "scorer": 77,
+      "score": "1-1",
+      "assist": 21,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball flicked in off the post",
+      "patternTh": "แทงทะลุ ตวัดด้วยข้างเท้าเข้าเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 95,
+        "goal": 104,
+        "replay": 111
+      },
+      "how": "#5 Praphas links play to #21 Nattawut, who takes a touch and slides it through the middle; #77 Thiraphon flicks it with the outside of his foot, through keeper #26 Rapeepat's hands and in off the post for 1-1.",
+      "howTh": "#5 ประภาส เข้ามาเชื่อมเกมให้ #21 ณัฐวุฒิ จับหนึ่งจังหวะแล้วแทงเข้าตรงกลาง #77 ธีรพร ตวัดด้วยไซด์ก้อย บอลผ่านมือ #26 ระพีพัฒน์ ชนเสาเข้าไป เสมอ 1-1"
+    },
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "home",
+      "scorer": 55,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "throw-in",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Throw-in, shot parried, rebound in from close range",
+      "patternTh": "ทุ่ม ยิงแล้วผู้รักษาประตูปัดออก ซ้ำจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 132,
+        "goal": 144,
+        "replay": 151
+      },
+      "how": "From a throw-in, #99 Watthanapon and #7 Nattapong work a cross in; it reaches #55 Singha Marasa, whose shot is parried by #26 Rapeepat back to him, and he tucks the rebound in from close range for 2-1.",
+      "howTh": "จากลูกทุ่ม #99 วัฒนพล กับ #7 ณัฐพงษ์ เปิดเข้ามา บอลเข้าทาง #55 สิงหา มาระสะ ยิงแล้ว #26 ระพีพัฒน์ ปัดกลับมาเข้าทางเขา ซ้ำจ่อๆ แซงนำ 2-1"
+    }
+  ]
+}
