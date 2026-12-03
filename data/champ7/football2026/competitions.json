@@ -11,11 +11,29 @@
    "startDate": "2026-12-02",
    "endDate": "2026-12-02",
    "bracketUrl": null,
-   "competitionData": null,
+   "competitionData": {
+    "brackets": [
+     {
+      "gender": "ALL",
+      "bracketUrls": [
+       {
+        "displayOrder": 1,
+        "bracketUrl": "https://image-sapp-prod.bugaboo.tv/champ7hd/football2026/competition/Final-2.12.69-v2.jpg",
+        "bracketUrlResized": {
+         "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyMDAsImZpdCI6Imluc2lkZSJ9fX0=",
+         "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo1MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+         "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJmaXQiOiJpbnNpZGUifX19",
+         "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6Imluc2lkZSJ9fX0="
+        }
+       }
+      ]
+     }
+    ]
+   },
    "displayOrder": 0,
    "isFeatured": false,
    "createdAt": "2026-11-30 10:34:09+00:00",
-   "updatedAt": "2026-11-30 10:48:19+00:00"
+   "updatedAt": "2026-12-02 14:27:51+00:00"
   },
   {
    "id": 1165,
@@ -1809,22 +1827,28 @@
    "endDate": null,
    "bracketUrl": null,
    "competitionData": {
-    "venueGuide": {
-     "title": "",
-     "imageUrl": "",
-     "venues": [
-      {
-       "label": "",
-       "name": "",
-       "mapUrl": ""
-      }
-     ]
-    }
+    "brackets": [
+     {
+      "gender": "ALL",
+      "bracketUrls": [
+       {
+        "displayOrder": 1,
+        "bracketUrl": "https://image-sapp-prod.bugaboo.tv/champ7hd/football2026/competition/Final-2.12.69-v2.jpg",
+        "bracketUrlResized": {
+         "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyMDAsImZpdCI6Imluc2lkZSJ9fX0=",
+         "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo1MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+         "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJmaXQiOiJpbnNpZGUifX19",
+         "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6Imluc2lkZSJ9fX0="
+        }
+       }
+      ]
+     }
+    ]
    },
    "displayOrder": 10,
    "isFeatured": false,
    "createdAt": "2026-09-24 09:40:00+00:00",
-   "updatedAt": "2026-10-05 08:47:00+00:00"
+   "updatedAt": "2026-12-02 14:27:51+00:00"
   },
   {
    "id": 99,
@@ -1832,26 +1856,32 @@
    "name": "รอบชิงชนะเลิศ และชิงอันดับที่ 3",
    "competitionGroup": "รอบชิงชนะเลิศ และชิงอันดับที่ 3",
    "type": "NATIONAL",
-   "startDate": null,
-   "endDate": null,
+   "startDate": "2026-12-06",
+   "endDate": "2026-12-06",
    "bracketUrl": null,
    "competitionData": {
-    "venueGuide": {
-     "title": "",
-     "imageUrl": "",
-     "venues": [
-      {
-       "label": "",
-       "name": "",
-       "mapUrl": ""
-      }
-     ]
-    }
+    "brackets": [
+     {
+      "gender": "ALL",
+      "bracketUrls": [
+       {
+        "displayOrder": 1,
+        "bracketUrl": "https://image-sapp-prod.bugaboo.tv/champ7hd/football2026/competition/Final-2.12.69-v2.jpg",
+        "bracketUrlResized": {
+         "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyMDAsImZpdCI6Imluc2lkZSJ9fX0=",
+         "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo1MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+         "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJmaXQiOiJpbnNpZGUifX19",
+         "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6Imluc2lkZSJ9fX0="
+        }
+       }
+      ]
+     }
+    ]
    },
    "displayOrder": 11,
    "isFeatured": false,
    "createdAt": "2026-09-24 09:40:00+00:00",
-   "updatedAt": "2026-10-05 08:56:00+00:00"
+   "updatedAt": "2026-12-02 15:09:06+00:00"
   },
   {
    "id": 96,
