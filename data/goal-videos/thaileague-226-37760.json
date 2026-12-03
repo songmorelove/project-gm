@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37760,
+  "date": "2026-11-30",
+  "home": "SONGKHLA FC",
+  "away": "Muangthong United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ สงขลา เอฟซี พบ เมืองทอง ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 30-11-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=hgzKRDV1-Zs",
+    "youtubeId": "hgzKRDV1-Zs",
+    "viewedAt": "2026-12-03T20:48+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g42",
+      "minute": "42",
+      "team": "home",
+      "scorer": 6,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty",
+      "patternTh": "จุดโทษ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 93,
+        "goal": 112,
+        "replay": 123
+      },
+      "how": "Songkhla work the ball out to the right; the commentary names #31 Sampan, who gets to the ball a fraction first, is caught and goes down, and the referee gives a penalty. #6 Nobparut runs up and scores — the commentary says the keeper went the other way.",
+      "howTh": "สงขลาทำบอลออกทางขวา ผู้บรรยายเอ่ยชื่อ #31 สัมพันธ์ ที่ถึงบอลก่อนนิดเดียวแล้วโดนชนล้มลง ผู้ตัดสินให้จุดโทษ #6 นพรุจ รักษาชุม วิ่งเข้ามายิงเข้าไป ผู้บรรยายบอกว่าผู้รักษาประตูพุ่งไปคนละทาง"
+    },
+    {
+      "id": "g90+5",
+      "minute": "90+5",
+      "team": "away",
+      "scorer": 27,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Lofted ball to the far side, shot saved, follow-up",
+      "patternTh": "งัดโด่งไปอีกฟาก ยิงติดเซฟ แล้วซ้ำเข้า",
+      "bodyPart": null,
+      "clip": {
+        "from": 236,
+        "goal": 248,
+        "replay": 256
+      },
+      "how": "In the 95th minute #23 Siradanai looks up and lofts the ball to the far side; #36 Pichaya gets in and his shot is saved, the ball is hit in again and #27 Michael Kempter is named as it goes in for 1-1. The commentary over the replay also mentions a Pichaya header and #45 Mamba, so the last touches before the goal are not clear.",
+      "howTh": "นาทีที่ 95 #23 สิรดนัย เงยหน้ามองแล้วงัดโด่งไปอีกฟาก #36 พิชญะ หลุดเข้าไปยิงติดเซฟ บอลถูกซ้ำเข้าไปอีกที ผู้บรรยายเอ่ยชื่อ #27 ไมเคิล เคมเทอร์ ตีเสมอ 1-1 ช่วงรีเพลย์ผู้บรรยายพูดถึงพิชญะโหม่งและ #45 แมมบ้าด้วย จึงไม่ชัดว่าใครสัมผัสบอลก่อนเข้าประตูบ้าง"
+    }
+  ]
+}
