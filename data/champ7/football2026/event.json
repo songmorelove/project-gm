@@ -69,6 +69,15 @@
    },
    "banner": [
     {
+     "imageUrl": "https://champ7hd-static-prod.ch7.com/images/banner/banner_1312x194_ลงทะเบียน_football_champ_2026.jpg",
+     "mobileImageUrl": "https://champ7hd-static-prod.ch7.com/images/banner/banner_16_9_ลงทะเบียน_football_champ_2026.jpg",
+     "href": "https://www.ch7.com/champ7hd/ticket",
+     "embedHref": "https://www.ch7.com/champ7hd/ticket/embed",
+     "alt": "ลงทะเบียนจองที่นั่งเข้าชมรอบชิงที่ 3 และรอบชิงชนะเลิศ",
+     "openInNewTab": true,
+     "enable": true
+    },
+    {
      "imageUrl": "https://champ7hd-static-prod.ch7.com/images/banner/banner_behind_the_game_1600X200.jpg",
      "mobileImageUrl": "https://champ7hd-static-prod.ch7.com/images/banner/banner_behind_the_game_16X9.jpg",
      "href": "https://www.ch7on.com/champ7hd/behindthegame",
