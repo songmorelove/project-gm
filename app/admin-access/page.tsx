@@ -25,6 +25,12 @@ export default async function AdminAccess({ searchParams }: { searchParams: Prom
             รหัสหลังบ้าน · Admin password
             <input name="password" type="password" autoComplete="current-password" required autoFocus style={field} />
           </label>
+          {/* 5 Dec 2026 (owner: "ผมให้คุณเป็น admin ด้วย คุณต้องเข้าหลังบ้านได้"): signing in once on a trusted device
+              (e.g. the Claude app's browser) keeps the back office open there for 90 days; nobody else learns the password. */}
+          <label style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 14, color: "#CBD5E1" }}>
+            <input name="remember" type="checkbox" value="1" style={{ width: 20, height: 20 }} />
+            จำเครื่องนี้ไว้ 90 วัน · Remember this device for 90 days
+          </label>
           {query.error === "1" && <p role="alert" style={{ margin: 0, fontSize: 14, color: "#FCA5A5" }}>รหัสผ่านไม่ถูกต้อง · Incorrect password</p>}
           {query.error === "wait" && <p role="alert" style={{ margin: 0, fontSize: 14, lineHeight: 1.6, color: "#FCD34D" }}>ใส่รหัสผิดหลายครั้ง รอ 15 นาทีแล้วลองใหม่<br />Too many wrong passwords. Try again in 15 minutes.</p>}
           <button type="submit" style={{ minHeight: 44, border: 0, borderRadius: 10, background: "#E2E8F0", color: "#0B1220", fontSize: 15, fontWeight: 700, cursor: "pointer" }}>เข้าหลังบ้าน · Open</button>

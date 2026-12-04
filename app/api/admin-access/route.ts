@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminToken, safeAdminNext } from "@/application/admin-gate";
+import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminSessionSeconds, adminToken, safeAdminNext } from "@/application/admin-gate";
 import { sameText } from "@/application/demo-gate";
 import { adminLocked, clearWrongPasswords, clientAddress, noteWrongPassword } from "@/application/admin-limit.server";
 
@@ -34,7 +34,7 @@ export async function POST(request: NextRequest) {
   await clearWrongPasswords(address, password);
   const response = NextResponse.redirect(new URL(next, request.url), 303);
   response.cookies.set(ADMIN_COOKIE, await adminToken(password), {
-    httpOnly: true, secure: request.nextUrl.protocol === "https:", sameSite: "strict", path: "/", maxAge: 60 * 60 * 12,
+    httpOnly: true, secure: request.nextUrl.protocol === "https:", sameSite: "strict", path: "/", maxAge: adminSessionSeconds(String(form.get("remember") ?? "")),
   });
   return response;
 }

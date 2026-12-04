@@ -14,6 +14,14 @@ export async function adminToken(password: string): Promise<string> {
   return [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** How long the back-office sign-in lasts: 12 hours, or 90 days when "remember this device" is ticked (5 Dec 2026).
+ * Changing ADMIN_PASSWORD on the host signs every device out at once (the cookie is derived from it). */
+export const ADMIN_SESSION_SHORT = 60 * 60 * 12;
+export const ADMIN_SESSION_REMEMBER = 60 * 60 * 24 * 90;
+export function adminSessionSeconds(remember: string): number {
+  return remember === "1" ? ADMIN_SESSION_REMEMBER : ADMIN_SESSION_SHORT;
+}
+
 export function isAdminPath(path: string): boolean {
   return path === ADMIN_HOME || path.startsWith(ADMIN_HOME + "/") || path.startsWith("/api/admin/");
 }
