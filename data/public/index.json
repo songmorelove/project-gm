@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T23:33:13.780Z",
+ "generatedAt": "2026-12-05T11:50:02.056Z",
  "season": 33,
  "seasons": [
   33,
@@ -29,7 +29,7 @@
     {
      "name": "Standings games played = results listed",
      "ok": true,
-     "detail": "16 teams"
+     "detail": "16 teams; 3 match(es) still in progress"
     },
     {
      "name": "Standings goals = sum of match scores",
@@ -60,7 +60,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "614885bcaf7033bbe4886d9267f708ef4fb6fc35d3fe6d574cc2c6b7c0b9d113"
+     "sha256": "d28e20637fe9487c31b8196b84fd71c1489d5515b104c53866377e3599466ed2"
     },
     {
      "file": "teams.json",
@@ -68,7 +68,7 @@
     },
     {
      "file": "standings.json",
-     "sha256": "f7a98f350bf1dc520f082ed65086d33c337124118eb95fa59417aa7b6a9f0cea"
+     "sha256": "927760acda3057bc8982181b0c370e5764e235057219a1ef6bf1503958e67631"
     },
     {
      "file": "top-scorers.json",
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "71199915b045bc242623d990ba8172332cd7a17115a94cdd461d24f9f0869499"
+     "sha256": "6aa04f688225de6bdcc5bd869f09831105ee02cc0b2494d872c1f037d8e1a60d"
     }
    ]
   },
@@ -103,7 +103,7 @@
     {
      "name": "Standings games played = results listed",
      "ok": true,
-     "detail": "18 teams"
+     "detail": "18 teams; 4 match(es) still in progress"
     },
     {
      "name": "Standings goals = sum of match scores",
@@ -134,7 +134,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "af18f0939df6f889ad6ed95652dead857d00a1a93cca47413b862a3fc3caf716"
+     "sha256": "0d8f33c8f312c3a6e5ef14357aa56dce3567d420e02e6d9fb41d56ecf19d2533"
     },
     {
      "file": "teams.json",
@@ -142,7 +142,7 @@
     },
     {
      "file": "standings.json",
-     "sha256": "e10f88022f9c598e9c7a7a2bbb5726027dbd78883b5847758c063ee7a61d715c"
+     "sha256": "593e2e6859da3b7a46dd6ff8b26b2b234843249d5c4a64a03000a21610356bd5"
     },
     {
      "file": "top-scorers.json",
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "72fcd260dc2d5e47590d52a386419c5ab3164c271c3d825e51899373fdebddbb"
+     "sha256": "6ebb32770a42a27315ea61c3b08e5c256f13a18a8edc94ffb452fcabfc3162b5"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "55e43e2e9a5b9e00dd5066c0e032d54a9d191d499c85c2947a046bd965b2c606"
+     "sha256": "75f51eef7f0c095936d14fbb30be277260ffb43fecafa6fbc86d8e7ba6e38318"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "0a90f86878cf70cb9df5e3395fc5afdf8fefe744feb82976e444f5c9f88dbe54"
+     "sha256": "6b6c66472cbac103a7ab75f9238fdcba4978270d69a1becfaeebd91de05dc48e"
     }
    ]
   },
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "0e79d24b76b9fffc1a0c3b2037352232855e5fd55e98137c2c3d697002443c72"
+     "sha256": "091c0d081319225919c5ae0e03f419042f9552d35333bbe5abd1ba7450a028a6"
     }
    ]
   },
@@ -398,7 +398,7 @@
     },
     {
      "file": "standings.json",
-     "sha256": "00c33a28a5eb769eb65d8249501e8d7fcc68a26b0715714b76da169861a4bbea"
+     "sha256": "bfaaaf9f87397c1d6b60ba80a7955d862be74e91b8841a07ec44e338fcd1bce0"
     },
     {
      "file": "top-scorers.json",
@@ -406,7 +406,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "54a309c7560879bef0f1d8a20f0acb312d3e9f38007426a3787ee69b3b573805"
+     "sha256": "17617cea8683efb579a8cba22013b881dd83fc3351e78508c3eafed6eb433262"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "98e968571484d94379ef55616e348c4dcc7f5340c42f173652630f132ed08fd2"
+     "sha256": "407ffac5ac40888089703a20cfd5698164ac3c60fea6660413ab134510b5b74f"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "68e0d286ccb9df2482a110df9ddf320331c5c9161944d4162633ed9f2645b81f"
+     "sha256": "ea9b7bf4c6e2b66cff7821c1e8df7f9100d56d125cf236cfe209f8f83bee4093"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "07875198a41265b420572b6e7bad7f3365eff0a4bfc1b91dac8cb4f461027137"
+     "sha256": "675b98899b811b211da5bbc9b304aac9ec067127b5b3dd14bdaef2836d88cd2c"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "870ff25535fae1b8df6f89d245714bcc8a9fe25827e22c2b216103af831d3038"
+     "sha256": "7d18710ae7b96c4df1d878bdb397543e4f9086cdc2faa92beb23f6fddd9484e6"
     }
    ]
   },
@@ -736,7 +736,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "0b0ab85bf607b69876ba9f651d3e9bf8d1fb0fcf06c9ac8aa0effe0438bdd51a"
+     "sha256": "579162ce4d14820bc2f84129e1a72174e9ac795932b0a5d98501ab63a6086624"
     }
    ]
   },
@@ -800,7 +800,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "14b2610a35f532e96ff8a4dced663d231092a6aa601888791b6f99c5a6f7354e"
+     "sha256": "cd387502ce6f14b1ecc1dea9d4e39b96bf57063604a14e017b124576f49863da"
     }
    ]
   }
