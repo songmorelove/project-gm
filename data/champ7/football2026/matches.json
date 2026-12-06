@@ -32903,7 +32903,7 @@
   {
    "id": 2146,
    "createdAt": "2026-12-02 21:16:16+07:00",
-   "updatedAt": "2026-12-06 12:59:16+07:00",
+   "updatedAt": "2026-12-06 21:24:44+07:00",
    "sportEventId": 4,
    "competitionId": 99,
    "bracketId": null,
@@ -32921,7 +32921,7 @@
     "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
     "sportMatchId": "cf58c124-2ada-47ea-832f-770d4968fffc",
     "liveStream": {
-     "liveStatus": "true",
+     "liveStatus": "false",
      "thumbnail": {
       "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
       "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
@@ -33027,12 +33027,12 @@
        "teamA": {
         "school": "",
         "team": "อัสสัมชัญธนบุรี",
-        "score": ""
+        "score": "3"
        },
        "teamB": {
         "school": "",
         "team": "วิชูทิศ",
-        "score": ""
+        "score": "7"
        },
        "round": "รอบชิงชนะเลิศ และชิงอันดับที่ 3",
        "penaltyKicks": [
@@ -33074,7 +33074,7 @@
   {
    "id": 2147,
    "createdAt": "2026-12-02 21:16:30+07:00",
-   "updatedAt": "2026-12-06 12:59:33+07:00",
+   "updatedAt": "2026-12-06 21:25:02+07:00",
    "sportEventId": 4,
    "competitionId": 99,
    "bracketId": null,
@@ -33092,7 +33092,7 @@
     "liveSportEventId": "d1fb1b9c-67ca-4737-a15e-55ae9cd5070e",
     "sportMatchId": "5a72e53d-f7c3-4420-b800-39280a5798cc",
     "liveStream": {
-     "liveStatus": "true",
+     "liveStatus": "false",
      "thumbnail": {
       "url": "https://image-prod-superapp.bugaboo.tv/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
       "uri": "s3://superapp-prod-image/images/2026/10/7/img_1791379604466_lmetun11t.jpeg",
@@ -33202,12 +33202,12 @@
        "teamA": {
         "school": "",
         "team": "ท่าข้ามพิทยาคม",
-        "score": ""
+        "score": "2"
        },
        "teamB": {
         "school": "",
         "team": "เทพศิรินทร์",
-        "score": ""
+        "score": "4"
        },
        "round": "รอบชิงชนะเลิศ และชิงอันดับที่ 3",
        "penaltyKicks": [
