@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { cleanEvent, countsUsage, type UsageEvent } from "@/application/usage";
+import { BOT_UA, cleanEvent, countsUsage, type UsageEvent } from "@/application/usage";
 import { saveUsageEvents, usageReady } from "@/application/usage-store.server";
 import { labelFromLinkCookie } from "@/application/personal-links-store.server";
 import { alertNewVisits } from "@/application/visit-alert.server";
@@ -12,6 +12,8 @@ export const dynamic = "force-dynamic";
 export async function POST(request: Request) {
   // Dev / preview links are for checking changes: their visits are not counted.
   if (!usageReady() || !countsUsage(process.env)) return new NextResponse(null, { status: 204 });
+  // Automated browsers are not counted (6 Dec 2026), even when they skip the page's own check.
+  if (BOT_UA.test(request.headers.get("user-agent") ?? "")) return new NextResponse(null, { status: 204 });
   // A page sends about one batch a minute; a connection sending many more is a script (28 Nov 2026): drop them here,
   // before the store, so fake visits cannot use up the store's monthly allowance (Vercel's firewall also limits /api/).
   if (overLimit("track", connectionKey(request.headers), 30, 60_000)) return new NextResponse(null, { status: 204 });

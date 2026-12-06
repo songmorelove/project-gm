@@ -1864,6 +1864,8 @@ export const th:Record<string,string>={
  'Busy days with more events than the store keeps (30,000 a day), so their figures are a little low: {d}':'วันที่คนเข้าเยอะเกินที่เก็บได้ (30,000 รายการต่อวัน) ตัวเลขของวันนั้นจึงต่ำกว่าจริงเล็กน้อย: {d}',
  'Visitors (each day)':'คน (นับแยกวัน)',
  'Latest visitors':'คนที่เข้าล่าสุด',
+ '{n} probable bots left out':'ไม่รวมบอท {n}',
+ "{n} probable bots hidden: from outside Thailand, one page, no button, gone within 15 seconds (data centres and the host's own checks).":'ซ่อนบอทไว้ {n} รายการ: เข้าจากต่างประเทศ เปิดหน้าเดียว ไม่กดอะไร ออกภายใน 15 วินาที (เครื่องในศูนย์ข้อมูลและระบบตรวจของโฮสต์)',
  'newest first · {n} of {all} since {when} · open one to see each visit':'ล่าสุดก่อน · แสดง {n} จาก {all} คน ตั้งแต่ {when} · กดเพื่อดูแต่ละครั้งที่เข้าใช้',
  "Each visitor's own record is kept 30 days (privacy policy); after that only the day's totals stay.":'บันทึกรายคนเก็บไว้ 30 วันตามนโยบายความเป็นส่วนตัว หลังจากนั้นเหลือแค่ตัวเลขรวมของแต่ละวัน',
  'Free database (Upstash)':'ฐานข้อมูลฟรี (Upstash)',

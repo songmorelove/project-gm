@@ -171,3 +171,35 @@ test('feedback is limited per connection too; the visit counter drops floods; sa
  const cfg=readFileSync(new URL('../next.config.mjs',import.meta.url),'utf8');
  assert.match(cfg,/X-Frame-Options", value: "SAMEORIGIN"/);assert.match(cfg,/tools\/detect/);assert.match(cfg,/nosniff/);
 });
+
+// 6 Dec 2026, owner: "foreign visitors make it hard to see how many real people use it".
+test('probable bots are left out of the counts and the visitor list, and counted on their own',()=>{
+ const at=Date.parse('2026-12-05T11:52:00Z'),day=U.bangkokDay(at);
+ const evs=[
+  ev(1,1,at,'view',{country:'US',city:'San Jose'}),                                   // host check: one page, gone
+  ev(2,2,at,'view',{country:'US',city:'Council Bluffs'}),ev(2,2,at+3000,'leave',{dur:3}),
+  ev(3,3,at,'view',{country:'TH',city:'Bangkok'}),                                    // a Thai visitor who left quickly stays
+  ev(4,4,at,'view',{country:'JP'}),ev(4,4,at+1000,'click',{label:'ทีม'}),              // pressed a button: a person
+  ev(5,5,at,'view',{country:'US'}),ev(5,5,at+40000,'leave',{dur:40}),                // stayed 40 s: a person
+  ev(6,6,at,'view'),                                                                  // no country: never a bot
+ ];
+ assert.deepEqual([...U.botVisitors(evs)].sort(),['visitor-1-xxxx','visitor-2-xxxx']);
+ const sum=U.daySummary(evs,day);
+ assert.equal(sum.v,2);assert.equal(sum.visitors,4);assert.equal(sum.bots,2);assert.equal(sum.events,evs.length);
+ assert.equal(U.usageBuckets(evs,day).get('all').size,4);
+ const s=U.summarizeUsage(evs,{},[day],{hideBots:true});
+ assert.equal(s.visitors.length,4);assert.equal(s.bots,2);
+ assert.equal(U.summarizeUsage(evs,{},[day]).visitors.length,6,'without hideBots everyone is listed');
+ assert.equal(U.combineDays([day],new Map([[day,sum]]),null).bots,2);
+ assert.ok(U.BOT_UA.test('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/120.0 Safari/537.36'));
+ assert.ok(!U.BOT_UA.test('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 [FBAN/FBIOS;FBAV/500.0]'));
+ const tracker=readFileSync(new URL('../app/usage-tracker.tsx',import.meta.url),'utf8');
+ assert.match(tracker,/navigator\.webdriver\|\|BOT_UA\.test\(navigator\.userAgent\)/);
+ assert.match(readFileSync(new URL('../app/api/track/route.ts',import.meta.url),'utf8'),/BOT_UA\.test\(request\.headers\.get\("user-agent"\)/);
+});
+
+test('days summarised before bots were left out are made again while their raw events are kept',()=>{
+ const src=readFileSync(new URL('../application/usage-summary.server.ts',import.meta.url),'utf8');
+ assert.match(src,/sums\.get\(d\)\?\.v!==2&&d>=oldest/);
+ assert.match(src,/humanKey/);
+});

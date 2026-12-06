@@ -6,7 +6,7 @@
  * out (the owner's own) from the back office: localStorage 'gm-no-track' = '1'.
  */
 import {useEffect} from 'react';
-import {keyPath,type UsageDevice} from '@/application/usage';
+import {BOT_UA,keyPath,type UsageDevice} from '@/application/usage';
 
 type Ev={t:number;type:'view'|'click'|'leave';v:string;s:string;path:string;label?:string;dur?:number;dev?:UsageDevice};
 const IDLE=30*60000;
@@ -34,6 +34,8 @@ export function UsageTracker(){
  useEffect(()=>{
   if(started)return;started=true;
   if(store('local','gm-no-track')==='1'||/^\/admin/.test(location.pathname))return;
+  // Automated browsers are not people (6 Dec 2026): the host's checks after each update, crawlers, test scripts.
+  if(navigator.webdriver||BOT_UA.test(navigator.userAgent))return;
   const v=store('local','gm-vid',rid)!;
   const session=()=>{const now=Date.now(),last=Number(store('session','gm-slast')||0);let s=store('session','gm-sid');
    if(!s||now-last>IDLE){s=rid();fresh=true;try{sessionStorage.setItem('gm-sid',s)}catch{}}try{sessionStorage.setItem('gm-slast',String(now))}catch{}return s};

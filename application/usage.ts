@@ -18,6 +18,30 @@ export type UsageEvent={
  * that is VERCEL_ENV=production; preview / dev deployments read the same store but never write to it. Off Vercel
  * (local runs, tests) VERCEL_ENV is unset and events are kept, so the flow can be checked end to end.
  */
+/**
+ * Automated browsers (6 Dec 2026, owner: "foreign visitors make it hard to see how many real people use it"). The same
+ * words the welcome redirect already skips; "vercel" for the host's own checks after each update (Linux · Chrome ·
+ * San Jose, two at a time, a minute after every data sync). The tracker and /api/track drop these before they are kept.
+ */
+export const BOT_UA=/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless|vercel/i;
+/** A visit from outside Thailand that opened one page, pressed nothing and left within this many seconds. */
+export const BOT_SECONDS=15;
+/**
+ * Visitors that look automated though their browser says otherwise (data centres in Council Bluffs, Moses Lake,
+ * Warsaw…): from outside Thailand, one page, no button, at most BOT_SECONDS. They are left out of the counts and the
+ * visitor list, and counted on their own so the page can say how many were left out. A real visit from abroad that
+ * looks the same is left out too; a visit with no country (no host header) never is.
+ */
+export function botVisitors(events:readonly UsageEvent[]):Set<string>{
+ const by=new Map<string,{country:string|null;views:number;clicks:number;first:number;last:number;dur:number}>();
+ for(const e of events){const t=e.at??e.t;const x=by.get(e.v)??{country:null,views:0,clicks:0,first:t,last:t,dur:0};
+  if(e.country)x.country=e.country;if(e.type==='view')x.views++;if(e.type==='click')x.clicks++;if(e.type==='leave')x.dur+=e.dur??0;
+  x.first=Math.min(x.first,t);x.last=Math.max(x.last,t);by.set(e.v,x)}
+ const out=new Set<string>();
+ for(const [v,x] of by)if(x.country&&x.country.toUpperCase()!=='TH'&&x.views<=1&&x.clicks===0&&Math.max((x.last-x.first)/1000,x.dur)<=BOT_SECONDS)out.add(v);
+ return out;
+}
+
 export const countsUsage=(env:Record<string,string|undefined>)=>env.VERCEL_ENV===undefined||env.VERCEL_ENV==='production';
 
 const ID=/^[a-z0-9-]{8,40}$/i;
@@ -96,11 +120,16 @@ export type UsageVisitor={id:string;n:number;label:string|null;first:number;last
 export type UsageSummary={from:string;to:string;events:number;visitors:UsageVisitor[];sessions:number;views:number;clicks:number;
  avgSessionSeconds:number;days:{day:string;visitors:number;views:number}[];
  pages:{section:string;views:number;visitors:number;avgSeconds:number|null}[];
- actions:{label:string;section:string;count:number;visitors:number}[]};
+ actions:{label:string;section:string;count:number;visitors:number}[];
+ /** visitors left out as probable bots (botVisitors), when asked to */ bots:number};
 
-/** Everything the back office shows, from the stored events of the days asked for (newest first is fine). */
-export function summarizeUsage(events:readonly UsageEvent[],labels:Record<string,string>,days:readonly string[]):UsageSummary{
- const evs=[...events].sort((a,b)=>(a.at??a.t)-(b.at??b.t));
+/**
+ * Everything the back office shows, from the stored events of the days asked for (newest first is fine). With
+ * hideBots, probable bots (botVisitors) are left out and only counted.
+ */
+export function summarizeUsage(events:readonly UsageEvent[],labels:Record<string,string>,days:readonly string[],opts:{hideBots?:boolean}={}):UsageSummary{
+ const bots=opts.hideBots?botVisitors(events):new Set<string>();
+ const evs=events.filter(e=>!bots.has(e.v)).sort((a,b)=>(a.at??a.t)-(b.at??b.t));
  const time=(e:UsageEvent)=>e.at??e.t;
  const byV=new Map<string,UsageEvent[]>();for(const e of evs){const l=byV.get(e.v)??[];l.push(e);byV.set(e.v,l)}
  const visitors:UsageVisitor[]=[...byV.entries()].map(([id,list])=>{
@@ -130,7 +159,8 @@ export function summarizeUsage(events:readonly UsageEvent[],labels:Record<string
   avgSessionSeconds:allSessions.length?Math.round(allSessions.reduce((n,s)=>n+s.seconds,0)/allSessions.length):0,
   days:[...dayMap.entries()].map(([day,d])=>({day,visitors:d.vs.size,views:d.views})).sort((a,b)=>a.day.localeCompare(b.day)),
   pages:[...pageMap.entries()].filter(([,p])=>p.views).map(([section,p])=>({section,views:p.views,visitors:p.vs.size,avgSeconds:p.secs.length?Math.round(p.secs.reduce((a,b)=>a+b,0)/p.secs.length):null})).sort((a,b)=>b.views-a.views),
-  actions:[...actMap.values()].map(a=>({label:a.label,section:a.section,count:a.count,visitors:a.vs.size})).sort((a,b)=>b.count-a.count).slice(0,30)};
+  actions:[...actMap.values()].map(a=>({label:a.label,section:a.section,count:a.count,visitors:a.vs.size})).sort((a,b)=>b.count-a.count).slice(0,30),
+  bots:bots.size};
 }
 
 /**
@@ -138,18 +168,23 @@ export function summarizeUsage(events:readonly UsageEvent[],labels:Record<string
  * policy); a day's summary is kept after that so the back office can still show weeks and months, and reading a range
  * means reading a few small summaries instead of every event.
  */
-export type DaySummary={v:1;day:string;visitors:number;sessions:number;views:number;clicks:number;
+export type DaySummary={
+ /** 2 from 6 Dec 2026: probable bots left out (a day still summarised as 1 counts them; it is made again while its raw
+  *  events are kept) */ v:1|2;day:string;visitors:number;sessions:number;views:number;clicks:number;
  /** sum of visit lengths (seconds) */ seconds:number;mobile:number;
  pages:{section:string;views:number;visitors:number;secs:number;secsN:number}[];
  actions:{label:string;section:string;count:number;visitors:number}[];
  events:number;dropped:number;
- /** the day's raw events as stored (bytes), for the store's size; older summaries lack it */ bytes?:number};
+ /** the day's raw events as stored (bytes), for the store's size; older summaries lack it */ bytes?:number;
+ /** probable bots left out of the figures (v 2) */ bots?:number};
 export const ACTIONS_KEPT=50;
 /** A stored event's usual size, for summaries made before `bytes` was kept and for dropped events. */
 export const EVENT_BYTES=160;
 
-export function daySummary(events:readonly UsageEvent[],day:string,dropped=0):DaySummary{
- const s=summarizeUsage(events.filter(e=>bangkokDay(e.at??e.t)===day),{},[day]);
+export function daySummary(all:readonly UsageEvent[],day:string,dropped=0):DaySummary{
+ const onDay=all.filter(e=>bangkokDay(e.at??e.t)===day),bots=botVisitors(onDay);
+ const events=all.filter(e=>!bots.has(e.v));
+ const s=summarizeUsage(onDay,{},[day],{hideBots:true});
  const pages=new Map<string,{views:number;vs:Set<string>;secs:number;secsN:number}>();
  for(const e of events){if(e.type!=='view'&&e.type!=='leave')continue;if(bangkokDay(e.at??e.t)!==day)continue;
   const sec=describePage(e.path).section,p=pages.get(sec)??{views:0,vs:new Set(),secs:0,secsN:0};
@@ -158,16 +193,17 @@ export function daySummary(events:readonly UsageEvent[],day:string,dropped=0):Da
  for(const e of events){if(e.type!=='click'||!e.label||bangkokDay(e.at??e.t)!==day)continue;const section=describePage(e.path).section,k=section+'|'+e.label;
   const a=actions.get(k)??{label:e.label,section,count:0,vs:new Set()};a.count++;a.vs.add(e.v);actions.set(k,a)}
  const sessions=s.visitors.flatMap(v=>v.sessions);
- return {v:1,day,visitors:s.visitors.length,sessions:sessions.length,views:s.views,clicks:s.clicks,seconds:sessions.reduce((n,x)=>n+x.seconds,0),
+ return {v:2,day,visitors:s.visitors.length,sessions:sessions.length,views:s.views,clicks:s.clicks,seconds:sessions.reduce((n,x)=>n+x.seconds,0),
   mobile:s.visitors.filter(v=>v.device?.mobile).length,
   pages:[...pages].filter(([,p])=>p.views||p.secsN).map(([section,p])=>({section,views:p.views,visitors:p.vs.size,secs:p.secs,secsN:p.secsN})).sort((a,b)=>b.views-a.views),
   actions:[...actions.values()].map(a=>({label:a.label,section:a.section,count:a.count,visitors:a.vs.size})).sort((a,b)=>b.count-a.count).slice(0,ACTIONS_KEPT),
-  events:s.events,dropped,
-  bytes:events.reduce((n,e)=>bangkokDay(e.at??e.t)===day?n+JSON.stringify(e).length:n,0)};
+  events:onDay.length,dropped,bots:s.bots,
+  bytes:all.reduce((n,e)=>bangkokDay(e.at??e.t)===day?n+JSON.stringify(e).length:n,0)};
 }
 
 /** Who was in each count of a day ('all', and each page section): kept as HyperLogLog sketches, never as a list. */
-export function usageBuckets(events:readonly UsageEvent[],day:string):Map<string,Set<string>>{
+export function usageBuckets(all:readonly UsageEvent[],day:string):Map<string,Set<string>>{
+ const bots=botVisitors(all.filter(e=>bangkokDay(e.at??e.t)===day)),events=all.filter(e=>!bots.has(e.v));
  const out=new Map<string,Set<string>>();const add=(b:string,v:string)=>{const s=out.get(b)??new Set();s.add(v);out.set(b,s)};
  for(const e of events){if(bangkokDay(e.at??e.t)!==day)continue;add('all',e.v);if(e.type==='view')add('p:'+describePage(e.path).section,e.v)}
  return out;
@@ -182,6 +218,7 @@ export function bucketHash(name:string):string{
 export type UsageOverview={from:string;to:string;days:{day:string;visitors:number;views:number}[];
  visitors:number;sessions:number;views:number;clicks:number;avgSessionSeconds:number;
  /** visitors counted per day and added up, and how many of those were on a phone */ visitorDays:number;mobile:number;
+ /** probable bots left out, added up per day (days summarised before 6 Dec 2026 count none) */ bots:number;
  pages:{section:string;views:number;visitors:number;avgSeconds:number|null}[];
  actions:{label:string;section:string;count:number;visitors:number}[];
  /** visitors counted across days (HyperLogLog, within about 1%) rather than exactly */ estimated:boolean;
@@ -205,7 +242,7 @@ export function combineDays(days:readonly string[],sums:ReadonlyMap<string,DaySu
  return {from:days[days.length-1]??'',to:days[0]??'',
   days:[...days].reverse().map(d=>{const s=sums.get(d);return {day:d,visitors:s?.visitors??0,views:s?.views??0}}),
   visitors:uniq('all',total(s=>s.visitors)),sessions,views:total(s=>s.views),clicks:total(s=>s.clicks),
-  avgSessionSeconds:sessions?Math.round(total(s=>s.seconds)/sessions):0,visitorDays:total(s=>s.visitors),mobile:total(s=>s.mobile),
+  avgSessionSeconds:sessions?Math.round(total(s=>s.seconds)/sessions):0,visitorDays:total(s=>s.visitors),mobile:total(s=>s.mobile),bots:total(s=>s.bots??0),
   pages:[...pages].filter(([,p])=>p.views).map(([section,p])=>({section,views:p.views,visitors:uniq('p:'+section,p.visitors),avgSeconds:p.secsN?Math.round(p.secs/p.secsN):null})).sort((a,b)=>b.views-a.views),
   actions:[...actions.values()].sort((a,b)=>b.count-a.count).slice(0,30),
   estimated:!one&&!!unique,missing:[...missing],capped:list.filter(s=>s.dropped>0).map(s=>s.day)};

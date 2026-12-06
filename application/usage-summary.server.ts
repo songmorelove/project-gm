@@ -17,6 +17,8 @@ const DAY_MS=86_400_000;
 const SUM_SECONDS=400*86400,HLL_SECONDS=95*86400;
 const sumKey=(d:string)=>`gm:usage:sum:${d}`;
 const hllKey=(d:string,b:string)=>`gm:usage:u:${d}:${bucketHash(b)}`;
+/** Sketches made without probable bots (summaries v 2, 6 Dec 2026) have their own names; older days keep theirs. */
+const humanKey=(d:string,b:string)=>hllKey(d,'h:'+b);
 /** Raw events one page view reads at most to summarise past days (about 15 MB); the rest wait for the next view. */
 const CATCH_UP_EVENTS=100_000;
 /**
@@ -27,13 +29,13 @@ export const PEOPLE_MAX=200,PEOPLE_EVENTS=6000,DETAIL_DAYS=3,DETAIL_SESSIONS=20,
 export type UsagePerson=Omit<UsageVisitor,'sessions'>&{visits:number};
 
 export const daysBack=(now:number,count:number)=>Array.from({length:count},(_,i)=>bangkokDay(now-i*DAY_MS));
-const parse=(json:unknown):DaySummary|null=>{if(typeof json!=='string')return null;try{const s=JSON.parse(json) as DaySummary;return s?.v===1?s:null}catch{return null}};
+const parse=(json:unknown):DaySummary|null=>{if(typeof json!=='string')return null;try{const s=JSON.parse(json) as DaySummary;return s?.v===1||s?.v===2?s:null}catch{return null}};
 
 /** Adds the day's visitors to its sketches; sets an expiry on the sketches that this made (or changed). */
 async function sketch(day:string,events:readonly UsageEvent[]){
  const buckets=[...usageBuckets(events,day)];if(!buckets.length)return;
- const changed=await storePipeline(buckets.map(([b,vs])=>['PFADD',hllKey(day,b),...vs]));
- const exp=buckets.filter((_,i)=>Number(changed[i])===1).map(([b])=>['EXPIRE',hllKey(day,b),HLL_SECONDS]);
+ const changed=await storePipeline(buckets.map(([b,vs])=>['PFADD',humanKey(day,b),...vs]));
+ const exp=buckets.filter((_,i)=>Number(changed[i])===1).map(([b])=>['EXPIRE',humanKey(day,b),HLL_SECONDS]);
  if(exp.length)await storePipeline(exp);
 }
 
@@ -70,6 +72,7 @@ export async function storedUsageBytes(now=Date.now(),known:ReadonlyMap<string,D
 }
 
 export type UsagePageData={range:number;overview:UsageOverview;people:UsagePerson[];peopleTotal:number;
+ /** probable bots left out of the visitor list */ peopleBots:number;
  /** the usage records' size in the store (storedUsageBytes) */ usageBytes:number|null;
  /** the oldest event the visitor list was made from */ peopleFrom:number|null};
 
@@ -83,16 +86,17 @@ export async function usagePage(range:number,now=Date.now()):Promise<UsagePageDa
  past.forEach((d,i)=>sums.set(d,parse(stored[i])));
  // Past days not summarised yet: the most recent few, while their raw events are still kept.
  const oldest=bangkokDay(now-RAW_DAYS*DAY_MS);
- const todo=past.filter(d=>!sums.get(d)&&d>=oldest);
+ // Days summarised before bots were left out (v 1) are made again while their raw events are kept (6 Dec 2026).
+ const todo=past.filter(d=>sums.get(d)?.v!==2&&d>=oldest);
  const missing:string[]=[];let read=0;
- for(const d of todo){if(read>=CATCH_UP_EVENTS){missing.push(d);continue}const sum=await finalizeDay(d);sums.set(d,sum);read+=sum.events+sum.dropped}
+ for(const d of todo){if(read>=CATCH_UP_EVENTS){if(!sums.get(d))missing.push(d);continue}const sum=await finalizeDay(d);sums.set(d,sum);read+=sum.events+sum.dropped}
  // Visitors counted once across the range (sketches); one day needs none.
  let unique:Map<string,number>|null=null;
  if(range>1){
   try{
    await sketch(today,todayRaw.events);
    const names=['all',...new Set([...sums.values()].flatMap(s=>s?.pages.map(p=>'p:'+p.section)??[]))];
-   const counts=await storePipeline(names.map(b=>['PFCOUNT',...days.map(d=>hllKey(d,b))]));
+   const counts=await storePipeline(names.map(b=>['PFCOUNT',...days.map(d=>d===today||sums.get(d)?.v===2?humanKey(d,b):hllKey(d,b))]));
    unique=new Map(names.map((b,i)=>[b,Number(counts[i])||0]));
   }catch{unique=null}
  }
@@ -100,11 +104,11 @@ export async function usagePage(range:number,now=Date.now()):Promise<UsagePageDa
  // The newest visitors: today's events, then earlier days' newest ones, up to PEOPLE_EVENTS.
  const events:UsageEvent[]=todayRaw.events.slice(0,PEOPLE_EVENTS);const used=[today];
  for(const d of past.slice(0,2)){if(events.length>=PEOPLE_EVENTS)break;const {events:more}=await loadDay(d,PEOPLE_EVENTS-events.length);events.push(...more);used.push(d)}
- const s=summarizeUsage(events,labels,used);
+ const s=summarizeUsage(events,labels,used,{hideBots:true});
  const people:UsagePerson[]=s.visitors.slice(0,PEOPLE_MAX).map(({sessions,...v})=>({...v,visits:sessions.length}));
  const first=events.reduce<number|null>((m,e)=>{const t=e.at??e.t;return m===null||t<m?t:m},null);
  const usageBytes=await storedUsageBytes(now,sums).catch(()=>null);
- return {range,overview,people,peopleTotal:s.visitors.length,peopleFrom:first,usageBytes};
+ return {range,overview,people,peopleTotal:s.visitors.length,peopleBots:s.bots,peopleFrom:first,usageBytes};
 }
 
 /** One visitor's visits between two times (at most DETAIL_DAYS days, newest first), for Back office › Usage. */
