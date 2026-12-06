@@ -1866,12 +1866,12 @@
       "bracketUrls": [
        {
         "displayOrder": 1,
-        "bracketUrl": "https://image-sapp-prod.bugaboo.tv/champ7hd/football2026/competition/Final-2.12.69-v2.jpg",
+        "bracketUrl": "https://image-sapp-prod.bugaboo.tv/champ7hd/football2026/competition/Final-6.12.69.jpg",
         "bracketUrlResized": {
-         "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyMDAsImZpdCI6Imluc2lkZSJ9fX0=",
-         "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo1MDAsImZpdCI6Imluc2lkZSJ9fX0=",
-         "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJmaXQiOiJpbnNpZGUifX19",
-         "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTIuMTIuNjktdjIuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6Imluc2lkZSJ9fX0="
+         "sm": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTYuMTIuNjkuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoyMDAsImZpdCI6Imluc2lkZSJ9fX0=",
+         "md": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTYuMTIuNjkuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjo1MDAsImZpdCI6Imluc2lkZSJ9fX0=",
+         "lg": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTYuMTIuNjkuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpZHRoIjoxMDAwLCJmaXQiOiJpbnNpZGUifX19",
+         "original": "https://d2dogsd00e27qz.cloudfront.net/eyJidWNrZXQiOiJzdXBlcmFwcC1wcm9kLWltYWdlIiwia2V5IjoiY2hhbXA3aGQvZm9vdGJhbGwyMDI2L2NvbXBldGl0aW9uL0ZpbmFsLTYuMTIuNjkuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6Imluc2lkZSJ9fX0="
         }
        }
       ]
@@ -1881,7 +1881,7 @@
    "displayOrder": 11,
    "isFeatured": false,
    "createdAt": "2026-09-24 09:40:00+00:00",
-   "updatedAt": "2026-12-02 15:09:06+00:00"
+   "updatedAt": "2026-12-06 10:47:04+00:00"
   },
   {
    "id": 96,
