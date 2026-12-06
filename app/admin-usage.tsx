@@ -44,7 +44,7 @@ export function AdminUsageView({ live = true, connected, range, data, meter, err
   const phone = s.visitorDays ? Math.round(s.mobile / s.visitorDays * 100) : null;
   return <div className="adm-page adm-usage">{head}
     <section className="adm-tiles" aria-label={t("Headline numbers")}>
-      <div className="adm-tile"><span>{t("Visitors")}</span><strong>{s.visitors.toLocaleString("en")}</strong><small>{s.estimated ? t("different browsers · counted once (±1%)") : t("different browsers")}</small></div>
+      <div className="adm-tile"><span>{t("Visitors")}</span><strong>{s.visitors.toLocaleString("en")}</strong><small>{s.estimated ? t("different browsers · counted once (±1%)") : t("different browsers")}{s.bots > 0 ? ` · ${t("{n} probable bots left out", { n: s.bots.toLocaleString("en") })}` : ""}</small></div>
       <div className="adm-tile"><span>{t("Visits")}</span><strong>{s.sessions.toLocaleString("en")}</strong><small>{t("a visit ends after 30 idle minutes")}</small></div>
       <div className="adm-tile"><span>{t("Pages opened")}</span><strong>{s.views.toLocaleString("en")}</strong><small>{t("{n} buttons pressed", { n: s.clicks.toLocaleString("en") })}</small></div>
       <div className="adm-tile"><span>{t("Average visit")}</span><strong>{dur(s.avgSessionSeconds)}</strong><small>{phone === null ? (range === 1 ? t("Today") : t("last {n} days", { n: range })) : t("{p}% on a phone", { p: phone })}</small></div>
@@ -64,6 +64,7 @@ export function AdminUsageView({ live = true, connected, range, data, meter, err
           <tbody>{s.actions.slice(0, 15).map(a => <tr key={a.section + a.label}><th scope="row">{a.label}</th><td>{t(sectionLabel(a.section))}</td><td>{a.count.toLocaleString("en")}</td><td>{a.visitors.toLocaleString("en")}</td></tr>)}</tbody></table></div> : <p className="adm-empty">{t("No visits yet.")}</p>}</section>
     </div>
     <section className="adm-card adm-u-people"><h2>{t("Latest visitors")} <small>{data.peopleFrom ? t("newest first · {n} of {all} since {when} · open one to see each visit", { n: data.people.length, all: data.peopleTotal, when: when(data.peopleFrom) }) : t("newest first · open one to see each visit")}</small></h2>
+      {data.peopleBots > 0 && <p className="adm-foot">{t("{n} probable bots hidden: from outside Thailand, one page, no button, gone within 15 seconds (data centres and the host's own checks).", { n: data.peopleBots })}</p>}
       {data.people.length ? data.people.map(v => <Visitor key={v.id} v={v} when={when} dur={dur} page={page} fmt={fmt} />) : <p className="adm-empty">{t("No visits yet.")}</p>}
       <p className="adm-foot">{t("Each visitor's own record is kept 30 days (privacy policy); after that only the day's totals stay.")}</p>
     </section>
