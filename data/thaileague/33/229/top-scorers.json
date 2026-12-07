@@ -15,7 +15,7 @@
   "last_name": "รัตนสุวรรณ",
   "first_name_en": "NATHAKORN",
   "last_name_en": "RATTANASUWAN",
-  "goal_for": 9
+  "goal_for": 10
  },
  {
   "person_id": 40186,
@@ -33,6 +33,15 @@
   "last_name": "ยามาสาเร๊ะ",
   "first_name_en": "ALIF",
   "last_name_en": "YAMASARE",
+  "goal_for": 6
+ },
+ {
+  "person_id": 48368,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260909-184751-6ea757a7-3539-44ec-8704-b0cc74faf4a0.png",
+  "first_name": "ชุนตะ",
+  "last_name": "ฮาเซกาวะ",
+  "first_name_en": "SHUNTA",
+  "last_name_en": "HASEGAWA",
   "goal_for": 6
  },
  {
@@ -54,15 +63,6 @@
   "goal_for": 6
  },
  {
-  "person_id": 48368,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260909-184751-6ea757a7-3539-44ec-8704-b0cc74faf4a0.png",
-  "first_name": "ชุนตะ",
-  "last_name": "ฮาเซกาวะ",
-  "first_name_en": "SHUNTA",
-  "last_name_en": "HASEGAWA",
-  "goal_for": 6
- },
- {
   "person_id": 73188,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250917-104352-e23251ce-ca4b-4d74-a87f-41db17cb68d6.png",
   "first_name": "พลพิทักษ์",
@@ -81,12 +81,12 @@
   "goal_for": 5
  },
  {
-  "person_id": 61377,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260907-104901-5704f6fd-8542-4897-ad67-84310b635a61",
-  "first_name": "ภานุพงศ์",
-  "last_name": "เจยาคม",
-  "first_name_en": "PHANUPHONG",
-  "last_name_en": "JEYAKOM",
+  "person_id": 73190,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260907-103916-e49b2320-fb99-4fd7-822f-fcfc4cac0df6.png",
+  "first_name": "ธนัช",
+  "last_name": "แก้วกลั่น",
+  "first_name_en": "THANAT",
+  "last_name_en": "KAEWGLAN",
   "goal_for": 4
  }
 ]

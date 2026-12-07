@@ -1,5 +1,14 @@
 [
  {
+  "person_id": 87039,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-123122-211a22cc-a00e-4e6a-a33c-9f3b2c5219a0.png",
+  "first_name": "MUBARAK MOHAMMED",
+  "last_name": "AHMED",
+  "first_name_en": "MUBARAK MOHAMMED",
+  "last_name_en": "AHMED",
+  "goal_for": 10
+ },
+ {
   "person_id": 87015,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-201859-98fecefa-dfbb-4a02-b2e2-2beba9242093.png",
   "first_name": "Elias Emanuel",
@@ -9,13 +18,13 @@
   "goal_for": 10
  },
  {
-  "person_id": 87039,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-123122-211a22cc-a00e-4e6a-a33c-9f3b2c5219a0.png",
-  "first_name": "MUBARAK MOHAMMED",
-  "last_name": "AHMED",
-  "first_name_en": "MUBARAK MOHAMMED",
-  "last_name_en": "AHMED",
-  "goal_for": 10
+  "person_id": 94735,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115514-9482d998-82da-41bf-a94b-c6500fdfcdf9.png",
+  "first_name": "LUCAS",
+  "last_name": "DE LIMA MAXIMO",
+  "first_name_en": "LUCAS",
+  "last_name_en": "DE LIMA MAXIMO",
+  "goal_for": 8
  },
  {
   "person_id": 22072,
@@ -33,15 +42,6 @@
   "last_name": "GOMES DA MATA",
   "first_name_en": "SAMUEL",
   "last_name_en": "GOMES DA MATA",
-  "goal_for": 8
- },
- {
-  "person_id": 94735,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115514-9482d998-82da-41bf-a94b-c6500fdfcdf9.png",
-  "first_name": "LUCAS",
-  "last_name": "DE LIMA MAXIMO",
-  "first_name_en": "LUCAS",
-  "last_name_en": "DE LIMA MAXIMO",
   "goal_for": 8
  },
  {
