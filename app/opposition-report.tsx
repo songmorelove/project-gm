@@ -18,6 +18,7 @@ import {clubNames,seasonData,seasonLoadState,competitionById,competitionShort,co
 const competitionKind=(d:ReturnType<typeof competitionById>)=>d?kindOfDataset(d):null;
 /** Short cup name for result rows (league rows need no tag). */
 const cupLabel=(id:number)=>tr(competitionShort(competitionById(id)));
+import {DangerPlayers,GoalsByPeriodRows,HowTheyScore,HowTheyConcede} from './opposition-phone';
 import {ClubCrest} from './club-crest';
 import {TeamLink,SheetPlayerLink,CompetitionLink} from './app-links';
 import {CoachesSideBySide} from './coaches-page';
@@ -27,7 +28,7 @@ import {ScrollRow} from './scroll-row';
 import {CoachLine} from './coaches-page';
 import {TeamPlayers} from './team-players';
 import {PublishedMatchReport} from './published-match-report';
-import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,ScopeSwitch,headCoachOf,countdownLabel,daysUntil,useReportScope} from './opposition-briefing';
+import {Takeaways,TaleOfTheTape,FormChips,GoalsByPeriod,MatchFacts,ScopeSwitch,headCoachOf,standingOf,countdownLabel,daysUntil,useReportScope} from './opposition-briefing';
 import {clubDiscipline} from '../application/discipline';
 import {archivedMatchReports} from '../application/match-report';
 import {leagueOf,competitionKind as kindOfLeague} from '@/application/football-store';
@@ -279,9 +280,9 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     <div className="or-band">{fixture&&countdownLabel(daysUntil(fixture.date))&&<span className="or-countdown">{countdownLabel(daysUntil(fixture.date))}</span>}
      {/* Phones (8 Dec 2026, FotMob's match header as the model): the two clubs with crests, kick-off and date. */}
      {fixture&&<div className="or-vs" aria-hidden="true">
-      <span><ClubCrest name={fixture.home}/><b>{teamTr(fixture.home)}</b></span>
+      <span><ClubCrest name={fixture.home}/><b>{teamTr(fixture.home)}</b><small>{rankLine(fixture.home)}</small></span>
       <em><b>{/^\d{2}:\d{2}$/.test(fixture.kickoffAsDisplayed)?fixture.kickoffAsDisplayed:tr('vs')}</b><small>{dateLabel(fixture.date,{weekday:'short',day:'numeric',month:'short'})}</small></em>
-      <span><ClubCrest name={fixture.away}/><b>{teamTr(fixture.away)}</b></span></div>}
+      <span><ClubCrest name={fixture.away}/><b>{teamTr(fixture.away)}</b><small>{rankLine(fixture.away)}</small></span></div>}
      <div className="or-fixture-meta">{fixture?<><strong>{tr('Plays us')} · {[competitionName,`${dateLabel(fixture.date,{weekday:'short',day:'numeric',month:'short'})} ${/^\d{2}:\d{2}$/.test(fixture.kickoffAsDisplayed)?fixture.kickoffAsDisplayed:tr('Kick-off to be confirmed')}`].filter(Boolean).join(' · ')}</strong><span>{fixture.home===mainClub?tr('We are at home'):tr('We are away')} · {venueTr(fixture.venue)??tr('Venue to be confirmed')}</span></>:<span>{tr('No match against us scheduled · their recent matches and players.')}</span>}</div>
      {formModel.recentResults.length>0&&<div className="or-strip-form"><small>{tr('Form')} · {formScope}</small><FormChips matches={formModel.recentResults} club={opponent}/></div>}
     </div>
@@ -293,6 +294,10 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
     {(panel==='briefing'||panel==='goals'||panel==='subs')&&<ScopeSwitch/>}
     {panel==='briefing'?<><div className="or-brief">
      <Takeaways club={opponent} season={season} players={players}/>
+     {/* Phones (9 Dec 2026, the approved design): players, mirrored period rows and the clip-based how-they-score. */}
+     <DangerPlayers players={players}/>
+     <GoalsByPeriodRows club={opponent} season={season}/>
+     <HowTheyScore club={opponent}/>
      <GoalsByPeriod club={opponent} season={season}/>
      <article className="or-card or-form-card"><header><h2>{tr('Recent form')}</h2><dl className="or-stats"><div><dt>{tr('W-D-L')}</dt><dd>{formModel.form.played?`${formModel.form.won}-${formModel.form.drawn}-${formModel.form.lost}`:'—'}</dd></div><div><dt>{tr('Goals')}</dt><dd>{formModel.form.played?`${formModel.form.scored}–${formModel.form.conceded}`:'—'}</dd></div></dl></header>
       {formModel.recentResults.length?<ol className="or-form-list">{formModel.recentResults.map(match=>{const score=teamScore(match,opponent)!;const other=match.home===opponent?match.away:match.home;return <li key={match.fixtureKey??[match.date,match.home,match.away].join('|')}><button type="button" onClick={()=>openMatch(match)} aria-label={`${tr('Match report')}: ${teamTr(match.home)} ${tr('vs')} ${teamTr(match.away)}, ${match.date}`}><span className="or-result" data-result={score.result}>{tr(score.result)}</span><span className="or-form-date">{dateLabel(match.date,{day:'numeric',month:'short'})}</span><span className="or-form-ha">{match.home===opponent?tr('Home'):tr('Away')}</span><span className="or-form-opp">{teamTr(other)}{match.tournament&&competitionKind(competitionById(match.tournament))==='cup'&&<small className="or-comp-tag">{cupLabel(match.tournament)}</small>}</span><strong>{score.scored}–{score.conceded}</strong></button></li>;})}</ol>:<p className="or-tape-note">{tr('No completed matches available for this opponent.')}</p>}
@@ -300,6 +305,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
      </article>
      <article className="or-card or-side-card"><header><h2>{tr('Side by side')}</h2><span>{tr('League this season')}</span></header>
       <TaleOfTheTape mainClub={mainClub} opponent={opponent}/>
+      <HowTheyConcede club={opponent}/>
       <CoachesSideBySide opponent={opponent} mainClub={mainClub} fallback={(()=>{const c=headCoachOf(opponent);return c?<p className="or-coach">{tr('Head coach')}: <b>{c.name}</b></p>:null})()}/>
       {subsLine&&<button type="button" className="or-subs-line" onClick={()=>change({panel:'subs'})}>{subsLine} <ArrowRight size={12}/></button>}
       <CardWatch club={opponent} season={season} tournament={fixture?.tournament??null}/>
@@ -315,3 +321,6 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
   </>}
  </section>;
 }
+
+/** "Rank 15 · 15 pts" under a club in the phone match header (league table; empty when the club has no table). */
+function rankLine(club:string){const s=standingOf(club);return s&&s.rank!=null?tr('Rank {n}',{n:s.rank})+(s.points!=null?` · ${tr('{n} pts',{n:s.points})}`:''):''}
