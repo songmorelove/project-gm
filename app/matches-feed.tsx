@@ -74,7 +74,7 @@ export function MatchesRoute(){
  </section>;
 }
 
-function MatchRow({game:g,club,today,href,teamName}:{game:CatalogFixture;club:string|null;today:string;href:(p:string)=>string;teamName:(n:string)=>string}){
+export function MatchRow({game:g,club,today,href,teamName}:{game:CatalogFixture;club:string|null;today:string;href:(p:string)=>string;teamName:(n:string)=>string}){
  const done=isFixtureResult(g),upcoming=isFixtureUpcoming(g,today);
  const clips=done?goalClipCount(g):0;
  const mine=g.home===club||g.away===club;

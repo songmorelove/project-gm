@@ -44,10 +44,44 @@
  .mx-score{min-width:46px;font-size:14px}
 }
 
-/* Home: the link to the Matches page under the title. */
-.hm-scores{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px;min-height:56px;border-radius:14px;background:#0f2239;color:#fff;text-decoration:none}
-.hm-scores span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.gm-product-shell a.hm-scores,.gm-product-shell a.hm-scores strong{color:#fff}
-.hm-scores strong{font-size:14.5px}
-.gm-product-shell a.hm-scores small{font-size:12px;color:#c9d4e2}
-.hm-scores:focus-visible{outline:3px solid #d5a549;outline-offset:2px}
+/* Home: the day's matches in every league (TodayMatches in app/home-portal.tsx), with the same rows. */
+.hm-today header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hm-today header>span{font-size:12px;color:var(--gm-muted,#53647a)}
+.hm-today header .hm-more{margin-left:auto}
+.hm-today-list{list-style:none;margin:6px -8px 0;padding:0}
+.hm-today-list li+li{border-top:1px solid #eef2f6}
+.hm-today-list li[data-mine]{background:#fdf3f5}
+.gm-product-shell a.hm-today-all{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin:4px -8px -8px;border-top:1px solid #eef2f6;font-size:13px;font-weight:600;color:var(--gm-accent-text,#9e0f29);text-decoration:none}
+
+/* Phones (8 Dec 2026, owner: "หน้าแรกเรามันยังไม่ค่อยดี"): the match first, then the day's matches in every league, the
+   latest result and goal clips, then the notes; matchday mode last. The ownership line is already in the top bar. */
+@media (max-width:760px){
+ :root:root .hm-owner{display:none}
+ :root:root .hm-main{display:flex;flex-direction:column;gap:12px}
+ :root:root .hm-main>*{margin:0}
+ :root:root .hm-main>.hm-next{order:1}
+ :root:root .hm-main>.hm-today{order:2}
+ :root:root .hm-main>.hm-pair{order:3}
+ :root:root .hm-main>.hm-notes{order:4}
+ :root:root .hm-main>.hm-matchday{order:5}
+}
+
+/* Opposition report (8 Dec 2026, owner: "หน้าคู่แข่งด้วย"): on phones a FotMob-style match header — both clubs with
+   crests, kick-off and date — in place of the line of text, and the section tabs stay at the top while scrolling. */
+.or-vs{display:none}
+@media (max-width:760px){
+ :root:root .or-band .or-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:4px 0 2px}
+ :root:root .or-vs>span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center}
+ :root:root .or-vs>span .md-crest{width:40px!important;height:40px!important}
+ :root:root .or-vs>span b{font-size:13px;line-height:1.25;color:#fff;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ :root:root .or-vs>em{display:flex;flex-direction:column;align-items:center;font-style:normal}
+ :root:root .or-vs>em b{font-size:24px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+ :root:root .or-vs>em small{font-size:12px;color:#c9d4e2}
+ :root:root .or-band .or-fixture-meta strong{display:none}
+ :root:root .or-subbar{display:flex!important;flex-direction:row!important;align-items:center;gap:6px}
+ :root:root .or-subbar .or-tabs{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+ :root:root .or-subbar .or-brief-link{flex:none;width:44px;height:44px;padding:0!important;justify-content:center;margin:0!important}
+ :root:root .or-subbar .or-brief-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ :root:root .or-scope{display:inline-flex!important;width:auto!important;margin:0 0 8px!important}
+ :root:root .or-subbar{position:sticky;top:var(--gm-sticky-top,64px);z-index:6;background:var(--gm-bg,#f3f6f9);margin-left:-12px;margin-right:-12px;padding:4px 12px 6px;box-shadow:0 6px 8px -8px rgba(15,34,57,.25)}
+}
