@@ -30,7 +30,12 @@ asking), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources)
    (sign-in `/admin-access`, with "remember this device for 90 days").
 3. **Data updates** — official data is refreshed by GitHub Actions (`.github/workflows/update-*.yml`: Thai League
    10:07 and 23:37 Bangkok, Asia, Thailand national teams, บอล 7 สี). They only download official data and commit
-   files. **Agents never write to a database.** Usage records live in Upstash (written by the site itself).
+   files. **Agents never add, change or delete database records directly** — not through the Upstash or Supabase
+   console, an API, a script or any command. Upstash holds real users' data (Google sign-in members, saved teams,
+   feedback messages, usage records) and has no history to undo a mistake; its free plan also caps commands per month.
+   Reading is fine (e.g. Back office › Usage), and so is changing files in `data/` through git, and changing the site's
+   code (dev first) so the site itself writes differently. If a database record really must change, explain what and
+   why and let the owner do it or tell you to.
 4. **No invented football facts.** Every fact comes from an official source. Unknown stays unknown ("—" / empty),
    never 0, never a guess. A player's name is used only when it matches the official line-up.
 5. **Don't destroy history.** Nothing in `docs/` or `data/` is deleted; old material moves to `docs/archive/`.
