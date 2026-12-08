@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37774,
+  "date": "2026-12-05",
+  "home": "UTTARADIT FC",
+  "away": "Phrae United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ อุตรดิตถ์ เอฟซี พบ แพร่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 05-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=PD6P8uPULmk",
+    "youtubeId": "PD6P8uPULmk",
+    "viewedAt": "2026-12-08T13:08+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g18",
+      "minute": "18",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": 49,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Inswinging corner to the near post, header",
+      "patternTh": "เตะมุมปั่นเข้าเสาแรก โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 121,
+        "goal": 127,
+        "replay": 141
+      },
+      "how": "#49 Chaiyasit whips a left-footed corner to the near post, with a Phrae player screening goalkeeper #99 Itthipon, and #9 Kaina Nunes gets ahead of #6 Worrapat to head it in.",
+      "howTh": "#49 ชัยสิทธิ์ เปิดเตะมุมปั่นด้วยเท้าซ้ายมาที่เสาแรก มีผู้เล่นแพร่ไปกดดัน #99 อิทธิพล ผู้รักษาประตู #9 ไคนา นูเนส โฉบหน้า #6 วรพัฒน์ โหม่งเข้าไป"
+    },
+    {
+      "id": "g64",
+      "minute": "64",
+      "team": "home",
+      "scorer": 91,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Cross controlled, shot blocked, ricochet in off the scorer",
+      "patternTh": "รับลูกครอส ยิงติดบล็อก บอลกระดอนโดนผู้ยิงเข้าประตู",
+      "bodyPart": "other",
+      "clip": {
+        "from": 217,
+        "goal": 228,
+        "replay": 235
+      },
+      "how": "#26 Surachett crosses, #91 Luan Santos controls it but cannot find a shooting angle; #95 Victor Capinan's block rebounds off Luan's thigh and into the net for 1-1.",
+      "howTh": "#26 สุรเชษฐ์ ครอสเข้ามา #91 ลวน ซานโตส พักบอลได้แต่หาช่องยิงไม่ได้ #95 วิกตอร์ กาปินัน ตามมาบล็อก บอลกระดอนโดนต้นขาของลวนเข้าประตูไป เป็น 1-1"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37480,
+  "date": "2026-12-05",
+  "home": "True Bangkok United",
+  "away": "PATTANI FC",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ ทรู แบงค็อก ยูไนเต็ด พบ ปัตตานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 05-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=5bslGe57I5g",
+    "youtubeId": "5bslGe57I5g",
+    "viewedAt": "2026-12-08T13:04+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "home",
+      "scorer": 97,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": null,
+      "pattern": "Penalty after a push in the box",
+      "patternTh": "จุดโทษจากการถูกผลักในกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 93,
+        "goal": 120,
+        "replay": 133
+      },
+      "how": "#97 Felipe Santos is pushed over by #24 Chaiyawat and the referee gives a penalty; Santos rolls it in softly as #99 Muhammat dives to his right.",
+      "howTh": "#97 เฟลิเป้ ซานโตส ถูก #24 ชัยวัฒน์ ผลักล้ม ผู้ตัดสินชี้จุดโทษ ซานโตสยิงนิ่มๆ เข้าไป ขณะที่ #99 มูฮัมหมัด พุ่งไปทางขวาของตัวเอง"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-0",
+      "assist": 39,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball won, short pass, close-range shot",
+      "patternTh": "แย่งบอลได้ จ่ายสั้น ยิงระยะใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 185,
+        "goal": 198,
+        "replay": 205
+      },
+      "how": "#39 Pokklaw plays it to #97 Santos, gets it back after a one-two, and lays it short for #19 Willian Popp to score from close in.",
+      "howTh": "#39 ปกเกล้า ส่งให้ #97 ซานโตส ทำชิ่งกลับมา แล้วปกเกล้าจ่ายสั้นให้ #19 วิลเลียน ป็อปป์ ยิงจ่อเข้าไป"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "home",
+      "scorer": 21,
+      "score": "3-0",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "outside",
+      "pattern": "Ball laid back, curling shot from outside the box",
+      "patternTh": "จ่ายตัดกลับ ยิงโค้งนอกกรอบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 210,
+        "goal": 213,
+        "replay": 219
+      },
+      "how": "#19 Willian Popp plays it back and #21 Anthony Caceres curls a shot from outside the box past #99 Muhammat for 3-0, his first goal for the club.",
+      "howTh": "#19 วิลเลียน ป็อปป์ จ่ายตัดกลับมา #21 แอนโทนี คาเซเรส ยิงโค้งนอกกรอบเขตโทษผ่าน #99 มูฮัมหมัด เป็น 3-0 ประตูแรกของเขา"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 19,
+      "score": "4-0",
+      "assist": 4,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Goalkeeper's distribution cut out, pass, close-range finish",
+      "patternTh": "ตัดบอลที่ผู้รักษาประตูออกมา จ่ายให้ ยิงจ่อ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 270,
+        "goal": 278,
+        "replay": 292
+      },
+      "how": "Goalkeeper #99 Muhammat plays it out to no one, #4 Weerathep cuts it out and passes softly to #19 Willian Popp, who picks his spot from close range for 4-0.",
+      "howTh": "#99 มูฮัมหมัด ผู้รักษาประตูออกบอลมาไม่มีคนรับ #4 วีระเทพ ตัดได้แล้วจ่ายนิ่มๆ ให้ #19 วิลเลียน ป็อปป์ เลือกมุมยิงจ่อเข้าไป เป็น 4-0"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37477,
+  "date": "2026-12-06",
+  "home": "Ratchaburi FC",
+  "away": "Uthai Thani FC",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ ราชบุรี เอฟซี พบ อุทัยธานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 6-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=V8TbZbNKp24",
+    "youtubeId": "V8TbZbNKp24",
+    "viewedAt": "2026-12-08T13:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "away",
+      "scorer": 10,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Penalty: no assist. The commentary describes a penalty; the official report lists it as an ordinary goal.",
+      "assistNoteTh": "จุดโทษ ไม่มีผู้จ่าย ผู้บรรยายเล่าว่าเป็นจุดโทษ แต่รายงานทางการบันทึกเป็นประตูปกติ",
+      "assistStatus": "none",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": null,
+      "pattern": "Penalty after a VAR check",
+      "patternTh": "จุดโทษหลังการตรวจสอบ VAR",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 64,
+        "goal": 115,
+        "replay": 123
+      },
+      "how": "#10 Benjamin Davis races onto a ball and goes down in the box under a challenge from #16 Roque Mesa; after a VAR check the referee points to the spot, and Davis, who won the penalty himself, drives it in with his right foot. The official report records it as an ordinary goal, so it is not counted as a penalty here.",
+      "howTh": "#10 เบนจามิน เดวิส เร่งความเร็วถึงบอลก่อนแล้วล้มในกรอบจากการเข้าปะทะของ #16 โรเก เมซา หลังตรวจสอบ VAR ผู้ตัดสินชี้จุดโทษ เดวิสที่เรียกจุดโทษเองยิงด้วยเท้าขวาเข้าไป รายงานทางการบันทึกเป็นประตูปกติ จึงไม่นับเป็นจุดโทษในหน้านี้"
+    },
+    {
+      "id": "g45+5",
+      "minute": "45+5",
+      "team": "home",
+      "scorer": 22,
+      "score": "1-1",
+      "assist": 31,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross to the back post, unmarked header",
+      "patternTh": "เปิดไปเสาสอง โหม่งแบบไม่มีคนประกบ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 131,
+        "goal": 136,
+        "replay": 141
+      },
+      "how": "#92 Njiva finds #31 Van Wermeskerken, whose cross reaches #22 Phongsakon unmarked at the back post, and he heads the 1-1 equaliser.",
+      "howTh": "#92 เอ็นจิวา ให้ #31 ฟาน เวอร์เมสเคอร์เคน เปิดไปเสาสอง #22 พงศกร ยืนว่างโหม่งตีเสมอ 1-1"
+    },
+    {
+      "id": "g73",
+      "minute": "73",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The scorer won the ball or ran with it himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Wins it back, dribbles into the box, shot",
+      "patternTh": "เก็บบอลได้ เลี้ยงเข้ากรอบ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 183,
+        "goal": 194,
+        "replay": 200
+      },
+      "how": "#10 Benjamin Davis gets the ball back, takes it past #28 Thossawat and #3 Tarek Aggoun into the box and finishes low for 2-1 — individual skill.",
+      "howTh": "#10 เบนจามิน เดวิส เก็บบอลคืนมาได้ เลี้ยงผ่าน #28 ทศวรรษ และ #3 ทาเร็ก อักกูน เข้ากรอบเขตโทษแล้วยิงเรียดเข้าไป เป็น 2-1 ด้วยความสามารถเฉพาะตัว"
+    },
+    {
+      "id": "g79",
+      "minute": "79",
+      "team": "home",
+      "scorer": 32,
+      "score": "2-2",
+      "assist": 88,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross on a substitute's first touch, lunging finish",
+      "patternTh": "ตัวสำรองเปิดบอลแรก พุ่งเสียบเข้าไป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 216,
+        "goal": 221,
+        "replay": 227
+      },
+      "how": "Substitute #88 Chotipat, with his first touch of the game, whips the ball across and #32 Robert Zulj lunges in to make it 2-2.",
+      "howTh": "#88 โชติภัทร ที่เพิ่งลงมาสัมผัสบอลแรกแล้วปาดเข้ามา #32 โรเบิร์ต ซูลย์ พุ่งเสียบเข้าไป ตีเสมอ 2-2"
+    }
+  ]
+}

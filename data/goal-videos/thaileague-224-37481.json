@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37481,
+  "date": "2026-12-05",
+  "home": "SISAKET UNITED",
+  "away": "LAMPHUN WARRIORS",
+  "score": "3-1",
+  "video": {
+    "title": "ไฮไลต์ ศรีสะเกษ พบ ลำพูน วอริเออร์ | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 05-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=gDg3Bvwkk8Y",
+    "youtubeId": "gDg3Bvwkk8Y",
+    "viewedAt": "2026-12-08T13:04+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g12",
+      "minute": "12",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": null,
+      "pattern": "Corner to the back post, header",
+      "patternTh": "เตะมุมไปเสาสอง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 55,
+        "goal": 66,
+        "replay": 87
+      },
+      "how": "From a second corner in a row the ball is delivered to the back post and #9 Jefesson heads it in — his sixth of the season — while Lamphun are briefly down to ten with #33 Okungbowa off for treatment.",
+      "howTh": "เตะมุมครั้งที่สองติดกัน บอลเปิดไปเสาสอง #9 เจฟินโย่ โหม่งเข้าไป เป็นประตูที่ 6 ของฤดูกาล จังหวะที่ลำพูนเหลือ 10 คนเพราะ #33 โอคุงโบวา ออกไปรับการปฐมพยาบาล"
+    },
+    {
+      "id": "g39",
+      "minute": "39",
+      "team": "home",
+      "scorer": 19,
+      "score": "2-0",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Ball into the middle, left-footed shot in off the bar",
+      "patternTh": "เปิดเข้ากลาง ยิงเท้าซ้ายกระแทกคานเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 110,
+        "goal": 114,
+        "replay": 120
+      },
+      "how": "#2 Darbellay has time and space to pick his man and plays it into the middle for #19 Kittipong, whose left-footed shot goes in off the bar for 2-0.",
+      "howTh": "#2 ดาร์เบอเล่ย์ มีพื้นที่และเวลามองหาเพื่อน แล้วเปิดเข้ากลางให้ #19 กิตติพงษ์ ยิงเท้าซ้ายกระแทกคานเข้าไป เป็น 2-0"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "home",
+      "scorer": 7,
+      "score": "3-0",
+      "assist": 2,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Attack down the right, pass across, shot",
+      "patternTh": "บุกทางขวา จ่ายเข้ามา ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 185,
+        "goal": 190,
+        "replay": 209
+      },
+      "how": "Sisaket go down the right again and #2 Darbellay sets up #7 Alex Mermoz, whose bouncing shot beats goalkeeper #20 Nont for 3-0 — Darbellay's second assist of the game.",
+      "howTh": "ศรีสะเกษบุกทางขวาอีกครั้ง #2 ดาร์เบอเล่ย์ จ่ายให้ #7 อเล็กซ์ เมอร์โมซ ยิงบอลกระดอนพื้นผ่าน #20 นนท์ ผู้รักษาประตูเข้าไป เป็น 3-0 แอสซิสต์ที่สองในเกมของดาร์เบอเล่ย์"
+    },
+    {
+      "id": "g89",
+      "minute": "89",
+      "team": "away",
+      "scorer": 9,
+      "score": "3-1",
+      "assist": null,
+      "assistNote": "The commentary does not say who made the pass before the goal, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้บอกว่าใครจ่ายบอลก่อนประตู จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Long-range left-footed shot",
+      "patternTh": "ยิงไกลเท้าซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 227,
+        "goal": 235,
+        "replay": 243
+      },
+      "how": "#9 Anderson Chaves tries from distance and drills it in with his left foot to pull one back at 1-3.",
+      "howTh": "#9 แอนเดอร์สัน ชาเวส ยิงไกลด้วยเท้าซ้ายเต็มข้อเข้าไป ไล่มาเป็น 1-3"
+    }
+  ]
+}

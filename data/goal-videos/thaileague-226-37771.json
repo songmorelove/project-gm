@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37771,
+  "date": "2026-12-06",
+  "home": "Muangthong United",
+  "away": "Khon Kaen United",
+  "score": "3-0",
+  "video": {
+    "title": "ไฮไลต์ เมืองทอง ยูไนเต็ด พบ ขอนแก่น ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 6-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=UTby2eco9dg",
+    "youtubeId": "UTby2eco9dg",
+    "viewedAt": "2026-12-08T13:09+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g38",
+      "minute": "38",
+      "team": "home",
+      "scorer": 23,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not say who made the pass before the goal, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้บอกว่าใครจ่ายบอลก่อนประตู จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cut-back",
+      "shotZone": null,
+      "pattern": "Left-flank combination to the byline, ball back, tight-angle shot",
+      "patternTh": "ประสานทางซ้ายถึงเส้นหลัง จ่ายกลับ ยิงมุมแคบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 109,
+        "goal": 125,
+        "replay": 137
+      },
+      "how": "#27 Kempter and #45 Mamba combine down the left to the byline, the ball comes back to #23 Siradanai coming into the box, and he shoots first time from a narrow angle past #36 Thanachai.",
+      "howTh": "#27 เคมป์เทอร์ กับ #45 มัมบา ประสานกันทางริมเส้นซ้ายจนถึงเส้นหลัง บอลกลับมาที่ #23 สิรดนัย ที่เข้ามาในเขตโทษ จับได้ปุ๊บซัดมุมแคบผ่าน #36 ธณชัย เข้าไป"
+    },
+    {
+      "id": "g53",
+      "minute": "53",
+      "team": "home",
+      "scorer": 11,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The commentary does not say who made the pass before the goal, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้บอกว่าใครจ่ายบอลก่อนประตู จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Low shot from about 25 yards in off the post",
+      "patternTh": "ยิงเรียดราว 25 หลา ชนเสาเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 194,
+        "goal": 197,
+        "replay": 209
+      },
+      "how": "After a ball through the middle is poked away, #11 Jaroensak sets himself and rolls a low, placed shot from about 25 yards in off the post for 2-0 — the captain's fourth of the season.",
+      "howTh": "หลังบอลทะลุช่องมาโดนจิ้มออก #11 เจริญศักดิ์ ตั้งป้อมยิงเรียดเน้นทิศทางจากราว 25 หลา ชนเสาเข้าไป เป็น 2-0 ประตูที่ 4 ของกัปตันทีมในฤดูกาลนี้"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "home",
+      "scorer": 7,
+      "score": "3-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": null,
+      "pattern": "Penalty after a foul on the dribbler",
+      "patternTh": "จุดโทษจากการทำฟาวล์คนเลี้ยง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 252,
+        "goal": 272,
+        "replay": 280
+      },
+      "how": "#11 Jaroensak shifts past #22 Jiradet, who catches his foot instead of the ball; substitute #7 Pakorn sends the penalty to his left for 3-0.",
+      "howTh": "#11 เจริญศักดิ์ หลบ #22 จิระเดช ที่แหย่ไม่โดนบอลแต่ไปโดนเท้า #7 ปกรณ์ ที่เปลี่ยนตัวลงมายิงจุดโทษไปทางซ้ายมือของตัวเอง เป็น 3-0"
+    }
+  ]
+}

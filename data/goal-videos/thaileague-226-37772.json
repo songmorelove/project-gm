@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37772,
+  "date": "2026-12-06",
+  "home": "PT SATUN FC",
+  "away": "PATTAYA UNITED",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ พีที สตูล เอฟซี พบ พัทยา ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 6-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=QZVdEkSohhI",
+    "youtubeId": "QZVdEkSohhI",
+    "viewedAt": "2026-12-08T13:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g24",
+      "minute": "24",
+      "team": "home",
+      "scorer": 44,
+      "score": "1-0",
+      "assist": 11,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "One-two on the edge of the box, shot",
+      "patternTh": "ทำบอลสองจังหวะหน้ากรอบ ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 78,
+        "goal": 90,
+        "replay": 99
+      },
+      "how": "#9 Caio lifts it to #11 Cortes, and #44 Chaiwat plays a one-two with Cortes and shoots in for 1-0; Pattaya stop for offside but there is no flag — Chaiwat was level as the ball was played.",
+      "howTh": "#9 ไคโอ ยกให้ #11 กอร์เตส แล้ว #44 ไชยวัฒน์ ทำชิ่งกับกอร์เตสแล้วซัดเข้าไป เป็น 1-0 ผู้เล่นพัทยาชะงักคิดว่าล้ำหน้าแต่ไม่มีธง ไชยวัฒน์อยู่ต่ำกว่าลูกบอลตอนจ่าย"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-0",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball into the box, touch and shot through a block",
+      "patternTh": "จ่ายเข้ากรอบ แตะหนึ่งทีแล้วยิงผ่านการบล็อก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 155,
+        "goal": 183,
+        "replay": 194
+      },
+      "how": "After an attack down the left, substitute #77 Akrom keeps the ball on a wet pitch and switches it into the box for #9 Caio, who takes a touch and scoops his shot past the block into the net for 2-0.",
+      "howTh": "หลังการบุกทางซ้าย #77 อัครอม ที่เปลี่ยนตัวลงมาครองบอลบนสนามที่ติดน้ำแล้วเปลี่ยนเข้ากรอบให้ #9 ไคโอ แตะหนึ่งทีแล้วยิงงัดผ่านการบล็อกเข้าไป เป็น 2-0"
+    },
+    {
+      "id": "g75",
+      "minute": "75",
+      "team": "away",
+      "scorer": 70,
+      "score": "2-1",
+      "assist": 23,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross from the left to the back post",
+      "patternTh": "เปิดจากซ้ายไปเสาสอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 215,
+        "goal": 219,
+        "replay": 228
+      },
+      "how": "#23 Somkid gets up the left touchline and puts the ball to the back post, #44 Chaiwat loses his footing, and #70 Tiago finishes past two markers to make it 1-2.",
+      "howTh": "#23 สมคิด ขึ้นมาทางริมเส้นซ้ายแล้ววางบอลไปเสาสอง #44 ไชยวัฒน์ เสียหลักล้ม #70 ติอาโก จบสกอร์ทั้งที่มีคนประกบสองคน ไล่เป็น 1-2"
+    }
+  ]
+}
