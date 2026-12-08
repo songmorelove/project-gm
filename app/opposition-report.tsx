@@ -277,6 +277,11 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
       <OpponentPicker value={opponent} options={model.opponentOptions} mainClub={mainClub} upcoming={nextOpponents} onChoose={name=>change({selectedOpponent:name})} label={tr('Other team…')}/></div></div>
     <TeamTabs club={opponent} active="opposition" bare/>
     <div className="or-band">{fixture&&countdownLabel(daysUntil(fixture.date))&&<span className="or-countdown">{countdownLabel(daysUntil(fixture.date))}</span>}
+     {/* Phones (8 Dec 2026, FotMob's match header as the model): the two clubs with crests, kick-off and date. */}
+     {fixture&&<div className="or-vs" aria-hidden="true">
+      <span><ClubCrest name={fixture.home}/><b>{teamTr(fixture.home)}</b></span>
+      <em><b>{/^\d{2}:\d{2}$/.test(fixture.kickoffAsDisplayed)?fixture.kickoffAsDisplayed:tr('vs')}</b><small>{dateLabel(fixture.date,{weekday:'short',day:'numeric',month:'short'})}</small></em>
+      <span><ClubCrest name={fixture.away}/><b>{teamTr(fixture.away)}</b></span></div>}
      <div className="or-fixture-meta">{fixture?<><strong>{tr('Plays us')} · {[competitionName,`${dateLabel(fixture.date,{weekday:'short',day:'numeric',month:'short'})} ${/^\d{2}:\d{2}$/.test(fixture.kickoffAsDisplayed)?fixture.kickoffAsDisplayed:tr('Kick-off to be confirmed')}`].filter(Boolean).join(' · ')}</strong><span>{fixture.home===mainClub?tr('We are at home'):tr('We are away')} · {venueTr(fixture.venue)??tr('Venue to be confirmed')}</span></>:<span>{tr('No match against us scheduled · their recent matches and players.')}</span>}</div>
      {formModel.recentResults.length>0&&<div className="or-strip-form"><small>{tr('Form')} · {formScope}</small><FormChips matches={formModel.recentResults} club={opponent}/></div>}
     </div>

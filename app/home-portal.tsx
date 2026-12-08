@@ -26,6 +26,7 @@ import {seasonGames} from './use-fixture-catalog';
 import {TeamLink,MatchLink,CompetitionLink,SheetPlayerLink,fixtureKeyOf} from './app-links';
 import {CoachLine} from './coaches-page';
 import {AsiaHomeCard} from './asia-home';
+import {MatchRow,openingDay} from './matches-feed';
 
 type LineupReport={tournament:number;date:string;home:string;away:string;homeScore:number;awayScore:number;
  lineups:{home:{number:number;name:string}[];away:{number:number;name:string}[]};events:{minute:number|string;side:'home'|'away';type:string;player:number}[];eventsAvailable:boolean};
@@ -144,6 +145,7 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
      <strong>{t('No match left in the official fixtures for this season.')}</strong>
      {ours.row&&<span>{t('Final position')}: {t('Rank {n}',{n:ours.row[0]??'—'})} · {ours.row[9]} {t('Pts')} · {ours.row[3]}-{ours.row[4]}-{ours.row[5]} {t('W-D-L')}</span>}</div>}
 
+    <TodayMatches club={club} today={today} href={href}/>
     {(next||notes.length>0)&&<section className="hm-card hm-notes" aria-label={t('Before the next match')}>
      <header><h2>{t('Before the next match')}</h2></header>
      {notes.length?<ul>{notes.map(n=>{const Icon=n.icon;return <li key={n.key} data-level={n.level}><a href={href(n.href)}>
@@ -187,5 +189,25 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
     <AsiaHomeCard club={club}/>
    </aside>
   </div>
+ </section>;
+}
+
+/**
+ * Every league's matches of the day on Home (8 Dec 2026, owner: the first page loses people on phones; FotMob as the
+ * model — matches first). Today, or the next day with matches; the club's competition first; up to six rows, the rest
+ * on the Matches page. Each row opens the match report.
+ */
+function TodayMatches({club,today,href}:{club:string;today:string;href:(p:string)=>string}){
+ const {t,teamName}=useI18n();
+ const games=seasonGames().filter(g=>g.date);
+ const day=openingDay([...new Set(games.map(g=>g.date!))].sort(),today);
+ if(!day)return null;
+ const own=leagueOf(club)?.tournament;
+ const list=games.filter(g=>g.date===day).sort((a,b)=>Number(b.home===club||b.away===club)-Number(a.home===club||a.away===club)||Number(b.tournament===own)-Number(a.tournament===own)||(a.tournament??0)-(b.tournament??0)||a.kickoffAsDisplayed.localeCompare(b.kickoffAsDisplayed));
+ const title=day===today?t('Matches today'):t('Next matches · {date}',{date:new Intl.DateTimeFormat(displayLocale(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'))});
+ return <section className="hm-card hm-today" aria-label={title}>
+  <header><h2>{title}</h2><span>{t('Every league')} · {t('{n} matches',{n:list.length})}</span><a className="hm-more" href={href(`/matches?day=${day}`)}>{t('See all')}<ChevronRight size={14} aria-hidden/></a></header>
+  <ul className="hm-today-list">{list.slice(0,6).map(g=><MatchRow key={g.fixtureKey} game={g} club={club} today={today} href={href} teamName={teamName}/>)}</ul>
+  {list.length>6&&<a className="hm-today-all" href={href(`/matches?day=${day}`)}>{t('{n} more matches',{n:list.length-6})}<ChevronRight size={14} aria-hidden/></a>}
  </section>;
 }

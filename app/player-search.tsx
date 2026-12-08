@@ -158,6 +158,9 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
      {(chips.length>0||f.query)&&<button type="button" className="psx-clear" onClick={()=>{setF(defaultFilters);setPage(0)}}>{t('Clear filters')}</button>}
     </div>
     <CompareBar rows={all} onCompare={openCompare}/>
+    {/* Phones (8 Dec 2026, FotMob-style rows): the column headings are hidden, so the sort is a picker here. */}
+    <label className="psx-phone-sort"><span>{t('Sort by')}</span><select value={sort} onChange={e=>{setSort(e.target.value as SearchSort);setPage(0)}}>
+     {COLS.filter(c=>c.id).map(c=><option key={c.id!} value={c.id!}>{t(c.label)}</option>)}</select></label>
     <div className="psx-table" ref={box}><table>
      <colgroup>{COLS.map(c=><col key={c.label} className={'psx-c-'+(c.id??c.label.toLowerCase())}/>)}</colgroup>
      <thead><tr>{COLS.map(c=><th key={c.label} className={c.className} aria-sort={c.id&&c.id===sort?(c.id==='age'||c.id==='name'||c.id==='club'?'ascending':'descending'):undefined}>
@@ -166,9 +169,9 @@ export function PlayerSearch({club,season}:{club:string;season:string}){
       <td className="l"><span className="psx-namecell"><PickBox row={r}/><button type="button" className="psx-name" onClick={e=>{if(phone()){e.stopPropagation();openProfile(r);return}setSelected(r.key)}} onKeyDown={e=>{if(e.key==='Enter'&&pick?.key===r.key){e.preventDefault();openProfile(r)}}}><Photo row={r} size="s"/><b>{personName(p.name,p.nameTh)}</b></button></span></td>
       <td className="l"><span className="psx-team"><ClubCrest name={r.club}/><span className="psx-team-n"><TeamLink name={r.club}>{teamName(r.club)}</TeamLink></span></span></td>
       <td className="l psx-muted" title={leagueLine(r)}>{r.league}{r.group?' · '+(REGION_SHORT[r.group]?.[locale==='th'?1:0]??t(titleCase(r.group))):''}</td>
-      <td><span className="tp-position" data-position={p.position}>{p.position}</span></td>
-      <td>{r.age??'—'}</td><td>{r.height??'—'}</td><td>{r.weight??'—'}</td><td>{r.apps??'—'}</td><td>{r.minutes??'—'}</td>
-      <td className={r.goals?'':'z'}>{r.goals??'—'}</td>
+      <td data-l={t('Pos')}><span className="tp-position" data-position={p.position}>{p.position}</span></td>
+      <td data-l={t('Age')}>{r.age??'—'}</td><td>{r.height??'—'}</td><td>{r.weight??'—'}</td><td data-l={t('Apps')}>{r.apps??'—'}</td><td data-l={t('Min')}>{r.minutes??'—'}</td>
+      <td data-l={t('Goals')} className={r.goals?'':'z'}>{r.goals??'—'}</td>
       <td>{r.goalsPer90===null?<span className="z">—</span>:<span className="psx-g90" style={{'--w':`${Math.round(r.goalsPer90/maxG90*100)}%`} as CSSProperties}>{r.goalsPer90.toFixed(2)}</span>}</td>
       <td className={r.yellows?'':'z'}>{r.yellows??'—'}{r.reds?<i className="psx-red" title={t('Red cards')}>{r.reds}</i>:null}</td>
      </tr>})}

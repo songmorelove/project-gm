@@ -1,0 +1,88 @@
+/* Matches page (8 Dec 2026, FotMob as the model): app/matches-feed.tsx. Compact rows, one tap per match. */
+.mx{max-width:760px;margin:0 auto;padding:16px 16px 32px;color:var(--gm-text,#0f2239)}
+.mx-head h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.mx-head p{margin:4px 0 12px;font-size:12.5px;color:var(--gm-muted,#53647a)}
+.mx-state{padding:28px 0;text-align:center;color:var(--gm-muted,#53647a);font-size:14px}
+.mx-days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 6px;scroll-snap-type:x proximity}
+.mx-days::-webkit-scrollbar{display:none}
+.mx-days button{flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:86px;min-height:52px;padding:6px 12px;border:1px solid var(--gm-border,#dde4ec);border-radius:12px;background:#fff;color:inherit;cursor:pointer;font:inherit}
+.mx-days button b{font-size:13px;font-weight:700;white-space:nowrap}
+.mx-days button small{font-size:11px;color:var(--gm-muted,#53647a)}
+.mx-days button[data-today] b{color:var(--gm-accent-text,#9e0f29)}
+.mx-days button[aria-pressed=true]{background:#0f2239;border-color:#0f2239;color:#fff}
+.mx-days button[aria-pressed=true] small,.mx-days button[aria-pressed=true][data-today] b{color:#fff}
+.mx-date{margin:14px 2px 8px;font-size:13px;font-weight:600;color:var(--gm-muted,#53647a)}
+.mx-groups{display:flex;flex-direction:column;gap:12px}
+.mx-group{background:#fff;border:1px solid var(--gm-border,#dde4ec);border-radius:14px;overflow:hidden}
+.mx-group h2{display:flex;align-items:baseline;gap:8px;margin:0;padding:11px 14px;font-size:14px;font-weight:800;border-bottom:1px solid var(--gm-border,#e6ebf1);background:#f7f9fb}
+.mx-group h2 small{font-size:12px;font-weight:500;color:var(--gm-muted,#53647a)}
+.mx-group h2 em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:500;color:var(--gm-muted,#53647a)}
+.mx-group ul{list-style:none;margin:0;padding:0}
+.mx-group li+li{border-top:1px solid #eef2f6}
+.mx-group li[data-mine]{background:#fdf3f5}
+.mx-row{display:grid;grid-template-columns:44px minmax(0,1fr) 58px minmax(0,1fr) 30px;align-items:center;gap:6px;min-height:56px;padding:6px 8px 6px 10px;color:inherit;text-decoration:none}
+a.mx-row:hover{background:#f4f7fa}
+.gm-product-shell .mx-team>a{color:inherit;text-decoration:underline;text-decoration-color:#c9d3de;text-underline-offset:3px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;min-height:24px}
+.mx-row:focus-visible{outline:3px solid #d5a549;outline-offset:-3px}
+.mx-time{font-size:12px;font-weight:600;color:var(--gm-muted,#53647a);text-align:center;font-variant-numeric:tabular-nums}
+.mx-time[data-done]{font-size:11px;font-weight:700;letter-spacing:.02em}
+.mx-team{color:var(--gm-text,#0f2239);display:flex;align-items:center;gap:7px;min-width:0;font-size:13.5px;line-height:1.25}
+.mx-team>span:not(.md-crest){overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word}
+.mx-team.mx-home{justify-content:flex-end;text-align:right}
+.mx-team[data-win]{font-weight:700}
+.mx-team .md-crest{flex:none;width:22px;height:22px}
+.mx-score{justify-self:center;display:flex;align-items:center;justify-content:center;gap:3px;min-width:52px;height:30px;padding:0 6px;border-radius:8px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gm-muted,#53647a)}
+.mx-score[data-done]{background:#0f2239;color:#fff}
+.mx-score i{font-style:normal;font-size:12px;font-weight:600}
+.mx-end{display:flex;justify-content:center;color:var(--gm-muted,#53647a)}
+.mx-clips{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:999px;background:#fde8ec;color:var(--gm-accent-text,#9e0f29);font-size:11px;font-weight:700}
+.mx-foot{margin:14px 2px 0;font-size:12px;color:var(--gm-muted,#53647a)}
+@media (max-width:420px){
+ .mx{padding:12px 10px 24px}
+ .mx-row{grid-template-columns:38px minmax(0,1fr) 50px minmax(0,1fr) 26px;gap:5px;padding-left:6px;padding-right:4px}
+ .mx-team{font-size:13px;gap:5px}
+ .mx-team .md-crest{width:20px;height:20px}
+ .mx-score{min-width:46px;font-size:14px}
+}
+
+/* Home: the day's matches in every league (TodayMatches in app/home-portal.tsx), with the same rows. */
+.hm-today header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.hm-today header>span{font-size:12px;color:var(--gm-muted,#53647a)}
+.hm-today header .hm-more{margin-left:auto}
+.hm-today-list{list-style:none;margin:6px -8px 0;padding:0}
+.hm-today-list li+li{border-top:1px solid #eef2f6}
+.hm-today-list li[data-mine]{background:#fdf3f5}
+.gm-product-shell a.hm-today-all{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin:4px -8px -8px;border-top:1px solid #eef2f6;font-size:13px;font-weight:600;color:var(--gm-accent-text,#9e0f29);text-decoration:none}
+
+/* Phones (8 Dec 2026, owner: "หน้าแรกเรามันยังไม่ค่อยดี"): the match first, then the day's matches in every league, the
+   latest result and goal clips, then the notes; matchday mode last. The ownership line is already in the top bar. */
+@media (max-width:760px){
+ :root:root .hm-owner{display:none}
+ :root:root .hm-main{display:flex;flex-direction:column;gap:12px}
+ :root:root .hm-main>*{margin:0}
+ :root:root .hm-main>.hm-next{order:1}
+ :root:root .hm-main>.hm-today{order:2}
+ :root:root .hm-main>.hm-pair{order:3}
+ :root:root .hm-main>.hm-notes{order:4}
+ :root:root .hm-main>.hm-matchday{order:5}
+}
+
+/* Opposition report (8 Dec 2026, owner: "หน้าคู่แข่งด้วย"): on phones a FotMob-style match header — both clubs with
+   crests, kick-off and date — in place of the line of text, and the section tabs stay at the top while scrolling. */
+.or-vs{display:none}
+@media (max-width:760px){
+ :root:root .or-band .or-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;margin:4px 0 2px}
+ :root:root .or-vs>span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;text-align:center}
+ :root:root .or-vs>span .md-crest{width:40px!important;height:40px!important}
+ :root:root .or-vs>span b{font-size:13px;line-height:1.25;color:#fff;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+ :root:root .or-vs>em{display:flex;flex-direction:column;align-items:center;font-style:normal}
+ :root:root .or-vs>em b{font-size:24px;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+ :root:root .or-vs>em small{font-size:12px;color:#c9d4e2}
+ :root:root .or-band .or-fixture-meta strong{display:none}
+ :root:root .or-subbar{display:flex!important;flex-direction:row!important;align-items:center;gap:6px}
+ :root:root .or-subbar .or-tabs{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+ :root:root .or-subbar .or-brief-link{flex:none;width:44px;height:44px;padding:0!important;justify-content:center;margin:0!important}
+ :root:root .or-subbar .or-brief-link span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ :root:root .or-scope{display:inline-flex!important;width:auto!important;margin:0 0 8px!important}
+ :root:root .or-subbar{position:sticky;top:var(--gm-sticky-top,64px);z-index:6;background:var(--gm-bg,#f3f6f9);margin-left:-12px;margin-right:-12px;padding:4px 12px 6px;box-shadow:0 6px 8px -8px rgba(15,34,57,.25)}
+}

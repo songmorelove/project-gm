@@ -47,6 +47,8 @@ export type ClubGoalVideo=GoalVideoNote&{match:GoalVideoMatch;forClub:boolean;sc
 type Lineups=Record<'home'|'away',ReadonlyArray<{number:number;name:string;nameTh?:string|null;providerPersonId?:number}>>;
 
 const matchOf=(m:{date:string;home:string;away:string})=>MATCHES.find(x=>x.date===m.date&&x.home===m.home&&x.away===m.away)??null;
+/** How many goals of a match have an official highlight clip (0 when the match was not read). Matches page, 8 Dec 2026. */
+export const goalClipCount=(m:{date:string|null;home:string;away:string})=>m.date?matchOf({date:m.date,home:m.home,away:m.away})?.goals.length??0:0;
 // Names from the official line-up of that match, by side and shirt number.
 function withPeople(m:GoalVideoMatch,lineups:Lineups|null,club:string|null):ClubGoalVideo[]{
  const person=(side:'home'|'away',no:number|null):Person=>{if(no===null)return null;const p=lineups?.[side].find(x=>x.number===no);return p?{number:no,name:p.name,nameTh:p.nameTh??null,providerPersonId:p.providerPersonId??null}:{number:no,name:'',nameTh:null}};
