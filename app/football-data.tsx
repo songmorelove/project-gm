@@ -47,7 +47,7 @@ export function loadSeason(seasonLabel:string,fresh=false){
 // the request otherwise went out ~0.6 s after the JavaScript arrived; the opposition report shows ~0.5 s sooner). Pages that open on
 // the bundled Thai League 2 file (squad, calendar, league) keep starting it after they show: started early, the
 // downloads compete with their first render (league table ~0.8 s later). The provider picks up the same download.
-const WAITS_FOR_SEASON=new Set(['home','opposition']);
+const WAITS_FOR_SEASON=new Set(['home','opposition','scores']); // scores: the Matches page (8 Dec 2026) lists every competition
 if(typeof window!=='undefined'){try{
  if(window.location.pathname==='/matchday'||WAITS_FOR_SEASON.has(activeProductModule(window.location.href)))
   loadSeason(new URL(window.location.href).searchParams.get('season')??'2026/27').catch(()=>{});

@@ -70,7 +70,7 @@ export function MatchesRoute(){
      <ul>{list.map(g=><MatchRow key={g.fixtureKey} game={g} club={club} today={today} href={href} teamName={teamName}/>)}</ul>
     </section>)}
    </div>}
-  <p className="mx-foot">{t('A row opens the match report: goals, line-ups and the goal clips (▶) where the official highlight shows them.')}</p>
+  <p className="mx-foot">{t('A finished match opens its report: goals, line-ups and the goal clips (▶) where the official highlight shows them. Before kick-off, a club name opens its team page.')}</p>
  </section>;
 }
 
@@ -80,13 +80,17 @@ export function MatchRow({game:g,club,today,href,teamName}:{game:CatalogFixture;
  const mine=g.home===club||g.away===club;
  const winner=done?(g.homeScore!>g.awayScore!?'home':g.homeScore!<g.awayScore!?'away':null):null;
  const status=done?tr('FT'):upcoming?g.kickoffAsDisplayed||'—':tr(fixtureStatusLabel(g,today));
- return <li data-mine={mine||undefined}>
-  <a className="mx-row" href={href(`/match-report?match=${encodeURIComponent(g.fixtureKey)}`)} aria-label={`${teamName(g.home)} ${done?`${g.homeScore}–${g.awayScore}`:tr('vs')} ${teamName(g.away)}`}>
+ // A finished match opens its report. Before kick-off there is no report yet (QC 8 Dec 2026: the row led to "no match
+ // report"): the club's own match opens the opposition report, and in other matches each club name opens its team page.
+ const link=done?href(`/match-report?match=${encodeURIComponent(g.fixtureKey)}`):mine?href('/#opposition'):null;
+ const team=(name:string)=>link?<span>{teamName(name)}</span>:<a href={href(`/?team=${encodeURIComponent(name)}#competitions`)}>{teamName(name)}</a>;
+ const body=<>
    <span className="mx-time" data-done={done||undefined}>{status}</span>
-   <span className="mx-team mx-home" data-win={winner==='home'||undefined}><span>{teamName(g.home)}</span><ClubCrest name={g.home}/></span>
+   <span className="mx-team mx-home" data-win={winner==='home'||undefined}>{team(g.home)}<ClubCrest name={g.home}/></span>
    <span className="mx-score" data-done={done||undefined}>{done?<>{g.homeScore}<i>–</i>{g.awayScore}</>:<i>{tr('vs')}</i>}</span>
-   <span className="mx-team mx-away" data-win={winner==='away'||undefined}><ClubCrest name={g.away}/><span>{teamName(g.away)}</span></span>
-   <span className="mx-end">{clips>0?<span className="mx-clips" title={tr('{n} goal clips',{n:clips})}><Play size={11} aria-hidden/>{clips}</span>:<ChevronRight size={15} aria-hidden/>}</span>
-  </a>
+   <span className="mx-team mx-away" data-win={winner==='away'||undefined}><ClubCrest name={g.away}/>{team(g.away)}</span>
+   <span className="mx-end">{clips>0?<span className="mx-clips" title={tr('{n} goal clips',{n:clips})}><Play size={11} aria-hidden/>{clips}</span>:link?<ChevronRight size={15} aria-hidden/>:null}</span></>;
+ return <li data-mine={mine||undefined}>
+  {link?<a className="mx-row" href={link} aria-label={`${teamName(g.home)} ${done?`${g.homeScore}–${g.awayScore}`:tr('vs')} ${teamName(g.away)}`}>{body}</a>:<div className="mx-row">{body}</div>}
  </li>;
 }

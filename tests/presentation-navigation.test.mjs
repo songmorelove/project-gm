@@ -88,6 +88,7 @@ test('phone tab bar opens the day\'s matches second, FotMob-style (owner, 8 Dec 
  const shell=readFileSync(new URL('../app/club-workspace.tsx',import.meta.url),'utf8');
  assert.match(shell,/const TAB_BAR:readonly string\[\]=\['home','scores','squad','opposition'\];/);
  const feed=readFileSync(new URL('../app/matches-feed.tsx',import.meta.url),'utf8');
- assert.match(feed,/\/match-report\?match=\$\{encodeURIComponent\(g\.fixtureKey\)\}/,'a row opens the match report');
+ assert.match(feed,/\/match-report\?match=\$\{encodeURIComponent\(g\.fixtureKey\)\}/,'a finished match opens its report');
+ assert.match(feed,/:mine\?href\('\/#opposition'\):null;/,'before kick-off there is no report: the club\'s own match opens the opposition report, other rows link the clubs');
  assert.match(feed,/days\.find\(d=>d>=today\)\?\?days\[days\.length-1\]/,'opens on today or the next match day');
 });

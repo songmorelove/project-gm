@@ -122,7 +122,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const backButton=<button type="button" className="gm-back" hidden={!canGoBack} onClick={()=>goBack('/home')} title={t('Back to the previous page')} aria-label={t('Back to the previous page')}><ArrowLeft size={17} aria-hidden/><span>{t('Back')}</span></button>;
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
- const publicPage=['home','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member','champ7','asia','thailand','dream'].includes(current);
+ const publicPage=['home','scores','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member','champ7','asia','thailand','dream'].includes(current);
  const champ7=current==='champ7';
  // Thai clubs in Asia is not about one club either (22 Nov 2026); its data is the AFC's and AFF's, not the Thai League's.
  const asia=current==='asia';
