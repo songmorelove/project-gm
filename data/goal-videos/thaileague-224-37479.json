@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37479,
+  "date": "2026-12-07",
+  "home": "PT Prachuap FC",
+  "away": "BG Pathum United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ พีที ประจวบ เอฟซี พบ บีจี ปทุม ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 7-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=IhU17ohNi98",
+    "youtubeId": "IhU17ohNi98",
+    "viewedAt": "2026-12-08T13:07+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 45,
+      "score": "0-1",
+      "assist": 26,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": "high-regain",
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball won in midfield, pass, first-touch control and left-footed shot",
+      "patternTh": "ตัดบอลกลางสนาม จ่ายต่อ จับบอลแล้วยิงเท้าซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 93,
+        "goal": 102,
+        "replay": 106
+      },
+      "how": "#26 Belmonte wins the ball off #8 Saharat as he turns, BG break and Belmonte picks out #45 Joao Victor Magno, who takes one touch and drives it in with his left foot; the shot takes a slight deflection and loops over #39 Wattanachai.",
+      "howTh": "#26 เบลมองต์ ตัดบอลจาก #8 สหรัฐ ที่หมุนตัว บีจีสวนขึ้นมาแล้วเบลมองต์เลือกจ่ายให้ #45 ฌูเอา วิกตอร์ มักโน จับหนึ่งทีแล้วกดเท้าซ้ายเต็มข้อ บอลแฉลบเล็กน้อยลอยข้าม #39 วัฒนชัย เข้าไป"
+    },
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": null,
+      "pattern": "Cross to the back post, header saved, rebound headed in",
+      "patternTh": "เปิดเสาสอง โหม่งติดเซฟ โหม่งซ้ำเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 215,
+        "goal": 223,
+        "replay": 227
+      },
+      "how": "After #30 Jittiphat's shot, #88 Jirapan crosses again to the back post; the first header is saved by #28 Saranon and substitute #10 Taua heads in the rebound for 1-1.",
+      "howTh": "หลังจังหวะยิงของ #30 จิตติพัฒน์ #88 จิรพันธ์ เปิดเข้าไปใหม่ที่เสาสอง โหม่งแรกติดเซฟ #28 สรานนท์ #10 เตาอา ที่เปลี่ยนตัวลงมาโหม่งซ้ำตีเสมอ 1-1"
+    }
+  ]
+}

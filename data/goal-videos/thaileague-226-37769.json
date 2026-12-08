@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37769,
+  "date": "2026-12-06",
+  "home": "Chiangmai United",
+  "away": "Chainat Hornbill",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ เชียงใหม่ ยูไนเต็ด พบ ชัยนาท ฮอร์นบิล เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 6-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=28v4QXByHMA",
+    "youtubeId": "28v4QXByHMA",
+    "viewedAt": "2026-12-08T13:11+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": 7,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Ball in, chest lay-off, left-footed shot inside the post",
+      "patternTh": "เปิดเข้ามา พักอกจ่ายต่อ ยิงเท้าซ้ายเสียบเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 259,
+        "goal": 265,
+        "replay": 277
+      },
+      "how": "#8 Tanapat sends the ball in, #7 Woogeun Jeong chests it down and lays it off, and #10 Minguk Seo drills a left-footed shot inside the post past #96 Putthipong for the late winner against ten-man Chainat.",
+      "howTh": "#8 ธนภัทร เปิดเข้ามา #7 วูกึน จอง พักอกแล้วจ่ายต่อ #10 ซอ มินกุก กดเท้าซ้ายเสียบเสาผ่าน #96 พุทธิพงษ์ เป็นประตูชัยช่วงท้ายเกม ขณะที่ชัยนาทเหลือ 10 คน"
+    }
+  ]
+}

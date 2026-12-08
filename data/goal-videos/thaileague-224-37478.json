@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37478,
+  "date": "2026-12-06",
+  "home": "Singha Chiangrai United",
+  "away": "AYUTTHAYA UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ สิงห์ เชียงราย ยูไนเต็ด พบ อยุธยา ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 6-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=efzu1AvwZuU",
+    "youtubeId": "efzu1AvwZuU",
+    "viewedAt": "2026-12-08T13:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "home",
+      "scorer": 11,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The scorer won the ball or ran with it himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": "counter",
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Loose ball after a tackle, solo run, right-footed shot",
+      "patternTh": "บอลหลุดจากการเข้าปะทะ เลี้ยงเดี่ยว ยิงเท้าขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 93,
+        "goal": 104,
+        "replay": 115
+      },
+      "how": "A tackle on #17 Chakkit wins the ball cleanly, it runs through to #11 Robson Junior, who goes alone, shifts it left and right past #36 Diogo Brito and fires in with his right foot.",
+      "howTh": "จังหวะเข้าปะทะ #17 จักรกฤษ โดนบอลไม่ฟาวล์ บอลทะลักมาถึง #11 รอบสัน จูเนียร์ ที่สวนขึ้นไปคนเดียว โยกซ้ายขวาผ่าน #36 ดิโอโก บริโต แล้วยิงเท้าขวาเข้าไป"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "away",
+      "scorer": 17,
+      "score": "1-1",
+      "assist": 36,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Corner half-cleared, header set back, left-footed shot",
+      "patternTh": "เตะมุมเคลียร์ไม่ขาด โหม่งตั้ง ยิงเท้าซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 200,
+        "goal": 208,
+        "replay": 235
+      },
+      "how": "From an Ayutthaya corner the clearance is poor, #36 Diogo Brito heads it down for #17 Chakkit, who equalises with a left-footed shot — Ayutthaya's first effort on target in the game.",
+      "howTh": "อยุธยาได้เตะมุม เจ้าถิ่นเคลียร์ไม่ดี #36 ดิโอโก บริโต โหม่งตั้งให้ #17 จักรกฤษ ยิงเท้าซ้ายตีเสมอ เป็นการยิงเข้ากรอบครั้งแรกของอยุธยาในเกม"
+    }
+  ]
+}

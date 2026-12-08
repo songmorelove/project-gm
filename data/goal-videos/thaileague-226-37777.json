@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37777,
+  "date": "2026-12-04",
+  "home": "Nakhonpathom United",
+  "away": "SONGKHLA FC",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ นครปฐม ยูไนเต็ด พบ สงขลา เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 04-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=sFoS-0IjnT4",
+    "youtubeId": "sFoS-0IjnT4",
+    "viewedAt": "2026-12-08T13:07+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 42,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Shot off the post, in off the goalkeeper",
+      "patternTh": "ยิงชนเสา กระดอนโดนผู้รักษาประตูเข้าไป",
+      "bodyPart": "other",
+      "clip": {
+        "from": 41,
+        "goal": 47,
+        "replay": 63
+      },
+      "how": "Songkhla's #6 Nobparut shapes to pass, then shoots; the ball hits the post and goes in off Nakhon Pathom goalkeeper #42 Kiadtisak. Credited as an own goal in the official report.",
+      "howTh": "#6 นพรุจ ของสงขลาทำท่าจะจ่ายแล้วยิงเลย บอลชนเสาแล้วโดน #42 เกียรติศักดิ์ ผู้รักษาประตูนครปฐมเข้าประตูไป รายงานทางการบันทึกเป็นการทำเข้าประตูตัวเอง"
+    }
+  ]
+}

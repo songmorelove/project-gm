@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37476,
+  "date": "2026-12-06",
+  "home": "Buriram United",
+  "away": "Port FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ บุรีรัมย์ ยูไนเต็ด พบ การท่าเรือ เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 6-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Z3W5YmiyObI",
+    "youtubeId": "Z3W5YmiyObI",
+    "viewedAt": "2026-12-08T13:06+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "away",
+      "scorer": 33,
+      "score": "0-1",
+      "assist": 5,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass, shift past a defender, left-footed curler",
+      "patternTh": "รับบอล หลบกองหลัง ปั่นเท้าซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 41,
+        "goal": 47,
+        "replay": 73
+      },
+      "how": "#5 Peeradol plays it to #33 Noboru Shimura, who shifts away from #75 Shinnaphat and curls a left-footed shot past #13 Etheridge — his first Thai League goal of the season and Port's first attempt of the game.",
+      "howTh": "#5 พีรดนย์ จ่ายให้ #33 โนโบรุ ชิมูระ คล้องหลบ #75 ชินภัทร แล้วปั่นเท้าซ้ายผ่าน #13 เอเธอริดจ์ เป็นประตูแรกในไทยลีกฤดูกาลนี้ของเขา และเป็นการยิงครั้งแรกของท่าเรือในเกม"
+    },
+    {
+      "id": "g48",
+      "minute": "48",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": null,
+      "pattern": "Cross, header",
+      "patternTh": "เปิดบอล โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 133,
+        "goal": 138,
+        "replay": 158
+      },
+      "how": "#37 Darlan feeds #33 Thanakrit, who crosses for #10 Sebastian Moyano to head the 1-1 equaliser.",
+      "howTh": "#37 ดาร์ลัน ให้ #33 ธนกฤต เปิดเข้ามา #10 เซบาสเตียน โมยาโน โหม่งตีเสมอ 1-1"
+    }
+  ]
+}
