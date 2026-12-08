@@ -1,5 +1,5 @@
 /*
- * A4 "one screen" layout (Film, 18 Oct): on laptops and tablets every page fits the window — the page itself
+ * A4 "one screen" layout (WingZab, 18 Oct): on laptops and tablets every page fits the window — the page itself
  * never scrolls; long lists scroll inside their own panel (FM-style). Phones keep normal page scrolling.
  * Target: 1100×620 CSS px (Windows display scaling) and up.
  */

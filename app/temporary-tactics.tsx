@@ -50,7 +50,7 @@ export function TemporaryTacticsWorkspace({club,season}:{club:string;season:stri
  const results=useMemo(()=>buildOppositionReport({mainClub:'',selectedOpponent:club,matches:catalog.games,asOf,recentLimit:catalog.games.length}).recentResults,[club,catalog.games,asOf]);
  // The next opponent's latest official XI, offered on the Tactical Board.
  const nextOpponent=useMemo(()=>{try{return buildOppositionReport({mainClub:club,matches:catalog.games,asOf}).nextOpponent??null;}catch{return null;}},[club,catalog.games,asOf]);
- // 27 Oct (Film): any club can be put on the board, not only the next opponent. Choices: every club met in this
+ // 27 Oct (WingZab): any club can be put on the board, not only the next opponent. Choices: every club met in this
  // season's competitions of ours (league and cups), from the official match sheets.
  const [opponentPick,setOpponentPick]=useState<string|null>(null);
  const opponentChoice=opponentPick??nextOpponent;

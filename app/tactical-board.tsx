@@ -17,7 +17,7 @@ import {Users,Swords,Dumbbell,Sparkles} from 'lucide-react';
  * long toolbar above it (lines, arrows, curves, dribbles, shapes, areas, text, ball, cone, eraser; colour, weight,
  * opacity and line style), our team in a panel on the left and the opponent on the right (each player in or out with
  * +/–), and a bar below for the pitch view, names / shirt numbers and the moves (frames). Board edits never change
- * Line Up. Earlier: v6 (27 Oct, Film chose design A) had a dark green pitch, a tool rail and one tabbed panel.
+ * Line Up. Earlier: v6 (27 Oct, WingZab chose design A) had a dark green pitch, a tool rail and one tabbed panel.
  * Two modes (owner, 22 Nov 2026: "ขอเพิ่ม 2 โหมด — โหมดแค่ทีมเรา ไว้โค้ชอาจไว้ทำแบบฝึกซ้อม และก็โหมดนี้"): Match (this board,
  * both teams) and Training (our team only): the opponent panel and opponents step aside (kept, not deleted), drill
  * equipment joins the toolbar (flat markers, poles, mannequins, mini goals, agility ladders, the coach), players can wear
@@ -223,7 +223,7 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
   commit({...board,items:[...kept,...placed],...(board.frames?{frames:board.frames.map(f=>Object.fromEntries(Object.entries(f).filter(([id])=>kept.some(i=>i.id===id))))}:{})});setHalf(false);setSelected(null);
   setMessage(tr('{team} XI from {date}, arranged by listed position (GK/DF/MF/FW), not their actual shape.',{team:teamTr(opponentXI.opponent),date:fixtureDateLabel(opponentXI.date,{day:'numeric',month:'short'})}));
  }
- // 27 Oct (Film): clear every opponent off the board in one go (undo brings them back).
+ // 27 Oct (WingZab): clear every opponent off the board in one go (undo brings them back).
  function clearOpponents(){if(disabled||!items.some(i=>i.kind==='opponent'))return;const kept=board.items.filter(i=>i.kind!=='opponent');commit({...board,items:kept,...(board.frames?{frames:board.frames.map(f=>Object.fromEntries(Object.entries(f).filter(([id])=>kept.some(i=>i.id===id))))}:{})});setSelected(null);setMessage(tr('Opponents cleared. Undo brings them back.'));}
  function addFrame(){if(disabled||frames.length>=30)return;stopPlay();commit({...board,frames:[...frames.slice(0,frame),{},...frames.slice(frame)]});setFrame(frame+1);setSelected(null);setTool('select');setMessage(tr('Frame {n}: drag players to where they move.',{n:frame+2}));}
  function deleteFrame(){if(disabled||frame<=0)return;stopPlay();commit({...board,frames:frames.filter((_,k)=>k!==frame-1)});setFrame(frame-1);}

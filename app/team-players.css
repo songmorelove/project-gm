@@ -157,7 +157,7 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 @media(max-width:1300px){.tp-panel .tp-name-alt{display:none}}
 @media(min-width:761px){.tp-pos-select,.tp-sort-select:not(.tp-show){display:none}}
 @media(max-width:760px){.tp-posbar,.tp-legend-foot{display:none}.tp-controls .tp-search{max-width:none}}
-/* Keep the player panel from 980 px (Film's laptop is ~1100 px wide): narrower panel and columns. */
+/* Keep the player panel from 980 px (WingZab's laptop is ~1100 px wide): narrower panel and columns. */
 @media(min-width:761px){.tp-title{display:none}}
 .tp-scroll thead th{padding:8px 8px!important;white-space:nowrap;vertical-align:middle}
 .tp-side{overflow:auto;scrollbar-width:thin}
@@ -198,7 +198,7 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
  .tp-scroll:has(.tp-table-layout)>.tp-legend-foot{flex:none;position:static}
 }
 .tp-table-scroll>table{width:100%}
-/* 18 Oct (Film): no minutes %, and a shorter top: title + headline numbers on one slim line, toolbar slimmer. */
+/* 18 Oct (WingZab): no minutes %, and a shorter top: title + headline numbers on one slim line, toolbar slimmer. */
 .tp-side-facts{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media(min-width:761px) and (min-height:480px){
  .gm-product-shell .gm-public-squad{gap:8px!important}
@@ -258,7 +258,7 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 /* Short laptop screens: the side panel lists the last three matches so nothing is cut off. */
 @media (min-width:761px) and (max-height:700px){.tp-side-recent li:nth-child(n+4){display:none}}
 @media (min-width:761px) and (max-height:640px){.tp-side-recent li:nth-child(n+3){display:none}}
-/* Side panel on short laptop screens (Film's 1280 screen, 25 Oct): all five recent matches, one line each
+/* Side panel on short laptop screens (WingZab's 1280 screen, 25 Oct): all five recent matches, one line each
    (opponent, home/away · role, score) instead of hiding the older ones; the club name never breaks mid-word. */
 @media (min-width:761px){
  .tp-side-club{white-space:nowrap}

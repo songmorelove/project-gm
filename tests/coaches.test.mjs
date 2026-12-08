@@ -70,7 +70,7 @@ test('league table by points per match with shared ranks; changes of coach in th
  assert.equal(C.coachDisplay('JOSE ALVES BORGES'),'Jose Alves Borges');assert.equal(C.coachInitials('SANTI CHAIYAPHUAK'),'SC');
 });
 
-// Coaches page, 4 Nov (Film: "สถิติกับการค้นหาต้องดีกว่านี้"): sortable table with a fair minimum, leaders, the club's
+// Coaches page, 4 Nov (WingZab: "สถิติกับการค้นหาต้องดีกว่านี้"): sortable table with a fair minimum, leaders, the club's
 // record before → after a change, splits, the table halves, and a search over coach and club names.
 test('coach table: clean sheets, form, a fair ranking minimum, any column sorted, leaders, zone scope',()=>{
  const games=C.coachGames(build()),{spells}=C.allSpells(games);

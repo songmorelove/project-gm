@@ -98,7 +98,7 @@ function AllGoals({club,onReport,scoped}:{club:string;onReport:(g:ClubGoalVideo)
  const maxSit=Math.max(1,...SIT_ORDER.map(s=>sit.get(s)));
  const commonFinal=fin.items.slice(0,3).map(([k,n])=>`${t(FINAL[k])} (${n})`).join(' · ');
 
- // Plain version (27 Oct, Film: "hard to read for people who are not data people"): four plain statements, then three
+ // Plain version (27 Oct, WingZab: "hard to read for people who are not data people"): four plain statements, then three
  // simple pictures — side of the pitch, how the goals came, which part of the game — and the goals with their clips.
  return <section className="ga ga2" aria-label={t('Goals')}>
   <header className="ga-bar">

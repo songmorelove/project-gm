@@ -1,5 +1,5 @@
 "use client";
-// Match report page (26 Oct, Film: a page of its own, not a pop-up): score with half-time and both coaches, the
+// Match report page (26 Oct, WingZab: a page of its own, not a pop-up): score with half-time and both coaches, the
 // match on a 0–90′ strip, the full official highlight video with a button per goal that jumps to it, both teams'
 // pre-match formations on one pitch where the highlight shows them (29 Oct), what decided it, both line-ups with the
 // minutes each player was on, and the goals in order. Prints to A4.

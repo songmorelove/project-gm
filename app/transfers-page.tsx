@@ -1,5 +1,5 @@
 "use client";
-// Transfers (26 Oct, Film): the official registration moves of Thai League 1–3 this season, by club or league-wide.
+// Transfers (26 Oct, WingZab): the official registration moves of Thai League 1–3 this season, by club or league-wide.
 // The official list shows "No Club" for most arrivals; the data step fills that from last season's official records
 // (scripts/tl-sync/transfers.mjs): same club = stayed (hidden unless asked), another club = shown and marked as ours,
 // nothing found = "not in Thai League records" (or "from abroad" for an Import).

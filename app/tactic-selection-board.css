@@ -355,7 +355,7 @@ html:has(.selection-tactics),body:has(.selection-tactics){height:100%;overflow:h
  .selection-tables .sel-last{display:none}
 }
 
-/* ---- Line Up design B, matched to the approved mockup (18 Oct, Film): ---- */
+/* ---- Line Up design B, matched to the approved mockup (18 Oct, WingZab): ---- */
 .practice-formation{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--gm-muted,#5f7186)}
 .practice-formation select{min-height:32px;border:1px solid var(--gm-line,#d9e1ea);border-radius:9px;background:#fff;padding:0 8px;font:inherit;font-size:14px;font-weight:600;color:var(--gm-text,#193047)}
 .selection-tactics[data-temporary] .selection-toolbar{display:none!important}

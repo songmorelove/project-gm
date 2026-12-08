@@ -169,7 +169,7 @@ function TeamHighlights({teams,onMore}:{teams:TeamStats[];onMore:()=>void}){
  </article>;
 }
 
-// Grouped (26 Oct, Film: "make it look good"): attack, defence, discipline, home and away.
+// Grouped (26 Oct, WingZab: "make it look good"): attack, defence, discipline, home and away.
 const GROUPS:[string,[keyof TeamStats|'scoredFirstRecord',string][]][]=[
  ['Attack',[['goalsForPerMatch','Scored per match'],['failedToScore','Matches without a goal'],['scoredFirstRecord','Won after scoring first'],['lateGoals','Late goals (76′+)']]],
  ['Defence',[['goalsAgainstPerMatch','Conceded per match'],['cleanSheets','Matches without conceding']]],

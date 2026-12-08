@@ -9,14 +9,14 @@ const T = LANG === 'th' ? {
   s3: 'แทคติก: เริ่มจากตัวจริงนัดล่าสุดของเรา แล้วลองจัดใหม่',
   s4: 'หลังจบเกม: ตารางคะแนน ผลการแข่ง และรายงานแมตช์ เข้าระบบเอง',
   s5: 'ข้อมูลมาจาก thaileague.co.th ตรวจอัตโนมัติก่อนขึ้นจอ',
-  s6: 'แผน 90 วันแรก', end: 'Project GM · Film · ข้อมูลทางการไทยลีก',
+  s6: 'แผน 90 วันแรก', end: 'Project GM · WingZab · ข้อมูลทางการไทยลีก',
 } : {
   s1: 'Next opponent: form, key players and how their matches go — from official data',
   s2: 'Who actually took the field in their latest match',
   s3: 'Tactics: start from our latest real XI, then try your own',
   s4: 'After the final whistle: table, results and match reports arrive by themselves',
   s5: 'From thaileague.co.th, checked automatically before it reaches a coach',
-  s6: 'The first 90 days', end: 'Project GM · Film · official Thai League data',
+  s6: 'The first 90 days', end: 'Project GM · WingZab · official Thai League data',
 };
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: process.env.CLIP_DIR || 'clip-out', size: { width: 1440, height: 900 } } });

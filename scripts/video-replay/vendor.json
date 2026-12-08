@@ -1,5 +1,5 @@
 {
- "note": "Pinned third-party files for the v4 detector (Film approved 25 Oct 2026: kept in the project, checked by SHA-256 before use).",
+ "note": "Pinned third-party files for the v4 detector (WingZab approved 25 Oct 2026: kept in the project, checked by SHA-256 before use).",
  "onnxruntime-web": {"version": "1.20.1", "base": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/",
   "sha256": {"ort.all.min.js": "4542378938c8925e82018831fcc075c719f3263bb462f51f90cd1d68df82cbfd",
    "ort-wasm-simd-threaded.jsep.mjs": "2fb14505d39926e4c544de8c57fe59a2f2bc74caba6f71890be9afecc5046758",

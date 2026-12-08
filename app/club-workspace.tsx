@@ -1,6 +1,6 @@
 "use client";
 /* Links stay plain anchors (they work without JS); the shell turns same-site clicks into client navigations so the
-   loaded season and the page chrome stay in place (26 Oct, Film: "clicking still stutters"). Hash-only links keep the
+   loaded season and the page chrome stay in place (26 Oct, WingZab: "clicking still stutters"). Hash-only links keep the
    legacy hash router. The server still renders every page, so workspace/session checks are unchanged. */
 /* eslint-disable @next/next/no-html-link-for-pages */
 import Image from 'next/image';

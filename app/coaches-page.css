@@ -96,7 +96,7 @@
  .co-col,.co-col-side{flex-basis:100%}
 }
 .to-heading p .co-inline::before{content:" · "}
-/* 4 Nov 2026 (Film: "สถิติกับการค้นหาต้องดีกว่านี้"): search list, League 3 zones, leaders, sortable table, before → after,
+/* 4 Nov 2026 (WingZab: "สถิติกับการค้นหาต้องดีกว่านี้"): search list, League 3 zones, leaders, sortable table, before → after,
    and on a coach's page the results strip, splits, table halves and the impact of his arrival. */
 .co-searchbox{position:relative;min-width:300px;flex:0 1 380px}
 .co-searchbox .co-search{min-width:0;width:100%;box-sizing:border-box}
