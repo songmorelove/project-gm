@@ -17,7 +17,7 @@
 :is(.sh-legend,.sh-state th) i[data-s=leading]{background:var(--sh-lead)}:is(.sh-legend,.sh-state th) i[data-s=level]{background:var(--sh-level)}:is(.sh-legend,.sh-state th) i[data-s=trailing]{background:var(--sh-trail)}
 .sh-rows{display:flex;flex-direction:column}
 .sh-row,.sh-axis{display:grid;grid-template-columns:44px minmax(0,150px) minmax(0,1fr);align-items:center;gap:8px;height:24px;border-bottom:1px solid #f1f5f9}
-.sh-axis{height:16px;border:0}.sh-axis>div{position:relative;height:100%}.sh-axis b{position:absolute;transform:translateX(-50%);font-size:9.5px;font-weight:500;color:#94a3b8}
+.sh-axis{height:16px;border:0}.sh-axis>div{position:relative;height:100%}.sh-axis b{position:absolute;transform:translateX(-50%);font-size:10.5px;font-weight:500;color:var(--gm-muted,#53647a)}
 .sh-when{font-size:11px;color:var(--sh-muted);white-space:nowrap}
 .sh-opp{display:flex;align-items:center;gap:5px;min-width:0}.sh-opp [class*=crest]{width:16px!important;height:18px!important;flex:none}
 .sh-opp>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px}

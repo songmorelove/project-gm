@@ -108,7 +108,7 @@
 .ga-arrow{fill:none;stroke:#B5122F;stroke-width:1.6;opacity:.55}
 .ga-arrow[data-dim]{opacity:.1}
 .ga-tags .ga-flank{background:#fdecef!important;color:#9f1239!important;font-weight:700}
-.ga-tags .ga-flank[data-none]{background:#f1f5f9!important;color:#94a3b8!important;font-weight:500}
+.ga-tags .ga-flank[data-none]{background:#f1f5f9!important;color:#53647a!important;font-weight:500}
 
 /* Plain version (27 Oct): four statements, three simple pictures, then the goals. */
 .ga2-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -127,7 +127,7 @@
 .ga2-lane-row button>:not(.ga2-fill){position:relative}
 .ga2-lane-row b{font-size:26px;font-weight:800;line-height:1}
 .ga2-lane-row button[data-top] b{color:#B5122F}
-.ga2-arrow{font-size:16px;color:#94a3b8;line-height:1}
+.ga2-arrow{font-size:16px;color:var(--gm-muted,#53647a);line-height:1}
 .ga2-lane-row small{font-size:12px;font-weight:700}
 .gm-product-shell .ga2-lane-row button[data-on]{border-color:#16233a!important;box-shadow:0 0 0 1px #16233a}
 .ga2-how ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;flex:1}
@@ -137,7 +137,7 @@
 .ga2-how s{display:block;height:100%;border-radius:4px;background:#16233a}
 .ga2-how s[data-s=open-play]{background:#0ea5e9}.ga2-how s[data-s=corner]{background:#f59e0b}.ga2-how s[data-s=free-kick]{background:#f97316}.ga2-how s[data-s=throw-in]{background:#eab308}.ga2-how s[data-s=penalty]{background:#a855f7}.ga2-how s[data-s=own-goal]{background:#94a3b8}
 .ga2-how b{text-align:right;font-weight:800}
-.ga2-unseen{display:grid;grid-template-columns:110px 1fr 26px;gap:8px;padding:0 4px;font-size:11.5px;color:#94a3b8}.ga2-unseen b{grid-column:3;text-align:right}
+.ga2-unseen{display:grid;grid-template-columns:110px 1fr 26px;gap:8px;padding:0 4px;font-size:11.5px;color:var(--gm-muted,#53647a)}.ga2-unseen b{grid-column:3;text-align:right}
 .ga2-when ol{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;align-items:end;min-height:150px}
 .ga2-when li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;min-width:0}
 .ga2-when li i{flex:1;width:100%;max-width:38px;display:flex;align-items:flex-end}

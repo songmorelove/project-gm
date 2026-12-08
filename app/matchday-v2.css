@@ -241,7 +241,7 @@
 .md2-scorers>span:last-child{padding-left:26px}
 .md2-scorers em{font-style:normal}
 .md2-scorers em+em::before{content:"·";margin:0 6px;color:#cbd5e1}
-.md2-scorers em>i{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.02em;color:#94a3b8;margin-left:3px}
+.md2-scorers em>i{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.02em;color:var(--gm-muted,#53647a);margin-left:3px}
 .md2-scorers em[data-red]{color:#b91c1c}
 .md2-scorers em[data-red]>b{display:inline-block;width:6px;height:9px;margin-right:4px;border-radius:1px;background:#dc2626;vertical-align:-1px}
 /* Post-match summary button in the results side panel (26 Oct). */

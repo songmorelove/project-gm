@@ -1026,6 +1026,7 @@ export const th:Record<string,string>={
  '{n} match(es) against a club not in the table now are left out.':'ไม่นับ {n} นัดที่เจอทีมซึ่งไม่อยู่ในตารางตอนนี้','underlined = cup':'ขีดเส้นใต้ = บอลถ้วย',
  'His spell against the one before':'ช่วงที่คุม เทียบโค้ชคนก่อน',
  // One team page (3 Nov 2026)
+ 'Open navigation':'เปิดเมนู','Project GM navigation':'เมนู Project GM','Every section of the site':'ทุกหน้าของเว็บ',
  'Scroll left':'เลื่อนซ้าย','Scroll right':'เลื่อนขวา','Filter results':'กรองผลการแข่ง','Other team…':'ดูทีมอื่น…','Plays us':'เจอเรา','We are at home':'เราเป็นทีมเหย้า','We are away':'เราเป็นทีมเยือน','No match against us scheduled · their recent matches and players.':'ยังไม่มีนัดกับเรา · ดูผลงานล่าสุดและผู้เล่นของทีมนี้','Update':'อัปเดต','Squad (team tab)':'ผู้เล่น',
  // Site-wide links and Back (3 Nov 2026)
  'Back':'ย้อนกลับ','Back to the previous page':'กลับไปหน้าก่อนหน้า',

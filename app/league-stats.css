@@ -129,7 +129,7 @@
 .ls-table tr[data-zone=asia2]{--zone:#7c3aed}
 .ls-table tr[data-zone=qualify]{--zone:#16a34a}
 .ls-table tr[data-zone=relegation]{--zone:#dc2626}
-.ls-table tr[data-zone] td:first-child{font-weight:700;color:var(--zone)}
+.ls-table tr[data-zone] td:first-child{font-weight:700;color:color-mix(in srgb,var(--zone) 72%,#000)}
 .ls-table tr[data-zone=relegation] td{background:color-mix(in srgb,#dc2626 4%,transparent)}
 .ls-table tr[data-zone=champion] td{background:color-mix(in srgb,#ca8a04 6%,transparent)}
 .ls-table tr.selected[data-zone] td{background:#e9f0fa}
@@ -240,7 +240,7 @@
 .ls-zonebar-label{font-size:11.5px;font-weight:700;color:var(--gm-muted);text-transform:uppercase;letter-spacing:.03em}
 .gm-product-shell .ls .ls-zonechips{display:flex;gap:2px;background:var(--gm-raised,#e2e8f0);border-radius:10px;padding:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .gm-product-shell .ls .ls-zonechips button,.gm-product-shell .ls .ls-zone-national{display:inline-flex;align-items:center;gap:5px;min-height:30px!important;height:30px;padding:0 11px!important;border:0!important;border-radius:8px!important;background:none!important;font-size:12.5px!important;white-space:nowrap;color:var(--gm-muted);font-weight:600}
-.ls-zonechips button small{font-size:10.5px;font-weight:500;color:#8a9bb0}
+.ls-zonechips button small{font-size:10.5px;font-weight:500;color:#53647a}
 .gm-product-shell .ls .ls-zonechips button[aria-pressed=true]{background:var(--gm-surface,#fff)!important;color:var(--gm-text);font-weight:700;box-shadow:0 1px 2px rgb(15 34 57/.12)}
 .ls-zonechips button[data-own]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gm-accent,#B5122F)}
 .gm-product-shell .ls .ls-zone-national{border:1px solid var(--gm-line,#d6dde5)!important;background:var(--gm-surface,#fff)!important;color:var(--gm-text)}
