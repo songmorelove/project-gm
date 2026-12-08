@@ -27,7 +27,7 @@ import {crestSrc} from '@/application/club-crests';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
 import {startTrail,setNavigator,useCanGoBack,goBack} from './nav-trail';
 import {PlayerHoverCard} from './player-hover-card';
-import {ArrowLeft,BadgeCheck,Flag as FlagIcon,Globe2,School,Star} from 'lucide-react';
+import {ArrowLeft,BadgeCheck,Flag as FlagIcon,Globe2,Goal,School,Star} from 'lucide-react';
 import {MemberGate,MemberChip} from './membership';
 import {AccountChip} from './member-account';
 import {SiteFooter} from './legal-page';
@@ -143,7 +143,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[current,displayedClub,locale]);
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
- const icons={data:DatabaseZap,plan:Milestone,home:Home,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School,asia:Globe2,thailand:FlagIcon,dream:Star};
+ const icons={data:DatabaseZap,plan:Milestone,home:Home,scores:Goal,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School,asia:Globe2,thailand:FlagIcon,dream:Star};
  const group=navigationGroupForModule(current);
  const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={e=>{setOpen(false);switchTacticsView(e);}} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
  const crest=displayedBadge?<Image className="gm-team-crest" src={displayedBadge} alt={displayedClub+' crest'} width={40} height={44} unoptimized/>:<span className="gm-team-crest-fallback">{displayedClub.slice(0,2)}</span>;
@@ -186,7 +186,8 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  <FeedbackDialog open={feedback} onOpenChange={setFeedback}/>
  <PlayerHoverCard/><WorkspaceSkipLink/><div className="gm-content" role="main" id="gm-main-content" tabIndex={-1}>{group.members.length>1&&group.primary!=='schedule'&&<div className="gm-schedule-context"><p>{group.label}</p><nav aria-label={`${group.label} sections`}>{group.members.map(id=>{const m=productModules.find(m=>m.id===id)!;return <a key={id} href={m.href} aria-current={current===id?'page':undefined}>{id==='recruitment'?'Pipeline':m.label}{'dev' in m&&<small className="dev-badge">DEV</small>}</a>;})}</nav></div>}{current==='schedule'&&!usesMatchdayHubNavigation(location)&&<ScheduleNavigation location={location}/>} <MemberGate>{children}</MemberGate><SiteFooter/></div></div></WorkspaceContext.Provider>;
 }
-const TAB_BAR:readonly string[]=['home','squad','opposition','schedule'];
+// Phone tab bar (8 Dec 2026, FotMob as the model): the day's matches second, the club calendar moves to More.
+const TAB_BAR:readonly string[]=['home','scores','squad','opposition'];
 export function ScheduleNavigation({location}:{location:string}){
  const match=location.startsWith('/matches/'),opponent=location.startsWith('/opponents');
  return <div className="gm-schedule-context"><p>Schedule{match?' / Match Centre':opponent?' / Opponent Intelligence':''}</p><nav aria-label="Schedule views"><a href="/#calendar" aria-current={location.includes('#calendar')?'page':undefined}>Calendar</a><a href="/#fixtures" aria-current={location.includes('#fixtures')?'page':undefined}>Fixtures</a><a href="/schedule/match-reports" aria-current={location.startsWith('/schedule/match-reports')?'page':undefined}>Match Reports <small className="dev-badge">DEV</small></a></nav></div>;

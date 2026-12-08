@@ -9,13 +9,16 @@ const {productModules,navigationGroups,activeProductModule,navigationGroupForMod
 
 test('presentation menu has Home and the four coach pages (Data status and the 90-day plan live in the back office), with working module targets',()=>{
  // Coaches tab added by the owner on 3 Nov 2026; บอล 7 สี last in the row on 16 Nov 2026 ("เอามาอยู่ bar เหมือนอันอื่น");
+ // Scores (the day's matches, FotMob-style) after Home on 8 Dec 2026.
  // Asia after League & Stats on 22 Nov 2026 ("เพิ่ม รายการ asia ที่ทีมไทยไปแข่ง"); ทีมชาติไทย after Asia on 28 Nov 2026.
- assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Asia','Thailand national team','Player search','Coaches','Transfers','Schools 7-a-side','Dream team']);
- assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/asia','/thailand','/#players','/coaches','/transfers','/champ7','/dream-team']);
+ assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Scores','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Asia','Thailand national team','Player search','Coaches','Transfers','Schools 7-a-side','Dream team']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/matches','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/asia','/thailand','/#players','/coaches','/transfers','/champ7','/dream-team']);
  assert.equal(activeProductModule('/champ7?tab=schools&school=x'),'champ7');
  assert.equal(activeProductModule('/dream-team?f=4-3-3&p=1~2'),'dream');
  assert.equal(activeProductModule('/asia?tab=acl-two&show=all'),'asia');
  assert.equal(activeProductModule('/thailand?team=u23'),'thailand');
+ assert.equal(activeProductModule('/matches?day=2026-12-06'),'scores');
+ assert.equal(activeProductModule('/matches/MCH_001'),'schedule');
  assert.equal(new Set(navigationGroups.flatMap(g=>g.members)).size,navigationGroups.flatMap(g=>g.members).length);
 });
 
@@ -79,4 +82,12 @@ test('Squad and Tactics preserve deep links and safe default ownership',()=>{
  for(const route of ['/tactics','/#tactics']) assert.equal(activeProductModule(route),'tactics',route);
  // Line Up and Tactical Board are separate menu items on the same page.
  assert.equal(activeProductModule('/tactics?view=board'),'board');
+});
+
+test('phone tab bar opens the day\'s matches second, FotMob-style (owner, 8 Dec 2026)',()=>{
+ const shell=readFileSync(new URL('../app/club-workspace.tsx',import.meta.url),'utf8');
+ assert.match(shell,/const TAB_BAR:readonly string\[\]=\['home','scores','squad','opposition'\];/);
+ const feed=readFileSync(new URL('../app/matches-feed.tsx',import.meta.url),'utf8');
+ assert.match(feed,/\/match-report\?match=\$\{encodeURIComponent\(g\.fixtureKey\)\}/,'a row opens the match report');
+ assert.match(feed,/days\.find\(d=>d>=today\)\?\?days\[days\.length-1\]/,'opens on today or the next match day');
 });

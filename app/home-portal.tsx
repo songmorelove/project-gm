@@ -6,7 +6,7 @@
  * the next match. The page scrolls on short screens instead of squeezing cards (the old one-screen fit cut cards off).
  * Every block links to the screen that holds the detail.
  */
-import {ChevronRight,CalendarDays,CircleAlert,FileSearch,ShieldAlert,Smartphone,TriangleAlert,UserX} from 'lucide-react';
+import {ChevronRight,CalendarDays,CircleAlert,FileSearch,Goal,ShieldAlert,Smartphone,TriangleAlert,UserX} from 'lucide-react';
 import type {PipelineSummary} from '@/application/data-status.server';
 import {allMatches,competitionById,competitionShort,competitionKind,leagueOf,seasonData,seasonLoadState,squadOf,standingsGroups} from '@/application/football-store';
 import type {PublicMatch} from '@/application/public-dataset';
@@ -123,6 +123,9 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
   <header className="hm-head"><h1 id="hm-title">{t('What you need to know today')}</h1><span>{date(today,{weekday:'long',day:'numeric',month:'long'})}</span></header>
   {/* Whose site this is, on the first screen (11 Nov 2026: 3 of 4 testers took it for the club's official app). */}
   <p className="hm-owner">{t('By WingZab, not an official site · data from Thai League’s official records')} · <a href="/about">{t('About')}</a></p>
+  {/* Every league's matches of the day, one tap away (8 Dec 2026, FotMob as the model: matches first). */}
+  {(()=>{const n=allMatches().filter(m=>m.date===today).length;return <a className="hm-scores" href={href('/matches')}><Goal size={18} aria-hidden/>
+   <span><strong>{n?t('{n} matches today in every league',{n}):t('Matches in every league')}</strong><small>{t('Results, fixtures and goal clips · Thai League 1–3 and cups')}</small></span><ChevronRight size={16} aria-hidden/></a>})()}
   <div className="hm-grid">
    <div className="hm-main">
     {next&&opponent?<><a className="hm-next" href={href('/#opposition')}>

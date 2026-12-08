@@ -1,6 +1,8 @@
 // UX-002: a single product map for desktop, mobile and route ownership.
 export const productModules = [
  {id:'home',label:'Home',href:'/home'},
+ // Matches of the day across Thai League 1-3 and cups, FotMob-style (8 Dec 2026, owner: "ต้นแบบเราจะเป็น fotmob").
+ {id:'scores',label:'Scores',href:'/matches'},
  {id:'squad',label:'Squad',href:'/#squad'},
  {id:'tactics',label:'Line Up',href:'/tactics'},
  {id:'board',label:'Tactical Board',href:'/tactics?view=board'},
@@ -39,6 +41,7 @@ type NavigationGroup={label:string;/** Short label for the phone tab bar. */shor
 // Presentation navigation only: parked URLs, permissions and domain data stay unchanged.
 export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Home',primary:'home',members:['home']},
+ {label:'Scores',primary:'scores',members:['scores']},
  {label:'Squad',primary:'squad',members:['squad']},
  {label:'Line Up',primary:'tactics',members:['tactics']},
  {label:'Tactical Board',short:'Board',primary:'board',members:['board']},
