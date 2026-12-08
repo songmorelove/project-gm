@@ -1,40 +1,76 @@
-# Project GM — working rules
+# Project GM — working rules for any AI agent
 
-Project GM is Film's portfolio demo for a football-data role at Police Tero FC: a
-football-department web app (Squad/Profile, Tactics, Opposition Report, Matchday)
-built on official Thai League data. Current plan and status: [docs/DEMO_PLAN.md](docs/DEMO_PLAN.md).
-Stack and data-source reference: [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md).
+Project GM (https://projectgmdata.com) is a free Thai football-data website: Thai League 1/2/3 teams, players,
+tables, results, match reports with official highlight clips per goal, opposition reports, a tactics board, a
+dream-team builder, coaches, transfers, Asia and บอล 7 สี (Channel 7HD school 7-a-side). It is built and owned by the
+owner, who signs everything as **WingZab** — never write his real name anywhere (site, posts, commits, docs). It launched
+publicly on 29 Nov 2026; sign-in (Google) is optional.
+
+Read first: this file, then [docs/DEMO_PLAN.md](docs/DEMO_PLAN.md) (newest-first log of every change; search it before
+asking), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources) and, for highlight reading,
+[docs/AI_HIGHLIGHT_JOB.md](docs/AI_HIGHLIGHT_JOB.md).
+
+## Working with the owner
+
+- Reply in **Thai** and call him **"พี่หมีพูห์"**. He prefers you to work a task through on your own and report
+  briefly at the end; don't ask him for facts you can work out yourself.
+- He approves site changes for the live site with the words **"ขึ้น live"**. Without them, don't.
+- He does not read Back office › Usage himself; he asks the agent to check it (see below).
+- From 8 Dec 2026 he works with OpenBot instead of Claude. Earlier Claude-only notes (Project docs, memory) are not
+  in this repo; what an agent needs is here and in `docs/`.
 
 ## Hard rules
 
-1. **Secrets** — never open, print, copy or commit `.env*` files, keys, tokens or passwords.
-2. **Hosting** — the demo is hosted on Vercel (owner approved 16 Oct 2026), **not indexed** (`public/robots.txt`, noindex
-   and reserved headers from `proxy.ts`). It had a demo password (`DEMO_PASSWORD`, sign-in page `/demo-access`); on
-   16 Nov 2026 the owner had it removed — first on the dev link, then everywhere ("ลบรหัสออกให้หมด … ยกเว้นหน้า admin").
-   `DEMO_GATE=on` on the host brings it back (`demoGateOn`); turn it on only when the owner asks. The owner creates and signs in to
-   host accounts himself. Any other public host, removing the back-office password, or any **production database** work still
-   needs the owner to ask for that exact action. The back office (`/admin`: data checks, database inventory, update
-   history, 90-day plan; owner asked 18 Oct 2026) has a second password, `ADMIN_PASSWORD`, set by the owner in Vercel
-   (sign-in `/admin-access`); hosted without it the back office stays locked. It only reads committed files.
-3. **Data updates** — official data is refreshed by the scheduled GitHub Actions job `update-data.yml` (owner approved
-   16 Oct 2026) or by `update-data.bat`; both only download official data (read-only) and commit files, every run is
-   logged in `data/thaileague/runs.jsonl` and reversible through git. **Database writes** still go only to the Supabase
-   validation project through a script the owner runs himself; agents never write to a database directly.
-4. **No invented football facts.** Every published fact comes from an official source with its URL, retrieval
-   time and hash. Unknown stays unknown (shown as "—"), never 0.
-5. **Don't destroy history.** Old docs and data artifacts move to `docs/archive/` or stay in place; nothing is deleted.
+1. **Secrets** — never open, print, copy or commit `.env*` files, keys, tokens or passwords. Never type a password or
+   a verification code for the owner and never solve a CAPTCHA: he types those himself.
+2. **Hosting** — Vercel. Live = branch `claude-workspace-20261014` → https://projectgmdata.com. Dev = branch `dev` →
+   https://project-gm-git-dev-songmorelove.vercel.app. Search engines may list the live site (`SITE_INDEXING=on`,
+   28 Nov 2026); AI crawlers stay blocked (`application/site-indexing.ts`). The old demo password is off
+   (`DEMO_GATE=on` would bring it back — only if he asks). The back office `/admin` has its own `ADMIN_PASSWORD`
+   (sign-in `/admin-access`, with "remember this device for 90 days").
+3. **Data updates** — official data is refreshed by GitHub Actions (`.github/workflows/update-*.yml`: Thai League
+   10:07 and 23:37 Bangkok, Asia, Thailand national teams, บอล 7 สี). They only download official data and commit
+   files. **Agents never add, change or delete database records directly** — not through the Upstash or Supabase
+   console, an API, a script or any command. Upstash holds real users' data (Google sign-in members, saved teams,
+   feedback messages, usage records) and has no history to undo a mistake; its free plan also caps commands per month.
+   Reading is fine (e.g. Back office › Usage), and so is changing files in `data/` through git, and changing the site's
+   code (dev first) so the site itself writes differently. If a database record really must change, explain what and
+   why and let the owner do it or tell you to.
+4. **No invented football facts.** Every fact comes from an official source. Unknown stays unknown ("—" / empty),
+   never 0, never a guess. A player's name is used only when it matches the official line-up.
+5. **Don't destroy history.** Nothing in `docs/` or `data/` is deleted; old material moves to `docs/archive/`.
+6. **Sources** — Transfermarkt blocks automated reading: don't work around it.
 
-## How to work
+## How to change the site
 
-- Small, reversible changes on the `claude-workspace-*` branch; commit when tests pass; never force-push.
-- Since 27 Oct 2026 (owner): site changes go to the `dev` branch first. Merge the live branch
-  (`claude-workspace-20261014`, which the data bot also updates) into `dev`, push `dev`, and send the owner the dev
-  link (Vercel preview of `dev`). Only after the owner says it passes, merge `dev` into the live branch and push.
-  Data-only updates (results sync, goal-video readings) may go straight to the live branch. Visits on the dev link
-  are not counted in Back office › Usage.
-- Before finishing a change: `npm run typecheck`, `npm run build`, and the relevant `node --test tests/<file>.test.mjs`.
-  Known pre-existing failures (Windows CRLF hash drift in historical 2025/26 pipeline tests) are listed in DEMO_PLAN.md.
-- UI: English and Thai via the translation files; light, professional, football information first; no source/audit
-  banners on coach screens; must work on laptop (1440), tablet (1180) and phone (390).
-- Code must not hard-code a single league or season: competitions and seasons are data.
-- Docs: update [docs/DEMO_PLAN.md](docs/DEMO_PLAN.md) for status; don't create new handoff files.
+- Site changes go to **`dev` first**. Then send him the dev link. Only after **"ขึ้น live"**:
+  ```
+  git fetch origin
+  git checkout -B release origin/claude-workspace-20261014
+  git merge --no-ff origin/dev
+  git push origin release:claude-workspace-20261014
+  git push origin release:dev
+  ```
+- Data-only changes (goal-video readings, formations) may go straight to live — but never merge `dev` into live for
+  them (dev can hold unapproved site changes). See `docs/AI_HIGHLIGHT_JOB.md`.
+- Never force-push. Small, reversible commits.
+- Checks before finishing: `npx tsc --noEmit --incremental false -p tsconfig.json`, `node scripts/copy-public-data.mjs`
+  then `npm run build`, and tests: `node scripts/run-tests.mjs` (fails only on failures not in
+  `tests/known-failures.json`) or `node --test tests/*.test.mjs` before/after with the same failing set (about 20
+  historical-pipeline files fail already on Linux).
+- Deploy status: `gh api repos/songmorelove/project-gm/commits/<sha>/status --jq .state` → `success`.
+- Add a newest-first entry to `docs/DEMO_PLAN.md` for every change (what, why, owner's words, files, checks).
+- UI: Thai and English through the translation files (`app/i18n-th.ts`); football information first; must work on
+  laptop (1280–1440) and phone (375–390). Code must not hard-code a league or season.
+
+## Regular jobs
+
+- **Highlight reading** — Monday and Thursday 19:40 Bangkok: read the official YouTube highlights of newly finished
+  T1/T2/T3 matches into `data/goal-videos/` (scorer from the official report; assist, situation, flank and clip times
+  from the commentary) and publish straight to live, then merge live into dev. Full instructions and helpers:
+  `docs/AI_HIGHLIGHT_JOB.md`, `scripts/highlight-reading/`. Needs a real browser on the owner's computer (YouTube).
+  When OpenBot takes this over, the owner's old Claude scheduled task must be switched off.
+- **Usage check** — when he asks "มีคนเข้าไหม": open https://projectgmdata.com/admin/usage (he signs in once himself).
+  Since 6 Dec 2026 automated browsers are not recorded and probable bots (outside Thailand, one page, no button,
+  ≤15 s) are left out and counted separately; days older than 30 days still include bots. Mark the owner's own
+  browsers "ไม่ต้องนับเบราว์เซอร์นี้" on that page.

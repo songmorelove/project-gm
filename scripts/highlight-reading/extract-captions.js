@@ -1,0 +1,11 @@
+// Paste into the browser's JavaScript console (or an agent's page-script tool) on https://www.youtube.com/watch?v=<id>.
+// Mutes and plays the video, waits out a pre-roll ad (clicks Skip when offered), switches on the Thai auto-captions and
+// returns one line: channel, publish date, title, length, then '<second> <caption>' pairs joined by '/'. NO CAPTIONS = try again.
+window.__tt=null;const of=window.fetch;window.fetch=async function(...a){const r=await of.apply(this,a);try{const u=(a[0]&&a[0].url)||String(a[0]);if(/timedtext/.test(u)&&/lang=th/.test(u))r.clone().text().then(t=>{if(t.length>200)window.__tt=t})}catch(e){}return r};
+const XO=XMLHttpRequest.prototype.open,XS=XMLHttpRequest.prototype.send;XMLHttpRequest.prototype.open=function(m,u){this.__u=String(u);return XO.apply(this,arguments)};XMLHttpRequest.prototype.send=function(){this.addEventListener('load',()=>{try{if(/timedtext/.test(this.__u)&&/lang=th/.test(this.__u)&&this.responseText.length>200)window.__tt=this.responseText}catch(e){}});return XS.apply(this,arguments)};
+await new Promise(r=>setTimeout(r,1500));const p=document.querySelector('#movie_player');try{p.mute();p.playVideo()}catch(e){}
+for(let i=0;i<90&&p.classList.contains('ad-showing');i++){document.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button-modern,.ytp-ad-skip-button')?.click();await new Promise(r=>setTimeout(r,1000))}window.__tt=null;await new Promise(r=>setTimeout(r,800));
+try{p.loadModule('captions');p.setOption('captions','track',{});p.setOption('captions','track',{languageCode:'th',kind:'asr'})}catch(e){}
+for(let i=0;i<24&&!window.__tt;i++)await new Promise(r=>setTimeout(r,500));try{p.pauseVideo()}catch(e){}
+const R=p.getPlayerResponse?.()||{};const M=R.microformat?.playerMicroformatRenderer||{};const head=(R.videoDetails?.author||'')+' '+(M.publishDate||'')+' '+(R.videoDetails?.title||'')+' ## '+(M.title?.simpleText||'');
+if(!window.__tt)head+' NO CAPTIONS';else{const j=JSON.parse(window.__tt);const dur=document.querySelector('video')?.duration;head+' || '+Math.round(dur)+'s|'+(j.events||[]).filter(e=>e.segs).map(e=>[e.tStartMs/1000,e.segs.map(s=>s.utf8).join('').replace(/\n/g,' ').replace(/>> |\[เสียงเชียร์\]|ครับ/g,'').trim()]).filter(l=>l[0]>=5&&l[1]).map(l=>l[0].toFixed(0)+' '+l[1]).join('/')}
