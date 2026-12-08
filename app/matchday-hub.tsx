@@ -121,7 +121,7 @@ function MatchdayContent({mode,clubName='Police Tero FC'}:{mode:'calendar'|'fixt
   const linkedClub=()=>{if(typeof window==='undefined'||mode!=='fixtures')return null;const c=new URLSearchParams(window.location?.search??'').get('club');return c&&games.some(m=>m.home===c||m.away===c)?c:null};
   const [clubPick,setClub]=useState(()=>linkedClub()??(mode!=='fixtures'&&games.some(m=>m.home===clubName||m.away===clubName)?clubName:'All clubs'));
   const remember=(next:Record<string,string|null>)=>{if(mode!=='fixtures'||typeof window==='undefined'||!window.location?.href||!window.history)return;const u=new URL(window.location.href);for(const [k,v] of Object.entries(next)){if(v===null)u.searchParams.delete(k);else u.searchParams.set(k,v);}if(u.href!==window.location.href)window.history.replaceState(window.history.state,'',u);};
-  // The calendar shows only the viewed club's matches (27 Oct, Film: the all-matches view removed).
+  // The calendar shows only the viewed club's matches (27 Oct, WingZab: the all-matches view removed).
   const club=mode==='calendar'?clubName:clubPick;
   const [status,setStatus]=useState('All matches');
   const [month,setMonth]=useState(()=>bangkokToday().slice(0,7));

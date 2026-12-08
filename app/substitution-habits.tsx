@@ -1,5 +1,5 @@
 "use client";
-// Opposition › Substitutions (26 Oct, Film): how the opponent's head coach uses the bench — when, at what score,
+// Opposition › Substitutions (26 Oct, WingZab): how the opponent's head coach uses the bench — when, at what score,
 // like-for-like or more attacking, who comes off, who comes on, and goals by substitutes. Official reports only.
 import {useMemo} from 'react';
 import {archivedMatchReports} from '../application/match-report';
@@ -41,7 +41,7 @@ function habitIn(x:SubstitutionHabits['byState'][ScoreState]):{what:string;detai
  return {what,detail:tr('{n} changes · usually around minute {m}',{n:x.subs,m:round(x.avgMinute)})};
 }
 
-/** Opposition › Substitutions, written for coaches rather than analysts (27 Oct, Film: "hard to read for people who are
+/** Opposition › Substitutions, written for coaches rather than analysts (27 Oct, WingZab: "hard to read for people who are
  *  not data people"): four plain statements, when the changes come, what happens when they are ahead / level / behind,
  *  who usually comes off and on; every match's changes are one click away. */
 export function SubstitutionHabitsView({club}:{club:string}){

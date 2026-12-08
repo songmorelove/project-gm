@@ -1,5 +1,5 @@
 "use client";
-// Team › Overview, second design (26 Oct, Film: "upgrade"): one strip with the season in numbers and form, the league
+// Team › Overview, second design (26 Oct, WingZab: "upgrade"): one strip with the season in numbers and form, the league
 // position after every matchday, all results in one list (each opens the match report page), the next match with the
 // opponent's place and form, the fixtures after it, and the club's top scorers.
 import {useEffect,useMemo,useRef,useState} from 'react';

@@ -23,7 +23,7 @@ const sameBuild=(entry:IndexEntry&Fingerprinted,inHand:Fingerprinted)=>JSON.stri
 const bundledFor=(entry:IndexEntry&Fingerprinted)=>entry.file==='thaileague-226.json'&&sameBuild(entry,bundledLeague as Fingerprinted);
 
 // Hosted cold starts can drop a request: each file is tried three times before the load counts as failed (26 Oct —
-// Film's Line Up once showed only the bundled league data: no cup XI, no last-5 marks, no data time).
+// WingZab's Line Up once showed only the bundled league data: no cup XI, no last-5 marks, no data time).
 const get=async<T,>(file:string):Promise<T>=>{
  for(let attempt=0;;attempt++){
   // Static copy first (CDN, public/data), then the data route (local servers, or a build without the copy).

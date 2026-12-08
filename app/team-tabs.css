@@ -2,11 +2,11 @@
 .gm-teamtabs{display:flex;align-items:center;gap:6px 24px;flex-wrap:wrap;border-bottom:1px solid #dce3eb;padding:0 2px;margin:0 0 6px}
 .gm-teamtabs-id{display:inline-flex;align-items:center;gap:8px;margin-right:6px;font-size:16px}
 .gm-teamtabs-id [class*=crest],.gm-teamtabs-id img{width:24px!important;height:26px!important}
-.gm-product-shell .gm-teamtabs a,.gm-teamtabs a{display:inline-flex;align-items:center;min-height:40px;padding:0;border-bottom:3px solid transparent;color:#697d90;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gm-product-shell .gm-teamtabs a,.gm-teamtabs a{display:inline-flex;align-items:center;min-height:40px;padding:0;border-bottom:3px solid transparent;color:#53647a;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 .gm-product-shell .gm-teamtabs a:hover,.gm-teamtabs a:hover{color:var(--gm-text,#0F2239)}
 .gm-product-shell .gm-teamtabs a[aria-current=page],.gm-teamtabs a[aria-current=page]{border-color:#a01039;color:#a01039}
 /* The team page's own tab bar: the Opposition report tab is a link to that page. */
-.gm-product-shell .to-tabs a.to-tab-link,.to-tabs a.to-tab-link{border-bottom:3px solid transparent;padding:12px 0;color:#697d90;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
+.gm-product-shell .to-tabs a.to-tab-link,.to-tabs a.to-tab-link{border-bottom:3px solid transparent;padding:12px 0;color:#53647a;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap}
 .gm-product-shell .to-tabs a.to-tab-link:hover{color:#a01039}
 /* Opposition report as a tab of the team page (3 Nov): team header, tabs, match band, then the report's sections. */
 .gm-product-shell .or-page[data-team-tabs]>.or-hero.or-teamhero{display:flex!important;flex-direction:column;align-items:stretch!important;gap:8px!important;padding:0!important;background:transparent!important;color:var(--gm-text,#0F2239)!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}

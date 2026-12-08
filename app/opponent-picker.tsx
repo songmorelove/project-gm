@@ -1,6 +1,6 @@
 "use client";
 /**
- * Opposition › choose an opponent (26 Oct, Film: "still hard to pick"): the long alphabetical select becomes the same
+ * Opposition › choose an opponent (26 Oct, WingZab: "still hard to pick"): the long alphabetical select becomes the same
  * searchable panel as the header club picker — search in English or Thai, the next opponents first, then the clubs of
  * our own league in table order (place and points shown), then the other leagues and cup-only clubs.
  */

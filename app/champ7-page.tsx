@@ -78,6 +78,8 @@ export function Champ7Page(){
  const {cur,all,stillIn}=derived;
  const avg=all.played?(all.goals/all.played).toFixed(1):'—';
  const curIndex=cur?data.rounds.findIndex(r=>r.name===cur.name):-1;
+ // The round the rounds row opens on (8 Dec 2026 mobile audit): the current one, else the last with dates.
+ const focusIndex=curIndex>=0?curIndex:data.rounds.map(r=>!!r.first).lastIndexOf(true);
  const publishedDates=data.event.dates?.replace(/^เริ่มแข่งขัน\s*วันที่\s*/,'')??null;
 
  return <section className="c7" aria-labelledby="c7-title">
@@ -100,7 +102,7 @@ export function Champ7Page(){
   </dl>
 
   <ScrollRow className="c7-rounds" label={t('Rounds')}>{data.rounds.map((r,i)=>{const state=i<curIndex||(r.matches>0&&r.played===r.matches)?'done':i===curIndex?'now':'next';
-   return <button key={r.name} type="button" data-state={state} aria-current={state==='now'?'step':undefined} disabled={!r.first} onClick={()=>r.first&&go({tab:'matches',date:r.first})} title={r.first?span(r.first,r.last):t('Dates not published yet')}>
+   return <button key={r.name} type="button" data-state={state} aria-current={state==='now'?'step':undefined} data-focus={i===focusIndex||undefined} disabled={!r.first} onClick={()=>r.first&&go({tab:'matches',date:r.first})} title={r.first?span(r.first,r.last):t('Dates not published yet')}>
     <span>{roundLabel(r.name,L)}</span><small>{r.first?span(r.first,r.last):t('dates to come')}</small></button>})}</ScrollRow>
 
   <nav className="c7-tabs" aria-label={t('Schools 7-a-side')}>{TABS.map(x=>{const Icon=x.icon;return <button key={x.id} type="button" aria-pressed={view.tab===x.id} onClick={()=>go({tab:x.id,school:null})}><Icon size={15} aria-hidden/><span>{t(x.label)}</span></button>})}</nav>

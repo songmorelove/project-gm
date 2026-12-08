@@ -69,7 +69,7 @@ two teams in similar colours need care when naming the cast. Lens distortion is 
 
 ## v4 plan — 95 % on every part (main project from 25 Oct)
 
-Film's target: from the first live, full-speed frame after the cut to the goal, the replay must match the video at
+WingZab's target: from the first live, full-speed frame after the cut to the goal, the replay must match the video at
 95 % or better in **people count, standing positions and movement** (and ball). "95 %" is measured, not judged:
 `score.mjs` compares a published goal with hand-checked truth frames (see its header); the score of a goal is its
 weakest part, so 95 means count, position (≤ 1 m in the box, ≤ 1.5 m outside), movement (≤ 1 m per step), ball and

@@ -1,4 +1,4 @@
-// How a club's head coach uses substitutions (26 Oct, Film): when the changes come, what the score was, whether a
+// How a club's head coach uses substitutions (26 Oct, WingZab): when the changes come, what the score was, whether a
 // change was like-for-like or pushed the team forward / back (by the official positions of the two players), who
 // usually comes off and who comes on, and goals by substitutes. Built only from official match reports of the season;
 // matches under a previous coach are left out so a new coach's habits are not mixed with the old one's.

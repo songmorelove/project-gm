@@ -32,7 +32,7 @@
 .ls-table td:first-child{color:var(--gm-muted);width:22px}
 .gm-product-shell .ls .md-club-button{display:flex;align-items:center;gap:7px;border:0!important;background:none!important;padding:0!important;min-height:26px!important;text-align:left;font-size:12.5px;color:inherit;white-space:nowrap}
 .gm-product-shell .ls .md-club-button .md-crest{width:18px!important;height:20px!important;flex:none}
-/* The viewed club: navy, so it never reads as the red relegation zone (26 Oct, Film). */
+/* The viewed club: navy, so it never reads as the red relegation zone (26 Oct, WingZab). */
 .ls tr.selected td{background:#e9f0fa}
 .ls tr.selected td:nth-child(2) span{font-weight:700}
 .ls tr.selected td:first-child{box-shadow:inset 3px 0 #1d3150}
@@ -129,7 +129,7 @@
 .ls-table tr[data-zone=asia2]{--zone:#7c3aed}
 .ls-table tr[data-zone=qualify]{--zone:#16a34a}
 .ls-table tr[data-zone=relegation]{--zone:#dc2626}
-.ls-table tr[data-zone] td:first-child{font-weight:700;color:var(--zone)}
+.ls-table tr[data-zone] td:first-child{font-weight:700;color:color-mix(in srgb,var(--zone) 72%,#000)}
 .ls-table tr[data-zone=relegation] td{background:color-mix(in srgb,#dc2626 4%,transparent)}
 .ls-table tr[data-zone=champion] td{background:color-mix(in srgb,#ca8a04 6%,transparent)}
 .ls-table tr.selected[data-zone] td{background:#e9f0fa}
@@ -178,7 +178,7 @@
 .ls-move{font-style:normal;font-size:8.5px;font-weight:700;margin-left:3px;color:#C2410C;vertical-align:1px}.ls-move[data-up]{color:#1F7A4D}
 .ls-next span{display:inline-flex;align-items:center;gap:3px}.ls-next [class*=crest]{width:16px!important;height:18px!important}.ls-next small{font-size:9.5px;color:var(--gm-muted,#64748b)}
 .ls-next-h{white-space:nowrap}
-/* Table page scorers (26 Oct, Film: "can it show more?"): one-line names, short rows, the list fills the card and scrolls. */
+/* Table page scorers (26 Oct, WingZab: "can it show more?"): one-line names, short rows, the list fills the card and scrolls. */
 .ls-compact{display:flex;flex-direction:column;min-height:0}
 .ls-compact .ls-hero{padding:6px 10px}.ls-compact .ls-no{width:32px;height:32px;font-size:12px}.ls-compact .ls-hero strong{font-size:22px}
 .ls-compact .ls-hero b{display:block;white-space:nowrap;-webkit-line-clamp:unset}
@@ -221,7 +221,7 @@
 .ls-hero[data-link]:hover{filter:brightness(1.12)}
 .ls-leaders [data-link]:focus-visible{outline:2px solid #B5122F;outline-offset:2px}
 
-/* Team stats, calmer (27 Oct, Film: "looks odd"): plain numbers (no in-cell bars or colour blocks), one neutral rule under
+/* Team stats, calmer (27 Oct, WingZab: "looks odd"): plain numbers (no in-cell bars or colour blocks), one neutral rule under
    each group, the sorted column a light grey with its numbers in bold, card colours only as small marks in the header. */
 .ls-tt .ls-tt-groups th span{border-bottom:2px solid #d5dde7!important;color:#475569}
 .ls-tt [data-sorted]{background:#f3f5f8!important}
@@ -240,7 +240,7 @@
 .ls-zonebar-label{font-size:11.5px;font-weight:700;color:var(--gm-muted);text-transform:uppercase;letter-spacing:.03em}
 .gm-product-shell .ls .ls-zonechips{display:flex;gap:2px;background:var(--gm-raised,#e2e8f0);border-radius:10px;padding:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .gm-product-shell .ls .ls-zonechips button,.gm-product-shell .ls .ls-zone-national{display:inline-flex;align-items:center;gap:5px;min-height:30px!important;height:30px;padding:0 11px!important;border:0!important;border-radius:8px!important;background:none!important;font-size:12.5px!important;white-space:nowrap;color:var(--gm-muted);font-weight:600}
-.ls-zonechips button small{font-size:10.5px;font-weight:500;color:#8a9bb0}
+.ls-zonechips button small{font-size:10.5px;font-weight:500;color:#53647a}
 .gm-product-shell .ls .ls-zonechips button[aria-pressed=true]{background:var(--gm-surface,#fff)!important;color:var(--gm-text);font-weight:700;box-shadow:0 1px 2px rgb(15 34 57/.12)}
 .ls-zonechips button[data-own]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gm-accent,#B5122F)}
 .gm-product-shell .ls .ls-zone-national{border:1px solid var(--gm-line,#d6dde5)!important;background:var(--gm-surface,#fff)!important;color:var(--gm-text)}

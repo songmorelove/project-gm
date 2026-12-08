@@ -188,7 +188,7 @@ html:root:has(.gm-tactical-board:not([hidden])){height:auto;overflow:visible}
 .selection-picker[data-slot=sheet-content] button.current{background:#f5e5eb}
 .selection-picker[data-slot=sheet-content]>button.picker-remove{justify-content:center;margin-top:8px;color:#a01537;border:1px solid #f0c9d4}
 .gm-product-shell .selection-tables tr.drop-target{outline:2px solid #971334;outline-offset:-2px;background:#fdf2f5}
-.gm-product-shell .selection-tables tr.drop-hint td{height:40px;text-align:center;font-size:12px;color:#7a8a9c;border:1px dashed #c9d3de;background:#f8fafc}
+.gm-product-shell .selection-tables tr.drop-hint td{height:40px;text-align:center;font-size:12px;color:#53647a;border:1px dashed #c9d3de;background:#f8fafc}
 .gm-product-shell .selection-marker[data-drag]{cursor:grab;touch-action:none}
 .gm-product-shell .selection-tables tr[data-drop]{cursor:grab}
 .gm-product-shell .selection-tables .selection-row-shirt{touch-action:none}

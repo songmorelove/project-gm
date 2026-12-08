@@ -97,7 +97,7 @@
 .pp-kpis dd{margin:0;font-size:22px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
 .pp-kpis dt{font-size:11px;color:var(--gm-muted)}
 .pp-kpis p{margin:4px 12px 0;font-size:11px;color:var(--gm-muted)}
-.pp [data-zero]{color:#b7c2ce!important;font-weight:400}
+.pp [data-zero]{color:var(--gm-muted,#53647a)!important;font-weight:400}
 .pp-body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:10px}
 .pp-col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
 .pp .pc-block{margin:0;padding:10px 12px;border:1px solid var(--gm-line);border-radius:12px;background:var(--gm-surface);min-height:0}

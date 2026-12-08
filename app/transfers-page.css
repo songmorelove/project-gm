@@ -1,5 +1,5 @@
 /* Transfers page (26 Oct). */
-.tr-page{--tr-line:#e2e8f0;--tr-muted:#64748b;--tr-ink:#16233a;display:flex;flex-direction:column;gap:10px;min-height:0;height:100%;color:var(--tr-ink);font-size:12.5px}
+.tr-page{--tr-line:#e2e8f0;--tr-muted:var(--gm-muted,#53647a);--tr-ink:#16233a;display:flex;flex-direction:column;gap:10px;min-height:0;height:100%;color:var(--tr-ink);font-size:12.5px}
 .tr-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:none}
 .tr-head h1{margin:0 6px 0 0;font-size:22px;font-weight:800}
 .tr-leagues{display:flex;gap:3px;padding:4px;background:#eaf0f6;border-radius:10px}
@@ -17,7 +17,7 @@
 .gm-product-shell .tr-club-btn[aria-pressed=true]{background:color-mix(in srgb,#B5122F 9%,#fff)!important}
 .tr-club-btn[data-own]{box-shadow:inset 3px 0 #B5122F}
 .tr-club-btn b{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-club-btn em{display:inline-flex;align-items:center;gap:1px;font-style:normal;font-size:10.5px;font-weight:700;color:#15803d;min-width:26px}.tr-club-btn em.out{color:#c2410c}
+.tr-club-btn em{display:inline-flex;align-items:center;gap:1px;font-style:normal;font-size:10.5px;font-weight:700;color:#166534;min-width:26px}.tr-club-btn em.out{color:#9a3412}
 .tr-all{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--tr-ink);color:#fff;font-size:9.5px;font-weight:700}
 .tr-crest{width:20px;height:20px;object-fit:contain;flex:none}.tr-crest-none{display:grid;place-items:center;border-radius:50%;background:#e2e8f0;font-size:8.5px;font-weight:700;color:#475569}
 .tr-main{min-height:0;display:flex;flex-direction:column;gap:10px}

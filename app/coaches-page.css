@@ -96,7 +96,7 @@
  .co-col,.co-col-side{flex-basis:100%}
 }
 .to-heading p .co-inline::before{content:" · "}
-/* 4 Nov 2026 (Film: "สถิติกับการค้นหาต้องดีกว่านี้"): search list, League 3 zones, leaders, sortable table, before → after,
+/* 4 Nov 2026 (WingZab: "สถิติกับการค้นหาต้องดีกว่านี้"): search list, League 3 zones, leaders, sortable table, before → after,
    and on a coach's page the results strip, splits, table halves and the impact of his arrival. */
 .co-searchbox{position:relative;min-width:300px;flex:0 1 380px}
 .co-searchbox .co-search{min-width:0;width:100%;box-sizing:border-box}
@@ -215,7 +215,7 @@ a.co-sq-link:hover .co-sq{outline:2px solid #0F2239;outline-offset:1px}
 .cf-sort{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:12.5px;color:var(--gm-muted,#5A6B80)}
 .cf-sort select{min-height:34px;border:1px solid var(--gm-line,#D6DDE5);border-radius:9px;padding:0 8px;font:inherit;font-size:13px;background:#fff;color:var(--gm-text,#0F2239)}
 .cf-table td{vertical-align:middle}
-.cf-table tr[data-few] td{color:#7b8a9c}
+.cf-table tr[data-few] td{color:#53647a}
 .cf-who{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
 .co-free{font-style:normal;font-size:11px;font-weight:700;color:#8a5a00;background:#FFF4DB;border-radius:999px;padding:1px 8px;white-space:nowrap}
 .cf-who .co-now{font-size:11px}
@@ -234,7 +234,7 @@ a.co-sq-link:hover .co-sq{outline:2px solid #0F2239;outline-offset:1px}
 .cf-short-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .cf-short-list li{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border:1px solid var(--gm-line,#D6DDE5);border-radius:999px;font-size:13px}
 .cf-short-list small{color:var(--gm-muted,#5A6B80)}
-.cf-short-list button{border:0;background:none;color:#7b8a9c;cursor:pointer;display:inline-flex;padding:2px}
+.cf-short-list button{border:0;background:none;color:#53647a;cursor:pointer;display:inline-flex;padding:2px}
 .cf-compare th[scope=row]{text-align:left;font-weight:600;color:var(--gm-muted,#5A6B80);font-size:12.5px;white-space:nowrap}
 .cf-compare td[data-best]{font-weight:700;color:#15803d}
 @media (max-width:1180px){.cf-layout{grid-template-columns:240px minmax(0,1fr)}}

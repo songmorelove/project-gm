@@ -95,7 +95,7 @@ export function HomePortal(_props:{summary?:PipelineSummary}={}){
   const lost=-a.lateSwings.reduce((s,x)=>s+Math.min(0,x.pointsChange),0);
   // Half or more of 6+ goals in the last 15 minutes (12 Nov 2026: league-only, Police Tero's 12 of 24 is exactly half).
   if(a.totalConceded>=6&&a.lateConceded*2>=a.totalConceded)notes.push({key:'late',level:'risk',icon:TriangleAlert,title:t('{c} of {t} goals conceded after the 75th minute',{c:a.lateConceded,t:a.totalConceded}),detail:[lost?t('{n} points lost late',{n:lost}):null,t('League matches')].filter(Boolean).join(' · '),href:'/?squadTab=analysis#squad',link:t('Our team')});
-  // 27 Oct (Film): the "only one goalkeeper has played" note is taken off the home page.
+  // 27 Oct (WingZab): the "only one goalkeeper has played" note is taken off the home page.
  }
  if(opponent){
   const last=resultsOf(opponent)[0];
