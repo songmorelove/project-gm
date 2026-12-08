@@ -14,8 +14,7 @@ asking), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources)
 
 - Reply in **Thai** and call him **"พี่หมีพูห์"**. He prefers you to work a task through on your own and report
   briefly at the end; don't ask him for facts you can work out yourself.
-- He approves with clear words: **"ได้"** for posting or sending anything on his behalf, **"ขึ้น live"** for putting
-  site changes on the live site. Without them, don't.
+- He approves site changes for the live site with the words **"ขึ้น live"**. Without them, don't.
 - He does not read Back office › Usage himself; he asks the agent to check it (see below).
 - From 8 Dec 2026 he works with OpenBot instead of Claude. Earlier Claude-only notes (Project docs, memory) are not
   in this repo; what an agent needs is here and in `docs/`.
@@ -35,8 +34,7 @@ asking), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources)
 4. **No invented football facts.** Every fact comes from an official source. Unknown stays unknown ("—" / empty),
    never 0, never a guess. A player's name is used only when it matches the official line-up.
 5. **Don't destroy history.** Nothing in `docs/` or `data/` is deleted; old material moves to `docs/archive/`.
-6. **Images** — no club crests or player photos in promotional images or videos; no broadcast footage in our own
-   clips; no school children's names in posts. Transfermarkt blocks automated reading: don't work around it.
+6. **Sources** — Transfermarkt blocks automated reading: don't work around it.
 
 ## How to change the site
 
@@ -71,15 +69,3 @@ asking), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources)
   Since 6 Dec 2026 automated browsers are not recorded and probable bots (outside Thailand, one page, no button,
   ≤15 s) are left out and counted separately; days older than 30 days still include bots. Mark the owner's own
   browsers "ไม่ต้องนับเบราว์เซอร์นี้" on that page.
-
-## Marketing (state on 8 Dec 2026)
-
-- Facebook Page "Project GM" (projectgm.data) and TikTok @project.gm. Goal: 1,000 page followers. Posting to Facebook
-  groups is blocked for the page until 1 Mar 2027.
-- Content series "Project GM ทำอะไรได้บ้าง": EP1 top scorer's goals (desktop video made, not posted yet), EP2 young
-  first-choice strikers (player search: FW, U23, sort by minutes), EP5 corner plan (tactics board), EP4 our team plus a
-  signing (dream team), EP3 a coach with a good record for a T3 club (status free + improved team + points per game; the
-  data has no coach ages). Each episode goes to the owner for "ได้" before posting.
-- Reel "conceded timing" (T1 2026/27, 76–90+ is the peak) made, not posted. Mascot "เจม" (sporty girl character) made
-  for a guided-tour clip; the owner's partner may record the voice.
-- Real visitors (bots excluded): about 10–14 a day on days with a post, 1–5 without; most come from Facebook on iPhone.
