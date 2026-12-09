@@ -100,7 +100,20 @@
      "title": "",
      "schoolName": "เทพศิรินทร์",
      "schoolLogoUrl": "https://champ7hd-static-dev.ch7.com/images/football2026/champion-hall/เทพศิรินทร์.png",
-     "highlights": "$7c:props:achievements:0:highlights",
+     "highlights": [
+      {
+       "key": "335:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "พิชญะ ชัยวรางกุล (เทพศิรินทร์)",
+       "displayOrder": 1
+      },
+      {
+       "key": "335:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ราชฤทธิ์ ช่วงกลาง (กันทรารมณ์) จำนวน 13 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -145,7 +158,20 @@
      "title": "",
      "schoolName": "องค์การบริหารส่วนจังหวัดชัยนาท",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/1.png",
-     "highlights": "$7c:props:achievements:1:highlights",
+     "highlights": [
+      {
+       "key": "210:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "พายัก สีพะนม (องค์การบริหารส่วนจังหวัดชัยนาท)",
+       "displayOrder": 1
+      },
+      {
+       "key": "210:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "รชฏ ประชาศิลป์ (หัวหินวิทยาคม) จำนวน 11 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -190,7 +216,20 @@
      "title": "",
      "schoolName": "ภัทรบพิตร",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ภัทรบพิตร.png",
-     "highlights": "$7c:props:achievements:2:highlights",
+     "highlights": [
+      {
+       "key": "209:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "จิระพงษ์ พึ่งวีระวงค์ (ภัทรบพิตร)",
+       "displayOrder": 1
+      },
+      {
+       "key": "209:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ธนากร กวีกมลชาติ (ภัทรบพิตร) จำนวน 11 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -235,7 +274,20 @@
      "title": "",
      "schoolName": "กันทรารมณ์",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/กันทรารมณ์.png",
-     "highlights": "$7c:props:achievements:3:highlights",
+     "highlights": [
+      {
+       "key": "208:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ทนงศักดิ์ ครุฑทะสาร",
+       "displayOrder": 1
+      },
+      {
+       "key": "208:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ศาสตราวุธ อุปชัย (กีฬาเทศบาลนครนครสวรรค์) , ภควัฒน์ สัพโส <br /> (หมอนทองวิทยา) จำนวน 14 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -280,7 +332,20 @@
      "title": "",
      "schoolName": "เทพศิรินทร์",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/เทพศิรินทร์.png",
-     "highlights": "$7c:props:achievements:4:highlights",
+     "highlights": [
+      {
+       "key": "207:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "อิคลาศ สันหรน (เทพศิรินทร์)",
+       "displayOrder": 1
+      },
+      {
+       "key": "207:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "นนทวัชษ์ อ้นสืบสาย <br class='sm:block md:hidden' /> (โพธินิมิตวิทยาคม) จำนวน 9 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -325,7 +390,20 @@
      "title": "",
      "schoolName": "ราชวินิตบางเขน",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางเขน.png",
-     "highlights": "$7c:props:achievements:5:highlights",
+     "highlights": [
+      {
+       "key": "206:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "อาทิตย์ หนองใด (ราชวินิตบางเขน)",
+       "displayOrder": 1
+      },
+      {
+       "key": "206:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ธีรศักดิ์ เผยพิมาย (สุรศักดิ์มนตรี) จำนวน 13 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -370,7 +448,20 @@
      "title": "",
      "schoolName": "สุรศักดิ์มนตรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
-     "highlights": "$7c:props:achievements:6:highlights",
+     "highlights": [
+      {
+       "key": "205:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ศราวุฒิ ถานะ <br class='block md:hidden' /> (สุรศักดิ์มนตรี)",
+       "displayOrder": 1
+      },
+      {
+       "key": "205:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "พีรพล จิตรสิงห์  (ราชวินิตบางเขน) จำนวน 11 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -415,7 +506,20 @@
      "title": "",
      "schoolName": "สุรศักดิ์มนตรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
-     "highlights": "$7c:props:achievements:7:highlights",
+     "highlights": [
+      {
+       "key": "204:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "นันทวุฒิ อ่อนลมูล (สุรศักดิ์มนตรี)",
+       "displayOrder": 1
+      },
+      {
+       "key": "204:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ศราวุฒิ ถานะ  (สุรศักดิ์มนตรี) จำนวน 16 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -460,7 +564,20 @@
      "title": "",
      "schoolName": "โพธินิมิตวิทยาคม",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/โพธินิมิตวิทยาคม.png",
-     "highlights": "$7c:props:achievements:8:highlights",
+     "highlights": [
+      {
+       "key": "203:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ปรเมศย์ อาจวิไล <br class='block md:hidden' /> (โพธินิมิตวิทยาคม)",
+       "displayOrder": 1
+      },
+      {
+       "key": "203:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ชนายุทธ ศรีสวัสดิ์ <br class='block md:hidden' /> (ราชวินิตบางแก้ว) จำนวน 16 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -505,7 +622,20 @@
      "title": "",
      "schoolName": "สุรศักดิ์มนตรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สุรศักดิ์มนตรี.png",
-     "highlights": "$7c:props:achievements:9:highlights",
+     "highlights": [
+      {
+       "key": "211:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ประกายเกียรติ สุขคง (สุรศักดิ์มนตรี)",
+       "displayOrder": 1
+      },
+      {
+       "key": "211:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "เจษฎากร ขาวงาม (สุรศักดิ์มนตรี) จำนวน 17 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -550,7 +680,20 @@
      "title": "",
      "schoolName": "อัสสัมชัญธนบุรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
-     "highlights": "$7c:props:achievements:10:highlights",
+     "highlights": [
+      {
+       "key": "212:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "วิริทธิ์พล ชนกกวินกุล (อัสสัมชัญธนบุรี)",
+       "displayOrder": 1
+      },
+      {
+       "key": "212:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "วิศรุต อิ่มอุระ  (สุรศักดิ์มนตรี) จำนวน 17 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -595,7 +738,20 @@
      "title": "",
      "schoolName": "อัสสัมชัญธนบุรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
-     "highlights": "$7c:props:achievements:11:highlights",
+     "highlights": [
+      {
+       "key": "213:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ปฏิภาณ ปิ่นเสริมสูตรศรี (อัสสัมชัญธนบุรี)",
+       "displayOrder": 1
+      },
+      {
+       "key": "213:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ณัฐวุฒิ นามทิพย์ (วัดสุทธิวราราม) และ เกรียรติศักดิ์ ธูปขุนทด (ราชวินิตบางแก้ว) <br /> จำนวน 12 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -640,7 +796,20 @@
      "title": "",
      "schoolName": "อัสสัมชัญธนบุรี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญธนบุรี.png",
-     "highlights": "$7c:props:achievements:12:highlights",
+     "highlights": [
+      {
+       "key": "214:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ก้องภพ ลวดทรง <br class='sm:block md:hidden' /> (อัสสัมชัญธนบุรี)",
+       "displayOrder": 1
+      },
+      {
+       "key": "214:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "อภิพัฒน์ สอิงทอง <br class='block md:hidden' /> (กีฬา จ.ขอนแก่น) และ วิทูร สุขจิตร (สารวิทยา) <br class='hidden md:block' /> จำนวน 11 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -685,7 +854,20 @@
      "title": "",
      "schoolName": "สวนกุหลาบวิทยาลัย ปทุมธานี",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สวนกุหลาบวิทยาลัย_ปทุมธานี.png",
-     "highlights": "$7c:props:achievements:13:highlights",
+     "highlights": [
+      {
+       "key": "215:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "อนุพงษ์ กิจพิบูลย์ (สวนกุหลาบฯ ปทุมธานี)",
+       "displayOrder": 1
+      },
+      {
+       "key": "215:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "จาตุรงณ์ พิมพ์คูณ <br class='sm:block md:hidden' /> (กีฬากรุงเทพมหานคร) จำนวน 22 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -730,7 +912,20 @@
      "title": "",
      "schoolName": "อัสสัมชัญศรีราชา",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญศรีราชา.png",
-     "highlights": "$7c:props:achievements:14:highlights",
+     "highlights": [
+      {
+       "key": "216:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "วานิช ใจแสน <br class='block md:hidden' /> (อัสสัมชัญศรีราชา)",
+       "displayOrder": 1
+      },
+      {
+       "key": "216:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ธวัชชัย บุพศิริ (ราชวินิตบางแก้ว) จำนวน 20 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -775,7 +970,20 @@
      "title": "",
      "schoolName": "อัสสัมชัญศรีราชา",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/อัสสัมชัญศรีราชา.png",
-     "highlights": "$7c:props:achievements:15:highlights",
+     "highlights": [
+      {
+       "key": "217:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "อนุวัฒน์ นาคเกษม <br class='block md:hidden' /> (อัสสัมชัญศรีราชา)",
+       "displayOrder": 1
+      },
+      {
+       "key": "217:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "อนุวัฒน์ นาคเกษม <br class='block md:hidden' /> (อัสสัมชัญศรีราชา) จำนวน 13 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -820,7 +1028,20 @@
      "title": "",
      "schoolName": "สารวิทยา",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/สารวิทยา.png",
-     "highlights": "$7c:props:achievements:16:highlights",
+     "highlights": [
+      {
+       "key": "218:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "จิราวุฒิ สารนันท์ <br class='block md:hidden' /> (สารวิทยา)",
+       "displayOrder": 1
+      },
+      {
+       "key": "218:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "จิราวุฒิ สารนันท์ (สารวิทยา) จำนวน 16 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -865,7 +1086,20 @@
      "title": "",
      "schoolName": "ราชวินิตบางแก้ว",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางแก้ว.png",
-     "highlights": "$7c:props:achievements:17:highlights",
+     "highlights": [
+      {
+       "key": "219:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ปิยะชาติ ศรีมะเรือง (ราชวินิตบางแก้ว)",
+       "displayOrder": 1
+      },
+      {
+       "key": "219:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "สุรศักดิ์ คุ้มกัน (ราชวินิตบางแก้ว) จำนวน 12 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -910,7 +1144,20 @@
      "title": "",
      "schoolName": "จุฬาภรณราชวิทยาลัย",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/จุฬาภรณราชวิทยาลัย.png",
-     "highlights": "$7c:props:achievements:18:highlights",
+     "highlights": [
+      {
+       "key": "220:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ประสาน อนันตชัยสิทธิ์ (จุฬาภรณราชวิทยาลัย)",
+       "displayOrder": 1
+      },
+      {
+       "key": "220:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ฉัตรชัย นาควิจิตร (ราชวินิตบางแก้ว) และ จีรยุทธ มณีโคตร (อัสสัมชัญศรีราชา) <br class='hidden md:block' /> จำนวน 16 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -955,7 +1202,20 @@
      "title": "",
      "schoolName": "ราชวินิตบางแก้ว",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/ราชวินิตบางแก้ว.png",
-     "highlights": "$7c:props:achievements:19:highlights",
+     "highlights": [
+      {
+       "key": "221:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "สมรชัย พลายงาม <br class='block md:hidden' /> (ราชวินิตบางแก้ว)",
+       "displayOrder": 1
+      },
+      {
+       "key": "221:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ฉัตรชัย นาควิจิตร <br class='block md:hidden' /> (ราชวินิตบางแก้ว) จำนวน 18 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -1000,7 +1260,20 @@
      "title": "",
      "schoolName": "พณิชยการราชดำเนิน",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/พณิชยการราชดำเนิน.png",
-     "highlights": "$7c:props:achievements:20:highlights",
+     "highlights": [
+      {
+       "key": "222:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "วุฒิศักดิ์ มณีสุข (พณิชยการราชดำเนิน)",
+       "displayOrder": 1
+      },
+      {
+       "key": "222:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "ปิยะชาติ ถามะพันธ์ <br class='sm:block md:hidden' /> (กรุงเทพคริสเตียนฯ) จำนวน 13 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
@@ -1045,7 +1318,20 @@
      "title": "",
      "schoolName": "กรุงเทพคริสเตียนวิทยาลัย",
      "schoolLogoUrl": "https://champ7hd-static-prod.ch7.com/images/football2026/champion-hall/กรุงเทพคริสเตียนวิทยาลัย.png",
-     "highlights": "$7c:props:achievements:21:highlights",
+     "highlights": [
+      {
+       "key": "223:card:1:0:highlight:1:0",
+       "label": "นักฟุตบอลยอดเยี่ยม",
+       "value": "ปิยะชาติ ถามะพันธ์ (กรุงเทพคริสเตียนฯ)",
+       "displayOrder": 1
+      },
+      {
+       "key": "223:card:1:0:highlight:2:1",
+       "label": "ดาวซัลโว",
+       "value": "เอกพงษ์ สุรัตน์สว่าง (ปทุมคงคา) จำนวน 11 ประตู",
+       "displayOrder": 2
+      }
+     ],
      "homeHighlights": [],
      "displayOrder": 1
     }
