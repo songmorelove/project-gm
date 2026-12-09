@@ -272,3 +272,25 @@ test('two modes (22 Nov 2026): Training shows our team only with drill equipment
  assert.ok(labelled(tree,'opponent: 1'),'match mode shows the opponents again');assert.equal(tree.props['data-mode'],'match');
  q.assertNoPersistence();
 });
+
+// Phones (9 Dec 2026, phase 4): the line settings fold under one button and one team list shows at a time; the
+// switch is left out in training (our team only). CSS shows these only at phone width.
+test('phone Board: line settings toggle and the one-team-at-a-time switch',()=>{
+ const q=fixture();let tree=q.render();
+ const section=t=>flatten(t).find(node=>node.tag==='section'&&String(node.props.className).includes('gm-tactical-board'));
+ const lineSet=t=>flatten(t).find(node=>node.props.id==='tb-line-set');
+ assert.equal(section(tree).props['data-side'],'ours');
+ assert.equal(lineSet(tree).props['data-open'],undefined);
+ for(const label of ['Line weight','Opacity','Line style'])assert.ok(flatten(lineSet(tree)).some(node=>node.props['aria-label']===label),label);
+ const toggle=labelled(tree,'Line settings');assert.equal(toggle.props['aria-expanded'],false);
+ toggle.props.onClick();tree=q.render();
+ assert.equal(lineSet(tree).props['data-open'],true);assert.equal(labelled(tree,'Line settings').props['aria-expanded'],true);
+ const sides=labelled(tree,'Team list');assert.ok(sides);
+ const [ours,theirs]=flatten(sides).filter(node=>node.tag==='button');
+ assert.equal(ours.props['aria-pressed'],true);assert.equal(theirs.props['aria-pressed'],false);
+ theirs.props.onClick();tree=q.render();
+ assert.equal(section(tree).props['data-side'],'opp');
+ button(tree,'Training board').props.onClick();tree=q.render();
+ assert.equal(labelled(tree,'Team list'),undefined);assert.equal(section(tree).props['data-side'],'ours');
+ q.assertNoPersistence();
+});

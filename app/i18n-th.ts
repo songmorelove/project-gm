@@ -1891,4 +1891,7 @@ export const th:Record<string,string>={
  'Delete this message for good?':'ลบข้อความนี้ถาวร?',
  'Home page':'หน้าหลัก',
  'Space used (usage records)':'พื้นที่ที่ใช้ (บันทึกการใช้งาน)',
+ // Tactical Board on phones (9 Dec 2026)
+ 'Tap to select · drag to move · the bin removes':'แตะเพื่อเลือก · ลากเพื่อย้าย · ปุ่มถังขยะเพื่อลบ','Tap an object to remove it':'แตะสิ่งที่ต้องการลบ',
+ 'Tap the pitch to add a note':'แตะสนามเพื่อเพิ่มข้อความ','Line settings':'ตั้งค่าเส้น','Team list':'รายชื่อทีม',
 };
