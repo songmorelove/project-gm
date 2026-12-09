@@ -214,6 +214,10 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  const catalog=useFixtureCatalog();
  const [route,setRoute]=useState<ReturnType<typeof readOppositionRoute>|null>(null);
  const [asOf,setAsOf]=useState(today);
+ // Phones (10 Dec 2026, owner: "จัดไปครับผม"): three section tabs — Briefing · Players · Goals. "Players" is the line-up
+ // with the substitution habits under it (both answer who plays and who comes on); wider screens keep four tabs.
+ const [phone,setPhone]=useState(false);
+ useEffect(()=>{if(typeof window.matchMedia!=='function')return;const m=window.matchMedia('(max-width: 760px)');const u=()=>setPhone(m.matches);u();m.addEventListener?.('change',u);return()=>m.removeEventListener?.('change',u);},[]);
  const [lineupSelection,setLineupSelection]=useState<{opponent:string;key:string}|null>(null);
  const [availableHeight,setAvailableHeight]=useState<number>();
  const page=useRef<HTMLElement>(null);
@@ -231,7 +235,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  // The next opponent opened from its team page (?opponent=…) is still the next opponent: its match against us shows.
  const isNext=model.mode==='next'||(!!model.opponentName&&model.opponentName===model.nextOpponent);
  const opponent=model.opponentName,fixture=isNext?model.nextFixture:null;
- const panel=route?.panel??'briefing';
+ const routePanel=route?.panel??'briefing',panel:OppositionPanel=phone&&routePanel==='subs'?'lineups':routePanel;
  const players=opponent?getTeamPlayers(opponent):null;
  const nextOpponents=useMemo(()=>availableSeason?catalog.games.filter(g=>(g.home===mainClub||g.away===mainClub)&&g.date&&g.date>=asOf&&g.homeScore===null).sort((a,b)=>(a.date??'').localeCompare(b.date??'')).slice(0,6).map(g=>({name:g.home===mainClub?g.away:g.home,date:dateLabel(g.date,{day:'numeric',month:'short'})})):[],[availableSeason,catalog.games,mainClub,asOf]);
  const subsLine=substitutionLine(useSubstitutionHabits(availableSeason?opponent:null,true));
@@ -253,6 +257,8 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
  const backToGoals=fromGoals!==null&&fromGoals===route?.matchKey;
  const leaveMatch=()=>{if(backToGoals){setFromGoals(null);change({panel:'goals',matchKey:null});return}returnFocus.current=opponent&&route?.matchKey?{opponent,key:route.matchKey}:null;change({panel:'matches',matchKey:null});};
  useEffect(()=>{region.current?.scrollTo({top:0});},[opponent,panel,route?.matchKey]);
+ // A link to the substitutions on a phone opens Players and brings that part into view.
+ useEffect(()=>{if(phone&&routePanel==='subs')requestAnimationFrame(()=>document.getElementById('or-subs')?.scrollIntoView({block:'start'}));},[phone,routePanel,opponent]);
  useEffect(()=>{
   const target=returnFocus.current;
   if(!target||panel!=='matches'||route?.matchKey)return;
@@ -287,7 +293,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
      {formModel.recentResults.length>0&&<div className="or-strip-form"><small>{tr('Form')} · {formScope}</small><FormChips matches={formModel.recentResults} club={opponent}/></div>}
     </div>
    </article>
-   <div className="or-subbar"><nav className="or-tabs" aria-label="Opposition report sections">{(Object.entries(panels()) as [OppositionPanel,string][]).filter(([key])=>SECTIONS.includes(key)||key===panel).map(([key,label])=><button type="button" key={key} aria-current={panel===key?'page':undefined} onClick={()=>change({panel:key,matchKey:null})}>{label}</button>)}</nav>
+   <div className="or-subbar"><nav className="or-tabs" aria-label="Opposition report sections">{(Object.entries(panels()) as [OppositionPanel,string][]).filter(([key])=>(SECTIONS.includes(key)&&!(phone&&key==='subs'))||key===panel).map(([key,label])=><button type="button" key={key} aria-current={panel===key?'page':undefined} onClick={()=>change({panel:key,matchKey:null})}>{phone&&key==='lineups'?tr('Players'):label}</button>)}</nav>
     <a className="or-brief-link" href={briefUrl(typeof window==='undefined'?null:location.href,opponent)} title={tr('One page for the coaches: send it on LINE as an image, or save it as a PDF.')}><Share2 size={15} aria-hidden/><span>{tr('Send as image / PDF')}</span></a>
     <button className="or-refresh or-subbar-refresh" type="button" aria-label="Refresh opposition report" title={tr('Refresh')} disabled={catalog.status==='loading'} onClick={()=>{setAsOf(today());catalog.retry();}}><RefreshCw size={15}/><span>{catalog.status==='loading'?tr('Checking…'):tr('Update')}</span></button></div>
    <div className="or-content" ref={region}>
@@ -316,6 +322,7 @@ export function OppositionReport({mainClub,season='2026/27'}:{mainClub:string;se
      {allResults.length>0&&<ScrollRow className="or-lu-chips" label={tr('Lineup match')}>{allResults.map(game=>{const sc=teamScore(game,opponent)!,other=game.home===opponent?game.away:game.home;return <button type="button" key={game.fixtureKey} aria-pressed={lineupGame?.fixtureKey===game.fixtureKey} onClick={()=>game.fixtureKey&&setLineupSelection({opponent,key:game.fixtureKey})}><small>{dateLabel(game.date,{day:'numeric',month:'short'})}</small><span><ClubCrest name={other}/>{teamTr(other)}</span><b data-result={sc.result}>{sc.scored}–{sc.conceded}</b>{(()=>{const f=formationFor(game,opponent);return f?<em title={tr('Formation')}>{f.formation}</em>:null})()}</button>})}</ScrollRow>}
      {allResults.length>0&&<label className="or-lineup-picker or-lu-select">{tr('Lineup match')}<select aria-label={tr('Lineup match')} value={lineupGame?.fixtureKey??''} onChange={event=>setLineupSelection({opponent,key:event.target.value})}>{allResults.map((game,index)=><option key={game.fixtureKey} value={game.fixtureKey}>{dateLabel(game.date)} · {teamTr(game.home)} {tr('vs')} {teamTr(game.away)}{(()=>{const f=formationFor(game,opponent);return f?' · '+f.formation:''})()}{index===0?' · '+tr('Latest result'):''}</option>)}</select></label>}
      {lineupGame?reportFor(lineupGame,true):<div className="or-empty"><h2>{tr('No completed match lineup available')}</h2></div>}
+     {phone&&<section id="or-subs" className="or-lu-subs" aria-labelledby="or-subs-title"><h2 id="or-subs-title">{tr('Substitutions')}</h2><ScopeSwitch/><SubstitutionHabitsView key={opponent} club={opponent}/></section>}
     </>:route.matchKey?<><button className="or-back" type="button" onClick={leaveMatch}><ArrowLeft size={16}/>{backToGoals?tr('Back to goals'):tr('Back to opponent matches')}</button>{requestedMatch?reportFor(catalog.games.find(game=>game.fixtureKey===requestedMatch.fixtureKey)!):<div className="or-empty"><h2>{tr('This match is not in this opponent’s completed matches')}</h2><p>{tr('Return to the match list to choose another report.')}</p></div>}</>:<article className="or-card or-matches-card"><header><h2>{tr('Completed matches')}</h2><span>{tr('{n} available',{n:allResults.length})} · {tr('all competitions')}</span></header><ResultList matches={allResults} opponent={opponent} onOpen={openMatch}/></article>}
    </div>
   </>}
