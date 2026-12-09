@@ -202,3 +202,40 @@ li[data-on] .tb-row-act{color:#9f1239}
 }
 /* Training adds two tool groups: the toolbar wraps onto a second row instead of hiding tools off the edge. */
 @media(min-width:761px){.tb-v7[data-mode=training] .tb-toolbar{flex-wrap:wrap;overflow-x:visible;row-gap:4px}}
+
+/* Phones, phase 4 of the mobile pass (9 Dec 2026, owner: "จัดได้เลยครับผม"; FotMob as the model): the whole pitch
+   and the tools on one screen, then the mode and the pitch options, then one team list at a time. The line settings
+   (weight, opacity, style) fold under one button beside undo; every drawing tool stays in sight (owner, 18 Nov).
+   Wider screens are unchanged: the switch and the button are hidden there and the settings sit in the toolbar. */
+.tb-line-set{display:contents}
+.tb-line-toggle,.tb-phone-sides{display:none}
+@media(max-width:760px){
+ .gm-tactical-board.tb-v7{gap:6px}
+ .tb-toolbar{order:1}
+ .tb-stage{order:2;width:100%;max-width:calc((100svh - 350px) * .64 + 8px);min-width:min(100%,250px);margin-inline:auto;box-sizing:border-box}
+ .tb-modes{order:3}
+ /* Training adds two rows of drill tools and bibs above the pitch, so its pitch gives up that height. */
+ .gm-tactical-board[data-mode=training] .tb-stage{max-width:calc((100svh - 420px) * .64 + 8px)}
+ .tb-bottom{order:4}
+ .tb-phone-sides{order:5}
+ .tb-side-ours{order:6}
+ .tb-side-opp{order:7}
+ .tb-line-toggle{display:grid;place-items:center}
+ .tb-line-toggle[aria-expanded=true]{background:var(--tb-soft);color:var(--tb-ink);box-shadow:inset 0 0 0 1.5px var(--tb-ink)}
+ .tb-line-set{display:none}
+ .tb-line-set[data-open]{display:flex;flex-basis:100%;gap:6px}
+ .tb-line-set[data-open] .tb-select{flex:1 1 0;min-width:0}
+ .tb-line-set[data-open] select{width:100%}
+ /* One team list at a time: a two-button switch with each side's count on the pitch. */
+ .tb-phone-sides{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--tb-soft);border:1px solid var(--tb-line);border-radius:12px}
+ .gm-tactical-board .tb-phone-sides button{display:grid;justify-items:center;gap:1px;min-height:44px;padding:4px 6px;border:0;border-radius:9px;background:transparent;color:var(--tb-muted);font-weight:700;min-width:0}
+ .tb-phone-sides span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .tb-phone-sides small{font-size:11px;font-weight:600}
+ .gm-tactical-board .tb-phone-sides button[aria-pressed=true]{background:#fff;color:var(--tb-ink);box-shadow:0 1px 3px #0f172a26}
+ .gm-tactical-board .tb-phone-sides button:last-child[aria-pressed=true]{color:var(--tb-away)}
+ .gm-tactical-board[data-side=ours] .tb-side-opp,.gm-tactical-board[data-side=opp] .tb-side-ours{display:none}
+  /* The switch already names the team and its count; the panel's own heading would repeat it. */
+ .gm-tactical-board:not([data-mode=training]) .tb-side-head{display:none}
+}
+/* 360–380 px phones: undo, redo, delete, the settings button and the five colours still share one row. */
+@media(max-width:380px){.tb-group-edit .tb-tool{min-width:34px;width:34px}.tb-colours{margin-left:0;gap:1px}}

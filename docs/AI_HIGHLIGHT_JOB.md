@@ -2,10 +2,10 @@
 
 The goal-video and formation data in `data/goal-videos/` and `data/formations/` is read by an AI agent from the
 official highlight videos on YouTube. The owner set it up on 7 Nov 2026 as a scheduled job, **Monday and Thursday 19:40
-Bangkok**. Until 8 Dec 2026 it ran as a scheduled task on the owner's Claude account ("อ่านไฮไลต์ไทยลีก
-(จันทร์/พฤหัส 19:40)"); on 8 Dec 2026 the owner decided to move his AI work to OpenBot, so the job is written here
-for any agent. When the new scheduler runs it, the Claude scheduled task must be switched off (two jobs would read the
-same matches twice).
+Bangkok**. Until 9 Dec 2026 it ran as a scheduled task on the owner's earlier Claude account ("อ่านไฮไลต์ไทยลีก
+(จันทร์/พฤหัส 19:40)"). On 8 Dec he planned to move it to OpenBot; on 9 Dec he moved his work to a new Claude account
+instead, and the job now runs as a scheduled task there (same name and times). The task on the earlier account must be
+switched off: two jobs would read the same matches twice. The job is written here so any agent can run it.
 
 Each run's result is one data-only commit "Data: goal videos read for … (scheduled)" and a newest-first entry in
 `docs/DEMO_PLAN.md`. Helpers: [`scripts/highlight-reading/`](../scripts/highlight-reading/README.md).

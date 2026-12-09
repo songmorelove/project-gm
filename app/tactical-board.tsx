@@ -10,7 +10,7 @@ import {crestSrc} from '@/application/club-crests';
 import {tr,teamTr,personTr} from './i18n';
 import {clearSpot,opponentPlacement,overlaps,type BoardPiece,type OpponentXI} from '@/application/opponent-board';
 import {fixtureDateLabel} from '@/application/matchday-fixture-state.mjs';
-import {Users,Swords,Dumbbell,Sparkles} from 'lucide-react';
+import {Users,Swords,Dumbbell,Sparkles,SlidersHorizontal} from 'lucide-react';
 
 /*
  * Tactical Board v7 (owner, 18 Nov 2026, from a board he liked: "ผมชอบอันนี้ ออกแบบของเราให้ที"): a light pitch with one
@@ -146,6 +146,10 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  const [ghost,setGhost]=useState<{kind:Place;player?:string;x:number;y:number}|null>(null);
  const height=640,width=half?500:1000;
  const [portrait,setPortrait]=useState(false),[top,setTop]=useState(100),[svgPx,setSvgPx]=useState(0);
+ // Phones (9 Dec 2026, phase 4 of the mobile pass): the line settings fold under one button, one team list at a time,
+ // and the hints speak of taps when the screen is touched rather than clicked.
+ const [lineSet,setLineSet]=useState(false),[phoneSide,setPhoneSide]=useState<'ours'|'opp'>('ours'),[touch,setTouch]=useState(false);
+ useEffect(()=>{if(typeof window.matchMedia!=='function')return;const m=window.matchMedia('(pointer: coarse)');const u=()=>setTouch(m.matches);u();m.addEventListener?.('change',u);return()=>m.removeEventListener?.('change',u);},[]);
  const stage=useRef<HTMLDivElement>(null),edit=useRef<HTMLInputElement>(null);
  const current=board.items.find(i=>i.id===selected) as Item|undefined;
  // Training mode (22 Nov 2026): our team only; opponents step aside (kept for match mode, never deleted).
@@ -306,7 +310,7 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
  async function newDrill(){if(disabled)return;if(board.items.length&&!await confirmation.confirm(tr('Start a new drill? The pitch is cleared; you can undo this.')))return;stopPlay();const next={...board,items:[]};delete next.frames;commit(next);setFrame(0);setSelected(null);setTool('select');}
  const fullScreen=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.current?.requestFullscreen();}catch{setMessage(tr('Full screen is not supported in this browser.'));}};
  const dockButton=(kind:Place,label:string,text:string,className='tb-chip')=><button key={kind} className={className} disabled={disabled} aria-label={label} aria-pressed={tool===kind} title={`${tr(text)} · ${tr('drag onto the pitch, or click then click the pitch')}`} onPointerDown={e=>dockDown(kind,e)} onClick={()=>{if(dockDrag.current?.suppressClick){dockDrag.current=null;return;}dockDrag.current=null;setTool(kind);setSelected(null);}}>{chip(kind,className==='tb-tool'?20:26)}<span className={className==='tb-tool'?'tb-tool-label':undefined}>{tr(text)}</span></button>;
- const hint=tool==='bib'&&playT===null?tr('Tap a player to put on the {colour}; tap again to take it off',{colour:tr(BIBS[bib].name).toLowerCase()}):playT!==null?(recording?tr('Recording video…'):tr('Playing')+` · ${tr('Frame')} ${Math.min(frameCount,Math.floor(playT)+1)}/${frameCount}`):frame>0&&tool==='select'?tr('Frame {n}: drag players to where they move.',{n:frame+1}):tool==='select'?tr('Drag to move · double-click to edit · Delete removes'):tool==='eraser'?tr('Click an object to remove it'):DRAWN.includes(tool as Kind)?tr('Drag on the pitch to draw'):tool==='text'?tr('Click the pitch to add a note'):tr('Click the pitch to place');
+ const hint=tool==='bib'&&playT===null?tr('Tap a player to put on the {colour}; tap again to take it off',{colour:tr(BIBS[bib].name).toLowerCase()}):playT!==null?(recording?tr('Recording video…'):tr('Playing')+` · ${tr('Frame')} ${Math.min(frameCount,Math.floor(playT)+1)}/${frameCount}`):frame>0&&tool==='select'?tr('Frame {n}: drag players to where they move.',{n:frame+1}):tool==='select'?tr(touch?'Tap to select · drag to move · the bin removes':'Drag to move · double-click to edit · Delete removes'):tool==='eraser'?tr(touch?'Tap an object to remove it':'Click an object to remove it'):DRAWN.includes(tool as Kind)?tr('Drag on the pitch to draw'):tool==='text'?tr(touch?'Tap the pitch to add a note':'Click the pitch to add a note'):tr(touch?'Tap the pitch to place':'Click the pitch to place');
  const q=(s:string)=>s.toLowerCase().replace(/\s+/g,'');
  // Our team: everyone in the squad, those on the pitch first; + puts a player on, – takes him off.
  const ours=[...squad].sort((a,b)=>Number(onBoard.has(b.id))-Number(onBoard.has(a.id))||(a.shirtNumber??999)-(b.shirtNumber??999)).filter(p=>!oursQuery||q(p.name).includes(q(oursQuery))||String(p.shirtNumber??'')===oursQuery.trim());
@@ -324,7 +328,7 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
   return src?<img className="tb-crest" src={src} alt="" width={30} height={30}/>:<span className="tb-crest tb-crest-none" aria-hidden="true"/>;};
  const lineDash=(i:Item)=>{const w=i.w??4,d=i.dash??(i.kind==='pass'?undefined:'solid');if(i.dash===undefined&&i.kind==='pass')return '10 8';return d==='dashed'?`${w*2.6} ${w*2}`:d==='dotted'?`0.1 ${w*2.4}`:undefined;};
  const curvePath=(i:Item)=>{const x2=i.x2??i.x,y2=i.y2??i.y,mx=(i.x+x2)/2,my=(i.y+y2)/2,dx=x2-i.x,dy=y2-i.y,len=Math.hypot(dx,dy)||1;return `M${i.x} ${i.y}Q${(mx-dy/len*len*.28).toFixed(1)} ${(my+dx/len*len*.28).toFixed(1)} ${x2} ${y2}`;};
- return <section ref={root} hidden={!visible} className="gm-tactical-board tb-v7" data-mode={training?'training':'match'} style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="v7-light" aria-label="Tactical Board">
+ return <section ref={root} hidden={!visible} className="gm-tactical-board tb-v7" data-mode={training?'training':'match'} data-side={training?'ours':phoneSide} style={{'--tb-top':`${top}px` } as CSSProperties} onKeyDown={keys} data-board-version="v7-light" aria-label="Tactical Board">
 {confirmation.dialog}
  {library&&<header className="tb-libbar">
   <input className="tb-name" aria-label="Board name" maxLength={120} disabled={disabled} value={board.name} onChange={e=>commit({...board,name:e.target.value})}/>
@@ -353,16 +357,23 @@ function TacticalBoardEditor({teamName=null,opponentSquad=null,canLoadXI,visible
    <button className="tb-tool" disabled={disabled||!past.length} onClick={undo} aria-label={tr('↶ Undo')} title={tr('Undo')+' (Ctrl+Z)'}><Undo2 size={17} aria-hidden="true"/></button>
    <button className="tb-tool" disabled={disabled||!future.length} onClick={redo} aria-label={tr('↷ Redo')} title={tr('Redo')+' (Ctrl+Y)'}><Redo2 size={17} aria-hidden="true"/></button>
    <button className="tb-tool" disabled={disabled||!selected} onClick={remove} aria-label={tr('Delete selected')} title={tr('Delete selected')+' (Delete)'}><Trash2 size={16} aria-hidden="true"/></button>
+   <button type="button" className="tb-tool tb-line-toggle" aria-expanded={lineSet} aria-controls="tb-line-set" aria-label={tr('Line settings')} title={tr('Line settings')} onClick={()=>setLineSet(!lineSet)}><SlidersHorizontal size={16} aria-hidden="true"/></button>
   </div>
   <div className="tb-group tb-style">
    <span className="tb-style-label">{tr('Colour')}</span>
    <div className="tb-colours" role="radiogroup" aria-label={tr('Line colour')}>{PICK.map(c=><button key={c} role="radio" aria-checked={(tool==='select'&&current&&(DRAWN.includes(current.kind)||current.kind==='text')?(current.color??(AREAS.includes(current.kind)?'yellow':'black')):colour)===c||(c==='black'&&colour==='white')} aria-label={tr(colourNames[c])} title={tr(colourNames[c])} disabled={disabled} onClick={()=>pickColour(c)}><i style={{background:COLOURS[c]}}/></button>)}</div>
+   <div className="tb-line-set" id="tb-line-set" data-open={lineSet||undefined}>
    <label className="tb-select"><span className="tb-sr">{tr('Line weight')}</span><select aria-label={tr('Line weight')} disabled={disabled} value={tool==='select'&&current&&DRAWN.includes(current.kind)?current.w??4:weight} onChange={e=>{const v=Number(e.target.value);setWeight(v);restyle({w:v});}}>{WEIGHTS.map(w=><option key={w} value={w}>{tr('Weight {n}',{n:w})}</option>)}</select></label>
    <label className="tb-select"><span className="tb-sr">{tr('Opacity')}</span><select aria-label={tr('Opacity')} disabled={disabled} value={tool==='select'&&current&&DRAWN.includes(current.kind)?current.o??1:opacity} onChange={e=>{const v=Number(e.target.value);setOpacity(v);restyle({o:v});}}>{OPACITIES.map(o=><option key={o} value={o}>{tr('Opacity {n}%',{n:Math.round(o*100)})}</option>)}</select></label>
    <label className="tb-select"><span className="tb-sr">{tr('Line style')}</span><select aria-label={tr('Line style')} disabled={disabled} value={tool==='select'&&current&&DRAWN.includes(current.kind)?current.dash??'auto':dash} onChange={e=>{const v=e.target.value as Dash|'auto';setDash(v);restyle({dash:v==='auto'?undefined:v});}}><option value="auto">{tr('Style as the tool')}</option><option value="solid">{tr('Solid')}</option><option value="dashed">{tr('Dashed')}</option><option value="dotted">{tr('Dotted')}</option></select></label>
+   </div>
   </div>
   <button className="tb-tool tb-full" onClick={fullScreen} title={tr('Full screen')} aria-label={tr('Full screen')}><Maximize2 size={17} aria-hidden="true"/><span className="tb-sr">{tr('Full screen')}</span></button>
  </div>
+ {!training&&<div className="tb-phone-sides" role="group" aria-label={tr('Team list')}>
+  <button type="button" aria-pressed={phoneSide==='ours'} onClick={()=>setPhoneSide('ours')}><span>{teamName?teamTr(teamName):tr('Our team')}</span><small>{tr('{n} on the pitch',{n:oursOn})}</small></button>
+  <button type="button" aria-pressed={phoneSide==='opp'} onClick={()=>setPhoneSide('opp')}><span>{oppName?teamTr(oppName):tr('Opponent')}</span><small>{tr('{n} on the pitch',{n:oppOn})}</small></button>
+ </div>}
  <div className="tb-body">
   <aside className="tb-side tb-side-ours" aria-label={tr('Our team')}>
    <header className="tb-side-head">{crest(teamName)}<div><strong>{teamName?teamTr(teamName):tr('Our team')}</strong><small>{tr('{n} on the pitch',{n:oursOn})}</small></div></header>

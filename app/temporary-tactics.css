@@ -26,3 +26,16 @@
 /* Line Up › a player's name opens his profile (27 Oct). */
 .sel-name-link{cursor:pointer;border-radius:3px}
 .sel-name-link:hover{text-decoration:underline;text-underline-offset:3px;color:var(--gm-accent,#B5122F)}
+/* Phones, Tactical Board view (9 Dec 2026): the board comes first. The page title is read out but not shown (the
+   view switch already says "Tactical Board"); "Reset to latest XI" and which match the XI comes from move under the
+   board, since they mostly serve Line Up. */
+@media(max-width:760px){
+ .practice-page>div:has(> .gm-tactical-board:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr);row-gap:8px}
+ .practice-page>div:has(> .gm-tactical-board:not([hidden]))>*{grid-column:1/-1;min-width:0}
+ .practice-page>div:has(> .gm-tactical-board:not([hidden]))>.practice-heading{display:contents}
+ .practice-page>div:has(> .gm-tactical-board:not([hidden])) .practice-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .practice-page>div:has(> .gm-tactical-board:not([hidden])) .practice-views{order:0;display:grid;grid-template-columns:1fr 1fr}
+ .practice-page>div:has(> .gm-tactical-board:not([hidden]))>.gm-tactical-board{order:1}
+ .practice-page>div:has(> .gm-tactical-board:not([hidden])) .practice-heading>button,.practice-page>div:has(> .gm-tactical-board:not([hidden])) .practice-context{order:2;margin:0}
+ .practice-page>div:has(> .gm-tactical-board:not([hidden])) .practice-heading>button{justify-self:start}
+}
