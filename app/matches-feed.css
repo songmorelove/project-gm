@@ -127,3 +127,14 @@ a.mx-row:hover{background:#f4f7fa}
  .or-ph-bars p{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--gm-muted,#53647a)}
  .or-side-card .or-ph-bars{border:0;padding:12px 0 0;border-top:1px solid #eef2f6;border-radius:0;margin-top:10px}
 }
+
+/* Opposition report on phones, three tabs (10 Dec 2026): "ผู้เล่น" = the line-up, then the substitution habits under
+   their own heading (app/opposition-report.tsx, #or-subs). The three tabs share the row evenly. */
+@media (max-width:760px){
+ :root:root .or-subbar .or-tabs{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:0!important}
+ :root:root .or-subbar .or-tabs button{min-width:0!important;text-align:center;justify-content:center}
+ :root:root .or-lu-subs{margin-top:22px;padding-top:16px;border-top:1px solid var(--or-line,#dce3ec);scroll-margin-top:calc(var(--gm-sticky-top,64px) + 60px)}
+ :root:root .or-lu-subs>h2{margin:0 0 10px;font-size:18px;line-height:1.3;color:#172840}
+ /* Phone text-contrast rules darken <b> on light cards; the coach card is navy, so it keeps its own colours. */
+ :root:root .or-lu-subs .sh2-coach b{color:#fff}:root:root .or-lu-subs .sh2-coach small{color:#94a3b8}:root:root .or-lu-subs .sh2-coach span{color:#cbd5e1}
+}
