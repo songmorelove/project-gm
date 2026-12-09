@@ -16,8 +16,10 @@ asking), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources)
   briefly at the end; don't ask him for facts you can work out yourself.
 - He approves site changes for the live site with the words **"ขึ้น live"**. Without them, don't.
 - He does not read Back office › Usage himself; he asks the agent to check it (see below).
-- From 8 Dec 2026 he works with OpenBot instead of Claude. Earlier Claude-only notes (Project docs, memory) are not
-  in this repo; what an agent needs is here and in `docs/`.
+- From 9 Dec 2026 he works with **Claude again**, on his own new Claude account (the 8 Dec move to OpenBot is over).
+  Claude is the developer only: site, repo, data and highlight reading. Facebook posts, group sharing and the fan-group
+  sheet are handled by a separate admin, not by the agent, unless he asks for one task. Notes from the earlier Claude
+  account (Project docs, memory) are not in this repo; what an agent needs is here and in `docs/`.
 
 ## Hard rules
 
@@ -69,7 +71,8 @@ asking), [docs/STACK_HANDOFF.md](docs/STACK_HANDOFF.md) (stack and data sources)
   T1/T2/T3 matches into `data/goal-videos/` (scorer from the official report; assist, situation, flank and clip times
   from the commentary) and publish straight to live, then merge live into dev. Full instructions and helpers:
   `docs/AI_HIGHLIGHT_JOB.md`, `scripts/highlight-reading/`. Needs a real browser on the owner's computer (YouTube).
-  When OpenBot takes this over, the owner's old Claude scheduled task must be switched off.
+  Since 9 Dec 2026 it runs as a scheduled task on the owner's new Claude account; the task on the earlier Claude account
+  must stay switched off (two jobs would read the same matches twice).
 - **Usage check** — when he asks "มีคนเข้าไหม": open https://projectgmdata.com/admin/usage (he signs in once himself).
   Since 6 Dec 2026 automated browsers are not recorded and probable bots (outside Thailand, one page, no button,
   ≤15 s) are left out and counted separately; days older than 30 days still include bots. Mark the owner's own
