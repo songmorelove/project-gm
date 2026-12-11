@@ -86,8 +86,8 @@
    "away_team_name": "บีจี ปทุม ยูไนเต็ด",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-1ed58223-d4f7-4534-953b-b05ec805d9ab.jpg",
    "away_team_name_en": "BG Pathum United",
-   "start_date": "2026-12-22",
-   "start_time": "16:30:00"
+   "start_date": "2026-12-15",
+   "start_time": "17:00:00"
   },
   "detail": {
    "id": 7301,
@@ -216,8 +216,8 @@
    "away_team_name": "บีจี ปทุม ยูไนเต็ด",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-1ed58223-d4f7-4534-953b-b05ec805d9ab.jpg",
    "away_team_name_en": "BG Pathum United",
-   "start_date": "2026-12-22",
-   "start_time": "16:30:00"
+   "start_date": "2026-12-15",
+   "start_time": "17:00:00"
   },
   "detail": {
    "id": 7302,
@@ -257,6 +257,136 @@
   },
   "organizer": 2,
   "tournament_team": 7218,
+  "stage": 1211
+ },
+ {
+  "id": 7830,
+  "tournament_team_name": "พีที ประจวบ เอฟซี",
+  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20230213-130213-ebccbbb0-281a-4360-a886-5c7e3222c5a3.png",
+  "tournament_team_name_en": "PT Prachuap FC",
+  "stage_name": "GROUP A",
+  "stage_name_en": "GROUP A",
+  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
+  "tournament_team_hide_score": false,
+  "last_match_result": [
+   {
+    "date": "2026-12-08",
+    "time": "17:30",
+    "result": "W",
+    "away_team": "พลังกาญจน์ เอฟซี",
+    "away_team_en": "KANCHANABURI POWER FC",
+    "away_team_id": 7219,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-9b12479c-3b43-4070-ab41-01974870af4e.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 4
+   },
+   {
+    "date": "2026-11-24",
+    "time": "17:30",
+    "result": "W",
+    "away_team": "ราษีไศล ยูไนเต็ด",
+    "away_team_en": "RASISALAI UNITED",
+    "away_team_id": 7220,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-2d4b5d45-5803-4378-a280-f55e7fdd33d5.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 4
+   },
+   {
+    "date": "2026-11-10",
+    "time": "15:30",
+    "result": "W",
+    "home_team": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
+    "home_team_en": "KASEMBUNDIT UNIVERSITY FC",
+    "home_team_id": 7230,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-964e548e-41b8-45aa-b569-2ccde54a8638.jpg",
+    "away_goal_count": 2,
+    "home_goal_count": 1
+   },
+   {
+    "date": "2026-10-14",
+    "time": "17:30",
+    "result": "D",
+    "away_team": "สุพรรณบุรี เอฟซี",
+    "away_team_en": "Suphanburi FC",
+    "away_team_id": 7232,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-1914a4ce-a4c6-4e44-86f1-df6eba36efbb.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 1
+   },
+   {
+    "date": "2026-09-23",
+    "time": "16:30",
+    "result": "L",
+    "home_team": "บีจี ปทุม ยูไนเต็ด",
+    "home_team_en": "BG Pathum United",
+    "home_team_id": 7218,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-1ed58223-d4f7-4534-953b-b05ec805d9ab.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 2
+   },
+   {
+    "date": "2026-09-16",
+    "time": "17:30",
+    "result": "L",
+    "away_team": "บุรีรัมย์ ยูไนเต็ด",
+    "away_team_en": "Buriram United",
+    "away_team_id": 7224,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-e4a9d7ba-adef-44e4-a1b9-88fc7cd99560.jpg",
+    "away_goal_count": 3,
+    "home_goal_count": 1
+   }
+  ],
+  "next_match": {
+   "id": 38714,
+   "home_team": 7225,
+   "home_team_name": "เกษตรศาสตร์ เอฟซี",
+   "home_team_name_en": "Kasetsart FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
+   "away_team": 7221,
+   "away_team_name": "พีที ประจวบ เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
+   "away_team_name_en": "PT Prachuap FC",
+   "start_date": "2026-12-24",
+   "start_time": "16:00:00"
+  },
+  "detail": {
+   "id": 7303,
+   "rank": 3,
+   "is_checked_qualification": false,
+   "is_checked_delegate": false,
+   "is_checked_playoff": false,
+   "organizer": 2,
+   "stage": 1211
+  },
+  "sequence": 0,
+  "current_rank": 3,
+  "previous_rank": null,
+  "match_play": 6,
+  "win": 3,
+  "draw": 1,
+  "lose": 2,
+  "goal_for": 12,
+  "goal_against": 7,
+  "goal_difference": 5,
+  "point": 10,
+  "is_checked": false,
+  "is_checked_delegate": false,
+  "is_checked_playoff": false,
+  "yellow_card": 14,
+  "red_card": 0,
+  "match_result": {},
+  "home_matches_results": {
+   "Suphanburi FC": "1-1",
+   "Buriram United": "1-3",
+   "RASISALAI UNITED": "4-0",
+   "KANCHANABURI POWER FC": "4-0"
+  },
+  "away_matches_results": {
+   "BG Pathum United": "2-0",
+   "KASEMBUNDIT UNIVERSITY FC": "1-2"
+  },
+  "organizer": 2,
+  "tournament_team": 7221,
   "stage": 1211
  },
  {
@@ -350,8 +480,8 @@
    "start_time": "15:30:00"
   },
   "detail": {
-   "id": 7303,
-   "rank": 3,
+   "id": 7304,
+   "rank": 4,
    "is_checked_qualification": false,
    "is_checked_delegate": false,
    "is_checked_playoff": false,
@@ -359,7 +489,7 @@
    "stage": 1211
   },
   "sequence": 0,
-  "current_rank": 3,
+  "current_rank": 4,
   "previous_rank": null,
   "match_play": 6,
   "win": 3,
@@ -390,124 +520,6 @@
   "stage": 1211
  },
  {
-  "id": 7830,
-  "tournament_team_name": "พีที ประจวบ เอฟซี",
-  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20230213-130213-ebccbbb0-281a-4360-a886-5c7e3222c5a3.png",
-  "tournament_team_name_en": "PT Prachuap FC",
-  "stage_name": "GROUP A",
-  "stage_name_en": "GROUP A",
-  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
-  "tournament_team_hide_score": false,
-  "last_match_result": [
-   {
-    "date": "2026-11-24",
-    "time": "17:30",
-    "result": "W",
-    "away_team": "ราษีไศล ยูไนเต็ด",
-    "away_team_en": "RASISALAI UNITED",
-    "away_team_id": 7220,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-2d4b5d45-5803-4378-a280-f55e7fdd33d5.jpg",
-    "away_goal_count": 0,
-    "home_goal_count": 4
-   },
-   {
-    "date": "2026-11-10",
-    "time": "15:30",
-    "result": "W",
-    "home_team": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
-    "home_team_en": "KASEMBUNDIT UNIVERSITY FC",
-    "home_team_id": 7230,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-964e548e-41b8-45aa-b569-2ccde54a8638.jpg",
-    "away_goal_count": 2,
-    "home_goal_count": 1
-   },
-   {
-    "date": "2026-10-14",
-    "time": "17:30",
-    "result": "D",
-    "away_team": "สุพรรณบุรี เอฟซี",
-    "away_team_en": "Suphanburi FC",
-    "away_team_id": 7232,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-1914a4ce-a4c6-4e44-86f1-df6eba36efbb.jpg",
-    "away_goal_count": 1,
-    "home_goal_count": 1
-   },
-   {
-    "date": "2026-09-23",
-    "time": "16:30",
-    "result": "L",
-    "home_team": "บีจี ปทุม ยูไนเต็ด",
-    "home_team_en": "BG Pathum United",
-    "home_team_id": 7218,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-1ed58223-d4f7-4534-953b-b05ec805d9ab.jpg",
-    "away_goal_count": 0,
-    "home_goal_count": 2
-   },
-   {
-    "date": "2026-09-16",
-    "time": "17:30",
-    "result": "L",
-    "away_team": "บุรีรัมย์ ยูไนเต็ด",
-    "away_team_en": "Buriram United",
-    "away_team_id": 7224,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-e4a9d7ba-adef-44e4-a1b9-88fc7cd99560.jpg",
-    "away_goal_count": 3,
-    "home_goal_count": 1
-   }
-  ],
-  "next_match": {
-   "id": 38699,
-   "home_team": 7221,
-   "home_team_name": "พีที ประจวบ เอฟซี",
-   "home_team_name_en": "PT Prachuap FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
-   "away_team": 7219,
-   "away_team_name": "พลังกาญจน์ เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-9b12479c-3b43-4070-ab41-01974870af4e.jpg",
-   "away_team_name_en": "KANCHANABURI POWER FC",
-   "start_date": "2026-12-08",
-   "start_time": "17:30:00"
-  },
-  "detail": {
-   "id": 7304,
-   "rank": 4,
-   "is_checked_qualification": false,
-   "is_checked_delegate": false,
-   "is_checked_playoff": false,
-   "organizer": 2,
-   "stage": 1211
-  },
-  "sequence": 0,
-  "current_rank": 4,
-  "previous_rank": null,
-  "match_play": 5,
-  "win": 2,
-  "draw": 1,
-  "lose": 2,
-  "goal_for": 8,
-  "goal_against": 7,
-  "goal_difference": 1,
-  "point": 7,
-  "is_checked": false,
-  "is_checked_delegate": false,
-  "is_checked_playoff": false,
-  "yellow_card": 14,
-  "red_card": 0,
-  "match_result": {},
-  "home_matches_results": {
-   "Suphanburi FC": "1-1",
-   "Buriram United": "1-3",
-   "RASISALAI UNITED": "4-0"
-  },
-  "away_matches_results": {
-   "BG Pathum United": "2-0",
-   "KASEMBUNDIT UNIVERSITY FC": "1-2"
-  },
-  "organizer": 2,
-  "tournament_team": 7221,
-  "stage": 1211
- },
- {
   "id": 7833,
   "tournament_team_name": "พลังกาญจน์ เอฟซี",
   "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20240709-170426-65fa5e45-21cf-4547-a8ff-bbce08ee7d7c.png",
@@ -517,6 +529,17 @@
   "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-9b12479c-3b43-4070-ab41-01974870af4e.jpg",
   "tournament_team_hide_score": false,
   "last_match_result": [
+   {
+    "date": "2026-12-08",
+    "time": "17:30",
+    "result": "L",
+    "home_team": "พีที ประจวบ เอฟซี",
+    "home_team_en": "PT Prachuap FC",
+    "home_team_id": 7221,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 4
+   },
    {
     "date": "2026-11-26",
     "time": "18:00",
@@ -574,17 +597,17 @@
    }
   ],
   "next_match": {
-   "id": 38699,
-   "home_team": 7221,
-   "home_team_name": "พีที ประจวบ เอฟซี",
-   "home_team_name_en": "PT Prachuap FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-aefaa481-e0ca-4452-9be7-e782d17a5b21.jpg",
+   "id": 38717,
+   "home_team": 7230,
+   "home_team_name": "มหาวิทยาลัยเกษมบัณฑิต เอฟซี",
+   "home_team_name_en": "KASEMBUNDIT UNIVERSITY FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-964e548e-41b8-45aa-b569-2ccde54a8638.jpg",
    "away_team": 7219,
    "away_team_name": "พลังกาญจน์ เอฟซี",
    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-9b12479c-3b43-4070-ab41-01974870af4e.jpg",
    "away_team_name_en": "KANCHANABURI POWER FC",
-   "start_date": "2026-12-08",
-   "start_time": "17:30:00"
+   "start_date": "2026-12-22",
+   "start_time": "15:30:00"
   },
   "detail": {
    "id": 7305,
@@ -598,18 +621,18 @@
   "sequence": 0,
   "current_rank": 5,
   "previous_rank": null,
-  "match_play": 5,
+  "match_play": 6,
   "win": 2,
   "draw": 1,
-  "lose": 2,
+  "lose": 3,
   "goal_for": 6,
-  "goal_against": 5,
-  "goal_difference": 1,
+  "goal_against": 9,
+  "goal_difference": -3,
   "point": 7,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 10,
+  "yellow_card": 13,
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
@@ -619,6 +642,7 @@
   },
   "away_matches_results": {
    "Suphanburi FC": "0-2",
+   "PT Prachuap FC": "4-0",
    "BG Pathum United": "3-0"
   },
   "organizer": 2,
@@ -1122,6 +1146,136 @@
   "stage": 1212
  },
  {
+  "id": 7844,
+  "tournament_team_name": "ชลบุรี เอฟซี",
+  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20250916-112925-d0031d34-dadb-415c-b3f5-1d1040d2f71c.png",
+  "tournament_team_name_en": "Chonburi FC",
+  "stage_name": "GROUP B",
+  "stage_name_en": "GROUP B",
+  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
+  "tournament_team_hide_score": false,
+  "last_match_result": [
+   {
+    "date": "2026-12-09",
+    "time": "15:30",
+    "result": "D",
+    "away_team": "พัทยา ยูไนเต็ด",
+    "away_team_en": "PATTAYA UNITED",
+    "away_team_id": 7223,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 0
+   },
+   {
+    "date": "2026-11-25",
+    "time": "16:00",
+    "result": "W",
+    "home_team": "ระยอง เอฟซี",
+    "home_team_en": "Rayong FC",
+    "home_team_id": 7233,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
+    "away_goal_count": 2,
+    "home_goal_count": 0
+   },
+   {
+    "date": "2026-11-10",
+    "time": "15:30",
+    "result": "D",
+    "away_team": "ชัยนาท ฮอร์นบิล",
+    "away_team_en": "Chainat Hornbill",
+    "away_team_id": 7231,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-9b09e445-dde6-4190-b797-cfeb922def62.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 1
+   },
+   {
+    "date": "2026-10-13",
+    "time": "17:00",
+    "result": "W",
+    "home_team": "หนองบัว พิชญ เอฟซี",
+    "home_team_en": "Nongbua Pitchaya FC",
+    "home_team_id": 7227,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
+    "away_goal_count": 2,
+    "home_goal_count": 1
+   },
+   {
+    "date": "2026-09-22",
+    "time": "15:30",
+    "result": "W",
+    "home_team": "ขอนแก่น ยูไนเต็ด",
+    "home_team_en": "Khon Kaen United",
+    "home_team_id": 7228,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-fbd27653-10f0-48e0-b27a-5d9d7a710299.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 0
+   },
+   {
+    "date": "2026-09-16",
+    "time": "15:30",
+    "result": "L",
+    "away_team": "ทรู แบงค็อก ยูไนเต็ด",
+    "away_team_en": "True Bangkok United",
+    "away_team_id": 7229,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-940a3df0-e69b-495e-bae0-24ee63d662bc.jpg",
+    "away_goal_count": 4,
+    "home_goal_count": 1
+   }
+  ],
+  "next_match": {
+   "id": 38773,
+   "home_team": 7226,
+   "home_team_name": "ชลบุรี เอฟซี",
+   "home_team_name_en": "Chonburi FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
+   "away_team": 7222,
+   "away_team_name": "การท่าเรือ เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
+   "away_team_name_en": "Port FC",
+   "start_date": "2026-12-22",
+   "start_time": "15:30:00"
+  },
+  "detail": {
+   "id": 7310,
+   "rank": 2,
+   "is_checked_qualification": false,
+   "is_checked_delegate": false,
+   "is_checked_playoff": false,
+   "organizer": 2,
+   "stage": 1212
+  },
+  "sequence": 0,
+  "current_rank": 2,
+  "previous_rank": null,
+  "match_play": 6,
+  "win": 3,
+  "draw": 2,
+  "lose": 1,
+  "goal_for": 7,
+  "goal_against": 6,
+  "goal_difference": 1,
+  "point": 11,
+  "is_checked": false,
+  "is_checked_delegate": false,
+  "is_checked_playoff": false,
+  "yellow_card": 10,
+  "red_card": 0,
+  "match_result": {},
+  "home_matches_results": {
+   "PATTAYA UNITED": "0-0",
+   "Chainat Hornbill": "1-1",
+   "True Bangkok United": "1-4"
+  },
+  "away_matches_results": {
+   "Rayong FC": "0-2",
+   "Khon Kaen United": "0-1",
+   "Nongbua Pitchaya FC": "1-2"
+  },
+  "organizer": 2,
+  "tournament_team": 7226,
+  "stage": 1212
+ },
+ {
   "id": 7838,
   "tournament_team_name": "หนองบัว พิชญ เอฟซี",
   "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20230213-132213-c3508ec7-bbe8-4bec-b2b3-57d58759ed86.png",
@@ -1212,8 +1366,8 @@
    "start_time": "16:00:00"
   },
   "detail": {
-   "id": 7310,
-   "rank": 2,
+   "id": 7311,
+   "rank": 3,
    "is_checked_qualification": false,
    "is_checked_delegate": false,
    "is_checked_playoff": false,
@@ -1221,7 +1375,7 @@
    "stage": 1212
   },
   "sequence": 0,
-  "current_rank": 2,
+  "current_rank": 3,
   "previous_rank": null,
   "match_play": 6,
   "win": 3,
@@ -1249,124 +1403,6 @@
   },
   "organizer": 2,
   "tournament_team": 7227,
-  "stage": 1212
- },
- {
-  "id": 7844,
-  "tournament_team_name": "ชลบุรี เอฟซี",
-  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20250916-112925-d0031d34-dadb-415c-b3f5-1d1040d2f71c.png",
-  "tournament_team_name_en": "Chonburi FC",
-  "stage_name": "GROUP B",
-  "stage_name_en": "GROUP B",
-  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
-  "tournament_team_hide_score": false,
-  "last_match_result": [
-   {
-    "date": "2026-11-25",
-    "time": "16:00",
-    "result": "W",
-    "home_team": "ระยอง เอฟซี",
-    "home_team_en": "Rayong FC",
-    "home_team_id": 7233,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-d16e0711-e68d-4cee-ba04-6b9307138496.jpg",
-    "away_goal_count": 2,
-    "home_goal_count": 0
-   },
-   {
-    "date": "2026-11-10",
-    "time": "15:30",
-    "result": "D",
-    "away_team": "ชัยนาท ฮอร์นบิล",
-    "away_team_en": "Chainat Hornbill",
-    "away_team_id": 7231,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-9b09e445-dde6-4190-b797-cfeb922def62.jpg",
-    "away_goal_count": 1,
-    "home_goal_count": 1
-   },
-   {
-    "date": "2026-10-13",
-    "time": "17:00",
-    "result": "W",
-    "home_team": "หนองบัว พิชญ เอฟซี",
-    "home_team_en": "Nongbua Pitchaya FC",
-    "home_team_id": 7227,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
-    "away_goal_count": 2,
-    "home_goal_count": 1
-   },
-   {
-    "date": "2026-09-22",
-    "time": "15:30",
-    "result": "W",
-    "home_team": "ขอนแก่น ยูไนเต็ด",
-    "home_team_en": "Khon Kaen United",
-    "home_team_id": 7228,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-fbd27653-10f0-48e0-b27a-5d9d7a710299.jpg",
-    "away_goal_count": 1,
-    "home_goal_count": 0
-   },
-   {
-    "date": "2026-09-16",
-    "time": "15:30",
-    "result": "L",
-    "away_team": "ทรู แบงค็อก ยูไนเต็ด",
-    "away_team_en": "True Bangkok United",
-    "away_team_id": 7229,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-940a3df0-e69b-495e-bae0-24ee63d662bc.jpg",
-    "away_goal_count": 4,
-    "home_goal_count": 1
-   }
-  ],
-  "next_match": {
-   "id": 38756,
-   "home_team": 7226,
-   "home_team_name": "ชลบุรี เอฟซี",
-   "home_team_name_en": "Chonburi FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
-   "away_team": 7223,
-   "away_team_name": "พัทยา ยูไนเต็ด",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
-   "away_team_name_en": "PATTAYA UNITED",
-   "start_date": "2026-12-09",
-   "start_time": "15:30:00"
-  },
-  "detail": {
-   "id": 7311,
-   "rank": 3,
-   "is_checked_qualification": false,
-   "is_checked_delegate": false,
-   "is_checked_playoff": false,
-   "organizer": 2,
-   "stage": 1212
-  },
-  "sequence": 0,
-  "current_rank": 3,
-  "previous_rank": null,
-  "match_play": 5,
-  "win": 3,
-  "draw": 1,
-  "lose": 1,
-  "goal_for": 7,
-  "goal_against": 6,
-  "goal_difference": 1,
-  "point": 10,
-  "is_checked": false,
-  "is_checked_delegate": false,
-  "is_checked_playoff": false,
-  "yellow_card": 9,
-  "red_card": 0,
-  "match_result": {},
-  "home_matches_results": {
-   "Chainat Hornbill": "1-1",
-   "True Bangkok United": "1-4"
-  },
-  "away_matches_results": {
-   "Rayong FC": "0-2",
-   "Khon Kaen United": "0-1",
-   "Nongbua Pitchaya FC": "1-2"
-  },
-  "organizer": 2,
-  "tournament_team": 7226,
   "stage": 1212
  },
  {
@@ -1900,6 +1936,17 @@
   "tournament_team_hide_score": false,
   "last_match_result": [
    {
+    "date": "2026-12-09",
+    "time": "15:30",
+    "result": "D",
+    "home_team": "ชลบุรี เอฟซี",
+    "home_team_en": "Chonburi FC",
+    "home_team_id": 7226,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 0
+   },
+   {
     "date": "2026-11-26",
     "time": "15:30",
     "result": "L",
@@ -1956,17 +2003,17 @@
    }
   ],
   "next_match": {
-   "id": 38756,
-   "home_team": 7226,
-   "home_team_name": "ชลบุรี เอฟซี",
-   "home_team_name_en": "Chonburi FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-41f8d8a3-f60e-42f6-bfc3-f33bbc62d508.jpg",
-   "away_team": 7223,
-   "away_team_name": "พัทยา ยูไนเต็ด",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
-   "away_team_name_en": "PATTAYA UNITED",
-   "start_date": "2026-12-09",
-   "start_time": "15:30:00"
+   "id": 38771,
+   "home_team": 7223,
+   "home_team_name": "พัทยา ยูไนเต็ด",
+   "home_team_name_en": "PATTAYA UNITED",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
+   "away_team": 7227,
+   "away_team_name": "หนองบัว พิชญ เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
+   "away_team_name_en": "Nongbua Pitchaya FC",
+   "start_date": "2026-12-23",
+   "start_time": "16:00:00"
   },
   "detail": {
    "id": 7316,
@@ -1980,18 +2027,18 @@
   "sequence": 0,
   "current_rank": 8,
   "previous_rank": null,
-  "match_play": 5,
+  "match_play": 6,
   "win": 0,
-  "draw": 1,
+  "draw": 2,
   "lose": 4,
   "goal_for": 2,
   "goal_against": 13,
   "goal_difference": -11,
-  "point": 1,
+  "point": 2,
   "is_checked": false,
   "is_checked_delegate": false,
   "is_checked_playoff": false,
-  "yellow_card": 5,
+  "yellow_card": 6,
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
@@ -2000,6 +2047,7 @@
   },
   "away_matches_results": {
    "Port FC": "1-0",
+   "Chonburi FC": "0-0",
    "Chainat Hornbill": "5-0",
    "Khon Kaen United": "1-0"
   },
@@ -2538,6 +2586,112 @@
   "stage": 1213
  },
  {
+  "id": 7852,
+  "tournament_team_name": "เกษตรศาสตร์ เอฟซี",
+  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20230213-113351-608a505c-60a8-42bf-ae34-0e26c79afc7f.png",
+  "tournament_team_name_en": "Kasetsart FC",
+  "stage_name": "CROSS GROUP",
+  "stage_name_en": "CROSS GROUP",
+  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
+  "tournament_team_hide_score": false,
+  "last_match_result": [
+   {
+    "date": "2026-12-10",
+    "time": "17:00",
+    "result": "W",
+    "home_team": "หนองบัว พิชญ เอฟซี",
+    "home_team_en": "Nongbua Pitchaya FC",
+    "home_team_id": 7227,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
+    "away_goal_count": 4,
+    "home_goal_count": 1
+   },
+   {
+    "date": "2026-11-18",
+    "time": "16:00",
+    "result": "L",
+    "away_team": "การท่าเรือ เอฟซี",
+    "away_team_en": "Port FC",
+    "away_team_id": 7222,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
+    "away_goal_count": 5,
+    "home_goal_count": 1
+   },
+   {
+    "date": "2026-10-29",
+    "time": "16:00",
+    "result": "D",
+    "home_team": "พัทยา ยูไนเต็ด",
+    "home_team_en": "PATTAYA UNITED",
+    "home_team_id": 7223,
+    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
+    "away_goal_count": 0,
+    "home_goal_count": 0
+   },
+   {
+    "date": "2026-10-07",
+    "time": "17:00",
+    "result": "W",
+    "away_team": "ขอนแก่น ยูไนเต็ด",
+    "away_team_en": "Khon Kaen United",
+    "away_team_id": 7228,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-fbd27653-10f0-48e0-b27a-5d9d7a710299.jpg",
+    "away_goal_count": 1,
+    "home_goal_count": 4
+   }
+  ],
+  "next_match": {
+   "id": 38837,
+   "home_team": 7225,
+   "home_team_name": "เกษตรศาสตร์ เอฟซี",
+   "home_team_name_en": "Kasetsart FC",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
+   "away_team": 7231,
+   "away_team_name": "ชัยนาท ฮอร์นบิล",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153343-9b09e445-dde6-4190-b797-cfeb922def62.jpg",
+   "away_team_name_en": "Chainat Hornbill",
+   "start_date": "2027-01-20",
+   "start_time": "17:00:00"
+  },
+  "detail": {
+   "id": 7322,
+   "rank": 6,
+   "is_checked_qualification": false,
+   "is_checked_delegate": false,
+   "is_checked_playoff": false,
+   "organizer": 2,
+   "stage": 1213
+  },
+  "sequence": 0,
+  "current_rank": 6,
+  "previous_rank": null,
+  "match_play": 4,
+  "win": 2,
+  "draw": 1,
+  "lose": 1,
+  "goal_for": 9,
+  "goal_against": 7,
+  "goal_difference": 2,
+  "point": 7,
+  "is_checked": false,
+  "is_checked_delegate": false,
+  "is_checked_playoff": false,
+  "yellow_card": 5,
+  "red_card": 0,
+  "match_result": {},
+  "home_matches_results": {
+   "Port FC": "1-5",
+   "Khon Kaen United": "4-1"
+  },
+  "away_matches_results": {
+   "PATTAYA UNITED": "0-0",
+   "Nongbua Pitchaya FC": "1-4"
+  },
+  "organizer": 2,
+  "tournament_team": 7225,
+  "stage": 1213
+ },
+ {
   "id": 7853,
   "tournament_team_name": "ขอนแก่น ยูไนเต็ด",
   "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20230213-132248-0230b74d-3957-401d-b017-3ff2c9710c04.png",
@@ -2606,8 +2760,8 @@
    "start_time": "17:30:00"
   },
   "detail": {
-   "id": 7322,
-   "rank": 6,
+   "id": 7323,
+   "rank": 7,
    "is_checked_qualification": false,
    "is_checked_delegate": false,
    "is_checked_playoff": false,
@@ -2615,7 +2769,7 @@
    "stage": 1213
   },
   "sequence": 0,
-  "current_rank": 6,
+  "current_rank": 7,
   "previous_rank": null,
   "match_play": 4,
   "win": 2,
@@ -2712,8 +2866,8 @@
    "start_time": "18:00:00"
   },
   "detail": {
-   "id": 7323,
-   "rank": 7,
+   "id": 7324,
+   "rank": 8,
    "is_checked_qualification": false,
    "is_checked_delegate": false,
    "is_checked_playoff": false,
@@ -2721,7 +2875,7 @@
    "stage": 1213
   },
   "sequence": 0,
-  "current_rank": 7,
+  "current_rank": 8,
   "previous_rank": null,
   "match_play": 4,
   "win": 1,
@@ -2818,8 +2972,8 @@
    "start_time": "16:00:00"
   },
   "detail": {
-   "id": 7324,
-   "rank": 8,
+   "id": 7325,
+   "rank": 9,
    "is_checked_qualification": false,
    "is_checked_delegate": false,
    "is_checked_playoff": false,
@@ -2827,7 +2981,7 @@
    "stage": 1213
   },
   "sequence": 0,
-  "current_rank": 8,
+  "current_rank": 9,
   "previous_rank": null,
   "match_play": 4,
   "win": 1,
@@ -2853,100 +3007,6 @@
   },
   "organizer": 2,
   "tournament_team": 7229,
-  "stage": 1213
- },
- {
-  "id": 7852,
-  "tournament_team_name": "เกษตรศาสตร์ เอฟซี",
-  "tournament_team_social_logo": "https://competition.tl.prod.c0d1um.io/media/club/social_logos/20230213-113351-608a505c-60a8-42bf-ae34-0e26c79afc7f.png",
-  "tournament_team_name_en": "Kasetsart FC",
-  "stage_name": "CROSS GROUP",
-  "stage_name_en": "CROSS GROUP",
-  "tournament_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
-  "tournament_team_hide_score": false,
-  "last_match_result": [
-   {
-    "date": "2026-11-18",
-    "time": "16:00",
-    "result": "L",
-    "away_team": "การท่าเรือ เอฟซี",
-    "away_team_en": "Port FC",
-    "away_team_id": 7222,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-827d2fdf-5a6b-4385-ab08-f69ed5f205a5.jpg",
-    "away_goal_count": 5,
-    "home_goal_count": 1
-   },
-   {
-    "date": "2026-10-29",
-    "time": "16:00",
-    "result": "D",
-    "home_team": "พัทยา ยูไนเต็ด",
-    "home_team_en": "PATTAYA UNITED",
-    "home_team_id": 7223,
-    "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-31baa8cf-6816-4105-8d21-2a0a76655ed5.jpg",
-    "away_goal_count": 0,
-    "home_goal_count": 0
-   },
-   {
-    "date": "2026-10-07",
-    "time": "17:00",
-    "result": "W",
-    "away_team": "ขอนแก่น ยูไนเต็ด",
-    "away_team_en": "Khon Kaen United",
-    "away_team_id": 7228,
-    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-fbd27653-10f0-48e0-b27a-5d9d7a710299.jpg",
-    "away_goal_count": 1,
-    "home_goal_count": 4
-   }
-  ],
-  "next_match": {
-   "id": 38828,
-   "home_team": 7227,
-   "home_team_name": "หนองบัว พิชญ เอฟซี",
-   "home_team_name_en": "Nongbua Pitchaya FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
-   "away_team": 7225,
-   "away_team_name": "เกษตรศาสตร์ เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
-   "away_team_name_en": "Kasetsart FC",
-   "start_date": "2026-12-10",
-   "start_time": "17:00:00"
-  },
-  "detail": {
-   "id": 7325,
-   "rank": 9,
-   "is_checked_qualification": false,
-   "is_checked_delegate": false,
-   "is_checked_playoff": false,
-   "organizer": 2,
-   "stage": 1213
-  },
-  "sequence": 0,
-  "current_rank": 9,
-  "previous_rank": null,
-  "match_play": 3,
-  "win": 1,
-  "draw": 1,
-  "lose": 1,
-  "goal_for": 5,
-  "goal_against": 6,
-  "goal_difference": -1,
-  "point": 4,
-  "is_checked": false,
-  "is_checked_delegate": false,
-  "is_checked_playoff": false,
-  "yellow_card": 4,
-  "red_card": 0,
-  "match_result": {},
-  "home_matches_results": {
-   "Port FC": "1-5",
-   "Khon Kaen United": "4-1"
-  },
-  "away_matches_results": {
-   "PATTAYA UNITED": "0-0"
-  },
-  "organizer": 2,
-  "tournament_team": 7225,
   "stage": 1213
  },
  {
@@ -3490,6 +3550,17 @@
   "tournament_team_hide_score": false,
   "last_match_result": [
    {
+    "date": "2026-12-10",
+    "time": "17:00",
+    "result": "L",
+    "away_team": "เกษตรศาสตร์ เอฟซี",
+    "away_team_en": "Kasetsart FC",
+    "away_team_id": 7225,
+    "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
+    "away_goal_count": 4,
+    "home_goal_count": 1
+   },
+   {
     "date": "2026-11-19",
     "time": "16:30",
     "result": "L",
@@ -3524,17 +3595,17 @@
    }
   ],
   "next_match": {
-   "id": 38828,
-   "home_team": 7227,
-   "home_team_name": "หนองบัว พิชญ เอฟซี",
-   "home_team_name_en": "Nongbua Pitchaya FC",
-   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
-   "away_team": 7225,
-   "away_team_name": "เกษตรศาสตร์ เอฟซี",
-   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-4bdc04df-3b65-42fd-b34a-363b5ca3aa22.jpg",
-   "away_team_name_en": "Kasetsart FC",
-   "start_date": "2026-12-10",
-   "start_time": "17:00:00"
+   "id": 38835,
+   "home_team": 7220,
+   "home_team_name": "ราษีไศล ยูไนเต็ด",
+   "home_team_name_en": "RASISALAI UNITED",
+   "home_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260824-153342-2d4b5d45-5803-4378-a280-f55e7fdd33d5.jpg",
+   "away_team": 7227,
+   "away_team_name": "หนองบัว พิชญ เอฟซี",
+   "away_team_logo": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261022-093527-95190820-5edc-4dc2-a209-69355e61fc3a.png",
+   "away_team_name_en": "Nongbua Pitchaya FC",
+   "start_date": "2027-01-21",
+   "start_time": "15:30:00"
   },
   "detail": {
    "id": 7331,
@@ -3548,13 +3619,13 @@
   "sequence": 0,
   "current_rank": 15,
   "previous_rank": null,
-  "match_play": 3,
+  "match_play": 4,
   "win": 0,
   "draw": 1,
-  "lose": 2,
-  "goal_for": 2,
-  "goal_against": 4,
-  "goal_difference": -2,
+  "lose": 3,
+  "goal_for": 3,
+  "goal_against": 8,
+  "goal_difference": -5,
   "point": 1,
   "is_checked": false,
   "is_checked_delegate": false,
@@ -3563,6 +3634,7 @@
   "red_card": 0,
   "match_result": {},
   "home_matches_results": {
+   "Kasetsart FC": "1-4",
    "KANCHANABURI POWER FC": "0-1"
   },
   "away_matches_results": {

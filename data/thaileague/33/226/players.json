@@ -2,7 +2,7 @@
  {
   "team": 7145,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7145&page=1",
-  "retrievedAt": "2026-12-08T05:23:48.720Z",
+  "retrievedAt": "2026-12-11T19:20:50.198Z",
   "players": [
    {
     "id": 15225,
@@ -1899,7 +1899,7 @@
  {
   "team": 7144,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7144&page=1",
-  "retrievedAt": "2026-12-08T05:23:48.524Z",
+  "retrievedAt": "2026-12-11T19:20:50.618Z",
   "players": [
    {
     "id": 57456,
@@ -3544,7 +3544,7 @@
  {
   "team": 7143,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7143&page=1",
-  "retrievedAt": "2026-12-08T05:23:49.816Z",
+  "retrievedAt": "2026-12-11T19:20:50.415Z",
   "players": [
    {
     "id": 4161,
@@ -5512,7 +5512,7 @@
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
-    "age": 19,
+    "age": 20,
     "nationality": {
      "code": "TH",
      "name": "Thailand"
@@ -7016,7 +7016,7 @@
  {
   "team": 7142,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7142&page=1",
-  "retrievedAt": "2026-12-08T05:23:49.761Z",
+  "retrievedAt": "2026-12-11T19:20:51.220Z",
   "players": [
    {
     "id": 62440,
@@ -7420,8 +7420,8 @@
     "birth_date": "1997-02-02",
     "nationality_zone": "F",
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 10,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260831-141720-d70c8942-8cb4-40d1-9f44-b8f01807edc0.jpg",
     "total_line_up": 13,
@@ -9984,7 +9984,7 @@
  {
   "team": 7141,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7141&page=1",
-  "retrievedAt": "2026-12-08T05:23:50.325Z",
+  "retrievedAt": "2026-12-11T19:20:51.604Z",
   "players": [
    {
     "id": 4969,
@@ -12070,7 +12070,7 @@
  {
   "team": 7140,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7140&page=1",
-  "retrievedAt": "2026-12-08T05:23:50.713Z",
+  "retrievedAt": "2026-12-11T19:20:52.244Z",
   "players": [
    {
     "id": 3959,
@@ -15542,7 +15542,7 @@
  {
   "team": 7139,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7139&page=1",
-  "retrievedAt": "2026-12-08T05:23:53.252Z",
+  "retrievedAt": "2026-12-11T19:20:52.875Z",
   "players": [
    {
     "id": 15375,
@@ -17951,7 +17951,7 @@
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
-    "age": 20,
+    "age": 21,
     "nationality": {
      "code": "TH",
      "name": "Thailand"
@@ -18699,7 +18699,7 @@
  {
   "team": 7138,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7138&page=1",
-  "retrievedAt": "2026-12-08T05:23:52.681Z",
+  "retrievedAt": "2026-12-11T19:20:52.985Z",
   "players": [
    {
     "id": 62530,
@@ -20344,7 +20344,7 @@
  {
   "team": 7137,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7137&page=1",
-  "retrievedAt": "2026-12-08T05:23:53.134Z",
+  "retrievedAt": "2026-12-11T19:20:53.367Z",
   "players": [
    {
     "id": 3136,
@@ -20863,7 +20863,7 @@
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
-    "age": 28,
+    "age": 29,
     "nationality": {
      "code": "TH",
      "name": "Thailand"
@@ -22241,7 +22241,7 @@
  {
   "team": 7136,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7136&page=1",
-  "retrievedAt": "2026-12-08T05:23:54.116Z",
+  "retrievedAt": "2026-12-11T19:20:54.616Z",
   "players": [
    {
     "id": 18798,
@@ -22708,8 +22708,8 @@
     "birth_date": "2005-02-16",
     "nationality_zone": null,
     "age_zone": "U21",
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 9,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260828-020548-b6e0b2ec-d2ff-47d9-98f7-62d3d88adcd5.jpg",
     "total_line_up": 8,
@@ -24453,7 +24453,7 @@
  {
   "team": 7135,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7135&page=1",
-  "retrievedAt": "2026-12-08T05:23:54.863Z",
+  "retrievedAt": "2026-12-11T19:20:54.774Z",
   "players": [
    {
     "id": 3950,
@@ -24594,7 +24594,7 @@
     "position_name": "กองหลัง",
     "position_name_en": "Defender",
     "position_short_name": "DF",
-    "age": 35,
+    "age": 36,
     "nationality": {
      "code": "BR",
      "name": "Brazil"
@@ -27862,7 +27862,7 @@
  {
   "team": 7134,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7134&page=1",
-  "retrievedAt": "2026-12-08T05:23:55.309Z",
+  "retrievedAt": "2026-12-11T19:20:54.773Z",
   "players": [
    {
     "id": 863,
@@ -28329,8 +28329,8 @@
     "birth_date": "1999-12-23",
     "nationality_zone": "F",
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 9,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-133234-bd6d3003-7817-47ac-8a0c-fd97a4724f7a.jpg",
     "total_line_up": 5,
@@ -29696,7 +29696,7 @@
  {
   "team": 7133,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7133&page=1",
-  "retrievedAt": "2026-12-08T05:23:56.626Z",
+  "retrievedAt": "2026-12-11T19:20:55.012Z",
   "players": [
    {
     "id": 4796,
@@ -30037,8 +30037,8 @@
     "birth_date": "1993-07-22",
     "nationality_zone": "F",
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 9,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260902-095615-8b2d5672-70ed-4e05-9994-ae166e4b285d.png",
     "total_line_up": 12,
@@ -31467,7 +31467,7 @@
  {
   "team": 7132,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7132&page=1",
-  "retrievedAt": "2026-12-08T05:23:56.778Z",
+  "retrievedAt": "2026-12-11T19:20:55.997Z",
   "players": [
    {
     "id": 30621,
@@ -32060,8 +32060,8 @@
     "birth_date": "1994-02-14",
     "nationality_zone": null,
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 14,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260827-103022-d5215998-bb63-4358-8c5d-49cf4f534b5c.jpg",
     "total_line_up": 3,
@@ -33490,7 +33490,7 @@
  {
   "team": 7131,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7131&page=1",
-  "retrievedAt": "2026-12-08T05:23:57.752Z",
+  "retrievedAt": "2026-12-11T19:20:56.308Z",
   "players": [
    {
     "id": 14989,
@@ -33694,7 +33694,7 @@
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
-    "age": 20,
+    "age": 21,
     "nationality": {
      "code": "TH",
      "name": "Thailand"
@@ -36710,7 +36710,7 @@
  {
   "team": 7130,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7130&page=1",
-  "retrievedAt": "2026-12-08T05:23:57.557Z",
+  "retrievedAt": "2026-12-11T19:20:56.287Z",
   "players": [
    {
     "id": 4743,
@@ -38544,7 +38544,7 @@
  {
   "team": 7129,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7129&page=1",
-  "retrievedAt": "2026-12-08T05:23:58.255Z",
+  "retrievedAt": "2026-12-11T19:20:56.923Z",
   "players": [
    {
     "id": 1243,
@@ -40378,7 +40378,7 @@
  {
   "team": 7128,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7128&page=1",
-  "retrievedAt": "2026-12-08T05:23:58.552Z",
+  "retrievedAt": "2026-12-11T19:20:57.187Z",
   "players": [
    {
     "id": 4994,
@@ -41916,8 +41916,8 @@
     "birth_date": "2000-06-11",
     "nationality_zone": null,
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 80,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260903-124859-d9950f31-e701-4b5a-9992-29ab9022254e.png",
     "total_line_up": 8,
@@ -41968,7 +41968,7 @@
     "position_name": "กองกลาง",
     "position_name_en": "Midfielder",
     "position_short_name": "MF",
-    "age": 21,
+    "age": 22,
     "nationality": {
      "code": "TH",
      "name": "Thailand"
