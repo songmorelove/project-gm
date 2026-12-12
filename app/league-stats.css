@@ -117,8 +117,6 @@
 .ls-grid4>.ls-card{overflow-y:auto;scrollbar-width:thin}
 .ls-grid4>.ls-card>*{flex:none}
 .md-canvas .ls-head{flex-wrap:nowrap}
-/* Four sections (Positions, 12 Dec 2026): the tabs go under the competitions when the row is too narrow. */
-.md-canvas .ls-head:has(.ls-tabs>button:nth-child(4)){flex-wrap:wrap}
 .ls-head>h1,.ls-tabs{flex:none}
 .gm-product-shell .ls .ls-comps{flex:0 1 auto;min-width:0}
 

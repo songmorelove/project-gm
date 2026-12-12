@@ -9,11 +9,12 @@ const areas=lines=>d.slotAreas(lines).map(l=>l.map(s=>s.area).join(' ')).join(' 
 
 test('areas follow where the graphic draws each slot',()=>{
  assert.equal(areas([[1],[2,3,4,5],[6,7,8],[9,10,11]]),'GK | LB CB CB RB | CM CM CM | LW ST RW','4-3-3');
- assert.equal(areas([[1],[2,3,4,5],[6,7],[8,9,10],[11]]),'GK | LB CB CB RB | CM CM | LW CM RW | ST','4-2-3-1');
+ assert.equal(areas([[1],[2,3,4,5],[6,7],[8,9,10],[11]]),'GK | LB CB CB RB | DM DM | LW AM RW | ST','4-2-3-1: two holding, one behind the striker');
  assert.equal(areas([[1],[2,3,4,5],[6,7,8,9],[10,11]]),'GK | LB CB CB RB | LW CM CM RW | ST ST','4-4-2');
  assert.equal(areas([[1],[2,3,4],[5,6,7,8,9],[10,11]]),'GK | CB CB CB | LB CM CM CM RB | ST ST','3-5-2: wing-backs');
  assert.equal(areas([[1],[2,3,4],[5,6,7,8],[9,10,11]]),'GK | CB CB CB | LB CM CM RB | LW ST RW','3-4-3: wing-backs');
  assert.equal(areas([[1],[2,3,4,5,6],[7,8,9],[10,11]]),'GK | LB CB CB CB RB | CM CM CM | ST ST','5-3-2');
+ assert.equal(areas([[1],[2,3,4,5],[6],[7,8,9,10],[11]]),'GK | LB CB CB RB | DM | LW AM AM RW | ST','4-1-4-1');
 });
 
 const lineup=(nums,pos)=>nums.map((n,i)=>({number:n,name:`PLAYER N${n}`,position:pos[i],starter:true,providerPersonId:n}));
@@ -31,6 +32,7 @@ test('signals: one player, unsettled, players from another position; too few mat
  }
  const r=d.clubPositionDepth('A',reports,squad,(rep)=>({formation:'4-3-3',lines:lines[reports.indexOf(rep)]}),'2026-12-12');
  assert.equal(r.matches,8);assert.equal(r.read,8);
+ assert.deepEqual(r.shape,{lines:[1,4,3,3],count:8},'most used shape for the depth chart');
  const area=a=>r.areas.find(x=>x.area===a);
  assert.deepEqual(area('LB').signals.map(s=>s.kind),['one-player','older'],'#2 is 36 and #3 26: the area averages 34.75');
  assert.equal(area('LB').signals[0].player.number,2);

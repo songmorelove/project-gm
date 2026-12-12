@@ -7,12 +7,13 @@
  * No imports, so the tests can load it on its own.
  */
 
-export type DepthArea='GK'|'LB'|'CB'|'RB'|'CM'|'LW'|'RW'|'ST';
-export const DEPTH_AREAS:readonly DepthArea[]=['GK','LB','CB','RB','CM','LW','RW','ST'];
+export type DepthArea='GK'|'LB'|'CB'|'RB'|'DM'|'CM'|'AM'|'LW'|'RW'|'ST';
+export const DEPTH_AREAS:readonly DepthArea[]=['GK','LB','CB','RB','DM','CM','AM','LW','RW','ST'];
 /** English names (translated through the site's dictionary). */
 export const DEPTH_AREA_LABEL:Record<DepthArea,string>={GK:'Goalkeeper',LB:'Left back / wing-back',CB:'Centre-back',RB:'Right back / wing-back',
- CM:'Central midfield',LW:'Left wing',RW:'Right wing',ST:'Striker'};
-export const DEPTH_AREA_SHORT:Record<DepthArea,string>={GK:'GK',LB:'LB',CB:'CB',RB:'RB',CM:'CM',LW:'LW',RW:'RW',ST:'ST'};
+ DM:'Defensive midfield',CM:'Central midfield',AM:'Attacking midfield',LW:'Left wing',RW:'Right wing',ST:'Striker'};
+/** Short names for narrow cards (phones). */
+export const DEPTH_AREA_SHORT:Record<DepthArea,string>={GK:'Keeper',LB:'Left back',CB:'Centre-back',RB:'Right back',DM:'Holding mid',CM:'Central mid',AM:'Attacking mid',LW:'Left wing',RW:'Right wing',ST:'Striker'};
 
 type Group='GK'|'DF'|'MF'|'FW';
 type Slot={area:DepthArea;natural:readonly Group[]};
@@ -22,7 +23,9 @@ type Slot={area:DepthArea;natural:readonly Group[]};
  * left to its right (data/formations). Back line: ends of a four or five are the full-backs / wing-backs, the rest
  * centre-backs. Front line: ends of a three or more are wingers, the rest strikers. Lines in between: the ends of a five
  * (or of a four in front of a back three) are wing-backs; the ends of a four, or of a three just behind a lone striker,
- * are wide players; everyone else is central midfield. Wing-backs may be listed DF or MF on the official sheet.
+ * are wide players; everyone else is central midfield — with two or more lines in midfield, the deepest line's centre
+ * is defensive midfield and the most advanced line's centre attacking midfield (4-2-3-1: two holding, one behind the
+ * striker). Wing-backs may be listed DF or MF on the official sheet.
  */
 export function slotAreas(lines:readonly (readonly unknown[])[]):Slot[][]{
  const last=lines.length-1,back=lines[1]?.length??0,front=lines[last]?.length??0;
@@ -33,6 +36,9 @@ export function slotAreas(lines:readonly (readonly unknown[])[]):Slot[][]{
   if(li===last)return n>=3&&end?{area:end==='L'?'LW':'RW',natural:['MF','FW']}:{area:'ST',natural:['FW']};
   if(end&&(n>=5||(n===4&&back===3)))return {area:end==='L'?'LB':'RB',natural:['DF','MF']};
   if(end&&(n===4||(n===3&&li===last-1&&front===1)))return {area:end==='L'?'LW':'RW',natural:['MF','FW']};
+  const middles=last-2;
+  if(middles>=2&&li===2)return {area:'DM',natural:['MF','DF']};
+  if(middles>=2&&li===last-1)return {area:'AM',natural:['MF','FW']};
   return {area:'CM',natural:['MF']};
  }));
 }
@@ -58,7 +64,9 @@ export type AreaDepth={area:DepthArea;starts:number;
 export type ClubPositionDepth={club:string;
  /** Club's matches in scope with an official starting list. */ matches:number;
  /** Of those, matches whose line-up graphic was read. */ read:number;
- formations:Array<[string,number]>;areas:AreaDepth[]};
+ formations:Array<[string,number]>;
+ /** The most often drawn shape: players per line from the goalkeeper out (e.g. [1,4,2,3,1]), with its count. */
+ shape:{lines:number[];count:number}|null;areas:AreaDepth[]};
 
 /** Below this many read matches no signal is given (too few to say anything). */
 export const MIN_READ_MATCHES=4;
@@ -77,7 +85,7 @@ export function clubPositionDepth<R extends DepthReport>(club:string,reports:rea
  const find=(e:{number:number;name:string;providerPersonId?:number})=>squad.find(p=>e.providerPersonId!=null&&p.providerPersonId!=null?p.providerPersonId===e.providerPersonId:false)
   ??squad.find(p=>p.shirtNumber===e.number&&[...words(e.name)].some(w=>words(p.name).has(w)))??null;
  let matches=0,read=0;
- const formations=new Map<string,number>();
+ const formations=new Map<string,number>(),shapes=new Map<string,number>();
  const tally=new Map<DepthArea,{starts:number;players:Map<string,AreaPlayer>}>();
  for(const a of DEPTH_AREAS)tally.set(a,{starts:0,players:new Map()});
  for(const r of reports){
@@ -86,6 +94,7 @@ export function clubPositionDepth<R extends DepthReport>(club:string,reports:rea
   matches++;
   const f=linesOf(r,side);if(!f)continue;
   read++;formations.set(f.formation,(formations.get(f.formation)??0)+1);
+  const sh=f.lines.map(l=>l.length).join('-');shapes.set(sh,(shapes.get(sh)??0)+1);
   const areas=slotAreas(f.lines);
   f.lines.forEach((line,li)=>line.forEach((n,i)=>{
    if(n===null)return;const e=starters.find(s=>s.number===n);if(!e)return;
@@ -125,5 +134,6 @@ export function clubPositionDepth<R extends DepthReport>(club:string,reports:rea
   }
   return {area,starts:t.starts,perMatch,players,averageAge,foreignShare,signals};
  });
- return {club,matches,read,formations:[...formations.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),areas};
+ const top=[...shapes.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0];
+ return {club,matches,read,shape:top?{lines:top[0].split('-').map(Number),count:top[1]}:null,formations:[...formations.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])),areas};
 }
