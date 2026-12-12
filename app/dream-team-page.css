@@ -265,7 +265,7 @@
    screen, players who walk on one by one and glide when the formation changes, shirts with numbers, a celebration when
    the team is complete, panels that slide in, and clip mode (?clip=1: no photos or crests, the site's address on the
    pitch). Everything moves only when the visitor allows motion. */
-.dt-pitch{width:min(100%,calc((100dvh - 380px) * .773));border-radius:18px;
+.dt-pitch{width:min(100%,calc((100dvh - 410px) * .773));border-radius:18px;
  background:radial-gradient(125% 85% at 50% 50%,transparent 52%,rgba(0,0,0,.26)),
   linear-gradient(100deg,rgba(255,255,255,.06),transparent 40%),
   repeating-linear-gradient(180deg,#1f7a52 0 8.333%,#1a6c48 8.333% 16.667%);
