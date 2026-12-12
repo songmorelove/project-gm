@@ -1,5 +1,14 @@
 [
  {
+  "person_id": 87015,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-201859-98fecefa-dfbb-4a02-b2e2-2beba9242093.png",
+  "first_name": "Elias Emanuel",
+  "last_name": "De Magalhaes Souza",
+  "first_name_en": "Elias Emanuel",
+  "last_name_en": "De Magalhaes Souza",
+  "goal_for": 10
+ },
+ {
   "person_id": 87039,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-123122-211a22cc-a00e-4e6a-a33c-9f3b2c5219a0.png",
   "first_name": "MUBARAK MOHAMMED",
@@ -9,13 +18,22 @@
   "goal_for": 10
  },
  {
-  "person_id": 87015,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-201859-98fecefa-dfbb-4a02-b2e2-2beba9242093.png",
-  "first_name": "Elias Emanuel",
-  "last_name": "De Magalhaes Souza",
-  "first_name_en": "Elias Emanuel",
-  "last_name_en": "De Magalhaes Souza",
-  "goal_for": 10
+  "person_id": 94724,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
+  "first_name": "SAMUEL",
+  "last_name": "GOMES DA MATA",
+  "first_name_en": "SAMUEL",
+  "last_name_en": "GOMES DA MATA",
+  "goal_for": 8
+ },
+ {
+  "person_id": 1228,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250811-185630-c39b0fcc-ae35-4afa-806b-952cf234b812.png",
+  "first_name": "CAIO",
+  "last_name": "RODRIGUES DA CRUZ",
+  "first_name_en": "CAIO",
+  "last_name_en": "RODRIGUES DA CRUZ",
+  "goal_for": 8
  },
  {
   "person_id": 94735,
@@ -33,15 +51,6 @@
   "last_name": "CONCEICAO SILVA",
   "first_name_en": "CAIO DA",
   "last_name_en": "CONCEICAO SILVA",
-  "goal_for": 8
- },
- {
-  "person_id": 94724,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
-  "first_name": "SAMUEL",
-  "last_name": "GOMES DA MATA",
-  "first_name_en": "SAMUEL",
-  "last_name_en": "GOMES DA MATA",
   "goal_for": 8
  },
  {
@@ -78,15 +87,6 @@
   "last_name": "ทอดสนิท",
   "first_name_en": "PAYANAT",
   "last_name_en": "THODSANID",
-  "goal_for": 7
- },
- {
-  "person_id": 1228,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20250811-185630-c39b0fcc-ae35-4afa-806b-952cf234b812.png",
-  "first_name": "CAIO",
-  "last_name": "RODRIGUES DA CRUZ",
-  "first_name_en": "CAIO",
-  "last_name_en": "RODRIGUES DA CRUZ",
   "goal_for": 7
  }
 ]
