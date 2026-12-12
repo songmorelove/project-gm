@@ -89,12 +89,12 @@
 /* ---------- Player profile (FM-style header) ---------- */
 .gm-public-squad:has(.tp-profile-shell)>.sq-glance{display:none}
 .gm-product-shell .opponent-dossier .profile-canvas[data-fit=true]{max-width:none;width:100%!important}
-.gm-product-shell .opponent-dossier .profile-canvas header.dossier-hero{display:flex!important;align-items:center;gap:20px;padding:20px 22px;border-radius:16px;background:#0F2239;color:#fff;margin-bottom:12px;grid-column:1/-1}
+.gm-product-shell .opponent-dossier .profile-canvas header.dossier-hero{display:flex!important;align-items:center;gap:20px;padding:20px 22px;border-radius:16px;background:#0B1220;color:#fff;margin-bottom:12px;grid-column:1/-1}
 .gm-product-shell .opponent-dossier .profile-canvas .dossier-hero p{margin:0;color:#B9C6D6;font-size:14px}
 .gm-product-shell .opponent-dossier .profile-canvas .dossier-hero h1{margin:2px 0;font-size:28px;color:#fff;line-height:1.25}
 .gm-product-shell .dossier-number{flex:none;width:72px;height:72px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;color:#fff;background:var(--pos,#5A6B80)}
 .gm-product-shell .dossier-hero[data-position=GK]{--pos:#2F8F5B}.gm-product-shell .dossier-hero[data-position=DF]{--pos:#C7962B}
-.gm-product-shell .dossier-hero[data-position=MF]{--pos:#3C6FA8}.gm-product-shell .dossier-hero[data-position=FW]{--pos:#B5122F}
+.gm-product-shell .dossier-hero[data-position=MF]{--pos:#3C6FA8}.gm-product-shell .dossier-hero[data-position=FW]{--pos:var(--gm-accent,#E11D48)}
 .gm-product-shell .dossier-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0}
 .gm-product-shell .dossier-facts li{font-size:13px;font-weight:600;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px}
 @media(max-width:760px){.gm-product-shell .opponent-dossier .profile-canvas header.dossier-hero{padding:16px;gap:14px}.gm-product-shell .dossier-number{width:56px;height:56px;font-size:26px}.gm-product-shell .opponent-dossier .profile-canvas .dossier-hero h1{font-size:22px}}
@@ -178,7 +178,7 @@ html:root:has(.gm-tactical-board:not([hidden])){height:auto;overflow:visible}
 .gm-product-shell .selection-marker.drop-target strong{outline:2px solid #fde047}
 .gm-product-shell .selection-marker.empty strong{background:#ffffff26;color:#fff;border:1px dashed #ffffffb0;box-shadow:none}
 .gm-product-shell .selection-marker[draggable=true]{cursor:grab}
-.gm-product-shell .selection-tables tbody.drop-target{outline:2px dashed #971334;outline-offset:-2px;background:#fdf2f5}
+.gm-product-shell .selection-tables tbody.drop-target{outline:2px dashed var(--gm-accent-text,#BE123C);outline-offset:-2px;background:#fdf2f5}
 .selection-picker[data-slot=sheet-content] .picker-group{margin:12px 0 0;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#5f7186}
 .selection-picker[data-slot=sheet-content]>button:not([data-slot]):not(.absolute){display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:8px 6px;border-radius:8px;text-align:left}
 .selection-picker[data-slot=sheet-content] .picker-number{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#99173c;color:#fff;font-size:13px;font-weight:800}
@@ -187,7 +187,7 @@ html:root:has(.gm-tactical-board:not([hidden])){height:auto;overflow:visible}
 .selection-picker[data-slot=sheet-content] button em{font-style:normal;font-size:11px;font-weight:700;color:#3a4c62;background:#eef2f6;padding:2px 7px;border-radius:5px}
 .selection-picker[data-slot=sheet-content] button.current{background:#f5e5eb}
 .selection-picker[data-slot=sheet-content]>button.picker-remove{justify-content:center;margin-top:8px;color:#a01537;border:1px solid #f0c9d4}
-.gm-product-shell .selection-tables tr.drop-target{outline:2px solid #971334;outline-offset:-2px;background:#fdf2f5}
+.gm-product-shell .selection-tables tr.drop-target{outline:2px solid var(--gm-accent-text,#BE123C);outline-offset:-2px;background:#fdf2f5}
 .gm-product-shell .selection-tables tr.drop-hint td{height:40px;text-align:center;font-size:12px;color:#53647a;border:1px dashed #c9d3de;background:#f8fafc}
 .gm-product-shell .selection-marker[data-drag]{cursor:grab;touch-action:none}
 .gm-product-shell .selection-tables tr[data-drop]{cursor:grab}

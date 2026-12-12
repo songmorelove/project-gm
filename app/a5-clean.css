@@ -1,0 +1,83 @@
+/*
+ * A5 "clean" look (chosen by the owner 13 Dec 2026 from three directions on the dev link: "A · สะอาด").
+ * Light, airy canvas; white glass header instead of the red bar; ink pill for the active section; borderless cards
+ * with soft shadows and larger radius; red (#E11D48) only for accents. Loaded last; tokens and shell, not page logic.
+ * Dark appearance keeps the earlier tokens (every rule skips [data-theme="dark"]).
+ */
+
+/* ───────────────────────── Shared modern touches ───────────────────────── */
+html:not([data-theme="dark"]) .gm-product-shell :is(.gm-link,a.gm-link:not(.nav-item)),
+html:not([data-theme="dark"]) .gm-product-shell .mx-team>a{text-decoration:none}
+html:not([data-theme="dark"]) .gm-product-shell :is(.gm-link,a.gm-link:not(.nav-item)):hover,
+html:not([data-theme="dark"]) .gm-product-shell .mx-team>a:hover{text-decoration:underline;text-underline-offset:3px}
+html:not([data-theme="dark"]) .gm-product-shell :is(.hm-card,.hp-card,.mx-group,.or-card,.to-panel,.md-panel,.ds-card,.tp-panel){transition:box-shadow .2s ease,transform .2s ease}
+html:not([data-theme="dark"]) .gm-product-shell .hm-head h1{font-size:26px!important;font-weight:800;letter-spacing:-.02em}
+html:not([data-theme="dark"]) .gm-product-shell .mx-head h1{font-size:30px;letter-spacing:-.025em}
+html:not([data-theme="dark"]) .gm-product-shell .hm-next-mid b{font-size:30px}
+html:not([data-theme="dark"]) .hm-more,html:not([data-theme="dark"]) .hm .hp-more{border-radius:999px;padding:4px 11px}
+html:not([data-theme="dark"]) .mx-days button{border-radius:14px}
+html:not([data-theme="dark"]) .hm-form i,html:not([data-theme="dark"]) .hm-result-meta i{border-radius:999px}
+
+/* ───────────────────────── Tokens, cards, shell ───────────────────────── */
+:root:root:root:not([data-theme="dark"]){
+  --gm-canvas:#F5F6F8;--gm-sidebar:#FFFFFF;--gm-surface:#FFFFFF;--gm-raised:#F0F2F5;--gm-line:#E8EBEF;
+  --gm-text:#0B1220;--gm-muted:#5E6878;--gm-accent:#E11D48;--gm-accent-text:#BE123C;--gm-selected:#FFE4EA;
+  --gm-table-header:#F7F8FA;--gm-table-hover:#F7F8FA;--gm-card-radius:20px;--gm-radius:12px;--ring:#E11D48;
+}
+html:not([data-theme="dark"]) .gm-product-shell :is(.hm-card,.hp-card,.mx-group,.or-card,.to-panel,.md-panel,.ds-card,.tp-panel,.md-schedule-panel,.md-table-panel,.md-round-panel){
+  border-color:transparent!important;border-radius:20px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.05)}
+html:not([data-theme="dark"]) .gm-product-shell .mx-group h2{background:#fff}
+html:not([data-theme="dark"]) .mx-group li[data-mine]{background:#FFF1F4}
+@media(min-width:761px){
+  html:not([data-theme="dark"]) .gm-clubbar{background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(14px);color:var(--gm-text);border-bottom:1px solid var(--gm-line)}
+  html:not([data-theme="dark"]) .gm-clubbar-id small,html:not([data-theme="dark"]) .gm-clubbar-fresh small{color:var(--gm-muted)}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell .gm-clubbar-fresh{color:var(--gm-text)}
+  html:not([data-theme="dark"]) .gm-clubbar-context>summary{color:var(--gm-text);background:var(--gm-raised)}
+  html:not([data-theme="dark"]) .gm-product-shell .gm-clubbar :is(button,a,select),
+  html:not([data-theme="dark"]) .gm-product-shell .gm-clubbar-tools a.gm-about-link{color:var(--gm-text);border-color:var(--gm-line);background:#fff;border-radius:999px}
+  html:not([data-theme="dark"]) .gm-clubbar :is(.gm-brand,strong,span){color:inherit}
+  html:not([data-theme="dark"]) .gm-topnav{background:var(--gm-canvas);border-bottom:0;padding:10px 24px;gap:4px}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell .gm-topnav a{min-height:38px;border-radius:999px;border-bottom:0;padding:0 14px}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell .gm-topnav a:hover{background:#fff}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell .gm-topnav a[aria-current="page"]{background:var(--gm-text);color:#fff}
+  html:not([data-theme="dark"]) .gm-product-shell .gm-topnav a[aria-current="page"] svg{color:#fff}
+}
+@media(max-width:760px){
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);color:var(--gm-text);border-bottom:1px solid var(--gm-line)}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar .gm-mobile-identity :is(strong,small){color:var(--gm-text)}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar .gm-mobile-identity small{color:var(--gm-muted)}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar :is(.gm-crest-trigger,button,a){background:var(--gm-raised);color:var(--gm-text);border-color:transparent}
+  html:not([data-theme="dark"]) .gm-tabbar{background:rgba(255,255,255,.92);backdrop-filter:blur(14px)}
+}
+html:not([data-theme="dark"]) .gm-product-shell .hm-next{background:radial-gradient(90% 140% at 100% 0%,rgba(225,29,72,.55) 0%,rgba(225,29,72,0) 60%),linear-gradient(135deg,#111827 0%,#0B1220 100%);box-shadow:0 10px 30px rgba(11,18,32,.25);border-radius:24px}
+html:not([data-theme="dark"]) .hm-next-top b{background:#E11D48}
+html:not([data-theme="dark"]) .hm-next-cta{background:#fff!important;color:#0B1220!important;border-color:#fff!important;border-radius:999px!important}
+html:not([data-theme="dark"]) .mx-days button{border-color:transparent;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+html:not([data-theme="dark"]) .mx-days button[aria-pressed=true]{background:#0B1220;border-color:#0B1220}
+
+/* Brand mark and header details */
+html:not([data-theme="dark"]) .gm-product-shell .gm-clubbar a.gm-site{background:none!important;border:0!important}
+html:not([data-theme="dark"]) .gm-clubbar .gm-site-mark{background:#E11D48!important;color:#fff!important}
+html:not([data-theme="dark"]) .gm-clubbar .gm-site-name small{color:var(--gm-muted)!important}
+@media(max-width:760px){
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar :is(button,a){background:none}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar :is(.gm-crest-trigger,.gm-back){background:var(--gm-raised)!important;color:var(--gm-text)!important}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar .gm-crest-trigger svg{color:var(--gm-text)!important;stroke:currentColor}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar :is(button,a):not(.gm-crest-trigger):not(.gm-back):not(.gm-mobile-identity){border:1px solid var(--gm-line)!important;color:var(--gm-text)!important}
+}
+html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar .gm-mobile-identity{background:none!important;border:0!important}
+html:not([data-theme="dark"]) .gm-clubbar .cp-trigger small{color:var(--gm-muted)!important}
+
+/* Phone bar back arrow: dark on the white bar. */
+@media(max-width:760px){
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar .gm-back{background:transparent!important;border-color:transparent!important;color:var(--gm-text)!important}
+  html:not([data-theme="dark"]) .gm-product-shell.gm-shell>.gm-mobile-bar .gm-back svg{color:var(--gm-text)!important}
+}
+/* Matchday mode: navy ink and the new red follow the theme; its top bar is white glass like the site header. */
+html:not([data-theme="dark"]){--mdm-ink:#0B1220;--mdm-navy:#111827;--mdm-bg:#F5F6F8;--mdm-line:#E8EBEF}
+html:not([data-theme="dark"]) .mdm-top{background:rgba(255,255,255,.9);backdrop-filter:blur(14px);color:var(--gm-text);border-bottom:1px solid var(--gm-line)}
+html:not([data-theme="dark"]) .mdm-top .mdm-back{color:var(--gm-text)!important}
+html:not([data-theme="dark"]) .mdm-top .mdm-back:hover{background:var(--gm-raised)}
+html:not([data-theme="dark"]) .mdm .mdm-top .gm-language{background:var(--gm-raised)}
+html:not([data-theme="dark"]) .mdm .mdm-top .gm-language button{color:var(--gm-muted)}
+html:not([data-theme="dark"]) .mdm .mdm-top .gm-language button[aria-pressed=true]{background:#fff;color:var(--gm-text);box-shadow:0 1px 2px rgba(16,24,40,.08)}

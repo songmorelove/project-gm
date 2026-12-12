@@ -1,7 +1,7 @@
 /* This page measures its available height below the real shell header. Do not
    add the legacy full-viewport minimum again on its outer app container. */
 .gm-product-shell .gm-content>.app-shell:has(.or-page){min-height:0}
-.or-page{--or-line:#dce3ec;--or-muted:#596a80;--or-accent:#971c3d;width:100%;min-width:0;height:calc(100dvh - 48px);min-height:320px;color:#172840;display:flex;flex-direction:column;gap:18px}.or-page>header,.or-page>.or-controls,.or-page>.or-hero,.or-page>.or-tabs{flex-shrink:0}
+.or-page{--or-line:#dce3ec;--or-muted:#596a80;--or-accent:var(--gm-accent-text,#BE123C);width:100%;min-width:0;height:calc(100dvh - 48px);min-height:320px;color:#172840;display:flex;flex-direction:column;gap:18px}.or-page>header,.or-page>.or-controls,.or-page>.or-hero,.or-page>.or-tabs{flex-shrink:0}
 .or-page :is(button,select){font:inherit;font-size:13px;min-height:40px;border-radius:8px;border:1px solid var(--or-line);background:#fff;color:inherit;cursor:pointer}
 .or-page button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 12px}.or-page button:disabled{opacity:.55;cursor:wait}
 .or-page :is(button,select):focus-visible,.or-page [tabindex="0"]:focus-visible{outline:2px solid var(--or-accent);outline-offset:3px}
@@ -154,7 +154,7 @@
 .or-lu-chips small{grid-area:d;font-size:10.5px;color:var(--gm-muted)}
 .or-lu-chips span{grid-area:t;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;white-space:nowrap}
 .or-lu-chips .md-crest{width:16px!important;height:18px!important}
-.or-lu-chips em{grid-area:f;font-style:normal;font-size:11.5px;font-weight:700;color:#9E0F29;font-variant-numeric:tabular-nums}
+.or-lu-chips em{grid-area:f;font-style:normal;font-size:11.5px;font-weight:700;color:var(--gm-accent-text,#BE123C);font-variant-numeric:tabular-nums}
 .or-lu-chips b{grid-area:s;font-size:11.5px;padding:0 6px;border-radius:5px;color:#fff;background:var(--gm-draw,#6B7785);font-variant-numeric:tabular-nums}
 .or-lu-chips b[data-result=W]{background:var(--gm-success,#1F7A4D)}.or-lu-chips b[data-result=L]{background:var(--gm-loss,#C2410C)}
 .gm-product-shell .or-lu-chips button[aria-pressed=true]{border-color:#193047;box-shadow:inset 0 0 0 1px #193047;background:#f3f6fa}
@@ -190,7 +190,7 @@
 .or-lu-off{color:#9a3412}
 .or-lu-starts{display:flex;align-items:center;gap:6px;white-space:nowrap}
 .or-lu-starts i{width:64px;height:7px;border-radius:4px;background:var(--gm-raised,#eef2f6);overflow:hidden}.or-lu-starts s{display:block;height:100%;background:#94a3b8;border-radius:4px}
-.or-lu-starts[data-regular] s{background:#193047}
+.or-lu-starts[data-regular] s{background:#111827}
 .or-lu-starts b{font-size:11.5px;font-variant-numeric:tabular-nums}
 .or-lu-key{margin:6px 0 0;font-size:11.5px;color:var(--gm-muted)}.or-lu-key .or-lu-new{margin:0 4px 0 0}
 .or-lu-side{display:flex;flex-direction:column;gap:10px;min-width:0}
@@ -212,7 +212,7 @@
 .or-lu-grid[data-plan]>.or-lu-side{grid-area:side;flex-direction:row;align-items:flex-start}.or-lu-grid[data-plan]>.or-lu-side>section{flex:1 1 0}
 .or-lu-plan{display:flex;flex-direction:column;gap:8px;background:var(--gm-surface,#fff);border:1px solid var(--gm-line,#dbe3ec);border-radius:12px;padding:10px 12px;min-width:0}
 .or-lu-plan h3{display:flex;align-items:baseline;gap:10px;margin:0;font-size:13.5px}
-.or-lu-plan h3 b{font-size:21px;line-height:1;color:#9E0F29;font-variant-numeric:tabular-nums}
+.or-lu-plan h3 b{font-size:21px;line-height:1;color:var(--gm-accent-text,#BE123C);font-variant-numeric:tabular-nums}
 .or-lu-pitch{position:relative;width:100%;aspect-ratio:105/68;background:#1E6A46;border-radius:10px;overflow:hidden;container-type:inline-size}
 .or-lu-pitch svg{position:absolute;inset:0;width:100%;height:100%}
 .or-lu-tok{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -243,13 +243,13 @@
 @media (max-width:600px){.or-lu-xi{overflow-x:auto}.or-lu-xi table{min-width:520px}.or-lu-xi h3{flex-wrap:wrap}.or-lu-xi h3 span{margin-left:0;flex-basis:100%}}
 /* Opponent matches (26 Oct): summary, filters, richer rows. */
 .or-mx{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1 1 auto}
-.or-mx-sum{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:8px 4px;border-radius:12px;background:#193047;color:#fff}
+.or-mx-sum{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:0;padding:8px 4px;border-radius:12px;background:#111827;color:#fff}
 .or-mx-sum>div{padding:0 12px;border-left:1px solid #ffffff22}.or-mx-sum>div:first-child{border:0}
 .or-mx-sum dt{font-size:11px;color:#9fb3c8;white-space:nowrap}.or-mx-sum dd{margin:0;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
 .or-mx-chips{display:flex;gap:6px;flex-wrap:wrap}
 .gm-product-shell .or-mx-chips button{min-height:0;height:30px;padding:0 12px;border:1px solid var(--gm-line,#dbe3ec);border-radius:999px;background:var(--gm-surface,#fff);color:var(--gm-text);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
 .or-mx-chips small{color:var(--gm-muted);font-weight:500;margin-left:2px}
-.gm-product-shell .or-mx-chips button[aria-pressed=true]{background:#193047;border-color:#193047;color:#fff}.or-mx-chips button[aria-pressed=true] small{color:#cbd5e1}
+.gm-product-shell .or-mx-chips button[aria-pressed=true]{background:#111827;border-color:#193047;color:#fff}.or-mx-chips button[aria-pressed=true] small{color:#cbd5e1}
 .or-mx-list{flex:1 1 auto;min-height:0;max-height:none!important;overflow-y:auto}
 .or-mx-list ol{list-style:none;margin:0;padding:0}
 .or-mx-list li+li{border-top:1px solid var(--gm-line,#eef2f6)}
@@ -270,7 +270,7 @@
 .gm-product-shell .or-matches-card .or-mx-list{max-height:none}
 @media (max-width:1100px){.or-mx-sum{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px}}
 @media (max-width:760px){.gm-product-shell .or-mx-list li>button{grid-template-columns:52px minmax(0,1fr) auto;row-gap:4px}.or-mx-ha,.or-mx-go{display:none}.or-mx-goals{grid-column:1/-1}}
-.or-mx-date small[data-cup]{color:#B5122F;font-weight:600}
+.or-mx-date small[data-cup]{color:var(--gm-accent,#E11D48);font-weight:600}
 
 /* Briefing: one line on the coach's substitutions, opens the Substitutions tab (26 Oct). */
 .gm-product-shell .or-page .or-subs-line{display:block;width:100%;margin:2px 0 4px;padding:5px 8px!important;min-height:0!important;border:0!important;border-radius:7px!important;background:#f1f5f9!important;color:#334155!important;font-size:11.5px;text-align:left;line-height:1.35;cursor:pointer}

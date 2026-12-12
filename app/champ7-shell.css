@@ -10,7 +10,7 @@
 /* Phone "More" sheet and side menu: these open in a layer outside the shell, so no .gm-product-shell prefix. */
 .gm-more-extra{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:0 0 10px}
 .gm-more-extra button.gm-more-feedback{display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;padding:8px 10px;border:1px solid var(--gm-line,#d4dee9);border-radius:12px;background:#fff;color:var(--gm-text,#172840);font-size:13px;font-weight:600;line-height:1.25;text-align:left}
-.gm-more-extra button.gm-more-feedback svg{flex:none;color:var(--gm-accent,#971c3d)}
+.gm-more-extra button.gm-more-feedback svg{flex:none;color:var(--gm-accent,#E11D48)}
 /* Side menu */
 button.gm-account-feedback{width:100%;border:0;background:transparent;text-align:left;cursor:pointer}
 /* Thirteen main-menu items since บอล 7 สี and ทีมในฝัน (16 Nov 2026): a little less padding per width keeps every item in

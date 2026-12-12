@@ -8,8 +8,8 @@
 .mx-days button{flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:86px;min-height:52px;padding:6px 12px;border:1px solid var(--gm-border,#dde4ec);border-radius:12px;background:#fff;color:inherit;cursor:pointer;font:inherit}
 .mx-days button b{font-size:13px;font-weight:700;white-space:nowrap}
 .mx-days button small{font-size:11px;color:var(--gm-muted,#53647a)}
-.mx-days button[data-today] b{color:var(--gm-accent-text,#9e0f29)}
-.mx-days button[aria-pressed=true]{background:#0f2239;border-color:#0f2239;color:#fff}
+.mx-days button[data-today] b{color:var(--gm-accent-text,#BE123C)}
+.mx-days button[aria-pressed=true]{background:#0B1220;border-color:#0f2239;color:#fff}
 .mx-days button[aria-pressed=true] small,.mx-days button[aria-pressed=true][data-today] b{color:#fff}
 .mx-date{margin:14px 2px 8px;font-size:13px;font-weight:600;color:var(--gm-muted,#53647a)}
 .mx-groups{display:flex;flex-direction:column;gap:12px}
@@ -32,10 +32,10 @@ a.mx-row:hover{background:#f4f7fa}
 .mx-team[data-win]{font-weight:700}
 .mx-team .md-crest{flex:none;width:22px;height:22px}
 .mx-score{justify-self:center;display:flex;align-items:center;justify-content:center;gap:3px;min-width:52px;height:30px;padding:0 6px;border-radius:8px;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--gm-muted,#53647a)}
-.mx-score[data-done]{background:#0f2239;color:#fff}
+.mx-score[data-done]{background:#0B1220;color:#fff}
 .mx-score i{font-style:normal;font-size:12px;font-weight:600}
 .mx-end{display:flex;justify-content:center;color:var(--gm-muted,#53647a)}
-.mx-clips{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:999px;background:#fde8ec;color:var(--gm-accent-text,#9e0f29);font-size:11px;font-weight:700}
+.mx-clips{display:inline-flex;align-items:center;gap:2px;padding:2px 5px;border-radius:999px;background:#fde8ec;color:var(--gm-accent-text,#BE123C);font-size:11px;font-weight:700}
 .mx-foot{margin:14px 2px 0;font-size:12px;color:var(--gm-muted,#53647a)}
 @media (max-width:420px){
  .mx{padding:12px 10px 24px}
@@ -52,7 +52,7 @@ a.mx-row:hover{background:#f4f7fa}
 .hm-today-list{list-style:none;margin:6px -8px 0;padding:0}
 .hm-today-list li+li{border-top:1px solid #eef2f6}
 .hm-today-list li[data-mine]{background:#fdf3f5}
-.gm-product-shell a.hm-today-all{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin:4px -8px -8px;border-top:1px solid #eef2f6;font-size:13px;font-weight:600;color:var(--gm-accent-text,#9e0f29);text-decoration:none}
+.gm-product-shell a.hm-today-all{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;margin:4px -8px -8px;border-top:1px solid #eef2f6;font-size:13px;font-weight:600;color:var(--gm-accent-text,#BE123C);text-decoration:none}
 
 /* Phones (8 Dec 2026, owner: "หน้าแรกเรามันยังไม่ค่อยดี"): the match first, then the day's matches in every league, the
    latest result and goal clips, then the notes; matchday mode last. The ownership line is already in the top bar. */

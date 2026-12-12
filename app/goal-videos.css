@@ -3,8 +3,8 @@
 .gv-chip[data-s=corner],.gv-chip[data-s=free-kick],.gv-chip[data-s=throw-in]{background:#fef3c7;color:#92400e}
 .gv-chip[data-s=penalty]{background:#ede9fe;color:#5b21b6}
 .gv-chip[data-s=own-goal],.gv-chip[data-s=unknown]{background:#f1f5f9;color:#334155}
-.gv-watch,.gm-product-shell .gv-watch{display:inline-flex!important;align-items:center;gap:5px;min-height:28px!important;border:1px solid #B5122F!important;background:#fff!important;color:#B5122F!important;border-radius:999px!important;padding:0 12px 0 9px!important;font-size:12px!important;font-weight:650;cursor:pointer;line-height:1.2;white-space:nowrap;box-shadow:none!important}
-.gv-watch:hover,.gm-product-shell .gv-watch:hover{background:#B5122F!important;color:#fff!important}
+.gv-watch,.gm-product-shell .gv-watch{display:inline-flex!important;align-items:center;gap:5px;min-height:28px!important;border:1px solid var(--gm-accent,#E11D48)!important;background:#fff!important;color:var(--gm-accent,#E11D48)!important;border-radius:999px!important;padding:0 12px 0 9px!important;font-size:12px!important;font-weight:650;cursor:pointer;line-height:1.2;white-space:nowrap;box-shadow:none!important}
+.gv-watch:hover,.gm-product-shell .gv-watch:hover{background:var(--gm-accent,#E11D48)!important;color:#fff!important}
 .gv-watch svg{fill:currentColor;flex:none}
 .gv-link,.gm-product-shell .gv-link{display:inline-flex!important;align-items:center;gap:5px;min-height:28px!important;padding:0 10px!important;border:1px solid var(--gm-line,#dbe3ec)!important;border-radius:8px!important;background:#fff!important;color:#193047!important;font-size:12px!important;cursor:pointer;white-space:nowrap;box-shadow:none!important}
 .gv-link:hover,.gm-product-shell .gv-link:hover{border-color:#193047!important}
@@ -13,7 +13,7 @@
 /* Viewer over the page */
 .gv-lightbox{position:fixed;inset:0;z-index:1000;background:rgba(9,18,28,.78);display:grid;place-items:center;padding:24px}
 .gv-box{position:relative;width:min(1240px,100%);max-height:100%;overflow:auto;background:var(--gm-surface,#fff);border-radius:14px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.gv-close{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:#193047;color:#fff;cursor:pointer}
+.gv-close{position:absolute;top:10px;right:10px;z-index:2;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:0;background:#111827;color:#fff;cursor:pointer}
 .gv-viewer{display:grid;grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"player strip" "card strip";gap:12px}
 .gv-player{grid-area:player;position:relative;aspect-ratio:16/9;background:#0b1620;border-radius:10px;overflow:hidden}
 .gv-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -22,13 +22,13 @@
 .gv-strip li+li{border-top:1px solid var(--gm-line,#eef2f6)}
 .gv-strip button{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;padding:8px 10px;border:0;background:none;text-align:left;cursor:pointer;color:var(--gm-text,#193047);font:inherit}
 .gv-strip button:hover{background:var(--gm-raised,#f8fafc)}
-.gv-strip button[aria-pressed=true]{background:#fdf2f4;box-shadow:inset 3px 0 #B5122F}
+.gv-strip button[aria-pressed=true]{background:#fdf2f4;box-shadow:inset 3px 0 var(--gm-accent,#E11D48)}
 .gv-strip b{font-variant-numeric:tabular-nums;font-size:13px}
 .gv-strip span{min-width:0;display:flex;flex-direction:column}
 .gv-strip strong{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gv-strip small{font-size:10.5px;color:var(--gm-muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gv-head{display:flex;align-items:center;gap:12px}
-.gv-min{font-size:22px;font-weight:800;color:#B5122F;font-variant-numeric:tabular-nums;min-width:58px}
+.gv-min{font-size:22px;font-weight:800;color:var(--gm-accent,#E11D48);font-variant-numeric:tabular-nums;min-width:58px}
 .gv-head>div{display:flex;flex-direction:column;min-width:0;flex:1}
 .gv-head strong{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gv-head small{font-size:11.5px;color:var(--gm-muted,#64748b)}
@@ -41,7 +41,7 @@
 .gv-nav button:disabled{opacity:.35;cursor:default}
 .gv-jump{display:flex;flex-wrap:wrap;gap:6px}
 .gv-jump button{padding:0 12px;font-weight:600}
-.gv-jump button:first-child{background:#193047;border-color:#193047;color:#fff}
+.gv-jump button:first-child{background:#111827;border-color:#193047;color:#fff}
 .gv-jump .gv-report{margin-left:auto}
 .gv-jump em{font-style:normal;font-weight:500;opacity:.7;font-variant-numeric:tabular-nums}
 .gv-facts{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -113,11 +113,11 @@
 .gv-home span{min-width:0;display:flex;flex-direction:column}
 .gv-home strong{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gv-home small{font-size:10.5px;color:var(--gm-muted,#64748b)}
-.gv-play{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#B5122F;color:#fff}
+.gv-play{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gm-accent,#E11D48);color:#fff}
 .gv-play svg{fill:currentColor}
 .gv-home button:hover strong{text-decoration:underline}
 .gv-home-match{margin:-2px 0 6px;font-size:11.5px;color:var(--gm-muted,#64748b)}
-.gv-home .gv-home-more,.gm-product-shell .gv-home .gv-home-more{display:block!important;width:100%;padding:8px 0 2px!important;border-top:1px solid var(--gm-line,#edf0f4)!important;color:#B5122F!important;font-weight:650;font-size:12px!important;text-align:left}
+.gv-home .gv-home-more,.gm-product-shell .gv-home .gv-home-more{display:block!important;width:100%;padding:8px 0 2px!important;border-top:1px solid var(--gm-line,#edf0f4)!important;color:var(--gm-accent,#E11D48)!important;font-weight:650;font-size:12px!important;text-align:left}
 /* Laptop screens: the video gives up width so the goal's facts and description fit under it without scrolling. */
 @media(min-width:901px){.gv-player{width:min(100%,calc((100dvh - 350px)*16/9));justify-self:center}}
 /* Opposition › Goals: how the goals came about, counted from the clip readings. */

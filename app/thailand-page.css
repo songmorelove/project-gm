@@ -2,7 +2,7 @@
    ทั้งเว็บ"): the header, headline numbers and group tables of League & Stats, the list and match panel of Match results,
    the table and player panel of Squad. This file only fits them into a page that scrolls and adds the flags; it works at
    1440, 1180 and 390. */
-.nt{--nt-ink:#16233a;--nt-muted:#5b6b80;--nt-line:#e2e8f0;--nt-soft:#f6f8fb;--nt-blue:#1d3f8f;--nt-red:#B5122F;color:var(--nt-ink);font-size:13px}
+.nt{--nt-ink:#111827;--nt-muted:#5b6b80;--nt-line:#e2e8f0;--nt-soft:#f6f8fb;--nt-blue:#1d3f8f;--nt-red:var(--gm-accent,#E11D48);color:var(--nt-ink);font-size:13px}
 .gm-product-shell .ls.nt{height:auto;min-height:0;flex:none;gap:10px;padding-bottom:16px;min-width:0}
 .nt>*{flex-shrink:0;min-width:0}
 .nt-loading{min-height:240px;border-radius:14px;background:linear-gradient(90deg,#f1f5f9,#e8eef5,#f1f5f9);background-size:200% 100%;animation:nt-pulse 1.4s ease-in-out infinite}

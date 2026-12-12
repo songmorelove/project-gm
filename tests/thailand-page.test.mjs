@@ -63,6 +63,6 @@ test('Asia, coaches and บอล 7 สี use the same pieces (owner: "ให�
   assert.match(asia, /className="md-hub md2 nt-md" data-mode="fixtures"/); assert.match(asia, /<aside className="md-detail"/); assert.match(asia, /<table className="ls-table">/);
   assert.doesNotMatch(asia, /as-m-score|as-nc-|className="as-ms"/, 'no page-only match rows or cards left');
   for (const k of [...asia.matchAll(/\bt\('((?:[^'\\]|\\.)*)'/g)].map(m => m[1])) assert.ok(th.includes(`'${k}':`), `Thai for "${k}"`);
-  assert.match(read('app/coaches-page.css'), /\.gm-product-shell \.co-views a\[aria-current=page\]\{background:#193047/);
-  assert.match(read('app/champ7-page.css'), /\.gm-product-shell \.c7-tabs button\[aria-pressed=true\]\{background:#193047!important/);
+  assert.match(read('app/coaches-page.css'), /\.gm-product-shell \.co-views a\[aria-current=page\]\{background:#111827/);
+  assert.match(read('app/champ7-page.css'), /\.gm-product-shell \.c7-tabs button\[aria-pressed=true\]\{background:#111827!important/);
 });

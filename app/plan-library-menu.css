@@ -10,13 +10,13 @@
 .plan-menu-list>p{padding:16px}
 .plan-menu-record{display:flex;align-items:center;gap:10px;padding:11px 12px;min-height:60px;cursor:pointer;border-bottom:1px solid var(--gm-line,#d5deea)}
 .plan-menu-record:last-child{border-bottom:0}.plan-menu-record[data-selected=true]{background:#f8eaf0}
-.plan-menu-record input{flex:0 0 auto;accent-color:#971334;width:16px;height:16px}
+.plan-menu-record input{flex:0 0 auto;accent-color:var(--gm-accent-text,#BE123C);width:16px;height:16px}
 .plan-menu-record span{min-width:0;display:grid;gap:3px}.plan-menu-record strong{overflow-wrap:anywhere;font-weight:600}.plan-menu-record small{color:var(--gm-muted,#53647c);font-size:11px}
-.plan-menu-panel .plan-primary,.selection-tactics .plan-primary,.gm-tactical-board .plan-primary{background:#971334;border-color:#971334;color:white;font-weight:600}
+.plan-menu-panel .plan-primary,.selection-tactics .plan-primary,.gm-tactical-board .plan-primary{background:var(--gm-accent-text,#BE123C);border-color:var(--gm-accent-text,#BE123C);color:white;font-weight:600}
 .plan-menu-panel>.plan-primary{width:100%}.plan-menu-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .plan-menu-extra{display:grid;gap:8px;border-top:1px solid var(--gm-line,#d5deea);margin-top:12px;padding-top:12px}.plan-menu-extra select{width:100%;min-width:0}.plan-menu-extra small{font-size:11px;color:var(--gm-muted,#53647c)}
 .plan-menu-panel .plan-menu-hint{margin-top:12px}
 .plan-menu-panel .plan-menu-error{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#fff1f3;color:#951536;font-size:12px}
 .plan-menu-panel button:disabled,.plan-menu-list:disabled{opacity:.5;cursor:default}
-.plan-menu-panel :is(button,input,select):focus-visible,.plan-menu-trigger:focus-visible{outline:2px solid #971334;outline-offset:3px}
+.plan-menu-panel :is(button,input,select):focus-visible,.plan-menu-trigger:focus-visible{outline:2px solid var(--gm-accent-text,#BE123C);outline-offset:3px}
 @media(pointer:coarse),(max-width:1366px){.plan-menu-panel button,.plan-menu-trigger{min-height:44px}}

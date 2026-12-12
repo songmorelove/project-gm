@@ -2,7 +2,7 @@
    taller rather than cut off anything an unusual opponent needs.
    Police Tero navy and red as on the site; no letter-spacing anywhere (Thai must never be spaced out). Sizes are set for
    the image read full-width on a phone: nothing under 19px on the card. */
-.mb-card{--mb-navy:#0F2239;--mb-navy2:#1B3554;--mb-red:#B5122F;--mb-muted:#5A6B80;--mb-line:#DCE3EB;--mb-soft:#F3F6F9;--mb-win:#1F7A4D;--mb-draw:#6B7785;--mb-loss:#B42318;
+.mb-card{--mb-navy:#0B1220;--mb-navy2:#172033;--mb-red:var(--gm-accent,#E11D48);--mb-muted:#5A6B80;--mb-line:#DCE3EB;--mb-soft:#F3F6F9;--mb-win:#1F7A4D;--mb-draw:#6B7785;--mb-loss:#B42318;
  width:1080px;min-height:1350px;box-sizing:border-box;display:flex;flex-direction:column;position:relative;margin:0;
  background:#fff;color:var(--mb-navy);font-family:'Anuphan','Segoe UI',system-ui,sans-serif;font-size:24px;line-height:1.35;font-weight:400;
  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -130,9 +130,9 @@
 .mb-page .mb-pick{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--gm-muted,#5A6B80)}
 .mb-page .mb-pick select{min-height:40px;border:1px solid var(--gm-line,#D6DDE5);border-radius:8px;padding:0 10px;font:inherit;font-size:13px;color:var(--gm-text,#0F2239);background:#fff;max-width:280px}
 .mb-page :is(.mb-send,.mb-print-btn){display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:8px;font:inherit;font-size:13.5px;font-weight:650;cursor:pointer;border:1px solid var(--gm-line,#D6DDE5);background:#fff;color:var(--gm-text,#0F2239)}
-.mb-page .mb-send{background:var(--gm-accent,#B5122F);border-color:var(--gm-accent,#B5122F);color:#fff}
+.mb-page .mb-send{background:var(--gm-accent,#E11D48);border-color:var(--gm-accent,#E11D48);color:#fff}
 .mb-page :is(.mb-send,.mb-print-btn):disabled{opacity:.6;cursor:wait}
-.mb-page :is(.mb-send,.mb-print-btn,select):focus-visible{outline:2px solid var(--gm-accent,#B5122F);outline-offset:2px}
+.mb-page :is(.mb-send,.mb-print-btn,select):focus-visible{outline:2px solid var(--gm-accent,#E11D48);outline-offset:2px}
 .mb-page .mb-status{min-height:0;margin:0;font-size:13px;color:var(--gm-success,#1F7A4D)}
 .mb-page .mb-status:empty{display:none}
 .mb-page .mb-empty{padding:40px 16px;text-align:center;color:var(--gm-muted,#5A6B80);background:#fff;border:1px solid var(--gm-line,#D6DDE5);border-radius:12px}
@@ -163,7 +163,7 @@
 /* Phone review (10 Nov 2026): the card fits a phone at about a third of its size; "Zoom in to read" shows it at a
    readable size to pan around. */
 .mb-zoom{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;margin:0 0 8px;border:1px solid var(--gm-line,#D6DDE5);border-radius:8px;background:#fff;color:var(--gm-text,#0F2239);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-.mb-zoom[aria-pressed=true]{border-color:var(--gm-accent,#B5122F);color:var(--gm-accent,#B5122F)}
+.mb-zoom[aria-pressed=true]{border-color:var(--gm-accent,#E11D48);color:var(--gm-accent,#E11D48)}
 .mb-stage:not([data-zoomed]) .mb-zoom+.mb-stage-pan .mb-stage-box{cursor:zoom-in}
 .mb-stage[data-zoomed] .mb-stage-pan{overflow:auto;-webkit-overflow-scrolling:touch;max-height:78vh;border-radius:8px;box-shadow:inset 0 0 0 1px var(--gm-line,#D6DDE5)}
 .mb-stage[data-zoomed] .mb-stage-box{margin:0;box-shadow:none;border-radius:0}

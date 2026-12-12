@@ -2,14 +2,14 @@
    on hover or keyboard focus it turns solid and red. Plain text (no line) does not open anything. */
 /* (The shell colours every link red — .gm-product-shell a:not(.nav-item) — so these rules carry the same weight plus one.) */
 .gm-link,.gm-product-shell a.gm-link:not(.nav-item){color:inherit;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px;cursor:pointer}
-.gm-link:hover,.gm-link:focus-visible,.gm-product-shell a.gm-link:not(.nav-item):is(:hover,:focus-visible){color:var(--gm-accent,#B5122F);text-decoration-style:solid;text-decoration-color:currentColor}
-.gm-link:focus-visible{outline:2px solid var(--gm-accent,#B5122F);outline-offset:2px;border-radius:2px}
+.gm-link:hover,.gm-link:focus-visible,.gm-product-shell a.gm-link:not(.nav-item):is(:hover,:focus-visible){color:var(--gm-accent,#E11D48);text-decoration-style:solid;text-decoration-color:currentColor}
+.gm-link:focus-visible{outline:2px solid var(--gm-accent,#E11D48);outline-offset:2px;border-radius:2px}
 /* On dark panels the hover keeps white text. */
 .gm-product-shell a.gm-link.gm-link-light:not(.nav-item):is(:hover,:focus-visible){color:#fff}
 .gm-link.gm-link-light:focus-visible{outline-color:#fff}
 /* A link wrapping a crest and a name: only the name is underlined. */
 .gm-product-shell a.gm-link.gm-link-block:not(.nav-item){text-decoration:none;display:inline-flex;align-items:center;gap:inherit}
-.gm-link.gm-link-block:hover :is(strong,span,h2,h3){color:var(--gm-accent,#B5122F)}
+.gm-link.gm-link-block:hover :is(strong,span,h2,h3){color:var(--gm-accent,#E11D48)}
 .gm-link.gm-link-block.gm-link-light:hover :is(strong,span,h2,h3){color:#fff;text-decoration:underline}
 @media print{.gm-link{text-decoration:none!important;color:inherit!important}}
 
@@ -24,7 +24,7 @@
 /* Player card on hover (laptops only; phones open the profile on tap). */
 .gm-pcard{position:fixed;z-index:200;width:300px;box-sizing:border-box;background:var(--gm-surface,#fff);color:var(--gm-text,#0F2239);border:1px solid var(--gm-line,#D6DDE5);border-radius:12px;box-shadow:0 12px 32px rgba(15,34,57,.18);padding:14px 16px;display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.4}
 .gm-pcard-who{display:flex;gap:12px;align-items:center;min-width:0}
-.gm-pcard-photo{position:relative;width:52px;height:52px;flex:0 0 auto;border-radius:10px;background:#0F2239;color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.gm-pcard-photo{position:relative;width:52px;height:52px;flex:0 0 auto;border-radius:10px;background:#0B1220;color:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
 .gm-pcard-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
 .gm-pcard-photo b{position:absolute;right:2px;bottom:2px;min-width:18px;height:18px;padding:0 3px;border-radius:5px;background:rgba(15,34,57,.85);font-size:11px;line-height:18px;text-align:center}
 .gm-pcard-who strong{display:block;font-size:16px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
@@ -37,7 +37,7 @@
 .gm-pcard-stats dd{margin:0;font-size:16px;font-weight:700}
 .gm-pcard-stats dt{font-size:11px;color:var(--gm-muted,#5A6B80)}
 .gm-pcard-club{color:var(--gm-muted,#5A6B80)}
-.gm-product-shell a.gm-pcard-open,.gm-pcard-open{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:8px;background:var(--gm-accent,#B5122F);color:#fff!important;text-decoration:none;font-weight:700}
+.gm-product-shell a.gm-pcard-open,.gm-pcard-open{display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:8px;background:var(--gm-accent,#E11D48);color:#fff!important;text-decoration:none;font-weight:700}
 .gm-pcard-open:hover{filter:brightness(1.08)}
 
 /* Club names break only between words (clubWords). */

@@ -1,5 +1,5 @@
 /* League & Stats (design B). */
-.ls{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0;--ls-navy:#193047}
+.ls{display:flex;flex-direction:column;gap:8px;height:100%;min-height:0;--ls-navy:#111827}
 .ls-head{display:flex;align-items:center;gap:10px;flex:none;flex-wrap:wrap}
 .gm-product-shell .ls-head h1{font-size:21px!important;margin:0 4px 0 0;white-space:nowrap}
 .gm-product-shell .ls .ls-comps{display:flex;gap:2px;background:var(--gm-raised,#e2e8f0);border-radius:10px;padding:2px;overflow-x:auto;scrollbar-width:none;max-width:100%}
@@ -43,7 +43,7 @@
 
 /* Leader cards */
 .ls-leaders ol{list-style:none;margin:0;padding:0}
-.ls-hero{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#193047,#28485d);color:#fff;border-radius:10px;padding:8px 10px;margin-bottom:2px}
+.ls-hero{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#111827,#28485d);color:#fff;border-radius:10px;padding:8px 10px;margin-bottom:2px}
 .ls-no{width:38px;height:38px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .ls-hero>div{min-width:0}
 .ls-hero b{display:block;font-size:13px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -59,7 +59,7 @@
 .ls-who small{font-size:10.5px;color:var(--gm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ls-leaders li>strong{font-size:14px;white-space:nowrap}
 .ls-yc,.ls-rc{display:inline-block;width:8px;height:11px;border-radius:2px;background:#facc15;margin-left:2px;vertical-align:-1px}.ls-rc{background:#dc2626}
-.ls-more{margin-top:auto;align-self:flex-start;border:0;background:none;padding:6px 0 0;font-size:12px;font-weight:600;color:var(--gm-accent,#971334)}
+.ls-more{margin-top:auto;align-self:flex-start;border:0;background:none;padding:6px 0 0;font-size:12px;font-weight:600;color:var(--gm-accent,#E11D48)}
 .ls-grid4{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .ls-note{flex:none;margin:0;background:var(--gm-surface,#fff);border:1px solid var(--gm-line,#dbe3ec);border-radius:12px;padding:7px 12px;font-size:12px;color:var(--gm-muted)}
 .ls-note b{color:var(--gm-text);margin-right:6px}
@@ -201,14 +201,14 @@
 .ls-tt :is(th,td):is(:nth-child(4),:nth-child(8),:nth-child(10),:nth-child(12)){border-left:1px solid var(--gm-line,#e2e8f0)}
 .ls-tt .ls-tt-groups th{border-left:0!important}
 .ls-tt th button{display:inline-flex;align-items:center;gap:3px;font-weight:500}
-.ls-tt th button i{font-style:normal;font-size:8px;color:#B5122F}
+.ls-tt th button i{font-style:normal;font-size:8px;color:var(--gm-accent,#E11D48)}
 .ls-tt .ls-tt-static{font-weight:500}
-.ls-tt [data-sorted]{background:color-mix(in srgb,#B5122F 5%,transparent)}
-.ls-tt th[data-sorted]{background:color-mix(in srgb,#B5122F 8%,var(--gm-surface,#fff))}.ls-tt th[data-sorted] button{color:#B5122F;font-weight:700}
+.ls-tt [data-sorted]{background:color-mix(in srgb,var(--gm-accent,#E11D48) 5%,transparent)}
+.ls-tt th[data-sorted]{background:color-mix(in srgb,var(--gm-accent,#E11D48) 8%,var(--gm-surface,#fff))}.ls-tt th[data-sorted] button{color:var(--gm-accent,#E11D48);font-weight:700}
 .ls-tt tbody tr{cursor:pointer}.ls-tt tbody tr:hover td{background:#f8fafc}
 .ls-tt tbody tr.selected td{background:#e9f0fa}
 .ls-tt .ls-tt-n{width:26px;color:var(--gm-muted);font-size:11px}
-.ls-tt tbody tr:nth-child(-n+3) .ls-tt-n{color:#B5122F;font-weight:800}
+.ls-tt tbody tr:nth-child(-n+3) .ls-tt-n{color:var(--gm-accent,#E11D48);font-weight:800}
 .ls-tt td:nth-child(2){text-align:left}
 .ls-tt-frac small{color:var(--gm-muted);font-size:10.5px}
 .ls-tt-card{display:inline-flex;align-items:center;gap:4px}.ls-tt-card i{margin:0}
@@ -217,9 +217,9 @@
 .ls-card.ls-compact>ol{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important}.ls-card.ls-compact{overflow:hidden!important}
 /* Leaders open the player's profile (26 Oct). */
 .ls-leaders [data-link]{cursor:pointer}
-.ls-leaders li[data-link]:hover{background:#f8fafc}.ls-leaders li[data-link]:hover .ls-who b{color:#B5122F}
+.ls-leaders li[data-link]:hover{background:#f8fafc}.ls-leaders li[data-link]:hover .ls-who b{color:var(--gm-accent,#E11D48)}
 .ls-hero[data-link]:hover{filter:brightness(1.12)}
-.ls-leaders [data-link]:focus-visible{outline:2px solid #B5122F;outline-offset:2px}
+.ls-leaders [data-link]:focus-visible{outline:2px solid var(--gm-accent,#E11D48);outline-offset:2px}
 
 /* Team stats, calmer (27 Oct, WingZab: "looks odd"): plain numbers (no in-cell bars or colour blocks), one neutral rule under
    each group, the sorted column a light grey with its numbers in bold, card colours only as small marks in the header. */
@@ -242,9 +242,9 @@
 .gm-product-shell .ls .ls-zonechips button,.gm-product-shell .ls .ls-zone-national{display:inline-flex;align-items:center;gap:5px;min-height:30px!important;height:30px;padding:0 11px!important;border:0!important;border-radius:8px!important;background:none!important;font-size:12.5px!important;white-space:nowrap;color:var(--gm-muted);font-weight:600}
 .ls-zonechips button small{font-size:10.5px;font-weight:500;color:#53647a}
 .gm-product-shell .ls .ls-zonechips button[aria-pressed=true]{background:var(--gm-surface,#fff)!important;color:var(--gm-text);font-weight:700;box-shadow:0 1px 2px rgb(15 34 57/.12)}
-.ls-zonechips button[data-own]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gm-accent,#B5122F)}
+.ls-zonechips button[data-own]::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--gm-accent,#E11D48)}
 .gm-product-shell .ls .ls-zone-national{border:1px solid var(--gm-line,#d6dde5)!important;background:var(--gm-surface,#fff)!important;color:var(--gm-text)}
-.gm-product-shell .ls .ls-zone-national[aria-pressed=true]{background:#193047!important;border-color:#193047!important;color:#fff}
+.gm-product-shell .ls .ls-zone-national[aria-pressed=true]{background:#111827!important;border-color:#193047!important;color:#fff}
 .ls-zonebar-note{font-size:11.5px;color:var(--gm-muted)}
 .ls-zone-name{font-weight:600;color:var(--gm-text);font-size:13px}
 .ls-table tr[data-tentative] td:first-child{box-shadow:none;background-image:repeating-linear-gradient(180deg,var(--zone) 0 4px,transparent 4px 7px);background-size:3px 100%;background-repeat:no-repeat}
@@ -289,7 +289,7 @@
 .ls-steps{list-style:none;margin:0;padding:0;counter-reset:step;display:flex;flex-direction:column}
 .ls-steps li{counter-increment:step;position:relative;padding:7px 0 7px 30px;border-top:1px solid var(--gm-line,#eef2f6);display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.45}
 .ls-steps li:first-child{border-top:0}
-.ls-steps li::before{content:counter(step);position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:#193047;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ls-steps li::before{content:counter(step);position:absolute;left:0;top:8px;width:20px;height:20px;border-radius:50%;background:#111827;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .ls-steps li[data-kind=promotion]::before{background:#16a34a}
 .ls-steps li[data-kind=relegation]::before{background:#dc2626}
 .ls-steps li b{font-size:12px}

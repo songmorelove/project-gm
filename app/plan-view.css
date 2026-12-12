@@ -1,7 +1,7 @@
 .plan-page{display:flex;flex-direction:column;gap:20px;padding:8px 4px 32px;color:#192e43;max-width:1240px}
 .plan-eyebrow{margin:0 0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#a01039}
 .plan-heading h1{font-size:30px;margin:0;letter-spacing:-.02em}.plan-heading p:last-child{margin:8px 0 0;color:#61778c;font-size:15px;max-width:680px;line-height:1.5}
-.plan-today{background:#192e43;color:#fff;border-radius:12px;padding:18px 22px}
+.plan-today{background:#111827;color:#fff;border-radius:12px;padding:18px 22px}
 .plan-today h2{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;font-weight:600}.plan-today h2 svg{color:#5fd39a}
 .plan-today h2 small{margin-left:auto;font-weight:400;color:#b7c6d4;font-size:12px}
 .plan-today ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}

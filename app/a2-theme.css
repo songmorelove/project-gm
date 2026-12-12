@@ -69,7 +69,7 @@ html body{font-family:var(--gm-font);font-feature-settings:"tnum" 1;-webkit-font
   .gm-product-shell.gm-shell>.gm-mobile-bar:has(#workspace-top-controls:not(:empty)){display:flex;position:static;padding:10px 32px;min-height:0;border-bottom:1px solid var(--gm-line)}
   .gm-product-shell.gm-shell>.gm-mobile-bar:has(#workspace-top-controls:not(:empty))>:is(.gm-crest-trigger,.gm-mobile-identity){display:none}
   .gm-product-shell.gm-shell>.gm-mobile-bar>#workspace-top-controls:not(:empty){flex:1;margin-left:0}
-  .gm-clubbar{display:flex;align-items:center;gap:16px;background:#B5122F;color:#fff;padding:12px 32px;min-height:64px;box-sizing:border-box}
+  .gm-clubbar{display:flex;align-items:center;gap:16px;background:var(--gm-accent,#E11D48);color:#fff;padding:12px 32px;min-height:64px;box-sizing:border-box}
   .gm-clubbar .gm-crest,.gm-clubbar>img,.gm-clubbar>span:first-child{flex:0 0 auto}
   .gm-clubbar-id{display:flex;flex-direction:column;line-height:1.25;min-width:0}
   .gm-clubbar-id strong{font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -100,7 +100,7 @@ html body{font-family:var(--gm-font);font-feature-settings:"tnum" 1;-webkit-font
   .gm-clubbar-fresh small{display:none}
 }
 @media(max-width:760px){
-  .gm-product-shell.gm-shell>.gm-mobile-bar{background:#B5122F;color:#fff;border-bottom:0}
+  .gm-product-shell.gm-shell>.gm-mobile-bar{background:var(--gm-accent,#E11D48);color:#fff;border-bottom:0}
   .gm-product-shell.gm-shell>.gm-mobile-bar .gm-mobile-identity :is(strong,small){color:#fff}
   .gm-product-shell.gm-shell>.gm-mobile-bar .gm-mobile-identity small{color:#F6CDD5}
   .gm-product-shell.gm-shell>.gm-mobile-bar .gm-crest-trigger{background:rgba(255,255,255,.14);border-color:transparent;color:#fff}
