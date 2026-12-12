@@ -18,12 +18,13 @@ import {ClubCrest as Crest} from './club-crest';
 import {tr,teamTr,personTr,useI18n} from './i18n';
 import {MatchLink,fixtureKeyOf} from './app-links';
 import {roundText} from './round-label';
+import {PositionDepthLeague} from './position-depth';
 
 const ZONE_SHORT:Record<string,string>={champion:'Champion',asia:'ACL Elite',asia2:'ACL Two',promotion:'Promoted',playoff:'Play-off',qualify:'Champions League stage',relegation:'Relegated'};
 /** The national stage of a zoned league (Thai League 3's Champions League stage), picked like a zone. */
 export const NATIONAL='NATIONAL';
 const urlParam=(k:string)=>typeof window==='undefined'?null:new URLSearchParams(window.location.search).get(k);
-export type LeagueTab='table'|'players'|'teams';
+export type LeagueTab='table'|'players'|'teams'|'positions';
 const show=(v:number|string|null|undefined)=>v===null||v===undefined?'—':v;
 const pct=(a:number,b:number)=>b?`${Math.round(a/b*100)}%`:'—';
 const num=(v:number|null,locale:string)=>v===null?'—':v.toLocaleString(locale==='th'?'th-TH':'en-GB');
@@ -43,7 +44,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
  /** Cup competitions have no table: their results by round. */ roundPanel:React.ReactNode;
 }){
  const {locale}=useI18n();
- const [tab,setTab]=useState<LeagueTab>(()=>{const t=urlParam('stats');return t==='players'||t==='teams'?t:'table';});
+ const [tab,setTab]=useState<LeagueTab>(()=>{const t=urlParam('stats');return t==='players'||t==='teams'||t==='positions'?t:'table';});
  const [venue,setVenue]=useState<'all'|'home'|'away'>('all');
  const [teamSort,setTeamSort]=useState<keyof TeamStats>('goalsForPerMatch');
  const cup=competition?competitionKind(competition)==='cup':false;
@@ -88,7 +89,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
    <h1>{tr('League & Stats')}</h1>
    <div className="md-competitions ls-comps" role="group" aria-label={tr('Competition')}>{competitions.map(d=><button key={d.tournament} type="button" aria-pressed={d.tournament===competition?.tournament} onClick={()=>chooseCompetition(d.tournament)} title={label(d)}>{label(d).replace(/\s*\d{4}\/\d{2,4}$/,'')}</button>)}
     {onYouth&&<button type="button" aria-pressed={false} onClick={onYouth} title={tr('U-21 Youngster League')}>U-21</button>}</div>
-   <nav className="ls-tabs" aria-label={tr('League & Stats sections')}>{([['table','Table'],['players','Player stats'],['teams','Team stats']] as const).map(([k,l])=><button key={k} type="button" aria-pressed={tab===k} onClick={()=>choose(k)}>{tr(l)}</button>)}</nav>
+   <nav className="ls-tabs" aria-label={tr('League & Stats sections')}>{([['table','Table'],['players','Player stats'],['teams','Team stats'],...(cup?[]:[['positions','Positions']] as const)] as const).map(([k,l])=><button key={k} type="button" aria-pressed={tab===k} onClick={()=>choose(k)}>{tr(l)}</button>)}</nav>
   </header>
   {competition&&zones.length>0&&<nav className="ls-zonebar" aria-label={tr('League zone')}>
    <span className="ls-zonebar-label">{tr('League zone')}</span>
@@ -126,7 +127,7 @@ export function LeagueStats({competition,competitions,onCompetition,clubName,sea
      </>}
     </aside>
    </div>
-  </>:tab==='players'?<PlayerStats leaders={longLeaders} onPlayer={openPlayer}/>:<TeamTable reports={totals?.eventMatches??0} teams={teams} sort={teamSort} onSort={setTeamSort} clubName={clubName} onTeam={onTeam} locale={locale}/>}
+  </>:tab==='positions'&&!cup&&!national?<PositionDepthLeague clubs={groups.flatMap(g=>g.rows.map(r=>r[1]))} season={season} onTeam={onTeam}/>:tab==='players'?<PlayerStats leaders={longLeaders} onPlayer={openPlayer}/>:<TeamTable reports={totals?.eventMatches??0} teams={teams} sort={teamSort} onSort={setTeamSort} clubName={clubName} onTeam={onTeam} locale={locale}/>}
  </section>;
 }
 

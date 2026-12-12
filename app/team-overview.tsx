@@ -9,6 +9,8 @@ import {getTeamPlayers} from '@/application/team-players';
 import {TeamPlayers} from './team-players';
 import {TeamOverviewMain,TeamFixturesView} from './team-overview-main';
 import {Glance} from './public-squad';
+import {PositionDepthView} from './position-depth';
+import {ScopeSwitch} from './opposition-briefing';
 import {useFitCount} from './use-shrink-rows';
 import {goBack,useCanGoBack} from './nav-trail';
 import {CompetitionLink} from './app-links';
@@ -50,7 +52,7 @@ export function TeamOverview({name,onBack,backLabel='League & Stats',onTeam,rend
  const players=getTeamPlayers(name);
  const [tab,setTab]=useState('Overview');
  // view=fixtures|squad: a tab opened from the team tabs on the Opposition report (one team page, 3 Nov).
- useEffect(()=>{const read=()=>{const q=new URLSearchParams(location.search);if(q.has('opponentPlayer')||q.get('view')==='squad')setTab('Squad');else if(q.get('view')==='fixtures')setTab('Fixtures & results')};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
+ useEffect(()=>{const read=()=>{const q=new URLSearchParams(location.search);if(q.has('opponentPlayer')||q.get('view')==='squad')setTab('Squad');else if(q.get('view')==='positions')setTab('Positions');else if(q.get('view')==='fixtures')setTab('Fixtures & results')};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read)},[]);
  const [filter,setFilter]=useState('All');
  const [match,setMatch]=useState<TeamMatch|null>(null);
  // One screen (21 Oct): match lists show the rows that fit and page with ‹ ›.
@@ -97,8 +99,8 @@ export function TeamOverview({name,onBack,backLabel='League & Stats',onTeam,rend
   <header className="to-heading">{back}<ClubCrest name={name}/><div><h1 ref={title} tabIndex={-1}>{teamTr(name)}</h1><p>{league?<CompetitionLink tournament={league.tournament}>{tr(competitionShort(league))}</CompetitionLink>:'—'}{group?.group&&standingsGroups(league!).length>1?<> · <CompetitionLink tournament={league!.tournament} zone={group.group}>{tr(zoneName(group.group))}</CompetitionLink></>:null} · {seasonData().seasonLabel}<CoachLine club={name}/></p></div>
    <select aria-label={tr('Select team')} value={name} onChange={e=>onTeam(e.target.value)}>{table.map(r=><option key={r[1]} value={r[1]}>{teamTr(r[1])}</option>)}</select>
   </header>
-  <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}<OppositionTabLink club={name}/>{tab==='Squad'&&players&&!match&&<Glance players={players} club={name}/>}</nav>
+  <nav className="to-tabs" aria-label={tr('Team views')}>{(players?['Overview','Fixtures & results','Squad','Positions']:['Overview','Fixtures & results']).map(t=><button key={t} aria-pressed={tab===t} onClick={()=>{if(t===tab)return;const url=new URL(location.href);url.searchParams.delete('opponentPlayer');if(url.searchParams.get('view')==='positions')url.searchParams.delete('view');history.replaceState(null,'',url);returnContext.current=null;setTab(t);setMatch(null)}}>{tr(t)}</button>)}<OppositionTabLink club={name}/>{tab==='Squad'&&players&&!match&&<Glance players={players} club={name}/>}</nav>
   {match?<article className="to-panel to-match-detail"><button className="to-back" onClick={()=>setMatch(null)}><ArrowLeft size={16}/>{tr('Back to {view}',{view:tr(tab)})}</button><div className="to-scroll" tabIndex={0}>{renderMatch(model.fixtures.find(m=>matchKey(m)===matchKey(match))??match)}</div></article>:
-  tab==='Squad'&&players?<div className="to-squad"><TeamPlayers players={players} club={name} paged={false} backLabel={tr('Back to {view}',{view:tr('Squad')})}/></div>:tab==='Overview'?<TeamOverviewMain name={name} model={model} table={table} league={league} players={players} onOpen={openMatch} onTeam={onTeam}/>:<TeamFixturesView name={name} model={model} table={table} onOpen={openMatch} onTeam={onTeam}/>}
+  tab==='Positions'&&players?<div className="to-panel to-positions"><ScopeSwitch/><PositionDepthView club={name} season={seasonData().seasonLabel} players={players}/></div>:tab==='Squad'&&players?<div className="to-squad"><TeamPlayers players={players} club={name} paged={false} backLabel={tr('Back to {view}',{view:tr('Squad')})}/></div>:tab==='Overview'?<TeamOverviewMain name={name} model={model} table={table} league={league} players={players} onOpen={openMatch} onTeam={onTeam}/>:<TeamFixturesView name={name} model={model} table={table} onOpen={openMatch} onTeam={onTeam}/>}
  </section>;
 }
