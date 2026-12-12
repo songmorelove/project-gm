@@ -1812,6 +1812,7 @@ export const th:Record<string,string>={
  'Make {name} captain':'ตั้ง {name} เป็นกัปตัน',
  '{n} of 11 players chosen':'เลือกแล้ว {n} จาก 11 คน',
  'Eleven chosen!':'ครบ 11 คนแล้ว!',
+ 'Free, no sign-up':'ฟรี ไม่ต้องสมัคร',
  'Share it and see whose team your friends think is better.':'แชร์ให้เพื่อนดู แล้วมาดูกันว่าทีมใครเจ๋งกว่า',
  'Tap a place on the pitch to choose a player, or use Quick start above.':'แตะตำแหน่งบนสนามเพื่อเลือกนักเตะ หรือกดปุ่มเริ่มเร็วด้านบน',
  'Tap C to give a player the armband — it shows on the picture.':'แตะ C เพื่อเลือกกัปตัน ปลอกแขนจะขึ้นบนรูปด้วย',

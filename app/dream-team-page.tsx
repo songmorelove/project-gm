@@ -96,6 +96,16 @@ export function DreamTeamRoute(){
  const [justFull,setJustFull]=useState(false);
  const [fillLeague,setFillLeague]=useState<'T1'|'T2'|'T3'|'all'>('T1');
  const [thaiOnly,setThaiOnly]=useState(false);
+ // Promo clip mode (12 Dec 2026, owner: "ปรับปรุงหน้าจัดทีมในฝัน … จะเอาไปทำคลิปโปรโมท"): /dream-team?clip=1 turns it on for
+ // this tab (?clip=0 off). Promo material carries no player photos or club crests and always shows the site's address,
+ // so clip mode draws shirts instead of photos, hides crests and marks the pitch with projectgmdata.com.
+ const [clip,setClip]=useState(false);
+ useEffect(()=>{const v=new URLSearchParams(location.search).get('clip');
+  try{if(v==='1')sessionStorage.setItem('gm-dt-clip','1');else if(v==='0')sessionStorage.removeItem('gm-dt-clip');setClip(sessionStorage.getItem('gm-dt-clip')==='1')}catch{setClip(v==='1')}},[]);
+ useEffect(()=>{document.documentElement.classList.toggle('gm-clip',clip);return()=>document.documentElement.classList.remove('gm-clip')},[clip]);
+ // A whole team arriving at once (opening the page, random team, fill the empty places) walks onto the pitch one by one.
+ const [burst,setBurst]=useState(0);
+ useEffect(()=>{if(!burst)return;const id=setTimeout(()=>setBurst(0),1800);return()=>clearTimeout(id)},[burst]);
  // A shared link opens that team; otherwise the team this browser built last time (kept only in this browser).
  useEffect(()=>{
   const q=new URLSearchParams(location.search);let next:DreamTeam|null=q.has('f')||q.has('p')?decodeTeam(location.search):null;
@@ -105,7 +115,7 @@ export function DreamTeamRoute(){
   if(next&&!kept&&filledOf(next)>0&&(mine===null||encodeTeam(decodeTeam(mine))!==encodeTeam(next))){setViewing({by:next.by});setFromShare(q.get('from')==='share')}
   if(!next&&mine)next=decodeTeam(mine);
   if(!next&&mode==='th')next=emptyTeam(undefined,{mode:'th'});
-  if(next)setTeam(next);setStarted(true);
+  if(next){setTeam(next);if(filledOf(next)>0)setBurst(Date.now())}setStarted(true);
  },[]);
  useEffect(()=>{if(!started)return;const qs=encodeTeam(team);
   if(!viewing){try{localStorage.setItem(storeKey(team.mode),qs)}catch{/* private mode */}}
@@ -130,7 +140,7 @@ export function DreamTeamRoute(){
  // Thailand mode: Thai players of every league and the players abroad, the latest national squad first.
  const quick=(how:'top'|'random')=>{setActive(null);
   const pool=th?candidates.filter(c=>c.thai).map(c=>({...c,priority:priority.get(c.id)??0})):candidates.filter(c=>c.league!==ABROAD);
-  edit(x=>fillTeam(x,pool,how,th?{shape}:{leagues:fillLeague==='all'?undefined:[fillLeague],thaiOnly}))};
+  setBurst(Date.now());edit(x=>fillTeam(x,pool,how,th?{shape}:{leagues:fillLeague==='all'?undefined:[fillLeague],thaiOnly}))};
  // The other mode keeps its own team (each mode has its own in this browser).
  const switchMode=(m:DreamMode)=>{if(team.mode===m)return;setActive(null);setViewing(null);viewingRef.current=false;setFromShare(false);setSavedId(null);
   let mine:DreamTeam|null=null;try{const s=localStorage.getItem(storeKey(m));if(s)mine=decodeTeam(s)}catch{/* private mode */}
@@ -164,7 +174,7 @@ export function DreamTeamRoute(){
  const ownTeam=()=>{let mine:DreamTeam|null=null;try{const s=localStorage.getItem(storeKey(team.mode));if(s)mine=decodeTeam(s)}catch{/* private mode */}
   viewingRef.current=false;setViewing(null);setFromShare(false);setActive(null);setTeam(mine??emptyTeam(team.formation,{by:'',kit:team.kit,mode:team.mode}))};
  if(!loaded)return <section className="dt"><Head season={season} mode={team.mode} onMode={switchMode}/><div className="dt-loading" role="status" aria-busy="true">{t('Loading the {season} squads…',{season})}</div></section>;
- return <section className="dt" aria-labelledby="dt-title" data-kit={team.kit}>
+ return <section className="dt" aria-labelledby="dt-title" data-kit={team.kit} data-clip={clip?'':undefined}>
   <Head season={season} mode={team.mode} onMode={switchMode}/>
   {viewing&&<div className="dt-shared" role="status">
    <span className="dt-shared-icon" aria-hidden><Sparkles size={18}/></span>
@@ -194,17 +204,19 @@ export function DreamTeamRoute(){
      <button type="button" className="dt-chip" aria-pressed={thaiOnly} onClick={()=>setThaiOnly(v=>!v)}>{thaiOnly&&<Check size={13} aria-hidden/>}{t('Thai players only')}</button></>}
      {th&&<span className="dt-quick-note">{t('Thai players only · the latest national squad first')}</span>}
     </div>
-    <div className="dt-pitch" ref={pitch} aria-label={t('Pitch: tap a place to choose a player')}>
-     <div className="dt-lines" aria-hidden><i className="dt-half"/><i className="dt-circle"/><i className="dt-box dt-box-top"/><i className="dt-box dt-box-bottom"/></div>
+    <div className="dt-pitch" ref={pitch} data-burst={burst?'':undefined} data-full={filled===size?'':undefined} aria-label={t('Pitch: tap a place to choose a player')}>
+     <div className="dt-lines" aria-hidden><i className="dt-half"/><i className="dt-circle"/><i className="dt-spot"/><i className="dt-box dt-box-top"/><i className="dt-box dt-box-bottom"/><i className="dt-six dt-six-top"/><i className="dt-six dt-six-bottom"/><i className="dt-arc dt-arc-top"/><i className="dt-arc dt-arc-bottom"/></div>
+     {clip&&<span className="dt-mark" aria-hidden>projectgmdata.com · {t('Free, no sign-up')}</span>}
+     {justFull&&<Confetti key={idsOf(team).join()} delay={burst?900:0} label={th?t('Squad of 23 complete!'):t('Eleven chosen!')}/>}
      {slots.map((s,i)=>{const r=picked[i],at=dragAt?.i===i?dragAt.at:s,k=i===0?keeper:kit;const captain=!!r&&team.captain===team.picks[i];
-      return <button key={i} type="button" className="dt-slot" data-role={s.role} data-filled={r?'':undefined}
+      return <button key={`${i}:${team.picks[i]??''}`} type="button" className="dt-slot" data-role={s.role} data-filled={r?'':undefined}
       data-dragging={dragAt?.i===i?'':undefined} data-drop={hover===i?'':undefined} aria-pressed={active===i}
-      style={{left:`${at.x}%`,top:`${at.y}%`,['--kit' as string]:k.shirt,['--kit-text' as string]:k.text,['--kit-trim' as string]:k.trim}}
+      style={{left:`${at.x}%`,top:`${at.y}%`,['--i' as string]:i,['--kit' as string]:k.shirt,['--kit-text' as string]:k.text,['--kit-trim' as string]:k.trim}}
       onPointerDown={onDown(i)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} onKeyDown={onKey(i)}
       onClick={()=>{if(Date.now()<skipClickUntil.current)return;setActive(active===i?null:i)}}
       aria-label={r?`${t(ROLE_LABEL[s.role])}: ${name(r)}, ${clubOf(r,teamName,locale)}${captain?`, ${t('captain')}`:''}`:t('Choose a {role}',{role:t(ROLE_LABEL[s.role]).toLowerCase()})}>
-      <span className="dt-dot">{r?.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer" draggable={false}/></>:r?<b>{r.player.shirtNumber??s.role}</b>:<em>+</em>}
-       {r&&r.player.shirtNumber!==null&&r.player.photo&&<i className="dt-num">{r.player.shirtNumber}</i>}
+      <span className="dt-dot">{r&&(clip||!r.player.photo)?<ShirtMark n={r.player.shirtNumber} role={s.role}/>:r?.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer" draggable={false}/></>:r?<b>{r.player.shirtNumber??s.role}</b>:<em>+</em>}
+       {r&&r.player.shirtNumber!==null&&r.player.photo&&!clip&&<i className="dt-num">{r.player.shirtNumber}</i>}
        {captain&&<i className="dt-cap" aria-hidden>C</i>}</span>
       <span className="dt-label"><b>{r?name(r):s.role}</b>{r&&<small>{clubOf(r,teamName,locale)}</small>}</span>
      </button>})}
@@ -221,7 +233,7 @@ export function DreamTeamRoute(){
     </section>}
    </div>
    <aside className="dt-side">
-    {active!==null?<Picker at={active} slot={active<11?slots[active]:{role:null}} current={idsOf(team)[active]} captain={team.captain} rows={pickRows} picks={idsOf(team)} empty={size-filled} th={th} priority={priority}
+    {active!==null?<Picker clip={clip} at={active} slot={active<11?slots[active]:{role:null}} current={idsOf(team)[active]} captain={team.captain} rows={pickRows} picks={idsOf(team)} empty={size-filled} th={th} priority={priority}
       onChoose={choose} onCaptain={id=>edit(x=>setCaptain(x,id))} onClose={()=>setActive(null)}/>
      :<Summary team={team} facts={facts} picked={picked} bench={bench} season={season} savedId={savedId} justFull={justFull} viewing={!!viewing}
        inSquad={idsOf(team).filter(id=>id&&priority.has(id)).length}
@@ -236,6 +248,24 @@ export function DreamTeamRoute(){
   </div>}
   {sharing&&<ShareSheet team={team} mine={!viewing} onKit={k=>edit(x=>({...x,kit:k}))} onBy={v=>edit(x=>({...x,by:v}))} onClose={()=>setSharing(false)}/>}
  </section>;
+}
+
+/** A shirt in the team's colours with the player's number (no number: his position). */
+function ShirtMark({n,role}:{n:number|null;role:Role}){
+ return <svg className="dt-shirt" viewBox="0 0 64 64" aria-hidden>
+  <path d="M22 6l-14 7-6 15 10 4 3-6v34h34V26l3 6 10-4-6-15-14-7c-1.5 4-5.5 7-10 7s-8.5-3-10-7z"/>
+  <text x="32" y="45" textAnchor="middle">{n??role}</text></svg>;
+}
+
+/** A short burst of paper in the site's and the shirt's colours when the team is complete. */
+function Confetti({delay,label}:{delay:number;label:string}){
+ // A fixed scatter (the same every time, so the page draws the same on the server and in the browser).
+ const rnd=(k:number,n:number)=>{const v=Math.sin(k*12.9898+n*78.233)*43758.5453;return v-Math.floor(v)};
+ const bits=Array.from({length:44},(_,k)=>({x:4+rnd(k,1)*92,d:rnd(k,2)*500,r:rnd(k,3)*720-360,s:.7+rnd(k,4)*.7,c:k%4,dx:rnd(k,5)*30-15}));
+ return <div className="dt-confetti" aria-hidden style={{['--wait' as string]:`${delay}ms`}}>
+  {bits.map((b,k)=><i key={k} data-c={b.c} style={{left:`${b.x}%`,animationDelay:`calc(var(--wait) + ${b.d}ms)`,['--r' as string]:`${b.r}deg`,['--s' as string]:b.s,['--dx' as string]:`${b.dx*4}px`}}/>)}
+  <span className="dt-cheer" style={{animationDelay:`var(--wait)`}}><Check size={22} aria-hidden/>{label}</span>
+ </div>;
 }
 
 // The season is the one chosen on the site (this season unless the visitor picked an earlier one).
@@ -261,7 +291,7 @@ function KitPicker({value,onChange}:{value:string;onChange:(id:string)=>void}){
  </div>;
 }
 
-function Picker({at,slot,current,captain,rows,picks,empty,th=false,priority,onChoose,onCaptain,onClose}:{at:number;
+function Picker({clip=false,at,slot,current,captain,rows,picks,empty,th=false,priority,onChoose,onCaptain,onClose}:{clip?:boolean;at:number;
  /** role null: a substitute's place (Thailand mode), any position, with a position filter. */ slot:{role:Role|null};current:string|null;captain:string|null;rows:SearchRow[];picks:(string|null)[];empty:number;
  th?:boolean;priority?:ReadonlyMap<string,number>;onChoose:(id:string|null)=>void;onCaptain:(id:string)=>void;onClose:()=>void}){
  const {t,teamName,personName,locale}=useI18n();
@@ -301,8 +331,8 @@ function Picker({at,slot,current,captain,rows,picks,empty,th=false,priority,onCh
   <p className="dt-count">{t('{n} players · most league minutes first',{n:list.length})}</p>
   <ul className="dt-list" ref={list0}>{list.slice(0,shown).map(r=>{const id=idOf(r),inTeam=picks.includes(id);return <li key={r.key}>
    <button type="button" onClick={()=>onChoose(id)} aria-current={id===current?'true':undefined}>
-    <span className="dt-face">{r.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer"/></>:<b>{r.player.shirtNumber??r.player.position}</b>}</span>
-    <span className="dt-who"><b>{personName(r.player.name,r.player.nameTh)}{prio(r)>0&&<i className="dt-nt" title={t('In the latest national squad')}>{t('National squad')}</i>}</b><small>{!isAbroad(r)&&<ClubCrest name={r.club}/>}{clubOf(r,teamName,locale)} · {isAbroad(r)?t('Abroad'):r.league} · {r.player.position}{r.age!==null?` · ${t('{n} yrs',{n:r.age})}`:''}</small></span>
+    <span className="dt-face">{r.player.photo&&!clip?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer"/></>:<b>{r.player.shirtNumber??r.player.position}</b>}</span>
+    <span className="dt-who"><b>{personName(r.player.name,r.player.nameTh)}{prio(r)>0&&<i className="dt-nt" title={t('In the latest national squad')}>{t('National squad')}</i>}</b><small>{!isAbroad(r)&&!clip&&<ClubCrest name={r.club}/>}{clubOf(r,teamName,locale)} · {isAbroad(r)?t('Abroad'):r.league} · {r.player.position}{r.age!==null?` · ${t('{n} yrs',{n:r.age})}`:''}</small></span>
     <span className="dt-stat"><b>{r.goals??'—'}</b><small>{t('goals')}</small></span>
     <span className="dt-stat"><b>{r.minutes??'—'}</b><small>{t('min')}</small></span>
     {inTeam&&<span className="dt-in" title={t('Already in your team: choosing moves him here')}><Check size={13} aria-hidden/></span>}
