@@ -34,6 +34,8 @@
 .dt-dot b{color:var(--kit-text,var(--dt-ink));font-size:18px;font-weight:800}
 .dt-num{position:absolute;right:-7px;bottom:-4px;min-width:20px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--kit,#fff);color:var(--kit-text,#111);
  box-shadow:0 0 0 1.5px var(--kit-trim,rgba(0,0,0,.25));font:800 10.5px/18px Inter,"Anuphan",sans-serif;font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
+/* A face that failed to load falls back to the shirt, which already carries the number (QC 13 Dec). */
+.dt-dot:has(>.dt-shirt) .dt-num{display:none}
 .dt-cap{position:absolute;left:-6px;top:-5px;width:19px;height:19px;border-radius:50%;background:#facc15;color:#0b1424;box-shadow:0 0 0 2px #0b1424;font:800 11px/19px Inter,sans-serif;font-style:normal;text-align:center}
 .dt-dot em{font-style:normal;font-size:24px;font-weight:300;color:#fff;line-height:1}
 .dt-slot[aria-pressed=true] .dt-dot{outline:3px solid #facc15;outline-offset:2px}
