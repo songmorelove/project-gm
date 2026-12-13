@@ -81,6 +81,23 @@
 .to-positions>.pd{flex:none}
 .to-positions .or-scope{align-self:flex-start}
 .sq-positions{flex:1;min-height:0;overflow:auto;contain:inline-size}
+/* Squad page (ทีม › ความลึกทีม) on laptops: a4-fit.css lays the squad page out as a two-column grid (title | stat strip);
+   the depth chart has no stat strip, so without this it fell into the right column beside a vertically centred title
+   (owner's screenshot, 13 Dec). Same as .sq-goals and .ta: full width, under the title. */
+.gm-product-shell .gm-public-squad>.sq-positions{grid-column:1/-1;grid-row:2;align-self:stretch;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain}
+.gm-product-shell .gm-public-squad:has(>.sq-positions)>header{align-self:start}
+/* A one-place card (a wing in a 4-4-2, a full-back) can be narrow on any screen: below ~190px it drops the bar and
+   the shirt circle and uses the short area name, so the number stays inside the card and the title is readable. */
+.pd-card{container-type:inline-size}
+@container (max-width:190px){
+ .pd-card>header{flex-wrap:wrap;gap:3px}
+ .pd-card .pd-long{display:none}
+ .pd-card .pd-short{display:inline}
+ .pd-tag{margin-left:0}
+ .pd-card li{grid-template-columns:20px minmax(0,1fr) 16px;gap:5px}
+ .pd-card .pd-bar{display:none}
+ .pd-no{width:20px;height:20px;font-size:10px}
+}
 
 @media (max-width:1100px){
  .pd-body{grid-template-columns:minmax(0,1fr)}
