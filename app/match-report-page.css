@@ -1,5 +1,5 @@
 /* Match report page (26 Oct). Its own page in the app; prints to A4. */
-.ms-page{--ms-ink:#0f172a;--ms-muted:#64748b;--ms-line:#e2e8f0;--ms-navy:#111827;--ms-red:var(--gm-accent,#E11D48);--ms-win:#15803d;--ms-draw:#64748b;--ms-loss:#b91c1c;
+.ms-page{--ms-ink:#0f172a;--ms-muted:#64748b;--ms-line:#e2e8f0;--ms-navy:#16233a;--ms-red:#B5122F;--ms-win:#15803d;--ms-draw:#64748b;--ms-loss:#b91c1c;
  max-width:1280px;margin:0 auto 24px;background:#fff;color:var(--ms-ink);border-radius:14px;overflow:hidden;border:1px solid var(--ms-line);font-size:12.5px}
 .ms-top{display:flex;align-items:center;gap:12px;padding:7px 10px 7px 16px;background:var(--ms-navy);color:#cbd5e1;font-size:11.5px}
 .ms-top>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ms-top b{color:#fff;font-weight:700}
@@ -93,7 +93,7 @@
 .mr-jump>span{font-size:11px;color:var(--gm-muted,#53647a);margin-right:2px}
 .mr-jump button{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 7px;border:1px solid rgba(255,255,255,.16);border-radius:99px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
 .mr-jump button:hover{background:rgba(255,255,255,.14)}
-.mr-jump button[aria-pressed=true]{background:var(--gm-accent,#E11D48);border-color:var(--gm-accent,#E11D48)}
+.mr-jump button[aria-pressed=true]{background:#B5122F;border-color:#B5122F}
 .mr-jump button svg{fill:currentColor}.mr-jump button b{font-weight:700}.mr-jump button small{color:var(--gm-muted,#53647a);font-size:11px}
 .mr-jump button[aria-pressed=true] small{color:#fecdd3}
 .mr-src{margin:0;font-size:10px;color:#64748b}

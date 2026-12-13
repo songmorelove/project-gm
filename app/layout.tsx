@@ -44,6 +44,12 @@ const membershipScript = `try{if((${premiumFeature.toString()})(location.pathnam
 // taken off the address first, so a link from a Facebook post opens like the bare address (29 Nov 2026).
 const welcomeScript = `try{var p=location.pathname,s=location.search,t=/^(fbclid|gclid|gbraid|wbraid|msclkid|igshid|mibextid|ttclid|twclid|utm_[a-z_]+)$/i;if(s){var c=s.slice(1).split('&').filter(function(x){return x&&!t.test(x.split('=')[0])}).join('&');c=c?'?'+c:'';if(c!==s){s=c;try{history.replaceState(history.state,'',p+c+location.hash)}catch(e){}}}if((p==='/'&&!location.hash&&!s)||(p==='/home'&&!/[?&]mainClub=/.test(s))){var l=localStorage;if(!/bot|crawl|spider|slurp|facebookexternalhit|lighthouse|headless/i.test(navigator.userAgent)&&!['gm-onboarded','gm-main-club','gm-fav-club','gm-club-asked','gm-vid','gm-no-track'].some(function(k){return l.getItem(k)})){var m=/[?&]lang=(en|th)\b/.exec(s);location.replace('/welcome'+(m?'?lang='+m[1]:''))}}}catch(e){}`;
 
+// Design directions preview (13 Dec 2026, dev link only): ?design=clean|pitch|night picks a look, ?design=off clears it
+// (kept in this browser). Styles in app/design-preview.css; the live site never sets data-design.
+const designPreview = isDev || process.env.GM_DESIGN_PREVIEW === "1";
+const designScript = `try{var q=/[?&]design=(clean|pitch|night|off)\\b/.exec(location.search),l=localStorage;if(q){q[1]==='off'?l.removeItem('gm-design'):l.setItem('gm-design',q[1])}var d=l.getItem('gm-design');if(d)document.documentElement.setAttribute('data-design',d)}catch(e){}`;
+const DESIGNS: [string, string][] = [["off", "เดิม"], ["clean", "A สะอาด"], ["pitch", "B สนาม"], ["night", "C กลางคืน"]];
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -53,7 +59,7 @@ export default function RootLayout({
   const membership = process.env.MEMBERSHIP === "on", free = process.env.MEMBERSHIP === "free";
   return (
     <html lang="th" suppressHydrationWarning data-membership={membership || free ? "on" : undefined}>
-      <body><script dangerouslySetInnerHTML={{ __html: welcomeScript }} />{membership && <><style>{"html[data-member-hide] body{visibility:hidden}"}</style><script dangerouslySetInnerHTML={{ __html: membershipScript }} /></>}{children}{isDev && <div className="gm-dev-badge" role="note" aria-label="Dev link">DEV · ไม่ใช่เว็บจริง · not counted</div>}</body>
+      <body><script dangerouslySetInnerHTML={{ __html: welcomeScript }} />{designPreview && <script dangerouslySetInnerHTML={{ __html: designScript }} />}{membership && <><style>{"html[data-member-hide] body{visibility:hidden}"}</style><script dangerouslySetInnerHTML={{ __html: membershipScript }} /></>}{children}{designPreview && <nav className="gm-design-switch" aria-label="Design preview">{DESIGNS.map(([k, label]) => <a key={k} href={`?design=${k}`} data-k={k}>{label}</a>)}<script dangerouslySetInnerHTML={{ __html: "try{var d=localStorage.getItem('gm-design')||'off';document.querySelectorAll('.gm-design-switch a').forEach(function(a){if(a.dataset.k===d)a.setAttribute('aria-current','true')})}catch(e){}" }} /></nav>}{isDev && <div className="gm-dev-badge" role="note" aria-label="Dev link">DEV · ไม่ใช่เว็บจริง · not counted</div>}</body>
     </html>
   );
 }

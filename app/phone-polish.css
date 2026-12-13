@@ -7,8 +7,8 @@
 .gm-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .gm-more-grid a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:76px;padding:10px 6px;border:1px solid var(--gm-line,#d4dee9);border-radius:12px;background:#fff;color:var(--gm-text,#172840);text-decoration:none;font-size:13px;font-weight:600;line-height:1.25;text-align:center}
 .gm-more-grid a svg{width:22px;height:22px;color:var(--gm-muted,#51637a)}
-.gm-more-grid a[aria-current=page]{border-color:var(--gm-accent,#E11D48);background:var(--gm-selected,#f7e3e7);color:var(--gm-accent-text,#BE123C)}
-.gm-more-grid a[aria-current=page] svg{color:var(--gm-accent,#E11D48)}
+.gm-more-grid a[aria-current=page]{border-color:var(--gm-accent,#971c3d);background:var(--gm-selected,#f7e3e7);color:var(--gm-accent-text,#9e0f29)}
+.gm-more-grid a[aria-current=page] svg{color:var(--gm-accent,#971c3d)}
 .gm-more-grid a:active{background:var(--gm-raised,#e8eef5)}
 .gm-more-foot{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--gm-line,#d4dee9)}
 .gm-more-club{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--gm-line,#d4dee9);border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer}
@@ -37,8 +37,8 @@
  /* Player search: filters fold away; the players come first. */
  .psx-head{flex-wrap:wrap}
  .psx-filter-toggle{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--gm-line,#d4dee9);border-radius:10px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:var(--gm-text,#172840);cursor:pointer}
- .psx-filter-toggle[aria-expanded=true]{border-color:var(--gm-accent,#E11D48);color:var(--gm-accent-text,#BE123C)}
- .psx-filter-toggle b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gm-accent,#E11D48);color:#fff;font-size:11px}
+ .psx-filter-toggle[aria-expanded=true]{border-color:var(--gm-accent,#971c3d);color:var(--gm-accent-text,#9e0f29)}
+ .psx-filter-toggle b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gm-accent,#971c3d);color:#fff;font-size:11px}
  .psx .psx-filters:not([data-open]){display:none}
 
  /* Opposition report (10 Nov 2026): the header took 60% of the first screen on every tab. On a phone the next-match
@@ -64,7 +64,7 @@
  :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day{border:0!important;padding:0!important;background:none!important;min-height:0;align-items:center;justify-content:flex-start;overflow:visible}
  :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.outside{visibility:hidden}
  :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day>.md2-daynum{font-size:13px;font-weight:600;line-height:28px;color:var(--gm-text,#172840);opacity:.75;text-align:center;width:100%}
- :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.today>.md2-daynum{align-self:center;width:28px;height:28px;border-radius:50%;background:var(--md-red,var(--gm-accent,#E11D48));color:#fff;opacity:1}
+ :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.today>.md2-daynum{align-self:center;width:28px;height:28px;border-radius:50%;background:var(--md-red,#b5122f);color:#fff;opacity:1}
  :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day>.md2-others{display:none}
  :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match{padding:0!important}
  :root .gm-product-shell .md-hub.md2[data-mode=calendar] .md-day.has-match>button[data-own]{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;height:100%;padding:12px 2px 3px!important;border:0!important;border-radius:10px;background:var(--md2-draw);color:#fff;box-shadow:none}
@@ -138,7 +138,7 @@
  /* Transfers: the clubs were a 220 px box scrolling inside the page; now one row of club chips that slides sideways. */
  :root .gm-product-shell .tr-clubs{flex-direction:row;max-height:none;overflow-x:auto;overflow-y:hidden;gap:6px;padding:6px;scrollbar-width:none}
  :root .gm-product-shell .tr-clubs .tr-club-btn{flex:0 0 auto;width:auto;max-width:180px;min-height:40px!important;grid-template-columns:22px auto auto auto;border:1px solid var(--tr-line,#e2e8f0)!important;border-radius:20px!important;padding:3px 10px 3px 6px!important}
- :root .gm-product-shell .tr-clubs .tr-club-btn[data-own]{box-shadow:none;border-color:var(--gm-accent,#E11D48)!important}
+ :root .gm-product-shell .tr-clubs .tr-club-btn[data-own]{box-shadow:none;border-color:#B5122F!important}
  /* Coaches: the club column shrank to one letter a line ("อ/ุ/ด/ร"…). Club names now break only between words. */
  :root .gm-product-shell .co-sortable td:nth-child(3) .co-club{min-width:80px;max-width:118px;gap:5px}
  :root .gm-product-shell :is(.co-sortable,.co-recent,.co-career) td .co-club a{overflow-wrap:normal;word-break:normal}

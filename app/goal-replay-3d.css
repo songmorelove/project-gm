@@ -4,7 +4,7 @@
 .gr-list{display:flex;flex-direction:column}
 .gr-list h3{margin:0;padding:7px 10px 3px;font-size:11px!important;color:var(--gm-muted);font-weight:600}
 .gm-product-shell .gr-list button{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:6px;width:100%;min-height:0!important;padding:5px 10px!important;border:0!important;border-top:1px solid var(--gm-line,#eef2f6)!important;border-radius:0!important;background:none!important;text-align:left;font-size:12px!important;color:var(--gm-text)}
-.gm-product-shell .gr-list button[aria-pressed=true]{background:#fdf2f4!important;box-shadow:inset 3px 0 var(--gm-accent,#E11D48)}
+.gm-product-shell .gr-list button[aria-pressed=true]{background:#fdf2f4!important;box-shadow:inset 3px 0 #B5122F}
 .gr-list button b{font-variant-numeric:tabular-nums}
 .gr-list button span{min-width:0;display:flex;flex-direction:column}.gr-list button strong{font-size:12px}
 .gr-list button small{font-size:10.5px;color:var(--gm-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -12,13 +12,13 @@
 .gr-list button i[data-for]{background:#dcfce7;color:#166534}
 .gr-stage{position:relative;background:#10291c}
 .gr-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
-.gr-cap{position:absolute;left:10px;top:8px;background:#111827;color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:600}
+.gr-cap{position:absolute;left:10px;top:8px;background:#193047;color:#fff;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:600}
 .gr-legend{position:absolute;right:10px;top:8px;display:flex;gap:10px;font-size:11px;background:#ffffffe0;color:#193047;border-radius:8px;padding:3px 9px}
 .gr-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:-1px}
 .gr-ctrl{position:absolute;left:10px;right:10px;bottom:8px;display:flex;align-items:center;gap:6px;background:#ffffffeb;color:#193047;border-radius:9px;padding:4px 8px;font-size:11.5px}
-.gm-product-shell .gr-ctrl button{display:grid;place-items:center;width:26px;height:26px;min-height:26px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#111827!important;color:#fff}
+.gm-product-shell .gr-ctrl button{display:grid;place-items:center;width:26px;height:26px;min-height:26px!important;padding:0!important;border:0!important;border-radius:50%!important;background:#193047!important;color:#fff}
 .gm-product-shell .gr-ctrl button:not(:first-child){background:#e2e8f0!important;color:#193047}
-.gr-ctrl input{flex:1;accent-color:var(--gm-accent,#E11D48);min-width:0}
+.gr-ctrl input{flex:1;accent-color:#B5122F;min-width:0}
 .gr-ctrl b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .gr-fail{position:absolute;inset:40% 10px auto;text-align:center;color:#fff}
 .gr-side{padding:10px;display:flex;flex-direction:column;gap:8px;font-size:12px}

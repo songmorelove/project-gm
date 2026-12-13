@@ -76,16 +76,16 @@ th[aria-sort=descending] .tp-sort::after{border-top-color:var(--gm-accent);margi
 th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);margin-top:-4px}
 .tp-scroll tbody tr{cursor:pointer}
 .tp-scroll tbody tr>td:first-child{box-shadow:inset 4px 0 0 var(--pos,#C3CCD6)}
-.tp-scroll tbody tr[data-position=GK]{--pos:#2F8F5B}.tp-scroll tbody tr[data-position=DF]{--pos:#C7962B}.tp-scroll tbody tr[data-position=MF]{--pos:#3C6FA8}.tp-scroll tbody tr[data-position=FW]{--pos:var(--gm-accent,#E11D48)}
+.tp-scroll tbody tr[data-position=GK]{--pos:#2F8F5B}.tp-scroll tbody tr[data-position=DF]{--pos:#C7962B}.tp-scroll tbody tr[data-position=MF]{--pos:#3C6FA8}.tp-scroll tbody tr[data-position=FW]{--pos:#B5122F}
 .tp-scroll tbody tr[aria-selected=true] td{background:var(--gm-selected)}
 .tp-last{display:inline-flex;gap:3px}
 .tp-last i,.tp-side-recent i{width:13px;height:13px;border-radius:3px;background:var(--gm-raised);border:1px solid var(--gm-line);box-sizing:border-box}
-.tp-last i[data-role=started],.tp-side-recent i[data-role=started]{background:#0B1220;border-color:#0F2239}
+.tp-last i[data-role=started],.tp-side-recent i[data-role=started]{background:#0F2239;border-color:#0F2239}
 .tp-last i[data-role=sub],.tp-side-recent i[data-role=sub]{background:#7C93AE;border-color:#7C93AE}
 .tp-last i[data-role=unused],.tp-side-recent i[data-role=unused],.tp-last i[data-role=bench],.tp-side-recent i[data-role=bench]{background:var(--gm-surface);border:2px solid #7C93AE}
 .tp-legend{display:flex;gap:14px;flex-wrap:wrap;margin:0;font-size:12px;color:var(--gm-muted)}.tp-legend span{display:inline-flex;align-items:center;gap:5px}
 .tp-legend i{width:12px;height:12px;border-radius:3px;background:var(--gm-raised);border:1px solid var(--gm-line);box-sizing:border-box}
-.tp-legend i[data-role=started]{background:#0B1220;border-color:#0F2239}.tp-legend i[data-role=sub]{background:#7C93AE;border-color:#7C93AE}.tp-legend i[data-role=unused]{background:var(--gm-surface);border:2px solid #7C93AE}
+.tp-legend i[data-role=started]{background:#0F2239;border-color:#0F2239}.tp-legend i[data-role=sub]{background:#7C93AE;border-color:#7C93AE}.tp-legend i[data-role=unused]{background:var(--gm-surface);border:2px solid #7C93AE}
 @media(max-width:760px){.tp-legend{display:none}}
 .tp-min{white-space:nowrap}.tp-min span{display:block}
 .tp-min i{display:block;height:4px;border-radius:2px;background:var(--gm-raised);margin:4px 0 0 auto;width:48px;overflow:hidden}
@@ -93,7 +93,7 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 .tp-side{position:sticky;top:0;display:flex;flex-direction:column;gap:16px;padding:18px 20px 22px;border-left:1px solid var(--gm-line);background:var(--gm-surface);min-height:100%;box-sizing:border-box}
 .tp-side>header{display:flex;gap:14px;align-items:center}
 .tp-side-no{flex:none;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#fff;background:var(--pos,#5A6B80)}
-.tp-side-no[data-position=GK]{--pos:#2F8F5B}.tp-side-no[data-position=DF]{--pos:#C7962B}.tp-side-no[data-position=MF]{--pos:#3C6FA8}.tp-side-no[data-position=FW]{--pos:var(--gm-accent,#E11D48)}
+.tp-side-no[data-position=GK]{--pos:#2F8F5B}.tp-side-no[data-position=DF]{--pos:#C7962B}.tp-side-no[data-position=MF]{--pos:#3C6FA8}.tp-side-no[data-position=FW]{--pos:#B5122F}
 .gm-product-shell .tp-side h3{margin:0;font-size:18px;line-height:1.3}
 .tp-side header small{color:var(--gm-muted);font-size:13px}
 .gm-product-shell .tp-side h4{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--gm-muted)}
@@ -146,7 +146,7 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 .tp-side-photo{position:relative;flex:none;width:64px;height:64px;border-radius:14px;background:linear-gradient(160deg,#d5dde6,#a8b7c8);overflow:visible}
 .tp-side-photo img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:14px;display:block}
 .tp-side-photo b{position:absolute;right:-6px;bottom:-6px;min-width:24px;padding:1px 6px;border-radius:8px;background:var(--pos,#5A6B80);color:#fff;font-size:12px;text-align:center;box-shadow:0 0 0 2px var(--gm-surface)}
-.tp-side-photo[data-position=GK]{--pos:#2F8F5B}.tp-side-photo[data-position=DF]{--pos:#C7962B}.tp-side-photo[data-position=MF]{--pos:#3C6FA8}.tp-side-photo[data-position=FW]{--pos:var(--gm-accent,#E11D48)}
+.tp-side-photo[data-position=GK]{--pos:#2F8F5B}.tp-side-photo[data-position=DF]{--pos:#C7962B}.tp-side-photo[data-position=MF]{--pos:#3C6FA8}.tp-side-photo[data-position=FW]{--pos:#B5122F}
 .tp-side>header small{display:block;margin-top:3px;line-height:1.6}
 .tp-side>header .tp-position{padding:1px 6px;min-width:0;font-size:10px;vertical-align:1px}
 .tp-side-facts{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;text-align:center;padding:8px 0;border-top:1px solid var(--gm-line);border-bottom:1px solid var(--gm-line)}
@@ -275,7 +275,7 @@ th[aria-sort=ascending] .tp-sort::after{border-bottom-color:var(--gm-accent);mar
 }
 /* Same look on Squad › Players and Opposition › Players (owner, 26 Oct): competition filter, open-profile button. */
 .gm-product-shell .tp-controls select[aria-label="Stats scope"]{height:36px;min-height:36px!important;padding:0 30px 0 12px!important;border:1px solid var(--gm-line,#dbe3ec)!important;border-radius:10px!important;background-color:var(--gm-surface,#fff)!important;color:var(--gm-text)!important;font:inherit;font-size:13px!important;font-weight:600;cursor:pointer}
-.gm-product-shell .tp-side>.tp-side-open,.gm-product-shell .or-page .tp-side>.tp-side-open{background:var(--gm-accent,#E11D48)!important;color:#fff!important;border:0!important;font-weight:700!important}
+.gm-product-shell .tp-side>.tp-side-open,.gm-product-shell .or-page .tp-side>.tp-side-open{background:var(--gm-accent,#B5122F)!important;color:#fff!important;border:0!important;font-weight:700!important}
 .gm-product-shell .tp-side>.tp-side-open:hover{filter:brightness(1.06)}
 
 /* Shown on phones only (app/phone-polish.css): the table slides sideways there. */

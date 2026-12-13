@@ -5,7 +5,7 @@
 .gm-access-monogram>span{font-size:18px;font-weight:400}
 .gm-access-brand strong{display:block;font-size:15px;letter-spacing:2px}.gm-access-brand div>span{display:block;font-size:9px;letter-spacing:2.3px;color:#53647a;margin-top:6px}
 .gm-access-card{width:min(100%,1040px);margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;overflow:hidden;border:1px solid #e0e5ec;border-radius:22px;background:#fff;box-shadow:0 24px 70px #182b4210}
-.gm-access-visual{position:relative;min-height:420px;background:linear-gradient(145deg,#1F2937,#111827 70%);overflow:hidden;display:grid;place-items:center}
+.gm-access-visual{position:relative;min-height:420px;background:linear-gradient(145deg,#23384a,#142735 70%);overflow:hidden;display:grid;place-items:center}
 .gm-access-pitch{position:absolute;inset:42px 30px;border:1px solid #ffffff20;border-radius:2px;transform:rotate(-15deg) scale(1.25)}
 .gm-access-pitch:before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1px solid #ffffff20}.gm-access-pitch i{position:absolute;width:105px;height:105px;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid #ffffff20;border-radius:50%}.gm-access-pitch b,.gm-access-pitch em{position:absolute;width:55%;height:18%;left:22.5%;border:1px solid #ffffff20}.gm-access-pitch b{top:-1px}.gm-access-pitch em{bottom:-1px}
 .gm-access-lock{z-index:1;display:grid;place-items:center;width:80px;height:80px;border-radius:24px;background:#ffffff0d;border:1px solid #ffffff30;color:#f1e8ec;box-shadow:0 12px 40px #0002;backdrop-filter:blur(8px)}

@@ -1,5 +1,5 @@
 /* บอล 7 สี page (16 Nov 2026). Light, results first; works at 1440, 1180 and 390. */
-.c7{--c7-ink:#111827;--c7-muted:#5b6b80;--c7-line:#e2e8f0;--c7-soft:#f6f8fb;--c7-accent:var(--gm-accent,#E11D48);--c7-win:#15803d;--c7-loss:#b91c1c;--c7-blue:#1d4ed8;
+.c7{--c7-ink:#16233a;--c7-muted:#5b6b80;--c7-line:#e2e8f0;--c7-soft:#f6f8fb;--c7-accent:#B5122F;--c7-win:#15803d;--c7-loss:#b91c1c;--c7-blue:#1d4ed8;
  display:flex;flex-direction:column;gap:12px;min-width:0;padding-bottom:16px;color:var(--c7-ink);font-size:13px}
 .c7 a{color:inherit}
 /* The page scrolls as a whole: no block is squeezed by the shell's column layout (a scrolling row would collapse). */
@@ -208,7 +208,7 @@
    section tabs (navy when chosen), a played score in the light box Match results uses. */
 .c7-tabs{background:none;padding:0}
 .gm-product-shell .c7-tabs button{min-height:34px!important;font-weight:500;color:var(--gm-muted,#5A6B80)}
-.gm-product-shell .c7-tabs button[aria-pressed=true]{background:#111827!important;color:#fff;font-weight:700;box-shadow:none}
+.gm-product-shell .c7-tabs button[aria-pressed=true]{background:#193047!important;color:#fff;font-weight:700;box-shadow:none}
 .gm-product-shell .c7-tabs button[aria-pressed=true] svg{color:#fff}
 .c7-m-score{background:#eef2f6}
 .c7-m[data-played] .c7-m-score{background:#e2e8f0;color:var(--c7-ink)}
