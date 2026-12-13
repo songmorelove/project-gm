@@ -215,7 +215,7 @@ export function DreamTeamRoute(){
       onPointerDown={onDown(i)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} onKeyDown={onKey(i)}
       onClick={()=>{if(Date.now()<skipClickUntil.current)return;setActive(active===i?null:i)}}
       aria-label={r?`${t(ROLE_LABEL[s.role])}: ${name(r)}, ${clubOf(r,teamName,locale)}${captain?`, ${t('captain')}`:''}`:t('Choose a {role}',{role:t(ROLE_LABEL[s.role]).toLowerCase()})}>
-      <span className="dt-dot">{r&&!r.player.photo?<ShirtMark n={r.player.shirtNumber} role={s.role}/>:r?.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer" draggable={false}/></>:r?<b>{r.player.shirtNumber??s.role}</b>:<em>+</em>}
+      <span className="dt-dot">{r&&!r.player.photo?<ShirtMark n={r.player.shirtNumber} role={s.role}/>:r?.player.photo?<Face key={r.player.photo} src={r.player.photo} fallback={<ShirtMark n={r.player.shirtNumber} role={s.role}/>} pitch/>:r?<b>{r.player.shirtNumber??s.role}</b>:<em>+</em>}
        {r&&r.player.shirtNumber!==null&&r.player.photo&&<i className="dt-num">{r.player.shirtNumber}</i>}
        {captain&&<i className="dt-cap" aria-hidden>C</i>}</span>
       <span className="dt-label"><b>{r?name(r):s.role}</b>{r&&<small>{clubOf(r,teamName,locale)}</small>}</span>
@@ -251,6 +251,14 @@ export function DreamTeamRoute(){
 }
 
 /** A shirt in the team's colours with the player's number (no number: his position). */
+/** A player's face from the official site; if it does not load (host down, blocked in an in-app browser) the shirt or
+ *  number shows instead of a broken picture (QC 13 Dec). */
+function Face({src,fallback,pitch}:{src:string;fallback:React.ReactNode;pitch?:boolean}){
+ const [bad,setBad]=useState(false);
+ // eslint-disable-next-line @next/next/no-img-element
+ return bad?<>{fallback}</>:<img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" draggable={pitch?false:undefined} onError={()=>setBad(true)}/>;
+}
+
 function ShirtMark({n,role}:{n:number|null;role:Role}){
  return <svg className="dt-shirt" viewBox="0 0 64 64" aria-hidden>
   <path d="M22 6l-14 7-6 15 10 4 3-6v34h34V26l3 6 10-4-6-15-14-7c-1.5 4-5.5 7-10 7s-8.5-3-10-7z"/>
@@ -344,7 +352,7 @@ function Picker({clip=false,at,slot,current,captain,rows,picks,empty,th=false,pr
   </div>}
   <ul className="dt-list" ref={list0}>{list.slice(0,shown).map(r=>{const id=idOf(r),inTeam=picks.includes(id);return <li key={r.key}>
    <button type="button" onClick={()=>onChoose(id)} aria-current={id===current?'true':undefined}>
-    <span className="dt-face">{r.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer"/></>:<b>{r.player.shirtNumber??r.player.position}</b>}</span>
+    <span className="dt-face">{r.player.photo?<Face key={r.player.photo} src={r.player.photo} fallback={<b>{r.player.shirtNumber??r.player.position}</b>}/>:<b>{r.player.shirtNumber??r.player.position}</b>}</span>
     <span className="dt-who"><b>{personName(r.player.name,r.player.nameTh)}{prio(r)>0&&<i className="dt-nt" title={t('In the latest national squad')}>{t('National squad')}</i>}</b>
      <small>{!isAbroad(r)&&!clip&&<ClubCrest name={r.club}/>}{clubOf(r,teamName,locale)}{league==='all'?` · ${isAbroad(r)?t('Abroad'):r.league}`:''}{sub||anyRole?` · ${r.player.position}`:''}</small></span>
     <span className="dt-pills">{(r.goals??0)>0&&<i className="dt-goals">⚽ {r.goals}</i>}{r.apps!==null&&<i>{t('{n} matches',{n:r.apps})}</i>}</span>
