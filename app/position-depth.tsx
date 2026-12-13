@@ -52,15 +52,17 @@ const SHOWN=4;
 /** One card on the pitch: an area over `span` places, its players in order of starts there (the first `span` are the
  *  usual starters, the rest the cover). */
 function DepthCard({a,span,read}:{a:AreaDepth;span:number;read:number}){
- const list=sorted(a.signals),more=a.players.length-SHOWN;
- return <article className="pd-card" data-signal={list[0]?.kind} style={{gridColumn:`span ${span}`,maxWidth:span*250}}>
-  <header><b className="pd-long">{tr(DEPTH_AREA_LABEL[a.area])}</b><b className="pd-short">{tr(DEPTH_AREA_SHORT[a.area])}</b>{span>1&&<small>×{span}</small>}</header>
-  {a.players.length?<ol>{a.players.slice(0,SHOWN).map((p,i)=><li key={p.key} data-first={i<span||undefined} data-other={p.otherPosition||undefined}
+ // Visual first (13 Dec, owner: "ตัวหนังสือเยอะไป"): the starters and two in cover, a bar for their starts, one tag.
+ const list=sorted(a.signals),shown=a.players.slice(0,span+2),more=a.players.length-shown.length;
+ return <article className="pd-card" data-signal={list[0]?.kind} style={{gridColumn:`span ${span}`,maxWidth:span*230}}
+  title={list.map(signalText).join('\n')||undefined}>
+  <header><b className="pd-long">{tr(DEPTH_AREA_LABEL[a.area])}</b><b className="pd-short">{tr(DEPTH_AREA_SHORT[a.area])}</b>{list[0]&&<span className="pd-tag" data-kind={list[0].kind}>{signalShort(list[0])}</span>}</header>
+  {shown.length?<ol>{shown.map((p,i)=><li key={p.key} data-first={i<span||undefined}
    title={[`#${p.number} ${personTr(p.name,p.nameTh)}`,tr('{n} of {m} read matches',{n:p.starts,m:read}),p.age!==null?tr('{n} yrs',{n:p.age}):null,p.foreign?tr('Foreign'):null,p.otherPosition&&p.listed?tr('listed {pos}',{pos:p.listed}):null].filter(Boolean).join(' · ')}>
-   <span className="pd-no">{p.number}</span><span className="pd-name">{callName(personTr(p.name,p.nameTh))}</span>{p.otherPosition&&p.listed?<i className="pd-listed">{p.listed}</i>:null}<b className="pd-starts">{p.starts}</b>
-  </li>)}</ol>:<p className="pd-none">{tr('Nobody has started here')}</p>}
-  {more>0&&<small className="pd-more">{tr('+{n} more players',{n:more})}</small>}
-  {list.length>0&&<p className="pd-tags">{list.map(x=><span key={x.kind} data-kind={x.kind}>{signalShort(x)}</span>)}</p>}
+   <span className="pd-no">{p.number}</span><span className="pd-name">{callName(personTr(p.name,p.nameTh))}{p.otherPosition&&p.listed?<i className="pd-listed">{p.listed}</i>:null}</span>
+   <span className="pd-bar" aria-label={tr('{n} of {m} read matches',{n:p.starts,m:read})}><i style={{width:`${Math.round(Math.min(1,p.starts/Math.max(1,read))*100)}%`}}/></span><b className="pd-n">{p.starts}</b>
+  </li>)}</ol>:<p className="pd-none">—</p>}
+  {more>0&&<small className="pd-more">+{more}</small>}
  </article>;
 }
 
@@ -92,25 +94,20 @@ export function PositionDepthView({club,season,players}:{club:string;season:stri
  if(!d.matches)return <p className="pd-empty">{tr('No official starting lists for this club yet.')}</p>;
  if(!d.read||!d.shape)return <p className="pd-empty">{tr('The line-up graphics of this club’s matches have not been read yet.')}</p>;
  const shape=d.shape.lines.slice(1).join('-');
- const onPitch=new Set(slotAreas(d.shape.lines.map(n=>Array(n).fill(0))).flat().map(s=>s.area));
- const elsewhere=d.areas.filter(a=>!onPitch.has(a.area)&&a.starts>0);
- // One item per area, its signals together, the most telling first (13 Dec: two cards for one area read as clutter).
- const watch=d.areas.filter(a=>a.signals.length).map(a=>({area:a.area,list:sorted(a.signals)})).sort((a,b)=>ORDER.indexOf(a.list[0].kind)-ORDER.indexOf(b.list[0].kind)||DEPTH_AREAS.indexOf(a.area)-DEPTH_AREAS.indexOf(b.area));
+ const count=(k:DepthSignal['kind'][])=>d.areas.filter(a=>a.signals.some(x=>k.includes(x.kind))).length;
  // Registered players with no start yet in these matches (official season stats), by listed position.
  const unused=withScope([...players],scope==='league'?'competition':'all').filter(p=>p.stats.starts===0);
+ const keys:[DepthSignal['kind'],string,DepthSignal['kind'][]][]=[['unsettled','No settled starter',['unsettled']],['other-position','Players from another position',['other-position']],['one-player','Only one player tried',['one-player','same-players']],['older','Older',['older']]];
  return <section className="pd" aria-label={tr('Depth chart')}>
-  <header className="pd-head"><div><h2>{tr('Depth chart')}</h2>
-   <p>{tr(scope==='league'?'League matches':'All competitions')} · {tr('line-up graphic read for {r} of {m} matches',{r:d.read,m:d.matches})} · {tr('Most used shape {f} ({n} matches)',{f:shape,n:d.shape.count})}</p></div>
-   <p className="pd-legend"><span className="pd-key-first">{tr('Usual starter')}</span><span className="pd-key-n">{tr('Starts there')}</span></p></header>
+  <header className="pd-head"><h2>{tr('Depth chart')}</h2><span className="pd-shape">{shape}</span>
+   <small>{tr('{r}/{m} matches read',{r:d.read,m:d.matches})}</small></header>
   <div className="pd-body">
    <Pitch d={d}/>
    <aside className="pd-side">
-    <article className="pd-box"><h3>{tr('Areas to look at')}</h3>
-     {watch.length?<ul className="pd-watch">{watch.map(({area,list})=><li key={area} data-kind={list[0].kind}><b>{tr(DEPTH_AREA_LABEL[area])}</b>{list.map(x=><span key={x.kind} data-kind={x.kind}>{signalText(x)}</span>)}</li>)}</ul>
-      :<p className="pd-none">{d.read<MIN_READ_MATCHES?tr('Too few read matches to say anything yet.'):tr('Nothing stands out in the read matches.')}</p>}
-    </article>
-    {elsewhere.length>0&&<article className="pd-box"><h3>{tr('Also used in other shapes')}</h3><ul className="pd-else">{elsewhere.map(a=><li key={a.area}><b>{tr(DEPTH_AREA_LABEL[a.area])}</b> {a.players.slice(0,4).map(p=>`${callName(personTr(p.name,p.nameTh))} ${p.starts}`).join(', ')}</li>)}</ul></article>}
-    {unused.length>0&&<article className="pd-box"><h3>{tr('No start yet')}<small> · {tr('official season stats')}</small></h3><ul className="pd-else">{(['GK','DF','MF','FW'] as const).map(g=>{const l=unused.filter(p=>p.position===g);return l.length?<li key={g}><b>{g}</b> {l.map(p=>`${p.shirtNumber??'—'} ${callName(personTr(p.name,p.nameTh))}`).join(', ')}</li>:null})}</ul></article>}
+    <ul className="pd-keys">{keys.map(([k,label,kinds])=><li key={k} data-kind={k} data-zero={!count(kinds)||undefined}><b>{count(kinds)}</b><span>{tr(label)}</span></li>)}</ul>
+    <div className="pd-unused"><h3>{tr('No start yet')}</h3>
+     <ul>{(['GK','DF','MF','FW'] as const).map(g=>{const l=unused.filter(p=>p.position===g);return <li key={g} title={l.map(p=>`${p.shirtNumber??'—'} ${callName(personTr(p.name,p.nameTh))}`).join(', ')||undefined}><b>{l.length}</b><span>{g}</span></li>})}</ul></div>
+    <p className="pd-key-row"><span className="pd-key-first">{tr('Usual starter')}</span><span className="pd-key-bar">{tr('Starts')}</span></p>
    </aside>
   </div>
   <Method/>

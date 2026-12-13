@@ -1899,6 +1899,7 @@ export const th:Record<string,string>={
  'Tap to select · drag to move · the bin removes':'แตะเพื่อเลือก · ลากเพื่อย้าย · ปุ่มถังขยะเพื่อลบ','Tap an object to remove it':'แตะสิ่งที่ต้องการลบ',
  'Tap the pitch to add a note':'แตะสนามเพื่อเพิ่มข้อความ','Line settings':'ตั้งค่าเส้น','Team list':'รายชื่อทีม',
  // Position depth (12 Dec 2026)
+ '{r}/{m} matches read':'อ่านผัง {r}/{m} นัด',
  'Keeper':'โกล','Holding mid':'กลางรับ','Central mid':'กองกลาง','Attacking mid':'กลางรุก','Starts there':'ตัวเลข = นัดที่เป็นตัวจริง',
  'Defensive midfield':'กองกลางตัวรับ','Attacking midfield':'กองกลางตัวรุก',
  '+{n} more players':'+อีก {n} คน',
