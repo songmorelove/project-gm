@@ -7,6 +7,7 @@ import {ScopeSwitch,useReportScope} from './opposition-briefing';
 import {seasonData,leagueOf,competitionShort} from '../application/football-store';
 import {TeamPlayers} from './team-players';
 import {TeamAnalysisView} from './team-analysis-view';
+import {PositionDepthView} from './position-depth';
 import {PublicContextUnavailable,usePublicFootballContext} from './public-football-context';
 import {GoalAnalysis} from './goal-analysis';
 import type {ClubGoalVideo} from '@/application/goal-videos';
@@ -45,9 +46,9 @@ const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeigh
  const players=seasonData().seasonLabel===season?getTeamPlayers(club):null;
  // Players | Our team (?squadTab=analysis), kept in the URL so Home can link straight to the analysis.
  // Goals (?squadTab=goals, owner 25 Oct): our goals scored and conceded with the clip readings, as for opponents.
- type Tab='players'|'analysis'|'goals';
+ type Tab='players'|'analysis'|'goals'|'positions';
  const [tab,setTab]=useState<Tab>('players');
- useEffect(()=>{const read=()=>{const v=new URLSearchParams(location.search).get('squadTab');setTab(v==='analysis'||v==='goals'?v:'players')};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read);},[]);
+ useEffect(()=>{const read=()=>{const v=new URLSearchParams(location.search).get('squadTab');setTab(v==='analysis'||v==='goals'||v==='positions'?v:'players')};read();addEventListener('popstate',read);return()=>removeEventListener('popstate',read);},[]);
  const choose=(next:Tab)=>{setTab(next);const u=new URL(location.href);if(next!=='players')u.searchParams.set('squadTab',next);else u.searchParams.delete('squadTab');history.pushState(history.state,'',u);};
  const openReport=(g:ClubGoalVideo)=>{const m=seasonGames().find(x=>x.date===g.match.date&&x.home===g.match.home&&x.away===g.match.away);const h=m?`/match-report?match=${encodeURIComponent(m.fixtureKey)}`:'/#fixtures';navigate(publicContext?.href(h)??h)};
  const publicContext=usePublicFootballContext();
@@ -55,8 +56,8 @@ const room=innerHeight-(element.getBoundingClientRect().top+scrollY)-24;setHeigh
  const {t,teamName}=useI18n();
  const leagueName=league?t(competitionShort(league)):null;
  return <section ref={page} className="gm-public-squad" data-flow={height===undefined?'page':'fit'} style={height?{height}:undefined} aria-label={`${club} squad`}>
-  <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p>{players&&<nav className="sq-tabs" aria-label={t('Squad sections')}><button type="button" aria-pressed={tab==='players'} onClick={()=>choose('players')}>{t('Players')}</button><button type="button" aria-pressed={tab==='analysis'} onClick={()=>choose('analysis')}>{t('Our team')}</button><button type="button" aria-pressed={tab==='goals'} onClick={()=>choose('goals')}>{t('Goals')}</button></nav>}{players&&tab!=='players'&&<ScopeSwitch/>}</header>
-  {players&&tab==='goals'?<div className="sq-goals"><GoalAnalysis key={club+':'+season} club={club} onReport={openReport} scoped/></div>:players&&tab==='analysis'?<TeamAnalysisView club={club} season={season} players={players}/>:<>{players&&<Glance players={players} club={club}/>}
+  <header><h1>{t('Squad')}</h1><p>{teamName(club)} · {leagueName?`${leagueName} · `:''}{season}</p>{players&&<nav className="sq-tabs" aria-label={t('Squad sections')}><button type="button" aria-pressed={tab==='players'} onClick={()=>choose('players')}>{t('Players')}</button><button type="button" aria-pressed={tab==='analysis'} onClick={()=>choose('analysis')}>{t('Our team')}</button><button type="button" aria-pressed={tab==='goals'} onClick={()=>choose('goals')}>{t('Goals')}</button><button type="button" aria-pressed={tab==='positions'} onClick={()=>choose('positions')}>{t('Depth chart')}</button></nav>}{players&&tab!=='players'&&<ScopeSwitch/>}</header>
+  {players&&tab==='positions'?<div className="sq-positions"><PositionDepthView club={club} season={season} players={players}/></div>:players&&tab==='goals'?<div className="sq-goals"><GoalAnalysis key={club+':'+season} club={club} onReport={openReport} scoped/></div>:players&&tab==='analysis'?<TeamAnalysisView club={club} season={season} players={players}/>:<>{players&&<Glance players={players} club={club}/>}
   {players?<TeamPlayers key={club+':'+season} players={players} club={club} paged={false} profileLabel={t('Player profile')} backLabel={t('Back to Squad')}/>:<PublicContextUnavailable title={t('Squad unavailable')} message={t('The squad for this club and season is not available yet.')}/>}</>}
  </section>;
 }

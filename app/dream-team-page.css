@@ -1,6 +1,6 @@
 /* สร้างทีมในฝัน (16 Nov 2026): the pitch on the left, the player list or the team's numbers on the right; phones get
    the pitch full width and the player list rising from the bottom. */
-.dt{--dt-ink:#16233a;--dt-muted:#5b6b80;--dt-line:#e2e8f0;--dt-soft:#f6f8fb;--dt-accent:#B5122F;--dt-grass:#175d44;--dt-grass2:#14533c;
+.dt{--dt-ink:#16233a;--dt-muted:#5b6b80;--dt-line:#e2e8f0;--dt-soft:#f6f8fb;--dt-accent:var(--gm-accent,#B5122F);--dt-grass:#175d44;--dt-grass2:#14533c;
  display:flex;flex-direction:column;gap:12px;min-width:0;padding-bottom:16px;color:var(--dt-ink);font-size:13px}
 .gm-product-shell .dt{flex:none}
 .dt>*{flex-shrink:0}
@@ -34,6 +34,8 @@
 .dt-dot b{color:var(--kit-text,var(--dt-ink));font-size:18px;font-weight:800}
 .dt-num{position:absolute;right:-7px;bottom:-4px;min-width:20px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--kit,#fff);color:var(--kit-text,#111);
  box-shadow:0 0 0 1.5px var(--kit-trim,rgba(0,0,0,.25));font:800 10.5px/18px Inter,"Anuphan",sans-serif;font-style:normal;text-align:center;font-variant-numeric:tabular-nums}
+/* A face that failed to load falls back to the shirt, which already carries the number (QC 13 Dec). */
+.dt-dot:has(>.dt-shirt) .dt-num{display:none}
 .dt-cap{position:absolute;left:-6px;top:-5px;width:19px;height:19px;border-radius:50%;background:#facc15;color:#0b1424;box-shadow:0 0 0 2px #0b1424;font:800 11px/19px Inter,sans-serif;font-style:normal;text-align:center}
 .dt-dot em{font-style:normal;font-size:24px;font-weight:300;color:#fff;line-height:1}
 .dt-slot[aria-pressed=true] .dt-dot{outline:3px solid #facc15;outline-offset:2px}
@@ -260,3 +262,111 @@
 .gm-product-shell .dt-summary .dt-xi-h{margin:6px 0 0;font-size:12px;font-weight:700;color:var(--dt-muted)}
 .dt-xi-bench li{grid-template-columns:30px minmax(0,1fr)!important}
 @media(max-width:560px){.dt-bench ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Promo polish (12 Dec 2026, owner: "ปรับปรุงหน้าจัดทีมในฝันให้ดีขึ้น … จะเอาไปทำคลิปโปรโมท"): a fuller pitch that fits the
+   screen, players who walk on one by one and glide when the formation changes, shirts with numbers, a celebration when
+   the team is complete, panels that slide in, and clip mode (?clip=1: no photos or crests, the site's address on the
+   pitch). Everything moves only when the visitor allows motion. */
+.dt-pitch{width:min(100%,calc((100dvh - 410px) * .773));border-radius:18px;
+ background:radial-gradient(125% 85% at 50% 50%,transparent 52%,rgba(0,0,0,.26)),
+  linear-gradient(100deg,rgba(255,255,255,.06),transparent 40%),
+  repeating-linear-gradient(180deg,#1f7a52 0 8.333%,#1a6c48 8.333% 16.667%);
+ box-shadow:0 22px 44px -22px rgba(6,40,26,.6),inset 0 0 0 3px rgba(255,255,255,.55);transition:box-shadow .6s ease}
+.dt-pitch[data-full]{box-shadow:0 22px 44px -22px rgba(6,40,26,.6),inset 0 0 0 3px rgba(255,255,255,.55),0 0 0 3px #facc15}
+.dt-lines i{border-color:rgba(255,255,255,.5)}
+.dt-spot{left:50%;top:50%;width:7px;height:7px;border:0!important;border-radius:50%;background:rgba(255,255,255,.65);transform:translate(-50%,-50%)}
+.dt-six{left:38%;right:38%;height:5.5%}
+.dt-six-top{top:-2px}.dt-six-bottom{bottom:-2px}
+.dt-arc{left:50%;width:18%;aspect-ratio:2/1;transform:translateX(-50%)}
+.dt-arc-top{top:14%;border-top:0!important;border-radius:0 0 999px 999px/0 0 100% 100%}
+.dt-arc-bottom{bottom:14%;border-bottom:0!important;border-radius:999px 999px 0 0/100% 100% 0 0}
+.dt-mark{position:absolute;left:10px;top:9px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(4,24,16,.42);color:#fff;font-size:11.5px;font-weight:700;pointer-events:none;backdrop-filter:blur(3px)}
+
+/* Shirts: in clip mode, and for players without a photo. */
+.dt-slot[data-filled] .dt-dot:has(.dt-shirt){background:none;border:0;box-shadow:none}
+.dt-shirt{width:122%;height:122%;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.dt-shirt path{fill:var(--kit,#fff);stroke:var(--kit-trim,rgba(0,0,0,.25));stroke-width:2.2;stroke-linejoin:round}
+.dt-shirt text{fill:var(--kit-text,#111);font:800 21px/1 Inter,"Anuphan",sans-serif;font-variant-numeric:tabular-nums}
+.dt-slot[data-filled] .dt-label b{padding:1px 7px;border-radius:6px;background:rgba(5,22,15,.55);text-shadow:none}
+
+/* Motion */
+.gm-product-shell .dt-slot{transition:left .6s cubic-bezier(.22,1,.36,1),top .6s cubic-bezier(.22,1,.36,1)}
+.gm-product-shell .dt-slot[data-dragging]{transition:none}
+.dt-dot{transition:transform .18s ease,box-shadow .18s ease}
+@media(hover:hover){.dt-slot:hover .dt-dot{transform:scale(1.07)}}
+.dt-slot[data-filled] .dt-dot{animation:dt-pop .55s cubic-bezier(.34,1.56,.64,1) backwards}
+.dt-slot[data-filled] .dt-label{animation:dt-rise .4s .12s ease backwards}
+.dt-pitch[data-burst] .dt-slot[data-filled] .dt-dot{animation-delay:calc(var(--i) * 80ms)}
+.dt-pitch[data-burst] .dt-slot[data-filled] .dt-label{animation-delay:calc(var(--i) * 80ms + 120ms)}
+.dt-slot:not([data-filled]) .dt-dot{animation:dt-breathe 2.6s ease-in-out infinite}
+.dt-slot[aria-pressed=true]:not([data-filled]) .dt-dot{animation:none;background:rgba(250,204,21,.3)}
+@keyframes dt-pop{0%{opacity:0;transform:scale(.2) translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes dt-rise{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@keyframes dt-breathe{50%{background:rgba(255,255,255,.3);border-color:#fff}}
+.dt-picker,.dt-summary{animation:dt-panel .3s cubic-bezier(.22,1,.36,1)}
+@keyframes dt-panel{0%{opacity:0;transform:translateX(14px)}100%{opacity:1;transform:none}}
+.dt-list li{animation:dt-rise .32s ease backwards}
+.dt-list li:nth-child(2){animation-delay:30ms}.dt-list li:nth-child(3){animation-delay:60ms}.dt-list li:nth-child(4){animation-delay:90ms}
+.dt-list li:nth-child(5){animation-delay:120ms}.dt-list li:nth-child(6){animation-delay:150ms}.dt-list li:nth-child(7){animation-delay:180ms}
+.dt-list li:nth-child(8){animation-delay:210ms}.dt-list li:nth-child(n+9){animation-delay:240ms}
+.dt-full{animation:dt-pop .5s cubic-bezier(.34,1.56,.64,1) backwards}
+.dt-sheet-wrap{animation:dt-fade .2s ease}
+.dt-sheet{animation:dt-up .35s cubic-bezier(.22,1,.36,1)}
+.dt-shot img{transition:opacity .3s ease}
+@keyframes dt-fade{0%{opacity:0}}
+@keyframes dt-up{0%{opacity:0;transform:translateY(24px) scale(.98)}100%{opacity:1;transform:none}}
+@media(max-width:860px){
+ .dt-picker{animation:dt-up .32s cubic-bezier(.22,1,.36,1)}
+ .dt-summary{animation:none}
+ .dt-shirt text{font-size:22px}
+}
+
+/* The team is complete: paper falls over the pitch and a badge says so. */
+.dt-confetti{position:absolute;inset:0;z-index:6;overflow:hidden;pointer-events:none}
+.dt-confetti i{position:absolute;top:-5%;width:8px;height:13px;border-radius:2px;opacity:0;animation:dt-fall 2s cubic-bezier(.3,.55,.45,1) forwards}
+.dt-confetti i[data-c="0"]{background:#facc15}.dt-confetti i[data-c="1"]{background:#fff}
+.dt-confetti i[data-c="2"]{background:var(--dt-accent)}.dt-confetti i[data-c="3"]{background:#38bdf8}
+@keyframes dt-fall{0%{top:-5%;opacity:1;transform:translateX(0) rotate(0) scale(var(--s))}85%{opacity:1}
+ 100%{top:104%;opacity:0;transform:translateX(var(--dx)) rotate(var(--r)) scale(var(--s))}}
+.dt-cheer{position:absolute;left:50%;top:50%;display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:#fff;color:#047857;
+ font-size:20px;font-weight:800;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;animation:dt-cheer 2.4s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes dt-cheer{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}14%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 78%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.94)}}
+
+/* Clip mode: no club crests anywhere on the page. */
+html.gm-clip .gm-team-crest{visibility:hidden}
+
+@media(prefers-reduced-motion:reduce){
+ .gm-product-shell .dt-slot,.dt-dot,.dt-pitch,.dt-shot img{transition:none}
+ .dt-slot .dt-dot,.dt-slot .dt-label,.dt-picker,.dt-summary,.dt-list li,.dt-full,.dt-sheet-wrap,.dt-sheet{animation:none!important}
+ .dt-confetti i{display:none}
+ .dt-cheer{animation:dt-fade 2.4s reverse forwards}
+}
+
+/* Easier player list (13 Dec 2026, owner: "ตัวช่วยเลือกต้องดีกว่านี้ ง่ายกว่านี้" · "ตัวหนังสือเยอะไป"): search with
+   "Pick for me" beside it, one tap per league, rows with only name, club, games and goals, bigger faces and rows. */
+.dt-find{display:flex;gap:6px;align-items:stretch}
+.dt-find .dt-search{flex:1;min-width:0;height:42px;border-radius:12px;background:var(--dt-soft)}
+.gm-product-shell .dt-lucky{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:42px!important;padding:0 14px!important;border:0!important;border-radius:12px!important;
+ background:var(--dt-ink)!important;color:#fff;font-weight:700;white-space:nowrap;cursor:pointer;transition:transform .15s ease}
+.gm-product-shell .dt-lucky:active{transform:scale(.96)}
+.dt-leagues{margin:0}
+.gm-product-shell .dt-leagues button{min-height:36px!important;font-size:13.5px}
+.dt-picker .dt-filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 1px;margin:-2px 0}
+.dt-picker .dt-filters::-webkit-scrollbar{display:none}
+.gm-product-shell .dt-picker .dt-filters>*{flex:none;white-space:nowrap}
+.gm-product-shell .dt-picker .dt-filters select{max-width:170px;font-weight:600}
+.gm-product-shell .dt-list button{grid-template-columns:46px minmax(0,1fr) auto 20px;gap:10px;min-height:60px!important;padding:7px 6px!important;border-radius:12px!important;border-bottom:0!important;transition:background .15s ease,transform .1s ease}
+.gm-product-shell .dt-list button:active{transform:scale(.985)}
+.dt-list{gap:2px;border-top:0}
+.dt-face{width:46px;height:46px;background:var(--dt-soft);box-shadow:inset 0 0 0 1px var(--dt-line)}
+.dt-face b{font-size:14px;font-weight:800;color:var(--dt-ink)}
+.dt-who b{font-size:14px}
+.dt-who small{font-size:12px}
+.dt-pills{display:flex;align-items:center;gap:4px}
+.dt-pills i{padding:2px 8px;border-radius:999px;background:var(--dt-soft);color:var(--dt-muted);font-size:11.5px;font-style:normal;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dt-pills i.dt-goals{background:#fff7ed;color:#9a3412}
+.dt-list-end{height:1px}
+@media(max-width:860px){.dt-picker{max-height:88dvh}.dt-find .dt-search input{font-size:16px!important}}
+.dt-picker>:not(.dt-list){flex:none}
+.gm-product-shell .dt-picker .dt-filters select{height:32px!important;min-height:0!important}

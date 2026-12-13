@@ -1,0 +1,125 @@
+/* ความลึกทีม — depth chart (12–13 Dec 2026, owner: "ทำให้สวยงาม", then "ตัวหนังสือเยอะไป"). The club's most used shape on
+   a drawn pitch, forwards at the top; one card per area: its starters and two in cover, a bar for their starts, one tag.
+   Prefix pd-. Colours follow the clean (A5) look: ink #111827, the dream team's grass. */
+.pd{display:flex;flex-direction:column;gap:12px;min-width:0;
+ --pd-ink:#111827;--pd-muted:#64748b;--pd-line:#e2e8f0;
+ --pd-unsettled:#ea580c;--pd-unsettled-bg:#fff1e6;--pd-other:#dc2626;--pd-other-bg:#fee2e2;
+ --pd-one:#ca8a04;--pd-one-bg:#fef3c7;--pd-older:#64748b;--pd-older-bg:#f1f5f9;
+ --pd-grass:#175d44;--pd-grass-2:#14533c;--pd-chalk:rgba(255,255,255,.42);--pd-bar:#16a34a}
+.pd-empty{margin:8px 0;font-size:13px;color:var(--pd-muted)}
+.pd-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pd-head h2{margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--pd-ink)}
+.pd-shape{font-size:13px;font-weight:800;color:#fff;background:var(--pd-grass);border-radius:999px;padding:3px 11px;letter-spacing:.04em}
+.pd-head small{font-size:12px;color:var(--pd-muted)}
+[data-kind=unsettled]{--pd-c:var(--pd-unsettled);--pd-bg:var(--pd-unsettled-bg)}
+[data-kind=other-position]{--pd-c:var(--pd-other);--pd-bg:var(--pd-other-bg)}
+[data-kind=one-player],[data-kind=same-players]{--pd-c:var(--pd-one);--pd-bg:var(--pd-one-bg)}
+[data-kind=older]{--pd-c:var(--pd-older);--pd-bg:var(--pd-older-bg)}
+
+.pd-body{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:14px;align-items:start}
+
+/* The pitch: mown stripes, touchline, halfway line, centre circle and both penalty areas. */
+.pd-pitch{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:26px 18px;border-radius:20px;
+ background:
+  linear-gradient(var(--pd-chalk),var(--pd-chalk)) center/calc(100% - 20px) 2px no-repeat,
+  radial-gradient(circle at 50% 50%,transparent 62px,var(--pd-chalk) 63px,var(--pd-chalk) 65px,transparent 66px),
+  repeating-linear-gradient(180deg,var(--pd-grass) 0 60px,var(--pd-grass-2) 60px 120px);
+ outline:2px solid var(--pd-chalk);outline-offset:-10px;box-shadow:0 14px 30px -18px rgba(8,40,26,.7);overflow:hidden;min-height:560px}
+.pd-pitch::before,.pd-pitch::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:42%;height:80px;border:2px solid var(--pd-chalk);pointer-events:none}
+.pd-pitch::before{top:10px;border-top:0}
+.pd-pitch::after{bottom:10px;border-bottom:0}
+.pd-line{position:relative;z-index:1;display:grid;gap:12px;align-items:start}
+
+.pd-card{position:relative;min-width:0;width:100%;justify-self:center;background:#fff;border-radius:14px;padding:8px 9px 8px;
+ box-shadow:0 8px 20px -10px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:6px;outline:2px solid transparent}
+.pd-card[data-signal]{outline-color:var(--pd-c)}
+.pd-card[data-signal=unsettled]{--pd-c:var(--pd-unsettled)}.pd-card[data-signal=other-position]{--pd-c:var(--pd-other)}
+.pd-card[data-signal=one-player],.pd-card[data-signal=same-players]{--pd-c:var(--pd-one)}.pd-card[data-signal=older]{--pd-c:#94a3b8}
+.pd-card>header{display:flex;align-items:center;gap:6px;min-width:0}
+.pd-card>header b{font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--pd-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pd-short{display:none}
+.pd-tag{margin-left:auto;flex:none;font-size:10.5px;font-weight:800;color:#fff;background:var(--pd-c);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.pd-card[data-signal=older] .pd-tag{background:#64748b}
+.pd-card ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.pd-card li{display:grid;grid-template-columns:24px minmax(0,1fr) 46px 14px;align-items:center;gap:7px;font-size:12.5px;color:#475569}
+.pd-card li[data-first]{color:var(--pd-ink);font-weight:700}
+.pd-no{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f1f5f9;color:#64748b;font-size:10.5px;font-weight:800}
+.pd-card li[data-first] .pd-no{background:var(--pd-ink);color:#fff}
+.pd-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd-listed{font-style:normal;margin-left:5px;font-size:9.5px;font-weight:800;color:#fff;background:var(--pd-other);border-radius:4px;padding:1px 4px;vertical-align:1px}
+.pd-bar{position:relative;display:block;height:8px;border-radius:999px;background:#eef2f6;overflow:hidden}
+.pd-bar i{position:absolute;inset:0 auto 0 0;background:#bbf7d0;border-radius:999px}
+.pd-card li[data-first] .pd-bar i{background:var(--pd-bar)}
+.pd-n{font-size:11px;font-weight:800;text-align:right;color:var(--pd-ink)}
+.pd-card li:not([data-first]) .pd-n{color:var(--pd-muted)}
+.pd-more{position:absolute;right:8px;bottom:-9px;font-size:10px;font-weight:800;color:var(--pd-muted);background:#fff;border:1px solid var(--pd-line);border-radius:999px;padding:0 6px;line-height:16px}
+.pd-none{margin:0;font-size:12px;color:var(--pd-muted)}
+
+/* Side: how many areas carry each signal, and players with no start yet — numbers, not sentences. */
+.pd-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pd-keys{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pd-keys li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--pd-line);border-radius:14px;padding:8px 10px}
+.pd-keys b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--pd-c);color:#fff;font-size:17px;font-weight:800;flex:none}
+.pd-keys span{font-size:12px;font-weight:600;color:var(--pd-ink);line-height:1.25}
+.pd-keys li[data-zero]{opacity:.45}
+.pd-unused{background:#fff;border:1px solid var(--pd-line);border-radius:14px;padding:10px}
+.pd-unused h3{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--pd-muted)}
+.pd-unused ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pd-unused li{display:flex;flex-direction:column;align-items:center;gap:1px;background:#f8fafc;border-radius:10px;padding:6px 0;cursor:default}
+.pd-unused li b{font-size:18px;font-weight:800;color:var(--pd-ink)}
+.pd-unused li span{font-size:10.5px;font-weight:700;color:var(--pd-muted)}
+.pd-key-row{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0;font-size:11px;color:var(--pd-muted)}
+.pd-key-row span{display:inline-flex;align-items:center;gap:5px}
+.pd-key-first::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--pd-ink)}
+.pd-key-bar::before{content:"";width:22px;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--pd-bar) 60%,#eef2f6 60%)}
+
+.pd-method{font-size:12px;color:var(--pd-muted)}
+.pd-method summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+.pd-method p,.pd-method ul{margin:4px 0;line-height:1.45}
+.pd-method ul{padding-left:18px}
+.to-positions{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto;padding:12px 14px;contain:inline-size}
+.to-positions>.pd{flex:none}
+.to-positions .or-scope{align-self:flex-start}
+.sq-positions{flex:1;min-height:0;overflow:auto;contain:inline-size}
+/* Squad page (ทีม › ความลึกทีม) on laptops: a4-fit.css lays the squad page out as a two-column grid (title | stat strip);
+   the depth chart has no stat strip, so without this it fell into the right column beside a vertically centred title
+   (owner's screenshot, 13 Dec). Same as .sq-goals and .ta: full width, under the title. */
+.gm-product-shell .gm-public-squad>.sq-positions{grid-column:1/-1;grid-row:2;align-self:stretch;min-height:0;height:100%;overflow-y:auto;overscroll-behavior:contain}
+.gm-product-shell .gm-public-squad:has(>.sq-positions)>header{align-self:start}
+/* A one-place card (a wing in a 4-4-2, a full-back) can be narrow on any screen: below ~190px it drops the bar and
+   the shirt circle and uses the short area name, so the number stays inside the card and the title is readable. */
+.pd-card{container-type:inline-size}
+@container (max-width:190px){
+ .pd-card>header{flex-wrap:wrap;gap:3px}
+ .pd-card .pd-long{display:none}
+ .pd-card .pd-short{display:inline}
+ .pd-tag{margin-left:0}
+ .pd-card li{grid-template-columns:20px minmax(0,1fr) 16px;gap:5px}
+ .pd-card .pd-bar{display:none}
+ .pd-no{width:20px;height:20px;font-size:10px}
+}
+
+@media (max-width:1100px){
+ .pd-body{grid-template-columns:minmax(0,1fr)}
+ .pd-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .pd-keys{grid-template-columns:1fr 1fr}
+ .pd-key-row{grid-column:1/-1}
+}
+@media (max-width:760px){
+ :root:root .pd-pitch{padding:18px 8px;gap:12px;min-height:0;border-radius:16px}
+ :root:root .pd-pitch::before,:root:root .pd-pitch::after{height:56px;width:52%}
+ :root:root .pd-line{gap:5px}
+ :root:root .pd-card{padding:6px 5px;border-radius:10px;gap:4px}
+ :root:root .pd-card>header{flex-wrap:wrap;gap:3px}
+ :root:root .pd-card>header b{font-size:9.5px}
+ :root:root .pd-card .pd-long{display:none}
+ :root:root .pd-card .pd-short{display:inline}
+ :root:root .pd-tag{margin-left:0;font-size:9px;padding:1px 5px}
+ :root:root .pd-card li{grid-template-columns:minmax(0,1fr) 12px;gap:3px;font-size:10.5px}
+ :root:root .pd-card .pd-bar{display:none}
+ :root:root .pd-card .pd-no,:root:root .pd-card .pd-listed{display:none}
+ :root:root .pd-side{grid-template-columns:minmax(0,1fr)}
+ :root:root .pd-keys b{width:28px;height:28px;font-size:14px}
+ :root:root .pd-keys span{font-size:11px}
+ :root:root .to-positions{padding:10px}
+}
