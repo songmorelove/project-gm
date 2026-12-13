@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T18:03:56.832Z",
+ "generatedAt": "2026-12-13T06:39:52.634Z",
  "season": 33,
  "seasons": [
   33,
@@ -60,7 +60,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "fc02d07b8d6c52021bec31d89f0f3422622c84b3225b99a791ef442a4dc07157"
+     "sha256": "5adfd8078111d5f634061aacee4e71e3d109ece1d65393e5379e21d4bddef770"
     },
     {
      "file": "teams.json",
@@ -76,7 +76,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "0967e8ac59c8cbabd357361126f3b199938dcf9cde84a69a72917591bbd28c71"
+     "sha256": "7e6bdd4f10023f579a1d44ce9155d3f3a20df1e1c767907112f7e1fa9704b2bf"
     }
    ]
   },
@@ -134,7 +134,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "161cdb925bd6a3eb85247567a71ea3a7fa4d04de1b782f64ba8da65ff1b553e5"
+     "sha256": "719cb0263ab9bdfe0c2aa480e469fdbc5796292c4aa66639f5bedea6e49bbb9b"
     },
     {
      "file": "teams.json",
@@ -150,7 +150,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "e17aad0e19594e7041d2b670a528bc1ddcad360aec2657c78c1b4c65e70d291e"
+     "sha256": "669c08fb74534f01580119cc75f322c698b2b0599f0e78d06592abb5d92c3967"
     }
    ]
   },
@@ -214,7 +214,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "f4e840331cd7e1b4c8fc669620af184dd0f391ef7a2c776457810c351c46529d"
+     "sha256": "b393fd8b668d360f462bd08fc8f226e32ec7f8204214fe30da509715977fcd1e"
     }
    ]
   },
@@ -278,7 +278,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "3673d5e9a55070d0a3d406ba7b60d152b3d0528ae2dcb1cd41ae3f52e7bead11"
+     "sha256": "1e7fc9eef4ad2c914122e6147aed27cdc82498f8f388de46f1bd05b3d3790fd6"
     }
    ]
   },
@@ -326,7 +326,7 @@
    "sources": [
     {
      "file": "matches.json",
-     "sha256": "6984e2dd287b5f14e5c7870916755339ad3e69c16f4253ff58b5f464fab6e661"
+     "sha256": "0d32720b9eb5f1398a28dfaa462bde521c5b54d5992469175efd2a896dbdb2a1"
     },
     {
      "file": "teams.json",
@@ -342,7 +342,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "9356f8d03902ce4af75aac3d724235798694d1e3c0a94543e171bf9f31f29a0f"
+     "sha256": "72d24d4fc37332f05df186222b8c63c7abfb434c64cc8c8e367be056b17d8516"
     }
    ]
   },
@@ -406,7 +406,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "97523779c42a5fe5b837a2e3b5354b526d3d4ac130ea2ce4a24b17ed8a8ac054"
+     "sha256": "051e058efb8f261ece7be18d4935d7ee8bd38f3ad8ff7b655b6be15fc5b7eed3"
     }
    ]
   },
@@ -480,7 +480,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "09058541847788b89c2e61c1ae102d9c2f3af62c11489f731e0444570f2c6b80"
+     "sha256": "5e150d9b294c1b6030568a213ab70b1bb7ae98a8ba9c3fdd248cede21db8ff8d"
     }
    ]
   },
@@ -544,7 +544,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "f048c5a99b320f614d7fb4e0813fb0a7e16c2daa83a0f908adc8b5a93528e98b"
+     "sha256": "2e19e8c173d1ce2ac6b0c8071cf299d08503c8d30a84e8f0be2a147e47c0bd8e"
     }
    ]
   },
@@ -608,7 +608,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "60bd777c596a45ed0ad02ba3a2acc6934208ca4562c75f7e85b8caa64884f85d"
+     "sha256": "6372e20854995f886c4762ad6a714c271f99a0cb3e83070c1c6132023c0f29cc"
     }
    ]
   },
@@ -672,7 +672,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "58eb478778dea00e4dec07e1368bea72e73e098903854a24fbf01df196d903a5"
+     "sha256": "00a377cecb884b2a7a3a97ccdc363506453cae6edc716b6d4e5d306b70e3b454"
     }
    ]
   },
@@ -736,7 +736,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "4bc4ca3e10c3e535735a0bc39119c85db7cdc1abbdcfaa5ec08e5661c467945d"
+     "sha256": "f3c60e0a55bebd9dd818846ce8447eefc023019cdb3eb63444ff344aaa7b045d"
     }
    ]
   },
@@ -800,7 +800,7 @@
     },
     {
      "file": "players.json",
-     "sha256": "3aa7e83e552894a9302c887e88b828ce6789c655aa8964bdeec32451cf5eb05f"
+     "sha256": "fd216e91a42638a66a90cc1d9d4fecdfd9c53c3db8498f2303ba6296f589ae62"
     }
    ]
   }
