@@ -4,5 +4,5 @@
 .coaching-confirm [data-slot=alert-dialog-description]{margin:0;color:var(--gm-muted,#51637a);font-size:14px;line-height:1.6}
 .coaching-confirm [data-slot=alert-dialog-footer] button{min-height:44px;padding:10px 16px;border-radius:8px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .coaching-confirm [data-slot=alert-dialog-footer] [data-slot=alert-dialog-cancel]{background:var(--gm-surface,#fbfcfe);color:var(--gm-text,#172840);border:1px solid var(--gm-line,#d4dee9)}
-.coaching-confirm [data-slot=alert-dialog-footer] [data-slot=alert-dialog-action]{background:var(--gm-accent-text,#BE123C);color:#fff;border:1px solid var(--gm-accent-text,#BE123C)}
+.coaching-confirm [data-slot=alert-dialog-footer] [data-slot=alert-dialog-action]{background:#971334;color:#fff;border:1px solid #971334}
 .coaching-confirm [data-slot=alert-dialog-footer] [data-slot=alert-dialog-action]:hover{background:#7c102c}

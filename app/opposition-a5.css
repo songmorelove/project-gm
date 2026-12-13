@@ -1,6 +1,6 @@
 /* Opposition Report A5 (owner chose design A, 19 Oct 2026): one-line header with tabs, dark fixture strip,
    three takeaways in a row, then goals by period · recent form · side by side. No inner scrolling on desktop. */
-.or-page[data-layout=a5]{--a5-navy:#111827;--a5-for:#2563eb;--a5-against:#f97316}
+.or-page[data-layout=a5]{--a5-navy:#193047;--a5-for:#2563eb;--a5-against:#f97316}
 .or-page[data-layout=a5] .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Fixture strip */
@@ -83,7 +83,7 @@
 .or-page[data-layout=a5] .or-side-card .or-coach{margin:6px 0 0!important;font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .or-page[data-layout=a5] .or-side-card>*{flex:none}
 .or-page[data-layout=a5] .or-side-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:auto;padding-top:6px}
-.or-page[data-layout=a5] .or-link{border:0!important;background:none!important;padding:3px 0!important;min-height:0!important;color:var(--or-accent,var(--gm-accent-text,#BE123C));font-weight:600;font-size:12.5px!important;gap:4px!important}
+.or-page[data-layout=a5] .or-link{border:0!important;background:none!important;padding:3px 0!important;min-height:0!important;color:var(--or-accent,#971334);font-weight:600;font-size:12.5px!important;gap:4px!important}
 
 /* Opponent picker keeps its own width so the tabs fit on the header line */
 @media (min-width:761px){.gm-product-shell .or-page[data-layout=a5] .or-controls .or-select{flex:0 1 220px;max-width:220px;min-width:150px}}

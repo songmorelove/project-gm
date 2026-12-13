@@ -1,7 +1,7 @@
 /* Squad → Our team (owner asked 20 Oct 2026). One screen on laptop; stacked on phones. */
 .ta{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0;--ta-for:#2563eb;--ta-against:#f97316}
 .ta-empty{margin:0;font-size:12.5px;color:var(--gm-muted)}
-.ta-kpis{display:flex;margin:0;background:#111827;color:#fff;border-radius:12px;padding:7px 4px;flex:none}
+.ta-kpis{display:flex;margin:0;background:#193047;color:#fff;border-radius:12px;padding:7px 4px;flex:none}
 .ta-kpis>div{flex:1;padding:0 12px;border-left:1px solid #ffffff22;min-width:0}.ta-kpis>div:first-child{border:0}
 .ta-kpis dt{font-size:11px;color:#9fb3c8;white-space:nowrap}
 .ta-kpis dd{margin:0;font-size:17px;font-weight:700;white-space:nowrap}
@@ -51,7 +51,7 @@
 .ta-depth h3 small,.ta-sub small{font-weight:400;color:var(--gm-muted);font-size:11px}
 .ta-depth h3 em{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-style:normal;font-size:10.5px;font-weight:700;color:#b91c1c;background:#fee2e2;border-radius:8px;padding:0 6px}
 .ta-bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:var(--gm-line,#e2e8f0);gap:1px}
-.ta-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:9.5px;font-weight:700;color:#fff;min-width:3px;background:#111827;overflow:hidden;white-space:nowrap}
+.ta-bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:9.5px;font-weight:700;color:#fff;min-width:3px;background:#193047;overflow:hidden;white-space:nowrap}
 .ta-bar i[data-i="1"]{background:#2f4f6b}.ta-bar i[data-i="2"]{background:#46708f}.ta-bar i[data-i="3"]{background:#6b93b0}
 .ta-sub{margin-top:6px;padding-top:6px;border-top:1px solid var(--gm-line,#eef2f6)}
 .ta-sub small{margin-left:auto}
@@ -63,7 +63,7 @@
 /* Squad page tabs */
 .sq-tabs{display:flex;gap:4px;margin-left:auto}
 .sq-tabs button{min-height:30px;padding:0 12px;border:0;border-radius:8px;background:none;font:inherit;font-size:13px;color:var(--gm-muted);cursor:pointer;white-space:nowrap}
-.sq-tabs button[aria-pressed=true]{background:#111827;color:#fff;font-weight:700}
+.sq-tabs button[aria-pressed=true]{background:#193047;color:#fff;font-weight:700}
 @media (max-width:1000px){.ta-grid{grid-template-columns:1fr 1fr}.ta-side{grid-column:1/-1}}
 @media (max-width:760px),(max-height:479px){.ta-kpis{flex-wrap:wrap;gap:6px 0}.ta-kpis>div{flex:1 1 45%;border:0}.ta-tks,.ta-grid{grid-template-columns:1fr}.ta-grid{grid-template-rows:none}.ta-chart{min-height:180px}.ta-swings{overflow:visible}}
 .gm-product-shell .gm-public-squad>.ta{grid-column:1/-1;grid-row:2;align-self:stretch;min-height:0}
@@ -88,7 +88,7 @@
 .ta-cards-table thead th{font-size:11px;color:var(--gm-muted,#6b7684);font-weight:600}
 .ta-cards-table td:nth-child(2){text-align:center;font-weight:700;width:56px}
 .ta-cards-table tr[data-k=risk] td:last-child{color:#B45309;font-weight:700}
-.ta-cards-table tr[data-k=out] td:last-child{color:var(--gm-accent,#E11D48);font-weight:700}
+.ta-cards-table tr[data-k=out] td:last-child{color:#B5122F;font-weight:700}
 /* 12 Nov 2026: the cards table (added 11 Nov) became a 4th card in a one-row grid; on laptops it spilled into an
    implicit second row that covered the goals chart and squashed the first row. Laptop: chart and late goals take
    the full height, availability and the cards table share the third column (the table scrolls). */
@@ -109,4 +109,4 @@
 .ta-diff-note{color:#8a5a12}
 .ta-cards>header h2{white-space:nowrap}
 /* Sendings-off in the card table (12 Nov 2026): the match date, in red. */
-.ta-cards-table td.ta-red{color:var(--gm-accent,#E11D48);font-size:12px;font-weight:600;white-space:nowrap;width:1%}
+.ta-cards-table td.ta-red{color:#B5122F;font-size:12px;font-weight:600;white-space:nowrap;width:1%}

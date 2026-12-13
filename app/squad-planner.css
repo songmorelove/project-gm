@@ -95,7 +95,7 @@
 .planner-overview {display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:repeating-linear-gradient(#355941 0 60px,#31543d 60px 120px);border:6px solid var(--gm-line);padding:12px;border-radius:4px;max-width:600px;margin:0 auto 16px;}
 .planner-overview>div {display:flex;justify-content:space-evenly;gap:8px;}
 .planner-depth-v2 .planner-overview button {display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;min-height:44px;width:52px;padding:4px;background:#f6f8fb;color:#172840;border:2px solid transparent;font-size:12px;line-height:16px;}
-.planner-depth-v2 .planner-overview button[aria-pressed=true] {border-color:#fff;background:var(--gm-accent-text,#BE123C);color:#fff;box-shadow:0 0 0 2px var(--gm-accent-text,#BE123C);}
+.planner-depth-v2 .planner-overview button[aria-pressed=true] {border-color:#fff;background:#971c3d;color:#fff;box-shadow:0 0 0 2px #971c3d;}
 .planner-position-detail {max-width:600px;margin:auto;}
 .planner-depth-v2 .planner-position-detail .planner-slot {display:block;width:100%;max-width:none;min-width:0;}
 .planner-depth-v2 .planner-position-detail .planner-player {min-height:52px;}
