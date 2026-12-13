@@ -97,8 +97,8 @@ export function DreamTeamRoute(){
  const [fillLeague,setFillLeague]=useState<'T1'|'T2'|'T3'|'all'>('T1');
  const [thaiOnly,setThaiOnly]=useState(false);
  // Promo clip mode (12 Dec 2026, owner: "ปรับปรุงหน้าจัดทีมในฝัน … จะเอาไปทำคลิปโปรโมท"): /dream-team?clip=1 turns it on for
- // this tab (?clip=0 off). Promo material carries no player photos or club crests and always shows the site's address,
- // so clip mode draws shirts instead of photos, hides crests and marks the pitch with projectgmdata.com.
+ // this tab (?clip=0 off). Clip mode hides club crests and marks the pitch with projectgmdata.com; player photos stay
+ // (13 Dec 2026, owner: "ผมอยากให้เป็นรูปหน้านักเตะครับ").
  const [clip,setClip]=useState(false);
  useEffect(()=>{const v=new URLSearchParams(location.search).get('clip');
   try{if(v==='1')sessionStorage.setItem('gm-dt-clip','1');else if(v==='0')sessionStorage.removeItem('gm-dt-clip');setClip(sessionStorage.getItem('gm-dt-clip')==='1')}catch{setClip(v==='1')}},[]);
@@ -215,8 +215,8 @@ export function DreamTeamRoute(){
       onPointerDown={onDown(i)} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onCancel} onKeyDown={onKey(i)}
       onClick={()=>{if(Date.now()<skipClickUntil.current)return;setActive(active===i?null:i)}}
       aria-label={r?`${t(ROLE_LABEL[s.role])}: ${name(r)}, ${clubOf(r,teamName,locale)}${captain?`, ${t('captain')}`:''}`:t('Choose a {role}',{role:t(ROLE_LABEL[s.role]).toLowerCase()})}>
-      <span className="dt-dot">{r&&(clip||!r.player.photo)?<ShirtMark n={r.player.shirtNumber} role={s.role}/>:r?.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer" draggable={false}/></>:r?<b>{r.player.shirtNumber??s.role}</b>:<em>+</em>}
-       {r&&r.player.shirtNumber!==null&&r.player.photo&&!clip&&<i className="dt-num">{r.player.shirtNumber}</i>}
+      <span className="dt-dot">{r&&!r.player.photo?<ShirtMark n={r.player.shirtNumber} role={s.role}/>:r?.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer" draggable={false}/></>:r?<b>{r.player.shirtNumber??s.role}</b>:<em>+</em>}
+       {r&&r.player.shirtNumber!==null&&r.player.photo&&<i className="dt-num">{r.player.shirtNumber}</i>}
        {captain&&<i className="dt-cap" aria-hidden>C</i>}</span>
       <span className="dt-label"><b>{r?name(r):s.role}</b>{r&&<small>{clubOf(r,teamName,locale)}</small>}</span>
      </button>})}
@@ -344,7 +344,7 @@ function Picker({clip=false,at,slot,current,captain,rows,picks,empty,th=false,pr
   </div>}
   <ul className="dt-list" ref={list0}>{list.slice(0,shown).map(r=>{const id=idOf(r),inTeam=picks.includes(id);return <li key={r.key}>
    <button type="button" onClick={()=>onChoose(id)} aria-current={id===current?'true':undefined}>
-    <span className="dt-face">{r.player.photo&&!clip?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer"/></>:<b>{r.player.shirtNumber??r.player.position}</b>}</span>
+    <span className="dt-face">{r.player.photo?<>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.player.photo} alt="" loading="lazy" referrerPolicy="no-referrer"/></>:<b>{r.player.shirtNumber??r.player.position}</b>}</span>
     <span className="dt-who"><b>{personName(r.player.name,r.player.nameTh)}{prio(r)>0&&<i className="dt-nt" title={t('In the latest national squad')}>{t('National squad')}</i>}</b>
      <small>{!isAbroad(r)&&!clip&&<ClubCrest name={r.club}/>}{clubOf(r,teamName,locale)}{league==='all'?` · ${isAbroad(r)?t('Abroad'):r.league}`:''}{sub||anyRole?` · ${r.player.position}`:''}</small></span>
     <span className="dt-pills">{(r.goals??0)>0&&<i className="dt-goals">⚽ {r.goals}</i>}{r.apps!==null&&<i>{t('{n} matches',{n:r.apps})}</i>}</span>
