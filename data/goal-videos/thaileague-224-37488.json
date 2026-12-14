@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37488,
+  "date": "2026-12-12",
+  "home": "AYUTTHAYA UNITED",
+  "away": "Buriram United",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ อยุธยา ยูไนเต็ด พบ บุรีรัมย์ ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 12-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=-DOettJb6SM",
+    "youtubeId": "-DOettJb6SM",
+    "viewedAt": "2026-12-14T21:53+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g67",
+      "minute": "67",
+      "team": "away",
+      "scorer": 30,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary does not say who made the pass before the goal, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้บอกว่าใครจ่ายบอลก่อนประตู จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross from the right, ball drops in the box, poked in",
+      "patternTh": "ครอสจากขวา บอลตกในกรอบ สะกิดเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 136,
+        "goal": 143,
+        "replay": 148
+      },
+      "how": "#19 Kingsley Schindler crosses from the right into a crowded middle with #10 Moyano there; the ball drops and substitute #30 Stefan Schimmer pokes it in with his first chance after coming on. The commentary does not make clear who touched it last before him.",
+      "howTh": "#19 คิงส์ลีย์ ชินด์เลอร์ ครอสจากขวาเข้ากลางที่มี #10 โมยาโน่ อยู่ บอลตกแล้ว #30 สเตฟาน ชิมเมอร์ ตัวสำรองสะกิดเข้าไปในโอกาสแรกหลังลงสนาม ผู้บรรยายไม่ได้บอกชัดว่าใครแตะบอลก่อนถึงเขา"
+    },
+    {
+      "id": "g74",
+      "minute": "74",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, glancing header",
+      "patternTh": "เปิด โหม่งเช็ด",
+      "bodyPart": "head",
+      "clip": {
+        "from": 173,
+        "goal": 177,
+        "replay": 187
+      },
+      "how": "Ayutthaya's cross comes in, the commentator notes #19 Kingsley Schindler does not go up with him, and #9 Willen Mota, onside, glances a header into the net for 1-1.",
+      "howTh": "อยุธยาเปิดเข้ามา ผู้บรรยายชี้ว่า #19 คิงส์ลีย์ ชินด์เลอร์ ไม่ได้ขึ้นตาม #9 วิลเลน โมต้า ที่ไม่ล้ำหน้าโหม่งเช็ดเข้าไปตีเสมอ 1-1"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37490,
+  "date": "2026-12-12",
+  "home": "Sukhothai FC",
+  "away": "Singha Chiangrai United",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ สุโขทัย เอฟซี พบ สิงห์ เชียงราย ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 12-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=X4NSJ8vw83g",
+    "youtubeId": "X4NSJ8vw83g",
+    "viewedAt": "2026-12-14T21:50+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g2",
+      "minute": "2",
+      "team": "away",
+      "scorer": 28,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Direct free kick, so there is no assist.",
+      "assistNoteTh": "ฟรีคิกโดยตรง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "free-kick",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "direct-free-kick",
+      "shotZone": null,
+      "pattern": "Direct free kick with a decoy runner, slight deflection",
+      "patternTh": "ฟรีคิกยิงตรง มีตัวหลอก บอลแฉลบเล็กน้อย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 41,
+        "goal": 45,
+        "replay": 56
+      },
+      "how": "Inside two minutes Chiangrai get a free kick; a team-mate runs over the ball as a decoy and #28 Helio Batista shoots, the ball takes a slight deflection and the keeper cannot keep it out.",
+      "howTh": "ยังไม่ถึง 2 นาที เชียงรายได้ฟรีคิก มีตัวหลอกวิ่งข้ามบอลไปก่อน #28 เฮลิโอ บาติสต้า ยิง บอลแฉลบเล็กน้อย ผู้รักษาประตูปัดไม่พ้น"
+    },
+    {
+      "id": "g21",
+      "minute": "21",
+      "team": "home",
+      "scorer": 28,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary names the passer only by a nickname that does not match the line-up, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายเรียกผู้จ่ายด้วยชื่อเล่นที่ไม่ตรงกับรายชื่อในใบส่งตัว จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Combination down the right, cross over the first runner, unmarked finish",
+      "patternTh": "ทำชิ่งทางขวา เปิดข้ามคนแรก ยิงแบบไม่มีคนประกบ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 66,
+        "goal": 76,
+        "replay": 79
+      },
+      "how": "Sukhothai push up, #5 Yan Victor moves it on and they combine down the right; the cross from the byline goes over #94 Jefferson's attempted header and drops to #28 Rhuan Castro, unmarked, who knocks it in.",
+      "howTh": "สุโขทัยดันขึ้นมา #5 ยาน วิคเตอร์ จ่ายต่อแล้วทำชิ่งกันทางขวา เปิดจากสุดเส้นข้ามหัว #94 เจฟเฟอร์สัน ที่โหม่งไม่ถึง บอลตกมาที่ #28 รูอัน คาสโตร ที่ไม่มีคนประกบ ยิงตีเสมอ"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "home",
+      "scorer": 94,
+      "score": "2-1",
+      "assist": 3,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Left-foot cross, header the keeper gets a hand to",
+      "patternTh": "เปิดซ้าย โหม่ง ผู้รักษาประตูปัดไม่อยู่",
+      "bodyPart": "head",
+      "clip": {
+        "from": 218,
+        "goal": 223,
+        "replay": 230
+      },
+      "how": "Substitute #3 Wattanakorn crosses with his left foot, #94 Jefferson gets across his marker #23 Victor Cardozo to head it, and #1 Apirak gets a hand to it but cannot keep it out.",
+      "howTh": "#3 วัฒนากรณ์ ตัวสำรองเปิดด้วยเท้าซ้าย #94 เจฟเฟอร์สัน ตัดหน้า #23 วิคเตอร์ คาร์โดโซ่ เข้ามาโหม่ง #1 อภิรักษ์ปัดโดนแต่เอาไม่อยู่"
+    },
+    {
+      "id": "g82",
+      "minute": "82",
+      "team": "away",
+      "scorer": 10,
+      "score": "2-2",
+      "assist": 33,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, late run from behind, header",
+      "patternTh": "เปิด สอดจากด้านหลัง โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 240,
+        "goal": 244,
+        "replay": 247
+      },
+      "how": "Substitute #33 Jose Ricardo Gomes sends in a good cross and #10 Jorge, onside behind the defence, darts in to head the equaliser.",
+      "howTh": "#33 โฮเซ่ ริคาร์โด้ โกเมซ ตัวสำรองเปิดเข้ามาได้ดี #10 จอร์จ ที่ไม่ล้ำอยู่ด้านหลังกองหลังโฉบเข้ามาโหม่งตีเสมอ"
+    }
+  ]
+}

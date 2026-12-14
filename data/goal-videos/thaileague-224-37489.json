@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37489,
+  "date": "2026-12-12",
+  "home": "Port FC",
+  "away": "Ratchaburi FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ การท่าเรือ เอฟซี พบ ราชบุรี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 12-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=eieDVqFQ4DM",
+    "youtubeId": "eieDVqFQ4DM",
+    "viewedAt": "2026-12-14T21:52+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "home",
+      "scorer": 27,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The scorer won the ball or ran with it himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "solo",
+      "shotZone": null,
+      "pattern": "Turn, carry, shot fumbled by the keeper",
+      "patternTh": "พลิกตัว พาบอล ยิง ผู้รักษาประตูรับพลาด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 82,
+        "goal": 87,
+        "replay": 95
+      },
+      "how": "#27 Lucas Costa turns smartly, carries the ball on and chooses to shoot rather than pass; the shot is not hard, but #99 Kampon goes down, cannot hold it and the ball squirms into the net.",
+      "howTh": "#27 ลูคัส คอสต้า พลิกตัวสวยแล้วลากบอลมา เลือกยิงเองแทนการจ่าย ลูกยิงไม่แรงนัก แต่ #99 กัมพลล้มตัวรับไม่อยู่ บอลทะลักเข้าประตู"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 4,
+      "score": "2-0",
+      "assist": 27,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Lay-off from the right, first-time shot from a late runner",
+      "patternTh": "ตบกลับจากทางขวา ยิงจังหวะเดียวจากตัวที่วิ่งเติม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 151,
+        "goal": 160,
+        "replay": 164
+      },
+      "how": "Port work it up the right, #27 Lucas Costa waits for #4 Suphanan's run and lays it back; Suphanan hits it first time, placing it out of #99 Kampon's reach.",
+      "howTh": "ท่าเรือขึ้นเกมทางขวา #27 ลูคัส คอสต้า มองรอ #4 ศุภนันท์ที่วิ่งเติมขึ้นมาแล้วตบกลับให้ ศุภนันท์ยิงจังหวะเดียวแปให้หนีมือ #99 กัมพล"
+    }
+  ]
+}

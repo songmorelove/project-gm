@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37781,
+  "date": "2026-12-13",
+  "home": "Chainat Hornbill",
+  "away": "MAHASARAKHAM CC FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ชัยนาท ฮอร์นบิล เอฟซี พบ มหาสารคาม ซีซี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 13-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=mE0FKvR_2FQ",
+    "youtubeId": "mE0FKvR_2FQ",
+    "viewedAt": "2026-12-14T22:07+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "home",
+      "scorer": 81,
+      "score": "1-0",
+      "assist": 19,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Run through the gap, unselfish lay-off, first-time finish",
+      "patternTh": "ทะลุช่อง ส่งให้แทนยิงเอง ตวัดตามน้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 182,
+        "goal": 186,
+        "replay": 196
+      },
+      "how": "With Mahasarakham's midfield drawn out, #19 Mubarak Ahmed gets through and, instead of shooting himself, gives it to 18-year-old substitute #81 Jompon, who arrives onside and flicks it in first time. Ahmed then points to the scorer to give him the credit.",
+      "howTh": "กองกลางมหาสารคามขึ้นไปหมด #19 มูบารัค อาเหม็ด หลุดเข้ามาแต่เลือกส่งให้ #81 จอมพล ดาวรุ่งตัวสำรองวัย 18 ปีที่ไม่ล้ำหน้าตวัดตามน้ำเข้าไป อาเหม็ดชี้ไปที่คนยิงให้เครดิตเต็มที่"
+    },
+    {
+      "id": "g83",
+      "minute": "83",
+      "team": "away",
+      "scorer": 23,
+      "score": "1-1",
+      "assist": 42,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Short corner, cross from the right, header deflected in",
+      "patternTh": "เตะมุมสั้น เปิดจากขวา โหม่ง บอลแฉลบเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 242,
+        "goal": 254,
+        "replay": 268
+      },
+      "how": "Mahasarakham play a corner short; #14 Punnawat slows it down for #42 Richard Gertsch, who curls a cross in from the right and #23 Chitchanok's header takes a deflection off #2 Naphat on its way in for 1-1.",
+      "howTh": "มหาสารคามเล่นเตะมุมสั้น #14 ปัณณวัชร์ ดึงจังหวะให้ #42 ริชาร์ด แก็ทซ์ ที่เปิดโค้งจากทางขวา #23 ชิดชนก โหม่ง บอลแฉลบ #2 ณภัทร เข้าประตูตีเสมอ 1-1"
+    }
+  ]
+}

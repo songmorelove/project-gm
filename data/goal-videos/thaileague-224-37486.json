@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37486,
+  "date": "2026-12-13",
+  "home": "PATTANI FC",
+  "away": "Rayong FC",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ ปัตตานี เอฟซี พบ ระยอง เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 13-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=E0aMbVz3-9k",
+    "youtubeId": "E0aMbVz3-9k",
+    "viewedAt": "2026-12-14T21:55+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g4",
+      "minute": "4",
+      "team": "away",
+      "scorer": 98,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The scorer won the ball or ran with it himself, so there is no assist.",
+      "assistNoteTh": "ผู้ทำประตูได้บอลหรือเลี้ยงมาเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "outside",
+      "pattern": "Shot from near halfway over the keeper",
+      "patternTh": "ยิงไกลเกือบครึ่งสนามข้ามหัวผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 44,
+        "goal": 48,
+        "replay": 61
+      },
+      "how": "#98 Joao Felipe takes a touch, looks up, sees #13 Damyanov off his line and shoots from almost the halfway line; the ball sails over the keeper into the net. The commentary says it is his 11th goal of the season.",
+      "howTh": "#98 โชเอา เฟลิเป้ แตะบอลหลบมาแล้วมองประตู เห็น #13 ดามยานอฟ ยืนห่างประตูจึงยิงเกือบครึ่งสนาม บอลข้ามหัวผู้รักษาประตูตุงตาข่าย ผู้บรรยายบอกว่าเป็นประตูที่ 11 ของเขาในฤดูกาล"
+    },
+    {
+      "id": "g30",
+      "minute": "30",
+      "team": "home",
+      "scorer": 20,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Shot parried, rebound finished",
+      "patternTh": "ยิง ผู้รักษาประตูปัดออกมา ยิงซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 96,
+        "goal": 102,
+        "replay": 119
+      },
+      "how": "Pattani keep the pressure on; #11 Janepob is given space and shoots with his right foot, #22 Varot parries it out poorly and #20 Maicon Douglas, standing in the right place, drives in the rebound.",
+      "howTh": "ปัตตานีกดดันต่อเนื่อง #11 เจนภพไม่มีใครขวางยิงด้วยขวา #22 เวโรจน์ปัดออกมาไม่ดี บอลเข้าทาง #20 ไมคอน ดักลาส ที่ยืนตรงนั้นพอดียิงซ้ำเข้าไป"
+    },
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "home",
+      "scorer": 9,
+      "score": "2-1",
+      "assist": 22,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "One-twos down the right, first-time cross, first-time finish",
+      "patternTh": "ทำชิ่งทางขวา เปิดจังหวะเดียว แปจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 133,
+        "goal": 138,
+        "replay": 145
+      },
+      "how": "Pattani combine with quick one-twos, #64 Thirapak to #17 Abeledo to right-back #22 Boontawee, who crosses first time; #9 Igor Neves darts in and sweeps it home first time.",
+      "howTh": "ปัตตานีทำชิ่งกันหนึ่งสอง #64 ธีรภักดิ์ไปที่ #17 อาเบเลโด้ ไปที่แบ็คขวา #22 บุญทวี ที่เปิดจังหวะเดียว #9 อิกอร์ เนเวส วิ่งโฉบมาแปสวนทันที"
+    },
+    {
+      "id": "g90",
+      "minute": "90",
+      "team": "away",
+      "scorer": 26,
+      "score": "2-2",
+      "assist": null,
+      "assistNote": "The ball was flicked on or deflected before the goal; the last touch can't be identified.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "scramble",
+      "shotZone": "box",
+      "pattern": "Corner bounces off a player in front of goal, falls to the scorer",
+      "patternTh": "เตะมุม บอลโดนหลังผู้เล่นหน้าประตู ตกมาให้ผู้ยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 254,
+        "goal": 260,
+        "replay": 264
+      },
+      "how": "In the last minute #98 Joao Felipe's corner hits a player's back in front of goal and drops at the feet of substitute #26 Renan Gorni, who stoops and fires in the 2-2 equaliser.",
+      "howTh": "นาทีสุดท้าย ลูกเตะมุมของ #98 โชเอา เฟลิเป้ ไปโดนหลังผู้เล่นหน้าประตู แล้วบอลตกมาที่เท้า #26 เรนาน กอร์นี ตัวสำรอง ที่ยิงตูมเดียวตีเสมอ 2-2"
+    }
+  ]
+}

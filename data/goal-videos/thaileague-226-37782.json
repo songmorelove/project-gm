@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37782,
+  "date": "2026-12-13",
+  "home": "MUANG LOEI UNITED",
+  "away": "Nakhonpathom United",
+  "score": "1-3",
+  "video": {
+    "title": "ไฮไลต์ เมืองเลย ยูไนเต็ด พบ นครปฐม ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 13-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=TVWFWa6FX6k",
+    "youtubeId": "TVWFWa6FX6k",
+    "viewedAt": "2026-12-14T22:09+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g37",
+      "minute": "37",
+      "team": "away",
+      "scorer": 66,
+      "score": "0-1",
+      "assist": 9,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cut-back",
+      "shotZone": "box",
+      "pattern": "Dribble, ball pulled back, clean finish",
+      "patternTh": "เลี้ยงลุย ย้อนบอลกลับ ยิงเหน่งๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 88,
+        "goal": 96,
+        "replay": 100
+      },
+      "how": "The referee plays advantage; #9 Elias drives forward past a defender and pulls the ball back for #66 Sunchai, who is left free because #4 Worawut has gone down injured, and he finishes cleanly.",
+      "howTh": "ผู้ตัดสินให้ได้เปรียบ #9 เอเลียส กระชากลุยขึ้นมาแตะหลบแล้วย้อนบอลมาให้ #66 สัญชัย ที่ว่างเพราะ #4 วรวุฒิเจ็บอยู่ ยิงเหน่งๆเข้าไป"
+    },
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Run in from the left, lay-off, soft finish",
+      "patternTh": "ลากจากซ้ายปาดเข้ามา แต่งบอลให้ ยิงนิ่มๆ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 127,
+        "goal": 135,
+        "replay": 139
+      },
+      "how": "#22 Pheemphapob carries the ball up the left and cuts it inside to #10 Douglas Tardin, who sets it up simply for #9 Elias; nobody marks him and he slots it in softly for 2-0.",
+      "howTh": "#22 ภีมปภพ ลากขึ้นมาทางซ้ายแล้วปาดเข้ามาที่ #10 ดักลาส ทาร์ดิน ที่แต่งให้ #9 เอเลียส ง่ายๆ ไม่มีใครเข้ามาประกบ ยิงนิ่มๆเป็น 2-0"
+    },
+    {
+      "id": "g45+3",
+      "minute": "45+3",
+      "team": "home",
+      "scorer": 28,
+      "score": "1-2",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Low ball across, keeper parries, follow-up",
+      "patternTh": "ปาดเรียดเข้ามา ผู้รักษาประตูปัด ซ้ำเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 156,
+        "goal": 166,
+        "replay": 172
+      },
+      "how": "#28 Ruan Santos drives into the box, #7 Lee Seungwon whips a low ball across, #42 Kiadtisak parries it but straight back to Ruan Santos, who follows up to make it 1-2.",
+      "howTh": "#28 รูอัน ซานโตส กระชากเข้าไปในกรอบ #7 อี ซึงวอน ปาดเรียดเข้ามา #42 เกียรติศักดิ์ปัดไม่พ้น บอลกลับมาเข้าทางรูอัน ซานโตส ที่ซ้ำเข้าไปเป็น 1-2"
+    },
+    {
+      "id": "g61",
+      "minute": "61",
+      "team": "away",
+      "scorer": 27,
+      "score": "1-3",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Ball forward, knock-down, shot spilled, rebound",
+      "patternTh": "หยอดขึ้นหน้า เกี่ยวลง ยิงรับหลุด ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 211,
+        "goal": 216,
+        "replay": 225
+      },
+      "how": "A ball is lofted forward and knocked down; substitute #27 Thitipat controls well, turns and shoots, #35 Pirot cannot hold it and the rebound falls back to Thitipat, who scores the third.",
+      "howTh": "บอลถูกหยอดขึ้นหน้าแล้วเกี่ยวลง #27 ฐิติภัส ตัวสำรองจับบอลดีแล้วพลิกยิง #35 ไพโรจน์รับหลุด บอลกระดอนกลับมาเข้าทางฐิติภัสซ้ำเข้าไปเป็น 3-1"
+    }
+  ]
+}
