@@ -18,15 +18,6 @@
   "goal_for": 10
  },
  {
-  "person_id": 94735,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115514-9482d998-82da-41bf-a94b-c6500fdfcdf9.png",
-  "first_name": "LUCAS",
-  "last_name": "DE LIMA MAXIMO",
-  "first_name_en": "LUCAS",
-  "last_name_en": "DE LIMA MAXIMO",
-  "goal_for": 8
- },
- {
   "person_id": 8510,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-193705-b6e4e580-2138-4caf-98b6-45829ae9364e.png",
   "first_name": "ชิดชนก",
@@ -42,6 +33,15 @@
   "last_name": "ทอดสนิท",
   "first_name_en": "PAYANAT",
   "last_name_en": "THODSANID",
+  "goal_for": 8
+ },
+ {
+  "person_id": 94735,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115514-9482d998-82da-41bf-a94b-c6500fdfcdf9.png",
+  "first_name": "LUCAS",
+  "last_name": "DE LIMA MAXIMO",
+  "first_name_en": "LUCAS",
+  "last_name_en": "DE LIMA MAXIMO",
   "goal_for": 8
  },
  {
