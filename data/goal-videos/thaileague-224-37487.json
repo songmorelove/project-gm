@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37487,
+  "date": "2026-12-13",
+  "home": "True Bangkok United",
+  "away": "Chonburi FC",
+  "score": "0-2",
+  "video": {
+    "title": "ไฮไลต์ ทรู แบงค็อก ยูไนเต็ด พบ ชลบุรี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 13-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=R_1R2GLBJzg",
+    "youtubeId": "R_1R2GLBJzg",
+    "viewedAt": "2026-12-14T21:57+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g17",
+      "minute": "17",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary itself is unsure whether the last pass counts as an assist, so it is left open.",
+      "assistNoteTh": "ผู้บรรยายเองไม่แน่ใจว่าบอลสุดท้ายนับเป็นแอสซิสต์หรือไม่ จึงยังไม่ระบุ",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Quick passing move, ball across, control and left-foot finish",
+      "patternTh": "ต่อบอลเร็ว ไขว้เข้ามา จับแล้วยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 45,
+        "goal": 56,
+        "replay": 65
+      },
+      "how": "Chonburi move it quickly: #8 Yotsakon to #41 Ryoma Ito, out right to #18 Stenio Junior, who plays it on; the ball is sent across and #9 Dennis Murillo controls and fires in with his left foot. The commentary first credits #8 Yotsakon with the ball across, then over the replay praises a pass from #15 Saharat, so the assist is left open.",
+      "howTh": "ชลบุรีต่อบอลเร็ว #8 ยศกรให้ #41 ริวมะ อิโตะ ไหลไปทางขวาถึง #18 สเตนิโอ จูเนียร์ ที่แทงต่อ บอลถูกไขว้เข้ามาแล้ว #9 เดนนิส มูริลโล่ จับแล้วซัดซ้ายเข้าไป ผู้บรรยายตอนแรกบอกว่า #8 ยศกรเป็นคนไขว้ แต่ตอนรีเพลย์ชมบอลจาก #15 สหรัฐ จึงยังไม่ระบุผู้จ่าย"
+    },
+    {
+      "id": "g90+2",
+      "minute": "90+2",
+      "team": "away",
+      "scorer": 11,
+      "score": "0-2",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Counter-attack, one-on-one, shift and low finish",
+      "patternTh": "สวนกลับ หลุดเดี่ยว ขยับนิดเดียวแล้วยิงเรียด",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 256,
+        "goal": 260,
+        "replay": 272
+      },
+      "how": "With True Bangkok all pushed up, Chonburi break from #1 Mendoza via #36 Jaturapat; substitute #11 Korawich runs clear, shifts the ball past #23 Kije Lee and slots a low shot into the corner. The commentary does not name the final pass.",
+      "howTh": "ทรูแบงค็อกดันขึ้นมาหมด ชลบุรีสวนจาก #1 เมนโดซ่า ผ่าน #36 จตุรพัช #11 กรวิชญ์ ตัวสำรองหลุดคนเดียว โยกหลบ #23 อีคีเจ นิดเดียวแล้วยิงเรียดเข้ามุม ผู้บรรยายไม่ได้บอกชื่อผู้จ่ายบอลสุดท้าย"
+    }
+  ]
+}

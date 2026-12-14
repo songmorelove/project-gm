@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37780,
+  "date": "2026-12-13",
+  "home": "PATTAYA UNITED",
+  "away": "UTTARADIT FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ พัทยา ยูไนเต็ด พบ อุตรดิตถ์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 13-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=NL7rAy4l5Rg",
+    "youtubeId": "NL7rAy4l5Rg",
+    "viewedAt": "2026-12-14T22:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g8",
+      "minute": "8",
+      "team": "home",
+      "scorer": 36,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball was flicked on or deflected before the goal; the last touch can't be identified.",
+      "assistNoteTh": "บอลถูกโหม่งต่อหรือเปลี่ยนทางก่อนเข้าประตู ระบุคนสัมผัสสุดท้ายไม่ได้",
+      "assistStatus": "unknown",
+      "situation": null,
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "six-yard",
+      "pattern": "Short set-piece routine, ball into the goalmouth, scramble of bodies",
+      "patternTh": "ลูกตั้งเตะเล่นสั้นเป็นลูกสูตร เปิดหน้าประตู เบียดกันหน้าประตู",
+      "bodyPart": null,
+      "clip": {
+        "from": 36,
+        "goal": 44,
+        "replay": 56
+      },
+      "how": "Pattaya play a set piece short as a routine and then deliver it in front of goal; #36 Taned challenges with #91 Luan Santos and the ball goes in. The official report credits Taned; over the replay the commentary wonders whether it went in off Luan Santos, so the last touch is not filled in further.",
+      "howTh": "พัทยาเล่นลูกตั้งเตะสั้นเป็นลูกสูตรแล้วเปิดไปหน้าประตู #36 ธเนศเบียดอยู่กับ #91 ลวน ซานโตส แล้วบอลเข้าไป รายงานทางการให้เป็นประตูของธเนศ แต่ผู้บรรยายตอนรีเพลย์สงสัยว่าอาจโดนลวน ซานโตส เข้าประตูตัวเอง จึงไม่ระบุคนสัมผัสสุดท้ายมากกว่านี้"
+    },
+    {
+      "id": "g50",
+      "minute": "50",
+      "team": "away",
+      "scorer": 46,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Fast counter-attack, ball to the right, finish",
+      "patternTh": "สวนกลับเร็ว บอลไปทางขวา ซัดเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 135,
+        "goal": 146,
+        "replay": 161
+      },
+      "how": "Uttaradit break with several players; #17 Kritsada hooks the ball on, it is moved to the right and #46 Winai, onside, finishes like the natural centre-forward he is for 1-1. The commentary does not clearly name the final pass.",
+      "howTh": "อุตรดิตถ์สวนกลับมาหลายคน #17 กฤษดาเกี่ยวบอลต่อ บอลไปทางขวาแล้ว #46 วินัย ที่ไม่ล้ำหน้าซัดเข้าไปตีเสมอ 1-1 ตามสไตล์ศูนย์หน้าตัวจริง ผู้บรรยายไม่ได้บอกชื่อผู้จ่ายบอลสุดท้ายชัดเจน"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "home",
+      "scorer": 70,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "It is unclear whether the last ball was a shot or a pass, so the assist is left open.",
+      "assistNoteTh": "ไม่ชัดว่าบอลสุดท้ายเป็นการยิงหรือการจ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": null,
+      "shotZone": "six-yard",
+      "pattern": "Left-foot cross bounces, keeper misjudges, ball worked back, empty-net finish",
+      "patternTh": "เปิดซ้ายบอลตกพื้น ผู้รักษาประตูกะจังหวะผิด บอลกลับมา ยิงโล่งๆหน้าปากประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 227,
+        "goal": 240,
+        "replay": 251
+      },
+      "how": "Against ten men, #14 Krithawu holds the ball up and crosses with his left foot; the ball bounces, #99 Itthipon misjudges it, substitute #10 Meritan Shabani plays it back in and #70 Tiago finishes into an open goal. It is unclear whether Shabani's touch was a shot or a pass.",
+      "howTh": "อุตรดิตถ์เหลือ 10 คน #14 กรีฑาวุธดึงจังหวะแล้วเปิดด้วยซ้าย บอลตกพื้น #99 อิทธิพลกะจังหวะผิด #10 เมริตัน ชาบานี ตัวสำรองเล่นบอลกลับเข้ามา #70 ติอาโก้ ยิงโล่งๆหน้าปากประตู ไม่ชัดว่าจังหวะของชาบานีเป็นการยิงหรือการจ่าย"
+    }
+  ]
+}

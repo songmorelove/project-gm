@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37783,
+  "date": "2026-12-12",
+  "home": "Nakhonratchasima Mazda FC",
+  "away": "Kasetsart FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ นครราชสีมา มาสด้า เอฟซี พบ เกษตรศาสตร์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 12-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=oppXJoeIZcE",
+    "youtubeId": "oppXJoeIZcE",
+    "viewedAt": "2026-12-14T22:05+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g45",
+      "minute": "45",
+      "team": "home",
+      "scorer": 89,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Ball through the gap, run from behind, cut onto the right, placed finish",
+      "patternTh": "บอลทะลุช่อง วิ่งมาจากด้านหลัง ล็อกเข้าขวา แปเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 95,
+        "goal": 104,
+        "replay": 118
+      },
+      "how": "Kasetsart push too far and Korat counter with a ball through the gap; #89 Thammakai times his run from behind, carries it into the box, shifts it twice onto his right and curls it in. The commentary does not name the passer.",
+      "howTh": "เกษตรศาสตร์ฝืนขึ้นมาแล้วโดนสวน บอลทะลุช่องเข้ามา #89 ธรรมกายวิ่งมาจากด้านหลังโดยไม่ล้ำ ลากเข้ากรอบ ล็อกสองจังหวะเข้าขวาแล้วแปปั่นเข้าไป ผู้บรรยายไม่ได้บอกชื่อผู้จ่าย"
+    }
+  ]
+}

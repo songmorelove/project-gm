@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37785,
+  "date": "2026-12-12",
+  "home": "SONGKHLA FC",
+  "away": "CHANTHABURI FC",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ สงขลา เอฟซี พบ จันทบุรี เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 12-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=XYyq3mVj6xg",
+    "youtubeId": "XYyq3mVj6xg",
+    "viewedAt": "2026-12-14T22:02+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g4",
+      "minute": "4",
+      "team": "away",
+      "scorer": 9,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": null,
+      "pattern": "Poor clearance, first-time left-foot shot inside the post",
+      "patternTh": "กองหลังเคลียร์ไม่ดี ยิงซ้ายจังหวะแรกเสียบเสา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 49,
+        "goal": 55,
+        "replay": 66
+      },
+      "how": "Songkhla's defenders fail to deal with the ball; #4 Sitthichai shields it but loses sight of #9 Bruno Cunha, who whips a first-time left-foot shot that is not hard but runs in by the post.",
+      "howTh": "กองหลังสงขลาเคลียร์กันไม่ดี #4 สิทธิชัยไปบังบอลแต่ไม่เห็น #9 บรูโน่ คุนญ่า ที่ตวัดซ้ายจังหวะแรก ลูกไม่แรงแต่พุ่งเสียบเสาเข้าไป"
+    },
+    {
+      "id": "g63",
+      "minute": "63",
+      "team": "home",
+      "scorer": 31,
+      "score": "1-1",
+      "assist": 18,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": null,
+      "pattern": "Pass, cut inside onto the left, shot bounces and skids in",
+      "patternTh": "รับบอล เข้าซ้าย ยิง บอลตกพื้นแฉลบเข้า",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 249,
+        "goal": 254,
+        "replay": 263
+      },
+      "how": "#18 Tachanon plays it to #31 Sampan, who cuts onto his left and shoots; on the wet pitch the ball bounces and skids past #1 Anusit for the equaliser.",
+      "howTh": "#18 ธัชนนท์ส่งให้ #31 สัมพันธ์ ที่เข้าซ้ายแล้วลองยิง สนามเปียกฝน บอลตกพื้นแล้วแฉลบหนีมือ #1 อนุศิษฏ์ เข้าประตูตีเสมอ"
+    }
+  ]
+}

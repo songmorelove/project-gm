@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37779,
+  "date": "2026-12-13",
+  "home": "KANCHANABURI POWER FC",
+  "away": "Muangthong United",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ พลังกาญจน์ เอฟซี พบ เมืองทอง ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 13-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=Uc4axE4T9VA",
+    "youtubeId": "Uc4axE4T9VA",
+    "viewedAt": "2026-12-14T22:12+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "home",
+      "scorer": 14,
+      "score": "1-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Long ball, knock-on, killer pass, one-on-one finish",
+      "patternTh": "เปิดยาว โหม่งต่อ จ่ายคิลเลอร์พาส หลุดเดี่ยวแปผ่านผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 62,
+        "goal": 73,
+        "replay": 82
+      },
+      "how": "#31 Sumethee goes long, the ball is worked to #10 John Baggio, who plays a killer pass in behind #19 James Falconer; #14 Payanat, facing his old club, controls it well and slides it softly past #26 Khanaphod.",
+      "howTh": "#31 ศุเมธีเปิดยาวขึ้นมา บอลไปถึง #10 จอห์น บัจโจ้ ที่จ่ายคิลเลอร์พาสตัดหลัง #19 เจมส์ ฟอลคอเนอร์ #14 ปิยณัฐที่เจอทีมเก่าจับบอลแต่งได้ดีแล้วแปนิ่มๆผ่าน #26 คณพศ"
+    },
+    {
+      "id": "g47",
+      "minute": "47",
+      "team": "home",
+      "playerSide": "away",
+      "scorer": 28,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": null,
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Shot from the edge turned in by a defender",
+      "patternTh": "ยิงจากหน้ากรอบ กองหลังสกัดผิดเหลี่ยมเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 144,
+        "goal": 161,
+        "replay": 173
+      },
+      "how": "Early in the second half #70 Robson takes the ball from #10 John Baggio, works it into the box, cuts in and back onto his left and shoots; the shot was not dangerous, but #28 Kim Dongsu sticks out a foot to block it and diverts it into his own net for 2-0.",
+      "howTh": "ต้นครึ่งหลัง #70 ร็อบสัน รับบอลจาก #10 จอห์น บัจโจ้ จี้เข้าเขตโทษ โยกเข้าในแล้วกลับซ้ายยิง ลูกไม่อันตรายนัก แต่ #28 คิม ดงซู ยื่นเท้าไปสกัดผิดเหลี่ยม บอลเข้าประตูตัวเองเป็น 2-0"
+    },
+    {
+      "id": "g90+3",
+      "minute": "90+3",
+      "team": "away",
+      "scorer": 6,
+      "score": "2-1",
+      "assist": 24,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": null,
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, diving header under the bar",
+      "patternTh": "ครอส พุ่งโหม่งเสียบใต้คาน",
+      "bodyPart": "head",
+      "clip": {
+        "from": 245,
+        "goal": 247,
+        "replay": 254
+      },
+      "how": "#24 Danuphon crosses and #6 Songwut throws himself at it, heading it firmly under the bar to get Muangthong on the scoresheet in stoppage time.",
+      "howTh": "#24 ดนุพลเปิดเข้ามา #6 ทรงวุฒิโถมขึ้นไปโหม่งเต็มๆ เสียบใต้คาน ตีไข่แตกให้เมืองทองในช่วงทดเวลา"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37485,
+  "date": "2026-12-13",
+  "home": "Uthai Thani FC",
+  "away": "BG Pathum United",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ อุทัยธานี เอฟซี พบ บีจี ปทุม ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 13-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=9Ntf-JJNR4A",
+    "youtubeId": "9Ntf-JJNR4A",
+    "viewedAt": "2026-12-14T21:58+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g9",
+      "minute": "9",
+      "team": "away",
+      "scorer": 19,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "It is unclear whether the last ball was a shot or a pass, so the assist is left open.",
+      "assistNoteTh": "ไม่ชัดว่าบอลสุดท้ายเป็นการยิงหรือการจ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Cross blocked, loose ball knocked on, left-foot finish on the bounce",
+      "patternTh": "เปิดติดบล็อก บอลหลุดถูกเปิดต่อ ปล่อยตกหนึ่งจังหวะแล้วยิงซ้าย",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 77,
+        "goal": 84,
+        "replay": 90
+      },
+      "how": "#50 Edin Osmanovic gets forward and crosses; #17 Jakkit blocks it but miscontrols the clearance to #6 Sarach, whose ball bounces into the path of #19 Ashley Coffey, who lets it drop once and drills it in with his left foot past the keeper. It is unclear from the commentary whether Sarach's touch was a pass.",
+      "howTh": "#50 เอดิน ออสมาโนวิช เติมขึ้นมาเปิด ติด #17 จักรกฤษณ์ แต่เขี่ยไม่ดีไปเข้าทาง #6 สารัช บอลกระเด้งเข้าทาง #19 แอชลีย์ คอฟฟี่ ที่ปล่อยบอลตกหนึ่งจังหวะแล้วกดซ้ายเต็มข้อหนีมือผู้รักษาประตู ผู้บรรยายไม่ได้บอกชัดว่าจังหวะของสารัชเป็นการจ่ายหรือไม่"
+    }
+  ]
+}

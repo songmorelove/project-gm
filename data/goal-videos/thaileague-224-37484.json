@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37484,
+  "date": "2026-12-13",
+  "home": "RASISALAI UNITED",
+  "away": "SISAKET UNITED",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ ราษีไศล ยูไนเต็ด พบ ศรีสะเกษ ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 13-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=MOswW-LCrQE",
+    "youtubeId": "MOswW-LCrQE",
+    "viewedAt": "2026-12-14T22:00+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g90+4",
+      "minute": "90+4",
+      "team": "away",
+      "scorer": 35,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "corner",
+      "origin": "set-piece",
+      "flank": null,
+      "finalAction": "set-piece-delivery",
+      "shotZone": "box",
+      "pattern": "Corner, late header from an unmarked runner",
+      "patternTh": "เตะมุม โหม่งโล่งๆจากตัวที่วิ่งเข้ามาช้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 216,
+        "goal": 224,
+        "replay": 232
+      },
+      "how": "Deep in stoppage time Sisaket's corner comes in; #6 Somkaet does not follow him and substitute #44 Wichit cannot get across in time, so #35 Isaac Honny heads in the winner unchallenged. The commentary does not name the corner taker.",
+      "howTh": "ทดเวลานาทีสุดท้าย ลูกเตะมุมของศรีสะเกษเปิดเข้ามา #6 สมเกียรติ์ไม่ได้ตาม #44 วิชิตตัวสำรองก็ตามไม่ทัน #35 ไอแซค ฮอนนี่ โหม่งโล่งๆเป็นประตูชัย ผู้บรรยายไม่ได้บอกชื่อคนเตะมุม"
+    }
+  ]
+}
