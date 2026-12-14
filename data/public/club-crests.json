@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T17:29:34.557Z",
+ "generatedAt": "2026-12-14T06:47:41.729Z",
  "source": "Official team records (logo) from the Thai League competition API",
  "usage": "Shown next to club names in Project GM. Redistribution rights not verified; do not publish outside the demo without permission.",
  "clubs": [
@@ -277,10 +277,10 @@
    "name": "FC MAHASARAKHAM",
    "nameTh": "เอฟซี มหาสารคาม",
    "clubId": 947,
-   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260901-164217-4d6b1dbf-c4c6-421e-9686-256daeea9b54.jpg",
-   "src": "/assets/clubs/tl/club-947.jpg",
-   "retrievedAt": "2026-10-16T18:42:32.574Z",
-   "sha256": "813ca7b280943a8ace6f1155b0ac7d59b8ae8c46683fb76d1e0b114c67c467f8"
+   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261214-120112-31e7a943-9a4c-4c34-aae7-8a7ef413545e.png",
+   "src": "/assets/clubs/tl/club-947.png",
+   "retrievedAt": "2026-12-14T06:47:41.572Z",
+   "sha256": "f896d900a2eb7e3391a0a89ee24d6877240004017f51fd2b79263f5e09d27b15"
   },
   {
    "name": "FC YALA",
