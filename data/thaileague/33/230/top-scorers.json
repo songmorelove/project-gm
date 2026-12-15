@@ -9,21 +9,39 @@
   "goal_for": 5
  },
  {
+  "person_id": 62811,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260812-171625-61a56531-3cf5-444a-bab3-e58874895455.png",
+  "first_name": "เจะฮานาฟี",
+  "last_name": "มามะ",
+  "first_name_en": "MR.JEHHANAFEE",
+  "last_name_en": "MAMAH",
+  "goal_for": 4
+ },
+ {
+  "person_id": 93708,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260825-202630-c624023a-03b5-4c0c-841b-0481850f2450.png",
+  "first_name": "JEONGHYEOP",
+  "last_name": "LEE",
+  "first_name_en": "JEONGHYEOP",
+  "last_name_en": "LEE",
+  "goal_for": 4
+ },
+ {
+  "person_id": 85201,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-173748-e0b60a0c-53b2-4568-8a49-d3ed7e186eff.png",
+  "first_name": "ปรัชญา ",
+  "last_name": "นันทนพิบูล",
+  "first_name_en": "PRATCHAYA ",
+  "last_name_en": "NUNTANAPIBOON",
+  "goal_for": 3
+ },
+ {
   "person_id": 86968,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-211918-a6c6a3eb-c4dc-490a-8108-5d3febeea4ef.png",
   "first_name": "AMARILDO",
   "last_name": "DE ANDRADE PEDRO JUNIOR",
   "first_name_en": "AMARILDO",
   "last_name_en": "DE ANDRADE PEDRO JUNIOR",
-  "goal_for": 3
- },
- {
-  "person_id": 87032,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260910-100430-72921499-0f69-4d8a-b9d6-7c6a0af77f65.png",
-  "first_name": "MICHAEL ARINZE",
-  "last_name": "ANUNOBI",
-  "first_name_en": "MICHAEL ARINZE",
-  "last_name_en": "ANUNOBI",
   "goal_for": 3
  },
  {
@@ -36,21 +54,12 @@
   "goal_for": 3
  },
  {
-  "person_id": 16367,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260907-101455-12f64278-6aa5-48e0-912b-63e08fc72c82.png",
-  "first_name": "อธิภัทร",
-  "last_name": "เพชรรัตน์",
-  "first_name_en": "ATHIPHAT",
-  "last_name_en": "PETCHARAT",
-  "goal_for": 3
- },
- {
-  "person_id": 85201,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260902-173748-e0b60a0c-53b2-4568-8a49-d3ed7e186eff.png",
-  "first_name": "ปรัชญา ",
-  "last_name": "นันทนพิบูล",
-  "first_name_en": "PRATCHAYA ",
-  "last_name_en": "NUNTANAPIBOON",
+  "person_id": 11763,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-122656-44122883-c826-4ff0-8860-95166af7e31e.png",
+  "first_name": "สิทธิโชค",
+  "last_name": "กันหนู",
+  "first_name_en": "SITTICHOK",
+  "last_name_en": "KANNOO",
   "goal_for": 3
  },
  {
@@ -63,30 +72,21 @@
   "goal_for": 3
  },
  {
-  "person_id": 11763,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-122656-44122883-c826-4ff0-8860-95166af7e31e.png",
-  "first_name": "สิทธิโชค",
-  "last_name": "กันหนู",
-  "first_name_en": "SITTICHOK",
-  "last_name_en": "KANNOO",
+  "person_id": 21074,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-110330-aad986c0-28e7-4a3e-ba8d-46e6c3c24a21.png",
+  "first_name": "DEYVISON",
+  "last_name": "FERNANDES DE OLIVEIRA SILVERIO",
+  "first_name_en": "DEYVISON",
+  "last_name_en": "FERNANDES DE OLIVEIRA SILVERIO",
   "goal_for": 3
  },
  {
-  "person_id": 94676,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-164413-9ac5233d-2fa0-4840-9bf8-6d8329575088.png",
-  "first_name": "FELIPE",
-  "last_name": "SILVA CORREA DOS SANTOS",
-  "first_name_en": "FELIPE",
-  "last_name_en": "SILVA CORREA DOS SANTOS",
-  "goal_for": 2
- },
- {
-  "person_id": 94817,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-101028-b56feb15-1d7a-48fb-8449-ae585aa3a661.png",
-  "first_name": "MARC",
-  "last_name": "CARDONA ROVIRA",
-  "first_name_en": "MARC",
-  "last_name_en": "CARDONA ROVIRA",
-  "goal_for": 2
+  "person_id": 87032,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260910-100430-72921499-0f69-4d8a-b9d6-7c6a0af77f65.png",
+  "first_name": "MICHAEL ARINZE",
+  "last_name": "ANUNOBI",
+  "first_name_en": "MICHAEL ARINZE",
+  "last_name_en": "ANUNOBI",
+  "goal_for": 3
  }
 ]
