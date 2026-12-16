@@ -1,0 +1,84 @@
+/**
+ * Where "หาทีม" profiles are kept (application/seeking.ts): the same Upstash Redis as members, apart from the football
+ * data and from the member records, one space per host environment (dev never mixes with live):
+ *
+ *   gm:seek:<space>:profiles      HASH  profile id → profile JSON
+ *   gm:seek:<space>:owners        HASH  member id → profile id (one profile per Google account)
+ *   gm:seek:<space>:banned        HASH  member id → when (the owner's ban: may not leave a profile)
+ *   gm:seek:<space>:reports       LIST  report JSON, newest first, at most 2,000
+ *   gm:seek:<space>:looks         LIST  "who saw whose contact details" JSON, newest first, at most 5,000 (for reports)
+ *   gm:seek:<space>:limit:<k>     STRING counters with an expiry (saves a minute, contact views a day, reports a day)
+ *
+ * Only the site writes here (an agent never does: AGENTS.md rule 3).
+ */
+import { memberSpace } from "./membership";
+import { parseProfile, type SeekProfile, type SeekReport } from "./seeking";
+import { storePipeline, usageReady, usageStore } from "./usage-store.server";
+
+type Env = Record<string, string | undefined>;
+const key = (name: string, env: Env = process.env) => `gm:seek:${memberSpace(env)}:${name}`;
+const MAX_REPORTS = 2000, MAX_LOOKS = 5000;
+
+export const seekStoreKind = (env: Env = process.env): "store" | "memory" | null => usageStore(env) ? "store" : usageReady(env) ? "memory" : null;
+
+export async function listProfiles(): Promise<SeekProfile[]> {
+  const [flat] = await storePipeline([["HGETALL", key("profiles")]]);
+  const list = (flat as string[] | null) ?? [], out: SeekProfile[] = [];
+  for (let i = 1; i < list.length; i += 2) { const p = parseProfile(list[i]); if (p) out.push(p); }
+  return out.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+export async function getProfile(id: string): Promise<SeekProfile | null> {
+  const [json] = await storePipeline([["HGET", key("profiles"), id]]);
+  return json ? parseProfile(json) : null;
+}
+export async function profileOf(member: string): Promise<SeekProfile | null> {
+  const [id] = await storePipeline([["HGET", key("owners"), member]]);
+  return typeof id === "string" ? getProfile(id) : null;
+}
+export async function saveProfile(p: SeekProfile) {
+  await storePipeline([["HSET", key("profiles"), p.id, JSON.stringify(p)], ["HSET", key("owners"), p.owner, p.id]]);
+}
+/** The profile and its owner link, gone (the person's own delete, their account deleted, or the owner's delete). */
+export async function deleteProfile(p: Pick<SeekProfile, "id" | "owner">) {
+  await storePipeline([["HDEL", key("profiles"), p.id], ["HDEL", key("owners"), p.owner]]);
+}
+export async function deleteProfileOf(member: string) {
+  const p = await profileOf(member);
+  if (p) await deleteProfile(p);
+}
+export async function isBanned(member: string): Promise<boolean> {
+  const [v] = await storePipeline([["HGET", key("banned"), member]]);
+  return v !== null && v !== undefined;
+}
+export async function setBanned(member: string, banned: boolean, now = Date.now()) {
+  await storePipeline([banned ? ["HSET", key("banned"), member, String(now)] : ["HDEL", key("banned"), member]]);
+}
+export async function addReport(r: SeekReport) {
+  await storePipeline([["LPUSH", key("reports"), JSON.stringify(r)], ["LTRIM", key("reports"), 0, MAX_REPORTS - 1]]);
+}
+export async function listReports(): Promise<SeekReport[]> {
+  const [list] = await storePipeline([["LRANGE", key("reports"), 0, -1]]);
+  const out: SeekReport[] = [];
+  for (const s of (list as string[] | null) ?? []) { try { out.push(JSON.parse(s) as SeekReport); } catch { /* skip */ } }
+  return out;
+}
+/** Drop every report about one profile (the owner looked and kept it). */
+export async function clearReports(id: string) {
+  const keep = (await listReports()).filter(r => r.id !== id);
+  await storePipeline([["DEL", key("reports")], ...(keep.length ? [["LPUSH", key("reports"), ...keep.reverse().map(r => JSON.stringify(r))]] : [])]);
+}
+export async function logLook(look: { id: string; by: string; at: number }) {
+  await storePipeline([["LPUSH", key("looks"), JSON.stringify(look)], ["LTRIM", key("looks"), 0, MAX_LOOKS - 1]]);
+}
+export async function countLooks(): Promise<Map<string, number>> {
+  const [list] = await storePipeline([["LRANGE", key("looks"), 0, -1]]);
+  const n = new Map<string, number>();
+  for (const s of (list as string[] | null) ?? []) { try { const l = JSON.parse(s) as { id: string }; n.set(l.id, (n.get(l.id) ?? 0) + 1); } catch { /* skip */ } }
+  return n;
+}
+/** Count one more of `kind` for `who` inside a window; returns the count after this one. */
+export async function bump(kind: string, who: string, seconds: number): Promise<number> {
+  const k = key(`limit:${kind}:${who}`);
+  const [n] = await storePipeline([["INCR", k], ["EXPIRE", k, seconds]]);
+  return Number(n) || 0;
+}

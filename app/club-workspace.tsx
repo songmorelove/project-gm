@@ -27,7 +27,7 @@ import {crestSrc} from '@/application/club-crests';
 import {productModules,activeProductModule,navigationGroups,navigationGroupForModule,usesMatchdayHubNavigation} from './product-navigation';
 import {startTrail,setNavigator,useCanGoBack,goBack} from './nav-trail';
 import {PlayerHoverCard} from './player-hover-card';
-import {ArrowLeft,BadgeCheck,Flag as FlagIcon,Globe2,Goal,School,Star} from 'lucide-react';
+import {ArrowLeft,BadgeCheck,Flag as FlagIcon,Globe2,Goal,Handshake,School,Star} from 'lucide-react';
 import {MemberGate,MemberChip} from './membership';
 import {AccountChip} from './member-account';
 import {SiteFooter} from './legal-page';
@@ -122,12 +122,12 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  const backButton=<button type="button" className="gm-back" hidden={!canGoBack} onClick={()=>goBack('/home')} title={t('Back to the previous page')} aria-label={t('Back to the previous page')}><ArrowLeft size={17} aria-hidden/><span>{t('Back')}</span></button>;
  const navTrigger=useRef<HTMLButtonElement>(null),railTrigger=useRef<HTMLButtonElement>(null);
  const current=activeProductModule(location);
- const publicPage=['home','scores','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member','champ7','asia','thailand','dream'].includes(current);
+ const publicPage=['home','scores','squad','tactics','board','opposition','schedule','fixtures','competitions','players','coaches','transfers','data','plan','about','member','champ7','asia','thailand','dream','seeking'].includes(current);
  const champ7=current==='champ7';
  // Thai clubs in Asia is not about one club either (22 Nov 2026); its data is the AFC's and AFF's, not the Thai League's.
  const asia=current==='asia';
  // Fan pages are not about one Thai League club: the bar names the page instead of the club picker.
- const fanPage=champ7?{icon:School,title:'Schools 7-a-side',line:'Channel 7HD schools competition'}:asia?{icon:Globe2,title:'Thai clubs in Asia',line:'ACL Elite · ACL Two · Shopee Cup'}:current==='thailand'?{icon:FlagIcon,title:'Thailand national team',line:'Senior team · U-23 · data from FIFA and the AFC'}:current==='dream'?{icon:Star,title:'Dream team',line:'Thai League 1–3 players · for fans'}:null;
+ const fanPage=champ7?{icon:School,title:'Schools 7-a-side',line:'Channel 7HD schools competition'}:asia?{icon:Globe2,title:'Thai clubs in Asia',line:'ACL Elite · ACL Two · Shopee Cup'}:current==='thailand'?{icon:FlagIcon,title:'Thailand national team',line:'Senior team · U-23 · data from FIFA and the AFC'}:current==='dream'?{icon:Star,title:'Dream team',line:'Thai League 1–3 players · for fans'}:current==='seeking'?{icon:Handshake,title:'Players seeking a team',line:'Footballers looking for a club · free'}:null;
  const displayedClub=publicPage&&viewing?viewing.ready?viewing.selection.club?.name??t('Choose a club'):t('Loading club…'):workspace.clubName;
  const displayedSeason=publicPage&&viewing?viewing.ready?viewing.selection.season:'':workspace.seasonLabel;
  // The browser tab and shared links name the section and the club in the viewer's language (QC 14 Nov 2026: several
@@ -143,7 +143,7 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[current,displayedClub,locale]);
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;
- const icons={data:DatabaseZap,plan:Milestone,home:Home,scores:Goal,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School,asia:Globe2,thailand:FlagIcon,dream:Star};
+ const icons={data:DatabaseZap,plan:Milestone,home:Home,scores:Goal,squad:UsersRound,planner:ClipboardList,tactics:Shirt,board:Presentation,opposition:FileSearch,staff:BriefcaseBusiness,training:Dumbbell,medical:HeartPulse,schedule:CalendarDays,fixtures:ListOrdered,competitions:Trophy,players:UserSearch,coaches:ClipboardList,transfers:ArrowLeftRight,scouting:Search,recruitment:Target,finances:Wallet,development:GraduationCap,about:Info,member:BadgeCheck,champ7:School,asia:Globe2,thailand:FlagIcon,dream:Star,seeking:Handshake};
  const group=navigationGroupForModule(current);
  const navigation=<nav aria-label="Primary navigation">{navigationGroups.map(g=>{const m=productModules.find(m=>m.id===g.primary)!;const Icon=icons[m.id];const active=g.members.includes(current);return <a key={g.primary} href={viewing?.href(m.href)??m.href} title={t(g.label)} aria-label={t(g.label)} onClick={e=>{setOpen(false);switchTacticsView(e);}} aria-current={active?'page':undefined} className={'nav-item'+(active?' active':'')}><Icon size={17}/><span>{t(g.label)}</span>{g.members.every(id=>'dev' in productModules.find(m=>m.id===id)!)&&<small className="dev-badge">DEV</small>}</a>;})}</nav>;
  const crest=displayedBadge?<Image className="gm-team-crest" src={displayedBadge} alt={displayedClub+' crest'} width={40} height={44} unoptimized/>:<span className="gm-team-crest-fallback">{displayedClub.slice(0,2)}</span>;

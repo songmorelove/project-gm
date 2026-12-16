@@ -1048,3 +1048,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   drops more than 30 batches a minute from one connection before the store (application/request-limit.server.ts),
   and every page sends X-Frame-Options SAMEORIGIN (not the goal-replay detector, which YouTube frames), nosniff and a
   referrer policy (next.config.mjs). Incident steps: claude/security-runbook-2026-11-28.md in the project.
+- 16 Dec 2026, "หาทีม / นักเตะหาทีม" (player profiles for clubs, owner idea from Facebook "player recruitment"
+  posts): a signed-in player presses หาทีม (/find-team), finds himself among official Thai League 1–3 players (birth
+  date must match) or makes his own profile, and fills position, body, contract, leagues, regions, clips and many
+  contact channels (each with a show switch). Everyone goes live at once, no approval; profiles last 60 days and can be
+  renewed, hidden, marked found or deleted. /players-seeking lists them for everyone with filters; contact details only
+  after Google sign-in (40 looks a day, each look logged). Under 18: guardian contact with consent only, no own phone,
+  social, photo or fee. Scam warning + report button on every profile; back office /admin/seeking flags reported,
+  duplicate, birth-date mismatch, minor and expired profiles and can hide, delete or ban. Deleting an account deletes
+  the profile. Privacy policy updated (LEGAL_UPDATED 2026-12-16). Store keys gm:seek:<space>:*. Tests: seeking,
+  presentation-navigation. Spec: claude/player-profiles-spec-2026-12-16.md in the project.

@@ -13,7 +13,7 @@ test('privacy and terms give LINE and the brand email in both languages',()=>{
  assert.match(legal,/Contact: LINE ID \$\{LINE_ID\}, email \$\{CONTACT_EMAIL\}/);
  assert.match(legal,/'8\. ติดต่อ',p:\[`LINE ID \$\{LINE_ID\} หรืออีเมล \$\{CONTACT_EMAIL\}/);
  assert.match(legal,/'8\. Contact',p:\[`LINE ID \$\{LINE_ID\} or email \$\{CONTACT_EMAIL\}/);
- assert.match(legal,/LEGAL_UPDATED='2026-11-28'/);
+ assert.match(legal,/LEGAL_UPDATED='2026-12-16'/);
  assert.doesNotMatch(legal,/23 พ\.ย\. 2569|23 Nov 2026/,'the shown date moves with the change');
 });
 

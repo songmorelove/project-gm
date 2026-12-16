@@ -19,6 +19,8 @@ export const productModules = [
  // ทีมชาติไทย (owner, 28 Nov 2026: "ขอหน้าทีมชาติไทยทีครับ เป็นปุ่มเพิ่มมาอีกปุ่ม"): the senior team and the U-23s.
  {id:'thailand',label:'Thailand national team',href:'/thailand'},
  {id:'players',label:'Player search',href:'/#players'},
+ // หาทีม / นักเตะหาทีม (16 Dec 2026, owner): footballers leave a profile, clubs browse them (/find-team is the form).
+ {id:'seeking',label:'Players seeking a team',href:'/players-seeking'},
  {id:'coaches',label:'Coaches',href:'/coaches'},
  {id:'transfers',label:'Transfers',href:'/transfers'},
  {id:'scouting',label:'Scouting',href:'/scouting'},
@@ -52,6 +54,7 @@ export const navigationGroups:readonly NavigationGroup[]=[
  {label:'Asia',short:'Asia',primary:'asia',members:['asia']},
  {label:'Thailand national team',short:'Thailand',primary:'thailand',members:['thailand']},
  {label:'Player search',short:'Players',primary:'players',members:['players']},
+ {label:'Players seeking a team',short:'Seeking',primary:'seeking',members:['seeking']},
  // Owner, 3 Nov 2026: "โค้ชผมขอ tab ขึ้นมาเลย" — head coaches get their own tab.
  {label:'Coaches',short:'Coaches',primary:'coaches',members:['coaches']},
  {label:'Transfers',short:'Transfers',primary:'transfers',members:['transfers']},
@@ -88,6 +91,7 @@ export function activeProductModule(location:string):ProductModuleId {
  if(u.pathname.startsWith('/matches/')||u.pathname.startsWith('/schedule')||u.hash==='#calendar')return 'schedule';
  if(u.hash==='#competitions')return 'competitions';
  if(u.hash==='#players')return 'players';
+ if(u.pathname==='/find-team')return 'seeking';
  if(u.hash==='#tactics')return 'tactics';
  if(u.pathname==='/tactics')return u.searchParams.get('view')==='board'?'board':'tactics';
  return productModules.find(m=>m.href===u.pathname)?.id??'squad';

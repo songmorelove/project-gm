@@ -1,0 +1,57 @@
+import { randomToken } from "@/application/membership";
+import { sameOrigin, statusFor } from "@/application/member-status.server";
+import { parseInput, SEEK_DAYS, SEEK_MAX_BYTES, type SeekProfile } from "@/application/seeking";
+import { bump, deleteProfile, isBanned, profileOf, saveProfile, seekStoreKind } from "@/application/seeking-store.server";
+import { bangkokDay, seekJson } from "@/application/seeking-http.server";
+
+export const dynamic = "force-dynamic";
+const DAY = 86_400_000;
+
+// My "หาทีม" profile (16 Dec 2026): read it, leave or change it, and the buttons on it (found a club, hide, show,
+// renew 60 days, delete). Only for the person signed in on this browser.
+export async function GET(request: Request) {
+  if (!seekStoreKind()) return seekJson({ ok: false, error: "store" }, 503);
+  const { status, member } = await statusFor(request);
+  if (!status.enabled) return seekJson({ ok: false, error: "off" }, 409);
+  if (!member) return seekJson({ ok: false, error: "signin" }, 401);
+  try { return seekJson({ ok: true, profile: await profileOf(member.id) }); } catch { return seekJson({ ok: false, error: "store" }, 503); }
+}
+
+/** { profile: {...} } saves; { action: "found" | "hide" | "show" | "renew" | "delete" } acts on it. */
+export async function POST(request: Request) {
+  if (!sameOrigin(request)) return seekJson({ ok: false, error: "origin" }, 403);
+  if (!seekStoreKind()) return seekJson({ ok: false, error: "store" }, 503);
+  const raw = await request.text().catch(() => "");
+  if (raw.length > SEEK_MAX_BYTES) return seekJson({ ok: false, error: "size" }, 413);
+  let body: Record<string, unknown> | null = null;
+  try { body = JSON.parse(raw); } catch { /* not JSON */ }
+  if (!body || typeof body !== "object") return seekJson({ ok: false, error: "invalid" }, 400);
+  const now = Date.now();
+  const { status, member } = await statusFor(request, process.env, now);
+  if (!status.enabled) return seekJson({ ok: false, error: "off" }, 409);
+  if (!member) return seekJson({ ok: false, error: "signin" }, 401);
+  try {
+    if (await bump("save", member.id, 60) > 20) return seekJson({ ok: false, error: "busy" }, 429);
+    const mine = await profileOf(member.id);
+    if (typeof body.action === "string") {
+      if (!mine) return seekJson({ ok: false, error: "none" }, 404);
+      if (mine.status === "removed") return seekJson({ ok: false, error: "removed" }, 403);
+      if (body.action === "delete") { await deleteProfile(mine); return seekJson({ ok: true, profile: null }); }
+      const next: SeekProfile = { ...mine, updatedAt: now };
+      if (body.action === "found") next.status = "found";
+      else if (body.action === "hide") next.status = "hidden";
+      else if (body.action === "show" || body.action === "renew") { next.status = "active"; next.expiresAt = now + SEEK_DAYS * DAY; }
+      else return seekJson({ ok: false, error: "action" }, 400);
+      await saveProfile(next);
+      return seekJson({ ok: true, profile: next });
+    }
+    if (await isBanned(member.id)) return seekJson({ ok: false, error: "banned" }, 403);
+    if (mine?.status === "removed") return seekJson({ ok: false, error: "removed" }, 403);
+    const parsed = parseInput(body.profile, bangkokDay(now));
+    if (!parsed.ok) return seekJson({ ok: false, error: parsed.error }, 400);
+    const profile: SeekProfile = { ...parsed.input, id: mine?.id ?? randomToken(9), owner: member.id, status: "active",
+      createdAt: mine?.createdAt ?? now, updatedAt: now, expiresAt: now + SEEK_DAYS * DAY };
+    await saveProfile(profile);
+    return seekJson({ ok: true, profile });
+  } catch { return seekJson({ ok: false, error: "store" }, 503); }
+}
