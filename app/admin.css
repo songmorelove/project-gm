@@ -268,3 +268,10 @@ html:has(.adm),html:has(.adm) body{height:100%;overflow:hidden;margin:0;backgrou
 .adm-fb-list footer button.adm-fb-del{margin-left:auto;color:#7f1d1d}
 .adm-fb-sure{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;color:#7f1d1d}
 .adm-fb-list footer button.adm-fb-danger{background:#B91C1C;border-color:#B91C1C;color:#fff}
+/* Back office › Players seeking a team (16 Dec 2026) */
+.adm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.adm-chips button{border:1px solid var(--adm-line);background:var(--adm-panel);border-radius:999px;padding:5px 10px;font:inherit;font-size:12.5px;cursor:pointer}
+.adm-chips button[aria-pressed=true]{background:var(--adm-ink);color:#fff;border-color:var(--adm-ink)}
+.adm-actions{display:flex;flex-wrap:wrap;gap:4px}
+.adm-actions button{border:1px solid var(--adm-line);background:var(--adm-panel);border-radius:7px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}
+.adm-seek .adm-table th small{display:block;margin:2px 0 0}

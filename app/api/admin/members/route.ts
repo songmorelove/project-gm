@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { addPass, endPass, isMemberId, planOf, randomToken, resetTrial } from "@/application/membership";
 import { deleteMember, getMember, memberStoreKind, saveMember, savePayment } from "@/application/membership-store.server";
 import { membersReport } from "@/application/member-report.server";
+import { deleteProfileOf } from "@/application/seeking-store.server";
 
 export const dynamic = "force-dynamic";
 
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
     } else if (body.action === "end") await saveMember(endPass(member));
     else if (body.action === "reset-trial") await saveMember(resetTrial(member));
     // The account and what it keeps, gone (someone asked by email, or an account that misuses the site; 23 Nov 2026).
-    else if (body.action === "delete") await deleteMember(member.id);
+    else if (body.action === "delete") { await deleteMember(member.id); await deleteProfileOf(member.id); }
     else return json({ ok: false }, 400);
     return json({ ok: true, report: await membersReport(now) });
   } catch { return json({ ok: false, error: "store" }, 503); }

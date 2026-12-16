@@ -11,8 +11,11 @@ test('presentation menu has Home and the four coach pages (Data status and the 9
  // Coaches tab added by the owner on 3 Nov 2026; บอล 7 สี last in the row on 16 Nov 2026 ("เอามาอยู่ bar เหมือนอันอื่น");
  // Scores (the day's matches, FotMob-style) after Home on 8 Dec 2026.
  // Asia after League & Stats on 22 Nov 2026 ("เพิ่ม รายการ asia ที่ทีมไทยไปแข่ง"); ทีมชาติไทย after Asia on 28 Nov 2026.
- assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Scores','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Asia','Thailand national team','Player search','Coaches','Transfers','Schools 7-a-side','Dream team']);
- assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/matches','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/asia','/thailand','/#players','/coaches','/transfers','/champ7','/dream-team']);
+ assert.deepEqual(navigationGroups.map(g=>g.label),['Home','Scores','Squad','Line Up','Tactical Board','Opposition Report','Match calendar','Match results','League & Stats','Asia','Thailand national team','Player search','Players seeking a team','Coaches','Transfers','Schools 7-a-side','Dream team']);
+ assert.deepEqual(navigationGroups.map(g=>productModules.find(m=>m.id===g.primary)?.href),['/home','/matches','/#squad','/tactics','/tactics?view=board','/#opposition','/#calendar','/#fixtures','/#competitions','/asia','/thailand','/#players','/players-seeking','/coaches','/transfers','/champ7','/dream-team']);
+ // หาทีม (16 Dec 2026): the form and the list are one menu entry.
+ assert.equal(activeProductModule('/find-team'),'seeking');
+ assert.equal(activeProductModule('/players-seeking?p=abc123'),'seeking');
  assert.equal(activeProductModule('/champ7?tab=schools&school=x'),'champ7');
  assert.equal(activeProductModule('/dream-team?f=4-3-3&p=1~2'),'dream');
  assert.equal(activeProductModule('/asia?tab=acl-two&show=all'),'asia');
