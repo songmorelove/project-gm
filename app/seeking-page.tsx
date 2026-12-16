@@ -11,13 +11,13 @@ import {AlertTriangle,BadgeCheck,Check,ChevronLeft,Copy,Film,Flag,LogIn,Search,S
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
 import {searchRows,type SearchRow} from '@/application/player-search';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
-import {ADULT_AGE,CONTACT_KINDS,CONTRACTS,FEET,LEAGUES,POSITIONS,REGIONS,ageOn,emptyInput,type ContactKind,type LeagueWish,type PositionGroup,type Region,type SeekInput,type SeekProfile,type SeekPublic} from '@/application/seeking';
+import {ADULT_AGE,MAX_AGE,MIN_AGE,shortName,CONTACT_KINDS,CONTRACTS,FEET,LEAGUES,POSITIONS,REGIONS,ageOn,emptyInput,type ContactKind,type LeagueWish,type PositionGroup,type Region,type SeekInput,type SeekProfile,type SeekPublic} from '@/application/seeking';
 import {loadMemberStatus,useMemberStatus,membershipOnPage} from './membership';
 import {PlayerLink} from './app-links';
 import {useI18n} from './i18n';
 
 const POS_LABEL:Record<PositionGroup,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
-const LEAGUE_LABEL:Record<LeagueWish,string>={T1:'Thai League 1',T2:'Thai League 2',T3:'Thai League 3',abroad:'Abroad',futsal:'Futsal',amateur:'Amateur'};
+const LEAGUE_LABEL:Record<LeagueWish,string>={T1:'Thai League 1',T2:'Thai League 2',T3:'Thai League 3',abroad:'Abroad',futsal:'Futsal',amateur:'Amateur',youth:'Youth / academy',veterans:'Veterans (35+)'};
 const REGION_LABEL:Record<Region,string>={BKK:'Bangkok and nearby',CENTRAL:'Central',EAST:'East',NORTH:'North',NORTHEAST:'Northeast',SOUTH:'South',WEST:'West'};
 const CONTRACT_LABEL:Record<SeekInput['contract'],string>={free:'Out of contract',until:'Under contract',wants:'Wants a move'};
 const FOOT_LABEL:Record<NonNullable<SeekInput['foot']>,string>={right:'Right',left:'Left',both:'Both'};
@@ -66,22 +66,29 @@ function DateParts({id,value,onChange,today,invalid=false}:{id:string;value:stri
  const [y0,m0,d0]=value?value.split('-'):['','',''];
  const [parts,setParts]=useState({y:y0,m:m0,d:d0});
  useEffect(()=>{if(value){const [y,m,d]=value.split('-');setParts({y,m,d})}},[value]);
- const top=Number(today.slice(0,4));const years:number[]=[];for(let y=top-8;y>=top-60;y--)years.push(y);
+ const top=Number(today.slice(0,4));const years:number[]=[];for(let y=top-MIN_AGE;y>=top-MAX_AGE-1;y--)years.push(y);
  const put=(k:'y'|'m'|'d',v:string)=>{const n={...parts,[k]:v};setParts(n);
   if(n.y&&n.m&&n.d){const last=new Date(Date.UTC(Number(n.y),Number(n.m),0)).getUTCDate();const d=String(Math.min(Number(n.d),last)).padStart(2,'0');onChange(`${n.y}-${n.m}-${d}`)}else onChange('')};
  const months=locale==='th'?MONTHS_TH:MONTHS_EN;
  return <div className={'sk-dateparts'+(invalid?' is-bad':'')} role="group" aria-label={t('Date of birth')}>
   <select id={id} aria-label={t('Day')} value={parts.d} onChange={e=>put('d',e.target.value)}><option value="">{t('Day')}</option>{Array.from({length:31},(_,i)=>String(i+1).padStart(2,'0')).map(d=><option key={d} value={d}>{Number(d)}</option>)}</select>
   <select aria-label={t('Month')} value={parts.m} onChange={e=>put('m',e.target.value)}><option value="">{t('Month')}</option>{months.map((m,i)=><option key={m} value={String(i+1).padStart(2,'0')}>{m}</option>)}</select>
-  <select aria-label={t('Year')} value={parts.y} onChange={e=>put('y',e.target.value)}><option value="">{t('Year')}</option>{years.map(y=><option key={y} value={String(y)}>{locale==='th'?`${y+543} (${y})`:y}</option>)}</select>
+  <select aria-label={t('Year')} value={parts.y} onChange={e=>put('y',e.target.value)}><option value="">{t('Year')}</option>{years.map(y=><option key={y} value={String(y)}>{locale==='th'?y+543:y}</option>)}</select>
  </div>;
+}
+/** A parent filling in for a child under 18 gives the guardian consent with the one consent box. */
+function ready4send(input:SeekInput,today:string):SeekInput{
+ const age=ageOn(input.dob,today);
+ if(input.filledBy!=='parent'||age===null||age>=ADULT_AGE)return input;
+ const g=input.guardian??{name:'',relation:'',contact:'',consent:false};
+ return {...input,guardian:{...g,consent:input.consent}};
 }
 type Missing='name'|'dob'|'contact'|'guardian'|'consent';
 const MISSING_AT:Record<Missing,string>={name:'sk-name',dob:'sk-dob2',contact:'sk-contacts',guardian:'sk-guardian',consent:'sk-consent'};
 function missingOf(input:SeekInput,today:string):Missing[]{
  const out:Missing[]=[];const age=ageOn(input.dob,today);
  if(input.name.trim().length<2)out.push('name');
- if(age===null||age<8||age>60)out.push('dob');
+ if(age===null||age<MIN_AGE||age>MAX_AGE)out.push('dob');
  if(age!==null&&age<ADULT_AGE){const g=input.guardian;if(!g||g.name.trim().length<2||g.contact.trim().length<3||!g.consent)out.push('guardian')}
  else if(!CONTACT_KINDS.some(k=>input.contacts[k].show&&input.contacts[k].value.trim()))out.push('contact');
  if(!input.consent)out.push('consent');
@@ -102,7 +109,7 @@ export function FindTeamRoute(){
  const [input,setInput]=useState<SeekInput>(emptyInput);
  const [error,setError]=useState<string|null>(null),[busy,setBusy]=useState(false);
  const [bad,setBad]=useState<Missing[]>([]);
- useEffect(()=>{setBad(b=>b.length?missingOf(input,today):b)},[input,today]);
+ useEffect(()=>{setBad(b=>b.length?missingOf(ready4send(input,today),today):b)},[input,today]);
  useEffect(()=>{if(!signedIn)return;let live=true;
   fetch('/api/seeking/mine',{cache:'no-store'}).then(r=>r.json()).then((d:{ok?:boolean;profile?:SeekProfile|null})=>{if(!live)return;const p=d?.ok?d.profile??null:null;setMine(p);
    if(p){const {id:_i,owner:_o,status:_s,createdAt:_c,updatedAt:_u,expiresAt:_e,...rest}=p;void _i;void _o;void _s;void _c;void _u;void _e;setInput({...emptyInput(),...rest});setStep(2)}}).catch(()=>live&&setMine(null));
@@ -122,98 +129,119 @@ export function FindTeamRoute(){
    nationality:p.country&&p.country!=='—'?p.country:i.nationality,dobMatches:null}))};
  const toStep2=()=>{if(chosen&&officialDob&&input.dob)set('dobMatches',input.dob===officialDob);setStep(2);window.scrollTo(0,0)};
  const save=async(e:FormEvent)=>{e.preventDefault();setError(null);
-  const miss=missingOf(input,today);setBad(miss);
+  const miss=missingOf(ready4send(input,today),today);setBad(miss);
   if(miss.length){document.getElementById(MISSING_AT[miss[0]])?.scrollIntoView({behavior:'smooth',block:'center'});return}
   setBusy(true);
-  const body=JSON.stringify({profile:{...input,consent:input.consent}});
+  const body=JSON.stringify({profile:ready4send(input,today)});
   const r=await fetch('/api/seeking/mine',{method:'POST',headers:{'content-type':'application/json'},body}).catch(()=>null);
   const d=r?await r.json().catch(()=>null) as {ok?:boolean;error?:string;profile?:SeekProfile}|null:null;setBusy(false);
   if(!d?.ok||!d.profile){setError(t(ERROR_TEXT[d?.error??'store']??ERROR_TEXT.store));return}
   window.location.assign(`/players-seeking?p=${d.profile.id}&saved=1`)};
 
  const head=<header className="sk-head"><div><p className="sk-kicker">{t('Find a team')}</p><h1>{mine?t('Your profile'):t('Leave your profile for clubs')}</h1>
-  <p>{t('Free. Your profile is live at once. If you have played in Thai League 1–3, your official figures appear on it automatically.')}</p></div>
+  <p>{t('Free, for players of any age, and for parents listing their child. Live at once. Thai League 1–3 players get their official figures added automatically.')}</p></div>
   <a className="sk-ghost" href="/players-seeking">{t('See players seeking a team')} →</a></header>;
  if(!ready)return <main className="sk-page">{head}<p className="sk-muted">{t('Loading…')}</p></main>;
  if(!enabled||!signedIn)return <main className="sk-page">{head}<section className="sk-card sk-signin">
   <UserRound size={28} aria-hidden/><h2>{t('Sign in with Google to leave your profile')}</h2>
   <p>{t('Signing in keeps the profile yours: only you can change, hide or delete it. We keep your Google email and name, nothing else from Google.')}</p>
-  {enabled&&canSignIn?<GoogleButton next="/find-team" label={t('Sign in with Google')}/>:<p className="sk-muted">{t(ERROR_TEXT.off)}</p>}
+  {enabled&&canSignIn?<><GoogleButton next="/find-team" label={t('Sign in with Google')}/><p className="sk-muted">{t('Use the Gmail account already on your phone: usually you just tap your account. Parents can sign in with their own account to list their child.')}</p></>:<p className="sk-muted">{t(ERROR_TEXT.off)}</p>}
   {st&&!st.enabled?null:null}</section><Warning/></main>;
  if(mine===undefined)return <main className="sk-page">{head}<p className="sk-muted">{t('Loading…')}</p></main>;
 
+ const parent=input.filledBy==='parent';
+ const who=<div className="sk-who" role="radiogroup" aria-label={t('Who is filling this in?')}>
+  <p className="sk-label">{t('Who is filling this in?')}</p>
+  <div>{([['self','I am the player'],['parent','I am a parent, for my child']] as const).map(([v,l])=><button key={v} type="button" role="radio" aria-checked={input.filledBy===v} onClick={()=>set('filledBy',v)}>{t(l)}</button>)}</div></div>;
+ const ownProfile=()=>{setChosen(null);setInput(i=>({...i,official:null,dobMatches:null,name:i.name||query.trim()}));setStep(2);window.scrollTo(0,0)};
+
  if(step===1&&!mine)return <main className="sk-page">{head}<ol className="sk-steps" aria-label={t('Steps')}><li aria-current="step">1 · {t('Who are you')}</li><li>2 · {t('Your details')}</li></ol>
-  <div className="sk-cols"><section className="sk-card"><label className="sk-label" htmlFor="sk-q">{t('Your name (Thai or English)')}</label>
+  <div className="sk-cols"><section className="sk-card">{who}
+   <label className="sk-label" htmlFor="sk-q">{parent?t("Your child's name (Thai or English)"):t('Your name (Thai or English)')}</label>
    <div className="sk-search"><Search size={18} aria-hidden/><input id="sk-q" autoComplete="off" value={query} onChange={e=>{setQuery(e.target.value);setChosen(null)}} placeholder={t('e.g. first name and surname')}/></div>
-   {query.trim().length>=2?<p className="sk-muted">{found.length?t('{n} players in the official lists. Which one is you?',{n:found.length}):t('No official player by that name this season.')}</p>:null}
+   {query.trim().length>=2?(found.length?<p className="sk-muted">{parent?t('{n} players in the official lists. Which one is your child?',{n:found.length}):t('{n} players in the official lists. Which one is you?',{n:found.length})}</p>
+    :<div className="sk-notfound"><p className="sk-muted">{t('Not in the official Thai League lists this season. That is fine:')}</p>
+     <button type="button" className="sk-primary" onClick={ownProfile}>{t('Make a profile for “{name}”',{name:query.trim()})}</button></div>):null}
    <ul className="sk-claims">{found.map(r=>{const p=r.player,on=chosen?.player.providerPersonId===p.providerPersonId;
     return <li key={r.key}><button type="button" aria-pressed={on} onClick={()=>pickOfficial(r)}><span className="sk-num">{p.shirtNumber??'—'}</span>
      <span className="sk-claim-text"><b>{personName(p.name,p.nameTh)}</b><small>{t(POS_LABEL[p.position as PositionGroup]??p.position)} · {teamName(r.club)} · {t(LEAGUE_LABEL[r.league])}</small>
-     <small>{t('This season')}: {t('{n} apps',{n:r.apps??0})} · {t('{n} goals',{n:r.goals??0})}</small></span><span className="sk-claim-pick">{on?t('This is me'):t('Choose')}</span></button></li>})}</ul>
-   {chosen?<div className="sk-dob"><label className="sk-label" htmlFor="sk-dob1">{t('Confirm it is you: date of birth')}</label>
+     <small>{t('This season')}: {t('{n} apps',{n:r.apps??0})} · {t('{n} goals',{n:r.goals??0})}</small></span><span className="sk-claim-pick">{on?(parent?t('My child'):t('This is me')):t('Choose')}</span></button></li>})}</ul>
+   {chosen?<div className="sk-dob"><label className="sk-label" htmlFor="sk-dob1">{parent?t("Confirm: your child's date of birth"):t('Confirm it is you: date of birth')}</label>
     <DateParts id="sk-dob1" value={input.dob} today={today} onChange={v=>set('dob',v)}/>
     <p className="sk-muted">{t('If it does not match the official record, your profile still goes live; Project GM checks it later.')}</p>
-    <button type="button" className="sk-primary" disabled={!input.dob} onClick={toStep2}>{t('This is me, next')}</button></div>:null}
+    <button type="button" className="sk-primary" disabled={!input.dob} onClick={toStep2}>{t('Next')}</button></div>:null}
   </section>
-  <section className="sk-card sk-dashed"><h2>{t('Not in the list?')}</h2><p>{t('Amateur, academy, futsal, or a foreign player not yet in Thai League: you can still leave a profile. It is marked "self-reported".')}</p>
-   <button type="button" className="sk-secondary" onClick={()=>{setChosen(null);setInput(i=>({...i,official:null,dobMatches:null,name:i.name||query.trim()}));setStep(2);window.scrollTo(0,0)}}>{t('Create my own profile')}</button></section></div>
+  <section className="sk-card sk-dashed"><h2>{t('Not in the list?')}</h2><p>{t('Amateur, academy, school team, futsal, veterans, or a foreign player not yet in Thai League: you can still leave a profile. It is marked "self-reported".')}</p>
+   <button type="button" className="sk-secondary" onClick={ownProfile}>{t('Create my own profile')}</button></section></div>
   <Warning/></main>;
 
  const preview:SeekPublic={...input,id:'preview',status:'active',createdAt:0,updatedAt:0,expiresAt:0,age,minor,contactKinds:[]};
+ const g=input.guardian??{name:'',relation:parent?t('Parent'):'',contact:'',consent:false};
+ const setG=(k:'name'|'relation'|'contact'|'consent',v:string|boolean)=>set('guardian',{...g,[k]:v});
+ const optional=<>
+  <section className="sk-card"><h2>{t('More about the player')}</h2>
+   <div className="sk-grid2">
+    <label className="sk-field"><span>{t('Role')}</span><input value={input.positionDetail} onChange={e=>set('positionDetail',e.target.value)} placeholder={t('e.g. defensive midfielder')} maxLength={40}/></label>
+    <label className="sk-field"><span>{t('Can also play')}</span><input value={input.secondPosition} onChange={e=>set('secondPosition',e.target.value)} placeholder={t('e.g. right back')} maxLength={40}/></label>
+    <label className="sk-field"><span>{t('Stronger foot')}</span><select value={input.foot??''} onChange={e=>set('foot',(e.target.value||null) as SeekInput['foot'])}><option value="">—</option>{FEET.map(f=><option key={f} value={f}>{t(FOOT_LABEL[f])}</option>)}</select></label>
+    <label className="sk-field"><span>{t('Nationality')}</span><input value={input.nationality} onChange={e=>set('nationality',e.target.value)} maxLength={40}/></label>
+    <label className="sk-field"><span>{t('Height (cm)')}</span><input inputMode="numeric" value={input.heightCm??''} onChange={e=>set('heightCm',e.target.value?Number(e.target.value.replace(/\D/g,''))||null:null)}/></label>
+    <label className="sk-field"><span>{t('Weight (kg)')}</span><input inputMode="numeric" value={input.weightKg??''} onChange={e=>set('weightKg',e.target.value?Number(e.target.value.replace(/\D/g,''))||null:null)}/></label>
+    <label className="sk-field"><span>{t('Shirt number')}</span><input inputMode="numeric" value={input.shirt??''} onChange={e=>set('shirt',e.target.value?Number(e.target.value.replace(/\D/g,'').slice(0,2)):null)}/></label>
+   </div>
+   <label className="sk-field"><span>{parent?t('About my child (short)'):t('About me (short)')}</span><textarea rows={3} value={input.bio} onChange={e=>set('bio',e.target.value)} maxLength={400} placeholder={t('How you play, what you are looking for')}/></label>
+   {!input.official?<label className="sk-field"><span>{t('Clubs, schools and teams so far')}</span><textarea rows={3} value={input.history} onChange={e=>set('history',e.target.value)} maxLength={400}/></label>:null}
+  </section>
+  <section className="sk-card"><h2>{t('What the player is looking for')}</h2>
+   <Pills label={t('Contract')} values={CONTRACTS} picked={[input.contract]} many={false} text={v=>t(CONTRACT_LABEL[v])} onToggle={v=>set('contract',v)}/>
+   <div className="sk-grid2">
+    {input.contract==='until'?<label className="sk-field"><span>{t('Contract ends')}</span><input type="date" value={input.contractUntil??''} onChange={e=>set('contractUntil',e.target.value||null)}/></label>:null}
+    <label className="sk-field"><span>{t('Free to join from (empty = now)')}</span><input type="date" value={input.availableFrom??''} onChange={e=>set('availableFrom',e.target.value||null)}/></label>
+   </div>
+   <Pills label={t('Level wanted (choose any)')} values={LEAGUES} picked={input.leagues} text={v=>t(LEAGUE_LABEL[v])} onToggle={v=>set('leagues',toggle(input.leagues,v))}/>
+   <Pills label={t('Regions you can move to')} values={REGIONS} picked={input.regions} text={v=>t(REGION_LABEL[v])} onToggle={v=>set('regions',toggle(input.regions,v))}/>
+   {!minor?<label className="sk-field"><span>{t('Expected pay')}</span><input value={input.fee} onChange={e=>set('fee',e.target.value)} maxLength={60} placeholder={t('e.g. 20,000–30,000 baht a month')}/></label>:null}
+  </section>
+  <section className="sk-card"><h2>{t('Video clips')}</h2><p className="sk-muted">{t('Copy the link of a clip from YouTube, Facebook or TikTok and paste it here. Up to 5.')}</p>
+   {[...input.videos,''].slice(0,5).map((v,i)=><input key={i} className="sk-input" value={v} placeholder="https://" onChange={e=>{const list=[...input.videos];list[i]=e.target.value;set('videos',list.filter((x,j)=>x||j<list.length-1))}} aria-label={t('Video link {n}',{n:i+1})}/>)}
+  </section></>;
  return <main className="sk-page">{head}
   {mine?<OwnerBar profile={mine} onChange={p=>setMine(p)}/>:<ol className="sk-steps" aria-label={t('Steps')}><li><button type="button" onClick={()=>setStep(1)}>1 · {t('Who are you')}</button></li><li aria-current="step">2 · {t('Your details')}</li></ol>}
   <form className="sk-form" onSubmit={save} noValidate>
    <div className="sk-form-main">
-    <section className="sk-card"><h2>{t('About you')}</h2>
-     {input.official?<p className="sk-official"><BadgeCheck size={16} aria-hidden/>{t('Official player: {club}. Your official figures are added automatically and cannot be edited.',{club:teamName(input.official.club)})}</p>:<p className="sk-self">{t('Self-reported profile (no official figures).')}</p>}
+    <section className="sk-card"><h2>{parent?t('About your child'):t('About you')}</h2>
+     {mine?who:null}
+     {input.official?<p className="sk-official"><BadgeCheck size={16} aria-hidden/>{t('Official player: {club}. Official figures are added automatically and cannot be edited.',{club:teamName(input.official.club)})}</p>:<p className="sk-self">{t('Self-reported profile (no official figures).')}</p>}
      <div className="sk-grid2">
-      <label className={'sk-field'+(bad.includes('name')?' is-bad':'')}><span>{t('Name')} *</span><input id="sk-name" value={input.name} onChange={e=>set('name',e.target.value)} required maxLength={80} aria-invalid={bad.includes('name')||undefined}/>{bad.includes('name')?<em className="sk-bad-text">{t(ERROR_TEXT.name)}</em>:null}</label>
+      <label className={'sk-field'+(bad.includes('name')?' is-bad':'')}><span>{parent?t("Child's name"):t('Name')} *</span><input id="sk-name" value={input.name} onChange={e=>set('name',e.target.value)} required maxLength={80} aria-invalid={bad.includes('name')||undefined}/>{bad.includes('name')?<em className="sk-bad-text">{t(ERROR_TEXT.name)}</em>:null}</label>
       <div className={'sk-field'+(bad.includes('dob')?' is-bad':'')}><span>{t('Date of birth')} *</span><DateParts id="sk-dob2" value={input.dob} today={today} onChange={v=>set('dob',v)} invalid={bad.includes('dob')}/>{bad.includes('dob')?<em className="sk-bad-text">{t(ERROR_TEXT.dob)}</em>:null}</div>
       <label className="sk-field"><span>{t('Main position')} *</span><select value={input.position} onChange={e=>set('position',e.target.value as PositionGroup)}>{POSITIONS.map(p=><option key={p} value={p}>{t(POS_LABEL[p])}</option>)}</select></label>
-      <label className="sk-field"><span>{t('Role (optional)')}</span><input value={input.positionDetail} onChange={e=>set('positionDetail',e.target.value)} placeholder={t('e.g. defensive midfielder')} maxLength={40}/></label>
-      <label className="sk-field"><span>{t('Second position')}</span><input value={input.secondPosition} onChange={e=>set('secondPosition',e.target.value)} maxLength={40}/></label>
-      <label className="sk-field"><span>{t('Stronger foot')}</span><select value={input.foot??''} onChange={e=>set('foot',(e.target.value||null) as SeekInput['foot'])}><option value="">—</option>{FEET.map(f=><option key={f} value={f}>{t(FOOT_LABEL[f])}</option>)}</select></label>
-      <label className="sk-field"><span>{t('Height (cm)')}</span><input inputMode="numeric" value={input.heightCm??''} onChange={e=>set('heightCm',e.target.value?Number(e.target.value.replace(/\D/g,''))||null:null)}/></label>
-      <label className="sk-field"><span>{t('Weight (kg)')}</span><input inputMode="numeric" value={input.weightKg??''} onChange={e=>set('weightKg',e.target.value?Number(e.target.value.replace(/\D/g,''))||null:null)}/></label>
-      <label className="sk-field"><span>{t('Nationality')}</span><input value={input.nationality} onChange={e=>set('nationality',e.target.value)} maxLength={40}/></label>
-      <label className="sk-field"><span>{t('Shirt number')}</span><input inputMode="numeric" value={input.shirt??''} onChange={e=>set('shirt',e.target.value?Number(e.target.value.replace(/\D/g,'').slice(0,2)):null)}/></label>
      </div>
-     <label className="sk-field"><span>{t('About me (short)')}</span><textarea rows={3} value={input.bio} onChange={e=>set('bio',e.target.value)} maxLength={400} placeholder={t('How you play, what you are looking for')}/></label>
-     {!input.official?<label className="sk-field"><span>{t('Clubs and teams so far')}</span><textarea rows={3} value={input.history} onChange={e=>set('history',e.target.value)} maxLength={400}/></label>:null}
     </section>
-    <section className="sk-card"><h2>{t('Your situation')}</h2>
-     <Pills label={t('Contract')} values={CONTRACTS} picked={[input.contract]} many={false} text={v=>t(CONTRACT_LABEL[v])} onToggle={v=>set('contract',v)}/>
+    {minor?<section id="sk-guardian" className={'sk-card sk-minor'+(bad.includes('guardian')?' is-bad':'')}><h2>{parent?t('Your contact (parent)'):t('Under 18: parent or club')} *</h2>
+     <p className="sk-muted">{parent?t('Clubs contact you, not your child. The public list shows only the first name and the first letter of the surname; no photo, no expected pay.'):t('Players under 18 are contacted only through a parent, guardian or club. Your own phone, LINE and social accounts, your photo and expected pay are not shown.')}</p>
      <div className="sk-grid2">
-      {input.contract==='until'?<label className="sk-field"><span>{t('Contract ends')}</span><input type="date" value={input.contractUntil??''} onChange={e=>set('contractUntil',e.target.value||null)}/></label>:null}
-      <label className="sk-field"><span>{t('Free to join from (empty = now)')}</span><input type="date" value={input.availableFrom??''} onChange={e=>set('availableFrom',e.target.value||null)}/></label>
+      <label className="sk-field"><span>{parent?t('Your name'):t('Parent or club contact name')} *</span><input value={g.name} onChange={e=>setG('name',e.target.value)}/></label>
+      <label className="sk-field"><span>{t('Relation (parent, coach, club)')}</span><input value={g.relation} onChange={e=>setG('relation',e.target.value)}/></label>
      </div>
-     <Pills label={t('Leagues you would play in')} values={LEAGUES} picked={input.leagues} text={v=>t(LEAGUE_LABEL[v])} onToggle={v=>set('leagues',toggle(input.leagues,v))}/>
-     <Pills label={t('Regions you can move to')} values={REGIONS} picked={input.regions} text={v=>t(REGION_LABEL[v])} onToggle={v=>set('regions',toggle(input.regions,v))}/>
-     {!minor?<label className="sk-field"><span>{t('Expected pay (optional)')}</span><input value={input.fee} onChange={e=>set('fee',e.target.value)} maxLength={60} placeholder={t('e.g. 20,000–30,000 baht a month')}/></label>:null}
-    </section>
-    <section className="sk-card"><h2>{t('Video')}</h2><p className="sk-muted">{t('Links to your highlights (YouTube, Facebook, TikTok). Up to 5.')}</p>
-     {[...input.videos,''].slice(0,5).map((v,i)=><input key={i} className="sk-input" value={v} placeholder="https://" onChange={e=>{const list=[...input.videos];list[i]=e.target.value;set('videos',list.filter((x,j)=>x||j<list.length-1))}} aria-label={t('Video link {n}',{n:i+1})}/>)}
-    </section>
-    {minor?<section id="sk-guardian" className={'sk-card sk-minor'+(bad.includes('guardian')?' is-bad':'')}><h2>{t('Under 18: parent or club')}</h2>
-     <p className="sk-muted">{t('Players under 18 are contacted only through a parent, guardian or club. Your own phone, LINE and social accounts, your photo and expected pay are not shown.')}</p>
-     <div className="sk-grid2">
-      <label className="sk-field"><span>{t('Parent or club contact name')} *</span><input value={input.guardian?.name??''} onChange={e=>set('guardian',{name:e.target.value,relation:input.guardian?.relation??'',contact:input.guardian?.contact??'',consent:input.guardian?.consent??false})}/></label>
-      <label className="sk-field"><span>{t('Relation (parent, coach, club)')}</span><input value={input.guardian?.relation??''} onChange={e=>set('guardian',{name:input.guardian?.name??'',relation:e.target.value,contact:input.guardian?.contact??'',consent:input.guardian?.consent??false})}/></label>
-     </div>
-     <label className="sk-field"><span>{t('Their phone or LINE')} *</span><input value={input.guardian?.contact??''} onChange={e=>set('guardian',{name:input.guardian?.name??'',relation:input.guardian?.relation??'',contact:e.target.value,consent:input.guardian?.consent??false})}/></label>
-     <label className="sk-check"><input type="checkbox" checked={!!input.guardian?.consent} onChange={e=>set('guardian',{name:input.guardian?.name??'',relation:input.guardian?.relation??'',contact:input.guardian?.contact??'',consent:e.target.checked})}/><span>{t('My parent or guardian agrees to this profile.')}</span></label>
+     <label className="sk-field"><span>{parent?t('Your phone or LINE'):t('Their phone or LINE')} *</span><input value={g.contact} onChange={e=>setG('contact',e.target.value)} placeholder="08x-xxx-xxxx"/></label>
+     {!parent?<label className="sk-check"><input type="checkbox" checked={g.consent} onChange={e=>setG('consent',e.target.checked)}/><span>{t('My parent or guardian agrees to this profile.')}</span></label>:null}
     </section>:<section id="sk-contacts" className={'sk-card'+(bad.includes('contact')?' is-bad':'')}><h2>{t('How clubs can contact you')} *</h2>
-     <p className="sk-muted">{t('Only signed-in visitors see these. Switch off any you do not want shown.')}</p>
-     <div className="sk-contacts">{CONTACT_KINDS.map(k=><div key={k} className="sk-contact"><label htmlFor={`sk-c-${k}`}>{t(CONTACT_LABEL[k])}</label>
+     <p className="sk-muted">{t('Fill in at least one. Only people signed in can see them. Untick any you do not want teams to see.')}</p>
+     <div className="sk-contacts">{(["phone","line"] as ContactKind[]).map(k=><div key={k} className="sk-contact"><label htmlFor={`sk-c-${k}`}>{t(CONTACT_LABEL[k])}</label>
       <input id={`sk-c-${k}`} value={input.contacts[k].value} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],value:e.target.value}})} maxLength={120} placeholder={k==='agent'?t('Agent name and phone'):k==='phone'?'08x-xxx-xxxx':''}/>
-      <label className="sk-switch"><input type="checkbox" checked={input.contacts[k].show} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],show:e.target.checked}})}/><span>{t('Show')}</span></label></div>)}</div>
+      <label className="sk-switch"><input type="checkbox" checked={input.contacts[k].show} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],show:e.target.checked}})}/><span>{t('Teams can see')}</span></label></div>)}</div>
+     <details className="sk-morecontacts" open={!!mine||CONTACT_KINDS.slice(2).some(k=>input.contacts[k].value)}><summary>{t('+ Add Facebook, Instagram, email or agent')}</summary><div className="sk-contacts">{CONTACT_KINDS.slice(2).map(k=><div key={k} className="sk-contact"><label htmlFor={`sk-c-${k}`}>{t(CONTACT_LABEL[k])}</label>
+      <input id={`sk-c-${k}`} value={input.contacts[k].value} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],value:e.target.value}})} maxLength={120} placeholder={k==='agent'?t('Agent name and phone'):k==='phone'?'08x-xxx-xxxx':''}/>
+      <label className="sk-switch"><input type="checkbox" checked={input.contacts[k].show} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],show:e.target.checked}})}/><span>{t('Teams can see')}</span></label></div>)}</div></details>
     </section>}
-    <label id="sk-consent" className={'sk-check sk-consent'+(bad.includes('consent')?' is-bad':'')}><input type="checkbox" checked={input.consent} onChange={e=>set('consent',e.target.checked)}/><span>{t('I agree that Project GM shows this profile on "Players seeking a team", as in the')} <a href="/privacy">{t('privacy policy')}</a>{t('. I can delete it at any time.')}</span></label>
+    <label id="sk-consent" className={'sk-check sk-consent'+(bad.includes('consent')?' is-bad':'')}><input type="checkbox" checked={input.consent} onChange={e=>set('consent',e.target.checked)}/><span>{parent&&minor?t('I am the parent or guardian of this child and agree that Project GM shows this profile on "Players seeking a team", as in the'):t('I agree that Project GM shows this profile on "Players seeking a team", as in the')} <a href="/privacy">{t('privacy policy')}</a>{t('. I can delete it at any time.')}</span></label>
+    <details className="sk-more" open={!!mine}><summary><b>{t('Add more so teams notice (optional)')}</b><small>{t('Height, stronger foot, level wanted, regions, video clips')}</small></summary>{optional}</details>
    </div>
-   <aside className="sk-form-side"><p className="sk-label">{t('Preview')}</p><ProfileCard p={preview} row={null} preview/>
+   <aside className="sk-form-side"><p className="sk-label">{t('Preview')}</p><ProfileCard p={{...preview,name:minor?shortName(preview.name):preview.name}} row={null} preview/>
     {bad.length?<div className="sk-error" role="alert"><p>{t('Still needed:')}</p><ul>{bad.map(k=><li key={k}><a href={'#'+MISSING_AT[k]} onClick={e=>{e.preventDefault();document.getElementById(MISSING_AT[k])?.scrollIntoView({behavior:'smooth',block:'center'})}}>{t(ERROR_TEXT[k])}</a></li>)}</ul></div>:null}
     {error?<p className="sk-error" role="alert">{error}</p>:null}
-    <div className="sk-savebar"><button type="submit" className="sk-primary" disabled={busy}>{busy?t('Saving…'):mine?t('Save changes'):t('Publish my profile')}</button>
+    <div className="sk-savebar"><button type="submit" className="sk-primary" disabled={busy}>{busy?t('Saving…'):mine?t('Save changes'):t('Publish the profile')}</button>
      <small>{t('Live at once · ends after 60 days, renew any time')}</small></div></aside>
   </form><Warning/></main>;
 }
@@ -238,7 +266,7 @@ function OwnerBar({profile,onChange}:{profile:SeekProfile;onChange:(p:SeekProfil
 
 type Filters={q:string;pos:PositionGroup[];leagues:LeagueWish[];regions:Region[];age:string;now:boolean;official:boolean;video:boolean};
 const NO_FILTERS:Filters={q:'',pos:[],leagues:[],regions:[],age:'',now:false,official:false,video:false};
-const AGE_BANDS:[string,string,number,number][]=[['u20','Under 20',0,19],['20-25','20–25',20,25],['26-30','26–30',26,30],['31','31+',31,99]];
+const AGE_BANDS:[string,string,number,number][]=[['u15','Under 15',0,14],['15-19','15–19',15,19],['20-25','20–25',20,25],['26-34','26–34',26,34],['35','35+',35,99]];
 
 export function SeekingRoute(){
  const id=useParam('p');
@@ -304,6 +332,7 @@ function ProfileCard({p,row,preview=false}:{p:SeekPublic;row:SearchRow|null;prev
    <div><h3>{p.name||t('Your name')}</h3><p>{[p.age!==null?t('{n} yrs',{n:p.age}):null,p.positionDetail||t(POS_LABEL[p.position]),p.official?`${teamName(p.official.club)} (${p.official.league})`:p.nationality||null].filter(Boolean).join(' · ')}</p></div></div>
   <div className="sk-tags"><span className={'sk-tag '+(p.status==='found'?'is-grey':p.contract==='until'?'is-amber':'is-green')}>{p.status!=='found'?<i aria-hidden/>:null}{status}</span>
    {p.minor?<span className="sk-tag is-red">{t('Under 18 · via parent or club')}</span>:null}
+   {p.filledBy==='parent'?<span className="sk-tag">{t('Listed by a parent')}</span>:null}
    {p.official?<span className="sk-tag">{t('Official figures')}</span>:<span className="sk-tag is-purple">{t('Self-reported')}</span>}
    {p.videos.length?<span className="sk-tag">{t('Video')}</span>:null}</div>
   {row?<dl className="sk-mini"><div><dt>{t('Apps')}</dt><dd>{row.apps??'—'}</dd></div><div><dt>{t('Min')}</dt><dd>{row.minutes?.toLocaleString('en-US')??'—'}</dd></div><div><dt>{t('Goals')}</dt><dd>{row.goals??'—'}</dd></div></dl>
@@ -317,7 +346,7 @@ function ProfileView({id}:{id:string}){
  const {enabled,signedIn,canSignIn}=useSignedIn();
  const [p,setP]=useState<SeekPublic|null|false>(null);
  const [mineId,setMineId]=useState<string|null>(null);
- const [contact,setContact]=useState<{minor:boolean;items:{kind:string;label:string;value:string}[]}|null>(null),[cError,setCError]=useState<string|null>(null);
+ const [contact,setContact]=useState<{minor:boolean;name?:string;items:{kind:string;label:string;value:string}[]}|null>(null),[cError,setCError]=useState<string|null>(null);
  const [copied,setCopied]=useState(false);
  const saved=useParam('saved')==='1';
  useEffect(()=>{let live=true;setP(null);setContact(null);fetch(`/api/seeking?id=${encodeURIComponent(id)}`).then(r=>r.json()).then((d:{ok?:boolean;profile?:SeekPublic})=>{if(live)setP(d?.ok&&d.profile?d.profile:false)}).catch(()=>live&&setP(false));return()=>{live=false}},[id]);
@@ -325,8 +354,8 @@ function ProfileView({id}:{id:string}){
  const row=p&&p.official?byPerson.get(p.official.personId)??null:null;
  const here=typeof window!=='undefined'?window.location.pathname+'?p='+id:'/players-seeking';
  const showContact=async()=>{setCError(null);const r=await fetch('/api/seeking/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})}).catch(()=>null);
-  const d=r?await r.json().catch(()=>null) as {ok?:boolean;error?:string;minor?:boolean;items?:{kind:string;label:string;value:string}[]}|null:null;
-  if(d?.ok)setContact({minor:!!d.minor,items:d.items??[]});else setCError(d?.error==='busy'?t('You have opened many contact details today. Try again tomorrow.'):t("Couldn't load. Try again in a moment."))};
+  const d=r?await r.json().catch(()=>null) as {ok?:boolean;error?:string;minor?:boolean;name?:string;items?:{kind:string;label:string;value:string}[]}|null:null;
+  if(d?.ok)setContact({minor:!!d.minor,name:d.name,items:d.items??[]});else setCError(d?.error==='busy'?t('You have opened many contact details today. Try again tomorrow.'):t("Couldn't load. Try again in a moment."))};
  const share=async()=>{const url=`${window.location.origin}/players-seeking?p=${id}`;try{if(navigator.share){await navigator.share({title:p?p.name:'Project GM',url});return}await navigator.clipboard.writeText(url);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{/* closed */}};
  if(p===null)return <main className="sk-page"><p className="sk-muted">{t('Loading…')}</p></main>;
  if(p===false)return <main className="sk-page"><a className="sk-back" href="/players-seeking"><ChevronLeft size={18} aria-hidden/>{t('Players seeking a team')}</a><div className="sk-card"><h1>{t('This profile is not available.')}</h1><p>{t('The player may have found a club, hidden or deleted the profile.')}</p></div></main>;
@@ -358,7 +387,7 @@ function ProfileView({id}:{id:string}){
    </div>
    <aside className="sk-profile-side">
     <section className="sk-card sk-contactbox"><h2>{p.minor?t('Contact (parent or club)'):t('Contact')}</h2>
-     {contact?(contact.items.length?<ul className="sk-contactlist">{contact.items.map((c,i)=><li key={i}><span>{c.kind==='guardian'?c.label:t(CONTACT_LABEL[c.kind as ContactKind]??c.kind)}</span><ContactValue kind={c.kind} value={c.value}/></li>)}</ul>:<p className="sk-muted">{t('No contact details shown.')}</p>)
+     {contact?(contact.items.length?<ul className="sk-contactlist">{contact.minor&&contact.name?<li><span>{t('Full name')}</span><b>{contact.name}</b></li>:null}{contact.items.map((c,i)=><li key={i}><span>{c.kind==='guardian'?c.label:t(CONTACT_LABEL[c.kind as ContactKind]??c.kind)}</span><ContactValue kind={c.kind} value={c.value}/></li>)}</ul>:<p className="sk-muted">{t('No contact details shown.')}</p>)
       :<>{p.contactKinds.length?<ul className="sk-contactlist is-hidden" aria-hidden>{p.contactKinds.map(k=><li key={k}><span>{p.minor?t('Parent or club'):t(CONTACT_LABEL[k])}</span><i/></li>)}</ul>:null}
        {signedIn?<button type="button" className="sk-primary" onClick={showContact}>{t('See contact details')}</button>
         :enabled&&canSignIn?<><GoogleButton next={here} label={t('Sign in to see contact details')}/><p className="sk-muted sk-small">{t('One Google sign-in. It keeps bots from collecting players’ numbers.')}</p></>:<p className="sk-muted">{t(ERROR_TEXT.off)}</p>}
