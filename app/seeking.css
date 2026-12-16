@@ -44,6 +44,8 @@
 .sk-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
 .sk-search{display:flex;align-items:center;gap:8px;border:1.5px solid var(--gm-text,#0f2239);border-radius:12px;padding:0 12px;min-height:48px;background:var(--gm-surface,#fff)}
 .sk-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:inherit}
+.sk-search input:focus,.sk-search input:focus-visible{outline:none;box-shadow:none}
+.sk-search:focus-within{border-color:var(--gm-accent-text,#b8122e);box-shadow:0 0 0 3px rgba(184,18,46,.15)}
 .sk-search svg{color:var(--gm-muted,#53647a);flex:none}
 .sk-pills{border:0;margin:0;padding:0;min-width:0}
 .sk-pills legend{font-size:13px;color:var(--gm-muted,#53647a);margin-bottom:6px;padding:0}
@@ -176,3 +178,23 @@
  .sk-profile-side{position:sticky;top:16px}
  .sk-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+
+/* birth date as day / month / year, and missing-field marks (16 Dec UX pass) */
+.sk-dateparts{display:grid;grid-template-columns:1fr 1.2fr 1.6fr;gap:8px}
+.sk-dateparts select{width:100%;box-sizing:border-box;min-height:44px;padding:9px 10px;border:1px solid #c3ceda;border-radius:10px;font:inherit;font-size:16px;background:var(--gm-surface,#fff);color:var(--gm-text,#0f2239)}
+.sk-dateparts.is-bad select,.sk-field.is-bad :is(input,select,textarea){border-color:#c4122f;box-shadow:0 0 0 2px rgba(196,18,47,.12)}
+.sk-bad-text{font-style:normal;font-size:13px;color:#a50f28;font-weight:600}
+.sk-card.is-bad{border-color:#c4122f;box-shadow:0 0 0 2px rgba(196,18,47,.12)}
+.sk-check.is-bad{outline:2px solid #c4122f;outline-offset:4px;border-radius:8px}
+.sk-error ul{margin:4px 0 0;padding-left:18px;font-weight:500}
+.sk-error p{margin:0}
+.sk-error a{color:inherit}
+:root[data-theme="dark"] .sk-dateparts select{border-color:var(--gm-line);background:var(--gm-raised);color:var(--gm-text)}
+/* phone: filter panel ends with a sticky "show N players" button */
+.sk-filters-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sk-show-results{display:none}
+@media (max-width:899px){
+ .sk-filters-foot{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));background:var(--gm-surface,#fff);padding:10px 0 2px;border-top:1px solid var(--gm-line,#dce3eb)}
+ .sk-show-results{display:inline-flex;flex:1;justify-content:center}
+}
+@media (min-width:761px) and (max-width:899px){.sk-filters-foot{bottom:0}}

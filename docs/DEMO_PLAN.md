@@ -1058,3 +1058,8 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   duplicate, birth-date mismatch, minor and expired profiles and can hide, delete or ban. Deleting an account deletes
   the profile. Privacy policy updated (LEGAL_UPDATED 2026-12-16). Store keys gm:seek:<space>:*. Tests: seeking,
   presentation-navigation. Spec: claude/player-profiles-spec-2026-12-16.md in the project.
+  UX pass the same evening (tried as a player and as a club on a phone): birth date is day / month / year pickers
+  (Thai shows the Buddhist year), the name typed in the search carries into "create my own profile", pressing publish
+  lists everything still missing at once and marks those fields red (scrolls to the first), the phone filter panel
+  ends with a sticky "show N players" button, empty facts are hidden on a profile, and the hero says "contract until
+  <date>" instead of "until… · free now".

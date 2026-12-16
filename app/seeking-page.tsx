@@ -57,6 +57,37 @@ function Pills<T extends string>({label,values,picked,text,onToggle,many=true}:{
  return <fieldset className="sk-pills"><legend>{label}</legend><div>{values.map(v=><button type="button" key={v} aria-pressed={picked.includes(v)} onClick={()=>onToggle(v)}>{many&&picked.includes(v)?<Check size={14} aria-hidden/>:null}{text(v)}</button>)}</div></fieldset>;
 }
 
+
+const MONTHS_TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const MONTHS_EN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+/** Birth date as three plain pickers (day / month / year): a phone date picker makes going back 20 years slow. */
+function DateParts({id,value,onChange,today,invalid=false}:{id:string;value:string;onChange:(v:string)=>void;today:string;invalid?:boolean}){
+ const {t,locale}=useI18n();
+ const [y0,m0,d0]=value?value.split('-'):['','',''];
+ const [parts,setParts]=useState({y:y0,m:m0,d:d0});
+ useEffect(()=>{if(value){const [y,m,d]=value.split('-');setParts({y,m,d})}},[value]);
+ const top=Number(today.slice(0,4));const years:number[]=[];for(let y=top-8;y>=top-60;y--)years.push(y);
+ const put=(k:'y'|'m'|'d',v:string)=>{const n={...parts,[k]:v};setParts(n);
+  if(n.y&&n.m&&n.d){const last=new Date(Date.UTC(Number(n.y),Number(n.m),0)).getUTCDate();const d=String(Math.min(Number(n.d),last)).padStart(2,'0');onChange(`${n.y}-${n.m}-${d}`)}else onChange('')};
+ const months=locale==='th'?MONTHS_TH:MONTHS_EN;
+ return <div className={'sk-dateparts'+(invalid?' is-bad':'')} role="group" aria-label={t('Date of birth')}>
+  <select id={id} aria-label={t('Day')} value={parts.d} onChange={e=>put('d',e.target.value)}><option value="">{t('Day')}</option>{Array.from({length:31},(_,i)=>String(i+1).padStart(2,'0')).map(d=><option key={d} value={d}>{Number(d)}</option>)}</select>
+  <select aria-label={t('Month')} value={parts.m} onChange={e=>put('m',e.target.value)}><option value="">{t('Month')}</option>{months.map((m,i)=><option key={m} value={String(i+1).padStart(2,'0')}>{m}</option>)}</select>
+  <select aria-label={t('Year')} value={parts.y} onChange={e=>put('y',e.target.value)}><option value="">{t('Year')}</option>{years.map(y=><option key={y} value={String(y)}>{locale==='th'?`${y+543} (${y})`:y}</option>)}</select>
+ </div>;
+}
+type Missing='name'|'dob'|'contact'|'guardian'|'consent';
+const MISSING_AT:Record<Missing,string>={name:'sk-name',dob:'sk-dob2',contact:'sk-contacts',guardian:'sk-guardian',consent:'sk-consent'};
+function missingOf(input:SeekInput,today:string):Missing[]{
+ const out:Missing[]=[];const age=ageOn(input.dob,today);
+ if(input.name.trim().length<2)out.push('name');
+ if(age===null||age<8||age>60)out.push('dob');
+ if(age!==null&&age<ADULT_AGE){const g=input.guardian;if(!g||g.name.trim().length<2||g.contact.trim().length<3||!g.consent)out.push('guardian')}
+ else if(!CONTACT_KINDS.some(k=>input.contacts[k].show&&input.contacts[k].value.trim()))out.push('contact');
+ if(!input.consent)out.push('consent');
+ return out;
+}
+
 // ---------------------------------------------------------------- /find-team
 
 export function FindTeamRoute(){
@@ -70,6 +101,8 @@ export function FindTeamRoute(){
  const [chosen,setChosen]=useState<SearchRow|null>(null);
  const [input,setInput]=useState<SeekInput>(emptyInput);
  const [error,setError]=useState<string|null>(null),[busy,setBusy]=useState(false);
+ const [bad,setBad]=useState<Missing[]>([]);
+ useEffect(()=>{setBad(b=>b.length?missingOf(input,today):b)},[input,today]);
  useEffect(()=>{if(!signedIn)return;let live=true;
   fetch('/api/seeking/mine',{cache:'no-store'}).then(r=>r.json()).then((d:{ok?:boolean;profile?:SeekProfile|null})=>{if(!live)return;const p=d?.ok?d.profile??null:null;setMine(p);
    if(p){const {id:_i,owner:_o,status:_s,createdAt:_c,updatedAt:_u,expiresAt:_e,...rest}=p;void _i;void _o;void _s;void _c;void _u;void _e;setInput({...emptyInput(),...rest});setStep(2)}}).catch(()=>live&&setMine(null));
@@ -88,7 +121,10 @@ export function FindTeamRoute(){
    position:(POSITIONS as readonly string[]).includes(p.position)?p.position as PositionGroup:i.position,shirt:p.shirtNumber,heightCm:p.heightCm,weightKg:p.weightKg,
    nationality:p.country&&p.country!=='—'?p.country:i.nationality,dobMatches:null}))};
  const toStep2=()=>{if(chosen&&officialDob&&input.dob)set('dobMatches',input.dob===officialDob);setStep(2);window.scrollTo(0,0)};
- const save=async(e:FormEvent)=>{e.preventDefault();setBusy(true);setError(null);
+ const save=async(e:FormEvent)=>{e.preventDefault();setError(null);
+  const miss=missingOf(input,today);setBad(miss);
+  if(miss.length){document.getElementById(MISSING_AT[miss[0]])?.scrollIntoView({behavior:'smooth',block:'center'});return}
+  setBusy(true);
   const body=JSON.stringify({profile:{...input,consent:input.consent}});
   const r=await fetch('/api/seeking/mine',{method:'POST',headers:{'content-type':'application/json'},body}).catch(()=>null);
   const d=r?await r.json().catch(()=>null) as {ok?:boolean;error?:string;profile?:SeekProfile}|null:null;setBusy(false);
@@ -97,7 +133,7 @@ export function FindTeamRoute(){
 
  const head=<header className="sk-head"><div><p className="sk-kicker">{t('Find a team')}</p><h1>{mine?t('Your profile'):t('Leave your profile for clubs')}</h1>
   <p>{t('Free. Your profile is live at once. If you have played in Thai League 1–3, your official figures appear on it automatically.')}</p></div>
-  <a className="sk-ghost" href="/players-seeking">{t('Players seeking a team')}</a></header>;
+  <a className="sk-ghost" href="/players-seeking">{t('See players seeking a team')} →</a></header>;
  if(!ready)return <main className="sk-page">{head}<p className="sk-muted">{t('Loading…')}</p></main>;
  if(!enabled||!signedIn)return <main className="sk-page">{head}<section className="sk-card sk-signin">
   <UserRound size={28} aria-hidden/><h2>{t('Sign in with Google to leave your profile')}</h2>
@@ -115,12 +151,12 @@ export function FindTeamRoute(){
      <span className="sk-claim-text"><b>{personName(p.name,p.nameTh)}</b><small>{t(POS_LABEL[p.position as PositionGroup]??p.position)} · {teamName(r.club)} · {t(LEAGUE_LABEL[r.league])}</small>
      <small>{t('This season')}: {t('{n} apps',{n:r.apps??0})} · {t('{n} goals',{n:r.goals??0})}</small></span><span className="sk-claim-pick">{on?t('This is me'):t('Choose')}</span></button></li>})}</ul>
    {chosen?<div className="sk-dob"><label className="sk-label" htmlFor="sk-dob1">{t('Confirm it is you: date of birth')}</label>
-    <input id="sk-dob1" type="date" value={input.dob} max={today} onChange={e=>set('dob',e.target.value)}/>
+    <DateParts id="sk-dob1" value={input.dob} today={today} onChange={v=>set('dob',v)}/>
     <p className="sk-muted">{t('If it does not match the official record, your profile still goes live; Project GM checks it later.')}</p>
     <button type="button" className="sk-primary" disabled={!input.dob} onClick={toStep2}>{t('This is me, next')}</button></div>:null}
   </section>
   <section className="sk-card sk-dashed"><h2>{t('Not in the list?')}</h2><p>{t('Amateur, academy, futsal, or a foreign player not yet in Thai League: you can still leave a profile. It is marked "self-reported".')}</p>
-   <button type="button" className="sk-secondary" onClick={()=>{setChosen(null);setInput(i=>({...i,official:null,dobMatches:null}));setStep(2)}}>{t('Create my own profile')}</button></section></div>
+   <button type="button" className="sk-secondary" onClick={()=>{setChosen(null);setInput(i=>({...i,official:null,dobMatches:null,name:i.name||query.trim()}));setStep(2);window.scrollTo(0,0)}}>{t('Create my own profile')}</button></section></div>
   <Warning/></main>;
 
  const preview:SeekPublic={...input,id:'preview',status:'active',createdAt:0,updatedAt:0,expiresAt:0,age,minor,contactKinds:[]};
@@ -131,8 +167,8 @@ export function FindTeamRoute(){
     <section className="sk-card"><h2>{t('About you')}</h2>
      {input.official?<p className="sk-official"><BadgeCheck size={16} aria-hidden/>{t('Official player: {club}. Your official figures are added automatically and cannot be edited.',{club:teamName(input.official.club)})}</p>:<p className="sk-self">{t('Self-reported profile (no official figures).')}</p>}
      <div className="sk-grid2">
-      <label className="sk-field"><span>{t('Name')} *</span><input value={input.name} onChange={e=>set('name',e.target.value)} required maxLength={80}/></label>
-      <label className="sk-field"><span>{t('Date of birth')} *</span><input type="date" value={input.dob} max={today} onChange={e=>set('dob',e.target.value)} required/></label>
+      <label className={'sk-field'+(bad.includes('name')?' is-bad':'')}><span>{t('Name')} *</span><input id="sk-name" value={input.name} onChange={e=>set('name',e.target.value)} required maxLength={80} aria-invalid={bad.includes('name')||undefined}/>{bad.includes('name')?<em className="sk-bad-text">{t(ERROR_TEXT.name)}</em>:null}</label>
+      <div className={'sk-field'+(bad.includes('dob')?' is-bad':'')}><span>{t('Date of birth')} *</span><DateParts id="sk-dob2" value={input.dob} today={today} onChange={v=>set('dob',v)} invalid={bad.includes('dob')}/>{bad.includes('dob')?<em className="sk-bad-text">{t(ERROR_TEXT.dob)}</em>:null}</div>
       <label className="sk-field"><span>{t('Main position')} *</span><select value={input.position} onChange={e=>set('position',e.target.value as PositionGroup)}>{POSITIONS.map(p=><option key={p} value={p}>{t(POS_LABEL[p])}</option>)}</select></label>
       <label className="sk-field"><span>{t('Role (optional)')}</span><input value={input.positionDetail} onChange={e=>set('positionDetail',e.target.value)} placeholder={t('e.g. defensive midfielder')} maxLength={40}/></label>
       <label className="sk-field"><span>{t('Second position')}</span><input value={input.secondPosition} onChange={e=>set('secondPosition',e.target.value)} maxLength={40}/></label>
@@ -158,7 +194,7 @@ export function FindTeamRoute(){
     <section className="sk-card"><h2>{t('Video')}</h2><p className="sk-muted">{t('Links to your highlights (YouTube, Facebook, TikTok). Up to 5.')}</p>
      {[...input.videos,''].slice(0,5).map((v,i)=><input key={i} className="sk-input" value={v} placeholder="https://" onChange={e=>{const list=[...input.videos];list[i]=e.target.value;set('videos',list.filter((x,j)=>x||j<list.length-1))}} aria-label={t('Video link {n}',{n:i+1})}/>)}
     </section>
-    {minor?<section className="sk-card sk-minor"><h2>{t('Under 18: parent or club')}</h2>
+    {minor?<section id="sk-guardian" className={'sk-card sk-minor'+(bad.includes('guardian')?' is-bad':'')}><h2>{t('Under 18: parent or club')}</h2>
      <p className="sk-muted">{t('Players under 18 are contacted only through a parent, guardian or club. Your own phone, LINE and social accounts, your photo and expected pay are not shown.')}</p>
      <div className="sk-grid2">
       <label className="sk-field"><span>{t('Parent or club contact name')} *</span><input value={input.guardian?.name??''} onChange={e=>set('guardian',{name:e.target.value,relation:input.guardian?.relation??'',contact:input.guardian?.contact??'',consent:input.guardian?.consent??false})}/></label>
@@ -166,15 +202,16 @@ export function FindTeamRoute(){
      </div>
      <label className="sk-field"><span>{t('Their phone or LINE')} *</span><input value={input.guardian?.contact??''} onChange={e=>set('guardian',{name:input.guardian?.name??'',relation:input.guardian?.relation??'',contact:e.target.value,consent:input.guardian?.consent??false})}/></label>
      <label className="sk-check"><input type="checkbox" checked={!!input.guardian?.consent} onChange={e=>set('guardian',{name:input.guardian?.name??'',relation:input.guardian?.relation??'',contact:input.guardian?.contact??'',consent:e.target.checked})}/><span>{t('My parent or guardian agrees to this profile.')}</span></label>
-    </section>:<section className="sk-card"><h2>{t('How clubs can contact you')} *</h2>
+    </section>:<section id="sk-contacts" className={'sk-card'+(bad.includes('contact')?' is-bad':'')}><h2>{t('How clubs can contact you')} *</h2>
      <p className="sk-muted">{t('Only signed-in visitors see these. Switch off any you do not want shown.')}</p>
      <div className="sk-contacts">{CONTACT_KINDS.map(k=><div key={k} className="sk-contact"><label htmlFor={`sk-c-${k}`}>{t(CONTACT_LABEL[k])}</label>
       <input id={`sk-c-${k}`} value={input.contacts[k].value} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],value:e.target.value}})} maxLength={120} placeholder={k==='agent'?t('Agent name and phone'):k==='phone'?'08x-xxx-xxxx':''}/>
       <label className="sk-switch"><input type="checkbox" checked={input.contacts[k].show} onChange={e=>set('contacts',{...input.contacts,[k]:{...input.contacts[k],show:e.target.checked}})}/><span>{t('Show')}</span></label></div>)}</div>
     </section>}
-    <label className="sk-check sk-consent"><input type="checkbox" checked={input.consent} onChange={e=>set('consent',e.target.checked)}/><span>{t('I agree that Project GM shows this profile on "Players seeking a team", as in the')} <a href="/privacy">{t('privacy policy')}</a>{t('. I can delete it at any time.')}</span></label>
+    <label id="sk-consent" className={'sk-check sk-consent'+(bad.includes('consent')?' is-bad':'')}><input type="checkbox" checked={input.consent} onChange={e=>set('consent',e.target.checked)}/><span>{t('I agree that Project GM shows this profile on "Players seeking a team", as in the')} <a href="/privacy">{t('privacy policy')}</a>{t('. I can delete it at any time.')}</span></label>
    </div>
    <aside className="sk-form-side"><p className="sk-label">{t('Preview')}</p><ProfileCard p={preview} row={null} preview/>
+    {bad.length?<div className="sk-error" role="alert"><p>{t('Still needed:')}</p><ul>{bad.map(k=><li key={k}><a href={'#'+MISSING_AT[k]} onClick={e=>{e.preventDefault();document.getElementById(MISSING_AT[k])?.scrollIntoView({behavior:'smooth',block:'center'})}}>{t(ERROR_TEXT[k])}</a></li>)}</ul></div>:null}
     {error?<p className="sk-error" role="alert">{error}</p>:null}
     <div className="sk-savebar"><button type="submit" className="sk-primary" disabled={busy}>{busy?t('Saving…'):mine?t('Save changes'):t('Publish my profile')}</button>
      <small>{t('Live at once · ends after 60 days, renew any time')}</small></div></aside>
@@ -237,7 +274,8 @@ function SeekingList(){
    <button type="button" aria-pressed={f.now} onClick={()=>setF(x=>({...x,now:!x.now}))}>{t('Free to join now')}</button>
    <button type="button" aria-pressed={f.official} onClick={()=>setF(x=>({...x,official:!x.official}))}>{t('Official figures')}</button>
    <button type="button" aria-pressed={f.video} onClick={()=>setF(x=>({...x,video:!x.video}))}>{t('Has video')}</button></div></fieldset>
-  {count?<button type="button" className="sk-link" onClick={()=>setF(x=>({...NO_FILTERS,q:x.q}))}>{t('Clear filters')}</button>:null}
+  <div className="sk-filters-foot">{count?<button type="button" className="sk-link" onClick={()=>setF(x=>({...NO_FILTERS,q:x.q}))}>{t('Clear filters')}</button>:<span/>}
+   <button type="button" className="sk-primary sk-show-results" onClick={()=>{setOpen(false);document.querySelector('.sk-count')?.scrollIntoView({behavior:'smooth',block:'start'})}}>{t('Show {n} players',{n:shown.length})}</button></div>
  </div>;
  return <main className="sk-page">
   <header className="sk-head"><div><p className="sk-kicker">{t('For clubs, coaches and agents')}</p><h1>{t('Players seeking a team')}</h1>
@@ -308,7 +346,7 @@ function ProfileView({id}:{id:string}){
    <button type="button" className="sk-iconbtn" onClick={share} aria-label={t('Share this profile')}><Copy size={18} aria-hidden/></button></header>
   <div className="sk-profile-cols">
    <div className="sk-profile-main">
-    <section className="sk-card"><dl className="sk-facts">{facts.map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+    <section className="sk-card"><dl className="sk-facts">{facts.filter(([,v])=>v!=='—'&&v!=='— / —'&&v!=='').map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
      {p.bio?<p className="sk-bio">“{p.bio}”</p>:null}{!p.official&&p.history?<><h3>{t('Clubs and teams so far')}</h3><p className="sk-pre">{p.history}</p></>:null}</section>
     <section className="sk-card"><div className="sk-card-head"><h2>{t('Official figures')}</h2>{p.official?<span className="sk-tag">{t('From Thai League reports')}</span>:null}</div>
      {!p.official?<p className="sk-muted">{t('Self-reported profile: no official Thai League figures.')}</p>:!row?<p className="sk-muted">{t('No official figures for this season yet.')}</p>
