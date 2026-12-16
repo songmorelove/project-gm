@@ -88,3 +88,21 @@ test('the routes: contact details need a signed-in member, the list hides them, 
  assert.match(nav,/\{id:'seeking',label:'Players seeking a team',href:'\/players-seeking'\}/);
  assert.match(nav,/if\(u\.pathname==='\/find-team'\)return 'seeking';/);
 });
+
+test("parents can list a child; under-18 names are shortened on the public list; ages 6–70", () => {
+  const today = "2026-12-16";
+  const kid = { name: "ภูมิ สมมติ", dob: "2019-01-20", position: "FW", filledBy: "parent", consent: true,
+    guardian: { name: "คุณแม่ตัวอย่าง", relation: "แม่", contact: "0811111111", consent: true } };
+  const r = S.parseInput(kid, today);
+  assert.equal(r.ok, true);
+  assert.equal(r.input.filledBy, "parent");
+  const prof = { ...r.input, id: "abcdef12", owner: "g_x", status: "active", createdAt: 0, updatedAt: 0, expiresAt: 9e15 };
+  assert.equal(S.publicView(prof, today).name, "ภูมิ ส.");
+  assert.equal(S.contactView(prof, today).name, "ภูมิ สมมติ");
+  assert.equal(S.shortName("วนา เชื้อเมือง"), "วนา ช.");
+  assert.equal(S.parseInput({ ...kid, dob: "2021-01-01" }, today).ok, false); // 5 years old
+  const uncle = { name: "สมชาย ลุงตัวอย่าง", dob: "1960-03-01", position: "DF", consent: true, contacts: { phone: { value: "0800000000", show: true } } };
+  assert.equal(S.parseInput(uncle, today).ok, true); // 66
+  assert.equal(S.parseInput({ ...uncle, dob: "1950-03-01" }, today).ok, false); // 76
+  assert.equal(S.parseInput({ ...uncle, filledBy: "boss" }, today).input.filledBy, "self");
+});

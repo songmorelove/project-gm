@@ -198,3 +198,28 @@
  .sk-show-results{display:inline-flex;flex:1;justify-content:center}
 }
 @media (min-width:761px) and (max-width:899px){.sk-filters-foot{bottom:0}}
+/* who is filling in (player / parent), the "not found" shortcut, optional details folded away, easier reading */
+.sk-who{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.sk-who>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk-who button{min-height:52px;padding:8px 10px;border:1.5px solid #c3ceda;border-radius:12px;background:var(--gm-surface,#fff);color:var(--gm-text,#0f2239);font:inherit;font-size:15px;font-weight:600;line-height:1.25;cursor:pointer}
+.sk-who button[aria-checked="true"]{border-color:var(--gm-text,#0f2239);background:var(--gm-text,#0f2239);color:#fff}
+.sk-notfound{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.sk-notfound .sk-primary{align-self:stretch}
+.sk-more{border:1.5px dashed #b9c6d4;border-radius:14px;background:var(--gm-surface,#fff)}
+.sk-more>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;flex-direction:column;gap:3px;position:relative;padding-right:44px}
+.sk-more>summary::-webkit-details-marker{display:none}
+.sk-more>summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:700;color:var(--gm-accent-text,#b8122e)}
+.sk-more[open]>summary::after{content:"–"}
+.sk-more>summary b{font-size:16px}
+.sk-more>summary small{color:var(--gm-muted,#53647a);font-size:14px}
+.sk-more>.sk-card{border:0;border-top:1px solid var(--gm-line,#dce3eb);border-radius:0;box-shadow:none}
+.sk-form .sk-muted,.sk-signin .sk-muted,.sk-cols .sk-muted{font-size:15px}
+.sk-field>span,.sk-contact>label{font-size:15px}
+:root[data-theme="dark"] .sk-who button{background:var(--gm-raised);border-color:var(--gm-line);color:var(--gm-text)}
+:root[data-theme="dark"] .sk-who button[aria-checked="true"]{background:var(--gm-text);color:var(--gm-canvas)}
+:root[data-theme="dark"] .sk-more{background:var(--gm-surface);border-color:var(--gm-line)}
+.sk-morecontacts{margin-top:10px}
+.sk-morecontacts>summary{cursor:pointer;color:var(--gm-accent-text,#b8122e);font-weight:600;font-size:15px;padding:8px 0;list-style:none}
+.sk-morecontacts>summary::-webkit-details-marker{display:none}
+.sk-morecontacts[open]>summary{margin-bottom:8px}
+.sk-dateparts{grid-template-columns:1fr 1.15fr 1.2fr}

@@ -9,10 +9,15 @@
 export const SEEK_DAYS = 60;
 export const SEEK_MAX_BYTES = 8000;
 export const ADULT_AGE = 18;
+/** Youngest and oldest age a profile may have (owner 16 Dec: parents may list children; veterans welcome). */
+export const MIN_AGE = 6;
+export const MAX_AGE = 70;
+export const FILLED_BY = ["self", "parent"] as const;
+export type FilledBy = (typeof FILLED_BY)[number];
 
 export const POSITIONS = ["GK", "DF", "MF", "FW"] as const;
 export type PositionGroup = (typeof POSITIONS)[number];
-export const LEAGUES = ["T1", "T2", "T3", "abroad", "futsal", "amateur"] as const;
+export const LEAGUES = ["T1", "T2", "T3", "abroad", "futsal", "amateur", "youth", "veterans"] as const;
 export type LeagueWish = (typeof LEAGUES)[number];
 export const REGIONS = ["BKK", "CENTRAL", "EAST", "NORTH", "NORTHEAST", "SOUTH", "WEST"] as const;
 export type Region = (typeof REGIONS)[number];
@@ -26,6 +31,8 @@ export type ContactField = { value: string; show: boolean };
 
 /** What the person fills in (and may change). */
 export type SeekInput = {
+  /** Who filled it in: the player, or a parent for their child. */
+  filledBy: FilledBy;
   official: { personId: number; club: string; league: "T1" | "T2" | "T3" } | null;
   /** The person's own answer to "is this date of birth yours" against the official record (null: not an official player). */
   dobMatches: boolean | null;
@@ -100,7 +107,7 @@ export const emptyContacts = (): Record<ContactKind, ContactField> =>
   Object.fromEntries(CONTACT_KINDS.map(k => [k, { value: "", show: true }])) as Record<ContactKind, ContactField>;
 
 export function emptyInput(): SeekInput {
-  return { official: null, dobMatches: null, name: "", dob: "", nationality: "", position: "MF", positionDetail: "", secondPosition: "", foot: null,
+  return { filledBy: "self", official: null, dobMatches: null, name: "", dob: "", nationality: "", position: "MF", positionDetail: "", secondPosition: "", foot: null,
     heightCm: null, weightKg: null, contract: "free", contractUntil: null, availableFrom: null, leagues: [], regions: [], fee: "", bio: "",
     history: "", shirt: null, videos: [], contacts: emptyContacts(), guardian: null, consent: false };
 }
@@ -114,7 +121,7 @@ export function parseInput(body: unknown, today: string): { ok: true; input: See
   if (name.length < 2) return { ok: false, error: "name" };
   const dob = isDay(b.dob) ? b.dob as string : "";
   const age = ageOn(dob, today);
-  if (age === null || age < 8 || age > 60) return { ok: false, error: "dob" };
+  if (age === null || age < MIN_AGE || age > MAX_AGE) return { ok: false, error: "dob" };
   const position = pick(b.position, POSITIONS);
   if (!position) return { ok: false, error: "position" };
   const o = b.official as Record<string, unknown> | null | undefined;
@@ -135,6 +142,7 @@ export function parseInput(body: unknown, today: string): { ok: true; input: See
   if (b.consent !== true) return { ok: false, error: "consent" };
   const contract = pick(b.contract, CONTRACTS) ?? "free";
   const input: SeekInput = {
+    filledBy: pick(b.filledBy, FILLED_BY) ?? "self",
     official,
     dobMatches: official ? (b.dobMatches === true ? true : b.dobMatches === false ? false : null) : null,
     name, dob, nationality: str(b.nationality, 40), position,
@@ -158,14 +166,23 @@ export function publicView(p: SeekProfile, today: string): SeekPublic {
   const { owner: _o, contacts, guardian, dob: _d, dobMatches: _m, consent: _c, ...rest } = p;
   void _o; void _d; void _m; void _c;
   const contactKinds = minor ? (guardian ? ["phone" as ContactKind] : []) : CONTACT_KINDS.filter(k => contacts[k].show && contacts[k].value);
-  return { ...rest, fee: minor ? "" : rest.fee, age, minor, contactKinds };
+  return { ...rest, name: minor ? shortName(rest.name) : rest.name, fee: minor ? "" : rest.fee, age, minor, contactKinds };
+}
+
+/** Under 18 the public list shows the first name and the surname's first letter only ("ภูมิ ส."); the full name comes with the contact details after sign-in. */
+export function shortName(name: string): string {
+  const [first, ...rest] = name.trim().split(/\s+/);
+  const last = rest.join(" ");
+  // A Thai surname may start with a vowel sign written before its consonant (เ แ โ ใ ไ): take the first consonant.
+  const initial = Array.from(last).find(ch => /[ก-ฮ\p{L}]/u.test(ch) && !/[เแโใไ]/.test(ch)) ?? Array.from(last)[0];
+  return last ? `${first} ${initial}.` : first ?? "";
 }
 
 /** The details a signed-in visitor sees after pressing "see contact details". */
-export function contactView(p: SeekProfile, today: string): { minor: boolean; items: { kind: ContactKind | "guardian"; label: string; value: string }[] } {
+export function contactView(p: SeekProfile, today: string): { minor: boolean; name: string; items: { kind: ContactKind | "guardian"; label: string; value: string }[] } {
   const age = ageOn(p.dob, today), minor = age !== null && age < ADULT_AGE;
-  if (minor) return { minor, items: p.guardian ? [{ kind: "guardian", label: [p.guardian.name, p.guardian.relation].filter(Boolean).join(" · "), value: p.guardian.contact }] : [] };
-  return { minor, items: CONTACT_KINDS.filter(k => p.contacts[k].show && p.contacts[k].value).map(k => ({ kind: k, label: k, value: p.contacts[k].value })) };
+  if (minor) return { minor, name: p.name, items: p.guardian ? [{ kind: "guardian", label: [p.guardian.name, p.guardian.relation].filter(Boolean).join(" · "), value: p.guardian.contact }] : [] };
+  return { minor, name: p.name, items: CONTACT_KINDS.filter(k => p.contacts[k].show && p.contacts[k].value).map(k => ({ kind: k, label: k, value: p.contacts[k].value })) };
 }
 
 /** Live on the list: active and not past its 60 days. */

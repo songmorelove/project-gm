@@ -1063,3 +1063,10 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   lists everything still missing at once and marks those fields red (scrolls to the first), the phone filter panel
   ends with a sticky "show N players" button, empty facts are hidden on a profile, and the hero says "contract until
   <date>" instead of "until… · free now".
+  Second pass (owner: "ลุงอายุ 50 ทำได้ไหม" and "ผู้ปกครองฝากให้ลูก"): step 1 asks who fills it in, the player or a
+  parent for their child (filledBy). Ages 6–70. A parent gives their own name and phone and one consent box; the
+  profile shows "listed by a parent". Under 18 the public list shows the first name and the surname's first letter
+  (shortName); the full name comes with the contact details after sign-in. Short form: name, birth date, position,
+  phone or LINE, consent; the rest folds under "add more so teams notice". Name not found → one button "make a profile
+  for <name>". Levels gained youth/academy and veterans 35+; age filter bands u15, 15–19, 20–25, 26–34, 35+. Bigger
+  helper text. Privacy policy wording updated. tests/asia.test.mjs fails on the live Asia data of 16 Dec, not on this.
