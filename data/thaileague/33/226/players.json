@@ -2,7 +2,7 @@
  {
   "team": 7145,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7145&page=1",
-  "retrievedAt": "2026-12-16T23:14:30.610Z",
+  "retrievedAt": "2026-12-17T09:38:11.336Z",
   "players": [
    {
     "id": 15225,
@@ -1076,6 +1076,69 @@
     "academies": []
    },
    {
+    "id": 16116,
+    "first_name": "คณพศ",
+    "last_name": "กาดี",
+    "first_name_en": "Khanaphod",
+    "last_name_en": "Kadee",
+    "full_name": "คณพศ กาดี",
+    "full_name_en": "Khanaphod Kadee",
+    "club_name": "เมืองทอง ยูไนเต็ด",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20211015-153011-677fee66-d408-4f00-b1e0-8efb2f254d84.png",
+    "position_name": "ผู้รักษาประตู",
+    "position_name_en": "GoalKeeper",
+    "position_short_name": "GK",
+    "age": 24,
+    "nationality": {
+     "code": "TH",
+     "name": "Thailand"
+    },
+    "gender": null,
+    "weight": 78,
+    "height": 187,
+    "birth_date": "2002-07-26",
+    "nationality_zone": null,
+    "age_zone": null,
+    "banned": false,
+    "waiting_payment": false,
+    "tnm_shirt_number": 26,
+    "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20261217-114826-cfbff5e0-ea7a-438a-8a12-48448ad91bfb.jpg",
+    "total_line_up": 12,
+    "total_subtitutes_on_bench": 3,
+    "total_man_of_the_match": 1,
+    "total_substitute_in": 0,
+    "total_substitute_out": 1,
+    "total_assist": 0,
+    "total_time": 1080,
+    "match_count": 12,
+    "clean_sheet": 3,
+    "goal_for": 0,
+    "penalty_goal": 0,
+    "penalty_goal_miss": 0,
+    "own_goal": 0,
+    "yellow_card_acc": 0,
+    "red_card_serious_foul_play_acc": 0,
+    "red_card_violent_conduct_acc": 0,
+    "yellow_card": 0,
+    "red_card_serious_foul_play": 0,
+    "red_card_violent_conduct": 0,
+    "second_yellow_count": 0,
+    "goal_against": -13,
+    "shirt_name": "KHANAPHOD",
+    "shirt_number": 26,
+    "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20261217-114807-6a16e2a2-a8cd-43af-b5ab-b116cf33e237.png",
+    "loan_source_club_shirt_name": null,
+    "loan_source_club_shirt_number": null,
+    "club": 106,
+    "person": 22651,
+    "position": 1,
+    "contract": 131170,
+    "loan_contract": null,
+    "loan_source_club": null,
+    "loan_source_club_position": null,
+    "academies": []
+   },
+   {
     "id": 57067,
     "first_name": "MICHAEL",
     "last_name": "KEMPTER",
@@ -1202,69 +1265,6 @@
     "academies": []
    },
    {
-    "id": 33463,
-    "first_name": "นิติศักดิ์",
-    "last_name": "อนุลุน",
-    "first_name_en": "NITISAK",
-    "last_name_en": "ANULUN",
-    "full_name": "นิติศักดิ์ อนุลุน",
-    "full_name_en": "NITISAK ANULUN",
-    "club_name": "เมืองทอง ยูไนเต็ด",
-    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20211015-153011-677fee66-d408-4f00-b1e0-8efb2f254d84.png",
-    "position_name": "กองกลาง",
-    "position_name_en": "Midfielder",
-    "position_short_name": "MF",
-    "age": 22,
-    "nationality": {
-     "code": "TH",
-     "name": "Thailand"
-    },
-    "gender": 1,
-    "weight": 59,
-    "height": 168,
-    "birth_date": "2004-02-11",
-    "nationality_zone": null,
-    "age_zone": "U23",
-    "banned": false,
-    "waiting_payment": false,
-    "tnm_shirt_number": 2,
-    "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260825-155556-abc26be9-ca40-446f-b82d-40ca0041c1aa.png",
-    "total_line_up": 0,
-    "total_subtitutes_on_bench": 0,
-    "total_man_of_the_match": 0,
-    "total_substitute_in": 0,
-    "total_substitute_out": 0,
-    "total_assist": 0,
-    "total_time": 0,
-    "match_count": 0,
-    "clean_sheet": 0,
-    "goal_for": 0,
-    "penalty_goal": 0,
-    "penalty_goal_miss": 0,
-    "own_goal": 0,
-    "yellow_card_acc": 0,
-    "red_card_serious_foul_play_acc": 0,
-    "red_card_violent_conduct_acc": 0,
-    "yellow_card": 0,
-    "red_card_serious_foul_play": 0,
-    "red_card_violent_conduct": 0,
-    "second_yellow_count": 0,
-    "goal_against": 0,
-    "shirt_name": "NITISAK",
-    "shirt_number": 30,
-    "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20251216-200544-f81a4309-165b-4a27-ad8f-d9212796a67a.png",
-    "loan_source_club_shirt_name": null,
-    "loan_source_club_shirt_number": null,
-    "club": 106,
-    "person": 55455,
-    "position": 3,
-    "contract": 100854,
-    "loan_contract": null,
-    "loan_source_club": null,
-    "loan_source_club_position": null,
-    "academies": []
-   },
-   {
     "id": 37955,
     "first_name": "เสฏฐพงษ์",
     "last_name": "พิมพ์จันทร์",
@@ -1322,6 +1322,69 @@
     "person": 60825,
     "position": 3,
     "contract": 132528,
+    "loan_contract": null,
+    "loan_source_club": null,
+    "loan_source_club_position": null,
+    "academies": []
+   },
+   {
+    "id": 33463,
+    "first_name": "นิติศักดิ์",
+    "last_name": "อนุลุน",
+    "first_name_en": "NITISAK",
+    "last_name_en": "ANULUN",
+    "full_name": "นิติศักดิ์ อนุลุน",
+    "full_name_en": "NITISAK ANULUN",
+    "club_name": "เมืองทอง ยูไนเต็ด",
+    "club_logo": "https://competition.tl.prod.c0d1um.io/media/club/logos/20211015-153011-677fee66-d408-4f00-b1e0-8efb2f254d84.png",
+    "position_name": "กองกลาง",
+    "position_name_en": "Midfielder",
+    "position_short_name": "MF",
+    "age": 22,
+    "nationality": {
+     "code": "TH",
+     "name": "Thailand"
+    },
+    "gender": 1,
+    "weight": 59,
+    "height": 168,
+    "birth_date": "2004-02-11",
+    "nationality_zone": null,
+    "age_zone": "U23",
+    "banned": false,
+    "waiting_payment": false,
+    "tnm_shirt_number": 2,
+    "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260825-155556-abc26be9-ca40-446f-b82d-40ca0041c1aa.png",
+    "total_line_up": 0,
+    "total_subtitutes_on_bench": 0,
+    "total_man_of_the_match": 0,
+    "total_substitute_in": 0,
+    "total_substitute_out": 0,
+    "total_assist": 0,
+    "total_time": 0,
+    "match_count": 0,
+    "clean_sheet": 0,
+    "goal_for": 0,
+    "penalty_goal": 0,
+    "penalty_goal_miss": 0,
+    "own_goal": 0,
+    "yellow_card_acc": 0,
+    "red_card_serious_foul_play_acc": 0,
+    "red_card_violent_conduct_acc": 0,
+    "yellow_card": 0,
+    "red_card_serious_foul_play": 0,
+    "red_card_violent_conduct": 0,
+    "second_yellow_count": 0,
+    "goal_against": 0,
+    "shirt_name": "NITISAK",
+    "shirt_number": 30,
+    "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20251216-200544-f81a4309-165b-4a27-ad8f-d9212796a67a.png",
+    "loan_source_club_shirt_name": null,
+    "loan_source_club_shirt_number": null,
+    "club": 106,
+    "person": 55455,
+    "position": 3,
+    "contract": 100854,
     "loan_contract": null,
     "loan_source_club": null,
     "loan_source_club_position": null,
@@ -1836,7 +1899,7 @@
  {
   "team": 7144,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7144&page=1",
-  "retrievedAt": "2026-12-16T23:14:31.253Z",
+  "retrievedAt": "2026-12-17T09:38:11.820Z",
   "players": [
    {
     "id": 57456,
@@ -2240,8 +2303,8 @@
     "birth_date": "1999-08-20",
     "nationality_zone": "F",
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 10,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260902-141424-82a77e2d-34af-4372-9cbf-1754f19ff8b5.png",
     "total_line_up": 13,
@@ -3437,8 +3500,8 @@
     "birth_date": "2000-08-15",
     "nationality_zone": null,
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 90,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260902-140647-5dbee801-3544-4713-81b0-0e3e454107e0.png",
     "total_line_up": 14,
@@ -3481,7 +3544,7 @@
  {
   "team": 7143,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7143&page=1",
-  "retrievedAt": "2026-12-16T23:14:31.609Z",
+  "retrievedAt": "2026-12-17T09:38:12.452Z",
   "players": [
    {
     "id": 4161,
@@ -4326,8 +4389,8 @@
     "birth_date": "2003-08-20",
     "nationality_zone": null,
     "age_zone": "U23",
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 20,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260901-130701-e0378e5f-3ab3-445f-a32c-39be303aee9c.jpg",
     "total_line_up": 5,
@@ -6953,7 +7016,7 @@
  {
   "team": 7142,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7142&page=1",
-  "retrievedAt": "2026-12-16T23:14:31.945Z",
+  "retrievedAt": "2026-12-17T09:38:12.507Z",
   "players": [
    {
     "id": 62440,
@@ -8491,8 +8554,8 @@
     "birth_date": "2005-10-13",
     "nationality_zone": null,
     "age_zone": "U21",
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 37,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260831-141720-a76dcbfa-ff01-4bb8-8d3d-030a348e758f.jpg",
     "total_line_up": 12,
@@ -9921,7 +9984,7 @@
  {
   "team": 7141,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7141&page=1",
-  "retrievedAt": "2026-12-16T23:14:32.215Z",
+  "retrievedAt": "2026-12-17T09:38:13.141Z",
   "players": [
    {
     "id": 4969,
@@ -12007,7 +12070,7 @@
  {
   "team": 7140,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7140&page=1",
-  "retrievedAt": "2026-12-16T23:14:32.830Z",
+  "retrievedAt": "2026-12-17T09:38:13.605Z",
   "players": [
    {
     "id": 3959,
@@ -15479,7 +15542,7 @@
  {
   "team": 7139,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7139&page=1",
-  "retrievedAt": "2026-12-16T23:14:33.873Z",
+  "retrievedAt": "2026-12-17T09:38:15.157Z",
   "players": [
    {
     "id": 15375,
@@ -18636,7 +18699,7 @@
  {
   "team": 7138,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7138&page=1",
-  "retrievedAt": "2026-12-16T23:14:34.078Z",
+  "retrievedAt": "2026-12-17T09:38:14.878Z",
   "players": [
    {
     "id": 62530,
@@ -20281,7 +20344,7 @@
  {
   "team": 7137,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7137&page=1",
-  "retrievedAt": "2026-12-16T23:14:34.097Z",
+  "retrievedAt": "2026-12-17T09:38:15.275Z",
   "players": [
    {
     "id": 3136,
@@ -22178,7 +22241,7 @@
  {
   "team": 7136,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7136&page=1",
-  "retrievedAt": "2026-12-16T23:14:35.262Z",
+  "retrievedAt": "2026-12-17T09:38:16.729Z",
   "players": [
    {
     "id": 18798,
@@ -24390,7 +24453,7 @@
  {
   "team": 7135,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7135&page=1",
-  "retrievedAt": "2026-12-16T23:14:35.900Z",
+  "retrievedAt": "2026-12-17T09:38:16.933Z",
   "players": [
    {
     "id": 3950,
@@ -27799,7 +27862,7 @@
  {
   "team": 7134,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7134&page=1",
-  "retrievedAt": "2026-12-16T23:14:35.483Z",
+  "retrievedAt": "2026-12-17T09:38:17.115Z",
   "players": [
    {
     "id": 863,
@@ -29633,7 +29696,7 @@
  {
   "team": 7133,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7133&page=1",
-  "retrievedAt": "2026-12-16T23:14:36.090Z",
+  "retrievedAt": "2026-12-17T09:38:17.728Z",
   "players": [
    {
     "id": 4796,
@@ -31404,7 +31467,7 @@
  {
   "team": 7132,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7132&page=1",
-  "retrievedAt": "2026-12-16T23:14:36.827Z",
+  "retrievedAt": "2026-12-17T09:38:18.711Z",
   "players": [
    {
     "id": 30621,
@@ -31745,8 +31808,8 @@
     "birth_date": "1998-12-06",
     "nationality_zone": null,
     "age_zone": null,
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 8,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260827-103022-2b568a86-bd56-4cf6-9afb-19523aac159b.jpg",
     "total_line_up": 14,
@@ -33005,8 +33068,8 @@
     "birth_date": "2004-04-29",
     "nationality_zone": null,
     "age_zone": "U23",
-    "banned": true,
-    "waiting_payment": true,
+    "banned": false,
+    "waiting_payment": false,
     "tnm_shirt_number": 47,
     "tnm_photo": "https://competition.tl.prod.c0d1um.io/media/team_player/profile_picture/20260827-110329-86dd6428-0063-4553-9a52-ae5ee0ca233f.png",
     "total_line_up": 10,
@@ -33427,7 +33490,7 @@
  {
   "team": 7131,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7131&page=1",
-  "retrievedAt": "2026-12-16T23:14:37.136Z",
+  "retrievedAt": "2026-12-17T09:38:19.098Z",
   "players": [
    {
     "id": 14989,
@@ -36647,7 +36710,7 @@
  {
   "team": 7130,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7130&page=1",
-  "retrievedAt": "2026-12-16T23:14:37.482Z",
+  "retrievedAt": "2026-12-17T09:38:19.415Z",
   "players": [
    {
     "id": 4743,
@@ -38481,7 +38544,7 @@
  {
   "team": 7129,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7129&page=1",
-  "retrievedAt": "2026-12-16T23:14:38.169Z",
+  "retrievedAt": "2026-12-17T09:38:19.695Z",
   "players": [
    {
     "id": 1243,
@@ -40315,7 +40378,7 @@
  {
   "team": 7128,
   "url": "https://competition.tl.prod.c0d1um.io/thaileague/api/player-public/all_players_search/?tournament=226&tournament_team=7128&page=1",
-  "retrievedAt": "2026-12-16T23:14:38.118Z",
+  "retrievedAt": "2026-12-17T09:38:20.170Z",
   "players": [
    {
     "id": 4994,
