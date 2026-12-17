@@ -6,7 +6,7 @@
   "last_name": "ประจวบมอญ",
   "first_name_en": "CHINNAWAT",
   "last_name_en": "PRACHUAPMON",
-  "goal_for": 5
+  "goal_for": 6
  },
  {
   "person_id": 62811,
@@ -54,15 +54,6 @@
   "goal_for": 3
  },
  {
-  "person_id": 11763,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-122656-44122883-c826-4ff0-8860-95166af7e31e.png",
-  "first_name": "สิทธิโชค",
-  "last_name": "กันหนู",
-  "first_name_en": "SITTICHOK",
-  "last_name_en": "KANNOO",
-  "goal_for": 3
- },
- {
   "person_id": 93773,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-161150-cc6b416f-d74f-448d-8420-c7684b4bc63b.png",
   "first_name": "ADEWUMI NICOHOLAS",
@@ -78,6 +69,15 @@
   "last_name": "FERNANDES DE OLIVEIRA SILVERIO",
   "first_name_en": "DEYVISON",
   "last_name_en": "FERNANDES DE OLIVEIRA SILVERIO",
+  "goal_for": 3
+ },
+ {
+  "person_id": 11763,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-122656-44122883-c826-4ff0-8860-95166af7e31e.png",
+  "first_name": "สิทธิโชค",
+  "last_name": "กันหนู",
+  "first_name_en": "SITTICHOK",
+  "last_name_en": "KANNOO",
   "goal_for": 3
  },
  {
