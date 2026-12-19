@@ -6,7 +6,7 @@
   "last_name": "De Magalhaes Souza",
   "first_name_en": "Elias Emanuel",
   "last_name_en": "De Magalhaes Souza",
-  "goal_for": 11
+  "goal_for": 14
  },
  {
   "person_id": 87039,
@@ -16,33 +16,6 @@
   "first_name_en": "MUBARAK MOHAMMED",
   "last_name_en": "AHMED",
   "goal_for": 10
- },
- {
-  "person_id": 8510,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-193705-b6e4e580-2138-4caf-98b6-45829ae9364e.png",
-  "first_name": "ชิดชนก",
-  "last_name": "ไชยแสนสุรินธร",
-  "first_name_en": "CHITCHANOK",
-  "last_name_en": "XAYSENSOURINTHONE",
-  "goal_for": 8
- },
- {
-  "person_id": 20921,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155329-a1395523-015d-4e10-81b4-feca22426e37.png",
-  "first_name": "ปิยณัฐ",
-  "last_name": "ทอดสนิท",
-  "first_name_en": "PAYANAT",
-  "last_name_en": "THODSANID",
-  "goal_for": 8
- },
- {
-  "person_id": 94735,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115514-9482d998-82da-41bf-a94b-c6500fdfcdf9.png",
-  "first_name": "LUCAS",
-  "last_name": "DE LIMA MAXIMO",
-  "first_name_en": "LUCAS",
-  "last_name_en": "DE LIMA MAXIMO",
-  "goal_for": 8
  },
  {
   "person_id": 22072,
@@ -63,6 +36,15 @@
   "goal_for": 8
  },
  {
+  "person_id": 94735,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-115514-9482d998-82da-41bf-a94b-c6500fdfcdf9.png",
+  "first_name": "LUCAS",
+  "last_name": "DE LIMA MAXIMO",
+  "first_name_en": "LUCAS",
+  "last_name_en": "DE LIMA MAXIMO",
+  "goal_for": 8
+ },
+ {
   "person_id": 94724,
   "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260826-204639-8d8ac85e-fe96-49cf-b94c-6e3d22b4566f.png",
   "first_name": "SAMUEL",
@@ -72,13 +54,22 @@
   "goal_for": 8
  },
  {
-  "person_id": 795,
-  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-194101-f68f5675-1e90-4cbd-8058-c059460753b3.png",
-  "first_name": "TIAGO",
-  "last_name": "OLIVEIRA DE SOUZA",
-  "first_name_en": "TIAGO",
-  "last_name_en": "OLIVEIRA DE SOUZA",
-  "goal_for": 7
+  "person_id": 20921,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-155329-a1395523-015d-4e10-81b4-feca22426e37.png",
+  "first_name": "ปิยณัฐ",
+  "last_name": "ทอดสนิท",
+  "first_name_en": "PAYANAT",
+  "last_name_en": "THODSANID",
+  "goal_for": 8
+ },
+ {
+  "person_id": 8510,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260827-193705-b6e4e580-2138-4caf-98b6-45829ae9364e.png",
+  "first_name": "ชิดชนก",
+  "last_name": "ไชยแสนสุรินธร",
+  "first_name_en": "CHITCHANOK",
+  "last_name_en": "XAYSENSOURINTHONE",
+  "goal_for": 8
  },
  {
   "person_id": 1910,
@@ -87,6 +78,15 @@
   "last_name": "RAKOTONOMENJANAHARY",
   "first_name_en": "JOHN BAGGIO MARTIAL",
   "last_name_en": "RAKOTONOMENJANAHARY",
+  "goal_for": 7
+ },
+ {
+  "person_id": 795,
+  "photo": "https://competition.tl.prod.c0d1um.io/media/player/profile_picture/20260831-194101-f68f5675-1e90-4cbd-8058-c059460753b3.png",
+  "first_name": "TIAGO",
+  "last_name": "OLIVEIRA DE SOUZA",
+  "first_name_en": "TIAGO",
+  "last_name_en": "OLIVEIRA DE SOUZA",
   "goal_for": 7
  }
 ]
