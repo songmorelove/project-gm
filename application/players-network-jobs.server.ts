@@ -1,0 +1,66 @@
+/**
+ * What the public pages show of teams and listings (sprint 5): หางาน (/jobs), a listing (/jobs/<id>), a team page
+ * (/o/<id>) and the team directory (/teams). Held listings (see players-network-teams.ts) and hidden teams stay out.
+ */
+import { usageReady } from "./usage-store.server";
+import { LISTING_KINDS, REGION_TH, listingHeld, listingOpen, moneyLine, posTh, publicTeam, teamTypeTh, whenTh, type Listing, type PublicTeam, type Team } from "./players-network-teams";
+import { allTeams, getListing, getTeam, getTeams, interestCounts, recentListings } from "./players-network-teams.server";
+import type { TeamListing } from "./players-network-search";
+
+const bangkokDay = (now = Date.now()) => new Date(now + 7 * 3600_000).toISOString().slice(0, 10);
+const ago = (ms: number, now = Date.now()) => {
+  const m = Math.max(1, Math.round((now - ms) / 60_000));
+  return m < 60 ? `${m} นาที` : m < 1440 ? `${Math.round(m / 60)} ชม.` : `${Math.round(m / 1440)} วัน`;
+};
+export const teamSub = (t: Pick<Team, "type" | "region" | "province">) => [teamTypeTh(t.type), t.province || REGION_TH[t.region]].filter(Boolean).join(" · ");
+
+export function listingCard(l: Listing, t: Team, interested: number): TeamListing {
+  const m = moneyLine(l);
+  return {
+    id: l.id, href: `/jobs/${l.id}`, teamHref: `/o/${t.id}`, kind: l.kind, team: t.name, teamSub: teamSub(t), verified: t.verified, title: l.title,
+    where: l.where, when: whenTh(l), positions: [posTh(l.positions)], ages: `${l.ageMin}–${l.ageMax} ปี`,
+    level: LISTING_KINDS.find(k => k.id === l.kind)?.th ?? "", cost: m.text, costWarn: m.warn, posted: ago(l.createdAt), interested,
+  };
+}
+
+/** Open listings anyone can see, newest first; `kind` narrows to one kind. */
+export async function publicListings(kind = ""): Promise<TeamListing[]> {
+  if (!usageReady()) return [];
+  const today = bangkokDay();
+  const all = (await recentListings(300)).filter(l => listingOpen(l, today) && (!kind || l.kind === kind));
+  if (!all.length) return [];
+  const teams = await getTeams(all.map(l => l.team));
+  const shown = all.filter(l => { const t = teams.get(l.team); return t && t.status === "active" && !listingHeld(l, t); });
+  const counts = await interestCounts(shown.map(l => l.id));
+  return shown.map(l => listingCard(l, teams.get(l.team)!, counts.get(l.id) ?? 0));
+}
+
+export type ListingPage = { listing: Listing; team: PublicTeam; card: TeamListing; open: boolean; held: boolean };
+export async function listingPage(id: string): Promise<ListingPage | null> {
+  if (!usageReady()) return null;
+  const l = await getListing(id);
+  const t = l ? await getTeam(l.team) : null;
+  if (!l || !t || l.status === "removed" || t.status === "removed") return null;
+  const count = (await interestCounts([l.id])).get(l.id) ?? 0;
+  return { listing: l, team: publicTeam(t), card: listingCard(l, t, count), open: listingOpen(l, bangkokDay()) && t.status === "active", held: listingHeld(l, t) };
+}
+
+export type TeamPage = { team: PublicTeam; listings: TeamListing[]; hidden: boolean };
+export async function teamPage(id: string): Promise<TeamPage | null> {
+  if (!usageReady()) return null;
+  const t = await getTeam(id);
+  if (!t || t.status === "removed") return null;
+  const today = bangkokDay();
+  const ls = (await recentListings(300)).filter(l => l.team === t.id && listingOpen(l, today) && !listingHeld(l, t));
+  const counts = await interestCounts(ls.map(l => l.id));
+  return { team: publicTeam(t), listings: ls.map(l => listingCard(l, t, counts.get(l.id) ?? 0)), hidden: t.status !== "active" };
+}
+
+/** The team directory: active teams, verified first, then by kind and name. */
+export async function publicTeams(type = "", q = ""): Promise<PublicTeam[]> {
+  if (!usageReady()) return [];
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return (await allTeams()).filter(t => t.status === "active" && (!type || t.type === type) &&
+    words.every(w => [t.name, t.province, REGION_TH[t.region], teamTypeTh(t.type)].join(" ").toLowerCase().includes(w)))
+    .sort((a, b) => Number(b.verified) - Number(a.verified) || a.name.localeCompare(b.name, "th")).map(publicTeam);
+}

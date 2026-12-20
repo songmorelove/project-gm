@@ -26,6 +26,7 @@ export function PeopleView({ q, results, demo }: { q: PeopleQuery; results: Netw
       </form>
       <div className="ls-pills">
         <Link className="ls-pill ls-net" href="/network">เครือข่ายของฉัน ›</Link>
+        <Link className="ls-pill ls-net" href="/teams">ค้นหาทีม ›</Link>
         <Pill href={peopleHref(q, { open: true })} on={q.open}>● เปิดหาทีม</Pill>
         <Drop label="ตำแหน่ง" value={pos?.th ?? ""}>{POS_GROUPS.map(g => <Pill key={g.id} href={peopleHref(q, { pos: g.id })} on={q.pos === g.id}>{g.th}</Pill>)}</Drop>
         <Drop label="อายุ" value={age ? `${age.th} ปี` : ""}>{AGE_BANDS.map(b => <Pill key={b.id} href={peopleHref(q, { age: b.id })} on={q.age === b.id}>{b.th}</Pill>)}</Drop>
@@ -51,35 +52,39 @@ export function PeopleView({ q, results, demo }: { q: PeopleQuery; results: Netw
       </section>
       <aside className="pn-side pn-right">
         <div className="pn-scard"><h2>คุณเป็นนักเตะ?</h2><p>ลงโปรไฟล์ฟรี ให้ทีม โค้ช และแมวมองค้นเจอคุณในหน้านี้</p><Link className="pn-sbtn" href="/me">สร้างหรือแก้โปรไฟล์</Link></div>
-        <div className="pn-scard"><h2>สำหรับทีมและโค้ช</h2><p>เปิดโปรไฟล์เพื่อดูคลิปและสถิติ ช่องทางติดต่อเห็นได้หลังเข้าสู่ระบบ ส่วนนักเตะอายุต่ำกว่า 18 ปี ต้องติดต่อผ่านผู้ปกครองทุกครั้ง</p><Link className="pn-more" href="/jobs">ดูประกาศหานักเตะ ›</Link></div>
+        <div className="pn-scard"><h2>สำหรับทีมและโค้ช</h2><p>เปิดโปรไฟล์เพื่อดูคลิปและสถิติ ช่องทางติดต่อเห็นได้หลังเข้าสู่ระบบ ส่วนนักเตะอายุต่ำกว่า 18 ปี ผู้ปกครองต้องอนุมัติก่อนทุกครั้ง</p><Link className="pn-sbtn" href="/o/new">สร้างหน้าทีม / ลงประกาศ</Link></div>
       </aside>
     </div>
   </div>;
 }
 
-export function JobsView({ listings }: { listings: TeamListing[] }) {
+const JOB_TABS = [["", "ทั้งหมด"], ["trial", "คัดตัว"], ["recruit", "รับเข้าทีม"], ["guest", "หาผู้เล่นเสริม"], ["mine", "ที่ฉันกดสนใจ"]] as const;
+export function JobsView({ listings, kind = "", signedIn = false }: { listings: TeamListing[]; kind?: string; signedIn?: boolean }) {
   const demo = listings.some(l => l.demo);
   return <div className="pn-cols pn-cols3">
     <aside className="pn-side pn-left">
       <div className="pn-scard"><h2>การหาทีมของฉัน</h2><p>เปิดสถานะ “กำลังหาทีม” ให้ทีมเห็นปุ่มติดต่อในโปรไฟล์ของคุณ เปิดได้ครั้งละ 60 วัน</p><Link className="pn-sbtn" href="/me">ตั้งค่าการหาทีม</Link></div>
-      <nav className="pn-scard pn-links" aria-label="ทางลัด"><span className="ls-soon">ประกาศที่บันทึกไว้ (เร็วๆ นี้)</span><span className="ls-soon">ประกาศที่ฉันกดสนใจ (เร็วๆ นี้)</span><Link href="/people">หาคน: ค้นหานักเตะ</Link></nav>
+      <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/jobs?k=mine">ประกาศที่ฉันกดสนใจ</Link><Link href="/teams">ทีมทั้งหมด</Link><Link href="/people">หาคน: ค้นหานักเตะ</Link></nav>
     </aside>
     <section className="ls-card" aria-labelledby="ls-jobs-h">
       <h1 id="ls-jobs-h">หางาน <small>ประกาศคัดตัวและทีมที่หานักเตะ</small></h1>
-      {demo ? <p className="pn-demo">ตัวอย่าง: ทีมจะลงประกาศเองได้ในรอบถัดไป ประกาศด้านล่างเป็นข้อมูลสมมติ ใช้ดูหน้าตาเท่านั้น</p> : null}
+      <nav className="ls-pills ls-tabs" aria-label="ประเภทประกาศ">{JOB_TABS.map(([k, th]) => <Link key={k} className={`ls-pill${kind === k ? " on" : ""}`} aria-current={kind === k ? "page" : undefined} href={k ? `/jobs?k=${k}` : "/jobs"}>{th}</Link>)}</nav>
+      {demo ? <p className="pn-demo">ยังไม่มีทีมลงประกาศ{kind && kind !== "mine" ? "ประเภทนี้" : ""} ประกาศด้านล่างเป็นตัวอย่าง ชื่อทีมสมมติ ใช้ดูหน้าตาเท่านั้น</p> : null}
+      {kind === "mine" && !signedIn ? <p className="ls-empty">เข้าสู่ระบบเพื่อดูประกาศที่คุณกดสนใจ <a href="/api/member/google?next=%2Fjobs%3Fk%3Dmine">เข้าสู่ระบบด้วย Google</a></p>
+        : !listings.length ? <p className="ls-empty">{kind === "mine" ? "ยังไม่ได้กดสนใจประกาศไหน" : "ยังไม่มีประกาศประเภทนี้"}</p> : null}
       <ul className="ls-jobs">{listings.map(l => <li key={l.id}>
         <span className="ls-logo" aria-hidden>{initials(l.team)}</span>
-        <div className="ls-job"><b className="ls-title">{l.title}</b>
-          <span className="ls-team">{l.team}{l.verified ? <span className="ls-ok" title="ทีมยืนยันแล้ว">✓</span> : null} · {l.teamSub}</span>
+        <div className="ls-job">{l.href ? <Link className="ls-title" href={l.href}>{l.title}</Link> : <b className="ls-title">{l.title}</b>}
+          <span className="ls-team">{l.teamHref ? <Link href={l.teamHref}>{l.team}</Link> : l.team}{l.verified ? <span className="ls-ok" title="ทีมยืนยันแล้ว">✓</span> : <span className="ls-unv" title="ทีมยังไม่ได้รับการยืนยัน">ยังไม่ยืนยัน</span>} · {l.teamSub}</span>
           <span className="ls-sub">{l.where} · {l.when}</span>
-          <span className="ls-tags"><i>{l.level}</i><i>{l.positions.join(", ")}</i><i>อายุ {l.ages}</i><i className="g">ค่าคัดตัว {l.cost}</i></span>
+          <span className="ls-tags"><i className={l.kind === "guest" ? "k" : ""}>{l.level}</i><i>{l.positions.join(", ")}</i><i>อายุ {l.ages}</i><i className={l.costWarn ? "w" : "g"}>{l.costWarn ? "⚠️ " : ""}{l.cost}</i></span>
           <span className="ls-meta">ลงประกาศ {l.posted} ที่แล้ว · {l.interested} คนสนใจ</span></div>
-        <span className="ls-btn" aria-disabled="true" title="กดสนใจได้เมื่อทีมลงประกาศจริง">✋ สนใจ</span>
+        {l.href ? <Link className="ls-btn" href={l.href}>ดูประกาศ</Link> : <span className="ls-btn" aria-disabled="true" title="ตัวอย่าง">✋ สนใจ</span>}
       </li>)}</ul>
     </section>
     <aside className="pn-side pn-right">
-      <div className="pn-scard"><h2>ทีม อะคาเดมี โรงเรียน</h2><p>ลงประกาศคัดตัวหรือหานักเตะได้ฟรี (เปิดเร็วๆ นี้) ระหว่างนี้ค้นหานักเตะได้เลยในหน้าหาคน</p><Link className="pn-sbtn" href="/people">ค้นหานักเตะ</Link></div>
-      <div className="pn-scard ls-warn"><h2>⚠️ ระวังมิจฉาชีพ</h2><p>ทีมจริงไม่เรียกเก็บเงินค่าคัดตัวผ่านการโอน ถ้ามีคนขอเงิน อย่าโอน และกดรายงานโปรไฟล์นั้น</p></div>
+      <div className="pn-scard"><h2>ทีม อะคาเดมี โรงเรียน บอลเดินสาย</h2><p>สร้างหน้าทีมฟรี แล้วลงประกาศคัดตัว รับนักเตะเข้าทีม หรือหาผู้เล่นเสริมรายนัด คนที่กดสนใจจะแจ้งเตือนไปที่แอดมินทีม</p><Link className="pn-sbtn" href="/o/new">สร้างหน้าทีม / ลงประกาศ</Link></div>
+      <div className="pn-scard ls-warn"><h2>⚠️ ระวังมิจฉาชีพ</h2><p>ดูติ๊กฟ้า ✓ ก่อนไปคัดตัว ทีมที่ยังไม่ยืนยันมีป้ายเตือน ทีมจริงส่วนใหญ่ไม่เก็บค่าคัดตัว ถ้ามีคนขอให้โอนเงิน อย่าโอน และกดรายงาน</p></div>
     </aside>
   </div>;
 }

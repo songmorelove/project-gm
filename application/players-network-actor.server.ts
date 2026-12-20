@@ -9,16 +9,16 @@ import type { Member } from "./membership";
 
 const bangkokDay = (now = Date.now()) => new Date(now + 7 * 3600_000).toISOString().slice(0, 10);
 
-export type Actor = { member: string; name: string; handle: string | null; sub: string; minor: boolean };
+export type Actor = { member: string; name: string; handle: string | null; sub: string; minor: boolean; age: number | null };
 export async function actorOf(m: Member): Promise<Actor> {
   const p = await profileOf(m.id).catch(() => null);
   if (p && (p.status === "active" || p.status === "found")) {
     const v = publicView(p, bangkokDay());
-    return { member: m.id, name: v.name, handle: p.id, minor: v.minor,
+    return { member: m.id, name: v.name, handle: p.id, minor: v.minor, age: v.age,
       sub: [v.official ? `${v.official.club} · ${v.official.league}` : "", v.minor ? "ผู้ปกครองดูแล" : "นักเตะ"].filter(Boolean).join(" · ") };
   }
   // No profile: the first name only, like a member who has not filled in LinkedIn yet.
-  return { member: m.id, name: (m.name || m.email).split(/[\s@]/)[0] || "สมาชิก", handle: null, sub: "สมาชิก", minor: false };
+  return { member: m.id, name: (m.name || m.email).split(/[\s@]/)[0] || "สมาชิก", handle: null, sub: "สมาชิก", minor: false, age: null };
 }
 
 /** The post behind an id, with whose it is and whether it takes comments. Null: no such post (or not up). */

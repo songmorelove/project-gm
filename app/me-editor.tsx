@@ -9,6 +9,8 @@ import {loadMemberStatus,useMemberStatus,membershipOnPage,SignIn} from './member
 import {SPORTS} from '@/application/players-network';
 import {LIMITS,LINK_KINDS,SKILL_IDEAS,emptyExtras,type ProfileExtras} from '@/application/players-network-extras';
 import type {SeekPublic} from '@/application/seeking';
+import {ParentAsks} from './network-ask';
+import {MyTeams} from './network-teams';
 
 type Core=SeekPublic&{expiresAt:number};
 type ViewRow={at:number;name:string;handle:string|null};
@@ -55,7 +57,7 @@ export function MeEditor(){
  const {core,extras}=load,views=load.views??[];
  if(!core)return <main className="me-page"><section className="me-card me-start"><h1>สร้างโปรไฟล์นักเตะของคุณ</h1>
   <p className="me-muted">เริ่มจากข้อมูลหลัก (ชื่อ วันเกิด ตำแหน่ง ช่องทางติดต่อ) ใช้เวลาประมาณ 2 นาที จากนั้นกลับมาหน้านี้เพื่อเพิ่มคลิป ทักษะ และเส้นทางฟุตบอล</p>
-  <div className="me-two"><a className="me-btn" href="/find-team">เริ่มสร้างโปรไฟล์</a></div><p className="me-hint">ผู้ปกครองลงให้ลูกได้ โดยเลือก "ผู้ปกครองลงให้" ในฟอร์ม</p></section></main>;
+  <div className="me-two"><a className="me-btn" href="/find-team">เริ่มสร้างโปรไฟล์</a></div><p className="me-hint">ผู้ปกครองลงให้ลูกได้ โดยเลือก "ผู้ปกครองลงให้" ในฟอร์ม</p></section><MyTeams/></main>;
 
  const minor=core.minor;
  const s=strength(core,extras);
@@ -141,6 +143,8 @@ export function MeEditor(){
       if(j.ok){setLoad({state:'ready',views,core,extras:{...emptyExtras(),...j.extras}});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}}}><span/></button></div>
    {minor?<p className="me-hint">โปรไฟล์ของน้อง: ไม่แสดงนามสกุลเต็ม ไม่มีรูปหน้า ไม่มีชื่อโรงเรียน และทีมต้องขอผ่านผู้ปกครองทุกครั้ง</p>:null}
   </section>
+  {minor?<ParentAsks handle={core.id}/>:null}
+  <MyTeams/>
   <section className="me-card" id="me-views" aria-labelledby="me-views-h"><header><h2 id="me-views-h">ใครดูโปรไฟล์ของฉัน <small className="me-muted">30 วัน</small></h2></header>
    {views.length?<ul className="me-list">{views.map((v,i)=><li key={i}><b>{v.handle?<a href={`/p/${v.handle}`}>{v.name}</a>:v.name}</b><span>{new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(v.at)}</span></li>)}</ul>
     :<p className="me-muted">ยังไม่มีใครที่เข้าสู่ระบบเปิดดู (คนที่ไม่ได้เข้าสู่ระบบจะไม่ถูกนับ)</p>}

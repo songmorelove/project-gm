@@ -26,7 +26,11 @@ export const POST_MAX = 600, COMMENT_MAX = 300, FEED_MAX = 500, LIKES_MAX = 2000
 export type Author = { handle: string; name: string; sub: string; minor: boolean };
 export type StoredPost = { id: string; at: number; owner: string; author: Author; body: string; clip: { url: string; title: string } | null };
 export type Comment = { id: string; at: number; owner: string; name: string; handle: string | null; body: string };
-export type Note = { id: string; at: number; kind: "follow" | "like" | "comment" | "view"; from: string; fromHandle: string | null; post?: string; read?: boolean };
+/** Sprint 5 adds team kinds: interest (a player pressed สนใจ on my listing), ask / ask-ok / ask-no (a parent's approval
+ *  of a contact request), roster / roster-ok (a player asks to be listed on my team; approved), admin (someone joined
+ *  my team as admin), verified (my team got the blue tick). `link` is where the notification leads, `detail` a line. */
+export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "verified";
+export type Note = { id: string; at: number; kind: NoteKind; from: string; fromHandle: string | null; post?: string; link?: string; detail?: string; read?: boolean };
 export type View = { at: number; by: string; name: string; handle: string | null };
 
 /** Text a person typed: control characters out, at most `max` characters, blank lines kept to one. */
@@ -124,10 +128,17 @@ export async function viewsOf(handle: string, now = Date.now(), env: Env = proce
 }
 
 // ---- Reports ----
-export async function addReport(r: { at: number; by: string; post: string; comment?: string; reason: string }, env: Env = process.env) {
+/** `post` is what was reported: a post id, a team (t-…) or a listing (j-…). */
+export type Report = { at: number; by: string; post: string; comment?: string; reason: string };
+export async function addReport(r: Report, env: Env = process.env) {
   await storePipeline([["LPUSH", key("reports", env), JSON.stringify(r)], ["LTRIM", key("reports", env), 0, 999]], env);
 }
 export async function listReports(env: Env = process.env) {
   const [rows] = await storePipeline([["LRANGE", key("reports", env), 0, 199]], env);
-  return (Array.isArray(rows) ? rows : []).map(r => parse<{ at: number; by: string; post: string; comment?: string; reason: string }>(r)).filter(Boolean);
+  return (Array.isArray(rows) ? rows : []).map(r => parse<Report>(r)).filter((r): r is Report => !!r);
+}
+/** The back office has looked at everything reported about `target`: its reports go. */
+export async function clearReportsOf(target: string, env: Env = process.env) {
+  const [rows] = await storePipeline([["LRANGE", key("reports", env), 0, 999]], env);
+  for (const r of Array.isArray(rows) ? rows : []) if (parse<Report>(r)?.post === target) await storePipeline([["LREM", key("reports", env), 0, r as string]], env);
 }

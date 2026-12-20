@@ -1156,3 +1156,34 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   npm run build, run-tests (same 3 known failures), players-network tests (10), browser run with two people on a laptop
   server: post with clip, parent post, like + comment, comments refused on the child's post, badge 2 → 0 after
   opening notifications, the parent sees the adult in "who viewed", report, delete, a guest sees the posts.
+- **20 Dec 2026 — Players network sprint 5 (dev only): team pages for every kind of team, team listings with
+  "สนใจ", parents approve each contact with a child, back office › Players network.** Owner: "หน้าโปรไฟล์ทีมมียังครับ",
+  "ถ้าเป็นทีมโรงเรียน หรือ บอลเดินสายอะครับ", then "ได้ครับ คุณต้องคิด flow ทุกระดับนะครับเผื่อทุกอย่างอ่ะครับ".
+  Team pages /o/<t-id> (LinkedIn's company page) for 7 kinds: สโมสรไทยลีก, อะคาเดมี, ทีมโรงเรียน, ทีมมหาวิทยาลัย,
+  ทีมสมัครเล่น, ทีมบอลเดินสาย, ฟุตซอล. Anyone signed in makes one at /o/new (at most 3; same-name warning with links);
+  up to 5 admins join by an invite link (/o/<id>?join=<code>, the code can be changed); the last admin cannot leave.
+  Every team starts unverified (yellow warning); the back office gives the blue tick (a team asks with proof on the
+  page). A Thai League team's listings, and any listing for under-18s, stay off /jobs until the team is verified.
+  Players 18+ press "ฉันเล่นให้ทีมนี้" and an admin approves; no player under 18 is ever on a team page (school pages
+  included). Results the team types are labelled "แจ้งเอง"; Thai League teams point to the official data part.
+  Team contact shows only to signed-in members (60 a day). Listings (LinkedIn's job post, /jobs/<j-id>): คัดตัว,
+  รับเข้าทีม, หาผู้เล่นเสริม (บอลเดินสาย: date, field, positions, pay per match, 18+ only); a cost to the player above 0
+  shows an amber warning; at most 5 open per team; they close after their last day. "สนใจ" needs a player profile,
+  checks the age, notifies the team's admins; admins see who pressed it with profile links (a child: "ขอติดต่อ
+  ผู้ปกครอง"). /jobs now shows real listings with tabs (ทั้งหมด/คัดตัว/รับเข้าทีม/หาผู้เล่นเสริม/ที่ฉันกดสนใจ), the
+  samples only while none are up; /teams lists teams (verified first). Children: /api/seeking/contact now refuses a
+  child's contact details until the parent approved that member's request (/api/network/ask: the asker writes who
+  they are, optionally for a team they run; the parent approves or declines on /me "คำขอติดต่อลูกของคุณ"; declined
+  can ask again after 30 days); notifications for every step. /me also has "ทีมที่ฉันดูแล". Deleting an account takes
+  the person off their teams (a team left with no admin is hidden) and deletes a child's requests with the profile.
+  Back office › Players network (/admin/network): teams with tick requests first (verify, remove tick, refuse, hide,
+  show, delete) and every report (posts, comments, teams, listings) with delete/keep. Store keys gm:net:<space>:teams,
+  teamsof, listings, joblist (LIST ≤500), interest (≤300 each), myinterest, asks — application/players-network-teams.ts
+  (rules), players-network-teams.server.ts (store), players-network-jobs.server.ts (public pages),
+  players-network-admin.server.ts; routes /api/network/team, /listing, /ask, /api/admin/network; UI app/network-teams.tsx,
+  app/network-ask.tsx, app/admin-network.tsx, app/o/*, app/jobs/[id], app/teams. Checks: tsc, next build, npm run
+  build, run-tests, players-network tests (13), browser run with 5 accounts (2 coaches, adult player on a phone,
+  parent, school teacher): make a street team by the form, same-name warning, guest listing by the form, kids' listing
+  held, second admin joins by link on a phone (a wrong code refused), /jobs, "สนใจ" + team notification, a child
+  refused on a guest listing and on a roster, roster approve, result, applicants list, guest sees no admin panel or
+  invite code, teacher asks a parent → contact refused → parent approves on /me → contact shown to that teacher only.

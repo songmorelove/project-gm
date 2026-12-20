@@ -2,12 +2,14 @@ import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { contactView, isListed, isSeekId } from "@/application/seeking";
 import { bump, getProfile, logLook, seekStoreKind } from "@/application/seeking-store.server";
 import { bangkokDay, seekJson } from "@/application/seeking-http.server";
+import { asksOf } from "@/application/players-network-teams.server";
 
 export const dynamic = "force-dynamic";
 const LOOKS_PER_DAY = 40;
 
 // A profile's contact details (16 Dec 2026, owner: anyone may browse, contact details after signing in): only for a
 // signed-in visitor, at most 40 profiles a day each, and each look is noted for the owner (reports of misuse).
+// Under 18: only after the parent approved this visitor's request (20 Dec 2026).
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return seekJson({ ok: false, error: "origin" }, 403);
   if (!seekStoreKind()) return seekJson({ ok: false, error: "store" }, 503);
@@ -20,10 +22,17 @@ export async function POST(request: Request) {
   try {
     const p = await getProfile(body.id);
     if (!p || (!isListed(p, now) && p.owner !== member.id)) return seekJson({ ok: false, error: "gone" }, 404);
+    const view = contactView(p, bangkokDay(now));
+    // A player under 18 (players network sprint 5): the parent approves each team or coach before they see the
+    // parent's contact details (/api/network/ask). Until then the answer says "ask".
+    if (view.minor && p.owner !== member.id) {
+      const mine = (await asksOf(p.id)).find(a => a.by === member.id);
+      if (mine?.status !== "approved") return seekJson({ ok: false, error: "ask", ask: mine?.status ?? null }, 403);
+    }
     if (p.owner !== member.id) {
       if (await bump("looks", `${member.id}:${bangkokDay(now)}`, 86_400) > LOOKS_PER_DAY) return seekJson({ ok: false, error: "busy" }, 429);
       await logLook({ id: p.id, by: member.id, at: now });
     }
-    return seekJson({ ok: true, ...contactView(p, bangkokDay(now)) });
+    return seekJson({ ok: true, ...view });
   } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }

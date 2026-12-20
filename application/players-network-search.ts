@@ -66,12 +66,15 @@ export function matchesPeople(p: NetworkProfile, q: PeopleQuery): boolean {
 export type TeamListing = {
   id: string; demo?: boolean; team: string; teamSub: string; verified: boolean; title: string;
   where: string; when: string; positions: string[]; ages: string; level: string; cost: string; posted: string; interested: number;
+  /** Real listings (sprint 5): where it and its team live, its kind, and a cost the player pays (shown in amber). */
+  href?: string; teamHref?: string; kind?: string; costWarn?: boolean;
 };
 export const DEMO_LISTINGS: TeamListing[] = [
-  { id: "demo-l1", demo: true, team: "สโมสร D", teamSub: "สโมสรไทยลีก 3 · ภาคเหนือ", verified: true, title: "เปิดคัดตัวนักเตะชุดใหญ่", where: "เชียงใหม่", when: "10 ม.ค. 2027", positions: ["ทุกตำแหน่ง"], ages: "18–25 ปี", level: "ไทยลีก 3", cost: "ฟรี", posted: "5 ชม.", interested: 41 },
-  { id: "demo-l2", demo: true, team: "อะคาเดมี F", teamSub: "อะคาเดมีเยาวชน · ภาคกลาง", verified: true, title: "รับสมัครนักเตะ U15 และ U17", where: "นครปฐม", when: "ทุกเสาร์ ม.ค. 2027", positions: ["กองหลัง", "กองกลาง"], ages: "13–16 ปี", level: "เยาวชน", cost: "ฟรี", posted: "1 วัน", interested: 18 },
-  { id: "demo-l3", demo: true, team: "สโมสร G", teamSub: "สโมสรสมัครเล่น · กรุงเทพฯ", verified: false, title: "หาผู้รักษาประตูลงแข่งลีกสมัครเล่น", where: "กรุงเทพฯ", when: "เริ่มทันที", positions: ["ผู้รักษาประตู"], ages: "18–35 ปี", level: "สมัครเล่น", cost: "ฟรี", posted: "2 วัน", interested: 7 },
-  { id: "demo-l4", demo: true, team: "มหาวิทยาลัย H", teamSub: "ทีมมหาวิทยาลัย · ภาคอีสาน", verified: true, title: "คัดนักกีฬาโควตาฟุตบอล ปีการศึกษา 2570", where: "ขอนแก่น", when: "1 ก.พ. 2027", positions: ["กองกลาง", "กองหน้า"], ages: "17–19 ปี", level: "มหาลัย", cost: "ฟรี", posted: "3 วัน", interested: 25 },
+  { id: "demo-l1", demo: true, kind: "trial", team: "สโมสร D", teamSub: "สโมสรไทยลีก 3 · ภาคเหนือ", verified: true, title: "เปิดคัดตัวนักเตะชุดใหญ่", where: "เชียงใหม่", when: "10 ม.ค. 2027", positions: ["ทุกตำแหน่ง"], ages: "18–25 ปี", level: "คัดตัว", cost: "คัดตัวฟรี", posted: "5 ชม.", interested: 41 },
+  { id: "demo-l2", demo: true, kind: "recruit", team: "อะคาเดมี F", teamSub: "อะคาเดมีเยาวชน · ภาคกลาง", verified: true, title: "รับสมัครนักเตะ U15 และ U17", where: "นครปฐม", when: "ทุกเสาร์ ม.ค. 2027", positions: ["กองหลัง", "กองกลาง"], ages: "13–16 ปี", level: "รับเข้าทีม", cost: "ไม่มีค่าใช้จ่าย", posted: "1 วัน", interested: 18 },
+  { id: "demo-l3", demo: true, kind: "recruit", team: "สโมสร G", teamSub: "สโมสรสมัครเล่น · กรุงเทพฯ", verified: false, title: "หาผู้รักษาประตูลงแข่งลีกสมัครเล่น", where: "กรุงเทพฯ", when: "เริ่มทันที", positions: ["ผู้รักษาประตู"], ages: "18–35 ปี", level: "รับเข้าทีม", cost: "ไม่มีค่าใช้จ่าย", posted: "2 วัน", interested: 7 },
+  { id: "demo-l4", demo: true, kind: "trial", team: "มหาวิทยาลัย H", teamSub: "ทีมมหาวิทยาลัย · ภาคอีสาน", verified: true, title: "คัดนักกีฬาโควตาฟุตบอล ปีการศึกษา 2570", where: "ขอนแก่น", when: "1 ก.พ. 2027", positions: ["กองกลาง", "กองหน้า"], ages: "17–19 ปี", level: "คัดตัว", cost: "คัดตัวฟรี", posted: "3 วัน", interested: 25 },
+  { id: "demo-l5", demo: true, kind: "guest", team: "ทีม K", teamSub: "ทีมบอลเดินสาย · ภาคกลาง", verified: false, title: "หาผู้รักษาประตูเสริม 1 คน ลงรายการ 7 คน", where: "สนามหญ้าเทียม อ.เมือง สุพรรณบุรี", when: "เสาร์ 9 ม.ค. 2027 · 9:00 น.", positions: ["ผู้รักษาประตู"], ages: "18–40 ปี", level: "หาผู้เล่นเสริม", cost: "ค่าตัว 500 บาท/นัด", posted: "3 ชม.", interested: 4 },
 ];
 
 /**

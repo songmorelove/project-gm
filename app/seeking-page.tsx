@@ -15,6 +15,7 @@ import {ADULT_AGE,MAX_AGE,MIN_AGE,shortName,CONTACT_KINDS,CONTRACTS,FEET,LEAGUES
 import {loadMemberStatus,useMemberStatus,membershipOnPage} from './membership';
 import {PlayerLink} from './app-links';
 import {useI18n} from './i18n';
+import {AskParent} from './network-ask';
 
 const POS_LABEL:Record<PositionGroup,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
 const LEAGUE_LABEL:Record<LeagueWish,string>={T1:'Thai League 1',T2:'Thai League 2',T3:'Thai League 3',abroad:'Abroad',futsal:'Futsal',amateur:'Amateur',youth:'Youth / academy',veterans:'Veterans (35+)'};
@@ -347,7 +348,7 @@ function ProfileView({id}:{id:string}){
  const [p,setP]=useState<SeekPublic|null|false>(null);
  const [mineId,setMineId]=useState<string|null>(null);
  const [contact,setContact]=useState<{minor:boolean;name?:string;items:{kind:string;label:string;value:string}[]}|null>(null),[cError,setCError]=useState<string|null>(null);
- const [copied,setCopied]=useState(false);
+ const [copied,setCopied]=useState(false),[ask,setAsk]=useState(false);
  const saved=useParam('saved')==='1';
  useEffect(()=>{let live=true;setP(null);setContact(null);fetch(`/api/seeking?id=${encodeURIComponent(id)}`).then(r=>r.json()).then((d:{ok?:boolean;profile?:SeekPublic})=>{if(live)setP(d?.ok&&d.profile?d.profile:false)}).catch(()=>live&&setP(false));return()=>{live=false}},[id]);
  useEffect(()=>{if(!signedIn)return;fetch('/api/seeking/mine',{cache:'no-store'}).then(r=>r.json()).then((d:{profile?:SeekProfile|null})=>setMineId(d?.profile?.id??null)).catch(()=>{})},[signedIn]);
@@ -355,7 +356,7 @@ function ProfileView({id}:{id:string}){
  const here=typeof window!=='undefined'?window.location.pathname+'?p='+id:'/players-seeking';
  const showContact=async()=>{setCError(null);const r=await fetch('/api/seeking/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})}).catch(()=>null);
   const d=r?await r.json().catch(()=>null) as {ok?:boolean;error?:string;minor?:boolean;name?:string;items?:{kind:string;label:string;value:string}[]}|null:null;
-  if(d?.ok)setContact({minor:!!d.minor,name:d.name,items:d.items??[]});else setCError(d?.error==='busy'?t('You have opened many contact details today. Try again tomorrow.'):t("Couldn't load. Try again in a moment."))};
+  if(d?.ok)setContact({minor:!!d.minor,name:d.name,items:d.items??[]});else if(d?.error==='ask')setAsk(true);else setCError(d?.error==='busy'?t('You have opened many contact details today. Try again tomorrow.'):t("Couldn't load. Try again in a moment."))};
  const share=async()=>{const url=`${window.location.origin}/players-seeking?p=${id}`;try{if(navigator.share){await navigator.share({title:p?p.name:'Project GM',url});return}await navigator.clipboard.writeText(url);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{/* closed */}};
  if(p===null)return <main className="sk-page"><p className="sk-muted">{t('Loading…')}</p></main>;
  if(p===false)return <main className="sk-page"><a className="sk-back" href="/players-seeking"><ChevronLeft size={18} aria-hidden/>{t('Players seeking a team')}</a><div className="sk-card"><h1>{t('This profile is not available.')}</h1><p>{t('The player may have found a club, hidden or deleted the profile.')}</p></div></main>;
@@ -390,9 +391,10 @@ function ProfileView({id}:{id:string}){
     <section className="sk-card sk-contactbox"><h2>{p.minor?t('Contact (parent or club)'):t('Contact')}</h2>
      {contact?(contact.items.length?<ul className="sk-contactlist">{contact.minor&&contact.name?<li><span>{t('Full name')}</span><b>{contact.name}</b></li>:null}{contact.items.map((c,i)=><li key={i}><span>{c.kind==='guardian'?c.label:t(CONTACT_LABEL[c.kind as ContactKind]??c.kind)}</span><ContactValue kind={c.kind} value={c.value}/></li>)}</ul>:<p className="sk-muted">{t('No contact details shown.')}</p>)
       :<>{p.contactKinds.length?<ul className="sk-contactlist is-hidden" aria-hidden>{p.contactKinds.map(k=><li key={k}><span>{p.minor?t('Parent or club'):t(CONTACT_LABEL[k])}</span><i/></li>)}</ul>:null}
-       {signedIn?<button type="button" className="sk-primary" onClick={showContact}>{t('See contact details')}</button>
+       {signedIn&&!ask?<button type="button" className="sk-primary" onClick={showContact}>{t('See contact details')}</button>
         :enabled&&canSignIn?<><GoogleButton next={here} label={t('Sign in to see contact details')}/><p className="sk-muted sk-small">{t('One Google sign-in. It keeps bots from collecting players’ numbers.')}</p></>:<p className="sk-muted">{t(ERROR_TEXT.off)}</p>}
-       {cError?<p className="sk-error" role="alert">{cError}</p>:null}</>}
+       {cError?<p className="sk-error" role="alert">{cError}</p>:null}
+       {ask?<AskParent handle={p.id} onApproved={showContact}/>:null}</>}
      {p.minor?<p className="sk-muted sk-small">{t('Player under 18: contact only through the parent or club.')}</p>:null}
     </section>
     <Warning/>

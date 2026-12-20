@@ -132,3 +132,44 @@ test("post text: control characters out, blank lines kept to one, length capped"
   assert.equal(cleanText("x".repeat(700), 600).length, 600);
   assert.equal(cleanText(5, 10), "");
 });
+
+// Sprint 5: team pages and listings (application/players-network-teams.ts).
+test("teams: a team needs a type, name, region and contact; social links keep their own site", async () => {
+  const { parseTeamInput } = (await load("../application/players-network-teams.ts")).m;
+  assert.equal(parseTeamInput({ type: "street", name: "ก", region: "CENTRAL", contact: "0800" }).error, "name");
+  assert.equal(parseTeamInput({ type: "nope", name: "ทีม", region: "CENTRAL", contact: "0800" }).error, "type");
+  assert.equal(parseTeamInput({ type: "school", name: "ทีม", region: "CENTRAL", contact: "" }).error, "contact");
+  const ok = parseTeamInput({ type: "school", name: " ร.ร. ทดสอบ ", region: "NORTH", contact: "ครู 08x", links: { facebook: "https://evil.example.com", youtube: "https://youtu.be/x" } });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.input.name, "ร.ร. ทดสอบ");
+  assert.equal(ok.input.links.facebook, undefined);
+  assert.ok(ok.input.links.youtube);
+});
+
+test("listings: guest players are 18+, dates are ahead, fees above 0 warn", async () => {
+  const { parseListingInput, moneyLine, listingHeld, interestBlock, listingOpen } = (await load("../application/players-network-teams.ts")).m;
+  const base = { kind: "guest", title: "หาผู้เล่นเสริม", where: "สนาม", date: "2026-12-25", positions: ["GK"], ageMin: 12, ageMax: 40, pay: 500 };
+  const g = parseListingInput(base, "2026-12-20");
+  assert.equal(g.ok, true); assert.equal(g.input.ageMin, 18); assert.equal(g.input.fee, null); assert.equal(g.input.pay, 500);
+  assert.equal(parseListingInput({ ...base, date: "2026-12-19" }, "2026-12-20").error, "date");
+  assert.equal(parseListingInput({ ...base, positions: [] }, "2026-12-20").error, "positions");
+  assert.equal(moneyLine({ kind: "trial", fee: 300, pay: null }).warn, true);
+  assert.equal(moneyLine({ kind: "trial", fee: 0, pay: null }).warn, false);
+  // Held until verified: a Thai League team, or a listing for under-18s.
+  assert.equal(listingHeld({ ageMin: 18 }, { verified: false, type: "street" }), false);
+  assert.equal(listingHeld({ ageMin: 12 }, { verified: false, type: "academy" }), true);
+  assert.equal(listingHeld({ ageMin: 20 }, { verified: false, type: "thai-league" }), true);
+  assert.equal(listingHeld({ ageMin: 12 }, { verified: true, type: "academy" }), false);
+  assert.ok(interestBlock({ kind: "guest", ageMin: 18, ageMax: 40 }, 13));
+  assert.equal(interestBlock({ kind: "trial", ageMin: 18, ageMax: 25 }, 22), null);
+  assert.equal(listingOpen({ status: "open", dateEnd: "2026-12-19" }, "2026-12-20"), false);
+});
+
+test("teams: the public view has no admin ids, invite code or contact", async () => {
+  const { publicTeam } = (await load("../application/players-network-teams.ts")).m;
+  const t = { id: "t-abcdef12", type: "street", name: "ทีม", region: "CENTRAL", province: "", about: "", ground: "", founded: "", contact: "0800000000", links: {},
+    admins: [{ member: "m1", name: "โค้ช", role: "โค้ช", at: 1 }], invite: "SECRET", roster: [], pending: [{ handle: "x", name: "y", role: "z", at: 1 }], results: [],
+    verified: false, verifyAsk: { at: 1, note: "n" }, status: "active", createdAt: 1, updatedAt: 1, createdBy: "m1" };
+  const s = JSON.stringify(publicTeam(t));
+  for (const secret of ["SECRET", "0800000000", "\"m1\"", "pending"]) assert.ok(!s.includes(secret), secret);
+});
