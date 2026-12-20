@@ -6,6 +6,8 @@
  * Minors (under 18): no face photo, first name + surname initial in public, no school name, clips only after
  * sign-in, and a team's contact request waits for the parent's approval (owner, 20 Dec 2026).
  */
+import { shortName } from "./seeking";
+
 export const ADULT_AGE = 18;
 
 export type SportId = "football" | "futsal";
@@ -58,14 +60,14 @@ export type NetworkProfile = {
   wishes: { label: string; value: string }[];
   stats?: SeasonStats | null; endorsements: Endorsement[];
   views30?: number; updated: string;
+  /** The name is already the public short form of a minor (from "หาทีม"). */
+  minorShort?: boolean;
 };
 
 export const isMinor = (p: Pick<NetworkProfile, "age">) => p.age !== null && p.age < ADULT_AGE;
 /** What the public sees as a minor's name: first name and the surname's first letter. */
 export function publicName(name: string, minor: boolean) {
-  if (!minor) return name;
-  const [first, ...rest] = name.trim().split(/\s+/);
-  return rest.length ? `${first} ${[...rest[0]][0]}.` : first;
+  return minor ? shortName(name) : name;
 }
 export const initials = (name: string) => {
   const parts = name.trim().split(/\s+/).filter(Boolean);

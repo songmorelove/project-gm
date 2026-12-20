@@ -9,6 +9,7 @@ import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SP
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
 const FOOT = { right: "ขวา", left: "ซ้าย", both: "สองเท้า" } as const;
 const thDate = (d?: string | null) => d ? new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")) : "";
+const SITE = "https://projectgmdata.com";
 const n = (v: number | null | undefined) => v === null || v === undefined ? "—" : v.toLocaleString("en-US");
 
 function DemoNote() {
@@ -53,7 +54,10 @@ export function ProfileView({ p }: { p: NetworkProfile }) {
         {p.seeking ? <span className="pn-b g">● กำลังหาทีม</span> : null}
         {p.availableFrom ? <span className="pn-b o">พร้อมเล่น {thDate(p.availableFrom)}</span> : null}
       </div>
-      <div className="pn-acts"><span className="pn-btn w">{kid ? "ขอติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</span><span className="pn-btn t">★ บันทึก</span><span className="pn-btn t">แชร์</span></div>
+      {p.demo ? <div className="pn-acts"><span className="pn-btn w">{kid ? "ขอติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</span><span className="pn-btn t">★ บันทึก</span><span className="pn-btn t">แชร์</span></div>
+        : <div className="pn-acts"><Link className="pn-btn w" href={`/players-seeking?p=${encodeURIComponent(p.handle)}`}>{kid ? "ติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</Link>
+          <a className="pn-btn t" href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ LINE</a>
+          <a className="pn-btn t" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ FB</a></div>}
     </header>
     {minor ? <p className="pn-note">🔒 โปรไฟล์เด็กอายุต่ำกว่า 18 ปี: ไม่มีรูปหน้า ไม่มีนามสกุลเต็ม ไม่มีชื่อโรงเรียน และไม่มีเบอร์ของเด็ก ดูคลิปได้เมื่อ login แล้ว ทีมขอติดต่อได้ แล้วผู้ปกครองเป็นคนอนุมัติเอง</p> : null}
 
@@ -95,7 +99,8 @@ export function FeedView({ posts }: { posts: FeedPost[] }) {
   return <div className="pn-feed">
     {posts.some(p => p.demo) ? <DemoNote /> : null}
     <div className="pn-sports">{Object.values(SPORTS).map(s => <span key={s.id} className={s.enabled ? "on" : ""}>{s.nameTh}{s.enabled ? "" : " (เร็วๆ นี้)"}</span>)}</div>
-    <div className="pn-compose"><span className="pn-in">แชร์ผลงาน คลิป หรือข่าวของคุณ…</span><div><span>รูป</span><span>คลิป</span><span>● เปิดหาทีม</span><span>ผลงาน</span></div></div>
+    <Link className="pn-cta" href="/find-team">＋ สร้างโปรไฟล์นักเตะของฉัน ฟรี</Link>
+    <div className="pn-compose"><span className="pn-in">แชร์ผลงาน คลิป หรือข่าวของคุณ… (เร็วๆ นี้)</span><div><span>รูป</span><span>คลิป</span><span>● เปิดหาทีม</span><span>ผลงาน</span></div></div>
     {posts.map(p => <article key={p.id} className="pn-post">
       <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : initials(p.author.name)}</span>
         <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div></header>

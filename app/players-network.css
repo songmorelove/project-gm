@@ -61,3 +61,5 @@
 .pn-trial i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:99px;background:#F7E3E7;color:#9E0F29;font-weight:600}
 .pn-trial .pn-btn{display:block;margin-top:10px;background:var(--gm-accent,#B5122F);color:#fff;padding:9px;font-size:14px}
 .pn-post footer{display:flex;justify-content:space-around;border-top:1px solid var(--pn-line);margin-top:10px;padding-top:9px;font-size:13px;color:var(--gm-muted,#53647A);font-weight:600}
+.pn-btn{text-decoration:none;display:block}
+.pn-cta{display:block;margin:0 12px 10px;padding:13px;border-radius:14px;background:var(--gm-accent,#B5122F);color:#fff;text-align:center;font-weight:700;text-decoration:none}

@@ -1080,3 +1080,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   Upstash under gm:net:<space>:* (application/players-network-store.server.ts); supabase/players/ holds a Postgres
   layout for later, not in use. Sample profiles demo-thanaphon, demo-phum and sample posts stand in, marked
   "ตัวอย่าง", until real ones exist. Not yet: forms, follow, likes, notifications, English. Test: players-network.
+  Same day (owner: the network is to be the main product, Project GM the second): every live "หาทีม" profile is now
+  also a network profile at /p/<profile id> (application/players-network-seek.ts, from the public view only: a
+  minor's short name, no birth date, contact or fee) and a "เปิดหาทีม" post in /feed (no clip of a minor); samples
+  fill the feed while it has fewer than 5 real posts. /find-team stays the "create my profile" form for now; the
+  profile's contact button opens the existing contact flow, share buttons go to LINE and Facebook. The หาทีม profile
+  page links to the full profile.

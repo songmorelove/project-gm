@@ -368,6 +368,7 @@ function ProfileView({id}:{id:string}){
   [t('Regions'),p.regions.length?p.regions.map(r=>t(REGION_LABEL[r])).join(', '):'—'],...(p.fee?[[t('Expected pay'),p.fee] as [string,ReactNode]]:[])];
  return <main className="sk-page sk-profile">
   <a className="sk-back" href="/players-seeking"><ChevronLeft size={18} aria-hidden/>{t('Players seeking a team')}</a>
+  {p.status==='active'?<a className="sk-netlink" href={`/p/${p.id}`}>{t('Open the full player profile')} ›</a>:null}
   {mineId===p.id?<div className="sk-ownerbar" role="status"><b>{saved?t('Your profile is live.'):t('This is your profile.')}</b><a href="/find-team">{t('Edit')}</a><button type="button" onClick={share}><Copy size={14} aria-hidden/>{copied?t('Link copied'):t('Share my profile')}</button></div>:null}
   <header className="sk-hero"><span className={'sk-avatar is-big'+(p.minor?' is-minor':'')} aria-hidden>{p.minor?<UserRound size={30}/>:p.shirt??p.position}</span>
    <div><h1>{p.name}</h1><p>{[p.age!==null?t('{n} yrs',{n:p.age}):null,t(POS_LABEL[p.position]),p.official?teamName(p.official.club):null].filter(Boolean).join(' · ')}</p>

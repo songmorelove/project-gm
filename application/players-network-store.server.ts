@@ -18,6 +18,15 @@ import { memberSpace } from "./membership";
 import { DEMO_FEED, DEMO_PROFILES } from "./players-network-demo";
 import type { FeedPost, NetworkProfile } from "./players-network";
 import { storePipeline, usageReady } from "./usage-store.server";
+import { isListed, isSeekId, publicView } from "./seeking";
+import { getProfile, listProfiles } from "./seeking-store.server";
+import { seekPost, seekToNetwork } from "./players-network-seek";
+
+const bangkokDay = (now = Date.now()) => new Date(now + 7 * 3600_000).toISOString().slice(0, 10);
+const ago = (ms: number, now = Date.now()) => {
+  const m = Math.max(1, Math.round((now - ms) / 60_000));
+  return m < 60 ? `${m} นาที` : m < 1440 ? `${Math.round(m / 60)} ชม.` : `${Math.round(m / 1440)} วัน`;
+};
 
 type Env = Record<string, string | undefined>;
 export const netKey = (name: string, env: Env = process.env) => `gm:net:${memberSpace(env)}:${name}`;
@@ -30,19 +39,34 @@ export async function profileByHandle(handle: string, env: Env = process.env): P
     const [json] = await storePipeline([["HGET", netKey("profiles", env), handle]], env).catch(() => [null]);
     const p = parse<NetworkProfile>(json);
     if (p) return p;
+    // A live "หาทีม" profile is a network profile too (application/players-network-seek.ts).
+    if (isSeekId(handle) && !handle.startsWith("demo-")) {
+      const s = await getProfile(handle).catch(() => null);
+      if (s && isListed(s, Date.now())) return seekToNetwork(publicView(s, bangkokDay()), new Date(s.updatedAt).toISOString().slice(0, 10));
+    }
   }
   return DEMO_PROFILES.find(p => p.handle === handle) ?? null;
 }
 
 export async function feedPosts(env: Env = process.env): Promise<FeedPost[]> {
-  if (usageReady(env)) {
+  if (!usageReady(env)) return DEMO_FEED;
+  const own = await storedPosts(env);
+  // Everyone who opened "หาทีม" shows in the feed, newest first; samples fill in while the feed is young.
+  const now = Date.now(), today = bangkokDay(now);
+  const seeking = (await listProfiles().catch(() => [])).filter(p => isListed(p, now)).slice(0, FEED_PAGE)
+    .map(p => ({ at: p.updatedAt, post: seekPost(publicView(p, today), ago(p.updatedAt, now)) }));
+  const real = [...own, ...seeking].sort((a, b) => b.at - a.at).map(x => x.post);
+  return real.length >= 5 ? real : [...real, ...DEMO_FEED];
+}
+
+async function storedPosts(env: Env): Promise<{ at: number; post: FeedPost }[]> {
+  {
     const [ids] = await storePipeline([["ZREVRANGE", netKey("feed", env), 0, FEED_PAGE - 1]], env).catch(() => [null]);
     const list = Array.isArray(ids) ? ids.map(String) : [];
     if (list.length) {
       const [rows] = await storePipeline([["HMGET", netKey("posts", env), ...list]], env).catch(() => [null]);
-      const posts = (Array.isArray(rows) ? rows : []).map(r => parse<FeedPost>(r)).filter((p): p is FeedPost => !!p);
-      if (posts.length) return posts;
+      return (Array.isArray(rows) ? rows : []).map(r => parse<FeedPost & { at?: number }>(r)).filter((p): p is FeedPost & { at?: number } => !!p).map(p => ({ at: p.at ?? 0, post: p }));
     }
   }
-  return DEMO_FEED;
+  return [];
 }
