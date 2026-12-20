@@ -40,7 +40,8 @@ export async function saveProfile(p: SeekProfile) {
 }
 /** The profile and its owner link, gone (the person's own delete, their account deleted, or the owner's delete). */
 export async function deleteProfile(p: Pick<SeekProfile, "id" | "owner">) {
-  await storePipeline([["HDEL", key("profiles"), p.id], ["HDEL", key("owners"), p.owner]]);
+  // The network profile's own parts go with it (application/players-network-store.server.ts, gm:net:<space>:extras).
+  await storePipeline([["HDEL", key("profiles"), p.id], ["HDEL", key("owners"), p.owner], ["HDEL", `gm:net:${memberSpace()}:extras`, p.id]]);
 }
 export async function deleteProfileOf(member: string) {
   const p = await profileOf(member);

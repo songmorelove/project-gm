@@ -7,7 +7,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import {usePathname} from 'next/navigation';
 import {ThemeProvider} from 'next-themes';
-import {Bell,Home,UsersRound,SquarePlus,Search,Trophy} from 'lucide-react';
+import {Bell,Home,UsersRound,UserRound,Search,Trophy} from 'lucide-react';
 import {LocaleProvider} from './i18n';
 import {UsageTracker} from './usage-tracker';
 import {AccountChip} from './member-account';
@@ -19,7 +19,7 @@ type Item={href:string;label:string;icon:typeof Home;match:(p:string)=>boolean;s
 const ITEMS:Item[]=[
  {href:'/feed',label:'หน้าแรก',icon:Home,match:p=>p==='/feed'||p==='/'},
  {href:'/players-seeking',label:'นักเตะหาทีม',short:'หาทีม',icon:UsersRound,match:p=>p.startsWith('/players-seeking')||p.startsWith('/p/')},
- {href:'/find-team',label:'สร้างโปรไฟล์',short:'สร้าง',icon:SquarePlus,match:p=>p.startsWith('/find-team')},
+ {href:'/me',label:'โปรไฟล์ฉัน',short:'ฉัน',icon:UserRound,match:p=>p.startsWith('/me')||p.startsWith('/find-team')},
  {href:'/feed#notifications',label:'แจ้งเตือน',icon:Bell,match:()=>false,soon:true},
 ];
 const DATA:Item={href:'/home',label:'ข้อมูลไทยลีก',short:'ไทยลีก',icon:Trophy,match:()=>false};

@@ -4,12 +4,14 @@
  * provider's own player inside <details>, loaded only when opened. Thai first; English comes with phase 1.
  */
 import Link from "next/link";
+import { OwnerBar } from "./network-owner-bar";
 import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
 const FOOT = { right: "ขวา", left: "ซ้าย", both: "สองเท้า" } as const;
 const thDate = (d?: string | null) => d ? new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")) : "";
 const SITE = "https://projectgmdata.com";
+const LINK_NAME = { facebook: "Facebook", instagram: "Instagram", tiktok: "TikTok", youtube: "YouTube" } as const;
 const n = (v: number | null | undefined) => v === null || v === undefined ? "—" : v.toLocaleString("en-US");
 
 function DemoNote() {
@@ -40,7 +42,7 @@ export function ProfileView({ p }: { p: NetworkProfile }) {
   const main = p.positions[0] ? positionLabel(p.sport, p.positions[0]) : "";
   const pinned = p.clips.filter(c => c.pinned), rest = p.clips.filter(c => !c.pinned);
   return <article className={`pn-page${kid ? " pn-kid" : ""}`}>
-    {p.demo ? <DemoNote /> : null}
+    {p.demo ? <DemoNote /> : <OwnerBar handle={p.handle} />}
     <header className="pn-hero">
       <div className="pn-hrow">
         <span className="pn-av" aria-hidden>{initials(name)}</span>
@@ -55,7 +57,7 @@ export function ProfileView({ p }: { p: NetworkProfile }) {
         {p.availableFrom ? <span className="pn-b o">พร้อมเล่น {thDate(p.availableFrom)}</span> : null}
       </div>
       {p.demo ? <div className="pn-acts"><span className="pn-btn w">{kid ? "ขอติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</span><span className="pn-btn t">★ บันทึก</span><span className="pn-btn t">แชร์</span></div>
-        : <div className="pn-acts"><Link className="pn-btn w" href={`/players-seeking?p=${encodeURIComponent(p.handle)}`}>{kid ? "ติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</Link>
+        : <div className="pn-acts">{p.seeking ? <Link className="pn-btn w" href={`/players-seeking?p=${encodeURIComponent(p.handle)}`}>{kid ? "ติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</Link> : null}
           <a className="pn-btn t" href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ LINE</a>
           <a className="pn-btn t" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ FB</a></div>}
     </header>
@@ -87,6 +89,7 @@ export function ProfileView({ p }: { p: NetworkProfile }) {
     </ol></section> : null}
 
     {p.awards.length ? <section className="pn-card"><h2>รางวัลและการศึกษา</h2><dl className="pn-kv">{p.awards.map((a, i) => <div key={i}><dt>{a.title}</dt><dd>{a.year}</dd></div>)}</dl></section> : null}
+    {!minor && p.links?.length ? <section className="pn-card"><h2>ช่องทางของนักเตะ <span className="pn-tag self">แจ้งเอง</span></h2><ul className="pn-chips pn-linkchips">{p.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer nofollow">{LINK_NAME[l.kind]}</a></li>)}</ul></section> : null}
     {p.wishes.length ? <section className="pn-card"><h2>สิ่งที่มองหา</h2><dl className="pn-kv">{p.wishes.map((w, i) => <div key={i}><dt>{w.label}</dt><dd>{w.value}</dd></div>)}</dl></section> : null}
     {p.endorsements.length ? <section className="pn-card"><h2>คนในวงการรับรอง <small>{p.endorsements.length} คน</small></h2>
       {p.endorsements.map((e, i) => <div key={i} className="pn-endo"><span className="pn-av2">✓</span><div><b>{e.by}</b><span>{e.role}{e.verified ? " · ยืนยันแล้ว" : ""}</span><q>{e.quote}</q></div></div>)}</section> : null}

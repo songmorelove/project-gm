@@ -60,3 +60,32 @@ test("a หาทีม profile becomes a network profile without private detail
   assert.equal(post.clip, null, "no clip of a minor in the feed");
   assert.equal(clipProvider("https://www.tiktok.com/@a/video/1"), "tiktok");
 });
+
+// Sprint 2 (20 Dec 2026): the profile's own parts, cleaned on save (application/players-network-extras.ts).
+const { parseExtras, withExtras, readExtras, LIMITS } = (await load("../application/players-network-extras.ts")).m;
+test("profile parts: only known positions and levels, clip and link sites checked, counts capped", () => {
+  const x = parseExtras({
+    nickname: "  บอส  ", positions: ["cam", "XX", "RW", "CAM", "GK", "ST"], skills: Array.from({ length: 15 }, (_, i) => `s${i}`),
+    career: [{ team: "ทีม ก", level: "T3", from: "2021", to: "abc" }, { team: "", level: "T1" }, { team: "ทีม ข", level: "nope", from: "1800" }],
+    clips: [{ url: "https://youtu.be/abcDEF12345", title: "a" }, { url: "https://evil.example.com/x" }, { url: "javascript:alert(1)" }],
+    links: [{ kind: "facebook", url: "https://www.facebook.com/me" }, { kind: "facebook", url: "https://evil.example.com" }, { kind: "x", url: "https://x.com/a" }],
+    inFeed: false, extra: "dropped",
+  }, false, 5);
+  assert.equal(x.nickname, "บอส");
+  assert.deepEqual(x.positions, ["CAM", "RW", "GK"].slice(0, LIMITS.positions));
+  assert.equal(x.skills.length, LIMITS.skills);
+  assert.deepEqual(x.career.map(c => [c.team, c.level, c.from, c.to]), [["ทีม ก", "T3", "2021", ""], ["ทีม ข", "", "", ""]]);
+  assert.deepEqual(x.clips.map(c => c.url), ["https://youtu.be/abcDEF12345"]);
+  assert.deepEqual(x.links, [{ kind: "facebook", url: "https://www.facebook.com/me" }]);
+  assert.equal(x.inFeed, false);
+  assert.equal("extra" in x, false);
+  assert.deepEqual(readExtras(JSON.stringify(x)), x);
+});
+test("profile parts: a minor keeps no personal links, and they never show on a minor's profile", () => {
+  const x = parseExtras({ links: [{ kind: "facebook", url: "https://www.facebook.com/kid" }] }, true);
+  assert.deepEqual(x.links, []);
+  const base = DEMO_PROFILES[0];
+  const shown = withExtras({ ...base, career: [{ team: "สโมสรทางการ", source: "official" }] }, { ...x, links: [{ kind: "facebook", url: "https://www.facebook.com/kid" }], career: [{ team: "อะคาเดมี", level: "", from: "2020", to: "", note: "" }] }, true);
+  assert.deepEqual(shown.links, []);
+  assert.deepEqual(shown.career.map(c => [c.team, c.source]), [["สโมสรทางการ", "official"], ["อะคาเดมี", "self"]]);
+});

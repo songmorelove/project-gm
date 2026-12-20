@@ -1103,3 +1103,18 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   /find-team now render in app/network-frame.tsx (with the season data loaded, footballData) inside a
   `.gm-product-shell .gm-content` wrapper so seeking.css still applies. Owner approved sprint 1 ("ผ่านครับผมชอบเลยครับ").
   Checks: tsc, next build, seeking + presentation-navigation tests, screenshots at 1366 and iPhone 13.
+- **20 Dec 2026 — Players network sprint 2: "โปรไฟล์ฉัน", edit the profile card by card (dev).** Owner approved sprint 1
+  ("ผ่านครับผมชอบเลยครับ"); sprint 2 of the roadmap = create and edit a full profile. /me (app/me-editor.tsx, nav item
+  "โปรไฟล์ฉัน" replaces "สร้างโปรไฟล์"): sign in, then either "เริ่มสร้างโปรไฟล์" (the หาทีม form stays the core: name,
+  birth date, contact, parent mode) or the profile with LinkedIn-style cards, each with a pencil: nickname + up to 3
+  exact positions, skills (16 ideas + own), team history, awards/education, up to 8 clips with titles (YouTube, TikTok,
+  Facebook only), the player's own pages (adults only), "แสดงในฟีด" switch, หาทีม status (open 60 days / found a team /
+  close), and a profile-strength meter (7 items). Saved through /api/network/profile into gm:net:<space>:extras
+  (application/players-network-extras.ts: cleaned on save, counts capped, links only to the named sites, a minor keeps
+  no personal links). Every existing หาทีม profile is already editable: nothing to move. Profile pages now stay up after
+  the 60 หาทีม days (status active or found); the contact button shows only while "เปิดหาทีม". The owner sees
+  "แก้โปรไฟล์" on their own profile (app/network-owner-bar.tsx). Deleting a หาทีม profile deletes its parts too. The
+  laptop store stand-in learned HMGET and ZREVRANGE. Checks: tsc, npm run build, next build, run-tests (same 3 known
+  failures as before), players-network tests (+2), Playwright run on a laptop server: adult on 1366 px and a parent on
+  iPhone 13 signed in, made a profile, filled every card, a non-allowed clip and link were dropped, the child's full
+  name and links never shown, feed switch off/on works.

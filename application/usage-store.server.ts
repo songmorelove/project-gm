@@ -46,6 +46,9 @@ export function memoryCommand(c:(string|number)[],now=Date.now()):unknown{
  const value=()=>{const x=m.values.get(key);if(x&&x.until&&x.until<=now){m.values.delete(key);return undefined}return x};
  switch(cmd){
   case 'HGET':return hash()?.get(a[0])??null;
+  case 'HMGET':return a.map(f=>hash()?.get(f)??null);
+  // The players network's feed list (gm:net:…:feed): nothing writes one yet, so the laptop has none.
+  case 'ZREVRANGE':return [];
   case 'HGETALL':return [...(hash()??new Map()).entries()].flat();
   case 'HSET':{const h=hash(true)!;let n=0;for(let i=0;i+1<a.length;i+=2){if(!h.has(a[i]))n++;h.set(a[i],a[i+1])}return n}
   case 'HSETNX':{const h=hash(true)!;if(h.has(a[0]))return 0;h.set(a[0],a[1]);return 1}

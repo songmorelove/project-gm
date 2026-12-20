@@ -59,6 +59,8 @@ export type NetworkProfile = {
   clips: Clip[]; career: CareerEntry[]; awards: { title: string; year: string }[];
   wishes: { label: string; value: string }[];
   stats?: SeasonStats | null; endorsements: Endorsement[];
+  /** The adult player's own pages (Facebook, Instagram, TikTok, YouTube); never for a minor. */
+  links?: { kind: "facebook" | "instagram" | "tiktok" | "youtube"; url: string }[];
   views30?: number; updated: string;
   /** The name is already the public short form of a minor (from "หาทีม"). */
   minorShort?: boolean;

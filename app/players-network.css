@@ -123,3 +123,49 @@
 /* หาทีม pages inside the network chrome keep their own styles (app/players-seeking, app/find-team). */
 .nf-legacy .gm-content{background:transparent;padding:0}
 @media (max-width:760px){:root:root .nf-legacy .gm-content{padding:16px 12px}}
+
+/* Sprint 2: the owner's bar on a profile, and "ฉัน" (/me, app/me-editor.tsx). me- = the editor. */
+.pn-owner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:#E6F0FA;color:#1F5C99;font-size:14px}
+.pn-owner a{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:#1F5C99;color:#fff;font-weight:700;text-decoration:none}
+.pn-linkchips a{color:#1F5C99;font-weight:600;text-decoration:none}
+.me-page{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px;color:#0F2239}
+.me-card{background:#fff;border:1px solid #E3E8EE;border-radius:12px;padding:18px}
+.me-card header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.me-card h1{margin:0;font-size:22px;font-weight:800}.me-card h2{margin:0;font-size:17px;font-weight:750}
+.me-card p{margin:4px 0}
+.me-kicker{font-size:12px;font-weight:700;color:var(--gm-accent,#B5122F)}
+.me-muted{color:#53647A;font-size:14px;line-height:1.5}
+.me-hint{font-size:13px;color:#1F5C99;background:#E6F0FA;padding:8px 10px;border-radius:8px;line-height:1.5}
+.me-two{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.me-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:1.5px solid #1F5C99;background:#1F5C99;color:#fff;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.me-btn.ghost{background:#fff;color:#1F5C99}.me-btn:disabled{opacity:.6;cursor:progress}
+.me-pencil{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#53647A;cursor:pointer}.me-pencil:hover{background:#F3F5F8}
+.me-meter{margin-top:16px;padding:12px;border-radius:10px;background:#F3F5F8}
+.me-meter div{display:flex;justify-content:space-between;font-size:14px}
+.me-meter i{display:block;height:8px;margin:8px 0 4px;border-radius:99px;background:#DDE3EA;overflow:hidden}.me-meter em{display:block;height:100%;background:#0E8A4F;border-radius:99px}
+.me-note{display:flex;align-items:center;gap:6px;margin-top:10px!important;padding:8px 10px;border-radius:8px;background:#FDECEC;color:#9B1C1C;font-size:14px}.me-note.ok{background:#D9F5E6;color:#0E6B3E}
+.me-chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0 0}.me-chips li{font-size:13px;padding:5px 11px;border-radius:99px;background:#F3F5F8;border:1px solid #E3E8EE}.me-chips li.on{background:#0F2239;color:#fff;border-color:#0F2239}
+.me-list{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-direction:column;gap:8px}.me-list li{display:flex;flex-direction:column}.me-list span{font-size:13px;color:#53647A;overflow-wrap:anywhere}
+.me-form{display:flex;flex-direction:column;gap:12px}
+.me-field{display:flex;flex-direction:column;gap:4px;border:0;padding:0;margin:0;min-width:0}
+.me-field span,.me-field legend{font-size:13px;font-weight:600;color:#53647A;padding:0;margin-bottom:4px}
+.me-field input,.me-field select,.me-add input{min-height:42px;padding:0 12px;border:1px solid #C9D2DC;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#0F2239;width:100%;box-sizing:border-box}
+.me-pick{display:flex;flex-wrap:wrap;gap:6px}
+.me-pick button{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid #C9D2DC;background:#fff;font:inherit;font-size:14px;color:#0F2239;cursor:pointer}
+.me-pick button[aria-pressed=true]{background:#E6F0FA;border-color:#1F5C99;color:#1F5C99;font-weight:700}.me-pick button.main{background:#1F5C99;color:#fff}
+.me-add{display:flex;gap:8px}
+.me-rowform{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 44px 12px 12px;border:1px solid #E3E8EE;border-radius:10px;background:#FAFBFC}
+.me-rowform .wide{grid-column:span 2}.me-rowform .small{grid-column:span 1}
+.me-del{position:absolute;top:8px;right:8px;display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#9B1C1C;cursor:pointer}
+.me-addrow{align-self:flex-start}
+.me-actions{display:flex;gap:8px}
+.me-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #EEF1F4}.me-row:first-of-type{border-top:0}
+.me-switch{flex:none;position:relative;width:48px;height:28px;border-radius:99px;border:0;background:#C9D2DC;cursor:pointer}.me-switch span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.me-switch[aria-checked=true]{background:#0E8A4F}.me-switch[aria-checked=true] span{left:23px}
+.me-signin,.me-start{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.me-back{align-self:center;display:inline-flex;align-items:center;gap:4px;color:#53647A;font-size:14px;text-decoration:none;margin:8px 0}
+@media (max-width:760px){
+ :root:root .me-page{padding:12px}
+ :root:root .me-rowform{grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root:root .me-row{flex-direction:column;align-items:flex-start}
+}

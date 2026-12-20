@@ -7,6 +7,7 @@
  *   gm:net:<space>:owners       HASH  member id → handle
  *   gm:net:<space>:posts        HASH  post id → post JSON
  *   gm:net:<space>:feed         ZSET  post id scored by time (newest first)
+ *   gm:net:<space>:extras       HASH  หาทีม profile id → the profile's own parts JSON (players-network-extras.ts)
  *
  * Reads stay small (one HGET for a profile, ZREVRANGE + HMGET for a page of the feed) because the free plan counts
  * commands (Back office › Usage shows the month's count). supabase/players/0001_players_network.sql is the
@@ -21,6 +22,7 @@ import { storePipeline, usageReady } from "./usage-store.server";
 import { isListed, isSeekId, publicView } from "./seeking";
 import { getProfile, listProfiles } from "./seeking-store.server";
 import { seekPost, seekToNetwork } from "./players-network-seek";
+import { readExtras, withExtras, type ProfileExtras } from "./players-network-extras";
 
 const bangkokDay = (now = Date.now()) => new Date(now + 7 * 3600_000).toISOString().slice(0, 10);
 const ago = (ms: number, now = Date.now()) => {
@@ -40,9 +42,14 @@ export async function profileByHandle(handle: string, env: Env = process.env): P
     const p = parse<NetworkProfile>(json);
     if (p) return p;
     // A live "หาทีม" profile is a network profile too (application/players-network-seek.ts).
+    // Sprint 2: the profile stays up after the 60 days of "หาทีม" (like a LinkedIn profile); only "เปิดหาทีม" ends.
     if (isSeekId(handle) && !handle.startsWith("demo-")) {
       const s = await getProfile(handle).catch(() => null);
-      if (s && isListed(s, Date.now())) return seekToNetwork(publicView(s, bangkokDay()), new Date(s.updatedAt).toISOString().slice(0, 10));
+      if (s && (s.status === "active" || s.status === "found")) {
+        const view = publicView(s, bangkokDay());
+        const base = { ...seekToNetwork(view, new Date(s.updatedAt).toISOString().slice(0, 10)), seeking: isListed(s, Date.now()) };
+        return withExtras(base, await getExtras(handle, env).catch(() => null), view.minor);
+      }
     }
   }
   return DEMO_PROFILES.find(p => p.handle === handle) ?? null;
@@ -53,7 +60,10 @@ export async function feedPosts(env: Env = process.env): Promise<FeedPost[]> {
   const own = await storedPosts(env);
   // Everyone who opened "หาทีม" shows in the feed, newest first; samples fill in while the feed is young.
   const now = Date.now(), today = bangkokDay(now);
-  const seeking = (await listProfiles().catch(() => [])).filter(p => isListed(p, now)).slice(0, FEED_PAGE)
+  const listed = (await listProfiles().catch(() => [])).filter(p => isListed(p, now)).slice(0, FEED_PAGE);
+  // A person who turned "show in the feed" off is left out (one HMGET for the page).
+  const extras = await extrasOf(listed.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>());
+  const seeking = listed.filter(p => extras.get(p.id)?.inFeed !== false)
     .map(p => ({ at: p.updatedAt, post: seekPost(publicView(p, today), ago(p.updatedAt, now)) }));
   const real = [...own, ...seeking].sort((a, b) => b.at - a.at).map(x => x.post);
   return real.length >= 5 ? real : [...real, ...DEMO_FEED];
@@ -69,4 +79,22 @@ async function storedPosts(env: Env): Promise<{ at: number; post: FeedPost }[]> 
     }
   }
   return [];
+}
+
+export async function getExtras(id: string, env: Env = process.env): Promise<ProfileExtras | null> {
+  const [json] = await storePipeline([["HGET", netKey("extras", env), id]], env);
+  return readExtras(json);
+}
+async function extrasOf(ids: string[], env: Env): Promise<Map<string, ProfileExtras>> {
+  const out = new Map<string, ProfileExtras>();
+  if (!ids.length) return out;
+  const [rows] = await storePipeline([["HMGET", netKey("extras", env), ...ids]], env);
+  (Array.isArray(rows) ? rows : []).forEach((r, i) => { const x = readExtras(r); if (x) out.set(ids[i], x); });
+  return out;
+}
+export async function saveExtras(id: string, x: ProfileExtras, env: Env = process.env) {
+  await storePipeline([["HSET", netKey("extras", env), id, JSON.stringify(x)]], env);
+}
+export async function deleteExtras(id: string, env: Env = process.env) {
+  await storePipeline([["HDEL", netKey("extras", env), id]], env);
 }
