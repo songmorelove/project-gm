@@ -1,4 +1,6 @@
--- Project GM players network (ระบบฝากโปรไฟล์นักเตะ), schema v1 — 20 Dec 2026.
+-- Project GM players network (ระบบฝากโปรไฟล์นักเตะ), Postgres layout v1 — 20 Dec 2026.
+-- NOT IN USE: the owner chose to keep everything on the existing Upstash store (application/players-network-store.server.ts).
+-- Kept as the plan for when the network outgrows Redis.
 -- Run once in a NEW Supabase project (SQL Editor → paste → Run). Safe to run again: everything is "if not exists".
 --
 -- Design:

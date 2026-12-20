@@ -1,0 +1,110 @@
+/**
+ * Players network pages (owner 20 Dec 2026; mockups in the project files, design-directions/player-profiles/):
+ * the public profile /p/<handle> and the feed /feed. Server-rendered, no client state: a clip opens in the
+ * provider's own player inside <details>, loaded only when opened. Thai first; English comes with phase 1.
+ */
+import Link from "next/link";
+import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
+
+const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
+const FOOT = { right: "ขวา", left: "ซ้าย", both: "สองเท้า" } as const;
+const thDate = (d?: string | null) => d ? new Intl.DateTimeFormat("th-TH", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(d + "T00:00:00Z")) : "";
+const n = (v: number | null | undefined) => v === null || v === undefined ? "—" : v.toLocaleString("en-US");
+
+function DemoNote() {
+  return <p className="pn-demo">ตัวอย่าง: ชื่อ ทีม และตัวเลขในหน้านี้เป็นข้อมูลสมมติ ใช้ทดลองระบบเท่านั้น</p>;
+}
+
+function ClipCard({ clip, big, locked }: { clip: Clip; big?: boolean; locked?: boolean }) {
+  const embed = locked ? null : clipEmbed(clip);
+  const thumb = <span className={`pn-thumb${big ? " big" : ""}${locked ? " locked" : ""}`}>
+    <span className="pn-src">{PROVIDER[clip.provider]}</span><span className="pn-play" aria-hidden>▶</span>
+    {locked ? <span className="pn-lock">🔒 login เพื่อดูคลิป</span> : null}
+  </span>;
+  const caption = <span className="pn-vt"><b>{clip.title}</b>{clip.note || clip.times ? <span>{[clip.note, clip.times ? `เวลาที่เล่น ${clip.times}` : ""].filter(Boolean).join(" · ")}</span> : null}</span>;
+  if (embed) return <details className="pn-vid"><summary>{thumb}{caption}</summary><iframe src={embed} title={clip.title} loading="lazy" allow="encrypted-media; picture-in-picture" allowFullScreen /></details>;
+  if (!locked && clip.url.startsWith("https://")) return <a className="pn-vid" href={clip.url} target="_blank" rel="noopener noreferrer">{thumb}{caption}</a>;
+  return <div className="pn-vid">{thumb}{caption}</div>;
+}
+
+function Pitch({ p }: { p: NetworkProfile }) {
+  const cfg = SPORTS[p.sport];
+  return <div className="pn-pitch" role="img" aria-label={p.positions.map(x => positionLabel(p.sport, x)).join(", ")}>
+    {p.positions.map((id, i) => { const pos = cfg.positions.find(q => q.id === id); return pos ? <span key={id} className={`pn-dot${i === 0 ? " main" : ""}`} style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>{id}</span> : null; })}
+  </div>;
+}
+
+export function ProfileView({ p }: { p: NetworkProfile }) {
+  const minor = isMinor(p), name = publicName(p.name, minor), kid = minor || p.filledBy === "parent";
+  const main = p.positions[0] ? positionLabel(p.sport, p.positions[0]) : "";
+  const pinned = p.clips.filter(c => c.pinned), rest = p.clips.filter(c => !c.pinned);
+  return <article className={`pn-page${kid ? " pn-kid" : ""}`}>
+    {p.demo ? <DemoNote /> : null}
+    <header className="pn-hero">
+      <div className="pn-hrow">
+        <span className="pn-av" aria-hidden>{initials(name)}</span>
+        <div><h1>{name}</h1>
+          <p>{[p.nickname ? `“${p.nickname}”` : "", main, p.age !== null ? `${p.age} ปี` : ""].filter(Boolean).join(" · ")}</p>
+          <p>{[levelLabel(p.sport, p.level), p.region].filter(Boolean).join(" · ")}</p></div>
+      </div>
+      <div className="pn-badges">
+        {p.official ? <span className="pn-b">✓ นักเตะทางการ ไทยลีก</span> : null}
+        {p.filledBy === "parent" ? <span className="pn-b">👪 ผู้ปกครองลงให้ · ยินยอมแล้ว</span> : null}
+        {p.seeking ? <span className="pn-b g">● กำลังหาทีม</span> : null}
+        {p.availableFrom ? <span className="pn-b o">พร้อมเล่น {thDate(p.availableFrom)}</span> : null}
+      </div>
+      <div className="pn-acts"><span className="pn-btn w">{kid ? "ขอติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</span><span className="pn-btn t">★ บันทึก</span><span className="pn-btn t">แชร์</span></div>
+    </header>
+    {minor ? <p className="pn-note">🔒 โปรไฟล์เด็กอายุต่ำกว่า 18 ปี: ไม่มีรูปหน้า ไม่มีนามสกุลเต็ม ไม่มีชื่อโรงเรียน และไม่มีเบอร์ของเด็ก ดูคลิปได้เมื่อ login แล้ว ทีมขอติดต่อได้ แล้วผู้ปกครองเป็นคนอนุมัติเอง</p> : null}
+
+    {p.clips.length ? <section className="pn-card"><h2>คลิปไฮไลต์ <small>{p.clips.length} คลิป</small></h2>
+      {pinned.map((c, i) => <ClipCard key={"p" + i} clip={c} big locked={minor} />)}
+      <div className="pn-mini">{rest.map((c, i) => <ClipCard key={i} clip={c} locked={minor} />)}</div></section> : null}
+
+    <section className="pn-card"><h2>ข้อมูลตัว</h2><dl className="pn-facts">
+      <div><dt>ส่วนสูง ซม.</dt><dd>{n(p.heightCm)}</dd></div><div><dt>น้ำหนัก กก.</dt><dd>{n(p.weightKg)}</dd></div>
+      <div><dt>เท้าถนัด</dt><dd>{p.foot ? FOOT[p.foot] : "—"}</dd></div>
+      {minor ? <div><dt>ปีเกิด</dt><dd>{p.birthYear ?? "—"}</dd></div> : <div><dt>เบอร์เสื้อ</dt><dd>{n(p.shirt)}</dd></div>}
+    </dl></section>
+
+    {p.positions.length ? <section className="pn-card"><h2>ตำแหน่ง</h2><Pitch p={p} /><p className="pn-legend"><span className="m">●</span> ตำแหน่งหลัก <span className="s">●</span> เล่นได้</p></section> : null}
+
+    {p.bio || p.skills.length ? <section className="pn-card"><h2>{kid ? "เกี่ยวกับน้อง" : "เกี่ยวกับผม"} {p.filledBy === "parent" ? <span className="pn-tag self">ผู้ปกครองเขียน</span> : null}</h2>
+      {p.bio ? <p className="pn-bio">{p.bio}</p> : null}
+      <ul className="pn-chips">{p.skills.map(s => <li key={s}>{s}</li>)}</ul></section> : null}
+
+    {p.stats ? <section className="pn-card"><h2>ฤดูกาล {p.stats.season} <span className="pn-tag">ข้อมูลทางการ</span></h2><dl className="pn-facts">
+      <div><dt>นัด</dt><dd>{n(p.stats.apps)}</dd></div><div><dt>ตัวจริง</dt><dd>{n(p.stats.starts)}</dd></div>
+      <div><dt>ประตู</dt><dd>{n(p.stats.goals)}</dd></div><div><dt>นาที</dt><dd>{n(p.stats.minutes)}</dd></div></dl>
+      <p className="pn-src-line">ที่มา: รายงานทางการไทยลีก · อัปเดตอัตโนมัติ</p></section> : null}
+
+    {p.career.length ? <section className="pn-card"><h2>{kid ? "เส้นทางฟุตบอล" : "เส้นทางค้าแข้ง"}</h2><ol className="pn-tl">
+      {p.career.map((c, i) => <li key={i} className={c.source}><b>{c.team}</b><span>{[c.started ? `${c.started}–${c.ended ?? "ปัจจุบัน"}` : "", c.note].filter(Boolean).join(" · ")} <span className={`pn-tag${c.source === "self" ? " self" : ""}`}>{c.source === "official" ? "ทางการ" : "แจ้งเอง"}</span></span></li>)}
+    </ol></section> : null}
+
+    {p.awards.length ? <section className="pn-card"><h2>รางวัลและการศึกษา</h2><dl className="pn-kv">{p.awards.map((a, i) => <div key={i}><dt>{a.title}</dt><dd>{a.year}</dd></div>)}</dl></section> : null}
+    {p.wishes.length ? <section className="pn-card"><h2>สิ่งที่มองหา</h2><dl className="pn-kv">{p.wishes.map((w, i) => <div key={i}><dt>{w.label}</dt><dd>{w.value}</dd></div>)}</dl></section> : null}
+    {p.endorsements.length ? <section className="pn-card"><h2>คนในวงการรับรอง <small>{p.endorsements.length} คน</small></h2>
+      {p.endorsements.map((e, i) => <div key={i} className="pn-endo"><span className="pn-av2">✓</span><div><b>{e.by}</b><span>{e.role}{e.verified ? " · ยืนยันแล้ว" : ""}</span><q>{e.quote}</q></div></div>)}</section> : null}
+
+    <p className="pn-foot">{p.filledBy === "parent" ? "ลงโดยผู้ปกครอง · " : ""}อัปเดตล่าสุด {thDate(p.updated)}<br />⚠️ ทีมและอะคาเดมีจริงไม่เรียกเก็บเงินค่าคัดตัวผ่านการโอน ถ้าเจอให้กดรายงาน</p>
+  </article>;
+}
+
+export function FeedView({ posts }: { posts: FeedPost[] }) {
+  return <div className="pn-feed">
+    {posts.some(p => p.demo) ? <DemoNote /> : null}
+    <div className="pn-sports">{Object.values(SPORTS).map(s => <span key={s.id} className={s.enabled ? "on" : ""}>{s.nameTh}{s.enabled ? "" : " (เร็วๆ นี้)"}</span>)}</div>
+    <div className="pn-compose"><span className="pn-in">แชร์ผลงาน คลิป หรือข่าวของคุณ…</span><div><span>รูป</span><span>คลิป</span><span>● เปิดหาทีม</span><span>ผลงาน</span></div></div>
+    {posts.map(p => <article key={p.id} className="pn-post">
+      <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : initials(p.author.name)}</span>
+        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div></header>
+      <p className="pn-body">{p.body}</p>
+      {p.goal ? <div className="pn-goal"><span>✓ ข้อมูลทางการ · {p.goal.league}</span><b>{p.goal.score}</b><small>{p.goal.detail}</small></div> : null}
+      {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div><span className="pn-btn">✋ ผมสนใจ</span></div> : null}
+      {p.clip ? <ClipCard clip={p.clip} /> : null}
+      {p.kind === "seeking" ? <span className="pn-b g">● เปิดหาทีมแล้ว</span> : null}
+      <footer><span>👍 {p.likes}</span><span>💬 {p.comments}</span><span>แชร์</span></footer>
+    </article>)}
+  </div>;
+}

@@ -1070,3 +1070,13 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   phone or LINE, consent; the rest folds under "add more so teams notice". Name not found → one button "make a profile
   for <name>". Levels gained youth/academy and veterans 35+; age filter bands u15, 15–19, 20–25, 26–34, 35+. Bigger
   helper text. Privacy policy wording updated. tests/asia.test.mjs fails on the live Asia data of 16 Dec, not on this.
+- 20 Dec 2026, players network (ระบบฝากโปรไฟล์นักเตะ, "LinkedIn for football", owner's new flagship; plan and
+  mockups in the project files, design-directions/player-profiles/): first slice on dev with sample data. /p/<handle>
+  is a player profile (clips first, body facts, positions on a pitch, about, official season figures, career with
+  "official"/"self-reported" tags, awards, what they look for, endorsements); /feed is the feed (sport chips ready for
+  other sports, composer, official-goal card, trial post, seeking post). Minors (owner 20 Dec): no face, first name +
+  surname initial, no school, clips locked until sign-in, a team's contact request waits for the parent. One person,
+  one profile per sport (application/players-network.ts SPORTS). Owner chose no new service: data goes in the same
+  Upstash under gm:net:<space>:* (application/players-network-store.server.ts); supabase/players/ holds a Postgres
+  layout for later, not in use. Sample profiles demo-thanaphon, demo-phum and sample posts stand in, marked
+  "ตัวอย่าง", until real ones exist. Not yet: forms, follow, likes, notifications, English. Test: players-network.
