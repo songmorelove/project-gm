@@ -1141,3 +1141,18 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   build, npm run build, tests (players-network 9, seeking, navigation, welcome, membership: the same known failure),
   browser run on a laptop server: follow from หาคน, count 1 on the profile, the card on /network, unfollow from the
   profile back to 0 after reload, guest sees the sign-in card on the following tab.
+- **20 Dec 2026 — Players network sprint 4: a working feed (dev).** Owner: "พัฒนาต่อไปครับผม". Signed-in people with a
+  profile write posts (600 characters + one YouTube/TikTok/Facebook clip link) from the composer; everyone signed in can
+  like (👍), comment (300 characters), share (phone share sheet or copy link), report a post or comment, delete their own
+  post, and take a comment off their own post. A child's post (written by the parent's account or the automatic
+  "เปิดหาทีม" one) shows "ปิดคอมเมนต์" and the server refuses comments on it; a child's clip stays locked.
+  Notifications (/notifications, bell with a red count): someone followed me, liked or commented on my post (one per
+  person per day); opening the page marks them read. "ใครดูโปรไฟล์ของฉัน" on /me: signed-in visitors of the profile in
+  the last 30 days (one per visitor per day; guests are not counted; a parent sees who opened the child's profile).
+  Store: application/players-network-social.server.ts (gm:net:<space>:posts, feedlist LIST ≤500, likes, comments ≤50 per
+  post, notes ≤50, views ≤100, reports LIST ≤1,000), who-is-acting in players-network-actor.server.ts, one route
+  /api/network/social. Deleting an account also deletes the person's posts and notifications. Rate limits: 40 actions
+  a minute, 10 posts an hour. Not yet: a back-office page for the reports (they are kept). Checks: tsc, next build,
+  npm run build, run-tests (same 3 known failures), players-network tests (10), browser run with two people on a laptop
+  server: post with clip, parent post, like + comment, comments refused on the child's post, badge 2 → 0 after
+  opening notifications, the parent sees the adult in "who viewed", report, delete, a guest sees the posts.

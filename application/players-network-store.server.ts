@@ -5,13 +5,12 @@
  *
  *   gm:net:<space>:profiles     HASH  handle → profile JSON (NetworkProfile)
  *   gm:net:<space>:owners       HASH  member id → handle
- *   gm:net:<space>:posts        HASH  post id → post JSON
- *   gm:net:<space>:feed         ZSET  post id scored by time (newest first)
+ *   (posts, likes, comments, notifications, views: players-network-social.server.ts)
  *   gm:net:<space>:extras       HASH  หาทีม profile id → the profile's own parts JSON (players-network-extras.ts)
  *   gm:net:<space>:following    HASH  member id → JSON list of the profile handles they follow (newest first)
  *   gm:net:<space>:followers    HASH  profile handle → how many follow it
  *
- * Reads stay small (one HGET for a profile, ZREVRANGE + HMGET for a page of the feed) because the free plan counts
+ * Reads stay small (one HGET for a profile, LRANGE + HMGET for a page of the feed) because the free plan counts
  * commands (Back office › Usage shows the month's count). supabase/players/0001_players_network.sql is the
  * Postgres layout for when the network outgrows Redis; nothing uses it yet.
  *
@@ -24,7 +23,8 @@ import type { FeedPost, NetworkProfile } from "./players-network";
 import { storePipeline, usageReady } from "./usage-store.server";
 import { isListed, isSeekId, publicView } from "./seeking";
 import { getProfile, listProfiles } from "./seeking-store.server";
-import { seekPost, seekToNetwork } from "./players-network-seek";
+import { clipProvider, seekPost, seekToNetwork } from "./players-network-seek";
+import { recentPosts, socialOf, type StoredPost } from "./players-network-social.server";
 import { readExtras, withExtras, type ProfileExtras } from "./players-network-extras";
 
 const bangkokDay = (now = Date.now()) => new Date(now + 7 * 3600_000).toISOString().slice(0, 10);
@@ -58,30 +58,32 @@ export async function profileByHandle(handle: string, env: Env = process.env): P
   return DEMO_PROFILES.find(p => p.handle === handle) ?? null;
 }
 
-export async function feedPosts(env: Env = process.env): Promise<FeedPost[]> {
+export async function feedPosts(env: Env = process.env, viewer: string | null = null): Promise<FeedPost[]> {
   if (!usageReady(env)) return DEMO_FEED;
-  const own = await storedPosts(env);
-  // Everyone who opened "หาทีม" shows in the feed, newest first; samples fill in while the feed is young.
   const now = Date.now(), today = bangkokDay(now);
+  // Posts people wrote (sprint 4) and everyone who opened "หาทีม", newest first; samples fill in while the feed is young.
+  const written = (await recentPosts(FEED_PAGE, env).catch(() => [])).map(p => ({ at: p.at, post: writtenPost(p, now), owner: p.owner }));
   const listed = (await listProfiles().catch(() => [])).filter(p => isListed(p, now)).slice(0, FEED_PAGE);
   // A person who turned "show in the feed" off is left out (one HMGET for the page).
   const extras = await extrasOf(listed.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>());
   const seeking = listed.filter(p => extras.get(p.id)?.inFeed !== false)
-    .map(p => ({ at: p.updatedAt, post: seekPost(publicView(p, today), ago(p.updatedAt, now)) }));
-  const real = [...own, ...seeking].sort((a, b) => b.at - a.at).map(x => x.post);
-  return real.length >= 5 ? real : [...real, ...DEMO_FEED];
+    .map(p => ({ at: p.updatedAt, post: seekPost(publicView(p, today), ago(p.updatedAt, now)), owner: p.owner }));
+  const real = [...written, ...seeking].sort((a, b) => b.at - a.at).slice(0, FEED_PAGE);
+  const social = await socialOf(real.map(r => r.post.id), env).catch(() => null);
+  const posts = real.map(({ post, owner }) => {
+    const likes = social?.likes.get(post.id) ?? [], comments = social?.comments.get(post.id) ?? [];
+    const minor = !!post.minorAuthor;
+    return { ...post, likes: likes.length, comments: comments.length, social: { liked: !!viewer && likes.includes(viewer), mine: !!viewer && owner === viewer, commentsOff: minor,
+      comments: comments.map(c => ({ id: c.id, at: c.at, name: c.name, handle: c.handle, body: c.body, mine: !!viewer && c.owner === viewer })) } };
+  });
+  return posts.length >= 5 ? posts : [...posts, ...DEMO_FEED];
 }
 
-async function storedPosts(env: Env): Promise<{ at: number; post: FeedPost }[]> {
-  {
-    const [ids] = await storePipeline([["ZREVRANGE", netKey("feed", env), 0, FEED_PAGE - 1]], env).catch(() => [null]);
-    const list = Array.isArray(ids) ? ids.map(String) : [];
-    if (list.length) {
-      const [rows] = await storePipeline([["HMGET", netKey("posts", env), ...list]], env).catch(() => [null]);
-      return (Array.isArray(rows) ? rows : []).map(r => parse<FeedPost & { at?: number }>(r)).filter((p): p is FeedPost & { at?: number } => !!p).map(p => ({ at: p.at ?? 0, post: p }));
-    }
-  }
-  return [];
+function writtenPost(p: StoredPost, now: number): FeedPost {
+  const provider = p.clip ? clipProvider(p.clip.url) : null;
+  return { id: p.id, kind: p.clip ? "clip" : "text", when: ago(p.at, now), likes: 0, comments: 0, minorAuthor: p.author.minor,
+    author: { name: p.author.name, sub: p.author.sub, handle: p.author.handle }, body: p.body,
+    clip: p.clip && provider ? { provider, url: p.clip.url, title: p.clip.title } : null };
 }
 
 export async function getExtras(id: string, env: Env = process.env): Promise<ProfileExtras | null> {

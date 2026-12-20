@@ -12,6 +12,7 @@ import {LocaleProvider} from './i18n';
 import {UsageTracker} from './usage-tracker';
 import {AccountChip} from './member-account';
 import {SiteFooter} from './legal-page';
+import {useUnread} from './network-notes';
 import {PublicFootballProvider} from './public-football-context';
 import {FootballDataProvider} from './football-data';
 
@@ -20,7 +21,7 @@ const ITEMS:Item[]=[
  {href:'/feed',label:'หน้าแรก',icon:Home,match:p=>p==='/feed'||p==='/'},
  {href:'/people',label:'หาคน',icon:UsersRound,match:p=>p.startsWith('/people')||p.startsWith('/network')||p.startsWith('/players-seeking')||p.startsWith('/p/')},
  {href:'/jobs',label:'หางาน',icon:BriefcaseBusiness,match:p=>p.startsWith('/jobs')},
- {href:'/feed#notifications',label:'แจ้งเตือน',icon:Bell,match:()=>false,soon:true},
+ {href:'/notifications',label:'แจ้งเตือน',icon:Bell,match:p=>p.startsWith('/notifications')},
  {href:'/me',label:'โปรไฟล์ฉัน',short:'ฉัน',icon:UserRound,match:p=>p.startsWith('/me')||p.startsWith('/find-team')},
 ];
 const DATA:Item={href:'/home',label:'ข้อมูลไทยลีก',short:'ไทยลีก',icon:Trophy,match:()=>false};
@@ -28,8 +29,10 @@ const DATA:Item={href:'/home',label:'ข้อมูลไทยลีก',short
 function NavLink({it,path,bar}:{it:Item;path:string;bar?:boolean}){
  const Icon=it.icon,active=it.match(path);
  if(it.soon)return <span className="nf-item soon" title={`${it.label} (เร็วๆ นี้)`} aria-disabled="true"><Icon size={bar?22:20} aria-hidden/><span>{bar?it.short??it.label:it.label}</span></span>;
- return <a className={'nf-item'+(active?' on':'')} href={it.href} aria-current={active?'page':undefined}><Icon size={bar?22:20} aria-hidden/><span>{bar?it.short??it.label:it.label}</span></a>;
+ return <a className={'nf-item'+(active?' on':'')} href={it.href} aria-current={active?'page':undefined}><span className="nf-ic"><Icon size={bar?22:20} aria-hidden/>{it.href==='/notifications'?<Badge/>:null}</span><span>{bar?it.short??it.label:it.label}</span></a>;
 }
+
+function Badge(){const n=useUnread();return n?<b className="nf-badge" aria-label={`${n} แจ้งเตือนใหม่`}>{n>9?'9+':n}</b>:null}
 
 function SearchBox(){
  // Searches หาคน (/people), LinkedIn's people search.

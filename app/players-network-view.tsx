@@ -6,6 +6,7 @@
 import Link from "next/link";
 import { OwnerBar } from "./network-owner-bar";
 import { FollowButton, FollowStat } from "./network-follow";
+import { Composer, PostActions } from "./network-social";
 import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
@@ -100,21 +101,22 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
   </article>;
 }
 
-function FeedColumn({ posts }: { posts: FeedPost[] }) {
+function FeedColumn({ posts, hasProfile }: { posts: FeedPost[]; hasProfile: boolean | null }) {
   return <div className="pn-feed">
     {posts.some(p => p.demo) ? <DemoNote /> : null}
     <div className="pn-sports">{Object.values(SPORTS).map(s => <span key={s.id} className={s.enabled ? "on" : ""}>{s.nameTh}{s.enabled ? "" : " (เร็วๆ นี้)"}</span>)}</div>
-    <Link className="pn-cta" href="/find-team">＋ สร้างโปรไฟล์นักเตะของฉัน ฟรี</Link>
-    <div className="pn-compose"><span className="pn-in">แชร์ผลงาน คลิป หรือข่าวของคุณ… (เร็วๆ นี้)</span><div><span>รูป</span><span>คลิป</span><span>● เปิดหาทีม</span><span>ผลงาน</span></div></div>
+    {hasProfile ? null : <Link className="pn-cta" href="/me">＋ สร้างโปรไฟล์นักเตะของฉัน ฟรี</Link>}
+    <Composer hasProfile={hasProfile} />
     {posts.map(p => <article key={p.id} className="pn-post">
       <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : initials(p.author.name)}</span>
-        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.author.handle && !p.demo ? <FollowButton handle={p.author.handle} compact /> : null}</header>
+        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.author.handle && !p.demo && !p.social?.mine ? <FollowButton handle={p.author.handle} compact /> : null}</header>
       <p className="pn-body">{p.body}</p>
       {p.goal ? <div className="pn-goal"><span>✓ ข้อมูลทางการ · {p.goal.league}</span><b>{p.goal.score}</b><small>{p.goal.detail}</small></div> : null}
       {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div><span className="pn-btn">✋ ผมสนใจ</span></div> : null}
-      {p.clip ? <ClipCard clip={p.clip} /> : null}
+      {p.clip ? <ClipCard clip={p.clip} locked={p.minorAuthor} /> : null}
       {p.kind === "seeking" ? <span className="pn-b g">● เปิดหาทีมแล้ว</span> : null}
-      <footer><span>👍 {p.likes}</span><span>💬 {p.comments}</span><span>แชร์</span></footer>
+      {p.social ? <PostActions id={p.id} likes={p.likes} liked={p.social.liked} comments={p.social.comments} commentsOff={p.social.commentsOff} mine={p.social.mine} shareUrl={`${SITE}/p/${p.author.handle ?? ""}`} />
+        : <footer><span>👍 {p.likes}</span><span>💬 {p.comments}</span><span>แชร์</span></footer>}
     </article>)}
   </div>;
 }
@@ -140,12 +142,12 @@ function FeedLatest({ posts }: { posts: FeedPost[] }) {
   </div></aside>;
 }
 
-export function FeedView({ posts, side, tab, signedIn = true }: { posts: FeedPost[]; side?: FeedPost[]; tab: "all" | "following"; signedIn?: boolean }) {
+export function FeedView({ posts, side, tab, signedIn = true, hasProfile = null }: { posts: FeedPost[]; side?: FeedPost[]; tab: "all" | "following"; signedIn?: boolean; hasProfile?: boolean | null }) {
   const tabs = <nav className="pn-tabs" aria-label="ฟีด"><Link href="/feed" aria-current={tab === "all" ? "page" : undefined}>ทั้งหมด</Link><Link href="/feed?f=following" aria-current={tab === "following" ? "page" : undefined}>ที่ติดตาม</Link></nav>;
   const empty = tab === "following" && !posts.length
     ? <div className="pn-post pn-empty">{signedIn ? <><b>ยังไม่มีโพสต์จากคนที่คุณติดตาม</b><p>ติดตามนักเตะเพิ่ม แล้วการเปิดหาทีมและผลงานของพวกเขาจะขึ้นที่นี่</p><Link className="pn-sbtn" href="/network">หาคนที่จะติดตาม</Link></>
       : <><b>เข้าสู่ระบบเพื่อดูฟีดจากคนที่ติดตาม</b><p>ติดตามนักเตะได้หลังเข้าสู่ระบบด้วย Google</p><a className="pn-sbtn" href="/api/member/google?next=%2Ffeed%3Ff%3Dfollowing">เข้าสู่ระบบ</a></>}</div> : null;
-  return <div className="pn-cols pn-cols3"><FeedIntro /><div>{tabs}{empty}<FeedColumn posts={posts} /></div><FeedLatest posts={side ?? posts} /></div>;
+  return <div className="pn-cols pn-cols3"><FeedIntro /><div>{tabs}{empty}<FeedColumn posts={posts} hasProfile={hasProfile} /></div><FeedLatest posts={side ?? posts} /></div>;
 }
 
 /** Profile page with a right column on a computer (LinkedIn's "people also viewed" comes with search, sprint 3). */

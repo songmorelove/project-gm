@@ -11,7 +11,8 @@ import {LIMITS,LINK_KINDS,SKILL_IDEAS,emptyExtras,type ProfileExtras} from '@/ap
 import type {SeekPublic} from '@/application/seeking';
 
 type Core=SeekPublic&{expiresAt:number};
-type Load={state:'loading'}|{state:'signin'}|{state:'off'}|{state:'error'}|{state:'ready';core:Core|null;extras:ProfileExtras};
+type ViewRow={at:number;name:string;handle:string|null};
+type Load={state:'loading'}|{state:'signin'}|{state:'off'}|{state:'error'}|{state:'ready';core:Core|null;extras:ProfileExtras;views?:ViewRow[]};
 type Section='basics'|'skills'|'career'|'awards'|'clips'|'links'|'privacy';
 const sport=SPORTS.football;
 const LINK_NAME={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube'} as const;
@@ -28,7 +29,7 @@ function useMe(){
   if(!st.email){setLoad({state:'signin'});return}
   let live=true;
   fetch('/api/network/profile',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!live)return;
-   if(j.ok)setLoad({state:'ready',core:j.core,extras:{...emptyExtras(),...(j.extras??{})}});else setLoad(j.error==='signin'?{state:'signin'}:{state:'error'})})
+   if(j.ok)setLoad({state:'ready',core:j.core,extras:{...emptyExtras(),...(j.extras??{})},views:j.views??[]});else setLoad(j.error==='signin'?{state:'signin'}:{state:'error'})})
    .catch(()=>{if(live)setLoad({state:'error'})});
   return()=>{live=false};
  },[st]);
@@ -51,7 +52,7 @@ export function MeEditor(){
  if(load.state==='error')return <main className="me-page"><section className="me-card"><h1>โปรไฟล์ของฉัน</h1><p className="me-muted">โหลดไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง</p></section></main>;
  if(load.state==='signin')return <main className="me-page"><section className="me-card me-signin"><LogIn size={26} aria-hidden/><h1>เข้าสู่ระบบเพื่อสร้างหรือแก้โปรไฟล์</h1>
   <p className="me-muted">ใช้บัญชี Google ที่มีในมือถืออยู่แล้ว เราเก็บแค่อีเมลกับชื่อ เพื่อให้มีแค่คุณที่แก้โปรไฟล์ได้</p>{st?<SignIn st={st} next="/me"/>:null}</section></main>;
- const {core,extras}=load;
+ const {core,extras}=load,views=load.views??[];
  if(!core)return <main className="me-page"><section className="me-card me-start"><h1>สร้างโปรไฟล์นักเตะของคุณ</h1>
   <p className="me-muted">เริ่มจากข้อมูลหลัก (ชื่อ วันเกิด ตำแหน่ง ช่องทางติดต่อ) ใช้เวลาประมาณ 2 นาที จากนั้นกลับมาหน้านี้เพื่อเพิ่มคลิป ทักษะ และเส้นทางฟุตบอล</p>
   <div className="me-two"><a className="me-btn" href="/find-team">เริ่มสร้างโปรไฟล์</a></div><p className="me-hint">ผู้ปกครองลงให้ลูกได้ โดยเลือก "ผู้ปกครองลงให้" ในฟอร์ม</p></section></main>;
@@ -61,11 +62,11 @@ export function MeEditor(){
  const edit=(k:Section)=>{setDraft(structuredClone(extras));setOpen(k);setNote(null)};
  const save=async()=>{if(saving)return;setSaving(true);setNote(null);
   try{const r=await fetch('/api/network/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({extras:draft})});const j=await r.json().catch(()=>({}));
-   if(j.ok){setLoad({state:'ready',core,extras:{...emptyExtras(),...j.extras}});setOpen(null);setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
+   if(j.ok){setLoad({state:'ready',views,core,extras:{...emptyExtras(),...j.extras}});setOpen(null);setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
   catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}};
  const seekAction=async(action:'show'|'hide'|'found'|'renew')=>{if(saving)return;setSaving(true);setNote(null);
   try{const r=await fetch('/api/seeking/mine',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action})});const j=await r.json().catch(()=>({}));
-   if(j.ok&&j.profile){setLoad({state:'ready',core:{...core,status:j.profile.status,expiresAt:j.profile.expiresAt},extras});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
+   if(j.ok&&j.profile){setLoad({state:'ready',views,core:{...core,status:j.profile.status,expiresAt:j.profile.expiresAt},extras});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
   catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}};
  const seeking=core.status==='active'&&core.expiresAt>Date.now();
  const card=(k:Section,title:string,view:ReactNode,form:ReactNode,hint?:string)=><section className="me-card" aria-labelledby={`me-${k}`}>
@@ -82,6 +83,7 @@ export function MeEditor(){
    <div className="me-two"><a className="me-btn" href={`/p/${core.id}`}><ExternalLink size={15} aria-hidden/>ดูโปรไฟล์ที่คนอื่นเห็น</a><a className="me-btn ghost" href="/find-team"><Pencil size={15} aria-hidden/>แก้ข้อมูลหลักและช่องทางติดต่อ</a></div>
    <div className="me-meter" aria-label={`ความครบของโปรไฟล์ ${s.done} จาก ${s.total}`}><div><b>ความครบของโปรไฟล์</b><span>{s.done}/{s.total}</span></div><i><em style={{width:`${Math.round(s.done/s.total*100)}%`}}/></i>
     {s.missing.length?<p className="me-muted">ยังขาด: {s.missing.join(' · ')}</p>:<p className="me-muted">ครบแล้ว ทีมจะเห็นข้อมูลของคุณเต็มที่</p>}</div>
+   <div className="me-stats"><a href="#me-views"><b>{views.length}</b><span>คนดูโปรไฟล์ 30 วัน</span></a><a href="/network"><b>เครือข่าย</b><span>คนที่ติดตาม</span></a></div>
    {note?<p className={'me-note'+(note.ok?' ok':'')} role="status">{note.ok?<Check size={15} aria-hidden/>:null}{note.text}</p>:null}
   </section>
 
@@ -136,8 +138,13 @@ export function MeEditor(){
    <div className="me-row"><div><b>แสดงในฟีด</b><p className="me-muted">{extras.inFeed?'การเปิดหาทีมของคุณขึ้นในฟีดนักเตะ':'ไม่ขึ้นในฟีด (คนยังเปิดโปรไฟล์จากลิงก์ได้)'}</p></div>
     <button type="button" className="me-switch" role="switch" aria-checked={extras.inFeed} disabled={saving} onClick={async()=>{if(saving)return;setSaving(true);setNote(null);
      try{const r=await fetch('/api/network/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({extras:{...extras,inFeed:!extras.inFeed}})});const j=await r.json().catch(()=>({}));
-      if(j.ok){setLoad({state:'ready',core,extras:{...emptyExtras(),...j.extras}});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}}}><span/></button></div>
+      if(j.ok){setLoad({state:'ready',views,core,extras:{...emptyExtras(),...j.extras}});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}}}><span/></button></div>
    {minor?<p className="me-hint">โปรไฟล์ของน้อง: ไม่แสดงนามสกุลเต็ม ไม่มีรูปหน้า ไม่มีชื่อโรงเรียน และทีมต้องขอผ่านผู้ปกครองทุกครั้ง</p>:null}
+  </section>
+  <section className="me-card" id="me-views" aria-labelledby="me-views-h"><header><h2 id="me-views-h">ใครดูโปรไฟล์ของฉัน <small className="me-muted">30 วัน</small></h2></header>
+   {views.length?<ul className="me-list">{views.map((v,i)=><li key={i}><b>{v.handle?<a href={`/p/${v.handle}`}>{v.name}</a>:v.name}</b><span>{new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(v.at)}</span></li>)}</ul>
+    :<p className="me-muted">ยังไม่มีใครที่เข้าสู่ระบบเปิดดู (คนที่ไม่ได้เข้าสู่ระบบจะไม่ถูกนับ)</p>}
+   {minor?<p className="me-hint">ผู้ปกครองเห็นรายชื่อคนที่เปิดดูโปรไฟล์ของน้องได้ที่นี่ ถ้าเจอคนที่ไม่น่าไว้ใจ แจ้งเราได้ทันที</p>:null}
   </section>
   <a className="me-back" href="/feed">กลับไปที่ฟีด <ChevronRight size={15} aria-hidden/></a>
  </main>;

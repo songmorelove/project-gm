@@ -4,6 +4,7 @@ import { bump, profileOf, seekStoreKind } from "@/application/seeking-store.serv
 import { bangkokDay, seekJson } from "@/application/seeking-http.server";
 import { EXTRAS_MAX_BYTES, emptyExtras, parseExtras } from "@/application/players-network-extras";
 import { getExtras, saveExtras } from "@/application/players-network-store.server";
+import { viewsOf } from "@/application/players-network-social.server";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,8 @@ export async function GET(request: Request) {
     const mine = await profileOf(member.id);
     if (!mine || mine.status === "removed") return seekJson({ ok: true, core: null, extras: null });
     const view = publicView(mine, bangkokDay());
-    return seekJson({ ok: true, core: { ...view, expiresAt: mine.expiresAt }, extras: (await getExtras(mine.id)) ?? emptyExtras() });
+    const views = (await viewsOf(mine.id).catch(() => [])).map(v => ({ at: v.at, name: v.name, handle: v.handle }));
+    return seekJson({ ok: true, core: { ...view, expiresAt: mine.expiresAt }, extras: (await getExtras(mine.id)) ?? emptyExtras(), views });
   } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }
 

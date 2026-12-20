@@ -122,3 +122,13 @@ test("people you may know: never me or someone I follow; a shared team and regio
   assert.deepEqual(out.map(o => o.p.handle), ["x1", "x2"]);
   assert.match(out[0].why, /ทีม ก/);
 });
+
+// Sprint 4 (20 Dec 2026): what a person types into a post or comment.
+test("post text: control characters out, blank lines kept to one, length capped", async () => {
+  const src = readFileSync(new URL("../application/players-network-social.server.ts", import.meta.url), "utf8");
+  const fn = src.slice(src.indexOf("export function cleanText"), src.indexOf("// ---- Posts"));
+  const { cleanText } = await import("data:text/javascript;base64," + Buffer.from(ts.transpileModule(fn, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText).toString("base64"));
+  assert.equal(cleanText("  a\u0000b\r\n\n\n\nc  ", 100), "a b\n\nc");
+  assert.equal(cleanText("x".repeat(700), 600).length, 600);
+  assert.equal(cleanText(5, 10), "");
+});

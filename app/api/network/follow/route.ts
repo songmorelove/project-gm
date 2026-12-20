@@ -3,6 +3,10 @@ import { isSeekId } from "@/application/seeking";
 import { bump, seekStoreKind } from "@/application/seeking-store.server";
 import { seekJson } from "@/application/seeking-http.server";
 import { followingOf, profileByHandle, setFollow } from "@/application/players-network-store.server";
+import { getProfile } from "@/application/seeking-store.server";
+import { randomToken } from "@/application/membership";
+import { actorOf } from "@/application/players-network-actor.server";
+import { notify } from "@/application/players-network-social.server";
 
 export const dynamic = "force-dynamic";
 
@@ -28,6 +32,12 @@ export async function POST(request: Request) {
   try {
     if (await bump("follow", member.id, 60) > 60) return seekJson({ ok: false, error: "busy" }, 429);
     if (body?.on !== false && !(await profileByHandle(handle))) return seekJson({ ok: false, error: "gone" }, 404);
-    return seekJson({ ok: true, following: await setFollow(member.id, handle, body?.on !== false) });
+    const on = body?.on !== false, before = await followingOf(member.id);
+    const following = await setFollow(member.id, handle, on);
+    if (on && !before.includes(handle)) {
+      const owner = (await getProfile(handle))?.owner;
+      if (owner && owner !== member.id) { const me = await actorOf(member); await notify(owner, { id: randomToken(6), at: Date.now(), kind: "follow", from: me.name, fromHandle: me.handle }); }
+    }
+    return seekJson({ ok: true, following });
   } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }

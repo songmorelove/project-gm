@@ -96,5 +96,8 @@ export type FeedPost = {
   when: string; body: string; clip?: Clip | null;
   goal?: { score: string; detail: string; league: string } | null;
   trial?: { title: string; detail: string; tags: string[] } | null;
-  likes: number; comments: number; demo?: boolean;
+  likes: number; comments: number; demo?: boolean; minorAuthor?: boolean;
+  /** Real posts only (sprint 4): what this visitor did and may do. A child's post takes no comments. */
+  social?: { liked: boolean; comments: PublicComment[]; commentsOff: boolean; mine: boolean };
 };
+export type PublicComment = { id: string; at: number; name: string; handle: string | null; body: string; mine: boolean };
