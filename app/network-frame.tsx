@@ -1,0 +1,57 @@
+"use client";
+/* Players network chrome, LinkedIn as the model (owner 20 Dec 2026: "ต้นแบบคือ LinkedIn ทั้งคอมและมือถือ"; roadmap
+   https://claude.ai/artifact/T6D2SXEfsvzbTJjGc8vWvg, mockup design-directions/player-profiles/desktop-linkedin-layout.jpg).
+   Desktop: one white top bar (mark, search, icon nav with labels under, "ข้อมูลไทยลีก" at the end). Phone: a slim top
+   bar (mark, search, account) and a 5-button bottom bar. The Thai league data pages keep their own shell
+   (club-workspace.tsx); this one has no club picker. Thai first; English comes with phase 1. */
+/* eslint-disable @next/next/no-html-link-for-pages */
+import {usePathname} from 'next/navigation';
+import {ThemeProvider} from 'next-themes';
+import {Bell,Home,UsersRound,SquarePlus,Search,Trophy} from 'lucide-react';
+import {LocaleProvider} from './i18n';
+import {UsageTracker} from './usage-tracker';
+import {AccountChip} from './member-account';
+import {SiteFooter} from './legal-page';
+
+type Item={href:string;label:string;icon:typeof Home;match:(p:string)=>boolean;soon?:boolean;short?:string};
+const ITEMS:Item[]=[
+ {href:'/feed',label:'หน้าแรก',icon:Home,match:p=>p==='/feed'||p==='/'},
+ {href:'/players-seeking',label:'นักเตะหาทีม',short:'หาทีม',icon:UsersRound,match:p=>p.startsWith('/players-seeking')||p.startsWith('/p/')},
+ {href:'/find-team',label:'สร้างโปรไฟล์',short:'สร้าง',icon:SquarePlus,match:p=>p.startsWith('/find-team')},
+ {href:'/feed#notifications',label:'แจ้งเตือน',icon:Bell,match:()=>false,soon:true},
+];
+const DATA:Item={href:'/home',label:'ข้อมูลไทยลีก',short:'ไทยลีก',icon:Trophy,match:()=>false};
+
+function NavLink({it,path,bar}:{it:Item;path:string;bar?:boolean}){
+ const Icon=it.icon,active=it.match(path);
+ if(it.soon)return <span className="nf-item soon" title={`${it.label} (เร็วๆ นี้)`} aria-disabled="true"><Icon size={bar?22:20} aria-hidden/><span>{bar?it.short??it.label:it.label}</span></span>;
+ return <a className={'nf-item'+(active?' on':'')} href={it.href} aria-current={active?'page':undefined}><Icon size={bar?22:20} aria-hidden/><span>{bar?it.short??it.label:it.label}</span></a>;
+}
+
+function SearchBox(){
+ // Search across people comes in sprint 3; until then it opens the list of players looking for a team (with filters).
+ return <a className="nf-search" href="/players-seeking"><Search size={16} aria-hidden/><span>ค้นหานักเตะ ตำแหน่ง จังหวัด</span></a>;
+}
+
+function Frame({children}:{children:React.ReactNode}){
+ const path=usePathname()||'/feed';
+ return <div className="nf-shell">
+  <header className="nf-top">
+   <div className="nf-top-in">
+    <a className="nf-mark" href="/feed" aria-label="Project GM หน้าแรก"><span aria-hidden>GM</span></a>
+    <SearchBox/>
+    <nav className="nf-nav" aria-label="เมนูหลัก">{ITEMS.map(it=><NavLink key={it.href} it={it} path={path}/>)}
+     <span className="nf-me"><AccountChip/></span>
+     <span className="nf-sep" aria-hidden/>
+     <NavLink it={DATA} path={path}/></nav>
+    <span className="nf-me-phone"><AccountChip compact/></span>
+   </div>
+  </header>
+  <div className="nf-main" role="main" id="gm-main-content">{children}<SiteFooter/></div>
+  <nav className="nf-bar" aria-label="เมนูหลัก">{[...ITEMS.slice(0,3),ITEMS[3],DATA].map(it=><NavLink key={it.href} it={it} path={path} bar/>)}</nav>
+ </div>;
+}
+
+export function NetworkFrame({children}:{children:React.ReactNode}){
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><UsageTracker/><Frame>{children}</Frame></LocaleProvider></ThemeProvider>;
+}

@@ -34,7 +34,7 @@ function restoreSavedClub(){
   if(!id||id===DEFAULT_PUBLIC_CLUB_ID||!publicClubs.some(c=>c.id===id))return;
   url.searchParams.set('mainClub',id);
   // The bare address opens Home (project-gm-client.tsx); with a remembered club it opens that club's Home.
-  if(url.pathname==='/'&&!url.hash){url.pathname='/home';window.location.replace(url.toString());return;}
+  if(url.pathname==='/'&&!url.hash){url.pathname='/feed';window.location.replace(url.toString());return;}
   history.replaceState(history.state,'',url);
  }catch{/* private window or blocked storage */}
 }

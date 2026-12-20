@@ -640,7 +640,7 @@ function ProjectGmContent({ initialSurface="list", canReadTraining=false, canWri
   useEffect(() => {
     // The bare address opens Home ("what you need to know today"); in-app links always carry a #view (25 Oct). A link
     // that only carries click-tracking parameters (fbclid from a Facebook post, utm_*) counts as bare (29 Nov).
-    if (!window.location.hash && window.location.pathname === "/" && !withoutTracking(window.location.search)) { try { sessionStorage.setItem("gm-trail-replaced", "1"); } catch {} window.location.replace("/home"); return; }
+    if (!window.location.hash && window.location.pathname === "/" && !withoutTracking(window.location.search)) { try { sessionStorage.setItem("gm-trail-replaced", "1"); } catch {} window.location.replace("/feed"); return; }
     if (!window.location.hash) window.history.replaceState(null, "", "#squad");
     queueMicrotask(readLocation);
     window.addEventListener("popstate", readLocation);

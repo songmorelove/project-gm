@@ -63,3 +63,60 @@
 .pn-post footer{display:flex;justify-content:space-around;border-top:1px solid var(--pn-line);margin-top:10px;padding-top:9px;font-size:13px;color:var(--gm-muted,#53647A);font-weight:600}
 .pn-btn{text-decoration:none;display:block}
 .pn-cta{display:block;margin:0 12px 10px;padding:13px;border-radius:14px;background:var(--gm-accent,#B5122F);color:#fff;text-align:center;font-weight:700;text-decoration:none}
+
+/* LinkedIn-style chrome (app/network-frame.tsx, sprint 1, 20 Dec 2026). nf- = the frame, pn-cols/pn-side = columns. */
+.nf-shell{min-height:100vh;background:#F4F2EE;color:#0F2239}
+.nf-top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid #E3E8EE}
+.nf-top-in{max-width:1128px;margin:0 auto;height:56px;display:flex;align-items:center;gap:10px;padding:0 16px}
+.nf-mark{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:8px;background:var(--gm-accent,#B5122F);color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px;text-decoration:none}
+.nf-search{display:flex;align-items:center;gap:8px;width:280px;height:36px;padding:0 12px;border-radius:6px;background:#EDF3F8;color:#53647A;font-size:14px;text-decoration:none;white-space:nowrap;overflow:hidden}
+.nf-nav{margin-left:auto;display:flex;align-items:stretch;height:100%}
+.nf-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:80px;padding:0 6px;font-size:12px;color:#53647A;text-decoration:none;border-bottom:2px solid transparent}
+.nf-item:hover{color:#0F2239}.nf-item.on{color:#0F2239;border-bottom-color:#0F2239}.nf-item.soon{opacity:.45;cursor:default}
+.nf-me{display:flex;align-items:center;padding:0 6px}.nf-me-phone{display:none}
+.nf-sep{width:1px;margin:10px 6px;background:#E3E8EE}
+.nf-main{max-width:1128px;margin:0 auto;padding:24px 16px 32px}
+.nf-bar{display:none}
+.pn-cols{display:grid;gap:24px;align-items:start}
+.pn-cols3{grid-template-columns:225px minmax(0,1fr) 300px}
+.pn-cols2{grid-template-columns:minmax(0,1fr) 300px}
+.pn-cols .pn-feed,.pn-cols .pn-page{max-width:none;margin:0;padding:0}
+.pn-cols .pn-page{background:#fff;border:1px solid #E3E8EE;border-radius:12px;overflow:hidden}
+.pn-cols .pn-hero{border-radius:0}
+.pn-cols .pn-post,.pn-cols .pn-compose,.pn-cols .pn-cta,.pn-cols .pn-sports,.pn-cols .pn-demo{margin-left:0;margin-right:0}
+.pn-side{position:sticky;top:80px;display:flex;flex-direction:column;gap:12px}
+.pn-scard{background:#fff;border:1px solid #E3E8EE;border-radius:12px;padding:14px;position:relative;overflow:hidden;text-align:left}
+.pn-scard h2{margin:0 0 10px;font-size:15px}
+.pn-scard p{margin:6px 0 12px;font-size:13px;line-height:1.5;color:#53647A}
+.pn-left .pn-scard:first-child{text-align:center;padding-top:0}
+.pn-scard-top{display:block;height:56px;margin:0 -14px;background:linear-gradient(120deg,var(--gm-accent,#B5122F),#1F5C99)}
+.pn-av3{display:grid;place-items:center;width:64px;height:64px;margin:-32px auto 8px;border-radius:50%;background:#0F2239;color:#fff;font-weight:800;border:3px solid #fff}
+.pn-sbtn{display:block;text-align:center;padding:8px 12px;border-radius:99px;border:1.5px solid #1F5C99;color:#1F5C99;font-weight:700;font-size:14px;text-decoration:none}
+.pn-sbtn:hover{background:#E6F0FA}
+.pn-links{display:flex;flex-direction:column;gap:2px;padding:8px}
+.pn-links a{padding:8px;border-radius:8px;font-size:13px;color:#0F2239;text-decoration:none}.pn-links a:hover{background:#F3F5F8}
+.pn-who{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pn-who li{display:flex;gap:10px;align-items:center}.pn-who div{display:flex;flex-direction:column;min-width:0}
+.pn-who a{font-weight:700;font-size:14px;color:#0F2239;text-decoration:none}.pn-who span{font-size:12px;color:#53647A}
+.pn-more{display:block;margin-top:12px;font-size:13px;font-weight:600;color:#53647A;text-decoration:none}
+.pn-muted{font-size:13px;color:#53647A}
+.nf-main .lg-foot{margin-top:32px}
+@media (max-width:1100px){.pn-cols3{grid-template-columns:225px minmax(0,1fr)}.pn-cols3 .pn-right{display:none}}
+@media (max-width:900px){.pn-cols3,.pn-cols2{grid-template-columns:minmax(0,1fr)}.pn-side{display:none}.nf-item{min-width:64px}.nf-search{width:200px}}
+@media (max-width:760px){
+ :root:root .nf-top-in{height:52px;padding:0 10px}
+ :root:root .nf-search{flex:1;width:auto}
+ :root:root .nf-nav{display:none}
+ :root:root .nf-me-phone{display:flex}
+ :root:root .nf-main{padding:0 0 84px}
+ :root:root .pn-cols .pn-page{border-radius:0;border:0}
+ :root:root .pn-cols .pn-post,:root:root .pn-cols .pn-compose,:root:root .pn-cols .pn-cta,:root:root .pn-cols .pn-sports,:root:root .pn-cols .pn-demo{margin-left:12px;margin-right:12px}
+ :root:root .nf-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #E3E8EE;padding-bottom:env(safe-area-inset-bottom)}
+ :root:root .nf-bar .nf-item{flex:1;min-width:0;height:58px;font-size:11px;border-bottom:0;border-top:2px solid transparent}
+ :root:root .nf-bar .nf-item.on{border-top-color:#0F2239}
+ :root:root .nf-bar .nf-item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+.pn-cols .pn-sports{padding:0 0 10px}
+/* The way back to the feed from the Thai league pages (club-workspace.tsx). */
+.gm-product-shell .gm-clubbar-tools a.gm-feed-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;background:#fff;color:var(--gm-accent,#B5122F);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
+@media (max-width:760px){:root:root .gm-product-shell .gm-tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}:root:root .gm-product-shell .gm-tabbar span{font-size:10.5px;white-space:nowrap}}

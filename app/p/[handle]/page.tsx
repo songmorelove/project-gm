@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { NetworkShell } from "../../network-shell";
-import { ProfileView } from "../../players-network-view";
+import { ProfileLayout, ProfileView } from "../../players-network-view";
 import { profileByHandle } from "@/application/players-network-store.server";
 import { isMinor, publicName } from "@/application/players-network";
 
@@ -16,5 +16,5 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
 export default async function NetworkProfilePage({ params }: { params: Promise<{ handle: string }> }) {
   const p = await profileByHandle((await params).handle);
   if (!p) notFound();
-  return <NetworkShell><ProfileView p={p} /></NetworkShell>;
+  return <NetworkShell><ProfileLayout><ProfileView p={p} /></ProfileLayout></NetworkShell>;
 }

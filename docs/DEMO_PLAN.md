@@ -1086,3 +1086,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   fill the feed while it has fewer than 5 real posts. /find-team stays the "create my profile" form for now; the
   profile's contact button opens the existing contact flow, share buttons go to LINE and Facebook. The หาทีม profile
   page links to the full profile.
+- **20 Dec 2026 — Players network sprint 1: LinkedIn-style chrome, the bare address opens the feed (dev).** Owner:
+  "วางแผนการ dev ทีครับ ต้นแบบคือ LinkedIn ทั้งคอมและมือถือ" and, on the homepage card, "ฟีดนักเตะเลย". Roadmap (8
+  sprints): https://claude.ai/artifact/T6D2SXEfsvzbTJjGc8vWvg. /feed and /p/<handle> now have their own chrome
+  (app/network-frame.tsx, no club picker): computer = white top bar with search and icon nav (หน้าแรก, นักเตะหาทีม,
+  สร้างโปรไฟล์, แจ้งเตือน soon, account, ข้อมูลไทยลีก → /home); phone = slim top bar and a 5-button bottom bar. Feed
+  is 3 columns on a computer (intro card, feed, newest players looking for a team), profile 2 columns. The bare
+  address `/` (no #view, no mainClub) goes to /feed for everyone (app/layout.tsx welcome script,
+  project-gm-client.tsx, public-football-context.tsx); the first-visit welcome stays on /home; `/#…` data links are
+  unchanged. The Thai league pages get a "ฟีดนักเตะ" button in the club bar and first in the phone tab bar (6 columns).
+  Tests: welcome-flow updated for the new bare-address rule. Checks: tsc, npm run build, next build, tests
+  (players-network, seeking, presentation-navigation, welcome-flow pass; asia, migration-discovery, usage-scale fail
+  the same before and after this change).
