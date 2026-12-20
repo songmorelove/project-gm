@@ -7,7 +7,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages */
 import {usePathname} from 'next/navigation';
 import {ThemeProvider} from 'next-themes';
-import {Bell,Home,UsersRound,UserRound,Search,Trophy} from 'lucide-react';
+import {Bell,BriefcaseBusiness,Home,UsersRound,UserRound,Search,Trophy} from 'lucide-react';
 import {LocaleProvider} from './i18n';
 import {UsageTracker} from './usage-tracker';
 import {AccountChip} from './member-account';
@@ -18,9 +18,10 @@ import {FootballDataProvider} from './football-data';
 type Item={href:string;label:string;icon:typeof Home;match:(p:string)=>boolean;soon?:boolean;short?:string};
 const ITEMS:Item[]=[
  {href:'/feed',label:'หน้าแรก',icon:Home,match:p=>p==='/feed'||p==='/'},
- {href:'/players-seeking',label:'นักเตะหาทีม',short:'หาทีม',icon:UsersRound,match:p=>p.startsWith('/players-seeking')||p.startsWith('/p/')},
- {href:'/me',label:'โปรไฟล์ฉัน',short:'ฉัน',icon:UserRound,match:p=>p.startsWith('/me')||p.startsWith('/find-team')},
+ {href:'/people',label:'หาคน',icon:UsersRound,match:p=>p.startsWith('/people')||p.startsWith('/players-seeking')||p.startsWith('/p/')},
+ {href:'/jobs',label:'หางาน',icon:BriefcaseBusiness,match:p=>p.startsWith('/jobs')},
  {href:'/feed#notifications',label:'แจ้งเตือน',icon:Bell,match:()=>false,soon:true},
+ {href:'/me',label:'โปรไฟล์ฉัน',short:'ฉัน',icon:UserRound,match:p=>p.startsWith('/me')||p.startsWith('/find-team')},
 ];
 const DATA:Item={href:'/home',label:'ข้อมูลไทยลีก',short:'ไทยลีก',icon:Trophy,match:()=>false};
 
@@ -31,8 +32,8 @@ function NavLink({it,path,bar}:{it:Item;path:string;bar?:boolean}){
 }
 
 function SearchBox(){
- // Search across people comes in sprint 3; until then it opens the list of players looking for a team (with filters).
- return <a className="nf-search" href="/players-seeking"><Search size={16} aria-hidden/><span>ค้นหานักเตะ ตำแหน่ง จังหวัด</span></a>;
+ // Searches หาคน (/people), LinkedIn's people search.
+ return <form className="nf-search" action="/people" role="search"><Search size={16} aria-hidden/><input name="q" type="search" placeholder="ค้นหานักเตะ ทีม จังหวัด" aria-label="ค้นหานักเตะ"/></form>;
 }
 
 function Frame({children}:{children:React.ReactNode}){
@@ -46,11 +47,11 @@ function Frame({children}:{children:React.ReactNode}){
      <span className="nf-me"><AccountChip/></span>
      <span className="nf-sep" aria-hidden/>
      <NavLink it={DATA} path={path}/></nav>
-    <span className="nf-me-phone"><AccountChip compact/></span>
+    <a className="nf-me-phone" href="/me" aria-label="โปรไฟล์ฉัน" aria-current={path.startsWith('/me')?'page':undefined}><UserRound size={20} aria-hidden/></a>
    </div>
   </header>
   <div className="nf-main" role="main" id="gm-main-content">{children}<SiteFooter/></div>
-  <nav className="nf-bar" aria-label="เมนูหลัก">{[...ITEMS.slice(0,3),ITEMS[3],DATA].map(it=><NavLink key={it.href} it={it} path={path} bar/>)}</nav>
+  <nav className="nf-bar" aria-label="เมนูหลัก">{[...ITEMS.slice(0,4),DATA].map(it=><NavLink key={it.href} it={it} path={path} bar/>)}</nav>
  </div>;
 }
 

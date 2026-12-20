@@ -89,3 +89,24 @@ test("profile parts: a minor keeps no personal links, and they never show on a m
   assert.deepEqual(shown.links, []);
   assert.deepEqual(shown.career.map(c => [c.team, c.source]), [["สโมสรทางการ", "official"], ["อะคาเดมี", "self"]]);
 });
+
+// หาคน / หางาน (20 Dec 2026): filters from the address (application/players-network-search.ts).
+const S = (await load("../application/players-network-search.ts")).m;
+test("หาคน: filters are read from the address, unknown values dropped, a pill toggles", () => {
+  const q = S.readPeopleQuery({ q: "  ธนพล  ", pos: "MF", age: "nope", level: "T3", open: "1" });
+  assert.deepEqual(q, { q: "ธนพล", pos: "MF", age: "", level: "T3", open: true });
+  assert.equal(S.peopleHref(q, { pos: "MF" }), "/people?q=%E0%B8%98%E0%B8%99%E0%B8%9E%E0%B8%A5&level=T3&open=1");
+  assert.equal(S.peopleHref({ q: "", pos: "", age: "", level: "", open: false }, { open: true }), "/people?open=1");
+});
+test("หาคน: matching by position group, age, level, open, and a minor never by full surname", () => {
+  const [adult, kid] = DEMO_PROFILES;
+  const none = { q: "", pos: "", age: "", level: "", open: false };
+  assert.equal(S.matchesPeople(adult, { ...none, pos: "MF" }), true);
+  assert.equal(S.matchesPeople(adult, { ...none, pos: "GK" }), false);
+  assert.equal(S.matchesPeople(adult, { ...none, age: "20-25" }), true);
+  assert.equal(S.matchesPeople(kid, { ...none, age: "u15" }), true);
+  const surname = kid.name.split(" ")[1];
+  assert.equal(S.matchesPeople(kid, { ...none, q: surname }), false);
+  assert.equal(S.matchesPeople(kid, { ...none, q: kid.name.split(" ")[0] }), true);
+  assert.equal(S.DEMO_LISTINGS.every(l => l.demo), true);
+});

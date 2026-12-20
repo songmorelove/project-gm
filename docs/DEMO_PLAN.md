@@ -1118,3 +1118,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   failures as before), players-network tests (+2), Playwright run on a laptop server: adult on 1366 px and a parent on
   iPhone 13 signed in, made a profile, filled every card, a non-allowed clip and link were dropped, the child's full
   name and links never shown, feed switch off/on works.
+- **20 Dec 2026 — หาคน and หางาน, LinkedIn's two sides (dev).** Owner, with a screenshot of the old "นักเตะหาทีม" list:
+  "ออกแบบใหม่ครับ ให้อิงตาม LinkedIn ครับ จะมีหางานกับหาคนเนอะ". New nav: หน้าแรก · หาคน · หางาน · แจ้งเตือน (soon) ·
+  โปรไฟล์ฉัน · ข้อมูลไทยลีก (phone bottom bar: the first four + ไทยลีก; "ฉัน" is the round button top right).
+  /people (หาคน, LinkedIn people search): search box + filter pills (เปิดหาทีม, ตำแหน่ง, อายุ, ระดับ) read from the address,
+  result rows with a green "หาทีม" ring like #OpenToWork, headline, region, team, skills; every profile that is up
+  (หาทีม active or found) with its own parts; a minor is found by the public short name only; samples (marked) only
+  when nothing matches. /jobs (หางาน, LinkedIn Jobs): my หาทีม settings, trial / team listings (4 samples, marked;
+  teams post their own in sprint 5), scam warning. The top search box searches /people. /players-seeking without ?p
+  now goes to /people?open=1; one profile with ?p= (the contact flow) stays. Files: application/players-network-search.ts,
+  app/players-network-lists.tsx, app/people, app/jobs, listNetworkProfiles in the store; region now comes from หาทีม.
+  Checks: tsc, next build, npm run build, players-network tests (+2), seeking/navigation/welcome tests, the sprint 2
+  browser run again, screenshots at 1366 and iPhone 13.

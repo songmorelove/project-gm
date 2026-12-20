@@ -1,0 +1,75 @@
+/**
+ * "หาคน" and "หางาน", LinkedIn's two sides (owner 20 Dec 2026: "ออกแบบใหม่ครับ ให้อิงตาม LinkedIn ครับ จะมีหางานกับ
+ * หาคนเนอะ"). หาคน (/people) = teams, coaches and scouts search players, like LinkedIn's people search. หางาน (/jobs)
+ * = a player looks for a team: trials and teams that want players, like LinkedIn Jobs. Filters come from the address
+ * (?pos=…), so the pages work without JavaScript and a search can be shared as a link. Pure code only here.
+ */
+import { SPORTS, isMinor, publicName, type NetworkProfile } from "./players-network";
+
+export const POS_GROUPS = [
+  { id: "GK", th: "ผู้รักษาประตู", ids: ["GK"] },
+  { id: "DF", th: "กองหลัง", ids: ["CB", "LB", "RB"] },
+  { id: "MF", th: "กองกลาง", ids: ["CDM", "CM", "CAM", "LM", "RM"] },
+  { id: "FW", th: "กองหน้า", ids: ["LW", "RW", "ST"] },
+] as const;
+export const AGE_BANDS = [
+  { id: "u15", th: "ต่ำกว่า 15", min: 0, max: 14 }, { id: "15-19", th: "15–19", min: 15, max: 19 },
+  { id: "20-25", th: "20–25", min: 20, max: 25 }, { id: "26-34", th: "26–34", min: 26, max: 34 }, { id: "35", th: "35+", min: 35, max: 200 },
+] as const;
+export const LEVEL_FILTERS = SPORTS.football.levels;
+
+export type PeopleQuery = { q: string; pos: string; age: string; level: string; open: boolean };
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
+export function readPeopleQuery(sp: Record<string, string | string[] | undefined>): PeopleQuery {
+  const pos = one(sp.pos), age = one(sp.age), level = one(sp.level);
+  return {
+    q: one(sp.q).replace(/\s+/g, " ").trim().slice(0, 60),
+    pos: POS_GROUPS.some(g => g.id === pos) ? pos : "",
+    age: AGE_BANDS.some(b => b.id === age) ? age : "",
+    level: LEVEL_FILTERS.some(l => l.id === level) ? level : "",
+    open: one(sp.open) === "1",
+  };
+}
+/** The address of a search with one filter changed (a pill toggles: the same value again clears it). */
+export function peopleHref(q: PeopleQuery, change: Partial<PeopleQuery>): string {
+  const next = { ...q, ...change };
+  for (const k of ["pos", "age", "level"] as const) if (k in change && change[k] === q[k]) next[k] = "";
+  if ("open" in change && change.open === q.open) next.open = !q.open;
+  const s = new URLSearchParams();
+  if (next.q) s.set("q", next.q); if (next.pos) s.set("pos", next.pos); if (next.age) s.set("age", next.age);
+  if (next.level) s.set("level", next.level); if (next.open) s.set("open", "1");
+  const str = s.toString();
+  return `/people${str ? `?${str}` : ""}`;
+}
+
+/** LinkedIn's headline under the name: main position, age, level. */
+export function headline(p: NetworkProfile): string {
+  const cfg = SPORTS[p.sport], main = p.positions[0] ? cfg.positions.find(x => x.id === p.positions[0])?.th ?? p.positions[0] : "";
+  return [main, p.age !== null ? `${p.age} ปี` : "", cfg.levels.find(l => l.id === p.level)?.th ?? ""].filter(Boolean).join(" · ");
+}
+
+export function matchesPeople(p: NetworkProfile, q: PeopleQuery): boolean {
+  if (q.open && !p.seeking) return false;
+  if (q.pos) { const g = POS_GROUPS.find(x => x.id === q.pos)!; if (!p.positions.some(id => (g.ids as readonly string[]).includes(id))) return false; }
+  if (q.age) { const b = AGE_BANDS.find(x => x.id === q.age)!; if (p.age === null || p.age < b.min || p.age > b.max) return false; }
+  if (q.level && p.level !== q.level) return false;
+  if (q.q) {
+    // A minor is found by the public short name only, never by the full surname.
+    const name = publicName(p.name, isMinor(p) && !p.minorShort);
+    const hay = [name, p.nickname, p.region, ...p.career.map(c => c.team), ...p.skills, headline(p)].filter(Boolean).join(" ").toLowerCase();
+    if (!q.q.toLowerCase().split(" ").every(w => hay.includes(w))) return false;
+  }
+  return true;
+}
+
+/** A trial or a team looking for players (LinkedIn's job post). Real ones come with team accounts (sprint 5). */
+export type TeamListing = {
+  id: string; demo?: boolean; team: string; teamSub: string; verified: boolean; title: string;
+  where: string; when: string; positions: string[]; ages: string; level: string; cost: string; posted: string; interested: number;
+};
+export const DEMO_LISTINGS: TeamListing[] = [
+  { id: "demo-l1", demo: true, team: "สโมสร D", teamSub: "สโมสรไทยลีก 3 · ภาคเหนือ", verified: true, title: "เปิดคัดตัวนักเตะชุดใหญ่", where: "เชียงใหม่", when: "10 ม.ค. 2027", positions: ["ทุกตำแหน่ง"], ages: "18–25 ปี", level: "ไทยลีก 3", cost: "ฟรี", posted: "5 ชม.", interested: 41 },
+  { id: "demo-l2", demo: true, team: "อะคาเดมี F", teamSub: "อะคาเดมีเยาวชน · ภาคกลาง", verified: true, title: "รับสมัครนักเตะ U15 และ U17", where: "นครปฐม", when: "ทุกเสาร์ ม.ค. 2027", positions: ["กองหลัง", "กองกลาง"], ages: "13–16 ปี", level: "เยาวชน", cost: "ฟรี", posted: "1 วัน", interested: 18 },
+  { id: "demo-l3", demo: true, team: "สโมสร G", teamSub: "สโมสรสมัครเล่น · กรุงเทพฯ", verified: false, title: "หาผู้รักษาประตูลงแข่งลีกสมัครเล่น", where: "กรุงเทพฯ", when: "เริ่มทันที", positions: ["ผู้รักษาประตู"], ages: "18–35 ปี", level: "สมัครเล่น", cost: "ฟรี", posted: "2 วัน", interested: 7 },
+  { id: "demo-l4", demo: true, team: "มหาวิทยาลัย H", teamSub: "ทีมมหาวิทยาลัย · ภาคอีสาน", verified: true, title: "คัดนักกีฬาโควตาฟุตบอล ปีการศึกษา 2570", where: "ขอนแก่น", when: "1 ก.พ. 2027", positions: ["กองกลาง", "กองหน้า"], ages: "17–19 ปี", level: "มหาลัย", cost: "ฟรี", posted: "3 วัน", interested: 25 },
+];

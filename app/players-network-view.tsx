@@ -119,13 +119,13 @@ function FeedColumn({ posts }: { posts: FeedPost[] }) {
 
 /** Left column on a computer (LinkedIn's profile card): who this is for and the way in. */
 function FeedIntro() {
-  return <aside className="pn-side pn-left"><div className="pn-scard">
+  return <aside className="pn-side pn-left"><div className="pn-scard pn-intro">
     <span className="pn-scard-top" aria-hidden /><span className="pn-av3" aria-hidden>GM</span>
     <b>โปรไฟล์นักเตะ ฟรี</b>
     <p>สำหรับนักเตะทุกระดับ ตั้งแต่เด็ก บอลโรงเรียน มหาลัย บอลเดินสาย ถึงไทยลีก ให้ทีมและแมวมองเจอคุณ</p>
     <Link className="pn-sbtn" href="/find-team">สร้างโปรไฟล์ของฉัน</Link>
   </div>
-  <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/players-seeking">นักเตะหาทีมทั้งหมด</Link><a href="/home">ข้อมูลไทยลีก 1–3</a><a href="/about">เกี่ยวกับ Project GM</a></nav></aside>;
+  <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/people">หาคน: ค้นหานักเตะ</Link><Link href="/jobs">หางาน: ประกาศคัดตัว</Link><a href="/home">ข้อมูลไทยลีก 1–3</a><a href="/about">เกี่ยวกับ Project GM</a></nav></aside>;
 }
 
 /** Right column on a computer (LinkedIn's "add to your feed"): the newest players looking for a team. */
@@ -134,7 +134,7 @@ function FeedLatest({ posts }: { posts: FeedPost[] }) {
   return <aside className="pn-side pn-right"><div className="pn-scard">
     <h2>นักเตะเปิดหาทีมล่าสุด</h2>
     {seeking.length ? <ul className="pn-who">{seeking.map(p => <li key={p.id}><span className="pn-av2">{initials(p.author.name)}</span><div><Link href={`/p/${p.author.handle}`}>{p.author.name}</Link><span>{p.author.sub}</span></div></li>)}</ul> : <p className="pn-muted">ยังไม่มี</p>}
-    <Link className="pn-more" href="/players-seeking">ดูทั้งหมด ›</Link>
+    <Link className="pn-more" href="/people?open=1">ดูทั้งหมด ›</Link>
   </div></aside>;
 }
 
@@ -147,5 +147,5 @@ export function ProfileLayout({ children }: { children: React.ReactNode }) {
   return <div className="pn-cols pn-cols2">{children}<aside className="pn-side pn-right"><div className="pn-scard">
     <h2>มีโปรไฟล์นักเตะหรือยัง</h2><p className="pn-muted">ลงโปรไฟล์ฟรี ให้ทีม โค้ช และแมวมองเจอคุณ</p>
     <Link className="pn-sbtn" href="/find-team">สร้างโปรไฟล์ของฉัน</Link></div>
-    <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/feed">ฟีดนักเตะ</Link><Link href="/players-seeking">นักเตะหาทีมทั้งหมด</Link><a href="/home">ข้อมูลไทยลีก 1–3</a></nav></aside></div>;
+    <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/feed">ฟีดนักเตะ</Link><Link href="/people">หาคน: ค้นหานักเตะ</Link><Link href="/jobs">หางาน: ประกาศคัดตัว</Link><a href="/home">ข้อมูลไทยลีก 1–3</a></nav></aside></div>;
 }

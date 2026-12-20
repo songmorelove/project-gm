@@ -98,3 +98,13 @@ export async function saveExtras(id: string, x: ProfileExtras, env: Env = proces
 export async function deleteExtras(id: string, env: Env = process.env) {
   await storePipeline([["HDEL", netKey("extras", env), id]], env);
 }
+
+/** Every profile that is up (หาทีม active or found), with its own parts, newest first: the "หาคน" list. */
+export async function listNetworkProfiles(env: Env = process.env): Promise<NetworkProfile[]> {
+  if (!usageReady(env)) return [];
+  const now = Date.now(), today = bangkokDay(now);
+  const up = (await listProfiles().catch(() => [])).filter(p => p.status === "active" || p.status === "found");
+  const extras = await extrasOf(up.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>());
+  return up.map(s => { const v = publicView(s, today);
+    return withExtras({ ...seekToNetwork(v, new Date(s.updatedAt).toISOString().slice(0, 10)), seeking: isListed(s, now) }, extras.get(s.id) ?? null, v.minor); });
+}
