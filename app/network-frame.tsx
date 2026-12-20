@@ -18,7 +18,7 @@ import {FootballDataProvider} from './football-data';
 type Item={href:string;label:string;icon:typeof Home;match:(p:string)=>boolean;soon?:boolean;short?:string};
 const ITEMS:Item[]=[
  {href:'/feed',label:'หน้าแรก',icon:Home,match:p=>p==='/feed'||p==='/'},
- {href:'/people',label:'หาคน',icon:UsersRound,match:p=>p.startsWith('/people')||p.startsWith('/players-seeking')||p.startsWith('/p/')},
+ {href:'/people',label:'หาคน',icon:UsersRound,match:p=>p.startsWith('/people')||p.startsWith('/network')||p.startsWith('/players-seeking')||p.startsWith('/p/')},
  {href:'/jobs',label:'หางาน',icon:BriefcaseBusiness,match:p=>p.startsWith('/jobs')},
  {href:'/feed#notifications',label:'แจ้งเตือน',icon:Bell,match:()=>false,soon:true},
  {href:'/me',label:'โปรไฟล์ฉัน',short:'ฉัน',icon:UserRound,match:p=>p.startsWith('/me')||p.startsWith('/find-team')},

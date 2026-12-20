@@ -110,3 +110,15 @@ test("หาคน: matching by position group, age, level, open, and a minor ne
   assert.equal(S.matchesPeople(kid, { ...none, q: kid.name.split(" ")[0] }), true);
   assert.equal(S.DEMO_LISTINGS.every(l => l.demo), true);
 });
+
+// Sprint 3 (20 Dec 2026): people you may know.
+test("people you may know: never me or someone I follow; a shared team and region rank first", () => {
+  const [a, b] = DEMO_PROFILES;
+  const me = { ...a, handle: "me1", region: "เชียงใหม่", career: [{ team: "ทีม ก", source: "self" }] };
+  const same = { ...b, handle: "x1", region: "เชียงใหม่", career: [{ team: "ทีม ก", source: "self" }] };
+  const far = { ...b, handle: "x2", region: "ภูเก็ต", career: [], seeking: false };
+  const followed = { ...b, handle: "x3" };
+  const out = S.suggestPeople([far, me, followed, same], me, ["x3"]);
+  assert.deepEqual(out.map(o => o.p.handle), ["x1", "x2"]);
+  assert.match(out[0].why, /ทีม ก/);
+});

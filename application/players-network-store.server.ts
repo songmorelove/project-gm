@@ -8,6 +8,8 @@
  *   gm:net:<space>:posts        HASH  post id → post JSON
  *   gm:net:<space>:feed         ZSET  post id scored by time (newest first)
  *   gm:net:<space>:extras       HASH  หาทีม profile id → the profile's own parts JSON (players-network-extras.ts)
+ *   gm:net:<space>:following    HASH  member id → JSON list of the profile handles they follow (newest first)
+ *   gm:net:<space>:followers    HASH  profile handle → how many follow it
  *
  * Reads stay small (one HGET for a profile, ZREVRANGE + HMGET for a page of the feed) because the free plan counts
  * commands (Back office › Usage shows the month's count). supabase/players/0001_players_network.sql is the
@@ -16,6 +18,7 @@
  * Until people make profiles, the sample profiles (handles demo-*) and sample posts stand in, marked "ตัวอย่าง".
  */
 import { memberSpace } from "./membership";
+import { membershipLive, sessionMember } from "./member-status.server";
 import { DEMO_FEED, DEMO_PROFILES } from "./players-network-demo";
 import type { FeedPost, NetworkProfile } from "./players-network";
 import { storePipeline, usageReady } from "./usage-store.server";
@@ -107,4 +110,34 @@ export async function listNetworkProfiles(env: Env = process.env): Promise<Netwo
   const extras = await extrasOf(up.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>());
   return up.map(s => { const v = publicView(s, today);
     return withExtras({ ...seekToNetwork(v, new Date(s.updatedAt).toISOString().slice(0, 10)), seeking: isListed(s, now) }, extras.get(s.id) ?? null, v.minor); });
+}
+
+export const FOLLOW_MAX = 1000;
+export async function followingOf(member: string, env: Env = process.env): Promise<string[]> {
+  const [json] = await storePipeline([["HGET", netKey("following", env), member]], env);
+  const list = parse<unknown[]>(json);
+  return Array.isArray(list) ? list.filter((x): x is string => typeof x === "string") : [];
+}
+/** Follow or stop following; the count moves only when the list really changed. */
+export async function setFollow(member: string, handle: string, on: boolean, env: Env = process.env): Promise<string[]> {
+  const now = await followingOf(member, env);
+  const has = now.includes(handle);
+  if (has === on) return now;
+  const next = on ? [handle, ...now].slice(0, FOLLOW_MAX) : now.filter(h => h !== handle);
+  await storePipeline([["HSET", netKey("following", env), member, JSON.stringify(next)], ["HINCRBY", netKey("followers", env), handle, on ? 1 : -1]], env);
+  return next;
+}
+export async function followerCounts(handles: string[], env: Env = process.env): Promise<Map<string, number>> {
+  const out = new Map<string, number>();
+  if (!handles.length) return out;
+  const [rows] = await storePipeline([["HMGET", netKey("followers", env), ...handles]], env);
+  (Array.isArray(rows) ? rows : []).forEach((r, i) => out.set(handles[i], Math.max(0, Number(r) || 0)));
+  return out;
+}
+
+/** The signed-in visitor of a server page (cookies), or null. */
+export async function viewerOf(cookieHeader: string | null, env: Env = process.env): Promise<{ id: string } | null> {
+  if (!membershipLive(env)) return null;
+  const m = await sessionMember(cookieHeader, env).catch(() => null);
+  return m ? { id: m.id } : null;
 }

@@ -46,6 +46,8 @@ export async function deleteProfile(p: Pick<SeekProfile, "id" | "owner">) {
 export async function deleteProfileOf(member: string) {
   const p = await profileOf(member);
   if (p) await deleteProfile(p);
+  // Whom the person followed in the players network goes with the account (players-network-store.server.ts).
+  await storePipeline([["HDEL", `gm:net:${memberSpace()}:following`, member]]);
 }
 export async function isBanned(member: string): Promise<boolean> {
   const [v] = await storePipeline([["HGET", key("banned"), member]]);

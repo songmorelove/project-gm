@@ -1130,3 +1130,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   app/players-network-lists.tsx, app/people, app/jobs, listNetworkProfiles in the store; region now comes from หาทีม.
   Checks: tsc, next build, npm run build, players-network tests (+2), seeking/navigation/welcome tests, the sprint 2
   browser run again, screenshots at 1366 and iPhone 13.
+- **20 Dec 2026 — Players network sprint 3: follow, เครือข่ายของฉัน, feed "ที่ติดตาม" (dev).** Owner on หาคน/หางาน:
+  "ดีขึ้นครับผม พัฒนาต่อไปครับผม". "ติดตาม" button (app/network-follow.tsx, one list per tab) on a profile (with
+  "ผู้ติดตาม N คน"), on each หาคน row and on feed posts; a guest is sent to sign in. /api/network/follow keeps
+  gm:net:<space>:following (member → handles, max 1,000) and gm:net:<space>:followers (handle → count; moves only on a
+  real change); deleting an account drops its following list. /network (LinkedIn's My Network): whom I follow, and
+  "คนที่คุณอาจรู้จัก" (application/players-network-search.ts suggestPeople: a team in common, same region, a nearby
+  position, open to a team; never me or someone I follow). Feed tabs ทั้งหมด / ที่ติดตาม (?f=following, read with the
+  session cookie on the server). หาคน has a "เครือข่ายของฉัน" pill (phones have no left column). Checks: tsc, next
+  build, npm run build, tests (players-network 9, seeking, navigation, welcome, membership: the same known failure),
+  browser run on a laptop server: follow from หาคน, count 1 on the profile, the card on /network, unfollow from the
+  profile back to 0 after reload, guest sees the sign-in card on the following tab.

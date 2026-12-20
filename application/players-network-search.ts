@@ -73,3 +73,20 @@ export const DEMO_LISTINGS: TeamListing[] = [
   { id: "demo-l3", demo: true, team: "สโมสร G", teamSub: "สโมสรสมัครเล่น · กรุงเทพฯ", verified: false, title: "หาผู้รักษาประตูลงแข่งลีกสมัครเล่น", where: "กรุงเทพฯ", when: "เริ่มทันที", positions: ["ผู้รักษาประตู"], ages: "18–35 ปี", level: "สมัครเล่น", cost: "ฟรี", posted: "2 วัน", interested: 7 },
   { id: "demo-l4", demo: true, team: "มหาวิทยาลัย H", teamSub: "ทีมมหาวิทยาลัย · ภาคอีสาน", verified: true, title: "คัดนักกีฬาโควตาฟุตบอล ปีการศึกษา 2570", where: "ขอนแก่น", when: "1 ก.พ. 2027", positions: ["กองกลาง", "กองหน้า"], ages: "17–19 ปี", level: "มหาลัย", cost: "ฟรี", posted: "3 วัน", interested: 25 },
 ];
+
+/**
+ * LinkedIn's "people you may know", for football: same region, same kind of position, a team in common, open to
+ * a team. Never the person themself or anyone already followed.
+ */
+export function suggestPeople(all: NetworkProfile[], me: NetworkProfile | null, following: readonly string[], limit = 12): { p: NetworkProfile; why: string }[] {
+  const group = (id: string) => POS_GROUPS.find(g => (g.ids as readonly string[]).includes(id))?.id;
+  const myGroups = new Set((me?.positions ?? []).map(group).filter(Boolean));
+  const myTeams = new Set((me?.career ?? []).map(c => c.team.trim().toLowerCase()).filter(Boolean));
+  return all.filter(p => p.handle !== me?.handle && !following.includes(p.handle)).map((p, i) => {
+    const team = p.career.find(c => myTeams.has(c.team.trim().toLowerCase()))?.team;
+    const region = !!me?.region && p.region === me.region, pos = p.positions.some(x => myGroups.has(group(x)));
+    const score = (team ? 4 : 0) + (region ? 2 : 0) + (pos ? 2 : 0) + (p.seeking ? 1 : 0) - i / 1000;
+    const why = team ? `เคยอยู่ ${team} เหมือนคุณ` : region && pos ? "ภาคเดียวกัน ตำแหน่งใกล้กัน" : region ? `อยู่${p.region}เหมือนคุณ` : pos ? "เล่นตำแหน่งใกล้กับคุณ" : p.seeking ? "เพิ่งเปิดหาทีม" : "นักเตะในระบบ";
+    return { p, why, score };
+  }).sort((a, b) => b.score - a.score).slice(0, limit).map(({ p, why }) => ({ p, why }));
+}

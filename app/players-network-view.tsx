@@ -5,6 +5,7 @@
  */
 import Link from "next/link";
 import { OwnerBar } from "./network-owner-bar";
+import { FollowButton, FollowStat } from "./network-follow";
 import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
@@ -37,7 +38,7 @@ function Pitch({ p }: { p: NetworkProfile }) {
   </div>;
 }
 
-export function ProfileView({ p }: { p: NetworkProfile }) {
+export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers?: number }) {
   const minor = isMinor(p), name = publicName(p.name, minor), kid = minor || p.filledBy === "parent";
   const main = p.positions[0] ? positionLabel(p.sport, p.positions[0]) : "";
   const pinned = p.clips.filter(c => c.pinned), rest = p.clips.filter(c => !c.pinned);
@@ -48,7 +49,8 @@ export function ProfileView({ p }: { p: NetworkProfile }) {
         <span className="pn-av" aria-hidden>{initials(name)}</span>
         <div><h1>{name}</h1>
           <p>{[p.nickname ? `“${p.nickname}”` : "", main, p.age !== null ? `${p.age} ปี` : ""].filter(Boolean).join(" · ")}</p>
-          <p>{[levelLabel(p.sport, p.level), p.region].filter(Boolean).join(" · ")}</p></div>
+          <p>{[levelLabel(p.sport, p.level), p.region].filter(Boolean).join(" · ")}</p>
+          {p.demo ? null : <p><FollowStat handle={p.handle} count={followers} /></p>}</div>
       </div>
       <div className="pn-badges">
         {p.official ? <span className="pn-b">✓ นักเตะทางการ ไทยลีก</span> : null}
@@ -57,7 +59,7 @@ export function ProfileView({ p }: { p: NetworkProfile }) {
         {p.availableFrom ? <span className="pn-b o">พร้อมเล่น {thDate(p.availableFrom)}</span> : null}
       </div>
       {p.demo ? <div className="pn-acts"><span className="pn-btn w">{kid ? "ขอติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</span><span className="pn-btn t">★ บันทึก</span><span className="pn-btn t">แชร์</span></div>
-        : <div className="pn-acts">{p.seeking ? <Link className="pn-btn w" href={`/players-seeking?p=${encodeURIComponent(p.handle)}`}>{kid ? "ติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</Link> : null}
+        : <div className="pn-acts"><FollowButton handle={p.handle} />{p.seeking ? <Link className="pn-btn w" href={`/players-seeking?p=${encodeURIComponent(p.handle)}`}>{kid ? "ติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</Link> : null}
           <a className="pn-btn t" href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ LINE</a>
           <a className="pn-btn t" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ FB</a></div>}
     </header>
@@ -106,7 +108,7 @@ function FeedColumn({ posts }: { posts: FeedPost[] }) {
     <div className="pn-compose"><span className="pn-in">แชร์ผลงาน คลิป หรือข่าวของคุณ… (เร็วๆ นี้)</span><div><span>รูป</span><span>คลิป</span><span>● เปิดหาทีม</span><span>ผลงาน</span></div></div>
     {posts.map(p => <article key={p.id} className="pn-post">
       <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : initials(p.author.name)}</span>
-        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div></header>
+        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.author.handle && !p.demo ? <FollowButton handle={p.author.handle} compact /> : null}</header>
       <p className="pn-body">{p.body}</p>
       {p.goal ? <div className="pn-goal"><span>✓ ข้อมูลทางการ · {p.goal.league}</span><b>{p.goal.score}</b><small>{p.goal.detail}</small></div> : null}
       {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div><span className="pn-btn">✋ ผมสนใจ</span></div> : null}
@@ -125,7 +127,7 @@ function FeedIntro() {
     <p>สำหรับนักเตะทุกระดับ ตั้งแต่เด็ก บอลโรงเรียน มหาลัย บอลเดินสาย ถึงไทยลีก ให้ทีมและแมวมองเจอคุณ</p>
     <Link className="pn-sbtn" href="/find-team">สร้างโปรไฟล์ของฉัน</Link>
   </div>
-  <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/people">หาคน: ค้นหานักเตะ</Link><Link href="/jobs">หางาน: ประกาศคัดตัว</Link><a href="/home">ข้อมูลไทยลีก 1–3</a><a href="/about">เกี่ยวกับ Project GM</a></nav></aside>;
+  <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/network">เครือข่ายของฉัน</Link><Link href="/people">หาคน: ค้นหานักเตะ</Link><Link href="/jobs">หางาน: ประกาศคัดตัว</Link><a href="/home">ข้อมูลไทยลีก 1–3</a><a href="/about">เกี่ยวกับ Project GM</a></nav></aside>;
 }
 
 /** Right column on a computer (LinkedIn's "add to your feed"): the newest players looking for a team. */
@@ -138,8 +140,12 @@ function FeedLatest({ posts }: { posts: FeedPost[] }) {
   </div></aside>;
 }
 
-export function FeedView({ posts }: { posts: FeedPost[] }) {
-  return <div className="pn-cols pn-cols3"><FeedIntro /><FeedColumn posts={posts} /><FeedLatest posts={posts} /></div>;
+export function FeedView({ posts, side, tab, signedIn = true }: { posts: FeedPost[]; side?: FeedPost[]; tab: "all" | "following"; signedIn?: boolean }) {
+  const tabs = <nav className="pn-tabs" aria-label="ฟีด"><Link href="/feed" aria-current={tab === "all" ? "page" : undefined}>ทั้งหมด</Link><Link href="/feed?f=following" aria-current={tab === "following" ? "page" : undefined}>ที่ติดตาม</Link></nav>;
+  const empty = tab === "following" && !posts.length
+    ? <div className="pn-post pn-empty">{signedIn ? <><b>ยังไม่มีโพสต์จากคนที่คุณติดตาม</b><p>ติดตามนักเตะเพิ่ม แล้วการเปิดหาทีมและผลงานของพวกเขาจะขึ้นที่นี่</p><Link className="pn-sbtn" href="/network">หาคนที่จะติดตาม</Link></>
+      : <><b>เข้าสู่ระบบเพื่อดูฟีดจากคนที่ติดตาม</b><p>ติดตามนักเตะได้หลังเข้าสู่ระบบด้วย Google</p><a className="pn-sbtn" href="/api/member/google?next=%2Ffeed%3Ff%3Dfollowing">เข้าสู่ระบบ</a></>}</div> : null;
+  return <div className="pn-cols pn-cols3"><FeedIntro /><div>{tabs}{empty}<FeedColumn posts={posts} /></div><FeedLatest posts={side ?? posts} /></div>;
 }
 
 /** Profile page with a right column on a computer (LinkedIn's "people also viewed" comes with search, sprint 3). */

@@ -214,3 +214,33 @@
  :root:root .ls-who,:root:root .ls-job{flex:1 1 calc(100% - 80px)}
  :root:root .ls-people .ls-btn,:root:root .ls-jobs .ls-btn{margin-left:68px}
 }
+
+/* Sprint 3: follow (app/network-follow.tsx), เครือข่ายของฉัน (/network), feed tabs. */
+.nf-follow{flex:none;display:inline-flex;align-items:center;gap:4px;height:34px;padding:0 14px;border-radius:99px;border:1.5px solid #1F5C99;background:#fff;color:#1F5C99;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+.nf-follow.on{border-color:#C9D2DC;color:#53647A}.nf-follow:disabled{opacity:.6}
+.nf-follow.compact{height:30px;padding:0 10px;font-size:13px}
+.pn-hero .nf-follow{flex:1;justify-content:center;height:auto;padding:11px 8px;border-radius:12px;border-color:#fff;background:#fff;color:var(--gm-accent,#B5122F);font-size:15px}
+.pn-kid .pn-hero .nf-follow{color:#1F5C99}.pn-hero .nf-follow.on{background:transparent;color:#fff;border-color:#fff9}
+.pn-followers{font-size:13px;opacity:.9}
+.pn-post>header .nf-follow{margin-left:auto}
+.ls-acts{display:flex;gap:8px;flex:none;align-items:center}
+.pn-tabs{display:flex;gap:4px;margin:0 0 10px;padding:4px;background:#fff;border:1px solid #E3E8EE;border-radius:12px}
+.pn-tabs a{flex:1;text-align:center;padding:8px;border-radius:8px;font-weight:700;font-size:14px;color:#53647A;text-decoration:none}
+.pn-tabs a[aria-current=page]{background:#0F2239;color:#fff}
+.pn-empty{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 16px!important}.pn-empty p{margin:0;color:#53647A;font-size:14px}
+.nw-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.nw-note{padding:16px!important}.nw-note h1{margin:0 0 6px!important}.nw-note p{margin:0 0 12px;color:#53647A}
+.nw-h{padding:8px;font-size:15px}.pn-links a span{float:right;color:#53647A}
+.nw-grid{list-style:none;margin:0;padding:12px 16px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.nw-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 10px 14px;border:1px solid #E3E8EE;border-radius:12px;text-align:center;overflow:hidden}
+.nw-top{display:block;align-self:stretch;height:48px;margin:0 -10px;background:linear-gradient(120deg,#E6F0FA,#D9F5E6)}
+.nw-card .ls-av{margin-top:-34px;border:3px solid #fff}
+.nw-card .ls-name{margin-top:6px}.nw-card .nf-follow{margin-top:8px;align-self:stretch;justify-content:center}
+@media (max-width:760px){
+ :root:root .pn-tabs{margin:0 12px 10px}
+ :root:root .nw-main{gap:8px}
+ :root:root .nw-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}
+ :root:root .ls-acts{margin-left:68px}
+ :root:root .ls-people .ls-acts .ls-btn{margin-left:0}
+}
+.ls-pill.ls-net{background:#E6F0FA;border-color:#E6F0FA;color:#1F5C99}
