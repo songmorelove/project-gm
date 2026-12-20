@@ -13,7 +13,6 @@ export const dynamic = "force-dynamic";
  * A team page (LinkedIn's company page, players network sprint 5): any kind of team, from a Thai League club to a
  * บอลเดินสาย team. Public: who the team is, open listings, adult players who confirmed they play here, results the
  * team typed ("แจ้งเอง"). Contact after sign-in. The admins' panel (app/network-teams.tsx) shows only to admins.
- * No player under 18 is ever listed here (application/players-network-teams.ts).
  */
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const h = (await params).handle;
@@ -57,7 +56,7 @@ export default async function TeamPageRoute({ params, searchParams }: { params: 
       <section className="ls-card" aria-labelledby="tm-roster"><h2 id="tm-roster">นักเตะในทีม <small>{t.roster.length}</small></h2>
         {t.roster.length ? <ul className="tm-roster">{t.roster.map(r => <li key={r.handle}><Link href={`/p/${r.handle}`}><span className="ls-av" aria-hidden>{initials(r.name)}</span><b>{r.name}</b><small>{r.role}</small></Link></li>)}</ul>
           : <p className="ls-empty">ยังไม่มีนักเตะยืนยันว่าเล่นให้ทีมนี้</p>}
-        <p className="tm-small">🔒 แสดงเฉพาะนักเตะอายุ 18 ปีขึ้นไปที่ยืนยันเองและแอดมินทีมอนุมัติ{t.type === "school" || t.type === "academy" ? " นักเรียนและนักเตะเยาวชนอายุต่ำกว่า 18 ปีจะไม่แสดงในหน้านี้เพื่อความปลอดภัย" : ""}</p>
+        <p className="tm-small">แสดงนักเตะที่กด “ฉันเล่นให้ทีมนี้” และแอดมินทีมอนุมัติแล้ว</p>
       </section>
       <section className="ls-card" aria-labelledby="tm-results"><h2 id="tm-results">ผลงาน <span className="tm-self">แจ้งเอง</span></h2>
         {t.results.length ? <ul className="tm-results">{t.results.map(r => <li key={r.id}><span>{r.date}</span><b>{[r.event, r.opponent ? `พบ ${r.opponent}` : ""].filter(Boolean).join(" · ")}</b><i>{r.score}</i></li>)}</ul>

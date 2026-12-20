@@ -11,7 +11,7 @@ import {AlertTriangle,BadgeCheck,Check,ChevronLeft,Copy,Film,Flag,LogIn,Search,S
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
 import {searchRows,type SearchRow} from '@/application/player-search';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
-import {ADULT_AGE,MAX_AGE,MIN_AGE,shortName,CONTACT_KINDS,CONTRACTS,FEET,LEAGUES,POSITIONS,REGIONS,ageOn,emptyInput,type ContactKind,type LeagueWish,type PositionGroup,type Region,type SeekInput,type SeekProfile,type SeekPublic} from '@/application/seeking';
+import {MINOR_PRIVACY,ADULT_AGE,MAX_AGE,MIN_AGE,shortName,CONTACT_KINDS,CONTRACTS,FEET,LEAGUES,POSITIONS,REGIONS,ageOn,emptyInput,type ContactKind,type LeagueWish,type PositionGroup,type Region,type SeekInput,type SeekProfile,type SeekPublic} from '@/application/seeking';
 import {loadMemberStatus,useMemberStatus,membershipOnPage} from './membership';
 import {PlayerLink} from './app-links';
 import {useI18n} from './i18n';
@@ -201,7 +201,7 @@ export function FindTeamRoute(){
    </div>
    <Pills label={t('Level wanted (choose any)')} values={LEAGUES} picked={input.leagues} text={v=>t(LEAGUE_LABEL[v])} onToggle={v=>set('leagues',toggle(input.leagues,v))}/>
    <Pills label={t('Regions you can move to')} values={REGIONS} picked={input.regions} text={v=>t(REGION_LABEL[v])} onToggle={v=>set('regions',toggle(input.regions,v))}/>
-   {!minor?<label className="sk-field"><span>{t('Expected pay')}</span><input value={input.fee} onChange={e=>set('fee',e.target.value)} maxLength={60} placeholder={t('e.g. 20,000–30,000 baht a month')}/></label>:null}
+   {!minor||!MINOR_PRIVACY?<label className="sk-field"><span>{t('Expected pay')}</span><input value={input.fee} onChange={e=>set('fee',e.target.value)} maxLength={60} placeholder={t('e.g. 20,000–30,000 baht a month')}/></label>:null}
   </section>
   <section className="sk-card"><h2>{t('Video clips')}</h2><p className="sk-muted">{t('Copy the link of a clip from YouTube, Facebook or TikTok and paste it here. Up to 5.')}</p>
    {[...input.videos,''].slice(0,5).map((v,i)=><input key={i} className="sk-input" value={v} placeholder="https://" onChange={e=>{const list=[...input.videos];list[i]=e.target.value;set('videos',list.filter((x,j)=>x||j<list.length-1))}} aria-label={t('Video link {n}',{n:i+1})}/>)}
@@ -220,7 +220,7 @@ export function FindTeamRoute(){
      </div>
     </section>
     {minor?<section id="sk-guardian" className={'sk-card sk-minor'+(bad.includes('guardian')?' is-bad':'')}><h2>{parent?t('Your contact (parent)'):t('Under 18: parent or club')} *</h2>
-     <p className="sk-muted">{parent?t('Clubs contact you, not your child. The public list shows only the first name and the first letter of the surname; no photo, no expected pay.'):t('Players under 18 are contacted only through a parent, guardian or club. Your own phone, LINE and social accounts, your photo and expected pay are not shown.')}</p>
+     <p className="sk-muted">{parent?(MINOR_PRIVACY?t('Clubs contact you, not your child. The public list shows only the first name and the first letter of the surname; no photo, no expected pay.'):t('Clubs contact you, not your child. The profile shows your child’s full name and details publicly.')):t('Players under 18 are contacted only through a parent, guardian or club. Your own phone, LINE and social accounts, your photo and expected pay are not shown.')}</p>
      <div className="sk-grid2">
       <label className="sk-field"><span>{parent?t('Your name'):t('Parent or club contact name')} *</span><input value={g.name} onChange={e=>setG('name',e.target.value)}/></label>
       <label className="sk-field"><span>{t('Relation (parent, coach, club)')}</span><input value={g.relation} onChange={e=>setG('relation',e.target.value)}/></label>
@@ -239,7 +239,7 @@ export function FindTeamRoute(){
     <label id="sk-consent" className={'sk-check sk-consent'+(bad.includes('consent')?' is-bad':'')}><input type="checkbox" checked={input.consent} onChange={e=>set('consent',e.target.checked)}/><span>{parent&&minor?t('I am the parent or guardian of this child and agree that Project GM shows this profile on "Players seeking a team", as in the'):t('I agree that Project GM shows this profile on "Players seeking a team", as in the')} <a href="/privacy">{t('privacy policy')}</a>{t('. I can delete it at any time.')}</span></label>
     <details className="sk-more" open={!!mine}><summary><b>{t('Add more so teams notice (optional)')}</b><small>{t('Height, stronger foot, level wanted, regions, video clips')}</small></summary>{optional}</details>
    </div>
-   <aside className="sk-form-side"><p className="sk-label">{t('Preview')}</p><ProfileCard p={{...preview,name:minor?shortName(preview.name):preview.name}} row={null} preview/>
+   <aside className="sk-form-side"><p className="sk-label">{t('Preview')}</p><ProfileCard p={{...preview,name:minor&&MINOR_PRIVACY?shortName(preview.name):preview.name}} row={null} preview/>
     {bad.length?<div className="sk-error" role="alert"><p>{t('Still needed:')}</p><ul>{bad.map(k=><li key={k}><a href={'#'+MISSING_AT[k]} onClick={e=>{e.preventDefault();document.getElementById(MISSING_AT[k])?.scrollIntoView({behavior:'smooth',block:'center'})}}>{t(ERROR_TEXT[k])}</a></li>)}</ul></div>:null}
     {error?<p className="sk-error" role="alert">{error}</p>:null}
     <div className="sk-savebar"><button type="submit" className="sk-primary" disabled={busy}>{busy?t('Saving…'):mine?t('Save changes'):t('Publish the profile')}</button>

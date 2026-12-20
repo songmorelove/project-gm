@@ -41,7 +41,7 @@ export default async function ListingRoute({ params }: { params: Promise<{ id: s
         {warn ? <p className="tm-warn">⚠️ {warn}</p> : null}
         {c.costWarn ? <p className="tm-warn">ประกาศนี้มีค่าใช้จ่าย ถามให้ชัดว่าจ่ายค่าอะไร จ่ายที่สนามและขอใบเสร็จ อย่าโอนล่วงหน้า</p> : null}
         <div className="tm-acts"><InterestButton id={l.id} initial={c.interested} closed={!p.open || p.held} block={null} /></div>
-        <p className="tm-small">กด “สนใจ” แล้วทีมจะได้รับแจ้งเตือนพร้อมลิงก์โปรไฟล์ของคุณ {l.kind === "guest" ? "ผู้เล่นเสริมต้องอายุ 18 ปีขึ้นไป" : "นักเตะอายุต่ำกว่า 18 ปี ทีมต้องขออนุมัติจากผู้ปกครองก่อนติดต่อ"}</p>
+        <p className="tm-small">กด “สนใจ” แล้วทีมจะได้รับแจ้งเตือนพร้อมลิงก์โปรไฟล์ของคุณ {l.kind === "guest" ? "" : "นักเตะอายุต่ำกว่า 18 ปี ช่องทางติดต่อเป็นของผู้ปกครอง"}</p>
       </section>
       <Applicants id={l.id} />
     </div>

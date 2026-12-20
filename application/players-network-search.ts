@@ -54,7 +54,7 @@ export function matchesPeople(p: NetworkProfile, q: PeopleQuery): boolean {
   if (q.age) { const b = AGE_BANDS.find(x => x.id === q.age)!; if (p.age === null || p.age < b.min || p.age > b.max) return false; }
   if (q.level && p.level !== q.level) return false;
   if (q.q) {
-    // A minor is found by the public short name only, never by the full surname.
+    // The public name (MINOR_PRIVACY off since 20 Dec 2026: the full name for everyone).
     const name = publicName(p.name, isMinor(p) && !p.minorShort);
     const hay = [name, p.nickname, p.region, ...p.career.map(c => c.team), ...p.skills, headline(p)].filter(Boolean).join(" ").toLowerCase();
     if (!q.q.toLowerCase().split(" ").every(w => hay.includes(w))) return false;

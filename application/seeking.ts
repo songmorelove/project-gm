@@ -9,6 +9,13 @@
 export const SEEK_DAYS = 60;
 export const SEEK_MAX_BYTES = 8000;
 export const ADULT_AGE = 18;
+/**
+ * Extra privacy for players under 18 (short name, no expected pay, locked clips, no personal links, no comments,
+ * parent approval before contact, kept off team pages). Owner, 20 Dec 2026: "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้ว
+ * ครับ เสรีครับ … โชว์หมดครับ" — off: a child's profile shows like an adult's. What stays: a parent (or, for a teen
+ * filling in alone, a parent or club) gives consent and is the contact. Set true to bring every limit back at once.
+ */
+export const MINOR_PRIVACY = false;
 /** Youngest and oldest age a profile may have (owner 16 Dec: parents may list children; veterans welcome). */
 export const MIN_AGE = 6;
 export const MAX_AGE = 70;
@@ -151,7 +158,7 @@ export function parseInput(body: unknown, today: string): { ok: true; input: See
     contract, contractUntil: contract === "until" && isDay(b.contractUntil) ? b.contractUntil as string : null,
     availableFrom: isDay(b.availableFrom) ? b.availableFrom as string : null,
     leagues: pickMany(b.leagues, LEAGUES), regions: pickMany(b.regions, REGIONS),
-    fee: minor ? "" : str(b.fee, 60), bio: text(b.bio, 400), history: text(b.history, 400), shirt: num(b.shirt, 0, 99),
+    fee: minor && MINOR_PRIVACY ? "" : str(b.fee, 60), bio: text(b.bio, 400), history: text(b.history, 400), shirt: num(b.shirt, 0, 99),
     videos: (Array.isArray(b.videos) ? b.videos : []).map(cleanUrl).filter((u): u is string => !!u).slice(0, 5),
     // A minor's own phone, LINE and social are never kept: contact goes through the parent or club.
     contacts: minor ? emptyContacts() : contacts,
@@ -166,7 +173,7 @@ export function publicView(p: SeekProfile, today: string): SeekPublic {
   const { owner: _o, contacts, guardian, dob: _d, dobMatches: _m, consent: _c, ...rest } = p;
   void _o; void _d; void _m; void _c;
   const contactKinds = minor ? (guardian ? ["phone" as ContactKind] : []) : CONTACT_KINDS.filter(k => contacts[k].show && contacts[k].value);
-  return { ...rest, name: minor ? shortName(rest.name) : rest.name, fee: minor ? "" : rest.fee, age, minor, contactKinds };
+  return { ...rest, name: minor && MINOR_PRIVACY ? shortName(rest.name) : rest.name, fee: minor && MINOR_PRIVACY ? "" : rest.fee, age, minor, contactKinds };
 }
 
 /** Under 18 the public list shows the first name and the surname's first letter only ("ภูมิ ส."); the full name comes with the contact details after sign-in. */

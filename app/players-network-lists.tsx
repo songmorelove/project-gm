@@ -52,7 +52,7 @@ export function PeopleView({ q, results, demo }: { q: PeopleQuery; results: Netw
       </section>
       <aside className="pn-side pn-right">
         <div className="pn-scard"><h2>คุณเป็นนักเตะ?</h2><p>ลงโปรไฟล์ฟรี ให้ทีม โค้ช และแมวมองค้นเจอคุณในหน้านี้</p><Link className="pn-sbtn" href="/me">สร้างหรือแก้โปรไฟล์</Link></div>
-        <div className="pn-scard"><h2>สำหรับทีมและโค้ช</h2><p>เปิดโปรไฟล์เพื่อดูคลิปและสถิติ ช่องทางติดต่อเห็นได้หลังเข้าสู่ระบบ ส่วนนักเตะอายุต่ำกว่า 18 ปี ผู้ปกครองต้องอนุมัติก่อนทุกครั้ง</p><Link className="pn-sbtn" href="/o/new">สร้างหน้าทีม / ลงประกาศ</Link></div>
+        <div className="pn-scard"><h2>สำหรับทีมและโค้ช</h2><p>เปิดโปรไฟล์เพื่อดูคลิปและสถิติ ช่องทางติดต่อเห็นได้หลังเข้าสู่ระบบ ส่วนนักเตะอายุต่ำกว่า 18 ปี ติดต่อผ่านผู้ปกครอง</p><Link className="pn-sbtn" href="/o/new">สร้างหน้าทีม / ลงประกาศ</Link></div>
       </aside>
     </div>
   </div>;

@@ -1960,6 +1960,7 @@ export const th:Record<string,string>={
  'Free. Your profile is live at once. If you have played in Thai League 1–3, your official figures appear on it automatically.':'ฟรี โปรไฟล์ขึ้นหน้าเว็บทันที ถ้าคุณเคยลงเล่นในไทยลีก 1–3 สถิติทางการจะขึ้นในโปรไฟล์ให้เอง',
  'Players seeking a team':'นักเตะหาทีม',
  'Players network':'เครือข่ายนักเตะ (ทีมและรายงาน)',
+ 'Clubs contact you, not your child. The profile shows your child’s full name and details publicly.':'ทีมจะติดต่อคุณ ไม่ใช่ติดต่อลูกโดยตรง โปรไฟล์จะแสดงชื่อเต็มและข้อมูลของลูกต่อสาธารณะ',
  'Sign in with Google to leave your profile':'เข้าสู่ระบบด้วย Google เพื่อฝากโปรไฟล์',
  'Signing in keeps the profile yours: only you can change, hide or delete it. We keep your Google email and name, nothing else from Google.':'เข้าสู่ระบบเพื่อให้โปรไฟล์เป็นของคุณ มีแค่คุณที่แก้ ซ่อน หรือลบได้ เราเก็บแค่อีเมลและชื่อจาก Google ไม่เอาข้อมูลอื่น',
  'Who are you':'คุณคือใคร',

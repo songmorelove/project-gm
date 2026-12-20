@@ -21,7 +21,7 @@ import { membershipLive, sessionMember } from "./member-status.server";
 import { DEMO_FEED, DEMO_PROFILES } from "./players-network-demo";
 import type { FeedPost, NetworkProfile } from "./players-network";
 import { storePipeline, usageReady } from "./usage-store.server";
-import { isListed, isSeekId, publicView } from "./seeking";
+import { MINOR_PRIVACY, isListed, isSeekId, publicView } from "./seeking";
 import { getProfile, listProfiles } from "./seeking-store.server";
 import { clipProvider, seekPost, seekToNetwork } from "./players-network-seek";
 import { recentPosts, socialOf, type StoredPost } from "./players-network-social.server";
@@ -72,7 +72,7 @@ export async function feedPosts(env: Env = process.env, viewer: string | null = 
   const social = await socialOf(real.map(r => r.post.id), env).catch(() => null);
   const posts = real.map(({ post, owner }) => {
     const likes = social?.likes.get(post.id) ?? [], comments = social?.comments.get(post.id) ?? [];
-    const minor = !!post.minorAuthor;
+    const minor = !!post.minorAuthor && MINOR_PRIVACY;
     return { ...post, likes: likes.length, comments: comments.length, social: { liked: !!viewer && likes.includes(viewer), mine: !!viewer && owner === viewer, commentsOff: minor,
       comments: comments.map(c => ({ id: c.id, at: c.at, name: c.name, handle: c.handle, body: c.body, mine: !!viewer && c.owner === viewer })) } };
   });

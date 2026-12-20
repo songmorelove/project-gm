@@ -1187,3 +1187,16 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   held, second admin joins by link on a phone (a wrong code refused), /jobs, "สนใจ" + team notification, a child
   refused on a guest listing and on a roster, roster approve, result, applicants list, guest sees no admin panel or
   invite code, teacher asks a parent → contact refused → parent approves on /me → contact shown to that teacher only.
+- **20 Dec 2026 — Under-18 limits off (dev only).** Owner: "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้วครับ เสรีครับ" and
+  "โชว์หมดครับ" (the coordinator raised the stranger-contact and PDPA risk first; he kept his choice). One switch,
+  `MINOR_PRIVACY = false` in application/seeking.ts, turns off every extra limit: a child's full name shows (profile,
+  feed, search, หาทีม list), expected pay, clips unlocked, personal links, comments on a child's posts, contact
+  details after sign-in without the parent's approval step, children on team pages, listings for under-18s no longer
+  held for unverified teams, guest-player listings open to any age. What stays: a child's profile still needs the
+  parent's (or for a teen alone, a parent's or club's) contact and the consent box, and that adult is the contact.
+  Thai League teams' listings are still held until verified. Setting the switch to true brings every limit back.
+  Files: application/seeking.ts, players-network.ts, -seek.ts, -extras.ts, -store.server.ts, -teams.ts, -search.ts,
+  app/players-network-view.tsx, me-editor.tsx, network-teams.tsx, seeking-page.tsx, o/[handle], jobs/[id],
+  api/seeking/contact, api/network/social, api/network/team, i18n-th.ts; tests updated to the new rule. Checks: tsc,
+  next build, npm run build, players-network + seeking + welcome + navigation tests (36 pass), browser: a scout sees a
+  13-year-old's full name and the parent's contact, no lock note, search finds the child by surname.

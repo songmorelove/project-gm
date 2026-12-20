@@ -7,6 +7,7 @@ import Link from "next/link";
 import { OwnerBar } from "./network-owner-bar";
 import { FollowButton, FollowStat } from "./network-follow";
 import { Composer, PostActions } from "./network-social";
+import { MINOR_PRIVACY } from "@/application/seeking";
 import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
@@ -40,7 +41,7 @@ function Pitch({ p }: { p: NetworkProfile }) {
 }
 
 export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers?: number }) {
-  const minor = isMinor(p), name = publicName(p.name, minor), kid = minor || p.filledBy === "parent";
+  const minor = isMinor(p) && MINOR_PRIVACY, name = publicName(p.name, minor), kid = isMinor(p) || p.filledBy === "parent";
   const main = p.positions[0] ? positionLabel(p.sport, p.positions[0]) : "";
   const pinned = p.clips.filter(c => c.pinned), rest = p.clips.filter(c => !c.pinned);
   return <article className={`pn-page${kid ? " pn-kid" : ""}`}>
@@ -113,7 +114,7 @@ function FeedColumn({ posts, hasProfile }: { posts: FeedPost[]; hasProfile: bool
       <p className="pn-body">{p.body}</p>
       {p.goal ? <div className="pn-goal"><span>✓ ข้อมูลทางการ · {p.goal.league}</span><b>{p.goal.score}</b><small>{p.goal.detail}</small></div> : null}
       {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div><span className="pn-btn">✋ ผมสนใจ</span></div> : null}
-      {p.clip ? <ClipCard clip={p.clip} locked={p.minorAuthor} /> : null}
+      {p.clip ? <ClipCard clip={p.clip} locked={p.minorAuthor && MINOR_PRIVACY} /> : null}
       {p.kind === "seeking" ? <span className="pn-b g">● เปิดหาทีมแล้ว</span> : null}
       {p.social ? <PostActions id={p.id} likes={p.likes} liked={p.social.liked} comments={p.social.comments} commentsOff={p.social.commentsOff} mine={p.social.mine} shareUrl={`${SITE}/p/${p.author.handle ?? ""}`} />
         : <footer><span>👍 {p.likes}</span><span>💬 {p.comments}</span><span>แชร์</span></footer>}

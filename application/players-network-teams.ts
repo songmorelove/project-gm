@@ -7,19 +7,17 @@
  * The rules, in one place:
  *  - Anyone signed in can make a team page (at most 3), with up to 5 admins who join by an invite link.
  *  - Every team starts unverified (yellow warning). The back office gives the blue tick after checking.
- *  - A Thai League team, or a listing for players under 18, is held off the public lists until the team is verified,
- *    because those are the ones someone would fake to reach players or children.
- *  - No player under 18 is ever shown on any team page (school team pages included), so a child's profile never
- *    leads to a school.
- *  - "หาผู้เล่นเสริม" (a guest player for one match or one tournament, the บอลเดินสาย way) is for 18+ only.
+ *  - A Thai League team's listings are held off the public lists until the team is verified (someone could fake a
+ *    club's name). Under-18 limits (listings held, kept off team pages, guest players 18+) follow MINOR_PRIVACY in
+ *    seeking.ts, off since the owner's "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้วครับ … โชว์หมดครับ" (20 Dec 2026).
  *  - Results a team types are marked "แจ้งเอง"; official Thai League figures stay in the data part of the site.
  */
-import { REGIONS, type Region } from "./seeking";
+import { MINOR_PRIVACY, REGIONS, type Region } from "./seeking";
 
 export const TEAM_TYPES = [
   { id: "thai-league", th: "สโมสรไทยลีก", hint: "ไทยลีก 1–3 (ต้องยืนยันก่อนประกาศจะขึ้น)" },
   { id: "academy", th: "อะคาเดมี / ทีมเยาวชน", hint: "สโมสรเยาวชน โรงเรียนสอนฟุตบอล" },
-  { id: "school", th: "ทีมโรงเรียน", hint: "ไม่แสดงนักเรียนอายุต่ำกว่า 18 ปีในหน้าทีม" },
+  { id: "school", th: "ทีมโรงเรียน", hint: "ทีมโรงเรียนทุกระดับชั้น" },
   { id: "university", th: "ทีมมหาวิทยาลัย", hint: "ทีมมหาลัย โควตานักกีฬา" },
   { id: "amateur", th: "ทีมสมัครเล่น / ลีกท้องถิ่น", hint: "ลีกสมัครเล่น ทีมอำเภอ ทีมจังหวัด" },
   { id: "street", th: "ทีมบอลเดินสาย", hint: "ลงรายการตามสนาม หาผู้เล่นเสริมรายนัด" },
@@ -110,7 +108,7 @@ export function teamWarning(t: Pick<Team, "verified" | "type">): string | null {
 export const LISTING_KINDS = [
   { id: "trial", th: "คัดตัว", hint: "เปิดคัดตัวนักเตะ วันและสนามชัดเจน" },
   { id: "recruit", th: "รับนักเตะเข้าทีม", hint: "หานักเตะประจำทีม ทั้งฤดูกาล" },
-  { id: "guest", th: "หาผู้เล่นเสริม", hint: "บอลเดินสาย รายนัดหรือรายรายการ มีค่าตัวต่อนัด อายุ 18 ปีขึ้นไป" },
+  { id: "guest", th: "หาผู้เล่นเสริม", hint: "บอลเดินสาย รายนัดหรือรายรายการ มีค่าตัวต่อนัด" },
 ] as const;
 export type ListingKind = (typeof LISTING_KINDS)[number]["id"];
 export const LISTING_POS = [
@@ -146,7 +144,7 @@ export function parseListingInput(b: unknown, today: string): { ok: true; input:
   if (!dateEnd) dateEnd = date;
   let ageMin = Math.round(Number(o.ageMin)), ageMax = Math.round(Number(o.ageMax));
   if (!Number.isFinite(ageMin) || !Number.isFinite(ageMax) || ageMin < 6 || ageMax > 70 || ageMin > ageMax) return { ok: false, error: "age" };
-  if (kind === "guest" && ageMin < 18) ageMin = 18; // บอลเดินสาย guest players: adults only
+  if (MINOR_PRIVACY && kind === "guest" && ageMin < 18) ageMin = 18; // บอลเดินสาย guest players: adults only
   if (ageMin > ageMax) return { ok: false, error: "age" };
   const positions = Array.isArray(o.positions) ? [...new Set(o.positions.filter((p): p is string => LISTING_POS.some(x => x.id === p)))] : [];
   if (!positions.length) return { ok: false, error: "positions" };
@@ -164,10 +162,10 @@ export function addDays(day: string, n: number): string {
 /** Open to players: open, not past its last day, and its team up. */
 export const listingOpen = (l: Pick<Listing, "status" | "dateEnd">, today: string) => l.status === "open" && l.dateEnd >= today;
 /** Held back from public lists until the team is verified (see the rules at the top). */
-export const listingHeld = (l: Pick<Listing, "ageMin">, t: Pick<Team, "verified" | "type">) => !t.verified && (t.type === "thai-league" || l.ageMin < 18);
+export const listingHeld = (l: Pick<Listing, "ageMin">, t: Pick<Team, "verified" | "type">) => !t.verified && (t.type === "thai-league" || (MINOR_PRIVACY && l.ageMin < 18));
 /** Whether this player may press "สนใจ"; null = yes, otherwise why not (Thai, shown on the button). */
 export function interestBlock(l: Pick<Listing, "kind" | "ageMin" | "ageMax">, age: number | null): string | null {
-  if (l.kind === "guest" && (age === null || age < 18)) return "ผู้เล่นเสริมต้องอายุ 18 ปีขึ้นไป";
+  if (MINOR_PRIVACY && l.kind === "guest" && (age === null || age < 18)) return "ผู้เล่นเสริมต้องอายุ 18 ปีขึ้นไป";
   if (age !== null && (age < l.ageMin - 1 || age > l.ageMax + 1)) return `ประกาศนี้รับอายุ ${l.ageMin}–${l.ageMax} ปี`;
   return null;
 }

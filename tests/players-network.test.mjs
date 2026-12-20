@@ -22,8 +22,9 @@ async function load(rel) {
 const { publicName, isMinor, clipEmbed, initials, SPORTS } = (await load("../application/players-network.ts")).m;
 const { DEMO_PROFILES } = (await load("../application/players-network-demo.ts")).m;
 
-test("a minor shows first name and surname initial only", () => {
-  assert.equal(publicName("ภูมิ สมมติ", true), "ภูมิ ส.");
+// Owner 20 Dec 2026: "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้วครับ … โชว์หมดครับ" (MINOR_PRIVACY off in seeking.ts).
+test("a minor shows the full name like an adult (under-18 limits off)", () => {
+  assert.equal(publicName("ภูมิ สมมติ", true), "ภูมิ สมมติ");
   assert.equal(publicName("ธนพล ตัวอย่าง", false), "ธนพล ตัวอย่าง");
   assert.equal(isMinor({ age: 13 }), true);
   assert.equal(isMinor({ age: 18 }), false);
@@ -46,18 +47,18 @@ test("sample profiles are marked and use known positions", () => {
 
 const { seekToNetwork, seekPost, clipProvider } = (await load("../application/players-network-seek.ts")).m;
 const { publicView, emptyInput } = (await load("../application/seeking.ts")).m;
-test("a หาทีม profile becomes a network profile without private details", () => {
+test("a หาทีม profile becomes a network profile without the parent's contact details", () => {
   const base = { ...emptyInput(), name: "ภูมิ แสงทอง", dob: "2013-05-01", position: "FW", filledBy: "parent", videos: ["https://youtu.be/abcDEF12345", "https://example.com/x"],
     guardian: { name: "แม่", relation: "แม่", contact: "0812345678", consent: true }, consent: true };
   const p = { ...base, id: "abc123XYZ", owner: "m1", status: "active", createdAt: 0, updatedAt: 0, expiresAt: Date.now() + 1e9 };
   const n = seekToNetwork(publicView(p, "2026-12-20"), "2026-12-20");
-  assert.equal(n.name, "ภูมิ ส.");
+  assert.equal(n.name, "ภูมิ แสงทอง");
   assert.equal(n.age, 13);
   assert.equal(n.clips.length, 1);
   assert.equal(n.positions[0], "ST");
   assert.ok(!JSON.stringify(n).includes("0812345678"));
   const post = seekPost(publicView(p, "2026-12-20"), "1 ชม.");
-  assert.equal(post.clip, null, "no clip of a minor in the feed");
+  assert.ok(post.clip, "a child's clip shows in the feed too");
   assert.equal(clipProvider("https://www.tiktok.com/@a/video/1"), "tiktok");
 });
 
@@ -81,12 +82,12 @@ test("profile parts: only known positions and levels, clip and link sites checke
   assert.equal("extra" in x, false);
   assert.deepEqual(readExtras(JSON.stringify(x)), x);
 });
-test("profile parts: a minor keeps no personal links, and they never show on a minor's profile", () => {
+test("profile parts: a minor keeps personal links like an adult; the career order holds", () => {
   const x = parseExtras({ links: [{ kind: "facebook", url: "https://www.facebook.com/kid" }] }, true);
-  assert.deepEqual(x.links, []);
+  assert.equal(x.links.length, 1);
   const base = DEMO_PROFILES[0];
   const shown = withExtras({ ...base, career: [{ team: "สโมสรทางการ", source: "official" }] }, { ...x, links: [{ kind: "facebook", url: "https://www.facebook.com/kid" }], career: [{ team: "อะคาเดมี", level: "", from: "2020", to: "", note: "" }] }, true);
-  assert.deepEqual(shown.links, []);
+  assert.equal(shown.links.length, 1);
   assert.deepEqual(shown.career.map(c => [c.team, c.source]), [["สโมสรทางการ", "official"], ["อะคาเดมี", "self"]]);
 });
 
@@ -98,7 +99,7 @@ test("หาคน: filters are read from the address, unknown values dropped, a
   assert.equal(S.peopleHref(q, { pos: "MF" }), "/people?q=%E0%B8%98%E0%B8%99%E0%B8%9E%E0%B8%A5&level=T3&open=1");
   assert.equal(S.peopleHref({ q: "", pos: "", age: "", level: "", open: false }, { open: true }), "/people?open=1");
 });
-test("หาคน: matching by position group, age, level, open, and a minor never by full surname", () => {
+test("หาคน: matching by position group, age, level, open, and by full name", () => {
   const [adult, kid] = DEMO_PROFILES;
   const none = { q: "", pos: "", age: "", level: "", open: false };
   assert.equal(S.matchesPeople(adult, { ...none, pos: "MF" }), true);
@@ -106,7 +107,7 @@ test("หาคน: matching by position group, age, level, open, and a minor ne
   assert.equal(S.matchesPeople(adult, { ...none, age: "20-25" }), true);
   assert.equal(S.matchesPeople(kid, { ...none, age: "u15" }), true);
   const surname = kid.name.split(" ")[1];
-  assert.equal(S.matchesPeople(kid, { ...none, q: surname }), false);
+  assert.equal(S.matchesPeople(kid, { ...none, q: surname }), true);
   assert.equal(S.matchesPeople(kid, { ...none, q: kid.name.split(" ")[0] }), true);
   assert.equal(S.DEMO_LISTINGS.every(l => l.demo), true);
 });
@@ -146,21 +147,21 @@ test("teams: a team needs a type, name, region and contact; social links keep th
   assert.ok(ok.input.links.youtube);
 });
 
-test("listings: guest players are 18+, dates are ahead, fees above 0 warn", async () => {
+test("listings: any age (under-18 limits off), dates are ahead, fees above 0 warn, Thai League held", async () => {
   const { parseListingInput, moneyLine, listingHeld, interestBlock, listingOpen } = (await load("../application/players-network-teams.ts")).m;
   const base = { kind: "guest", title: "หาผู้เล่นเสริม", where: "สนาม", date: "2026-12-25", positions: ["GK"], ageMin: 12, ageMax: 40, pay: 500 };
   const g = parseListingInput(base, "2026-12-20");
-  assert.equal(g.ok, true); assert.equal(g.input.ageMin, 18); assert.equal(g.input.fee, null); assert.equal(g.input.pay, 500);
+  assert.equal(g.ok, true); assert.equal(g.input.ageMin, 12); assert.equal(g.input.fee, null); assert.equal(g.input.pay, 500);
   assert.equal(parseListingInput({ ...base, date: "2026-12-19" }, "2026-12-20").error, "date");
   assert.equal(parseListingInput({ ...base, positions: [] }, "2026-12-20").error, "positions");
   assert.equal(moneyLine({ kind: "trial", fee: 300, pay: null }).warn, true);
   assert.equal(moneyLine({ kind: "trial", fee: 0, pay: null }).warn, false);
-  // Held until verified: a Thai League team, or a listing for under-18s.
+  // Held until verified: a Thai League team only.
   assert.equal(listingHeld({ ageMin: 18 }, { verified: false, type: "street" }), false);
-  assert.equal(listingHeld({ ageMin: 12 }, { verified: false, type: "academy" }), true);
+  assert.equal(listingHeld({ ageMin: 12 }, { verified: false, type: "academy" }), false);
   assert.equal(listingHeld({ ageMin: 20 }, { verified: false, type: "thai-league" }), true);
   assert.equal(listingHeld({ ageMin: 12 }, { verified: true, type: "academy" }), false);
-  assert.ok(interestBlock({ kind: "guest", ageMin: 18, ageMax: 40 }, 13));
+  assert.ok(interestBlock({ kind: "trial", ageMin: 18, ageMax: 40 }, 13));
   assert.equal(interestBlock({ kind: "trial", ageMin: 18, ageMax: 25 }, 22), null);
   assert.equal(listingOpen({ status: "open", dateEnd: "2026-12-19" }, "2026-12-20"), false);
 });

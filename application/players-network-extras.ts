@@ -6,7 +6,7 @@
  * Everything here is what the player (or parent) says: it shows with the "แจ้งเอง" tag, never as official data.
  * Minors: no personal links are kept, clips show only to signed-in visitors (app/players-network-view.tsx).
  */
-import { cleanUrl } from "./seeking";
+import { MINOR_PRIVACY, cleanUrl } from "./seeking";
 import { SPORTS, type CareerEntry, type Clip, type NetworkProfile } from "./players-network";
 import { clipProvider } from "./players-network-seek";
 
@@ -59,7 +59,7 @@ export function parseExtras(body: unknown, minor: boolean, now = Date.now()): Pr
   const awards = list(b.awards).map(x => { const a = (x ?? {}) as Record<string, unknown>; return { title: str(a.title, 80), year: year(a.year) }; }).filter(a => a.title).slice(0, LIMITS.awards);
   const clips = list(b.clips).map(x => { const c = (x ?? {}) as Record<string, unknown>; const url = cleanUrl(c.url) ?? "";
     return { url: url && clipProvider(url) ? url : "", title: str(c.title, 60), note: str(c.note, 80) }; }).filter(c => c.url).slice(0, LIMITS.clips);
-  const links = minor ? [] : list(b.links).map(x => { const l = (x ?? {}) as Record<string, unknown>; const kind = LINK_KINDS.find(k => k === l.kind); const url = cleanUrl(l.url) ?? "";
+  const links = minor && MINOR_PRIVACY ? [] : list(b.links).map(x => { const l = (x ?? {}) as Record<string, unknown>; const kind = LINK_KINDS.find(k => k === l.kind); const url = cleanUrl(l.url) ?? "";
     return kind && url && LINK_HOST[kind].test(hostOf(url)) ? { kind, url } : null; }).filter((l): l is { kind: LinkKind; url: string } => !!l).slice(0, LIMITS.links);
   return { nickname: str(b.nickname, 30), positions, skills, career, awards, clips, links, inFeed: b.inFeed !== false, updatedAt: now };
 }
@@ -85,6 +85,6 @@ export function withExtras(p: NetworkProfile, x: ProfileExtras | null, minor: bo
     career: [...official, ...own.filter(o => !official.some(f => f.team === o.team && !o.started))],
     awards: x.awards,
     clips,
-    links: minor ? [] : x.links,
+    links: minor && MINOR_PRIVACY ? [] : x.links,
   };
 }

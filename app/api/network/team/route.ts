@@ -2,6 +2,7 @@ import { randomToken } from "@/application/membership";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { bump, getProfile, isBanned, seekStoreKind } from "@/application/seeking-store.server";
 import { bangkokDay, seekJson } from "@/application/seeking-http.server";
+import { MINOR_PRIVACY } from "@/application/seeking";
 import { actorOf } from "@/application/players-network-actor.server";
 import { addReport, cleanText, notify } from "@/application/players-network-social.server";
 import { TEAM_LIMITS, isAdmin, isTeamId, parseResult, parseTeamInput, publicTeam, type Team } from "@/application/players-network-teams";
@@ -108,7 +109,7 @@ export async function POST(request: Request) {
       // A player asks to be listed in the team ("ฉันเล่นให้ทีมนี้"). Adults only, on every kind of team.
       const me = await actorOf(member);
       if (!me.handle) return seekJson({ ok: false, error: "profile" }, 403);
-      if (me.minor || me.age === null) return seekJson({ ok: false, error: "minor" }, 403);
+      if (MINOR_PRIVACY && (me.minor || me.age === null)) return seekJson({ ok: false, error: "minor" }, 403);
       if (t.roster.some(r => r.handle === me.handle) || t.pending.some(r => r.handle === me.handle)) return seekJson({ ok: true, already: true });
       if (t.pending.length >= 50 || t.roster.length >= TEAM_LIMITS.roster) return seekJson({ ok: false, error: "full" }, 409);
       await saveTeam({ ...t, pending: [...t.pending, { handle: me.handle, name: me.name, role: cleanText(b.role, 30) || "นักเตะ", at: now }] });

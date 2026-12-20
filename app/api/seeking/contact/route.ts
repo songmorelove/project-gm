@@ -1,5 +1,5 @@
 import { sameOrigin, statusFor } from "@/application/member-status.server";
-import { contactView, isListed, isSeekId } from "@/application/seeking";
+import { MINOR_PRIVACY, contactView, isListed, isSeekId } from "@/application/seeking";
 import { bump, getProfile, logLook, seekStoreKind } from "@/application/seeking-store.server";
 import { bangkokDay, seekJson } from "@/application/seeking-http.server";
 import { asksOf } from "@/application/players-network-teams.server";
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
     const view = contactView(p, bangkokDay(now));
     // A player under 18 (players network sprint 5): the parent approves each team or coach before they see the
     // parent's contact details (/api/network/ask). Until then the answer says "ask".
-    if (view.minor && p.owner !== member.id) {
+    if (view.minor && MINOR_PRIVACY && p.owner !== member.id) {
       const mine = (await asksOf(p.id)).find(a => a.by === member.id);
       if (mine?.status !== "approved") return seekJson({ ok: false, error: "ask", ask: mine?.status ?? null }, 403);
     }

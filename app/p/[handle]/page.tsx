@@ -16,7 +16,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const p = await profileByHandle((await params).handle);
   if (!p) return { title: "Project GM" };
-  return { title: `${publicName(p.name, isMinor(p))} · โปรไฟล์นักเตะ · Project GM`, robots: p.demo || isMinor(p) ? { index: false } : undefined };
+  return { title: `${publicName(p.name, isMinor(p))} · โปรไฟล์นักเตะ · Project GM`, robots: p.demo ? { index: false } : undefined };
 }
 export default async function NetworkProfilePage({ params }: { params: Promise<{ handle: string }> }) {
   const p = await profileByHandle((await params).handle);

@@ -2,7 +2,7 @@ import { randomToken } from "@/application/membership";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { bump, isBanned, seekStoreKind } from "@/application/seeking-store.server";
 import { seekJson } from "@/application/seeking-http.server";
-import { cleanUrl } from "@/application/seeking";
+import { MINOR_PRIVACY, cleanUrl } from "@/application/seeking";
 import { clipProvider } from "@/application/players-network-seek";
 import { actorOf, postTarget } from "@/application/players-network-actor.server";
 import { COMMENT_MAX, POST_MAX, addComment, addPost, addReport, cleanText, deletePost, getPost, markNotesRead, notesOf, notify, removeComment, setLike } from "@/application/players-network-social.server";
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
     }
     if (b.action === "comment") {
       // A child's post takes no comments (owner, 20 Dec 2026: contact with a child goes through the parent).
-      if (target.minor) return seekJson({ ok: false, error: "minor" }, 403);
+      if (target.minor && MINOR_PRIVACY) return seekJson({ ok: false, error: "minor" }, 403);
       if (await isBanned(member.id)) return seekJson({ ok: false, error: "banned" }, 403);
       const body = cleanText(b.body, COMMENT_MAX);
       if (!body) return seekJson({ ok: false, error: "empty" }, 400);

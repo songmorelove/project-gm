@@ -4,7 +4,7 @@
  * until the network's own forms come (owner 20 Dec 2026). Built from the public view only: a minor's short name, no
  * date of birth, no contact details, no fee.
  */
-import type { SeekPublic } from "./seeking";
+import { MINOR_PRIVACY, type SeekPublic } from "./seeking";
 import type { Clip, FeedPost, NetworkProfile } from "./players-network";
 
 const GROUP_POS: Record<SeekPublic["position"], string> = { GK: "GK", DF: "CB", MF: "CM", FW: "ST" };
@@ -43,7 +43,7 @@ export function seekToNetwork(p: SeekPublic, updated: string): NetworkProfile {
     bio: [p.bio, p.history].filter(Boolean).join("\n\n") || undefined, skills: [],
     seeking: p.status === "active", availableFrom: p.availableFrom, clips,
     career: p.official ? [{ team: p.official.club, level: p.official.league, source: "official" }] : [],
-    awards: [], wishes, stats: null, endorsements: [], updated, minorShort: p.minor,
+    awards: [], wishes, stats: null, endorsements: [], updated, minorShort: p.minor && MINOR_PRIVACY,
   };
 }
 
@@ -54,6 +54,6 @@ export function seekPost(p: SeekPublic, when: string): FeedPost {
     id: `seek-${p.id}`, kind: "seeking", when, likes: 0, comments: 0, minorAuthor: p.minor,
     author: { name: p.name, sub: [p.official ? `${p.official.club} · ${p.official.league}` : "", p.minor ? "ผู้ปกครองลงให้" : ""].filter(Boolean).join(" · ") || "นักเตะ", handle: p.id },
     body: `เปิดหาทีมแล้ว${n.positions[0] ? ` · ตำแหน่ง ${n.positions[0]}` : ""}${p.age !== null ? ` · ${p.age} ปี` : ""}${p.regions.length ? ` · ${p.regions.map(r => REGION_TH[r] ?? r).join(", ")}` : ""}`,
-    clip: p.minor ? null : n.clips[0] ?? null,
+    clip: p.minor && MINOR_PRIVACY ? null : n.clips[0] ?? null,
   };
 }

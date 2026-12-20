@@ -51,9 +51,9 @@ export function TeamCreate(){
   <p className="me-muted">ทีมทุกระดับสร้างได้ฟรี: สโมสร อะคาเดมี ทีมโรงเรียน ทีมมหาลัย ทีมสมัครเล่น และทีมบอลเดินสาย หลังสร้างแล้วลงประกาศคัดตัวหรือหาผู้เล่นเสริมได้ทันที</p>
   <TeamFields f={f} set={setF}/>
   <label className="me-field"><span>หน้าที่ของคุณในทีม</span><input value={role} onChange={ev=>setRole(ev.target.value)} maxLength={30} placeholder="โค้ช ผู้จัดการทีม ครูผู้ดูแล"/></label>
-  {f.type==='school'?<p className="me-hint">ทีมโรงเรียน: หน้าทีมจะไม่แสดงรายชื่อนักเรียนที่อายุต่ำกว่า 18 ปี และโปรไฟล์ของเด็กจะไม่ลิงก์มาที่โรงเรียน ประกาศรับเด็กจะขึ้นหลังจาก Project GM ยืนยันทีมแล้ว</p>:null}
+  {f.type==='school'?<p className="me-hint">ทีมโรงเรียน: นักเรียนกด “ฉันเล่นให้ทีมนี้” ในหน้าทีม แล้วครูกดยืนยันให้ขึ้นรายชื่อ</p>:null}
   {f.type==='thai-league'?<p className="me-hint">สโมสรไทยลีก: ประกาศของทีมจะขึ้นหลังจาก Project GM ยืนยันว่าเป็นสโมสรจริง (ป้องกันการแอบอ้างชื่อสโมสร)</p>:null}
-  {f.type==='street'?<p className="me-hint">ทีมบอลเดินสาย: ลงประกาศ “หาผู้เล่นเสริม” แยกรายรายการ ใส่วัน สนาม ตำแหน่ง และค่าตัวต่อนัดได้ รับเฉพาะผู้เล่นอายุ 18 ปีขึ้นไป</p>:null}
+  {f.type==='street'?<p className="me-hint">ทีมบอลเดินสาย: ลงประกาศ “หาผู้เล่นเสริม” แยกรายรายการ ใส่วัน สนาม ตำแหน่ง และค่าตัวต่อนัดได้</p>:null}
   {dupes?<div className="tm-dupes" role="alert"><b>มีหน้าทีมชื่อนี้อยู่แล้ว</b><p>ถ้าเป็นทีมเดียวกัน ขอ “ลิงก์เชิญแอดมิน” จากแอดมินของทีมแทนการสร้างซ้ำ</p>
    <ul>{dupes.map(d=><li key={d.id}><a href={`/o/${d.id}`} target="_blank" rel="noreferrer">{d.name}{d.verified?' ✓':''}</a> · {teamTypeTh(d.type)} · {REGION_TH[d.region as keyof typeof REGION_TH]??d.region}</li>)}</ul>
    <button type="button" className="me-btn ghost" disabled={busy} onClick={()=>save(true)}>เป็นคนละทีม สร้างต่อ</button></div>:null}
@@ -108,7 +108,7 @@ function AdminPanel({team,reload}:{team:AdminTeam;reload:()=>Promise<void>}){
   {tab==='results'?<ResultsEdit team={team} busy={busy} add={r=>act({action:'result',result:r})} remove={rid=>act({action:'unresult',result:rid},'ลบแล้ว')}/>:null}
   {tab==='people'?<div className="tm-people">
    <h3>นักเตะขอเข้ารายชื่อทีม</h3>
-   {team.pending.length?<ul className="me-list">{team.pending.map(p=><li key={p.handle} className="tm-row"><span><a href={`/p/${p.handle}`}>{p.name}</a> · {p.role}</span><span className="tm-rowacts"><button type="button" className="me-btn" disabled={busy} onClick={()=>act({action:'rosterok',handle:p.handle})}>ยืนยัน</button><button type="button" className="me-btn ghost" disabled={busy} onClick={()=>act({action:'rosterno',handle:p.handle},'ปฏิเสธแล้ว')}>ไม่ใช่</button></span></li>)}</ul>:<p className="me-muted">ไม่มีคำขอใหม่ นักเตะกด “ฉันเล่นให้ทีมนี้” ในหน้าทีมเพื่อขอขึ้นรายชื่อ (เฉพาะอายุ 18 ปีขึ้นไป)</p>}
+   {team.pending.length?<ul className="me-list">{team.pending.map(p=><li key={p.handle} className="tm-row"><span><a href={`/p/${p.handle}`}>{p.name}</a> · {p.role}</span><span className="tm-rowacts"><button type="button" className="me-btn" disabled={busy} onClick={()=>act({action:'rosterok',handle:p.handle})}>ยืนยัน</button><button type="button" className="me-btn ghost" disabled={busy} onClick={()=>act({action:'rosterno',handle:p.handle},'ปฏิเสธแล้ว')}>ไม่ใช่</button></span></li>)}</ul>:<p className="me-muted">ไม่มีคำขอใหม่ นักเตะกด “ฉันเล่นให้ทีมนี้” ในหน้าทีมเพื่อขอขึ้นรายชื่อ</p>}
    {team.roster.length?<><h3>นักเตะในรายชื่อ</h3><ul className="me-list">{team.roster.map(p=><li key={p.handle} className="tm-row"><span><a href={`/p/${p.handle}`}>{p.name}</a> · {p.role}</span><button type="button" className="me-del" aria-label={`เอา ${p.name} ออก`} disabled={busy} onClick={()=>act({action:'rosterout',handle:p.handle},'เอาออกแล้ว')}><Trash2 size={16} aria-hidden/></button></li>)}</ul></>:null}
    <h3>แอดมิน ({team.adminList.length}/5)</h3>
    <ul className="me-list">{team.adminList.map(a=><li key={a.i} className="tm-row"><span>{a.name} · {a.role}{a.me?' (คุณ)':''}</span>{a.me?<button type="button" className="me-btn ghost" disabled={busy} onClick={()=>{if(confirm('ออกจากการเป็นแอดมินทีมนี้?'))void act({action:'leave'})}}>ออกจากทีม</button>:<button type="button" className="me-del" aria-label={`เอา ${a.name} ออกจากแอดมิน`} disabled={busy} onClick={()=>{if(confirm(`เอา ${a.name} ออกจากแอดมิน?`))void act({action:'unadmin',index:a.i},'เอาออกแล้ว')}}><Trash2 size={16} aria-hidden/></button>}</li>)}</ul>
@@ -146,7 +146,7 @@ function TickAsk({team,busy,ask}:{team:AdminTeam;busy:boolean;ask:(note:string)=
  if(team.verified)return <p className="tm-ok"><BadgeCheck size={16} aria-hidden/> ทีมนี้ยืนยันแล้ว ประกาศทุกแบบขึ้นในหน้าหางานได้ และนักเตะเห็นติ๊กฟ้า</p>;
  if(team.verifyAsk)return <p className="me-hint">ส่งคำขอแล้วเมื่อ {new Date(team.verifyAsk.at).toLocaleDateString('th-TH')} Project GM กำลังตรวจสอบ ถ้าต้องการหลักฐานเพิ่มจะติดต่อทางช่องทางติดต่อทีม</p>;
  return <form onSubmit={e=>{e.preventDefault();ask(n)}}><p className="me-muted">ติ๊กฟ้าบอกนักเตะและผู้ปกครองว่า Project GM ตรวจแล้วว่าทีมนี้มีอยู่จริงและคนที่ดูแลหน้าเป็นคนของทีม ทีมที่ยังไม่ยืนยันลงประกาศได้ แต่มีป้ายเตือนสีเหลือง
-  {team.type==='thai-league'?' และสโมสรไทยลีกต้องยืนยันก่อนประกาศจะขึ้น':' และประกาศที่รับเด็กอายุต่ำกว่า 18 ปีจะขึ้นหลังยืนยันแล้ว'}</p>
+  {team.type==='thai-league'?' และสโมสรไทยลีกต้องยืนยันก่อนประกาศจะขึ้น':''}</p>
   <label className="me-field"><span>หลักฐาน (ลิงก์เพจทางการของทีม หนังสือจากโรงเรียน หรือเบอร์ที่เราโทรยืนยันได้)</span><textarea rows={3} maxLength={300} value={n} onChange={e=>setN(e.target.value)}/></label>
   <div className="me-two"><button type="submit" className="me-btn" disabled={busy||n.trim().length<5}>ส่งคำขอติ๊กฟ้า</button></div></form>;
 }
@@ -170,21 +170,21 @@ function ListingForm({team,done}:{team:AdminTeam;done:()=>void}){
  const togglePos=(id:string)=>setF({...f,positions:id==='ALL'?['ALL']:f.positions.includes(id)?f.positions.filter(p=>p!==id):[...f.positions.filter(p=>p!=='ALL'),id]});
  const guest=f.kind==='guest';
  const save=async(ev:React.FormEvent)=>{ev.preventDefault();setE(null);setBusy(true);const j=await post('/api/network/listing',{action:'create',team:team.id,...f});setBusy(false);
-  if(j?.ok){if(j.held)alert('ลงประกาศแล้ว แต่จะขึ้นในหน้าหางานหลังจาก Project GM ยืนยันทีม (ทีมไทยลีก หรือประกาศที่รับเด็กอายุต่ำกว่า 18 ปี)');done()}else setE(err(j))};
+  if(j?.ok){if(j.held)alert('ลงประกาศแล้ว แต่จะขึ้นในหน้าหางานหลังจาก Project GM ยืนยันว่าเป็นสโมสรไทยลีกจริง');done()}else setE(err(j))};
  return <form className="tm-form tm-lform" onSubmit={save}>
-  <fieldset className="me-field"><legend>ประเภทประกาศ</legend><div className="tm-types tm-kinds">{LISTING_KINDS.map(k=><label key={k.id} className={f.kind===k.id?'on':''}><input type="radio" name="tm-kind" checked={f.kind===k.id} onChange={()=>setF({...f,kind:k.id,ageMin:k.id==='guest'&&Number(f.ageMin)<18?'18':f.ageMin})}/><b>{k.th}</b><small>{k.hint}</small></label>)}</div></fieldset>
+  <fieldset className="me-field"><legend>ประเภทประกาศ</legend><div className="tm-types tm-kinds">{LISTING_KINDS.map(k=><label key={k.id} className={f.kind===k.id?'on':''}><input type="radio" name="tm-kind" checked={f.kind===k.id} onChange={()=>setF({...f,kind:k.id,ageMin:f.ageMin})}/><b>{k.th}</b><small>{k.hint}</small></label>)}</div></fieldset>
   <label className="me-field"><span>หัวข้อ *</span><input value={f.title} onChange={ch('title')} maxLength={80} placeholder={guest?'หาผู้รักษาประตู 1 คน ลงรายการ… วันเสาร์นี้':'เปิดคัดตัวนักเตะ U17'}/></label>
   <label className="me-field"><span>สนาม / สถานที่ *</span><input value={f.where} onChange={ch('where')} maxLength={80}/></label>
   <div className="tm-two"><label className="me-field"><span>{guest?'วันแข่ง *':'วันที่ *'}</span><input type="date" min={today} value={f.date} onChange={ch('date')}/></label>
    <label className="me-field"><span>ถึงวันที่ (ถ้าหลายวัน)</span><input type="date" min={f.date} value={f.dateEnd} onChange={ch('dateEnd')}/></label></div>
   <label className="me-field"><span>เวลา</span><input value={f.time} onChange={ch('time')} maxLength={40} placeholder="16:00 น. / เตะนัดแรก 9 โมง"/></label>
   <fieldset className="me-field"><legend>ตำแหน่งที่ต้องการ *</legend><div className="me-pick">{LISTING_POS.map(p=><button type="button" key={p.id} aria-pressed={f.positions.includes(p.id)} onClick={()=>togglePos(p.id)}>{p.th}</button>)}</div></fieldset>
-  <div className="tm-three"><label className="me-field"><span>อายุตั้งแต่</span><input type="number" min={guest?18:6} max={70} value={f.ageMin} onChange={ch('ageMin')}/></label>
+  <div className="tm-three"><label className="me-field"><span>อายุตั้งแต่</span><input type="number" min={6} max={70} value={f.ageMin} onChange={ch('ageMin')}/></label>
    <label className="me-field"><span>ถึง</span><input type="number" min={6} max={70} value={f.ageMax} onChange={ch('ageMax')}/></label>
    <label className="me-field"><span>รับกี่คน</span><input type="number" min={1} max={200} value={f.slots} onChange={ch('slots')}/></label></div>
   {guest?<label className="me-field"><span>ค่าตัวต่อนัด (บาท) <small>ทีมจ่ายให้ผู้เล่น เว้นว่าง = คุยกันเอง</small></span><input type="number" min={0} value={f.pay} onChange={ch('pay')} placeholder="500"/></label>
    :<label className="me-field"><span>ค่าใช้จ่ายของนักเตะ (บาท) <small>0 = ฟรี ถ้าใส่มากกว่า 0 ประกาศจะมีป้ายเตือน</small></span><input type="number" min={0} value={f.fee} onChange={ch('fee')}/></label>}
-  {Number(f.ageMin)<18?<p className="me-hint">รับเด็กอายุต่ำกว่า 18 ปี: ทีมต้องติดต่อผ่านผู้ปกครอง และผู้ปกครองต้องอนุมัติก่อนทุกครั้ง{team.verified?'':' ประกาศนี้จะขึ้นหลังจากยืนยันทีมแล้ว'}</p>:null}
+  {Number(f.ageMin)<18?<p className="me-hint">รับเด็กอายุต่ำกว่า 18 ปี: ช่องทางติดต่อของเด็กเป็นของผู้ปกครอง</p>:null}
   <label className="me-field"><span>รายละเอียด</span><textarea rows={4} value={f.details} onChange={ch('details')} maxLength={800} placeholder="ต้องเตรียมอะไรมา ชุด รองเท้า เอกสาร ใครเป็นคนดูแล"/></label>
   {e?<p className="sk-error" role="alert">{e}</p>:null}
   <div className="me-two"><button type="submit" className="me-btn" disabled={busy}>{busy?'กำลังลง…':'ลงประกาศ'}</button><button type="button" className="me-btn ghost" onClick={done}>ยกเลิก</button></div>
@@ -215,8 +215,8 @@ export function Applicants({id}:{id:string}){
  const act=async(action:string)=>{if(action==='delete'&&!confirm('ลบประกาศนี้?'))return;const j=await post('/api/network/listing',{action,id});if(j?.ok){if(j.deleted)location.href='/jobs';else{setStatus(String(j.status));location.reload()}}else alert(err(j))};
  return <section className="ls-card tm-apps" aria-labelledby="tm-apps-h"><h2 id="tm-apps-h">คนที่กดสนใจ <small>{people?.length??0} คน · เห็นเฉพาะแอดมินทีม</small></h2>
   {people&&people.length?<ul className="ls-people">{people.map((p,i)=><li key={i}><span className="ls-av" aria-hidden>{initials(p.name)}</span>
-   <div className="ls-who">{p.handle?<a className="ls-name" href={`/p/${p.handle}`}>{p.name}</a>:<b className="ls-name">{p.name}</b>}<span className="ls-sub">{[p.age!==null?`${p.age} ปี`:'',p.minor?'อายุต่ำกว่า 18 ปี: ติดต่อผ่านผู้ปกครอง ต้องขออนุมัติก่อน':''].filter(Boolean).join(' · ')}</span>{p.note?<span className="ls-skills">“{p.note}”</span>:null}</div>
-   {p.handle?<a className="ls-btn" href={p.minor?`/players-seeking?p=${p.handle}`:`/p/${p.handle}`}>{p.minor?'ขอติดต่อผู้ปกครอง':'ดูโปรไฟล์'}</a>:null}</li>)}</ul>:<p className="ls-empty">ยังไม่มีคนกดสนใจ แชร์ลิงก์ประกาศนี้ในกลุ่มไลน์หรือเพจของทีมได้</p>}
+   <div className="ls-who">{p.handle?<a className="ls-name" href={`/p/${p.handle}`}>{p.name}</a>:<b className="ls-name">{p.name}</b>}<span className="ls-sub">{[p.age!==null?`${p.age} ปี`:'',p.minor?'อายุต่ำกว่า 18 ปี: ติดต่อผ่านผู้ปกครอง':''].filter(Boolean).join(' · ')}</span>{p.note?<span className="ls-skills">“{p.note}”</span>:null}</div>
+   {p.handle?<a className="ls-btn" href={`/p/${p.handle}`}>ดูโปรไฟล์</a>:null}</li>)}</ul>:<p className="ls-empty">ยังไม่มีคนกดสนใจ แชร์ลิงก์ประกาศนี้ในกลุ่มไลน์หรือเพจของทีมได้</p>}
   <div className="me-two">{status!=='closed'?<button type="button" className="me-btn ghost" onClick={()=>act('close')}>ปิดรับ</button>:null}<button type="button" className="me-btn ghost" onClick={()=>act('reopen')}>เปิดรับอีกครั้ง</button><button type="button" className="tm-danger" onClick={()=>act('delete')}>ลบประกาศ</button></div>
  </section>;
 }
