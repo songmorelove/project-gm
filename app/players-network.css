@@ -120,3 +120,6 @@
 /* The way back to the feed from the Thai league pages (club-workspace.tsx). */
 .gm-product-shell .gm-clubbar-tools a.gm-feed-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border-radius:8px;background:#fff;color:var(--gm-accent,#B5122F);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap}
 @media (max-width:760px){:root:root .gm-product-shell .gm-tabbar{grid-template-columns:repeat(6,minmax(0,1fr))}:root:root .gm-product-shell .gm-tabbar span{font-size:10.5px;white-space:nowrap}}
+/* หาทีม pages inside the network chrome keep their own styles (app/players-seeking, app/find-team). */
+.nf-legacy .gm-content{background:transparent;padding:0}
+@media (max-width:760px){:root:root .nf-legacy .gm-content{padding:16px 12px}}

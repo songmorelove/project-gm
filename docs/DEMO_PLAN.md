@@ -1098,3 +1098,8 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   Tests: welcome-flow updated for the new bare-address rule. Checks: tsc, npm run build, next build, tests
   (players-network, seeking, presentation-navigation, welcome-flow pass; asia, migration-discovery, usage-scale fail
   the same before and after this change).
+- **20 Dec 2026 — หาทีม pages move into the players network chrome (dev).** Owner, with a screenshot of /players-seeking
+  in the old red Project GM bar: "อันนี้เว็บเดิมเอาออกได้เลยครับ" (the old chrome, not the profiles). /players-seeking and
+  /find-team now render in app/network-frame.tsx (with the season data loaded, footballData) inside a
+  `.gm-product-shell .gm-content` wrapper so seeking.css still applies. Owner approved sprint 1 ("ผ่านครับผมชอบเลยครับ").
+  Checks: tsc, next build, seeking + presentation-navigation tests, screenshots at 1366 and iPhone 13.

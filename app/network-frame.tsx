@@ -12,6 +12,8 @@ import {LocaleProvider} from './i18n';
 import {UsageTracker} from './usage-tracker';
 import {AccountChip} from './member-account';
 import {SiteFooter} from './legal-page';
+import {PublicFootballProvider} from './public-football-context';
+import {FootballDataProvider} from './football-data';
 
 type Item={href:string;label:string;icon:typeof Home;match:(p:string)=>boolean;soon?:boolean;short?:string};
 const ITEMS:Item[]=[
@@ -52,6 +54,8 @@ function Frame({children}:{children:React.ReactNode}){
  </div>;
 }
 
-export function NetworkFrame({children}:{children:React.ReactNode}){
- return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><UsageTracker/><Frame>{children}</Frame></LocaleProvider></ThemeProvider>;
+/** footballData: the page reads the official season (หาทีม matches official players): load it as the data pages do. */
+export function NetworkFrame({children,footballData=false}:{children:React.ReactNode;footballData?:boolean}){
+ const page=<Frame>{children}</Frame>;
+ return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><UsageTracker/>{footballData?<PublicFootballProvider><FootballDataProvider>{page}</FootballDataProvider></PublicFootballProvider>:page}</LocaleProvider></ThemeProvider>;
 }
