@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37498,
+  "date": "2026-12-19",
+  "home": "Singha Chiangrai United",
+  "away": "RASISALAI UNITED",
+  "score": "0-1",
+  "video": {
+    "title": "ไฮไลต์ สิงห์ เชียงราย ยูไนเต็ด พบ ราษีไศล ยูไนเต็ด| บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 19-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=ywkA4kXHOTQ",
+    "youtubeId": "ywkA4kXHOTQ",
+    "viewedAt": "2026-12-21T19:46+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g71",
+      "minute": "71",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 23,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Cross from the left turned in by a defender",
+      "patternTh": "เปิดจากซ้าย กองหลังสกัดเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 220,
+        "goal": 229,
+        "replay": 255
+      },
+      "how": "#11 Ricardo Cardoso wins the ball, #80 Gabriel Davis moves it out left and substitute #4 Chotika, onside, crosses; with #9 Harhys Stewart behind him, #23 Victor Cardozo has to stretch for it and turns it into his own net.",
+      "howTh": "#11 ริคาร์โด้ คาร์โดโซ่ สับบอลได้ #80 กาเบรียล เดวิส เบิ้ลต่อออกซ้าย #4 โชติกา ตัวสำรองที่ไม่ล้ำหน้าเปิดเข้ามา #23 วิคเตอร์ คาร์โดโซ่ ที่มี #9 แฮร์รี่ สจ๊วต อยู่ด้านหลังต้องยื่นเท้าสกัด บอลเข้าประตูตัวเอง"
+    }
+  ]
+}

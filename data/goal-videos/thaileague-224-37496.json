@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37496,
+  "date": "2026-12-19",
+  "home": "PT Prachuap FC",
+  "away": "Uthai Thani FC",
+  "score": "4-0",
+  "video": {
+    "title": "ไฮไลต์ พีที ประจวบ เอฟซี พบ อุทัยธานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 19-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=IBaG4aMcBzQ",
+    "youtubeId": "IBaG4aMcBzQ",
+    "viewedAt": "2026-12-21T19:48+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g10",
+      "minute": "10",
+      "team": "home",
+      "scorer": 8,
+      "score": "1-0",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Defensive mix-up, ball won, through on goal, first-time finish",
+      "patternTh": "แนวรับผิดพลาด แย่งบอลได้ หลุดเดี่ยว ยิงจังหวะเดียว",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 42,
+        "goal": 55,
+        "replay": 59
+      },
+      "how": "Uthai Thani's defence makes a mess of clearing a long throw; #10 Taua nips in to win the ball and plays #8 Saharat clear, onside, and he finishes first time across #1 Kaike.",
+      "howTh": "แนวรับอุทัยธานีเคลียร์ลูกทุ่มไกลผิดพลาดกันเอง #10 ตาอัวเข้าไปแย่งบอลได้แล้วจ่ายให้ #8 สหรัฐ ที่ไม่ล้ำหน้าหลุดเดี่ยว ยิงจังหวะเดียวสวนทางผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g19",
+      "minute": "19",
+      "team": "home",
+      "scorer": 10,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty down the middle",
+      "patternTh": "จุดโทษยิงกลางประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 119,
+        "goal": 133,
+        "replay": 139
+      },
+      "how": "From a free-kick routine #17 Edgar Mendez is brought down in the box; after the referee checks the replay he gives a penalty and #10 Taua drives it almost straight down the middle.",
+      "howTh": "จากลูกฟรีคิกเล่นลูกสูตร #17 เอ็ดการ์ เมนเดซ โดนทำฟาวล์ในกรอบเขตโทษ ผู้ตัดสินดูภาพแล้วชี้จุดโทษ #10 ตาอัวยิงเข้ากลางประตู"
+    },
+    {
+      "id": "g45+7",
+      "minute": "45+7",
+      "team": "home",
+      "scorer": 21,
+      "score": "3-0",
+      "assist": 17,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Loose ball recovered, ball played through, controlled finish",
+      "patternTh": "บอลหลุดได้คืน แทงบอลทะลุ จับแล้วแป",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 197,
+        "goal": 205,
+        "replay": 213
+      },
+      "how": "Uthai Thani fail to clear several times; #10 Taua and #17 Edgar Mendez keep the ball alive and Mendez, onside, slides it through to #21 Tailson, who controls and places it past the keeper.",
+      "howTh": "อุทัยธานีสกัดไม่เด็ดขาดหลายครั้ง #10 ตาอัวกับ #17 เอ็ดการ์ เมนเดซ ไล่เก็บบอลต่อ เมนเดซที่ไม่ล้ำหน้าแทงให้ #21 เทลสัน จับแล้วแปสวนผู้รักษาประตูเข้าไป"
+    },
+    {
+      "id": "g77",
+      "minute": "77",
+      "team": "home",
+      "scorer": 9,
+      "score": "4-0",
+      "assist": 62,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Advantage played, cross, header",
+      "patternTh": "ผู้ตัดสินให้ได้เปรียบ เปิด โหม่ง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 243,
+        "goal": 251,
+        "replay": 261
+      },
+      "how": "The referee plays advantage after a foul on #88 Jirapan; #62 Lucas Grossi crosses with perfect timing and substitute #9 Lee Jeonghyeop meets it with his forehead for his first goal of the season.",
+      "howTh": "ผู้ตัดสินปล่อยได้เปรียบหลังจิรพันธ์โดนดึง #62 ลูคัส กรอสซี่ เปิดเข้ามาได้จังหวะพอดี #9 อี จองฮย็อป ตัวสำรองโหม่งแสกหน้าเป็นประตูแรกของเขาในฤดูกาล"
+    }
+  ]
+}

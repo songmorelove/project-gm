@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37794,
+  "date": "2026-12-19",
+  "home": "Chiangmai United",
+  "away": "MUANG LOEI UNITED",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ เชียงใหม่ ยูไนเต็ด พบ เมืองเลย ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 19-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=bhxIfALiaUo",
+    "youtubeId": "bhxIfALiaUo",
+    "viewedAt": "2026-12-21T19:59+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g88",
+      "minute": "88",
+      "team": "home",
+      "scorer": 10,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Right-foot shot saved, follow-up squirms under the keeper",
+      "patternTh": "ยิงขวาติดเซฟ ตามซ้ำเอง บอลลอดตัวผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 212,
+        "goal": 219,
+        "replay": 227
+      },
+      "how": "Late on, #10 Seo Minguk controls and shoots with his right foot; #35 Pirot saves it but cannot get up in time, and Seo follows up himself, the ball squeezing under the keeper for the only goal.",
+      "howTh": "ท้ายเกม #10 ซอ มินกุก จับบอลแล้วซัดด้วยขวาติดเซฟ #35 ไพโรจน์ลุกขึ้นมาไม่ทัน ซอ มินกุก ตามซ้ำเอง บอลลอดตัวผู้รักษาประตูเข้าไปเป็นประตูเดียวของเกม"
+    }
+  ]
+}
