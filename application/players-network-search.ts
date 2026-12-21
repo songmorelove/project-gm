@@ -61,7 +61,7 @@ export function matchesPeople(p: NetworkProfile, q: PeopleQuery): boolean {
     // The public name (MINOR_PRIVACY off since 20 Dec 2026: the full name for everyone).
     const name = publicName(p.name, isMinor(p) && !p.minorShort);
     // The player's own "about" counts too: a province or school typed there is found (21 Dec 2026).
-    const hay = [name, p.nickname, p.region, p.bio, ...p.career.map(c => c.team), ...p.skills, headline(p)].filter(Boolean).join(" ").toLowerCase();
+    const hay = [name, p.nickname, p.region, p.province, p.bio, ...p.career.map(c => c.team), ...p.skills, headline(p)].filter(Boolean).join(" ").toLowerCase();
     if (!q.q.toLowerCase().split(" ").every(w => hay.includes(w))) return false;
   }
   return true;

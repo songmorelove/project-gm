@@ -4,6 +4,7 @@
  */
 import Link from "next/link";
 import { FollowButton } from "./network-follow";
+import { Face } from "./network-face";
 import { initials, isMinor, publicName, type NetworkProfile } from "@/application/players-network";
 import { AGE_BANDS, LEVEL_FILTERS, POS_GROUPS, REGION_FILTERS, headline, peopleHref, type PeopleQuery, type TeamListing } from "@/application/players-network-search";
 
@@ -14,7 +15,8 @@ function Drop({ label, value, children }: { label: string; value: string; childr
   return <details className={`ls-drop${value ? " on" : ""}`}><summary>{value || label} ▾</summary><div>{children}</div></details>;
 }
 
-export function PeopleView({ q, results, demo }: { q: PeopleQuery; results: NetworkProfile[]; demo: boolean }) {
+function pageHref(q: PeopleQuery, n: number) { const h = peopleHref(q, {}); return n <= 1 ? h : `${h}${h.includes("?") ? "&" : "?"}n=${n}`; }
+export function PeopleView({ q, results, demo, total = results.length, page = 1, pages = 1, sim = false }: { q: PeopleQuery; results: NetworkProfile[]; demo: boolean; total?: number; page?: number; pages?: number; sim?: boolean }) {
   const pos = POS_GROUPS.find(g => g.id === q.pos), age = AGE_BANDS.find(b => b.id === q.age), level = LEVEL_FILTERS.find(l => l.id === q.level), reg = REGION_FILTERS.find(r => r.id === q.reg);
   const any = q.q || q.pos || q.age || q.level || q.reg || q.open;
   return <div className="ls-wrap">
@@ -37,19 +39,21 @@ export function PeopleView({ q, results, demo }: { q: PeopleQuery; results: Netw
     </div>
     <div className="pn-cols pn-cols2">
       <section className="ls-card" aria-labelledby="ls-people-h">
-        <h1 id="ls-people-h">หาคน <small>{demo ? "ตัวอย่าง" : `${results.length.toLocaleString("en-US")} คน`}</small></h1>
+        <h1 id="ls-people-h">หาคน <small>{demo ? "ตัวอย่าง" : `${total.toLocaleString("en-US")} คน`}</small></h1>
+        {sim && !demo ? <p className="pn-demo">โหมดตัวอย่าง: รายชื่อส่วนใหญ่เป็นคนสมมติ ชื่อ ทีม และรูป (สร้างด้วย AI) ไม่ใช่คนจริง</p> : null}
         {demo ? <p className="pn-demo">ยังไม่มีโปรไฟล์ที่ตรงกับการค้นหา รายชื่อด้านล่างเป็นตัวอย่าง ชื่อและทีมสมมติทั้งหมด</p> : null}
         {results.length ? <ul className="ls-people">{results.map(p => { const minor = isMinor(p), name = publicName(p.name, minor && !p.minorShort);
           const team = p.career.find(c => c.source === "official")?.team ?? p.career[p.career.length - 1]?.team;
           return <li key={p.handle}>
-            <Link href={`/p/${p.handle}`} className={`ls-av${p.seeking ? " open" : ""}`} aria-hidden tabIndex={-1}>{initials(name)}{p.seeking ? <i>หาทีม</i> : null}</Link>
-            <div className="ls-who"><Link href={`/p/${p.handle}`} className="ls-name">{name}{p.official ? <span className="ls-ok" title="นักเตะทางการ ไทยลีก">✓</span> : null}</Link>
+            <Link href={`/p/${p.handle}`} className={`ls-av${p.seeking ? " open" : ""}`} aria-hidden tabIndex={-1}><Face name={name} photo={p.photo} />{p.seeking ? <i>หาทีม</i> : null}</Link>
+            <div className="ls-who"><Link href={`/p/${p.handle}`} className="ls-name">{name}{p.demo ? <span className="pn-sample">ตัวอย่าง</span> : null}{p.official ? <span className="ls-ok" title="นักเตะทางการ ไทยลีก">✓</span> : null}</Link>
               <span className="ls-head">{headline(p)}</span>
-              <span className="ls-sub">{[p.region, team ? `ทีม: ${team}` : "", minor ? "ผู้ปกครองดูแล" : ""].filter(Boolean).join(" · ")}</span>
+              <span className="ls-sub">{[p.province ? `${p.province} · ${p.region}` : p.region, team ? `ทีม: ${team}` : "", minor ? "ผู้ปกครองดูแล" : ""].filter(Boolean).join(" · ")}</span>
               {p.skills.length ? <span className="ls-skills">{p.skills.slice(0, 3).join(" · ")}</span> : null}</div>
-            <div className="ls-acts"><FollowButton handle={p.handle} compact /><Link className="ls-btn" href={`/p/${p.handle}`}>ดูโปรไฟล์</Link></div>
+            <div className="ls-acts">{p.demo ? null : <FollowButton handle={p.handle} compact />}<Link className="ls-btn" href={`/p/${p.handle}`}>ดูโปรไฟล์</Link></div>
           </li>; })}</ul>
           : <p className="ls-empty">ไม่พบนักเตะที่ตรงกับตัวกรอง ลองล้างตัวกรองบางอัน</p>}
+        {pages > 1 && !demo ? <nav className="ls-pager" aria-label="หน้า">{page > 1 ? <Link href={pageHref(q, page - 1)}>‹ ก่อนหน้า</Link> : <span />}<span>หน้า {page} จาก {pages}</span>{page < pages ? <Link href={pageHref(q, page + 1)}>ถัดไป ›</Link> : <span />}</nav> : null}
       </section>
       <aside className="pn-side pn-right">
         <div className="pn-scard"><h2>คุณเป็นนักเตะ?</h2><p>ลงโปรไฟล์ฟรี ให้ทีม โค้ช และแมวมองค้นเจอคุณในหน้านี้</p><Link className="pn-sbtn" href="/me">สร้างหรือแก้โปรไฟล์</Link></div>
@@ -60,8 +64,8 @@ export function PeopleView({ q, results, demo }: { q: PeopleQuery; results: Netw
 }
 
 const JOB_TABS = [["", "ทั้งหมด"], ["trial", "คัดตัว"], ["recruit", "รับเข้าทีม"], ["guest", "หาผู้เล่นเสริม"], ["mine", "ที่ฉันกดสนใจ"]] as const;
-export function JobsView({ listings, kind = "", signedIn = false }: { listings: TeamListing[]; kind?: string; signedIn?: boolean }) {
-  const demo = listings.some(l => l.demo);
+export function JobsView({ listings, kind = "", signedIn = false, sim = false }: { listings: TeamListing[]; kind?: string; signedIn?: boolean; sim?: boolean }) {
+  const demo = !sim && listings.some(l => l.demo);
   return <div className="pn-cols pn-cols3">
     <aside className="pn-side pn-left">
       <div className="pn-scard"><h2>การหาทีมของฉัน</h2><p>เปิดสถานะ “กำลังหาทีม” ให้ทีมเห็นปุ่มติดต่อในโปรไฟล์ของคุณ เปิดได้ครั้งละ 60 วัน</p><Link className="pn-sbtn" href="/me">ตั้งค่าการหาทีม</Link></div>
@@ -70,13 +74,14 @@ export function JobsView({ listings, kind = "", signedIn = false }: { listings: 
     <section className="ls-card" aria-labelledby="ls-jobs-h">
       <h1 id="ls-jobs-h">หางาน <small>ประกาศคัดตัวและทีมที่หานักเตะ</small></h1>
       <nav className="ls-pills ls-tabs" aria-label="ประเภทประกาศ">{JOB_TABS.map(([k, th]) => <Link key={k} className={`ls-pill${kind === k ? " on" : ""}`} aria-current={kind === k ? "page" : undefined} href={k ? `/jobs?k=${k}` : "/jobs"}>{th}</Link>)}</nav>
+      {sim ? <p className="pn-demo">โหมดตัวอย่าง: {listings.length.toLocaleString("en-US")} ประกาศ ส่วนใหญ่เป็นทีมสมมติ กดเข้าไปดูได้ แต่กดสนใจไม่ได้</p> : null}
       {demo ? <p className="pn-demo">ยังไม่มีทีมลงประกาศ{kind && kind !== "mine" ? "ประเภทนี้" : ""} ประกาศด้านล่างเป็นตัวอย่าง ชื่อทีมสมมติ ใช้ดูหน้าตาเท่านั้น</p> : null}
       {kind === "mine" && !signedIn ? <p className="ls-empty">เข้าสู่ระบบเพื่อดูประกาศที่คุณกดสนใจ <a href="/api/member/google?next=%2Fjobs%3Fk%3Dmine">เข้าสู่ระบบด้วย Google</a></p>
         : !listings.length ? <p className="ls-empty">{kind === "mine" ? "ยังไม่ได้กดสนใจประกาศไหน" : "ยังไม่มีประกาศประเภทนี้"}</p> : null}
       <ul className="ls-jobs">{listings.map(l => <li key={l.id}>
         <span className="ls-logo" aria-hidden>{initials(l.team)}</span>
         <div className="ls-job">{l.href ? <Link className="ls-title" href={l.href}>{l.title}</Link> : <b className="ls-title">{l.title}</b>}
-          <span className="ls-team">{l.teamHref ? <Link href={l.teamHref}>{l.team}</Link> : l.team}{l.verified ? <span className="ls-ok" title="ทีมยืนยันแล้ว">✓</span> : <span className="ls-unv" title="ทีมยังไม่ได้รับการยืนยัน">ยังไม่ยืนยัน</span>} · {l.teamSub}</span>
+          <span className="ls-team">{l.teamHref ? <Link href={l.teamHref}>{l.team}</Link> : l.team}{l.demo ? <span className="pn-sample">ตัวอย่าง</span> : null}{l.verified ? <span className="ls-ok" title="ทีมยืนยันแล้ว">✓</span> : <span className="ls-unv" title="ทีมยังไม่ได้รับการยืนยัน">ยังไม่ยืนยัน</span>} · {l.teamSub}</span>
           <span className="ls-sub">{l.where} · {l.when}</span>
           <span className="ls-tags"><i className={l.kind === "guest" ? "k" : ""}>{l.level}</i><i>{l.positions.join(", ")}</i><i>อายุ {l.ages}</i><i className={l.costWarn ? "w" : "g"}>{l.costWarn ? "⚠️ " : ""}{l.cost}</i></span>
           <span className="ls-meta">ลงประกาศ {l.posted} ที่แล้ว · {l.interested} คนสนใจ</span></div>
@@ -94,12 +99,12 @@ function PersonCard({ p, why, followers }: { p: NetworkProfile; why?: string; fo
   const name = publicName(p.name, isMinor(p) && !p.minorShort);
   return <li className="nw-card">
     <span className="nw-top" aria-hidden />
-    <Link href={`/p/${p.handle}`} className={`ls-av${p.seeking ? " open" : ""}`} aria-hidden tabIndex={-1}>{initials(name)}{p.seeking ? <i>หาทีม</i> : null}</Link>
+    <Link href={`/p/${p.handle}`} className={`ls-av${p.seeking ? " open" : ""}`} aria-hidden tabIndex={-1}><Face name={name} photo={p.photo} />{p.seeking ? <i>หาทีม</i> : null}</Link>
     <Link href={`/p/${p.handle}`} className="ls-name">{name}</Link>
     <span className="ls-head">{headline(p)}</span>
     <span className="ls-sub">{why ?? p.region ?? ""}</span>
     <span className="ls-sub">ผู้ติดตาม {followers.toLocaleString("en-US")} คน</span>
-    <FollowButton handle={p.handle} />
+    {p.demo ? <span className="pn-sample">ตัวอย่าง</span> : <FollowButton handle={p.handle} />}
   </li>;
 }
 

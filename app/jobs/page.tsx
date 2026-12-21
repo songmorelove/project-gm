@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { NetworkShell } from "../network-shell";
 import { JobsView } from "../players-network-lists";
 import { DEMO_LISTINGS } from "@/application/players-network-search";
-import { listingCard, publicListings } from "@/application/players-network-jobs.server";
+import { listingCard, publicListings, simListingCards } from "@/application/players-network-jobs.server";
+import { simActive } from "@/application/players-network-sim";
 import { viewerOf } from "@/application/players-network-store.server";
 import { getListing, getTeams, interestCounts, myInterest } from "@/application/players-network-teams.server";
 
@@ -25,6 +26,9 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
     return <NetworkShell><JobsView listings={cards} kind={k} signedIn /></NetworkShell>;
   }
   const real = await publicListings(k).catch(() => []);
+  // Dev only: the made-up crowd's listings after the real ones (players-network-sim.ts).
+  const jar = await cookies();
+  if (simActive(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "))) return <NetworkShell><JobsView listings={[...real, ...simListingCards(k)]} kind={k} sim /></NetworkShell>;
   const listings = real.length ? real : DEMO_LISTINGS.filter(l => !k || l.kind === k);
   return <NetworkShell><JobsView listings={listings} kind={k} /></NetworkShell>;
 }

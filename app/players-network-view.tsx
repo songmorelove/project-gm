@@ -9,7 +9,8 @@ import { FollowButton, FollowStat } from "./network-follow";
 import { Composer, PostActions } from "./network-social";
 import { MINOR_PRIVACY } from "@/application/seeking";
 import { ContactButton } from "./network-contact";
-import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
+import { Face } from "./network-face";
+import { clipEmbed, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
 const FOOT = { right: "ขวา", left: "ซ้าย", both: "สองเท้า" } as const;
@@ -49,10 +50,10 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
     {p.demo ? <DemoNote /> : <OwnerBar handle={p.handle} />}
     <header className="pn-hero">
       <div className="pn-hrow">
-        <span className="pn-av" aria-hidden>{initials(name)}</span>
+        <span className="pn-av" aria-hidden><Face name={name} photo={p.photo} /></span>
         <div><h1>{name}</h1>
           <p>{[p.nickname ? `“${p.nickname}”` : "", main, p.age !== null ? `${p.age} ปี` : ""].filter(Boolean).join(" · ")}</p>
-          <p>{[levelLabel(p.sport, p.level), p.region].filter(Boolean).join(" · ")}</p>
+          <p>{[levelLabel(p.sport, p.level), p.province, p.region].filter(Boolean).join(" · ")}</p>
           {p.demo ? null : <p><FollowStat handle={p.handle} count={followers} /></p>}</div>
       </div>
       <div className="pn-badges">
@@ -110,12 +111,12 @@ function FeedColumn({ posts, hasProfile }: { posts: FeedPost[]; hasProfile: bool
     {hasProfile ? null : <Link className="pn-cta" href="/me">＋ สร้างโปรไฟล์นักเตะของฉัน ฟรี</Link>}
     <Composer hasProfile={hasProfile} />
     {posts.map(p => <article key={p.id} className="pn-post">
-      <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : initials(p.author.name)}</span>
-        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.demo ? <span className="pn-sample" title="โพสต์ตัวอย่าง ชื่อและข้อมูลสมมติ">ตัวอย่าง</span> : null}{p.author.handle && !p.demo && !p.social?.mine ? <FollowButton handle={p.author.handle} compact /> : null}</header>
+      <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : <Face name={p.author.name} photo={p.author.photo} />}</span>
+        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.team ? <Link href={`/o/${p.author.team}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.demo ? <span className="pn-sample" title="โพสต์ตัวอย่าง ชื่อและข้อมูลสมมติ">ตัวอย่าง</span> : null}{p.author.handle && !p.demo && !p.social?.mine ? <FollowButton handle={p.author.handle} compact /> : null}</header>
       <p className="pn-body">{p.demo ? <span className="pn-sample-line">โพสต์ตัวอย่าง · </span> : null}{p.body}</p>
       {p.image ? <img className="pn-img" src={p.image.src} alt={p.image.alt} width={1200} height={675} loading="lazy" /> : null}
       {p.goal ? <div className="pn-goal"><span>✓ ข้อมูลทางการ · {p.goal.league}</span><b>{p.goal.score}</b><small>{p.goal.detail}</small></div> : null}
-      {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div><span className="pn-btn">✋ ผมสนใจ</span></div> : null}
+      {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div>{p.trial.href ? <Link className="pn-btn" href={p.trial.href}>ดูประกาศ</Link> : <span className="pn-btn">✋ ผมสนใจ</span>}</div> : null}
       {p.clip ? <ClipCard clip={p.clip} locked={p.minorAuthor && MINOR_PRIVACY} /> : null}
       {p.kind === "seeking" ? <span className="pn-b g">● เปิดหาทีมแล้ว</span> : null}
       {p.social ? <PostActions id={p.id} likes={p.likes} liked={p.social.liked} comments={p.social.comments} commentsOff={p.social.commentsOff} mine={p.social.mine} shareUrl={`${SITE}/p/${p.author.handle ?? ""}`} />
@@ -140,7 +141,7 @@ function FeedLatest({ posts }: { posts: FeedPost[] }) {
   const seeking = posts.filter(p => p.kind === "seeking" && p.author.handle).slice(0, 5);
   return <aside className="pn-side pn-right"><div className="pn-scard">
     <h2>นักเตะเปิดหาทีมล่าสุด</h2>
-    {seeking.length ? <ul className="pn-who">{seeking.map(p => <li key={p.id}><span className="pn-av2">{initials(p.author.name)}</span><div><Link href={`/p/${p.author.handle}`}>{p.author.name}</Link><span>{p.author.sub}</span></div></li>)}</ul> : <p className="pn-muted">ยังไม่มี</p>}
+    {seeking.length ? <ul className="pn-who">{seeking.map(p => <li key={p.id}><span className="pn-av2"><Face name={p.author.name} photo={p.author.photo} /></span><div><Link href={`/p/${p.author.handle}`}>{p.author.name}</Link><span>{p.author.sub}</span></div></li>)}</ul> : <p className="pn-muted">ยังไม่มี</p>}
     <Link className="pn-more" href="/people?open=1">ดูทั้งหมด ›</Link>
   </div></aside>;
 }

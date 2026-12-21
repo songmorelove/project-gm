@@ -15,6 +15,7 @@ import {SiteFooter} from './legal-page';
 import {useUnread} from './network-notes';
 import {PublicFootballProvider} from './public-football-context';
 import {FootballDataProvider} from './football-data';
+import {SimBar} from './network-sim-bar';
 
 type Item={href:string;label:string;icon:typeof Home;match:(p:string)=>boolean;soon?:boolean;short?:string};
 const ITEMS:Item[]=[
@@ -39,7 +40,7 @@ function SearchBox(){
  return <form className="nf-search" action="/people" role="search"><Search size={16} aria-hidden/><input name="q" type="search" placeholder="ค้นหานักเตะ ทีม จังหวัด" aria-label="ค้นหานักเตะ"/></form>;
 }
 
-function Frame({children}:{children:React.ReactNode}){
+function Frame({children,sim}:{children:React.ReactNode;sim?:boolean}){
  const path=usePathname()||'/feed';
  return <div className="nf-shell">
   <header className="nf-top">
@@ -53,13 +54,14 @@ function Frame({children}:{children:React.ReactNode}){
     <a className="nf-me-phone" href="/me" aria-label="โปรไฟล์ฉัน" aria-current={path.startsWith('/me')?'page':undefined}><UserRound size={20} aria-hidden/></a>
    </div>
   </header>
+  {sim?<SimBar/>:null}
   <div className="nf-main" role="main" id="gm-main-content">{children}<SiteFooter/></div>
   <nav className="nf-bar" aria-label="เมนูหลัก">{[...ITEMS.slice(0,4),DATA].map(it=><NavLink key={it.href} it={it} path={path} bar/>)}</nav>
  </div>;
 }
 
 /** footballData: the page reads the official season (หาทีม matches official players): load it as the data pages do. */
-export function NetworkFrame({children,footballData=false}:{children:React.ReactNode;footballData?:boolean}){
- const page=<Frame>{children}</Frame>;
+export function NetworkFrame({children,footballData=false,sim=false}:{children:React.ReactNode;footballData?:boolean;sim?:boolean}){
+ const page=<Frame sim={sim}>{children}</Frame>;
  return <ThemeProvider attribute="data-theme" defaultTheme="light" forcedTheme="light" enableSystem={false} storageKey="project-gm-appearance"><LocaleProvider><UsageTracker/>{footballData?<PublicFootballProvider><FootballDataProvider>{page}</FootballDataProvider></PublicFootballProvider>:page}</LocaleProvider></ThemeProvider>;
 }

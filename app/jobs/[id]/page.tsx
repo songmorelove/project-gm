@@ -40,10 +40,11 @@ export default async function ListingRoute({ params }: { params: Promise<{ id: s
         {l.details ? <p className="tm-pre">{l.details}</p> : null}
         {warn ? <p className="tm-warn">⚠️ {warn}</p> : null}
         {c.costWarn ? <p className="tm-warn">ประกาศนี้มีค่าใช้จ่าย ถามให้ชัดว่าจ่ายค่าอะไร จ่ายที่สนามและขอใบเสร็จ อย่าโอนล่วงหน้า</p> : null}
-        <div className="tm-acts"><InterestButton id={l.id} initial={c.interested} closed={!p.open || p.held} block={null} /></div>
+        {l.id.startsWith("j-sim") ? <><p className="pn-demo">ประกาศตัวอย่าง (เฉพาะเว็บ dev): ทีมและรายละเอียดสมมติ กดสนใจไม่ได้</p><div className="tm-acts"><span className="ls-btn" aria-disabled="true" title="ตัวอย่าง">✋ สนใจ</span></div></>
+          : <div className="tm-acts"><InterestButton id={l.id} initial={c.interested} closed={!p.open || p.held} block={null} /></div>}
         <p className="tm-small">กด “สนใจ” แล้วทีมจะได้รับแจ้งเตือนพร้อมลิงก์โปรไฟล์ของคุณ {l.kind === "guest" ? "" : "นักเตะอายุต่ำกว่า 18 ปี ช่องทางติดต่อเป็นของผู้ปกครอง"}</p>
       </section>
-      <Applicants id={l.id} />
+      {l.id.startsWith("j-sim") ? null : <Applicants id={l.id} />}
     </div>
     <aside className="pn-side pn-right">
       <div className="pn-scard"><h2>{t.name}</h2><p>{t.about ? t.about.slice(0, 160) : c.teamSub}</p><Link className="pn-sbtn" href={`/o/${t.id}`}>ดูหน้าทีม</Link></div>

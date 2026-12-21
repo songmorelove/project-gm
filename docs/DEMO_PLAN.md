@@ -1220,3 +1220,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   (public/network/samples/*.svg, our own drawings: no real people, club logos or broadcast frames, each stamped
   "ภาพตัวอย่าง"), a yellow "ตัวอย่าง" badge in the post header, and "โพสต์ตัวอย่าง ·" at the start of the text.
   FeedPost gained an optional image. Checks: tsc, next build, players-network tests (13), browser check on phone and desktop.
+
+- 21 Dec 2026 (dev only: a made-up crowd of 1,000 users so the site feels lived in). Owner: "ผมดูแล้วก็ยังงงๆครับ
+  คุณทำให้สมจริงทีครับ เจนภาพมาใส่เลยครับผม ให้ผมรู้สึกเหมือนใช้งานจริงและเว็บมีผู้ใช้ 1000 คนครับ"; asked where, he
+  chose "มีแค่บน dev พอ". application/players-network-sim.ts makes, from a fixed seed, 1,000 player profiles (kids with
+  parents, students, uni, เดินสาย, semi-pro, T1-3, a few foreigners and women; province + ภาค), 70 teams of all 7 kinds,
+  ~120 open listings dated from today, and a 160-post feed. Pictures are AI-generated on CPU (SD-Turbo, scripts/sim-images/;
+  122 portraits, 48 scenes; plain shirts, no real people or logos) in public/network/sim/ (4 MB). It shows only where
+  simEnabled(): Vercel branch "dev", or a local run with NETWORK_SIM=1; never on live (test). A yellow bar on every
+  network page says it is a sample and has a switch (/api/network/sim?on=0|1, cookie gm_sim). Sample people, teams and
+  listings open (/p/sim-NNNN, /o/t-simNNNN, /jobs/j-simNNNNN) but can't be followed, contacted or "สนใจ". Also: หาคน pages
+  40 at a time, searches province, avatars show photos when there are, initials skip a Thai leading vowel. Checks: tsc,
+  next build, players-network tests (15), screenshots on phone and desktop.

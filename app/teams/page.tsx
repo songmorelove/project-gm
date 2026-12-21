@@ -3,7 +3,9 @@ import Link from "next/link";
 import { NetworkShell } from "../network-shell";
 import { initials } from "@/application/players-network";
 import { TEAM_TYPES } from "@/application/players-network-teams";
-import { publicTeams, teamSub } from "@/application/players-network-jobs.server";
+import { publicTeams, simTeams, teamSub } from "@/application/players-network-jobs.server";
+import { cookies } from "next/headers";
+import { simActive } from "@/application/players-network-sim";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "ทีมทั้งหมด · Project GM", robots: { index: false } };
@@ -13,7 +15,9 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
   const sp = await searchParams;
   const type = typeof sp.type === "string" && TEAM_TYPES.some(t => t.id === sp.type) ? sp.type : "";
   const q = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
-  const teams = await publicTeams(type, q).catch(() => []);
+  const jar = await cookies(), sim = simActive(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "));
+  // Dev only: the made-up crowd's teams after the real ones (players-network-sim.ts), marked "ตัวอย่าง".
+  const teams = [...await publicTeams(type, q).catch(() => []), ...(sim ? simTeams(type, q) : [])];
   const href = (t: string) => { const s = new URLSearchParams(); if (t) s.set("type", t); if (q) s.set("q", q); const x = s.toString(); return `/teams${x ? `?${x}` : ""}`; };
   return <NetworkShell><div className="pn-cols pn-cols2">
     <section className="ls-card" aria-labelledby="tm-all">
@@ -22,7 +26,7 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
       <nav className="ls-pills ls-tabs" aria-label="ประเภททีม"><Link className={`ls-pill${!type ? " on" : ""}`} href={href("")}>ทั้งหมด</Link>{TEAM_TYPES.map(t => <Link key={t.id} className={`ls-pill${type === t.id ? " on" : ""}`} href={href(t.id)}>{t.th}</Link>)}</nav>
       {teams.length ? <ul className="ls-people">{teams.map(t => <li key={t.id}>
         <Link href={`/o/${t.id}`} className="ls-logo" aria-hidden tabIndex={-1}>{initials(t.name)}</Link>
-        <div className="ls-who"><Link href={`/o/${t.id}`} className="ls-name">{t.name}{t.verified ? <span className="ls-ok" title="ยืนยันแล้ว">✓</span> : <span className="ls-unv">ยังไม่ยืนยัน</span>}</Link>
+        <div className="ls-who"><Link href={`/o/${t.id}`} className="ls-name">{t.name}{t.id.startsWith("t-sim") ? <span className="pn-sample">ตัวอย่าง</span> : null}{t.verified ? <span className="ls-ok" title="ยืนยันแล้ว">✓</span> : <span className="ls-unv">ยังไม่ยืนยัน</span>}</Link>
           <span className="ls-head">{teamSub(t)}</span>{t.about ? <span className="ls-sub">{t.about.slice(0, 90)}</span> : null}</div>
         <div className="ls-acts"><Link className="ls-btn" href={`/o/${t.id}`}>ดูหน้าทีม</Link></div></li>)}</ul>
         : <p className="ls-empty">{q || type ? "ไม่พบทีมที่ตรงกับการค้นหา" : "ยังไม่มีหน้าทีม เป็นทีมแรกได้เลย"}</p>}

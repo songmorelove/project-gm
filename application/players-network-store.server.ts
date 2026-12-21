@@ -19,6 +19,7 @@
 import { memberSpace } from "./membership";
 import { membershipLive, sessionMember } from "./member-status.server";
 import { DEMO_FEED, DEMO_PROFILES } from "./players-network-demo";
+import { isSimHandle, simEnabled, simWorld } from "./players-network-sim";
 import type { FeedPost, NetworkProfile } from "./players-network";
 import { storePipeline, usageReady } from "./usage-store.server";
 import { MINOR_PRIVACY, isListed, isSeekId, publicView } from "./seeking";
@@ -40,6 +41,8 @@ const FEED_PAGE = 20;
 const parse = <T>(json: unknown): T | null => { try { return typeof json === "string" ? JSON.parse(json) as T : null; } catch { return null; } };
 
 export async function profileByHandle(handle: string, env: Env = process.env): Promise<NetworkProfile | null> {
+  // The dev site's made-up crowd (players-network-sim.ts); never on live.
+  if (isSimHandle(handle)) return simEnabled(env) ? simWorld().people.find(p => p.handle === handle) ?? null : null;
   if (usageReady(env)) {
     const [json] = await storePipeline([["HGET", netKey("profiles", env), handle]], env).catch(() => [null]);
     const p = parse<NetworkProfile>(json);

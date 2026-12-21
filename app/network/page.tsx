@@ -5,6 +5,7 @@ import { NetworkView } from "../players-network-lists";
 import { followerCounts, followingOf, listNetworkProfiles, viewerOf } from "@/application/players-network-store.server";
 import { profileOf } from "@/application/seeking-store.server";
 import { suggestPeople } from "@/application/players-network-search";
+import { simActive, simWorld } from "@/application/players-network-sim";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "เครือข่ายของฉัน · Project GM", robots: { index: false } };
@@ -12,8 +13,10 @@ export const metadata: Metadata = { title: "เครือข่ายของ
 // เครือข่ายของฉัน (LinkedIn's My Network), players network sprint 3: whom I follow and people I may know.
 export default async function NetworkPage() {
   const jar = await cookies();
-  const viewer = await viewerOf(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "));
-  const all = await listNetworkProfiles();
+  const header = jar.getAll().map(c => `${c.name}=${c.value}`).join("; ");
+  const viewer = await viewerOf(header);
+  // Dev only: people from the made-up crowd can be suggested too (players-network-sim.ts).
+  const all = [...await listNetworkProfiles(), ...(simActive(header) ? simWorld().people : [])];
   const following = viewer ? await followingOf(viewer.id).catch(() => []) : [];
   const mine = viewer ? await profileOf(viewer.id).catch(() => null) : null;
   const me = mine ? all.find(p => p.handle === mine.id) ?? null : null;
