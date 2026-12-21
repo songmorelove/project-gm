@@ -317,7 +317,7 @@
 .tm-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tm-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .tm-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .tm-types label{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid #C9D2DC;border-radius:10px;cursor:pointer;background:#fff}
-.tm-types label.on{border-color:#1F5C99;background:#E6F0FA}.tm-types input{position:absolute;opacity:0;pointer-events:none}
+.tm-types label.on{border-color:#1F5C99;background:#E6F0FA}.tm-types input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;margin:0;padding:0}.tm-types label{position:relative}
 .tm-types b{font-size:15px;color:#0F2239}.tm-types small{font-size:12px;color:#53647A;line-height:1.4}
 .tm-more summary{cursor:pointer;color:#1F5C99;font-weight:700;font-size:14px}.tm-more .tm-two{margin-top:10px}
 .tm-dupes{padding:12px;border-radius:10px;background:#FFF4D6}.tm-dupes p{margin:4px 0}.tm-dupes ul{margin:6px 0 10px;padding-left:18px}

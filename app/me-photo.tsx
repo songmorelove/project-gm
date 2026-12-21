@@ -21,20 +21,20 @@ async function shrink(file:File):Promise<Blob>{
 }
 
 export function MePhoto({name,initial,ready,kid}:{name:string;initial:string|null;ready:boolean;kid:boolean}){
- const [photo,setPhoto]=useState(initial),[busy,setBusy]=useState(false),[msg,setMsg]=useState<string|null>(null);
+ const [photo,setPhoto]=useState(initial),[busy,setBusy]=useState(false),[msg,setMsg]=useState<string|null>(null),[ok,setOk]=useState(false);
  const input=useRef<HTMLInputElement>(null);
  async function send(file:File){
   setBusy(true);setMsg(null);
   try{
-   let body:Blob;try{body=await shrink(file)}catch{setMsg(ERR.read);return}
+   let body:Blob;try{body=await shrink(file)}catch{setOk(false);setMsg(ERR.read);return}
    const r=await fetch('/api/network/photo',{method:'POST',headers:{'content-type':'image/jpeg'},body});
    const j=await r.json().catch(()=>({ok:false,error:'store'}));
-   if(j.ok){setPhoto(j.photo);setMsg('เปลี่ยนรูปแล้ว')}else setMsg(ERR[j.error]??'อัปโหลดไม่สำเร็จ ลองใหม่อีกครั้ง');
+   if(j.ok){setPhoto(j.photo);setOk(true);setMsg('เปลี่ยนรูปแล้ว')}else{setOk(false);setMsg(ERR[j.error]??'อัปโหลดไม่สำเร็จ ลองใหม่อีกครั้ง')}
   }finally{setBusy(false);if(input.current)input.current.value=''}
  }
  async function remove(){
   setBusy(true);setMsg(null);
-  try{const j=await fetch('/api/network/photo',{method:'DELETE'}).then(r=>r.json()).catch(()=>({ok:false}));if(j.ok){setPhoto(null);setMsg('ลบรูปแล้ว')}else setMsg(ERR[j.error]??'ลบไม่สำเร็จ')}
+  try{const j=await fetch('/api/network/photo',{method:'DELETE'}).then(r=>r.json()).catch(()=>({ok:false}));if(j.ok){setPhoto(null);setOk(true);setMsg('ลบรูปแล้ว')}else{setOk(false);setMsg(ERR[j.error]??'ลบไม่สำเร็จ')}}
   finally{setBusy(false)}
  }
  return <div className="me-photo">
@@ -46,7 +46,7 @@ export function MePhoto({name,initial,ready,kid}:{name:string;initial:string|nul
     <input ref={input} type="file" accept="image/jpeg,image/png,image/webp,image/heic" hidden onChange={e=>{const f=e.target.files?.[0];if(f)send(f)}}/>
     <p className="me-muted">{kid?'ผู้ปกครองเป็นคนเลือกรูป ใช้รูปน้องเองเท่านั้น':'ใช้รูปตัวเองที่เห็นหน้าชัด'} ทุกคนที่เปิดโปรไฟล์จะเห็นรูปนี้ รูปที่ไม่เหมาะสมจะถูกลบ</p></>
     :<p className="me-muted">ใส่รูปโปรไฟล์ได้เร็วๆ นี้</p>}
-   {msg?<p className="me-note" role="status">{msg}</p>:null}
+   {msg?<p className={'me-note'+(ok?' ok':'')} role="status">{msg}</p>:null}
   </div>
  </div>;
 }

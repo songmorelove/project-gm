@@ -46,6 +46,8 @@ export async function deleteProfile(p: Pick<SeekProfile, "id" | "owner">) {
   await removePhoto(p.id).catch(() => {}); // the photo file in Vercel Blob too (players-network-photo.server.ts)
   // The network profile's own parts go with it (application/players-network-store.server.ts, gm:net:<space>:extras).
   await storePipeline([["HDEL", key("profiles"), p.id], ["HDEL", key("owners"), p.owner], ["HDEL", `gm:net:${memberSpace()}:extras`, p.id], ["HDEL", `gm:net:${memberSpace()}:asks`, p.id]]);
+  // Posts written as this profile go too, or the feed keeps a name that links to a missing page (found 21 Dec 2026).
+  for (const post of (await recentPosts(FEED_MAX).catch(() => [])).filter(x => x.author.handle === p.id)) await deletePost(post.id);
 }
 export async function deleteProfileOf(member: string) {
   const p = await profileOf(member);

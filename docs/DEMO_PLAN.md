@@ -1252,3 +1252,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 - 21 Dec 2026: owner "คุณทำให้ไม่ได้หรอครับบบ" → Claude created the Vercel Blob store **gm-photos** (Public, iad1, with a
   read-write token env var) in project-gm through the owner's Chrome; Vercel connected it to Production and Preview.
   This deploy picks up BLOB_STORE_ID / BLOB_READ_WRITE_TOKEN so photo upload on /me works on dev.
+
+- 21 Dec 2026 (dev check for real, owner: "งาน dev พร้อมแล้วจริงๆหรอครับผม" / "คุณลองให้ทีครับผม"). On the deployed dev site, in
+  the owner's Chrome: made a test profile, uploaded a photo (stored in Blob, shown on /me, /p and หาคน), opened the
+  contact in place, searched it, posted to the feed, made a บอลเดินสาย team and a หาผู้เล่นเสริม listing (own-team
+  "สนใจ" correctly blocked); then deleted all of it. Fixes from it: deleting a profile now deletes the posts written as
+  that profile (the test post stayed in the feed linking to a 404); the team-type radios on /o/new no longer make the
+  phone page 44 px too wide; the photo card's success note is green; the feed's left card says "ดูและแก้โปรไฟล์ของฉัน"
+  once you have one. Checks: tsc, next build, players-network + seeking tests (23), phone 390 px overflow check of 9 pages.
