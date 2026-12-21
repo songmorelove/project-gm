@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37495,
+  "date": "2026-12-20",
+  "home": "Chonburi FC",
+  "away": "AYUTTHAYA UNITED",
+  "score": "1-1",
+  "video": {
+    "title": "ไฮไลต์ ชลบุรี เอฟซี พบ อยุธยา ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 20-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=HlqP7zDmjpk",
+    "youtubeId": "HlqP7zDmjpk",
+    "viewedAt": "2026-12-21T19:52+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g41",
+      "minute": "41",
+      "team": "home",
+      "scorer": 9,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty after a VAR check, placed in the corner",
+      "patternTh": "จุดโทษหลังเช็ค VAR ยิงเสียบมุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 95,
+        "goal": 115,
+        "replay": 129
+      },
+      "how": "After a VAR check of a challenge from behind on #18 Stenio Junior, Chonburi get a penalty; #9 Dennis Murillo sends it into the corner with his left foot, #1 Warut goes the right way but cannot reach it.",
+      "howTh": "หลัง VAR เช็คจังหวะที่ #18 สเตนิโอ จูเนียร์ โดนเข้าด้านหลัง ชลบุรีได้จุดโทษ #9 เดนนิส มูริลโล่ ยิงซ้ายเสียบมุม #1 วรุฒพุ่งถูกทางแต่ปัดไม่ทัน"
+    },
+    {
+      "id": "g72",
+      "minute": "72",
+      "team": "away",
+      "scorer": 11,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary does not say who made the pass before the goal, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้บอกว่าใครจ่ายบอลก่อนประตู จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": null,
+      "shotZone": "box",
+      "pattern": "Ayutthaya surge forward, turn and shot",
+      "patternTh": "อยุธยาลุยเข้ามา พลิกตัวยิง",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 262,
+        "goal": 267,
+        "replay": 283
+      },
+      "how": "Ayutthaya push forward after a Chonburi corner is cleared and substitute #11 Pathomphon turns and shoots the equaliser. Over the replay the commentary mentions #4 Kerim Palic crossing the ball back, but it is not clear that this was the final pass, so the assist is left open.",
+      "howTh": "อยุธยาลุยขึ้นมาหลังเคลียร์เตะมุมของชลบุรี #11 ปฐมพล ตัวสำรองพลิกยิงตีเสมอ ตอนรีเพลย์ผู้บรรยายพูดถึง #4 เคริม ปาลิช ไขว้บอลกลับมา แต่ไม่ชัดว่าเป็นบอลสุดท้ายก่อนยิง จึงยังไม่ระบุผู้จ่าย"
+    }
+  ]
+}

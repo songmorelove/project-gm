@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37790,
+  "date": "2026-12-20",
+  "home": "Police Tero FC",
+  "away": "Phrae United",
+  "score": "2-2",
+  "video": {
+    "title": "ไฮไลต์ โปลิศ เทโร เอฟซี พบ แพร่ ยูไนเต็ด | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 20-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=6nOTxm_QxVA",
+    "youtubeId": "6nOTxm_QxVA",
+    "viewedAt": "2026-12-21T20:03+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g15",
+      "minute": "15",
+      "team": "away",
+      "playerSide": "home",
+      "scorer": 3,
+      "score": "0-1",
+      "assist": null,
+      "assistNote": "Own goal, so there is no assist.",
+      "assistNoteTh": "ทำเข้าประตูตัวเอง จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "own-goal",
+      "origin": null,
+      "flank": "right",
+      "finalAction": "own-goal",
+      "shotZone": null,
+      "pattern": "Cross from the right turned in by a defender",
+      "patternTh": "เปิดจากขวา กองหลังสกัดผิดเหลี่ยมเข้าประตูตัวเอง",
+      "bodyPart": null,
+      "clip": {
+        "from": 77,
+        "goal": 86,
+        "replay": 108
+      },
+      "how": "Phrae win the ball and go right; #14 Decha drives it across with #9 Kaina Nunes waiting inside, and #3 Jeferson, trying to clear, turns it over #18 Anipong into his own net.",
+      "howTh": "แพร่แย่งบอลได้แล้วออกขวา #14 เดชา มูฮัมหมัด ยัดบอลเข้ามาโดยมี #9 ไคน่า นูเนส รออยู่ข้างใน #3 เจฟเฟอร์สัน สกัดผิดเหลี่ยม บอลข้ามหัว #18 อานิพงษ์ เข้าประตูตัวเอง"
+    },
+    {
+      "id": "g45+2",
+      "minute": "45+2",
+      "team": "home",
+      "scorer": 7,
+      "score": "1-1",
+      "assist": 31,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, first-time finish without controlling",
+      "patternTh": "เปิดโด่ง ยิงจังหวะเดียวไม่ต้องจับ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 114,
+        "goal": 125,
+        "replay": 141
+      },
+      "how": "In first-half stoppage time #31 Thanphisit shakes off his marker and lofts a cross into a crowded box; #7 Valdo strikes it first time without controlling, with perfect weight, for 1-1.",
+      "howTh": "ทดเวลาครึ่งแรก #31 ธนพิสิทธิ์สลัดตัวประกบแล้วเปิดโด่งเข้ามา #7 วัลโด้ วางเท้ายิงจังหวะเดียวไม่ต้องจับ น้ำหนักพอดี ตีเสมอ 1-1"
+    },
+    {
+      "id": "g51",
+      "minute": "51",
+      "team": "home",
+      "scorer": 31,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "rebound",
+      "shotZone": "six-yard",
+      "pattern": "Left-foot cross, first attempt saved, follow-up from close range",
+      "patternTh": "เปิดซ้าย จังหวะแรกติดเซฟ ซ้ำจ่อๆ",
+      "bodyPart": null,
+      "clip": {
+        "from": 160,
+        "goal": 169,
+        "replay": 191
+      },
+      "how": "#7 Valdo works it back out and a left-footed cross goes deep; #31 Thanphisit, onside, has his first attempt saved by #93 Kiadtiphon and follows up from close range to put Police Tero 2-1 ahead.",
+      "howTh": "#7 วัลโด้วนบอลออกมา แล้วบอลถูกเปิดด้วยซ้ายเข้ามาลึก #31 ธนพิสิทธิ์ที่ไม่ล้ำหน้ายิงจังหวะแรกติดเซฟ #93 เกียรติพล แล้วซ้ำจ่อๆ ทำให้โปลิศ เทโร นำ 2-1"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "away",
+      "scorer": 9,
+      "score": "2-2",
+      "assist": 10,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Ball recovered on the byline, cross, header bounces in",
+      "patternTh": "ตามเก็บบอลที่เส้นข้าง เปิดย้อย โหม่งกระดอนพื้นเข้า",
+      "bodyPart": "head",
+      "clip": {
+        "from": 219,
+        "goal": 233,
+        "replay": 255
+      },
+      "how": "Phrae keep the pressure on after two blocked shots; #10 Taku Ito retrieves the ball near the line on the left, Police Tero lose their marking and he floats it in for #9 Kaina Nunes, unmarked, whose header bounces in for 2-2.",
+      "howTh": "แพร่บุกต่อหลังยิงติดบล็อกสองครั้ง #10 ทาคุ อิโตะ ตามเก็บบอลที่เส้นทางซ้าย โปลิศ เทโร หลงตัวประกบ เปิดย้อยๆเข้ามา #9 ไคน่า นูเนส ขึ้นโหม่งคนเดียว บอลกระดอนพื้นเข้าไปตีเสมอ 2-2"
+    }
+  ]
+}
