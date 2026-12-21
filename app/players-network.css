@@ -378,3 +378,18 @@
 .me-photo-av{flex:none;width:88px;height:88px;border-radius:50%;background:#0F2239;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;overflow:hidden}
 .me-photo-av img{width:100%;height:100%;object-fit:cover}
 .me-photo .me-muted{margin:6px 0 0;font-size:13px}
+
+/* Before promotion (21 Dec 2026). The way to make a team where the side columns are hidden (phone, tablet). */
+.tm-cta{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;min-height:46px;margin:12px 0;padding:10px 16px;border-radius:12px;border:1.5px solid #1F5C99;background:#fff;color:#0F2239;font-size:14px;text-decoration:none}
+.tm-cta b{color:#1F5C99}
+@media (max-width:1100px){.tm-cta.wide{display:flex}}
+@media (max-width:900px){.tm-cta{display:flex}}
+@media (max-width:760px){:root:root .tm-cta{margin:12px}:root:root .pn-feed .tm-cta{margin-top:0}}
+/* Report a profile (app/network-report.tsx). */
+.pn-report{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 12px 14px;padding:0 14px;border:1px solid #C9D2DC;border-radius:99px;background:#fff;color:#53647A;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pn-reportform{display:flex;flex-direction:column;gap:12px}.pn-report-done{margin:0 12px 14px;color:#0E6B3E;font-size:14px}
+/* /open-browser: leave Facebook's or LINE's browser to sign in. */
+.ob-page{max-width:520px}.ob-page h1{line-height:1.35}.ob-go{display:flex;min-height:52px;margin:16px 0;font-size:17px}
+.ob-steps{padding:14px;border-radius:10px;background:#F3F5F8}.ob-steps ol{list-style:decimal;margin:8px 0;padding-left:22px;line-height:1.9}
+.ob-copy{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ob-copy input{flex:1;min-width:0;height:42px;padding:0 10px;border:1px solid #C9D2DC;border-radius:8px;background:#fff;color:#53647A;font-size:16px}
+.ob-copy p{flex-basis:100%}.ob-back{display:block;margin-top:16px;color:#1F5C99;font-size:14px;text-align:center}

@@ -5,6 +5,7 @@ import { NetworkShell } from "../../network-shell";
 import { Applicants, InterestButton } from "../../network-teams";
 import { initials } from "@/application/players-network";
 import { LISTING_KINDS, isListingId, teamWarning } from "@/application/players-network-teams";
+import { listingPicture, pictureMeta } from "@/application/players-network-picture";
 import { listingPage } from "@/application/players-network-jobs.server";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +14,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const id = (await params).id;
   const p = isListingId(id) ? await listingPage(id).catch(() => null) : null;
-  return p ? { title: `${p.listing.title} · ${p.team.name} · Project GM`, robots: { index: false } } : { title: "Project GM" };
+  if (!p) return { title: "Project GM" };
+  const title = `${p.listing.title} · ${p.team.name} · Project GM`, pic = listingPicture(p.card, p.open);
+  return { title, ...pictureMeta(`/jobs/${id}`, `/jobs/${id}/og`, pic, title, [...pic.lines, p.card.cost].join(" · ")), robots: { index: false } };
 }
 
 export default async function ListingRoute({ params }: { params: Promise<{ id: string }> }) {

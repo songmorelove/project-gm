@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { networkMeta } from "@/application/players-network-picture";
 import { cookies } from "next/headers";
 import { NetworkShell } from "../network-shell";
 import { FeedView } from "../players-network-view";
@@ -7,7 +8,7 @@ import { profileOf } from "@/application/seeking-store.server";
 import { simActive, simWorld } from "@/application/players-network-sim";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "ฟีด · Project GM", robots: { index: false } };
+export const metadata: Metadata = { ...networkMeta("/feed"), title: "ฟีด · Project GM", robots: { index: false } };
 
 // Players network feed (owner 20 Dec 2026): app/players-network-view.tsx. ?f=following: only people I follow (sprint 3).
 // Sprint 4: posts people write, likes and comments, so the page reads who is looking (session cookie).

@@ -40,6 +40,7 @@ export function PeopleView({ q, results, demo, total = results.length, page = 1,
     <div className="pn-cols pn-cols2">
       <section className="ls-card" aria-labelledby="ls-people-h">
         <h1 id="ls-people-h">หาคน <small>{demo ? "ตัวอย่าง" : `${total.toLocaleString("en-US")} คน`}</small></h1>
+        <Link className="tm-cta" href="/o/new">ทีมหานักเตะ? <b>สร้างหน้าทีม / ลงประกาศฟรี ›</b></Link>
         {sim && !demo ? <p className="pn-demo">โหมดตัวอย่าง: รายชื่อส่วนใหญ่เป็นคนสมมติ ชื่อ ทีม และรูป (สร้างด้วย AI) ไม่ใช่คนจริง</p> : null}
         {demo ? <p className="pn-demo">ยังไม่มีโปรไฟล์ที่ตรงกับการค้นหา รายชื่อด้านล่างเป็นตัวอย่าง ชื่อและทีมสมมติทั้งหมด</p> : null}
         {results.length ? <ul className="ls-people">{results.map(p => { const minor = isMinor(p), name = publicName(p.name, minor && !p.minorShort);
@@ -75,6 +76,7 @@ export function JobsView({ listings, kind = "", signedIn = false, sim = false }:
     <section className="ls-card" aria-labelledby="ls-jobs-h">
       <h1 id="ls-jobs-h">หางาน <small>ประกาศคัดตัวและทีมที่หานักเตะ</small></h1>
       <nav className="ls-pills ls-tabs" aria-label="ประเภทประกาศ">{JOB_TABS.map(([k, th]) => <Link key={k} className={`ls-pill${kind === k ? " on" : ""}`} aria-current={kind === k ? "page" : undefined} href={k ? `/jobs?k=${k}` : "/jobs"}>{th}</Link>)}</nav>
+      <Link className="tm-cta wide" href="/o/new">เป็นโค้ชหรือผู้จัดการทีม? <b>สร้างหน้าทีม / ลงประกาศฟรี ›</b></Link>
       {sim ? <p className="pn-demo">โหมดตัวอย่าง: {listings.length.toLocaleString("en-US")} ประกาศ ส่วนใหญ่เป็นทีมสมมติ กดเข้าไปดูได้ แต่กดสนใจไม่ได้</p> : null}
       {demo ? <p className="pn-demo">ยังไม่มีทีมลงประกาศ{kind && kind !== "mine" ? "ประเภทนี้" : ""} ประกาศด้านล่างเป็นตัวอย่าง ชื่อทีมสมมติ ใช้ดูหน้าตาเท่านั้น</p> : null}
       {kind === "mine" && !signedIn ? <p className="ls-empty">เข้าสู่ระบบเพื่อดูประกาศที่คุณกดสนใจ <a href="/api/member/google?next=%2Fjobs%3Fk%3Dmine">เข้าสู่ระบบด้วย Google</a></p>

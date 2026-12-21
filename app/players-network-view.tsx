@@ -10,6 +10,7 @@ import { Composer, PostActions } from "./network-social";
 import { MINOR_PRIVACY } from "@/application/seeking";
 import { ContactButton } from "./network-contact";
 import { Face } from "./network-face";
+import { ReportProfile } from "./network-report";
 import { clipEmbed, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
@@ -101,6 +102,7 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
       {p.endorsements.map((e, i) => <div key={i} className="pn-endo"><span className="pn-av2">✓</span><div><b>{e.by}</b><span>{e.role}{e.verified ? " · ยืนยันแล้ว" : ""}</span><q>{e.quote}</q></div></div>)}</section> : null}
 
     <p className="pn-foot">{p.filledBy === "parent" ? "ลงโดยผู้ปกครอง · " : ""}อัปเดตล่าสุด {thDate(p.updated)}<br />⚠️ ทีมและอะคาเดมีจริงไม่เรียกเก็บเงินค่าคัดตัวผ่านการโอน ถ้าเจอให้กดรายงาน</p>
+    <ReportProfile handle={p.handle} demo={p.demo} />
   </article>;
 }
 
@@ -109,6 +111,7 @@ function FeedColumn({ posts, hasProfile, emptyNote = false }: { posts: FeedPost[
     {posts.some(p => p.demo) ? <DemoNote /> : null}
     <div className="pn-sports">{Object.values(SPORTS).map(s => <span key={s.id} className={s.enabled ? "on" : ""}>{s.nameTh}{s.enabled ? "" : " (เร็วๆ นี้)"}</span>)}</div>
     {hasProfile ? null : <Link className="pn-cta" href="/me">＋ สร้างโปรไฟล์นักเตะของฉัน ฟรี</Link>}
+    {hasProfile ? null : <Link className="tm-cta" href="/o/new">โค้ชหรือผู้จัดการทีม? <b>สร้างหน้าทีมฟรี ›</b></Link>}
     <Composer hasProfile={hasProfile} />
     {posts.length || !emptyNote ? null : <div className="pn-post pn-empty"><b>ยังไม่มีโพสต์</b><p>เป็นคนแรกที่แชร์ผลงาน คลิป หรือเปิดหาทีม แล้วทีมและโค้ชจะเห็นที่นี่</p></div>}
     {posts.map(p => <article key={p.id} className="pn-post">
@@ -134,7 +137,7 @@ function FeedIntro({ hasProfile }: { hasProfile: boolean | null }) {
     <p>สำหรับนักเตะทุกระดับ ตั้งแต่เด็ก บอลโรงเรียน มหาลัย บอลเดินสาย ถึงไทยลีก ให้ทีมและแมวมองเจอคุณ</p>
     {hasProfile ? <Link className="pn-sbtn" href="/me">ดูและแก้โปรไฟล์ของฉัน</Link> : <Link className="pn-sbtn" href="/find-team">สร้างโปรไฟล์ของฉัน</Link>}
   </div>
-  <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/network">เครือข่ายของฉัน</Link><Link href="/people">หาคน: ค้นหานักเตะ</Link><Link href="/jobs">หางาน: ประกาศคัดตัว</Link><a href="/home">ข้อมูลไทยลีก 1–3</a><a href="/about">เกี่ยวกับ Project GM</a></nav></aside>;
+  <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/network">เครือข่ายของฉัน</Link><Link href="/people">หาคน: ค้นหานักเตะ</Link><Link href="/jobs">หางาน: ประกาศคัดตัว</Link><Link href="/o/new">สร้างหน้าทีม / ลงประกาศ</Link><a href="/home">ข้อมูลไทยลีก 1–3</a><a href="/about">เกี่ยวกับ Project GM</a></nav></aside>;
 }
 
 /** Right column on a computer (LinkedIn's "add to your feed"): the newest players looking for a team. */

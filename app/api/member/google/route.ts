@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { safeNext } from "@/application/demo-gate";
 import { OAUTH_COOKIE, OAUTH_MAX_AGE, googleAuthUrl, googleConfig, packOauth, pkceChallenge, randomToken, sessionSecret } from "@/application/membership";
+import { inAppBrowser, openBrowserPath } from "@/application/in-app-browser";
 import { membershipLive } from "@/application/member-status.server";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +25,12 @@ export async function GET(request: NextRequest) {
   const google = googleConfig();
   if (!membershipLive()) return back(request, "off");
   if (!google || !sessionSecret()) return back(request, "setup");
+  // Google refuses to open inside Facebook's or LINE's own browser: those visitors move to Chrome or Safari first.
+  if (inAppBrowser(request.headers.get("user-agent"))) {
+    const r = NextResponse.redirect(new URL(openBrowserPath(safeNext(request.nextUrl.searchParams.get("next"))), request.url), 303);
+    for (const [k, v] of Object.entries(NO_STORE)) r.headers.set(k, v);
+    return r;
+  }
   const state = randomToken(24), verifier = randomToken(48);
   const next = safeNext(request.nextUrl.searchParams.get("next"));
   const response = NextResponse.redirect(googleAuthUrl({ clientId: google.clientId, redirectUri: callbackUrl(request), state, challenge: await pkceChallenge(verifier) }), 303);
