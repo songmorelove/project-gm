@@ -104,12 +104,13 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
   </article>;
 }
 
-function FeedColumn({ posts, hasProfile }: { posts: FeedPost[]; hasProfile: boolean | null }) {
+function FeedColumn({ posts, hasProfile, emptyNote = false }: { posts: FeedPost[]; hasProfile: boolean | null; emptyNote?: boolean }) {
   return <div className="pn-feed">
     {posts.some(p => p.demo) ? <DemoNote /> : null}
     <div className="pn-sports">{Object.values(SPORTS).map(s => <span key={s.id} className={s.enabled ? "on" : ""}>{s.nameTh}{s.enabled ? "" : " (เร็วๆ นี้)"}</span>)}</div>
     {hasProfile ? null : <Link className="pn-cta" href="/me">＋ สร้างโปรไฟล์นักเตะของฉัน ฟรี</Link>}
     <Composer hasProfile={hasProfile} />
+    {posts.length || !emptyNote ? null : <div className="pn-post pn-empty"><b>ยังไม่มีโพสต์</b><p>เป็นคนแรกที่แชร์ผลงาน คลิป หรือเปิดหาทีม แล้วทีมและโค้ชจะเห็นที่นี่</p></div>}
     {posts.map(p => <article key={p.id} className="pn-post">
       <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : <Face name={p.author.name} photo={p.author.photo} />}</span>
         <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.team ? <Link href={`/o/${p.author.team}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.demo ? <span className="pn-sample" title="โพสต์ตัวอย่าง ชื่อและข้อมูลสมมติ">ตัวอย่าง</span> : null}{p.author.handle && !p.demo && !p.social?.mine ? <FollowButton handle={p.author.handle} compact /> : null}</header>
@@ -151,7 +152,7 @@ export function FeedView({ posts, side, tab, signedIn = true, hasProfile = null 
   const empty = tab === "following" && !posts.length
     ? <div className="pn-post pn-empty">{signedIn ? <><b>ยังไม่มีโพสต์จากคนที่คุณติดตาม</b><p>ติดตามนักเตะเพิ่ม แล้วการเปิดหาทีมและผลงานของพวกเขาจะขึ้นที่นี่</p><Link className="pn-sbtn" href="/network">หาคนที่จะติดตาม</Link></>
       : <><b>เข้าสู่ระบบเพื่อดูฟีดจากคนที่ติดตาม</b><p>ติดตามนักเตะได้หลังเข้าสู่ระบบด้วย Google</p><a className="pn-sbtn" href="/api/member/google?next=%2Ffeed%3Ff%3Dfollowing">เข้าสู่ระบบ</a></>}</div> : null;
-  return <div className="pn-cols pn-cols3"><FeedIntro /><div>{tabs}{empty}<FeedColumn posts={posts} hasProfile={hasProfile} /></div><FeedLatest posts={side ?? posts} /></div>;
+  return <div className="pn-cols pn-cols3"><FeedIntro /><div>{tabs}{empty}<FeedColumn posts={posts} hasProfile={hasProfile} emptyNote={tab === "all"} /></div><FeedLatest posts={side ?? posts} /></div>;
 }
 
 /** Profile page with a right column on a computer (LinkedIn's "people also viewed" comes with search, sprint 3). */

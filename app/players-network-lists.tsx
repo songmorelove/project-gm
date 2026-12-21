@@ -52,7 +52,8 @@ export function PeopleView({ q, results, demo, total = results.length, page = 1,
               {p.skills.length ? <span className="ls-skills">{p.skills.slice(0, 3).join(" · ")}</span> : null}</div>
             <div className="ls-acts">{p.demo ? null : <FollowButton handle={p.handle} compact />}<Link className="ls-btn" href={`/p/${p.handle}`}>ดูโปรไฟล์</Link></div>
           </li>; })}</ul>
-          : <p className="ls-empty">ไม่พบนักเตะที่ตรงกับตัวกรอง ลองล้างตัวกรองบางอัน</p>}
+          : any ? <p className="ls-empty">ไม่พบนักเตะที่ตรงกับตัวกรอง ลองล้างตัวกรองบางอัน</p>
+          : <p className="ls-empty">ยังไม่มีโปรไฟล์นักเตะ เป็นคนแรกได้เลย <Link href="/find-team">สร้างโปรไฟล์ฟรี</Link></p>}
         {pages > 1 && !demo ? <nav className="ls-pager" aria-label="หน้า">{page > 1 ? <Link href={pageHref(q, page - 1)}>‹ ก่อนหน้า</Link> : <span />}<span>หน้า {page} จาก {pages}</span>{page < pages ? <Link href={pageHref(q, page + 1)}>ถัดไป ›</Link> : <span />}</nav> : null}
       </section>
       <aside className="pn-side pn-right">
@@ -77,7 +78,7 @@ export function JobsView({ listings, kind = "", signedIn = false, sim = false }:
       {sim ? <p className="pn-demo">โหมดตัวอย่าง: {listings.length.toLocaleString("en-US")} ประกาศ ส่วนใหญ่เป็นทีมสมมติ กดเข้าไปดูได้ แต่กดสนใจไม่ได้</p> : null}
       {demo ? <p className="pn-demo">ยังไม่มีทีมลงประกาศ{kind && kind !== "mine" ? "ประเภทนี้" : ""} ประกาศด้านล่างเป็นตัวอย่าง ชื่อทีมสมมติ ใช้ดูหน้าตาเท่านั้น</p> : null}
       {kind === "mine" && !signedIn ? <p className="ls-empty">เข้าสู่ระบบเพื่อดูประกาศที่คุณกดสนใจ <a href="/api/member/google?next=%2Fjobs%3Fk%3Dmine">เข้าสู่ระบบด้วย Google</a></p>
-        : !listings.length ? <p className="ls-empty">{kind === "mine" ? "ยังไม่ได้กดสนใจประกาศไหน" : "ยังไม่มีประกาศประเภทนี้"}</p> : null}
+        : !listings.length ? <p className="ls-empty">{kind === "mine" ? "ยังไม่ได้กดสนใจประกาศไหน" : kind ? "ยังไม่มีประกาศประเภทนี้" : "ยังไม่มีทีมลงประกาศ ทีมของคุณลงเป็นทีมแรกได้ฟรี"}</p> : null}
       <ul className="ls-jobs">{listings.map(l => <li key={l.id}>
         <span className="ls-logo" aria-hidden>{initials(l.team)}</span>
         <div className="ls-job">{l.href ? <Link className="ls-title" href={l.href}>{l.title}</Link> : <b className="ls-title">{l.title}</b>}

@@ -4,7 +4,7 @@ import { NetworkShell } from "../network-shell";
 import { JobsView } from "../players-network-lists";
 import { DEMO_LISTINGS } from "@/application/players-network-search";
 import { listingCard, publicListings, simListingCards } from "@/application/players-network-jobs.server";
-import { simActive } from "@/application/players-network-sim";
+import { simActive, simEnabled } from "@/application/players-network-sim";
 import { viewerOf } from "@/application/players-network-store.server";
 import { getListing, getTeams, interestCounts, myInterest } from "@/application/players-network-teams.server";
 
@@ -29,6 +29,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
   // Dev only: the made-up crowd's listings after the real ones (players-network-sim.ts).
   const jar = await cookies();
   if (simActive(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "))) return <NetworkShell><JobsView listings={[...real, ...simListingCards(k)]} kind={k} sim /></NetworkShell>;
-  const listings = real.length ? real : DEMO_LISTINGS.filter(l => !k || l.kind === k);
+  // Samples only on the dev site; live shows real listings only (owner 21 Dec 2026: "ที่ prd ทำว่างๆไว้ … ยึดตามจริง").
+  const listings = real.length || !simEnabled() ? real : DEMO_LISTINGS.filter(l => !k || l.kind === k);
   return <NetworkShell><JobsView listings={listings} kind={k} /></NetworkShell>;
 }

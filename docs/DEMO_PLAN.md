@@ -1232,3 +1232,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   listings open (/p/sim-NNNN, /o/t-simNNNN, /jobs/j-simNNNNN) but can't be followed, contacted or "สนใจ". Also: หาคน pages
   40 at a time, searches province, avatars show photos when there are, initials skip a Thai leading vowel. Checks: tsc,
   next build, players-network tests (15), screenshots on phone and desktop.
+
+- 21 Dec 2026 (live shows real people only; samples stay on dev). Owner: "ดีขึ้นครับผม ที่ prd ทำว่างๆไว้นะครับ ยึดตามจริง".
+  The old sample profiles, posts and listings (players-network-demo.ts, DEMO_LISTINGS) now show only where simEnabled()
+  (dev deploy / NETWORK_SIM=1), like the 1,000-user crowd. On live an empty feed, หาคน and หางาน say so and invite the
+  first post, profile or team listing; /p/demo-* and /p/sim-* are 404 there. Checks: tsc, next build, players-network +
+  seeking tests (23), a local run without the dev switch (no "ตัวอย่าง" anywhere on /feed, /people, /jobs).
