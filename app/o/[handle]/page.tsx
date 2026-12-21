@@ -5,6 +5,7 @@ import { NetworkShell } from "../../network-shell";
 import { TeamViewer } from "../../network-teams";
 import { initials } from "@/application/players-network";
 import { isTeamId, teamWarning } from "@/application/players-network-teams";
+import { pictureMeta, teamPicture } from "@/application/players-network-picture";
 import { teamPage, teamSub } from "@/application/players-network-jobs.server";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +18,9 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const h = (await params).handle;
   const p = isTeamId(h) ? await teamPage(h).catch(() => null) : null;
-  return p ? { title: `${p.team.name} · หน้าทีม · Project GM`, robots: p.team.verified ? undefined : { index: false } } : { title: "Project GM" };
+  if (!p) return { title: "Project GM" };
+  const title = `${p.team.name} · หน้าทีม · Project GM`, pic = teamPicture(p.team, p.listings.length);
+  return { title, ...pictureMeta(`/o/${h}`, `/o/${h}/og`, pic, title, p.team.about.slice(0, 160) || teamSub(p.team)), robots: p.team.verified ? undefined : { index: false } };
 }
 
 export default async function TeamPageRoute({ params, searchParams }: { params: Promise<{ handle: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {

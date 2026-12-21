@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { networkMeta } from "@/application/players-network-picture";
 import Link from "next/link";
 import { NetworkShell } from "../network-shell";
 import { initials } from "@/application/players-network";
@@ -8,7 +9,7 @@ import { cookies } from "next/headers";
 import { simActive } from "@/application/players-network-sim";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "ทีมทั้งหมด · Project GM", robots: { index: false } };
+export const metadata: Metadata = { ...networkMeta("/teams", "ทีมทั้งหมด · Project GM"), title: "ทีมทั้งหมด · Project GM", robots: { index: false } };
 
 // Every team page (sprint 5), verified first; ?type= one kind, ?q= words in the name or place.
 export default async function TeamsPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -24,6 +25,7 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
       <h1 id="tm-all">ทีม <small>{teams.length} ทีม</small></h1>
       <form action="/teams" className="ls-q" role="search">{type ? <input type="hidden" name="type" value={type} /> : null}<input name="q" type="search" defaultValue={q} placeholder="ชื่อทีม จังหวัด" aria-label="ค้นหาทีม" /><button type="submit">ค้นหา</button></form>
       <nav className="ls-pills ls-tabs" aria-label="ประเภททีม"><Link className={`ls-pill${!type ? " on" : ""}`} href={href("")}>ทั้งหมด</Link>{TEAM_TYPES.map(t => <Link key={t.id} className={`ls-pill${type === t.id ? " on" : ""}`} href={href(t.id)}>{t.th}</Link>)}</nav>
+      <Link className="tm-cta" href="/o/new">ยังไม่มีทีมของคุณ? <b>สร้างหน้าทีมฟรี ›</b></Link>
       {teams.length ? <ul className="ls-people">{teams.map(t => <li key={t.id}>
         <Link href={`/o/${t.id}`} className="ls-logo" aria-hidden tabIndex={-1}>{initials(t.name)}</Link>
         <div className="ls-who"><Link href={`/o/${t.id}`} className="ls-name">{t.name}{t.id.startsWith("t-sim") ? <span className="pn-sample">ตัวอย่าง</span> : null}{t.verified ? <span className="ls-ok" title="ยืนยันแล้ว">✓</span> : <span className="ls-unv">ยังไม่ยืนยัน</span>}</Link>

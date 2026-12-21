@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { networkMeta } from "@/application/players-network-picture";
 import { cookies } from "next/headers";
 import { NetworkShell } from "../network-shell";
 import { JobsView } from "../players-network-lists";
@@ -9,7 +10,7 @@ import { viewerOf } from "@/application/players-network-store.server";
 import { getListing, getTeams, interestCounts, myInterest } from "@/application/players-network-teams.server";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "หางาน · ประกาศคัดตัว · Project GM", robots: { index: false } };
+export const metadata: Metadata = { ...networkMeta("/jobs", "หางาน · ประกาศคัดตัว · Project GM"), title: "หางาน · ประกาศคัดตัว · Project GM", robots: { index: false } };
 
 // หางาน (LinkedIn Jobs), owner 20 Dec 2026: trials and teams looking for players. Teams post their own since sprint 5
 // (/o/<team>); while no team has posted, the samples show the page, marked "ตัวอย่าง". ?k= one kind, or "mine".

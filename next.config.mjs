@@ -7,6 +7,11 @@ const nextConfig = {
     "/admin/**": ["./data/public/**", "./data/thaileague/runs.jsonl", "./data/thaileague/*/manifest.json", "./.github/workflows/update-data.yml"],
     // The dream-team picture (22 Nov 2026) reads this season's squads, draws with Anuphan and renders with resvg.
     "/dream-team/og": ["./data/public/index.json", "./data/public/thaileague-*.json", "./assets/fonts/*.ttf", "./node_modules/@resvg/resvg-wasm/index_bg.wasm"],
+    // The players network's link previews (21 Dec 2026): /p, /o, /jobs and /feed.
+    "/p/*/og": ["./assets/fonts/*.ttf", "./node_modules/@resvg/resvg-wasm/index_bg.wasm"],
+    "/o/*/og": ["./assets/fonts/*.ttf", "./node_modules/@resvg/resvg-wasm/index_bg.wasm"],
+    "/jobs/*/og": ["./assets/fonts/*.ttf", "./node_modules/@resvg/resvg-wasm/index_bg.wasm"],
+    "/feed/og": ["./assets/fonts/*.ttf", "./node_modules/@resvg/resvg-wasm/index_bg.wasm"],
   },
   serverExternalPackages: ["@resvg/resvg-wasm"],
   // Pages render their football from the browser's cached season; the server part (shell, session check) is reused

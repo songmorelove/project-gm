@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { networkMeta } from "@/application/players-network-picture";
 import { NetworkShell } from "../network-shell";
 import { PeopleView } from "../players-network-lists";
 import { listNetworkProfiles } from "@/application/players-network-store.server";
@@ -10,7 +11,7 @@ import { simActive, simEnabled, simWorld } from "@/application/players-network-s
 const PAGE = 40;
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "หาคน · ค้นหานักเตะ · Project GM" };
+export const metadata: Metadata = { ...networkMeta("/people", "หาคน · ค้นหานักเตะ · Project GM"), title: "หาคน · ค้นหานักเตะ · Project GM" };
 
 // หาคน (LinkedIn's people search), owner 20 Dec 2026: app/players-network-lists.tsx.
 export default async function PeoplePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

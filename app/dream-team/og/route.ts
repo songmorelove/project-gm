@@ -1,7 +1,7 @@
 import { NextRequest } from "next/server";
 import { readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { Resvg, initWasm } from "@resvg/resvg-wasm";
+import { svgToPng } from "@/application/picture-render.server";
 import { decodeTeam } from "@/application/dream-team";
 import { isPictureSize, peopleOf, pictureModel, pictureSvg, type PicturePerson, type RawDataset } from "@/application/dream-team-picture";
 
@@ -14,10 +14,6 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const root = process.cwd();
-let wasm: Promise<void> | null = null;
-let fonts: Promise<Uint8Array[]> | null = null;
-const ready = () => (wasm ??= readFile(join(root, "node_modules", "@resvg", "resvg-wasm", "index_bg.wasm")).then(b => initWasm(b)).catch(e => { wasm = null; throw e; }));
-const fontFiles = () => (fonts ??= Promise.all(["thai-700", "latin-700", "thai-500", "latin-500"].map(n => readFile(join(root, "assets", "fonts", `anuphan-${n}.ttf`)).then(b => new Uint8Array(b)))));
 
 type Index = { season: number; datasets: { id: number; season: number; seasonLabel: string; kind: string; file: string }[] };
 let cache: { key: string; season: string; people: Map<string, PicturePerson> } | null = null;
@@ -58,13 +54,13 @@ export async function GET(request: NextRequest) {
   const size = isPictureSize(q.get("size")) ? q.get("size") as "og" | "post" | "story" : "og";
   const lang = q.get("lang") === "en" ? "en" : "th";
   try {
-    const [{ people, season }, squad] = await Promise.all([seasonPeople(), nationalSquad(), ready()]);
+    const [{ people, season }, squad] = await Promise.all([seasonPeople(), nationalSquad()]);
     const host = request.headers.get("x-forwarded-host") ?? request.nextUrl.host;
     const team = decodeTeam(request.nextUrl.search);
     const all = team.mode === "th" ? new Map([...people, ...squad.abroad.map(p => [p.id, p] as const)]) : people;
     const svg = pictureSvg(pictureModel(team, all, { size, lang, host, season, today: bangkokToday(), squad: squad.ids }));
-    const png = new Resvg(svg, { font: { fontBuffers: await fontFiles(), loadSystemFonts: false, defaultFontFamily: "Anuphan" } }).render().asPng();
-    return new Response(new Uint8Array(png), { headers: { "content-type": "image/png", "cache-control": "public, max-age=600, s-maxage=86400, stale-while-revalidate=604800" } });
+    const png = await svgToPng(svg);
+    return new Response(png, { headers: { "content-type": "image/png", "cache-control": "public, max-age=600, s-maxage=86400, stale-while-revalidate=604800" } });
   } catch (e) {
     console.error("dream-team picture", e);
     return new Response("Picture unavailable", { status: 503, headers: { "cache-control": "no-store" } });

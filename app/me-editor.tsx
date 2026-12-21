@@ -11,10 +11,11 @@ import {LIMITS,LINK_KINDS,SKILL_IDEAS,emptyExtras,type ProfileExtras} from '@/ap
 import {MINOR_PRIVACY,type SeekPublic} from '@/application/seeking';
 import {ParentAsks} from './network-ask';
 import {MyTeams} from './network-teams';
+import {MePhoto} from './me-photo';
 
 type Core=SeekPublic&{expiresAt:number};
 type ViewRow={at:number;name:string;handle:string|null};
-type Load={state:'loading'}|{state:'signin'}|{state:'off'}|{state:'error'}|{state:'ready';core:Core|null;extras:ProfileExtras;views?:ViewRow[]};
+type Load={state:'loading'}|{state:'signin'}|{state:'off'}|{state:'error'}|{state:'ready';core:Core|null;extras:ProfileExtras;views?:ViewRow[];photo?:string|null;photoReady?:boolean};
 type Section='basics'|'skills'|'career'|'awards'|'clips'|'links'|'privacy';
 const sport=SPORTS.football;
 const LINK_NAME={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube'} as const;
@@ -31,7 +32,7 @@ function useMe(){
   if(!st.email){setLoad({state:'signin'});return}
   let live=true;
   fetch('/api/network/profile',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(!live)return;
-   if(j.ok)setLoad({state:'ready',core:j.core,extras:{...emptyExtras(),...(j.extras??{})},views:j.views??[]});else setLoad(j.error==='signin'?{state:'signin'}:{state:'error'})})
+   if(j.ok)setLoad({state:'ready',core:j.core,extras:{...emptyExtras(),...(j.extras??{})},views:j.views??[],photo:j.photo??null,photoReady:!!j.photoReady});else setLoad(j.error==='signin'?{state:'signin'}:{state:'error'})})
    .catch(()=>{if(live)setLoad({state:'error'})});
   return()=>{live=false};
  },[st]);
@@ -83,6 +84,7 @@ export function MeEditor(){
   <section className="me-card me-top">
    <div><p className="me-kicker">{core.filledBy==='parent'?'โปรไฟล์ที่ผู้ปกครองดูแล':'โปรไฟล์ของฉัน'}</p><h1>{core.name}</h1>
     <p className="me-muted">{[core.age!==null?`${core.age} ปี`:'',core.official?`${core.official.club} · ${core.official.league}`:''].filter(Boolean).join(' · ')}</p></div>
+   <MePhoto name={core.name} initial={load.photo??null} ready={!!load.photoReady} kid={core.filledBy==='parent'||(core.age!==null&&core.age<18)}/>
    <div className="me-two"><a className="me-btn" href={`/p/${core.id}`}><ExternalLink size={15} aria-hidden/>ดูโปรไฟล์ที่คนอื่นเห็น</a><a className="me-btn ghost" href="/find-team"><Pencil size={15} aria-hidden/>แก้ข้อมูลหลักและช่องทางติดต่อ</a></div>
    <div className="me-meter" aria-label={`ความครบของโปรไฟล์ ${s.done} จาก ${s.total}`}><div><b>ความครบของโปรไฟล์</b><span>{s.done}/{s.total}</span></div><i><em style={{width:`${Math.round(s.done/s.total*100)}%`}}/></i>
     {s.missing.length?<p className="me-muted">ยังขาด: {s.missing.join(' · ')}</p>:<p className="me-muted">ครบแล้ว ทีมจะเห็นข้อมูลของคุณเต็มที่</p>}</div>

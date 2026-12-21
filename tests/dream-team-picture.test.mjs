@@ -68,7 +68,8 @@ test('the picture route is wired: fonts and renderer shipped, data traced, not u
  const cfg=readFileSync(new URL('../next.config.mjs',import.meta.url),'utf8');
  assert.match(cfg,/"\/dream-team\/og":\s*\[[^\]]*data\/public\/thaileague-\*\.json[^\]]*assets\/fonts[^\]]*resvg-wasm\/index_bg\.wasm/);
  const route=readFileSync(new URL('../app/dream-team/og/route.ts',import.meta.url),'utf8');
- assert.match(route,/runtime = "nodejs"/);assert.match(route,/fontBuffers/);
+ assert.match(route,/runtime = "nodejs"/);assert.match(route,/svgToPng/);
+ assert.match(readFileSync(new URL('../application/picture-render.server.ts',import.meta.url),'utf8'),/fontBuffers/);
  const page=readFileSync(new URL('../app/dream-team/page.tsx',import.meta.url),'utf8');
  assert.match(page,/generateMetadata/);assert.match(page,/\/dream-team\/og\?/);
  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));

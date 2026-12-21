@@ -8,6 +8,7 @@ import { getProfile } from "@/application/seeking-store.server";
 import { getMember } from "@/application/membership-store.server";
 import { actorOf } from "@/application/players-network-actor.server";
 import { recordView } from "@/application/players-network-social.server";
+import { pictureMeta, playerPicture } from "@/application/players-network-picture";
 import { isMinor, publicName } from "@/application/players-network";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ handle: string }> }): Promise<Metadata> {
   const p = await profileByHandle((await params).handle);
   if (!p) return { title: "Project GM" };
-  return { title: `${publicName(p.name, isMinor(p))} · โปรไฟล์นักเตะ · Project GM`, robots: p.demo ? { index: false } : undefined };
+  const title = `${publicName(p.name, isMinor(p))} · โปรไฟล์นักเตะ · Project GM`, pic = playerPicture(p);
+  return { title, ...pictureMeta(`/p/${p.handle}`, `/p/${p.handle}/og`, pic, title, [...pic.lines, p.seeking ? "กำลังหาทีม" : ""].filter(Boolean).join(" · ")), robots: p.demo ? { index: false } : undefined };
 }
 export default async function NetworkProfilePage({ params }: { params: Promise<{ handle: string }> }) {
   const p = await profileByHandle((await params).handle);

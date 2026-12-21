@@ -317,7 +317,7 @@
 .tm-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tm-three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .tm-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
 .tm-types label{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1.5px solid #C9D2DC;border-radius:10px;cursor:pointer;background:#fff}
-.tm-types label.on{border-color:#1F5C99;background:#E6F0FA}.tm-types input{position:absolute;opacity:0;pointer-events:none}
+.tm-types label.on{border-color:#1F5C99;background:#E6F0FA}.tm-types input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;min-height:0;margin:0;padding:0}.tm-types label{position:relative}
 .tm-types b{font-size:15px;color:#0F2239}.tm-types small{font-size:12px;color:#53647A;line-height:1.4}
 .tm-more summary{cursor:pointer;color:#1F5C99;font-weight:700;font-size:14px}.tm-more .tm-two{margin-top:10px}
 .tm-dupes{padding:12px;border-radius:10px;background:#FFF4D6}.tm-dupes p{margin:4px 0}.tm-dupes ul{margin:6px 0 10px;padding-left:18px}
@@ -373,3 +373,23 @@
 .nf-sim b{margin-right:4px}.nf-sim a{color:#8A5A00;font-weight:700}
 .ls-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #E6EBF1;font-size:14px;color:#53647A}
 .ls-pager a{font-weight:700;color:#0A66C2;text-decoration:none}
+/* /me profile photo (app/me-photo.tsx) */
+.me-photo{display:flex;gap:14px;align-items:center;margin:12px 0}
+.me-photo-av{flex:none;width:88px;height:88px;border-radius:50%;background:#0F2239;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;overflow:hidden}
+.me-photo-av img{width:100%;height:100%;object-fit:cover}
+.me-photo .me-muted{margin:6px 0 0;font-size:13px}
+
+/* Before promotion (21 Dec 2026). The way to make a team where the side columns are hidden (phone, tablet). */
+.tm-cta{display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px;min-height:46px;margin:12px 0;padding:10px 16px;border-radius:12px;border:1.5px solid #1F5C99;background:#fff;color:#0F2239;font-size:14px;text-decoration:none}
+.tm-cta b{color:#1F5C99}
+@media (max-width:1100px){.tm-cta.wide{display:flex}}
+@media (max-width:900px){.tm-cta{display:flex}}
+@media (max-width:760px){:root:root .tm-cta{margin:12px}:root:root .pn-feed .tm-cta{margin-top:0}}
+/* Report a profile (app/network-report.tsx). */
+.pn-report{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 12px 14px;padding:0 14px;border:1px solid #C9D2DC;border-radius:99px;background:#fff;color:#53647A;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.pn-reportform{display:flex;flex-direction:column;gap:12px}.pn-report-done{margin:0 12px 14px;color:#0E6B3E;font-size:14px}
+/* /open-browser: leave Facebook's or LINE's browser to sign in. */
+.ob-page{max-width:520px}.ob-page h1{line-height:1.35}.ob-go{display:flex;min-height:52px;margin:16px 0;font-size:17px}
+.ob-steps{padding:14px;border-radius:10px;background:#F3F5F8}.ob-steps ol{list-style:decimal;margin:8px 0;padding-left:22px;line-height:1.9}
+.ob-copy{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ob-copy input{flex:1;min-width:0;height:42px;padding:0 10px;border:1px solid #C9D2DC;border-radius:8px;background:#fff;color:#53647A;font-size:16px}
+.ob-copy p{flex-basis:100%}.ob-back{display:block;margin-top:16px;color:#1F5C99;font-size:14px;text-align:center}
