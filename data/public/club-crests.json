@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-20T20:19:55.660Z",
+ "generatedAt": "2026-12-21T10:28:03.877Z",
  "source": "Official team records (logo) from the Thai League competition API",
  "usage": "Shown next to club names in Project GM. Redistribution rights not verified; do not publish outside the demo without permission.",
  "clubs": [
@@ -1006,10 +1006,10 @@
    "name": "ROI-ET PB UNITED",
    "nameTh": "ร้อยเอ็ด พีบี ยูไนเต็ด",
    "clubId": 426,
-   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20260722-104607-86b4cf4b-3aa2-40b1-a3e2-94a9439f0bec.jpg",
-   "src": "/assets/clubs/tl/club-426.jpg",
-   "retrievedAt": "2026-10-16T18:42:15.598Z",
-   "sha256": "c3a2572f9a23b7901d49cbfffa882277dfa6c81173168e1f424e42be6b7ac3e4"
+   "sourceUrl": "https://competition.tl.prod.c0d1um.io/media/tournament_team/logo/20261221-155008-41c86bb6-4187-4b11-b2e2-212020914610.png",
+   "src": "/assets/clubs/tl/club-426.png",
+   "retrievedAt": "2026-12-21T10:28:03.720Z",
+   "sha256": "1fb2320972768d87ee5a3772f8271398d4d37c6c7c05d2734a8e6be42a83a604"
   },
   {
    "name": "ROMKLAO UNITED",
