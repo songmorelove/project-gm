@@ -1245,6 +1245,6 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   browser centre-crops to a 480 px JPEG (~50 KB, strips location data), POST /api/network/photo stores it in Vercel Blob
   (public store; @vercel/blob; application/players-network-photo.server.ts) and its address in gm:net:<space>:photos.
   Checks the real file type from its bytes, 1.5 MB cap, 20 changes an hour, own profile only; DELETE removes it; deleting
-  the profile deletes the file. Photos show on the profile, หาคน, เครือข่าย and the feed. Needs BLOB_READ_WRITE_TOKEN:
+  the profile deletes the file. Photos show on the profile, หาคน, เครือข่าย and the feed. Needs a Blob store connected to the project (BLOB_STORE_ID with Vercel OIDC, the dashboard default, or BLOB_READ_WRITE_TOKEN):
   until the owner connects a Blob store in Vercel the card says "ใส่รูปโปรไฟล์ได้เร็วๆ นี้" and the API answers "storage".
   Checks: tsc, next build, local run (profile GET → photoReady false, POST → storage 503).

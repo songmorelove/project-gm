@@ -1,6 +1,6 @@
 /**
  * Profile photos (owner 21 Dec 2026: "เปิดข้อ 2" = real photo upload). The picture lives in Vercel Blob (public store,
- * BLOB_READ_WRITE_TOKEN, set when the owner connects a Blob store to the project); its address sits in Upstash under
+ * connected to the project in the Vercel dashboard: BLOB_STORE_ID + OIDC, or BLOB_READ_WRITE_TOKEN); its address sits in Upstash under
  * gm:net:<space>:photos (profile id → JSON). The browser shrinks it to a 480 px square JPEG first (app/me-photo.tsx), so a
  * file is about 50 KB. One photo per profile: a new one replaces the old file, and deleting the profile deletes it.
  */
@@ -13,8 +13,11 @@ export type Photo = { url: string; at: number };
 const key = (env: Env = process.env) => `gm:net:${memberSpace(env)}:photos`;
 export const PHOTO_MAX_BYTES = 1_500_000;
 
-/** Uploads can work: a Blob store is connected to this deploy. */
-export const photoReady = (env: Env = process.env) => !!env.BLOB_READ_WRITE_TOKEN;
+/** Uploads can work: a Blob store is connected to this deploy (Vercel's default OIDC link sets BLOB_STORE_ID;
+ *  an older static token sets BLOB_READ_WRITE_TOKEN). */
+export const photoReady = (env: Env = process.env) => !!(env.BLOB_STORE_ID || env.BLOB_READ_WRITE_TOKEN);
+/** A static token when there is one; otherwise the SDK uses the deploy's OIDC token with BLOB_STORE_ID. */
+const auth = (env: Env) => env.BLOB_READ_WRITE_TOKEN ? { token: env.BLOB_READ_WRITE_TOKEN } : {};
 
 const read = (json: unknown): Photo | null => {
   if (typeof json !== "string") return null;
@@ -45,15 +48,15 @@ export function imageKind(b: Uint8Array): "jpeg" | "png" | "webp" | null {
 export async function setPhoto(id: string, bytes: Uint8Array, kind: "jpeg" | "png" | "webp", env: Env = process.env): Promise<Photo> {
   const old = await photoOf(id, env).catch(() => null);
   const ext = kind === "jpeg" ? "jpg" : kind;
-  const blob = await put(`net/photos/${id}.${ext}`, Buffer.from(bytes), { access: "public", addRandomSuffix: true, contentType: `image/${kind}`, cacheControlMaxAge: 31_536_000, token: env.BLOB_READ_WRITE_TOKEN });
+  const blob = await put(`net/photos/${id}.${ext}`, Buffer.from(bytes), { access: "public", addRandomSuffix: true, contentType: `image/${kind}`, cacheControlMaxAge: 31_536_000, ...auth(env) });
   const photo = { url: blob.url, at: Date.now() };
   await storePipeline([["HSET", key(env), id, JSON.stringify(photo)]], env);
-  if (old) await del(old.url, { token: env.BLOB_READ_WRITE_TOKEN }).catch(() => {});
+  if (old) await del(old.url, auth(env)).catch(() => {});
   return photo;
 }
 
 export async function removePhoto(id: string, env: Env = process.env): Promise<void> {
   const old = await photoOf(id, env).catch(() => null);
   await storePipeline([["HDEL", key(env), id]], env);
-  if (old && photoReady(env)) await del(old.url, { token: env.BLOB_READ_WRITE_TOKEN }).catch(() => {});
+  if (old && photoReady(env)) await del(old.url, auth(env)).catch(() => {});
 }
