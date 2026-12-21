@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37499,
+  "date": "2026-12-19",
+  "home": "Rayong FC",
+  "away": "True Bangkok United",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ ระยอง เอฟซี พบ ทรู แบงค็อก ยูไนเต็ด | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 19-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=7vb3RVg2ADw",
+    "youtubeId": "7vb3RVg2ADw",
+    "viewedAt": "2026-12-21T19:44+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g22",
+      "minute": "22",
+      "team": "home",
+      "scorer": 19,
+      "score": "1-0",
+      "assist": 98,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "cross",
+      "shotZone": "box",
+      "pattern": "Cross, unmarked header",
+      "patternTh": "เปิด โหม่งแบบไม่มีคนประกบ",
+      "bodyPart": "head",
+      "clip": {
+        "from": 80,
+        "goal": 86,
+        "replay": 93
+      },
+      "how": "#98 Joao Felipe crosses and #19 Supawit, standing alone with nobody marking him, heads it past #1 Patiwat; the commentator thinks it came partly off his shoulder.",
+      "howTh": "#98 โชเอา เฟลิเป้ เปิดเข้ามา #19 ศุภวิชญ์ยืนอยู่คนเดียวไม่มีใครประกบ โหม่งหนีมือ #1 ปฏิวัติเข้าไป ผู้บรรยายมองว่าบอลโดนหัวไหล่ด้วย"
+    },
+    {
+      "id": "g45+4",
+      "minute": "45+4",
+      "team": "away",
+      "scorer": 19,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "The commentary does not name the passer, so the assist is left open.",
+      "assistNoteTh": "ผู้บรรยายไม่ได้เอ่ยชื่อผู้จ่าย จึงยังไม่ระบุผู้จ่าย",
+      "assistStatus": "unknown",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "long-shot",
+      "shotZone": "box",
+      "pattern": "Long ball over the line, one bounce, left-foot shot to the far post",
+      "patternTh": "บอลยาวตัดหลังไลน์ ตกพื้นหนึ่งครั้ง ยิงซ้ายไปเสาไกล",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 136,
+        "goal": 144,
+        "replay": 154
+      },
+      "how": "In the last minute of first-half stoppage time a long ball goes in behind Rayong's line; #19 Willian Popp, though carrying a knock, lets it bounce once and fires it with his left foot past #30 Wichaya to the far post. The commentary does not name who played the long ball.",
+      "howTh": "ทดเวลานาทีสุดท้ายของครึ่งแรก บอลยาวตัดหลังไลน์ระยอง #19 วิลเลียน ป็อปป์ ที่เจ็บๆอยู่ปล่อยบอลตกพื้นหนึ่งครั้งแล้วยิงซ้ายไปเสาไกล #30 วิชญะปัดไม่โดน ผู้บรรยายไม่ได้บอกว่าใครเปิดบอลยาว"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 18,
+      "score": "2-1",
+      "assist": 77,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball laid on, right-foot strike",
+      "patternTh": "ไหลบอลให้ ตบด้วยขวา",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 245,
+        "goal": 253,
+        "replay": 277
+      },
+      "how": "After a VAR check turns a corner into a goal kick, Rayong win the ball back; #77 Yeo Honggyu plays it on to #18 Parndecha, on the pitch for under three minutes, who strikes it with his right foot out of #1 Patiwat's reach.",
+      "howTh": "หลัง VAR เปลี่ยนเตะมุมเป็นตั้งเตะ ระยองได้บอลคืน #77 ยอ ฮงกิว ไหลต่อให้ #18 ปานเดชา ที่เพิ่งลงมาไม่ถึง 3 นาที ตบด้วยขวาบอลพุ่งหนีมือ #1 ปฏิวัติ"
+    }
+  ]
+}

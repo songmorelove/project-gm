@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 224,
+  "providerMatchId": 37493,
+  "date": "2026-12-20",
+  "home": "Ratchaburi FC",
+  "away": "PATTANI FC",
+  "score": "2-0",
+  "video": {
+    "title": "ไฮไลต์ ราชบุรี เอฟซี พบ ปัตตานี เอฟซี | บีวายดี ซีไลออน ซิกส์ลีกหนึ่ง 26/27 | 20-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=2AFd2-v_VN0",
+    "youtubeId": "2AFd2-v_VN0",
+    "viewedAt": "2026-12-21T19:54+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-224-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g40",
+      "minute": "40",
+      "team": "home",
+      "scorer": 20,
+      "score": "1-0",
+      "assist": 32,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "short-pass",
+      "shotZone": "box",
+      "pattern": "Ball through the centre, outside-foot flick, near-post finish",
+      "patternTh": "เจาะตรงกลาง ดีดไซด์ก้อย โฉบเข้าเสาใกล้",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 124,
+        "goal": 133,
+        "replay": 138
+      },
+      "how": "Ratchaburi go through the middle, #92 Njiva finds #32 Robert Zulj, who flicks it on with the outside of his foot; #20 Sanchai darts across in front of his marker and squeezes it in by the post.",
+      "howTh": "ราชบุรีเจาะตรงกลาง #92 เอ็นจิวาให้ #32 โรเบิร์ต ซูลย์ ที่ดีดไซด์ก้อยส่งต่อ #20 สันชัยโฉบตัดหน้าตัวประกบเข้ามายิงเบียดเสาเข้าไป"
+    },
+    {
+      "id": "g76",
+      "minute": "76",
+      "team": "home",
+      "scorer": 32,
+      "score": "2-0",
+      "assist": null,
+      "assistNote": "The ball came off a save or a block before the goal, so there is no assist.",
+      "assistNoteTh": "บอลมาจากการเซฟหรือการบล็อกก่อนเข้าประตู จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "rebound",
+      "shotZone": "box",
+      "pattern": "Ball played through, shot saved, follow-up",
+      "patternTh": "บอลทะลุช่อง ยิงติดเซฟ ซ้ำ",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 213,
+        "goal": 220,
+        "replay": 226
+      },
+      "how": "Substitute #42 Sorawit pushes it forward and the ball runs through to #32 Robert Zulj, whose first effort is saved by #13 Damyanov; he stays calm and follows up to make it 2-0.",
+      "howTh": "#42 สรวิทย์ ตัวสำรองยัดบอลขึ้นมา บอลทะลุมาถึง #32 โรเบิร์ต ซูลย์ ยิงจังหวะแรกติดเซฟ #13 ดามยานอฟ แล้วซ้ำเข้าไปเองอย่างนิ่งเป็น 2-0"
+    }
+  ]
+}

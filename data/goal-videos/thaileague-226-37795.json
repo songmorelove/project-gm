@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37795,
+  "date": "2026-12-19",
+  "home": "Nongbua Pitchaya FC",
+  "away": "SONGKHLA FC",
+  "score": "1-0",
+  "video": {
+    "title": "ไฮไลต์ หนองบัว พิชญ เอฟซี พบ สงขลา เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 19-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=fAo2UmAvRlQ",
+    "youtubeId": "fAo2UmAvRlQ",
+    "viewedAt": "2026-12-21T19:57+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g55",
+      "minute": "55",
+      "team": "home",
+      "scorer": 77,
+      "score": "1-0",
+      "assist": null,
+      "assistNote": "The last touch before the scorer was an opponent's (a failed clearance or header), so there is no assist.",
+      "assistNoteTh": "ผู้สัมผัสบอลคนสุดท้ายก่อนถึงผู้ยิงเป็นฝ่ายตรงข้าม (สกัดหรือโหม่งพลาด) จึงไม่มีแอสซิสต์",
+      "assistStatus": "none",
+      "situation": "open-play",
+      "origin": null,
+      "flank": "left",
+      "finalAction": "scramble",
+      "shotZone": "six-yard",
+      "pattern": "Bouncing cross, keeper fumbles, ball rebounds to the scorer",
+      "patternTh": "เปิดบอลตกพื้น ผู้รักษาประตูกะจังหวะพลาด บอลกระดอนเข้าทางผู้ยิง",
+      "bodyPart": "head",
+      "clip": {
+        "from": 185,
+        "goal": 194,
+        "replay": 214
+      },
+      "how": "#19 Apisit, unmarked on the left, crosses; the ball bounces, #1 Jirunpong misjudges it and spills it, a Songkhla clearance fails and the ball rebounds off #77 Peeranan, who was trying to head it, into the empty net.",
+      "howTh": "#19 อภิสิทธิ์ที่ไม่มีตัวประกบทางซ้ายเปิดบอลตกพื้น #1 จิรัญญ์พงษ์กะจังหวะไม่ดีรับหลุด สงขลาสกัดดาบสองไม่ออก บอลกระดอนโดน #77 พีรนันท์ที่พยายามโหม่งเข้าประตูโล่งๆ"
+    }
+  ]
+}

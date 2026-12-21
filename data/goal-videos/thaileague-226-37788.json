@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "kind": "goal-video-notes",
+  "tournament": 226,
+  "providerMatchId": 37788,
+  "date": "2026-12-20",
+  "home": "UTTARADIT FC",
+  "away": "KANCHANABURI POWER FC",
+  "score": "2-1",
+  "video": {
+    "title": "ไฮไลต์ อุตรดิตถ์ เอฟซี พบ พลังกาญจน์ เอฟซี | บีวายดี ซีล ไฟว์ ลีกสอง 26/27 | 20-12-2569",
+    "publisher": "Thai League Official (YouTube)",
+    "url": "https://www.youtube.com/watch?v=WU0VvLd88cU",
+    "youtubeId": "WU0VvLd88cU",
+    "viewedAt": "2026-12-21T20:10+07:00"
+  },
+  "method": "Scorer, minute and score order: official match report (data/public/thaileague-226-lineups.json). Assist, situation, origin of the move, flank, final ball, shot zone, pattern, body part and the clip times: read from the highlight video's commentary only (YouTube's Thai auto-captions of the broadcast, taken from the player's own caption request in the browser; no download), which names the players in the move. The frames were not checked in this reading, so whatever the commentary leaves open is left empty. A name is only used when it matches one player of that line-up. An assist is the last pass or delivery by a team-mate straight to the scorer; after a save, a block, a shot off the woodwork or a scramble there is none. Flank is from the attacking team's view (its left / centre / right). What the commentary does not say is left empty.",
+  "goals": [
+    {
+      "id": "g26",
+      "minute": "26",
+      "team": "home",
+      "scorer": 26,
+      "score": "1-0",
+      "assist": 46,
+      "assistNote": null,
+      "assistNoteTh": null,
+      "situation": "open-play",
+      "origin": null,
+      "flank": null,
+      "finalAction": "through-ball",
+      "shotZone": "box",
+      "pattern": "Through ball, late run, near-post strike",
+      "patternTh": "แทงทะลุช่อง สอดขึ้นมา ซัดเสาแรก",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 51,
+        "goal": 59,
+        "replay": 66
+      },
+      "how": "#46 Winai plays a fine ball through the gap and #26 Surachett, arriving from deep with no team-mate up in support, strikes it hard at the near post past #31 Sumethee.",
+      "howTh": "#46 วินัยแทงทะลุช่องได้สวย #26 สุรเชษฐ์ วิ่งสอดขึ้นมา เห็นเพื่อนเติมไม่ทันจึงซัดเองเต็มข้อที่เสาแรกผ่าน #31 ศุเมธี"
+    },
+    {
+      "id": "g60",
+      "minute": "60",
+      "team": "away",
+      "scorer": 10,
+      "score": "1-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty sends the keeper the wrong way",
+      "patternTh": "จุดโทษ ยิงสวนทางผู้รักษาประตู",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 148,
+        "goal": 171,
+        "replay": 181
+      },
+      "how": "From a long throw the ball reaches #10 John Baggio, who is clipped in the box; he takes the penalty himself and sends #99 Itthipon the wrong way for 1-1.",
+      "howTh": "จากลูกทุ่มไกล บอลทะลุมาถึง #10 จอห์น บัจโจ้ ที่โดนจิ้มล้มในกรอบ ยิงจุดโทษเองสวนทาง #99 อิทธิพล ตีเสมอ 1-1"
+    },
+    {
+      "id": "g87",
+      "minute": "87",
+      "team": "home",
+      "scorer": 91,
+      "score": "2-1",
+      "assist": null,
+      "assistNote": "Penalty, so there is no assist.",
+      "assistNoteTh": "ลูกจุดโทษ จึงไม่มีผู้จ่าย",
+      "assistStatus": "none",
+      "situation": "penalty",
+      "origin": null,
+      "flank": null,
+      "finalAction": "penalty",
+      "shotZone": "box",
+      "pattern": "Penalty for a hold, struck into the corner",
+      "patternTh": "จุดโทษจากการโอบดึง ยิงเข้ามุม",
+      "bodyPart": "foot",
+      "clip": {
+        "from": 235,
+        "goal": 256,
+        "replay": 276
+      },
+      "how": "#37 Phufah is held and pulled down by #28 Prachya as the ball drops in the box; substitute #91 Luan Santos converts the penalty with power and angle, #31 Sumethee diving the right way but unable to reach it.",
+      "howTh": "#37 ภูฟ้า โดน #28 ปราชญา โอบดึงล้มขณะบอลตกในกรอบ ผู้ตัดสินให้จุดโทษ #91 ลวน ซานโตส ตัวสำรองยิงทั้งแรงทั้งมุม #31 ศุเมธีพุ่งถูกทางแต่ปัดไม่ถึง"
+    }
+  ]
+}
