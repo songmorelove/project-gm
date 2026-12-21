@@ -31,13 +31,13 @@ test('what a profile must have: name, a real date of birth, a position, one show
  assert.deepEqual(S.parseInput(adult({consent:false}),TODAY),{ok:false,error:'consent'});
 });
 
-test('under 18: a parent or club contact and consent are required, and the player\'s own contacts and pay are never kept',()=>{
+test('under 18: a parent or club contact and consent are required; contact goes through them; pay shows (limits off 20 Dec 2026)',()=>{
  const kid=adult({dob:'2010-06-01',fee:'50,000'});
  assert.deepEqual(S.parseInput(kid,TODAY),{ok:false,error:'guardian'});
  const r=S.parseInput({...kid,guardian:{name:'คุณแม่',relation:'แม่',contact:'0899999999',consent:true}},TODAY);
  assert.equal(r.ok,true);
  assert.equal(r.input.contacts.phone.value,'');
- assert.equal(r.input.fee,'');
+ assert.equal(r.input.fee,'50,000'); // MINOR_PRIVACY off: shown like an adult's
  const p={...r.input,id:'abcdefgh',owner:'g_owner123',status:'active',createdAt:1,updatedAt:1,expiresAt:Date.now()+1e9};
  const pub=S.publicView(p,TODAY);
  assert.equal(pub.minor,true);
@@ -89,7 +89,7 @@ test('the routes: contact details need a signed-in member, the list hides them, 
  assert.match(nav,/if\(u\.pathname==='\/find-team'\)return 'seeking';/);
 });
 
-test("parents can list a child; under-18 names are shortened on the public list; ages 6–70", () => {
+test("parents can list a child; the full name shows (MINOR_PRIVACY off, owner 20 Dec 2026); ages 6–70", () => {
   const today = "2026-12-16";
   const kid = { name: "ภูมิ สมมติ", dob: "2019-01-20", position: "FW", filledBy: "parent", consent: true,
     guardian: { name: "คุณแม่ตัวอย่าง", relation: "แม่", contact: "0811111111", consent: true } };
@@ -97,7 +97,7 @@ test("parents can list a child; under-18 names are shortened on the public list;
   assert.equal(r.ok, true);
   assert.equal(r.input.filledBy, "parent");
   const prof = { ...r.input, id: "abcdef12", owner: "g_x", status: "active", createdAt: 0, updatedAt: 0, expiresAt: 9e15 };
-  assert.equal(S.publicView(prof, today).name, "ภูมิ ส.");
+  assert.equal(S.publicView(prof, today).name, "ภูมิ สมมติ");
   assert.equal(S.contactView(prof, today).name, "ภูมิ สมมติ");
   assert.equal(S.shortName("วนา เชื้อเมือง"), "วนา ช.");
   assert.equal(S.parseInput({ ...kid, dob: "2021-01-01" }, today).ok, false); // 5 years old

@@ -1,25 +1,14 @@
-import { cookies } from "next/headers";
-import Link from "next/link";
-import { ClubWorkspaceShell } from "../club-workspace";
+import { redirect } from "next/navigation";
+import { NetworkShell } from "../network-shell";
 import { SeekingRoute } from "../seeking-page";
-import { isPublicDemo, DEMO_WORKSPACE } from "@/application/demo-mode";
-import { masterTacticsApplication } from "@/application/server-application";
-import { ACTIVE_CLUB_COOKIE } from "@/application/club-context";
-import { PROJECT_GM_ACCESS_TOKEN_COOKIE } from "@/application/session";
 
 export const dynamic = "force-dynamic";
 
-// หาทีม / นักเตะหาทีม (16 Dec 2026): app/seeking-page.tsx.
-export default async function SeekingPage() {
-  const cookieStore = await cookies();
-  const token = cookieStore.get(PROJECT_GM_ACCESS_TOKEN_COOKIE)?.value;
-  if (!token && isPublicDemo()) {
-    return <ClubWorkspaceShell workspace={DEMO_WORKSPACE} workspaces={[DEMO_WORKSPACE]}><SeekingRoute /></ClubWorkspaceShell>;
-  }
-  try {
-    const app = await masterTacticsApplication(token, { selectedWorkspace: cookieStore.get(ACTIVE_CLUB_COOKIE)?.value });
-    return <ClubWorkspaceShell workspace={app.workspace} workspaces={app.workspaces}><SeekingRoute /></ClubWorkspaceShell>;
-  } catch {
-    return <main className="gm-message"><h1>Sign in</h1><Link href="/login">Sign in</Link></main>;
-  }
+// หาทีม / นักเตะหาทีม (16 Dec 2026): app/seeking-page.tsx. Since 20 Dec 2026 inside the players network's
+// LinkedIn-style chrome; the list itself moved to หาคน (/people, owner: "ให้อิงตาม LinkedIn ครับ จะมีหางานกับหาคน").
+// One profile (?p=, the contact details after sign-in) stays here, so links already shared keep working.
+// The หาทีม styles are written for the data pages' shell (.gm-product-shell .gm-content): the wrapper keeps them.
+export default async function Page({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  if (!(await searchParams).p) redirect("/people?open=1");
+  return <NetworkShell footballData><div className="gm-product-shell nf-legacy"><div className="gm-content"><SeekingRoute /></div></div></NetworkShell>;
 }

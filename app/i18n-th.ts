@@ -1553,7 +1553,7 @@ export const th:Record<string,string>={
  'Shape from the official line-up graphic':'แผนตามกราฟิกไฮไลต์ทางการ',
  // Playing time, nation flag (13 Nov 2026)
  'Display recommendation':'คำแนะนำการแสดงผล','Turn the screen sideways to see more of the pitch and the data.':'หมุนจอแนวนอนเพื่อดูสนามและข้อมูลได้เต็มขึ้น','It still works upright.':'ยังใช้งานแนวตั้งได้ตามปกติ','Dismiss landscape recommendation':'ปิดคำแนะนำนี้',
- 'Page not found':'ไม่พบหน้านี้','This page does not exist. Check the link, or go back to the home page.':'ไม่มีหน้านี้ ลองตรวจลิงก์อีกครั้ง หรือกลับไปหน้าหลัก','Back to the home page':'กลับหน้าหลัก','Project GM is temporarily unavailable':'Project GM ใช้งานไม่ได้ชั่วคราว','The data could not be loaded. Please try again in a moment.':'โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่',
+ 'Page not found':'ไม่พบหน้านี้','Open the full player profile':'เปิดโปรไฟล์นักเตะแบบเต็ม','Players feed':'ฟีดนักเตะ','This page does not exist. Check the link, or go back to the home page.':'ไม่มีหน้านี้ ลองตรวจลิงก์อีกครั้ง หรือกลับไปหน้าหลัก','Back to the home page':'กลับหน้าหลัก','Project GM is temporarily unavailable':'Project GM ใช้งานไม่ได้ชั่วคราว','The data could not be loaded. Please try again in a moment.':'โหลดข้อมูลไม่สำเร็จ ลองใหม่อีกครั้งในอีกสักครู่',
  'Playing time':'การลงเล่น',
  'How the club has used him this season, from the official match reports':'สโมสรใช้งานผู้เล่นคนนี้อย่างไรในฤดูกาลนี้ จากรายงานการแข่งขันทางการ',
  'First-choice keeper':'มือหนึ่ง','Almost always starts':'ตัวจริงเกือบทุกนัด','Starts most matches':'ตัวจริงเป็นส่วนใหญ่',
@@ -1959,6 +1959,8 @@ export const th:Record<string,string>={
  'Leave your profile for clubs':'ฝากโปรไฟล์หาทีม',
  'Free. Your profile is live at once. If you have played in Thai League 1–3, your official figures appear on it automatically.':'ฟรี โปรไฟล์ขึ้นหน้าเว็บทันที ถ้าคุณเคยลงเล่นในไทยลีก 1–3 สถิติทางการจะขึ้นในโปรไฟล์ให้เอง',
  'Players seeking a team':'นักเตะหาทีม',
+ 'Players network':'เครือข่ายนักเตะ (ทีมและรายงาน)',
+ 'Clubs contact you, not your child. The profile shows your child’s full name and details publicly.':'ทีมจะติดต่อคุณ ไม่ใช่ติดต่อลูกโดยตรง โปรไฟล์จะแสดงชื่อเต็มและข้อมูลของลูกต่อสาธารณะ',
  'Sign in with Google to leave your profile':'เข้าสู่ระบบด้วย Google เพื่อฝากโปรไฟล์',
  'Signing in keeps the profile yours: only you can change, hide or delete it. We keep your Google email and name, nothing else from Google.':'เข้าสู่ระบบเพื่อให้โปรไฟล์เป็นของคุณ มีแค่คุณที่แก้ ซ่อน หรือลบได้ เราเก็บแค่อีเมลและชื่อจาก Google ไม่เอาข้อมูลอื่น',
  'Who are you':'คุณคือใคร',

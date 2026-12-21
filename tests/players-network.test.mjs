@@ -1,0 +1,176 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import ts from "typescript";
+
+// Players network (owner 20 Dec 2026). Each module is transpiled, and its relative imports load the same way.
+const cache = new Map();
+async function load(rel) {
+  const url = new URL(rel, import.meta.url).href;
+  if (cache.has(url)) return cache.get(url);
+  let code = ts.transpileModule(readFileSync(new URL(url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+  const deps = [...code.matchAll(/from "(\.\/[^"]+)"/g)].map(m => m[1]);
+  for (const d of deps) {
+    const dep = await load(new URL(d + ".ts", url).href);
+    code = code.replaceAll(`from "${d}"`, `from "${dep.href}"`);
+  }
+  const href = "data:text/javascript;base64," + Buffer.from(code).toString("base64");
+  const mod = { href, m: await import(href) };
+  cache.set(url, mod);
+  return mod;
+}
+const { publicName, isMinor, clipEmbed, initials, SPORTS } = (await load("../application/players-network.ts")).m;
+const { DEMO_PROFILES } = (await load("../application/players-network-demo.ts")).m;
+
+// Owner 20 Dec 2026: "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้วครับ … โชว์หมดครับ" (MINOR_PRIVACY off in seeking.ts).
+test("a minor shows the full name like an adult (under-18 limits off)", () => {
+  assert.equal(publicName("ภูมิ สมมติ", true), "ภูมิ สมมติ");
+  assert.equal(publicName("ธนพล ตัวอย่าง", false), "ธนพล ตัวอย่าง");
+  assert.equal(isMinor({ age: 13 }), true);
+  assert.equal(isMinor({ age: 18 }), false);
+  assert.equal(isMinor({ age: null }), false);
+});
+test("only YouTube links embed, through youtube-nocookie", () => {
+  assert.equal(clipEmbed({ provider: "youtube", url: "https://youtu.be/abcDEF12345", title: "" }), "https://www.youtube-nocookie.com/embed/abcDEF12345");
+  assert.equal(clipEmbed({ provider: "youtube", url: "https://www.youtube.com/watch?v=abcDEF12345", title: "" }), "https://www.youtube-nocookie.com/embed/abcDEF12345");
+  assert.equal(clipEmbed({ provider: "tiktok", url: "https://www.tiktok.com/@x/video/1", title: "" }), null);
+  assert.equal(clipEmbed({ provider: "youtube", url: "#demo", title: "" }), null);
+});
+test("sample profiles are marked and use known positions", () => {
+  for (const p of DEMO_PROFILES) {
+    assert.equal(p.demo, true);
+    assert.ok(p.handle.startsWith("demo-"));
+    for (const pos of p.positions) assert.ok(SPORTS[p.sport].positions.some(x => x.id === pos), pos);
+  }
+  assert.equal(initials("ธนพล ตัวอย่าง"), "ธต");
+});
+
+const { seekToNetwork, seekPost, clipProvider } = (await load("../application/players-network-seek.ts")).m;
+const { publicView, emptyInput } = (await load("../application/seeking.ts")).m;
+test("a หาทีม profile becomes a network profile without the parent's contact details", () => {
+  const base = { ...emptyInput(), name: "ภูมิ แสงทอง", dob: "2013-05-01", position: "FW", filledBy: "parent", videos: ["https://youtu.be/abcDEF12345", "https://example.com/x"],
+    guardian: { name: "แม่", relation: "แม่", contact: "0812345678", consent: true }, consent: true };
+  const p = { ...base, id: "abc123XYZ", owner: "m1", status: "active", createdAt: 0, updatedAt: 0, expiresAt: Date.now() + 1e9 };
+  const n = seekToNetwork(publicView(p, "2026-12-20"), "2026-12-20");
+  assert.equal(n.name, "ภูมิ แสงทอง");
+  assert.equal(n.age, 13);
+  assert.equal(n.clips.length, 1);
+  assert.equal(n.positions[0], "ST");
+  assert.ok(!JSON.stringify(n).includes("0812345678"));
+  const post = seekPost(publicView(p, "2026-12-20"), "1 ชม.");
+  assert.ok(post.clip, "a child's clip shows in the feed too");
+  assert.equal(clipProvider("https://www.tiktok.com/@a/video/1"), "tiktok");
+});
+
+// Sprint 2 (20 Dec 2026): the profile's own parts, cleaned on save (application/players-network-extras.ts).
+const { parseExtras, withExtras, readExtras, LIMITS } = (await load("../application/players-network-extras.ts")).m;
+test("profile parts: only known positions and levels, clip and link sites checked, counts capped", () => {
+  const x = parseExtras({
+    nickname: "  บอส  ", positions: ["cam", "XX", "RW", "CAM", "GK", "ST"], skills: Array.from({ length: 15 }, (_, i) => `s${i}`),
+    career: [{ team: "ทีม ก", level: "T3", from: "2021", to: "abc" }, { team: "", level: "T1" }, { team: "ทีม ข", level: "nope", from: "1800" }],
+    clips: [{ url: "https://youtu.be/abcDEF12345", title: "a" }, { url: "https://evil.example.com/x" }, { url: "javascript:alert(1)" }],
+    links: [{ kind: "facebook", url: "https://www.facebook.com/me" }, { kind: "facebook", url: "https://evil.example.com" }, { kind: "x", url: "https://x.com/a" }],
+    inFeed: false, extra: "dropped",
+  }, false, 5);
+  assert.equal(x.nickname, "บอส");
+  assert.deepEqual(x.positions, ["CAM", "RW", "GK"].slice(0, LIMITS.positions));
+  assert.equal(x.skills.length, LIMITS.skills);
+  assert.deepEqual(x.career.map(c => [c.team, c.level, c.from, c.to]), [["ทีม ก", "T3", "2021", ""], ["ทีม ข", "", "", ""]]);
+  assert.deepEqual(x.clips.map(c => c.url), ["https://youtu.be/abcDEF12345"]);
+  assert.deepEqual(x.links, [{ kind: "facebook", url: "https://www.facebook.com/me" }]);
+  assert.equal(x.inFeed, false);
+  assert.equal("extra" in x, false);
+  assert.deepEqual(readExtras(JSON.stringify(x)), x);
+});
+test("profile parts: a minor keeps personal links like an adult; the career order holds", () => {
+  const x = parseExtras({ links: [{ kind: "facebook", url: "https://www.facebook.com/kid" }] }, true);
+  assert.equal(x.links.length, 1);
+  const base = DEMO_PROFILES[0];
+  const shown = withExtras({ ...base, career: [{ team: "สโมสรทางการ", source: "official" }] }, { ...x, links: [{ kind: "facebook", url: "https://www.facebook.com/kid" }], career: [{ team: "อะคาเดมี", level: "", from: "2020", to: "", note: "" }] }, true);
+  assert.equal(shown.links.length, 1);
+  assert.deepEqual(shown.career.map(c => [c.team, c.source]), [["สโมสรทางการ", "official"], ["อะคาเดมี", "self"]]);
+});
+
+// หาคน / หางาน (20 Dec 2026): filters from the address (application/players-network-search.ts).
+const S = (await load("../application/players-network-search.ts")).m;
+test("หาคน: filters are read from the address, unknown values dropped, a pill toggles", () => {
+  const q = S.readPeopleQuery({ q: "  ธนพล  ", pos: "MF", age: "nope", level: "T3", open: "1" });
+  assert.deepEqual(q, { q: "ธนพล", pos: "MF", age: "", level: "T3", open: true });
+  assert.equal(S.peopleHref(q, { pos: "MF" }), "/people?q=%E0%B8%98%E0%B8%99%E0%B8%9E%E0%B8%A5&level=T3&open=1");
+  assert.equal(S.peopleHref({ q: "", pos: "", age: "", level: "", open: false }, { open: true }), "/people?open=1");
+});
+test("หาคน: matching by position group, age, level, open, and by full name", () => {
+  const [adult, kid] = DEMO_PROFILES;
+  const none = { q: "", pos: "", age: "", level: "", open: false };
+  assert.equal(S.matchesPeople(adult, { ...none, pos: "MF" }), true);
+  assert.equal(S.matchesPeople(adult, { ...none, pos: "GK" }), false);
+  assert.equal(S.matchesPeople(adult, { ...none, age: "20-25" }), true);
+  assert.equal(S.matchesPeople(kid, { ...none, age: "u15" }), true);
+  const surname = kid.name.split(" ")[1];
+  assert.equal(S.matchesPeople(kid, { ...none, q: surname }), true);
+  assert.equal(S.matchesPeople(kid, { ...none, q: kid.name.split(" ")[0] }), true);
+  assert.equal(S.DEMO_LISTINGS.every(l => l.demo), true);
+});
+
+// Sprint 3 (20 Dec 2026): people you may know.
+test("people you may know: never me or someone I follow; a shared team and region rank first", () => {
+  const [a, b] = DEMO_PROFILES;
+  const me = { ...a, handle: "me1", region: "เชียงใหม่", career: [{ team: "ทีม ก", source: "self" }] };
+  const same = { ...b, handle: "x1", region: "เชียงใหม่", career: [{ team: "ทีม ก", source: "self" }] };
+  const far = { ...b, handle: "x2", region: "ภูเก็ต", career: [], seeking: false };
+  const followed = { ...b, handle: "x3" };
+  const out = S.suggestPeople([far, me, followed, same], me, ["x3"]);
+  assert.deepEqual(out.map(o => o.p.handle), ["x1", "x2"]);
+  assert.match(out[0].why, /ทีม ก/);
+});
+
+// Sprint 4 (20 Dec 2026): what a person types into a post or comment.
+test("post text: control characters out, blank lines kept to one, length capped", async () => {
+  const src = readFileSync(new URL("../application/players-network-social.server.ts", import.meta.url), "utf8");
+  const fn = src.slice(src.indexOf("export function cleanText"), src.indexOf("// ---- Posts"));
+  const { cleanText } = await import("data:text/javascript;base64," + Buffer.from(ts.transpileModule(fn, { compilerOptions: { module: ts.ModuleKind.ESNext } }).outputText).toString("base64"));
+  assert.equal(cleanText("  a\u0000b\r\n\n\n\nc  ", 100), "a b\n\nc");
+  assert.equal(cleanText("x".repeat(700), 600).length, 600);
+  assert.equal(cleanText(5, 10), "");
+});
+
+// Sprint 5: team pages and listings (application/players-network-teams.ts).
+test("teams: a team needs a type, name, region and contact; social links keep their own site", async () => {
+  const { parseTeamInput } = (await load("../application/players-network-teams.ts")).m;
+  assert.equal(parseTeamInput({ type: "street", name: "ก", region: "CENTRAL", contact: "0800" }).error, "name");
+  assert.equal(parseTeamInput({ type: "nope", name: "ทีม", region: "CENTRAL", contact: "0800" }).error, "type");
+  assert.equal(parseTeamInput({ type: "school", name: "ทีม", region: "CENTRAL", contact: "" }).error, "contact");
+  const ok = parseTeamInput({ type: "school", name: " ร.ร. ทดสอบ ", region: "NORTH", contact: "ครู 08x", links: { facebook: "https://evil.example.com", youtube: "https://youtu.be/x" } });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.input.name, "ร.ร. ทดสอบ");
+  assert.equal(ok.input.links.facebook, undefined);
+  assert.ok(ok.input.links.youtube);
+});
+
+test("listings: any age (under-18 limits off), dates are ahead, fees above 0 warn, Thai League held", async () => {
+  const { parseListingInput, moneyLine, listingHeld, interestBlock, listingOpen } = (await load("../application/players-network-teams.ts")).m;
+  const base = { kind: "guest", title: "หาผู้เล่นเสริม", where: "สนาม", date: "2026-12-25", positions: ["GK"], ageMin: 12, ageMax: 40, pay: 500 };
+  const g = parseListingInput(base, "2026-12-20");
+  assert.equal(g.ok, true); assert.equal(g.input.ageMin, 12); assert.equal(g.input.fee, null); assert.equal(g.input.pay, 500);
+  assert.equal(parseListingInput({ ...base, date: "2026-12-19" }, "2026-12-20").error, "date");
+  assert.equal(parseListingInput({ ...base, positions: [] }, "2026-12-20").error, "positions");
+  assert.equal(moneyLine({ kind: "trial", fee: 300, pay: null }).warn, true);
+  assert.equal(moneyLine({ kind: "trial", fee: 0, pay: null }).warn, false);
+  // Held until verified: a Thai League team only.
+  assert.equal(listingHeld({ ageMin: 18 }, { verified: false, type: "street" }), false);
+  assert.equal(listingHeld({ ageMin: 12 }, { verified: false, type: "academy" }), false);
+  assert.equal(listingHeld({ ageMin: 20 }, { verified: false, type: "thai-league" }), true);
+  assert.equal(listingHeld({ ageMin: 12 }, { verified: true, type: "academy" }), false);
+  assert.ok(interestBlock({ kind: "trial", ageMin: 18, ageMax: 40 }, 13));
+  assert.equal(interestBlock({ kind: "trial", ageMin: 18, ageMax: 25 }, 22), null);
+  assert.equal(listingOpen({ status: "open", dateEnd: "2026-12-19" }, "2026-12-20"), false);
+});
+
+test("teams: the public view has no admin ids, invite code or contact", async () => {
+  const { publicTeam } = (await load("../application/players-network-teams.ts")).m;
+  const t = { id: "t-abcdef12", type: "street", name: "ทีม", region: "CENTRAL", province: "", about: "", ground: "", founded: "", contact: "0800000000", links: {},
+    admins: [{ member: "m1", name: "โค้ช", role: "โค้ช", at: 1 }], invite: "SECRET", roster: [], pending: [{ handle: "x", name: "y", role: "z", at: 1 }], results: [],
+    verified: false, verifyAsk: { at: 1, note: "n" }, status: "active", createdAt: 1, updatedAt: 1, createdBy: "m1" };
+  const s = JSON.stringify(publicTeam(t));
+  for (const secret of ["SECRET", "0800000000", "\"m1\"", "pending"]) assert.ok(!s.includes(secret), secret);
+});

@@ -14,6 +14,8 @@
 import { memberSpace } from "./membership";
 import { parseProfile, type SeekProfile, type SeekReport } from "./seeking";
 import { storePipeline, usageReady, usageStore } from "./usage-store.server";
+import { FEED_MAX, deletePost, recentPosts } from "./players-network-social.server";
+import { leaveAllTeams } from "./players-network-teams.server";
 
 type Env = Record<string, string | undefined>;
 const key = (name: string, env: Env = process.env) => `gm:seek:${memberSpace(env)}:${name}`;
@@ -40,11 +42,18 @@ export async function saveProfile(p: SeekProfile) {
 }
 /** The profile and its owner link, gone (the person's own delete, their account deleted, or the owner's delete). */
 export async function deleteProfile(p: Pick<SeekProfile, "id" | "owner">) {
-  await storePipeline([["HDEL", key("profiles"), p.id], ["HDEL", key("owners"), p.owner]]);
+  // The network profile's own parts go with it (application/players-network-store.server.ts, gm:net:<space>:extras).
+  await storePipeline([["HDEL", key("profiles"), p.id], ["HDEL", key("owners"), p.owner], ["HDEL", `gm:net:${memberSpace()}:extras`, p.id], ["HDEL", `gm:net:${memberSpace()}:asks`, p.id]]);
 }
 export async function deleteProfileOf(member: string) {
   const p = await profileOf(member);
   if (p) await deleteProfile(p);
+  // Whom the person followed in the players network goes with the account (players-network-store.server.ts).
+  await storePipeline([["HDEL", `gm:net:${memberSpace()}:following`, member], ["HDEL", `gm:net:${memberSpace()}:notes`, member]]);
+  // …and the posts they wrote (likes and comments on them go with each post).
+  for (const post of (await recentPosts(FEED_MAX)).filter(x => x.owner === member)) await deletePost(post.id);
+  // Team pages they ran stay for the other admins; a team left with none is hidden (players-network-teams.server.ts).
+  await leaveAllTeams(member);
 }
 export async function isBanned(member: string): Promise<boolean> {
   const [v] = await storePipeline([["HGET", key("banned"), member]]);

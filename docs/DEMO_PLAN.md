@@ -1070,3 +1070,141 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   phone or LINE, consent; the rest folds under "add more so teams notice". Name not found → one button "make a profile
   for <name>". Levels gained youth/academy and veterans 35+; age filter bands u15, 15–19, 20–25, 26–34, 35+. Bigger
   helper text. Privacy policy wording updated. tests/asia.test.mjs fails on the live Asia data of 16 Dec, not on this.
+- 20 Dec 2026, players network (ระบบฝากโปรไฟล์นักเตะ, "LinkedIn for football", owner's new flagship; plan and
+  mockups in the project files, design-directions/player-profiles/): first slice on dev with sample data. /p/<handle>
+  is a player profile (clips first, body facts, positions on a pitch, about, official season figures, career with
+  "official"/"self-reported" tags, awards, what they look for, endorsements); /feed is the feed (sport chips ready for
+  other sports, composer, official-goal card, trial post, seeking post). Minors (owner 20 Dec): no face, first name +
+  surname initial, no school, clips locked until sign-in, a team's contact request waits for the parent. One person,
+  one profile per sport (application/players-network.ts SPORTS). Owner chose no new service: data goes in the same
+  Upstash under gm:net:<space>:* (application/players-network-store.server.ts); supabase/players/ holds a Postgres
+  layout for later, not in use. Sample profiles demo-thanaphon, demo-phum and sample posts stand in, marked
+  "ตัวอย่าง", until real ones exist. Not yet: forms, follow, likes, notifications, English. Test: players-network.
+  Same day (owner: the network is to be the main product, Project GM the second): every live "หาทีม" profile is now
+  also a network profile at /p/<profile id> (application/players-network-seek.ts, from the public view only: a
+  minor's short name, no birth date, contact or fee) and a "เปิดหาทีม" post in /feed (no clip of a minor); samples
+  fill the feed while it has fewer than 5 real posts. /find-team stays the "create my profile" form for now; the
+  profile's contact button opens the existing contact flow, share buttons go to LINE and Facebook. The หาทีม profile
+  page links to the full profile.
+- **20 Dec 2026 — Players network sprint 1: LinkedIn-style chrome, the bare address opens the feed (dev).** Owner:
+  "วางแผนการ dev ทีครับ ต้นแบบคือ LinkedIn ทั้งคอมและมือถือ" and, on the homepage card, "ฟีดนักเตะเลย". Roadmap (8
+  sprints): https://claude.ai/artifact/T6D2SXEfsvzbTJjGc8vWvg. /feed and /p/<handle> now have their own chrome
+  (app/network-frame.tsx, no club picker): computer = white top bar with search and icon nav (หน้าแรก, นักเตะหาทีม,
+  สร้างโปรไฟล์, แจ้งเตือน soon, account, ข้อมูลไทยลีก → /home); phone = slim top bar and a 5-button bottom bar. Feed
+  is 3 columns on a computer (intro card, feed, newest players looking for a team), profile 2 columns. The bare
+  address `/` (no #view, no mainClub) goes to /feed for everyone (app/layout.tsx welcome script,
+  project-gm-client.tsx, public-football-context.tsx); the first-visit welcome stays on /home; `/#…` data links are
+  unchanged. The Thai league pages get a "ฟีดนักเตะ" button in the club bar and first in the phone tab bar (6 columns).
+  Tests: welcome-flow updated for the new bare-address rule. Checks: tsc, npm run build, next build, tests
+  (players-network, seeking, presentation-navigation, welcome-flow pass; asia, migration-discovery, usage-scale fail
+  the same before and after this change).
+- **20 Dec 2026 — หาทีม pages move into the players network chrome (dev).** Owner, with a screenshot of /players-seeking
+  in the old red Project GM bar: "อันนี้เว็บเดิมเอาออกได้เลยครับ" (the old chrome, not the profiles). /players-seeking and
+  /find-team now render in app/network-frame.tsx (with the season data loaded, footballData) inside a
+  `.gm-product-shell .gm-content` wrapper so seeking.css still applies. Owner approved sprint 1 ("ผ่านครับผมชอบเลยครับ").
+  Checks: tsc, next build, seeking + presentation-navigation tests, screenshots at 1366 and iPhone 13.
+- **20 Dec 2026 — Players network sprint 2: "โปรไฟล์ฉัน", edit the profile card by card (dev).** Owner approved sprint 1
+  ("ผ่านครับผมชอบเลยครับ"); sprint 2 of the roadmap = create and edit a full profile. /me (app/me-editor.tsx, nav item
+  "โปรไฟล์ฉัน" replaces "สร้างโปรไฟล์"): sign in, then either "เริ่มสร้างโปรไฟล์" (the หาทีม form stays the core: name,
+  birth date, contact, parent mode) or the profile with LinkedIn-style cards, each with a pencil: nickname + up to 3
+  exact positions, skills (16 ideas + own), team history, awards/education, up to 8 clips with titles (YouTube, TikTok,
+  Facebook only), the player's own pages (adults only), "แสดงในฟีด" switch, หาทีม status (open 60 days / found a team /
+  close), and a profile-strength meter (7 items). Saved through /api/network/profile into gm:net:<space>:extras
+  (application/players-network-extras.ts: cleaned on save, counts capped, links only to the named sites, a minor keeps
+  no personal links). Every existing หาทีม profile is already editable: nothing to move. Profile pages now stay up after
+  the 60 หาทีม days (status active or found); the contact button shows only while "เปิดหาทีม". The owner sees
+  "แก้โปรไฟล์" on their own profile (app/network-owner-bar.tsx). Deleting a หาทีม profile deletes its parts too. The
+  laptop store stand-in learned HMGET and ZREVRANGE. Checks: tsc, npm run build, next build, run-tests (same 3 known
+  failures as before), players-network tests (+2), Playwright run on a laptop server: adult on 1366 px and a parent on
+  iPhone 13 signed in, made a profile, filled every card, a non-allowed clip and link were dropped, the child's full
+  name and links never shown, feed switch off/on works.
+- **20 Dec 2026 — หาคน and หางาน, LinkedIn's two sides (dev).** Owner, with a screenshot of the old "นักเตะหาทีม" list:
+  "ออกแบบใหม่ครับ ให้อิงตาม LinkedIn ครับ จะมีหางานกับหาคนเนอะ". New nav: หน้าแรก · หาคน · หางาน · แจ้งเตือน (soon) ·
+  โปรไฟล์ฉัน · ข้อมูลไทยลีก (phone bottom bar: the first four + ไทยลีก; "ฉัน" is the round button top right).
+  /people (หาคน, LinkedIn people search): search box + filter pills (เปิดหาทีม, ตำแหน่ง, อายุ, ระดับ) read from the address,
+  result rows with a green "หาทีม" ring like #OpenToWork, headline, region, team, skills; every profile that is up
+  (หาทีม active or found) with its own parts; a minor is found by the public short name only; samples (marked) only
+  when nothing matches. /jobs (หางาน, LinkedIn Jobs): my หาทีม settings, trial / team listings (4 samples, marked;
+  teams post their own in sprint 5), scam warning. The top search box searches /people. /players-seeking without ?p
+  now goes to /people?open=1; one profile with ?p= (the contact flow) stays. Files: application/players-network-search.ts,
+  app/players-network-lists.tsx, app/people, app/jobs, listNetworkProfiles in the store; region now comes from หาทีม.
+  Checks: tsc, next build, npm run build, players-network tests (+2), seeking/navigation/welcome tests, the sprint 2
+  browser run again, screenshots at 1366 and iPhone 13.
+- **20 Dec 2026 — Players network sprint 3: follow, เครือข่ายของฉัน, feed "ที่ติดตาม" (dev).** Owner on หาคน/หางาน:
+  "ดีขึ้นครับผม พัฒนาต่อไปครับผม". "ติดตาม" button (app/network-follow.tsx, one list per tab) on a profile (with
+  "ผู้ติดตาม N คน"), on each หาคน row and on feed posts; a guest is sent to sign in. /api/network/follow keeps
+  gm:net:<space>:following (member → handles, max 1,000) and gm:net:<space>:followers (handle → count; moves only on a
+  real change); deleting an account drops its following list. /network (LinkedIn's My Network): whom I follow, and
+  "คนที่คุณอาจรู้จัก" (application/players-network-search.ts suggestPeople: a team in common, same region, a nearby
+  position, open to a team; never me or someone I follow). Feed tabs ทั้งหมด / ที่ติดตาม (?f=following, read with the
+  session cookie on the server). หาคน has a "เครือข่ายของฉัน" pill (phones have no left column). Checks: tsc, next
+  build, npm run build, tests (players-network 9, seeking, navigation, welcome, membership: the same known failure),
+  browser run on a laptop server: follow from หาคน, count 1 on the profile, the card on /network, unfollow from the
+  profile back to 0 after reload, guest sees the sign-in card on the following tab.
+- **20 Dec 2026 — Players network sprint 4: a working feed (dev).** Owner: "พัฒนาต่อไปครับผม". Signed-in people with a
+  profile write posts (600 characters + one YouTube/TikTok/Facebook clip link) from the composer; everyone signed in can
+  like (👍), comment (300 characters), share (phone share sheet or copy link), report a post or comment, delete their own
+  post, and take a comment off their own post. A child's post (written by the parent's account or the automatic
+  "เปิดหาทีม" one) shows "ปิดคอมเมนต์" and the server refuses comments on it; a child's clip stays locked.
+  Notifications (/notifications, bell with a red count): someone followed me, liked or commented on my post (one per
+  person per day); opening the page marks them read. "ใครดูโปรไฟล์ของฉัน" on /me: signed-in visitors of the profile in
+  the last 30 days (one per visitor per day; guests are not counted; a parent sees who opened the child's profile).
+  Store: application/players-network-social.server.ts (gm:net:<space>:posts, feedlist LIST ≤500, likes, comments ≤50 per
+  post, notes ≤50, views ≤100, reports LIST ≤1,000), who-is-acting in players-network-actor.server.ts, one route
+  /api/network/social. Deleting an account also deletes the person's posts and notifications. Rate limits: 40 actions
+  a minute, 10 posts an hour. Not yet: a back-office page for the reports (they are kept). Checks: tsc, next build,
+  npm run build, run-tests (same 3 known failures), players-network tests (10), browser run with two people on a laptop
+  server: post with clip, parent post, like + comment, comments refused on the child's post, badge 2 → 0 after
+  opening notifications, the parent sees the adult in "who viewed", report, delete, a guest sees the posts.
+- **20 Dec 2026 — Players network sprint 5 (dev only): team pages for every kind of team, team listings with
+  "สนใจ", parents approve each contact with a child, back office › Players network.** Owner: "หน้าโปรไฟล์ทีมมียังครับ",
+  "ถ้าเป็นทีมโรงเรียน หรือ บอลเดินสายอะครับ", then "ได้ครับ คุณต้องคิด flow ทุกระดับนะครับเผื่อทุกอย่างอ่ะครับ".
+  Team pages /o/<t-id> (LinkedIn's company page) for 7 kinds: สโมสรไทยลีก, อะคาเดมี, ทีมโรงเรียน, ทีมมหาวิทยาลัย,
+  ทีมสมัครเล่น, ทีมบอลเดินสาย, ฟุตซอล. Anyone signed in makes one at /o/new (at most 3; same-name warning with links);
+  up to 5 admins join by an invite link (/o/<id>?join=<code>, the code can be changed); the last admin cannot leave.
+  Every team starts unverified (yellow warning); the back office gives the blue tick (a team asks with proof on the
+  page). A Thai League team's listings, and any listing for under-18s, stay off /jobs until the team is verified.
+  Players 18+ press "ฉันเล่นให้ทีมนี้" and an admin approves; no player under 18 is ever on a team page (school pages
+  included). Results the team types are labelled "แจ้งเอง"; Thai League teams point to the official data part.
+  Team contact shows only to signed-in members (60 a day). Listings (LinkedIn's job post, /jobs/<j-id>): คัดตัว,
+  รับเข้าทีม, หาผู้เล่นเสริม (บอลเดินสาย: date, field, positions, pay per match, 18+ only); a cost to the player above 0
+  shows an amber warning; at most 5 open per team; they close after their last day. "สนใจ" needs a player profile,
+  checks the age, notifies the team's admins; admins see who pressed it with profile links (a child: "ขอติดต่อ
+  ผู้ปกครอง"). /jobs now shows real listings with tabs (ทั้งหมด/คัดตัว/รับเข้าทีม/หาผู้เล่นเสริม/ที่ฉันกดสนใจ), the
+  samples only while none are up; /teams lists teams (verified first). Children: /api/seeking/contact now refuses a
+  child's contact details until the parent approved that member's request (/api/network/ask: the asker writes who
+  they are, optionally for a team they run; the parent approves or declines on /me "คำขอติดต่อลูกของคุณ"; declined
+  can ask again after 30 days); notifications for every step. /me also has "ทีมที่ฉันดูแล". Deleting an account takes
+  the person off their teams (a team left with no admin is hidden) and deletes a child's requests with the profile.
+  Back office › Players network (/admin/network): teams with tick requests first (verify, remove tick, refuse, hide,
+  show, delete) and every report (posts, comments, teams, listings) with delete/keep. Store keys gm:net:<space>:teams,
+  teamsof, listings, joblist (LIST ≤500), interest (≤300 each), myinterest, asks — application/players-network-teams.ts
+  (rules), players-network-teams.server.ts (store), players-network-jobs.server.ts (public pages),
+  players-network-admin.server.ts; routes /api/network/team, /listing, /ask, /api/admin/network; UI app/network-teams.tsx,
+  app/network-ask.tsx, app/admin-network.tsx, app/o/*, app/jobs/[id], app/teams. Checks: tsc, next build, npm run
+  build, run-tests, players-network tests (13), browser run with 5 accounts (2 coaches, adult player on a phone,
+  parent, school teacher): make a street team by the form, same-name warning, guest listing by the form, kids' listing
+  held, second admin joins by link on a phone (a wrong code refused), /jobs, "สนใจ" + team notification, a child
+  refused on a guest listing and on a roster, roster approve, result, applicants list, guest sees no admin panel or
+  invite code, teacher asks a parent → contact refused → parent approves on /me → contact shown to that teacher only.
+- **20 Dec 2026 — Under-18 limits off (dev only).** Owner: "ไม่ต้องสนใจข้อมูลเด็กอายุต่ำกว่า 18 แล้วครับ เสรีครับ" and
+  "โชว์หมดครับ" (the coordinator raised the stranger-contact and PDPA risk first; he kept his choice). One switch,
+  `MINOR_PRIVACY = false` in application/seeking.ts, turns off every extra limit: a child's full name shows (profile,
+  feed, search, หาทีม list), expected pay, clips unlocked, personal links, comments on a child's posts, contact
+  details after sign-in without the parent's approval step, children on team pages, listings for under-18s no longer
+  held for unverified teams, guest-player listings open to any age. What stays: a child's profile still needs the
+  parent's (or for a teen alone, a parent's or club's) contact and the consent box, and that adult is the contact.
+  Thai League teams' listings are still held until verified. Setting the switch to true brings every limit back.
+  Files: application/seeking.ts, players-network.ts, -seek.ts, -extras.ts, -store.server.ts, -teams.ts, -search.ts,
+  app/players-network-view.tsx, me-editor.tsx, network-teams.tsx, seeking-page.tsx, o/[handle], jobs/[id],
+  api/seeking/contact, api/network/social, api/network/team, i18n-th.ts; tests updated to the new rule. Checks: tsc,
+  next build, npm run build, players-network + seeking + welcome + navigation tests (36 pass), browser: a scout sees a
+  13-year-old's full name and the parent's contact, no lock note, search finds the child by surname.
+- **21 Dec 2026 — Privacy policy and terms cover the players network (dev only).** Before going live (owner asked
+  whether he can post the site in groups for profiles). /privacy: player profiles are public (search engines may show
+  them) with what they hold, who-viewed, posts/comments/likes/follows, team pages and listings (admins' names public,
+  team contact after sign-in, "สนใจ" shows name, age and profile link to the team), under-18 profiles need a parent's
+  consent and are public like adults' (owner 20 Dec: "โชว์หมดครับ"), the parent's contact is shown, deletion and
+  retention for profiles and team pages. /terms: new 5.1 (true content, no impersonation, parent consent for under-18,
+  no deceptive fees or harassment, what the blue tick means, Project GM is not a party to deals, removal). Dates 21 Dec
+  2026 (LEGAL_UPDATED; tests/contact-channels updated). Checks: tsc, next build, legal tests (same known failure).

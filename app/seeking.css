@@ -223,3 +223,4 @@
 .sk-morecontacts>summary::-webkit-details-marker{display:none}
 .sk-morecontacts[open]>summary{margin-bottom:8px}
 .sk-dateparts{grid-template-columns:1fr 1.15fr 1.2fr}
+.sk-netlink{display:inline-block;margin:0 0 10px;font-weight:700;color:var(--gm-accent,#B5122F)}
