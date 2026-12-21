@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { FollowButton } from "./network-follow";
 import { initials, isMinor, publicName, type NetworkProfile } from "@/application/players-network";
-import { AGE_BANDS, LEVEL_FILTERS, POS_GROUPS, headline, peopleHref, type PeopleQuery, type TeamListing } from "@/application/players-network-search";
+import { AGE_BANDS, LEVEL_FILTERS, POS_GROUPS, REGION_FILTERS, headline, peopleHref, type PeopleQuery, type TeamListing } from "@/application/players-network-search";
 
 function Pill({ href, on, children }: { href: string; on: boolean; children: React.ReactNode }) {
   return <Link className={`ls-pill${on ? " on" : ""}`} href={href} aria-current={on ? "true" : undefined}>{children}</Link>;
@@ -15,14 +15,14 @@ function Drop({ label, value, children }: { label: string; value: string; childr
 }
 
 export function PeopleView({ q, results, demo }: { q: PeopleQuery; results: NetworkProfile[]; demo: boolean }) {
-  const pos = POS_GROUPS.find(g => g.id === q.pos), age = AGE_BANDS.find(b => b.id === q.age), level = LEVEL_FILTERS.find(l => l.id === q.level);
-  const any = q.q || q.pos || q.age || q.level || q.open;
+  const pos = POS_GROUPS.find(g => g.id === q.pos), age = AGE_BANDS.find(b => b.id === q.age), level = LEVEL_FILTERS.find(l => l.id === q.level), reg = REGION_FILTERS.find(r => r.id === q.reg);
+  const any = q.q || q.pos || q.age || q.level || q.reg || q.open;
   return <div className="ls-wrap">
     <div className="ls-bar">
       <form action="/people" className="ls-q" role="search">
         {q.pos ? <input type="hidden" name="pos" value={q.pos} /> : null}{q.age ? <input type="hidden" name="age" value={q.age} /> : null}
-        {q.level ? <input type="hidden" name="level" value={q.level} /> : null}{q.open ? <input type="hidden" name="open" value="1" /> : null}
-        <input name="q" type="search" defaultValue={q.q} placeholder="ชื่อ ทีมเก่า จังหวัด หรือทักษะ" aria-label="ค้นหานักเตะ" /><button type="submit">ค้นหา</button>
+        {q.level ? <input type="hidden" name="level" value={q.level} /> : null}{q.reg ? <input type="hidden" name="reg" value={q.reg} /> : null}{q.open ? <input type="hidden" name="open" value="1" /> : null}
+        <input name="q" type="search" defaultValue={q.q} placeholder="ชื่อ จังหวัด โรงเรียน ทีมเก่า หรือทักษะ" aria-label="ค้นหานักเตะ" /><button type="submit">ค้นหา</button>
       </form>
       <div className="ls-pills">
         <Link className="ls-pill ls-net" href="/network">เครือข่ายของฉัน ›</Link>
@@ -30,6 +30,7 @@ export function PeopleView({ q, results, demo }: { q: PeopleQuery; results: Netw
         <Pill href={peopleHref(q, { open: true })} on={q.open}>● เปิดหาทีม</Pill>
         <Drop label="ตำแหน่ง" value={pos?.th ?? ""}>{POS_GROUPS.map(g => <Pill key={g.id} href={peopleHref(q, { pos: g.id })} on={q.pos === g.id}>{g.th}</Pill>)}</Drop>
         <Drop label="อายุ" value={age ? `${age.th} ปี` : ""}>{AGE_BANDS.map(b => <Pill key={b.id} href={peopleHref(q, { age: b.id })} on={q.age === b.id}>{b.th}</Pill>)}</Drop>
+        <Drop label="ภาค" value={reg?.th ?? ""}>{REGION_FILTERS.map(r => <Pill key={r.id} href={peopleHref(q, { reg: r.id })} on={q.reg === r.id}>{r.th}</Pill>)}</Drop>
         <Drop label="ระดับ" value={level?.th ?? ""}>{LEVEL_FILTERS.map(l => <Pill key={l.id} href={peopleHref(q, { level: l.id })} on={q.level === l.id}>{l.th}</Pill>)}</Drop>
         {any ? <Link className="ls-clear" href="/people">ล้างตัวกรอง</Link> : null}
       </div>

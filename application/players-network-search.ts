@@ -5,6 +5,7 @@
  * (?pos=…), so the pages work without JavaScript and a search can be shared as a link. Pure code only here.
  */
 import { SPORTS, isMinor, publicName, type NetworkProfile } from "./players-network";
+import { REGION_TH } from "./players-network-teams";
 
 export const POS_GROUPS = [
   { id: "GK", th: "ผู้รักษาประตู", ids: ["GK"] },
@@ -17,27 +18,29 @@ export const AGE_BANDS = [
   { id: "20-25", th: "20–25", min: 20, max: 25 }, { id: "26-34", th: "26–34", min: 26, max: 34 }, { id: "35", th: "35+", min: 35, max: 200 },
 ] as const;
 export const LEVEL_FILTERS = SPORTS.football.levels;
+export const REGION_FILTERS = (Object.entries(REGION_TH) as [string, string][]).map(([id, th]) => ({ id, th }));
 
-export type PeopleQuery = { q: string; pos: string; age: string; level: string; open: boolean };
+export type PeopleQuery = { q: string; pos: string; age: string; level: string; reg: string; open: boolean };
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 export function readPeopleQuery(sp: Record<string, string | string[] | undefined>): PeopleQuery {
-  const pos = one(sp.pos), age = one(sp.age), level = one(sp.level);
+  const pos = one(sp.pos), age = one(sp.age), level = one(sp.level), reg = one(sp.reg);
   return {
     q: one(sp.q).replace(/\s+/g, " ").trim().slice(0, 60),
     pos: POS_GROUPS.some(g => g.id === pos) ? pos : "",
     age: AGE_BANDS.some(b => b.id === age) ? age : "",
     level: LEVEL_FILTERS.some(l => l.id === level) ? level : "",
+    reg: REGION_FILTERS.some(r => r.id === reg) ? reg : "",
     open: one(sp.open) === "1",
   };
 }
 /** The address of a search with one filter changed (a pill toggles: the same value again clears it). */
 export function peopleHref(q: PeopleQuery, change: Partial<PeopleQuery>): string {
   const next = { ...q, ...change };
-  for (const k of ["pos", "age", "level"] as const) if (k in change && change[k] === q[k]) next[k] = "";
+  for (const k of ["pos", "age", "level", "reg"] as const) if (k in change && change[k] === q[k]) next[k] = "";
   if ("open" in change && change.open === q.open) next.open = !q.open;
   const s = new URLSearchParams();
   if (next.q) s.set("q", next.q); if (next.pos) s.set("pos", next.pos); if (next.age) s.set("age", next.age);
-  if (next.level) s.set("level", next.level); if (next.open) s.set("open", "1");
+  if (next.level) s.set("level", next.level); if (next.reg) s.set("reg", next.reg); if (next.open) s.set("open", "1");
   const str = s.toString();
   return `/people${str ? `?${str}` : ""}`;
 }
@@ -53,10 +56,12 @@ export function matchesPeople(p: NetworkProfile, q: PeopleQuery): boolean {
   if (q.pos) { const g = POS_GROUPS.find(x => x.id === q.pos)!; if (!p.positions.some(id => (g.ids as readonly string[]).includes(id))) return false; }
   if (q.age) { const b = AGE_BANDS.find(x => x.id === q.age)!; if (p.age === null || p.age < b.min || p.age > b.max) return false; }
   if (q.level && p.level !== q.level) return false;
+  if (q.reg && p.region !== REGION_FILTERS.find(r => r.id === q.reg)!.th) return false;
   if (q.q) {
     // The public name (MINOR_PRIVACY off since 20 Dec 2026: the full name for everyone).
     const name = publicName(p.name, isMinor(p) && !p.minorShort);
-    const hay = [name, p.nickname, p.region, ...p.career.map(c => c.team), ...p.skills, headline(p)].filter(Boolean).join(" ").toLowerCase();
+    // The player's own "about" counts too: a province or school typed there is found (21 Dec 2026).
+    const hay = [name, p.nickname, p.region, p.bio, ...p.career.map(c => c.team), ...p.skills, headline(p)].filter(Boolean).join(" ").toLowerCase();
     if (!q.q.toLowerCase().split(" ").every(w => hay.includes(w))) return false;
   }
   return true;

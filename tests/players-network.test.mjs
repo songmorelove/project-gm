@@ -95,7 +95,7 @@ test("profile parts: a minor keeps personal links like an adult; the career orde
 const S = (await load("../application/players-network-search.ts")).m;
 test("หาคน: filters are read from the address, unknown values dropped, a pill toggles", () => {
   const q = S.readPeopleQuery({ q: "  ธนพล  ", pos: "MF", age: "nope", level: "T3", open: "1" });
-  assert.deepEqual(q, { q: "ธนพล", pos: "MF", age: "", level: "T3", open: true });
+  assert.deepEqual(q, { q: "ธนพล", pos: "MF", age: "", level: "T3", reg: "", open: true });
   assert.equal(S.peopleHref(q, { pos: "MF" }), "/people?q=%E0%B8%98%E0%B8%99%E0%B8%9E%E0%B8%A5&level=T3&open=1");
   assert.equal(S.peopleHref({ q: "", pos: "", age: "", level: "", open: false }, { open: true }), "/people?open=1");
 });

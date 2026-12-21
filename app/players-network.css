@@ -353,3 +353,10 @@
  :root:root .tm-row{flex-wrap:wrap}
 }
 .tm-page .ls-card .ls-empty{padding:8px 0}
+/* Contact in place on the profile (app/network-contact.tsx) */
+.pn-acts{flex-wrap:wrap}button.pn-btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+.pn-contact{flex-basis:100%;order:9;margin-top:4px;padding:12px 14px;border-radius:12px;background:#fff;color:#0F2239}
+.pn-contact ul{list-style:none;margin:0;padding:0}.pn-contact li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #EEF1F4;font-size:15px}
+.pn-contact li span{color:#53647A}.pn-contact li a,.pn-contact li b{font-weight:800;color:#1F5C99;text-decoration:none}
+.pn-contact p{margin:0}.pn-contact small{display:block;margin-top:8px;color:#8A5A00;font-size:12px}
+@media (max-width:760px){:root:root .pn-acts .pn-btn{font-size:14px;white-space:nowrap;padding:11px 4px}}

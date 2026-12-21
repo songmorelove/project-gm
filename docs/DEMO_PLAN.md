@@ -1208,3 +1208,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   retention for profiles and team pages. /terms: new 5.1 (true content, no impersonation, parent consent for under-18,
   no deceptive fees or harassment, what the blue tick means, Project GM is not a party to deals, removal). Dates 21 Dec
   2026 (LEGAL_UPDATED; tests/contact-channels updated). Checks: tsc, next build, legal tests (same known failure).
+- **21 Dec 2026 — Live: players network rounds 1–5 + privacy/terms** (owner: "ขึ้น live ครับผม"; merge 26d6bec).
+  Then, from walking the owner's two stories end to end (a parent lists a ม.3 child in Lopburi and a school coach finds
+  and contacts; a 22-year-old T3 player found and contacted by a บอลเดินสาย owner), on dev: contact opens in place on
+  the profile (app/network-contact.tsx; same /api/seeking/contact rules) instead of a detour through the old หาทีม page;
+  หาคน gets a ภาค filter and searches the player's own "about" text, so "ลพบุรี" finds a profile that says so (there is
+  no province field yet). Checks: tsc, next build, players-network tests (13), browser run of both stories.

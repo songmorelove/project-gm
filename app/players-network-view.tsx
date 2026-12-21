@@ -8,6 +8,7 @@ import { OwnerBar } from "./network-owner-bar";
 import { FollowButton, FollowStat } from "./network-follow";
 import { Composer, PostActions } from "./network-social";
 import { MINOR_PRIVACY } from "@/application/seeking";
+import { ContactButton } from "./network-contact";
 import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
@@ -61,7 +62,7 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
         {p.availableFrom ? <span className="pn-b o">พร้อมเล่น {thDate(p.availableFrom)}</span> : null}
       </div>
       {p.demo ? <div className="pn-acts"><span className="pn-btn w">{kid ? "ขอติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</span><span className="pn-btn t">★ บันทึก</span><span className="pn-btn t">แชร์</span></div>
-        : <div className="pn-acts"><FollowButton handle={p.handle} />{p.seeking ? <Link className="pn-btn w" href={`/players-seeking?p=${encodeURIComponent(p.handle)}`}>{kid ? "ติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</Link> : null}
+        : <div className="pn-acts"><FollowButton handle={p.handle} />{p.seeking ? <ContactButton handle={p.handle} kid={kid} /> : null}
           <a className="pn-btn t" href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ LINE</a>
           <a className="pn-btn t" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ FB</a></div>}
     </header>
