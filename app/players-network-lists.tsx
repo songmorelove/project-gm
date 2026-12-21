@@ -13,6 +13,7 @@ import { AGE_BANDS, LEVEL_FILTERS, POS_GROUPS, REGION_FILTERS, headline, peopleH
 function Pill({ href, on, children }: { href: string; on: boolean; children: React.ReactNode }) {
   return <Link className={`ls-pill${on ? " on" : ""}`} href={href} aria-current={on ? "true" : undefined}>{children}</Link>;
 }
+// Keyed by its value where used: after a pick the menu closes, so it does not cover the first results.
 function Drop({ label, value, children }: { label: string; value: string; children: React.ReactNode }) {
   return <details className={`ls-drop${value ? " on" : ""}`}><summary>{value || label}<ChevronDown size={15} aria-hidden /></summary><div>{children}</div></details>;
 }
@@ -36,10 +37,10 @@ export function PeopleView({ q, results, demo, total = results.length, page = 1,
       </form>
       <div className="ls-pills">
         <Pill href={peopleHref(q, { open: true })} on={q.open}>กำลังหาทีม</Pill>
-        <Drop label="ตำแหน่ง" value={pos?.th ?? ""}>{POS_GROUPS.map(g => <Pill key={g.id} href={peopleHref(q, { pos: g.id })} on={q.pos === g.id}>{g.th}</Pill>)}</Drop>
-        <Drop label="อายุ" value={age ? `${age.th} ปี` : ""}>{AGE_BANDS.map(b => <Pill key={b.id} href={peopleHref(q, { age: b.id })} on={q.age === b.id}>{b.th}</Pill>)}</Drop>
-        <Drop label="ภาค" value={reg?.th ?? ""}>{REGION_FILTERS.map(r => <Pill key={r.id} href={peopleHref(q, { reg: r.id })} on={q.reg === r.id}>{r.th}</Pill>)}</Drop>
-        <Drop label="ระดับ" value={level?.th ?? ""}>{LEVEL_FILTERS.map(l => <Pill key={l.id} href={peopleHref(q, { level: l.id })} on={q.level === l.id}>{l.th}</Pill>)}</Drop>
+        <Drop key={"ตำแหน่ง" + (pos?.th ?? "")} label="ตำแหน่ง" value={pos?.th ?? ""}>{POS_GROUPS.map(g => <Pill key={g.id} href={peopleHref(q, { pos: g.id })} on={q.pos === g.id}>{g.th}</Pill>)}</Drop>
+        <Drop key={"อายุ" + (age ? `${age.th} ปี` : "")} label="อายุ" value={age ? `${age.th} ปี` : ""}>{AGE_BANDS.map(b => <Pill key={b.id} href={peopleHref(q, { age: b.id })} on={q.age === b.id}>{b.th}</Pill>)}</Drop>
+        <Drop key={"ภาค" + (reg?.th ?? "")} label="ภาค" value={reg?.th ?? ""}>{REGION_FILTERS.map(r => <Pill key={r.id} href={peopleHref(q, { reg: r.id })} on={q.reg === r.id}>{r.th}</Pill>)}</Drop>
+        <Drop key={"ระดับ" + (level?.th ?? "")} label="ระดับ" value={level?.th ?? ""}>{LEVEL_FILTERS.map(l => <Pill key={l.id} href={peopleHref(q, { level: l.id })} on={q.level === l.id}>{l.th}</Pill>)}</Drop>
         {any ? <Link className="ls-clear" href="/people">ล้างตัวกรอง</Link> : null}
       </div>
     </div>

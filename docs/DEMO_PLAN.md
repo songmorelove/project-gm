@@ -53,7 +53,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
-- 22 Dec (owner: "ต่อไปคุณช่วยดูเรื่อง ux ui ทีครับ อยากอัพเกรด") — **Players network UX refresh, on a branch, waiting for his choice; not on dev or live.**
+- 22 Dec (owner: "ต่อไปคุณช่วยดูเรื่อง ux ui ทีครับ อยากอัพเกรด") — **Players network UX refresh, on dev** (he chose “ใช้แบบใหม่” after the old/new comparison); not on live.
   One action colour (red), green only for กำลังหาทีม; phone bar = หน้าแรก, หาคน, ลงฟรี (+), หางาน, ฉัน, with bell and Thai league at the top; feed opens
   with one welcome block and a row of players looking for a team, 15 posts a page; หาคน rows with a small pitch showing the position; หางาน cards
   start with the date; new profile header, team shields (made-up colours, never a crest), sign-in page with three steps, empty pages with one next step.

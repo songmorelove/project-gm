@@ -24,7 +24,7 @@
 .nf-shell .ls-warn{background:#FFF8E8;border-color:#EBD9A8}
 
 /* drawings */
-.nv-pitch{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:60px;color:var(--mute)}
+.nv-pitch{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;width:60px;color:var(--mute)}
 .nv-pitch svg{display:block;width:60px;height:40px;fill:none;stroke:#AEBBB3;stroke-width:1}
 .nv-pitch svg rect{fill:#EAF2EC}.nv-pitch svg .main{fill:var(--red);stroke:#fff;stroke-width:1.5}.nv-pitch svg .alt{fill:#D98C9A;stroke:none}
 .nv-pitch b{font-size:12px;font-weight:700;line-height:1}
@@ -89,6 +89,8 @@
 .nv-empty svg{width:min(240px,70%);fill:none;stroke:#AEBBB3;stroke-width:1.5}.nv-empty svg rect{fill:#EAF2EC}.nv-empty svg .main{fill:var(--red);stroke:#fff}
 .nf-shell .nv-empty h2{margin:18px 0 0;font-size:20px;font-weight:800}.nv-empty p{margin:6px 0 16px;max-width:36ch;font-size:15px;line-height:1.55;color:var(--mute)}
 .nf-shell .nv-empty .me-btn{min-height:46px;padding:0 22px;font-size:15px}
+
+.nf-shell .nw-card .pn-sample{align-self:center;margin:4px 0 0}
 
 /* หางาน */
 .ls-date{flex:none;align-self:flex-start;display:flex;flex-direction:column;align-items:center;width:58px;padding:8px 0;border-radius:10px;background:var(--tint);color:var(--ink);line-height:1.25}
