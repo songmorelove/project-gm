@@ -94,6 +94,8 @@ export type FeedPost = {
   id: string; kind: "text" | "clip" | "seeking" | "official_goal" | "trial" | "achievement";
   author: { name: string; sub: string; verified?: boolean; site?: boolean; handle?: string };
   when: string; body: string; clip?: Clip | null;
+  /** A picture with the post (samples only for now: drawings in public/network/samples, marked "ภาพตัวอย่าง"). */
+  image?: { src: string; alt: string } | null;
   goal?: { score: string; detail: string; league: string } | null;
   trial?: { title: string; detail: string; tags: string[] } | null;
   likes: number; comments: number; demo?: boolean; minorAuthor?: boolean;

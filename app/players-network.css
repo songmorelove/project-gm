@@ -360,3 +360,7 @@
 .pn-contact li span{color:#53647A}.pn-contact li a,.pn-contact li b{font-weight:800;color:#1F5C99;text-decoration:none}
 .pn-contact p{margin:0}.pn-contact small{display:block;margin-top:8px;color:#8A5A00;font-size:12px}
 @media (max-width:760px){:root:root .pn-acts .pn-btn{font-size:14px;white-space:nowrap;padding:11px 4px}}
+/* Sample posts (owner 21 Dec 2026: "หารูปมาใส่ครับ และเขียนไว้หน่อยครับ ว่าเป็นตัวอย่าง") */
+.pn-sample{flex:none;align-self:flex-start;margin-left:auto;padding:3px 10px;border-radius:99px;background:#FFF4D6;color:#8A5A00;font-size:12px;font-weight:800;border:1px solid #F2D58A}
+.pn-sample-line{color:#8A5A00;font-weight:700}
+.pn-img{display:block;width:calc(100% + 28px);max-width:none;height:auto;aspect-ratio:16/9;margin:10px -14px 0;object-fit:cover;background:#E3E8EE}

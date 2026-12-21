@@ -111,8 +111,9 @@ function FeedColumn({ posts, hasProfile }: { posts: FeedPost[]; hasProfile: bool
     <Composer hasProfile={hasProfile} />
     {posts.map(p => <article key={p.id} className="pn-post">
       <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : initials(p.author.name)}</span>
-        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.author.handle && !p.demo && !p.social?.mine ? <FollowButton handle={p.author.handle} compact /> : null}</header>
-      <p className="pn-body">{p.body}</p>
+        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.demo ? <span className="pn-sample" title="โพสต์ตัวอย่าง ชื่อและข้อมูลสมมติ">ตัวอย่าง</span> : null}{p.author.handle && !p.demo && !p.social?.mine ? <FollowButton handle={p.author.handle} compact /> : null}</header>
+      <p className="pn-body">{p.demo ? <span className="pn-sample-line">โพสต์ตัวอย่าง · </span> : null}{p.body}</p>
+      {p.image ? <img className="pn-img" src={p.image.src} alt={p.image.alt} width={1200} height={675} loading="lazy" /> : null}
       {p.goal ? <div className="pn-goal"><span>✓ ข้อมูลทางการ · {p.goal.league}</span><b>{p.goal.score}</b><small>{p.goal.detail}</small></div> : null}
       {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div><span className="pn-btn">✋ ผมสนใจ</span></div> : null}
       {p.clip ? <ClipCard clip={p.clip} locked={p.minorAuthor && MINOR_PRIVACY} /> : null}

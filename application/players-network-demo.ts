@@ -58,13 +58,15 @@ export const DEMO_PROFILES: NetworkProfile[] = [
 export const DEMO_FEED: FeedPost[] = [
   { id: "d1", kind: "official_goal", demo: true, author: { name: "ผลงานจากข้อมูลทางการ", sub: "อัตโนมัติ", site: true }, when: "2 ชม.",
     body: "ธนพล ตัวอย่าง ยิงประตูในไทยลีก 3 เมื่อวานนี้", goal: { score: "สโมสร A 2–1 สโมสร E", detail: "ประตูนาที 67′ · ลงเล่นเต็ม 90 นาที", league: "ไทยลีก 3" },
-    clip: { provider: "official", url: "#demo", title: "คลิปประตูจากไฮไลต์ทางการ" }, likes: 86, comments: 12 },
+    image: { src: "/network/samples/goal.svg", alt: "ภาพตัวอย่าง: สกอร์ 2–1 และลูกบอลในประตู" }, likes: 86, comments: 12 },
   { id: "d2", kind: "trial", demo: true, author: { name: "สโมสร D", sub: "สโมสรไทยลีก 3 · ภาคเหนือ", verified: true }, when: "5 ชม.",
     body: "เปิดคัดตัวนักเตะอายุ 18–25 ปี ทุกตำแหน่ง วันที่ 10 ม.ค. 2027 ฟรี ไม่มีค่าใช้จ่าย",
+    image: { src: "/network/samples/trial.svg", alt: "ภาพตัวอย่าง: กรวยซ้อมบนสนามหญ้า เปิดคัดตัวนักเตะ" },
     trial: { title: "ประกาศคัดตัว · สโมสร D", detail: "10 ม.ค. 2027 · ทุกตำแหน่ง · อายุ 18–25", tags: ["ฟรี"] }, likes: 41, comments: 5 },
   { id: "d3", kind: "seeking", demo: true, author: { name: "ธนพล ตัวอย่าง", sub: "กองกลางตัวรับ · ไทยลีก 3", handle: "demo-thanaphon" }, when: "1 วัน",
     body: "เปิดหาทีมครึ่งฤดูกาลหลังครับ ลงคลิปไฮไลต์ใหม่ไว้ในโปรไฟล์แล้ว",
-    clip: { provider: "youtube", url: "#demo", title: "ไฮไลต์ฤดูกาล 2025/26" }, likes: 33, comments: 4 },
+    image: { src: "/network/samples/seeking.svg", alt: "ภาพตัวอย่าง: รองเท้าสตั๊ดกับลูกบอล เปิดหาทีม" }, likes: 33, comments: 4 },
   { id: "d4", kind: "text", demo: true, author: { name: "โค้ชทีมมหาวิทยาลัย B", sub: "โค้ช", verified: true }, when: "2 วัน",
-    body: "ยินดีกับลูกทีมเก่า ธนพล ที่ได้ไปเล่นไทยลีก 3 ครับ ภูมิใจมาก", likes: 54, comments: 8 },
+    body: "ยินดีกับลูกทีมเก่า ธนพล ที่ได้ไปเล่นไทยลีก 3 ครับ ภูมิใจมาก",
+    image: { src: "/network/samples/congrats.svg", alt: "ภาพตัวอย่าง: ถ้วยรางวัล ยินดีด้วย" }, likes: 54, comments: 8 },
 ];

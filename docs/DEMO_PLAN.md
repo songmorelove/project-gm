@@ -1214,3 +1214,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   the profile (app/network-contact.tsx; same /api/seeking/contact rules) instead of a detour through the old หาทีม page;
   หาคน gets a ภาค filter and searches the player's own "about" text, so "ลพบุรี" finds a profile that says so (there is
   no province field yet). Checks: tsc, next build, players-network tests (13), browser run of both stories.
+
+- 21 Dec 2026 (sample posts get pictures and a clear "ตัวอย่าง" label). Owner: "พวกโพสตัวอย่างอ่ะครับ หารูปมาใส่ครับ
+  และเขียนไว้หน่อยครับ ว่าเป็นตัวอย่างครับผม". On dev: the four sample feed posts each carry a drawn picture
+  (public/network/samples/*.svg, our own drawings: no real people, club logos or broadcast frames, each stamped
+  "ภาพตัวอย่าง"), a yellow "ตัวอย่าง" badge in the post header, and "โพสต์ตัวอย่าง ·" at the start of the text.
+  FeedPost gained an optional image. Checks: tsc, next build, players-network tests (13), browser check on phone and desktop.
