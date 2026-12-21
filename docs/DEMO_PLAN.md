@@ -1200,3 +1200,11 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   api/seeking/contact, api/network/social, api/network/team, i18n-th.ts; tests updated to the new rule. Checks: tsc,
   next build, npm run build, players-network + seeking + welcome + navigation tests (36 pass), browser: a scout sees a
   13-year-old's full name and the parent's contact, no lock note, search finds the child by surname.
+- **21 Dec 2026 — Privacy policy and terms cover the players network (dev only).** Before going live (owner asked
+  whether he can post the site in groups for profiles). /privacy: player profiles are public (search engines may show
+  them) with what they hold, who-viewed, posts/comments/likes/follows, team pages and listings (admins' names public,
+  team contact after sign-in, "สนใจ" shows name, age and profile link to the team), under-18 profiles need a parent's
+  consent and are public like adults' (owner 20 Dec: "โชว์หมดครับ"), the parent's contact is shown, deletion and
+  retention for profiles and team pages. /terms: new 5.1 (true content, no impersonation, parent consent for under-18,
+  no deceptive fees or harassment, what the blue tick means, Project GM is not a party to deals, removal). Dates 21 Dec
+  2026 (LEGAL_UPDATED; tests/contact-channels updated). Checks: tsc, next build, legal tests (same known failure).
