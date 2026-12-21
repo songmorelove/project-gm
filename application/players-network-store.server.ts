@@ -19,6 +19,7 @@
 import { memberSpace } from "./membership";
 import { membershipLive, sessionMember } from "./member-status.server";
 import { DEMO_FEED, DEMO_PROFILES } from "./players-network-demo";
+import { isSimHandle, simEnabled, simWorld } from "./players-network-sim";
 import type { FeedPost, NetworkProfile } from "./players-network";
 import { storePipeline, usageReady } from "./usage-store.server";
 import { MINOR_PRIVACY, isListed, isSeekId, publicView } from "./seeking";
@@ -40,6 +41,8 @@ const FEED_PAGE = 20;
 const parse = <T>(json: unknown): T | null => { try { return typeof json === "string" ? JSON.parse(json) as T : null; } catch { return null; } };
 
 export async function profileByHandle(handle: string, env: Env = process.env): Promise<NetworkProfile | null> {
+  // The dev site's made-up crowd (players-network-sim.ts); never on live.
+  if (isSimHandle(handle)) return simEnabled(env) ? simWorld().people.find(p => p.handle === handle) ?? null : null;
   if (usageReady(env)) {
     const [json] = await storePipeline([["HGET", netKey("profiles", env), handle]], env).catch(() => [null]);
     const p = parse<NetworkProfile>(json);
@@ -55,11 +58,12 @@ export async function profileByHandle(handle: string, env: Env = process.env): P
       }
     }
   }
-  return DEMO_PROFILES.find(p => p.handle === handle) ?? null;
+  // Samples only on the dev site; the live site shows real people only (owner 21 Dec 2026: "ที่ prd ทำว่างๆไว้ … ยึดตามจริง").
+  return simEnabled(env) ? DEMO_PROFILES.find(p => p.handle === handle) ?? null : null;
 }
 
 export async function feedPosts(env: Env = process.env, viewer: string | null = null): Promise<FeedPost[]> {
-  if (!usageReady(env)) return DEMO_FEED;
+  if (!usageReady(env)) return simEnabled(env) ? DEMO_FEED : [];
   const now = Date.now(), today = bangkokDay(now);
   // Posts people wrote (sprint 4) and everyone who opened "หาทีม", newest first; samples fill in while the feed is young.
   const written = (await recentPosts(FEED_PAGE, env).catch(() => [])).map(p => ({ at: p.at, post: writtenPost(p, now), owner: p.owner }));
@@ -76,7 +80,7 @@ export async function feedPosts(env: Env = process.env, viewer: string | null = 
     return { ...post, likes: likes.length, comments: comments.length, social: { liked: !!viewer && likes.includes(viewer), mine: !!viewer && owner === viewer, commentsOff: minor,
       comments: comments.map(c => ({ id: c.id, at: c.at, name: c.name, handle: c.handle, body: c.body, mine: !!viewer && c.owner === viewer })) } };
   });
-  return posts.length >= 5 ? posts : [...posts, ...DEMO_FEED];
+  return posts.length >= 5 || !simEnabled(env) ? posts : [...posts, ...DEMO_FEED];
 }
 
 function writtenPost(p: StoredPost, now: number): FeedPost {

@@ -62,6 +62,8 @@ export type NetworkProfile = {
   /** The adult player's own pages (Facebook, Instagram, TikTok, YouTube); never for a minor. */
   links?: { kind: "facebook" | "instagram" | "tiktok" | "youtube"; url: string }[];
   views30?: number; updated: string;
+  /** Sample crowd on dev only (players-network-sim.ts): province and an AI-generated picture. */
+  province?: string; photo?: string | null;
   /** The name is already the public short form of a minor (from "หาทีม"). */
   minorShort?: boolean;
 };
@@ -73,7 +75,8 @@ export function publicName(name: string, minor: boolean) {
 }
 export const initials = (name: string) => {
   const parts = name.trim().split(/\s+/).filter(Boolean);
-  return parts.slice(0, 2).map(p => [...p.replace(/^["'“]/, "")][0] ?? "").join("").toUpperCase();
+  // A Thai leading vowel (เ แ โ ใ ไ) is not the word's first sound: "เสือ" → "ส".
+  return parts.slice(0, 2).map(p => [...p.replace(/^["'“]/, "").replace(/^[เแโใไ](?=.)/, "")][0] ?? "").join("").toUpperCase();
 };
 export const levelLabel = (sport: SportId, id?: string) => SPORTS[sport].levels.find(l => l.id === id)?.th ?? id ?? "";
 export const positionLabel = (sport: SportId, id: string) => SPORTS[sport].positions.find(p => p.id === id)?.th ?? id;
@@ -92,10 +95,12 @@ export function clipEmbed(c: Clip): string | null {
 
 export type FeedPost = {
   id: string; kind: "text" | "clip" | "seeking" | "official_goal" | "trial" | "achievement";
-  author: { name: string; sub: string; verified?: boolean; site?: boolean; handle?: string };
+  author: { name: string; sub: string; verified?: boolean; site?: boolean; handle?: string; photo?: string | null; team?: string };
   when: string; body: string; clip?: Clip | null;
+  /** A picture with the post (samples only for now: drawings in public/network/samples, marked "ภาพตัวอย่าง"). */
+  image?: { src: string; alt: string } | null;
   goal?: { score: string; detail: string; league: string } | null;
-  trial?: { title: string; detail: string; tags: string[] } | null;
+  trial?: { title: string; detail: string; tags: string[]; href?: string } | null;
   likes: number; comments: number; demo?: boolean; minorAuthor?: boolean;
   /** Real posts only (sprint 4): what this visitor did and may do. A child's post takes no comments. */
   social?: { liked: boolean; comments: PublicComment[]; commentsOff: boolean; mine: boolean };

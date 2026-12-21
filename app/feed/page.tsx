@@ -4,6 +4,7 @@ import { NetworkShell } from "../network-shell";
 import { FeedView } from "../players-network-view";
 import { feedPosts, followingOf, viewerOf } from "@/application/players-network-store.server";
 import { profileOf } from "@/application/seeking-store.server";
+import { simActive, simWorld } from "@/application/players-network-sim";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "ฟีด · Project GM", robots: { index: false } };
@@ -13,8 +14,11 @@ export const metadata: Metadata = { title: "ฟีด · Project GM", robots: { 
 export default async function FeedPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const tab = (await searchParams).f === "following" ? "following" : "all";
   const jar = await cookies();
-  const viewer = await viewerOf(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "));
-  const [posts, mine] = await Promise.all([feedPosts(process.env, viewer?.id ?? null), viewer ? profileOf(viewer.id).catch(() => null) : null]);
+  const header = jar.getAll().map(c => `${c.name}=${c.value}`).join("; ");
+  const viewer = await viewerOf(header);
+  const [found, mine] = await Promise.all([feedPosts(process.env, viewer?.id ?? null), viewer ? profileOf(viewer.id).catch(() => null) : null]);
+  // Dev only: the made-up crowd of 1,000 people (players-network-sim.ts) after the real posts.
+  const posts = simActive(header) ? [...found.filter(p => !p.demo), ...simWorld().feed] : found;
   const hasProfile = viewer ? !!mine && mine.status !== "removed" : null;
   if (tab === "all") return <NetworkShell><FeedView posts={posts} tab="all" signedIn={!!viewer} hasProfile={hasProfile} /></NetworkShell>;
   const following = viewer ? await followingOf(viewer.id).catch(() => []) : [];

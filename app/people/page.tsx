@@ -4,15 +4,24 @@ import { PeopleView } from "../players-network-lists";
 import { listNetworkProfiles } from "@/application/players-network-store.server";
 import { DEMO_PROFILES } from "@/application/players-network-demo";
 import { matchesPeople, readPeopleQuery } from "@/application/players-network-search";
+import { cookies } from "next/headers";
+import { simActive, simEnabled, simWorld } from "@/application/players-network-sim";
+
+const PAGE = 40;
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "หาคน · ค้นหานักเตะ · Project GM" };
 
 // หาคน (LinkedIn's people search), owner 20 Dec 2026: app/players-network-lists.tsx.
 export default async function PeoplePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const q = readPeopleQuery(await searchParams);
-  const found = (await listNetworkProfiles()).filter(p => matchesPeople(p, q));
-  // Samples only while nobody matches, always marked "ตัวอย่าง".
-  const demo = found.length === 0;
-  return <NetworkShell><PeopleView q={q} results={demo ? DEMO_PROFILES : found} demo={demo} /></NetworkShell>;
+  const sp = await searchParams, q = readPeopleQuery(sp);
+  const jar = await cookies(), sim = simActive(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "));
+  // Dev only: the made-up crowd joins the real profiles (players-network-sim.ts), 40 a page.
+  const all = [...(await listNetworkProfiles()), ...(sim ? simWorld().people : [])];
+  const found = all.filter(p => matchesPeople(p, q));
+  // Samples only on the dev site while nobody matches, marked "ตัวอย่าง"; live shows real people only (21 Dec 2026).
+  const demo = found.length === 0 && simEnabled();
+  const pageNo = Math.max(1, Math.min(100, Number(typeof sp.n === "string" ? sp.n : 1) || 1));
+  const shown = demo ? DEMO_PROFILES : found.slice((pageNo - 1) * PAGE, pageNo * PAGE);
+  return <NetworkShell><PeopleView q={q} results={shown} demo={demo} total={demo ? 0 : found.length} page={pageNo} pages={Math.ceil(found.length / PAGE)} sim={sim} /></NetworkShell>;
 }

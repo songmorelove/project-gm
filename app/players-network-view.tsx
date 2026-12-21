@@ -8,7 +8,9 @@ import { OwnerBar } from "./network-owner-bar";
 import { FollowButton, FollowStat } from "./network-follow";
 import { Composer, PostActions } from "./network-social";
 import { MINOR_PRIVACY } from "@/application/seeking";
-import { clipEmbed, initials, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
+import { ContactButton } from "./network-contact";
+import { Face } from "./network-face";
+import { clipEmbed, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
 const FOOT = { right: "ขวา", left: "ซ้าย", both: "สองเท้า" } as const;
@@ -48,10 +50,10 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
     {p.demo ? <DemoNote /> : <OwnerBar handle={p.handle} />}
     <header className="pn-hero">
       <div className="pn-hrow">
-        <span className="pn-av" aria-hidden>{initials(name)}</span>
+        <span className="pn-av" aria-hidden><Face name={name} photo={p.photo} /></span>
         <div><h1>{name}</h1>
           <p>{[p.nickname ? `“${p.nickname}”` : "", main, p.age !== null ? `${p.age} ปี` : ""].filter(Boolean).join(" · ")}</p>
-          <p>{[levelLabel(p.sport, p.level), p.region].filter(Boolean).join(" · ")}</p>
+          <p>{[levelLabel(p.sport, p.level), p.province, p.region].filter(Boolean).join(" · ")}</p>
           {p.demo ? null : <p><FollowStat handle={p.handle} count={followers} /></p>}</div>
       </div>
       <div className="pn-badges">
@@ -61,7 +63,7 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
         {p.availableFrom ? <span className="pn-b o">พร้อมเล่น {thDate(p.availableFrom)}</span> : null}
       </div>
       {p.demo ? <div className="pn-acts"><span className="pn-btn w">{kid ? "ขอติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</span><span className="pn-btn t">★ บันทึก</span><span className="pn-btn t">แชร์</span></div>
-        : <div className="pn-acts"><FollowButton handle={p.handle} />{p.seeking ? <Link className="pn-btn w" href={`/players-seeking?p=${encodeURIComponent(p.handle)}`}>{kid ? "ติดต่อผู้ปกครอง" : "ติดต่อนักเตะ"}</Link> : null}
+        : <div className="pn-acts"><FollowButton handle={p.handle} />{p.seeking ? <ContactButton handle={p.handle} kid={kid} /> : null}
           <a className="pn-btn t" href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ LINE</a>
           <a className="pn-btn t" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`${SITE}/p/${p.handle}`)}`} target="_blank" rel="noopener noreferrer">แชร์ FB</a></div>}
     </header>
@@ -102,18 +104,20 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
   </article>;
 }
 
-function FeedColumn({ posts, hasProfile }: { posts: FeedPost[]; hasProfile: boolean | null }) {
+function FeedColumn({ posts, hasProfile, emptyNote = false }: { posts: FeedPost[]; hasProfile: boolean | null; emptyNote?: boolean }) {
   return <div className="pn-feed">
     {posts.some(p => p.demo) ? <DemoNote /> : null}
     <div className="pn-sports">{Object.values(SPORTS).map(s => <span key={s.id} className={s.enabled ? "on" : ""}>{s.nameTh}{s.enabled ? "" : " (เร็วๆ นี้)"}</span>)}</div>
     {hasProfile ? null : <Link className="pn-cta" href="/me">＋ สร้างโปรไฟล์นักเตะของฉัน ฟรี</Link>}
     <Composer hasProfile={hasProfile} />
+    {posts.length || !emptyNote ? null : <div className="pn-post pn-empty"><b>ยังไม่มีโพสต์</b><p>เป็นคนแรกที่แชร์ผลงาน คลิป หรือเปิดหาทีม แล้วทีมและโค้ชจะเห็นที่นี่</p></div>}
     {posts.map(p => <article key={p.id} className="pn-post">
-      <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : initials(p.author.name)}</span>
-        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.author.handle && !p.demo && !p.social?.mine ? <FollowButton handle={p.author.handle} compact /> : null}</header>
-      <p className="pn-body">{p.body}</p>
+      <header><span className={`pn-av2${p.author.site ? " site" : ""}`}>{p.author.site ? "GM" : <Face name={p.author.name} photo={p.author.photo} />}</span>
+        <div><b>{p.author.handle ? <Link href={`/p/${p.author.handle}`}>{p.author.name}</Link> : p.author.team ? <Link href={`/o/${p.author.team}`}>{p.author.name}</Link> : p.author.name}{p.author.verified ? " ✓" : ""}</b><span>{p.author.sub} · {p.when}</span></div>{p.demo ? <span className="pn-sample" title="โพสต์ตัวอย่าง ชื่อและข้อมูลสมมติ">ตัวอย่าง</span> : null}{p.author.handle && !p.demo && !p.social?.mine ? <FollowButton handle={p.author.handle} compact /> : null}</header>
+      <p className="pn-body">{p.demo ? <span className="pn-sample-line">โพสต์ตัวอย่าง · </span> : null}{p.body}</p>
+      {p.image ? <img className="pn-img" src={p.image.src} alt={p.image.alt} width={1200} height={675} loading="lazy" /> : null}
       {p.goal ? <div className="pn-goal"><span>✓ ข้อมูลทางการ · {p.goal.league}</span><b>{p.goal.score}</b><small>{p.goal.detail}</small></div> : null}
-      {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div><span className="pn-btn">✋ ผมสนใจ</span></div> : null}
+      {p.trial ? <div className="pn-trial"><b>{p.trial.title}</b><span>{p.trial.detail}</span><div>{p.trial.tags.map(t => <i key={t}>{t}</i>)}</div>{p.trial.href ? <Link className="pn-btn" href={p.trial.href}>ดูประกาศ</Link> : <span className="pn-btn">✋ ผมสนใจ</span>}</div> : null}
       {p.clip ? <ClipCard clip={p.clip} locked={p.minorAuthor && MINOR_PRIVACY} /> : null}
       {p.kind === "seeking" ? <span className="pn-b g">● เปิดหาทีมแล้ว</span> : null}
       {p.social ? <PostActions id={p.id} likes={p.likes} liked={p.social.liked} comments={p.social.comments} commentsOff={p.social.commentsOff} mine={p.social.mine} shareUrl={`${SITE}/p/${p.author.handle ?? ""}`} />
@@ -138,7 +142,7 @@ function FeedLatest({ posts }: { posts: FeedPost[] }) {
   const seeking = posts.filter(p => p.kind === "seeking" && p.author.handle).slice(0, 5);
   return <aside className="pn-side pn-right"><div className="pn-scard">
     <h2>นักเตะเปิดหาทีมล่าสุด</h2>
-    {seeking.length ? <ul className="pn-who">{seeking.map(p => <li key={p.id}><span className="pn-av2">{initials(p.author.name)}</span><div><Link href={`/p/${p.author.handle}`}>{p.author.name}</Link><span>{p.author.sub}</span></div></li>)}</ul> : <p className="pn-muted">ยังไม่มี</p>}
+    {seeking.length ? <ul className="pn-who">{seeking.map(p => <li key={p.id}><span className="pn-av2"><Face name={p.author.name} photo={p.author.photo} /></span><div><Link href={`/p/${p.author.handle}`}>{p.author.name}</Link><span>{p.author.sub}</span></div></li>)}</ul> : <p className="pn-muted">ยังไม่มี</p>}
     <Link className="pn-more" href="/people?open=1">ดูทั้งหมด ›</Link>
   </div></aside>;
 }
@@ -148,7 +152,7 @@ export function FeedView({ posts, side, tab, signedIn = true, hasProfile = null 
   const empty = tab === "following" && !posts.length
     ? <div className="pn-post pn-empty">{signedIn ? <><b>ยังไม่มีโพสต์จากคนที่คุณติดตาม</b><p>ติดตามนักเตะเพิ่ม แล้วการเปิดหาทีมและผลงานของพวกเขาจะขึ้นที่นี่</p><Link className="pn-sbtn" href="/network">หาคนที่จะติดตาม</Link></>
       : <><b>เข้าสู่ระบบเพื่อดูฟีดจากคนที่ติดตาม</b><p>ติดตามนักเตะได้หลังเข้าสู่ระบบด้วย Google</p><a className="pn-sbtn" href="/api/member/google?next=%2Ffeed%3Ff%3Dfollowing">เข้าสู่ระบบ</a></>}</div> : null;
-  return <div className="pn-cols pn-cols3"><FeedIntro /><div>{tabs}{empty}<FeedColumn posts={posts} hasProfile={hasProfile} /></div><FeedLatest posts={side ?? posts} /></div>;
+  return <div className="pn-cols pn-cols3"><FeedIntro /><div>{tabs}{empty}<FeedColumn posts={posts} hasProfile={hasProfile} emptyNote={tab === "all"} /></div><FeedLatest posts={side ?? posts} /></div>;
 }
 
 /** Profile page with a right column on a computer (LinkedIn's "people also viewed" comes with search, sprint 3). */

@@ -1209,3 +1209,33 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   retention for profiles and team pages. /terms: new 5.1 (true content, no impersonation, parent consent for under-18,
   no deceptive fees or harassment, what the blue tick means, Project GM is not a party to deals, removal). Dates 21 Dec
   2026 (LEGAL_UPDATED; tests/contact-channels updated). Checks: tsc, next build, legal tests (same known failure).
+- **21 Dec 2026 — Live: players network rounds 1–5 + privacy/terms** (owner: "ขึ้น live ครับผม"; merge 26d6bec).
+  Then, from walking the owner's two stories end to end (a parent lists a ม.3 child in Lopburi and a school coach finds
+  and contacts; a 22-year-old T3 player found and contacted by a บอลเดินสาย owner), on dev: contact opens in place on
+  the profile (app/network-contact.tsx; same /api/seeking/contact rules) instead of a detour through the old หาทีม page;
+  หาคน gets a ภาค filter and searches the player's own "about" text, so "ลพบุรี" finds a profile that says so (there is
+  no province field yet). Checks: tsc, next build, players-network tests (13), browser run of both stories.
+
+- 21 Dec 2026 (sample posts get pictures and a clear "ตัวอย่าง" label). Owner: "พวกโพสตัวอย่างอ่ะครับ หารูปมาใส่ครับ
+  และเขียนไว้หน่อยครับ ว่าเป็นตัวอย่างครับผม". On dev: the four sample feed posts each carry a drawn picture
+  (public/network/samples/*.svg, our own drawings: no real people, club logos or broadcast frames, each stamped
+  "ภาพตัวอย่าง"), a yellow "ตัวอย่าง" badge in the post header, and "โพสต์ตัวอย่าง ·" at the start of the text.
+  FeedPost gained an optional image. Checks: tsc, next build, players-network tests (13), browser check on phone and desktop.
+
+- 21 Dec 2026 (dev only: a made-up crowd of 1,000 users so the site feels lived in). Owner: "ผมดูแล้วก็ยังงงๆครับ
+  คุณทำให้สมจริงทีครับ เจนภาพมาใส่เลยครับผม ให้ผมรู้สึกเหมือนใช้งานจริงและเว็บมีผู้ใช้ 1000 คนครับ"; asked where, he
+  chose "มีแค่บน dev พอ". application/players-network-sim.ts makes, from a fixed seed, 1,000 player profiles (kids with
+  parents, students, uni, เดินสาย, semi-pro, T1-3, a few foreigners and women; province + ภาค), 70 teams of all 7 kinds,
+  ~120 open listings dated from today, and a 160-post feed. Pictures are AI-generated on CPU (SD-Turbo, scripts/sim-images/;
+  122 portraits, 48 scenes; plain shirts, no real people or logos) in public/network/sim/ (4 MB). It shows only where
+  simEnabled(): Vercel branch "dev", or a local run with NETWORK_SIM=1; never on live (test). A yellow bar on every
+  network page says it is a sample and has a switch (/api/network/sim?on=0|1, cookie gm_sim). Sample people, teams and
+  listings open (/p/sim-NNNN, /o/t-simNNNN, /jobs/j-simNNNNN) but can't be followed, contacted or "สนใจ". Also: หาคน pages
+  40 at a time, searches province, avatars show photos when there are, initials skip a Thai leading vowel. Checks: tsc,
+  next build, players-network tests (15), screenshots on phone and desktop.
+
+- 21 Dec 2026 (live shows real people only; samples stay on dev). Owner: "ดีขึ้นครับผม ที่ prd ทำว่างๆไว้นะครับ ยึดตามจริง".
+  The old sample profiles, posts and listings (players-network-demo.ts, DEMO_LISTINGS) now show only where simEnabled()
+  (dev deploy / NETWORK_SIM=1), like the 1,000-user crowd. On live an empty feed, หาคน and หางาน say so and invite the
+  first post, profile or team listing; /p/demo-* and /p/sim-* are 404 there. Checks: tsc, next build, players-network +
+  seeking tests (23), a local run without the dev switch (no "ตัวอย่าง" anywhere on /feed, /people, /jobs).

@@ -39,7 +39,8 @@ export default async function TeamPageRoute({ params, searchParams }: { params: 
         {page.hidden ? <p className="tm-warn" role="status">หน้าทีมนี้ถูกซ่อนอยู่ คนทั่วไปไม่เห็นในรายชื่อทีม</p> : null}
         {sp.made === "1" ? <p className="tm-okbox" role="status">สร้างหน้าทีมแล้ว ลงประกาศแรกได้ที่ “จัดการทีม” ด้านล่าง และส่งลิงก์เชิญให้โค้ชคนอื่นมาเป็นแอดมินได้</p> : null}
         {warn ? <p className="tm-warn">⚠️ {warn}</p> : null}
-        <TeamViewer id={t.id} name={t.name} hasContact={t.hasContact} join={join} />
+        {t.id.startsWith("t-sim") ? <><p className="pn-demo">ทีมตัวอย่าง (เฉพาะเว็บ dev): ชื่อทีม คน และผลงานสมมติทั้งหมด</p><div className="tm-acts"><span className="ls-btn" aria-disabled="true" title="ตัวอย่าง">ติดต่อทีม</span></div></>
+          : <TeamViewer id={t.id} name={t.name} hasContact={t.hasContact} join={join} />}
       </section>
       <section className="ls-card" aria-labelledby="tm-about"><h2 id="tm-about">เกี่ยวกับทีม</h2>
         {t.about ? <p className="tm-pre">{t.about}</p> : <p className="ls-empty">ทีมยังไม่ได้เขียนแนะนำ</p>}

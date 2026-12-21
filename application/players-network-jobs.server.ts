@@ -6,6 +6,7 @@ import { usageReady } from "./usage-store.server";
 import { LISTING_KINDS, REGION_TH, listingHeld, listingOpen, moneyLine, posTh, publicTeam, teamTypeTh, whenTh, type Listing, type PublicTeam, type Team } from "./players-network-teams";
 import { allTeams, getListing, getTeam, getTeams, interestCounts, recentListings } from "./players-network-teams.server";
 import type { TeamListing } from "./players-network-search";
+import { isSimListing, isSimTeam, simEnabled, simWorld } from "./players-network-sim";
 
 const bangkokDay = (now = Date.now()) => new Date(now + 7 * 3600_000).toISOString().slice(0, 10);
 const ago = (ms: number, now = Date.now()) => {
@@ -37,6 +38,11 @@ export async function publicListings(kind = ""): Promise<TeamListing[]> {
 
 export type ListingPage = { listing: Listing; team: PublicTeam; card: TeamListing; open: boolean; held: boolean };
 export async function listingPage(id: string): Promise<ListingPage | null> {
+  if (isSimListing(id)) {
+    if (!simEnabled()) return null;
+    const w = simWorld(), l = w.listings.find(x => x.id === id), t = l && w.teams.find(x => x.id === l.team);
+    return l && t ? { listing: l, team: publicTeam(t), card: listingCard(l, t, w.interest.get(l.id) ?? 0), open: true, held: false } : null;
+  }
   if (!usageReady()) return null;
   const l = await getListing(id);
   const t = l ? await getTeam(l.team) : null;
@@ -47,6 +53,11 @@ export async function listingPage(id: string): Promise<ListingPage | null> {
 
 export type TeamPage = { team: PublicTeam; listings: TeamListing[]; hidden: boolean };
 export async function teamPage(id: string): Promise<TeamPage | null> {
+  if (isSimTeam(id)) {
+    if (!simEnabled()) return null;
+    const w = simWorld(), t = w.teams.find(x => x.id === id);
+    return t ? { team: publicTeam(t), listings: w.listings.filter(l => l.team === id).map(l => listingCard(l, t, w.interest.get(l.id) ?? 0)), hidden: false } : null;
+  }
   if (!usageReady()) return null;
   const t = await getTeam(id);
   if (!t || t.status === "removed") return null;
@@ -62,5 +73,16 @@ export async function publicTeams(type = "", q = ""): Promise<PublicTeam[]> {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   return (await allTeams()).filter(t => t.status === "active" && (!type || t.type === type) &&
     words.every(w => [t.name, t.province, REGION_TH[t.region], teamTypeTh(t.type)].join(" ").toLowerCase().includes(w)))
+    .sort((a, b) => Number(b.verified) - Number(a.verified) || a.name.localeCompare(b.name, "th")).map(publicTeam);
+}
+
+/** The dev site's made-up crowd (players-network-sim.ts): its listings and teams, marked demo. */
+export function simListingCards(kind = ""): TeamListing[] {
+  const w = simWorld(), teams = new Map(w.teams.map(t => [t.id, t]));
+  return w.listings.filter(l => !kind || l.kind === kind).map(l => ({ ...listingCard(l, teams.get(l.team)!, w.interest.get(l.id) ?? 0), demo: true }));
+}
+export function simTeams(type = "", q = ""): PublicTeam[] {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return simWorld().teams.filter(t => (!type || t.type === type) && words.every(w => [t.name, t.province, REGION_TH[t.region], teamTypeTh(t.type)].join(" ").toLowerCase().includes(w)))
     .sort((a, b) => Number(b.verified) - Number(a.verified) || a.name.localeCompare(b.name, "th")).map(publicTeam);
 }

@@ -353,3 +353,23 @@
  :root:root .tm-row{flex-wrap:wrap}
 }
 .tm-page .ls-card .ls-empty{padding:8px 0}
+/* Contact in place on the profile (app/network-contact.tsx) */
+.pn-acts{flex-wrap:wrap}button.pn-btn{border:0;font:inherit;font-weight:700;cursor:pointer}
+.pn-contact{flex-basis:100%;order:9;margin-top:4px;padding:12px 14px;border-radius:12px;background:#fff;color:#0F2239}
+.pn-contact ul{list-style:none;margin:0;padding:0}.pn-contact li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #EEF1F4;font-size:15px}
+.pn-contact li span{color:#53647A}.pn-contact li a,.pn-contact li b{font-weight:800;color:#1F5C99;text-decoration:none}
+.pn-contact p{margin:0}.pn-contact small{display:block;margin-top:8px;color:#8A5A00;font-size:12px}
+@media (max-width:760px){:root:root .pn-acts .pn-btn{font-size:14px;white-space:nowrap;padding:11px 4px}}
+/* Sample posts (owner 21 Dec 2026: "หารูปมาใส่ครับ และเขียนไว้หน่อยครับ ว่าเป็นตัวอย่าง") */
+.pn-sample{flex:none;align-self:flex-start;margin-left:auto;padding:3px 10px;border-radius:99px;background:#FFF4D6;color:#8A5A00;font-size:12px;font-weight:800;border:1px solid #F2D58A}
+.pn-sample-line{color:#8A5A00;font-weight:700}
+.pn-img{display:block;width:calc(100% + 28px);max-width:none;height:auto;aspect-ratio:16/9;margin:10px -14px 0;object-fit:cover;background:#E3E8EE}
+/* Dev site's sample crowd (players-network-sim.ts): photos in the round avatars, the notice bar, paging. */
+.nf-face{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.ls-av .nf-face,.pn-av .nf-face,.pn-av2 .nf-face{background:#E6EBF1}
+.pn-av:has(.nf-face),.pn-av2:has(.nf-face),.ls-av:has(.nf-face){background:#E6EBF1}
+.ls-name .pn-sample,.ls-team .pn-sample{margin-left:6px;padding:1px 7px;font-size:11px;align-self:auto;vertical-align:2px}
+.nf-sim{padding:7px 16px;background:#FFF4D6;border-bottom:1px solid #F2D58A;color:#6B4600;font-size:13px;text-align:center;line-height:1.5}
+.nf-sim b{margin-right:4px}.nf-sim a{color:#8A5A00;font-weight:700}
+.ls-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #E6EBF1;font-size:14px;color:#53647A}
+.ls-pager a{font-weight:700;color:#0A66C2;text-decoration:none}
