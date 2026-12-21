@@ -1239,3 +1239,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   (dev deploy / NETWORK_SIM=1), like the 1,000-user crowd. On live an empty feed, หาคน and หางาน say so and invite the
   first post, profile or team listing; /p/demo-* and /p/sim-* are 404 there. Checks: tsc, next build, players-network +
   seeking tests (23), a local run without the dev switch (no "ตัวอย่าง" anywhere on /feed, /people, /jobs).
+
+- 21 Dec 2026 LIVE: owner "ขึ้น live" → contact in place, ภาค filter, real data only on live (merge 765a8310).
+  Then on dev, owner "เปิดข้อ 2 ให้ผมได้เลยครับ" = real profile photos. /me gets a photo card (app/me-photo.tsx): the
+  browser centre-crops to a 480 px JPEG (~50 KB, strips location data), POST /api/network/photo stores it in Vercel Blob
+  (public store; @vercel/blob; application/players-network-photo.server.ts) and its address in gm:net:<space>:photos.
+  Checks the real file type from its bytes, 1.5 MB cap, 20 changes an hour, own profile only; DELETE removes it; deleting
+  the profile deletes the file. Photos show on the profile, หาคน, เครือข่าย and the feed. Needs BLOB_READ_WRITE_TOKEN:
+  until the owner connects a Blob store in Vercel the card says "ใส่รูปโปรไฟล์ได้เร็วๆ นี้" and the API answers "storage".
+  Checks: tsc, next build, local run (profile GET → photoReady false, POST → storage 503).

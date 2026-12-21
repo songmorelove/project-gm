@@ -373,3 +373,8 @@
 .nf-sim b{margin-right:4px}.nf-sim a{color:#8A5A00;font-weight:700}
 .ls-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #E6EBF1;font-size:14px;color:#53647A}
 .ls-pager a{font-weight:700;color:#0A66C2;text-decoration:none}
+/* /me profile photo (app/me-photo.tsx) */
+.me-photo{display:flex;gap:14px;align-items:center;margin:12px 0}
+.me-photo-av{flex:none;width:88px;height:88px;border-radius:50%;background:#0F2239;color:#fff;display:grid;place-items:center;font-size:28px;font-weight:800;overflow:hidden}
+.me-photo-av img{width:100%;height:100%;object-fit:cover}
+.me-photo .me-muted{margin:6px 0 0;font-size:13px}

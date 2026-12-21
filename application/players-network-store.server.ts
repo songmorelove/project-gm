@@ -20,6 +20,7 @@ import { memberSpace } from "./membership";
 import { membershipLive, sessionMember } from "./member-status.server";
 import { DEMO_FEED, DEMO_PROFILES } from "./players-network-demo";
 import { isSimHandle, simEnabled, simWorld } from "./players-network-sim";
+import { photoOf, photosOf } from "./players-network-photo.server";
 import type { FeedPost, NetworkProfile } from "./players-network";
 import { storePipeline, usageReady } from "./usage-store.server";
 import { MINOR_PRIVACY, isListed, isSeekId, publicView } from "./seeking";
@@ -54,7 +55,8 @@ export async function profileByHandle(handle: string, env: Env = process.env): P
       if (s && (s.status === "active" || s.status === "found")) {
         const view = publicView(s, bangkokDay());
         const base = { ...seekToNetwork(view, new Date(s.updatedAt).toISOString().slice(0, 10)), seeking: isListed(s, Date.now()) };
-        return withExtras(base, await getExtras(handle, env).catch(() => null), view.minor);
+        const [x, photo] = await Promise.all([getExtras(handle, env).catch(() => null), photoOf(handle, env).catch(() => null)]);
+        return { ...withExtras(base, x, view.minor), photo: photo?.url ?? null };
       }
     }
   }
@@ -73,11 +75,12 @@ export async function feedPosts(env: Env = process.env, viewer: string | null = 
   const seeking = listed.filter(p => extras.get(p.id)?.inFeed !== false)
     .map(p => ({ at: p.updatedAt, post: seekPost(publicView(p, today), ago(p.updatedAt, now)), owner: p.owner }));
   const real = [...written, ...seeking].sort((a, b) => b.at - a.at).slice(0, FEED_PAGE);
-  const social = await socialOf(real.map(r => r.post.id), env).catch(() => null);
+  const [social, photos] = await Promise.all([socialOf(real.map(r => r.post.id), env).catch(() => null),
+    photosOf(real.map(r => r.post.author.handle).filter((h): h is string => !!h), env).catch(() => new Map<string, string>())]);
   const posts = real.map(({ post, owner }) => {
     const likes = social?.likes.get(post.id) ?? [], comments = social?.comments.get(post.id) ?? [];
     const minor = !!post.minorAuthor && MINOR_PRIVACY;
-    return { ...post, likes: likes.length, comments: comments.length, social: { liked: !!viewer && likes.includes(viewer), mine: !!viewer && owner === viewer, commentsOff: minor,
+    return { ...post, author: { ...post.author, photo: post.author.handle ? photos.get(post.author.handle) ?? null : null }, likes: likes.length, comments: comments.length, social: { liked: !!viewer && likes.includes(viewer), mine: !!viewer && owner === viewer, commentsOff: minor,
       comments: comments.map(c => ({ id: c.id, at: c.at, name: c.name, handle: c.handle, body: c.body, mine: !!viewer && c.owner === viewer })) } };
   });
   return posts.length >= 5 || !simEnabled(env) ? posts : [...posts, ...DEMO_FEED];
@@ -113,9 +116,9 @@ export async function listNetworkProfiles(env: Env = process.env): Promise<Netwo
   if (!usageReady(env)) return [];
   const now = Date.now(), today = bangkokDay(now);
   const up = (await listProfiles().catch(() => [])).filter(p => p.status === "active" || p.status === "found");
-  const extras = await extrasOf(up.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>());
+  const [extras, photos] = await Promise.all([extrasOf(up.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>()), photosOf(up.map(p => p.id), env).catch(() => new Map<string, string>())]);
   return up.map(s => { const v = publicView(s, today);
-    return withExtras({ ...seekToNetwork(v, new Date(s.updatedAt).toISOString().slice(0, 10)), seeking: isListed(s, now) }, extras.get(s.id) ?? null, v.minor); });
+    return { ...withExtras({ ...seekToNetwork(v, new Date(s.updatedAt).toISOString().slice(0, 10)), seeking: isListed(s, now) }, extras.get(s.id) ?? null, v.minor), photo: photos.get(s.id) ?? null }; });
 }
 
 export const FOLLOW_MAX = 1000;
