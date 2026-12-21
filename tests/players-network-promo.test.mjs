@@ -48,7 +48,11 @@ test("preview routes exist and ship the fonts and renderer", () => {
   }
 });
 test("a phone can reach /o/new, and a profile can be reported", () => {
-  for (const f of ["app/players-network-view.tsx", "app/players-network-lists.tsx", "app/teams/page.tsx"]) assert.match(read(f), /className="tm-cta[^"]*" href="\/o\/new"/, f);
+  // Since the UX refresh (22 Dec 2026): the "ลงฟรี" button of the phone's bottom bar, on every network page, and the feed's first block.
+  const frame = read("app/network-frame.tsx");
+  assert.match(frame, /<nav className="nf-bar"[^\n]*<AddMenu /);
+  assert.match(frame, /className="nf-sheet"[\s\S]*href="\/o\/new"/);
+  assert.match(read("app/players-network-view.tsx"), /className="nv-welcome"[\s\S]*href="\/o\/new"/);
   assert.match(read("app/players-network-view.tsx"), /<ReportProfile handle=/);
   const kinds = [...read("app/network-report.tsx").matchAll(/\['(\w+)','/g)].map(m => m[1]);
   assert.deepEqual(kinds, [...load("seeking").REPORT_REASONS]);

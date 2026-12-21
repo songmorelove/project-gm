@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NetworkShell } from "../../network-shell";
 import { Applicants, InterestButton } from "../../network-teams";
-import { initials } from "@/application/players-network";
+import { TeamShield } from "../../network-visuals";
 import { LISTING_KINDS, isListingId, teamWarning } from "@/application/players-network-teams";
 import { listingPicture, pictureMeta } from "@/application/players-network-picture";
 import { listingPage } from "@/application/players-network-jobs.server";
@@ -29,7 +29,7 @@ export default async function ListingRoute({ params }: { params: Promise<{ id: s
   return <NetworkShell><div className="pn-cols pn-cols2 tm-page">
     <div className="tm-main">
       <section className="ls-card tm-job">
-        <Link className="tm-jteam" href={`/o/${t.id}`}><span className="ls-logo" aria-hidden>{initials(t.name)}</span><span><b>{t.name}{t.verified ? <span className="ls-ok" title="ทีมยืนยันแล้ว">✓</span> : null}</b><small>{c.teamSub}</small></span></Link>
+        <Link className="tm-jteam" href={`/o/${t.id}`}><TeamShield name={t.name} /><span><b>{t.name}{t.verified ? <span className="ls-ok" title="ทีมยืนยันแล้ว">✓</span> : null}</b><small>{c.teamSub}</small></span></Link>
         <h1>{l.title}</h1>
         <p className="tm-sub">{LISTING_KINDS.find(k => k.id === l.kind)?.th} · ลงประกาศ {c.posted} ที่แล้ว · {c.interested} คนสนใจ</p>
         {p.held ? <p className="tm-warn">ประกาศนี้ยังไม่ขึ้นในหน้าหางาน รอ Project GM ยืนยันทีมก่อน</p> : null}
@@ -43,7 +43,7 @@ export default async function ListingRoute({ params }: { params: Promise<{ id: s
         {l.details ? <p className="tm-pre">{l.details}</p> : null}
         {warn ? <p className="tm-warn">⚠️ {warn}</p> : null}
         {c.costWarn ? <p className="tm-warn">ประกาศนี้มีค่าใช้จ่าย ถามให้ชัดว่าจ่ายค่าอะไร จ่ายที่สนามและขอใบเสร็จ อย่าโอนล่วงหน้า</p> : null}
-        {l.id.startsWith("j-sim") ? <><p className="pn-demo">ประกาศตัวอย่าง (เฉพาะเว็บ dev): ทีมและรายละเอียดสมมติ กดสนใจไม่ได้</p><div className="tm-acts"><span className="ls-btn" aria-disabled="true" title="ตัวอย่าง">✋ สนใจ</span></div></>
+        {l.id.startsWith("j-sim") ? <><p className="pn-demo">ประกาศตัวอย่าง (เฉพาะเว็บ dev): ทีมและรายละเอียดสมมติ กดสนใจไม่ได้</p><div className="tm-acts"><span className="ls-btn" aria-disabled="true" title="ตัวอย่าง">สนใจ</span></div></>
           : <div className="tm-acts"><InterestButton id={l.id} initial={c.interested} closed={!p.open || p.held} block={null} /></div>}
         <p className="tm-small">กด “สนใจ” แล้วทีมจะได้รับแจ้งเตือนพร้อมลิงก์โปรไฟล์ของคุณ {l.kind === "guest" ? "" : "นักเตะอายุต่ำกว่า 18 ปี ช่องทางติดต่อเป็นของผู้ปกครอง"}</p>
       </section>
