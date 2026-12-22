@@ -3,6 +3,7 @@
  * page works before real people come. Dev only, to look at only: nothing here is in the database, so no button works.
  */
 import { buildConsole, type NetworkConsole } from "./players-network-admin";
+import type { NetworkVisits } from "./players-network-admin";
 import { simWorld } from "./players-network-sim";
 import { emptyInput, type SeekInput, type SeekProfile } from "./seeking";
 import type { Comment, StoredPost } from "./players-network-social.server";
@@ -30,4 +31,11 @@ export function sampleConsole(now = Date.now()): NetworkConsole {
     seekReports: [{ id: w.people[4].handle, reason: "fake: ใช้รูปคนอื่น", at: now - 3 * HOUR, by: null }, { id: w.people[4].handle, reason: "fake", at: now - 9 * HOUR, by: null }],
     reports: [{ at: now - HOUR, by: "m", post: listings[2].id, reason: "ให้โอนค่าสมัครก่อน" }, ...(scam ? [{ at: now - 2 * HOUR, by: "m", post: scam.id, comment: "c2", reason: "หลอกให้โอนเงิน" }] : [])],
     members: profiles.flatMap((p, i) => [{ id: p.owner, name: p.name, email: "", createdAt: p.createdAt }, ...(i % 3 === 0 ? [{ id: `x${i}`, name: "", email: "", createdAt: p.createdAt }] : [])]), banned: new Map() });
+}
+
+/** Made-up visits for the overview's sample, in the shape usageOverview() gives. */
+export function sampleVisits(): NetworkVisits {
+  return { today: { visitors: 214, profile: 61, views: 1180 }, week: { visitors: 1190, profile: 342, views: 6840 }, phone: 88, bots: 37,
+    pages: [["Players feed", 2310, 804], ["Trials and openings", 1520, 611], ["Find players", 1105, 402], ["Player profile page", 830, 377], ["Profile form", 512, 298], ["Team page (network)", 341, 190], ["Create a team page", 58, 41]]
+      .map(([section, views, visitors]) => ({ section: String(section), views: Number(views), visitors: Number(visitors) })) };
 }

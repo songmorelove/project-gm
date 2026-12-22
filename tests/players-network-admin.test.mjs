@@ -18,7 +18,7 @@ async function load(rel) {
   cache.set(url, mod);
   return mod;
 }
-const { buildConsole, countNew, reasonTh } = (await load("../application/players-network-admin.ts")).m;
+const { buildConsole, countNew, latestOf, reasonTh } = (await load("../application/players-network-admin.ts")).m;
 const { emptyInput } = (await load("../application/seeking.ts")).m;
 const { sampleConsole } = (await load("../application/players-network-admin-sample.ts")).m;
 
@@ -90,4 +90,11 @@ test("the dev sample fills every part and has something in the queue", () => {
   for (const k of ["teams", "listings", "posts", "queue"]) assert.ok(c[k].length > 0, k);
   assert.ok(c.growth.every(g => g.all >= g.week && g.week >= g.today));
   assert.ok(c.queue.some(q => q.target.comment));
+});
+
+test("the overview's list mixes every kind, newest first, and never links to what is off the site", () => {
+  const c = build({ profiles: [player("aaaaaa"), player("bbbbbb", { status: "hidden", createdAt: now - 5 })], teams: [team("t-aaaaaa", { createdAt: now - 2 })], posts: [post("n1", { at: now - 9 })] });
+  const rows = latestOf(c);
+  assert.deepEqual(rows.map(r => [r.kind, r.href]), [["นักเตะ", "/p/aaaaaa"], ["ทีม", "/o/t-aaaaaa"], ["นักเตะ", null], ["โพสต์", "/p/writer1"]]);
+  assert.equal(latestOf(c, 2).length, 2);
 });

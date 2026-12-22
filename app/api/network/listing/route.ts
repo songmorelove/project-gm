@@ -1,3 +1,4 @@
+import { alertOwner } from "@/application/players-network-alert.server";
 import { randomToken } from "@/application/membership";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { bump, isBanned, seekStoreKind } from "@/application/seeking-store.server";
@@ -55,6 +56,7 @@ export async function POST(request: Request) {
       if (await bump("listingnew", member.id, 86_400) > 10) return seekJson({ ok: false, error: "busy" }, 429);
       const l: Listing = { id: newId("j"), team: t.id, ...parsed.input, status: "open", createdAt: now, updatedAt: now, by: member.id };
       await saveListing(l, true);
+      await alertOwner(listingHeld(l, t) ? "held" : "listing", l.id, request.url);
       return seekJson({ ok: true, id: l.id, held: listingHeld(l, t) });
     }
     const id = typeof b.id === "string" ? b.id : "";
@@ -80,6 +82,7 @@ export async function POST(request: Request) {
     }
     if (b.action === "report") {
       await addReport({ at: now, by: member.id, post: id, reason: cleanText(b.reason, 200) || "ประกาศ" });
+      await alertOwner("report", id, request.url);
       return seekJson({ ok: true });
     }
     if (!admin) return seekJson({ ok: false, error: "admin" }, 403);

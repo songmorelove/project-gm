@@ -4,7 +4,7 @@
 // end one, or give a trial back. Free launch (MEMBERSHIP=free, 23 Nov 2026): who signed up and what they keep, and
 // deleting an account (someone asked by email, or one that misuses the site).
 import { useState } from "react";
-import { BadgeCheck, Timer, UserPlus, Wallet, CircleOff, Check, X, Activity, Shirt, Trash2 } from "lucide-react";
+import { BadgeCheck, Timer, UserPlus, Wallet, CircleOff, Check, X, Activity, Shirt, Trash2, UserRound } from "lucide-react";
 import { AdminHeader } from "./admin-shell";
 import { useI18n } from "./i18n";
 import type { MembersReport, MemberRow } from "@/application/member-report.server";
@@ -107,17 +107,20 @@ function FreeMembers({ report, head, busy, problem, when, act }: { report: Membe
       <Kpi icon={<UserPlus size={16} />} label={t("Members")} value={c.all} />
       <Kpi icon={<BadgeCheck size={16} />} label={t("New in the last 7 days")} value={c.newThisWeek} />
       <Kpi icon={<Activity size={16} />} label={t("Used the site in the last 7 days")} value={c.activeThisWeek} />
+      <Kpi icon={<UserRound size={16} />} label={t("Left a player profile")} value={c.withProfile} />
       <Kpi icon={<Shirt size={16} />} label={t("Saved a dream team")} value={c.withTeams} />
     </div>
     {problem && <p role="alert" className="adm-k-problem">{problem}</p>}
     <section className="adm-card"><h2>{t("Members")} {report.shown < rows.length && <small>{t("what they keep is shown for the newest {n}", { n: report.shown })}</small>}</h2>
       {rows.length === 0 ? <p className="adm-foot">{t("No one has signed up yet.")}</p> :
         <div className="adm-scroll"><table className="adm-table adm-m-table"><thead><tr>
-          <th>{t("Email")}</th><th>{t("Signed up")}</th><th>{t("Last seen")}</th><th>{t("Favourite club")}</th><th>{t("Dream teams")}</th><th>{t("Schools followed")}</th><th />
+          <th>{t("Email")}</th><th>{t("Signed up")}</th><th>{t("Last seen")}</th><th>{t("Players network profile")}</th><th>{t("Network teams")}</th><th>{t("Favourite club")}</th><th>{t("Dream teams")}</th><th>{t("Schools followed")}</th><th />
         </tr></thead><tbody>{rows.map((m: MemberRow) => <tr key={m.id}>
           <td><b>{m.email}</b><small>{m.name}{m.provider === "local" ? " · " + t("laptop test") : ""}</small></td>
           <td>{when(m.createdAt)}</td>
           <td>{when(m.lastSeen)}</td>
+          <td>{m.profile ? <a href={`/p/${m.profile.id}`} target="_blank" rel="noreferrer">{m.profile.name}</a> : "—"}</td>
+          <td>{m.runs.length ? m.runs.map((r, i) => <span key={r.id}>{i > 0 && ", "}<a href={`/o/${r.id}`} target="_blank" rel="noreferrer">{r.name}</a></span>) : "—"}</td>
           <td>{m.kept ? m.kept.club ?? "—" : "…"}</td>
           <td>{m.kept ? m.kept.teams : "…"}</td>
           <td>{m.kept ? m.kept.schools : "…"}</td>

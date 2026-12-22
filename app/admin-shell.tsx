@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Database, ShieldCheck, History, ExternalLink, LogOut, Users, Link2, BadgeCheck, MessageSquareText, Network } from "lucide-react";
+import { LayoutDashboard, Database, ShieldCheck, History, ExternalLink, LogOut, Users, Link2, BadgeCheck, MessageSquareText, Network, Trophy } from "lucide-react";
 import { LocaleProvider, LanguageSwitch, useI18n } from "./i18n";
 import "./admin.css";
 
@@ -10,8 +10,9 @@ const NAV = [
   { href: "/admin/network", label: "Players network", icon: Network }, // the main product (20 Dec 2026), so first
   { href: "/admin/usage", label: "Usage", icon: Users },
   { href: "/admin/feedback", label: "Feedback", icon: MessageSquareText },
-  { href: "/admin/links", label: "Personal links", icon: Link2 },
   { href: "/admin/members", label: "Members", icon: BadgeCheck },
+  { href: "/admin/links", label: "Personal links", icon: Link2 },
+  { href: "/admin/league", label: "Thai league data", icon: Trophy }, // the old overview (22 Dec 2026)
   { href: "/admin/database", label: "Database", icon: Database },
   { href: "/admin/data", label: "Data checks", icon: ShieldCheck },
   { href: "/admin/updates", label: "Update history", icon: History },

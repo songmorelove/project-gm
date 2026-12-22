@@ -393,3 +393,4 @@
 .ob-steps{padding:14px;border-radius:10px;background:#F3F5F8}.ob-steps ol{list-style:decimal;margin:8px 0;padding-left:22px;line-height:1.9}
 .ob-copy{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ob-copy input{flex:1;min-width:0;height:42px;padding:0 10px;border:1px solid #C9D2DC;border-radius:8px;background:#fff;color:#53647A;font-size:16px}
 .ob-copy p{flex-basis:100%}.ob-back{display:block;margin-top:16px;color:#1F5C99;font-size:14px;text-align:center}
+.nf-feedback{display:flex;justify-content:center;margin-top:28px}.nf-feedback+.lg-foot{margin-top:12px}

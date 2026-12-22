@@ -185,7 +185,7 @@ test('probable bots are left out of the counts and the visitor list, and counted
  ];
  assert.deepEqual([...U.botVisitors(evs)].sort(),['visitor-1-xxxx','visitor-2-xxxx']);
  const sum=U.daySummary(evs,day);
- assert.equal(sum.v,2);assert.equal(sum.visitors,4);assert.equal(sum.bots,2);assert.equal(sum.events,evs.length);
+ assert.equal(sum.v,3);assert.equal(sum.visitors,4);assert.equal(sum.bots,2);assert.equal(sum.events,evs.length);
  assert.equal(U.usageBuckets(evs,day).get('all').size,4);
  const s=U.summarizeUsage(evs,{},[day],{hideBots:true});
  assert.equal(s.visitors.length,4);assert.equal(s.bots,2);
@@ -200,6 +200,6 @@ test('probable bots are left out of the counts and the visitor list, and counted
 
 test('days summarised before bots were left out are made again while their raw events are kept',()=>{
  const src=readFileSync(new URL('../application/usage-summary.server.ts',import.meta.url),'utf8');
- assert.match(src,/sums\.get\(d\)\?\.v!==2&&d>=oldest/);
+ assert.match(src,/sums\.get\(d\)\?\.v!==3&&d>=oldest/);
  assert.match(src,/humanKey/);
 });

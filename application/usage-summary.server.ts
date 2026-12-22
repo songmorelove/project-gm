@@ -29,7 +29,7 @@ export const PEOPLE_MAX=200,PEOPLE_EVENTS=6000,DETAIL_DAYS=3,DETAIL_SESSIONS=20,
 export type UsagePerson=Omit<UsageVisitor,'sessions'>&{visits:number};
 
 export const daysBack=(now:number,count:number)=>Array.from({length:count},(_,i)=>bangkokDay(now-i*DAY_MS));
-const parse=(json:unknown):DaySummary|null=>{if(typeof json!=='string')return null;try{const s=JSON.parse(json) as DaySummary;return s?.v===1||s?.v===2?s:null}catch{return null}};
+const parse=(json:unknown):DaySummary|null=>{if(typeof json!=='string')return null;try{const s=JSON.parse(json) as DaySummary;return s?.v===1||s?.v===2||s?.v===3?s:null}catch{return null}};
 
 /** Adds the day's visitors to its sketches; sets an expiry on the sketches that this made (or changed). */
 async function sketch(day:string,events:readonly UsageEvent[]){
@@ -76,18 +76,17 @@ export type UsagePageData={range:number;overview:UsageOverview;people:UsagePerso
  /** the usage records' size in the store (storedUsageBytes) */ usageBytes:number|null;
  /** the oldest event the visitor list was made from */ peopleFrom:number|null};
 
-/** Everything the Usage page shows for the last `range` days (today first). */
-export async function usagePage(range:number,now=Date.now()):Promise<UsagePageData>{
+/** The numbers of the last `range` days (today first), without the visitor list. */
+async function rangeOverview(range:number,now:number){
  const days=daysBack(now,range),today=days[0],past=days.slice(1);
- const [stored,labels,todayRaw]=await Promise.all([
-  past.length?storePipeline(past.map(d=>['GET',sumKey(d)])):Promise.resolve([] as unknown[]),
-  loadLabels(),loadDay(today)]);
+ const [stored,todayRaw]=await Promise.all([
+  past.length?storePipeline(past.map(d=>['GET',sumKey(d)])):Promise.resolve([] as unknown[]),loadDay(today)]);
  const sums=new Map<string,DaySummary|null>([[today,daySummary(todayRaw.events,today,todayRaw.dropped)]]);
  past.forEach((d,i)=>sums.set(d,parse(stored[i])));
  // Past days not summarised yet: the most recent few, while their raw events are still kept.
  const oldest=bangkokDay(now-RAW_DAYS*DAY_MS);
- // Days summarised before bots were left out (v 1) are made again while their raw events are kept (6 Dec 2026).
- const todo=past.filter(d=>sums.get(d)?.v!==2&&d>=oldest);
+ // Days summarised before the current version (DaySummary.v) are made again while their raw events are kept.
+ const todo=past.filter(d=>sums.get(d)?.v!==3&&d>=oldest);
  const missing:string[]=[];let read=0;
  for(const d of todo){if(read>=CATCH_UP_EVENTS){if(!sums.get(d))missing.push(d);continue}const sum=await finalizeDay(d);sums.set(d,sum);read+=sum.events+sum.dropped}
  // Visitors counted once across the range (sketches); one day needs none.
@@ -95,12 +94,19 @@ export async function usagePage(range:number,now=Date.now()):Promise<UsagePageDa
  if(range>1){
   try{
    await sketch(today,todayRaw.events);
-   const names=['all',...new Set([...sums.values()].flatMap(s=>s?.pages.map(p=>'p:'+p.section)??[]))];
-   const counts=await storePipeline(names.map(b=>['PFCOUNT',...days.map(d=>d===today||sums.get(d)?.v===2?humanKey(d,b):hllKey(d,b))]));
+   const names=['all','g:network','g:profile',...new Set([...sums.values()].flatMap(s=>s?.pages.map(p=>'p:'+p.section)??[]))];
+   const counts=await storePipeline(names.map(b=>['PFCOUNT',...days.map(d=>d===today||(sums.get(d)?.v??0)>=2?humanKey(d,b):hllKey(d,b))]));
    unique=new Map(names.map((b,i)=>[b,Number(counts[i])||0]));
   }catch{unique=null}
  }
- const overview=combineDays(days,sums,unique,missing);
+ return {overview:combineDays(days,sums,unique,missing),sums,todayRaw,today,past};
+}
+/** Back office › Overview: the same numbers as the Usage page, without who the visitors were. */
+export const usageOverview=async(range:number,now=Date.now()):Promise<UsageOverview>=>(await rangeOverview(range,now)).overview;
+
+/** Everything the Usage page shows for the last `range` days (today first). */
+export async function usagePage(range:number,now=Date.now()):Promise<UsagePageData>{
+ const [{overview,sums,todayRaw,today,past},labels]=await Promise.all([rangeOverview(range,now),loadLabels()]);
  // The newest visitors: today's events, then earlier days' newest ones, up to PEOPLE_EVENTS.
  const events:UsageEvent[]=todayRaw.events.slice(0,PEOPLE_EVENTS);const used=[today];
  for(const d of past.slice(0,2)){if(events.length>=PEOPLE_EVENTS)break;const {events:more}=await loadDay(d,PEOPLE_EVENTS-events.length);events.push(...more);used.push(d)}

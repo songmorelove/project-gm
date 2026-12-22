@@ -13,6 +13,7 @@ import {LocaleProvider} from './i18n';
 import {UsageTracker} from './usage-tracker';
 import {AccountMenu} from './network-account';
 import {SiteFooter} from './legal-page';
+import {FeedbackButton,FeedbackDialog} from './feedback';
 import {useUnread} from './network-notes';
 import {PublicFootballProvider} from './public-football-context';
 import {FootballDataProvider} from './football-data';
@@ -57,6 +58,7 @@ function SearchBox(){
 function Frame({children,sim}:{children:React.ReactNode;sim?:boolean}){
  const path=usePathname()||'/feed';
  // หาคน and ทีม have their own search box with filters: on a phone the bar shows the page's name instead of a second one.
+ const [feedback,setFeedback]=useState(false);
  const own=path.startsWith('/people')||path.startsWith('/teams');
  return <div className={'nf-shell'+(own?' nf-own':'')}>
   <header className="nf-top">
@@ -72,7 +74,8 @@ function Frame({children,sim}:{children:React.ReactNode;sim?:boolean}){
    </div>
   </header>
   {sim?<SimBar/>:null}
-  <div className="nf-main" role="main" id="gm-main-content">{children}<SiteFooter/></div>
+  <div className="nf-main" role="main" id="gm-main-content">{children}<div className="nf-feedback"><FeedbackButton onOpen={()=>setFeedback(true)} label="แจ้งปัญหา / เสนอแนะ"/></div><SiteFooter/></div>
+  <FeedbackDialog open={feedback} onOpenChange={setFeedback}/>
   <nav className="nf-bar" aria-label="เมนูหลัก"><NavLink it={ITEMS[0]} path={path} bar/><NavLink it={ITEMS[1]} path={path} bar/><AddMenu key={path}/><NavLink it={ITEMS[2]} path={path} bar/><NavLink it={ITEMS[4]} path={path} bar/></nav>
  </div>;
 }
