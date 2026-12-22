@@ -53,6 +53,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 22 Dec (owner: "ระหว่างนี้ดูหน้า admin ทีครับ dev เพิ่มส่วนนี้ที") — **Back office for the players network, on dev**; not on live.
+  /admin/network is now one page with six tabs: รอจัดการ (reports, blue tick requests, Thai League teams whose listings wait; each button finishes
+  the item), การเติบโต (today / 7 days / all), นักเตะ (photo, contact, search, filters, remove photo, ban), ทีม, ประกาศ (take off the site, put back,
+  delete) and โพสต์ (with comments). /admin/seeking moved into the นักเตะ tab (old address redirects). Back office › Overview starts with a players
+  network line. Fixed: a reported comment now shows its own words; closing a report on a post no longer drops reports on its comments; comments on
+  automatic "เปิดหาทีม" posts can be deleted. Dev only: ?sample=1 fills the page with the made-up crowd, to look at only.
+  Files: application/players-network-admin{,.server,-sample}.ts, app/admin-network.tsx, app/api/admin/network. Checks: tsc, next build, every button
+  run as real test users on a local copy, 7 pages at 1366 and 390 px, full tests (the 3 new failures also fail on dev before this).
 - 22 Dec (owner: "ต่อไปคุณช่วยดูเรื่อง ux ui ทีครับ อยากอัพเกรด") — **Players network UX refresh, on dev** (he chose “ใช้แบบใหม่” after the old/new comparison); not on live.
   One action colour (red), green only for กำลังหาทีม; phone bar = หน้าแรก, หาคน, ลงฟรี (+), หางาน, ฉัน, with bell and Thai league at the top; feed opens
   with one welcome block and a row of players looking for a team, 15 posts a page; หาคน rows with a small pitch showing the position; หางาน cards

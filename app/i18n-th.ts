@@ -1480,6 +1480,8 @@ export const th:Record<string,string>={
  // Back office › Members
  'Members':'สมาชิก',
  'Membership phase 1: Google sign-in, a free trial of the members-only views, test payments. Only where MEMBERSHIP=on is set on the host.':'ระบบสมาชิกขั้นที่ 1: เข้าสู่ระบบด้วย Google ทดลองหน้าสำหรับสมาชิกฟรี และจ่ายแบบทดสอบ ทำงานเฉพาะโฮสต์ที่ตั้ง MEMBERSHIP=on',
+ // Back office › Overview, the players network line (22 Dec 2026)
+ 'Players network':'เว็บนักเตะ','Player profiles':'โปรไฟล์นักเตะ','Team pages':'หน้าทีม','Listings':'ประกาศ','+{n} in 7 days':'+{n} ใน 7 วัน','{n} waiting for you':'รอจัดการ {n} รายการ','Nothing waiting':'ไม่มีอะไรค้าง',
  "Couldn't load.":'โหลดไม่สำเร็จ','Setup on this host':'การตั้งค่าบนโฮสต์นี้',
  'Membership switched on (MEMBERSHIP=on)':'เปิดระบบสมาชิกแล้ว (MEMBERSHIP=on)',
  "Members kept in this laptop's memory (lost on restart)":'เก็บสมาชิกในหน่วยความจำของเครื่องนี้ (หายเมื่อรีสตาร์ต)',
@@ -1967,7 +1969,6 @@ export const th:Record<string,string>={
  'Leave your profile for clubs':'ฝากโปรไฟล์หาทีม',
  'Free. Your profile is live at once. If you have played in Thai League 1–3, your official figures appear on it automatically.':'ฟรี โปรไฟล์ขึ้นหน้าเว็บทันที ถ้าคุณเคยลงเล่นในไทยลีก 1–3 สถิติทางการจะขึ้นในโปรไฟล์ให้เอง',
  'Players seeking a team':'นักเตะหาทีม',
- 'Players network':'เครือข่ายนักเตะ (ทีมและรายงาน)',
  'Clubs contact you, not your child. The profile shows your child’s full name and details publicly.':'ทีมจะติดต่อคุณ ไม่ใช่ติดต่อลูกโดยตรง โปรไฟล์จะแสดงชื่อเต็มและข้อมูลของลูกต่อสาธารณะ',
  'Sign in with Google to leave your profile':'เข้าสู่ระบบด้วย Google เพื่อฝากโปรไฟล์',
  'Signing in keeps the profile yours: only you can change, hide or delete it. We keep your Google email and name, nothing else from Google.':'เข้าสู่ระบบเพื่อให้โปรไฟล์เป็นของคุณ มีแค่คุณที่แก้ ซ่อน หรือลบได้ เราเก็บแค่อีเมลและชื่อจาก Google ไม่เอาข้อมูลอื่น',

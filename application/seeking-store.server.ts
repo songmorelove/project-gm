@@ -66,6 +66,13 @@ export async function isBanned(member: string): Promise<boolean> {
 export async function setBanned(member: string, banned: boolean, now = Date.now()) {
   await storePipeline([banned ? ["HSET", key("banned"), member, String(now)] : ["HDEL", key("banned"), member]]);
 }
+/** Every banned account and when (back office). */
+export async function listBanned(): Promise<Map<string, number>> {
+  const [flat] = await storePipeline([["HGETALL", key("banned")]]);
+  const list = (flat as string[] | null) ?? [], out = new Map<string, number>();
+  for (let i = 0; i + 1 < list.length; i += 2) out.set(list[i], Number(list[i + 1]) || 0);
+  return out;
+}
 export async function addReport(r: SeekReport) {
   await storePipeline([["LPUSH", key("reports"), JSON.stringify(r)], ["LTRIM", key("reports"), 0, MAX_REPORTS - 1]]);
 }

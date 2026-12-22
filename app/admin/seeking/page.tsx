@@ -1,11 +1,4 @@
-import { AdminSeekingView } from "../../admin-seeking";
-import { seekingReport, type SeekingReport } from "@/application/seeking-report.server";
+import { redirect } from "next/navigation";
 
-export const dynamic = "force-dynamic";
-
-// Back office › Players seeking a team (16 Dec 2026): every "หาทีม" profile, its flags and reports, to clear later.
-export default async function AdminSeekingPage() {
-  let report: SeekingReport | null = null, error: string | null = null;
-  try { report = await seekingReport(); } catch (e) { error = e instanceof Error ? e.message : "error"; }
-  return <AdminSeekingView initial={report} error={error} />;
-}
+// The players list moved into Back office › Players network (22 Dec 2026); old bookmarks still land on it.
+export default function AdminSeekingPage() { redirect("/admin/network?tab=players"); }

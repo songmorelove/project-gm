@@ -1,18 +1,17 @@
 "use client";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Database, ShieldCheck, History, ExternalLink, LogOut, Users, Link2, BadgeCheck, MessageSquareText, Handshake, Network } from "lucide-react";
+import { LayoutDashboard, Database, ShieldCheck, History, ExternalLink, LogOut, Users, Link2, BadgeCheck, MessageSquareText, Network } from "lucide-react";
 import { LocaleProvider, LanguageSwitch, useI18n } from "./i18n";
 import "./admin.css";
 
 // Back-office frame (owner only): a slim sidebar and one working area. Separate from the club pages users see.
 const NAV = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/network", label: "Players network", icon: Network }, // the main product (20 Dec 2026), so first
   { href: "/admin/usage", label: "Usage", icon: Users },
   { href: "/admin/feedback", label: "Feedback", icon: MessageSquareText },
   { href: "/admin/links", label: "Personal links", icon: Link2 },
   { href: "/admin/members", label: "Members", icon: BadgeCheck },
-  { href: "/admin/seeking", label: "Players seeking a team", icon: Handshake },
-  { href: "/admin/network", label: "Players network", icon: Network },
   { href: "/admin/database", label: "Database", icon: Database },
   { href: "/admin/data", label: "Data checks", icon: ShieldCheck },
   { href: "/admin/updates", label: "Update history", icon: History },

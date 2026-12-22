@@ -134,11 +134,17 @@ export async function addReport(r: Report, env: Env = process.env) {
   await storePipeline([["LPUSH", key("reports", env), JSON.stringify(r)], ["LTRIM", key("reports", env), 0, 999]], env);
 }
 export async function listReports(env: Env = process.env) {
-  const [rows] = await storePipeline([["LRANGE", key("reports", env), 0, 199]], env);
+  const [rows] = await storePipeline([["LRANGE", key("reports", env), 0, 999]], env);
   return (Array.isArray(rows) ? rows : []).map(r => parse<Report>(r)).filter((r): r is Report => !!r);
 }
-/** The back office has looked at everything reported about `target`: its reports go. */
-export async function clearReportsOf(target: string, env: Env = process.env) {
+/** The back office has looked at what was reported about `target`: those reports go. `only`: "all" (the thing itself is
+ *  gone), "self" (the post, not its comments) or one comment's id, so looking at one never drops reports about another. */
+export async function clearReportsOf(target: string, only: "all" | "self" | { comment: string } = "all", env: Env = process.env) {
   const [rows] = await storePipeline([["LRANGE", key("reports", env), 0, 999]], env);
-  for (const r of Array.isArray(rows) ? rows : []) if (parse<Report>(r)?.post === target) await storePipeline([["LREM", key("reports", env), 0, r as string]], env);
+  const gone = (Array.isArray(rows) ? rows : []).filter((s): s is string => { const r = parse<Report>(s);
+    return r?.post === target && (only === "all" || (only === "self" ? !r.comment : r.comment === only.comment)); });
+  if (gone.length) await storePipeline(gone.map(s => ["LREM", key("reports", env), 0, s]), env);
+}
+export async function commentsOf(id: string, env: Env = process.env): Promise<Comment[]> {
+  return (await socialOf([id], env)).comments.get(id) ?? [];
 }

@@ -95,12 +95,15 @@ export async function interestOf(listing: string, env: Env = process.env): Promi
   const [json] = await storePipeline([["HGET", key("interest", env), listing]], env);
   return list<Interest>(json);
 }
-export async function interestCounts(ids: string[], env: Env = process.env): Promise<Map<string, number>> {
-  const out = new Map<string, number>();
+export async function interestLists(ids: string[], env: Env = process.env): Promise<Map<string, Interest[]>> {
+  const out = new Map<string, Interest[]>();
   if (!ids.length) return out;
   const [rows] = await storePipeline([["HMGET", key("interest", env), ...ids]], env);
-  ids.forEach((id, i) => out.set(id, list<Interest>((rows as unknown[] | null)?.[i]).length));
+  ids.forEach((id, i) => out.set(id, list<Interest>((rows as unknown[] | null)?.[i])));
   return out;
+}
+export async function interestCounts(ids: string[], env: Env = process.env): Promise<Map<string, number>> {
+  return new Map([...await interestLists(ids, env)].map(([id, l]) => [id, l.length]));
 }
 export async function setInterest(listing: string, i: Interest, on: boolean, env: Env = process.env): Promise<{ list: Interest[]; changed: boolean; full?: boolean }> {
   const [json, mine] = await storePipeline([["HGET", key("interest", env), listing], ["HGET", key("myinterest", env), i.member]], env);
