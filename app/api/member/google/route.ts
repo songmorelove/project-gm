@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { safeNext } from "@/application/demo-gate";
 import { OAUTH_COOKIE, OAUTH_MAX_AGE, googleAuthUrl, googleConfig, packOauth, pkceChallenge, randomToken, sessionSecret } from "@/application/membership";
 import { inAppBrowser, openBrowserPath } from "@/application/in-app-browser";
+import { signInProblemPath } from "@/application/signin-problem";
 import { membershipLive } from "@/application/member-status.server";
 
 export const dynamic = "force-dynamic";
@@ -12,9 +13,8 @@ const NO_STORE = { "Cache-Control": "no-store, private", "Referrer-Policy": "no-
 const callbackUrl =(request: NextRequest) => new URL("/api/member/google/callback", request.nextUrl.origin).toString();
 
 function back(request: NextRequest, reason: string) {
-  const url = new URL("/member", request.url);
-  url.searchParams.set("signin", reason);
-  const r = NextResponse.redirect(url, 303);
+  const wanted = request.nextUrl.searchParams.get("next");
+  const r = NextResponse.redirect(new URL(signInProblemPath(reason, wanted ? safeNext(wanted) : null), request.url), 303);
   for (const [k, v] of Object.entries(NO_STORE)) r.headers.set(k, v);
   return r;
 }

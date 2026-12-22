@@ -6,6 +6,10 @@ import {useEffect,useRef,useState} from 'react';
 import {ChevronDown,ChevronRight,LogIn,LogOut,Settings,Trash2,UserRound} from 'lucide-react';
 import {forgetData,useMemberData} from './member-account';
 import {loadMemberStatus,SignIn} from './membership';
+import {isNetworkPath} from '@/application/signin-problem';
+
+/** Why a Google sign-in did not finish (?signin=, application/signin-problem.ts). */
+const PROBLEM:Record<string,string>={off:'ตอนนี้เว็บนี้ยังเข้าสู่ระบบไม่ได้',setup:'ตอนนี้เว็บนี้ยังเข้าสู่ระบบไม่ได้',cancelled:'ยกเลิกการเข้าสู่ระบบแล้ว',expired:'การเข้าสู่ระบบใช้เวลานานเกินไปหรือเปิดซ้ำ ลองใหม่อีกครั้ง',google:'Google ยังไม่ยืนยันการเข้าสู่ระบบ ลองใหม่อีกครั้ง',store:'บันทึกบัญชีไม่สำเร็จ ลองใหม่ในอีกสักครู่'};
 
 async function signOut(){
  const r=await fetch('/api/member/logout',{method:'POST'}).catch(()=>null);
@@ -41,9 +45,10 @@ export function AccountLink(){
  return <a className="me-back" href="/me/account">จัดการบัญชีและออกจากระบบ <ChevronRight size={15} aria-hidden/></a>;
 }
 
-export function NetworkAccount(){
+export function NetworkAccount({signin,next}:{signin?:string;next?:string}){
  const {status:st,free,signedIn}=useMemberData();
- const [asking,setAsking]=useState(false),[busy,setBusy]=useState(false),[note,setNote]=useState('');
+ const [asking,setAsking]=useState(false),[busy,setBusy]=useState(false),[note,setNote]=useState(PROBLEM[signin??'']??'');
+ const back=next&&isNetworkPath(next)?next:null;
  const remove=async()=>{setBusy(true);setNote('');
   const r=await fetch('/api/member/delete',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({confirm:'delete'})}).catch(()=>null);
   setBusy(false);setAsking(false);
@@ -52,7 +57,7 @@ export function NetworkAccount(){
  const say=note?<p className="me-note" role="status">{note}</p>:null;
  if(!st)return <main className="me-page"><p className="me-muted">กำลังโหลด…</p></main>;
  if(!free)return <main className="me-page"><section className="me-card"><h1>บัญชีของฉัน</h1><p className="me-muted">ตอนนี้เว็บนี้ยังเข้าสู่ระบบไม่ได้</p></section></main>;
- if(!signedIn)return <main className="me-page"><section className="me-card"><h1>บัญชีของฉัน</h1>{say}<SignIn st={st} next="/me/account"/></section></main>;
+ if(!signedIn)return <main className="me-page"><section className="me-card"><h1>บัญชีของฉัน</h1>{say}<SignIn st={st} next={back??'/me/account'}/><a className="me-back" href={back??'/feed'}>{back&&back!=='/feed'?'กลับไปหน้าเดิม':'กลับไปหน้าแรก'} <ChevronRight size={15} aria-hidden/></a></section></main>;
  return <main className="me-page">
   <section className="me-card"><h1>บัญชีของฉัน</h1><p><b>{st.name||st.email}</b></p><p className="me-muted">เข้าสู่ระบบด้วย Google: {st.email}</p>{say}
    <div className="me-two"><a className="me-btn" href="/me">โปรไฟล์ของฉัน</a><button type="button" className="me-btn ghost" onClick={()=>void signOut().then(ok=>{if(!ok)setNote('ออกจากระบบไม่สำเร็จ ลองใหม่อีกครั้ง')})}><LogOut size={15} aria-hidden/>ออกจากระบบ</button></div></section>
