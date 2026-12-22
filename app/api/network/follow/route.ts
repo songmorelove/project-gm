@@ -4,6 +4,7 @@ import { bump, seekStoreKind } from "@/application/seeking-store.server";
 import { seekJson } from "@/application/seeking-http.server";
 import { followingOf, profileByHandle, setFollow } from "@/application/players-network-store.server";
 import { getProfile } from "@/application/seeking-store.server";
+import { storePipeline } from "@/application/usage-store.server";
 import { randomToken } from "@/application/membership";
 import { actorOf } from "@/application/players-network-actor.server";
 import { notify } from "@/application/players-network-social.server";
@@ -31,7 +32,7 @@ export async function POST(request: Request) {
   if (!member) return seekJson({ ok: false, error: "signin" }, 401);
   try {
     if (await bump("follow", member.id, 60) > 60) return seekJson({ ok: false, error: "busy" }, 429);
-    if (body?.on !== false && !(await profileByHandle(handle))) return seekJson({ ok: false, error: "gone" }, 404);
+    if (body?.on !== false && !(await profileByHandle(handle, process.env, storePipeline))) return seekJson({ ok: false, error: "gone" }, 404);
     const on = body?.on !== false, before = await followingOf(member.id);
     const following = await setFollow(member.id, handle, on);
     if (on && !before.includes(handle)) {

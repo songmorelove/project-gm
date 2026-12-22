@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { freshen } from "@/application/shared-reads.server";
+import { cookies } from "next/headers";
+import { NetworkLink as Link } from "../../network-link";
 import { NetworkShell } from "../../network-shell";
 import { DateBlock } from "../../players-network-lists";
 import { TeamViewer } from "../../network-teams";
@@ -29,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ handle: s
 export default async function TeamPageRoute({ params, searchParams }: { params: Promise<{ handle: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const h = (await params).handle, sp = await searchParams;
   if (!isTeamId(h)) notFound();
+  await freshen((await cookies()).toString());
   const page = await teamPage(h).catch(() => null);
   if (!page) notFound();
   const { team: t, listings } = page;

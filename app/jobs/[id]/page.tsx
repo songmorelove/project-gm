@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Link from "next/link";
+import { freshen } from "@/application/shared-reads.server";
+import { cookies } from "next/headers";
+import { NetworkLink as Link } from "../../network-link";
 import { NetworkShell } from "../../network-shell";
 import { Applicants, InterestButton } from "../../network-teams";
 import { SendTo, TeamShield } from "../../network-visuals";
@@ -22,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 export default async function ListingRoute({ params }: { params: Promise<{ id: string }> }) {
   const id = (await params).id;
   if (!isListingId(id)) notFound();
+  await freshen((await cookies()).toString());
   const p = await listingPage(id).catch(() => null);
   if (!p) notFound();
   const { listing: l, team: t, card: c } = p;

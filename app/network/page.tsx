@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { freshen } from "@/application/shared-reads.server";
 import { cookies } from "next/headers";
 import { NetworkShell } from "../network-shell";
 import { NetworkView } from "../players-network-lists";
@@ -14,6 +15,7 @@ export const metadata: Metadata = { title: "คนที่ติดตาม ·
 export default async function NetworkPage() {
   const jar = await cookies();
   const header = jar.getAll().map(c => `${c.name}=${c.value}`).join("; ");
+  await freshen(header);
   const viewer = await viewerOf(header);
   // Dev only: people from the made-up crowd can be suggested too (players-network-sim.ts).
   const all = [...await listNetworkProfiles(), ...(simActive(header) ? simWorld().people : [])];

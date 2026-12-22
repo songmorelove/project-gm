@@ -74,28 +74,52 @@ export function memoryCommand(c:(string|number)[],now=Date.now()):unknown{
  }
 }
 
+/**
+ * The lists the public pages show (application/shared-reads.server.ts keeps their replies in memory). A write to one also
+ * moves its number on in gm:rev:<space>, so every running copy of the server knows to read that list again.
+ */
+const SHARED=/^gm:(?:seek:[^:]+:(?:profiles|owners)|net:[^:]+:(?:profiles|extras|photos|teams|listings|joblist|interest|posts|feedlist|likes|comments|followers))$/;
+const READS=new Set(['HGET','HMGET','HGETALL','LRANGE','LLEN','GET']);
+export const revKey=(key:string)=>`gm:rev:${key.split(':')[2]}`;
+type SharedWrite=(key:string,rev:number|null)=>void;
+const sharedWrite=()=>globalThis as {__gmSharedWrite?:SharedWrite};
+export function onSharedWrite(f:SharedWrite){sharedWrite().__gmSharedWrite=f}
+const writtenKeys=(commands:(string|number)[][])=>[...new Set(commands.filter(c=>!READS.has(String(c[0]).toUpperCase())&&SHARED.test(String(c[1]))).map(c=>String(c[1])))];
+
 /** This month's command count (Bangkok calendar month), kept 400 days. */
 export const meterKey=(ms:number)=>`gm:meter:${bangkokDay(ms).slice(0,7)}`;
 const METER_FLUSH=40,METER_EVERY=10*60_000;
 let unmetered=0,lastFlush=Date.now();
 /**
  * Commands sent by this server instance and not yet added to the month's count. They ride along with the next pipeline
- * once there are METER_FLUSH of them (3 commands more for every 40 or so); an instance that stops loses fewer than 40.
+ * once there are METER_FLUSH of them (one command more for every 40 or so, and two the first time in a month); an instance
+ * that stops loses fewer than 40.
  */
 // Also every 10 minutes when there is anything to add (23 Nov 2026: on a quiet day an instance never reached 40 and the
 // back office showed no count at all), and whenever the back office asks (storeMeter).
 function metered(commands:(string|number)[][],now:number,force=false):(string|number)[][]{
  unmetered+=commands.length;
  if(!force&&unmetered<METER_FLUSH&&!(unmetered>0&&now-lastFlush>=METER_EVERY))return commands;
- const k=meterKey(now),n=unmetered+3;unmetered=0;lastFlush=now;
- return [...commands,['HINCRBY',k,'cmds',n],['HSETNX',k,'since',String(now)],['EXPIRE',k,400*86400]];
+ const k=meterKey(now),n=unmetered+1;unmetered=0;lastFlush=now;
+ return [...commands,['HINCRBY',k,'cmds',n]];
 }
 
 /** Run commands on the connected store, or on the local in-memory stand-in (never on Vercel). */
 export async function storePipeline(commands:(string|number)[][],env:Record<string,string|undefined>=process.env,opts:{flushMeter?:boolean}={}):Promise<unknown[]>{
  if(!usageStore(env)&&!memoryStoreAllowed(env))throw new Error('USAGE_STORE_NOT_CONNECTED');
- const sent=metered(commands,Date.now(),opts.flushMeter);
- const out=usageStore(env)?await pipeline(sent,env,commands.length):sent.map(c=>memoryCommand(c));
+ const now=Date.now(),written=writtenKeys(commands);
+ const own=written.length?[...commands,...written.map(k=>['HINCRBY',revKey(k),k,1])]:commands;
+ const sent=metered(own,now,opts.flushMeter);
+ let out:unknown[]=[];
+ try{out=usageStore(env)?await pipeline(sent,env,commands.length):sent.map(c=>memoryCommand(c))}
+ // Also after an error: a write that timed out may still have happened.
+ finally{written.forEach((k,i)=>sharedWrite().__gmSharedWrite?.(k,Number(out[commands.length+i])||null))}
+ // The month's first count (its answer is what was just added): when it began, and how long it is kept.
+ const count=sent.length>own.length?sent[own.length]:null;
+ if(count&&Number(out[own.length])===count[3]){
+  const start=[['HSETNX',String(count[1]),'since',String(now)],['EXPIRE',String(count[1]),400*86400]];unmetered+=start.length;
+  try{if(usageStore(env))await pipeline(start,env);else start.forEach(c=>memoryCommand(c))}catch{/* the count itself is kept */}
+ }
  return out.slice(0,commands.length);
 }
 

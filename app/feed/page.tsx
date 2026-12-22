@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { freshen, sharedReads } from "@/application/shared-reads.server";
 import { networkMeta } from "@/application/players-network-picture";
 import { cookies } from "next/headers";
 import { NetworkShell } from "../network-shell";
@@ -21,8 +22,9 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
   const more = (all: number) => all > upTo ? `/feed?${tab === "following" ? "f=following&" : ""}n=${upTo / PAGE + 1}` : null;
   const jar = await cookies();
   const header = jar.getAll().map(c => `${c.name}=${c.value}`).join("; ");
+  await freshen(header);
   const viewer = await viewerOf(header);
-  const [found, mine] = await Promise.all([feedPosts(process.env, viewer?.id ?? null), viewer ? profileOf(viewer.id).catch(() => null) : null]);
+  const [found, mine] = await Promise.all([feedPosts(process.env, viewer?.id ?? null), viewer ? profileOf(viewer.id, sharedReads).catch(() => null) : null]);
   // Dev only: the made-up crowd of 1,000 people (players-network-sim.ts) after the real posts.
   const posts = simActive(header) ? [...found.filter(p => !p.demo), ...simWorld().feed] : found;
   const hasProfile = viewer ? !!mine && mine.status !== "removed" : null;

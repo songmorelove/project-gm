@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { robotsValue } from "./application/site-indexing";
 import { DEMO_ACCESS_PATH, DEMO_COOKIE, demoGateOn, demoToken, openDevLink, safeNext, sameText } from "./application/demo-gate";
+import { FRESH_COOKIE, FRESH_SECONDS, changesSharedLists } from "./application/fresh-cookie";
 import { ADMIN_ACCESS_PATH, ADMIN_COOKIE, adminGateMode, adminToken, isAdminPath } from "./application/admin-gate";
 
 /**
@@ -40,14 +41,22 @@ function toSignIn(request: NextRequest, path: string) {
   return withNoIndex(NextResponse.redirect(url));
 }
 
+/** On to the page or API; whoever changes something on the players network sees it on the next page at once (application/shared-reads.server.ts). */
+function pass(request: NextRequest) {
+  const response = withNoIndex(NextResponse.next());
+  if (changesSharedLists(request.method, request.nextUrl.pathname))
+    response.cookies.set(FRESH_COOKIE, "1", { path: "/", maxAge: FRESH_SECONDS, httpOnly: true, sameSite: "lax", secure: request.nextUrl.protocol === "https:" });
+  return response;
+}
+
 async function adminGate(request: NextRequest) {
   const path = request.nextUrl.pathname;
-  if (!isAdminPath(path)) return withNoIndex(NextResponse.next());
+  if (!isAdminPath(path)) return pass(request);
   const mode = adminGateMode(process.env);
-  if (mode === "open") return withNoIndex(NextResponse.next());
+  if (mode === "open") return pass(request);
   const password = process.env.ADMIN_PASSWORD;
   const cookie = request.cookies.get(ADMIN_COOKIE)?.value ?? "";
-  if (mode === "required" && password && cookie && sameText(cookie, await adminToken(password))) return withNoIndex(NextResponse.next());
+  if (mode === "required" && password && cookie && sameText(cookie, await adminToken(password))) return pass(request);
   if (path.startsWith("/api/")) return new NextResponse("Admin sign-in required.", { status: 401, headers: RESERVED });
   return toSignIn(request, ADMIN_ACCESS_PATH);
 }
@@ -67,12 +76,12 @@ export async function proxy(request: NextRequest) {
     return adminGate(request);
   }
   const path = request.nextUrl.pathname;
-  if (path === DEMO_ACCESS_PATH || path === "/api/demo-access" || NOTICES.has(path)) return withNoIndex(NextResponse.next());
+  if (path === DEMO_ACCESS_PATH || path === "/api/demo-access" || NOTICES.has(path)) return pass(request);
   // The goal-replay pose detector (owner approved 25 Oct 2026): a static page with detector code only, no club or
   // player data, embedded as a frame in the YouTube watch page, where the demo cookie is not sent.
-  if (path === DETECTOR_PATH) return withNoIndex(NextResponse.next());
+  if (path === DETECTOR_PATH) return pass(request);
   // Personal links (application/personal-links.ts, 5 Nov 2026): /k/<token> signs in without the password.
-  if (LINK_PATH.test(path)) return withNoIndex(NextResponse.next());
+  if (LINK_PATH.test(path)) return pass(request);
   const cookie = request.cookies.get(DEMO_COOKIE)?.value ?? "";
   if (cookie && sameText(cookie, await demoToken(password))) return adminGate(request);
   if (path.startsWith("/api/")) return new NextResponse("Sign in required.", { status: 401, headers: RESERVED });

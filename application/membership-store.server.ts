@@ -29,11 +29,39 @@ export async function getMember(id: string): Promise<Member | null> {
   return parseMember(json);
 }
 
+/**
+ * The signed-in person for reading pages (free mode): every page asks a few times who is looking, so the answer is kept
+ * a minute in this copy of the server. Changes (POST) always read the record itself.
+ */
+const KEEP_MS = 60_000, KEEP_MAX = 2000;
+const kept = () => (globalThis as { __gmMembers?: Map<string, { at: number; member: Member }> }).__gmMembers ??= new Map();
+export async function getMemberForPage(id: string, now = Date.now()): Promise<Member | null> {
+  const k = `${memberSpace()}:${id}`, have = kept().get(k);
+  if (have && now - have.at < KEEP_MS) return have.member;
+  const member = await getMember(id);
+  kept().delete(k);
+  if (member) {
+    kept().set(k, { at: now, member });
+    if (kept().size > KEEP_MAX) kept().delete(kept().keys().next().value as string);
+  }
+  return member;
+}
+const forgetKept = (id: string) => { kept().delete(`${memberSpace()}:${id}`); };
+
 export async function saveMember(member: Member) {
   await storePipeline([["HSET", key("members"), member.id, JSON.stringify(member)]]);
+  forgetKept(member.id);
+}
+
+/** "Last used" (accounts unused for 24 months are deleted): moved on at most once a day; never fails the page. */
+export async function touchMember(member: Member, now = Date.now()) {
+  if (now - member.lastSeen <= 86_400_000) return;
+  // The record itself, not a page's copy: an account deleted a moment ago must not come back.
+  try { const m = await getMember(member.id); if (m) await saveMember({ ...m, lastSeen: now }); } catch { /* next time */ }
 }
 
 export async function savePayment(member: Member, payment: Payment) {
+  forgetKept(member.id);
   await storePipeline([
     ["HSET", key("members"), member.id, JSON.stringify(member)],
     ["LPUSH", key("payments"), JSON.stringify(payment)],
@@ -81,4 +109,5 @@ export async function countChange(id: string): Promise<number> {
 export async function deleteMember(id: string) {
   await storePipeline([["HDEL", key("members"), id], ["DEL", key(`data:${id}`)], ["DEL", key(`rate:${id}`)],
     ["HDEL", key("mailoff"), id], ["HDEL", key("mailheld"), id], ["DEL", key(`mailgap:${id}`)]]);
+  forgetKept(id);
 }

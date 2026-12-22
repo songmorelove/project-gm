@@ -6,9 +6,10 @@ import ts from 'typescript';
 // The hosted demo asks for a password on its own page (cookie), never indexes, and stays open locally.
 const t=p=>ts.transpileModule(readFileSync(new URL('../'+p,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
 const gate={};new Function('require','exports',t('application/demo-gate.ts'))(()=>({}),gate);
+const fresh={};new Function('exports',t('application/fresh-cookie.ts'))(fresh);
 const indexing={};new Function('require','exports',t('application/site-indexing.ts'))(()=>({}),indexing);
 class Res{constructor(body,init={}){this.body=body;this.status=init.status??200;this.headers=new Map(Object.entries(init.headers??{}));}static next(){return new Res(null);}static redirect(url){const r=new Res(null,{status:307});r.location=String(url);return r;}}
-const load=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('site-indexing')?indexing:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
+const load=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('site-indexing')?indexing:n.endsWith('admin-gate')?admin:n.endsWith('fresh-cookie')?fresh:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
 const req=(path,cookie)=>{const u=new URL('https://demo.test'+path);return {nextUrl:Object.assign(u,{clone:()=>new URL(u)}),cookies:{get:k=>k==='gm_demo'&&cookie?{value:cookie}:undefined}};};
 
 test('without the cookie a page goes to the sign-in page and keeps where it was going',async()=>{
@@ -47,7 +48,7 @@ test('after sign-in only same-site paths are followed',()=>{
 
 // Back office: its own password (ADMIN_PASSWORD), checked after the demo gate; locked on the host without it.
 const admin={};new Function('require','exports',t('application/admin-gate.ts'))(()=>({}),admin);
-const loadA=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('site-indexing')?indexing:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
+const loadA=env=>{const exports={};new Function('require','exports','process',t('proxy.ts'))(n=>n==='next/server'?{NextResponse:Res}:n.endsWith('demo-gate')?gate:n.endsWith('site-indexing')?indexing:n.endsWith('fresh-cookie')?fresh:n.endsWith('admin-gate')?admin:(()=>{throw Error(n)})(),exports,{env:{DEMO_GATE:'on',...env}});return exports.proxy;};
 const reqA=(path,cookies={})=>{const u=new URL('https://demo.test'+path);return {nextUrl:Object.assign(u,{clone:()=>new URL(u)}),cookies:{get:k=>cookies[k]?{value:cookies[k]}:undefined}};};
 test('admin pages need the admin cookie on top of the demo cookie',async()=>{
  const proxy=loadA({DEMO_PASSWORD:'s3cret',ADMIN_PASSWORD:'b0ss',VERCEL:'1'});

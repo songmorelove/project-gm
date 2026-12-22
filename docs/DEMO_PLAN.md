@@ -53,6 +53,20 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อนเดี่ยวผมไปหาทุนมาทำโฆษนาครับ") — **More visitors on the free plans before ads. On dev.**
+  Measured on a local copy (300 profiles, 60 teams, a stand-in store that counts commands; five network pages on a phone):
+  a guest used 113 store commands, 1 MB from the store and 77 requests; now 5 commands (26 for the first visitor of a new
+  server copy), about 0 MB and 31 requests. Signed in, seven pages: 180 commands and 104 requests, now 31 and 50.
+  (1) Links inside the network load a page only when pressed (app/network-link.tsx): Next.js was loading every profile and
+  listing on screen in advance, most of all requests and commands. (2) Public pages share what they read
+  (application/shared-reads.server.ts): each write to a public list moves a number on in gm:rev:<space>; one command a
+  minute reads the numbers, and only changed lists are read again. Others see a change within a minute; whoever made it
+  sees it at once (a two-minute cookie from proxy.ts, in the privacy policy). When the store refuses (month used up) the
+  pages keep the copies in memory. (3) The signed-in member is kept a minute for GETs only; POSTs, bans and every
+  read-then-write still read the store. (4) New-visit push: no command once the day's 20 are known to be used; the
+  meter adds one command per 40, not three. "Last used" now also moves from /api/member/me, since the network's
+  account button no longer loads the Thai league things. The next limits are Vercel's free plan (1 million requests, 4 CPU
+  hours a month): when passed, the site is paused. Tests: tests/shared-reads.test.mjs.
 - 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อน") — **Email alerts when someone is interested. On dev, not live, and nothing is sent until RESEND_API_KEY is set.**
   Players and teams only found out by opening the site. Now a new notification about interest (สนใจ on a listing, contact details opened, follow, contact request
   and answer, team list request and answer, blue tick) also goes to the member's Google address through Resend (`application/players-network-mail.server.ts`,

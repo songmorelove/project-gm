@@ -6,6 +6,7 @@
  */
 import { del, put } from "@vercel/blob";
 import { memberSpace } from "./membership";
+import type { Reader } from "./shared-reads.server";
 import { storePipeline } from "./usage-store.server";
 
 type Env = Record<string, string | undefined>;
@@ -24,15 +25,15 @@ const read = (json: unknown): Photo | null => {
   try { const o = JSON.parse(json); return o && typeof o.url === "string" && /^https:\/\/[a-z0-9.-]+\.blob\.vercel-storage\.com\//.test(o.url) ? { url: o.url, at: Number(o.at) || 0 } : null; } catch { return null; }
 };
 
-export async function photoOf(id: string, env: Env = process.env): Promise<Photo | null> {
-  const [json] = await storePipeline([["HGET", key(env), id]], env);
+export async function photoOf(id: string, env: Env = process.env, from: Reader = storePipeline): Promise<Photo | null> {
+  const [json] = await from([["HGET", key(env), id]], env);
   return read(json);
 }
-export async function photosOf(ids: string[], env: Env = process.env): Promise<Map<string, string>> {
+export async function photosOf(ids: string[], env: Env = process.env, from: Reader = storePipeline): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   const uniq = [...new Set(ids)];
   if (!uniq.length) return out;
-  const [rows] = await storePipeline([["HMGET", key(env), ...uniq]], env);
+  const [rows] = await from([["HMGET", key(env), ...uniq]], env);
   (Array.isArray(rows) ? rows : []).forEach((r, i) => { const p = read(r); if (p) out.set(uniq[i], p.url); });
   return out;
 }

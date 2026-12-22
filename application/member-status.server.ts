@@ -6,8 +6,8 @@ import { ADMIN_COOKIE, adminToken } from "./admin-gate";
 import { sameText } from "./demo-gate";
 import { LINK_COOKIE, isLinkId, readCookie } from "./personal-links";
 import { activeLinkName } from "./personal-links-store.server";
-import { MEMBER_COOKIE, SESSION_MAX_AGE, googleConfig, membershipEnabled, readSession, sessionSecret, statusOf, type Member, type MemberStatus, type Vip } from "./membership";
-import { getMember, memberStoreKind } from "./membership-store.server";
+import { MEMBER_COOKIE, SESSION_MAX_AGE, googleConfig, membershipEnabled, membershipMode, readSession, sessionSecret, statusOf, type Member, type MemberStatus, type Vip } from "./membership";
+import { getMember, getMemberForPage, memberStoreKind } from "./membership-store.server";
 
 type Env = Record<string, string | undefined>;
 
@@ -24,17 +24,19 @@ export async function vipOf(cookies: string | null, env: Env = process.env): Pro
   return null;
 }
 
-export async function sessionMember(cookies: string | null, env: Env = process.env): Promise<Member | null> {
+/** `page`: only to show a page or answer a GET (application/membership-store.server.ts getMemberForPage); the trial clock
+ *  of the paid mode needs the record itself. */
+export async function sessionMember(cookies: string | null, env: Env = process.env, page = false): Promise<Member | null> {
   const id = await readSession(readCookie(cookies, MEMBER_COOKIE), sessionSecret(env));
   if (!id) return null;
-  try { return await getMember(id); } catch { return null; }
+  try { return await (page && membershipMode(env) === "free" ? getMemberForPage(id) : getMember(id)); } catch { return null; }
 }
 
 /** Off (MEMBERSHIP not on, or no store) gives the "off" status: every page stays open. */
 export async function statusFor(request: Request, env: Env = process.env, now = Date.now()): Promise<{ status: MemberStatus; member: Member | null }> {
   if (!membershipLive(env)) return { status: statusOf({ env: { ...env, MEMBERSHIP: "off" }, member: null, vip: null, now, signIn: false }), member: null };
   const cookies = request.headers.get("cookie");
-  const [member, vip] = await Promise.all([sessionMember(cookies, env), vipOf(cookies, env)]);
+  const [member, vip] = await Promise.all([sessionMember(cookies, env, request.method === "GET"), vipOf(cookies, env)]);
   return { status: statusOf({ env, member, vip, now, signIn: signInReady(env) }), member };
 }
 
