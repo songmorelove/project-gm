@@ -80,6 +80,8 @@ export function withExtras(p: NetworkProfile, x: ProfileExtras | null, minor: bo
   return {
     ...p,
     nickname: x.nickname || p.nickname,
+    // The level played at now: the official club's, or the player's own team with no end year.
+    level: p.level ?? own.find(c => c.level && !c.ended)?.level,
     positions: x.positions.length ? x.positions : p.positions,
     skills: x.skills,
     career: [...official, ...own.filter(o => !official.some(f => f.team === o.team && !o.started))],

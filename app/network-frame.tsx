@@ -11,7 +11,7 @@ import {ThemeProvider} from 'next-themes';
 import {Bell,BriefcaseBusiness,Home,UsersRound,UserRound,Search,Trophy,Plus,PenLine,Megaphone} from 'lucide-react';
 import {LocaleProvider} from './i18n';
 import {UsageTracker} from './usage-tracker';
-import {AccountChip} from './member-account';
+import {AccountMenu} from './network-account';
 import {SiteFooter} from './legal-page';
 import {useUnread} from './network-notes';
 import {PublicFootballProvider} from './public-football-context';
@@ -64,7 +64,7 @@ function Frame({children,sim}:{children:React.ReactNode;sim?:boolean}){
     <a className="nf-mark" href="/feed" aria-label="Project GM หน้าแรก"><span aria-hidden>GM</span></a>
     {own?<b className="nf-title">หาคน</b>:null}<SearchBox/>
     <nav className="nf-nav" aria-label="เมนูหลัก">{ITEMS.map(it=><NavLink key={it.href} it={it} path={path}/>)}
-     <span className="nf-me"><AccountChip/></span>
+     <span className="nf-me"><AccountMenu/></span>
      <span className="nf-sep" aria-hidden/>
      <NavLink it={DATA} path={path}/></nav>
     <a className="nf-top-ic" href={DATA.href} aria-label={DATA.label}><Trophy size={21} aria-hidden/></a>

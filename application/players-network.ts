@@ -52,6 +52,8 @@ export type NetworkProfile = {
   handle: string; sport: SportId; demo?: boolean;
   name: string; nickname?: string; birthYear?: number | null; age: number | null;
   nationality?: string; region?: string; level?: string;
+  /** Levels the player wants to play at (หาทีม form): a wish, never shown as the level they play at. */
+  wantLevels?: string[];
   filledBy: "self" | "parent"; official: boolean;
   positions: string[]; heightCm?: number | null; weightKg?: number | null; foot?: "right" | "left" | "both" | null; shirt?: number | null;
   bio?: string; skills: string[];
@@ -79,6 +81,8 @@ export const initials = (name: string) => {
   return parts.slice(0, 2).map(p => [...p.replace(/^["'“]/, "").replace(/^[เแโใไ](?=.)/, "")][0] ?? "").join("").toUpperCase();
 };
 export const levelLabel = (sport: SportId, id?: string) => SPORTS[sport].levels.find(l => l.id === id)?.th ?? id ?? "";
+/** The level line on a card: where the player plays now, or else what they are after ("อยากเล่น ไทยลีก 3"). */
+export const levelLine = (p: Pick<NetworkProfile, "sport" | "level" | "wantLevels">) => p.level ? levelLabel(p.sport, p.level) : p.wantLevels?.length ? `อยากเล่น ${levelLabel(p.sport, p.wantLevels[0])}` : "";
 export const positionLabel = (sport: SportId, id: string) => SPORTS[sport].positions.find(p => p.id === id)?.th ?? id;
 
 /** A clip link the profile may embed: the provider's own player, never a copy of the file. */

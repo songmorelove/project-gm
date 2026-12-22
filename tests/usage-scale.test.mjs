@@ -146,7 +146,7 @@ test('a feedback message can be deleted; pushes stop after 30 a day',async()=>{
 });
 
 test('back office: Members on the free plan can delete an account; the 90-day plan is off the menu; policy says 30 days',()=>{
- const api=readFileSync(new URL('../app/api/admin/members/route.ts',import.meta.url),'utf8');assert.match(api,/action === "delete"\) await deleteMember/);
+ const api=readFileSync(new URL('../app/api/admin/members/route.ts',import.meta.url),'utf8');assert.match(api,/action === "delete"\) \{ await deleteMember/);
  const view=readFileSync(new URL('../app/admin-members.tsx',import.meta.url),'utf8');assert.match(view,/function FreeMembers/);
  const shell=readFileSync(new URL('../app/admin-shell.tsx',import.meta.url),'utf8');assert.doesNotMatch(shell,/href: "\/admin\/plan"/);
  const legal=readFileSync(new URL('../app/legal-page.tsx',import.meta.url),'utf8');

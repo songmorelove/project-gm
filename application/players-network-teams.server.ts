@@ -95,12 +95,15 @@ export async function interestOf(listing: string, env: Env = process.env): Promi
   const [json] = await storePipeline([["HGET", key("interest", env), listing]], env);
   return list<Interest>(json);
 }
-export async function interestCounts(ids: string[], env: Env = process.env): Promise<Map<string, number>> {
-  const out = new Map<string, number>();
+export async function interestLists(ids: string[], env: Env = process.env): Promise<Map<string, Interest[]>> {
+  const out = new Map<string, Interest[]>();
   if (!ids.length) return out;
   const [rows] = await storePipeline([["HMGET", key("interest", env), ...ids]], env);
-  ids.forEach((id, i) => out.set(id, list<Interest>((rows as unknown[] | null)?.[i]).length));
+  ids.forEach((id, i) => out.set(id, list<Interest>((rows as unknown[] | null)?.[i])));
   return out;
+}
+export async function interestCounts(ids: string[], env: Env = process.env): Promise<Map<string, number>> {
+  return new Map([...await interestLists(ids, env)].map(([id, l]) => [id, l.length]));
 }
 export async function setInterest(listing: string, i: Interest, on: boolean, env: Env = process.env): Promise<{ list: Interest[]; changed: boolean; full?: boolean }> {
   const [json, mine] = await storePipeline([["HGET", key("interest", env), listing], ["HGET", key("myinterest", env), i.member]], env);
@@ -129,6 +132,16 @@ export async function saveAsks(handle: string, asks: Ask[], env: Env = process.e
 }
 export async function deleteAsks(handle: string, env: Env = process.env) {
   await storePipeline([["HDEL", key("asks", env), handle]], env);
+}
+
+/** A deleted profile leaves every team's player list and every listing's "สนใจ" list (QC 22 Dec 2026). */
+export async function forgetPlayer(member: string, handle: string, env: Env = process.env) {
+  for (const t of await allTeams(env)) {
+    const roster = t.roster.filter(r => r.handle !== handle), pending = t.pending.filter(r => r.handle !== handle);
+    if (roster.length !== t.roster.length || pending.length !== t.pending.length) await saveTeam({ ...t, roster, pending }, env);
+  }
+  for (const id of await myInterest(member, env)) await setInterest(id, { member } as Interest, false, env);
+  await storePipeline([["HDEL", key("myinterest", env), member]], env);
 }
 
 /** A member's account is deleted: off every team they admin; a team left with no admin is hidden for the back office. */

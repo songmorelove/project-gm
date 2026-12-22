@@ -17,7 +17,7 @@ export async function GET(request: Request) {
   try { return seekJson({ ok: true, profile: await profileOf(member.id) }); } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }
 
-/** { profile: {...} } saves; { action: "found" | "hide" | "show" | "renew" | "delete" } acts on it. */
+/** { profile: {...} } saves; { action: "found" | "stop" | "hide" | "show" | "renew" | "delete" } acts on it. */
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return seekJson({ ok: false, error: "origin" }, 403);
   if (!seekStoreKind()) return seekJson({ ok: false, error: "store" }, 503);
@@ -39,6 +39,8 @@ export async function POST(request: Request) {
       if (body.action === "delete") { await deleteProfile(mine); return seekJson({ ok: true, profile: null }); }
       const next: SeekProfile = { ...mine, updatedAt: now };
       if (body.action === "found") next.status = "found";
+      // "ปิดหาทีม" on /me: no longer looking, the profile stays up ("hide" takes the whole profile off the site).
+      else if (body.action === "stop") { next.status = "active"; next.expiresAt = Math.min(mine.expiresAt, now); }
       else if (body.action === "hide") next.status = "hidden";
       else if (body.action === "show" || body.action === "renew") { next.status = "active"; next.expiresAt = now + SEEK_DAYS * DAY; }
       else return seekJson({ ok: false, error: "action" }, 400);

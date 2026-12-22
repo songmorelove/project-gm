@@ -89,7 +89,7 @@ const text = (v: unknown, max: number) => typeof v === "string" ? v.replace(/\r\
 const num = (v: unknown, lo: number, hi: number) => { const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN; return Number.isFinite(n) && n >= lo && n <= hi ? Math.round(n) : null; };
 const pick = <T extends string>(v: unknown, list: readonly T[]): T | null => (list as readonly string[]).includes(v as string) ? v as T : null;
 const pickMany = <T extends string>(v: unknown, list: readonly T[]): T[] => Array.isArray(v) ? [...new Set(v.map(x => pick(x, list)).filter((x): x is T => !!x))] : [];
-export const isDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + "T00:00:00Z"));
+export const isDay = (v: unknown): v is string => typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + "T00:00:00Z")) && new Date(v + "T00:00:00Z").toISOString().slice(0, 10) === v; // 2000-02-31 is not a day
 
 /** A link a scout can open: http(s) only, no credentials in it. */
 export function cleanUrl(v: unknown): string | null {

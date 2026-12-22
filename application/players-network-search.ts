@@ -4,7 +4,7 @@
  * = a player looks for a team: trials and teams that want players, like LinkedIn Jobs. Filters come from the address
  * (?pos=…), so the pages work without JavaScript and a search can be shared as a link. Pure code only here.
  */
-import { SPORTS, isMinor, publicName, type NetworkProfile } from "./players-network";
+import { SPORTS, isMinor, levelLine, publicName, type NetworkProfile } from "./players-network";
 import { REGION_TH } from "./players-network-teams";
 
 export const POS_GROUPS = [
@@ -48,14 +48,14 @@ export function peopleHref(q: PeopleQuery, change: Partial<PeopleQuery>): string
 /** LinkedIn's headline under the name: main position, age, level. */
 export function headline(p: NetworkProfile): string {
   const cfg = SPORTS[p.sport], main = p.positions[0] ? cfg.positions.find(x => x.id === p.positions[0])?.th ?? p.positions[0] : "";
-  return [main, p.age !== null ? `${p.age} ปี` : "", cfg.levels.find(l => l.id === p.level)?.th ?? ""].filter(Boolean).join(" · ");
+  return [main, p.age !== null ? `${p.age} ปี` : "", levelLine(p)].filter(Boolean).join(" · ");
 }
 
 export function matchesPeople(p: NetworkProfile, q: PeopleQuery): boolean {
   if (q.open && !p.seeking) return false;
   if (q.pos) { const g = POS_GROUPS.find(x => x.id === q.pos)!; if (!p.positions.some(id => (g.ids as readonly string[]).includes(id))) return false; }
   if (q.age) { const b = AGE_BANDS.find(x => x.id === q.age)!; if (p.age === null || p.age < b.min || p.age > b.max) return false; }
-  if (q.level && p.level !== q.level) return false;
+  if (q.level && p.level !== q.level && !p.wantLevels?.includes(q.level)) return false; // plays there or wants to
   if (q.reg && p.region !== REGION_FILTERS.find(r => r.id === q.reg)!.th) return false;
   if (q.q) {
     // The public name (MINOR_PRIVACY off since 20 Dec 2026: the full name for everyone).

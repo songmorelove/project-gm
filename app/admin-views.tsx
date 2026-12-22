@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
-import { CheckCircle2, TriangleAlert, Clock3, CalendarClock, ExternalLink, ChevronRight, FileJson, Link2 } from "lucide-react";
+import { CheckCircle2, TriangleAlert, Clock3, CalendarClock, ExternalLink, ChevronRight, FileJson, Link2, Network } from "lucide-react";
 import type { PipelineSummary } from "@/application/data-status.server";
+import type { GrowthRow } from "@/application/players-network-admin";
 import type { AdminDatabase, AdminUpdates, AdminRun } from "@/application/admin-data.server";
 import { displayLocale } from "../application/display-locale.mjs";
 import { useI18n } from "./i18n";
@@ -20,7 +21,10 @@ function Tile({ label, value, note, tone }: { label: string; value: string; note
   return <div className="adm-tile" data-tone={tone}><span>{label}</span><strong>{value}</strong>{note && <small>{note}</small>}</div>;
 }
 
-export function AdminOverview({ summary, updates, db }: { summary: PipelineSummary; updates: AdminUpdates; db: AdminDatabase }) {
+export type NetworkLine = { waiting: number; growth: GrowthRow[] };
+const NETWORK_LABEL: Record<string, string> = { players: "Player profiles", teams: "Team pages", listings: "Listings" };
+
+export function AdminOverview({ network, summary, updates, db }: { network: NetworkLine | null; summary: PipelineSummary; updates: AdminUpdates; db: AdminDatabase }) {
   const { t, locale } = useI18n();
   const last = updates.runs[0] ?? null;
   const held = db.datasets.flatMap(d => d.held.map(h => ({ ...h, competition: (locale === "th" ? d.nameTh : null) ?? d.name ?? String(d.id) })));
@@ -29,6 +33,9 @@ export function AdminOverview({ summary, updates, db }: { summary: PipelineSumma
   const seasons = [...new Set(db.datasets.map(d => d.seasonLabel).filter(Boolean))];
   return <div className="adm-page adm-overview">
     <AdminHeader title="Overview" note={t("Published data built {time} (Bangkok)", { time: when(summary.generatedAt ?? null) })} />
+    {network && <section className="adm-card adm-n-home"><h2><Network size={18} aria-hidden />{t("Players network")}</h2>
+      {network.growth.map(g => <p key={g.id}>{t(NETWORK_LABEL[g.id])} <b>{n(g.all)}</b> ({t("+{n} in 7 days", { n: n(g.week) })})</p>)}
+      <a className="adm-btn" data-hot={network.waiting ? "" : undefined} href="/admin/network">{network.waiting ? t("{n} waiting for you", { n: network.waiting }) : t("Nothing waiting")}<ChevronRight size={16} aria-hidden /></a></section>}
     <section className="adm-tiles" aria-label={t("Headline numbers")}>
       <Tile label={t("Competitions")} value={n(summary.competitions)} note={t("{n} seasons", { n: seasons.length })} />
       <Tile label={t("Finished matches")} value={n(summary.finished)} note={t("Latest result {d}", { d: day(summary.latestResultDate) })} />

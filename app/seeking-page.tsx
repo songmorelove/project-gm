@@ -44,11 +44,13 @@ function useSeasonRows(){
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[version,today]);
 }
+const noChange=()=>()=>{};
 function useSignedIn(){
  const st=useMemberStatus();
  useEffect(()=>{loadMemberStatus().catch(()=>{})},[]);
- const on=typeof document!=='undefined'&&membershipOnPage();
- return {st,ready:!on||!!st,enabled:on&&!!st?.enabled,signedIn:!!st?.email,canSignIn:!!st?.signIn};
+ // Read after hydration: the server cannot see the mark, and a different first render is a React error (#418, QC 22 Dec 2026).
+ const on=useSyncExternalStore(noChange,membershipOnPage,()=>null);
+ return {st,ready:on===false||!!st,enabled:!!on&&!!st?.enabled,signedIn:!!st?.email,canSignIn:!!st?.signIn};
 }
 function GoogleButton({next,label}:{next:string;label:string}){
  return <a className="sk-google" href={`/api/member/google?next=${encodeURIComponent(next)}`}><LogIn size={18} aria-hidden/>{label}</a>;
@@ -358,7 +360,7 @@ function ProfileView({id}:{id:string}){
  const here=typeof window!=='undefined'?window.location.pathname+'?p='+id:'/players-seeking';
  const showContact=async()=>{setCError(null);const r=await fetch('/api/seeking/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id})}).catch(()=>null);
   const d=r?await r.json().catch(()=>null) as {ok?:boolean;error?:string;minor?:boolean;name?:string;items?:{kind:string;label:string;value:string}[]}|null:null;
-  if(d?.ok)setContact({minor:!!d.minor,name:d.name,items:d.items??[]});else if(d?.error==='ask')setAsk(true);else setCError(d?.error==='busy'?t('You have opened many contact details today. Try again tomorrow.'):t("Couldn't load. Try again in a moment."))};
+  if(d?.ok)setContact({minor:!!d.minor,name:d.name,items:d.items??[]});else if(d?.error==='ask')setAsk(true);else setCError(d?.error==='busy'?t('You have opened many contact details today. Try again tomorrow.'):d?.error==='gone'?t('This player is no longer looking for a club.'):t("Couldn't load. Try again in a moment."))};
  const share=async()=>{const url=`${window.location.origin}/players-seeking?p=${id}`;try{if(navigator.share){await navigator.share({title:p?p.name:'Project GM',url});return}await navigator.clipboard.writeText(url);setCopied(true);setTimeout(()=>setCopied(false),2000)}catch{/* closed */}};
  if(p===null)return <main className="sk-page"><p className="sk-muted">{t('Loading…')}</p></main>;
  if(p===false)return <main className="sk-page"><a className="sk-back" href="/players-seeking"><ChevronLeft size={18} aria-hidden/>{t('Players seeking a team')}</a><div className="sk-card"><h1>{t('This profile is not available.')}</h1><p>{t('The player may have found a club, hidden or deleted the profile.')}</p></div></main>;

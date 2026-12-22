@@ -308,7 +308,7 @@
 .tm-results{list-style:none;padding:0;margin:0}.tm-results li{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid #EEF1F4;font-size:14px}
 .tm-results span{flex:none;color:#53647A;font-size:13px}.tm-results b{flex:1;font-weight:600}.tm-results i{font-style:normal;font-weight:800}
 .tm-join{border:2px solid #1F5C99!important;margin-top:12px}
-.tm-admin{border:2px solid #1F5C99!important}
+.tm-admin{margin-top:14px;border:2px solid #1F5C99!important}
 .tm-tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
 .tm-tabs button{flex:none;height:34px;padding:0 14px;border-radius:99px;border:1px solid #C9D2DC;background:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#0F2239}
 .tm-tabs button[aria-selected=true]{background:#0F2239;border-color:#0F2239;color:#fff}

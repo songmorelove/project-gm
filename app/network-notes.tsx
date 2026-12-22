@@ -5,7 +5,7 @@ import {useEffect,useState} from 'react';
 import {BadgeCheck,Bell,Hand,Heart,KeyRound,MessageCircle,ShieldCheck,UserPlus,Users} from 'lucide-react';
 import {loadMemberStatus,useMemberStatus} from './membership';
 
-type Kind='follow'|'like'|'comment'|'view'|'interest'|'ask'|'ask-ok'|'ask-no'|'roster'|'roster-ok'|'admin'|'verified';
+type Kind='follow'|'like'|'comment'|'view'|'interest'|'ask'|'ask-ok'|'ask-no'|'roster'|'roster-ok'|'admin'|'verified'|'verify-no';
 type Note={id:string;at:number;kind:Kind;from:string;fromHandle:string|null;post?:string;link?:string;detail?:string;read?:boolean};
 let unread:number|null=null;const subs=new Set<(n:number)=>void>();
 export function useUnread(){
@@ -18,9 +18,9 @@ export function useUnread(){
 }
 const TEXT:Record<Kind,string>={follow:'เริ่มติดตามคุณ',like:'ถูกใจโพสต์ของคุณ',comment:'แสดงความคิดเห็นในโพสต์ของคุณ',view:'ดูโปรไฟล์ของคุณ',
  interest:'กดสนใจประกาศของทีมคุณ',ask:'ขอติดต่อเรื่องลูกของคุณ รอคุณอนุมัติ','ask-ok':'อนุมัติให้คุณติดต่อแล้ว','ask-no':'ยังไม่อนุมัติคำขอติดต่อ',
- roster:'ขอขึ้นรายชื่อนักเตะในทีม','roster-ok':'ยืนยันว่าคุณเล่นให้ทีมแล้ว',admin:'เข้าร่วมเป็นแอดมินทีม',verified:'ได้รับการยืนยัน (ติ๊กฟ้า) แล้ว'};
-const ICON:Record<Kind,typeof Bell>={follow:UserPlus,like:Heart,comment:MessageCircle,view:Bell,interest:Hand,ask:KeyRound,'ask-ok':ShieldCheck,'ask-no':KeyRound,roster:Users,'roster-ok':Users,admin:Users,verified:BadgeCheck};
-const LINK_LABEL:Partial<Record<Kind,string>>={interest:'ดูคนสนใจ',ask:'ตอบคำขอ','ask-ok':'ดูช่องทางติดต่อ',roster:'อนุมัติ',admin:'ดูทีม','roster-ok':'ดูทีม',verified:'ดูทีม'};
+ roster:'ขอขึ้นรายชื่อนักเตะในทีม','roster-ok':'ยืนยันว่าคุณเล่นให้ทีมแล้ว',admin:'เข้าร่วมเป็นแอดมินทีม',verified:'ได้รับการยืนยัน (ติ๊กฟ้า) แล้ว','verify-no':'ยังไม่ได้ติ๊กฟ้า'};
+const ICON:Record<Kind,typeof Bell>={follow:UserPlus,like:Heart,comment:MessageCircle,view:Bell,interest:Hand,ask:KeyRound,'ask-ok':ShieldCheck,'ask-no':KeyRound,roster:Users,'roster-ok':Users,admin:Users,verified:BadgeCheck,'verify-no':BadgeCheck};
+const LINK_LABEL:Partial<Record<Kind,string>>={interest:'ดูคนสนใจ',ask:'ตอบคำขอ','ask-ok':'ดูช่องทางติดต่อ',roster:'อนุมัติ',admin:'ดูทีม','roster-ok':'ดูทีม',verified:'ดูทีม','verify-no':'ดูทีม'};
 const when=(ms:number)=>new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Bangkok'}).format(ms);
 
 export function NotesPage(){

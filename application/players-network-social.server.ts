@@ -28,8 +28,8 @@ export type StoredPost = { id: string; at: number; owner: string; author: Author
 export type Comment = { id: string; at: number; owner: string; name: string; handle: string | null; body: string };
 /** Sprint 5 adds team kinds: interest (a player pressed สนใจ on my listing), ask / ask-ok / ask-no (a parent's approval
  *  of a contact request), roster / roster-ok (a player asks to be listed on my team; approved), admin (someone joined
- *  my team as admin), verified (my team got the blue tick). `link` is where the notification leads, `detail` a line. */
-export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "verified";
+ *  my team as admin), verified / verify-no (my team got the blue tick, or not this time). `link` is where the notification leads, `detail` a line. */
+export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "verified" | "verify-no";
 export type Note = { id: string; at: number; kind: NoteKind; from: string; fromHandle: string | null; post?: string; link?: string; detail?: string; read?: boolean };
 export type View = { at: number; by: string; name: string; handle: string | null };
 
@@ -127,6 +127,34 @@ export async function viewsOf(handle: string, now = Date.now(), env: Env = proce
   return (parse<View[]>(json) ?? []).filter(x => now - x.at < 30 * DAY);
 }
 
+/**
+ * A deleted profile or account leaves nothing behind on other people's pages (QC 22 Dec 2026): the comments and likes it
+ * wrote, its name in "who viewed" lists and notifications, and what others left under its "เปิดหาทีม" post. Deleting is
+ * rare, so each hash is read once and only the lists that change are written back.
+ */
+export async function forgetPerson(member: string, handle: string | null, env: Env = process.env) {
+  const names = ["comments", "likes", "views", "notes"] as const;
+  const rows = await storePipeline(names.map(n => ["HGETALL", key(n, env)]), env);
+  const cmds: (string | number)[][] = [];
+  const keep: Record<typeof names[number], (x: unknown) => boolean> = {
+    comments: x => (x as Comment).owner !== member,
+    likes: x => x !== member,
+    views: x => (x as View).by !== member,
+    notes: x => !handle || (x as Note).fromHandle !== handle,
+  };
+  names.forEach((name, i) => {
+    const flat = Array.isArray(rows[i]) ? rows[i] as string[] : [];
+    for (let j = 0; j + 1 < flat.length; j += 2) {
+      const list = parse<unknown[]>(flat[j + 1]);
+      if (!Array.isArray(list)) continue;
+      const next = list.filter(keep[name]);
+      if (next.length !== list.length) cmds.push(["HSET", key(name, env), flat[j], JSON.stringify(next)]);
+    }
+  });
+  if (handle) cmds.push(["HDEL", key("likes", env), `seek-${handle}`], ["HDEL", key("comments", env), `seek-${handle}`], ["HDEL", key("views", env), handle], ["HDEL", key("followers", env), handle]);
+  if (cmds.length) await storePipeline(cmds, env);
+}
+
 // ---- Reports ----
 /** `post` is what was reported: a post id, a team (t-…) or a listing (j-…). */
 export type Report = { at: number; by: string; post: string; comment?: string; reason: string };
@@ -134,11 +162,17 @@ export async function addReport(r: Report, env: Env = process.env) {
   await storePipeline([["LPUSH", key("reports", env), JSON.stringify(r)], ["LTRIM", key("reports", env), 0, 999]], env);
 }
 export async function listReports(env: Env = process.env) {
-  const [rows] = await storePipeline([["LRANGE", key("reports", env), 0, 199]], env);
+  const [rows] = await storePipeline([["LRANGE", key("reports", env), 0, 999]], env);
   return (Array.isArray(rows) ? rows : []).map(r => parse<Report>(r)).filter((r): r is Report => !!r);
 }
-/** The back office has looked at everything reported about `target`: its reports go. */
-export async function clearReportsOf(target: string, env: Env = process.env) {
+/** The back office has looked at what was reported about `target`: those reports go. `only`: "all" (the thing itself is
+ *  gone), "self" (the post, not its comments) or one comment's id, so looking at one never drops reports about another. */
+export async function clearReportsOf(target: string, only: "all" | "self" | { comment: string } = "all", env: Env = process.env) {
   const [rows] = await storePipeline([["LRANGE", key("reports", env), 0, 999]], env);
-  for (const r of Array.isArray(rows) ? rows : []) if (parse<Report>(r)?.post === target) await storePipeline([["LREM", key("reports", env), 0, r as string]], env);
+  const gone = (Array.isArray(rows) ? rows : []).filter((s): s is string => { const r = parse<Report>(s);
+    return r?.post === target && (only === "all" || (only === "self" ? !r.comment : r.comment === only.comment)); });
+  if (gone.length) await storePipeline(gone.map(s => ["LREM", key("reports", env), 0, s]), env);
+}
+export async function commentsOf(id: string, env: Env = process.env): Promise<Comment[]> {
+  return (await socialOf([id], env)).comments.get(id) ?? [];
 }
