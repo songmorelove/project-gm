@@ -53,7 +53,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
-- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อนเดี่ยวผมไปหาทุนมาทำโฆษนาครับ") — **More visitors on the free plans before ads. On dev.**
+- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อนเดี่ยวผมไปหาทุนมาทำโฆษนาครับ") — **More visitors on the free plans before ads. LIVE 23 Dec ~06:08** (merge 9ff26da, he chose "ขึ้น live" on the decision card; the email alerts went up with it, off until RESEND_API_KEY is set).
   Measured on a local copy (300 profiles, 60 teams, a stand-in store that counts commands; five network pages on a phone):
   a guest used 113 store commands, 1 MB from the store and 77 requests; now 5 commands (26 for the first visitor of a new
   server copy), about 0 MB and 31 requests. Signed in, seven pages: 180 commands and 104 requests, now 31 and 50.
