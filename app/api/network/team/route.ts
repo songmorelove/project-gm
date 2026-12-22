@@ -1,3 +1,4 @@
+import { alertOwner } from "@/application/players-network-alert.server";
 import { randomToken } from "@/application/membership";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { bump, getProfile, isBanned, seekStoreKind } from "@/application/seeking-store.server";
@@ -74,6 +75,7 @@ export async function POST(request: Request) {
         roster: [], pending: [], results: [], verified: false, verifyAsk: null, status: "active", createdAt: now, updatedAt: now, createdBy: member.id };
       await saveTeam(t);
       await setTeamsOf(member.id, [t.id, ...mine]);
+      await alertOwner("team", t.id, request.url);
       return seekJson({ ok: true, id: t.id });
     }
 
@@ -103,6 +105,7 @@ export async function POST(request: Request) {
     }
     if (b.action === "report") {
       await addReport({ at: now, by: member.id, post: t.id, reason: cleanText(b.reason, 200) || "ทีม" });
+      await alertOwner("report", t.id, request.url);
       return seekJson({ ok: true });
     }
     if (b.action === "rosterask") {
@@ -164,7 +167,9 @@ export async function POST(request: Request) {
     if (b.action === "rosterout") return save({ ...t, roster: t.roster.filter(r => r.handle !== b.handle) });
     if (b.action === "verifyask") {
       if (t.verified) return seekJson({ ok: true, already: true });
-      return save({ ...t, verifyAsk: { at: now, note: cleanText(b.note, 300) } });
+      const saved = await save({ ...t, verifyAsk: { at: now, note: cleanText(b.note, 300) } });
+      await alertOwner("tick", t.id, request.url);
+      return saved;
     }
     if (b.action === "delete") {
       await deleteTeam(t);

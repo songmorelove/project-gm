@@ -53,6 +53,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 22 Dec (owner: "หน้า admin ไม่มีข้อมูลเว็บหาทีมเลยหรอครับ … ต้องมีอะไรบ้างให้เว็บเราพร้อมใช้งาน") — **Back office made ready for the players network. On dev, not live.**
+  The live back office worked but looked empty: nobody has signed up yet, and /admin was nearly all Thai league data. Now /admin is the players network:
+  what waits (reports, blue ticks, held listings, feedback), sign-ups today/7 days/all, who came and how far they got, what is new, and whether the host is
+  set up. The old overview is at /admin/league. Pushes to the owner's phone (`players-network-alert.server.ts`, needs NTFY_TOPIC) for reports, tick requests,
+  held listings and new players/teams/listings: never a name or typed text, one per thing a day, 30 (to act on) + 10 (new) a day; "ส่งทดสอบ" tries it.
+  Usage has names for the network's pages (day summaries v 3; the last 30 days are made again by themselves), the morning summary has a network line,
+  Members shows each member's profile and team pages, and every network page has "แจ้งปัญหา / เสนอแนะ" at the bottom.
+  Checked on a local run with made-up members and a stand-in push service. Known before this: youth-league "a U-21 club page reads its two official records" fails on the data.
+
 - 22 Dec (owner: "อะเคครับผม QC ครั้งใหญ่ทีครับ") — **Full QC of the players network before promotion; 13 bugs fixed. LIVE 22 Dec** (merge aa5f6a5, with the account menu and the back office below; owner chose "ขึ้น live ทั้งหมด").
   Fixed: a level a player only *wants* was shown as the level they play at (a 12-year-old read "ไทยลีก 3"; now "อยากเล่น ไทยลีก 3");
   /find-team had a React hydration error for everyone; posts, comments and team player lists kept hidden or banned players (links to a 404);

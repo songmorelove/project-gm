@@ -1,3 +1,4 @@
+import { alertOwner } from "@/application/players-network-alert.server";
 import { randomToken } from "@/application/membership";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { bump, isBanned, seekStoreKind } from "@/application/seeking-store.server";
@@ -81,6 +82,7 @@ export async function POST(request: Request) {
     }
     if (b.action === "report") {
       await addReport({ at: now, by: member.id, post: id, comment: typeof b.comment === "string" ? b.comment.slice(0, 20) : undefined, reason: cleanText(b.reason, 200) });
+      await alertOwner("report", id, request.url);
       return seekJson({ ok: true });
     }
     return seekJson({ ok: false, error: "action" }, 400);

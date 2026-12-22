@@ -39,3 +39,12 @@ test('public launch: named visitors always push, others only for the first 20 ne
  assert.match(s.message,/^ผู้เข้าชม 340 คน · 410 ครั้ง · เปิด 2100 หน้า\nหน้ายอดนิยม: ทีมในฝัน 900 · บอล 7 สี 700 · หน้าหลัก 300\nสมาชิกใหม่ 12 คน \(รวม 40\)$/);
  assert.equal(s.click,'https://example.test/admin/usage?days=1');
 });
+
+test('the morning summary tells the players network only when it is given, and what waits only when something does', ()=>{
+ const day={visitors:3,sessions:4,views:9,top:[{section:'Players feed',views:5}],newMembers:1,members:2};
+ const with2=A.summaryText('2026-12-22',day,'https://x.test',null,{visitors:3,players:1,teams:0,listings:0,waiting:2}).message;
+ assert.match(with2,/ฟีดเว็บหาทีม 5/);
+ assert.match(with2,/\nเว็บหาทีม: คนเข้า 3 · โปรไฟล์ใหม่ 1 · ทีมใหม่ 0 · ประกาศใหม่ 0\nรอจัดการ 2 รายการในหลังบ้าน/);
+ assert.doesNotMatch(A.summaryText('2026-12-22',day,'https://x.test',null,{visitors:3,players:1,teams:0,listings:0,waiting:0}).message,/รอจัดการ/);
+ assert.doesNotMatch(A.summaryText('2026-12-22',day,'https://x.test').message,/โปรไฟล์ใหม่/);
+});

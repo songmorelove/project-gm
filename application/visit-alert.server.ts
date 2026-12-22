@@ -9,7 +9,9 @@
 import {QUOTA_WARN,bangkokDay,describePage,quotaShare,type UsageEvent} from './usage';
 import {storePipeline} from './usage-store.server';
 
-const SECTION_TH:Record<string,string>={'Home':'หน้าหลัก','Squad':'ทีม','Line Up':'จัดตัวผู้เล่น','Tactical Board':'กระดานแทคติก','Opposition Report':'รายงานคู่แข่ง',
+const SECTION_TH:Record<string,string>={'Players feed':'ฟีดเว็บหาทีม','Find players':'หาคน','Player profile page':'โปรไฟล์นักเตะ','Trials and openings':'หางาน','Opening page':'ประกาศหานักเตะ','All team pages':'รวมหน้าทีม','Create a team page':'สร้างหน้าทีม',
+ 'Team page (network)':'หน้าทีม (เว็บหาทีม)','Profile form':'ฟอร์มลงโปรไฟล์','My profile':'โปรไฟล์ฉัน','Notifications':'แจ้งเตือน','Thailand national team':'ทีมชาติไทย',
+ 'Home':'หน้าหลัก','Squad':'ทีม','Line Up':'จัดตัวผู้เล่น','Tactical Board':'กระดานแทคติก','Opposition Report':'รายงานคู่แข่ง',
  'Match calendar':'ตารางแข่ง','Match results':'ผลการแข่งขัน','League & Stats':'ลีก & สถิติ','Player search':'ค้นหานักเตะ','Coaches':'โค้ช','Transfers':'ตลาดซื้อขาย',
  'Team page':'หน้าทีม','About':'เกี่ยวกับ','Match report':'รายงานแมตช์','Schools 7-a-side':'บอล 7 สี','Dream team':'ทีมในฝัน','Privacy policy':'นโยบายความเป็นส่วนตัว','Terms of use':'ข้อตกลงการใช้งาน','Account':'บัญชีของฉัน'};
 const ALERT_SECONDS=12*3600;
@@ -68,15 +70,18 @@ export async function alertNewVisits(events:readonly UsageEvent[],origin:string)
 }
 
 
+/** The players network in the morning summary (22 Dec 2026): what was new that day, and what waits for the owner now. */
+export type NetworkDay={visitors:number;players:number;teams:number;listings:number;waiting:number};
 /** The morning summary's text (pure, for tests). */
-export function summaryText(day:string,s:{visitors:number;sessions:number;views:number;top:{section:string;views:number}[];newMembers:number;members:number},origin:string,quota?:{commands:number|null;bytes:number|null}|null){
+export function summaryText(day:string,s:{visitors:number;sessions:number;views:number;top:{section:string;views:number}[];newMembers:number;members:number},origin:string,quota?:{commands:number|null;bytes:number|null}|null,net?:NetworkDay|null){
  const top=s.top.slice(0,3).map(x=>`${SECTION_TH[x.section]??x.section} ${x.views}`).join(' · ');
  const d=new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',timeZone:'Asia/Bangkok'}).format(new Date(`${day}T12:00:00+07:00`));
  // Public launch (23 Nov 2026): a line when the free database is getting full, so it never surprises the owner.
  const q=quota?quotaShare(quota):null;
  const warn=q&&((q.commands??0)>=QUOTA_WARN||(q.bytes??0)>=QUOTA_WARN)?`เตือน: ฐานข้อมูลฟรี (Upstash) ใช้คำสั่งเดือนนี้ไป ${q.commands??'—'}% · พื้นที่ ${q.bytes??'—'}%`:null;
  return {title:`สรุป Project GM ${d}: ${s.visitors} คน`,
-  message:[`ผู้เข้าชม ${s.visitors} คน · ${s.sessions} ครั้ง · เปิด ${s.views} หน้า`,top?`หน้ายอดนิยม: ${top}`:null,`สมาชิกใหม่ ${s.newMembers} คน (รวม ${s.members})`,warn].filter(Boolean).join('\n'),
+  message:[`ผู้เข้าชม ${s.visitors} คน · ${s.sessions} ครั้ง · เปิด ${s.views} หน้า`,top?`หน้ายอดนิยม: ${top}`:null,`สมาชิกใหม่ ${s.newMembers} คน (รวม ${s.members})`,
+   net?`เว็บหาทีม: คนเข้า ${net.visitors} · โปรไฟล์ใหม่ ${net.players} · ทีมใหม่ ${net.teams} · ประกาศใหม่ ${net.listings}`:null,net?.waiting?`รอจัดการ ${net.waiting} รายการในหลังบ้าน`:null,warn].filter(Boolean).join('\n'),
   click:`${origin}/admin/usage?days=1`};
 }
 

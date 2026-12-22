@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Monitor, Smartphone, MousePointerClick, Eye, ChevronDown, Pencil, Check } from "lucide-react";
 import { AdminHeader } from "./admin-shell";
 import { useI18n } from "./i18n";
+import { readNoTrack, setNoTrack, subscribeNoTrack } from "./no-track";
 import { FREE_PLAN, QUOTA_WARN, describePage, quotaShare, type UsageEvent, type UsageVisitor } from "@/application/usage";
 import type { UsagePageData, UsagePerson } from "@/application/usage-summary.server";
 import type { StoreMeter } from "@/application/usage-store.server";
@@ -11,9 +12,6 @@ import type { StoreMeter } from "@/application/usage-store.server";
 const RANGES = [1, 7, 14, 30, 90];
 /** "Home" in Usage is the site's home page (the Thai word for a home match would read wrong here). */
 const sectionLabel = (section: string) => section === "Home" ? "Home page" : section;
-/** Whether this browser is left out of the counts (read from localStorage, so only after the page is in the browser). */
-const readNoTrack = () => { try { return localStorage.getItem("gm-no-track") === "1"; } catch { return false; } };
-const subscribeNoTrack = (fn: () => void) => { addEventListener("gm-no-track", fn); addEventListener("storage", fn); return () => { removeEventListener("gm-no-track", fn); removeEventListener("storage", fn); }; };
 
 export function AdminUsageView({ live = true, connected, range, data, meter, error }: { live?: boolean; connected: boolean; range: number; data: UsagePageData | null; meter: StoreMeter | null; error: string | null }) {
   const { t, locale } = useI18n();
@@ -23,7 +21,7 @@ export function AdminUsageView({ live = true, connected, range, data, meter, err
   const page = (path: string) => { const d = describePage(path); return t(sectionLabel(d.section)) + (d.detail ? ` · ${d.detail.split(" · ").map(x => t(x)).join(" · ")}` : ""); };
   const day = (d: string) => fmt(Date.parse(d + "T12:00:00+07:00"), { day: "numeric", month: "short" });
   const noTrack = useSyncExternalStore(subscribeNoTrack, readNoTrack, () => null);
-  const toggleNoTrack = () => { try { if (noTrack) localStorage.removeItem("gm-no-track"); else localStorage.setItem("gm-no-track", "1"); dispatchEvent(new Event("gm-no-track")); } catch { /* storage blocked */ } };
+  const toggleNoTrack = () => setNoTrack(!noTrack);
 
   const head = <AdminHeader title="Usage" note={t("Anonymous: each browser is one visitor. Pages opened, buttons pressed and time spent; nothing typed is recorded.")}>
     {!live && <p className="adm-u-dev-note">{t("Dev link: visits here are not counted. The figures are from the live site.")}</p>}

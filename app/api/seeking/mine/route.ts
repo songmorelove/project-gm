@@ -1,3 +1,4 @@
+import { alertOwner } from "@/application/players-network-alert.server";
 import { randomToken } from "@/application/membership";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { parseInput, SEEK_DAYS, SEEK_MAX_BYTES, type SeekProfile } from "@/application/seeking";
@@ -54,6 +55,7 @@ export async function POST(request: Request) {
     const profile: SeekProfile = { ...parsed.input, id: mine?.id ?? randomToken(9), owner: member.id, status: "active",
       createdAt: mine?.createdAt ?? now, updatedAt: now, expiresAt: now + SEEK_DAYS * DAY };
     await saveProfile(profile);
+    if (!mine) await alertOwner("player", profile.id, request.url);
     return seekJson({ ok: true, profile });
   } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }

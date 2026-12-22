@@ -1480,8 +1480,9 @@ export const th:Record<string,string>={
  // Back office › Members
  'Members':'สมาชิก',
  'Membership phase 1: Google sign-in, a free trial of the members-only views, test payments. Only where MEMBERSHIP=on is set on the host.':'ระบบสมาชิกขั้นที่ 1: เข้าสู่ระบบด้วย Google ทดลองหน้าสำหรับสมาชิกฟรี และจ่ายแบบทดสอบ ทำงานเฉพาะโฮสต์ที่ตั้ง MEMBERSHIP=on',
- // Back office › Overview, the players network line (22 Dec 2026)
- 'Players network':'เว็บนักเตะ','Player profiles':'โปรไฟล์นักเตะ','Team pages':'หน้าทีม','Listings':'ประกาศ','+{n} in 7 days':'+{n} ใน 7 วัน','{n} waiting for you':'รอจัดการ {n} รายการ','Nothing waiting':'ไม่มีอะไรค้าง',
+ // Back office: the players network ("เว็บหาทีม", 22 Dec 2026) and its pages in Usage
+ 'Players network':'เว็บหาทีม','Thai league data':'ข้อมูลไทยลีก','Find players':'หาคน','Player profile page':'โปรไฟล์นักเตะ','Trials and openings':'หางาน','Opening page':'ประกาศหานักเตะ',
+ 'All team pages':'รวมหน้าทีม','Create a team page':'สร้างหน้าทีม','Team page (network)':'หน้าทีม (เว็บหาทีม)','Profile form':'ฟอร์มลงโปรไฟล์','Players network profile':'โปรไฟล์หาทีม','Network teams':'หน้าทีมที่ดูแล','Left a player profile':'ลงโปรไฟล์หาทีมแล้ว',
  "Couldn't load.":'โหลดไม่สำเร็จ','Setup on this host':'การตั้งค่าบนโฮสต์นี้',
  'Membership switched on (MEMBERSHIP=on)':'เปิดระบบสมาชิกแล้ว (MEMBERSHIP=on)',
  "Members kept in this laptop's memory (lost on restart)":'เก็บสมาชิกในหน่วยความจำของเครื่องนี้ (หายเมื่อรีสตาร์ต)',

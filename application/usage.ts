@@ -73,7 +73,21 @@ export function cleanEvent(x:unknown,now:number):UsageEvent|null{
 /** The Bangkok calendar day of a time, e.g. 2026-10-27. */
 export const bangkokDay=(ms:number)=>new Date(ms+7*3600000).toISOString().slice(0,10);
 
+/** The players network's pages (22 Dec 2026), one name for each kind: every /p/<id> is "Player profile page", not a line of its own. */
+const NETWORK_SECTION:[RegExp,string][]=[
+ [/^\/feed$/,'Players feed'],[/^\/(people|network|players-seeking)$/,'Find players'],[/^\/p\/./,'Player profile page'],
+ [/^\/jobs$/,'Trials and openings'],[/^\/jobs\/./,'Opening page'],[/^\/teams$/,'All team pages'],[/^\/o\/new$/,'Create a team page'],[/^\/o\/./,'Team page (network)'],
+ [/^\/find-team$/,'Profile form'],[/^\/me$/,'My profile'],[/^\/notifications$/,'Notifications'],
+];
+export const NETWORK_SECTIONS:ReadonlySet<string>=new Set(NETWORK_SECTION.map(([,name])=>name));
+/** Where a person starts their own profile: the form, or "ฉัน" (which asks them to sign in and leads to the form). */
+export const PROFILE_SECTIONS:ReadonlySet<string>=new Set(['Profile form','My profile']);
+/** Visitor counts across several sections, for the overview's funnel: anyone on the network, anyone at the profile form. */
+const GROUPS:[string,ReadonlySet<string>][]=[['g:network',NETWORK_SECTIONS],['g:profile',PROFILE_SECTIONS]];
+
 const SECTION:[RegExp|((u:URL)=>boolean),string][]=[
+ ...NETWORK_SECTION.map(([re,name]):[(u:URL)=>boolean,string]=>[u=>re.test(u.pathname),name]),
+ [u=>u.pathname==='/thailand','Thailand national team'],
  [u=>u.pathname==='/champ7','Schools 7-a-side'],
  [u=>u.pathname==='/asia','Asia'],
  [u=>u.pathname==='/dream-team','Dream team'],
@@ -169,12 +183,13 @@ export function summarizeUsage(events:readonly UsageEvent[],labels:Record<string
  * means reading a few small summaries instead of every event.
  */
 export type DaySummary={
- /** 2 from 6 Dec 2026: probable bots left out (a day still summarised as 1 counts them; it is made again while its raw
-  *  events are kept) */ v:1|2;day:string;visitors:number;sessions:number;views:number;clicks:number;
+ /** 2 from 6 Dec 2026: probable bots left out (a day still summarised as 1 counts them). 3 from 22 Dec 2026: the players
+  *  network's pages have names, and `groups` counts its visitors. Older ones are made again while raw events are kept. */ v:1|2|3;day:string;visitors:number;sessions:number;views:number;clicks:number;
  /** sum of visit lengths (seconds) */ seconds:number;mobile:number;
  pages:{section:string;views:number;visitors:number;secs:number;secsN:number}[];
  actions:{label:string;section:string;count:number;visitors:number}[];
  events:number;dropped:number;
+ /** visitors in each of GROUPS (v 3) */ groups?:Record<string,number>;
  /** the day's raw events as stored (bytes), for the store's size; older summaries lack it */ bytes?:number;
  /** probable bots left out of the figures (v 2) */ bots?:number};
 export const ACTIONS_KEPT=50;
@@ -193,7 +208,8 @@ export function daySummary(all:readonly UsageEvent[],day:string,dropped=0):DaySu
  for(const e of events){if(e.type!=='click'||!e.label||bangkokDay(e.at??e.t)!==day)continue;const section=describePage(e.path).section,k=section+'|'+e.label;
   const a=actions.get(k)??{label:e.label,section,count:0,vs:new Set()};a.count++;a.vs.add(e.v);actions.set(k,a)}
  const sessions=s.visitors.flatMap(v=>v.sessions);
- return {v:2,day,visitors:s.visitors.length,sessions:sessions.length,views:s.views,clicks:s.clicks,seconds:sessions.reduce((n,x)=>n+x.seconds,0),
+ const buckets=usageBuckets(all,day);
+ return {v:3,day,groups:Object.fromEntries(GROUPS.map(([g])=>[g,buckets.get(g)?.size??0])),visitors:s.visitors.length,sessions:sessions.length,views:s.views,clicks:s.clicks,seconds:sessions.reduce((n,x)=>n+x.seconds,0),
   mobile:s.visitors.filter(v=>v.device?.mobile).length,
   pages:[...pages].filter(([,p])=>p.views||p.secsN).map(([section,p])=>({section,views:p.views,visitors:p.vs.size,secs:p.secs,secsN:p.secsN})).sort((a,b)=>b.views-a.views),
   actions:[...actions.values()].map(a=>({label:a.label,section:a.section,count:a.count,visitors:a.vs.size})).sort((a,b)=>b.count-a.count).slice(0,ACTIONS_KEPT),
@@ -205,7 +221,8 @@ export function daySummary(all:readonly UsageEvent[],day:string,dropped=0):DaySu
 export function usageBuckets(all:readonly UsageEvent[],day:string):Map<string,Set<string>>{
  const bots=botVisitors(all.filter(e=>bangkokDay(e.at??e.t)===day)),events=all.filter(e=>!bots.has(e.v));
  const out=new Map<string,Set<string>>();const add=(b:string,v:string)=>{const s=out.get(b)??new Set();s.add(v);out.set(b,s)};
- for(const e of events){if(bangkokDay(e.at??e.t)!==day)continue;add('all',e.v);if(e.type==='view')add('p:'+describePage(e.path).section,e.v)}
+ for(const e of events){if(bangkokDay(e.at??e.t)!==day)continue;add('all',e.v);if(e.type!=='view')continue;
+  const s=describePage(e.path).section;add('p:'+s,e.v);for(const [g,set] of GROUPS)if(set.has(s))add(g,e.v)}
  return out;
 }
 /** A short, stable name for a bucket in a store key (FNV-1a). */
@@ -222,6 +239,7 @@ export type UsageOverview={from:string;to:string;days:{day:string;visitors:numbe
  pages:{section:string;views:number;visitors:number;avgSeconds:number|null}[];
  actions:{label:string;section:string;count:number;visitors:number}[];
  /** visitors counted across days (HyperLogLog, within about 1%) rather than exactly */ estimated:boolean;
+ /** visitors who opened any page of the players network, and who reached the profile form */ network:{visitors:number;profile:number};
  /** past days whose numbers could not be made (raw events already gone) */ missing:string[];
  /** days with more events than the store keeps */ capped:string[]};
 
@@ -245,6 +263,7 @@ export function combineDays(days:readonly string[],sums:ReadonlyMap<string,DaySu
   avgSessionSeconds:sessions?Math.round(total(s=>s.seconds)/sessions):0,visitorDays:total(s=>s.visitors),mobile:total(s=>s.mobile),bots:total(s=>s.bots??0),
   pages:[...pages].filter(([,p])=>p.views).map(([section,p])=>({section,views:p.views,visitors:uniq('p:'+section,p.visitors),avgSeconds:p.secsN?Math.round(p.secs/p.secsN):null})).sort((a,b)=>b.views-a.views),
   actions:[...actions.values()].sort((a,b)=>b.count-a.count).slice(0,30),
+  network:{visitors:uniq('g:network',total(s=>s.groups?.['g:network']??0)),profile:uniq('g:profile',total(s=>s.groups?.['g:profile']??0))},
   estimated:!one&&!!unique,missing:[...missing],capped:list.filter(s=>s.dropped>0).map(s=>s.day)};
 }
 

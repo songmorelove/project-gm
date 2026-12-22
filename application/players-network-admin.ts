@@ -36,6 +36,20 @@ export type PostRow = { id: string; name: string; handle: string | null; body: s
 export type BannedRow = { id: string; name: string; at: number };
 export type NetworkConsole = { now: number; growth: GrowthRow[]; queue: QueueItem[]; players: PlayerRow[]; teams: TeamRow[]; listings: ListingRow[]; posts: PostRow[]; banned: BannedRow[] };
 
+/** The network's visits on the overview (players-network-admin.server.ts takes them from the Usage numbers). */
+export type NetworkVisits = { today: { visitors: number; profile: number; views: number }; week: { visitors: number; profile: number; views: number }; /** % of all visitors on a phone */ phone: number | null; bots: number;
+  pages: { section: string; views: number; visitors: number }[] };
+export type LatestRow = { key: string; kind: "นักเตะ" | "ทีม" | "ประกาศ" | "โพสต์"; title: string; sub: string; at: number; href: string | null };
+/** What was put on the site last, of every kind, newest first: the overview's list. */
+export function latestOf(c: Pick<NetworkConsole, "players" | "teams" | "listings" | "posts">, n = 8): LatestRow[] {
+  return [
+    ...c.players.slice(0, n).map((p): LatestRow => ({ key: `p${p.id}`, kind: "นักเตะ", title: p.name, sub: [p.position, p.age === null ? "" : `อายุ ${p.age}`].filter(Boolean).join(" · "), at: p.createdAt, href: p.status === "removed" || p.status === "hidden" ? null : `/p/${p.id}` })),
+    ...c.teams.slice(0, n).map((t): LatestRow => ({ key: t.id, kind: "ทีม", title: t.name, sub: [t.type, t.where].filter(Boolean).join(" · "), at: t.createdAt, href: t.status === "active" ? `/o/${t.id}` : null })),
+    ...c.listings.slice(0, n).map((l): LatestRow => ({ key: l.id, kind: "ประกาศ", title: l.title, sub: l.team, at: l.createdAt, href: l.state === "open" || l.state === "closed" || l.state === "past" ? `/jobs/${l.id}` : null })),
+    ...c.posts.slice(0, n).map((p): LatestRow => ({ key: p.id, kind: "โพสต์", title: cut(p.body, 80) || "คลิป", sub: p.name, at: p.at, href: p.handle ? `/p/${p.handle}` : null })),
+  ].sort((a, b) => b.at - a.at).slice(0, n);
+}
+
 const DAY = 86_400_000;
 export const bangkokDayOf = (ms: number) => new Date(ms + 7 * 3600_000).toISOString().slice(0, 10);
 /** Today = Bangkok's calendar day; week = today and the six days before it. */
