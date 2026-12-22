@@ -13,6 +13,7 @@
  * Rules (who may do what) are in players-network-teams.ts; this file only reads and writes.
  */
 import { memberSpace } from "./membership";
+import type { Reader } from "./shared-reads.server";
 import { storePipeline } from "./usage-store.server";
 import type { Interest, Listing, Team } from "./players-network-teams";
 
@@ -28,20 +29,20 @@ export function newId(prefix: "t" | "j" | "a" | "r") {
 }
 
 // ---- Teams ----
-export async function getTeam(id: string, env: Env = process.env): Promise<Team | null> {
-  const [json] = await storePipeline([["HGET", key("teams", env), id]], env);
+export async function getTeam(id: string, env: Env = process.env, read: Reader = storePipeline): Promise<Team | null> {
+  const [json] = await read([["HGET", key("teams", env), id]], env);
   return parse<Team>(json);
 }
-export async function getTeams(ids: string[], env: Env = process.env): Promise<Map<string, Team>> {
+export async function getTeams(ids: string[], env: Env = process.env, read: Reader = storePipeline): Promise<Map<string, Team>> {
   const out = new Map<string, Team>();
   const uniq = [...new Set(ids)];
   if (!uniq.length) return out;
-  const [rows] = await storePipeline([["HMGET", key("teams", env), ...uniq]], env);
+  const [rows] = await read([["HMGET", key("teams", env), ...uniq]], env);
   uniq.forEach((id, i) => { const t = parse<Team>((rows as unknown[] | null)?.[i]); if (t) out.set(id, t); });
   return out;
 }
-export async function allTeams(env: Env = process.env): Promise<Team[]> {
-  const [rows] = await storePipeline([["HGETALL", key("teams", env)]], env);
+export async function allTeams(env: Env = process.env, read: Reader = storePipeline): Promise<Team[]> {
+  const [rows] = await read([["HGETALL", key("teams", env)]], env);
   const out: Team[] = [];
   if (Array.isArray(rows)) for (let i = 1; i < rows.length; i += 2) { const t = parse<Team>(rows[i]); if (t) out.push(t); }
   else if (rows && typeof rows === "object") for (const v of Object.values(rows)) { const t = parse<Team>(v); if (t) out.push(t); }
@@ -67,8 +68,8 @@ export async function deleteTeam(t: Team, env: Env = process.env) {
 }
 
 // ---- Listings ----
-export async function getListing(id: string, env: Env = process.env): Promise<Listing | null> {
-  const [json] = await storePipeline([["HGET", key("listings", env), id]], env);
+export async function getListing(id: string, env: Env = process.env, read: Reader = storePipeline): Promise<Listing | null> {
+  const [json] = await read([["HGET", key("listings", env), id]], env);
   return parse<Listing>(json);
 }
 export async function saveListing(l: Listing, isNew: boolean, env: Env = process.env) {
@@ -79,11 +80,11 @@ export async function saveListing(l: Listing, isNew: boolean, env: Env = process
 export async function deleteListing(id: string, env: Env = process.env) {
   await storePipeline([["HDEL", key("listings", env), id], ["LREM", key("joblist", env), 0, id], ["HDEL", key("interest", env), id]], env);
 }
-export async function recentListings(limit = 200, env: Env = process.env): Promise<Listing[]> {
-  const [ids] = await storePipeline([["LRANGE", key("joblist", env), 0, limit - 1]], env);
+export async function recentListings(limit = 200, env: Env = process.env, read: Reader = storePipeline): Promise<Listing[]> {
+  const [ids] = await read([["LRANGE", key("joblist", env), 0, limit - 1]], env);
   const idList = Array.isArray(ids) ? ids.map(String) : [];
   if (!idList.length) return [];
-  const [rows] = await storePipeline([["HMGET", key("listings", env), ...idList]], env);
+  const [rows] = await read([["HMGET", key("listings", env), ...idList]], env);
   return (Array.isArray(rows) ? rows : []).map(r => parse<Listing>(r)).filter((l): l is Listing => !!l);
 }
 export async function listingsOfTeam(team: string, env: Env = process.env): Promise<Listing[]> {
@@ -95,15 +96,15 @@ export async function interestOf(listing: string, env: Env = process.env): Promi
   const [json] = await storePipeline([["HGET", key("interest", env), listing]], env);
   return list<Interest>(json);
 }
-export async function interestLists(ids: string[], env: Env = process.env): Promise<Map<string, Interest[]>> {
+export async function interestLists(ids: string[], env: Env = process.env, read: Reader = storePipeline): Promise<Map<string, Interest[]>> {
   const out = new Map<string, Interest[]>();
   if (!ids.length) return out;
-  const [rows] = await storePipeline([["HMGET", key("interest", env), ...ids]], env);
+  const [rows] = await read([["HMGET", key("interest", env), ...ids]], env);
   ids.forEach((id, i) => out.set(id, list<Interest>((rows as unknown[] | null)?.[i])));
   return out;
 }
-export async function interestCounts(ids: string[], env: Env = process.env): Promise<Map<string, number>> {
-  return new Map([...await interestLists(ids, env)].map(([id, l]) => [id, l.length]));
+export async function interestCounts(ids: string[], env: Env = process.env, read: Reader = storePipeline): Promise<Map<string, number>> {
+  return new Map([...await interestLists(ids, env, read)].map(([id, l]) => [id, l.length]));
 }
 export async function setInterest(listing: string, i: Interest, on: boolean, env: Env = process.env): Promise<{ list: Interest[]; changed: boolean; full?: boolean }> {
   const [json, mine] = await storePipeline([["HGET", key("interest", env), listing], ["HGET", key("myinterest", env), i.member]], env);

@@ -4,12 +4,21 @@
    The Thai league pages keep their own account page (/member, app/member-account.tsx). */
 import {useEffect,useRef,useState} from 'react';
 import {ChevronDown,ChevronRight,LogIn,LogOut,Settings,Trash2,UserRound} from 'lucide-react';
-import {forgetData,useMemberData} from './member-account';
-import {loadMemberStatus,SignIn} from './membership';
+import {MailSetting} from './network-mail';
+import {forgetData} from './member-account';
+import {loadMemberStatus,SignIn,useMemberStatus} from './membership';
 import {isNetworkPath} from '@/application/signin-problem';
 
 /** Why a Google sign-in did not finish (?signin=, application/signin-problem.ts). */
 const PROBLEM:Record<string,string>={off:'ตอนนี้เว็บนี้ยังเข้าสู่ระบบไม่ได้',setup:'ตอนนี้เว็บนี้ยังเข้าสู่ระบบไม่ได้',cancelled:'ยกเลิกการเข้าสู่ระบบแล้ว',expired:'การเข้าสู่ระบบใช้เวลานานเกินไปหรือเปิดซ้ำ ลองใหม่อีกครั้ง',google:'Google ยังไม่ยืนยันการเข้าสู่ระบบ ลองใหม่อีกครั้ง',store:'บันทึกบัญชีไม่สำเร็จ ลองใหม่ในอีกสักครู่'};
+
+/** Who is signed in. The things kept for the Thai league pages (dream teams, club) are not loaded here. */
+function useAccount(){
+ const st=useMemberStatus();
+ useEffect(()=>{void loadMemberStatus()},[]);
+ const free=!!st&&st.enabled&&st.mode==='free';
+ return {status:st,free,signedIn:free&&st.state==='member'&&!!st.email};
+}
 
 async function signOut(){
  const r=await fetch('/api/member/logout',{method:'POST'}).catch(()=>null);
@@ -18,7 +27,7 @@ async function signOut(){
 }
 
 export function AccountMenu(){
- const {status:st,free,signedIn}=useMemberData();
+ const {status:st,free,signedIn}=useAccount();
  const [open,setOpen]=useState(false),[failed,setFailed]=useState(false);
  const box=useRef<HTMLSpanElement>(null);
  useEffect(()=>{if(!open)return;
@@ -46,7 +55,7 @@ export function AccountLink(){
 }
 
 export function NetworkAccount({signin,next}:{signin?:string;next?:string}){
- const {status:st,free,signedIn}=useMemberData();
+ const {status:st,free,signedIn}=useAccount();
  const [asking,setAsking]=useState(false),[busy,setBusy]=useState(false),[note,setNote]=useState(PROBLEM[signin??'']??'');
  const back=next&&isNetworkPath(next)?next:null;
  const remove=async()=>{setBusy(true);setNote('');
@@ -61,6 +70,7 @@ export function NetworkAccount({signin,next}:{signin?:string;next?:string}){
  return <main className="me-page">
   <section className="me-card"><h1>บัญชีของฉัน</h1><p><b>{st.name||st.email}</b></p><p className="me-muted">เข้าสู่ระบบด้วย Google: {st.email}</p>{say}
    <div className="me-two"><a className="me-btn" href="/me">โปรไฟล์ของฉัน</a><button type="button" className="me-btn ghost" onClick={()=>void signOut().then(ok=>{if(!ok)setNote('ออกจากระบบไม่สำเร็จ ลองใหม่อีกครั้ง')})}><LogOut size={15} aria-hidden/>ออกจากระบบ</button></div></section>
+  <MailSetting/>
   <section className="me-card"><h2>ลบบัญชี</h2><p className="me-muted">ลบบัญชี โปรไฟล์นักเตะ และสิ่งที่เก็บไว้ในบัญชีนี้ทันที กู้คืนไม่ได้</p>
    {asking?<div className="me-two" role="alert"><button type="button" className="me-btn" disabled={busy} onClick={()=>void remove()}>{busy?'กำลังลบ…':'ยืนยันลบบัญชี'}</button><button type="button" className="me-btn ghost" disabled={busy} onClick={()=>setAsking(false)}>ไม่ลบ</button></div>
     :<div className="me-two"><button type="button" className="me-btn ghost" onClick={()=>setAsking(true)}><Trash2 size={15} aria-hidden/>ลบบัญชี</button></div>}

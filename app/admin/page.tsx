@@ -2,6 +2,7 @@ import { AdminHome, type HomeData } from "../admin-home";
 import { networkConsole, networkVisits } from "@/application/players-network-admin.server";
 import { sampleConsole, sampleVisits } from "@/application/players-network-admin-sample";
 import { latestOf } from "@/application/players-network-admin";
+import { mailState } from "@/application/players-network-mail.server";
 import { photoReady } from "@/application/players-network-photo.server";
 import { simEnabled } from "@/application/players-network-sim";
 import { feedbackStoreKind, listFeedback } from "@/application/feedback-store.server";
@@ -18,13 +19,13 @@ export const dynamic = "force-dynamic";
 export default async function AdminHomePage({ searchParams }: { searchParams: Promise<{ sample?: string }> }) {
   const canSample = simEnabled(), sample = canSample && (await searchParams).sample === "1", now = Date.now();
   const orNull = <T,>(p: Promise<T>): Promise<T | null> => p.catch(() => null);
-  const [net, visits, feedback, meter] = await Promise.all([
+  const [net, visits, feedback, meter, mail] = await Promise.all([
     sample ? sampleConsole(now) : orNull(networkConsole(now)), sample ? sampleVisits() : orNull(networkVisits(now)),
-    feedbackStoreKind() ? orNull(listFeedback().then(rows => rows.filter(r => !r.done).length)) : null, orNull(storeMeter(now))]);
+    feedbackStoreKind() ? orNull(listFeedback().then(rows => rows.filter(r => !r.done).length)) : null, orNull(storeMeter(now)), orNull(mailState(now))]);
   const waiting = (type: string) => net ? net.queue.filter(q => q.type === type).length : null;
   const data: HomeData = {
     todo: { report: waiting("report"), tick: waiting("tick"), held: waiting("held"), feedback }, growth: net?.growth ?? null, latest: net ? latestOf(net) : null, visits, now,
-    ready: { alerts: !!alertTopic(), signIn: signInReady(), photos: photoReady(), quota: meter ? quotaShare(meter) : null },
+    ready: { alerts: !!alertTopic(), signIn: signInReady(), photos: photoReady(), mail, quota: meter ? quotaShare(meter) : null },
   };
   return <AdminHome data={data} live={countsUsage(process.env)} sample={sample} canSample={canSample} />;
 }

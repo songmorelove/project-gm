@@ -3,6 +3,7 @@
  * (/o/<id>) and the team directory (/teams). Held listings (see players-network-teams.ts) and hidden teams stay out.
  */
 import { provinceIn, provinceWords } from "./thai-provinces";
+import { sharedReads } from "./shared-reads.server";
 import { usageReady } from "./usage-store.server";
 import { LISTING_KINDS, REGION_TH, listingHeld, listingOpen, moneyLine, posTh, publicTeam, teamTypeTh, whenTh, type Listing, type PublicTeam, type Team } from "./players-network-teams";
 import { allTeams, getListing, getTeam, getTeams, interestCounts, recentListings } from "./players-network-teams.server";
@@ -30,11 +31,11 @@ export function listingCard(l: Listing, t: Team, interested: number): TeamListin
 export async function publicListings(kind = ""): Promise<TeamListing[]> {
   if (!usageReady()) return [];
   const today = bangkokDay();
-  const all = (await recentListings(300)).filter(l => listingOpen(l, today) && (!kind || l.kind === kind));
+  const all = (await recentListings(300, process.env, sharedReads)).filter(l => listingOpen(l, today) && (!kind || l.kind === kind));
   if (!all.length) return [];
-  const teams = await getTeams(all.map(l => l.team));
+  const teams = await getTeams(all.map(l => l.team), process.env, sharedReads);
   const shown = all.filter(l => { const t = teams.get(l.team); return t && t.status === "active" && !listingHeld(l, t); });
-  const counts = await interestCounts(shown.map(l => l.id));
+  const counts = await interestCounts(shown.map(l => l.id), process.env, sharedReads);
   return shown.map(l => listingCard(l, teams.get(l.team)!, counts.get(l.id) ?? 0));
 }
 
@@ -46,10 +47,10 @@ export async function listingPage(id: string): Promise<ListingPage | null> {
     return l && t ? { listing: l, team: publicTeam(t), card: listingCard(l, t, w.interest.get(l.id) ?? 0), open: true, held: false } : null;
   }
   if (!usageReady()) return null;
-  const l = await getListing(id);
-  const t = l ? await getTeam(l.team) : null;
+  const l = await getListing(id, process.env, sharedReads);
+  const t = l ? await getTeam(l.team, process.env, sharedReads) : null;
   if (!l || !t || l.status === "removed" || t.status === "removed") return null;
-  const count = (await interestCounts([l.id])).get(l.id) ?? 0;
+  const count = (await interestCounts([l.id], process.env, sharedReads)).get(l.id) ?? 0;
   return { listing: l, team: publicTeam(t), card: listingCard(l, t, count), open: listingOpen(l, bangkokDay()) && t.status === "active", held: listingHeld(l, t) };
 }
 
@@ -61,13 +62,13 @@ export async function teamPage(id: string): Promise<TeamPage | null> {
     return t ? { team: publicTeam(t), listings: w.listings.filter(l => l.team === id).map(l => listingCard(l, t, w.interest.get(l.id) ?? 0)), hidden: false } : null;
   }
   if (!usageReady()) return null;
-  const t = await getTeam(id);
+  const t = await getTeam(id, process.env, sharedReads);
   if (!t || t.status === "removed") return null;
   const today = bangkokDay();
-  const ls = (await recentListings(300)).filter(l => l.team === t.id && listingOpen(l, today) && !listingHeld(l, t));
-  const counts = await interestCounts(ls.map(l => l.id));
+  const ls = (await recentListings(300, process.env, sharedReads)).filter(l => l.team === t.id && listingOpen(l, today) && !listingHeld(l, t));
+  const counts = await interestCounts(ls.map(l => l.id), process.env, sharedReads);
   // Only players whose profile is up: a hidden or banned one would link to a missing page.
-  const status = await profileStatuses(t.roster.map(r => r.handle)).catch(() => null);
+  const status = await profileStatuses(t.roster.map(r => r.handle), sharedReads).catch(() => null);
   const roster = status ? t.roster.filter(r => ["active", "found"].includes(status.get(r.handle) ?? "")) : t.roster;
   return { team: publicTeam({ ...t, roster }), listings: ls.map(l => listingCard(l, t, counts.get(l.id) ?? 0)), hidden: t.status !== "active" };
 }
@@ -76,7 +77,7 @@ export async function teamPage(id: string): Promise<TeamPage | null> {
 export async function publicTeams(type = "", q = ""): Promise<PublicTeam[]> {
   if (!usageReady()) return [];
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  return (await allTeams()).filter(t => t.status === "active" && (!type || t.type === type) &&
+  return (await allTeams(process.env, sharedReads)).filter(t => t.status === "active" && (!type || t.type === type) &&
     words.every(w => [t.name, t.province, provinceWords(provinceIn(t.province)), REGION_TH[t.region], teamTypeTh(t.type)].join(" ").toLowerCase().includes(w)))
     .sort((a, b) => Number(b.verified) - Number(a.verified) || a.name.localeCompare(b.name, "th")).map(publicTeam);
 }

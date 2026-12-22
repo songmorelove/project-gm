@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { freshen } from "@/application/shared-reads.server";
 import { networkMeta } from "@/application/players-network-picture";
 import { NetworkShell } from "../network-shell";
 import { PeopleView } from "../players-network-lists";
@@ -16,7 +17,8 @@ export const metadata: Metadata = { ...networkMeta("/people", "หานัก�
 // หานักเตะ (LinkedIn's people search), owner 20 Dec 2026: app/players-network-lists.tsx.
 export default async function PeoplePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams, q = readPeopleQuery(sp);
-  const jar = await cookies(), sim = simActive(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "));
+  const header = (await cookies()).toString(), sim = simActive(header);
+  await freshen(header);
   // Dev only: the made-up crowd joins the real profiles (players-network-sim.ts), 40 a page.
   const all = [...(await listNetworkProfiles()), ...(sim ? simWorld().people : [])];
   const found = all.filter(p => matchesPeople(p, q));

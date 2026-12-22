@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { applyChange, parseChange } from "@/application/member-data";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
-import { countChange, getData, saveData, saveMember } from "@/application/membership-store.server";
+import { countChange, getData, saveData, touchMember } from "@/application/membership-store.server";
 
 export const dynamic = "force-dynamic";
 
 const json = (body: unknown, status = 200) => NextResponse.json(body, { status, headers: { "Cache-Control": "no-store, private" } });
-const CHANGES_PER_MINUTE = 60, DAY = 86_400_000;
+const CHANGES_PER_MINUTE = 60;
 
 // What a signed-in person keeps (application/member-data.ts): their dream teams, favourite club and followed schools.
 // Only for the person signed in on this browser; nothing here is ever shown to anyone else.
@@ -15,8 +15,7 @@ export async function GET(request: Request) {
   if (!status.enabled) return json({ ok: false, error: "off" }, 409);
   if (!member) return json({ ok: false, error: "signin" }, 401);
   // "Last used" (accounts unused for 24 months are deleted; application/member-cleanup): moved on at most once a day.
-  const now = Date.now();
-  if (now - member.lastSeen > DAY) { try { await saveMember({ ...member, lastSeen: now }); } catch { /* next time */ } }
+  await touchMember(member);
   try { return json({ ok: true, data: await getData(member.id) }); } catch { return json({ ok: false, error: "store" }, 503); }
 }
 

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NetworkLink as Link } from "./network-link";
 import { initials, positionShort, SPORTS, type NetworkProfile } from "@/application/players-network";
 
 /**

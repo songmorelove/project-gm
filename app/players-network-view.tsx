@@ -3,7 +3,7 @@
  * the public profile /p/<handle> and the feed /feed. Server-rendered, no client state: a clip opens in the
  * provider's own player inside <details>, loaded only when opened. Thai first; English comes with phase 1.
  */
-import Link from "next/link";
+import { NetworkLink as Link } from "./network-link";
 import { OwnerBar } from "./network-owner-bar";
 import { FollowButton, FollowStat } from "./network-follow";
 import { Composer, PostActions } from "./network-social";

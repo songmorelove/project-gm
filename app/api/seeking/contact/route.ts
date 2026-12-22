@@ -3,6 +3,9 @@ import { MINOR_PRIVACY, contactView, isListed, isSeekId } from "@/application/se
 import { bump, getProfile, logLook, seekStoreKind } from "@/application/seeking-store.server";
 import { bangkokDay, seekJson } from "@/application/seeking-http.server";
 import { asksOf } from "@/application/players-network-teams.server";
+import { randomToken } from "@/application/membership";
+import { actorOf } from "@/application/players-network-actor.server";
+import { notify } from "@/application/players-network-social.server";
 
 export const dynamic = "force-dynamic";
 const LOOKS_PER_DAY = 40;
@@ -32,6 +35,8 @@ export async function POST(request: Request) {
     if (p.owner !== member.id) {
       if (await bump("looks", `${member.id}:${bangkokDay(now)}`, 86_400) > LOOKS_PER_DAY) return seekJson({ ok: false, error: "busy" }, 429);
       await logLook({ id: p.id, by: member.id, at: now });
+      // The player (or parent) hears that someone wants to reach them (23 Dec 2026); a failure never hides the contact.
+      await actorOf(member).then(me => notify(p.owner, { id: randomToken(6), at: now, kind: "contact", from: me.name, fromHandle: me.handle, link: me.handle ? `/p/${me.handle}` : undefined })).catch(() => {});
     }
     return seekJson({ ok: true, ...view });
   } catch { return seekJson({ ok: false, error: "store" }, 503); }

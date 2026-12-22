@@ -7,7 +7,7 @@
  * visitor in Back office › Usage, else "new visitor" / "returning visitor"), the first page, device, city and time.
  */
 import {QUOTA_WARN,bangkokDay,describePage,quotaShare,type UsageEvent} from './usage';
-import {storePipeline} from './usage-store.server';
+import {loadLabels,storePipeline} from './usage-store.server';
 
 const SECTION_TH:Record<string,string>={'Players feed':'ฟีดเว็บหาทีม','Find players':'หานักเตะ','Player profile page':'โปรไฟล์นักเตะ','Trials and openings':'หาทีม','Opening page':'ประกาศหานักเตะ','All team pages':'รวมหน้าทีม','Create a team page':'สร้างหน้าทีม',
  'Team page (network)':'หน้าทีม (เว็บหาทีม)','Profile form':'ฟอร์มลงโปรไฟล์','My profile':'โปรไฟล์ฉัน','Notifications':'แจ้งเตือน','Thailand national team':'ทีมชาติไทย',
@@ -45,6 +45,15 @@ export function alertText(first:UsageEvent,label:string|null,returning:boolean,o
 export const DAILY_PUSHES=20;
 export function shouldPush(named:boolean,todayCount:number){return named||todayCount<=DAILY_PUSHES}
 
+/** The owner's names for visitors, read at most every five minutes by each running copy of the server. */
+let names:{at:number;labels:Record<string,string>}|null=null;
+async function labelOf(visitor:string,now:number){
+ if(!names||now-names.at>5*60_000)names={at:now,labels:await loadLabels().catch(()=>names?.labels??{})};
+ return names.labels[visitor]??null;
+}
+/** The day whose pushes for unnamed visitors are used up, so later visits need no count. */
+let full='';
+
 /** Called after usage events are saved; never throws (a failed push must not lose the visit). */
 export async function alertNewVisits(events:readonly UsageEvent[],origin:string){
  const target=alertTopic();if(!target)return;
@@ -52,16 +61,16 @@ export async function alertNewVisits(events:readonly UsageEvent[],origin:string)
   const firsts=new Map<string,UsageEvent>();
   for(const e of events)if(e.type==='view'&&!firsts.has(e.s))firsts.set(e.s,e);
   for(const first of [...firsts.values()].slice(0,5)){
-   // Two commands for a visit that gets no push (the day's 20 are used up); more only for the ones that do.
-   const [label]=await redis([['HGET','gm:usage:labels',first.v]]);
-   const named=typeof label==='string'&&!!label;
+   // Nothing is read for a visit that gets no push once this server knows the day's 20 are used up.
+   const now=Date.now(),today=bangkokDay(now),label=await labelOf(first.v,now),named=!!label;
+   if(!named&&full===today)continue;
    let count=0;
-   if(!named){const day=`gm:alert:day:${bangkokDay(Date.now())}`;const [n]=await redis([['INCR',day]]);count=Number(n)||0;if(count===1)await redis([['EXPIRE',day,2*86400]])}
+   if(!named){const day=`gm:alert:day:${today}`;const [n]=await redis([['INCR',day]]);count=Number(n)||0;if(count===1)await redis([['EXPIRE',day,2*86400]]);if(count>=DAILY_PUSHES)full=today}
    if(!shouldPush(named,count))continue;
    // A returning browser is remembered 30 days, like the raw visit records (privacy policy).
    const [isNew,seen]=await redis([['SET',`gm:alert:s:${first.s}`,'1','NX','EX',ALERT_SECONDS],['SET',`gm:alert:v:${first.v}`,'1','NX','EX',30*86400]]);
    if(isNew!=='OK')continue;
-   const text=alertText(first,named?label as string:null,seen!=='OK',origin);
+   const text=alertText(first,label,seen!=='OK',origin);
    if(!named&&count===DAILY_PUSHES)text.message+=`\nครบ ${DAILY_PUSHES} คนของวันนี้แล้ว คนต่อไปดูในสรุปพรุ่งนี้เช้า`;
    await fetch(target.server,{method:'POST',headers:{'content-type':'application/json'},cache:'no-store',signal:AbortSignal.timeout(5000),
     body:JSON.stringify({topic:target.topic,title:text.title,message:text.message,click:text.click,tags:['soccer'],priority:4})}).catch(()=>null);

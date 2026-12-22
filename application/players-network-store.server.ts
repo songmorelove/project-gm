@@ -22,6 +22,7 @@ import { DEMO_FEED, DEMO_PROFILES } from "./players-network-demo";
 import { isSimHandle, simEnabled, simWorld } from "./players-network-sim";
 import { photoOf, photosOf } from "./players-network-photo.server";
 import type { FeedPost, NetworkProfile } from "./players-network";
+import { sharedReads, type Reader } from "./shared-reads.server";
 import { storePipeline, usageReady } from "./usage-store.server";
 import { MINOR_PRIVACY, isListed, isSeekId, publicView } from "./seeking";
 import { getProfile, listProfiles } from "./seeking-store.server";
@@ -41,21 +42,22 @@ const FEED_PAGE = 20;
 
 const parse = <T>(json: unknown): T | null => { try { return typeof json === "string" ? JSON.parse(json) as T : null; } catch { return null; } };
 
-export async function profileByHandle(handle: string, env: Env = process.env): Promise<NetworkProfile | null> {
+/** For the public pages; an API that must know the newest state passes storePipeline. */
+export async function profileByHandle(handle: string, env: Env = process.env, read: Reader = sharedReads): Promise<NetworkProfile | null> {
   // The dev site's made-up crowd (players-network-sim.ts); never on live.
   if (isSimHandle(handle)) return simEnabled(env) ? simWorld().people.find(p => p.handle === handle) ?? null : null;
   if (usageReady(env)) {
-    const [json] = await storePipeline([["HGET", netKey("profiles", env), handle]], env).catch(() => [null]);
+    const [json] = await read([["HGET", netKey("profiles", env), handle]], env).catch(() => [null]);
     const p = parse<NetworkProfile>(json);
     if (p) return p;
     // A live "หาทีม" profile is a network profile too (application/players-network-seek.ts).
     // Sprint 2: the profile stays up after the 60 days of "หาทีม" (like a LinkedIn profile); only "เปิดหาทีม" ends.
     if (isSeekId(handle) && !handle.startsWith("demo-")) {
-      const s = await getProfile(handle).catch(() => null);
+      const s = await getProfile(handle, read).catch(() => null);
       if (s && (s.status === "active" || s.status === "found")) {
         const view = publicView(s, bangkokDay());
         const base = { ...seekToNetwork(view, new Date(s.updatedAt).toISOString().slice(0, 10)), seeking: isListed(s, Date.now()) };
-        const [x, photo] = await Promise.all([getExtras(handle, env).catch(() => null), photoOf(handle, env).catch(() => null)]);
+        const [x, photo] = await Promise.all([getExtras(handle, env, read).catch(() => null), photoOf(handle, env, read).catch(() => null)]);
         return { ...withExtras(base, x, view.minor), photo: photo?.url ?? null };
       }
     }
@@ -68,19 +70,19 @@ export async function feedPosts(env: Env = process.env, viewer: string | null = 
   if (!usageReady(env)) return simEnabled(env) ? DEMO_FEED : [];
   const now = Date.now(), today = bangkokDay(now);
   // Posts people wrote (sprint 4) and everyone who opened "หาทีม", newest first; samples fill in while the feed is young.
-  const profiles = await listProfiles().catch(() => null);
+  const profiles = await listProfiles(sharedReads).catch(() => null);
   const status = profiles && new Map(profiles.map(p => [p.id, p.status]));
   // A hidden, banned or deleted player's posts leave the feed with the profile (their name would link to a missing page).
   const up = (handle: string) => { const s = status?.get(handle); return !status || s === "active" || s === "found"; };
-  const written = (await recentPosts(FEED_PAGE * 3, env).catch(() => [])).filter(p => up(p.author.handle)).map(p => ({ at: p.at, post: writtenPost(p, now), owner: p.owner }));
+  const written = (await recentPosts(FEED_PAGE * 3, env, sharedReads).catch(() => [])).filter(p => up(p.author.handle)).map(p => ({ at: p.at, post: writtenPost(p, now), owner: p.owner }));
   const listed = (profiles ?? []).filter(p => isListed(p, now)).slice(0, FEED_PAGE);
   // A person who turned "show in the feed" off is left out (one HMGET for the page).
   const extras = await extrasOf(listed.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>());
   const seeking = listed.filter(p => extras.get(p.id)?.inFeed !== false)
     .map(p => ({ at: p.updatedAt, post: seekPost(publicView(p, today), ago(p.updatedAt, now)), owner: p.owner }));
   const real = [...written, ...seeking].sort((a, b) => b.at - a.at).slice(0, FEED_PAGE);
-  const [social, photos] = await Promise.all([socialOf(real.map(r => r.post.id), env).catch(() => null),
-    photosOf(real.map(r => r.post.author.handle).filter((h): h is string => !!h), env).catch(() => new Map<string, string>())]);
+  const [social, photos] = await Promise.all([socialOf(real.map(r => r.post.id), env, sharedReads).catch(() => null),
+    photosOf(real.map(r => r.post.author.handle).filter((h): h is string => !!h), env, sharedReads).catch(() => new Map<string, string>())]);
   const posts = real.map(({ post, owner }) => {
     const likes = social?.likes.get(post.id) ?? [], comments = (social?.comments.get(post.id) ?? [])
       // A banned player's comments go too; a hidden one's stay, without the link.
@@ -99,14 +101,14 @@ function writtenPost(p: StoredPost, now: number): FeedPost {
     clip: p.clip && provider ? { provider, url: p.clip.url, title: p.clip.title } : null };
 }
 
-export async function getExtras(id: string, env: Env = process.env): Promise<ProfileExtras | null> {
-  const [json] = await storePipeline([["HGET", netKey("extras", env), id]], env);
+export async function getExtras(id: string, env: Env = process.env, read: Reader = storePipeline): Promise<ProfileExtras | null> {
+  const [json] = await read([["HGET", netKey("extras", env), id]], env);
   return readExtras(json);
 }
 async function extrasOf(ids: string[], env: Env): Promise<Map<string, ProfileExtras>> {
   const out = new Map<string, ProfileExtras>();
   if (!ids.length) return out;
-  const [rows] = await storePipeline([["HMGET", netKey("extras", env), ...ids]], env);
+  const [rows] = await sharedReads([["HMGET", netKey("extras", env), ...ids]], env);
   (Array.isArray(rows) ? rows : []).forEach((r, i) => { const x = readExtras(r); if (x) out.set(ids[i], x); });
   return out;
 }
@@ -121,8 +123,10 @@ export async function deleteExtras(id: string, env: Env = process.env) {
 export async function listNetworkProfiles(env: Env = process.env): Promise<NetworkProfile[]> {
   if (!usageReady(env)) return [];
   const now = Date.now(), today = bangkokDay(now);
-  const up = (await listProfiles().catch(() => [])).filter(p => p.status === "active" || p.status === "found");
-  const [extras, photos] = await Promise.all([extrasOf(up.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>()), photosOf(up.map(p => p.id), env).catch(() => new Map<string, string>())]);
+  const up = (await listProfiles(sharedReads).catch(() => [])).filter(p => p.status === "active" || p.status === "found");
+  // Whole hashes: nearly every profile is up, and then a profile page is answered from the same copy.
+  await sharedReads([["HGETALL", netKey("extras", env)], ["HGETALL", netKey("photos", env)]], env).catch(() => null);
+  const [extras, photos] = await Promise.all([extrasOf(up.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>()), photosOf(up.map(p => p.id), env, sharedReads).catch(() => new Map<string, string>())]);
   return up.map(s => { const v = publicView(s, today);
     return { ...withExtras({ ...seekToNetwork(v, new Date(s.updatedAt).toISOString().slice(0, 10)), seeking: isListed(s, now) }, extras.get(s.id) ?? null, v.minor), photo: photos.get(s.id) ?? null }; });
 }
@@ -145,7 +149,7 @@ export async function setFollow(member: string, handle: string, on: boolean, env
 export async function followerCounts(handles: string[], env: Env = process.env): Promise<Map<string, number>> {
   const out = new Map<string, number>();
   if (!handles.length) return out;
-  const [rows] = await storePipeline([["HMGET", netKey("followers", env), ...handles]], env);
+  const [rows] = await sharedReads([["HMGET", netKey("followers", env), ...handles]], env);
   (Array.isArray(rows) ? rows : []).forEach((r, i) => out.set(handles[i], Math.max(0, Number(r) || 0)));
   return out;
 }
@@ -153,6 +157,6 @@ export async function followerCounts(handles: string[], env: Env = process.env):
 /** The signed-in visitor of a server page (cookies), or null. */
 export async function viewerOf(cookieHeader: string | null, env: Env = process.env): Promise<{ id: string } | null> {
   if (!membershipLive(env)) return null;
-  const m = await sessionMember(cookieHeader, env).catch(() => null);
+  const m = await sessionMember(cookieHeader, env, true).catch(() => null);
   return m ? { id: m.id } : null;
 }

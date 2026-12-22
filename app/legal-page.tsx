@@ -5,7 +5,7 @@
    English for the English site. Contact as on the About page: LINE and the brand email (28 Nov 2026). */
 import {useI18n} from './i18n';
 
-export const LEGAL_UPDATED='2026-12-21';
+export const LEGAL_UPDATED='2026-12-23';
 const LINE_ID='poohmeee';
 /** Contact by LINE and by the brand email (owner, 28 Nov 2026: "ไลน์ กับเมล"); the email is also on Google's sign-in screen. */
 export const CONTACT_EMAIL='projectgm834@gmail.com';
@@ -13,7 +13,7 @@ type Block={h:string;p?:string[];li?:string[]};
 type Doc={title:string;lead:string;updated:string;blocks:Block[]};
 
 const PRIVACY:Record<'th'|'en',Doc>={
- th:{title:'นโยบายความเป็นส่วนตัว',updated:'ปรับปรุงล่าสุด 22 ธ.ค. 2569',
+ th:{title:'นโยบายความเป็นส่วนตัว',updated:'ปรับปรุงล่าสุด 23 ธ.ค. 2569',
   lead:'Project GM ใช้ได้ฟรีทุกหน้าโดยไม่ต้องสมัคร หน้านี้บอกว่าเราเก็บข้อมูลอะไร เพื่ออะไร เก็บนานแค่ไหน และคุณทำอะไรกับข้อมูลของคุณได้บ้าง ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)',
   blocks:[
    {h:'1. ใครดูแลข้อมูล',p:[`Project GM จัดทำโดย WingZab ซึ่งเป็นผู้ควบคุมข้อมูลส่วนบุคคลตามหน้านี้ ติดต่อได้ทาง LINE ID ${LINE_ID} อีเมล ${CONTACT_EMAIL} หรือปุ่ม “แจ้งปัญหา / เสนอแนะ” ที่มีทุกหน้า`]},
@@ -24,18 +24,19 @@ const PRIVACY:Record<'th'|'en',Doc>={
     'ถ้าคุณสร้างโปรไฟล์นักเตะ (รวม “หาทีม”): สิ่งที่คุณกรอก (ชื่อ วันเกิด ตำแหน่ง สถานะสัญญา ทีมที่อยากเล่น จังหวัดที่อยู่ ภาค ค่าตัวที่คาดหวัง ลิงก์คลิป ลิงก์โซเชียล เส้นทางฟุตบอล ทักษะ รางวัล แนะนำตัว รูปโปรไฟล์ถ้าคุณใส่ และช่องทางติดต่อที่คุณใส่) โปรไฟล์เป็นสาธารณะ ทุกคนเห็นได้ และเครื่องมือค้นหาอาจแสดงผล ยกเว้นวันเกิด (แสดงเป็นอายุ) และช่องทางติดต่อ ซึ่งเห็นเฉพาะคนที่เข้าสู่ระบบ และเฉพาะช่องที่คุณเลือกโชว์ เราจดว่าบัญชีไหนเปิดดูช่องทางติดต่อของโปรไฟล์ไหน และแสดงให้เจ้าของโปรไฟล์เห็นว่าสมาชิกคนไหนเปิดดูโปรไฟล์ใน 30 วัน',
     'ผู้เล่นอายุต่ำกว่า 18 ปี: พ่อแม่หรือผู้ปกครองต้องเป็นคนสร้างโปรไฟล์ด้วยบัญชีของตัวเอง หรือให้ความยินยอมก่อน โปรไฟล์ของเด็กแสดงต่อสาธารณะเหมือนผู้ใหญ่ รวมชื่อเต็ม รูปโปรไฟล์ คลิป และข้อมูลที่กรอก ช่องทางติดต่อที่แสดงเป็นของผู้ปกครองหรือสโมสร ผู้ปกครองแก้ไข ซ่อน หรือลบโปรไฟล์ของลูกได้ทุกเมื่อ และขอให้เราลบได้ทันทีทาง LINE หรืออีเมลในข้อ 1',
     'โพสต์ ความคิดเห็น การถูกใจ และการติดตาม: เป็นสาธารณะ ผู้อื่นเห็นชื่อในโปรไฟล์ของคุณ เมื่อมีคนติดตาม ถูกใจ หรือแสดงความคิดเห็น เราส่งแจ้งเตือนในเว็บให้เจ้าของ',
+    'อีเมลแจ้งเตือน: เมื่อมีคนสนใจโปรไฟล์หรือทีมของคุณ เช่น กดสนใจประกาศ เปิดดูช่องทางติดต่อ หรือขอติดต่อ เราอาจส่งอีเมลไปที่บัญชี Google ที่คุณใช้เข้าสู่ระบบ ในอีเมลไม่มีชื่อหรือข้อมูลของใคร ปิดได้ทุกเมื่อจากลิงก์ท้ายอีเมลหรือที่หน้า “บัญชีของฉัน” ส่วนผู้ที่เปิดดูช่องทางติดต่อของคุณ คุณเห็นชื่อได้ในหน้าแจ้งเตือน',
     'หน้าทีมและประกาศ: ชื่อทีม ประเภท จังหวัด สนาม ผลงานที่ทีมใส่เอง ชื่อและหน้าที่ของแอดมินทีมแสดงต่อสาธารณะ ช่องทางติดต่อทีมเห็นเฉพาะคนที่เข้าสู่ระบบ เมื่อคุณกด “สนใจ” ประกาศ แอดมินทีมจะเห็นชื่อ อายุ และลิงก์โปรไฟล์ของคุณ',
     'ถ้าคุณเข้าเว็บผ่านลิงก์ส่วนตัวที่ผู้จัดทำส่งให้ การเข้าชมจะแสดงภายใต้ชื่อที่ตั้งให้ลิงก์นั้น',
     'เพื่อความปลอดภัย เมื่อมีคนใส่รหัสหน้าหลังบ้านผิด เราจดรหัสที่แปลงจากหมายเลข IP แบบย้อนกลับไม่ได้ไว้ 15 นาที เพื่อจำกัดการเดารหัส',
    ]},
-   {h:'3. คุกกี้และข้อมูลในเบราว์เซอร์',p:['เราใช้คุกกี้เท่าที่จำเป็น: คุกกี้เข้าสู่ระบบ (เมื่อคุณเข้าสู่ระบบ อายุ 30 วัน) และค่าที่จำไว้ในเบราว์เซอร์ของคุณเอง เช่น ทีมที่เลือก ทีมในฝันที่กำลังสร้าง และภาษา เราไม่ใช้คุกกี้โฆษณา และไม่มีตัวติดตามของบริษัทอื่น','รูปนักเตะโหลดจากระบบของไทยลีกโดยตรง และคลิปไฮไลต์ฝังจาก YouTube แบบโหมดลดการเก็บข้อมูล (youtube-nocookie) เว็บเหล่านั้นเห็นการเชื่อมต่อของคุณตามนโยบายของเขาเอง']},
+   {h:'3. คุกกี้และข้อมูลในเบราว์เซอร์',p:['เราใช้คุกกี้เท่าที่จำเป็น: คุกกี้เข้าสู่ระบบ (เมื่อคุณเข้าสู่ระบบ อายุ 30 วัน) คุกกี้ 2 นาทีหลังคุณแก้ไขข้อมูล เพื่อให้คุณเห็นข้อมูลล่าสุดทันที และค่าที่จำไว้ในเบราว์เซอร์ของคุณเอง เช่น ทีมที่เลือก ทีมในฝันที่กำลังสร้าง และภาษา เราไม่ใช้คุกกี้โฆษณา และไม่มีตัวติดตามของบริษัทอื่น','รูปนักเตะโหลดจากระบบของไทยลีกโดยตรง และคลิปไฮไลต์ฝังจาก YouTube แบบโหมดลดการเก็บข้อมูล (youtube-nocookie) เว็บเหล่านั้นเห็นการเชื่อมต่อของคุณตามนโยบายของเขาเอง']},
    {h:'4. ใช้ข้อมูลเพื่ออะไร',li:[
     'ให้บริการตามที่คุณขอ เช่น เก็บทีมในฝันไว้ในบัญชีให้เปิดได้ทุกเครื่อง (ฐาน: การให้บริการตามคำขอของคุณ)',
     'ดูว่าหน้าไหนมีคนใช้ หน้าไหนมีปัญหา เพื่อปรับปรุงเว็บ และป้องกันการใช้งานในทางที่ผิด (ฐาน: ประโยชน์โดยชอบด้วยกฎหมาย)',
     'ตอบเรื่องที่คุณแจ้งมา',
     'เราไม่ขายข้อมูล ไม่ใช้ข้อมูลเพื่อโฆษณา และไม่ส่งอีเมลการตลาด',
    ]},
-   {h:'5. ใครประมวลผลข้อมูลแทนเรา',p:['ผู้ให้บริการเหล่านี้ทำงานแทนเราเท่านั้น: Vercel (โฮสต์เว็บและเก็บรูปโปรไฟล์), Upstash (ฐานข้อมูล), Google (เข้าสู่ระบบ) และ ntfy (ส่งแจ้งเตือนถึงผู้จัดทำ เช่น มีคนเข้าเว็บ หรือมีข้อความแจ้งปัญหา โดยไม่มีอีเมลหรือช่องทางติดต่อของคุณ) ข้อมูลอาจถูกเก็บบนเซิร์ฟเวอร์นอกประเทศไทย ซึ่งผู้ให้บริการเหล่านี้มีมาตรการคุ้มครองข้อมูลตามมาตรฐานสากล']},
+   {h:'5. ใครประมวลผลข้อมูลแทนเรา',p:['ผู้ให้บริการเหล่านี้ทำงานแทนเราเท่านั้น: Vercel (โฮสต์เว็บและเก็บรูปโปรไฟล์), Upstash (ฐานข้อมูล), Google (เข้าสู่ระบบ), Resend (ส่งอีเมลแจ้งเตือนถึงคุณ โดยได้รับอีเมลของคุณเพื่อส่งเท่านั้น) และ ntfy (ส่งแจ้งเตือนถึงผู้จัดทำ เช่น มีคนเข้าเว็บ หรือมีข้อความแจ้งปัญหา โดยไม่มีอีเมลหรือช่องทางติดต่อของคุณ) ข้อมูลอาจถูกเก็บบนเซิร์ฟเวอร์นอกประเทศไทย ซึ่งผู้ให้บริการเหล่านี้มีมาตรการคุ้มครองข้อมูลตามมาตรฐานสากล']},
    {h:'6. เก็บนานแค่ไหน',li:[
     'บันทึกการเข้าชมรายคน: 30 วัน แล้วลบอัตโนมัติ หลังจากนั้นเหลือแค่ตัวเลขสรุปรายวันที่ไม่ระบุว่าเป็นใคร เช่น จำนวนคนและจำนวนครั้งที่เปิดแต่ละหน้า',
     'บัญชีและสิ่งที่บันทึก: จนกว่าคุณจะลบบัญชี หรือเมื่อไม่ได้ใช้งานต่อเนื่อง 24 เดือน',
@@ -47,7 +48,7 @@ const PRIVACY:Record<'th'|'en',Doc>={
    {h:'8. ผู้ใช้อายุน้อย',p:['ถ้าคุณอายุต่ำกว่า 20 ปี โปรดให้ผู้ปกครองรับทราบก่อนเข้าสู่ระบบ ส่วนการใช้เว็บโดยไม่เข้าสู่ระบบไม่ต้องให้ข้อมูลส่วนตัวใดๆ','โปรไฟล์ของผู้เล่นอายุต่ำกว่า 18 ปี ต้องมีพ่อแม่หรือผู้ปกครองยินยอม (ติ๊กยินยอมในฟอร์ม) ถือว่าผู้ปกครองยินยอมให้แสดงข้อมูลตามข้อ 2 ต่อสาธารณะ และถอนความยินยอมได้ทุกเมื่อโดยลบโปรไฟล์']},
    {h:'9. การเปลี่ยนแปลง',p:['ถ้าเราแก้นโยบายนี้ จะแจ้งบนหน้านี้พร้อมวันที่ปรับปรุง']},
   ]},
- en:{title:'Privacy policy',updated:'Last updated 22 Dec 2026',
+ en:{title:'Privacy policy',updated:'Last updated 23 Dec 2026',
   lead:'Project GM is free to use without an account. This page says what we keep, why, for how long, and what you can do about it, under Thailand’s Personal Data Protection Act 2019 (PDPA).',
   blocks:[
    {h:'1. Who looks after the data',p:[`Project GM is made by WingZab, the data controller for what this page describes. Contact: LINE ID ${LINE_ID}, email ${CONTACT_EMAIL}, or “Report a problem / suggestion” on any page.`]},
@@ -58,13 +59,14 @@ const PRIVACY:Record<'th'|'en',Doc>={
     'If you make a player profile (including “Find a team”): what you fill in (name, date of birth, position, contract situation, the province you live in, where and what you would play, expected pay, video and social links, football path, skills, awards, about you, a profile photo if you add one, and the contact details you give). The profile is public, anyone may see it and search engines may show it, except the date of birth (shown as an age) and the contact details, which only signed-in visitors see, and only those you chose to show. We note which account opened which profile’s contact details, and show a profile’s owner which members viewed it in the last 30 days.',
     'Players under 18: a parent or guardian makes the profile from their own account or gives consent first. A child’s profile is public like an adult’s, including the full name, photo, clips and what was filled in; the contact shown is a parent’s or club’s. The parent may edit, hide or delete it at any time, and may ask us to delete it at once by LINE or email (section 1).',
     'Posts, comments, likes and follows are public and show your profile name; the owner gets an in-site notification.',
+    'Email alerts: when someone is interested in your profile or team, such as pressing “Interested”, opening your contact details or asking to contact you, we may email the Google account you sign in with. The email names nobody and carries no one’s details. Turn it off at any time from the link in the email or on “Your account”. You can see on the notifications page who opened your contact details.',
     'Team pages and listings: the team’s name, kind, province, ground, results it typed, and its admins’ names and roles are public; the team’s contact is shown to signed-in visitors only. When you press “Interested” on a listing, the team’s admins see your name, age and profile link.',
     'If you came through a personal link from the maker, your visits show under the name given to that link.',
     'For security, when someone enters a wrong back-office password we keep a one-way code made from the IP address for 15 minutes, to limit guessing.',
    ]},
-   {h:'3. Cookies and browser storage',p:['Only what the site needs: a sign-in cookie (when signed in, 30 days) and settings kept in your own browser, such as the club you picked, the dream team in progress and the language. No advertising cookies and no third-party trackers.','Player photos load straight from Thai League’s system, and highlight clips are embedded from YouTube in its privacy-enhanced mode (youtube-nocookie). Those sites see your connection under their own policies.']},
+   {h:'3. Cookies and browser storage',p:['Only what the site needs: a sign-in cookie (when signed in, 30 days), a two-minute cookie after you change something so you see it at once and settings kept in your own browser, such as the club you picked, the dream team in progress and the language. No advertising cookies and no third-party trackers.','Player photos load straight from Thai League’s system, and highlight clips are embedded from YouTube in its privacy-enhanced mode (youtube-nocookie). Those sites see your connection under their own policies.']},
    {h:'4. Why',li:['To do what you ask, such as keeping your dream teams on your account (performing your request).','To see which pages are used or broken, improve the site and prevent misuse (legitimate interest).','To answer what you report.','We do not sell data, use it for advertising or send marketing email.']},
-   {h:'5. Who processes it for us',p:['Vercel (hosting and profile photos), Upstash (database), Google (sign-in) and ntfy (notifications to the maker, such as a visit or a new problem report, never your email or contact). Data may be stored on servers outside Thailand, with these providers’ standard safeguards.']},
+   {h:'5. Who processes it for us',p:['Vercel (hosting and profile photos), Upstash (database), Google (sign-in), Resend (sends the alert emails to you and gets your address only for that) and ntfy (notifications to the maker, such as a visit or a new problem report, never your email or contact). Data may be stored on servers outside Thailand, with these providers’ standard safeguards.']},
    {h:'6. How long',li:['Visit records of each browser: 30 days, then deleted automatically. After that only daily totals stay, which say nothing about who, such as how many people opened each page.','Account and what you saved: until you delete the account, or after 24 months without use.','Problem reports: the latest 2,000 at most; deleted on request.','Player profiles: kept until you delete the profile or your account; “looking for a team” is on 60 days at a time. Deleting the account deletes the profile and its photo, posts, comments, likes, follows, notifications and “Interested” entries, and takes you off any team’s player list or admins.','Team pages: until an admin deletes them; listings close after their last day and go with the team page.']},
    {h:'7. Your rights',p:['You may ask to see or get a copy of your data, correct it, delete it, object to or restrict its use. You can delete your account yourself at any time on “Your account”. For anything else contact us by LINE or email (section 1); we answer within 30 days. You may also complain to Thailand’s Personal Data Protection Committee office (PDPC).']},
    {h:'8. Younger users',p:['If you are under 20, please let a parent or guardian know before you sign in. Using the site without signing in needs no personal details.','A profile of a player under 18 needs a parent’s or guardian’s consent (the consent box in the form), which covers showing what section 2 describes publicly; it can be withdrawn at any time by deleting the profile.']},

@@ -12,7 +12,7 @@ import type { GrowthRow, LatestRow, NetworkVisits } from "@/application/players-
 export type HomeData = {
   /** null = could not be read */ todo: { report: number | null; tick: number | null; held: number | null; feedback: number | null };
   growth: GrowthRow[] | null; latest: LatestRow[] | null; visits: NetworkVisits | null; now: number;
-  ready: { alerts: boolean; signIn: boolean; photos: boolean; quota: { commands: number | null; bytes: number | null } | null };
+  ready: { alerts: boolean; signIn: boolean; photos: boolean; mail: { on: boolean; today: number; cap: number } | null; quota: { commands: number | null; bytes: number | null } | null };
 };
 const num = (n: number) => n.toLocaleString("en");
 const when = (ms: number) => new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(ms);
@@ -71,6 +71,9 @@ function Ready({ ready, live }: { ready: HomeData["ready"]; live: boolean }) {
   const noTrack = useSyncExternalStore(subscribeNoTrack, readNoTrack, () => null);
   const [test, setTest] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const send = async () => { setTest("sending"); const r = await fetch("/api/admin/alert-test", { method: "POST" }).catch(() => null); setTest(r?.ok ? "sent" : "failed"); };
+  const [mailTest, setMailTest] = useState<"idle" | "sending" | "sent" | "signin" | "failed">("idle");
+  const sendMail = async () => { setMailTest("sending"); const r = await fetch("/api/admin/mail-test", { method: "POST" }).catch(() => null); setMailTest(r?.ok ? "sent" : r?.status === 401 ? "signin" : "failed"); };
+  const mail = ready.mail;
   const q = ready.quota, share = q ? Math.max(q.commands ?? 0, q.bytes ?? 0) : null, known = q && (q.commands !== null || q.bytes !== null);
   return <section className="adm-card"><h2>ความพร้อมของระบบ <small>{live ? "เว็บจริง" : "เว็บทดลอง (เว็บจริงตั้งค่าแยกกัน)"}</small></h2>
     <ul className="adm-h-ready">
@@ -81,6 +84,13 @@ function Ready({ ready, live }: { ready: HomeData["ready"]; live: boolean }) {
           <li>กด + ในแอป แล้วตั้งชื่อหัวข้อที่เดายาก เช่น ตัวอักษรกับตัวเลขปนกัน 20 ตัว ใครรู้ชื่อก็อ่านได้</li>
           <li>ใน Vercel เปิด Settings › Environment Variables เพิ่ม NTFY_TOPIC ใส่ชื่อหัวข้อเดียวกัน เลือก Production</li>
           <li>กด Redeploy แล้วกลับมาหน้านี้ กดส่งทดสอบ</li></ol></details>}</Row>
+      <Row ok={!!mail?.on} title="อีเมลแจ้งเตือนสมาชิก" note={mailTest === "sent" ? "ส่งแล้ว ดูใน Gmail ของคุณ (ถ้าไม่เจอ ดูในสแปม)" : mailTest === "signin" ? "เข้าสู่ระบบด้วย Google ในหน้าเว็บก่อน แล้วกลับมากดใหม่" : mailTest === "failed" ? "ส่งไม่สำเร็จ ตรวจว่าโดเมนใน Resend ขึ้น Verified แล้ว" : mail?.on ? `วันนี้ส่ง ${num(mail.today)} จาก ${num(mail.cap)} ฉบับ${mail.today >= mail.cap ? " เต็มแล้ว ที่เหลือส่งพรุ่งนี้เช้า" : ""}` : mail ? "ยังไม่ได้ตั้งค่า นักเตะและทีมจะรู้ว่ามีคนสนใจเมื่อเปิดเว็บเองเท่านั้น" : "ยังอ่านไม่ได้"}
+        action={mail?.on && <button type="button" disabled={mailTest === "sending"} onClick={sendMail}>ส่งทดสอบ</button>}>
+        {mail && !mail.on && <details><summary>วิธีเปิดอีเมลแจ้งเตือน</summary><ol>
+          <li>ใน Vercel เปิด Marketplace ค้นหา Resend แล้วกด Install เลือกแพ็กฟรี (ส่งได้วันละ 100 ฉบับ)</li>
+          <li>ต่อกับโปรเจกต์ project-gm แล้วเพิ่มโดเมน projectgmdata.com ใน Resend รอจนขึ้น Verified</li>
+          <li>ตรวจใน Settings › Environment Variables ว่ามี RESEND_API_KEY แล้วกด Redeploy</li>
+          <li>กลับมาหน้านี้ กดส่งทดสอบ อีเมลจะเข้า Gmail ที่คุณใช้เข้าสู่ระบบ</li></ol></details>}</Row>
       <Row ok={ready.signIn} title="เข้าสู่ระบบด้วย Google" note={ready.signIn ? "ตั้งค่าแล้ว" : "ยังไม่ได้ตั้งค่า คนจะลงโปรไฟล์ไม่ได้"} />
       <Row ok={ready.photos} title="อัปโหลดรูปนักเตะ" note={ready.photos ? "ตั้งค่าแล้ว" : "ยังไม่ได้ต่อที่เก็บรูป"} />
       <Row ok={!!known && share! < QUOTA_WARN} title="ฐานข้อมูลฟรีเดือนนี้" note={known ? `ใช้ไป ${share}%` : "ยังอ่านไม่ได้"} />

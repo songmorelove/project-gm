@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { freshen } from "@/application/shared-reads.server";
 import { networkMeta } from "@/application/players-network-picture";
-import Link from "next/link";
+import { NetworkLink as Link } from "../network-link";
 import { NetworkShell } from "../network-shell";
 import { FindTabs } from "../players-network-lists";
 import { EmptyStart, TeamShield } from "../network-visuals";
@@ -20,7 +21,8 @@ export default async function TeamsPage({ searchParams }: { searchParams: Promis
   const type = typeof sp.type === "string" && TEAM_TYPES.some(t => t.id === sp.type) ? sp.type : "";
   const q = typeof sp.q === "string" ? sp.q.slice(0, 60) : "";
   const area = readArea(sp);
-  const jar = await cookies(), sim = simActive(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "));
+  const header = (await cookies()).toString(), sim = simActive(header);
+  await freshen(header);
   // Dev only: the made-up crowd's teams after the real ones (players-network-sim.ts), marked "ตัวอย่าง".
   const teams = [...await publicTeams(type, q).catch(() => []), ...(sim ? simTeams(type, q) : [])].filter(t => inArea(area, provinceIn(t.province), t.region));
   const href = (t: string) => { const s = new URLSearchParams(); if (t) s.set("type", t); if (q) s.set("q", q); areaParams(area, s); const x = s.toString(); return `/teams${x ? `?${x}` : ""}`; };

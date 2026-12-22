@@ -14,6 +14,8 @@
  * Children: a post by or for someone under 18 takes no comments; who viewed a child's profile is shown to the parent.
  */
 import { memberSpace } from "./membership";
+import { mailNote } from "./players-network-mail.server";
+import type { Reader } from "./shared-reads.server";
 import { storePipeline } from "./usage-store.server";
 
 type Env = Record<string, string | undefined>;
@@ -28,8 +30,8 @@ export type StoredPost = { id: string; at: number; owner: string; author: Author
 export type Comment = { id: string; at: number; owner: string; name: string; handle: string | null; body: string };
 /** Sprint 5 adds team kinds: interest (a player pressed สนใจ on my listing), ask / ask-ok / ask-no (a parent's approval
  *  of a contact request), roster / roster-ok (a player asks to be listed on my team; approved), admin (someone joined
- *  my team as admin), verified / verify-no (my team got the blue tick, or not this time). `link` is where the notification leads, `detail` a line. */
-export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "verified" | "verify-no";
+ *  my team as admin), contact (someone opened my contact details, 23 Dec 2026), verified / verify-no (my team got the blue tick, or not this time). `link` is where the notification leads, `detail` a line. */
+export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "contact" | "verified" | "verify-no";
 export type Note = { id: string; at: number; kind: NoteKind; from: string; fromHandle: string | null; post?: string; link?: string; detail?: string; read?: boolean };
 export type View = { at: number; by: string; name: string; handle: string | null };
 
@@ -50,20 +52,20 @@ export async function getPost(id: string, env: Env = process.env): Promise<Store
 export async function deletePost(id: string, env: Env = process.env) {
   await storePipeline([["HDEL", key("posts", env), id], ["LREM", key("feedlist", env), 0, id], ["HDEL", key("likes", env), id], ["HDEL", key("comments", env), id]], env);
 }
-export async function recentPosts(limit = 30, env: Env = process.env): Promise<StoredPost[]> {
-  const [ids] = await storePipeline([["LRANGE", key("feedlist", env), 0, limit - 1]], env);
+export async function recentPosts(limit = 30, env: Env = process.env, read: Reader = storePipeline): Promise<StoredPost[]> {
+  const [ids] = await read([["LRANGE", key("feedlist", env), 0, limit - 1]], env);
   const list = Array.isArray(ids) ? ids.map(String) : [];
   if (!list.length) return [];
-  const [rows] = await storePipeline([["HMGET", key("posts", env), ...list]], env);
+  const [rows] = await read([["HMGET", key("posts", env), ...list]], env);
   return (Array.isArray(rows) ? rows : []).map(r => parse<StoredPost>(r)).filter((p): p is StoredPost => !!p);
 }
 
 // ---- Likes and comments (any post id: written posts and the automatic "เปิดหาทีม" ones) ----
 export type Social = { likes: Map<string, string[]>; comments: Map<string, Comment[]> };
-export async function socialOf(ids: string[], env: Env = process.env): Promise<Social> {
+export async function socialOf(ids: string[], env: Env = process.env, read: Reader = storePipeline): Promise<Social> {
   const out: Social = { likes: new Map(), comments: new Map() };
   if (!ids.length) return out;
-  const [likes, comments] = await storePipeline([["HMGET", key("likes", env), ...ids], ["HMGET", key("comments", env), ...ids]], env);
+  const [likes, comments] = await read([["HMGET", key("likes", env), ...ids], ["HMGET", key("comments", env), ...ids]], env);
   ids.forEach((id, i) => {
     const l = parse<string[]>((likes as unknown[] | null)?.[i]); if (Array.isArray(l)) out.likes.set(id, l);
     const c = parse<Comment[]>((comments as unknown[] | null)?.[i]); if (Array.isArray(c)) out.comments.set(id, c);
@@ -102,6 +104,7 @@ export async function notify(member: string, note: Note, env: Env = process.env)
   const dupe = now.find(n => n.kind === note.kind && n.from === note.from && n.post === note.post && note.at - n.at < DAY);
   if (dupe) return;
   await storePipeline([["HSET", key("notes", env), member, JSON.stringify([note, ...now].slice(0, NOTES_MAX))]], env);
+  await mailNote(member, note, now); // the ones about interest go out by email too
 }
 export async function notesOf(member: string, env: Env = process.env): Promise<Note[]> {
   const [json] = await storePipeline([["HGET", key("notes", env), member]], env);
@@ -114,6 +117,13 @@ export async function markNotesRead(member: string, env: Env = process.env) {
 }
 
 // ---- Who viewed a profile ----
+/** Views this copy of the server already wrote down, so a second look on the same day reads nothing. */
+const looked = new Map<string, number>();
+export const seenToday = (handle: string, by: string, now = Date.now()) => now - (looked.get(`${handle}|${by}`) ?? 0) < DAY;
+export function markSeen(handle: string, by: string, now = Date.now()) {
+  if (looked.size >= 5000) looked.delete(looked.keys().next().value as string);
+  looked.set(`${handle}|${by}`, now);
+}
 /** One view per viewer per day; the owner's own visits are not views. */
 export async function recordView(handle: string, v: View, env: Env = process.env): Promise<boolean> {
   const [json] = await storePipeline([["HGET", key("views", env), handle]], env);

@@ -2,7 +2,7 @@
  * หานักเตะ (/people) and หาทีม (/jobs), LinkedIn's people search and Jobs (owner 20 Dec 2026). Server-rendered: every
  * filter is a link or a GET form (application/players-network-search.ts), so it works before any script loads.
  */
-import Link from "next/link";
+import { NetworkLink as Link } from "./network-link";
 import { ChevronDown } from "lucide-react";
 import { FollowButton } from "./network-follow";
 import { Face } from "./network-face";

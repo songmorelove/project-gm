@@ -53,6 +53,31 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อนเดี่ยวผมไปหาทุนมาทำโฆษนาครับ") — **More visitors on the free plans before ads. On dev.**
+  Measured on a local copy (300 profiles, 60 teams, a stand-in store that counts commands; five network pages on a phone):
+  a guest used 113 store commands, 1 MB from the store and 77 requests; now 5 commands (26 for the first visitor of a new
+  server copy), about 0 MB and 31 requests. Signed in, seven pages: 180 commands and 104 requests, now 31 and 50.
+  (1) Links inside the network load a page only when pressed (app/network-link.tsx): Next.js was loading every profile and
+  listing on screen in advance, most of all requests and commands. (2) Public pages share what they read
+  (application/shared-reads.server.ts): each write to a public list moves a number on in gm:rev:<space>; one command a
+  minute reads the numbers, and only changed lists are read again. Others see a change within a minute; whoever made it
+  sees it at once (a two-minute cookie from proxy.ts, in the privacy policy). When the store refuses (month used up) the
+  pages keep the copies in memory. (3) The signed-in member is kept a minute for GETs only; POSTs, bans and every
+  read-then-write still read the store. (4) New-visit push: no command once the day's 20 are known to be used; the
+  meter adds one command per 40, not three. "Last used" now also moves from /api/member/me, since the network's
+  account button no longer loads the Thai league things. The next limits are Vercel's free plan (1 million requests, 4 CPU
+  hours a month): when passed, the site is paused. Tests: tests/shared-reads.test.mjs.
+- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อน") — **Email alerts when someone is interested. On dev, not live, and nothing is sent until RESEND_API_KEY is set.**
+  Players and teams only found out by opening the site. Now a new notification about interest (สนใจ on a listing, contact details opened, follow, contact request
+  and answer, team list request and answer, blue tick) also goes to the member's Google address through Resend (`application/players-network-mail.server.ts`,
+  called by `notify`). The email names nobody and links to /notifications. One per person in 6 hours, 90 a day for the site (`MAIL_DAILY_CAP`; Resend's free plan
+  stops at 100); what had to wait goes out with the 08:10 job if still unread. Off switch on /me/account and /notifications, plus a signed link in each email
+  (`/api/mail/off`, also Gmail's own unsubscribe button). Outside production only addresses in `MAIL_TEST_TO` get any. New in-site notification: who opened
+  my contact details. Back office overview: a readiness row with set-up steps and a test button (to the owner's own signed-in account). Privacy policy updated.
+  Checks: 7 new tests; a local run with made-up members and a stand-in sender. Not tried: a real email through Resend (no account yet).
+- 23 Dec ~05:05 (owner chose "ขึ้น live" on the decision card, 05:02) — **Released to live as 2360742:** the Thai wording and provinces, the new back office
+  overview and phone alerts, and the About page. Checked live signed out at 375 and 1280 px: 12 addresses open, no page errors, no sample people. The signed-in
+  side and the back office were not opened on live.
 - 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อน") — **Last check before real people arrive. On dev, not live.** The live side's data sync was merged in, then every
   public page was opened signed out with an empty site (360 and 1280 px) and the whole path was walked on a local run with made-up members: parent, player and
   coach, team, listing, สนใจ, contact, posts, report, back office (39 checks, none failed). Fixed: /about spoke of league data only, now the players network

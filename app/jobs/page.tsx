@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { freshen } from "@/application/shared-reads.server";
 import { networkMeta } from "@/application/players-network-picture";
 import { cookies } from "next/headers";
 import { NetworkShell } from "../network-shell";
@@ -27,6 +28,7 @@ export default async function JobsPage({ searchParams }: { searchParams: Promise
     const cards = ls.filter(l => teams.has(l!.team)).map(l => listingCard(l!, teams.get(l!.team)!, counts.get(l!.id) ?? 0));
     return <NetworkShell><JobsView listings={cards} kind={k} signedIn /></NetworkShell>;
   }
+  await freshen((await cookies()).toString());
   const real = await publicListings(k).catch(() => []);
   // Dev only: the made-up crowd's listings after the real ones (players-network-sim.ts).
   const jar = await cookies();

@@ -13,6 +13,7 @@
  */
 import { memberSpace } from "./membership";
 import { parseProfile, type SeekProfile, type SeekReport } from "./seeking";
+import { madeOnce, type Reader } from "./shared-reads.server";
 import { storePipeline, usageReady, usageStore } from "./usage-store.server";
 import { FEED_MAX, deletePost, forgetPerson, recentPosts } from "./players-network-social.server";
 import { forgetPlayer, leaveAllTeams } from "./players-network-teams.server";
@@ -24,27 +25,29 @@ const MAX_REPORTS = 2000, MAX_LOOKS = 5000;
 
 export const seekStoreKind = (env: Env = process.env): "store" | "memory" | null => usageStore(env) ? "store" : usageReady(env) ? "memory" : null;
 
-export async function listProfiles(): Promise<SeekProfile[]> {
-  const [flat] = await storePipeline([["HGETALL", key("profiles")]]);
-  const list = (flat as string[] | null) ?? [], out: SeekProfile[] = [];
-  for (let i = 1; i < list.length; i += 2) { const p = parseProfile(list[i]); if (p) out.push(p); }
-  return out.sort((a, b) => b.updatedAt - a.updatedAt);
+export async function listProfiles(read: Reader = storePipeline): Promise<SeekProfile[]> {
+  const [flat] = await read([["HGETALL", key("profiles")]]);
+  return madeOnce(flat, () => {
+    const list = (flat as string[] | null) ?? [], out: SeekProfile[] = [];
+    for (let i = 1; i < list.length; i += 2) { const p = parseProfile(list[i]); if (p) out.push(p); }
+    return out.sort((a, b) => b.updatedAt - a.updatedAt);
+  });
 }
-export async function getProfile(id: string): Promise<SeekProfile | null> {
-  const [json] = await storePipeline([["HGET", key("profiles"), id]]);
+export async function getProfile(id: string, read: Reader = storePipeline): Promise<SeekProfile | null> {
+  const [json] = await read([["HGET", key("profiles"), id]]);
   return json ? parseProfile(json) : null;
 }
 /** The status of several profiles at once (one HMGET); a missing one is not in the answer. */
-export async function profileStatuses(ids: string[]): Promise<Map<string, SeekProfile["status"]>> {
+export async function profileStatuses(ids: string[], read: Reader = storePipeline): Promise<Map<string, SeekProfile["status"]>> {
   const out = new Map<string, SeekProfile["status"]>();
   if (!ids.length) return out;
-  const [rows] = await storePipeline([["HMGET", key("profiles"), ...ids]]);
+  const [rows] = await read([["HMGET", key("profiles"), ...ids]]);
   (Array.isArray(rows) ? rows : []).forEach((r, i) => { const p = r ? parseProfile(r) : null; if (p) out.set(ids[i], p.status); });
   return out;
 }
-export async function profileOf(member: string): Promise<SeekProfile | null> {
-  const [id] = await storePipeline([["HGET", key("owners"), member]]);
-  return typeof id === "string" ? getProfile(id) : null;
+export async function profileOf(member: string, read: Reader = storePipeline): Promise<SeekProfile | null> {
+  const [id] = await read([["HGET", key("owners"), member]]);
+  return typeof id === "string" ? getProfile(id, read) : null;
 }
 export async function saveProfile(p: SeekProfile) {
   await storePipeline([["HSET", key("profiles"), p.id, JSON.stringify(p)], ["HSET", key("owners"), p.owner, p.id]]);
