@@ -8,6 +8,8 @@ import {storeMeter} from './usage-store.server';
 import {finalizeDay,storedUsageBytes,sweepOldRaw} from './usage-summary.server';
 import {listMembers,deleteMember} from './membership-store.server';
 import {memberSpace} from './membership';
+import {mailWaiting} from './players-network-mail.server';
+import {notesOf} from './players-network-social.server';
 import {networkConsole} from './players-network-admin.server';
 import {alertTopic,redis,summaryText} from './visit-alert.server';
 
@@ -36,6 +38,8 @@ export async function dailySummary(origin:string,now=Date.now()):Promise<{sent:b
  let sum:DaySummary|null=null;
  try{sum=await finalizeDay(day)}catch{/* the Usage page makes it later */}
  try{await sweepOldRaw(now)}catch{/* tomorrow */}
+ // Emails about interest that had to wait yesterday (players-network-mail.server.ts).
+ try{await mailWaiting(notesOf,now)}catch{/* still on the site */}
  const target=alertTopic();
  if(!target||!sum)return {sent:false,day,deleted};
  const meter=await storeMeter(now).catch(()=>null);

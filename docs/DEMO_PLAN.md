@@ -53,6 +53,14 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อน") — **Email alerts when someone is interested. On dev, not live, and nothing is sent until RESEND_API_KEY is set.**
+  Players and teams only found out by opening the site. Now a new notification about interest (สนใจ on a listing, contact details opened, follow, contact request
+  and answer, team list request and answer, blue tick) also goes to the member's Google address through Resend (`application/players-network-mail.server.ts`,
+  called by `notify`). The email names nobody and links to /notifications. One per person in 6 hours, 90 a day for the site (`MAIL_DAILY_CAP`; Resend's free plan
+  stops at 100); what had to wait goes out with the 08:10 job if still unread. Off switch on /me/account and /notifications, plus a signed link in each email
+  (`/api/mail/off`, also Gmail's own unsubscribe button). Outside production only addresses in `MAIL_TEST_TO` get any. New in-site notification: who opened
+  my contact details. Back office overview: a readiness row with set-up steps and a test button (to the owner's own signed-in account). Privacy policy updated.
+  Checks: 7 new tests; a local run with made-up members and a stand-in sender. Not tried: a real email through Resend (no account yet).
 - 23 Dec ~05:05 (owner chose "ขึ้น live" on the decision card, 05:02) — **Released to live as 2360742:** the Thai wording and provinces, the new back office
   overview and phone alerts, and the About page. Checked live signed out at 375 and 1280 px: 12 addresses open, no page errors, no sample people. The signed-in
   side and the back office were not opened on live.

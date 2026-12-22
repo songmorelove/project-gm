@@ -4,6 +4,7 @@
    The Thai league pages keep their own account page (/member, app/member-account.tsx). */
 import {useEffect,useRef,useState} from 'react';
 import {ChevronDown,ChevronRight,LogIn,LogOut,Settings,Trash2,UserRound} from 'lucide-react';
+import {MailSetting} from './network-mail';
 import {forgetData,useMemberData} from './member-account';
 import {loadMemberStatus,SignIn} from './membership';
 import {isNetworkPath} from '@/application/signin-problem';
@@ -61,6 +62,7 @@ export function NetworkAccount({signin,next}:{signin?:string;next?:string}){
  return <main className="me-page">
   <section className="me-card"><h1>บัญชีของฉัน</h1><p><b>{st.name||st.email}</b></p><p className="me-muted">เข้าสู่ระบบด้วย Google: {st.email}</p>{say}
    <div className="me-two"><a className="me-btn" href="/me">โปรไฟล์ของฉัน</a><button type="button" className="me-btn ghost" onClick={()=>void signOut().then(ok=>{if(!ok)setNote('ออกจากระบบไม่สำเร็จ ลองใหม่อีกครั้ง')})}><LogOut size={15} aria-hidden/>ออกจากระบบ</button></div></section>
+  <MailSetting/>
   <section className="me-card"><h2>ลบบัญชี</h2><p className="me-muted">ลบบัญชี โปรไฟล์นักเตะ และสิ่งที่เก็บไว้ในบัญชีนี้ทันที กู้คืนไม่ได้</p>
    {asking?<div className="me-two" role="alert"><button type="button" className="me-btn" disabled={busy} onClick={()=>void remove()}>{busy?'กำลังลบ…':'ยืนยันลบบัญชี'}</button><button type="button" className="me-btn ghost" disabled={busy} onClick={()=>setAsking(false)}>ไม่ลบ</button></div>
     :<div className="me-two"><button type="button" className="me-btn ghost" onClick={()=>setAsking(true)}><Trash2 size={15} aria-hidden/>ลบบัญชี</button></div>}

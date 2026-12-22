@@ -14,6 +14,7 @@
  * Children: a post by or for someone under 18 takes no comments; who viewed a child's profile is shown to the parent.
  */
 import { memberSpace } from "./membership";
+import { mailNote } from "./players-network-mail.server";
 import { storePipeline } from "./usage-store.server";
 
 type Env = Record<string, string | undefined>;
@@ -28,8 +29,8 @@ export type StoredPost = { id: string; at: number; owner: string; author: Author
 export type Comment = { id: string; at: number; owner: string; name: string; handle: string | null; body: string };
 /** Sprint 5 adds team kinds: interest (a player pressed สนใจ on my listing), ask / ask-ok / ask-no (a parent's approval
  *  of a contact request), roster / roster-ok (a player asks to be listed on my team; approved), admin (someone joined
- *  my team as admin), verified / verify-no (my team got the blue tick, or not this time). `link` is where the notification leads, `detail` a line. */
-export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "verified" | "verify-no";
+ *  my team as admin), contact (someone opened my contact details, 23 Dec 2026), verified / verify-no (my team got the blue tick, or not this time). `link` is where the notification leads, `detail` a line. */
+export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "contact" | "verified" | "verify-no";
 export type Note = { id: string; at: number; kind: NoteKind; from: string; fromHandle: string | null; post?: string; link?: string; detail?: string; read?: boolean };
 export type View = { at: number; by: string; name: string; handle: string | null };
 
@@ -102,6 +103,7 @@ export async function notify(member: string, note: Note, env: Env = process.env)
   const dupe = now.find(n => n.kind === note.kind && n.from === note.from && n.post === note.post && note.at - n.at < DAY);
   if (dupe) return;
   await storePipeline([["HSET", key("notes", env), member, JSON.stringify([note, ...now].slice(0, NOTES_MAX))]], env);
+  await mailNote(member, note, now); // the ones about interest go out by email too
 }
 export async function notesOf(member: string, env: Env = process.env): Promise<Note[]> {
   const [json] = await storePipeline([["HGET", key("notes", env), member]], env);

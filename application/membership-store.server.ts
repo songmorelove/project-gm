@@ -16,6 +16,9 @@ type Env = Record<string, string | undefined>;
 const MAX_PAYMENTS = 5000;
 const key = (name: string, env: Env = process.env) => `gm:member:${memberSpace(env)}:${name}`;
 
+/** Email alerts keep their marks beside the account (players-network-mail.server.ts), so deleting it clears them too. */
+export const mailKey = key;
+
 /** "store" (Upstash connected), "memory" (laptop) or null (on a host without a store: membership stays open). */
 export function memberStoreKind(env: Env = process.env): "store" | "memory" | null {
   return usageStore(env) ? "store" : usageReady(env) ? "memory" : null;
@@ -76,5 +79,6 @@ export async function countChange(id: string): Promise<number> {
 }
 /** The account and everything kept on it, gone (the person's own request, or the owner's on their behalf). */
 export async function deleteMember(id: string) {
-  await storePipeline([["HDEL", key("members"), id], ["DEL", key(`data:${id}`)], ["DEL", key(`rate:${id}`)]]);
+  await storePipeline([["HDEL", key("members"), id], ["DEL", key(`data:${id}`)], ["DEL", key(`rate:${id}`)],
+    ["HDEL", key("mailoff"), id], ["HDEL", key("mailheld"), id], ["DEL", key(`mailgap:${id}`)]]);
 }
