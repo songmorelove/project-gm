@@ -11,9 +11,9 @@ import { simActive, simEnabled, simWorld } from "@/application/players-network-s
 const PAGE = 40;
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { ...networkMeta("/people", "หาคน · ค้นหานักเตะ · Project GM"), title: "หาคน · ค้นหานักเตะ · Project GM" };
+export const metadata: Metadata = { ...networkMeta("/people", "หานักเตะ · Project GM"), title: "หานักเตะ · Project GM" };
 
-// หาคน (LinkedIn's people search), owner 20 Dec 2026: app/players-network-lists.tsx.
+// หานักเตะ (LinkedIn's people search), owner 20 Dec 2026: app/players-network-lists.tsx.
 export default async function PeoplePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams, q = readPeopleQuery(sp);
   const jar = await cookies(), sim = simActive(jar.getAll().map(c => `${c.name}=${c.value}`).join("; "));

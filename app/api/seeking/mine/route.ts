@@ -1,7 +1,9 @@
+import { alertOwner } from "@/application/players-network-alert.server";
 import { randomToken } from "@/application/membership";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { parseInput, SEEK_DAYS, SEEK_MAX_BYTES, type SeekProfile } from "@/application/seeking";
 import { bump, deleteProfile, isBanned, profileOf, saveProfile, seekStoreKind } from "@/application/seeking-store.server";
+import { getExtras, saveExtras } from "@/application/players-network-store.server";
 import { bangkokDay, seekJson } from "@/application/seeking-http.server";
 
 export const dynamic = "force-dynamic";
@@ -54,6 +56,12 @@ export async function POST(request: Request) {
     const profile: SeekProfile = { ...parsed.input, id: mine?.id ?? randomToken(9), owner: member.id, status: "active",
       createdAt: mine?.createdAt ?? now, updatedAt: now, expiresAt: now + SEEK_DAYS * DAY };
     await saveProfile(profile);
+    // The form has exact positions since 23 Dec 2026: a change here replaces the ones picked on /me, which would hide it.
+    if (mine && (["position", "positionDetail", "secondPosition"] as const).some(k => mine[k] !== profile[k])) {
+      const x = await getExtras(mine.id).catch(() => null);
+      if (x?.positions.length) await saveExtras(mine.id, { ...x, positions: [], updatedAt: now }).catch(() => {});
+    }
+    if (!mine) await alertOwner("player", profile.id, request.url);
     return seekJson({ ok: true, profile });
   } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }

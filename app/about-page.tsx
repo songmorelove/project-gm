@@ -4,10 +4,11 @@
  * is for, where the data comes from and how to get in touch. Name and contact details as given by the owner.
  * 18 Nov 2026 (owner, free public launch on 1 Dec): no longer a demo for one club; written for fans and analysts, and
  * the phone number is off the page (LINE and "Report a problem / suggestion" stay).
+ * 23 Dec 2026 (last check before real people arrive): the players network comes first; the page spoke of league data only.
  * 28 Nov 2026 (owner: "ไลน์ กับเมล"): the brand email beside LINE, the same address as on the privacy and terms pages.
  */
 import {useState} from 'react';
-import {ArrowUpRight,CalendarDays,Check,Copy,FileSearch,ListOrdered,Mail,MessageCircle,School,Shirt,Star,Trophy,UserSearch} from 'lucide-react';
+import {ArrowUpRight,CalendarDays,Check,Copy,FileSearch,ListOrdered,Mail,MessageCircle,School,Shield,Shirt,Star,Trophy,UserPlus,UserSearch,UsersRound} from 'lucide-react';
 import {clubNames,seasonData,seasonLoadState} from '@/application/football-store';
 import {usePublicFootballContext} from './public-football-context';
 import {displayLocale,useI18n} from './i18n';
@@ -38,6 +39,12 @@ export function AboutPage(){
  const players=new Set(data.competitions.flatMap(c=>Object.values(c.squads??{}).flat().map(p=>p.providerPersonId??`${p.teamId}:${p.name}`))).size;
  const built=data.generatedAt?new Date(data.generatedAt):null;
  const updated=built&&!Number.isNaN(built.getTime())?new Intl.DateTimeFormat(displayLocale(),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Bangkok'}).format(built):null;
+ const network=[
+  {icon:UserPlus,label:'Put up a player profile',note:'Free: yourself, your child or your player',to:'/find-team'},
+  {icon:UsersRound,label:'Find players',note:'By position, age and province',to:'/people'},
+  {icon:Shield,label:'Find a team',note:'Trials and teams that need players',to:'/jobs'},
+  {icon:MessageCircle,label:'Make a team page',note:'Post trials and see who is interested',to:'/o/new'},
+ ];
  const features=[
   {icon:Trophy,label:'League & Stats',note:'Table, leaders and team stats',to:'/#competitions'},
   {icon:ListOrdered,label:'Match results',note:'Post-match reports with highlights',to:'/#fixtures'},
@@ -59,7 +66,7 @@ export function AboutPage(){
    <div className="ab-hero-text">
     <p className="ab-eyebrow">{t('About this site')}</p>
     <h1>Project GM</h1>
-    <p className="ab-lead">{t('Thai football data from the official Thai League records, free for everyone: fans, coaches and analysts.')}</p>
+    <p className="ab-lead">{t('Footballers of every age and level put up a free profile; teams and coaches find them and post trials. Beside it, Thai football data from the official Thai League records, free for everyone.')}</p>
    </div>
    <div className="ab-maker" aria-label={t('Made by {name}',{name:MAKER})}>
     <span className="ab-avatar" aria-hidden>WZ</span>
@@ -77,6 +84,8 @@ export function AboutPage(){
 
    <section className="ab-card ab-why" aria-labelledby="ab-why">
     <h2 id="ab-why">{t('What it is for')}</h2>
+    <p>{t('For players looking for a team, parents, coaches and teams:')}</p>
+    <ul className="ab-features">{network.map(f=>{const Icon=f.icon;return <li key={f.label}><a href={f.to} title={t(f.note)}><Icon size={16} aria-hidden/><span><b>{t(f.label)}</b><small>{t(f.note)}</small></span><ArrowUpRight size={14} aria-hidden className="ab-go"/></a></li>})}</ul>
     <p>{t('The numbers before and after every match, in one place:')}</p>
     <ul className="ab-features">{features.map(f=>{const Icon=f.icon;return <li key={f.label}><a href={href(f.to)} title={t(f.note)}><Icon size={16} aria-hidden/><span><b>{t(f.label)}</b><small>{t(f.note)}</small></span><ArrowUpRight size={14} aria-hidden className="ab-go"/></a></li>})}</ul>
    </section>

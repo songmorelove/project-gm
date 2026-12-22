@@ -8,7 +8,7 @@
  * Only where simEnabled(): the dev branch deploy, or a local run with NETWORK_SIM=1. Never on the live site.
  * Deterministic: the same seed gives the same crowd; dates move with "today" so listings stay open.
  */
-import type { CareerEntry, Clip, Endorsement, FeedPost, NetworkProfile } from "./players-network";
+import { positionLabel, levelLabel, type CareerEntry, type Clip, type Endorsement, type FeedPost, type NetworkProfile } from "./players-network";
 import { REGION_TH, type Listing, type Team, type TeamType } from "./players-network-teams";
 type Region = Team["region"];
 
@@ -132,8 +132,8 @@ const BIO_KID = [
 ];
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? "");
 const FOOT_TH = { right: "ขวา", left: "ซ้าย", both: "ทั้งสองข้าง" } as const;
-const POS_TH: Record<string, string> = { GK: "ผู้รักษาประตู", CB: "กองหลังตัวกลาง", LB: "แบ็กซ้าย", RB: "แบ็กขวา", CDM: "กองกลางตัวรับ", CM: "กองกลาง", CAM: "กองกลางตัวรุก", LM: "กองกลางซ้าย", RM: "กองกลางขวา", LW: "ปีกซ้าย", RW: "ปีกขวา", ST: "กองหน้า" };
-const LVL_TH: Record<string, string> = { student: "นักเรียน", university: "มหาลัย", street: "บอลเดินสาย", amateur: "สมัครเล่น", semi_pro: "Semi-pro", T3: "ไทยลีก 3", T2: "ไทยลีก 2", T1: "ไทยลีก 1", abroad: "ต่างประเทศ" };
+const POS_TH = Object.fromEntries(["GK", "CB", "LB", "RB", "CDM", "CM", "CAM", "LM", "RM", "LW", "RW", "ST"].map(id => [id, positionLabel("football", id)])) as Record<string, string>;
+const LVL_TH = Object.fromEntries(["student", "university", "street", "amateur", "semi_pro", "T3", "T2", "T1", "abroad"].map(id => [id, levelLabel("football", id)])) as Record<string, string>;
 
 const daysAgo = (today: string, d: number) => new Date(Date.parse(today + "T00:00:00Z") - d * 86400_000).toISOString().slice(0, 10);
 const daysAhead = (today: string, d: number) => daysAgo(today, -d);
@@ -218,7 +218,7 @@ function makeTeams(people: SimWorld["people"]): Team[] {
       id: `t-sim${String(n).padStart(4, "0")}`, type, name: fullName, region: reg, province: prov,
       about: fill(r.pick(ABOUT[type]), { reg: REGION_TH[reg] }), ground: r.pick([`สนามกีฬาจังหวัด${prov}`, `สนามหญ้าเทียม อ.เมือง ${prov}`, `สนามโรงเรียน ${prov}`, `สนามเทศบาล ${prov}`]),
       founded: String(r.int(1995, 2024)), contact: "", links: {}, admins: [{ member: "sim", name: r.pick(["โค้ชเอก", "เฮียตึง", "ครูสมชาย", "พี่หมู", "โค้ชแดง", "ผู้จัดการทีม"]), role: "แอดมิน", at: 0 }],
-      invite: "", roster, pending: [], results: Array.from({ length: r.int(0, 4) }, (_, k) => ({ id: `r${k}`, date: `${r.int(1, 28)}/${r.int(1, 12)}/2026`, event: r.pick(["ถ้วยประจำอำเภอ", "ลีกจังหวัด", "นัดกระชับมิตร", "ฟุตบอล 7 คน"]), opponent: r.pick([...AMATEURS, ...STREETS]), score: `${r.int(0, 4)}–${r.int(0, 3)}`, note: "" })),
+      invite: "", roster, pending: [], results: Array.from({ length: r.int(0, 4) }, (_, k) => ({ id: `r${k}`, date: ((d, m) => `2026-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`)(r.int(1, 28), r.int(1, 12)), event: r.pick(["ถ้วยประจำอำเภอ", "ลีกจังหวัด", "นัดกระชับมิตร", "ฟุตบอล 7 คน"]), opponent: r.pick([...AMATEURS, ...STREETS]), score: `${r.int(0, 4)}–${r.int(0, 3)}`, note: "" })),
       verified: type === "thai-league" || r.chance(0.55), verifyAsk: null, status: "active", createdAt: 0, updatedAt: 0, createdBy: "sim",
     });
   }

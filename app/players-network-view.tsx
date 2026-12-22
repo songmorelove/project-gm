@@ -10,9 +10,10 @@ import { Composer, PostActions } from "./network-social";
 import { MINOR_PRIVACY } from "@/application/seeking";
 import { ContactButton } from "./network-contact";
 import { PitchMark } from "./network-visuals";
+import { yearTh } from "@/application/thai-year";
 import { Face } from "./network-face";
 import { ReportProfile } from "./network-report";
-import { clipEmbed, isMinor, levelLine, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
+import { clipEmbed, isMinor, levelLine, positionLabel, positionShort, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
 const FOOT = { right: "ขวา", left: "ซ้าย", both: "สองเท้า" } as const;
@@ -36,9 +37,16 @@ function ClipCard({ clip, big, locked }: { clip: Clip; big?: boolean; locked?: b
 }
 
 function Pitch({ p }: { p: NetworkProfile }) {
-  const cfg = SPORTS[p.sport];
+  // Names are wider than letters: one that would cover another moves up or down a step (the main position never moves).
+  const placed: { id: string; x: number; y: number }[] = [];
+  for (const id of p.positions) {
+    const pos = SPORTS[p.sport].positions.find(q => q.id === id);
+    if (!pos) continue;
+    const y = [0, 24, -24].map(d => pos.y + d).find(t => t > 8 && t < 92 && !placed.some(o => Math.abs(o.x - pos.x) < 26 && Math.abs(o.y - t) < 22)) ?? pos.y;
+    placed.push({ id, x: pos.x, y });
+  }
   return <div className="pn-pitch" role="img" aria-label={p.positions.map(x => positionLabel(p.sport, x)).join(", ")}>
-    {p.positions.map((id, i) => { const pos = cfg.positions.find(q => q.id === id); return pos ? <span key={id} className={`pn-dot${i === 0 ? " main" : ""}`} style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>{id}</span> : null; })}
+    {placed.map(({ id, x, y }, i) => <span key={id} className={`pn-dot${i === 0 ? " main" : ""}`} style={{ left: `${Math.max(12, x)}%`, top: `${y}%` }}>{positionShort(p.sport, id)}</span>)}
   </div>;
 }
 
@@ -74,7 +82,7 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
     <section className="pn-card pn-body-facts"><h2 className="sr-only">ข้อมูลตัว</h2><dl className="pn-facts">
       <div><dt>ส่วนสูง ซม.</dt><dd>{n(p.heightCm)}</dd></div><div><dt>น้ำหนัก กก.</dt><dd>{n(p.weightKg)}</dd></div>
       <div><dt>เท้าถนัด</dt><dd>{p.foot ? FOOT[p.foot] : "—"}</dd></div>
-      {minor ? <div><dt>ปีเกิด</dt><dd>{p.birthYear ?? "—"}</dd></div> : <div><dt>เบอร์เสื้อ</dt><dd>{n(p.shirt)}</dd></div>}
+      {minor ? <div><dt>ปีเกิด</dt><dd>{p.birthYear ? yearTh(p.birthYear) : "—"}</dd></div> : <div><dt>เบอร์เสื้อ</dt><dd>{n(p.shirt)}</dd></div>}
     </dl></section>
 
     {p.clips.length ? <section className="pn-card"><h2>คลิปไฮไลต์ <small>{p.clips.length} คลิป</small></h2>
@@ -83,7 +91,7 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
 
     {p.positions.length ? <section className="pn-card"><h2>ตำแหน่ง</h2><Pitch p={p} /><p className="pn-legend"><span className="m">●</span> ตำแหน่งหลัก <span className="s">●</span> เล่นได้</p></section> : null}
 
-    {p.bio || p.skills.length ? <section className="pn-card"><h2>{kid ? "เกี่ยวกับน้อง" : "เกี่ยวกับผม"} {p.filledBy === "parent" ? <span className="pn-tag self">ผู้ปกครองเขียน</span> : null}</h2>
+    {p.bio || p.skills.length ? <section className="pn-card"><h2>{kid ? "เกี่ยวกับน้อง" : "แนะนำตัว"} {p.filledBy === "parent" ? <span className="pn-tag self">ผู้ปกครองเขียน</span> : null}</h2>
       {p.bio ? <p className="pn-bio">{p.bio}</p> : null}
       <ul className="pn-chips">{p.skills.map(s => <li key={s}>{s}</li>)}</ul></section> : null}
 
@@ -93,10 +101,10 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
       <p className="pn-src-line">ที่มา: รายงานทางการไทยลีก · อัปเดตอัตโนมัติ</p></section> : null}
 
     {p.career.length ? <section className="pn-card"><h2>{kid ? "เส้นทางฟุตบอล" : "เส้นทางค้าแข้ง"}</h2><ol className="pn-tl">
-      {p.career.map((c, i) => <li key={i} className={c.source}><b>{c.team}</b><span>{[c.started ? `${c.started}–${c.ended ?? "ปัจจุบัน"}` : "", c.note].filter(Boolean).join(" · ")} <span className={`pn-tag${c.source === "self" ? " self" : ""}`}>{c.source === "official" ? "ทางการ" : "แจ้งเอง"}</span></span></li>)}
+      {p.career.map((c, i) => <li key={i} className={c.source}><b>{c.team}</b><span>{[c.started ? `${yearTh(c.started)}–${c.ended ? yearTh(c.ended) : "ปัจจุบัน"}` : "", c.note].filter(Boolean).join(" · ")} <span className={`pn-tag${c.source === "self" ? " self" : ""}`}>{c.source === "official" ? "ทางการ" : "แจ้งเอง"}</span></span></li>)}
     </ol></section> : null}
 
-    {p.awards.length ? <section className="pn-card"><h2>รางวัลและการศึกษา</h2><dl className="pn-kv">{p.awards.map((a, i) => <div key={i}><dt>{a.title}</dt><dd>{a.year}</dd></div>)}</dl></section> : null}
+    {p.awards.length ? <section className="pn-card"><h2>รางวัลและการศึกษา</h2><dl className="pn-kv">{p.awards.map((a, i) => <div key={i}><dt>{a.title}</dt><dd>{yearTh(a.year)}</dd></div>)}</dl></section> : null}
     {!minor && p.links?.length ? <section className="pn-card"><h2>ช่องทางของนักเตะ <span className="pn-tag self">แจ้งเอง</span></h2><ul className="pn-chips pn-linkchips">{p.links.map(l => <li key={l.url}><a href={l.url} target="_blank" rel="noopener noreferrer nofollow">{LINK_NAME[l.kind]}</a></li>)}</ul></section> : null}
     {p.wishes.length ? <section className="pn-card"><h2>สิ่งที่มองหา</h2><dl className="pn-kv">{p.wishes.map((w, i) => <div key={i}><dt>{w.label}</dt><dd>{w.value}</dd></div>)}</dl></section> : null}
     {p.endorsements.length ? <section className="pn-card"><h2>คนในวงการรับรอง <small>{p.endorsements.length} คน</small></h2>
@@ -150,7 +158,7 @@ function FeedIntro({ hasProfile }: { hasProfile: boolean | null }) {
     <p>สำหรับนักเตะทุกระดับ ตั้งแต่เด็ก บอลโรงเรียน มหาลัย บอลเดินสาย ถึงไทยลีก ให้ทีมและแมวมองเจอคุณ</p>
     <Link className="pn-sbtn" href="/me">ดูและแก้โปรไฟล์ของฉัน</Link>
   </div> : null}
-  <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/network">เครือข่ายของฉัน</Link><Link href="/people">หาคน: ค้นหานักเตะ</Link><Link href="/jobs">หางาน: ประกาศคัดตัว</Link><Link href="/o/new">สร้างหน้าทีม / ลงประกาศ</Link><a href="/home">ข้อมูลไทยลีก 1–3</a><a href="/about">เกี่ยวกับ Project GM</a></nav></aside>;
+  <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/network">คนที่ติดตาม</Link><Link href="/people">หานักเตะ</Link><Link href="/jobs">หาทีม: ประกาศคัดตัว</Link><Link href="/o/new">สร้างหน้าทีม / ลงประกาศ</Link><a href="/home">ข้อมูลไทยลีก 1–3</a><a href="/about">เกี่ยวกับ Project GM</a></nav></aside>;
 }
 
 /** Right column on a computer (LinkedIn's "add to your feed"): the newest players looking for a team. */
@@ -176,5 +184,5 @@ export function ProfileLayout({ children }: { children: React.ReactNode }) {
   return <div className="pn-cols pn-cols2">{children}<aside className="pn-side pn-right"><div className="pn-scard">
     <h2>มีโปรไฟล์นักเตะหรือยัง</h2><p className="pn-muted">ลงโปรไฟล์ฟรี ให้ทีม โค้ช และแมวมองเจอคุณ</p>
     <Link className="pn-sbtn" href="/find-team">สร้างโปรไฟล์ของฉัน</Link></div>
-    <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/feed">ฟีดนักเตะ</Link><Link href="/people">หาคน: ค้นหานักเตะ</Link><Link href="/jobs">หางาน: ประกาศคัดตัว</Link><a href="/home">ข้อมูลไทยลีก 1–3</a></nav></aside></div>;
+    <nav className="pn-scard pn-links" aria-label="ทางลัด"><Link href="/feed">ฟีดนักเตะ</Link><Link href="/people">หานักเตะ</Link><Link href="/jobs">หาทีม: ประกาศคัดตัว</Link><a href="/home">ข้อมูลไทยลีก 1–3</a></nav></aside></div>;
 }

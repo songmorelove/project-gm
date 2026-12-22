@@ -138,8 +138,8 @@ function ClubWorkspaceContent({workspace,workspaces,children}:{workspace:ClubWor
   const legal=path==='/privacy'?(locale==='en'?'Privacy policy':'นโยบายความเป็นส่วนตัว'):path==='/terms'?(locale==='en'?'Terms of use':'ข้อตกลงการใช้งาน'):null;
   if(legal){document.title=`${dev}${legal} — Project GM`;return;}
   const m=productModules.find(x=>x.id===current);if(!m)return;
-  // บอล 7 สี is not about a club: no club name in its title.
-  document.title=`${dev}${t(m.label)} — Project GM${fanPage?'':` · ${teamName(displayedClub)}`}`;
+  // บอล 7 สี and About are not about a club: no club name in their titles.
+  document.title=`${dev}${t(m.label)} — Project GM${fanPage||current==='about'?'':` · ${teamName(displayedClub)}`}`;
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[current,displayedClub,locale]);
  const displayedBadge=publicPage&&viewing?crestSrc(displayedClub):workspace.badgeUrl;

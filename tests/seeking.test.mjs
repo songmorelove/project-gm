@@ -6,7 +6,8 @@ import {readFileSync} from 'node:fs';
 import ts from 'typescript';
 
 const tr=f=>ts.transpileModule(readFileSync(new URL(f,import.meta.url),'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
-const S=await import('data:text/javascript;base64,'+Buffer.from(tr('../application/seeking.ts')).toString('base64'));
+const data=code=>'data:text/javascript;base64,'+Buffer.from(code).toString('base64');
+const S=await import(data(tr('../application/seeking.ts').replace(/from ["']\.\/thai-provinces["']/,`from "${data(tr('../application/thai-provinces.ts'))}"`)));
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
 const TODAY='2026-12-16';
 const adult=(over={})=>({name:'  ธนพล   ใจดี ',dob:'2001-02-14',position:'MF',contract:'free',leagues:['T2','T3','XX'],regions:['EAST','EAST'],

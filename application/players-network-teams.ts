@@ -13,6 +13,8 @@
  *  - Results a team types are marked "แจ้งเอง"; official Thai League figures stay in the data part of the site.
  */
 import { MINOR_PRIVACY, REGIONS, type Region } from "./seeking";
+import { REGION_TH, exactProvince, regionOfProvince } from "./thai-provinces";
+import { dayTh, yearCe } from "./thai-year";
 
 export const TEAM_TYPES = [
   { id: "thai-league", th: "สโมสรไทยลีก", hint: "ไทยลีก 1–3 (ต้องยืนยันก่อนประกาศจะขึ้น)" },
@@ -25,7 +27,7 @@ export const TEAM_TYPES = [
 ] as const;
 export type TeamType = (typeof TEAM_TYPES)[number]["id"];
 export const teamTypeTh = (t: TeamType) => TEAM_TYPES.find(x => x.id === t)?.th ?? t;
-export const REGION_TH: Record<Region, string> = { BKK: "กรุงเทพฯ และปริมณฑล", CENTRAL: "ภาคกลาง", EAST: "ภาคตะวันออก", NORTH: "ภาคเหนือ", NORTHEAST: "ภาคอีสาน", SOUTH: "ภาคใต้", WEST: "ภาคตะวันตก" };
+export { REGION_TH };
 
 export const TEAM_LIMITS = { perMember: 3, admins: 5, roster: 60, results: 20, listingsOpen: 5, interest: 300, about: 600, name: 60 } as const;
 export const TEAM_STATUSES = ["active", "hidden", "removed"] as const;
@@ -79,15 +81,17 @@ export function parseTeamInput(b: unknown): { ok: true; input: TeamInput } | { o
   if (!type) return { ok: false, error: "type" };
   const name = str(o.name, TEAM_LIMITS.name);
   if (name.length < 2) return { ok: false, error: "name" };
-  const region = REGIONS.find(r => r === o.region);
+  // A province gives its region; a team made before provinces were a list keeps its region and its own words.
+  const province = exactProvince(o.province) || str(o.province, 40);
+  const region = regionOfProvince(province) ?? REGIONS.find(r => r === o.region);
   if (!region) return { ok: false, error: "region" };
   const contact = str(o.contact, 160);
   if (contact.length < 3) return { ok: false, error: "contact" };
   const l = (o.links && typeof o.links === "object" ? o.links : {}) as Record<string, unknown>;
   const links: Team["links"] = {};
   for (const k of ["facebook", "instagram", "tiktok", "youtube", "website"] as const) { const u = cleanLink(k, l[k]); if (u) links[k] = u; }
-  const founded = /^\d{4}$/.test(String(o.founded ?? "")) ? String(o.founded) : "";
-  return { ok: true, input: { type, name, region, province: str(o.province, 40), about: text(o.about, TEAM_LIMITS.about), ground: str(o.ground, 80), founded, contact, links } };
+  const year = yearCe(o.founded), founded = /^(18|19|20)\d\d$/.test(year) ? year : "";
+  return { ok: true, input: { type, name, region, province, about: text(o.about, TEAM_LIMITS.about), ground: str(o.ground, 80), founded, contact, links } };
 }
 export function parseResult(b: unknown, id: string): TeamResult | null {
   const o = (b && typeof b === "object" ? b : {}) as Record<string, unknown>;
@@ -100,7 +104,7 @@ export function parseResult(b: unknown, id: string): TeamResult | null {
 export function teamWarning(t: Pick<Team, "verified" | "type">): string | null {
   if (t.verified) return null;
   return t.type === "thai-league"
-    ? "ทีมนี้ยังไม่ได้รับการยืนยันว่าเป็นสโมสรจริง ประกาศของทีมจะยังไม่ขึ้นในหน้าหางานจนกว่า Project GM จะตรวจสอบ"
+    ? "ทีมนี้ยังไม่ได้รับการยืนยันว่าเป็นสโมสรจริง ประกาศของทีมจะยังไม่ขึ้นในหน้าหาทีมจนกว่า Project GM จะตรวจสอบ"
     : "ทีมนี้ยังไม่ได้รับการยืนยันจาก Project GM ตรวจสอบให้แน่ใจก่อนไปคัดตัว และอย่าโอนเงินให้ใคร";
 }
 
@@ -117,6 +121,8 @@ export const LISTING_POS = [
 export type ListingStatus = "open" | "closed" | "removed";
 export type Listing = {
   id: string; team: string; kind: ListingKind; title: string; details: string; where: string;
+  /** The province it is in (from 23 Dec 2026); before that it is read from `where` or the team. */
+  province?: string;
   date: string; dateEnd: string; time: string; positions: string[]; ageMin: number; ageMax: number; slots: number | null;
   fee: number | null;  // คัดตัว / รับเข้าทีม: what the player pays (0 = free). Anything above 0 shows a warning.
   pay: number | null;  // หาผู้เล่นเสริม: what the team pays the player per match (blank = to talk).
@@ -151,7 +157,7 @@ export function parseListingInput(b: unknown, today: string): { ok: true; input:
   const money = (v: unknown) => { if (v === null || v === undefined || v === "") return null; const n = Math.round(Number(v)); return Number.isFinite(n) && n >= 0 && n <= 1_000_000 ? n : null; };
   const slots = money(o.slots);
   return { ok: true, input: {
-    kind, title, details: text(o.details, 800), where, date, dateEnd, time: str(o.time, 40),
+    kind, title, details: text(o.details, 800), where, province: exactProvince(o.province), date, dateEnd, time: str(o.time, 40),
     positions: positions.includes("ALL") ? ["ALL"] : positions, ageMin, ageMax, slots: slots && slots <= 200 ? slots : null,
     fee: kind === "guest" ? null : money(o.fee), pay: kind === "guest" ? money(o.pay) : null,
   } };
@@ -175,11 +181,6 @@ export function moneyLine(l: Pick<Listing, "kind" | "fee" | "pay">): { text: str
   if (l.kind === "guest") return { text: l.pay ? `ค่าตัว ${baht(l.pay)}/นัด` : "ค่าตัวคุยกันเอง", warn: false };
   if (l.fee === null || l.fee === 0) return { text: l.kind === "trial" ? "คัดตัวฟรี" : "ไม่มีค่าใช้จ่าย", warn: false };
   return { text: `มีค่าใช้จ่าย ${baht(l.fee)}`, warn: true };
-}
-const TH_MONTHS = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
-export function dayTh(day: string): string {
-  const [y, m, d] = day.split("-").map(Number);
-  return y && m && d ? `${d} ${TH_MONTHS[m - 1]} ${y}` : day;
 }
 export const whenTh = (l: Pick<Listing, "date" | "dateEnd" | "time">) =>
   [l.dateEnd && l.dateEnd !== l.date ? `${dayTh(l.date)} – ${dayTh(l.dateEnd)}` : dayTh(l.date), l.time].filter(Boolean).join(" · ");

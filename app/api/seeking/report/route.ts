@@ -1,3 +1,4 @@
+import { alertOwner } from "@/application/players-network-alert.server";
 import { sameOrigin, statusFor } from "@/application/member-status.server";
 import { connectionKey } from "@/application/request-limit.server";
 import { parseReport } from "@/application/seeking";
@@ -19,6 +20,7 @@ export async function POST(request: Request) {
     if (await bump("report", who, 86_400) > 10) return seekJson({ ok: false, error: "busy" }, 429);
     const { member } = await statusFor(request);
     await addReport({ ...report, at: Date.now(), by: member?.id ?? null });
+    await alertOwner("report", report.id, request.url);
     return seekJson({ ok: true });
   } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }

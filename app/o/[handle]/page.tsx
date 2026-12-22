@@ -4,9 +4,10 @@ import Link from "next/link";
 import { NetworkShell } from "../../network-shell";
 import { DateBlock } from "../../players-network-lists";
 import { TeamViewer } from "../../network-teams";
-import { TeamShield } from "../../network-visuals";
+import { SendTo, TeamShield } from "../../network-visuals";
 import { initials } from "@/application/players-network";
 import { isTeamId, teamWarning } from "@/application/players-network-teams";
+import { dayTh, yearTh } from "@/application/thai-year";
 import { pictureMeta, teamPicture } from "@/application/players-network-picture";
 import { teamPage, teamSub } from "@/application/players-network-jobs.server";
 
@@ -40,12 +41,13 @@ export default async function TeamPageRoute({ params, searchParams }: { params: 
         <span className="tm-cover" aria-hidden />
         <TeamShield name={t.name} />
         <h1>{t.name}{t.verified ? <span className="ls-ok" title="ยืนยันแล้วโดย Project GM">✓</span> : null}</h1>
-        <p className="tm-sub">{teamSub(t)}{t.founded ? ` · ก่อตั้ง ${t.founded}` : ""}{t.ground ? ` · สนาม ${t.ground}` : ""}</p>
+        <p className="tm-sub">{teamSub(t)}{t.founded ? ` · ก่อตั้ง ${yearTh(t.founded)}` : ""}{t.ground ? ` · สนาม ${t.ground}` : ""}</p>
         {page.hidden ? <p className="tm-warn" role="status">หน้าทีมนี้ถูกซ่อนอยู่ คนทั่วไปไม่เห็นในรายชื่อทีม</p> : null}
         {sp.made === "1" ? <p className="tm-okbox" role="status">สร้างหน้าทีมแล้ว ลงประกาศแรกได้ที่ “จัดการทีม” ด้านล่าง และส่งลิงก์เชิญให้โค้ชคนอื่นมาเป็นแอดมินได้</p> : null}
         {warn ? <p className="tm-warn">{warn}</p> : null}
         {t.id.startsWith("t-sim") ? <><p className="pn-demo">ทีมตัวอย่าง (เฉพาะเว็บ dev): ชื่อทีม คน และผลงานสมมติทั้งหมด</p><div className="tm-acts"><span className="ls-btn" aria-disabled="true" title="ตัวอย่าง">ติดต่อทีม</span></div></>
           : <TeamViewer id={t.id} name={t.name} hasContact={t.hasContact} join={join} />}
+        {page.hidden || t.id.startsWith("t-sim") ? null : <SendTo path={`/o/${t.id}`} />}
       </section>
       <section className="ls-card" aria-labelledby="tm-about"><h2 id="tm-about">เกี่ยวกับทีม</h2>
         {t.about ? <p className="tm-pre">{t.about}</p> : <p className="ls-empty">ทีมยังไม่ได้เขียนแนะนำ</p>}
@@ -65,7 +67,7 @@ export default async function TeamPageRoute({ params, searchParams }: { params: 
         <p className="tm-small">แสดงนักเตะที่กด “ฉันเล่นให้ทีมนี้” และแอดมินทีมอนุมัติแล้ว</p>
       </section>
       <section className="ls-card" aria-labelledby="tm-results"><h2 id="tm-results">ผลงาน <span className="tm-self">แจ้งเอง</span></h2>
-        {t.results.length ? <ul className="tm-results">{t.results.map(r => <li key={r.id}><span>{r.date}</span><b>{[r.event, r.opponent ? `พบ ${r.opponent}` : ""].filter(Boolean).join(" · ")}</b><i>{r.score}</i></li>)}</ul>
+        {t.results.length ? <ul className="tm-results">{t.results.map(r => <li key={r.id}><span>{dayTh(r.date)}</span><b>{[r.event, r.opponent ? `พบ ${r.opponent}` : ""].filter(Boolean).join(" · ")}</b><i>{r.score}</i></li>)}</ul>
           : <p className="ls-empty">ทีมยังไม่ได้ใส่ผลงาน</p>}
         {t.type === "thai-league" ? <p className="tm-small">ผลการแข่งขันและสถิติทางการของไทยลีก ดูได้ที่ <Link href="/home">ข้อมูลไทยลีก</Link></p> : <p className="tm-small">ผลงานในส่วนนี้ทีมใส่เอง Project GM ไม่ได้ตรวจสอบ</p>}
       </section>

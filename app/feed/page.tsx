@@ -11,7 +11,7 @@ import { simActive, simWorld } from "@/application/players-network-sim";
 const PAGE = 15;
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { ...networkMeta("/feed"), title: "ฟีด · Project GM", robots: { index: false } };
+export const metadata: Metadata = { ...networkMeta("/feed"), title: "นักเตะหาทีม ทีมหานักเตะ · Project GM", robots: { index: false } };
 
 // Players network feed (owner 20 Dec 2026): app/players-network-view.tsx. ?f=following: only people I follow (sprint 3).
 // Sprint 4: posts people write, likes and comments, so the page reads who is looking (session cookie).

@@ -7,6 +7,7 @@ import {useEffect,useState,type ReactNode} from 'react';
 import {Check,ChevronRight,ExternalLink,Pencil,Plus,Trash2} from 'lucide-react';
 import {loadMemberStatus,useMemberStatus,membershipOnPage,SignIn} from './membership';
 import {SPORTS} from '@/application/players-network';
+import {yearTh} from '@/application/thai-year';
 import {LIMITS,LINK_KINDS,SKILL_IDEAS,emptyExtras,type ProfileExtras} from '@/application/players-network-extras';
 import {MINOR_PRIVACY,type SeekPublic} from '@/application/seeking';
 import {ParentAsks} from './network-ask';
@@ -41,9 +42,9 @@ function useMe(){
  return {st,load,setLoad};
 }
 
-/** LinkedIn's "profile strength": what is filled, out of seven. */
+/** LinkedIn's "profile strength": what is filled. */
 function strength(core:Core,x:ProfileExtras){
- const items=[['รูปแบบการเล่น / ตำแหน่ง',x.positions.length>0],['ทักษะ 3 อย่างขึ้นไป',x.skills.length>=3],['เส้นทางฟุตบอล',x.career.length>0||!!core.official],['คลิปไฮไลต์',x.clips.length>0||core.videos.length>0],['เกี่ยวกับตัวเอง',!!core.bio],['ส่วนสูงและเท้าถนัด',!!core.heightCm&&!!core.foot],['รางวัลหรือการศึกษา',x.awards.length>0]] as const;
+ const items=[['รูปแบบการเล่น / ตำแหน่ง',x.positions.length>0||!!core.positionDetail||core.position==='GK'],['ทักษะ 3 อย่างขึ้นไป',x.skills.length>=3],['เส้นทางฟุตบอล',x.career.length>0||!!core.official],['จังหวัดที่อยู่',!!core.province],['คลิปไฮไลต์',x.clips.length>0||core.videos.length>0],['เกี่ยวกับตัวเอง',!!core.bio],['ส่วนสูงและเท้าถนัด',!!core.heightCm&&!!core.foot],['รางวัลหรือการศึกษา',x.awards.length>0]] as const;
  return {done:items.filter(i=>i[1]).length,total:items.length,missing:items.filter(i=>!i[1]).map(i=>i[0])};
 }
 
@@ -64,7 +65,7 @@ export function MeEditor(){
  // Owner 20 Dec 2026: no extra limits for under-18s (MINOR_PRIVACY off); a child's profile edits like an adult's.
  const minor=core.minor&&MINOR_PRIVACY;
  const s=strength(core,extras);
- const edit=(k:Section)=>{setDraft(structuredClone(extras));setOpen(k);setNote(null)};
+ const edit=(k:Section)=>{setDraft({...structuredClone(extras),career:extras.career.map(c=>({...c,from:yearTh(c.from),to:yearTh(c.to)})),awards:extras.awards.map(a=>({...a,year:yearTh(a.year)}))});setOpen(k);setNote(null)};
  const save=async()=>{if(saving)return;setSaving(true);setNote(null);
   try{const r=await fetch('/api/network/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({extras:draft})});const j=await r.json().catch(()=>({}));
    if(j.ok){setLoad({...load,extras:{...emptyExtras(),...j.extras}});setOpen(null);setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
@@ -84,17 +85,17 @@ export function MeEditor(){
  return <main className="me-page">
   <section className="me-card me-top">
    <div><p className="me-kicker">{core.filledBy==='parent'?'โปรไฟล์ที่ผู้ปกครองดูแล':'โปรไฟล์ของฉัน'}</p><h1>{core.name}</h1>
-    <p className="me-muted">{[core.age!==null?`${core.age} ปี`:'',core.official?`${core.official.club} · ${core.official.league}`:''].filter(Boolean).join(' · ')}</p></div>
+    <p className="me-muted">{[core.age!==null?`${core.age} ปี`:'',core.province,core.official?`${core.official.club} · ${core.official.league}`:''].filter(Boolean).join(' · ')}</p></div>
    <MePhoto name={core.name} initial={load.photo??null} ready={!!load.photoReady} kid={core.filledBy==='parent'||(core.age!==null&&core.age<18)}/>
    <div className="me-two"><a className="me-btn" href={`/p/${core.id}`}><ExternalLink size={15} aria-hidden/>ดูโปรไฟล์ที่คนอื่นเห็น</a><a className="me-btn ghost" href="/find-team"><Pencil size={15} aria-hidden/>แก้ข้อมูลหลักและช่องทางติดต่อ</a></div>
    <div className="me-meter" aria-label={`ความครบของโปรไฟล์ ${s.done} จาก ${s.total}`}><div><b>ความครบของโปรไฟล์</b><span>{s.done}/{s.total}</span></div><i><em style={{width:`${Math.round(s.done/s.total*100)}%`}}/></i>
     {s.missing.length?<p className="me-muted">ยังขาด: {s.missing.join(' · ')}</p>:<p className="me-muted">ครบแล้ว ทีมจะเห็นข้อมูลของคุณเต็มที่</p>}</div>
-   <div className="me-stats"><a href="#me-views"><b>{views.length}</b><span>คนดูโปรไฟล์ 30 วัน</span></a><a href="/network"><b>เครือข่าย</b><span>คนที่ติดตาม</span></a></div>
+   <div className="me-stats"><a href="#me-views"><b>{views.length}</b><span>คนดูโปรไฟล์ 30 วัน</span></a><a href="/network"><b>ติดตาม</b><span>คนที่ฉันติดตาม</span></a></div>
    {note?<p className={'me-note'+(note.ok?' ok':'')} role="status">{note.ok?<Check size={15} aria-hidden/>:null}{note.text}</p>:null}
   </section>
 
   {card('basics','ชื่อเล่นและตำแหน่ง',
-   <><p>{extras.nickname?`“${extras.nickname}”`:<span className="me-muted">ไม่มีชื่อเล่น</span>}</p>{extras.positions.length?<ul className="me-chips">{extras.positions.map((p,i)=><li key={p} className={i===0?'on':''}>{sport.positions.find(x=>x.id===p)?.th??p}{i===0?' (หลัก)':''}</li>)}</ul>:<p className="me-muted">ยังไม่ได้เลือกตำแหน่งละเอียด (ตอนนี้ใช้ตำแหน่งจากข้อมูลหลัก)</p>}</>,
+   <><p>{extras.nickname?`“${extras.nickname}”`:<span className="me-muted">ไม่มีชื่อเล่น</span>}</p>{extras.positions.length?<ul className="me-chips">{extras.positions.map((p,i)=><li key={p} className={i===0?'on':''}>{sport.positions.find(x=>x.id===p)?.th??p}{i===0?' (หลัก)':''}</li>)}</ul>:core.positionDetail?<ul className="me-chips"><li className="on">{core.positionDetail} (หลัก)</li>{core.secondPosition?<li>{core.secondPosition}</li>:null}</ul>:<p className="me-muted">ยังไม่ได้เลือกตำแหน่งละเอียด (ตอนนี้ใช้ตำแหน่งจากข้อมูลหลัก)</p>}</>,
    <><label className="me-field"><span>ชื่อเล่น</span><input value={draft.nickname} maxLength={30} onChange={e=>set({nickname:e.target.value})} placeholder="เช่น ต้น"/></label>
     <fieldset className="me-field"><legend>ตำแหน่ง เลือกได้ {LIMITS.positions} ตำแหน่ง (อันแรก = ตำแหน่งหลัก)</legend><div className="me-pick">{sport.positions.map(p=>{const i=draft.positions.indexOf(p.id);return <button type="button" key={p.id} aria-pressed={i>=0} className={i===0?'main':''} onClick={()=>set({positions:i>=0?draft.positions.filter(x=>x!==p.id):[...draft.positions,p.id].slice(0,LIMITS.positions)})}>{p.th}</button>})}</div></fieldset></>)}
 
@@ -103,29 +104,29 @@ export function MeEditor(){
    <SkillsForm value={draft.skills} onChange={skills=>set({skills})}/>,`เลือกได้ ${LIMITS.skills} อย่าง`)}
 
   {card('career',minor?'เส้นทางฟุตบอล':'เส้นทางค้าแข้ง',
-   extras.career.length?<ol className="me-list">{extras.career.map((c,i)=><li key={i}><b>{c.team}</b><span>{[c.from?`${c.from}–${c.to||'ปัจจุบัน'}`:'',sport.levels.find(l=>l.id===c.level)?.th,c.note].filter(Boolean).join(' · ')}</span></li>)}</ol>:empty,
+   extras.career.length?<ol className="me-list">{extras.career.map((c,i)=><li key={i}><b>{c.team}</b><span>{[c.from?`${yearTh(c.from)}–${c.to?yearTh(c.to):'ปัจจุบัน'}`:'',sport.levels.find(l=>l.id===c.level)?.th,c.note].filter(Boolean).join(' · ')}</span></li>)}</ol>:empty,
    <Rows rows={draft.career} max={LIMITS.career} add={()=>set({career:[...draft.career,{team:'',level:'',from:'',to:'',note:''}]})} remove={i=>set({career:draft.career.filter((_,j)=>j!==i)})} addLabel="เพิ่มทีม"
     row={(c,i)=>{const up=(p:Partial<typeof c>)=>set({career:draft.career.map((x,j)=>j===i?{...x,...p}:x)});return <>
      <label className="me-field wide"><span>ทีม / สโมสร / อะคาเดมี</span><input value={c.team} maxLength={60} onChange={e=>up({team:e.target.value})}/></label>
      <label className="me-field"><span>ระดับ</span><select value={c.level} onChange={e=>up({level:e.target.value})}><option value="">—</option>{sport.levels.map(l=><option key={l.id} value={l.id}>{l.th}</option>)}</select></label>
-     <label className="me-field small"><span>ปีที่เริ่ม (ค.ศ.)</span><input inputMode="numeric" value={c.from} maxLength={4} placeholder="2022" onChange={e=>up({from:e.target.value.replace(/\D/g,'')})}/></label>
+     <label className="me-field small"><span>ปีที่เริ่ม (พ.ศ.)</span><input inputMode="numeric" value={c.from} maxLength={4} placeholder="2565" onChange={e=>up({from:e.target.value.replace(/\D/g,'')})}/></label>
      <label className="me-field small"><span>ปีที่ออก (ว่าง = ปัจจุบัน)</span><input inputMode="numeric" value={c.to} maxLength={4} onChange={e=>up({to:e.target.value.replace(/\D/g,'')})}/></label>
      <label className="me-field wide"><span>หมายเหตุ</span><input value={c.note} maxLength={120} placeholder="เช่น กัปตันทีม, ตัวจริง 20 นัด" onChange={e=>up({note:e.target.value})}/></label></>}}/>,
    minor?'ใส่ชื่อทีมหรืออะคาเดมีได้ แต่ไม่ต้องใส่ชื่อโรงเรียน เพื่อความปลอดภัยของน้อง':'ทีมที่เป็นข้อมูลทางการไทยลีกจะขึ้นให้เองพร้อมป้าย "ทางการ"')}
 
   {card('awards','รางวัลและการศึกษา',
-   extras.awards.length?<ul className="me-list">{extras.awards.map((a,i)=><li key={i}><b>{a.title}</b><span>{a.year}</span></li>)}</ul>:empty,
+   extras.awards.length?<ul className="me-list">{extras.awards.map((a,i)=><li key={i}><b>{a.title}</b><span>{yearTh(a.year)}</span></li>)}</ul>:empty,
    <Rows rows={draft.awards} max={LIMITS.awards} add={()=>set({awards:[...draft.awards,{title:'',year:''}]})} remove={i=>set({awards:draft.awards.filter((_,j)=>j!==i)})} addLabel="เพิ่มรางวัล"
     row={(a,i)=>{const up=(p:Partial<typeof a>)=>set({awards:draft.awards.map((x,j)=>j===i?{...x,...p}:x)});return <>
      <label className="me-field wide"><span>รางวัล / ทุน / ใบรับรอง</span><input value={a.title} maxLength={80} placeholder="เช่น ดาวซัลโวรายการ…" onChange={e=>up({title:e.target.value})}/></label>
-     <label className="me-field small"><span>ปี (ค.ศ.)</span><input inputMode="numeric" value={a.year} maxLength={4} onChange={e=>up({year:e.target.value.replace(/\D/g,'')})}/></label></>}}/>)}
+     <label className="me-field small"><span>ปี (พ.ศ.)</span><input inputMode="numeric" value={a.year} maxLength={4} onChange={e=>up({year:e.target.value.replace(/\D/g,'')})}/></label></>}}/>)}
 
   {card('clips','คลิปไฮไลต์',
    extras.clips.length?<ol className="me-list">{extras.clips.map((c,i)=><li key={i}><b>{c.title||`คลิปที่ ${i+1}`}{i===0?' (ปักหมุด)':''}</b><span>{c.url}</span></li>)}</ol>:<p className="me-muted">{core.videos.length?`ใช้คลิปจากข้อมูลหลัก ${core.videos.length} คลิป`:'ยังไม่มีคลิป'}</p>,
    <Rows rows={draft.clips} max={LIMITS.clips} add={()=>set({clips:[...draft.clips,{url:'',title:'',note:''}]})} remove={i=>set({clips:draft.clips.filter((_,j)=>j!==i)})} addLabel="เพิ่มคลิป"
     row={(c,i)=>{const up=(p:Partial<typeof c>)=>set({clips:draft.clips.map((x,j)=>j===i?{...x,...p}:x)});return <>
      <label className="me-field wide"><span>ลิงก์คลิป{i===0?' (คลิปแรกจะถูกปักหมุดไว้บนสุด)':''}</span><input type="url" value={c.url} maxLength={300} placeholder="https://youtube.com/…" onChange={e=>up({url:e.target.value})}/></label>
-     <label className="me-field"><span>ชื่อคลิป</span><input value={c.title} maxLength={60} placeholder="เช่น ไฮไลต์ฤดูกาล 2026" onChange={e=>up({title:e.target.value})}/></label>
+     <label className="me-field"><span>ชื่อคลิป</span><input value={c.title} maxLength={60} placeholder="เช่น ไฮไลต์ฤดูกาล 2569" onChange={e=>up({title:e.target.value})}/></label>
      <label className="me-field"><span>รายละเอียด</span><input value={c.note} maxLength={80} placeholder="เช่น นัดเจอทีม…" onChange={e=>up({note:e.target.value})}/></label></>}}/>,
    `ใส่ได้ ${LIMITS.clips} คลิป จาก YouTube, TikTok หรือ Facebook เว็บเราเปิดคลิปจากที่นั่น ไม่ได้เก็บไฟล์เอง`+(minor?' · คลิปของน้องดูได้เฉพาะคนที่เข้าสู่ระบบ':''))}
 

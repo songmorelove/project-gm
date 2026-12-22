@@ -9,6 +9,7 @@
 import { MINOR_PRIVACY, cleanUrl } from "./seeking";
 import { SPORTS, type CareerEntry, type Clip, type NetworkProfile } from "./players-network";
 import { clipProvider } from "./players-network-seek";
+import { yearCe } from "./thai-year";
 
 export const LINK_KINDS = ["facebook", "instagram", "tiktok", "youtube"] as const;
 export type LinkKind = (typeof LINK_KINDS)[number];
@@ -36,7 +37,7 @@ export type ProfileExtras = {
 export const emptyExtras = (): ProfileExtras => ({ nickname: "", positions: [], skills: [], career: [], awards: [], clips: [], links: [], inFeed: true, updatedAt: 0 });
 
 const str = (v: unknown, max: number) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, max) : "";
-const year = (v: unknown) => { const s = str(v, 4); return /^(19[5-9]\d|20\d\d)$/.test(s) ? s : ""; };
+const year = (v: unknown) => { const s = yearCe(str(v, 4)); return /^(19[5-9]\d|20\d\d)$/.test(s) ? s : ""; };
 const list = (v: unknown) => Array.isArray(v) ? v : [];
 const LINK_HOST: Record<LinkKind, RegExp> = {
   facebook: /(^|\.)(facebook\.com|fb\.com|fb\.watch)$/, instagram: /(^|\.)instagram\.com$/,
