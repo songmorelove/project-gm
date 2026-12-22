@@ -39,7 +39,7 @@ export async function changeMemberData(change:DataChange):Promise<ChangeResult>{
  if(r?.ok&&j?.ok&&j.data){data=j.data;rememberClub(data.club);emit();return {ok:true}}
  return {ok:false,error:j?.error??'network'};
 }
-function forgetData(){data=null;loadedFor=null;rememberClub(null);emit()}
+export function forgetData(){data=null;loadedFor=null;rememberClub(null);emit()}
 
 /** Free mode on this site, who is signed in, and what they keep (null until loaded, or when not signed in). */
 export function useMemberData(){
