@@ -53,6 +53,12 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อน") — **Last check before real people arrive. On dev, not live.** The live side's data sync was merged in, then every
+  public page was opened signed out with an empty site (360 and 1280 px) and the whole path was walked on a local run with made-up members: parent, player and
+  coach, team, listing, สนใจ, contact, posts, report, back office (39 checks, none failed). Fixed: /about spoke of league data only, now the players network
+  comes first with four links; its tab no longer names a club; its e-mail address no longer runs under the button on a phone; the feed's tab says
+  "นักเตะหาทีม ทีมหานักเตะ" instead of "ฟีด"; /people and /find-team are in the sitemap. Not tried: Google sign-in and photo upload on a real phone, inside
+  the LINE and Facebook apps, and a real phone alert (NTFY_TOPIC).
 - 23 Dec (owner: "ลุยได้เลยครับผม 3 ข้อนี้ แล้วก็หาจุดเพิ่มทีครับ") — **Players network worded and searched the way Thai football people do. On dev, not live.**
   1) Menu: "หาคน" is now "หานักเตะ" and "หางาน" is "หาทีม"; the team directory moved under หาทีม (tabs ประกาศ / ทีมทั้งหมด). Addresses are unchanged.
   2) Provinces: all 77 (`application/thai-provinces.ts`), one select on /people, /jobs and /teams (a province or a whole region), a province on the profile, team
