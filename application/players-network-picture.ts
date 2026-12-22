@@ -44,7 +44,7 @@ export function listingPicture(c: TeamListing, open: boolean): NetworkPicture {
     mark: { text: initials(c.team), round: false, photo: null }, cta: open ? "ดูประกาศและกดสนใจ" : "ดูประกาศอื่น",
   };
 }
-/** The network's own card: the front page, หาคน, หางาน, teams and the forms. */
+/** The network's own card: the front page, หานักเตะ, หาทีม, teams and the forms. */
 export const NETWORK_PICTURE: NetworkPicture = {
   kicker: "ใช้ฟรี", title: "นักเตะหาทีม ทีมหานักเตะ", lines: ["ลงโปรไฟล์และคลิปให้โค้ชเจอ", "ประกาศคัดตัวและหาผู้เล่นเสริม"],
   tags: [{ text: "เด็กและโรงเรียน", tone: "plain" }, { text: "บอลเดินสาย", tone: "plain" }, { text: "ถึงไทยลีก", tone: "plain" }], mark: null, cta: "เริ่มได้ที่",

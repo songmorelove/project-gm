@@ -8,6 +8,8 @@
  */
 import {useEffect,useMemo,useState,useSyncExternalStore,type FormEvent,type ReactNode} from 'react';
 import {AlertTriangle,BadgeCheck,Check,ChevronLeft,Copy,Film,Flag,LogIn,Search,SlidersHorizontal,UserRound,X} from 'lucide-react';
+import {contactHref} from '@/application/contact-links';
+import {SPORTS} from '@/application/players-network';
 import {dataVersion,onSeasonData,seasonData} from '@/application/football-store';
 import {searchRows,type SearchRow} from '@/application/player-search';
 import {bangkokToday} from '@/application/matchday-fixture-state.mjs';
@@ -16,6 +18,7 @@ import {loadMemberStatus,useMemberStatus,membershipOnPage} from './membership';
 import {PlayerLink} from './app-links';
 import {useI18n} from './i18n';
 import {JoinCard} from './network-join';
+import {ProvinceSelect} from './network-area';
 import {AskParent} from './network-ask';
 
 const POS_LABEL:Record<PositionGroup,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
@@ -99,6 +102,15 @@ function missingOf(input:SeekInput,today:string):Missing[]{
  return out;
 }
 
+/** One list for the main position, grouped as people say it; the line as a whole stands for "anywhere in it". */
+const GROUP_IDS:Record<PositionGroup,readonly string[]>={GK:['GK'],DF:['CB','LB','RB'],MF:['CDM','CM','CAM','LM','RM'],FW:['ST','LW','RW']};
+function PositionOptions({now,detail}:{now:PositionGroup;detail:string}){
+ const {t}=useI18n();
+ const spots=(g:PositionGroup)=>GROUP_IDS[g].map(id=>SPORTS.football.positions.find(p=>p.id===id)!.th).filter(th=>th!==t(POS_LABEL[g]));
+ return <>{detail&&!spots(now).includes(detail)?<option value={`${now}|${detail}`}>{detail}</option>:null}
+  {POSITIONS.map(g=>g==='GK'?<option key={g} value="GK|">{t(POS_LABEL.GK)}</option>:<optgroup key={g} label={t(POS_LABEL[g])}><option value={`${g}|`}>{t(POS_LABEL[g])}</option>{spots(g).map(th=><option key={th} value={`${g}|${th}`}>{th}</option>)}</optgroup>)}</>;
+}
+
 // ---------------------------------------------------------------- /find-team
 
 export function FindTeamRoute(){
@@ -129,7 +141,7 @@ export function FindTeamRoute(){
  const officialDob=chosen?.player.dateOfBirth??null;
  const pickOfficial=(r:SearchRow)=>{const p=r.player;setChosen(r);
   setInput(i=>({...i,official:{personId:p.providerPersonId!,club:r.club,league:r.league},name:personName(p.name,p.nameTh),
-   position:(POSITIONS as readonly string[]).includes(p.position)?p.position as PositionGroup:i.position,shirt:p.shirtNumber,heightCm:p.heightCm,weightKg:p.weightKg,
+   position:(POSITIONS as readonly string[]).includes(p.position)?p.position as PositionGroup:i.position,positionDetail:'',shirt:p.shirtNumber,heightCm:p.heightCm,weightKg:p.weightKg,
    nationality:p.country&&p.country!=='—'?p.country:i.nationality,dobMatches:null}))};
  const toStep2=()=>{if(chosen&&officialDob&&input.dob)set('dobMatches',input.dob===officialDob);setStep(2);window.scrollTo(0,0)};
  const save=async(e:FormEvent)=>{e.preventDefault();setError(null);
@@ -142,7 +154,7 @@ export function FindTeamRoute(){
   if(!d?.ok||!d.profile){setError(t(ERROR_TEXT[d?.error??'store']??ERROR_TEXT.store));return}
   window.location.assign(`/players-seeking?p=${d.profile.id}&saved=1`)};
 
- const head=<header className="sk-head"><div><p className="sk-kicker">{t('Find a team')}</p><h1>{mine?t('Your profile'):t('Leave your profile for clubs')}</h1>
+ const head=<header className="sk-head"><div><p className="sk-kicker">{t('Footballer profile')}</p><h1>{mine?t('Your profile'):t('Leave your profile for clubs')}</h1>
   <p>{t('Free, for players of any age, and for parents listing their child. Live at once. Thai League 1–3 players get their official figures added automatically.')}</p></div>
   <a className="sk-ghost" href="/players-seeking">{t('See players seeking a team')} →</a></header>;
  if(!ready)return <main className="sk-page">{head}<p className="sk-muted">{t('Loading…')}</p></main>;
@@ -186,8 +198,7 @@ export function FindTeamRoute(){
  const optional=<>
   <section className="sk-card"><h2>{t('More about the player')}</h2>
    <div className="sk-grid2">
-    <label className="sk-field"><span>{t('Role')}</span><input value={input.positionDetail} onChange={e=>set('positionDetail',e.target.value)} placeholder={t('e.g. defensive midfielder')} maxLength={40}/></label>
-    <label className="sk-field"><span>{t('Can also play')}</span><input value={input.secondPosition} onChange={e=>set('secondPosition',e.target.value)} placeholder={t('e.g. right back')} maxLength={40}/></label>
+    <label className="sk-field"><span>{t('Can also play')}</span><select value={input.secondPosition} onChange={e=>set('secondPosition',e.target.value)}><option value="">—</option>{input.secondPosition&&!SPORTS.football.positions.some(p=>p.th===input.secondPosition)?<option value={input.secondPosition}>{input.secondPosition}</option>:null}{SPORTS.football.positions.map(p=><option key={p.id} value={p.th}>{p.th}</option>)}</select></label>
     <label className="sk-field"><span>{t('Stronger foot')}</span><select value={input.foot??''} onChange={e=>set('foot',(e.target.value||null) as SeekInput['foot'])}><option value="">—</option>{FEET.map(f=><option key={f} value={f}>{t(FOOT_LABEL[f])}</option>)}</select></label>
     <label className="sk-field"><span>{t('Nationality')}</span><input value={input.nationality} onChange={e=>set('nationality',e.target.value)} maxLength={40}/></label>
     <label className="sk-field"><span>{t('Height (cm)')}</span><input inputMode="numeric" value={input.heightCm??''} onChange={e=>set('heightCm',e.target.value?Number(e.target.value.replace(/\D/g,''))||null:null)}/></label>
@@ -220,7 +231,8 @@ export function FindTeamRoute(){
      <div className="sk-grid2">
       <label className={'sk-field'+(bad.includes('name')?' is-bad':'')}><span>{parent?t("Child's name"):t('Name')} *</span><input id="sk-name" value={input.name} onChange={e=>set('name',e.target.value)} required maxLength={80} aria-invalid={bad.includes('name')||undefined}/>{bad.includes('name')?<em className="sk-bad-text">{t(ERROR_TEXT.name)}</em>:null}</label>
       <div className={'sk-field'+(bad.includes('dob')?' is-bad':'')}><span>{t('Date of birth')} *</span><DateParts id="sk-dob2" value={input.dob} today={today} onChange={v=>set('dob',v)} invalid={bad.includes('dob')}/>{bad.includes('dob')?<em className="sk-bad-text">{t(ERROR_TEXT.dob)}</em>:null}</div>
-      <label className="sk-field"><span>{t('Main position')} *</span><select value={input.position} onChange={e=>set('position',e.target.value as PositionGroup)}>{POSITIONS.map(p=><option key={p} value={p}>{t(POS_LABEL[p])}</option>)}</select></label>
+      <label className="sk-field"><span>{t('Main position')} *</span><select value={`${input.position}|${input.positionDetail}`} onChange={e=>{const [p,d]=e.target.value.split('|');setInput(i=>({...i,position:p as PositionGroup,positionDetail:d}))}}><PositionOptions now={input.position} detail={input.positionDetail}/></select></label>
+      <label className="sk-field"><span>{t('Province you live in')}</span><ProvinceSelect value={input.province} onChange={v=>set('province',v)} empty={t('Choose a province')}/></label>
      </div>
     </section>
     {minor?<section id="sk-guardian" className={'sk-card sk-minor'+(bad.includes('guardian')?' is-bad':'')}><h2>{parent?t('Your contact (parent)'):t('Under 18: parent or club')} *</h2>
@@ -334,7 +346,7 @@ function ProfileCard({p,row,preview=false}:{p:SeekPublic;row:SearchRow|null;prev
  const status=p.status==='found'?t('Found a club'):p.contract==='free'?(now?t('Out of contract · free now'):t('Out of contract')):p.contract==='until'?t('Contract until {d}',{d:p.contractUntil?fmtDay(p.contractUntil,locale):'—'}):t('Wants a move');
  return <article className={'sk-pcard'+(preview?' is-preview':'')}>
   <div className="sk-pcard-top"><span className={'sk-avatar'+(p.minor?' is-minor':'')} aria-hidden>{p.minor?<UserRound size={22}/>:p.shirt??p.position}</span>
-   <div><h3>{p.name||t('Your name')}</h3><p>{[p.age!==null?t('{n} yrs',{n:p.age}):null,p.positionDetail||t(POS_LABEL[p.position]),p.official?`${teamName(p.official.club)} (${p.official.league})`:p.nationality||null].filter(Boolean).join(' · ')}</p></div></div>
+   <div><h3>{p.name||t('Your name')}</h3><p>{[p.age!==null?t('{n} yrs',{n:p.age}):null,p.positionDetail||t(POS_LABEL[p.position]),p.province||null,p.official?`${teamName(p.official.club)} (${p.official.league})`:p.nationality||null].filter(Boolean).join(' · ')}</p></div></div>
   <div className="sk-tags"><span className={'sk-tag '+(p.status==='found'?'is-grey':p.contract==='until'?'is-amber':'is-green')}>{p.status!=='found'?<i aria-hidden/>:null}{status}</span>
    {p.minor?<span className="sk-tag is-red">{t('Under 18 · via parent or club')}</span>:null}
    {p.filledBy==='parent'?<span className="sk-tag">{t('Listed by a parent')}</span>:null}
@@ -367,10 +379,10 @@ function ProfileView({id}:{id:string}){
  const today=bangkokToday();
  const avail=p.availableFrom&&p.availableFrom>today?t('Free to join from {d}',{d:fmtDay(p.availableFrom,locale)}):t('Free to join now');
  const facts:[string,ReactNode][]=[
-  [t('Position'),[t(POS_LABEL[p.position]),p.positionDetail].filter(Boolean).join(' · ')],[t('Second position'),p.secondPosition||'—'],
+  [t('Position'),[...new Set([t(POS_LABEL[p.position]),p.positionDetail])].filter(Boolean).join(' · ')],[t('Second position'),p.secondPosition||'—'],
   [t('Stronger foot'),p.foot?t(FOOT_LABEL[p.foot]):'—'],[t('Height / weight'),`${p.heightCm?p.heightCm+' cm':'—'} / ${p.weightKg?p.weightKg+' kg':'—'}`],
   [t('Nationality'),p.nationality||'—'],[t('Wants to play in'),p.leagues.length?p.leagues.map(l=>t(LEAGUE_LABEL[l])).join(', '):'—'],
-  [t('Regions'),p.regions.length?p.regions.map(r=>t(REGION_LABEL[r])).join(', '):'—'],...(p.fee?[[t('Expected pay'),p.fee] as [string,ReactNode]]:[])];
+  [t('Province'),p.province||'—'],[t('Regions'),p.regions.length?p.regions.map(r=>t(REGION_LABEL[r])).join(', '):'—'],...(p.fee?[[t('Expected pay'),p.fee] as [string,ReactNode]]:[])];
  return <main className="sk-page sk-profile">
   <a className="sk-back" href="/players-seeking"><ChevronLeft size={18} aria-hidden/>{t('Players seeking a team')}</a>
   {p.status==='active'?<a className="sk-netlink" href={`/p/${p.id}`}>{t('Open the full player profile')} ›</a>:null}
@@ -409,8 +421,7 @@ function ProfileView({id}:{id:string}){
 const seasonOf=()=>seasonData().seasonLabel??'';
 const hostOf=(u:string)=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return u}};
 function ContactValue({kind,value}:{kind:string;value:string}){
- const digits=value.replace(/[^\d+]/g,'');
- const href=kind==='phone'&&digits.length>=8?`tel:${digits}`:kind==='email'&&value.includes('@')?`mailto:${value}`:kind==='line'&&/^[\w.@-]{3,}$/.test(value)?`https://line.me/R/ti/p/~${encodeURIComponent(value.replace(/^@/,''))}`:/^https?:\/\//.test(value)?value:null;
+ const href=contactHref(kind,value);
  return href?<a href={href} target={href.startsWith('http')?'_blank':undefined} rel="noopener noreferrer nofollow">{value}</a>:<b>{value}</b>;
 }
 function ReportBox({id}:{id:string}){

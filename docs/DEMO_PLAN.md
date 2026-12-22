@@ -53,6 +53,15 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 23 Dec (owner: "ลุยได้เลยครับผม 3 ข้อนี้ แล้วก็หาจุดเพิ่มทีครับ") — **Players network worded and searched the way Thai football people do. On dev, not live.**
+  1) Menu: "หาคน" is now "หานักเตะ" and "หางาน" is "หาทีม"; the team directory moved under หาทีม (tabs ประกาศ / ทีมทั้งหมด). Addresses are unchanged.
+  2) Provinces: all 77 (`application/thai-provinces.ts`), one select on /people, /jobs and /teams (a province or a whole region), a province on the profile, team
+  and listing forms. A profile or team from before keeps its region and still shows; its province is asked for on /me. 3) Positions in Thai everywhere
+  ("ปีกซ้าย", "กลางรุก"), and the form picks the exact one from a list; older free text is still understood; a change in the form replaces the positions on /me.
+  Found besides: years were a mix of พ.ศ. and ค.ศ., now พ.ศ. on every network page (stored as ค.ศ., forms take either, `thai-year.ts`); a team's phone and LINE
+  are buttons (`contact-links.ts`; LINE official accounts "@…" got a wrong address before); "ส่งเข้ากลุ่ม LINE" on listings and team pages; search knows
+  โคราช, กทม., โกล, ปีก, and offers the same words among the teams; "Semi-pro" → "กึ่งอาชีพ", "เครือข่าย" → "คนที่ติดตาม". Privacy policy names the province.
+
 - 22 Dec (owner: "หน้า admin ไม่มีข้อมูลเว็บหาทีมเลยหรอครับ … ต้องมีอะไรบ้างให้เว็บเราพร้อมใช้งาน") — **Back office made ready for the players network. On dev, not live.**
   The live back office worked but looked empty: nobody has signed up yet, and /admin was nearly all Thai league data. Now /admin is the players network:
   what waits (reports, blue ticks, held listings, feedback), sign-ups today/7 days/all, who came and how far they got, what is new, and whether the host is

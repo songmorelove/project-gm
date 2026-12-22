@@ -6,6 +6,8 @@
  * club (no own phone, LINE or social, no face, no fee). Pure functions here; the store is seeking-store.server.ts.
  */
 
+import { exactProvince } from "./thai-provinces";
+
 export const SEEK_DAYS = 60;
 export const SEEK_MAX_BYTES = 8000;
 export const ADULT_AGE = 18;
@@ -56,6 +58,8 @@ export type SeekInput = {
   contractUntil: string | null;
   availableFrom: string | null;
   leagues: LeagueWish[];
+  /** Where the player lives (application/thai-provinces.ts); "" on profiles made before 23 Dec 2026. */
+  province: string;
   regions: Region[];
   fee: string;
   bio: string;
@@ -115,7 +119,7 @@ export const emptyContacts = (): Record<ContactKind, ContactField> =>
 
 export function emptyInput(): SeekInput {
   return { filledBy: "self", official: null, dobMatches: null, name: "", dob: "", nationality: "", position: "MF", positionDetail: "", secondPosition: "", foot: null,
-    heightCm: null, weightKg: null, contract: "free", contractUntil: null, availableFrom: null, leagues: [], regions: [], fee: "", bio: "",
+    heightCm: null, weightKg: null, contract: "free", contractUntil: null, availableFrom: null, leagues: [], province: "", regions: [], fee: "", bio: "",
     history: "", shirt: null, videos: [], contacts: emptyContacts(), guardian: null, consent: false };
 }
 
@@ -157,7 +161,7 @@ export function parseInput(body: unknown, today: string): { ok: true; input: See
     heightCm: num(b.heightCm, 120, 220), weightKg: num(b.weightKg, 30, 150),
     contract, contractUntil: contract === "until" && isDay(b.contractUntil) ? b.contractUntil as string : null,
     availableFrom: isDay(b.availableFrom) ? b.availableFrom as string : null,
-    leagues: pickMany(b.leagues, LEAGUES), regions: pickMany(b.regions, REGIONS),
+    leagues: pickMany(b.leagues, LEAGUES), province: exactProvince(b.province), regions: pickMany(b.regions, REGIONS),
     fee: minor && MINOR_PRIVACY ? "" : str(b.fee, 60), bio: text(b.bio, 400), history: text(b.history, 400), shirt: num(b.shirt, 0, 99),
     videos: (Array.isArray(b.videos) ? b.videos : []).map(cleanUrl).filter((u): u is string => !!u).slice(0, 5),
     // A minor's own phone, LINE and social are never kept: contact goes through the parent or club.

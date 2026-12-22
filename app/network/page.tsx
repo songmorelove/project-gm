@@ -8,7 +8,7 @@ import { suggestPeople } from "@/application/players-network-search";
 import { simActive, simWorld } from "@/application/players-network-sim";
 
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = { title: "เครือข่ายของฉัน · Project GM", robots: { index: false } };
+export const metadata: Metadata = { title: "คนที่ติดตาม · Project GM", robots: { index: false } };
 
 // เครือข่ายของฉัน (LinkedIn's My Network), players network sprint 3: whom I follow and people I may know.
 export default async function NetworkPage() {

@@ -13,23 +13,23 @@ export const ADULT_AGE = 18;
 export type SportId = "football" | "futsal";
 export type SportConfig = {
   id: SportId; nameTh: string; nameEn: string; enabled: boolean;
-  positions: { id: string; th: string; x: number; y: number }[]; // x, y: 0–100 on a pitch drawn left (own goal) to right
+  positions: { id: string; th: string; short?: string; x: number; y: number }[]; // x, y: 0–100 on a pitch drawn left (own goal) to right
   levels: { id: string; th: string }[];
 };
 const FOOTBALL_LEVELS = [
   { id: "student", th: "นักเรียน" }, { id: "university", th: "มหาลัย" }, { id: "street", th: "บอลเดินสาย" },
-  { id: "amateur", th: "สมัครเล่น" }, { id: "semi_pro", th: "Semi-pro" }, { id: "T3", th: "ไทยลีก 3" },
+  { id: "amateur", th: "สมัครเล่น" }, { id: "semi_pro", th: "กึ่งอาชีพ" }, { id: "T3", th: "ไทยลีก 3" },
   { id: "T2", th: "ไทยลีก 2" }, { id: "T1", th: "ไทยลีก 1" }, { id: "abroad", th: "ต่างชาติ / ต่างประเทศ" },
 ];
 export const SPORTS: Record<SportId, SportConfig> = {
   football: {
     id: "football", nameTh: "ฟุตบอล", nameEn: "Football", enabled: true, levels: FOOTBALL_LEVELS,
     positions: [
-      { id: "GK", th: "ผู้รักษาประตู", x: 6, y: 50 }, { id: "CB", th: "กองหลังตัวกลาง", x: 22, y: 50 },
+      { id: "GK", th: "ผู้รักษาประตู", short: "ประตู", x: 6, y: 50 }, { id: "CB", th: "เซ็นเตอร์แบ็ก", short: "เซ็นเตอร์", x: 22, y: 50 },
       { id: "LB", th: "แบ็กซ้าย", x: 26, y: 16 }, { id: "RB", th: "แบ็กขวา", x: 26, y: 84 },
-      { id: "CDM", th: "กองกลางตัวรับ", x: 40, y: 50 }, { id: "CM", th: "กองกลาง", x: 52, y: 50 },
-      { id: "CAM", th: "กองกลางตัวรุก", x: 64, y: 50 }, { id: "LM", th: "กองกลางซ้าย", x: 56, y: 18 },
-      { id: "RM", th: "กองกลางขวา", x: 56, y: 82 }, { id: "LW", th: "ปีกซ้าย", x: 74, y: 18 },
+      { id: "CDM", th: "กลางรับ", x: 40, y: 50 }, { id: "CM", th: "กองกลาง", x: 52, y: 50 },
+      { id: "CAM", th: "กลางรุก", x: 64, y: 50 }, { id: "LM", th: "กลางซ้าย", x: 56, y: 18 },
+      { id: "RM", th: "กลางขวา", x: 56, y: 82 }, { id: "LW", th: "ปีกซ้าย", x: 74, y: 18 },
       { id: "RW", th: "ปีกขวา", x: 74, y: 82 }, { id: "ST", th: "กองหน้า", x: 84, y: 50 },
     ],
   },
@@ -64,13 +64,33 @@ export type NetworkProfile = {
   /** The adult player's own pages (Facebook, Instagram, TikTok, YouTube); never for a minor. */
   links?: { kind: "facebook" | "instagram" | "tiktok" | "youtube"; url: string }[];
   views30?: number; updated: string;
-  /** Sample crowd on dev only (players-network-sim.ts): province and an AI-generated picture. */
-  province?: string; photo?: string | null;
+  /** Where the player lives; and every region they said they can play in. */
+  province?: string; wantRegions?: string[];
+  photo?: string | null;
   /** The name is already the public short form of a minor (from "หาทีม"). */
   minorShort?: boolean;
 };
 
 export const isMinor = (p: Pick<NetworkProfile, "age">) => p.age !== null && p.age < ADULT_AGE;
+/** The word on a small pitch: "ปีกซ้าย", never "LW" (owner 23 Dec 2026: parents may not know the letters). */
+export const positionShort = (sport: SportId, id: string) => { const p = SPORTS[sport].positions.find(x => x.id === id); return p?.short ?? p?.th ?? id; };
+/** Other words people use for a position, for the หาทีม form's free text of before and for the search box. */
+const POSITION_WORDS: Record<string, readonly string[]> = {
+  GK: ["โกล", "ประตู", "นายทวาร", "goalkeeper", "keeper"], CB: ["เซ็นเตอร์", "เซนเตอร์", "เซ็นเตอร์แบ็ค", "กองหลังตัวกลาง", "กองหลัง", "centre back", "center back"],
+  LB: ["แบ็คซ้าย", "แบคซ้าย", "กองหลัง", "left back"], RB: ["แบ็คขวา", "แบคขวา", "กองหลัง", "right back"], CDM: ["กองกลางตัวรับ", "มิดฟิลด์ตัวรับ", "ห้องเครื่อง", "กองกลาง", "defensive midfielder"],
+  CM: ["มิดฟิลด์", "midfielder"], CAM: ["กองกลางตัวรุก", "มิดฟิลด์ตัวรุก", "หน้าต่ำ", "กองกลาง", "attacking midfielder"], LM: ["กองกลางซ้าย", "กองกลาง"], RM: ["กองกลางขวา", "กองกลาง"],
+  LW: ["ปีก", "กองหน้า", "left winger"], RW: ["ปีก", "กองหน้า", "right winger"], ST: ["ศูนย์หน้า", "หน้าเป้า", "striker", "forward"],
+};
+export const positionWords = (sport: SportId, id: string) => [positionLabel(sport, id), ...(POSITION_WORDS[id] ?? [])].join(" ");
+/** Free text → a position: "LW", "ปีกซ้าย" or "left winger"; "" when it names none, or could mean several ("ปีก"). */
+export function positionId(text: string): string {
+  const t = text.trim().toLowerCase(), all = SPORTS.football.positions;
+  if (!t) return "";
+  const own = all.find(p => p.id.toLowerCase() === t || p.th.toLowerCase() === t || p.short === t);
+  if (own) return own.id;
+  const hits = all.filter(p => POSITION_WORDS[p.id]?.includes(t));
+  return hits.length === 1 ? hits[0].id : "";
+}
 /** What the public sees as a minor's name: first name and the surname's first letter. */
 export function publicName(name: string, minor: boolean) {
   return minor && MINOR_PRIVACY ? shortName(name) : name;

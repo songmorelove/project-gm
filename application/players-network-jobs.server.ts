@@ -1,7 +1,8 @@
 /**
- * What the public pages show of teams and listings (sprint 5): หางาน (/jobs), a listing (/jobs/<id>), a team page
+ * What the public pages show of teams and listings (sprint 5): หาทีม (/jobs), a listing (/jobs/<id>), a team page
  * (/o/<id>) and the team directory (/teams). Held listings (see players-network-teams.ts) and hidden teams stay out.
  */
+import { provinceIn, provinceWords } from "./thai-provinces";
 import { usageReady } from "./usage-store.server";
 import { LISTING_KINDS, REGION_TH, listingHeld, listingOpen, moneyLine, posTh, publicTeam, teamTypeTh, whenTh, type Listing, type PublicTeam, type Team } from "./players-network-teams";
 import { allTeams, getListing, getTeam, getTeams, interestCounts, recentListings } from "./players-network-teams.server";
@@ -17,10 +18,10 @@ const ago = (ms: number, now = Date.now()) => {
 export const teamSub = (t: Pick<Team, "type" | "region" | "province">) => [teamTypeTh(t.type), t.province || REGION_TH[t.region]].filter(Boolean).join(" · ");
 
 export function listingCard(l: Listing, t: Team, interested: number): TeamListing {
-  const m = moneyLine(l);
+  const m = moneyLine(l), province = l.province || provinceIn(l.where) || provinceIn(t.province);
   return {
     id: l.id, href: `/jobs/${l.id}`, teamHref: `/o/${t.id}`, kind: l.kind, team: t.name, teamSub: teamSub(t), verified: t.verified, title: l.title,
-    where: l.where, when: whenTh(l), positions: [posTh(l.positions)], ages: `${l.ageMin}–${l.ageMax} ปี`,
+    where: province && provinceIn(l.where) !== province ? `${l.where} · ${province}` : l.where, province, region: t.region, when: whenTh(l), positions: [posTh(l.positions)], ages: `${l.ageMin}–${l.ageMax} ปี`,
     level: LISTING_KINDS.find(k => k.id === l.kind)?.th ?? "", cost: m.text, costWarn: m.warn, date: l.date, posted: ago(l.createdAt), interested,
   };
 }
@@ -76,7 +77,7 @@ export async function publicTeams(type = "", q = ""): Promise<PublicTeam[]> {
   if (!usageReady()) return [];
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   return (await allTeams()).filter(t => t.status === "active" && (!type || t.type === type) &&
-    words.every(w => [t.name, t.province, REGION_TH[t.region], teamTypeTh(t.type)].join(" ").toLowerCase().includes(w)))
+    words.every(w => [t.name, t.province, provinceWords(provinceIn(t.province)), REGION_TH[t.region], teamTypeTh(t.type)].join(" ").toLowerCase().includes(w)))
     .sort((a, b) => Number(b.verified) - Number(a.verified) || a.name.localeCompare(b.name, "th")).map(publicTeam);
 }
 
@@ -87,6 +88,6 @@ export function simListingCards(kind = ""): TeamListing[] {
 }
 export function simTeams(type = "", q = ""): PublicTeam[] {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  return simWorld().teams.filter(t => (!type || t.type === type) && words.every(w => [t.name, t.province, REGION_TH[t.region], teamTypeTh(t.type)].join(" ").toLowerCase().includes(w)))
+  return simWorld().teams.filter(t => (!type || t.type === type) && words.every(w => [t.name, t.province, provinceWords(provinceIn(t.province)), REGION_TH[t.region], teamTypeTh(t.type)].join(" ").toLowerCase().includes(w)))
     .sort((a, b) => Number(b.verified) - Number(a.verified) || a.name.localeCompare(b.name, "th")).map(publicTeam);
 }

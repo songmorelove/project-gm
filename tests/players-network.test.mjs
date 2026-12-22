@@ -92,15 +92,15 @@ test("profile parts: a minor keeps personal links like an adult; the career orde
   assert.deepEqual(shown.career.map(c => [c.team, c.source]), [["สโมสรทางการ", "official"], ["อะคาเดมี", "self"]]);
 });
 
-// หาคน / หางาน (20 Dec 2026): filters from the address (application/players-network-search.ts).
+// หานักเตะ / หาทีม (20 Dec 2026): filters from the address (application/players-network-search.ts).
 const S = (await load("../application/players-network-search.ts")).m;
-test("หาคน: filters are read from the address, unknown values dropped, a pill toggles", () => {
+test("หานักเตะ: filters are read from the address, unknown values dropped, a pill toggles", () => {
   const q = S.readPeopleQuery({ q: "  ธนพล  ", pos: "MF", age: "nope", level: "T3", open: "1" });
-  assert.deepEqual(q, { q: "ธนพล", pos: "MF", age: "", level: "T3", reg: "", open: true });
+  assert.deepEqual(q, { q: "ธนพล", pos: "MF", age: "", level: "T3", prov: "", reg: "", open: true });
   assert.equal(S.peopleHref(q, { pos: "MF" }), "/people?q=%E0%B8%98%E0%B8%99%E0%B8%9E%E0%B8%A5&level=T3&open=1");
   assert.equal(S.peopleHref({ q: "", pos: "", age: "", level: "", open: false }, { open: true }), "/people?open=1");
 });
-test("หาคน: matching by position group, age, level, open, and by full name", () => {
+test("หานักเตะ: matching by position group, age, level, open, and by full name", () => {
   const [adult, kid] = DEMO_PROFILES;
   const none = { q: "", pos: "", age: "", level: "", open: false };
   assert.equal(S.matchesPeople(adult, { ...none, pos: "MF" }), true);
@@ -216,4 +216,58 @@ test("a deleted profile leaves nothing on other people's pages", async () => {
 test("a birth date must be a real day", async () => {
   const { isDay } = (await load("../application/seeking.ts")).m;
   assert.equal(isDay("2000-02-29"), true); assert.equal(isDay("2000-02-31"), false); assert.equal(isDay("2001-02-29"), false);
+});
+
+// 23 Dec 2026: provinces, spoken position names and พ.ศ. (owner: "ลุยได้เลยครับผม 3 ข้อนี้").
+const TP = (await load("../application/thai-provinces.ts")).m;
+test("provinces: 77, each in one region; spoken names and addresses find theirs, ordinary words do not", () => {
+  const all = Object.values(TP.PROVINCES).flat();
+  assert.equal(all.length, 77); assert.equal(new Set(all).size, 77);
+  for (const [v, p] of [["โคราช", "นครราชสีมา"], ["กทม.", "กรุงเทพฯ"], ["จ.เลย", "เลย"], ["จังหวัดพระนครศรีอยุธยา", "อยุธยา"], ["ที่ไหนก็ได้", ""], [null, ""]]) assert.equal(TP.exactProvince(v), p, String(v));
+  assert.equal(TP.provinceIn("สนามหญ้าเทียม อ.เมือง สุพรรณบุรี"), "สุพรรณบุรี");
+  assert.equal(TP.provinceIn("สนามกีฬาจังหวัดเชียงใหม่"), "เชียงใหม่");
+  assert.equal(TP.provinceIn("ถ.เพชรบุรี กรุงเทพฯ"), "กรุงเทพฯ");
+  assert.equal(TP.provinceIn("มาได้เลยที่สนาม"), "");
+  assert.deepEqual(TP.readArea({ area: "NORTH", prov: "ตาก" }), { prov: "ตาก", reg: "" });
+  assert.deepEqual(TP.readArea({ area: "เชียงใหม่" }), { prov: "เชียงใหม่", reg: "" });
+  assert.deepEqual(TP.readArea({ reg: "nope" }), { prov: "", reg: "" });
+});
+test("a profile from before provinces keeps its region; a province gives the region", async () => {
+  const { seekToNetwork, seekPost } = (await load("../application/players-network-seek.ts")).m;
+  const old = { id: "abc123", name: "ก", age: 20, minor: false, position: "MF", positionDetail: "", secondPosition: "", videos: [], leagues: [], regions: ["NORTH", "SOUTH"], contract: "until", contractUntil: "2027-05-31", official: null, bio: "", history: "", fee: "", status: "active" };
+  const none = { q: "", pos: "", age: "", level: "", prov: "", reg: "", open: false };
+  const a = seekToNetwork(old, "2026-12-23"), b = seekToNetwork({ ...old, province: "นครราชสีมา", positionDetail: "ปีกซ้าย", secondPosition: "right winger" }, "2026-12-23");
+  assert.equal(a.region, "ภาคเหนือ"); assert.equal(a.province, undefined);
+  assert.equal(a.wishes[0].value, "ติดสัญญา ถึง 31 พ.ค. 2570");
+  assert.ok(S.matchesPeople(a, { ...none, reg: "SOUTH" })); assert.ok(!S.matchesPeople(a, { ...none, prov: "เชียงใหม่" }));
+  assert.equal(b.region, "ภาคอีสาน"); assert.deepEqual(b.positions, ["LW", "RW"]);
+  for (const q of ["โคราช", "ปีก", "ปีกขวา"]) assert.ok(S.matchesPeople(b, { ...none, q }), q);
+  assert.ok(S.matchesPeople(b, { ...none, prov: "นครราชสีมา" }));
+  assert.match(seekPost({ ...old, province: "นครราชสีมา", positionDetail: "LW" }, "1 ชม.").body, /เล่นปีกซ้าย.*อยู่นครราชสีมา/);
+});
+test("positions: letters, Thai and older free text find one position; an unclear word finds none", async () => {
+  const { positionId, positionShort } = (await load("../application/players-network.ts")).m;
+  for (const [v, id] of [["cdm", "CDM"], ["กองกลางตัวรับ", "CDM"], ["แบ็คขวา", "RB"], ["defensive midfielder", "CDM"], ["ปีก", ""], ["xyz", ""], ["", ""]]) assert.equal(positionId(v), id, v);
+  assert.equal(positionShort("football", "CAM"), "กลางรุก");
+});
+test("years: shown as พ.ศ., typed either way, kept as ค.ศ.", async () => {
+  const { yearTh, yearCe, dayTh } = (await load("../application/thai-year.ts")).m;
+  assert.equal(yearTh("2022"), "2565"); assert.equal(yearTh("2565"), "2565"); assert.equal(yearCe("2565"), "2022"); assert.equal(yearCe("2022"), "2022");
+  assert.equal(dayTh("2027-01-10"), "10 ม.ค. 2570");
+  assert.deepEqual(parseExtras({ career: [{ team: "ก", from: "2565", to: "2023" }] }, false).career.map(c => [c.from, c.to]), [["2022", "2023"]]);
+  const { parseTeamInput, parseListingInput } = (await load("../application/players-network-teams.ts")).m;
+  const t = parseTeamInput({ type: "street", name: "ทีม", province: "โคราช", contact: "0812345678", founded: "2558" });
+  assert.deepEqual([t.input.province, t.input.region, t.input.founded], ["นครราชสีมา", "NORTHEAST", "2015"]);
+  // A team saved with its own words for the place keeps them.
+  assert.equal(parseTeamInput({ type: "street", name: "ทีม", region: "NORTH", province: "อ.แม่ริม เชียงใหม่", contact: "0812345678" }).input.province, "อ.แม่ริม เชียงใหม่");
+  assert.equal(parseTeamInput({ type: "street", name: "ทีม", contact: "0812345678" }).error, "region");
+  const l = parseListingInput({ kind: "trial", title: "คัดตัว U15", where: "สนาม", province: "ตาก", date: "2026-12-25", positions: ["ALL"], ageMin: 12, ageMax: 15 }, "2026-12-23");
+  assert.equal(l.input.province, "ตาก");
+});
+test("a team's contact line becomes buttons only for what is really in it", async () => {
+  const { contactActions, contactHref } = (await load("../application/contact-links.ts")).m;
+  assert.deepEqual(contactActions("โค้ชเอก 081-234-5678 ไลน์ coachek").map(a => a.href), ["tel:0812345678", "https://line.me/R/ti/p/~coachek"]);
+  assert.deepEqual(contactActions("LINE: @teamgm").map(a => a.href), ["https://line.me/R/ti/p/%40teamgm"]);
+  assert.deepEqual(contactActions("ทักเพจ ทีมบ้านหนองแค"), []);
+  assert.equal(contactHref("line", "javascript:alert(1)"), null);
 });

@@ -206,3 +206,17 @@
 .na-menu p{margin:0;padding:8px 10px 10px;font-size:14px;overflow-wrap:anywhere}.na-menu small{display:block;color:var(--mute);font-size:12.5px}
 .na-menu :is(a,button){display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;text-decoration:none;cursor:pointer}
 .na-menu :is(a,button):hover{background:var(--tint)}
+
+/* จังหวัด as a select, sharing buttons and spoken position names (23 Dec 2026) */
+.ls-area{display:contents}
+.ls-area select{flex:none;appearance:none;height:40px;max-width:210px;padding:0 34px 0 14px;border:1px solid #CDD2DA;border-radius:99px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2353647A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-overflow:ellipsis;cursor:pointer}
+.ls-area select.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.ls-also{margin:0 16px 10px;font-size:14px;color:var(--mute)}.ls-also a{color:var(--red);font-weight:700}
+.nf-shell .ls-following{margin-left:auto;font-size:14px;font-weight:600;color:var(--mute)}
+.nv-send{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.nv-send a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid #CDD2DA;border-radius:99px;color:var(--ink);font-size:14px;font-weight:700;text-decoration:none}
+.nv-send .line{border-color:#06C755;background:#06C755;color:#0B2A17}
+.nf-shell .ls-empty a{color:var(--red);font-weight:700}
+@media(max-width:760px){.ls-area select{width:142px}}
+.nv-pitch:not(.big) b{white-space:nowrap}
+.nf-shell .pn-dot{width:auto;min-width:34px;height:26px;padding:0 9px;border-radius:99px;font-size:12px;white-space:nowrap}

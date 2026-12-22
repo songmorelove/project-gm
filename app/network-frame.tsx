@@ -8,7 +8,7 @@
 import {useEffect,useState} from 'react';
 import {usePathname} from 'next/navigation';
 import {ThemeProvider} from 'next-themes';
-import {Bell,BriefcaseBusiness,Home,UsersRound,UserRound,Search,Trophy,Plus,PenLine,Megaphone} from 'lucide-react';
+import {Bell,Home,UsersRound,UserRound,Search,Trophy,Shield,Plus,PenLine,Megaphone} from 'lucide-react';
 import {LocaleProvider} from './i18n';
 import {UsageTracker} from './usage-tracker';
 import {AccountMenu} from './network-account';
@@ -22,8 +22,8 @@ import {SimBar} from './network-sim-bar';
 type Item={href:string;label:string;icon:typeof Home;match:(p:string)=>boolean;soon?:boolean;short?:string};
 const ITEMS:Item[]=[
  {href:'/feed',label:'หน้าแรก',icon:Home,match:p=>p==='/feed'||p==='/'},
- {href:'/people',label:'หาคน',icon:UsersRound,match:p=>p.startsWith('/people')||p.startsWith('/network')||p.startsWith('/players-seeking')||p.startsWith('/p/')},
- {href:'/jobs',label:'หางาน',icon:BriefcaseBusiness,match:p=>p.startsWith('/jobs')},
+ {href:'/people',label:'หานักเตะ',icon:UsersRound,match:p=>p.startsWith('/people')||p.startsWith('/network')||p.startsWith('/players-seeking')||p.startsWith('/p/')},
+ {href:'/jobs',label:'หาทีม',icon:Shield,match:p=>p.startsWith('/jobs')||p.startsWith('/teams')||p.startsWith('/o/')},
  {href:'/notifications',label:'แจ้งเตือน',icon:Bell,match:p=>p.startsWith('/notifications')},
  {href:'/me',label:'โปรไฟล์ฉัน',short:'ฉัน',icon:UserRound,match:p=>p.startsWith('/me')||p.startsWith('/find-team')},
 ];
@@ -51,20 +51,20 @@ function AddMenu(){
 }
 
 function SearchBox(){
- // Searches หาคน (/people), LinkedIn's people search.
- return <form className="nf-search" action="/people" role="search"><Search size={16} aria-hidden/><input name="q" type="search" placeholder="ค้นหานักเตะ ทีม จังหวัด" aria-label="ค้นหานักเตะ"/></form>;
+ // Searches หานักเตะ (/people); that page offers the same words among the teams.
+ return <form className="nf-search" action="/people" role="search"><Search size={16} aria-hidden/><input name="q" type="search" placeholder="ค้นหานักเตะ ทีม จังหวัด" aria-label="ค้นหานักเตะ ทีม หรือจังหวัด"/></form>;
 }
 
 function Frame({children,sim}:{children:React.ReactNode;sim?:boolean}){
  const path=usePathname()||'/feed';
- // หาคน and ทีม have their own search box with filters: on a phone the bar shows the page's name instead of a second one.
+ // หานักเตะ and ทีม have their own search box with filters: on a phone the bar shows the page's name instead of a second one.
  const [feedback,setFeedback]=useState(false);
  const own=path.startsWith('/people')||path.startsWith('/teams');
  return <div className={'nf-shell'+(own?' nf-own':'')}>
   <header className="nf-top">
    <div className="nf-top-in">
     <a className="nf-mark" href="/feed" aria-label="Project GM หน้าแรก"><span aria-hidden>GM</span></a>
-    {own?<b className="nf-title">หาคน</b>:null}<SearchBox/>
+    {own?<b className="nf-title">{path.startsWith('/teams')?'หาทีม':'หานักเตะ'}</b>:null}<SearchBox/>
     <nav className="nf-nav" aria-label="เมนูหลัก">{ITEMS.map(it=><NavLink key={it.href} it={it} path={path}/>)}
      <span className="nf-me"><AccountMenu/></span>
      <span className="nf-sep" aria-hidden/>

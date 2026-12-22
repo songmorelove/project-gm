@@ -1481,7 +1481,7 @@ export const th:Record<string,string>={
  'Members':'สมาชิก',
  'Membership phase 1: Google sign-in, a free trial of the members-only views, test payments. Only where MEMBERSHIP=on is set on the host.':'ระบบสมาชิกขั้นที่ 1: เข้าสู่ระบบด้วย Google ทดลองหน้าสำหรับสมาชิกฟรี และจ่ายแบบทดสอบ ทำงานเฉพาะโฮสต์ที่ตั้ง MEMBERSHIP=on',
  // Back office: the players network ("เว็บหาทีม", 22 Dec 2026) and its pages in Usage
- 'Players network':'เว็บหาทีม','Thai league data':'ข้อมูลไทยลีก','Find players':'หาคน','Player profile page':'โปรไฟล์นักเตะ','Trials and openings':'หางาน','Opening page':'ประกาศหานักเตะ',
+ 'Players network':'เว็บหาทีม','Thai league data':'ข้อมูลไทยลีก','Find players':'หานักเตะ','Player profile page':'โปรไฟล์นักเตะ','Trials and openings':'หาทีม','Opening page':'ประกาศหานักเตะ',
  'All team pages':'รวมหน้าทีม','Create a team page':'สร้างหน้าทีม','Team page (network)':'หน้าทีม (เว็บหาทีม)','Profile form':'ฟอร์มลงโปรไฟล์','Players network profile':'โปรไฟล์หาทีม','Network teams':'หน้าทีมที่ดูแล','Left a player profile':'ลงโปรไฟล์หาทีมแล้ว',
  "Couldn't load.":'โหลดไม่สำเร็จ','Setup on this host':'การตั้งค่าบนโฮสต์นี้',
  'Membership switched on (MEMBERSHIP=on)':'เปิดระบบสมาชิกแล้ว (MEMBERSHIP=on)',
@@ -1958,6 +1958,7 @@ export const th:Record<string,string>={
  // หาทีม / นักเตะหาทีม (16 Dec 2026)
  'Project GM never charges a trial or handling fee. If anyone asks a player for money, report the profile.':'Project GM ไม่มีค่าคัดตัวหรือค่าดำเนินการ ถ้ามีคนเรียกเก็บเงินจากนักเตะ ให้กดรายงานโปรไฟล์',
  'Find a team':'หาทีม',
+ 'Footballer profile':'โปรไฟล์นักเตะ','Province you live in':'จังหวัดที่อยู่','Choose a province':'เลือกจังหวัด','Province':'จังหวัด',
  'Your profile':'โปรไฟล์ของคุณ',
  'Let teams find you':'ให้ทีมเจอคุณ',
  'A free profile for players of every age. Parents can make one for their child.':'โปรไฟล์นักเตะฟรี ทุกวัย พ่อแม่ลงให้ลูกได้',
@@ -1965,7 +1966,7 @@ export const th:Record<string,string>={
  'Fill in the basics':'กรอกข้อมูลหลัก',
  'Name, date of birth, position and how to reach you. Add clips and your story later.':'ชื่อ วันเกิด ตำแหน่ง และช่องทางติดต่อ คลิปกับประวัติค่อยเพิ่มทีหลังได้',
  'Your profile goes live at once':'โปรไฟล์ขึ้นเว็บทันที',
- 'Teams and coaches search by position, age and region, then contact you.':'ทีมและโค้ชค้นหาตามตำแหน่ง อายุ และภาค แล้วติดต่อคุณ',
+ 'Teams and coaches search by position, age and region, then contact you.':'ทีมและโค้ชค้นหาตามตำแหน่ง อายุ และจังหวัด แล้วติดต่อคุณ',
  'We keep only your email and name, so that only you can change your profile.':'เราเก็บแค่อีเมลกับชื่อ เพื่อให้มีแค่คุณที่แก้โปรไฟล์ได้',
  'Leave your profile for clubs':'ฝากโปรไฟล์หาทีม',
  'Free. Your profile is live at once. If you have played in Thai League 1–3, your official figures appear on it automatically.':'ฟรี โปรไฟล์ขึ้นหน้าเว็บทันที ถ้าคุณเคยลงเล่นในไทยลีก 1–3 สถิติทางการจะขึ้นในโปรไฟล์ให้เอง',

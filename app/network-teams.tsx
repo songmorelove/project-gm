@@ -6,12 +6,15 @@
 import {useCallback,useEffect,useState} from 'react';
 import {BadgeCheck,Copy,Plus,Trash2} from 'lucide-react';
 import {loadMemberStatus,useMemberStatus} from './membership';
-import {REGIONS} from '@/application/seeking';
+import {contactActions} from '@/application/contact-links';
+import {provinceIn} from '@/application/thai-provinces';
+import {dayTh,yearTh} from '@/application/thai-year';
+import {ProvinceSelect} from './network-area';
 import {initials} from '@/application/players-network';
 import {LISTING_KINDS,LISTING_POS,REGION_TH,TEAM_TYPES,teamTypeTh,whenTh,type Listing,type TeamResult,type TeamType} from '@/application/players-network-teams';
 
 const post=async(url:string,body:unknown)=>{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}).catch(()=>null);return (r?await r.json().catch(()=>null):null) as Record<string,unknown>|null};
-const ERR:Record<string,string>={type:'เลือกประเภททีม',name:'ใส่ชื่อทีมอย่างน้อย 2 ตัวอักษร',region:'เลือกภาค',contact:'ใส่ช่องทางติดต่อทีม (เบอร์ ไลน์ หรือเพจ) อย่างน้อย 1 ช่องทาง',limit:'สร้างได้คนละ 3 ทีม',busy:'ทำรายการถี่เกินไป ลองใหม่อีกสักครู่',banned:'บัญชีนี้ถูกระงับ',signin:'เข้าสู่ระบบก่อน',
+const ERR:Record<string,string>={type:'เลือกประเภททีม',name:'ใส่ชื่อทีมอย่างน้อย 2 ตัวอักษร',region:'เลือกจังหวัดของทีม',contact:'ใส่ช่องทางติดต่อทีม (เบอร์ ไลน์ หรือเพจ) อย่างน้อย 1 ช่องทาง',limit:'สร้างได้คนละ 3 ทีม',busy:'ทำรายการถี่เกินไป ลองใหม่อีกสักครู่',banned:'บัญชีนี้ถูกระงับ',signin:'เข้าสู่ระบบก่อน',
  title:'ใส่หัวข้อประกาศอย่างน้อย 4 ตัวอักษร',where:'ใส่สนามหรือสถานที่',date:'วันที่ต้องเป็นวันนี้หรือหลังจากนี้ ไม่เกิน 1 ปี (ช่วงไม่เกิน 120 วัน)',age:'ช่วงอายุไม่ถูกต้อง',positions:'เลือกตำแหน่งอย่างน้อย 1 ตำแหน่ง',kind:'เลือกประเภทประกาศ',
  code:'ลิงก์เชิญนี้ใช้ไม่ได้แล้ว ขอลิงก์ใหม่จากแอดมินทีม',full:'ทีมนี้มีแอดมินครบ 5 คนแล้ว',last:'คุณเป็นแอดมินคนสุดท้าย เพิ่มแอดมินคนอื่นก่อน หรือลบทีม',result:'ใส่วันที่ และรายการหรือคู่แข่ง',profile:'สร้างโปรไฟล์นักเตะก่อน',minor:'นักเตะอายุต่ำกว่า 18 ปีจะไม่แสดงในหน้าทีม เพื่อความปลอดภัย',store:'บันทึกไม่สำเร็จ ลองอีกครั้ง'};
 const err=(j:Record<string,unknown>|null)=>ERR[String(j?.error??'store')]??ERR.store;
@@ -25,10 +28,9 @@ function TeamFields({f,set}:{f:TeamForm;set:(f:TeamForm)=>void}){
  return <>
   <fieldset className="me-field"><legend>ประเภททีม *</legend><div className="tm-types">{TEAM_TYPES.map(t=><label key={t.id} className={f.type===t.id?'on':''}><input type="radio" name="tm-type" value={t.id} checked={f.type===t.id} onChange={()=>set({...f,type:t.id})}/><b>{t.th}</b><small>{t.hint}</small></label>)}</div></fieldset>
   <label className="me-field"><span>ชื่อทีม *</span><input value={f.name} onChange={ch('name')} maxLength={60} placeholder="เช่น ทีมบอลบ้านหนองแค, ร.ร.ตัวอย่าง วิทยา"/></label>
-  <div className="tm-two"><label className="me-field"><span>ภาค *</span><select value={f.region} onChange={ch('region')}><option value="">เลือก</option>{REGIONS.map(r=><option key={r} value={r}>{REGION_TH[r]}</option>)}</select></label>
-   <label className="me-field"><span>จังหวัด / อำเภอ</span><input value={f.province} onChange={ch('province')} maxLength={40}/></label></div>
+  <label className="me-field"><span>จังหวัด *</span><ProvinceSelect value={f.province} onChange={province=>set({...f,province})}/></label>
   <div className="tm-two"><label className="me-field"><span>สนามซ้อม / สนามเหย้า</span><input value={f.ground} onChange={ch('ground')} maxLength={80}/></label>
-   <label className="me-field"><span>ก่อตั้ง (ปี ค.ศ.)</span><input value={f.founded} onChange={ch('founded')} inputMode="numeric" maxLength={4} placeholder="2015"/></label></div>
+   <label className="me-field"><span>ก่อตั้ง (ปี พ.ศ.)</span><input value={f.founded} onChange={ch('founded')} inputMode="numeric" maxLength={4} placeholder="2558"/></label></div>
   <label className="me-field"><span>เกี่ยวกับทีม</span><textarea rows={4} value={f.about} onChange={ch('about')} maxLength={600} placeholder="ลงแข่งรายการไหน ซ้อมวันไหน หาผู้เล่นแบบไหน"/></label>
   <label className="me-field"><span>ช่องทางติดต่อทีม * <small>(คนที่เข้าสู่ระบบเท่านั้นที่เห็น)</small></span><input value={f.contact} onChange={ch('contact')} maxLength={160} placeholder="เบอร์ ไลน์ หรือชื่อเพจ"/></label>
   <details className="tm-more"><summary>+ ลิงก์เพจ Facebook, Instagram, TikTok, YouTube, เว็บไซต์</summary><div className="tm-two">{(['facebook','instagram','tiktok','youtube','website'] as const).map(k=><label key={k} className="me-field"><span>{k==='website'?'เว็บไซต์':k[0].toUpperCase()+k.slice(1)}</span><input value={f.links[k]??''} onChange={e=>set({...f,links:{...f.links,[k]:e.target.value}})} placeholder="https://"/></label>)}</div></details>
@@ -75,7 +77,7 @@ export function TeamViewer({id,name,hasContact,join}:{id:string;name:string;hasC
  const here=typeof window!=='undefined'?location.pathname+location.search:`/o/${id}`;
  if(!st)return null;
  const acts=<div className="tm-acts">
-  {hasContact?(contact?<p className="tm-contact">📞 {contact}</p>:st.email?<button type="button" className="me-btn" onClick={async()=>{const j=await post('/api/network/team',{action:'contact',id});if(j?.ok)setContact(String(j.contact));else setNote(err(j))}}>ดูช่องทางติดต่อทีม</button>
+  {hasContact?(contact?<><p className="tm-contact">{contact}</p>{contactActions(contact).map(a=><a key={a.href} className="me-btn" href={a.href} target={a.href.startsWith('http')?'_blank':undefined} rel="noopener noreferrer nofollow">{a.label}</a>)}</>:st.email?<button type="button" className="me-btn" onClick={async()=>{const j=await post('/api/network/team',{action:'contact',id});if(j?.ok)setContact(String(j.contact));else setNote(err(j))}}>ดูช่องทางติดต่อทีม</button>
    :<a className="me-btn" href={signInHref(here)}>เข้าสู่ระบบเพื่อดูช่องทางติดต่อ</a>):null}
   {st.email&&!admin?<button type="button" className="me-btn ghost" onClick={async()=>{const j=await post('/api/network/team',{action:'rosterask',id});setNote(j?.ok?(j.already?'คุณอยู่ในรายชื่อหรือรออนุมัติอยู่แล้ว':'ส่งคำขอแล้ว รอแอดมินทีมอนุมัติ'):err(j))}}>ฉันเล่นให้ทีมนี้</button>:null}
   {st.email&&!admin?<ReportTeam id={id}/>:null}
@@ -122,7 +124,7 @@ function AdminPanel({team,reload}:{team:AdminTeam;reload:()=>Promise<void>}){
 }
 
 function InfoEdit({team,busy,save}:{team:AdminTeam;busy:boolean;save:(f:TeamForm)=>void}){
- const [f,setF]=useState<TeamForm>({type:team.type,name:team.name,region:team.region,province:team.province,about:team.about,ground:team.ground,founded:team.founded,contact:team.contact,links:team.links});
+ const [f,setF]=useState<TeamForm>({type:team.type,name:team.name,region:team.region,province:team.province,about:team.about,ground:team.ground,founded:yearTh(team.founded),contact:team.contact,links:team.links});
  return <form className="tm-form" onSubmit={e=>{e.preventDefault();save(f)}}><TeamFields f={f} set={setF}/>
   {team.verified?<p className="me-hint">เปลี่ยนชื่อหรือประเภททีม ติ๊กฟ้าจะหายจนกว่าจะตรวจสอบใหม่</p>:null}
   <div className="me-two"><button type="submit" className="me-btn" disabled={busy}>บันทึก</button></div></form>;
@@ -137,13 +139,13 @@ function ResultsEdit({team,busy,add,remove}:{team:AdminTeam;busy:boolean;add:(r:
    <label className="me-field"><span>คู่แข่ง</span><input value={r.opponent} onChange={e=>setR({...r,opponent:e.target.value})} maxLength={60}/></label>
    <label className="me-field"><span>ผล</span><input value={r.score} onChange={e=>setR({...r,score:e.target.value})} maxLength={20} placeholder="ชนะ 2–1 / แชมป์"/></label>
    <button type="submit" className="me-btn" disabled={busy}><Plus size={15} aria-hidden/>เพิ่ม</button></form>
-  {team.results.length?<ul className="me-list">{team.results.map(x=><li key={x.id} className="tm-row"><span>{x.date} · {[x.event,x.opponent?`พบ ${x.opponent}`:'',x.score].filter(Boolean).join(' · ')}</span><button type="button" className="me-del" aria-label="ลบผลนี้" disabled={busy} onClick={()=>remove(x.id)}><Trash2 size={16} aria-hidden/></button></li>)}</ul>:null}
+  {team.results.length?<ul className="me-list">{team.results.map(x=><li key={x.id} className="tm-row"><span>{dayTh(x.date)} · {[x.event,x.opponent?`พบ ${x.opponent}`:'',x.score].filter(Boolean).join(' · ')}</span><button type="button" className="me-del" aria-label="ลบผลนี้" disabled={busy} onClick={()=>remove(x.id)}><Trash2 size={16} aria-hidden/></button></li>)}</ul>:null}
  </div>;
 }
 
 function TickAsk({team,busy,ask}:{team:AdminTeam;busy:boolean;ask:(note:string)=>void}){
  const [n,setN]=useState('');
- if(team.verified)return <p className="tm-ok"><BadgeCheck size={16} aria-hidden/> ทีมนี้ยืนยันแล้ว ประกาศทุกแบบขึ้นในหน้าหางานได้ และนักเตะเห็นติ๊กฟ้า</p>;
+ if(team.verified)return <p className="tm-ok"><BadgeCheck size={16} aria-hidden/> ทีมนี้ยืนยันแล้ว ประกาศทุกแบบขึ้นในหน้าหาทีมได้ และนักเตะเห็นติ๊กฟ้า</p>;
  if(team.verifyAsk)return <p className="me-hint">ส่งคำขอแล้วเมื่อ {new Date(team.verifyAsk.at).toLocaleDateString('th-TH')} Project GM กำลังตรวจสอบ ถ้าต้องการหลักฐานเพิ่มจะติดต่อทางช่องทางติดต่อทีม</p>;
  return <form onSubmit={e=>{e.preventDefault();ask(n)}}><p className="me-muted">ติ๊กฟ้าบอกนักเตะและผู้ปกครองว่า Project GM ตรวจแล้วว่าทีมนี้มีอยู่จริงและคนที่ดูแลหน้าเป็นคนของทีม ทีมที่ยังไม่ยืนยันลงประกาศได้ แต่มีป้ายเตือนสีเหลือง
   {team.type==='thai-league'?' และสโมสรไทยลีกต้องยืนยันก่อนประกาศจะขึ้น':''}</p>
@@ -165,17 +167,18 @@ function TeamListings({team}:{team:AdminTeam}){
 
 function ListingForm({team,done}:{team:AdminTeam;done:()=>void}){
  const today=bkkToday();
- const [f,setF]=useState({kind:team.type==='street'?'guest':'trial',title:'',details:'',where:team.ground,date:today,dateEnd:'',time:'',positions:['ALL'] as string[],ageMin:'18',ageMax:'35',slots:'',fee:'0',pay:''});
+ const [f,setF]=useState({kind:team.type==='street'?'guest':'trial',title:'',details:'',where:team.ground,province:provinceIn(team.province),date:today,dateEnd:'',time:'',positions:['ALL'] as string[],ageMin:'18',ageMax:'35',slots:'',fee:'0',pay:''});
  const [e,setE]=useState<string|null>(null),[busy,setBusy]=useState(false);
  const ch=(k:keyof typeof f)=>(ev:React.ChangeEvent<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>)=>setF({...f,[k]:ev.target.value});
  const togglePos=(id:string)=>setF({...f,positions:id==='ALL'?['ALL']:f.positions.includes(id)?f.positions.filter(p=>p!==id):[...f.positions.filter(p=>p!=='ALL'),id]});
  const guest=f.kind==='guest';
  const save=async(ev:React.FormEvent)=>{ev.preventDefault();setE(null);setBusy(true);const j=await post('/api/network/listing',{action:'create',team:team.id,...f});setBusy(false);
-  if(j?.ok){if(j.held)alert('ลงประกาศแล้ว แต่จะขึ้นในหน้าหางานหลังจาก Project GM ยืนยันว่าเป็นสโมสรไทยลีกจริง');done()}else setE(err(j))};
+  if(j?.ok){if(j.held)alert('ลงประกาศแล้ว แต่จะขึ้นในหน้าหาทีมหลังจาก Project GM ยืนยันว่าเป็นสโมสรไทยลีกจริง');done()}else setE(err(j))};
  return <form className="tm-form tm-lform" onSubmit={save}>
   <fieldset className="me-field"><legend>ประเภทประกาศ</legend><div className="tm-types tm-kinds">{LISTING_KINDS.map(k=><label key={k.id} className={f.kind===k.id?'on':''}><input type="radio" name="tm-kind" checked={f.kind===k.id} onChange={()=>setF({...f,kind:k.id,ageMin:f.ageMin})}/><b>{k.th}</b><small>{k.hint}</small></label>)}</div></fieldset>
   <label className="me-field"><span>หัวข้อ *</span><input value={f.title} onChange={ch('title')} maxLength={80} placeholder={guest?'หาผู้รักษาประตู 1 คน ลงรายการ… วันเสาร์นี้':'เปิดคัดตัวนักเตะ U17'}/></label>
   <label className="me-field"><span>สนาม / สถานที่ *</span><input value={f.where} onChange={ch('where')} maxLength={80}/></label>
+  <label className="me-field"><span>จังหวัด</span><ProvinceSelect value={f.province} onChange={province=>setF({...f,province})}/></label>
   <div className="tm-two"><label className="me-field"><span>{guest?'วันแข่ง *':'วันที่ *'}</span><input type="date" min={today} value={f.date} onChange={ch('date')}/></label>
    <label className="me-field"><span>ถึงวันที่ (ถ้าหลายวัน)</span><input type="date" min={f.date} value={f.dateEnd} onChange={ch('dateEnd')}/></label></div>
   <label className="me-field"><span>เวลา</span><input value={f.time} onChange={ch('time')} maxLength={40} placeholder="16:00 น. / เตะนัดแรก 9 โมง"/></label>

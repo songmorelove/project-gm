@@ -9,7 +9,7 @@
 import {QUOTA_WARN,bangkokDay,describePage,quotaShare,type UsageEvent} from './usage';
 import {storePipeline} from './usage-store.server';
 
-const SECTION_TH:Record<string,string>={'Players feed':'ฟีดเว็บหาทีม','Find players':'หาคน','Player profile page':'โปรไฟล์นักเตะ','Trials and openings':'หางาน','Opening page':'ประกาศหานักเตะ','All team pages':'รวมหน้าทีม','Create a team page':'สร้างหน้าทีม',
+const SECTION_TH:Record<string,string>={'Players feed':'ฟีดเว็บหาทีม','Find players':'หานักเตะ','Player profile page':'โปรไฟล์นักเตะ','Trials and openings':'หาทีม','Opening page':'ประกาศหานักเตะ','All team pages':'รวมหน้าทีม','Create a team page':'สร้างหน้าทีม',
  'Team page (network)':'หน้าทีม (เว็บหาทีม)','Profile form':'ฟอร์มลงโปรไฟล์','My profile':'โปรไฟล์ฉัน','Notifications':'แจ้งเตือน','Thailand national team':'ทีมชาติไทย',
  'Home':'หน้าหลัก','Squad':'ทีม','Line Up':'จัดตัวผู้เล่น','Tactical Board':'กระดานแทคติก','Opposition Report':'รายงานคู่แข่ง',
  'Match calendar':'ตารางแข่ง','Match results':'ผลการแข่งขัน','League & Stats':'ลีก & สถิติ','Player search':'ค้นหานักเตะ','Coaches':'โค้ช','Transfers':'ตลาดซื้อขาย',
