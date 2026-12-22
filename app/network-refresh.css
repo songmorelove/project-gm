@@ -196,3 +196,7 @@
  .nv-join{border:0;border-radius:0}.nv-join ol{padding:6px 16px}.nv-join-act{padding:16px 16px 24px}
  :root:root .me-page:has(.nv-join),:root:root .nf-legacy .gm-content:has(.nv-join),:root:root .sk-page:has(.nv-join){padding:0}
 }
+
+/* The account button (membership.css) is drawn for the data pages' dark bar: on this white bar it needs dark text. */
+.nf-shell .nf-me a.mbr-chip{border-color:var(--line,#d9dee6);border-radius:99px;background:#fff;color:#10233f}
+.nf-shell .nf-me a.mbr-chip:is(:hover,:focus-visible){background:#f2f4f7}

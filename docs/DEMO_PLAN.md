@@ -61,7 +61,7 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
   automatic "เปิดหาทีม" posts can be deleted. Dev only: ?sample=1 fills the page with the made-up crowd, to look at only.
   Files: application/players-network-admin{,.server,-sample}.ts, app/admin-network.tsx, app/api/admin/network. Checks: tsc, next build, every button
   run as real test users on a local copy, 7 pages at 1366 and 390 px, full tests (the 3 new failures also fail on dev before this).
-- 22 Dec (owner: "ต่อไปคุณช่วยดูเรื่อง ux ui ทีครับ อยากอัพเกรด") — **Players network UX refresh, on dev** (he chose “ใช้แบบใหม่” after the old/new comparison); not on live.
+- 22 Dec (owner: "ต่อไปคุณช่วยดูเรื่อง ux ui ทีครับ อยากอัพเกรด") — **Players network UX refresh, LIVE 22 Dec** (he chose “ใช้แบบใหม่” after the old/new comparison, then “ขึ้นได้เลยครับ”). Before the release the whole signed-in flow (make a profile, edit it on /me, post, like, comment, delete) was run on a local copy with a made-up member; the top bar's account button was white on white and is fixed.
   One action colour (red), green only for กำลังหาทีม; phone bar = หน้าแรก, หาคน, ลงฟรี (+), หางาน, ฉัน, with bell and Thai league at the top; feed opens
   with one welcome block and a row of players looking for a team, 15 posts a page; หาคน rows with a small pitch showing the position; หางาน cards
   start with the date; new profile header, team shields (made-up colours, never a crest), sign-in page with three steps, empty pages with one next step.
