@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     if (!isAdmin(t, member.id)) return seekJson({ ok: true, admin: false, mine: list.some(i => i.member === member.id), count: list.length });
     // The team sees each player's public name and profile link. A child shows as the short name, and the team
     // reaches the parent only through the parent's approval (/api/network/ask).
-    return seekJson({ ok: true, admin: true, count: list.length, people: list.map(({ member: _m, ...rest }) => rest) });
+    return seekJson({ ok: true, admin: true, status: l.status, past: l.dateEnd < bangkokDay(), count: list.length, people: list.map(({ member: _m, ...rest }) => rest) });
   } catch { return seekJson({ ok: false, error: "store" }, 503); }
 }
 
@@ -85,6 +85,7 @@ export async function POST(request: Request) {
     if (!admin) return seekJson({ ok: false, error: "admin" }, 403);
     if (b.action === "close" || b.action === "reopen") {
       if (b.action === "reopen" && l.dateEnd < today) return seekJson({ ok: false, error: "date" }, 409);
+      if (b.action === "reopen" && l.status !== "open" && (await listingsOfTeam(t.id)).filter(x => listingOpen(x, today)).length >= TEAM_LIMITS.listingsOpen) return seekJson({ ok: false, error: "limit" }, 409);
       const next = { ...l, status: b.action === "close" ? "closed" as const : "open" as const, updatedAt: now };
       await saveListing(next, false);
       return seekJson({ ok: true, status: next.status });

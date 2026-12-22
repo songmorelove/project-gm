@@ -28,8 +28,8 @@ export type StoredPost = { id: string; at: number; owner: string; author: Author
 export type Comment = { id: string; at: number; owner: string; name: string; handle: string | null; body: string };
 /** Sprint 5 adds team kinds: interest (a player pressed สนใจ on my listing), ask / ask-ok / ask-no (a parent's approval
  *  of a contact request), roster / roster-ok (a player asks to be listed on my team; approved), admin (someone joined
- *  my team as admin), verified (my team got the blue tick). `link` is where the notification leads, `detail` a line. */
-export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "verified";
+ *  my team as admin), verified / verify-no (my team got the blue tick, or not this time). `link` is where the notification leads, `detail` a line. */
+export type NoteKind = "follow" | "like" | "comment" | "view" | "interest" | "ask" | "ask-ok" | "ask-no" | "roster" | "roster-ok" | "admin" | "verified" | "verify-no";
 export type Note = { id: string; at: number; kind: NoteKind; from: string; fromHandle: string | null; post?: string; link?: string; detail?: string; read?: boolean };
 export type View = { at: number; by: string; name: string; handle: string | null };
 
@@ -125,6 +125,34 @@ export async function recordView(handle: string, v: View, env: Env = process.env
 export async function viewsOf(handle: string, now = Date.now(), env: Env = process.env): Promise<View[]> {
   const [json] = await storePipeline([["HGET", key("views", env), handle]], env);
   return (parse<View[]>(json) ?? []).filter(x => now - x.at < 30 * DAY);
+}
+
+/**
+ * A deleted profile or account leaves nothing behind on other people's pages (QC 22 Dec 2026): the comments and likes it
+ * wrote, its name in "who viewed" lists and notifications, and what others left under its "เปิดหาทีม" post. Deleting is
+ * rare, so each hash is read once and only the lists that change are written back.
+ */
+export async function forgetPerson(member: string, handle: string | null, env: Env = process.env) {
+  const names = ["comments", "likes", "views", "notes"] as const;
+  const rows = await storePipeline(names.map(n => ["HGETALL", key(n, env)]), env);
+  const cmds: (string | number)[][] = [];
+  const keep: Record<typeof names[number], (x: unknown) => boolean> = {
+    comments: x => (x as Comment).owner !== member,
+    likes: x => x !== member,
+    views: x => (x as View).by !== member,
+    notes: x => !handle || (x as Note).fromHandle !== handle,
+  };
+  names.forEach((name, i) => {
+    const flat = Array.isArray(rows[i]) ? rows[i] as string[] : [];
+    for (let j = 0; j + 1 < flat.length; j += 2) {
+      const list = parse<unknown[]>(flat[j + 1]);
+      if (!Array.isArray(list)) continue;
+      const next = list.filter(keep[name]);
+      if (next.length !== list.length) cmds.push(["HSET", key(name, env), flat[j], JSON.stringify(next)]);
+    }
+  });
+  if (handle) cmds.push(["HDEL", key("likes", env), `seek-${handle}`], ["HDEL", key("comments", env), `seek-${handle}`], ["HDEL", key("views", env), handle], ["HDEL", key("followers", env), handle]);
+  if (cmds.length) await storePipeline(cmds, env);
 }
 
 // ---- Reports ----

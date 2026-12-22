@@ -53,6 +53,18 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 22 Dec (owner: "อะเคครับผม QC ครั้งใหญ่ทีครับ") — **Full QC of the players network before promotion; 13 bugs fixed, on dev, not on live.**
+  Fixed: a level a player only *wants* was shown as the level they play at (a 12-year-old read "ไทยลีก 3"; now "อยากเล่น ไทยลีก 3");
+  /find-team had a React hydration error for everyone; posts, comments and team player lists kept hidden or banned players (links to a 404);
+  deleting a profile or account left comments, likes, "สนใจ" entries, player-list rows, views and notifications behind; "ปิดหาทีม" on /me took the
+  whole profile off the site (new `stop` action keeps it up); the photo button vanished on /me after saving another card; a team was never told its
+  blue tick was refused (new note `verify-no`); a listing showed both ปิดรับ and เปิดรับอีกครั้ง, and reopening passed the limit of 5; impossible dates such
+  as 31 Feb were accepted; the contact error on an ended profile; long names ran under the pitch on a computer; the button touching the team's manage box; the privacy
+  policy now names the profile photo and says what deleting an account removes.
+  Files: application/seeking{,-store.server}.ts, application/players-network*.ts, app/{me-editor,network-notes,network-teams,seeking-page,legal-page}.tsx, the
+  network API routes. Checks: tsc, next and vinext builds, full tests (2,046; only the 20 known failures, plus one stale check corrected and 3 new
+  tests), 123 end-to-end API checks and the main buttons pressed in a browser on a local copy with made-up users, 34 addresses × guest/player/coach × phone and
+  computer. Not testable here: sign-in inside the real Facebook/LINE apps, real Google sign-in, photo upload on live.
 - 22 Dec (owner: "ระหว่างนี้ดูหน้า admin ทีครับ dev เพิ่มส่วนนี้ที") — **Back office for the players network, on dev**; not on live.
   /admin/network is now one page with six tabs: รอจัดการ (reports, blue tick requests, Thai League teams whose listings wait; each button finishes
   the item), การเติบโต (today / 7 days / all), นักเตะ (photo, contact, search, filters, remove photo, ban), ทีม, ประกาศ (take off the site, put back,

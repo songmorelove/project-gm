@@ -67,13 +67,13 @@ export function MeEditor(){
  const edit=(k:Section)=>{setDraft(structuredClone(extras));setOpen(k);setNote(null)};
  const save=async()=>{if(saving)return;setSaving(true);setNote(null);
   try{const r=await fetch('/api/network/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({extras:draft})});const j=await r.json().catch(()=>({}));
-   if(j.ok){setLoad({state:'ready',views,core,extras:{...emptyExtras(),...j.extras}});setOpen(null);setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
+   if(j.ok){setLoad({...load,extras:{...emptyExtras(),...j.extras}});setOpen(null);setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
   catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}};
- const seekAction=async(action:'show'|'hide'|'found'|'renew')=>{if(saving)return;setSaving(true);setNote(null);
+ const seekAction=async(action:'show'|'stop'|'found')=>{if(saving)return;setSaving(true);setNote(null);
   try{const r=await fetch('/api/seeking/mine',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({action})});const j=await r.json().catch(()=>({}));
-   if(j.ok&&j.profile){setLoad({state:'ready',views,core:{...core,status:j.profile.status,expiresAt:j.profile.expiresAt},extras});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
+   if(j.ok&&j.profile){setLoad({...load,core:{...core,status:j.profile.status,expiresAt:j.profile.expiresAt}});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}
   catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}};
- const seeking=core.status==='active'&&core.expiresAt>Date.now();
+ const hidden=core.status==='hidden',seeking=core.status==='active'&&core.expiresAt>Date.now();
  const card=(k:Section,title:string,view:ReactNode,form:ReactNode,hint?:string)=><section className="me-card" aria-labelledby={`me-${k}`}>
   <header><h2 id={`me-${k}`}>{title}</h2>{open===k?null:<button type="button" className="me-pencil" onClick={()=>edit(k)} aria-label={`แก้ ${title}`}><Pencil size={16} aria-hidden/></button>}</header>
   {open===k?<div className="me-form">{hint?<p className="me-hint">{hint}</p>:null}{form}<div className="me-actions"><button type="button" className="me-btn" disabled={saving} onClick={()=>void save()}>{saving?'กำลังบันทึก…':'บันทึก'}</button><button type="button" className="me-btn ghost" disabled={saving} onClick={()=>setOpen(null)}>ยกเลิก</button></div></div>:view}
@@ -138,13 +138,13 @@ export function MeEditor(){
    'ทุกคนที่เปิดโปรไฟล์จะเห็นลิงก์เหล่านี้ ส่วนเบอร์โทรและ LINE ยังเห็นเฉพาะคนที่เข้าสู่ระบบเหมือนเดิม')}
 
   <section className="me-card" aria-labelledby="me-privacy"><header><h2 id="me-privacy">การมองเห็นและสถานะหาทีม</h2></header>
-   <div className="me-row"><div><b>{seeking?'● กำลังเปิดหาทีม':'ไม่ได้เปิดหาทีม'}</b><p className="me-muted">{seeking?`ทีมเห็นปุ่มติดต่อ ถึง ${new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'numeric'}).format(core.expiresAt)}`:'โปรไฟล์ยังเปิดดูได้ แต่ไม่มีปุ่มติดต่อและไม่ขึ้นในรายชื่อนักเตะหาทีม'}</p></div>
-    {seeking?<div className="me-two"><button type="button" className="me-btn ghost" disabled={saving} onClick={()=>void seekAction('found')}>ได้ทีมแล้ว</button><button type="button" className="me-btn ghost" disabled={saving} onClick={()=>void seekAction('hide')}>ปิดหาทีม</button></div>
-     :<button type="button" className="me-btn" disabled={saving} onClick={()=>void seekAction('show')}>เปิดหาทีม 60 วัน</button>}</div>
+   <div className="me-row"><div><b>{seeking?'● กำลังเปิดหาทีม':hidden?'โปรไฟล์ถูกซ่อนอยู่':'ไม่ได้เปิดหาทีม'}</b><p className="me-muted">{seeking?`ทีมเห็นปุ่มติดต่อ ถึง ${new Intl.DateTimeFormat('th-TH',{day:'numeric',month:'short',year:'numeric'}).format(core.expiresAt)}`:hidden?'คนอื่นเปิดดูโปรไฟล์ไม่ได้ และคุณโพสต์ไม่ได้จนกว่าจะแสดงอีกครั้ง':'โปรไฟล์ยังเปิดดูได้ แต่ไม่มีปุ่มติดต่อและไม่ขึ้นในรายชื่อนักเตะหาทีม'}</p></div>
+    {seeking?<div className="me-two"><button type="button" className="me-btn ghost" disabled={saving} onClick={()=>void seekAction('found')}>ได้ทีมแล้ว</button><button type="button" className="me-btn ghost" disabled={saving} onClick={()=>void seekAction('stop')}>ปิดหาทีม</button></div>
+     :<button type="button" className="me-btn" disabled={saving} onClick={()=>void seekAction('show')}>{hidden?'แสดงโปรไฟล์และเปิดหาทีม 60 วัน':'เปิดหาทีม 60 วัน'}</button>}</div>
    <div className="me-row"><div><b>แสดงในฟีด</b><p className="me-muted">{extras.inFeed?'การเปิดหาทีมของคุณขึ้นในฟีดนักเตะ':'ไม่ขึ้นในฟีด (คนยังเปิดโปรไฟล์จากลิงก์ได้)'}</p></div>
     <button type="button" className="me-switch" role="switch" aria-checked={extras.inFeed} disabled={saving} onClick={async()=>{if(saving)return;setSaving(true);setNote(null);
      try{const r=await fetch('/api/network/profile',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({extras:{...extras,inFeed:!extras.inFeed}})});const j=await r.json().catch(()=>({}));
-      if(j.ok){setLoad({state:'ready',views,core,extras:{...emptyExtras(),...j.extras}});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}}}><span/></button></div>
+      if(j.ok){setLoad({...load,extras:{...emptyExtras(),...j.extras}});setNote({ok:true,text:'บันทึกแล้ว'})}else setNote({ok:false,text:ERR[j.error]??ERR.store})}catch{setNote({ok:false,text:ERR.store})}finally{setSaving(false)}}}><span/></button></div>
    {minor?<p className="me-hint">โปรไฟล์ของน้อง: ไม่แสดงนามสกุลเต็ม ไม่มีรูปหน้า ไม่มีชื่อโรงเรียน และทีมต้องขอผ่านผู้ปกครองทุกครั้ง</p>:null}
   </section>
   {minor?<ParentAsks handle={core.id}/>:null}

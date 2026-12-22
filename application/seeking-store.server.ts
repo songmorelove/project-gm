@@ -14,8 +14,8 @@
 import { memberSpace } from "./membership";
 import { parseProfile, type SeekProfile, type SeekReport } from "./seeking";
 import { storePipeline, usageReady, usageStore } from "./usage-store.server";
-import { FEED_MAX, deletePost, recentPosts } from "./players-network-social.server";
-import { leaveAllTeams } from "./players-network-teams.server";
+import { FEED_MAX, deletePost, forgetPerson, recentPosts } from "./players-network-social.server";
+import { forgetPlayer, leaveAllTeams } from "./players-network-teams.server";
 import { removePhoto } from "./players-network-photo.server";
 
 type Env = Record<string, string | undefined>;
@@ -34,6 +34,14 @@ export async function getProfile(id: string): Promise<SeekProfile | null> {
   const [json] = await storePipeline([["HGET", key("profiles"), id]]);
   return json ? parseProfile(json) : null;
 }
+/** The status of several profiles at once (one HMGET); a missing one is not in the answer. */
+export async function profileStatuses(ids: string[]): Promise<Map<string, SeekProfile["status"]>> {
+  const out = new Map<string, SeekProfile["status"]>();
+  if (!ids.length) return out;
+  const [rows] = await storePipeline([["HMGET", key("profiles"), ...ids]]);
+  (Array.isArray(rows) ? rows : []).forEach((r, i) => { const p = r ? parseProfile(r) : null; if (p) out.set(ids[i], p.status); });
+  return out;
+}
 export async function profileOf(member: string): Promise<SeekProfile | null> {
   const [id] = await storePipeline([["HGET", key("owners"), member]]);
   return typeof id === "string" ? getProfile(id) : null;
@@ -48,11 +56,17 @@ export async function deleteProfile(p: Pick<SeekProfile, "id" | "owner">) {
   await storePipeline([["HDEL", key("profiles"), p.id], ["HDEL", key("owners"), p.owner], ["HDEL", `gm:net:${memberSpace()}:extras`, p.id], ["HDEL", `gm:net:${memberSpace()}:asks`, p.id]]);
   // Posts written as this profile go too, or the feed keeps a name that links to a missing page (found 21 Dec 2026).
   for (const post of (await recentPosts(FEED_MAX).catch(() => [])).filter(x => x.author.handle === p.id)) await deletePost(post.id);
+  // …and so does what it left on other people's pages: comments, likes, views, team player lists, "สนใจ".
+  await forgetPerson(p.owner, p.id);
+  await forgetPlayer(p.owner, p.id);
 }
 export async function deleteProfileOf(member: string) {
   const p = await profileOf(member);
-  if (p) await deleteProfile(p);
-  // Whom the person followed in the players network goes with the account (players-network-store.server.ts).
+  if (p) await deleteProfile(p); else await forgetPerson(member, null); // someone with no profile still comments and likes
+  // Whom the person followed in the players network goes with the account, and those profiles lose a follower.
+  const [followed] = await storePipeline([["HGET", `gm:net:${memberSpace()}:following`, member]]);
+  let handles: unknown = null; try { handles = typeof followed === "string" ? JSON.parse(followed) : null; } catch { /* unreadable: nothing to count */ }
+  if (Array.isArray(handles) && handles.length) await storePipeline(handles.map(h => ["HINCRBY", `gm:net:${memberSpace()}:followers`, String(h), -1]));
   await storePipeline([["HDEL", `gm:net:${memberSpace()}:following`, member], ["HDEL", `gm:net:${memberSpace()}:notes`, member]]);
   // …and the posts they wrote (likes and comments on them go with each post).
   for (const post of (await recentPosts(FEED_MAX)).filter(x => x.owner === member)) await deletePost(post.id);

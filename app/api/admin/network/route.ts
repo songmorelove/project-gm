@@ -67,7 +67,10 @@ async function onTeam(id: string, action: string): Promise<number> {
     await saveTeam({ ...t, verified: true, verifyAsk: null, updatedAt });
     for (const a of t.admins) await notify(a.member, { id: randomToken(6), at: updatedAt, kind: "verified", from: t.name, fromHandle: null, link: `/o/${t.id}`, detail: "ประกาศทุกแบบของทีมขึ้นในหน้าหางานได้แล้ว" });
   } else if (action === "unverify") await saveTeam({ ...t, verified: false, updatedAt });
-  else if (action === "noask") await saveTeam({ ...t, verifyAsk: null, updatedAt });
+  else if (action === "noask") {
+    await saveTeam({ ...t, verifyAsk: null, updatedAt });
+    if (t.verifyAsk) for (const a of t.admins) await notify(a.member, { id: randomToken(6), at: updatedAt, kind: "verify-no", from: t.name, fromHandle: null, link: `/o/${t.id}#manage`, detail: "หลักฐานยังไม่พอ ส่งคำขอใหม่พร้อมหลักฐานเพิ่มได้ที่หน้าทีม" });
+  }
   else if (action === "hide") { await saveTeam({ ...t, status: "hidden", updatedAt }); await clearReportsOf(id); }
   else if (action === "show") await saveTeam({ ...t, status: "active", updatedAt });
   else if (action === "delete") { await deleteTeam(t); await clearReportsOf(id); }

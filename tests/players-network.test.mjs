@@ -9,6 +9,7 @@ async function load(rel) {
   const url = new URL(rel, import.meta.url).href;
   if (cache.has(url)) return cache.get(url);
   let code = ts.transpileModule(readFileSync(new URL(url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
+  code = code.replace(/from '(\.\/[^']+)'/g, 'from "$1"');
   const deps = [...code.matchAll(/from "(\.\/[^"]+)"/g)].map(m => m[1]);
   for (const d of deps) {
     const dep = await load(new URL(d + ".ts", url).href);
@@ -173,4 +174,46 @@ test("teams: the public view has no admin ids, invite code or contact", async ()
     verified: false, verifyAsk: { at: 1, note: "n" }, status: "active", createdAt: 1, updatedAt: 1, createdBy: "m1" };
   const s = JSON.stringify(publicTeam(t));
   for (const secret of ["SECRET", "0800000000", "\"m1\"", "pending"]) assert.ok(!s.includes(secret), secret);
+});
+
+// QC 22 Dec 2026.
+test("a level the player only wants is never shown as the level they play at", async () => {
+  const { seekToNetwork } = (await load("../application/players-network-seek.ts")).m;
+  const { levelLine } = (await load("../application/players-network.ts")).m;
+  const S = (await load("../application/players-network-search.ts")).m;
+  const kid = seekToNetwork({ id: "abc123", name: "ก", age: 12, minor: true, position: "MF", positionDetail: "", secondPosition: "", videos: [], leagues: ["T3"], regions: [], contract: "free", contractUntil: null, official: null, bio: "", history: "", fee: "", status: "active" }, "2026-12-22");
+  assert.equal(kid.level, undefined);
+  assert.equal(levelLine(kid), "อยากเล่น ไทยลีก 3");
+  assert.ok(S.matchesPeople(kid, { q: "", pos: "", age: "", level: "T3", reg: "", open: false }));
+  assert.equal(levelLine({ ...kid, level: "T2" }), "ไทยลีก 2");
+});
+test("a deleted profile leaves nothing on other people's pages", async () => {
+  const So = (await load("../application/players-network-social.server.ts")).m, Te = (await load("../application/players-network-teams.server.ts")).m;
+  delete globalThis.__gmMemoryStore;
+  try {
+    const c = (id, owner, handle) => ({ id, at: 1, owner, name: handle, handle, body: "x" });
+    await So.addComment("npost01", c("c1", "g_gone", "gone01")); await So.addComment("npost01", c("c2", "g_stay", "stay01"));
+    await So.addComment("seek-gone01", c("c3", "g_stay", "stay01"));
+    await So.setLike("npost01", "g_gone", true); await So.setLike("npost01", "g_stay", true);
+    await So.recordView("stay01", { at: Date.now(), by: "g_gone", name: "gone", handle: "gone01" });
+    await So.notify("g_stay", { id: "n1", at: 1, kind: "follow", from: "gone", fromHandle: "gone01" });
+    await So.notify("g_stay", { id: "n2", at: 1, kind: "follow", from: "other", fromHandle: "other1" });
+    const entry = h => ({ handle: h, name: h, role: "GK", at: 1 });
+    await Te.saveTeam({ id: "t-aaaaaaaa", name: "ก", admins: [{ member: "g_stay" }], roster: [entry("gone01"), entry("stay01")], pending: [entry("gone01")], updatedAt: 1 });
+    await Te.setInterest("j-aaaaaaaa", { member: "g_gone", handle: "gone01", name: "gone" }, true);
+    await Te.setInterest("j-aaaaaaaa", { member: "g_stay", handle: "stay01", name: "stay" }, true);
+    await So.forgetPerson("g_gone", "gone01"); await Te.forgetPlayer("g_gone", "gone01");
+    assert.deepEqual((await So.commentsOf("npost01")).map(x => x.id), ["c2"]);
+    assert.equal((await So.commentsOf("seek-gone01")).length, 0);
+    assert.deepEqual((await So.socialOf(["npost01"])).likes.get("npost01"), ["g_stay"]);
+    assert.equal((await So.viewsOf("stay01")).length, 0);
+    assert.deepEqual((await So.notesOf("g_stay")).map(n => n.id), ["n2"]);
+    const t = await Te.getTeam("t-aaaaaaaa");
+    assert.deepEqual([t.roster.map(r => r.handle), t.pending.length], [["stay01"], 0]);
+    assert.deepEqual((await Te.interestOf("j-aaaaaaaa")).map(i => i.member), ["g_stay"]);
+  } finally { delete globalThis.__gmMemoryStore; }
+});
+test("a birth date must be a real day", async () => {
+  const { isDay } = (await load("../application/seeking.ts")).m;
+  assert.equal(isDay("2000-02-29"), true); assert.equal(isDay("2000-02-31"), false); assert.equal(isDay("2001-02-29"), false);
 });

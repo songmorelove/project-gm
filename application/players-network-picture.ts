@@ -4,7 +4,7 @@
  * already says. Pure functions; the PNG is made in players-network-picture.server.ts.
  */
 import { drawable, fitText, svgText, textWidth } from "./dream-team-picture";
-import { initials, isMinor, levelLabel, positionLabel, publicName, type NetworkProfile } from "./players-network";
+import { initials, isMinor, levelLine, positionLabel, publicName, type NetworkProfile } from "./players-network";
 import { MINOR_PRIVACY } from "./seeking";
 import { teamTypeTh, REGION_TH, type PublicTeam } from "./players-network-teams";
 import type { TeamListing } from "./players-network-search";
@@ -23,7 +23,7 @@ export function playerPicture(p: NetworkProfile): NetworkPicture {
   const hide = isMinor(p) && MINOR_PRIVACY, name = publicName(p.name, isMinor(p));
   return {
     kicker: p.demo ? "โปรไฟล์ตัวอย่าง" : "โปรไฟล์นักเตะ", title: name,
-    lines: [line(p.positions[0] && positionLabel(p.sport, p.positions[0]), p.age !== null && `${p.age} ปี`), line(levelLabel(p.sport, p.level), p.province || p.region)].filter(Boolean),
+    lines: [line(p.positions[0] && positionLabel(p.sport, p.positions[0]), p.age !== null && `${p.age} ปี`), line(levelLine(p), p.province || p.region)].filter(Boolean),
     tags: tags(p.seeking ? { text: "กำลังหาทีม", tone: "green" } : null, p.official ? { text: "นักเตะทางการ ไทยลีก", tone: "gold" } : null,
       p.clips.length ? { text: `คลิป ${p.clips.length}`, tone: "plain" } : null),
     mark: { text: initials(name), round: true, photo: hide ? null : p.photo ?? null },

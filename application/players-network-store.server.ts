@@ -68,8 +68,12 @@ export async function feedPosts(env: Env = process.env, viewer: string | null = 
   if (!usageReady(env)) return simEnabled(env) ? DEMO_FEED : [];
   const now = Date.now(), today = bangkokDay(now);
   // Posts people wrote (sprint 4) and everyone who opened "หาทีม", newest first; samples fill in while the feed is young.
-  const written = (await recentPosts(FEED_PAGE, env).catch(() => [])).map(p => ({ at: p.at, post: writtenPost(p, now), owner: p.owner }));
-  const listed = (await listProfiles().catch(() => [])).filter(p => isListed(p, now)).slice(0, FEED_PAGE);
+  const profiles = await listProfiles().catch(() => null);
+  const status = profiles && new Map(profiles.map(p => [p.id, p.status]));
+  // A hidden, banned or deleted player's posts leave the feed with the profile (their name would link to a missing page).
+  const up = (handle: string) => { const s = status?.get(handle); return !status || s === "active" || s === "found"; };
+  const written = (await recentPosts(FEED_PAGE * 3, env).catch(() => [])).filter(p => up(p.author.handle)).map(p => ({ at: p.at, post: writtenPost(p, now), owner: p.owner }));
+  const listed = (profiles ?? []).filter(p => isListed(p, now)).slice(0, FEED_PAGE);
   // A person who turned "show in the feed" off is left out (one HMGET for the page).
   const extras = await extrasOf(listed.map(p => p.id), env).catch(() => new Map<string, ProfileExtras>());
   const seeking = listed.filter(p => extras.get(p.id)?.inFeed !== false)
@@ -78,7 +82,9 @@ export async function feedPosts(env: Env = process.env, viewer: string | null = 
   const [social, photos] = await Promise.all([socialOf(real.map(r => r.post.id), env).catch(() => null),
     photosOf(real.map(r => r.post.author.handle).filter((h): h is string => !!h), env).catch(() => new Map<string, string>())]);
   const posts = real.map(({ post, owner }) => {
-    const likes = social?.likes.get(post.id) ?? [], comments = social?.comments.get(post.id) ?? [];
+    const likes = social?.likes.get(post.id) ?? [], comments = (social?.comments.get(post.id) ?? [])
+      // A banned player's comments go too; a hidden one's stay, without the link.
+      .filter(c => !c.handle || status?.get(c.handle) !== "removed").map(c => c.handle && !up(c.handle) ? { ...c, handle: null } : c);
     const minor = !!post.minorAuthor && MINOR_PRIVACY;
     return { ...post, author: { ...post.author, photo: post.author.handle ? photos.get(post.author.handle) ?? null : null }, likes: likes.length, comments: comments.length, social: { liked: !!viewer && likes.includes(viewer), mine: !!viewer && owner === viewer, commentsOff: minor,
       comments: comments.map(c => ({ id: c.id, at: c.at, name: c.name, handle: c.handle, body: c.body, mine: !!viewer && c.owner === viewer })) } };

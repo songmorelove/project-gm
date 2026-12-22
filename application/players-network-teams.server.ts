@@ -134,6 +134,16 @@ export async function deleteAsks(handle: string, env: Env = process.env) {
   await storePipeline([["HDEL", key("asks", env), handle]], env);
 }
 
+/** A deleted profile leaves every team's player list and every listing's "สนใจ" list (QC 22 Dec 2026). */
+export async function forgetPlayer(member: string, handle: string, env: Env = process.env) {
+  for (const t of await allTeams(env)) {
+    const roster = t.roster.filter(r => r.handle !== handle), pending = t.pending.filter(r => r.handle !== handle);
+    if (roster.length !== t.roster.length || pending.length !== t.pending.length) await saveTeam({ ...t, roster, pending }, env);
+  }
+  for (const id of await myInterest(member, env)) await setInterest(id, { member } as Interest, false, env);
+  await storePipeline([["HDEL", key("myinterest", env), member]], env);
+}
+
 /** A member's account is deleted: off every team they admin; a team left with no admin is hidden for the back office. */
 export async function leaveAllTeams(member: string, env: Env = process.env) {
   const ids = await teamsOf(member, env);

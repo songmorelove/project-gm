@@ -5,6 +5,7 @@
 import { usageReady } from "./usage-store.server";
 import { LISTING_KINDS, REGION_TH, listingHeld, listingOpen, moneyLine, posTh, publicTeam, teamTypeTh, whenTh, type Listing, type PublicTeam, type Team } from "./players-network-teams";
 import { allTeams, getListing, getTeam, getTeams, interestCounts, recentListings } from "./players-network-teams.server";
+import { profileStatuses } from "./seeking-store.server";
 import type { TeamListing } from "./players-network-search";
 import { isSimListing, isSimTeam, simEnabled, simWorld } from "./players-network-sim";
 
@@ -64,7 +65,10 @@ export async function teamPage(id: string): Promise<TeamPage | null> {
   const today = bangkokDay();
   const ls = (await recentListings(300)).filter(l => l.team === t.id && listingOpen(l, today) && !listingHeld(l, t));
   const counts = await interestCounts(ls.map(l => l.id));
-  return { team: publicTeam(t), listings: ls.map(l => listingCard(l, t, counts.get(l.id) ?? 0)), hidden: t.status !== "active" };
+  // Only players whose profile is up: a hidden or banned one would link to a missing page.
+  const status = await profileStatuses(t.roster.map(r => r.handle)).catch(() => null);
+  const roster = status ? t.roster.filter(r => ["active", "found"].includes(status.get(r.handle) ?? "")) : t.roster;
+  return { team: publicTeam({ ...t, roster }), listings: ls.map(l => listingCard(l, t, counts.get(l.id) ?? 0)), hidden: t.status !== "active" };
 }
 
 /** The team directory: active teams, verified first, then by kind and name. */

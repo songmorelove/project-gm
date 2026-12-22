@@ -152,18 +152,19 @@ function TickAsk({team,busy,ask}:{team:AdminTeam;busy:boolean;ask:(note:string)=
 }
 
 // ---- Listings, the team's side ----
+const bkkToday=()=>new Date(Date.now()+7*3600_000).toISOString().slice(0,10);
 function TeamListings({team}:{team:AdminTeam}){
  const [list,setList]=useState<Listing[]|null>(null),[open,setOpen]=useState(false);
  const load=useCallback(()=>post('/api/network/team',{action:'listings',id:team.id}).then(j=>setList(j?.ok?j.listings as Listing[]:[])),[team.id]);
  useEffect(()=>{void load()},[load]);
  return <div>
   {open?<ListingForm team={team} done={()=>{setOpen(false);void load()}}/>:<button type="button" className="me-btn" onClick={()=>setOpen(true)}><Plus size={15} aria-hidden/>ลงประกาศใหม่</button>}
-  {list===null?<p className="me-muted">กำลังโหลด…</p>:!list.length?<p className="me-muted">ยังไม่มีประกาศ</p>:<ul className="me-list tm-mylist">{list.map(l=><li key={l.id} className="tm-row"><span><a href={`/jobs/${l.id}`}><b>{l.title}</b></a><br/><small>{LISTING_KINDS.find(k=>k.id===l.kind)?.th} · {whenTh(l)} · {l.status==='open'?'เปิดรับ':'ปิดรับแล้ว'}</small></span><a className="ls-btn" href={`/jobs/${l.id}`}>คนสนใจ</a></li>)}</ul>}
+  {list===null?<p className="me-muted">กำลังโหลด…</p>:!list.length?<p className="me-muted">ยังไม่มีประกาศ</p>:<ul className="me-list tm-mylist">{list.map(l=><li key={l.id} className="tm-row"><span><a href={`/jobs/${l.id}`}><b>{l.title}</b></a><br/><small>{LISTING_KINDS.find(k=>k.id===l.kind)?.th} · {whenTh(l)} · {l.status==='removed'?'ถูกถอดโดยผู้ดูแล':l.status!=='open'?'ปิดรับแล้ว':l.dateEnd<bkkToday()?'เลยวันแล้ว':'เปิดรับ'}</small></span><a className="ls-btn" href={`/jobs/${l.id}`}>คนสนใจ</a></li>)}</ul>}
  </div>;
 }
 
 function ListingForm({team,done}:{team:AdminTeam;done:()=>void}){
- const today=new Date(Date.now()+7*3600_000).toISOString().slice(0,10);
+ const today=bkkToday();
  const [f,setF]=useState({kind:team.type==='street'?'guest':'trial',title:'',details:'',where:team.ground,date:today,dateEnd:'',time:'',positions:['ALL'] as string[],ageMin:'18',ageMax:'35',slots:'',fee:'0',pay:''});
  const [e,setE]=useState<string|null>(null),[busy,setBusy]=useState(false);
  const ch=(k:keyof typeof f)=>(ev:React.ChangeEvent<HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement>)=>setF({...f,[k]:ev.target.value});
@@ -209,15 +210,15 @@ export function InterestButton({id,initial,block,closed}:{id:string;initial:numb
 type Person={handle:string|null;name:string;minor:boolean;age:number|null;note:string;at:number};
 export function Applicants({id}:{id:string}){
  const st=useMemberStatus();
- const [people,setPeople]=useState<Person[]|null>(null),[admin,setAdmin]=useState(false),[status,setStatus]=useState<string|null>(null);
- useEffect(()=>{if(!st?.email)return;fetch(`/api/network/listing?id=${id}`,{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.ok&&j.admin){setAdmin(true);setPeople(j.people)}}).catch(()=>{})},[st?.email,id]);
+ const [people,setPeople]=useState<Person[]|null>(null),[admin,setAdmin]=useState(false),[status,setStatus]=useState<string|null>(null),[past,setPast]=useState(false);
+ useEffect(()=>{if(!st?.email)return;fetch(`/api/network/listing?id=${id}`,{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.ok&&j.admin){setAdmin(true);setPeople(j.people);setStatus(j.status);setPast(!!j.past)}}).catch(()=>{})},[st?.email,id]);
  if(!admin)return null;
  const act=async(action:string)=>{if(action==='delete'&&!confirm('ลบประกาศนี้?'))return;const j=await post('/api/network/listing',{action,id});if(j?.ok){if(j.deleted)location.href='/jobs';else{setStatus(String(j.status));location.reload()}}else alert(err(j))};
  return <section className="ls-card tm-apps" aria-labelledby="tm-apps-h"><h2 id="tm-apps-h">คนที่กดสนใจ <small>{people?.length??0} คน · เห็นเฉพาะแอดมินทีม</small></h2>
   {people&&people.length?<ul className="ls-people">{people.map((p,i)=><li key={i}><span className="ls-av" aria-hidden>{initials(p.name)}</span>
    <div className="ls-who">{p.handle?<a className="ls-name" href={`/p/${p.handle}`}>{p.name}</a>:<b className="ls-name">{p.name}</b>}<span className="ls-sub">{[p.age!==null?`${p.age} ปี`:'',p.minor?'อายุต่ำกว่า 18 ปี: ติดต่อผ่านผู้ปกครอง':''].filter(Boolean).join(' · ')}</span>{p.note?<span className="ls-skills">“{p.note}”</span>:null}</div>
    {p.handle?<a className="ls-btn" href={`/p/${p.handle}`}>ดูโปรไฟล์</a>:null}</li>)}</ul>:<p className="ls-empty">ยังไม่มีคนกดสนใจ แชร์ลิงก์ประกาศนี้ในกลุ่มไลน์หรือเพจของทีมได้</p>}
-  <div className="me-two">{status!=='closed'?<button type="button" className="me-btn ghost" onClick={()=>act('close')}>ปิดรับ</button>:null}<button type="button" className="me-btn ghost" onClick={()=>act('reopen')}>เปิดรับอีกครั้ง</button><button type="button" className="tm-danger" onClick={()=>act('delete')}>ลบประกาศ</button></div>
+  <div className="me-two">{past?<p className="me-muted">เลยวันของประกาศแล้ว ลงประกาศใหม่ได้ที่หน้าทีม</p>:status==='open'?<button type="button" className="me-btn ghost" onClick={()=>act('close')}>ปิดรับ</button>:status==='closed'?<button type="button" className="me-btn ghost" onClick={()=>act('reopen')}>เปิดรับอีกครั้ง</button>:null}<button type="button" className="tm-danger" onClick={()=>act('delete')}>ลบประกาศ</button></div>
  </section>;
 }
 

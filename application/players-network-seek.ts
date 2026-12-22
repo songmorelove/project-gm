@@ -38,7 +38,7 @@ export function seekToNetwork(p: SeekPublic, updated: string): NetworkProfile {
   ].filter((w): w is { label: string; value: string } => !!w);
   return {
     handle: p.id, sport: "football", name: p.name, age: p.age, nationality: p.nationality || undefined, region: p.regions[0] ? REGION_TH[p.regions[0]] : undefined,
-    level: p.official?.league ?? p.leagues.map(l => LEVEL[l]).find(Boolean), filledBy: p.filledBy, official: !!p.official,
+    level: p.official?.league, wantLevels: [...new Set(p.leagues.map(l => LEVEL[l]).filter((l): l is string => !!l))], filledBy: p.filledBy, official: !!p.official,
     positions, heightCm: p.heightCm, weightKg: p.weightKg, foot: p.foot, shirt: p.shirt,
     bio: [p.bio, p.history].filter(Boolean).join("\n\n") || undefined, skills: [],
     seeking: p.status === "active", availableFrom: p.availableFrom, clips,

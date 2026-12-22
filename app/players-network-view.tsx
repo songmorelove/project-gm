@@ -12,7 +12,7 @@ import { ContactButton } from "./network-contact";
 import { PitchMark } from "./network-visuals";
 import { Face } from "./network-face";
 import { ReportProfile } from "./network-report";
-import { clipEmbed, isMinor, levelLabel, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
+import { clipEmbed, isMinor, levelLine, positionLabel, publicName, SPORTS, type Clip, type FeedPost, type NetworkProfile } from "@/application/players-network";
 
 const PROVIDER: Record<Clip["provider"], string> = { youtube: "YouTube", tiktok: "TikTok", facebook: "Facebook", official: "ไฮไลต์ทางการ" };
 const FOOT = { right: "ขวา", left: "ซ้าย", both: "สองเท้า" } as const;
@@ -54,7 +54,7 @@ export function ProfileView({ p, followers = 0 }: { p: NetworkProfile; followers
         <span className="pn-av" aria-hidden><Face name={name} photo={p.photo} /></span>
         <div><h1>{name}</h1>
           <p>{[p.nickname ? `“${p.nickname}”` : "", main, p.age !== null ? `${p.age} ปี` : ""].filter(Boolean).join(" · ")}</p>
-          <p>{[levelLabel(p.sport, p.level), p.province, p.region].filter(Boolean).join(" · ")}</p>
+          <p>{[levelLine(p), p.province, p.region].filter(Boolean).join(" · ")}</p>
           {p.demo ? null : <p><FollowStat handle={p.handle} count={followers} /></p>}</div>
       </div>
       <div className="pn-badges">

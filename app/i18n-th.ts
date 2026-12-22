@@ -2057,6 +2057,7 @@ export const th:Record<string,string>={
  'Under 18 · via parent or club':'ต่ำกว่า 18 ปี · ติดต่อผ่านผู้ปกครอง',
  'Self-reported':'ข้อมูลกรอกเอง',
  'Official figures appear here.':'สถิติทางการจะขึ้นตรงนี้',
+ 'This player is no longer looking for a club.':'นักเตะปิดการหาทีมแล้ว',
  'You have opened many contact details today. Try again tomorrow.':'วันนี้คุณเปิดดูช่องทางติดต่อไปหลายโปรไฟล์แล้ว ลองใหม่พรุ่งนี้',
  'This profile is not available.':'โปรไฟล์นี้ไม่มีแล้ว',
  'The player may have found a club, hidden or deleted the profile.':'นักเตะอาจได้ทีมแล้ว ซ่อน หรือลบโปรไฟล์ไป',
