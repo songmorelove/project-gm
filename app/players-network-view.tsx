@@ -37,9 +37,16 @@ function ClipCard({ clip, big, locked }: { clip: Clip; big?: boolean; locked?: b
 }
 
 function Pitch({ p }: { p: NetworkProfile }) {
-  const cfg = SPORTS[p.sport];
+  // Names are wider than letters: one that would cover another moves up or down a step (the main position never moves).
+  const placed: { id: string; x: number; y: number }[] = [];
+  for (const id of p.positions) {
+    const pos = SPORTS[p.sport].positions.find(q => q.id === id);
+    if (!pos) continue;
+    const y = [0, 24, -24].map(d => pos.y + d).find(t => t > 8 && t < 92 && !placed.some(o => Math.abs(o.x - pos.x) < 26 && Math.abs(o.y - t) < 22)) ?? pos.y;
+    placed.push({ id, x: pos.x, y });
+  }
   return <div className="pn-pitch" role="img" aria-label={p.positions.map(x => positionLabel(p.sport, x)).join(", ")}>
-    {p.positions.map((id, i) => { const pos = cfg.positions.find(q => q.id === id); return pos ? <span key={id} className={`pn-dot${i === 0 ? " main" : ""}`} style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>{positionShort(p.sport, id)}</span> : null; })}
+    {placed.map(({ id, x, y }, i) => <span key={id} className={`pn-dot${i === 0 ? " main" : ""}`} style={{ left: `${Math.max(12, x)}%`, top: `${y}%` }}>{positionShort(p.sport, id)}</span>)}
   </div>;
 }
 
