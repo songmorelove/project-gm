@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-21T23:17:58.547Z",
+ "generatedAt": "2026-12-22T10:05:48.218Z",
  "size": 256,
  "note": "256 px WebP copies of the club crests for the pages; originals unchanged.",
  "thumbs": {
@@ -250,6 +250,14 @@
   "/assets/clubs/tl/club-1381.jpg": {
    "thumb": "/assets/clubs/tl/sm/tl-club-1381-jpg.webp",
    "sha256": "7bae763eede3a65a22d83c0ad7bfae59b5a1182a80e3d1689c6cbc06fcf90d1e"
+  },
+  "/assets/clubs/tl/club-1385.jpg": {
+   "thumb": "/assets/clubs/tl/sm/tl-club-1385-jpg.webp",
+   "sha256": "07a541dcdc1cfbc120a8d198f553af69b94d22be005f0af165b14dd96d88a65b"
+  },
+  "/assets/clubs/tl/club-1386.jpg": {
+   "thumb": "/assets/clubs/tl/sm/tl-club-1386-jpg.webp",
+   "sha256": "7147f3735e39bec1c99ab43d8519c283e3472ccc7e61b44261537f06c88a7c98"
   },
   "/assets/clubs/tl/club-175.png": {
    "thumb": "/assets/clubs/tl/sm/tl-club-175-png.webp",
