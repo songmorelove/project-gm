@@ -20,7 +20,7 @@ export function listingCard(l: Listing, t: Team, interested: number): TeamListin
   return {
     id: l.id, href: `/jobs/${l.id}`, teamHref: `/o/${t.id}`, kind: l.kind, team: t.name, teamSub: teamSub(t), verified: t.verified, title: l.title,
     where: l.where, when: whenTh(l), positions: [posTh(l.positions)], ages: `${l.ageMin}–${l.ageMax} ปี`,
-    level: LISTING_KINDS.find(k => k.id === l.kind)?.th ?? "", cost: m.text, costWarn: m.warn, posted: ago(l.createdAt), interested,
+    level: LISTING_KINDS.find(k => k.id === l.kind)?.th ?? "", cost: m.text, costWarn: m.warn, date: l.date, posted: ago(l.createdAt), interested,
   };
 }
 

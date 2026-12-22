@@ -15,6 +15,7 @@ import {MINOR_PRIVACY,ADULT_AGE,MAX_AGE,MIN_AGE,shortName,CONTACT_KINDS,CONTRACT
 import {loadMemberStatus,useMemberStatus,membershipOnPage} from './membership';
 import {PlayerLink} from './app-links';
 import {useI18n} from './i18n';
+import {JoinCard} from './network-join';
 import {AskParent} from './network-ask';
 
 const POS_LABEL:Record<PositionGroup,string>={GK:'Goalkeeper',DF:'Defender',MF:'Midfielder',FW:'Forward'};
@@ -143,6 +144,7 @@ export function FindTeamRoute(){
   <p>{t('Free, for players of any age, and for parents listing their child. Live at once. Thai League 1–3 players get their official figures added automatically.')}</p></div>
   <a className="sk-ghost" href="/players-seeking">{t('See players seeking a team')} →</a></header>;
  if(!ready)return <main className="sk-page">{head}<p className="sk-muted">{t('Loading…')}</p></main>;
+ if(enabled&&!signedIn&&canSignIn)return <main className="sk-page"><JoinCard><GoogleButton next="/find-team" label={t('Sign in with Google')}/><p>{t('We keep only your email and name, so that only you can change your profile.')}</p></JoinCard><Warning/></main>;
  if(!enabled||!signedIn)return <main className="sk-page">{head}<section className="sk-card sk-signin">
   <UserRound size={28} aria-hidden/><h2>{t('Sign in with Google to leave your profile')}</h2>
   <p>{t('Signing in keeps the profile yours: only you can change, hide or delete it. We keep your Google email and name, nothing else from Google.')}</p>

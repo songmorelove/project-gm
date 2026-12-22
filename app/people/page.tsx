@@ -24,5 +24,5 @@ export default async function PeoplePage({ searchParams }: { searchParams: Promi
   const demo = found.length === 0 && simEnabled();
   const pageNo = Math.max(1, Math.min(100, Number(typeof sp.n === "string" ? sp.n : 1) || 1));
   const shown = demo ? DEMO_PROFILES : found.slice((pageNo - 1) * PAGE, pageNo * PAGE);
-  return <NetworkShell><PeopleView q={q} results={shown} demo={demo} total={demo ? 0 : found.length} page={pageNo} pages={Math.ceil(found.length / PAGE)} sim={sim} /></NetworkShell>;
+  return <NetworkShell><PeopleView q={q} results={shown} demo={demo} total={demo ? 0 : found.length} page={pageNo} pages={Math.ceil(found.length / PAGE)} /></NetworkShell>;
 }
