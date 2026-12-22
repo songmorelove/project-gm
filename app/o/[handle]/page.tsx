@@ -2,7 +2,9 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NetworkShell } from "../../network-shell";
+import { DateBlock } from "../../players-network-lists";
 import { TeamViewer } from "../../network-teams";
+import { TeamShield } from "../../network-visuals";
 import { initials } from "@/application/players-network";
 import { isTeamId, teamWarning } from "@/application/players-network-teams";
 import { pictureMeta, teamPicture } from "@/application/players-network-picture";
@@ -36,12 +38,12 @@ export default async function TeamPageRoute({ params, searchParams }: { params: 
     <div className="tm-main">
       <section className="ls-card tm-hero">
         <span className="tm-cover" aria-hidden />
-        <span className="tm-logo" aria-hidden>{initials(t.name)}</span>
+        <TeamShield name={t.name} />
         <h1>{t.name}{t.verified ? <span className="ls-ok" title="ยืนยันแล้วโดย Project GM">✓</span> : null}</h1>
         <p className="tm-sub">{teamSub(t)}{t.founded ? ` · ก่อตั้ง ${t.founded}` : ""}{t.ground ? ` · สนาม ${t.ground}` : ""}</p>
         {page.hidden ? <p className="tm-warn" role="status">หน้าทีมนี้ถูกซ่อนอยู่ คนทั่วไปไม่เห็นในรายชื่อทีม</p> : null}
         {sp.made === "1" ? <p className="tm-okbox" role="status">สร้างหน้าทีมแล้ว ลงประกาศแรกได้ที่ “จัดการทีม” ด้านล่าง และส่งลิงก์เชิญให้โค้ชคนอื่นมาเป็นแอดมินได้</p> : null}
-        {warn ? <p className="tm-warn">⚠️ {warn}</p> : null}
+        {warn ? <p className="tm-warn">{warn}</p> : null}
         {t.id.startsWith("t-sim") ? <><p className="pn-demo">ทีมตัวอย่าง (เฉพาะเว็บ dev): ชื่อทีม คน และผลงานสมมติทั้งหมด</p><div className="tm-acts"><span className="ls-btn" aria-disabled="true" title="ตัวอย่าง">ติดต่อทีม</span></div></>
           : <TeamViewer id={t.id} name={t.name} hasContact={t.hasContact} join={join} />}
       </section>
@@ -51,10 +53,10 @@ export default async function TeamPageRoute({ params, searchParams }: { params: 
         {t.admins.length ? <p className="tm-small">ดูแลหน้าโดย {t.admins.map(a => `${a.name} (${a.role})`).join(", ")}</p> : null}
       </section>
       <section className="ls-card" aria-labelledby="tm-jobs"><h2 id="tm-jobs">ประกาศที่เปิดรับ <small>{listings.length}</small></h2>
-        {listings.length ? <ul className="ls-jobs">{listings.map(l => <li key={l.id}><div className="ls-job"><Link className="ls-title" href={l.href!}>{l.title}</Link>
+        {listings.length ? <ul className="ls-jobs">{listings.map(l => <li key={l.id}>{l.date ? <DateBlock date={l.date} /> : null}<div className="ls-job"><Link className="ls-title" href={l.href!}>{l.title}</Link>
           <span className="ls-sub">{l.where} · {l.when}</span>
           <span className="ls-tags"><i className={l.kind === "guest" ? "k" : ""}>{l.level}</i><i>{l.positions.join(", ")}</i><i>อายุ {l.ages}</i><i className={l.costWarn ? "w" : "g"}>{l.cost}</i></span>
-          <span className="ls-meta">{l.interested} คนสนใจ</span></div><Link className="ls-btn" href={l.href!}>ดูประกาศ</Link></li>)}</ul>
+          <span className="ls-meta">{l.interested} คนสนใจ</span></div></li>)}</ul>
           : <p className="ls-empty">ตอนนี้ยังไม่มีประกาศเปิดรับ</p>}
       </section>
       <section className="ls-card" aria-labelledby="tm-roster"><h2 id="tm-roster">นักเตะในทีม <small>{t.roster.length}</small></h2>

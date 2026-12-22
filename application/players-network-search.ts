@@ -73,6 +73,8 @@ export type TeamListing = {
   where: string; when: string; positions: string[]; ages: string; level: string; cost: string; posted: string; interested: number;
   /** Real listings (sprint 5): where it and its team live, its kind, and a cost the player pays (shown in amber). */
   href?: string; teamHref?: string; kind?: string; costWarn?: boolean;
+  /** First day, YYYY-MM-DD, for the date block on the card. */
+  date?: string;
 };
 export const DEMO_LISTINGS: TeamListing[] = [
   { id: "demo-l1", demo: true, kind: "trial", team: "สโมสร D", teamSub: "สโมสรไทยลีก 3 · ภาคเหนือ", verified: true, title: "เปิดคัดตัวนักเตะชุดใหญ่", where: "เชียงใหม่", when: "10 ม.ค. 2027", positions: ["ทุกตำแหน่ง"], ages: "18–25 ปี", level: "คัดตัว", cost: "คัดตัวฟรี", posted: "5 ชม.", interested: 41 },

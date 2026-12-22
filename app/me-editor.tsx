@@ -4,13 +4,14 @@
    contact, what the player wants) stay in the หาทีม form (/find-team); the cards here save the profile's own parts
    through /api/network/profile (application/players-network-extras.ts). Thai first, like the other network pages. */
 import {useEffect,useState,type ReactNode} from 'react';
-import {Check,ChevronRight,ExternalLink,LogIn,Pencil,Plus,Trash2} from 'lucide-react';
+import {Check,ChevronRight,ExternalLink,Pencil,Plus,Trash2} from 'lucide-react';
 import {loadMemberStatus,useMemberStatus,membershipOnPage,SignIn} from './membership';
 import {SPORTS} from '@/application/players-network';
 import {LIMITS,LINK_KINDS,SKILL_IDEAS,emptyExtras,type ProfileExtras} from '@/application/players-network-extras';
 import {MINOR_PRIVACY,type SeekPublic} from '@/application/seeking';
 import {ParentAsks} from './network-ask';
 import {MyTeams} from './network-teams';
+import {JoinCard} from './network-join';
 import {MePhoto} from './me-photo';
 
 type Core=SeekPublic&{expiresAt:number};
@@ -53,8 +54,7 @@ export function MeEditor(){
  if(load.state==='loading')return <main className="me-page"><p className="me-muted">กำลังโหลด…</p></main>;
  if(load.state==='off')return <main className="me-page"><section className="me-card"><h1>โปรไฟล์ของฉัน</h1><p className="me-muted">ตอนนี้เว็บนี้ยังเข้าสู่ระบบไม่ได้</p></section></main>;
  if(load.state==='error')return <main className="me-page"><section className="me-card"><h1>โปรไฟล์ของฉัน</h1><p className="me-muted">โหลดไม่สำเร็จ ลองรีเฟรชหน้านี้อีกครั้ง</p></section></main>;
- if(load.state==='signin')return <main className="me-page"><section className="me-card me-signin"><LogIn size={26} aria-hidden/><h1>เข้าสู่ระบบเพื่อสร้างหรือแก้โปรไฟล์</h1>
-  <p className="me-muted">ใช้บัญชี Google ที่มีในมือถืออยู่แล้ว เราเก็บแค่อีเมลกับชื่อ เพื่อให้มีแค่คุณที่แก้โปรไฟล์ได้</p>{st?<SignIn st={st} next="/me"/>:null}</section></main>;
+ if(load.state==='signin')return <main className="me-page"><JoinCard>{st?<SignIn st={st} next="/me"/>:null}<p>เราเก็บแค่อีเมลกับชื่อ เพื่อให้มีแค่คุณที่แก้โปรไฟล์ได้</p></JoinCard></main>;
  const {core,extras}=load,views=load.views??[];
  if(!core)return <main className="me-page"><section className="me-card me-start"><h1>สร้างโปรไฟล์นักเตะของคุณ</h1>
   <p className="me-muted">เริ่มจากข้อมูลหลัก (ชื่อ วันเกิด ตำแหน่ง ช่องทางติดต่อ) ใช้เวลาประมาณ 2 นาที จากนั้นกลับมาหน้านี้เพื่อเพิ่มคลิป ทักษะ และเส้นทางฟุตบอล</p>

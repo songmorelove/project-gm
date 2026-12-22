@@ -5,9 +5,10 @@
    bar (mark, search, account) and a 5-button bottom bar. The Thai league data pages keep their own shell
    (club-workspace.tsx); this one has no club picker. Thai first; English comes with phase 1. */
 /* eslint-disable @next/next/no-html-link-for-pages */
+import {useEffect,useState} from 'react';
 import {usePathname} from 'next/navigation';
 import {ThemeProvider} from 'next-themes';
-import {Bell,BriefcaseBusiness,Home,UsersRound,UserRound,Search,Trophy} from 'lucide-react';
+import {Bell,BriefcaseBusiness,Home,UsersRound,UserRound,Search,Trophy,Plus,PenLine,Megaphone} from 'lucide-react';
 import {LocaleProvider} from './i18n';
 import {UsageTracker} from './usage-tracker';
 import {AccountChip} from './member-account';
@@ -35,6 +36,19 @@ function NavLink({it,path,bar}:{it:Item;path:string;bar?:boolean}){
 
 function Badge(){const n=useUnread();return n?<b className="nf-badge" aria-label={`${n} แจ้งเตือนใหม่`}>{n>9?'9+':n}</b>:null}
 
+/** Phone: the one button for everything a person can put on the site (UX refresh, 22 Dec 2026). */
+function AddMenu(){
+ const [open,setOpen]=useState(false);
+ useEffect(()=>{if(!open)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')setOpen(false)};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[open]);
+ return <><button type="button" className="nf-add" aria-expanded={open} aria-controls="nf-sheet" onClick={()=>setOpen(o=>!o)}><i><Plus size={24} aria-hidden/></i><span>ลงฟรี</span></button>
+  {open?<><button type="button" className="nf-shade" aria-label="ปิดเมนู" onClick={()=>setOpen(false)}/>
+   <div className="nf-sheet" id="nf-sheet">
+    <a href="/me"><UserRound size={22} aria-hidden/><span><b>โปรไฟล์นักเตะ</b><small>ให้ทีมและโค้ชค้นเจอคุณหรือลูกของคุณ</small></span></a>
+    <a href="/o/new"><Megaphone size={22} aria-hidden/><span><b>หน้าทีมและประกาศหานักเตะ</b><small>คัดตัว รับเข้าทีม หรือหาผู้เล่นเสริม</small></span></a>
+    <a href="/feed#compose" onClick={()=>setOpen(false)}><PenLine size={22} aria-hidden/><span><b>โพสต์</b><small>แชร์ผลงาน คลิป หรือข่าวของคุณ</small></span></a>
+   </div></>:null}</>;
+}
+
 function SearchBox(){
  // Searches หาคน (/people), LinkedIn's people search.
  return <form className="nf-search" action="/people" role="search"><Search size={16} aria-hidden/><input name="q" type="search" placeholder="ค้นหานักเตะ ทีม จังหวัด" aria-label="ค้นหานักเตะ"/></form>;
@@ -42,21 +56,24 @@ function SearchBox(){
 
 function Frame({children,sim}:{children:React.ReactNode;sim?:boolean}){
  const path=usePathname()||'/feed';
- return <div className="nf-shell">
+ // หาคน and ทีม have their own search box with filters: on a phone the bar shows the page's name instead of a second one.
+ const own=path.startsWith('/people')||path.startsWith('/teams');
+ return <div className={'nf-shell'+(own?' nf-own':'')}>
   <header className="nf-top">
    <div className="nf-top-in">
     <a className="nf-mark" href="/feed" aria-label="Project GM หน้าแรก"><span aria-hidden>GM</span></a>
-    <SearchBox/>
+    {own?<b className="nf-title">หาคน</b>:null}<SearchBox/>
     <nav className="nf-nav" aria-label="เมนูหลัก">{ITEMS.map(it=><NavLink key={it.href} it={it} path={path}/>)}
      <span className="nf-me"><AccountChip/></span>
      <span className="nf-sep" aria-hidden/>
      <NavLink it={DATA} path={path}/></nav>
-    <a className="nf-me-phone" href="/me" aria-label="โปรไฟล์ฉัน" aria-current={path.startsWith('/me')?'page':undefined}><UserRound size={20} aria-hidden/></a>
+    <a className="nf-top-ic" href={DATA.href} aria-label={DATA.label}><Trophy size={21} aria-hidden/></a>
+    <a className="nf-top-ic" href="/notifications" aria-label="แจ้งเตือน" aria-current={path.startsWith('/notifications')?'page':undefined}><span className="nf-ic"><Bell size={21} aria-hidden/><Badge/></span></a>
    </div>
   </header>
   {sim?<SimBar/>:null}
   <div className="nf-main" role="main" id="gm-main-content">{children}<SiteFooter/></div>
-  <nav className="nf-bar" aria-label="เมนูหลัก">{[...ITEMS.slice(0,4),DATA].map(it=><NavLink key={it.href} it={it} path={path} bar/>)}</nav>
+  <nav className="nf-bar" aria-label="เมนูหลัก"><NavLink it={ITEMS[0]} path={path} bar/><NavLink it={ITEMS[1]} path={path} bar/><AddMenu key={path}/><NavLink it={ITEMS[2]} path={path} bar/><NavLink it={ITEMS[4]} path={path} bar/></nav>
  </div>;
 }
 
