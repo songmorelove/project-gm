@@ -53,6 +53,9 @@ The cloud agent cannot reach these hosts; the pipeline runs on WingZab's machine
 
 ## Status log
 
+- 23 Dec ~05:05 (owner chose "ขึ้น live" on the decision card, 05:02) — **Released to live as 2360742:** the Thai wording and provinces, the new back office
+  overview and phone alerts, and the About page. Checked live signed out at 375 and 1280 px: 12 addresses open, no page errors, no sample people. The signed-in
+  side and the back office were not opened on live.
 - 23 Dec (owner: "คุณทำเว็บให้พรา้อมก่อน") — **Last check before real people arrive. On dev, not live.** The live side's data sync was merged in, then every
   public page was opened signed out with an empty site (360 and 1280 px) and the whole path was walked on a local run with made-up members: parent, player and
   coach, team, listing, สนใจ, contact, posts, report, back office (39 checks, none failed). Fixed: /about spoke of league data only, now the players network
