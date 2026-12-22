@@ -57,3 +57,15 @@ test("a phone can reach /o/new, and a profile can be reported", () => {
   const kinds = [...read("app/network-report.tsx").matchAll(/\['(\w+)','/g)].map(m => m[1]);
   assert.deepEqual(kinds, [...load("seeking").REPORT_REASONS]);
 });
+
+test("a cancelled Google sign-in brings network visitors back to the network, league visitors to /member", () => {
+  const { signInProblemPath: to } = load("signin-problem");
+  for (const next of ["/feed", "/me", "/me/account", "/p/s-1", "/o/new", "/jobs/j-1?x=1", "/people?q=a"]) {
+    const u = new URL(to("cancelled", next), "https://x.test");
+    assert.equal(u.pathname, "/me/account", next);
+    assert.equal(u.searchParams.get("next"), next);
+    assert.equal(u.searchParams.get("signin"), "cancelled");
+  }
+  for (const next of ["/home", "/member", "/dream-team?q=1", "/plan", "/opponents"]) assert.equal(to("cancelled", next), "/member?signin=cancelled", next);
+  assert.equal(new URL(to("expired", null), "https://x.test").pathname, "/me/account", "no cookie: the main product");
+});

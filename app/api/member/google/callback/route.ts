@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { safeNext } from "@/application/demo-gate";
 import { MEMBER_COOKIE, OAUTH_COOKIE, googleConfig, googleMemberId, googleProfile, newMember, sameState, sessionSecret, signSession, unpackOauth } from "@/application/membership";
+import { signInProblemPath } from "@/application/signin-problem";
 import { membershipLive, sessionCookie } from "@/application/member-status.server";
 import { getMember, saveMember } from "@/application/membership-store.server";
 
@@ -14,7 +15,10 @@ function finish(request: NextRequest, to: URL) {
   r.cookies.set(OAUTH_COOKIE, "", { httpOnly: true, secure: request.nextUrl.protocol === "https:", sameSite: "lax", path: "/api/member/google", maxAge: 0 });
   return r;
 }
-const failed = (request: NextRequest, reason: string) => { const u = new URL("/member", request.url); u.searchParams.set("signin", reason); return finish(request, u); };
+const failed = (request: NextRequest, reason: string) => {
+  const wanted = unpackOauth(request.cookies.get(OAUTH_COOKIE)?.value)?.next;
+  return finish(request, new URL(signInProblemPath(reason, wanted ? safeNext(wanted) : null), request.url));
+};
 
 // Google sends the browser back here with ?code&state. The code is exchanged for the ID token on the server (with
 // the client secret and the PKCE verifier); the person's verified email and name start or continue their membership.
